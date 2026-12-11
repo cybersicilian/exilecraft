@@ -123,6 +123,23 @@
         }
       ]
     },
+    "spring_house": {
+      "parent": "sow",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "exile_core:rain_cistern",
+      "title": "The Spring House",
+      "description": "Sink a rain cistern in a stone curb with a pipe for a spout, raise four posts and a roof over it, and strike it with a hammer. Ground water seeps up into it without end, faster where the land is wet.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:spring_house",
+          "say": "Form a Spring House"
+        }
+      ]
+    },
     "rich_soil": {
       "parent": "harvest",
       "after": [

@@ -179,6 +179,7 @@ and tier 4 is a formed multiblock. **IE** stays IE's own formed machine. **Elsew
 | Coke oven, blast furnace, improved blast furnace, excavator, sample drill | 4-6 | IE | Already IE's formed machines | IE |
 | Create machines, Oritech machines | 2-9 | As they are | Create's lines are the player's own multiblock. Oritech keeps its frames | Create, Oritech |
 | Sawmill to factory, and the other tiered processing machines | 1-9 | **Elsewhere** (processing-tiers session) | That session sets which machines scale from one block to a formed multiblock. It should use this same form step, so the pack has one framework | Exile form |
+| Spring House | 1 | **Formed** (Ian, 2026-12-11; #475 step 5) | GregTech's primitive water pump: a Rain Cistern in a stone curb with a pipe spout, posts and a roof. Endless water set by humidity, the one exception to the Act 7 rule. The cistern is its basin, so nothing is doubled | Exile form |
 | Larder, ice house, smokehouse, well (designed, not built) | 1-5 | **Elsewhere** (food-systems session, #475) | Each could be formed from birth. Its owner decides | Exile form |
 | Market stall, trade post, Work Crates, Town Ledger, turrets, wires, scrubber | 0-8 | One block | One verb each, placed many times | — |
 

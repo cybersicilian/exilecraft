@@ -12496,3 +12496,19 @@ data room in `room_types.json` with one verb through the room-verb table (#3198)
   Room is an Act 0 room type that needs a rod holder, so a fisher's loft can only read as one with it; the holders
   are the fisher's fixtures. If breaking one hands an early player the block, the fix belongs to the room type or the
   block's drop, not the town: #3314.
+
+## The Spring House: endless water at Act 1 (2026-12-11, Ian)
+
+Ian: "we also will need, of course, a passive water generator building like in greg tech (this can break the act 7
+rule), based on humidity, etc. (it should be a multiblock)". Agent defaults for the rest (#475 step 5, #3318):
+
+- **One building, the cistern folded in.** The pack already had a Rain Cistern, Dew Cairn and Well (#475 step 2). The
+  Spring House is the cistern formed into a roofed stone house, not a fourth catcher: the cistern is its basin, and
+  alone it still only catches rain. The well keeps the fast, finite draw on a shared aquifer; the cairn keeps deserts.
+- **Act 1.** Its spout is a Create fluid pipe, so it opens with Create's pipes, pumps and tanks. The rest is Act 0
+  stock (stone curb, fence posts, slab roof), struck with any hammer.
+- **Rate set by the place, no upgrades.** 300 mB a minute times the outdoor humidity, x1.5 with water within 8, never
+  under 10; plus the roof's rain; a quarter under freezing (seasons through the outdoor temperature). Plains about
+  120, swamp 270, a river bank 400+, desert 10. An 8,000 mB basin. No speed upgrades (verbs, not numbers): to get more
+  water, build more houses or build where it is wet.
+- **Endless, by exception.** It draws on no aquifer, so README rule 5 now names it beside Liquid Resonance.

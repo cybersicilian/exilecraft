@@ -60,4 +60,26 @@ class WaterCaptureTest {
         assertEquals(6.0, WaterCapture.nightDropC(0.9), 1e-9);
         assertEquals(125, WaterCapture.dewMb(WaterCapture.nightDropC(0.0), 0.0));
     }
+
+    @Test
+    void aSpringHouseSeepsByHumidityAndNeverRunsDry() {
+        int desert = WaterCapture.springMbMinute(0.0, false, 30, false);
+        int plains = WaterCapture.springMbMinute(0.4, false, 15, false);
+        int swamp = WaterCapture.springMbMinute(0.9, false, 20, false);
+        assertEquals(WaterCapture.SPRING_FLOOR_MB_MINUTE, desert, "a desert spring house still trickles");
+        assertEquals(120, plains);
+        assertTrue(swamp > plains && plains > desert);
+        assertEquals(180, WaterCapture.springMbMinute(0.4, true, 15, false), "water near raises the seep by half");
+        assertEquals(WaterCapture.SPRING_TANK_MB, 8000);
+    }
+
+    @Test
+    void rainAddsTheRoofAndFrostSkinsTheBasin() {
+        int dry = WaterCapture.springMbMinute(0.6, false, 15, false);
+        int wet = WaterCapture.springMbMinute(0.6, false, 15, true);
+        assertEquals(dry + (int) Math.round(WaterCapture.rainMb(WaterCapture.SPRING_ROOF, 0.6, WaterCapture.MINUTE_TICKS)), wet);
+        int frozen = WaterCapture.springMbMinute(0.6, false, -5, true);
+        assertEquals(Math.round(dry * WaterCapture.SPRING_FROZEN), frozen, "under ice a quarter seeps and the roof takes snow");
+        assertTrue(WaterCapture.springMbMinute(0.0, false, -20, false) > 0, "a frozen desert still gives a little");
+    }
 }

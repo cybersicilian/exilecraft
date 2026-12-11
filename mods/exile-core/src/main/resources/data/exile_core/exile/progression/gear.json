@@ -2406,6 +2406,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:dew_cairn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:dissolving_plant",
       "act": 9,
       "change": "keep"
@@ -2992,6 +2997,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rain_cistern",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:raw_hide",
       "act": 0,
       "change": "keep"
@@ -3132,6 +3142,11 @@
     {
       "id": "exile_core:splint",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:spring_house",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3334,6 +3349,11 @@
     {
       "id": "exile_core:warped_crate",
       "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:well",
+      "act": 0,
       "change": "keep"
     },
     {
