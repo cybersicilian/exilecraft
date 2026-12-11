@@ -1,0 +1,7 @@
+{
+  "_comment": "Structure traps of the pack's own (#1878; Ian, 2026-12-11): a temple's dispensers become dart traps and its observers warding eyes, keeping facing, state and load, so arrow corridors, flooding rooms and observer clocks still fire. Exile Wilderness's block/trap/Traps.java. Pistons, droppers and crafters stay vanilla until their traps exist (tools/structures/gen_ledger_swaps.py DENY).",
+  "swaps": {
+    "minecraft:dispenser": "exile_wilderness:dart_trap",
+    "minecraft:observer": "exile_wilderness:warding_eye"
+  }
+}

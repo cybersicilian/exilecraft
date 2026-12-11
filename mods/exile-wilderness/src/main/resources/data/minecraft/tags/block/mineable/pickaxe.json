@@ -144,6 +144,8 @@
     "exile_wilderness:veridium_shingle_wall",
     "exile_wilderness:limestone_shingle_stairs",
     "exile_wilderness:limestone_shingle_slab",
-    "exile_wilderness:limestone_shingle_wall"
+    "exile_wilderness:limestone_shingle_wall",
+    "exile_wilderness:dart_trap",
+    "exile_wilderness:warding_eye"
   ]
 }

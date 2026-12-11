@@ -812,5 +812,7 @@
   "biome.exile_wilderness.rime_caves": "Rime Caves",
   "biome.exile_wilderness.selenite_caves": "Selenite Caves",
   "biome.exile_wilderness.guano_caves": "Guano Caves",
-  "biome.exile_wilderness.brine_caves": "Brine Caves"
+  "biome.exile_wilderness.brine_caves": "Brine Caves",
+  "block.exile_wilderness.dart_trap": "Dart Trap",
+  "block.exile_wilderness.warding_eye": "Warding Eye"
 }

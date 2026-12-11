@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "disarmed=false,facing=down,powered=false": {
+      "model": "minecraft:block/observer",
+      "x": 90
+    },
+    "disarmed=true,facing=down,powered=false": {
+      "model": "minecraft:block/observer",
+      "x": 90
+    },
+    "disarmed=false,facing=down,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "x": 90
+    },
+    "disarmed=true,facing=down,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "x": 90
+    },
+    "disarmed=false,facing=east,powered=false": {
+      "model": "minecraft:block/observer",
+      "y": 90
+    },
+    "disarmed=true,facing=east,powered=false": {
+      "model": "minecraft:block/observer",
+      "y": 90
+    },
+    "disarmed=false,facing=east,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "y": 90
+    },
+    "disarmed=true,facing=east,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "y": 90
+    },
+    "disarmed=false,facing=north,powered=false": {
+      "model": "minecraft:block/observer"
+    },
+    "disarmed=true,facing=north,powered=false": {
+      "model": "minecraft:block/observer"
+    },
+    "disarmed=false,facing=north,powered=true": {
+      "model": "minecraft:block/observer_on"
+    },
+    "disarmed=true,facing=north,powered=true": {
+      "model": "minecraft:block/observer_on"
+    },
+    "disarmed=false,facing=south,powered=false": {
+      "model": "minecraft:block/observer",
+      "y": 180
+    },
+    "disarmed=true,facing=south,powered=false": {
+      "model": "minecraft:block/observer",
+      "y": 180
+    },
+    "disarmed=false,facing=south,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "y": 180
+    },
+    "disarmed=true,facing=south,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "y": 180
+    },
+    "disarmed=false,facing=up,powered=false": {
+      "model": "minecraft:block/observer",
+      "x": 270
+    },
+    "disarmed=true,facing=up,powered=false": {
+      "model": "minecraft:block/observer",
+      "x": 270
+    },
+    "disarmed=false,facing=up,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "x": 270
+    },
+    "disarmed=true,facing=up,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "x": 270
+    },
+    "disarmed=false,facing=west,powered=false": {
+      "model": "minecraft:block/observer",
+      "y": 270
+    },
+    "disarmed=true,facing=west,powered=false": {
+      "model": "minecraft:block/observer",
+      "y": 270
+    },
+    "disarmed=false,facing=west,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "y": 270
+    },
+    "disarmed=true,facing=west,powered=true": {
+      "model": "minecraft:block/observer_on",
+      "y": 270
+    }
+  }
+}

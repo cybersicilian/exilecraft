@@ -29,6 +29,8 @@ DENY = [
     'minecraft:bedrock', 'minecraft:light', 'minecraft:spawner', 'minecraft:trial_spawner', 'minecraft:vault',
     'minecraft:reinforced_deepslate', 'minecraft:nether_portal', 'minecraft:end_portal*', 'minecraft:end_gateway',
     # Temple traps' redstone parts stay working until traps of pack parts exist (Ian, 2026-12-02, #1870, #1878).
+    # Dispensers and observers have theirs (dart trap, warding eye): Exile Wilderness's structure_rewrites/traps.json
+    # swaps them, so the ledger leaves them alone too.
     'minecraft:*piston*', 'minecraft:observer', 'minecraft:dispenser', 'minecraft:dropper', 'minecraft:crafter',
     'minecraft:*command_block', 'minecraft:infested_*', '*:*copycat*', '*:locked_*', '*:boss_doorway_*',
     '*:*indestructible*', '*:*spawner*',

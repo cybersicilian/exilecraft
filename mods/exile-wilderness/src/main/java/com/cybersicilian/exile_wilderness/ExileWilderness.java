@@ -60,6 +60,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
+        com.cybersicilian.exile_wilderness.block.trap.Traps.register(modBus); // structure traps of pack parts (#1878)
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.WildChorus::onPlayerTick); // birdsong at the local dawn (#1777)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.CagedCrickets::onPlayerTick); // a caged cricket reads the air (#1778)
