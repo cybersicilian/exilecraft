@@ -21,9 +21,12 @@ is what a new player sees and does, and the class that does it.
 4. **Choose.** Click a pocket. A hostile's two hands hang below. Without Light Touch (20) a full pocket is only a
    bulge. With Plant (45), click an item on your hotbar strip to slip it in (`PocketNet.Act` → `Pickpocket.act`).
 5. **Hold still.** A red thread crosses the hem for the lift's length: 2 s at level 0, 0.8 s at 99, halved with
-   Bump (`PickpocketRules.liftTicks`). Keep sneaking, in reach and behind (`Pickpocket.tick`); stepping off or
-   standing up shuts the view (`PocketNet.Close`). The game does not pause. The view keeps the sneak key held while
-   you hold it (`PocketScreen.keepSneaking`).
+   Bump (`PickpocketRules.liftTicks`). Keep sneaking, in reach and behind (`Pickpocket.tick`); once you are in, the
+   mark may turn its shoulder as long as you stay out of its view (`PickpocketRules.stillBehind`), and half a second
+   out of position is forgiven (`SLIP_TICKS`). Longer than that, stepping off or standing up shuts the view
+   (`PocketNet.Close`). The game does not pause. Under the view you stay crouched while you hold the sneak key, or
+   for the whole view with toggled sneaking (`PocketScreen.holdCrouch`, #3330). The stealth eye sits over the coat
+   flap: shut, nobody notices you; half open, someone half does; wide and red, you are seen.
 6. **The roll.** `Caught.judge`: the mark notices by `Sight.noticed` (not at all while Shadowed); each bystander
    `Sight.witnesses` lists rolls the same odds; players never count. Uncaught, the item moves with the owner's mark
    (`LiftedMark`, not with Clean Hands) and Pickpocketing trains. Caught, the law gets a `PICKPOCKET` report with
@@ -72,7 +75,8 @@ is what a new player sees and does, and the class that does it.
 | Dead end | Fix |
 | --- | --- |
 | Legends' talk box (HIGH) took the sneak-use, so no townsperson's pocket ever opened | `Pickpocket.interact` at HIGHEST, taking the use only when the pocket opens |
-| Opening the pocket view let go of every key: the thief stood up and the lift ended at once | `PocketScreen.keepSneaking` holds sneak while the key is down |
+| Opening the pocket view let go of every key: the thief stood up and the lift ended at once | `PocketScreen.keepSneaking` held the key down, which did not help (next row) |
+| Still stood up (#3330): NeoForge gives the sneak key the in-game context, so under any screen `keyShift.isDown()` is false whatever is set | `PocketScreen.holdCrouch` sets the crouch in the movement input (`MovementInputUpdateEvent`) while the key is physically held; `SLIP_TICKS` forgives a moment out of position |
 | Nothing hinted that a lift exists | `thief_lift` Diary hint; Jade lift line |
 | No sign a door was locked until tried; a locked door swung open for a tick on the client | Padlock overlay, Jade lock line, client refusal (#1449 items 2 and 4) |
 | Nothing said where picks come from | `thief_locked` names the recipe; `thief_lockpick` says how to use one. Picks were already craftable and in the Footpad kit, so no new recipe or loot |

@@ -13,7 +13,7 @@
     {
       "stat": "sneaking.sight_range_hostiles",
       "at99": 0.4,
-      "text": "less sight range of hostiles while sneaking",
+      "text": "watchers notice you less while sneaking (hostiles see you from less far)",
       "kind": "custom"
     }
   ],
