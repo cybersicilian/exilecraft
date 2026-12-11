@@ -1,0 +1,13 @@
+name = "Re:Avaritia[Forge/Fabric/Neoforge]"
+filename = "Re-Avaritia-neoforge-1.21.1-1.4.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7b16bd68cc15d217f00c4aa87d7fc45281d7b8de"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10105989
+project-id = 623969
