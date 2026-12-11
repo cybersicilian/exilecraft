@@ -1,0 +1,9 @@
+{
+  "parent": "farmersdelight:block/cooking_pot_handle",
+  "textures": {
+    "top": "exile_core:block/fired_clay",
+    "side": "exile_core:block/fired_clay",
+    "bottom": "exile_core:block/fired_clay",
+    "particle": "exile_core:block/fired_clay"
+  }
+}

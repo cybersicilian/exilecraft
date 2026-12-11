@@ -1092,6 +1092,7 @@
   "item.exile_core.unfired_blade_mould": "Unfired Blade Mould",
   "item.exile_core.unfired_ingot_mould": "Unfired Ingot Mould",
   "item.exile_core.clay_cooking_pot": "Clay Cooking Pot",
+  "block.exile_core.clay_cooking_pot": "Clay Cooking Pot",
   "item.exile_core.roof_shingles": "Roof Shingles",
   "exile_core.pottery.no_forms": "No clay forms are known",
   "exile_core.pottery.form": "Forming: %s (%s of %s), %s clay balls",

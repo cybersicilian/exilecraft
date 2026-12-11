@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -90,6 +91,9 @@ public final class PotteryRegistry {
     public static final DeferredBlock<MouldBlock> AXE_HEAD_MOULD = BLOCKS.registerBlock("axe_head_mould", MouldBlock::new, fired().noLootTable());
     public static final DeferredBlock<MouldBlock> BLADE_MOULD = BLOCKS.registerBlock("blade_mould", MouldBlock::new, fired().noLootTable());
     public static final DeferredBlock<MouldBlock> INGOT_MOULD = BLOCKS.registerBlock("ingot_mould", MouldBlock::new, fired().noLootTable());
+    /** The clay cooking pot (#2910): Farmer's Delight's cooking pot in clay, the pot's Act 0 form ({@link ClayPot}). */
+    public static final DeferredBlock<Block> CLAY_COOKING_POT_BLOCK = BLOCKS.registerBlock("clay_cooking_pot",
+            ClayPot::block, fired());
 
     /** The built kiln's door (Act 1, iron hinges): docs/progression/vanilla-rework.md, section 1. */
     public static final DeferredBlock<KilnHatchBlock> KILN_HATCH = BLOCKS.registerBlock("kiln_hatch",
@@ -140,7 +144,8 @@ public final class PotteryRegistry {
     }
 
     // --- items: fired ---
-    public static final DeferredItem<Item> CLAY_COOKING_POT = ITEMS.registerSimpleItem("clay_cooking_pot", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<BlockItem> CLAY_COOKING_POT = ITEMS.register("clay_cooking_pot",
+            () -> new BlockItem(CLAY_COOKING_POT_BLOCK.get(), new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> ROOF_SHINGLES = ITEMS.registerSimpleItem("roof_shingles");
     public static final DeferredItem<CrucibleItem> CRUCIBLE_ITEM = ITEMS.register("crucible",
             () -> new CrucibleItem(CRUCIBLE.get(), new Item.Properties().stacksTo(1)));
@@ -168,6 +173,7 @@ public final class PotteryRegistry {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener(PotteryRegistry::creativeTabs);
+        modBus.addListener(EventPriority.HIGHEST, false, RegisterCapabilitiesEvent.class, ClayPot::capabilities);
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BE.get(), (be, side) -> be.items());
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, KILN_HATCH_BE.get(), (be, side) -> be.handler());

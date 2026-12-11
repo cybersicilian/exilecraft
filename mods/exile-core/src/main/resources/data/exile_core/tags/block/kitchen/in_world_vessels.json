@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "exile_core:clay_cooking_pot",
+      "required": false
+    },
+    {
       "id": "brewinandchewin:keg",
       "required": false
     },

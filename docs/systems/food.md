@@ -22,7 +22,7 @@ room's LIT, SEALED and FILTERED tests, food-late.md).
 | --- | --- | --- |
 | 1 | The loop is built and landed: calories and stomach, tiers, spoilage by room, salting, larder, curing chamber, pickling crock, sealed jar, kitchen by hand, vessels by hand, Signature Dish, tastes by species, table effects, grow room (#706, #980, #2374, #2362, #2363, #704, #498, #1097, #1822, #1791, #2191, #2359, #2382, #2385 all closed) | Done in code; uncompiled pieces are named in their issues |
 | 2 | The Kitchen advancement tab asks for the system's own verbs, not just other mods' blocks: cure a cut, pickle a batch, the Cook's Table, the curing chamber, the grain silo | Done 2026-12-11 (`exile_core:cured` and `exile_core:pickled` hint triggers; five Kitchen nodes). Uncompiled |
-| 3 | The clay cooking pot has one verb in play or is cut | Waits on Ian's call, #2910 |
+| 3 | The clay cooking pot has one verb in play or is cut | Done, uncompiled: Ian ruled 2026-12-11 it is the Act 0 form of Farmer's Delight's pot. `pottery/ClayPot` makes it the pot's own block in clay (every cooking-pot recipe, by hand over a lit campfire); the cast-iron pot is made around one (#2910) |
 | 4 | The #84 kitchen follow-ups are landed or split (Cook's Table surface renderer, kitchen value in the room scan, FD stations and Create mixers through `Cooking.dishCooked`, food-mod rows, hearts with First Aid, storage marks in backpacks) | Antigravity lane: #1792; also #3132 (FD pot through the kitchen hub), #3114 (intermediates ratchet) |
 | 5 | Every food family is whole: meat and fish cured/smoked/jerky (#3127), grain (#1828), dairy (#1829), fruit forms (#1830), and no same-input recipe clashes (#2231) | #3127, #2231 Antigravity lane; #1828-#1830 wait on Ian's calls |
 | 6 | The food GameTests pass in one run (list below) | Waits on Ian's build |
@@ -45,5 +45,5 @@ All in `:exile-core` (`./gradlew :exile-core:runGameTestServer` through the game
 ## Where it stands
 
 About 55%: the design is built in code and data, and the Kitchen tab now walks the system's own verbs. What is left
-is the Antigravity lane's follow-ups, Ian's calls (#2910, #1828-#1830) and the compile, GameTest and play checks,
+is the Antigravity lane's follow-ups, Ian's calls (#1828-#1830) and the compile, GameTest and play checks,
 which are the last 20%.

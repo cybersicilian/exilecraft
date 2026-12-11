@@ -1457,7 +1457,7 @@ Ruled by Ian, 2026-11-29 (question cards): calls 1, 3 and 9 below.
 ## The 2026-11-29 wave: Paragliders, Immersive Weathering, Autumnity, Cultural Delights
 
 Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Create Ornithopter Glider left the pack.
-**Euphonium** is ported natively to replace AmbientSounds (#612), not run through Sinytra Connector. The family notes
+**Euphonium** is ported natively to replace AmbientSounds (#612), not run through Sinytra Connector (superseded 2026-12-11: AmbientSounds stays). The family notes
 (`families/vehicles.md`, `weathering.md`, `nature.md`, `food.md`) hold the reasoning; defaults applied:
 
 1. **One stamina wheel** (vehicles). Exile Core's meter is the wheel; Paraglider and ParCool spend from it at a 0.1
@@ -12963,3 +12963,25 @@ must work on CelesTech. Built in Exile Compat (`celestech.OritechAddonChips`, tw
    addon too.
 4. **Chip rows stay `hook` until seen in game.** The twelve speed, efficiency, yield and capacity chip rows in
    late-tech.csv are cut to their addons only once an addon is seen to speed a CelesTech machine.
+
+## Ian's calls of 2026-12-11: the clay pot, the Tackle Room, the anchors, Euphonium (#2910, #3314, #1245, #612)
+
+Ruled by Ian, 2026-12-11 (his words quoted); applied uncompiled:
+
+1. **The clay cooking pot "Is the Act 0 form of Farmer's Delight's pot" (#2910).** Fired in a pit kiln, it is Farmer's
+   Delight's own pot block made of clay (`pottery/ClayPot`, Farmer's Delight's block and block entity type reached by
+   name): every cooking-pot recipe, used by hand (the vessel rule), heated by a lit campfire under it through the
+   pot's own heat tags. It is in the kitchen vessel tags, so it stirs and shows what it holds like the iron pot. The
+   cast-iron pot is gated after it: its recipe takes a clay cooking pot where the water bucket was (cast around it).
+   One cooking pot still (rule 1): the clay pot is the same pot in an earlier material, not a second engine. The block
+   borrows the fired-clay texture until it has its own art.
+2. **The Tackle Room: "make it an act 0 fixture, but also let the tackle room take a different one" (#3314).** The rod
+   holder is an Act 0 block anyone sets (three sticks and string); its overnight catch still needs Fishing 70 with Night
+   Lines (`NightLines.haul` checks the setter), so the placement gate in `perk_uses/tide.json` is gone and a town's
+   holder is no leak. The room also takes Dusty Decorations' fishing lures, whose recipe moves to Act 0 (string, a bone
+   hook and a feather over wool, for the tripwire hook and iron nugget); they join `exile_core:work_blocks`, and the
+   checklist line reads "a rod holder or fishing lures". `room_fit.py check japanese` and `check world/villages`: 0 off.
+3. **Music anchors: "References only; I'll make anchors in Suno" (#1245).** The PixelLab anchor drafts of 2026-11-30
+   are references, not candidates; Ian makes F01, O01, U02, B01 and T03 himself in Suno v6 (rule 6 holds). No code.
+4. **Euphonium: "Keep AmbientSounds instead" (#612).** AmbientSounds stays the pack's one ambient-sound engine; the
+   native Euphonium port is dropped (it overrides the 2026-11-29 wave's call above). No source is fetched.

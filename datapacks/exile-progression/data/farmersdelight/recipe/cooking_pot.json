@@ -5,7 +5,7 @@
       "tag": "c:rods/wooden"
     },
     "W": {
-      "tag": "c:buckets/water"
+      "item": "exile_core:clay_cooking_pot"
     },
     "b": {
       "item": "minecraft:brick"

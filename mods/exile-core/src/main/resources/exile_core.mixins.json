@@ -18,6 +18,7 @@
     "ItemStackBrokenMixin",
     "ItemStackWearMixin",
     "MobEffectInstanceAccess",
+    "BlockEntityTypeAccess",
     "EnchantActMixin",
     "CraftedByActMixin",
     "StepLockResultMixin",

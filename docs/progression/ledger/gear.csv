@@ -273,7 +273,7 @@ exile_core,exile_core:unfired_bricks,Unfired Bricks,item,0,Clay formed by hand (
 exile_core,exile_core:unfired_clay_cauldron,Unfired Clay Cauldron,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:clay_cauldron,Clay Cauldron,item,0,Unfired Clay Cauldron fired in a pit kiln,exile_core:pit_kiln,alchemy,,keep,none,,"verb: brews the first draughts: set over a campfire, it holds water only and reaches the water map's middle (reach 6.5 of 10: the basic draughts; AlchemistCauldronBlock.CLAY); the iron exile_core:cauldron (Act 1) reaches every base's whole map; #165 Act 0 pottery"
 exile_core,exile_core:unfired_cooking_pot,Unfired Cooking Pot,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
-exile_core,exile_core:clay_cooking_pot,Clay Cooking Pot,item,0,Unfired Cooking Pot fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:clay_cooking_pot,Clay Cooking Pot,block,0,Unfired Cooking Pot fired in a pit kiln,,,,keep,none,,"#165 Act 0 pottery; #2910 (Ian, 2026-12-11): the Act 0 form of Farmer's Delight's cooking pot, the pot's own block in clay (pottery/ClayPot): every cooking-pot recipe, by hand over a lit campfire. The cast-iron pot is made around one"
 exile_core,exile_core:unfired_crock,Unfired Crock,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:crock,Crock,item,0,Unfired Crock fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
 exile_core,exile_core:unfired_crucible,Unfired Crucible,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln

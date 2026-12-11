@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "exile_core:clay_cooking_pot",
+      "required": false
+    },
+    {
       "id": "farm_and_charm:stove",
       "required": false
     },

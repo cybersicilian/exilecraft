@@ -21,7 +21,7 @@ playthrough and one call.
 | 1 | The by-hand path exists end to end: knapping, stump, cordage, whittling, three bindings, hunt and hides, drying rack, bow-drill fire, clay forming, pit kiln, charcoal pit, crucible casting | Done in code (act0-first-hour.md steps 1 to 15); played in #164 |
 | 2 | Wired into progression: every Act 0 core step has a way that exists in the pack, and the act turns on The Wheel Turns | Done: 25 `route_*` steps, all `ref` ways (#3228's Act 0 items: `samples`, `alloy`, landed in 4b1cf09f and 3ab263d3) |
 | 3 | Hand work tells its player what to do (#2677, the Act 0 lines) | Stump ghost, bow-drill odds, pit-kiln dust, drying-rack figures landed before; knapping crack (5b269b7154) and clay stray mark (09b7e82a28) landed 2026-12-11. The stockpile's roping cap belongs to the storage lane (docs/systems/storage.md) |
-| 4 | Every fired piece has a verb: the clay cooking pot | Ian's call, #2910: (a) campfire stews, (b) the Farmer's Delight pot's Act 0 form, or (c) cut it |
+| 4 | Every fired piece has a verb: the clay cooking pot | Done, uncompiled: Ian ruled (b) on 2026-12-11, the Farmer's Delight pot's Act 0 form (`pottery/ClayPot`; the cast-iron pot is made around one), #2910 |
 | 5 | Its GameTests pass (charcoal pit, clay forming, knapping, whittling, stump cut) | Antigravity, #2918 (charcoal pit and the other Core failures) |
 | 6 | Generated data matches its generator (`gen_act0.py`) | Done 2026-12-11 (no drift; see below); a CI check is an Antigravity row with no issue of its own |
 | 7 | The Act 0 to 1 pyrotechnics bridge: black powder mixed by ratio | Ian's build and playtest, #986 |
@@ -37,8 +37,6 @@ same on every push is still an Antigravity row (plan-100).
 
 ## Waiting on
 
-- **Ian's call:** #2910 (clay cooking pot: campfire stews, the FD pot's Act 0 form, or cut). DESIGN-CALLS leans to "one
-  cooking pot" (rule 1), which rules out (a) as a second pot but does not choose between (b) and (c).
 - **Ian's build:** #3337 (blind playthrough), #986 (black powder), the two 2026-12-11 tells (#2677).
 - **Antigravity:** #2918 (GameTests), the gen_act0 CI check.
 - **Other lanes:** the stockpile's roping cap (#2677, storage).

@@ -467,6 +467,7 @@ remove("farmersdelight:rope"); remove("farmersdelight:rope_from_safety_net")
 for rid in ["farmersdelight:rope_fence", "farmersdelight:rope_fence_gate", "farmersdelight:safety_net"]:
     replace(rid, json.loads(json.dumps(FDR[rid]).replace('{"item": "farmersdelight:rope"}', '{"tag": "c:ropes"}')))
 cp = copy.deepcopy(FDR["farmersdelight:cooking_pot"]); cp["key"]["S"] = {"tag": "c:rods/wooden"}
+cp["key"]["W"] = {"item": "exile_core:clay_cooking_pot"}   # #2910: cast around the clay pot, its Act 0 form
 replace("farmersdelight:cooking_pot", cp)   # wooden shovel is cut gear
 remove("farmersdelight:salvaging/leather_armor")   # leather armour is cut gear
 for lt, v in IX[FD]["loot_tables"].items():
