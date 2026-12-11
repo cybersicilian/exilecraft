@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
-import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -126,10 +125,8 @@ final class SummitFinds {
         int height = piece.origin().getY() - 1;
         p.sign(0, 2, 1, Blocks.SPRUCE_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, p.turn(Direction.SOUTH)),
                 SignLines.of(piece.name(), String.format(Locale.ROOT, "Height %,d", height)));
-        List<String> pages = List.of(
-                "Trig log, " + piece.name + ". Height " + String.format(Locale.ROOT, "%,d", height) + ", kept by " + piece.keeper + ".",
-                "Bearings taken from this pillar to the places in sight. Their marks are in the margin.\n\n- " + piece.keeper);
-        Ruin.lectern(p, 0, 1, 2, Direction.SOUTH, Charting.mark(LandmarkLore.book("Trig Log, " + piece.name, piece.keeper, pages), piece, 3));
+        LandmarkPages.Book log = LandmarkPages.trigLog(piece.story(), String.format(Locale.ROOT, "%,d", height));
+        Ruin.lectern(p, 0, 1, 2, Direction.SOUTH, Charting.mark(LandmarkLore.item(log), piece, 3));
     }
 
     /**

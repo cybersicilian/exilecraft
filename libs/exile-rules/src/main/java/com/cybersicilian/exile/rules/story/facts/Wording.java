@@ -78,11 +78,14 @@ public final class Wording {
         return out;
     }
 
-    /** True when position {@code i} begins a sentence: the text's start, or after a stop, a colon or a dash. */
+    /**
+     * True when position {@code i} begins a sentence: the text's start, after a stop, a colon or a dash, or a line's start
+     * (a page's paragraph, a signature).
+     */
     private static boolean opens(String s, int i) {
         int j = i - 1;
         while (j >= 0 && (s.charAt(j) == ' ' || s.charAt(j) == '"' || s.charAt(j) == '\'')) j--;
-        return j < 0 || ".!?:—".indexOf(s.charAt(j)) >= 0;
+        return j < 0 || ".!?:—\n".indexOf(s.charAt(j)) >= 0;
     }
 
     /** The text with its slots filled; a slot the sentence lacks stays as written. */
