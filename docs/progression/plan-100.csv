@@ -286,7 +286,7 @@ System,"Delves, emergent dungeons, SCP and portals",40,Antigravity,Haunts: rekin
 System,"Delves, emergent dungeons, SCP and portals",40,Your build,"Enter a beastless delve: dead rise, Grave Keys drop, strongbox opens once per key",#3155
 System,"Delves, emergent dungeons, SCP and portals",40,Your build,Run DelveRisingGameTest once the Frontier GameTest server boots,#2346
 System,"Delves, emergent dungeons, SCP and portals",40,Your build,"Compile :exile-scp, run GemCrabGameTest; pest and power leech compile and test",#1060
-System,"Delves, emergent dungeons, SCP and portals",40,Art (after Dec 15),Draw the gem crab and missing pest and power leech textures,#3281
+System,"Delves, emergent dungeons, SCP and portals",40,Art (after Dec 15),Draw the gem crab and missing pest and power leech textures, the stalker's own model and the glowbulb's (placeholders landed c2616f95, fb7a57ec),#3281
 System,"Food, calories, cooking and spoilage",50,Your call,Decide the clay cooking pot's verb (Act 0 stews or FD pot's Act 0 form),#2910
 System,"Food, calories, cooking and spoilage",50,Your call,"Play a day: eat, starve, cook at the Prep Table, watch a larder age food",#2489
 System,"Food, calories, cooking and spoilage",50,Antigravity,Load Farmer's Delight's cooking pot through the kitchen hub as a hand would,#3132

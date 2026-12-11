@@ -36,4 +36,4 @@ The last 20% is Ian's build and play check.
 - **Ian's build:** #3155, #2346, #1060 (and the delve window's first look, #2344).
 - **Art (after Dec 15):** #3281 (gem crab, pest and power leech textures; the stalker's own model, it borrows the zombie frame with a dark placeholder skin).
 - **Antigravity:** #3240, #3241, #3242, #2391.
-- **Claude lane, next:** #2328 (live falls), glowbulbs beside overworld breaches (#1059 follow-up), #2344's shell template, #1577's other gates.
+- **Claude lane, next:** #2328 (live falls), glowbulbs beside overworld breaches (#3359), #2344's shell template, #1577's other gates.
