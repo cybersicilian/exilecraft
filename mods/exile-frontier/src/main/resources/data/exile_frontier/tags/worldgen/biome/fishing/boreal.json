@@ -88,6 +88,10 @@
     {
       "id": "bloomingnature:larch_forest",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:lichen_woodland",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:obsidian_flows",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1679,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:basalt"
+            },
+            {
+              "Name": "minecraft:blackstone"
+            },
+            {
+              "Name": "minecraft:obsidian"
+            },
+            {
+              "Name": "minecraft:smooth_basalt"
+            },
+            {
+              "Name": "minecraft:basalt"
+            },
+            {
+              "Name": "minecraft:tuff"
+            }
+          ]
+        },
+        "depth": 1
+      },
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1680,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:blackstone"
+            },
+            {
+              "Name": "minecraft:basalt"
+            },
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ]
+        },
+        "depth": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 3,
+          "max_inclusive": 5
+        }
+      }
+    ],
+    "clear": true
+  }
+}

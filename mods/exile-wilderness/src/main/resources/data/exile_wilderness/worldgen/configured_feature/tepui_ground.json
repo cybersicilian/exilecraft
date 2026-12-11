@@ -1,0 +1,78 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:tepui",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1673,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:grass_block"
+            },
+            {
+              "Name": "minecraft:moss_block"
+            },
+            {
+              "Name": "minecraft:grass_block"
+            },
+            {
+              "Name": "minecraft:coarse_dirt"
+            }
+          ]
+        },
+        "depth": 1
+      }
+    ],
+    "strata": {
+      "depth": 40,
+      "dip": 1,
+      "bands": [
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:sandstone"
+            }
+          },
+          "thickness": 4
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:smooth_sandstone"
+            }
+          },
+          "thickness": 1
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:sandstone"
+            }
+          },
+          "thickness": 3
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "create:limestone"
+            }
+          },
+          "thickness": 1
+        }
+      ]
+    }
+  }
+}

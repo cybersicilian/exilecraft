@@ -204,6 +204,26 @@ S = {
                                       'feats': [('tufts', 3)]},
     'exile_wilderness:gorse_common': {'land': ('hills', 12, 2), 'feats': [
         T('bush', [2, 6, 11, 14], 0.8, 'gold'), ('flowers', ['yellow'], 5), ('tufts', 3)]},
+    # The far rings' nine (#1663, ring_far.py).
+    'exile_wilderness:tepui': {'land': ('plateau', 4, 12, 4, 13), 'layers': [(1, 'moss'), (99, 'sandstone')],
+                               'feats': [T('round', [14], 0.9, 'F', 'jungle'), ('tufts', 3)]},
+    'exile_wilderness:termite_savanna': {'land': ('flat', 13, 0), 'layers': [(1, 'G'), (99, 'red_sand')],
+                                         'feats': [('columns', 'a05a3a', [4, 5], 8), ('columns', 'a05a3a', [11], 9),
+                                                   T('flat', [14], 0.7, 'F', 'acacia'), ('tufts', 5)]},
+    'exile_wilderness:cactus_forest': {'land': ('hills', 12, 1), 'layers': 'sand',
+                                       'feats': [('cactus', [2, 7, 12], 5), ('cactus', [5, 10], 2), ('dots', 2, ['c83a5a'], 9, 12)]},
+    'exile_wilderness:cork_dehesa': {'land': ('flat', 13, 0), 'feats': [T('big', [4], 1.1), T('big', [12], 0.9),
+                                                                       ('flowers', ['red'], 3), ('tufts', 4)]},
+    'exile_wilderness:polygon_tundra': {'land': ('flat', 13, 0), 'layers': [(1, ['8a9a6a', '888788', '8a9a6a', '7a8a5c']), (99, 'dirt_dark')],
+                                        'feats': [('rocks', 'gravel', [2, 7, 12], 1), ('tufts', 3, '8a9a6a')]},
+    'exile_wilderness:lichen_woodland': {'land': ('hills', 12, 1), 'layers': [(1, ['c8ccb0', 'b8bc9c', 'd4d6c0']), (99, 'podzol')],
+                                         'feats': [T('cone', [3, 12], 1.0, 'F', 'spruce')]},
+    'exile_wilderness:outwash_plain': {'land': ('flat', 13, 0), 'layers': 'gravel',
+                                       'feats': [('pool', 2, 5, ['9ac4d0', '8ab8c4']), ('pool', 9, 13, ['9ac4d0', '8ab8c4'])]},
+    'exile_wilderness:obsidian_flows': {'sky': 'overcast', 'land': ('hills', 12, 1), 'layers': [(1, 'obsidian'), (99, 'basalt')],
+                                        'feats': [('pool', 7, 8, 'lava'), ('dots', 3, ['f0a030'], 11, 12)]},
+    'exile_wilderness:titans_rest': {'land': ('flat', 13, 0), 'layers': [(1, 'calcite'), (99, 'sand')],
+                                     'feats': [('columns', 'e8e4d0', [3, 4], 7), ('columns', 'e8e4d0', [7, 8], 9), ('columns', 'e8e4d0', [12, 13], 8)]},
 
     # --- Goety, Incendium, Nullscape --------------------------------------------------------
     'goety:windswept_peaks': {'sky': 'overcast', 'land': ('peaks', [(5, 3), (12, 5)], 13), 'layers': 'stone',

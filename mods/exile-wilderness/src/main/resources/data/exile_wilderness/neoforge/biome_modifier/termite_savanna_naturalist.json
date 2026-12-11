@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:termite_savanna",
+  "spawners": [
+    {
+      "type": "naturalist:zebra",
+      "maxCount": 5,
+      "minCount": 2,
+      "weight": 6
+    },
+    {
+      "type": "naturalist:giraffe",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 3
+    }
+  ]
+}

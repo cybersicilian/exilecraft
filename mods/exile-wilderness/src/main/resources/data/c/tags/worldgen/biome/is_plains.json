@@ -7,6 +7,8 @@
     "exile_wilderness:hedgerow_country",
     "exile_wilderness:hay_meads",
     "exile_wilderness:loess_bluffs",
-    "exile_wilderness:gorse_common"
+    "exile_wilderness:gorse_common",
+    "exile_wilderness:polygon_tundra",
+    "exile_wilderness:outwash_plain"
   ]
 }

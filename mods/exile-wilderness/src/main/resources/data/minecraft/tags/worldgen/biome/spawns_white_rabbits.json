@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:smokewater_hollows"
+    "exile_wilderness:smokewater_hollows",
+    "exile_wilderness:polygon_tundra",
+    "exile_wilderness:lichen_woodland",
+    "exile_wilderness:outwash_plain"
   ]
 }

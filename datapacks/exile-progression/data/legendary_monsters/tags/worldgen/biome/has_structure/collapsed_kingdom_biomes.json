@@ -32,6 +32,10 @@
     {
       "id": "terralith:cloud_forest",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:obsidian_flows",
+      "required": false
     }
   ]
 }

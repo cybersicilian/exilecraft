@@ -72,6 +72,10 @@
     {
       "id": "bloomingnature:marshland",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:tepui",
+      "required": false
     }
   ]
 }

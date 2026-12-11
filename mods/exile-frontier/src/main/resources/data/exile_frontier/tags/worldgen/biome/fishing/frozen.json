@@ -56,6 +56,14 @@
     {
       "id": "exile_wilderness:tusk_steppe",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:polygon_tundra",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:outwash_plain",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:termite_savanna",
+  "spawners": [
+    {
+      "type": "alexsmobs:gazelle",
+      "maxCount": 6,
+      "minCount": 3,
+      "weight": 8
+    },
+    {
+      "type": "alexsmobs:warthog",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 5
+    }
+  ]
+}

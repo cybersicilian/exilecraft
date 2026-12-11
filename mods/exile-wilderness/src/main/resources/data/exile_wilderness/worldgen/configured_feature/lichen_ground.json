@@ -1,0 +1,39 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:lichen_woodland",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1677,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:podzol"
+            },
+            {
+              "Name": "minecraft:moss_block"
+            },
+            {
+              "Name": "minecraft:coarse_dirt"
+            },
+            {
+              "Name": "minecraft:moss_block"
+            },
+            {
+              "Name": "minecraft:podzol"
+            }
+          ]
+        },
+        "depth": 1
+      }
+    ]
+  }
+}

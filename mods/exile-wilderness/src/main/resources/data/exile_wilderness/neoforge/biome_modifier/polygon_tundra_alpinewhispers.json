@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alpinewhispers"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:polygon_tundra",
+  "spawners": [
+    {
+      "type": "alpinewhispers:reindeer",
+      "maxCount": 5,
+      "minCount": 2,
+      "weight": 6
+    }
+  ]
+}

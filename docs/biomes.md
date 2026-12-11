@@ -143,6 +143,25 @@ globe export: all are clear of the 0.25% ghost line.
 
 The calls behind them are design-calls-biomes.md call 20.
 
+### The far rings' nine: as built (2026-12-11, #1663)
+
+**Built** in Exile Wilderness like the eight above: palette-only, each on its `like` ground, written by
+`mods/exile-wilderness/tools/ring_far.py` (rows of `gen_ring_biomes.py`'s table). Not compiled, not booted.
+`tools/worldgen/slot_sharing.py` estimates each against the 2 Dec 2026 globe export: all are clear of the 0.25% ghost
+line. Seven grounds differ from the design table, for reach (call 21).
+
+| Biome | Ring | Like | As built | Est. share of ring |
+|---|---|---|---|---|
+| **Tepui** | Frontier | Terralith jungle mountains | Stands of sheer sandstone columns 14 to 28 high with mossy tops (landform `column`, the site "tepui") of fern and lily of the valley; pitcher plants; sandstone strata; tree frogs, parrots, toucans. Endemics: #3275 | 0.80% |
+| **Termite Savanna** | Frontier | Blooming Nature baobab savanna | Cathedral mounds of terracotta and packed mud, a Wilder Nature termite mound in some crowns (its termites work it), over dry grass; a lone acacia; gazelles, zebras, giraffes. Refractory clay: #3274 | 0.42% |
+| **Cactus Forest** | Frontier | savanna plateau | Dynamic Trees Plus saguaro standing thick, a pillar cactus among them; Blooming Nature prickly pear between (cochineal, #1533); gravelly sand | 0.34% |
+| **Cork Dehesa** | Frontier | Terralith hot shrubland | Wide Dynamic Trees oaks far apart over grazed grass and poppies; pigs, sheep, boar. Cork oak: #3269 | 1.83% |
+| **Polygon Tundra** | Hardlands | Terralith steppe | Gravel-edged turf polygons (fine noise) over Immersive Weathering permafrost; Fossils Legacy's permafrost ore (frozen remains, a whole fossil to a shovel) as in the Tusk Steppe; reindeer, a polar bear | 0.72% |
+| **Lichen Woodland** | Hardlands | taiga | Open Dynamic Trees spruce far apart over moss and podzol (the lichen ground's stand-in); reindeer herds, wolves. Reindeer lichen: #3270 | 0.68% |
+| **Outwash Plain** | Hardlands | taiga | Braided streams (shallow landform bowls) over gravel and sand bars; gravel dug with a shovel can give an Imperial Topaz pebble (specimens/outwash.json). Rock flour: #3271; alexandrite and kunzite pebbles: #3272 | 1.43% |
+| **Obsidian Flows** | Outlands | Terralith volcanic crater | Basalt, blackstone and obsidian flows; lava skylights (landform `shaft` with lava, the site "lava_skylight") and magma vents; the Collapsed Kingdom's biome list includes it. Tar pits: #3273 | 2.73% |
+| **Titan's Rest** | Outlands | Terralith arid highlands | A white calcite and diorite pan over sand, giants' femurs (landform `log` of bone block, the site "titan_bones") and standing ribs, vanilla fossils below; vultures. Black opal: #3272 | 2.29% |
+
 ### Settling (Acts 1 to 2)
 
 **Blackmoss Fen.** A flat, open bog: black pools, sphagnum mats that slow walking, bog cotton, stunted birch and
@@ -209,14 +228,15 @@ it holds, so a player comes back to it. The calls behind the picks are in
 | Act | Place | Ring | Built | What it hosts at that act |
 |---|---|---|---|---|
 | 5 | **Smokewater Hollows** | Hardlands | yes (#1659) | Kyanite and tanzanite (Act 5 gems, [gems.md](progression/gems.md)); Rimebloom, the ring's dye plant; snow leopards; warm pools where crops grow and fish bite all winter |
-| 6 | **Outwash Plain** | Hardlands | no (#1663) | Rock flour, the gem-cutter's polish; the plain lies under the Hardlands mountains, and its gravel bars carry worn pebbles of their Act 6 gems (alexandrite, imperial topaz, kunzite), a second road to them that needs no climb |
-| 7 | **Obsidian Flows** | Outlands | no (#1663) | Obsidian and lava-tube skylights; the Collapsed Kingdom (Act 7, the Possessed Paladin) in its volcanic ground; the tar pits microbiome (crude seeps, so Act 7's oil has a place) by the flows' edge |
-| 8 | **Titan's Rest** | Outlands | no (#1663) | Black opal (Act 8): the giants' bones lie opalised, and a bone broken with a pick may give a rough black opal, as opal comes from petrified wood in the Barrens |
+| 6 | **Outwash Plain** | Hardlands | yes (#1663; rock flour #3271, alexandrite and kunzite #3272) | Rock flour, the gem-cutter's polish; the plain lies under the Hardlands mountains, and its gravel bars carry worn pebbles of their Act 6 gems (alexandrite, imperial topaz, kunzite), a second road to them that needs no climb |
+| 7 | **Obsidian Flows** | Outlands | yes (#1663; tar pits #3273) | Obsidian and lava-tube skylights; the Collapsed Kingdom (Act 7, the Possessed Paladin) in its volcanic ground; the tar pits microbiome (crude seeps, so Act 7's oil has a place) by the flows' edge |
+| 8 | **Titan's Rest** | Outlands | yes (#1663; black opal #3272) | Black opal (Act 8): the giants' bones lie opalised, and a bone broken with a pick may give a rough black opal, as opal comes from petrified wood in the Barrens |
 | 9 | **Stonewood Barrens** | Outlands | yes (#1659) | The Sapper Leviathan's Stall under it (Act 9, [bosses/13](bosses/13-sapper-leviathan.md)), and the Pilot, Act 9's resident, found there; its petrified wood, opal, red beryl and Ghostbriar open earlier, with the ring at Act 7 |
 
 Tusk Steppe opens at Act 5 too (its demantoid and charoite are Act 5 gems), and the Iron Harrier's shaft lies under
-it at Act 9. The three unbuilt places are built under #1663, and what they host is built with them: black opal's bone, the
-plain's gem pebbles and the Kingdom's place in the flows' biome list. Until then those finds keep their old homes.
+it at Act 9. The three places are built (#1663, uncompiled): the Collapsed Kingdom's biome list includes the Obsidian Flows, and
+the plain's gravel gives Imperial Topaz pebbles. Alexandrite, kunzite and black opal have no gem yet (#1509), so their
+finds wait (#3272), as do rock flour (#3271) and the tar pits (#3273); until then those finds keep their old homes.
 
 ## Foxfire Hollows: the glowing mushroom caves (built 2026-11-30)
 

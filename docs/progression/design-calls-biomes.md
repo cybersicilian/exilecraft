@@ -106,6 +106,27 @@ still preserving expansiveness and immersiveness".
     - **Three blocks are their own issues**, with stand-ins until they land: gorse (#3266; azalea and dandelion for now),
       the resin tap (#3267; first check whether the rubber tapper can take pines) and oak galls (#3268, an item).
 
+21. **The far rings' nine (#1663, 2026-12-11).** The same rule: the pack before a new block (rule 1).
+    - **Grounds by reach.** `slot_sharing.py --sweep` on the 2 Dec globe export put the design's grounds at or
+      under the 0.25% ghost line: desert (0.04%), snowy plains, snowy taiga and wintry lowlands (0.10 to 0.16%), and
+      savanna and ashen savanna are not in the Frontier and Outlands rings at all. The Termite Savanna takes Blooming
+      Nature's baobab savanna (0.42%), the Cactus Forest savanna plateau (0.34%), Titan's Rest arid highlands (2.3%).
+      As with Smokewater Hollows (call 17), the three Hardlands biomes move to 0.2, cold and rainy rather than snowy:
+      Polygon Tundra on steppe (0.72%, frozen ground without snow, like the Tusk Steppe), Lichen Woodland and the
+      Outwash Plain on taiga (0.68% and 1.4%). They keep the cold tags, not `c:is_snowy`.
+    - **The pack's blocks are the new blocks.** The termite mound is Wilder Nature's (its termites work it), crowning
+      terracotta cathedrals; the saguaro is Dynamic Trees Plus'; prickly pear is Blooming Nature's, so cochineal
+      (#1533) has its place; permafrost is Immersive Weathering's, and Fossils Legacy's permafrost ore (frozen remains)
+      now generates in the Polygon Tundra as well as the Tusk Steppe; Titan's bones are vanilla bone block.
+    - **Landforms, no new shapes.** Tepuis are `column` stands of sandstone capped with moss (a real tepui is a
+      mountain; a palette-only biome cannot raise one, so its tops are the stands); lava skylights are `shaft`s with
+      lava at the foot; femurs are `log`s of bone block. Three new named sites: tepui, lava skylight, titan's bones.
+    - **Gem pebbles now only for topaz.** Alexandrite, kunzite and black opal are not gems yet (#1509), so a row for
+      them would point at nothing; the Outwash Plain gives Imperial Topaz (Apotheosis royalty) pebbles to a shovel,
+      and the rest wait (#3272), with the open question of placed bone blocks rolling for black opal.
+    - **Still to come**, each its own issue: cork oak (#3269), reindeer lichen (#3270), rock flour (#3271), the tar pits
+      (#3273), termite clay as the best kiln lining (#3274), tepui endemics (#3275).
+
 ## The natural world, eleven additions (Ian, 2026-12-02)
 
 Ian asked what flora, fauna and minerals could still "beautify and expand the natural world nicely", was shown eleven

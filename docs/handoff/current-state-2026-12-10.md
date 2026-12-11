@@ -47,3 +47,23 @@ Moved whole, unedited, to keep HANDOFF.md under its 60 KB budget. Each is still 
 **2026-12-10 pile sorted:** about 500 files the 2026-12-09 sweep and the 2026-12-10 sessions wrote but never committed are landed as 11 commits (73210f1d..5074dbde): the #1470 prefab files, ore geode blocks, rockhound, SCP Pest and Power Leech, loot tables, CannonShots, boss drafts, Legends, progression docs and the sweep changelog ([docs/changelog/2026-12-09-ticket-sweep.md](docs/changelog/2026-12-09-ticket-sweep.md), to-check list beside it); master list regenerated. All unbuilt.
 
 **2026-12-10 dead-chat fixes (all unbuilt):** Slag Regent tongs hidden and pummel re-baked (a99470a3, #2963); rivers: felled crowns decay, banks get buttresses, structure starts refused on planned water (daa6691b); the #3192 leftovers too: a bridge (`#exile_wilderness:spans_water`, Abridged's) is refused when the drainage plan puts water under either end (BridgeEnds), and a river (catchment at least river_area) cuts open through high ground instead of tunnelling (DrainageConfig.tunnels; streams still tunnel); crops no longer hang over the Foundry's cuttings: FoundryWorld generates one ring of chunks past those the build writes into (LOADED_CHUNKS, #3195; new worlds only); structures half as thick (590bc043, `structure_spread.py` SPARSER and GlobeThinned's half share); bedroom, study and tavern each need their own fixture (9b3e433b). Villages do generate (five towns in the last log, nearest about 300 blocks from spawn); `/locate structure #minecraft:village` finds one.
+
+Moved from HANDOFF.md's Current state on 2026-12-11 (#1663, size limit):
+
+**2026-12-10 boss slice 2s, written and not compiled** (Ian, by way of the coordinator: resolve the boss issues to zero; "No doing play checks or gradle builds right now"; keep landing code, and leave the issues that need a compile open). Landed:
+- Tolling Ring (506707b2, #3097).
+- Prism Choir: beams, mirrors, the Belfry, the song and the Heart (b7c8ab1b, #3101; the rest is #3199).
+- Hollow Star: stars as the bar, the Draw, casts, the Opened Star (9cfda102, #3102; the rest is #3200).
+- Mossback rolling plates (b250058b, #3100).
+- Dread Lich: Raise the Shallow, Borrowed Lids, crowd graves, `DreadLichGameTest` (b6f0e8ea, #3106; the rest is #3201, which includes a ruling Ian needs to make on the Hollow counter).
+- Archon: the Count's patterns and the Put back (e86516f9, #3112).
+- Dread Queen: Command's thralls (8b848ff6, #3113).
+- The drafted finisher clips (cdd20968).
+
+`boss/RaisedAdds` is a new shared helper for marked and capped adds. The Lich's `ShallowDead` could move onto it.
+
+**Waiting on a compile and a GameTest run**, all still open: #3097, #3100, #3101, #3102, #3103, #3104, #3105, #3106, #3112, #3113, and the slice 1s of #3144–#3147.
+
+**Bakes:** the Archon's finisher bake (`tools/textures`, under load 80) and two queues behind it are still running. The Java finisher rows in `*Finisher.java` (Anu, Archon, Lich, Queen, Echoes, Hollow Star, Prism) stay uncommitted on purpose: they land together with their baked clips (#3148, #3157).
+
+**Still open:** the remaining slice 2s and overhauls (#3093–#3096, #3099, #3111, #3144–#3147), #3000 (the Raising Yard) and #3149 (the Vohr `geo_hands` fix).

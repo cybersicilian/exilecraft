@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:tepui",
+  "spawners": [
+    {
+      "type": "alexsmobs:toucan",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 6
+    },
+    {
+      "type": "alexsmobs:capuchin_monkey",
+      "maxCount": 3,
+      "minCount": 2,
+      "weight": 4
+    }
+  ]
+}

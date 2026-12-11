@@ -29,6 +29,15 @@
     "exile_wilderness:pinewood_barrens",
     "exile_wilderness:wild_rice_mere",
     "exile_wilderness:loess_bluffs",
-    "exile_wilderness:gorse_common"
+    "exile_wilderness:gorse_common",
+    "exile_wilderness:tepui",
+    "exile_wilderness:termite_savanna",
+    "exile_wilderness:cactus_forest",
+    "exile_wilderness:cork_dehesa",
+    "exile_wilderness:polygon_tundra",
+    "exile_wilderness:lichen_woodland",
+    "exile_wilderness:outwash_plain",
+    "exile_wilderness:obsidian_flows",
+    "exile_wilderness:titans_rest"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:cactus_forest",
+  "spawners": [
+    {
+      "type": "alexsmobs:roadrunner",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 6
+    },
+    {
+      "type": "alexsmobs:rattlesnake",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 5
+    }
+  ]
+}

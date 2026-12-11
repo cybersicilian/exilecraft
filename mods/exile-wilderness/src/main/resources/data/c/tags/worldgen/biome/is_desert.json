@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "exile_wilderness:saltcrust_flats",
-    "exile_wilderness:stormglass_erg"
+    "exile_wilderness:stormglass_erg",
+    "exile_wilderness:cactus_forest",
+    "exile_wilderness:titans_rest"
   ]
 }

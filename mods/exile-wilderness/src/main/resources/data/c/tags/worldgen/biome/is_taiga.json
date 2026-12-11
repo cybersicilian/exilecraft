@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "exile_wilderness:fogwood",
-    "exile_wilderness:pinewood_barrens"
+    "exile_wilderness:pinewood_barrens",
+    "exile_wilderness:lichen_woodland"
   ]
 }

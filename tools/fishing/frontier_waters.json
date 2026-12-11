@@ -15,12 +15,12 @@
       "terralith:birch_taiga", "terralith:shield", "terralith:snowy_shield", "terralith:siberian_taiga",
       "terralith:siberian_grove", "terralith:wintry_forest", "terralith:wintry_lowlands", "terralith:snowy_maple_forest",
       "terralith:alpine_grove", "terralith:cold_shrubland", "terralith:rocky_shrubland", "terralith:snowy_cherry_grove",
-      "terralith:alpha_islands_winter", "terralith:skylands_winter", "exile_wilderness:fogwood", "exile_wilderness:pinewood_barrens", "bloomingnature:cold_grassland", "bloomingnature:larch_forest"
+      "terralith:alpha_islands_winter", "terralith:skylands_winter", "exile_wilderness:fogwood", "exile_wilderness:pinewood_barrens", "bloomingnature:cold_grassland", "bloomingnature:larch_forest", "exile_wilderness:lichen_woodland"
     ],
     "frozen": [
       "minecraft:snowy_plains", "minecraft:ice_spikes", "minecraft:snowy_slopes", "minecraft:frozen_peaks",
       "minecraft:jagged_peaks", "minecraft:grove", "terralith:frozen_cliffs", "terralith:glacial_chasm",
-      "terralith:gravel_desert", "terralith:ice_marsh", "terralith:emerald_peaks", "terralith:scarlet_mountains", "exile_wilderness:smokewater_hollows", "exile_wilderness:tusk_steppe"
+      "terralith:gravel_desert", "terralith:ice_marsh", "terralith:emerald_peaks", "terralith:scarlet_mountains", "exile_wilderness:smokewater_hollows", "exile_wilderness:tusk_steppe", "exile_wilderness:polygon_tundra", "exile_wilderness:outwash_plain"
     ],
     "upland": [
       "minecraft:windswept_hills", "minecraft:windswept_forest", "minecraft:stony_peaks", "terralith:highlands",
@@ -34,19 +34,19 @@
     "warm": [
       "minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna", "terralith:ashen_savanna",
       "terralith:fractured_savanna", "terralith:savanna_slopes", "terralith:savanna_badlands", "terralith:hot_shrubland",
-      "terralith:steppe", "terralith:arid_highlands", "bloomingnature:baobab_savanna", "bloomingnature:brushland"
+      "terralith:steppe", "terralith:arid_highlands", "bloomingnature:baobab_savanna", "bloomingnature:brushland", "exile_wilderness:cork_dehesa"
     ],
     "arid": [
       "minecraft:desert", "minecraft:badlands", "minecraft:eroded_badlands", "minecraft:wooded_badlands",
       "terralith:ancient_sands", "terralith:bryce_canyon", "terralith:desert_canyon", "terralith:desert_oasis",
       "terralith:desert_spires", "terralith:lush_desert", "terralith:red_oasis", "terralith:sandstone_valley",
-      "terralith:painted_mountains", "terralith:white_mesa", "terralith:warped_mesa", "terralith:snowy_badlands", "exile_wilderness:banded_scarps", "exile_wilderness:saltcrust_flats", "exile_wilderness:stormglass_erg", "exile_wilderness:stonewood_barrens", "bloomingnature:desert_oasis", "exile_frontier:scintillant_sands"
+      "terralith:painted_mountains", "terralith:white_mesa", "terralith:warped_mesa", "terralith:snowy_badlands", "exile_wilderness:banded_scarps", "exile_wilderness:saltcrust_flats", "exile_wilderness:stormglass_erg", "exile_wilderness:stonewood_barrens", "bloomingnature:desert_oasis", "exile_frontier:scintillant_sands", "exile_wilderness:termite_savanna", "exile_wilderness:cactus_forest", "exile_wilderness:obsidian_flows", "exile_wilderness:titans_rest"
     ],
     "wet": [
       "minecraft:jungle", "minecraft:sparse_jungle", "minecraft:bamboo_jungle", "minecraft:swamp", "minecraft:mangrove_swamp",
       "minecraft:mushroom_fields", "terralith:amethyst_canyon", "terralith:amethyst_rainforest", "terralith:jungle_mountains",
       "terralith:rocky_jungle", "terralith:tropical_jungle", "terralith:orchid_swamp", "terralith:mirage_isles",
-      "exile_frontier:verdigris_wilds", "exile_wilderness:blackmoss_fen", "exile_wilderness:sinkwater_karst", "bloomingnature:fen", "bloomingnature:marshland"
+      "exile_frontier:verdigris_wilds", "exile_wilderness:blackmoss_fen", "exile_wilderness:sinkwater_karst", "bloomingnature:fen", "bloomingnature:marshland", "exile_wilderness:tepui"
     ]
   },
   "fish": {

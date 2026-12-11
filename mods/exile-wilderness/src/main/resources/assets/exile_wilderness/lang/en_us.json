@@ -731,5 +731,17 @@
   "biome.exile_wilderness.pinewood_barrens": "Pinewood Barrens",
   "biome.exile_wilderness.wild_rice_mere": "Wild Rice Mere",
   "biome.exile_wilderness.loess_bluffs": "Loess Bluffs",
-  "biome.exile_wilderness.gorse_common": "Gorse Common"
+  "biome.exile_wilderness.gorse_common": "Gorse Common",
+  "exile_wilderness.site.tepui": "Tepui",
+  "exile_wilderness.site.lava_skylight": "Lava skylight",
+  "exile_wilderness.site.titan_bones": "Titan's bones",
+  "biome.exile_wilderness.tepui": "Tepui",
+  "biome.exile_wilderness.termite_savanna": "Termite Savanna",
+  "biome.exile_wilderness.cactus_forest": "Cactus Forest",
+  "biome.exile_wilderness.cork_dehesa": "Cork Dehesa",
+  "biome.exile_wilderness.polygon_tundra": "Polygon Tundra",
+  "biome.exile_wilderness.lichen_woodland": "Lichen Woodland",
+  "biome.exile_wilderness.outwash_plain": "Outwash Plain",
+  "biome.exile_wilderness.obsidian_flows": "Obsidian Flows",
+  "biome.exile_wilderness.titans_rest": "Titan's Rest"
 }

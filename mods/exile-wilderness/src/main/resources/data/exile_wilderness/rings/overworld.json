@@ -47,6 +47,15 @@
       "exile_wilderness:wild_rice_mere": "minecraft:swamp",
       "exile_wilderness:loess_bluffs": "terralith:highlands",
       "exile_wilderness:gorse_common": "terralith:steppe",
+      "exile_wilderness:tepui": "terralith:jungle_mountains",
+      "exile_wilderness:termite_savanna": "bloomingnature:baobab_savanna",
+      "exile_wilderness:cactus_forest": "minecraft:savanna_plateau",
+      "exile_wilderness:cork_dehesa": "terralith:hot_shrubland",
+      "exile_wilderness:polygon_tundra": "terralith:steppe",
+      "exile_wilderness:lichen_woodland": "minecraft:taiga",
+      "exile_wilderness:outwash_plain": "minecraft:taiga",
+      "exile_wilderness:obsidian_flows": "terralith:volcanic_crater",
+      "exile_wilderness:titans_rest": "terralith:arid_highlands",
       "exile_wilderness:barrier_reef": "minecraft:warm_ocean"
     }
   },
@@ -203,7 +212,11 @@
         "exile_wilderness:banded_scarps",
         "exile_wilderness:saltcrust_flats",
         "exile_wilderness:sinkwater_karst",
-        "exile_wilderness:stormglass_erg"
+        "exile_wilderness:stormglass_erg",
+        "exile_wilderness:tepui",
+        "exile_wilderness:termite_savanna",
+        "exile_wilderness:cactus_forest",
+        "exile_wilderness:cork_dehesa"
       ],
       "mountain": [
         "minecraft:stony_peaks",
@@ -259,6 +272,9 @@
         "terralith:basalt_cliffs",
         "exile_wilderness:smokewater_hollows",
         "exile_wilderness:tusk_steppe",
+        "exile_wilderness:polygon_tundra",
+        "exile_wilderness:lichen_woodland",
+        "exile_wilderness:outwash_plain",
         "vampirism:vampire_forest"
       ],
       "mountain": [
@@ -300,7 +316,9 @@
         "terralith:caldera",
         "terralith:alpha_islands",
         "terralith:alpha_islands_winter",
-        "exile_wilderness:stonewood_barrens"
+        "exile_wilderness:stonewood_barrens",
+        "exile_wilderness:obsidian_flows",
+        "exile_wilderness:titans_rest"
       ],
       "mountain": [
         "terralith:volcanic_peaks",

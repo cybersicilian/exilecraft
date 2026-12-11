@@ -815,7 +815,7 @@ fossilslegacy,fossilslegacy:*,,item,3,"Fossil revival chain: analyser, culture v
 fossilslegacy,fossilslegacy:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
 fossilslegacy,fossilslegacy:fossil_ore,Fossil Ore,item,2,Banded Scarps and badlands strata,,,,keep,none,,Legacy's own biome modifier is narrowed to those biomes in datapacks/exile-ores (#2531)
 fossilslegacy,fossilslegacy:deepslate_fossil_ore,Deepslate Fossil Ore,item,2,"Banded Scarps and badlands strata, the deep marine beds",,,,keep,none,,
-fossilslegacy,fossilslegacy:permafrost,Permafrost,item,5,Tusk Steppe permafrost (Hardlands),,,,keep,none,,Frozen remains: Ice Age DNA; Legacy's biome modifier narrowed to the Tusk Steppe (#2531)
+fossilslegacy,fossilslegacy:permafrost,Permafrost,item,5,Tusk Steppe and Polygon Tundra permafrost (Hardlands),,,,keep,none,,Frozen remains: Ice Age DNA; Legacy's biome modifier narrowed to the Tusk Steppe (#2531) and the Polygon Tundra (#1663)
 fossilslegacy,fossilslegacy:relic_scrap,Relic Scrap,item,2,Brushed or dug from fossil beds,,,,keep,none,,To join vanilla brushing loot (#2531 remainder)
 fossilslegacy,fossilslegacy:stone_tablet,Stone Tablet,item,2,Brushed or dug from fossil beds,,,,keep,none,,Decor; to join vanilla brushing loot (#2531 remainder)
 fossilslegacy,fossilslegacy:dodo_dna,,item,-,Never made: Spawn's wild dodo is the one dodo,,,,cut,datapack,mob:spawn:dodo,Merge (rule 9): the replacement already lives in the world

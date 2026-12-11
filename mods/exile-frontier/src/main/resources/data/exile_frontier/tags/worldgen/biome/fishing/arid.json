@@ -88,6 +88,22 @@
     {
       "id": "exile_frontier:scintillant_sands",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:termite_savanna",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:cactus_forest",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:obsidian_flows",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:titans_rest",
+      "required": false
     }
   ]
 }

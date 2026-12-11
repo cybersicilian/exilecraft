@@ -1,0 +1,52 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:polygon_tundra",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1676,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.22,
+          "states": [
+            {
+              "Name": "minecraft:gravel"
+            },
+            {
+              "Name": "minecraft:grass_block"
+            },
+            {
+              "Name": "minecraft:coarse_dirt"
+            },
+            {
+              "Name": "minecraft:grass_block"
+            },
+            {
+              "Name": "minecraft:gravel"
+            }
+          ]
+        },
+        "depth": 1
+      },
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "immersive_weathering:permafrost"
+          }
+        },
+        "depth": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 3,
+          "max_inclusive": 6
+        }
+      }
+    ]
+  }
+}

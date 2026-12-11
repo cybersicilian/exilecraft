@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:stormglass_erg"
+    "exile_wilderness:stormglass_erg",
+    "exile_wilderness:cactus_forest"
   ]
 }

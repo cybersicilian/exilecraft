@@ -57,7 +57,10 @@
         "fumarole_field": ["%s Reeks", "%s Smoke", "%s Steams"],
         "travertine_terraces": ["%s Terraces", "%s Steps", "%s Basins"],
         "basalt_causeway": ["%s Causeway", "%s Pillars", "%s Staves"],
-        "flowstone": ["%s Curtains", "%s Grotto", "%s Organ"]
+        "flowstone": ["%s Curtains", "%s Grotto", "%s Organ"],
+        "tepui": ["%s Table", "%s Tepui", "%s Mesa"],
+        "lava_skylight": ["%s Skylight", "%s Eye", "%s Vent"],
+        "titan_bones": ["%s Bones", "%s Ribs", "%s Ossuary"]
       }
     },
     "starwatch": {

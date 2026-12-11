@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:cork_dehesa",
+  "spawners": [
+    {
+      "type": "naturalist:boar",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 4
+    },
+    {
+      "type": "naturalist:deer",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 3
+    }
+  ]
+}

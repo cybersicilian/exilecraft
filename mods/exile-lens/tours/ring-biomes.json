@@ -556,6 +556,240 @@
           ]
         }
       ]
+    },
+    {
+      "name": "tepui-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:tepui"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tepui-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "termite-savanna-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:termite_savanna"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "termite-savanna-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cactus-forest-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:cactus_forest"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cactus-forest-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cork-dehesa-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:cork_dehesa"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cork-dehesa-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "polygon-tundra-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:polygon_tundra"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "polygon-tundra-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lichen-woodland-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:lichen_woodland"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lichen-woodland-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outwash-plain-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:outwash_plain"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outwash-plain-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "obsidian-flows-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:obsidian_flows"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "obsidian-flows-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "titans-rest-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:titans_rest"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "titans-rest-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
     }
   ]
 }

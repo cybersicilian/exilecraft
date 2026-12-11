@@ -48,6 +48,10 @@
     {
       "id": "bloomingnature:brushland",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:cork_dehesa",
+      "required": false
     }
   ]
 }

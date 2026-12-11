@@ -269,10 +269,12 @@ BIOMES = {
                                    "terralith:rocky_jungle"]),
     # Hardlands (Acts 5-6): the snow forests (Frostmaw keeps the open snow: snowy plains, ice spikes, wintry lowlands)
     "frostbitten_temple_biomes": (True, ["minecraft:snowy_taiga", "terralith:siberian_taiga", "terralith:wintry_forest"]),
-    # Outlands (Acts 7-9): the Collapsed Kingdom takes the Harbinger's old Act 7 slot under the outer ring
+    # Outlands (Acts 7-9): the Collapsed Kingdom takes the Harbinger's old Act 7 slot under the outer ring; the Obsidian
+    # Flows are its Act 7 place (docs/biomes.md "One place per act", #1663)
     "collapsed_kingdom_biomes": (True, ["terralith:amethyst_canyon", "terralith:yellowstone", "terralith:caldera",
                                         "terralith:volcanic_crater", "terralith:volcanic_peaks", "terralith:haze_mountain",
-                                        "terralith:glacial_chasm", "terralith:cloud_forest"]),
+                                        "terralith:glacial_chasm", "terralith:cloud_forest",
+                                        "exile_wilderness:obsidian_flows"]),
     "lava_eater_spawn_biomes": (False, ["minecraft:nether_wastes", "incendium:volcanic_deltas"]),
 }
 

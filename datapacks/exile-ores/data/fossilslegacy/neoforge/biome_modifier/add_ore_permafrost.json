@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "exile_wilderness:tusk_steppe",
+  "biomes": [
+    "exile_wilderness:tusk_steppe",
+    "exile_wilderness:polygon_tundra"
+  ],
   "features": "fossilslegacy:ore_permafrost",
   "step": "underground_ores"
 }

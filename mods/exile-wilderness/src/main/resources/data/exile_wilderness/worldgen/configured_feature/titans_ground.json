@@ -1,0 +1,58 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:titans_rest",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1681,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:calcite"
+            },
+            {
+              "Name": "minecraft:diorite"
+            },
+            {
+              "Name": "minecraft:calcite"
+            },
+            {
+              "Name": "minecraft:sand"
+            },
+            {
+              "Name": "minecraft:calcite"
+            }
+          ]
+        },
+        "depth": 1
+      },
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:sand"
+          }
+        },
+        "depth": 2
+      },
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:sandstone"
+          }
+        },
+        "depth": 3
+      }
+    ],
+    "clear": true
+  }
+}
