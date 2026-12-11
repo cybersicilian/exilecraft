@@ -112,6 +112,16 @@ CRITTERS: dict[str, dict] = {
         "variants": {"sky_moth": ""},
         "extra": "A flying model: its clip is free of the ground check. Wing planes are cubes of zero thickness (size [w, 0, d]), the only cubes allowed a 0 size; the eye-spots are decals on the hind wings.",
     },
+    # The gem critter (#1514, docs/gemstones.md): Exile Wilderness's CrystalbackRenderer draws a placeholder until this
+    # is drafted. One model for every gem: the crystal bone's skin is greys, tinted the gem's colour in game.
+    "crystalback": {
+        "look": "a small pale cave shrew, original design: soft off-white fur, a long pink twitching snout, tiny dark eyes, pink feet and a thin pink tail; on its back a cluster of three or four faceted crystal spikes growing out of the fur, the middle one tallest, leaning back",
+        "size": "body 4 x 3 x 6; head 3 x 3 x 3 with a 1 x 1 x 2 snout; tail 4 long; crystal cluster up to 5 tall",
+        "bones": {"root": "none, [0, 0, 0]", "body": "root", "head": "body", "snout": "head", "tail": "body", "crystal": "body (the spikes; its skin is greys only, the game tints it)", "leg_fl, leg_fr, leg_bl, leg_br": "root"},
+        "clips": {"idle": "loop (2 s): standing, the snout sniffing in quick twitches, the tail swaying", "walk": "loop (0.5 s): a quick scurry, legs in diagonal pairs, body low"},
+        "variants": {"crystalback": ""},
+        "extra": "The crystal bone's material is a grey ramp the game multiplies by the gem's colour, and gets \"finish\": [\"glow\"] faintly; keep the fur pale so no gem's tint clashes with it.",
+    },
 }
 
 # The butterflies' second sheet, for a draft whose first run stopped before it (2026-12-08: the concept brief then said

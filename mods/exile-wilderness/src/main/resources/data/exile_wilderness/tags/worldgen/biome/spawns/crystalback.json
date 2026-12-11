@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:is_overworld",
+    "#minecraft:is_nether",
+    {
+      "id": "#c:is_end",
+      "required": false
+    },
+    {
+      "id": "#twilightforest:in_twilight_forest",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:is_cave",
+      "required": false
+    }
+  ]
+}

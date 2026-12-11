@@ -57,14 +57,20 @@ public final class SpecimenTable extends SimpleJsonResourceReloadListener {
     public record Row(ResourceLocation result, TagKey<Block> in, int minY, int maxY, @Nullable TagKey<Biome> biome,
                       @Nullable ResourceKey<Biome> biomeKey, @Nullable String ring, double chance, double xp, ItemAbility dig,
                       @Nullable String gem, int minPurity, int heart, boolean itself) {
-        boolean fits(BlockState state, BlockPos pos, Holder<Biome> at) {
+        public boolean fits(BlockState state, BlockPos pos, Holder<Biome> at) {
             return state.is(in) && pos.getY() >= minY && pos.getY() <= maxY && (biome == null || at.is(biome))
                     && (biomeKey == null || at.is(biomeKey))
                     && (!itself || state.is(BuiltInRegistries.BLOCK.get(result)));
         }
 
         /** Whether the place stands in the row's ring (always, for a row without one). */
-        boolean inRing(ServerLevel level, BlockPos pos) { return ring == null || ring.equals(ExileServices.ring(level, pos)); }
+        public boolean inRing(ServerLevel level, BlockPos pos) { return ring == null || ring.equals(ExileServices.ring(level, pos)); }
+
+        /** The find at its plainest: the gem uncut at the row's floor purity, or the row's item; empty for one this game hasn't got. */
+        public ItemStack plainFind() {
+            return gem != null ? GemStacks.stack(gem, GemStacks.PURITIES.get(minPurity))
+                    : BuiltInRegistries.ITEM.getOptional(result).map(ItemStack::new).orElse(ItemStack.EMPTY);
+        }
 
         /** Whether the row is found anywhere its block is: no biome, biome tag or ring narrows it. */
         public boolean everywhere() { return biome == null && biomeKey == null && ring == null; }
@@ -84,27 +90,35 @@ public final class SpecimenTable extends SimpleJsonResourceReloadListener {
             for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
                 if (e.getKey().startsWith("_")) continue;
                 try {
-                    JsonObject o = e.getValue().getAsJsonObject();
-                    String biome = GsonHelper.getAsString(o, "biome", null);
-                    boolean biomeTag = biome != null && biome.startsWith("#");
-                    String gem = GsonHelper.getAsString(o, "gem", null);
-                    int floor = GemStacks.PURITIES.indexOf(GsonHelper.getAsString(o, "min_purity", GemStacks.PURITIES.get(0)));
-                    if (floor < 0) throw new IllegalArgumentException("unknown min_purity, not one of " + GemStacks.PURITIES);
-                    out.add(new Row(ResourceLocation.parse(e.getKey()), TagKey.create(Registries.BLOCK, tag(GsonHelper.getAsString(o, "in"))),
-                            GsonHelper.getAsInt(o, "min_y", -64), GsonHelper.getAsInt(o, "max_y", 320),
-                            biomeTag ? TagKey.create(Registries.BIOME, tag(biome)) : null,
-                            biome != null && !biomeTag ? ResourceKey.create(Registries.BIOME, ResourceLocation.parse(biome)) : null,
-                            GsonHelper.getAsString(o, "ring", null),
-                            GsonHelper.getAsDouble(o, "chance", o.has("heart") ? 1 : 0),
-                            GsonHelper.getAsDouble(o, "xp", 0),
-                            ItemAbility.get(GsonHelper.getAsString(o, "dig", ItemAbilities.PICKAXE_DIG.name())),
-                            gem, floor, GsonHelper.getAsInt(o, "heart", 0), GsonHelper.getAsBoolean(o, "itself", false)));
+                    out.add(parse(ResourceLocation.parse(e.getKey()), e.getValue().getAsJsonObject()));
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad specimen {} in {}: {}", e.getKey(), file, ex.getMessage());
                 }
             }
         });
         rows = List.copyOf(out);
+    }
+
+    /**
+     * One row from its JSON (the class note's fields), its key already read as {@code result}. Public so other tables
+     * that place a thing by rock, depth, biome and ring (the gem critters' homes, #1514) read the same fields the same
+     * way. Throws on a malformed row.
+     */
+    public static Row parse(ResourceLocation result, JsonObject o) {
+        String biome = GsonHelper.getAsString(o, "biome", null);
+        boolean biomeTag = biome != null && biome.startsWith("#");
+        String gem = GsonHelper.getAsString(o, "gem", null);
+        int floor = GemStacks.PURITIES.indexOf(GsonHelper.getAsString(o, "min_purity", GemStacks.PURITIES.get(0)));
+        if (floor < 0) throw new IllegalArgumentException("unknown min_purity, not one of " + GemStacks.PURITIES);
+        return new Row(result, TagKey.create(Registries.BLOCK, tag(GsonHelper.getAsString(o, "in"))),
+                GsonHelper.getAsInt(o, "min_y", -64), GsonHelper.getAsInt(o, "max_y", 320),
+                biomeTag ? TagKey.create(Registries.BIOME, tag(biome)) : null,
+                biome != null && !biomeTag ? ResourceKey.create(Registries.BIOME, ResourceLocation.parse(biome)) : null,
+                GsonHelper.getAsString(o, "ring", null),
+                GsonHelper.getAsDouble(o, "chance", o.has("heart") ? 1 : 0),
+                GsonHelper.getAsDouble(o, "xp", 0),
+                ItemAbility.get(GsonHelper.getAsString(o, "dig", ItemAbilities.PICKAXE_DIG.name())),
+                gem, floor, GsonHelper.getAsInt(o, "heart", 0), GsonHelper.getAsBoolean(o, "itself", false));
     }
 
     private static ResourceLocation tag(String s) { return ResourceLocation.parse(s.startsWith("#") ? s.substring(1) : s); }

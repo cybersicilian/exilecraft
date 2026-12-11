@@ -42,6 +42,8 @@ REPORT = os.path.join(ROOT, "docs/progression/gems.md")
 # Apotheosis's own gems wear their mineral's name and formula (#1510): Exile Tinkers' lang override, makeup minerals.
 GEM_LANG = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets/apotheosis/lang/en_us.json")
 MAKEUP = os.path.join(ROOT, "tools/wiki/makeup.json")
+# The crystalbacks' homes (#1514): one row per roster gem that has a critter, its crystal in the roster's colour.
+CRITTERS = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/exile/gem_critters/gems.json")
 
 FAMILIES = {
     "corundum": "Al2O3, coloured by traces: Quark's nine corundum colours, one per climate",
@@ -132,6 +134,27 @@ def renamed_errors(gems):
             errs.append(f"{g['id']}: {GEM_LANG[len(ROOT) + 1:]} must name {gem} {g['name']!r}")
         if not str(minerals.get(gem, "")).startswith(g["name"] + " "):
             errs.append(f"{g['id']}: tools/wiki/makeup.json minerals needs {gem} as {g['name']!r} and its formula")
+    return errs
+
+
+def critter_errors(gems):
+    """Every crystalback row names a roster gem, wears its colour, and has exactly one find: a rough or a gem."""
+    if not os.path.exists(CRITTERS):
+        return []
+    roster = {g["id"]: g for g in gems}
+    errs = []
+    for gid, row in json.load(open(CRITTERS, encoding="utf-8")).items():
+        if gid.startswith("_"):
+            continue
+        if gid not in roster:
+            errs.append(f"gem critter {gid}: not a roster gem")
+            continue
+        if row.get("colour", "").upper() != roster[gid]["colour"].upper():
+            errs.append(f"gem critter {gid}: colour {row.get('colour')} is not the roster's {roster[gid]['colour']}")
+        if ("find" in row) == ("gem" in row):
+            errs.append(f"gem critter {gid}: needs exactly one of find (a rough item) or gem (an Apotheosis gem)")
+        if "in" not in row:
+            errs.append(f"gem critter {gid}: no 'in' (the block it stands on)")
     return errs
 
 
@@ -232,6 +255,7 @@ def main(argv):
     gems = json.load(open(ROSTER, encoding="utf-8"))["gems"]
     errs = check(gems)
     errs += renamed_errors(gems) if not errs else []
+    errs += critter_errors(gems)
     text = render(gems) if not errs else ""
     if not errs and "--check" in argv:
         old = open(REPORT, encoding="utf-8").read() if os.path.exists(REPORT) else ""

@@ -192,6 +192,10 @@ How it is built (2026-12-11, landed unbuilt):
 **Gem critters** ([#1514](https://github.com/cybersicilian/exilecraft/issues/1514); Terraria's gem bunnies). One small
 cave critter that grows a crystal of its home's gem on its back, tinted by the gem's colour. Hunted, it drops that
 rough; caught, it lives in a terrarium and keeps its crystal. It never regrows the crystal before Act 7.
+Built as the **crystalback** (*Lithosorex gemmifer*, Exile Wilderness), a pale cave shrew: it spawns in the dark on
+its gem's home rock (`exile_wilderness/exile/gem_critters/gems.json`, 34 gems, rows read as rockhounding rows), flees
+players, and drops its find only to a player's kill. Diamond and emerald critters carry their socket gem uncut, never
+the bulk stone. Calls in DESIGN-CALLS.md, "Gem critters: the crystalback".
 
 ## Rules it keeps
 
