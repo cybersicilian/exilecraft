@@ -25,7 +25,7 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 | 3 | Ores drawn as minerals and metal geodes placed | Built 2026-12-09, not booted. **Ian's build**: look in a client (#3128) |
 | 4 | Ore purity reaches the metal and shows as flaws on the anvil | Rule landed (`MeltFlaws`, #304). **Ian's call** where purity lives: component, bloom item, or melt only (#3040); anvil wiring follows (#304) |
 | 5 | Gems as data: 56 gem kinds (#1509), hook bonus types (#1511), finds (#1512, #3260), gem pockets in every home (#1513) | Built, not compiled. 28 pockets that waited on #1509's data joined 2026-12-11 (world update epoch 6). **Ian's build**: GemDataGameTest, GemBonusesGameTest, GemFindsGameTest, GemPocketGameTest (#1509, #1513, #3260) |
-| 6 | Gemcutting: rough stones and the lapidary wheel replace the Gem Cutting Table | Not built. Design defaults applied (DESIGN-CALLS § gemcutting, #683); plan row marks it **Ian's call** (build or cut) |
+| 6 | Gemcutting: rough stones and the lapidary wheel replace the Gem Cutting Table | Call defaulted to build (DESIGN-CALLS § "The lapidary wheel's rule"). Rule landed and unit-tested standalone (eebdbbab, `rules/gemcutting/LapGrid`). Left for an agent with a build to hand: the cut component, wheel block, renderer, upgrade, hiding the table, GameTest (#683) |
 | 7 | Jewelry: rings, pendants, circlets from Tinkers parts; gem staves | Not built; Antigravity's row (#684, #1515) |
 | 8 | Hot metal: tongs and burns | **Ian's call** (#2851): tongs, no burns, or burns only away from the fire |
 | 9 | Art: rough and cut gem sprites (#1508), 31 drawn trophy materials (#3236), blade profiles (#2912), rough citrine (#3260) | **Art lane**, after Dec 15 |
@@ -33,12 +33,14 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 
 ## Questions for Ian
 
-- #683: build the lapidary wheel (the design is written and its defaults applied), or cut gemcutting and keep
-  Apotheosis's cutting table?
+- #683: the wheel is being built by default (your 2026-11-29 ask). Say so if you would rather cut gemcutting and keep
+  Apotheosis's cutting table.
 - #3040: where ore purity lives: (a) a component on ingots, (b) a bloom item refined to an ingot, (c) only on the melt.
 - #1386: magnets: nickel or neodymium; magic charge: Ars source gem or certus.
 - #2851: tongs and burns: (a) tongs in the off hand, (b) neither, (c) burns only away from the fire.
 
 ## Log
 
-- 2026-12-11: system doc written.
+- 2026-12-11: system doc written (95c8e76e). Gem pockets: the last 28 joined, world update epoch 6 (d2804240, #1513).
+  Lapidary wheel's rule, `LapGrid` + `LapGridTest` (eebdbbab, #683). #3260's kiln item needs no recipe (the kiln
+  fires smelting recipes). Status after: about 55%.
