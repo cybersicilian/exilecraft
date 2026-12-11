@@ -13111,3 +13111,17 @@ Ian's call in #2969 was "CelesTech". These are defaults under README rule 10, an
    - Each is a flat bonus on every level, keeping #558's "no tiers".
    - The overrides live in `datapacks/exile-progression/data/celestech/implantes/`.
    - Recipes and art stay CelesTech's, at its implant table (Acts 8-10, where #558 put them at Act 9).
+
+## Boss sheets at 1024, clips thinned (#2725, Ian 2026-12-11)
+
+1. **Ian: boss skins at 1024** (option (a): skins, glowmasks and cracks layers alike). `bosses.py` still paints at
+   two texels a model pixel and halves any sheet over 1024 a side (`tools/textures/sheet_cap.py`); the models' UVs
+   and `texture_width` are unchanged (GeckoLib divides by the model's size). Damage maps are halved by keeping each
+   2 x 2 block's earliest texel exactly, since alpha is the damage threshold and the low bits are flags; cracks read
+   one texel thinner. Applied to the 32 shipped sheets of 11 bosses; the Hollow Star (its own thread) is left at 2048.
+2. **Keyframe thinning, agent default.** `bosses.py` and `bake_clips.py` thin every clip they bake
+   (`tools/textures/anim_thin.py`): a keyframe goes when the line between its kept neighbours passes within 0.05
+   degrees, 0.005 px or 0.0005 scale of it, checked at every original keyframe. GeckoLib and Monster Expansion's
+   server `AnimationPlayer` (BedrockRig) both interpolate plain keyframes linearly, so poses are unchanged within
+   those tolerances. Applied to the 56 files `bosses.py` writes (43.5 MB to 20.2 MB). Run it on a dense bake only:
+   thinning a thinned file again can drift past the tolerance.

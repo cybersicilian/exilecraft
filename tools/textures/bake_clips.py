@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 
+from anim_thin import thin_clips  # noqa: E402
 from boss_hands import posed as hands_posed  # noqa: E402
 from bosses import (ASSETS, CRACKS, DRAFTS, HIDDEN, LIMB, PINS, UNCLIP_SKIP, bake, bake_effects, paint,  # noqa: E402
                     separate, still, stumps, text, unclip)
@@ -76,6 +77,7 @@ def main(argv: list[str]) -> int:
         print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
     clips = hands_posed(model, geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()),
                         PINS.get(model))
+    clips = thin_clips(clips)  # as bosses.py ships them (#2725)
     shipped_path = os.path.join(ASSETS, "animations", "entity", model + ".animation.json")
     with open(shipped_path) as f:
         shipped = json.load(f)

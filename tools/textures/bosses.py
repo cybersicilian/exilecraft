@@ -27,6 +27,7 @@ import numpy as np
 
 from anim import bake
 from anim_fx import bake_effects
+from anim_thin import thin_clips
 from boss_hands import posed as hands_posed
 from entity_sheet import main
 from geo_cracks import cracks
@@ -34,6 +35,7 @@ from geo_paint import paint
 from geo_stumps import LIMB, stumps
 from geo_unclip import still, unclip
 from geo_zfight import separate
+from sheet_cap import cap, is_damage
 import kneel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -320,8 +322,13 @@ def outputs() -> dict[str, np.ndarray | str]:
             # Fingers posed, fists closed on what they hold, then cleared again with the fists kept (boss_hands.py).
             clips = hands_posed(model, geo, clips, still(geo, materials, HIDDEN.get(model, [])),
                                 UNCLIP_SKIP.get(model, set()), PINS.get(model))
+            # Baked keyframes a straight line already gives are dropped (#2725: the files load faster and weigh less).
             out[os.path.join(ASSETS, "animations", "entity", model + ".animation.json")] = text(
-                {"format_version": anims.get("format_version", "1.8.0"), "animations": clips})
+                {"format_version": anims.get("format_version", "1.8.0"), "animations": thin_clips(clips)})
+    # No sheet over 1024 a side (Ian, 2026-12-11, #2725); damage maps keep their texels exact (sheet_cap.py).
+    for path, value in out.items():
+        if isinstance(value, np.ndarray):
+            out[path] = cap(value, is_damage(path))
     return out
 
 

@@ -264,7 +264,9 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    Foundry Keeper's cast copy is the copied item in the round, glowing hot and tumbling (`CastCopyRenderer`); the
    rest follow as each boss is built (#2065).
 5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
-   then **write** everything into the mod with `python3 tools/textures/bosses.py`, and **play** the clips in
+   then **write** everything into the mod with `python3 tools/textures/bosses.py` (it caps every sheet at 1024 a side,
+   `sheet_cap.py`, and drops baked keyframes a straight line already gives, `anim_thin.py`: Ian, 2026-12-11, #2725),
+   and **play** the clips in
    `tools/textures/geo_viewer/` (the `geo-viewer` server in `.claude/launch.json`, then
    `/tools/textures/geo_viewer/?model=slag_regent`): the game's own files, in the game's view, each move laid over
    the idle as the controllers lay it (and ambient loops such as the slag over both), with the crown's dampers and

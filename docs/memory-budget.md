@@ -197,6 +197,15 @@ What else holds memory, and where it is tracked:
   lit block reads the stored level and changing the property changes save decoding, so it needs a migration mixin.
   Default: no schema change for at most about 30 MB (Every Compat alone is 836,621 states); revisit only if a heap run
   shows the wall lanterns matter. Seven of the 44 (`amendments:mcwlights/wall_*`) shadow Macaw's own wall lanterns.
+- **Boss sheets at most 1024 a side, boss clips thinned** (Ian, 2026-12-11, #2725). Boss skins, glowmasks and
+  cracks layers were 2048 x 2048 on the largest bosses (16 MB each on the GPU, 48 MB a boss once drawn); `bosses.py`
+  now halves any sheet over 1024 (`tools/textures/sheet_cap.py`: colour layers averaged, damage maps keep their
+  exact texels), a quarter of the memory. The baked clips (a keyframe every 0.05 s on every channel) drop the
+  keyframes linear interpolation already reproduces within 0.05 degrees, 0.005 px or 0.0005 scale
+  (`tools/textures/anim_thin.py`): 56 files, 43.5 MB to 20.2 MB, keyframes 2-3x fewer, which GeckoLib parses and
+  keeps at resource load. The Hollow Star (another thread's) is still 2048. Monster Expansion's shockwave ring
+  particle went 1024 to 256, so the particle atlas no longer grows for it. GeckoLib's cache size after reload is
+  not measured yet (#1358's histogram, `software.bernie.geckolib`).
 - Render distance 12 is the default the budget is measured at. Distant Horizons is back (8 Dec 2026), client only and
   capped in `pack/config/DistantHorizons.toml`: `SURFACE_THEN_CHUNKS` with `FEATURES` chunk LODs (saves no `.mca`
   chunks; `PRE_EXISTING_ONLY` left missing-chunk holes and rough snow monoliths), 2
