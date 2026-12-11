@@ -81,7 +81,9 @@ public final class Sync {
 
     /** The readout for one commander who has just opened the view. */
     public static void defence(ServerPlayer p, Sessions.Session s) {
-        PacketDistributor.sendToPlayer(p, Readout.view(p.serverLevel(), s, units(p.serverLevel(), s)).forCommander(p.serverLevel(), p.getUUID()));
+        List<PathfinderMob> near = units(p.serverLevel(), s);
+        PacketDistributor.sendToPlayer(p, Readout.view(p.serverLevel(), s, near).forCommander(p.serverLevel(), p.getUUID()));
+        PacketDistributor.sendToPlayer(p, com.cybersicilian.exile_command.post.TownReadout.view(p.serverLevel(), s, near));
     }
 
     /** The town's alarm or rally moved (#1922): every open view over that town gets its readout now. */

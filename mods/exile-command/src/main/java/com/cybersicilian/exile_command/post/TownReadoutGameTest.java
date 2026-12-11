@@ -36,7 +36,8 @@ public final class TownReadoutGameTest {
             h.setBlock(p, PotteryRegistry.KILN_HATCH.get().defaultBlockState().setValue(KilnHatchBlock.FACING, Direction.NORTH));
         }
         BlockPos center = h.absolutePos(new BlockPos(6, 1, 6));
-        SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), center, "Hatchley");
+        SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), center, "Hatchley");
+        town.settlement.market.addStock("grain", 24.0);
         TownspersonEntity hand = h.spawn(RoleGameTest.townsperson(), new BlockPos(2, 1, 3));
         hand.setData(CommandRegistries.STATION, h.absolutePos(worked));
         Roles.set(hand, RoleKind.WORKER);
@@ -47,6 +48,9 @@ public final class TownReadoutGameTest {
         h.assertTrue(w.hand() == hand.getId() && w.state() != TownView.State.IDLE, "the worked hatch should name its hand, got " + w);
         h.assertTrue(i.hand() == -1 && i.state() == TownView.State.IDLE, "the other hatch should be idle, got " + i);
         h.assertTrue(!v.figures().tier().isEmpty(), "the town's figures should come from Commons");
+        h.assertTrue(v.figures().safety() >= 0, "town readout should carry safety from Commons");
+        h.assertTrue(v.goods().stream().anyMatch(g -> "grain".equals(g.id()) && g.stock() >= 24),
+                "town readout should carry goods chain rows from ChainReadout");
         h.succeed();
     }
 }

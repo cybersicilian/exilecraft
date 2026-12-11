@@ -22,9 +22,9 @@ final class LayerBar {
     private static final int CELL = 18, PAD = 3, H = 22, FIGURE = 30;
     private static final int BG = 0xB0101418, LIT = 0x60FFD27F, HOVER = 0x30FFFFFF, TEXT = 0xFFE8E8E8, SHORT = 0xFFFFB030,
             SAFE = 0xFF55DD55, UNEASY = 0xFFFFB030, AFRAID = 0xFFFF5050;
-    private static final int TERRITORY = 0, WEAK = 1, WATCH = 2, TOWN = 3, TOOL = 4, TRADE = 5, GUARDS = 6, POSTS = 7,
-            SAFETY = 8, PEOPLE = 9, MOOD = 10, TIER = 11, NONE = -1;
-    private static final int TOGGLES = 6, FIGURES = 6;
+    private static final int TERRITORY = 0, WEAK = 1, WATCH = 2, TOWN = 3, TOOL = 4, TRADE = 5, PAGE = 6, GUARDS = 7,
+            POSTS = 8, SAFETY = 9, PEOPLE = 10, MOOD = 11, TIER = 12, NONE = -1;
+    private static final int TOGGLES = 7, FIGURES = 6;
 
     private final TacticalScreen screen;
 
@@ -40,7 +40,7 @@ final class LayerBar {
         return PAD * 2 + TOGGLES * CELL + FIGURES * FIGURE;
     }
 
-    /** Cell under (x, y): the six buttons, then the six figures. */
+    /** Cell under (x, y): the seven buttons, then the six figures. */
     private int cellAt(double x, double y) {
         int x0 = 6 + PAD;
         if (y < y0() + 2 || y >= y0() + 2 + CELL || x < x0) return NONE;
@@ -60,7 +60,8 @@ final class LayerBar {
             case TERRITORY -> TerritoryLayer.toggle();
             case WEAK -> DefenceLayer.toggle();
             case WATCH -> WatchTool.toggle();
-            case TOWN, PEOPLE, MOOD, TIER -> TownLayer.toggle();
+            case TOWN -> TownLayer.toggle();
+            case PAGE, PEOPLE, MOOD, TIER -> screen.townPage.toggle();
             case TOOL, GUARDS, POSTS, SAFETY -> screen.watch.pickUp(!screen.watch.posting);
             case TRADE -> screen.trade.toggle();
             default -> {
@@ -73,9 +74,9 @@ final class LayerBar {
         int x = 6, y = y0();
         g.fill(x, y, x + width(), y + H, BG);
         boolean[] lit = {TerritoryLayer.shown(), DefenceLayer.shown(), WatchTool.shown(), TownLayer.shown(), screen.watch.posting,
-                screen.trade.open};
+                screen.trade.open, screen.townPage.open};
         ItemStack[] icons = {new ItemStack(Items.FILLED_MAP), new ItemStack(Items.CRACKED_STONE_BRICKS), new ItemStack(Items.SPYGLASS),
-                new ItemStack(Items.BELL), new ItemStack(Items.ARMOR_STAND), new ItemStack(Items.BARREL)};
+                new ItemStack(Items.BELL), new ItemStack(Items.ARMOR_STAND), new ItemStack(Items.BARREL), new ItemStack(Items.BOOK)};
         int hovered = cellAt(mouseX, mouseY);
         for (int i = 0; i < TOGGLES; i++) {
             int cx = x + PAD + i * CELL;
@@ -116,6 +117,7 @@ final class LayerBar {
             case PEOPLE, MOOD, TIER -> townTip(tip, TownLayer.view().figures(), cell);
             case TOOL -> tip.add(Component.translatable("layers.exile_command.posts_tool"));
             case TRADE -> tip.add(Component.translatable("layers.exile_command.trade"));
+            case PAGE -> tip.add(Component.translatable("layers.exile_command.town_page"));
             case GUARDS -> tip.add(Component.translatable("layers.exile_command.guards", w.guards(), w.wanted()));
             case POSTS -> tip.add(Component.translatable("layers.exile_command.posts", v.posts().size() - v.unmanned(), v.posts().size()));
             case SAFETY -> tip.add(w.safety() < 0 ? Component.translatable("layers.exile_command.safety_unknown")
