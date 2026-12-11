@@ -32,7 +32,7 @@ public class OozeRegentGeoModel extends DefaultedEntityGeoModel<OozeRegentEntity
     public void setCustomAnimations(OozeRegentEntity regent, long instanceId, AnimationState<OozeRegentEntity> state) {
         super.setCustomAnimations(regent, instanceId, state);
         if (regent instanceof Parted parted) BossWear.apply(this, parted.parts());
-        float turn = Mth.wrapDegrees(regent.aim() - regent.yBodyRot);
+        float turn = Mth.wrapDegrees(regent.aimDrawn(state.getPartialTick()) - regent.yBodyRot);
         getBone("aim").ifPresent(b -> b.setRotY(b.getRotY() - turn * Mth.DEG_TO_RAD));
         getBone("root").ifPresent(b -> b.setHidden(regent.beneath()));
     }

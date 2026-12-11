@@ -115,6 +115,15 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
     private boolean woke, testing, still;
     /** Nucleus damage from inside since its Subsume marked someone, toward {@link OozeFinisher#SPIT_AT} (#3023). */
     private float struckInside;
+    /**
+     * Where its body is turning (a quarter) and where its pseudopods are reaching, both world yaw in degrees. It eases to
+     * each at {@link #BODY_TURN} and {@link #AIM_TURN} degrees a tick instead of snapping, so it reads as a deliberate
+     * turn, not a spin (Ian's playtest, 2026-12-11).
+     */
+    private float quarterTo = Float.NaN, aimTo = Float.NaN;
+    /** Client: the aim drawn last tick and this tick, eased between by the frame (OozeRegentGeoModel). */
+    private float aimO, aimNow;
+    static final float BODY_TURN = 9.0F, AIM_TURN = 10.0F;
 
     public OozeRegentEntity(EntityType<? extends OozeRegentEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -240,22 +249,67 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
         return new Vec3(c.x + off.x, getY(), c.z + off.z);
     }
 
-    /** Turns its body the quarter that brings its front nearest {@code at}; it never turns between quarters. */
+    /**
+     * Turns its body toward the quarter that brings its front nearest {@code at}; it rests only on quarters, and gets
+     * there at {@link #BODY_TURN} degrees a tick (a half turn in 20, inside the gape's 30-tick tell).
+     */
     void faceQuarter(Vec3 at) {
         double dx = at.x - getX(), dz = at.z - getZ();
         if (dx * dx + dz * dz < 1.0E-4) return;
         float want = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
-        float yaw = Math.round(want / 90.0F) * 90.0F;
-        setYRot(yaw);
-        setYBodyRot(yaw);
-        setYHeadRot(yaw);
+        quarterTo = Math.round(want / 90.0F) * 90.0F;
         aimAt(at);
     }
 
+    /** Its pseudopods reach toward {@code at}, easing there at {@link #AIM_TURN} degrees a tick. */
     void aimAt(Vec3 at) {
         double dx = at.x - getX(), dz = at.z - getZ();
         if (dx * dx + dz * dz < 1.0E-4) return;
-        entityData.set(AIM, (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F);
+        aimTo = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+    }
+
+    /** Server, every tick: the body and the aim ease toward where they were sent. */
+    private void tickTurn() {
+        if (!Float.isNaN(quarterTo)) {
+            float yaw = Mth.approachDegrees(getYRot(), quarterTo, BODY_TURN);
+            if (Math.abs(Mth.wrapDegrees(yaw - quarterTo)) < 1.0E-3) {
+                yaw = quarterTo;
+                quarterTo = Float.NaN;
+            }
+            setYRot(yaw);
+            setYBodyRot(yaw);
+            setYHeadRot(yaw);
+        }
+        if (!Float.isNaN(aimTo)) {
+            float aim = Mth.approachDegrees(entityData.get(AIM), aimTo, AIM_TURN);
+            entityData.set(AIM, aim);
+            if (Math.abs(Mth.wrapDegrees(aim - aimTo)) < 1.0E-3) aimTo = Float.NaN;
+        }
+    }
+
+    /** Client: the aim drawn at {@code partial} of this tick. */
+    public float aimDrawn(float partial) {
+        return Mth.rotLerp(partial, aimO, aimNow);
+    }
+
+    /**
+     * A slime has no neck and walks no way but its quarter: its body and head keep to its yaw always, here and on every
+     * client, rather than vanilla's body control easing them after its motion between hops.
+     */
+    @Override
+    protected float tickHeadTurn(float yRot, float animStep) {
+        yBodyRot = getYRot();
+        yHeadRot = getYRot();
+        return animStep;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            aimO = aimNow;
+            aimNow = Mth.approachDegrees(aimNow, aim(), AIM_TURN * 1.5F); // a late sync never jumps either
+        }
     }
 
     void gape(Gape gape) {
@@ -405,6 +459,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
         ground.tick(level);
         tickHop();
         tickShadow(level);
+        tickTurn();
         if (drink.running()) {
             drink.tick(level);
             return;
