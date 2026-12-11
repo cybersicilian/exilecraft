@@ -5,6 +5,10 @@ import com.cybersicilian.exile.rules.story.Reward;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_legends.realm.RealmRumours;
+import com.cybersicilian.exile_legends.world.ChronicleData;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -13,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -69,6 +74,68 @@ public final class CoreFactionGameTest {
             h.fail("a Warden's title gives rank 2 and the standing to hold it"); return;
         }
         if (CoreFactionHooks.notes(player).size() != 2) { h.fail("the Ledger should show the Crown and the Hollowed"); return; }
+        MockPlayers.leave(player);
+        h.succeed();
+    }
+
+    /** #3306: rank powers read through CoreFactionHooks.has, lapse when standing falls, send letters and enlist bands. */
+    @GameTest(template = "empty")
+    public static void rankPowersActAcrossSystems(GameTestHelper h) {
+        ServerPlayer player = MockPlayers.join(h, "core_powers");
+        BlockPos at = h.absolutePos(new BlockPos(2, 2, 2));
+        player.moveTo(at.getCenter());
+
+        if (CoreFactionHooks.has(player, CoreFactionHooks.TOLLS_WAIVED)) {
+            h.fail("unranked player should not hold tolls_waived"); return;
+        }
+        CoreFactionHooks.title(player, "crown", Reward.Title.Rank.WARDEN);
+        if (!CoreFactionHooks.has(player, CoreFactionHooks.TOLLS_WAIVED)
+                || !CoreFactionHooks.has(player, CoreFactionHooks.ROAD_WARDEN)) {
+            h.fail("Crown rank 2 should hold both tolls_waived and road_warden"); return;
+        }
+        CoreFaction crown = CoreFactions.INSTANCE.get("crown").orElseThrow();
+        CoreStandingData.get(h.getLevel().getServer()).move(Characters.id(player), crown, -5);
+        if (CoreFactionHooks.has(player, CoreFactionHooks.ROAD_WARDEN)
+                || !CoreFactionHooks.has(player, CoreFactionHooks.TOLLS_WAIVED)) {
+            h.fail("dropping below rank 2 standing should lapse road_warden while keeping tolls_waived"); return;
+        }
+
+        // Starwatch Keeper of the Charts: rumours arrive by sealed letter.
+        CoreFactionHooks.title(player, "starwatch", Reward.Title.Rank.CHAMPION);
+        if (!CoreFactionHooks.has(player, CoreFactionHooks.RUMOUR_LETTERS)
+                || !CoreFactionHooks.has(player, CoreFactionHooks.ENVOY)) {
+            h.fail("Starwatch rank 3 should hold envoy and rumour_letters"); return;
+        }
+        ChronicleData.record(h.getLevel(), "realm.treaty", at.offset(16, 0, 16),
+                Map.of("line", "Ashford signed a pact with Brackholm.", "place", "Ashford"), List.of(), true);
+        if (!RealmRumours.mail(player) || player.getInventory().countItem(Items.WRITTEN_BOOK) < 1) {
+            h.fail("rumour_letters should deliver a sealed written book into the player's pack"); return;
+        }
+
+        // Vigil Kneeler sees hidden marks.
+        if (CoreFactionHooks.seesMark(player, "vigil", false)) {
+            h.fail("outsider should not see the Vigil's hidden mark"); return;
+        }
+        CoreFactionHooks.title(player, "vigil", Reward.Title.Rank.FRIEND);
+        if (!CoreFactionHooks.seesMark(player, "vigil", false)) {
+            h.fail("a Kneeler (cells_open) should see the Vigil's hidden mark"); return;
+        }
+
+        // Hollowed Captain enlists Hollowed fighters for Command squads when Exile Command is loaded.
+        CoreFaction hollowed = CoreFactions.INSTANCE.get("hollowed").orElseThrow();
+        Faction people = Factions.INSTANCE.get(hollowed.people()).orElseThrow();
+        CoreFactionHooks.swear(player, hollowed, CoreFaction.Oath.BARGAIN);
+        CoreFactionHooks.title(player, "hollowed", Reward.Title.Rank.CHAMPION);
+        if (!CoreFactionHooks.has(player, CoreFactionHooks.COMMAND_SQUADS)) {
+            h.fail("Hollowed rank 3 should hold command_squads"); return;
+        }
+        if (CommandUnits.loaded()) {
+            PathfinderMob pillager = h.spawn(EntityType.PILLAGER, new BlockPos(1, 2, 1));
+            if (!CoreFactionHooks.enlistBand(h.getLevel(), player, pillager, people)) {
+                h.fail("Hollowed Captain should enlist a Pillager into Command squads"); return;
+            }
+        }
+
         MockPlayers.leave(player);
         h.succeed();
     }

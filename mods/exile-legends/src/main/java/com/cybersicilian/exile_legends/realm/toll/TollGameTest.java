@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_legends.realm.toll;
 
 import com.cybersicilian.exile.rules.realm.trade.TollPost;
+import com.cybersicilian.exile.rules.story.Reward;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_legends.factions.CoreFactionHooks;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
@@ -197,6 +200,34 @@ public final class TollGameTest {
                 "a world with no history has no town keeping the toll, so nobody to tell");
         post.pay(laden, post.getBlockState(), true);
         h.assertFalse(TollDodge.dodged(post, h.getLevel(), post.getBlockState(), laden, 0), "a paid pass");
+        h.succeed();
+    }
+
+    /** A Friend of the Crown passes a tolled boom free; a Hand of the Crown passes even a shut boom (#3306). */
+    @GameTest(template = "empty")
+    public static void aFriendOfTheCrownPassesATollPostFree(GameTestHelper h) {
+        TollPostEntity post = post(h, 120, false);
+        ServerPlayer friend = MockPlayers.join(h, "crown_friend");
+        friend.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        friend.getInventory().clearContent();
+        friend.setData(Purse.COPPER, 1000L);
+        friend.getInventory().add(new ItemStack(Items.WHEAT, 20));
+        Vec3 at = Vec3.atBottomCenterOf(h.absolutePos(POST.south(TollPost.HALF_BOOM + 1).west()));
+        friend.moveTo(at.x, at.y, at.z);
+
+        CoreFactionHooks.title(friend, "crown", Reward.Title.Rank.FRIEND);
+        post.pay(friend, post.getBlockState(), true);
+        h.assertValueEqual(friend.getData(Purse.COPPER), 1000L, "a Friend of the Crown pays no toll");
+        h.assertTrue(boomUp(h, post), "and the boom lifts");
+
+        // A shut road stays shut for a Friend, but opens for the Hand of the Crown (council_chancellor).
+        post.fix(h.getLevel(), 0, true);
+        post.pay(friend, post.getBlockState(), true);
+        h.assertFalse(boomUp(h, post), "a shut road still blocks a Friend");
+        CoreFactionHooks.title(friend, "crown", Reward.Title.Rank.LEAD);
+        post.pay(friend, post.getBlockState(), true);
+        h.assertTrue(boomUp(h, post), "a Hand of the Crown lifts even a shut boom");
+        MockPlayers.leave(friend);
         h.succeed();
     }
 }

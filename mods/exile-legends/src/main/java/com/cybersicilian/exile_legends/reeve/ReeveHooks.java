@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.chronicle.ChronicleText;
+import com.cybersicilian.exile_legends.factions.CoreFactionHooks;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Memory;
@@ -151,7 +152,11 @@ public final class ReeveHooks implements TownEvents.Listener {
             if (player instanceof ServerPlayer sp) Cue.read(sp, List.of(Component.translatable("exile_legends.relief.met", s.name)));
             return true;
         }
-        for (Townsperson p : s.people) p.feel(Characters.id(player), Relationship.Event.WORK_ORDER_DONE);
+        boolean champion = CoreFactionHooks.has(player, CoreFactionHooks.CHAMPION);
+        for (Townsperson p : s.people) {
+            p.feel(Characters.id(player), Relationship.Event.WORK_ORDER_DONE);
+            if (champion) p.feel(Characters.id(player), Relationship.Event.WORK_ORDER_DONE);
+        }
         String what = what(ask);
         FolkData folk = FolkData.get(server);
         for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("ask_met", 4, day, 6, Characters.id(player), what), day);

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_legends.factions.CoreFactionHooks;
 import com.cybersicilian.exile_legends.realm.RealmBorders;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,6 +77,8 @@ final class TollDodge {
     static boolean dodged(TollPostEntity post, ServerLevel level, BlockState state, ServerPlayer p, int way) {
         TollPostBlock.Law law = state.getValue(TollPostBlock.LAW);
         if (law == TollPostBlock.Law.FREE) return false;
+        if (law == TollPostBlock.Law.TOLLED && CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) return false;
+        if (law == TollPostBlock.Law.SHUT && CoreFactionHooks.has(p, CoreFactionHooks.COUNCIL_CHANCELLOR)) return false;
         UUID who = Characters.id(p);
         if (law == TollPostBlock.Law.TOLLED && post.passes.getOrDefault(who, 0L) > level.getGameTime()) return false;
         Optional<SettlementData.Town> keeper = TollGate.keeper(post, level, way);

@@ -12496,3 +12496,29 @@ data room in `room_types.json` with one verb through the room-verb table (#3198)
   Room is an Act 0 room type that needs a rod holder, so a fisher's loft can only read as one with it; the holders
   are the fisher's fixtures. If breaking one hands an early player the block, the fix belongs to the room type or the
   block's drop, not the town: #3314.
+
+## Core faction rank powers (2026-12-11, #3306, agent defaults)
+
+- **One check: `CoreFactionHooks.has(player, power)`.** Reads `CoreStandingData.get(server).rules().rank(character, f)`
+  over ranks `1..held`, so every power lapses automatically if standing falls below its rank's threshold and returns
+  when standing recovers.
+- **Crown:** `tolls_waived` (1) zeroes tolls in `TollGate.pass` and exempts tolled bypasses in `TollDodge.dodged`;
+  `road_warden` (2) waives toll-post contraband searches in `TollGate.search`; `champion` (3) doubles townsperson
+  regard when closing a town's reeve ask (`ReeveHooks.hand`); `council_chancellor` (4) lifts even a `SHUT` toll boom
+  on royal writ (`TollGate.pass`).
+- **Starwatch:** `great_glass` (1) doubles story/archive reach in `RealmRumours.story` (and will unlock the Great
+  Glass doors once Aelaris stands); `envoy` (2) doubles diplomatic gift standing with open peoples in
+  `FactionHooks.onInteract`; `rumour_letters` (3) delivers unheard realm news daily by sealed `Words.letter`
+  (`RealmRumours.mail`) and pins its place; `provost_voice` (4) removes the reach cap on Starwatch dispatches and
+  falls back to archive stories.
+- **Hollowed:** `bands_spare` (1) gates `CoreFactionHooks.sworn` so killing kin below standing 0 ends the bands'
+  truce until standing recovers; `ride_with_band` (2) rallies nearby Hollowed mobs within 24 blocks onto any
+  non-Hollowed, non-player mob the Raider fights (`CoreFactionHooks.onDamage`); `command_squads` (3) lets a Captain
+  sneak-use an empty hand on a Hollowed fighter to enlist it into Exile Command squads (`CoreFactionHooks.enlistBand`)
+  without needing an allied town; `warlord_hand` (4) musters all nearby un-enlisted Hollowed fighters within 16 blocks
+  at once.
+- **Vigil:** `cells_open` (1) opens hidden mark visibility (`CoreFactionHooks.seesMark`, ready for `#2119` cells) and
+  prioritizes figure/site secrets in `RealmRumours.story`; `cell_letters` (2) delivers daily sealed Vigil cell
+  dispatches (`RealmRumours.mailCell`); `ringer_books` (3) delivers daily sealed copies of unheard `story.page`
+  records (`RealmRumours.mailRingerBook`, ready to include Maserrinth's books `#1964`); `ringer` (4) removes the reach
+  cap on Vigil cell dispatches.
