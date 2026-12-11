@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "exile_wilderness:block/log_strap",
+    "strap": "exile_wilderness:block/log_strap"
+  },
+  "elements": [
+    {
+      "from": [0, 0.25, 0.25],
+      "to": [16, 0.25, 16],
+      "faces": {
+        "up": { "uv": [0, 0.25, 16, 16], "texture": "#strap" },
+        "down": { "uv": [0, 16, 16, 0.25], "texture": "#strap" }
+      }
+    },
+    {
+      "from": [0, 0.25, 0.25],
+      "to": [16, 16, 0.25],
+      "faces": {
+        "south": { "uv": [0, 0, 16, 15.75], "texture": "#strap" },
+        "north": { "uv": [16, 0, 0, 15.75], "texture": "#strap" }
+      }
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 {
   "variants": {
-    "axis=z": { "model": "exile_wilderness:block/log_strap" },
-    "axis=x": { "model": "exile_wilderness:block/log_strap", "y": 90 }
+    "axis=z,rise=none": { "model": "exile_wilderness:block/log_strap" },
+    "axis=x,rise=none": { "model": "exile_wilderness:block/log_strap", "y": 90 },
+    "axis=z,rise=negative": { "model": "exile_wilderness:block/log_strap_draped" },
+    "axis=x,rise=positive": { "model": "exile_wilderness:block/log_strap_draped", "y": 90 },
+    "axis=z,rise=positive": { "model": "exile_wilderness:block/log_strap_draped", "y": 180 },
+    "axis=x,rise=negative": { "model": "exile_wilderness:block/log_strap_draped", "y": 270 }
   }
 }

@@ -4789,6 +4789,12 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
   them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
+  Ian, 2026-12-11, of a taiga village woodpile ("why are you using rails instead of straps"): the sloped rails that
+  carry a strap over the pile's shoulder (from the ground, or from a lower log onto a higher one) had stayed rails.
+  A sloped rail whose high end meets a log now becomes a draped strap (`rise=positive|negative`: flat on the block
+  below, then up the log's face). A player laying a strap against a log's side gets the draped one too. The lone rail
+  on the swamp cartographer's desk (`exile-world` copy of Trek's `swamp_cartographer_1`) is removed from the template.
+  Real track (the stronghold's, mineshafts) stays rails.
 
 ## Monster Expansion: the hunt family (#1469-#1474; 2026-12-01)
 
