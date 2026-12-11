@@ -3447,5 +3447,19 @@
   "exile_frontier.bestiary.kiln_stalker.lore": "A molten cube of slag and kiln ash that bounds across glass basins, drawn to anything cooler than the ground.",
   "exile_frontier.bestiary.kiln_stalker.behaviour": "Leaps relentlessly in open heat and shrugs off fire; drops pyrrhium dust and blaze powder.",
   "exile_frontier.bestiary.slag_raider.lore": "A cinder-clad scavenger that stalks cooled alcoves, ice chests, and water pipes raised inside the Glassmelt.",
-  "exile_frontier.bestiary.slag_raider.behaviour": "Raids cooled kiln bases in packs; drops pyrrhium dust and basalt."
+  "exile_frontier.bestiary.slag_raider.behaviour": "Raids cooled kiln bases in packs; drops pyrrhium dust and basalt.",
+  "block.exile_frontier.tensium_ore": "Tensium Ore",
+  "item.exile_frontier.tensium_ore": "Tensium Ore",
+  "item.exile_frontier.raw_tensium": "Raw Tensium",
+  "item.exile_frontier.tensium_ingot": "Tensium Ingot",
+  "item.exile_frontier.tensium_nugget": "Tensium Nugget",
+  "entity.exile_frontier.brass_drone": "Brass Drone",
+  "entity.exile_frontier.pendulum_stalker": "Pendulum Stalker",
+  "entity.exile_frontier.gear_raider": "Gear Raider",
+  "exile_frontier.bestiary.brass_drone.lore": "A wound-brass pollinator of the Stillwork whose wings beat in strict sixty-to-the-minute time. It sheds tensium coils when tended or hunted.",
+  "exile_frontier.bestiary.brass_drone.behaviour": "Docile unless provoked; thrives around spinning shafts and drops raw tensium and tensium dust.",
+  "exile_frontier.bestiary.pendulum_stalker.lore": "A tireless sentinel of the Stillwork that marches on the Escapement's beat, never hurrying and never slowing.",
+  "exile_frontier.bestiary.pendulum_stalker.behaviour": "Pursues intruders at a steady stride with heavy cleaving swings; drops raw tensium and tensium dust.",
+  "exile_frontier.bestiary.gear_raider.lore": "A scavenging windup marksman drawn to any shaft line raised across the Stillwork's copper plain.",
+  "exile_frontier.bestiary.gear_raider.behaviour": "Harasses rotational bases from mid-range; drops tensium dust and tensium nuggets."
 }

@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "exile_frontier:prismium_ore",
-    "exile_frontier:pyrrhium_ore"
+    "exile_frontier:pyrrhium_ore",
+    "exile_frontier:fulgurium_ore",
+    "exile_frontier:tensium_ore"
   ]
 }

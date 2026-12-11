@@ -239,6 +239,21 @@
    "species": [
     "townsfolk"
    ]
+  },
+  {
+   "id": "horologist",
+   "name": "Horologist",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/horologist.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/horologist_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
   }
  ]
 }

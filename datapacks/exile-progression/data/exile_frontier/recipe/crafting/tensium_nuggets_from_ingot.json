@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:ingots/tensium"
+    }
+  ],
+  "result": {
+    "id": "exile_frontier:tensium_nugget",
+    "count": 9
+  }
+}

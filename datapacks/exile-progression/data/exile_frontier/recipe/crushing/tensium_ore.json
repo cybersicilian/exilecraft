@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/tensium"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_frontier:raw_tensium",
+      "count": 2
+    },
+    {
+      "id": "exile_core:tensium_dust",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.12
+    }
+  ]
+}

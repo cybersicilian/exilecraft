@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/tensium"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:tensium_ingot",
+    "count": 1
+  }
+}

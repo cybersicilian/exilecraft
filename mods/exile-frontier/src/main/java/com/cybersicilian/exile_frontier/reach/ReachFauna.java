@@ -12,14 +12,17 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.MagmaCube;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.monster.Stray;
 import net.minecraft.world.entity.monster.Strider;
 import net.minecraft.world.entity.monster.Vex;
+import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.monster.breeze.Breeze;
 import net.minecraft.world.level.Level;
@@ -31,7 +34,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Reaches' three-mob rosters (#3299, #3300, #3301; docs/progression/acts/act-10-reaches.md § The lean card):
+ * The Reaches' three-mob rosters (#3299, #3300, #3301, #3302; docs/progression/acts/act-10-reaches.md § The lean card):
  * one creature worth catching/farming, one hunter, and one base raider per Reach, built cleanly on existing rigs.
  */
 public final class ReachFauna {
@@ -77,6 +80,19 @@ public final class ReachFauna {
             ENTITIES.register("slag_raider", () -> EntityType.Builder.of(SlagRaider::new, MobCategory.MONSTER)
                     .fireImmune().sized(0.7F, 2.4F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":slag_raider"));
 
+    // Stillwork (#3302)
+    public static final DeferredHolder<EntityType<?>, EntityType<BrassDrone>> BRASS_DRONE =
+            ENTITIES.register("brass_drone", () -> EntityType.Builder.of(BrassDrone::new, MobCategory.CREATURE)
+                    .sized(0.7F, 0.6F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":brass_drone"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PendulumStalker>> PENDULUM_STALKER =
+            ENTITIES.register("pendulum_stalker", () -> EntityType.Builder.of(PendulumStalker::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":pendulum_stalker"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<GearRaider>> GEAR_RAIDER =
+            ENTITIES.register("gear_raider", () -> EntityType.Builder.of(GearRaider::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":gear_raider"));
+
     private ReachFauna() {}
 
     public static void register(IEventBus modBus) {
@@ -95,6 +111,9 @@ public final class ReachFauna {
         e.put(SLAGSHELL.get(), Slagshell.createGlassmeltAttributes().build());
         e.put(KILN_STALKER.get(), KilnStalker.createGlassmeltAttributes().build());
         e.put(SLAG_RAIDER.get(), SlagRaider.createGlassmeltAttributes().build());
+        e.put(BRASS_DRONE.get(), BrassDrone.createStillworkAttributes().build());
+        e.put(PENDULUM_STALKER.get(), PendulumStalker.createStillworkAttributes().build());
+        e.put(GEAR_RAIDER.get(), GearRaider.createStillworkAttributes().build());
     }
 
     private static void placements(RegisterSpawnPlacementsEvent e) {
@@ -119,6 +138,13 @@ public final class ReachFauna {
                 (type, level, reason, pos, rng) -> level.getBlockState(pos.below()).isSolid(),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
         e.register(SLAG_RAIDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        e.register(BRASS_DRONE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, rng) -> level.getBlockState(pos.below()).isSolid(),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        e.register(PENDULUM_STALKER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        e.register(GEAR_RAIDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkAnyLightMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
@@ -282,6 +308,49 @@ public final class ReachFauna {
                     .add(Attributes.ATTACK_DAMAGE, 9.0)
                     .add(Attributes.FOLLOW_RANGE, 48.0)
                     .add(Attributes.ARMOR, 8.0);
+        }
+    }
+
+    /** Farmable clockwork pollinator of the Stillwork: yields Raw Tensium and Tensium Dust. */
+    public static class BrassDrone extends Bee {
+        public BrassDrone(EntityType<? extends Bee> type, Level level) {
+            super(type, level);
+        }
+
+        public static AttributeSupplier.Builder createStillworkAttributes() {
+            return Bee.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 28.0)
+                    .add(Attributes.ARMOR, 6.0);
+        }
+    }
+
+    /** Rhythmic melee hunter of the Stillwork: pursues intruders at metronome pace. */
+    public static class PendulumStalker extends Vindicator {
+        public PendulumStalker(EntityType<? extends Vindicator> type, Level level) {
+            super(type, level);
+        }
+
+        public static AttributeSupplier.Builder createStillworkAttributes() {
+            return Vindicator.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 58.0)
+                    .add(Attributes.MOVEMENT_SPEED, 0.36)
+                    .add(Attributes.ATTACK_DAMAGE, 9.0)
+                    .add(Attributes.ARMOR, 6.0);
+        }
+    }
+
+    /** Base raider of the Stillwork: drawn to spinning shafts and clockwork lines. */
+    public static class GearRaider extends Pillager {
+        public GearRaider(EntityType<? extends Pillager> type, Level level) {
+            super(type, level);
+        }
+
+        public static AttributeSupplier.Builder createStillworkAttributes() {
+            return Pillager.createAttributes()
+                    .add(Attributes.MAX_HEALTH, 52.0)
+                    .add(Attributes.ATTACK_DAMAGE, 8.0)
+                    .add(Attributes.FOLLOW_RANGE, 48.0)
+                    .add(Attributes.ARMOR, 6.0);
         }
     }
 }

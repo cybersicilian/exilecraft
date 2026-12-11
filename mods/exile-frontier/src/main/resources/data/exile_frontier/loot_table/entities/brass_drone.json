@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:raw_tensium",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:tensium_dust",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

@@ -797,6 +797,39 @@
      }
     ]
    }
+  },
+  "exile_frontier:horologist": {
+   "look": {
+    "tone": "honey",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "parted",
+      "colour": "silver"
+     },
+     "beard": {
+      "part": "moustache"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "horologist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }

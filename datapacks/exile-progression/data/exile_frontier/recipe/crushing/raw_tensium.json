@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/tensium"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:tensium_dust",
+      "count": 2
+    },
+    {
+      "id": "exile_core:tensium_dust",
+      "chance": 0.5
+    }
+  ]
+}

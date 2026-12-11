@@ -4,7 +4,7 @@
     "type": "minecraft:flat",
     "settings": {
       "biome": "exile_frontier:stillwork",
-      "features": false,
+      "features": true,
       "lakes": false,
       "layers": [
         {
