@@ -118,6 +118,7 @@ role later; dye was the smallest true use.
     Vitae what a slime gives. WilderNature's ten duplicate animals are cut (one animal, one mod).
 25. **Two fish oils and two cameras stay**: Alex's fish oil tames the bald eagle and WilderNature's is a fuel and the
     Clean Gut perk's yield; Meadow's camera block stands beside Exposure's. Alternative: merge each pair (rule 1).
+    *Overruled for the fish oils by #1650 (2026-12-11): Alex's merges into WilderNature's, which tames the eagle now.*
 26. **The instruments follow `families/pastimes.md`** (#576): two Bard instruments (trumpet, lute), the rest pastimes
     at Acts 0-1. An earlier pass had left steel-string recipes on the vielle, piano and ender bass and Summoning
     gates in gear.csv; those go, and the handpan is brass.

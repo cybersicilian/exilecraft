@@ -1,5 +1,5 @@
 {
-  "_comment": "Tightening pass (#1403): recipes that only made, or only took, an item the ledger merges into another and Almost Unified does not unify. Trail and Tales' cheese is the cask's; its pottery bowl is a bowl; Create Propulsion's crushed platinum is Create's (Create splashes it itself); Twilight's mangrove is vanilla's; a vanilla cauldron is Exile Core's and is not melted for iron.",
+  "_comment": "Tightening pass (#1403): recipes that only made, or only took, an item the ledger merges into another and Almost Unified does not unify. Trail and Tales' cheese is the cask's; its pottery bowl is a bowl; Create Propulsion's crushed platinum is Create's (Create splashes it itself); Twilight's mangrove is vanilla's; a vanilla cauldron is Exile Core's and is not melted for iron. Alex's fish oil is Wilder Nature's (#1650): any two fish, blobfish included, press two of it.",
   "remove": [
     "trailandtales_delight:cheese_wheel",
     "trailandtales_delight:cherry_cheese_wheel",
@@ -11,6 +11,7 @@
     "twilightdelight:stripping/stripped_mangrove_log",
     "twilightdelight:stripping/stripped_mangrove_wood",
     "twilightforest:stonecutting/mangrove_log/hollow_mangrove_log",
-    "tconstruct:smeltery/melting/metal/iron/cauldron"
+    "tconstruct:smeltery/melting/metal/iron/cauldron",
+    "alexsmobs:fish_oil"
   ]
 }
