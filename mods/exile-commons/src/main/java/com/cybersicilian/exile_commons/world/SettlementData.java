@@ -527,6 +527,7 @@ public final class SettlementData extends SavedData {
             s.keeps.forEach(keeps::putInt);
             tag.put("keeps", keeps);
         }
+        if (s.homeTongue != null && !s.homeTongue.isEmpty()) tag.putString("homeTongue", s.homeTongue);
         Map<String, Integer> shortDays = com.cybersicilian.exile_commons.economy.TownWants.shortDays(s);
         if (!shortDays.isEmpty()) { // the days each good has gone short, so the count survives a restart (#2862)
             CompoundTag sd = new CompoundTag();
@@ -628,6 +629,7 @@ public final class SettlementData extends SavedData {
             for (String good : shortDays.getAllKeys()) days.put(good, shortDays.getInt(good));
             com.cybersicilian.exile_commons.economy.TownWants.restoreShort(s, days, tag.getLong("shortOn"));
         }
+        s.homeTongue = tag.getString("homeTongue");
         return t;
     }
 
@@ -638,6 +640,8 @@ public final class SettlementData extends SavedData {
         if (p.specialist != null) pt.putString("specialist", p.specialist);
         if (!p.species.isEmpty()) pt.putString("species", p.species);
         if (p.profession != null) pt.putString("profession", p.profession);
+        if (p.birthTongue != null && !p.birthTongue.isEmpty()) pt.putString("birthTongue", p.birthTongue);
+        if (p.commonFluency >= 0) pt.putDouble("commonFluency", p.commonFluency);
         pt.putBoolean("spawnPending", p.spawnPending);
         pt.putBoolean("housed", p.housed);
         if (p.founder) pt.putBoolean("founder", true);
@@ -667,6 +671,8 @@ public final class SettlementData extends SavedData {
         Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
         p.species = pt.getString("species");
         p.profession = pt.contains("profession") ? com.cybersicilian.exile_commons.town.Profession.renamed(pt.getString("profession")) : null;
+        p.birthTongue = pt.getString("birthTongue");
+        p.commonFluency = pt.contains("commonFluency") ? pt.getDouble("commonFluency") : -1.0;
         p.spawnPending = pt.getBoolean("spawnPending");
         p.housed = pt.getBoolean("housed");
         p.founder = pt.getBoolean("founder");

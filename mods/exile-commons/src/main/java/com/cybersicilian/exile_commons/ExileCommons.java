@@ -97,11 +97,14 @@ public final class ExileCommons {
                 net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer(), player,
                 com.cybersicilian.exile_commons.town.Relationship.people.apply(person));
         com.cybersicilian.exile_commons.world.TownFolk.init();   // townsfolk species, home settlements, own kind
+        com.cybersicilian.exile_commons.world.TownTongues.init();   // locale tongues, dialects, foreign-born folk, interpreters (#2277)
         // Core's coin turret fires our coins as Coin Cannon shots (#505).
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
-                e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class);
+            e.register(com.cybersicilian.exile_commons.world.TownTonguesGameTest.class);
+        });
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_commons.world.BossKills::onDeath); // killed/<mod> flags
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
