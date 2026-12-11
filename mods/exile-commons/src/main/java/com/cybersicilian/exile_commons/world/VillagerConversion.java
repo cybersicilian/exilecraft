@@ -170,6 +170,7 @@ public final class VillagerConversion {
         String name = PlaceNamer.name(level, center, taken); // the place's own name when the world has one
         ExileCommons.LOG.info("Villagers at {} became the town of {}", center.toShortString(), name);
         SettlementData.Town town = data.found(level, center, name);
+        VillageHomes.adopt(level, town);   // a charted village keeps the name and folk the creation sheet offered
         if (capital.isPresent()) {
             town.capital = true;   // heads its region's road tree (#1686)
             data.setDirty();

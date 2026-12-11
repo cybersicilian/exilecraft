@@ -477,8 +477,13 @@ Wake Hall: the home is where it is from, not where it starts.
   character. Each row shows the head of the species most of its folk are, its name and your species' share; hovering
   shows how far and which way it lies from the Wake Hall and who lives there. The first is picked to start with, a new
   species re-picks, and **Roll all** draws one. A world with too few decent places tops up with the ones where most of
-  that species live; a world with no towns and no history offers none ("No town known yet").
-- **Where the places come from** (`Homes.Source`): Exile Commons' towns with people in them, and Exile Legends'
+  that species live, then with the places nearest the hall, where the character would be a stranger (0%); only a
+  world with no village near the hall, no towns and no history offers none ("No town known yet").
+- **Where the places come from** (`Homes.Source`): Exile Commons' towns with people in them; the villages and faction
+  capitals within about 2,000 blocks of the hall that no town stands on yet (`VillageHomes`, Ian's playtest of
+  11 Dec 2026: a new world offered nothing, since a town is only founded once its villagers load), charted from the
+  structure placement before the spawn is prepared, once per world, each with the name its place gives and a
+  Settler-led mix, which the town founded there later adopts; and Exile Legends'
   seats and hamlets of the history still standing when the world was made, by the name their people gave them
   (`RealmHomes`). A history settlement taken as a home is planned to be raised when its ground loads (the world turn's
   hamlets, `RealmHamlets`), under that name and with that mix, so it is a real town when the character gets there.

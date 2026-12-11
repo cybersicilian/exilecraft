@@ -79,7 +79,21 @@ public final class Homes {
         Map<String, Folk.Place> places = places(p.getServer());
         Map<String, List<Folk.Place>> out = new HashMap<>();
         long seed = seed(p);
-        for (Species s : CharacterTable.species().values()) out.put(s.id(), Folk.offer(places.values(), s.id(), seed, Folk.OFFERED));
+        BlockPos hall = p.getServer().overworld().getSharedSpawnPos();
+        String overworld = Level.OVERWORLD.location().toString();
+        // Nearest the hall first: a species no place holds is still offered the closest homes, to live as a stranger.
+        List<Folk.Place> nearest = places.values().stream()
+                .sorted(java.util.Comparator.comparingDouble((Folk.Place pl) -> pl.dimension().equals(overworld)
+                        ? Math.hypot(pl.x() - hall.getX(), pl.z() - hall.getZ()) : Double.MAX_VALUE).thenComparing(Folk.Place::key))
+                .toList();
+        for (Species s : CharacterTable.species().values()) {
+            List<Folk.Place> offered = new ArrayList<>(Folk.offer(places.values(), s.id(), seed, Folk.OFFERED));
+            for (Folk.Place pl : nearest) {
+                if (offered.size() >= Folk.OFFERED) break;
+                if (!offered.contains(pl)) offered.add(pl);
+            }
+            out.put(s.id(), List.copyOf(offered));
+        }
         return out;
     }
 
@@ -106,7 +120,7 @@ public final class Homes {
         MinecraftServer server = p.getServer();
         for (Source source : SOURCES) {
             Optional<Folk.Place> place = source.places(server).stream()
-                    .filter(pl -> pl.key().equals(key) && pl.share(species.id()) > 0).findFirst();
+                    .filter(pl -> pl.key().equals(key)).findFirst();   // a stranger's home too (offers tops up)
             if (place.isEmpty()) continue;
             settle(p, e.character(), place.get());
             source.chosen(server, place.get());
