@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**706 of 1194 perks live (59%), 488 waiting.**
+**708 of 1194 perks live (59%), 486 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -22,11 +22,11 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | gunsmithing | 4 | 15 | 15 |
 | make | engineering | 7 | 21 | 21 |
 | make | gemcutting | 5 | 15 | 15 |
-| make | tailoring | 5 | 15 | 15 |
 | make | arcana | 8 | 21 | 21 |
 | make | construction | 8 | 21 | 21 |
 | make | smithing | 8 | 21 | 21 |
 | make | enchanting | 6 | 15 | 15 |
+| make | tailoring | 6 | 15 | 15 |
 | make | cooking | 7 | 15 | 15 |
 | make | chemistry | 5 | 9 | 9 |
 | make | alchemy | 10 | 15 | 15 |
@@ -50,7 +50,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | cybernetics | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
-| odd | dyeing | 1 | 5 | 5 |
 | odd | eating | 1 | 5 | 5 |
 | odd | gardening | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
@@ -69,6 +68,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bribery | 2 | 5 | 5 |
 | odd | burglary | 2 | 5 | 5 |
 | odd | carousing | 2 | 5 | 5 |
+| odd | dyeing | 2 | 5 | 5 |
 | odd | hats | 2 | 5 | 5 |
 | odd | hoarding | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |

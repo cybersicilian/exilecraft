@@ -15,5 +15,6 @@ public final class PerkHooks {
         StarPerks.init();       // Stargazing: Lunar Calendar
         HoardPerks.init();      // Hoarding: Jealous, Guard Dog
         GiftPerks.init();       // Gift Giving: Token
+        DyePerks.init();        // Dyeing: Dip; Tailoring: Dye Vats
     }
 }

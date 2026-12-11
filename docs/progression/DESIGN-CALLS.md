@@ -12386,3 +12386,12 @@ veto any; the spec says what each veto changes.
   stopped eating, so there was nothing else to turn.
 - **Campfire Song** warms (frost off) and cheers (10 s of Regeneration I) everyone within 8 blocks, once every two
   minutes, when the musician stands within 4 blocks of a lit campfire with another player near.
+
+## Make and odd-jobs perk verbs, batch 2: dyeing by name (2026-12-11, #1819, #1821, agent defaults)
+
+- **Dyeable** means the id names a colour and the same id in the new colour exists (`red_wool` to `blue_wool`, a
+  mod's `<colour>_tiles`), plus vanilla's undyed terracotta, glass, glass pane and candle. No list to keep up.
+- **Dip's dye vat** is a water cauldron (no new block): sneak-use it with the stack in hand and a dye in the off hand;
+  one dye per eight items, and the cauldron loses a level.
+- **Dye Vats** (Tailoring) dyes a placed block in the world, one dye a block, with a sneak-use; its "needs" is now
+  just a dye. Blocks with a block entity (beds, banners, shulker boxes) are left out so nothing inside is lost.

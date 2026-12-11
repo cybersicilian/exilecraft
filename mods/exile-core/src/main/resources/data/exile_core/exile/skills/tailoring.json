@@ -87,8 +87,8 @@
           "name": "Dye Vats",
           "text": "dye blocks and cloth in place, in the world",
           "level": 65,
-          "needs": "a dye vat and dye",
-          "how": "Dye blocks and cloth in place, in the world."
+          "needs": "dye",
+          "how": "Hold a dye and sneak-use a wool, glass, terracotta or other dyeable block: it takes the colour where it stands."
         },
         {
           "id": "resonant_weave",

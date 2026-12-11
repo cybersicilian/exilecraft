@@ -54,8 +54,8 @@
           "name": "Dip",
           "text": "dye a whole stack at once",
           "level": 25,
-          "needs": "a dye vat",
-          "how": "Dip a whole stack at once."
+          "needs": "a water cauldron and dye",
+          "how": "Hold a stack to dye and a dye in your off hand, and sneak-use a water cauldron: the whole stack takes the colour, one dye for every eight."
         },
         {
           "id": "banner_mark",
