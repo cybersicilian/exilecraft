@@ -1,7 +1,13 @@
 {
-  "structures": [{ "structure": "exile_wilderness:observatory", "weight": 1 }],
+  "structures": [
+    {
+      "structure": "exile_wilderness:observatory",
+      "weight": 1
+    }
+  ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "stands": "observatory",
     "salt": 1701405811,
     "inner_radius": 1400,
     "outer_radius": 3000,

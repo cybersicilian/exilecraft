@@ -103,8 +103,22 @@ public final class DelveData extends SavedData {
         if (built.add(site)) setDirty();
     }
 
-    Optional<BlockPos> mouth(int site) {
+    public Optional<BlockPos> mouth(int site) {
         return Optional.ofNullable(mouths.get(site));
+    }
+
+    /** Nearest delve site whose mouth lies within {@code radius} blocks of {@code pos}, if any (#3240). */
+    public OptionalInt nearMouth(BlockPos pos, int radius) {
+        int bestSite = -1;
+        double bestDist = Double.MAX_VALUE;
+        for (Map.Entry<Integer, BlockPos> e : mouths.entrySet()) {
+            double d = Math.sqrt(e.getValue().distSqr(pos));
+            if (d <= radius && d < bestDist) {
+                bestDist = d;
+                bestSite = e.getKey();
+            }
+        }
+        return bestSite >= 0 ? OptionalInt.of(bestSite) : OptionalInt.empty();
     }
 
     OptionalInt mouthAt(BlockPos pos) {

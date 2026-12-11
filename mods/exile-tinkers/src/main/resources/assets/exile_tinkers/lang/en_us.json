@@ -2076,5 +2076,17 @@
   "modifier.exile_tinkers.bite_proof.flavor": "No fang gets through",
   "modifier.exile_tinkers.bite_proof.description": "Prevents bite-borne vampire and werewolf infections and softens their melee blows.",
   "exile_tinkers.heartseeker.charge": "Blood Charge: %s/%s",
-  "exile_tinkers.heartseeker.charged": "Blood Charged — Ready"
+  "exile_tinkers.heartseeker.charged": "Blood Charged — Ready",
+  "material.exile_tinkers.tensium_focus": "Stillwork Spring Focus",
+  "material.exile_tinkers.tensium_focus.flavor": "Wound to hold a cast",
+  "material.exile_tinkers.tensium_focus.encyclopedia": "Spring-steel Tensium focus crystal for evocation vessels (Stillwork, Act 10).",
+  "material.exile_tinkers.pyrrhium_focus": "Glassmelt Kiln Focus",
+  "material.exile_tinkers.pyrrhium_focus.flavor": "Starfire without fuel",
+  "material.exile_tinkers.pyrrhium_focus.encyclopedia": "Pyrrhium kiln-glass focus crystal for fire vessels (Glassmelt, Act 10).",
+  "material.exile_tinkers.fulgurium_focus": "Strikefields Arc Focus",
+  "material.exile_tinkers.fulgurium_focus.flavor": "Carries the bolt across",
+  "material.exile_tinkers.fulgurium_focus.encyclopedia": "Charged Fulgurium focus crystal for lightning vessels (Strikefields, Act 10).",
+  "material.exile_tinkers.prismium_focus": "Long Noon Prism Focus",
+  "material.exile_tinkers.prismium_focus.flavor": "Splits one beam into three",
+  "material.exile_tinkers.prismium_focus.encyclopedia": "Starlit Prismium focus crystal for holy vessels (Long Noon, Act 10)."
 }

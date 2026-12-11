@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "parent": "exile_frontier:hollow_star/root",
+  "display": {
+    "icon": {
+      "id": "exile_tinkers:focus_crystal"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.reach_foci"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.reach_foci.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_tinkers:focus_crystal",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/rift_stabilizer"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "condition": {
+    "type": "neoforge:mod_loaded",
+    "modid": "exile_frontier"
+  },
+  "craftable": false,
+  "hidden": false,
+  "sortOrder": 11,
+  "tier": 4
+}

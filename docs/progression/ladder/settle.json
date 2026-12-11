@@ -100,7 +100,9 @@
     },
     "6": {
       "verb": "Bring the Delver home: found bound in the first Ancient City you enter, freed once the Warden falls, he moves into a town, charts the next Ancient City for coin and sells sculk parts.",
-      "materials": ["echo shard"],
+      "materials": [
+        "echo shard"
+      ],
       "gate": "The Warden",
       "by": [
         "exile_frontier:residents",
@@ -167,14 +169,14 @@
       ]
     },
     "10": {
-      "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
+      "verb": "Rescue each Reach's stranded Iteration at its keeper's hall: the Horologist (Stillwork), Glassblower (Glassmelt), Lineman (Strikefields) and Lens-grinder (Long Noon) move into Wake Hall's lodge and repair their Reach's exotic gear.",
       "materials": [],
-      "gate": "Each Reach's citadel",
+      "gate": "Defeating each Reach's boss at its keeper's hall",
       "by": [
         "exile_frontier:residents",
         "exile_frontier:reaches"
       ],
-      "status": "designed",
+      "status": "wired",
       "issue": "#1074"
     }
   }

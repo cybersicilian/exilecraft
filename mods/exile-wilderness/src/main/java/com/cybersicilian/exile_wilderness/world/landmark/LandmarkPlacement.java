@@ -61,7 +61,8 @@ public final class LandmarkPlacement extends StructurePlacement {
      * products can't add ten more in one step. */
     record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
                   Optional<HolderSet<Biome>> preferred, String spread, int steerRadius, int steerY,
-                  Optional<ResourceKey<Level>> globe, Optional<Float> bearing, Optional<String> seat) {
+                  Optional<ResourceKey<Level>> globe, Optional<Float> bearing, Optional<String> seat,
+                  Optional<String> stands) {
         static final MapCodec<Params> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
                 Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
@@ -75,7 +76,8 @@ public final class LandmarkPlacement extends StructurePlacement {
                 Codec.INT.optionalFieldOf("steer_y", 64).forGetter(Params::steerY),
                 Level.RESOURCE_KEY_CODEC.optionalFieldOf("globe").forGetter(Params::globe),
                 Codec.FLOAT.optionalFieldOf("bearing").forGetter(Params::bearing),
-                Codec.STRING.optionalFieldOf("seat").forGetter(Params::seat)
+                Codec.STRING.optionalFieldOf("seat").forGetter(Params::seat),
+                Codec.STRING.optionalFieldOf("stands").forGetter(Params::stands)
         ).apply(i, Params::new));
     }
 
@@ -165,7 +167,7 @@ public final class LandmarkPlacement extends StructurePlacement {
 
     private List<ChunkPos> innerPositions(ChunkGeneratorStructureState state) {
         List<ChunkPos> ring = ringPositions(state);
-        if (params.seat().isEmpty() || ring.isEmpty()) {
+        if ((params.seat().isEmpty() && params.stands().isEmpty()) || ring.isEmpty()) {
             return ring;
         }
         RealmSites sites = ExileServices.realmSites();
@@ -173,8 +175,20 @@ public final class LandmarkPlacement extends StructurePlacement {
             Seated s = seated.get(state);
             if (s == null || s.by() != sites) {
                 List<ChunkPos> at = new ArrayList<>(ring);
-                HistorySeats.seat(sites, params.seat().get(), innerRadius, outerRadius).ifPresent(p ->
-                        at.set(0, steer(state, p.at().x(), p.at().z(), state.getLevelSeed())));
+                if (params.seat().isPresent()) {
+                    HistorySeats.seat(sites, params.seat().get(), innerRadius, outerRadius).ifPresent(p ->
+                            at.set(0, steer(state, p.at().x(), p.at().z(), state.getLevelSeed())));
+                } else if (params.stands().isPresent()) {
+                    LandmarkKind kind = LandmarkKind.byId(params.stands().get());
+                    if (kind != null && !kind.stands().isEmpty()) {
+                        List<RealmSites.Placed> matched = HistorySeats.sites(sites, kind.culture.id(), kind.stands(),
+                                innerRadius, outerRadius, at.size());
+                        for (int i = 0; i < matched.size(); i++) {
+                            RealmSites.Placed p = matched.get(i);
+                            at.set(i, steer(state, p.at().x(), p.at().z(), state.getLevelSeed() ^ i));
+                        }
+                    }
+                }
                 s = new Seated(sites, List.copyOf(at));
                 seated.put(state, s);
             }

@@ -140,14 +140,14 @@
       ]
     },
     "10": {
-      "verb": "Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them.",
+      "verb": "Cross a stabilized rift: build a Rift Stabilizer round a fallen Reach rift and feed it laser charge to step into the Stillwork, Glassmelt, Strikefields or Long Noon, and use the landing lodestone to return.",
       "materials": [],
-      "gate": "The Great Flywheel opens the Gearward (Act 10)",
+      "gate": "A formed Rift Stabilizer (exile_frontier:rift_stabilizer) fed by an Enderic Laser",
       "by": [
         "exile_frontier:reaches"
       ],
-      "status": "designed",
-      "issue": "#1081"
+      "status": "built",
+      "notes": "Gear-riding and Reach traversal verbs cut under #2286 lean redraft; the stabilized rift and landing lodestone are Act 10's movement verb."
     }
   }
 }

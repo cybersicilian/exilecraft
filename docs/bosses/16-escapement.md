@@ -16,24 +16,24 @@ timekeeping, and it is correcting you.
 
 ## Summon and arena
 
-**Where.** The Great Dial is the open crown of the Regulator, the Gearward's citadel. It is reached once the
-Governor (see "Citadel mid-boss") falls and the citadel's shield drops under the Reach's pillar rule. The dial is a
-flat round clock face of clockwork plate, radius 24 blocks, floating in open sky. Twelve numerals are inlaid at the
-rim and a raised arbor hub sits at the center (radius 3, 1 block high). A dome of brass ribs rises 30 blocks
-overhead. Its ribs are 8 blocks apart, so wings and gliders still work inside.
+**Where.** The Great Dial is the open crown of the Stillwork's keeper's hall (no citadel shield or mid-boss; cut
+under the lean Reach redraft, #2286 / #3303). The dial is a flat round clock face of clockwork plate, radius 24 blocks,
+floating in open sky. Twelve numerals are inlaid at the rim and a raised arbor hub sits at the center (radius 3, 1
+block high). A dome of brass ribs rises 30 blocks overhead. Its ribs are 8 blocks apart, so wings and gliders still
+work inside.
 
 **The rings.** The dial floor is three concentric rings: inner (radius 3-10), middle (10-17) and outer (17-24). Each
 is built as a Create mechanical bearing contraption, held by a clutch the boss controls, so players riding a ring
-are carried by Create itself (the Reach's own verb, riding turning gears). The rings stay still in phase 1.
+are carried by Create itself. The rings stay still in phase 1.
 
 **The catch ring.** A ring of sprung brass netting hangs 14 blocks under the dial's edge (radius 16-28). It takes no
 fall damage. Gear-lifts at 12, 4 and 8 o'clock carry you back up to the dial in 160 ticks. Falling off costs about
 10 seconds, never your life.
 
-**Summon.** The Winding Key is made at a Create mechanical crafter from the Governor's Arbor, 4 spring steel
-(Tensium) and 2 precision mechanisms. Put it in the keyhole at the arbor and hold use for 100 ticks to wind the
-clock. You hear a ratchet click every 20 ticks and the inlaid hands sweep from 12 back to 12. On the last click the
-arbor opens and the Escapement climbs out of the shaft in 80 ticks. It is untargetable while it climbs and its first
+**Summon.** The Winding Key is made at a Create mechanical crafter from 4 spring steel (Tensium) and 2 precision
+mechanisms. Put it in the keyhole at the arbor and hold use for 100 ticks to wind the clock. You hear a ratchet click
+every 20 ticks and the inlaid hands sweep from 12 back to 12. On the last click the arbor opens and the Escapement
+climbs out of the shaft in 80 ticks. It is untargetable while it climbs and its first
 attack waits 40 ticks after it stands.
 
 **Arena rule.**
@@ -375,29 +375,6 @@ items hang with their motion kept, each drawing its next 20 ticks in amber. Lock
 solo, 360/100, 280/60). In phase 2 the clock walks in its locks and lays Set Strikes, and in phase 3 it lays Tooth Rain
 (`EscapementSetPieces`); both land at release. Still to come: the Great Dial's rings and clutches, the Stopped Moment
 and the mainspring's snap as scenes, the Winders, the hands, the Striking Hour, and the real sounds.
-
-## Citadel mid-boss: The Governor
-
-**What it is.** A flyball governor 5 blocks tall that regulated the Regulator's engines, now running wild. It guards
-the citadel's middle hall, the Governor's Hall (a round room of radius 14), and the citadel's shield drops once it
-falls and enough Reach mobs nearby are killed. Level 88, 2-3 minutes, 2 phases. **Its verb: brake the spin.** It
-spins faster as it is hurt, and the group slows it by pulling brakes together. That is not the Escapement's verb:
-nothing stops, it is held down.
-
-**Model.** Spindle 6×80×6 px; collar 16×6×16 that rides up the spindle as it speeds up; two arms 4×40×4 hinged at
-the top; flyballs 20×20×20; base 24×8×24. 128×64 sheet; the collar's oil ring glows. One entity plus 2 ball parts.
-
-**Attacks.** Flyball Sweep: the balls fly out as it speeds up, a visible ring of radius 3, then 5 at 75% health and
-7 at 50%, from 1 to 2.5 blocks high, 25%. Stand outside the ring or inside it at the spindle (radius under 1.5).
-Throttle Burst: at each speed change a 30-tick steam whistle, then a 6-block knockback, 15%. Ball Toss: 20-tick tell
-(one ball's hinge glows), it throws a ball that rolls straight to the wall, 20%. Phase 2 (50%): its floor turntable
-turns.
-
-**The brakes.** Four brake levers on the hall wall. Pulling two within 60 ticks of each other (two players, or one
-player running between them) clamps the shoes on the collar. For 160 ticks it drops to its slowest speed and the
-collar takes double damage. Then the shoes overheat, and the levers come back 400 ticks later.
-
-**Drops.** The Governor's Arbor (needed for the Escapement's Winding Key), 4 platinum, one rare gem, 2 spring steel.
 
 ## Open questions
 

@@ -1,0 +1,6 @@
+{
+  "name": "Omen of Depth",
+  "effect": "depth",
+  "weight": 7,
+  "min_depth": 1
+}

@@ -7,6 +7,7 @@
   ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "stands": "failed_gate",
     "salt": 1701405813,
     "inner_radius": 600,
     "outer_radius": 3000,

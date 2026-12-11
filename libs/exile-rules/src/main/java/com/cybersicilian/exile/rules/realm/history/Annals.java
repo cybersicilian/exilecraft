@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.realm.history;
 
 import com.cybersicilian.exile.rules.realm.TurnConfig;
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile.rules.artifact.ArtifactRequest;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
@@ -41,11 +42,16 @@ public final class Annals {
     private final Map<Integer, Integer> held = new HashMap<>();
     private final Map<Integer, LandId> siegedAt = new HashMap<>();
     private final Map<Integer, String> heirlooms = new HashMap<>();
-    /** Each heirloom as its making generated it (#1425), its title as {@link #heirlooms} has it. */
+    /** Each heirloom as its making and subsequent moves generated it (#1425, #3278), its title as {@link #heirlooms} has it. */
     private final Map<Integer, ArtifactCard> cards = new HashMap<>();
+    private final Map<Integer, HeirloomRecord> heirloomRecords = new HashMap<>();
     private final Map<Integer, HouseId> keepers = new HashMap<>();
     private final Map<Integer, String> beasts = new HashMap<>();
     private final int yearZero;
+
+    private record HeirloomRecord(Artifact artifact, String maker, String house, HouseId madeHouse, int madeYear,
+                                  List<ArtifactRequest.LifeEvent> life) {
+    }
 
     /**
      * From the records at any turn: genesis for a history told from its start, or the records a live season begins
@@ -83,6 +89,27 @@ public final class Annals {
         return out;
     }
 
+    /**
+     * The ledger facts (maker, house, years, and every deed's actor and place) behind each heirloom's card history, by
+     * artifact id, for {@code Wording.unbacked} checks (#3278).
+     */
+    public Map<Integer, List<String>> cardFacts() {
+        Map<Integer, List<String>> out = new HashMap<>();
+        heirloomRecords.forEach((id, rec) -> {
+            List<String> facts = new ArrayList<>();
+            facts.add(rec.maker());
+            facts.add(rec.house());
+            facts.add(String.valueOf(Math.abs(rec.madeYear())));
+            for (ArtifactRequest.LifeEvent e : rec.life()) {
+                facts.add(e.who());
+                facts.add(e.where());
+                facts.add(String.valueOf(Math.abs(e.year())));
+            }
+            out.put(id, List.copyOf(facts));
+        });
+        return out;
+    }
+
     /** Takes titles told before, over the ones spelled from the records (for the maker's house as it is now). */
     public void recall(Map<Integer, String> told) {
         heirlooms.putAll(told);
@@ -93,14 +120,37 @@ public final class Annals {
      * for its maker's house, which holds it then).
      */
     private void keep(Artifact a) {
+        int turn = a.life().isEmpty() ? 0 : a.life().get(0).turn();
+        keep(a, turn, Optional.empty(), null);
+    }
+
+    private void keepMade(ArtifactMade m) {
+        keep(m.artifact(), m.turn(), Optional.of(m.occasion()), m.where());
+    }
+
+    private void keep(Artifact a, int turn, Optional<Occasion> occasion, LandId where) {
         Person maker = people.get(a.maker().v());
         a.holder().ifPresent(h -> keepers.put(a.id().v(), h));
         HouseId made = maker != null ? maker.house() : a.holder().orElse(null);
-        int turn = a.life().isEmpty() ? 0 : a.life().get(0).turn();
-        var generated = Heirlooms.generate(a, c.seed(), bare(a.maker()),
-                made == null || !houses.containsKey(made.v()) ? "a fallen house" : house(made), -(yearZero + turn / 4));
-        heirlooms.put(a.id().v(), generated.title());
-        cards.put(a.id().v(), ArtifactCard.of(generated));
+        String makerName = bare(a.maker());
+        String houseName = made == null || !houses.containsKey(made.v()) ? "a fallen house" : house(made);
+        int madeYear = -(yearZero + turn / 4);
+        List<ArtifactRequest.LifeEvent> life = new ArrayList<>();
+        if (occasion.isPresent()) {
+            String styledHouse = made == null || !houses.containsKey(made.v()) ? houseName : styled(made);
+            String place = where == null ? "the wilds" : land(where);
+            switch (occasion.get()) {
+                case WEDDING -> life.add(new ArtifactRequest.LifeEvent(ArtifactRequest.Deed.WED, madeYear, styledHouse, place));
+                case VICTORY -> life.add(new ArtifactRequest.LifeEvent(ArtifactRequest.Deed.WAR, madeYear, styledHouse, place));
+                case CORONATION, FOUNDING -> { }
+            }
+        }
+        var titled = Heirlooms.generate(a, c.seed(), makerName, houseName, madeYear);
+        heirlooms.put(a.id().v(), titled.title());
+        HeirloomRecord rec = new HeirloomRecord(a, makerName, houseName, made, madeYear, life);
+        heirloomRecords.put(a.id().v(), rec);
+        var generated = life.isEmpty() ? titled : Heirlooms.generate(a, c.seed(), makerName, houseName, madeYear, life);
+        cards.put(a.id().v(), ArtifactCard.of(generated).titled(titled.title()));
     }
 
     /** Names a holding by its people's word for its rank and its first land (a higher title keeps its de jure land). */
@@ -310,6 +360,7 @@ public final class Annals {
         String it = heirlooms.getOrDefault(m.artifact().v(), "an heirloom");
         HouseId from = keepers.get(m.artifact().v());
         m.to().ifPresentOrElse(h -> keepers.put(m.artifact().v(), h), () -> keepers.remove(m.artifact().v()));
+        recordMove(m, from);
         return switch (m.how()) {
             case SURRENDERED -> it + " passed to " + m.to().map(this::styled).orElse("no one");
             case PLUNDERED -> m.to().map(h -> styled(h) + " carried off " + it)
@@ -319,6 +370,48 @@ public final class Annals {
             case MISHAP -> it + " " + MISHAPS[Math.floorMod(m.artifact().v(), MISHAPS.length)];
             case STOLEN -> it + " was stolen" + m.to().map(h -> " (by " + styled(h) + ", though none could prove it)").orElse("");
         };
+    }
+
+    /** Appends an {@link ArtifactMoved} deed to its heirloom's history card (#3278). */
+    private void recordMove(ArtifactMoved m, HouseId from) {
+        HeirloomRecord rec = heirloomRecords.get(m.artifact().v());
+        if (rec == null) return;
+        int year = -(yearZero + m.turn() / 4);
+        String place = land(m.where());
+        String fromHouse = from == null || !houses.containsKey(from.v()) ? rec.house() : styled(from);
+        String toHouse = m.to().filter(h -> houses.containsKey(h.v())).map(this::styled).orElse("unknown hands");
+        ArtifactRequest.Deed deed;
+        String who;
+        if (m.to().isPresent() && rec.madeHouse() != null && m.to().get().equals(rec.madeHouse()) && !rec.life().isEmpty()) {
+            deed = ArtifactRequest.Deed.RECOVERED;
+            who = toHouse;
+        } else {
+            switch (m.how()) {
+                case PLUNDERED -> {
+                    deed = m.to().isPresent() ? ArtifactRequest.Deed.PLUNDERED : ArtifactRequest.Deed.LOST;
+                    who = m.to().isPresent() ? toHouse : fromHouse;
+                }
+                case STOLEN -> {
+                    deed = ArtifactRequest.Deed.STOLEN;
+                    who = toHouse;
+                }
+                case SURRENDERED, EXTINCTION -> {
+                    deed = m.to().isPresent() ? ArtifactRequest.Deed.TREASURED : ArtifactRequest.Deed.LOST;
+                    who = m.to().isPresent() ? toHouse : fromHouse;
+                }
+                case MISHAP -> {
+                    deed = ArtifactRequest.Deed.LOST;
+                    who = fromHouse;
+                }
+                default -> {
+                    deed = ArtifactRequest.Deed.LOST;
+                    who = fromHouse;
+                }
+            }
+        }
+        rec.life().add(new ArtifactRequest.LifeEvent(deed, year, who, place));
+        var updated = Heirlooms.generate(rec.artifact(), c.seed(), rec.maker(), rec.house(), rec.madeYear(), rec.life());
+        cards.put(m.artifact().v(), ArtifactCard.of(updated).titled(heirlooms.get(m.artifact().v())));
     }
 
     private void learn(RealmEvent e) {
@@ -334,7 +427,7 @@ public final class Annals {
             case WarDeclared w -> wars.put(w.war().id().v(), w.war());
             case BeastWoke w -> beasts.put(w.beast().id().v(), w.beast().kind().replace('_', ' '));
             case EpithetEarned ep -> people.computeIfPresent(ep.person().v(), (k, p) -> p.withEpithet(ep.epithet()));
-            case ArtifactMade a -> keep(a.artifact());
+            case ArtifactMade a -> keepMade(a);
             default -> { }
         }
     }

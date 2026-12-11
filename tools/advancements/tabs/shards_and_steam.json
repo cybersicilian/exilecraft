@@ -173,6 +173,21 @@
       "parent": "bellbronze",
       "required": false
     },
+    "haunt_lantern": {
+      "pillar": "explore",
+      "parent": "grey_metals",
+      "required": false,
+      "icon": "exile_legends:haunt_lantern",
+      "title": "Haunt Lantern",
+      "description": "Frame a soul lantern in silver and glass at the Survey Desk (Exploration 10). Set it at a cleared delve's threshold to rekindle the place deeper each run, and socket up to three carved omens into its frame.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_legends:haunt_lantern",
+          "say": "A Haunt Lantern"
+        }
+      ]
+    },
     "cupel": {
       "pillar": "make",
       "parent": "grey_metals",

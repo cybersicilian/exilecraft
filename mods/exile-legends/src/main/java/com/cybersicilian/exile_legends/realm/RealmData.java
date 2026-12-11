@@ -147,6 +147,11 @@ public final class RealmData extends SavedData {
         return Optional.ofNullable(d.cards.get(artifact)).map(c -> c.titled(d.titles.get(artifact)));
     }
 
+    /** A ledger site's account (its name, dead, fall and Chronicle lines), by site id; empty when untold (#3278). */
+    public static Optional<SiteAccount> siteAccount(MinecraftServer server, int site) {
+        return get(server).made.flatMap(m -> m.accounts().stream().filter(a -> a.site() == site).findFirst());
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("owed", owed);

@@ -26,16 +26,15 @@ and it sings to keep it.
 
 ## Summon and arena
 
-**Where.** The Glass Belfry, the crown of the Chantry (the Prism's citadel, on the largest Mirror Lake). The
-belfry stair opens once the Occultor (below) falls and the citadel's shield drops (the pillar rule: the mid-boss and
-enough Reach mobs killed near it).
+**Where.** The Glass Belfry, the open crown of the Long Noon's keeper's hall (no citadel shield or mid-boss; cut under
+the lean Reach redraft, #2286 / #3303).
 
-**Summon.** The Mended Fork: a Cracked Tuning Fork, the Occultor's Iris, 4 Prismium and 1 starlit crystal at
-CelesTech's assembler. Used on the tuning stone at the Belfry's centre it lodges there and rings; anywhere else it
-fizzles with `Cue.no`, as the Cracked Tuning Fork does. The Prism's sky is always starlit, so it can be used at any
-time. The eight inner mirrors rise from the floor (40 ticks), then the Choir comes down through the dome's open oculus
-over 100 ticks, untargetable, and the bar appears ("The Prism Choir", white, `NOTCHED_10`) for everyone within 40
-blocks. **The fork is spent only on a kill.** If the fight resets, the fork is returned from the tuning stone.
+**Summon.** The Mended Fork: a Cracked Tuning Fork and 4 Prismium at CelesTech's assembler. Used on the tuning stone at
+the Belfry's centre it lodges there and rings; anywhere else it fizzles with `Cue.no`, as the Cracked Tuning Fork does.
+The Long Noon's sky stands at fixed noon, so it can be used at any time. The eight inner mirrors rise from the floor
+(40 ticks), then the Choir comes down through the dome's open oculus over 100 ticks, untargetable, and the bar appears
+("The Prism Choir", white, `NOTCHED_10`) for everyone within 40 blocks. **The fork is spent only on a kill.** If the
+fight resets, the fork is returned from the tuning stone.
 
 **Shape and size.** A round floor of radius 24 in polished Chantry glass under a crystal-lattice dome 22 blocks
 high. The only door is the south arch. Floor lamps light it to level 12.
@@ -379,36 +378,6 @@ targeting; Dissonant's split at 15%.
 (the Solo never overlaps it), the Octave scramble is 1 click per bell over 300 ticks, and the echo bell cap is 1.
 **Eight players:** the Duet becomes a Trio, the Octave scramble is 3 per bell, the echo bell cap is 5, and Solos
 target two players at once.
-
-## Citadel mid-boss: The Occultor
-
-**What it is.** The thing that eclipses the light at the Chantry's gate (named in the roster). It is a dark orb with
-a corona, sitting in the Umbra Nave: a hall 40 blocks long and 16 wide, lit by one fixed beam from a ceiling lens at
-the north end. Level 88, 2-3 minutes, 2 phases. **Its verb: pin its shadow.** Light does not hurt it, and it cannot be
-hurt at all while it drifts. A beam that passes through the orb goes on as its **shadow**, a dark ray in the beam's
-path, and stops where the beam would. Four **shadow pins** (silver plates, 2 by 2, two set in the floor and two in
-the walls) wait along the Nave. When the shadow ray ends on a pin, the Occultor is **pinned**: it stops, its iris
-turns white, and for 100 ticks anything can hurt it. Then it tears free, and that pin goes dull for 400 ticks. The
-group sets the Nave's four mirrors (the same `ChoirMirrorBlock`) ahead of it, so that the beam's path crosses its drift line
-and runs on to a lit pin. That is leading a target with a path set beforehand, an ambush: the light is never held on
-the boss, which is the Keeper of the Meridian's verb (`aether-side-bosses.md`), and nothing is returned, which is the
-Choir's. It teaches the beam rules before the Belfry: mirrors aim, a back face or a block stops the beam, and a player
-standing in the path stops it before it reaches the orb.
-
-**Model.** A stepped sphere: 32×16×32 middle, 24×8×24 above and below, 16×4×16 caps (2 blocks wide, 2.5 tall). It
-has 12 corona rays 2×10×2 (glow, no hitbox) and an iris 8×8×1 on the front that turns to its target. 128×64 sheet;
-ink black #15131C with a silver rim #B8BCC8. One entity, hitbox 2×2.5×2.
-
-**Attacks.** It drifts the Nave's length at 0.15 blocks a tick, so a set path crosses its line only for a moment,
-and the group sets the next one while it is pinned.
-- **Eclipse:** every 300 ticks. Tell: 30 ticks, the corona folds inward with a falling hum. The lens beam and the
-  lamps go out for 60 ticks, and 2 shadow stalkers step out of the dark (cap 4).
-- **Umbral Lash:** tell 20 ticks, the floor darkens along a 3-block-wide line toward a player. Effect: 18%.
-- **Penumbra:** tell 25 ticks, a dark sphere swells around it. It hits everyone within 6 blocks at the end, for 10%.
-- **Phase 2 (50%):** every 200 ticks it pushes one mirror 2 steps off its line. A 20-tick tell shows the pane's
-  path line flickering.
-
-**Drops.** The **Occultor's Iris** (needed for the Mended Fork), 4 platinum, one rare gem and 2 Prismium.
 
 ## Open questions
 

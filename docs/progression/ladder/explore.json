@@ -128,14 +128,14 @@
       "notes": "The places exist; the Moon's ores, structures and loot (a reason to land) are owed. Place on Earth: Stonewood Barrens (Outlands), docs/biomes.md, #2289."
     },
     "10": {
-      "verb": "Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key.",
+      "verb": "Explore the four lean Reaches in any order (2,048 blocks across, one biome each): the Stillwork, the Glassmelt, the Strikefields and the Long Noon, each with its keeper's hall, exotic, stranded Iteration resident and boss key.",
       "materials": [],
-      "gate": "Each Reach's tech gate (#461 to #464)",
+      "gate": "A stabilized rift (exile_frontier:rift_stabilizer)",
       "by": [
         "exile_frontier:reaches"
       ],
-      "status": "designed",
-      "issue": "#1081"
+      "status": "wired",
+      "issue": "#2286"
     }
   }
 }

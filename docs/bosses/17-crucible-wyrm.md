@@ -18,16 +18,15 @@ come up to throw you off.")
 
 ## Summon and arena
 
-**Where.** The Crucible, the drowned harbour behind the Kiln's citadel (the Annealing House, see Citadel mid-boss).
-Its gate opens when the Annealer falls.
+**Where.** The Crucible, the glass-rimmed basin of the Glassmelt's keeper's hall (no citadel shield or mid-boss; cut
+under the lean Reach redraft, #2286 / #3303).
 
-**Summon.** A **Starfire lure**: a bead of kiln glass on a Pyrrhium hook, crafted with the Annealer's Lehr key at the
-citadel's glassworks. Cast it from the Casting Stone at the end of the Strand's pier with a Pyrrhium rod (one hangs
-beside the stone, so nobody needs their own). The line runs out, the reel spins, and the intro runs for 100 ticks: a
-fin line circles the basin once, the head rises at the centre and looks at the pier, and it dives. No damage either
-way during the intro. The rod only casts the lure; the fight never uses it.
+**Summon.** A **Starfire lure**: a bead of kiln glass on a Pyrrhium hook. Cast it from the Casting Stone at the end of
+the Strand's pier with a Pyrrhium rod (one hangs beside the stone, so nobody needs their own). The line runs out, the
+reel spins, and the intro runs for 100 ticks: a fin line circles the basin once, the head rises at the centre and looks
+at the pier, and it dives. No damage either way during the intro. The rod only casts the lure; the fight never uses it.
 
-**Shape.** A round basin, radius 36 (73 across), inside the citadel's sea wall (basalt brick, 12 high).
+**Shape.** A round basin, radius 36 (73 across), inside the hall's sea wall (basalt brick, 12 high).
 
 | Feature | Where | Size | What it is |
 | --- | --- | --- | --- |
@@ -390,42 +389,6 @@ equals its drawn box; the Hollow counter switches to lunges after 30 s on the St
 long, then 60 ticks beached). Phase 2 mixes the bubble into phase one's three; phase 3 is lunge, breath, bubbles and
 lash. Still to come: the ride, the beads as trailing parts, the decks, rafts, bells and Strand, the Twin Breach, the
 Coil, the Roll, the Wake slop, the crabs, and the real sounds.
-
-## Citadel mid-boss
-
-**The Annealer** guards the Annealing House, the Kiln citadel's glassworks, about 3 minutes, 2 phases. A tall knight
-of thick glass panes in a blackened iron frame, a lehr's door for a shield and a glassblower's pipe for a lance (3.5
-blocks tall: torso 20×28×12 px, head 12×12×12, arms 8×24×8, shield 4×28×20, pipe 2×2×48), with four glass tails
-trailing from its back, each a Prince Rupert's drop drawn out to a thread (bulb 6×6×10 and thread 3×3×16, glow
-white-gold; each tail is a small `PartEntity` whose hitbox is those two boxes). The old order built it to tend the
-lehr, the long annealing oven, and the lehr tempered it like a drop: its face can take a hammer, its tails cannot take
-a tap.
-
-**Signature verb: snap its tails.** Its tempered front shrugs off hits from within 90° of where it faces (10% damage).
-A hit on a tail from anywhere, melee or shot, bursts it and the limb it feeds in a puff of glass dust: the lance tail
-takes the lance thrust, the shield tail the shield bash, each leg tail slows it by 25% (both gone, no tail sweep), and
-each tail lost adds 25% to the damage it takes, so with all four gone it takes full damage and any hit staggers it. It
-turns to face whoever hit it last at 6° a tick, so one player holds its face while another works behind it. Its arena
-is the lehr hall (31×15, ceiling 9): the lehr runs down the north wall as cover, and two rows of cooling racks stand
-as unbreakable pillars. No machinery to work, no water to throw.
-
-**Attacks.** Lance thrust (20-tick wind-up, a 6-block line, 25%); shield bash (20 ticks of the shield drawn back with a
-glass creak, a 3-block cone ahead, 20%, pushing along the hall, never into a wall); tail sweep (20 ticks: it plants its
-pipe and its tails rise and glow, then whip a 4-block ring behind it, 15%; step in past the bulbs or jump it); pane wall
-(30 ticks of glowing floor seams, then a wall of glass panes 5 wide that blocks a route for 200 ticks and shatters on 3
-hits). Phase 2 (half health): it backs into the lehr's mouth for 60 ticks (no attacks, the oven roars) and comes out
-with every tail whole and turning at 9° a tick, then breaks its shield (or, shield tail gone, its chest panes) into four
-shards that orbit it and fire at whoever stands behind it (20-tick glint tell, 10%), so the tail-snapper needs a guard.
-
-**Why not water or dampers.** The idea list gave the Annealer a heat-then-quench verb, but the Foundry Keeper
-quenches and the Slag Regent cranks flue dampers shut, so the Annealer takes glass's other trick, the Rupert's drop:
-hard at the head, gone at a tap on the tail.
-
-**Drops.** The Lehr key (opens the Crucible's gate and goes into the Starfire lure), 3-5 Kiln beads, 2-4 platinum
-coins, a mythic gem, kiln-glaze lining parts. Dissonant adds a third phase at a quarter health: snapped tails regrow
-one at a time every 20 s, each stump glinting white-gold for 40 ticks before it re-forms; Hollow learns "snap from
-behind and it backs into you": after its first lost tail, any hit from behind makes it step back 3 blocks (15-tick
-tell, its tails curl in with a glass creak, 12%).
 
 ## Open questions
 

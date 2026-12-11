@@ -2,8 +2,8 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:translucent",
   "textures": {
-    "particle": "minecraft:block/purple_stained_glass",
-    "all": "minecraft:block/purple_stained_glass"
+    "particle": "exile_frontier:block/rift",
+    "all": "exile_frontier:block/rift"
   },
   "elements": [
     {

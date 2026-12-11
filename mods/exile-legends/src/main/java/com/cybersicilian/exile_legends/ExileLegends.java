@@ -51,7 +51,9 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.heat.HeatInit.init(modBus);
         com.cybersicilian.exile_legends.wanderers.WanderersInit.init(modBus);
         com.cybersicilian.exile_legends.emporium.EmporiumInit.init(modBus);   // Rhev Boul's Emporium (docs/emporium.md)
+        com.cybersicilian.exile_legends.heirloom.HeirloomInit.init(modBus);   // found realm heirlooms with assembled sprites (#3286)
         com.cybersicilian.exile_legends.delve.DelveInit.init();   // the history's delves and their interiors (#2344)
+        com.cybersicilian.exile_legends.haunt.HauntInit.init(modBus);   // Haunt Lanterns, omens and repeatable delve runs (#3240)
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(ChronicleTemplates.INSTANCE));

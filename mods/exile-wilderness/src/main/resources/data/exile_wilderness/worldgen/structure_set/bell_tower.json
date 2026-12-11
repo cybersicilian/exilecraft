@@ -1,7 +1,13 @@
 {
-  "structures": [{ "structure": "exile_wilderness:bell_tower", "weight": 1 }],
+  "structures": [
+    {
+      "structure": "exile_wilderness:bell_tower",
+      "weight": 1
+    }
+  ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "stands": "bell_tower",
     "salt": 1701405830,
     "inner_radius": 2000,
     "outer_radius": 4200,

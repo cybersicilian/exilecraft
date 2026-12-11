@@ -45,7 +45,7 @@ superbwarfare,superbwarfare:cemented_carbide_barrel,Cemented Carbide Barrel,item
 superbwarfare,superbwarfare:cemented_carbide_block,Cemented Carbide Block,block,9,nine ingots,superbwarfare:vehicle_assembling_table,smithing,,keep,none,,
 superbwarfare,superbwarfare:cemented_carbide_hammer,Cemented Carbide Hammer,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_hoe,Cemented Carbide Hoe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
-superbwarfare,superbwarfare:cemented_carbide_ingot,Cemented Carbide Ingot,item,9,"sintered: raw carbide powder fired under argon in the plasma arc furnace (#1080)",celestech:plasma_arc_furnace,engineering,,keep,none,,"tungsten carbide, the drill-bit metal; the towers' and tanks' armor metal"
+superbwarfare,superbwarfare:cemented_carbide_ingot,Cemented Carbide Ingot,item,9,"sintered: raw carbide powder fired under argon in the Sintering Furnace multiblock (#3294)",exile_core:sintering_furnace,engineering,,keep,none,,"tungsten carbide, the drill-bit metal; the towers' and tanks' armor metal"
 superbwarfare,superbwarfare:cemented_carbide_pickaxe,Cemented Carbide Pickaxe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_shovel,Cemented Carbide Shovel,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_spring,Cemented Carbide Spring,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns

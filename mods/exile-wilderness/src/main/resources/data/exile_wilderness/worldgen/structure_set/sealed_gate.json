@@ -8,6 +8,7 @@
   ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "stands": "sealed_gate",
     "salt": 1701405821,
     "inner_radius": 5400,
     "outer_radius": 7800,

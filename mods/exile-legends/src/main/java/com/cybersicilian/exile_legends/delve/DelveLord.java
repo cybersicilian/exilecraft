@@ -14,13 +14,15 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
  * up a head taller, three times as hard to put down, armoured by the grave and hard to shove, with their name shown
  * over them. Draft numbers under rule 10; tune in play.
  */
-final class DelveLord {
+public final class DelveLord {
     private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "delve_lord");
+    /** Persistent data flag set on crowned delve lords so Haunts drop carved omens when they fall (#3240). */
+    public static final String LORD_TAG = "exile_legends:delve_lord";
 
     private DelveLord() {
     }
 
-    static void crown(Mob mob) {
+    public static void crown(Mob mob) {
         add(mob, Attributes.MAX_HEALTH, 2.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(mob, Attributes.SCALE, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(mob, Attributes.ARMOR, 6.0, AttributeModifier.Operation.ADD_VALUE);
@@ -28,6 +30,7 @@ final class DelveLord {
         add(mob, Attributes.ATTACK_DAMAGE, 3.0, AttributeModifier.Operation.ADD_VALUE);
         mob.setHealth(mob.getMaxHealth());
         mob.setCustomNameVisible(true);
+        mob.getPersistentData().putBoolean(LORD_TAG, true);
     }
 
     private static void add(Mob mob, Holder<Attribute> attribute, double amount, AttributeModifier.Operation op) {
