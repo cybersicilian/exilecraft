@@ -40,6 +40,15 @@
     {
       "id": "exile_frontier:dissonance",
       "required": false
-    }
+    },
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:shoals",
+    "exile_wilderness:ice_shelf",
+    "exile_wilderness:trench",
+    "exile_wilderness:vent_field",
+    "exile_wilderness:sargasso",
+    "exile_wilderness:salt_marsh",
+    "exile_wilderness:tidal_flats",
+    "exile_wilderness:black_sand_coast"
   ]
 }

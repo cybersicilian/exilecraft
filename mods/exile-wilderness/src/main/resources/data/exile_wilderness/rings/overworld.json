@@ -57,6 +57,15 @@
       "exile_wilderness:obsidian_flows": "terralith:volcanic_crater",
       "exile_wilderness:titans_rest": "terralith:arid_highlands",
       "exile_wilderness:barrier_reef": "minecraft:warm_ocean",
+      "exile_wilderness:kelp_forest": "minecraft:cold_ocean",
+      "exile_wilderness:shoals": "minecraft:ocean",
+      "exile_wilderness:ice_shelf": "minecraft:frozen_ocean",
+      "exile_wilderness:trench": "minecraft:deep_ocean",
+      "exile_wilderness:vent_field": "minecraft:deep_lukewarm_ocean",
+      "exile_wilderness:sargasso": "minecraft:lukewarm_ocean",
+      "exile_wilderness:salt_marsh": "minecraft:beach",
+      "exile_wilderness:tidal_flats": "minecraft:beach",
+      "exile_wilderness:black_sand_coast": "minecraft:snowy_beach",
       "exile_frontier:dissonance": "minecraft:dark_forest"
     }
   },

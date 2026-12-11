@@ -168,6 +168,16 @@ the other pebbles (#3272).
 
 ### 3c. Sea and coast (#1667)
 
+**Built (#1667, 2026-12-11, uncompiled):** all nine as data, written by `mods/exile-wilderness/tools/gen_sea_biomes.py`.
+Each is palette-only and tagged ocean or beach, so the sea's slot sharing (#1782) deals it in on its `like` water, one an
+ecoregion: Kelp Forest on cold ocean, Shoals on ocean, Ice Shelf on frozen ocean, Trench on deep ocean, Vent Field on
+deep lukewarm ocean, Sargasso on lukewarm ocean, Salt Marsh and Tidal Flats on beach, Black Sand Coast on snowy beach.
+Features and spawns start from that water's own; sea floors are disks of their own ground, the Vent Field has tuff and
+basalt smokers crowned with magma and the fumarole in its floor, the Ice Shelf freezes solid with fishing holes cut
+after the freeze. Tide's saltwater fish bite in all nine by Tide's tags. Stand-ins until their issues land: each
+biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese nodules, sargassum and a deeper Trench
+#3349, glasswort and soda ash #3350, black sand and iron sand #3351. Lens tour `sea-biomes`.
+
 | Biome | Where | The one thing it gives | Plugs into | New blocks |
 |---|---|---|---|---|
 | **Kelp Forest** | Cold and temperate shallows | Giant kelp to the surface; its ash gives iodine | Chemistry (chemistry-early.md), fishing | Giant kelp |

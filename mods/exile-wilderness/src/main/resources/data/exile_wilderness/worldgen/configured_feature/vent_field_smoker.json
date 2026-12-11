@@ -1,0 +1,52 @@
+{
+  "type": "minecraft:block_column",
+  "config": {
+    "direction": "up",
+    "prioritize_tip": true,
+    "allowed_placement": {
+      "type": "minecraft:matching_fluids",
+      "fluids": "minecraft:water"
+    },
+    "layers": [
+      {
+        "height": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 2,
+          "max_inclusive": 6
+        },
+        "provider": {
+          "type": "minecraft:weighted_state_provider",
+          "entries": [
+            {
+              "weight": 2,
+              "data": {
+                "Name": "minecraft:tuff"
+              }
+            },
+            {
+              "weight": 2,
+              "data": {
+                "Name": "minecraft:basalt"
+              }
+            },
+            {
+              "weight": 1,
+              "data": {
+                "Name": "minecraft:smooth_basalt"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "height": 1,
+        "provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:magma_block"
+          }
+        }
+      }
+    ]
+  }
+}

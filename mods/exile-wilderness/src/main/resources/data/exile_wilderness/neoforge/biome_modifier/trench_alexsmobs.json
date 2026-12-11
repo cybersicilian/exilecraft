@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:trench",
+  "spawners": [
+    {
+      "type": "alexsmobs:blobfish",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 6
+    },
+    {
+      "type": "alexsmobs:frilled_shark",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 2
+    },
+    {
+      "type": "alexsmobs:giant_squid",
+      "maxCount": 1,
+      "minCount": 1,
+      "weight": 1
+    }
+  ]
+}

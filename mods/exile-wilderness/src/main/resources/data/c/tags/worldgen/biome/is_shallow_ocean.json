@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:barrier_reef"
+    "exile_wilderness:barrier_reef",
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:shoals"
   ]
 }

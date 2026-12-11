@@ -2,6 +2,12 @@
   "replace": false,
   "values": [
     "exile_wilderness:boundary_sea",
-    "exile_wilderness:barrier_reef"
+    "exile_wilderness:barrier_reef",
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:shoals",
+    "exile_wilderness:ice_shelf",
+    "exile_wilderness:trench",
+    "exile_wilderness:vent_field",
+    "exile_wilderness:sargasso"
   ]
 }

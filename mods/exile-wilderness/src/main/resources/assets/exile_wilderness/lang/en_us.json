@@ -791,5 +791,14 @@
   "item.exile_wilderness.oak_gall": "Oak Gall",
   "block.exile_wilderness.reindeer_lichen": "Reindeer Lichen",
   "item.exile_wilderness.termite_clay": "Termite Clay",
-  "item.exile_wilderness.cork": "Cork"
+  "item.exile_wilderness.cork": "Cork",
+  "biome.exile_wilderness.kelp_forest": "Kelp Forest",
+  "biome.exile_wilderness.shoals": "Shoals",
+  "biome.exile_wilderness.ice_shelf": "Ice Shelf",
+  "biome.exile_wilderness.trench": "Trench",
+  "biome.exile_wilderness.vent_field": "Vent Field",
+  "biome.exile_wilderness.sargasso": "Sargasso",
+  "biome.exile_wilderness.salt_marsh": "Salt Marsh",
+  "biome.exile_wilderness.tidal_flats": "Tidal Flats",
+  "biome.exile_wilderness.black_sand_coast": "Black Sand Coast"
 }

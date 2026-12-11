@@ -16,6 +16,7 @@
     {
       "id": "#exile_frontier:fishing/warm",
       "required": false
-    }
+    },
+    "exile_wilderness:shoals"
   ]
 }

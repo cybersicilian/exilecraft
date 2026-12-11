@@ -38,6 +38,15 @@
     "exile_wilderness:lichen_woodland",
     "exile_wilderness:outwash_plain",
     "exile_wilderness:obsidian_flows",
-    "exile_wilderness:titans_rest"
+    "exile_wilderness:titans_rest",
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:shoals",
+    "exile_wilderness:ice_shelf",
+    "exile_wilderness:trench",
+    "exile_wilderness:vent_field",
+    "exile_wilderness:sargasso",
+    "exile_wilderness:salt_marsh",
+    "exile_wilderness:tidal_flats",
+    "exile_wilderness:black_sand_coast"
   ]
 }
