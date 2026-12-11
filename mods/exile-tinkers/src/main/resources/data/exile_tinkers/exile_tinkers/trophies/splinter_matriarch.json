@@ -8,6 +8,7 @@
   "boss": "exile_frontier:splinter_matriarch",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:brood_glass",
+  "trait": "exile_tinkers:marking",
   "archetype": "summoning",
   "rung": 2
 }

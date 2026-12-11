@@ -1,0 +1,145 @@
+package com.cybersicilian.exile_tinkers.trophy;
+
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.act0.TinkersParts;
+import com.cybersicilian.exile_tinkers.registry.TinkersItems;
+import com.cybersicilian.exile_tinkers.vise.Vise;
+import com.cybersicilian.exile_tinkers.vise.ViseBlockEntity;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
+import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.SlotType;
+import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
+import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+
+/**
+ * The Starforge transfer (Act 11, #2987): setting the Starforge Plate on a gunsmith's vise lets a smith lift one
+ * trophy part's modifier onto a tool of another archetype for one Echo Glass, without spending an upgrade slot or
+ * consuming the trophy part, and refuses a second transfer onto the same tool or a same-archetype transfer.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class StarforgeGameTest {
+    private static final ModifierId DISPLACE = new ModifierId(ExileTinkers.id("displace"));
+    private static final ModifierId BRIGHT = new ModifierId(ExileTinkers.id("bright"));
+    private static final ModifierId TOLLING = new ModifierId(ExileTinkers.id("tolling"));
+
+    private StarforgeGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void starforgeLiftsOneTrophyModifierAndRefusesSecond(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("exile_frontier")) {
+            helper.succeed();
+            return;
+        }
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
+        smith.getInventory().clearContent();
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+
+        ItemStack sword = buildWoodenSword(helper);
+        int freeSlotsBefore = ToolStack.from(sword).getFreeSlots(SlotType.UPGRADE);
+        ItemStack rangedTrophy = TinkersParts.part(ResourceLocation.parse("tconstruct:bow_limb"), "exile_tinkers:gale_brass");
+        ItemStack magicTrophy = TinkersParts.part(ExileTinkers.id("focus_crystal"), "exile_tinkers:choir_prism");
+        helper.assertFalse(rangedTrophy.isEmpty(), "Gale Brass bow limb trophy builds");
+        helper.assertFalse(magicTrophy.isEmpty(), "Choir Prism focus crystal trophy builds");
+
+        // Plain vise refuses laying a cross-archetype trophy part that has no slot on a sword.
+        helper.assertTrue(vise.clamp(smith, sword), "vise clamps the sword");
+        helper.assertFalse(vise.lay(smith, rangedTrophy.copy()), "plain vise does not accept cross-archetype trophy");
+
+        // Upgrade the vise with the Archon's Starforge Plate.
+        ItemStack plate = new ItemStack(TinkersItems.STARFORGE_PLATE.get());
+        helper.assertTrue(vise.setStarforge(smith, plate), "Starforge Plate upgrades the vise");
+        helper.assertTrue(plate.isEmpty(), "Starforge Plate is consumed on install");
+        helper.assertTrue(vise.isStarforge(), "vise is now a Starforge");
+
+        // Without Echo Glass, the strike refuses cleanly and keeps the trophy laid.
+        helper.assertTrue(vise.lay(smith, rangedTrophy.copy()), "Starforge accepts the ranged trophy on a melee sword");
+        helper.assertFalse(vise.strike(smith), "strike refuses without Echo Glass");
+        helper.assertFalse(StarforgeTransfer.isStarforged(vise.clamped()), "sword is not starforged without fuel");
+
+        // With Echo Glass, the strike lifts Displace as a free upgrade, consumes 1 Echo Glass, and returns the trophy.
+        smith.getInventory().add(new ItemStack(TinkersItems.ECHO_GLASS.get(), 2));
+        helper.assertTrue(vise.strike(smith), "strike lifts the ranged trophy modifier onto the melee sword");
+        ToolStack lifted = ToolStack.from(vise.clamped());
+        helper.assertTrue(lifted.getModifierLevel(DISPLACE) >= 1, "sword gained Displace from Gale Brass");
+        helper.assertTrue(lifted.getFreeSlots(SlotType.UPGRADE) == freeSlotsBefore, "Starforge transfer spends no upgrade slot");
+        helper.assertTrue(StarforgeTransfer.isStarforged(vise.clamped()), "sword carries exile_tinkers:starforged");
+        helper.assertTrue(countItem(smith, TinkersItems.ECHO_GLASS.get()) == 1, "one Echo Glass was consumed");
+        helper.assertTrue(hasStack(smith, rangedTrophy), "the trophy part was kept and returned to the smith");
+
+        // A second transfer onto the same tool is refused and spends no Echo Glass.
+        helper.assertTrue(vise.lay(smith, magicTrophy.copy()), "second trophy can be laid on the Starforge");
+        helper.assertFalse(vise.strike(smith), "Starforge refuses a second transfer onto an already-starforged tool");
+        helper.assertTrue(ToolStack.from(vise.clamped()).getModifierLevel(BRIGHT) == 0, "second modifier was not added");
+        helper.assertTrue(countItem(smith, TinkersItems.ECHO_GLASS.get()) == 1, "no Echo Glass spent on refusal");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void starforgeRefusesSameArchetype(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("exile_frontier")) {
+            helper.succeed();
+            return;
+        }
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
+        smith.getInventory().clearContent();
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        helper.assertTrue(vise.setStarforge(smith, new ItemStack(TinkersItems.STARFORGE_PLATE.get())),
+                "Starforge Plate upgrades the vise");
+
+        ItemStack sword = buildWoodenSword(helper);
+        ItemStack meleeTrophy = TinkersParts.part(ResourceLocation.parse("tconstruct:hammer_head"), "exile_tinkers:tolling_bell");
+        helper.assertFalse(meleeTrophy.isEmpty(), "Tolling Bell hammer head trophy builds");
+
+        smith.getInventory().add(new ItemStack(TinkersItems.ECHO_GLASS.get(), 1));
+        helper.assertTrue(vise.clamp(smith, sword), "vise clamps the melee sword");
+        helper.assertTrue(vise.lay(smith, meleeTrophy.copy()), "Starforge lays the melee trophy for checking");
+        helper.assertFalse(vise.strike(smith), "Starforge refuses a same-archetype transfer");
+        helper.assertTrue(ToolStack.from(vise.clamped()).getModifierLevel(TOLLING) == 0, "Tolling was not added to a melee sword");
+        helper.assertFalse(StarforgeTransfer.isStarforged(vise.clamped()), "same-archetype refusal does not mark starforged");
+        helper.assertTrue(countItem(smith, TinkersItems.ECHO_GLASS.get()) == 1, "no Echo Glass spent on same-archetype refusal");
+        helper.succeed();
+    }
+
+    private static ItemStack buildWoodenSword(GameTestHelper helper) {
+        Item sword = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:sword"));
+        helper.assertTrue(sword instanceof IModifiable, "tconstruct:sword is a Tinkers tool");
+        MaterialVariant wood = MaterialVariant.of(MaterialVariantId.parse("tconstruct:wood"));
+        return ToolBuildHandler.buildItemFromMaterials((IModifiable) sword, new MaterialNBT(List.of(wood, wood, wood)));
+    }
+
+    private static int countItem(ServerPlayer player, Item item) {
+        int count = 0;
+        for (ItemStack s : player.getInventory().items) {
+            if (s.is(item)) count += s.getCount();
+        }
+        return count;
+    }
+
+    private static boolean hasStack(ServerPlayer player, ItemStack target) {
+        for (ItemStack s : player.getInventory().items) {
+            if (!s.isEmpty() && ItemStack.isSameItemSameComponents(s, target)) return true;
+        }
+        return false;
+    }
+}

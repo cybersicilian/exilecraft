@@ -1,0 +1,17 @@
+[package]
+name = "annal-std-building"
+description = "Standard pack: a settlement's building works, laid step by step from its stores, planned by need, caught up in bulk. No setting."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 4
+may = ["annal-det", "annal-store", "annal-model", "annal-sim"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }
+annal-sim = { path = "../annal-sim" }

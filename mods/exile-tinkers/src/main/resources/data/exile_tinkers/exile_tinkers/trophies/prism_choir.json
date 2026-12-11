@@ -8,6 +8,7 @@
   "boss": "exile_frontier:prism_choir",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:choir_prism",
+  "trait": "exile_tinkers:bright",
   "archetype": "magic",
   "rung": 10
 }

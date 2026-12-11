@@ -315,9 +315,12 @@ w("data/exile_core/tags/item/cordage.json", {"replace": False, "values": ["#c:st
 w(f"data/{NS}/tags/block/yields_plant_fibre.json", {"values": [
   "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
 # A bare knapped blade cuts fibre and so whittles: the first handle needs no handle (#1356).
+# Artefact refs (#exile_tinkers:artefacts/<form>) are layered on by tools/progression/artefact_items.py; keep them.
+_ours = lambda v: (v if isinstance(v, str) else v.get("id", "")).startswith(f"#{NS}:artefacts/")
 w(f"data/{NS}/tags/item/fibre_cutters.json", {"values": [f"#{NS}:bare_blades",
   "tconstruct:dagger", "tconstruct:sword", "tconstruct:cleaver", "tconstruct:scythe", "tconstruct:kama",
-  "#minecraft:swords", {"id": "#c:tools/knife", "required": False}]})
+  "#minecraft:swords", {"id": "#c:tools/knife", "required": False}]
+  + [v for v in read(f"data/{NS}/tags/item/fibre_cutters.json", {"values": []}).get("values", []) if _ours(v)]})
 cutter = {"condition": "minecraft:match_tool", "predicate": {"items": f"#{NS}:fibre_cutters"}}
 grass = {"condition": "mantle:block_tag", "tag": f"{NS}:yields_plant_fibre"}
 w(f"data/{NS}/loot_modifiers/plant_fibre.json", {"type": "mantle:add_entry",

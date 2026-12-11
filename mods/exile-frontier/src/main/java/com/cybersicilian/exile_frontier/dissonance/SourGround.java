@@ -92,12 +92,20 @@ public final class SourGround {
             p -> new ChimeLilyBlock(MobEffects.NIGHT_VISION, 5.0F, p), BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak().sound(SoundType.AMETHYST_CLUSTER)
                     .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY).lightLevel(s -> 3));
+    /** Shardglass crystal clusters growing on Dissonance ground and heart hollows (#3296): mine for Shardglass. */
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> SHARDGLASS_CLUSTER =
+            BLOCKS.registerBlock("shardglass_cluster",
+                    p -> new net.minecraft.world.level.block.AmethystClusterBlock(7.0F, 3.0F, p),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).forceSolidOn().noOcclusion()
+                            .strength(1.5F).sound(SoundType.AMETHYST_CLUSTER).requiresCorrectToolForDrops()
+                            .lightLevel(s -> 5).pushReaction(PushReaction.DESTROY));
 
     public static final DeferredItem<BlockItem> SOUR_SOIL_ITEM = ITEMS.registerSimpleBlockItem(SOUR_SOIL);
     public static final DeferredItem<BlockItem> SOUR_TURF_ITEM = ITEMS.registerSimpleBlockItem(SOUR_TURF);
     public static final DeferredItem<BlockItem> SOUR_STONE_ITEM = ITEMS.registerSimpleBlockItem(SOUR_STONE);
     public static final DeferredItem<BlockItem> BELLBRONZE_EDGING_ITEM = ITEMS.registerSimpleBlockItem(BELLBRONZE_EDGING,
             new Item.Properties());
+    public static final DeferredItem<BlockItem> SHARDGLASS_CLUSTER_ITEM = ITEMS.registerSimpleBlockItem(SHARDGLASS_CLUSTER);
 
     public static final Supplier<SourGroundFeature> SOUR_GROUND = FEATURES.register("sour_ground",
             () -> new SourGroundFeature(NoneFeatureConfiguration.CODEC));
@@ -123,6 +131,7 @@ public final class SourGround {
         event.accept(SOUR_TURF_ITEM.get());
         event.accept(SOUR_STONE_ITEM.get());
         event.accept(BELLBRONZE_EDGING_ITEM.get());
+        event.accept(SHARDGLASS_CLUSTER_ITEM.get());
     }
 
     /**

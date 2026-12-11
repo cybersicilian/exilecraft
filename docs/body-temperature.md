@@ -18,8 +18,8 @@ Every two seconds the body reads:
 | Layers | each worn armour slot, each clothes or cloak place | +3 °C against the cold, +1.5 °C toward the heat |
 | Pips | `Resistances.lands(COLD)` and `lands(FIRE)` (clothes, armour, affinities) | scale the strain |
 | Fire | a lit `#exile_core:room_heat` block (fire, campfire, furnace, forge) within 3 blocks | +20 °C, and you thaw three times faster |
-| Warm inside | a Warm Belly dish, or a drink in `#exile_core:body/warming_drinks` (herb tea, hot cocoa) for 3 minutes | +10 °C |
-| Cool inside | a drink in `#exile_core:body/cooling_drinks` (melon juice) for 3 minutes | -10 °C |
+| Warm inside | a Warm Belly dish, or a drink in `#exile_core:body/warming_drinks` (teas, coffees, hot cocoa, spiced ciders, broths across pack mods) for 3 minutes | +10 °C |
+| Cool inside | a drink in `#exile_core:body/cooling_drinks` (juices, cocktails, iced coffee, milk tea, smoothies, milkshakes, popsicles, ice cream across pack mods) for 3 minutes | -10 °C |
 | Wet | in water or rain, and for a minute after (drying three times faster at a fire) | -8 °C |
 
 Felt air below **-10 °C** chills, above **34 °C** overheats. A temperate winter (about -4 °C) and shade anywhere ask

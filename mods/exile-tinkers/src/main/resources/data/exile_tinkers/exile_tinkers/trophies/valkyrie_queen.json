@@ -12,6 +12,7 @@
   "boss": "aether:valkyrie_queen",
   "part": "tconstruct:small_blade",
   "material": "exile_tinkers:valkyrie_silver",
+  "trait": "exile_tinkers:unmoored",
   "archetype": "melee",
   "rung": 6
 }

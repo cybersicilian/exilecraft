@@ -1,6 +1,797 @@
 {
   "replace": false,
   "values": [
-    {"id": "farmersdelight:melon_juice", "required": false}
+    {
+      "id": "alexscaves:chocolate_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:purple_soda_bottle",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetberry_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vanilla_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "beachparty:cocoa_cocktail",
+      "required": false
+    },
+    {
+      "id": "beachparty:coconut_cocktail",
+      "required": false
+    },
+    {
+      "id": "beachparty:honey_cocktail",
+      "required": false
+    },
+    {
+      "id": "beachparty:melon_cocktail",
+      "required": false
+    },
+    {
+      "id": "beachparty:pumpkin_cocktail",
+      "required": false
+    },
+    {
+      "id": "beachparty:sweetberries_cocktail",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:sea_pickle_juice",
+      "required": false
+    },
+    {
+      "id": "createcafe:apple_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:avocado_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:banana_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:banana_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:blackberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:blueberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:caramel_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:coconut_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:coconut_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:durian_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:fig_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:grape_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:iced_coffee_milk",
+      "required": false
+    },
+    {
+      "id": "createcafe:kiwi_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:lavender_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:lemon_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:lychee_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:mango_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:orange_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:oreo_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:peach_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:persimmon_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:pineapple_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:pomegranate_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:pumpkin_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:raspberry_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:raspberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:strawberry_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:strawberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:sweetberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:watermelon_milk_tea",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:ice_cream",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemonade",
+      "required": false
+    },
+    {
+      "id": "dndesires:chocolate_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:glowberry_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:pumpkin_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:strawberry_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:vanilla_milkshake",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:apple_juice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cranberry_juice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:glow_berry_juice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_berry_juice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:glided_divine_ice_cream",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:goodberry_juice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:holy_milkshake",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:permafrost_popsicle",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:pumpkin_juice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:melon_juice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:melon_popsicle",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:bellini_cocktail",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_popsicle",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_popsicle",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_milkshake",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_juice",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew_sorbet_delight",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew_sorbet_scoop",
+      "required": false
+    },
+    {
+      "id": "garnished:chorus_cocktail",
+      "required": false
+    },
+    {
+      "id": "garnished:illuminating_cocktail",
+      "required": false
+    },
+    {
+      "id": "garnished:rosy_cocktail",
+      "required": false
+    },
+    {
+      "id": "goetydelight:grape_slush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ominous_ice_cream",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applepopsicleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:applesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:caramelicecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:carrotjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chocolateicecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chorusjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:choruspopsicleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:chorussmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:glowberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:glowberrypopsicleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:glowberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:melonpopsicleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:melonsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:p8juiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sweetberrypopsicleitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodcore:sweetberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:apricotjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:apricotsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:bananajuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:bananasmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blackberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blackberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blueberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:blueberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:candleberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:candleberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cantaloupesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cherryicecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cherryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cherrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cherrysodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:chocolatemilkshakeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:colasodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:cranberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:datejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:datesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:durianjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:duriansmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:elderberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:elderberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:figjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:figsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:gingersodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:gooseberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:gooseberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:grapejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:grapesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:grapesodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:greengrapejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:greengrapesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:guavajuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:guavasmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:huckleberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:huckleberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:juniperberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:juniperberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:kiwismoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lemonlimesodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lemonsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:limejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:limesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lycheejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:lycheesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mangojuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mangosmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mintchocolatechipicecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mochaicecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mulberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:mulberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:neapolitanicecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:nuttoppedicecreamitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:orangesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:orangesodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:papayajuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:papayasmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pawpawjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pawpawsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:peachjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:peachsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pearsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:persimmonjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:persimmonsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pineapplejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pineapplesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:plumjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:plumsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pomegranatejuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pomegranatesmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:rambutanjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:rambutansmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:raspberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:raspberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:rootbeersodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sorbetitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:soursopjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:soursopsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:strawberryjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:strawberrysmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:strawberrysodaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:tamarindjuiceitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:tamarindsmoothieitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:vanillaicecreamitem",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:apple_ice_cream",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_ice_cream",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:glow_berry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:milk_ice_cream",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:sour_crystal_crabapple_ice_cream",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:sweet_berry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:glacier_popsicle",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:phytochemical_juice",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:torchberry_juice",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:milk_tea_ube",
+      "required": false
+    },
+    {
+      "id": "vinery:red_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:red_jungle_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:red_savanna_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:red_taiga_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:white_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:white_jungle_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:white_savanna_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:white_taiga_grapejuice",
+      "required": false
+    }
   ]
 }

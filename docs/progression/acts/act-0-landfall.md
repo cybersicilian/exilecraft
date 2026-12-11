@@ -1,7 +1,8 @@
 # Act 0 node map: Landfall (2026-11-30)
 
 The core steps through Act 0 as advancement nodes, ending on the act's **capstone**, and how the act hands over to
-Act 1. Sources: `tools/advancements/tabs/landfall.json` (41 nodes), the first hour
+Act 1. Sources: `tools/advancements/tabs/landfall.json` (72 nodes: 47 guide nodes and 25 core-route nodes, see
+[Now: the core route](#now-the-core-route-2026-12-11)), the first hour
 ([act0-first-hour.md](../../act0-first-hour.md)), the Act 0 ladder row of every pillar ([ladder.md](../ladder.md)).
 Advancements are record only (rule 12, [advancements.md](../advancements.md)): no node gates anything; the required
 nodes decide when the player's act turns.
@@ -101,6 +102,46 @@ flowchart LR
 
   classDef side stroke-dasharray: 4 3,color:#888
 ```
+
+## Now: the core route (2026-12-11)
+
+Since the core route landed (#3228, `tools/stages/spine.json`, commits 218c9001, 4b1cf09f, 3ab263d3), the act turns
+on the 25 `route_*` nodes, which are the tab's only `required` ones; the guide nodes below are all optional now and
+each route step points at one or more of them as its ways. The "Req" column below is the design before the route
+(2026-11-30 to 12-02); read it as "the guide node for a core step". Every Act 0 step has a way that exists in the pack
+(no `{"new": ...}` way is left in Act 0).
+
+| # | Core step (`route_*`) | Ways (guide nodes) |
+| --- | --- | --- |
+| 1 | awake | awake |
+| 2 | hands | hands, foraging/herbs |
+| 3 | edge | edge |
+| 4 | stump | stump |
+| 5 | cordage | twist |
+| 6 | first_tool | hafted, bound, spear |
+| 7 | fire | fire |
+| 8 | night | first_night, first_kill |
+| 9 | home | roof, construction/bedroom |
+| 10 | keep | keep |
+| 11 | food | hunt, foraging/mushrooms, fishing/rod |
+| 12 | eat | table, kitchen/board |
+| 13 | leather | dry, hunting/pelt |
+| 14 | inlay | inlay |
+| 15 | sow | sown, fields/sow |
+| 16 | charcoal | charcoal |
+| 17 | clay | clay |
+| 18 | find_copper | samples, mining/copper |
+| 19 | smelt_copper | copper |
+| 20 | cast_part | smithing/cast |
+| 21 | bellows | bellows |
+| 22 | gear_up | dressed, glide |
+| 23 | alloy | alloy |
+| 24 | wheel (challenge, the act's signature: siting) | turning |
+| 25 | flour | flour, windmill |
+
+Guide nodes added since the table below was written: `samples` (Ore Samples: break a green-flecked loose stone over a
+copper vein, #792), `alloy` (Andesite Alloy and its casing), `gearbox`, `belt`, `depot` (Create's first logistics,
+after the wheel), `mattock` (the pack has no shovels; a mattock digs) and `blood_moon` (live through a red moon).
 
 ## Nodes
 

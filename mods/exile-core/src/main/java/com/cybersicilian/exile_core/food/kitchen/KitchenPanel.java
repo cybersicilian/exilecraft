@@ -13,7 +13,9 @@ import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile.rules.StageBoard;
 import com.cybersicilian.exile_core.process.hub.HubBoard;
 import net.minecraft.world.level.block.Blocks;
+import com.cybersicilian.exile_core.compat.fd.FarmersPot;
 import com.cybersicilian.exile_core.work.Worker;
+import com.cybersicilian.exile_core.workshop.WorkshopCraft;
 import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,15 +28,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * The kitchen's panel, the first workshop room with one (#2556), opened from the plate on the Cook's Table's front
  * ({@link CooksTableBlock#PLATE}). It adds the bands you act on and leaves what the room is to its room card
  * ({@code house/RoomFacts}, #2454): State is the dish on the fire, the one waiting or what the kitchen lacks; Flow the
- * waiting dish, which a click takes; Recipe the dish on the board, then every dish this kitchen makes, a click putting
- * one on the board (a use on the board cooks it, as before); Settings Run/Hold, which stops a townsperson starting
- * dishes, and the signature dish's two table effects ({@link Signature}, #1822); Crew the table; Record the dishes
- * served. The kitchen reads no upgrades, so that band stays empty. The plate shows the three gauges in the world (#2589).
+ * waiting dish, which a click takes; Recipe the dish on the board, then every dish this kitchen makes (including
+ * Farmer's Delight cooking-pot recipes whose ingredients the kitchen's stores hold, #3132), a click putting one on the
+ * board (a use on the board cooks it, as before); Settings Run/Hold, which stops a townsperson starting dishes, and the
+ * signature dish's two table effects ({@link Signature}, #1822); Crew the table; Record the dishes served. The kitchen
+ * reads no upgrades, so that band stays empty. The plate shows the three gauges in the world (#2589).
  */
 final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     static final String KEY = "exile_core.kitchen.panel.";
@@ -51,7 +55,7 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     }
 
     /** Every dish this kitchen makes for a cook of any level, in the recipes' order. */
-    private List<WorkshopRecipes.Recipe> dishes() { return CooksTableBlockEntity.makeable(kitchen(), XpCurve.MAX_LEVEL); }
+    private List<WorkshopRecipes.Recipe> dishes() { return CooksTableBlockEntity.makeable(be.getLevel(), kitchen(), XpCurve.MAX_LEVEL); }
 
     @Override
     public Component name() { return Component.translatable(KEY + "name"); }
@@ -91,23 +95,26 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
 
     /**
      * The Jobs band: a row per dish, its stages carry out, prep (when it has a prep appliance), carry on, cook at its
-     * appliance, carry back, serve (#2856); a click ghosts the appliance it is at or going to.
+     * appliance, carry back, serve (#2856, #3132); a click ghosts the appliance it is at or going to.
      */
     @Override
     public List<MachinePanel.Job> jobs() {
         return HubBoard.jobs(entries(), new HubBoard.Lookups<Dish>(
-                d -> result(d),
+                this::result,
                 Dish::at,
                 (d, chip) -> switch (chip.kind()) {
                     case WORK -> new ItemStack(be.getLevel() == null ? Blocks.AIR : be.getLevel().getBlockState(d.workedAt(chip.what())).getBlock());
-                    case CARRY -> KitchenRecipes.INSTANCE.get(d.recipe) == null ? ItemStack.EMPTY
-                            : CooksTableBlockEntity.icons(KitchenRecipes.INSTANCE.get(d.recipe)).stream().findFirst().orElse(ItemStack.EMPTY);
+                    case CARRY -> {
+                        WorkshopRecipes.Recipe r = be.recipe(d.recipe);
+                        yield r == null ? ItemStack.EMPTY : CooksTableBlockEntity.icons(r).stream().findFirst().orElse(ItemStack.EMPTY);
+                    }
                     case COLLECT -> result(d);
                 }));
     }
 
-    private static ItemStack result(Dish d) {
-        WorkshopRecipes.Recipe r = KitchenRecipes.INSTANCE.get(d.recipe);
+    private ItemStack result(Dish d) {
+        if (d.fdPot && !d.potOut.isEmpty()) return d.potOut.copy();
+        WorkshopRecipes.Recipe r = be.recipe(d.recipe);
         return r == null ? ItemStack.EMPTY : r.result().copy();
     }
 
@@ -157,10 +164,20 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
         return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false);
     }
 
-    /** The dishes listed after the one on the board, in the order the Recipe band shows them. */
+    /**
+     * The dishes listed after the one on the board, in the order the Recipe band shows them: stocked Farmer's Delight
+     * pot recipes whose ingredients the kitchen's stores hold (#3132), then the kitchen's own dishes.
+     */
     private List<WorkshopRecipes.Recipe> listed() {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>(LISTED);
-        for (WorkshopRecipes.Recipe r : dishes()) {
+        if (FarmersPot.hasPot(be.getLevel(), kitchen())) {
+            List<IItemHandler> stores = KitchenScanner.sources(be.getLevel(), kitchen(), null, be.getBlockPos());
+            for (WorkshopRecipes.Recipe r : FarmersPot.recipes(be.getLevel())) {
+                if (out.size() >= LISTED) break;
+                if (!r.id().equals(be.boardDish()) && WorkshopCraft.has(r, stores)) out.add(r);
+            }
+        }
+        for (WorkshopRecipes.Recipe r : CooksTableBlockEntity.makeable(kitchen(), XpCurve.MAX_LEVEL)) {
             if (out.size() >= LISTED) break;
             if (!r.id().equals(be.boardDish())) out.add(r);
         }
@@ -197,7 +214,7 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
         }
     }
 
-    private static Optional<WorkshopRecipes.Recipe> recipe(@Nullable ResourceLocation id) {
-        return id == null ? Optional.empty() : Optional.ofNullable(KitchenRecipes.INSTANCE.get(id));
+    private Optional<WorkshopRecipes.Recipe> recipe(@Nullable ResourceLocation id) {
+        return Optional.ofNullable(be.recipe(id));
     }
 }

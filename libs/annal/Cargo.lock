@@ -106,6 +106,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-std-building"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-std-conflict"
 version = "0.0.1"
 dependencies = [

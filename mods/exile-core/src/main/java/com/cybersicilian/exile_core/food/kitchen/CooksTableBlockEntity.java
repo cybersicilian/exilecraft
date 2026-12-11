@@ -51,6 +51,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
+import com.cybersicilian.exile_core.compat.fd.FarmersPot;
 import com.cybersicilian.exile_core.crafting.RackHost;
 import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
@@ -67,7 +68,8 @@ import com.cybersicilian.exile_core.workshop.WorkshopRack;
  * like a workshop table: the lid sample of an <i>out</i> crate touching it names the dish, a stroke starts it, and the
  * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it. The table
  * is the kitchen hub (#2671): each dish cooks at a free appliance of a kind it needs, its courier carrying it out and
- * back ({@link Dish}), so the kitchen runs a dish per free appliance at once, each in its whole time. Under the
+ * back ({@link Dish}), so the kitchen runs a dish per free appliance at once, each in its whole time. Farmer's
+ * Delight cooking-pot recipes run here too (#3132), carried into a heated pot and cooked on FD's own clock. Under the
  * top it keeps a {@link Shelf} (#1863), drawn where its things stand and lent to the room as any container.
  */
 public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station, Moves, Shows,
@@ -122,8 +124,11 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         return r == null ? ItemStack.EMPTY : r.result();
     }
 
-    @Nullable private static WorkshopRecipes.Recipe recipe(@Nullable ResourceLocation id) {
-        return id == null ? null : KitchenRecipes.INSTANCE.get(id);
+    @Nullable WorkshopRecipes.Recipe recipe(@Nullable ResourceLocation id) {
+        if (id == null) return null;
+        WorkshopRecipes.Recipe kitchen = KitchenRecipes.INSTANCE.get(id);
+        if (kitchen != null) return kitchen;
+        return FarmersPot.lookup(level, id).map(FarmersPot.PotRecipe::recipe).orElse(null);
     }
 
     @Override
@@ -193,7 +198,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     /** Puts {@code recipe} on the board: the dish a use on the board cooks next. */
     void show(ResourceLocation recipe) {
-        if (KitchenRecipes.INSTANCE.get(recipe) == null) return;
+        if (recipe(recipe) == null) return;
         shown = recipe;
         setChanged();
     }
@@ -207,13 +212,13 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     void openRack(ServerPlayer player) {
         if (busy(player)) return;
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
-        WorkshopRack.open(player, worldPosition, makeable(kitchen, Cooking.baseLevel(player)),
+        WorkshopRack.open(player, worldPosition, makeable(level, kitchen, Cooking.baseLevel(player)),
                 KitchenScanner.sources(level, kitchen, player, worldPosition));
     }
 
     @Override
     public void pickCard(ServerPlayer player, ResourceLocation recipe, boolean max) {
-        if (KitchenRecipes.INSTANCE.get(recipe) == null) return;
+        if (recipe(recipe) == null) return;
         shown = recipe;
         setChanged();
         cook(player);
@@ -222,7 +227,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** Cooks the dish shown. */
     void cook(ServerPlayer player) {
         if (busy(player)) return;
-        WorkshopRecipes.Recipe r = shown == null ? null : KitchenRecipes.INSTANCE.get(shown);
+        WorkshopRecipes.Recipe r = shown == null ? null : recipe(shown);
         if (r == null) openRack(player);
         else start(Worker.of(player), r);
     }
@@ -263,6 +268,9 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         if (!ready.isEmpty()) return false;
         int cookingLevel = cookingLevel(who);
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
+        Optional<FarmersPot.PotRecipe> fd = KitchenRecipes.INSTANCE.get(r.id()) == null
+                ? FarmersPot.lookup(level, r.id()) : Optional.empty();
+        if (fd.isPresent()) return startFdPot(who, fd.get(), kitchen, cookingLevel);
         if (Kitchen.check(kitchen, r.needs(), r.ring(), cookingLevel) != Workshop.Verdict.OK) {
             who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // a station the dish needs is missing, or the grid is too big
             return false;
@@ -299,6 +307,52 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         return true;
     }
 
+    /** Starts a real Farmer's Delight cooking-pot job (#3132): carries ingredients and container to a free heated pot. */
+    private boolean startFdPot(Worker who, FarmersPot.PotRecipe fd, Workshop.Layout kitchen, int cookingLevel) {
+        if (!FarmersPot.hasPot(level, kitchen)) {
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
+            return false;
+        }
+        BlockPos pot = Dish.pickFdPot(level, kitchen, dishes);
+        if (pot == null) {
+            if (!Dish.anyHeatedFdPot(level, kitchen)) {
+                who.cue(p -> Cue.no(p, worldPosition, Why.HEAT));
+            } else {
+                who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS,
+                        1.0 - ticksLeft() / (double) Math.max(1, ticksTotal()), board()));
+            }
+            return false;
+        }
+        WorkshopRecipes.Recipe r = fd.recipe();
+        Optional<ServerPlayer> player = who.asPlayer();
+        List<IItemHandler> sources = KitchenScanner.sources(level, kitchen, player.orElse(null), worldPosition);
+        if (!take(r, sources, true, rem -> {})) {
+            who.cue(p -> Cue.want(p, worldPosition, icons(r).toArray(ItemStack[]::new)));
+            return false;
+        }
+        if (player.isPresent() && !ExileXp.of(player.get()).calories().trySpend(r.calories())) {
+            Cue.spent(player.get());
+            return false;
+        }
+        List<ItemStack> used = new ArrayList<>();
+        // Remainders (e.g. empty buckets) stay in the real pot and are drained back after FD finishes cooking.
+        take(r, sources, false, rem -> {}, used::add);
+        int ingCount = Math.min(fd.ingredientCount(), used.size());
+        List<ItemStack> ingredients = new ArrayList<>(used.subList(0, ingCount));
+        ItemStack container = fd.hasContainer() && used.size() > ingCount ? used.get(ingCount) : ItemStack.EMPTY;
+        player.ifPresent(p -> SkillPassives.spareOne(p, ingredients, "cooking.waste"));
+        List<Dish.Station> route = List.of(new Dish.Station(pot, "pot"));
+        dishes.add(new Dish(r.id(), route, Dish.job(worldPosition, route, fd.cookTicks()),
+                Cooking.withFlavor(player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom())), ingredients),
+                cookingLevel,
+                com.cybersicilian.exile_core.food.GrownWhere.total(ingredients),
+                com.cybersicilian.exile_core.contamination.LandContamination.total(ingredients),
+                Characters.idOf(who.body()), player.isEmpty(), true, ingredients, container, ItemStack.EMPTY, false));
+        setChanged();
+        level.playSound(null, worldPosition, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f, 1.0f);
+        return true;
+    }
+
     // ---- Ticking -------------------------------------------------------------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CooksTableBlockEntity be) {
@@ -307,7 +361,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         boolean changed = false;
         for (java.util.Iterator<Dish> it = be.dishes.iterator(); it.hasNext(); ) {
             Dish d = it.next();
-            WorkshopRecipes.Recipe r = recipe(d.recipe);
+            WorkshopRecipes.Recipe r = be.recipe(d.recipe);
             if (r == null) {   // a dish whose recipe is gone: dropped
                 it.remove();
                 changed = true;
@@ -315,7 +369,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
             }
             if (!d.tick(sl, pos, icons(r).stream().findFirst().orElse(ItemStack.EMPTY), r.result())) continue;
             if (d.forTake && !be.ready.isEmpty()) continue;   // a townsperson's dish waits its turn for the board
-            be.serve(level, pos, r.result(), r, d);
+            ItemStack out = d.fdPot && !d.potOut.isEmpty() ? d.potOut.copy() : r.result();
+            be.serve(level, pos, out, r, d);
             it.remove();
             changed = true;
         }
@@ -324,10 +379,18 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     /** A finished dish: a townsperson's waits on the table, stamped; a player's pops out and trains Cooking. */
     private void serve(Level level, BlockPos pos, ItemStack dish, WorkshopRecipes.Recipe r, Dish d) {
-        com.cybersicilian.exile_core.food.GrownWhere.carry(dish, d.taint);   // tainted ingredients taint it (#2456)
-        com.cybersicilian.exile_core.contamination.LandContamination.carryBatch(dish, d.hot, dish.getCount());   // hot ones load it (#2797)
+        if (!d.fdPot) {   // FD's CookingPotMealMixin already carried taint & contamination onto the real pot's meal
+            com.cybersicilian.exile_core.food.GrownWhere.carry(dish, d.taint);   // tainted ingredients taint it (#2456)
+            com.cybersicilian.exile_core.contamination.LandContamination.carryBatch(dish, d.hot, dish.getCount());   // hot ones load it (#2797)
+        }
         MachineRecord.add(BlockEntityHost.store(this), 1);   // the panel's Record band (#2556)
         if (level instanceof ServerLevel sl) Cue.made(sl, pos, List.of(dish));   // the dish pops up over the table
+        if (d.fdPot && !d.carried.isEmpty()) {   // return drained crafting remainders (e.g. empty buckets) from the pot
+            for (ItemStack rem : d.carried) {
+                if (!rem.isEmpty()) Block.popResourceFromFace(level, pos, Direction.UP, rem.copy());
+            }
+            d.carried.clear();
+        }
         if (d.forTake) {
             ready = FoodStacks.stampCooked(dish, level, d.grade, d.cookLevel);
             if (level instanceof ServerLevel sl) Cue.done(sl, pos);
@@ -350,11 +413,18 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** The dish an <i>out</i> crate touching the table orders, among those this kitchen makes for any cook. */
     private Optional<WorkshopRecipes.Recipe> order(Workshop.Layout kitchen) {
         if (!(level instanceof ServerLevel sl)) return Optional.empty();
-        return WorkshopCraft.ordered(sl, worldPosition, makeable(kitchen, XpCurve.MAX_LEVEL));
+        return WorkshopCraft.ordered(sl, worldPosition, makeable(level, kitchen, XpCurve.MAX_LEVEL));
+    }
+
+    private boolean hasStationFor(WorkshopRecipes.Recipe r, Workshop.Layout kitchen) {
+        if (KitchenRecipes.INSTANCE.get(r.id()) == null && FarmersPot.lookup(level, r.id()).isPresent()) {
+            return Dish.pickFdPot(level, kitchen, dishes) != null;
+        }
+        return Dish.pick(r, kitchen, worldPosition, dishes) != null;
     }
 
     private boolean startable(WorkshopRecipes.Recipe r, Workshop.Layout kitchen) {
-        return ready.isEmpty() && Dish.pick(r, kitchen, worldPosition, dishes) != null
+        return ready.isEmpty() && hasStationFor(r, kitchen)
                 && WorkshopCraft.has(r, KitchenScanner.sources(level, kitchen, null, worldPosition));
     }
 
@@ -366,7 +436,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         Optional<WorkshopRecipes.Recipe> order = order(kitchen);
         if (order.isEmpty()) return dishes.isEmpty() ? new Step.Blocked(List.of(worldPosition)) : waitForDish();
         if (startable(order.get(), kitchen)) return Step.Stroke.bareHanded();   // the stroke starts it, at a free appliance
-        if (!dishes.isEmpty() && Dish.pick(order.get(), kitchen, worldPosition, dishes) == null) return waitForDish();   // every appliance busy
+        if (!dishes.isEmpty() && !hasStationFor(order.get(), kitchen)) return waitForDish();   // every appliance busy
         return WorkshopCraft.fetch(order.get());
     }
 
@@ -401,10 +471,15 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     // ---- Recipes and ingredients ---------------------------------------------------------------------------
 
     static List<WorkshopRecipes.Recipe> makeable(Workshop.Layout kitchen, int baseCookingLevel) {
+        return makeable(null, kitchen, baseCookingLevel);
+    }
+
+    static List<WorkshopRecipes.Recipe> makeable(@Nullable Level level, Workshop.Layout kitchen, int baseCookingLevel) {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>();
         for (WorkshopRecipes.Recipe r : KitchenRecipes.INSTANCE.all()) {
             if (Kitchen.check(kitchen, r.needs(), r.ring(), baseCookingLevel) == Workshop.Verdict.OK) out.add(r);
         }
+        if (FarmersPot.hasPot(level, kitchen)) out.addAll(FarmersPot.recipes(level));
         return out;
     }
 
@@ -453,7 +528,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         if (shown != null) tag.putString("shown", shown.toString());
         if (!dishes.isEmpty()) {
             net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
-            for (Dish d : dishes) list.add(d.save());
+            for (Dish d : dishes) list.add(d.save(provider));
             tag.put("dishes", list);
         }
         if (!ready.isEmpty()) tag.put("ready", ready.save(provider));
@@ -466,7 +541,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         shown = tag.contains("shown") ? ResourceLocation.tryParse(tag.getString("shown")) : null;
         dishes.clear();
         for (net.minecraft.nbt.Tag t : tag.getList("dishes", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
-            Dish d = Dish.load((CompoundTag) t, worldPosition);
+            Dish d = Dish.load((CompoundTag) t, worldPosition, provider);
             if (d != null) dishes.add(d);
         }
         if (tag.contains("cooking")) dishes.add(oldDish(tag));   // a save from before the hub: the dish on the table itself

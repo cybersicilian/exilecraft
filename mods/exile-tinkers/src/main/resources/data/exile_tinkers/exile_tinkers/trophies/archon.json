@@ -8,6 +8,7 @@
   "boss": "exile_frontier:archon",
   "part": "tconstruct:small_blade",
   "material": "exile_tinkers:archons_edge",
+  "trait": "exile_tinkers:uplift",
   "archetype": "melee",
   "rung": 10
 }

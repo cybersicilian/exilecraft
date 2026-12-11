@@ -12,6 +12,7 @@
   "boss": "aether:slider",
   "part": "tconstruct:large_plate",
   "material": "exile_tinkers:slider_stone",
+  "trait": "exile_tinkers:denting",
   "archetype": "melee",
   "rung": 5
 }

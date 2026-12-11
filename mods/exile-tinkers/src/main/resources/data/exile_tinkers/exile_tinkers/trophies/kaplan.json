@@ -8,6 +8,7 @@
   "boss": "exile_frontier:kaplan",
   "part": "tconstruct:bow_limb",
   "material": "exile_tinkers:kaplans_horn",
+  "trait": "exile_tinkers:broadhead",
   "archetype": "ranged",
   "rung": 10
 }

@@ -53,6 +53,10 @@ public final class HeartHollowFeature extends Feature<NoneFeatureConfiguration> 
                 int top = Math.max(level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), o.getY());
                 for (int y = ground + 1; y <= top; y++) level.setBlock(p.set(x, y, z), air, 2);
                 for (int y = ground - LINING + 1; y <= ground; y++) level.setBlock(p.set(x, y, z), stone, 2);
+                if ((dx != 0 || dz != 0) && ctx.random().nextInt(32) == 0) {
+                    level.setBlock(p.set(x, ground + 1, z), SourGround.SHARDGLASS_CLUSTER.get().defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.AmethystClusterBlock.FACING, net.minecraft.core.Direction.UP), 2);
+                }
             }
         }
         level.setBlock(p.set(o.getX(), floor + 1, o.getZ()), DiscordHearts.DISCORD_HEART.get().defaultBlockState(), 2);

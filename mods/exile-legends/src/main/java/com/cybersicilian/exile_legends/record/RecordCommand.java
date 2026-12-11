@@ -31,8 +31,10 @@ public final class RecordCommand {
                 + data.slots.size() + " sites, " + data.books.size() + " books.");
         for (FoundingRecord.Figure f : data.figures) {
             StringBuilder b = new StringBuilder(" ").append(f.name()).append(", ").append(f.role.title)
-                    .append(f.faction == FoundingRecord.Faction.ORDER ? " of the order" : ", a survivor")
-                    .append("; born ").append(f.bornYear).append(" years before the Wake, ").append(f.fate());
+                    .append(f.faction == FoundingRecord.Faction.ORDER ? " of the order" : ", a survivor");
+            if (f.bornYear > 0) b.append("; born ").append(f.bornYear).append(" years before the Wake, ");
+            else b.append("; ");
+            b.append(f.fate());
             List<String> ties = new ArrayList<>();
             for (FoundingRecord.Relation r : data.relations) {
                 if (r.a() != f.id && r.b() != f.id) continue;

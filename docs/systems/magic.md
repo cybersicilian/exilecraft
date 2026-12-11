@@ -23,7 +23,7 @@ place, which salt lines soak (`spellcraft/Backlash`).
 | --- | --- | --- |
 | 1 | The core is built and landed: one bar, schools and marks, stains, dual-cast, circles, fallen stars, overflow, decks and wands, scroll forge, unravel and wash, Resonance fluid and faces, Ars/Botania/Vitae bridges | Done in code; uncompiled pieces named in their issues |
 | 2 | Thaumaturgy (#2507): Backlash from overreaching casts and unsteadied apparatus crafts, soaked by salt lines | Done 2026-12-11 (`spellcraft/Backlash`, `BacklashGameTest`), uncompiled; a third cause (hot Resonance machines) stays on #2507 |
-| 3 | Thaumaturgy (#2507): Scan with the Focus lens, and Resonance seeps with a tap | Open, #2507 (the lens item needs its sprite; seeps are new worldgen) |
+| 3 | Thaumaturgy (#2507): Scan with the Focus lens, and Resonance seeps with a tap | Scan's verb done 2026-12-11 (`spellcraft/Scan`, `ScanGameTest`), uncompiled; the lens item waits on art, #3344; seeps and taps open on #2507 |
 | 4 | Every school has its family members or a cut with its reason (holy and blood wand, staff, construct, sentry, pages) | Waits on Ian's call, #1831 |
 | 5 | Spellcraft's last pieces: written named cards (#3041, Ian's call on the shape), tomes hold cards as pages (#735) | #3041 Ian; #735 open |
 | 6 | Act ladder cells all filled: Act 1 scribe cell (#1528), gem staves (#1515, Antigravity), shard bath (#1123, waits on Starglass #948), Act 9 mana implants (#2990, waits on Ian's #2969), Celestisynth (#1454, Antigravity), Arcana perk verbs (#1819, Antigravity) | Open, owners named |
@@ -35,3 +35,9 @@ place, which salt lines soak (`spellcraft/Backlash`).
 
 About 48% at the start of the lane (2026-12-11): the core is built in code, but four rows wait on Ian's calls, five
 on the Antigravity lane, and nothing magic has been compiled with `-PwithMagic` and seen in play, which is the last 20%.
+
+About 52% after the lane's first pass (2026-12-11): Backlash, Steady and Scan landed uncompiled (9cbb2829, a63252d9),
+with Warp cut by default (DESIGN-CALLS § thaumaturgy). Next for an agent: seeps and taps (#2507), then tomes that hold
+cards as pages (#735). For Ian: #1831 (what a school's wand, staff and pages are), #3041 (written named cards' shape),
+#2969 then #2990 (where mana implants live), the Focus lens sprite (#3344), and the `-PwithMagic` build and play check
+(#2922, #2489).

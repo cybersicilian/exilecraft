@@ -1,6 +1,14 @@
 {
   "values": [
     "#minecraft:dirt",
-    "#exile_core:herb_planters"
+    "#exile_core:herb_planters",
+    {
+      "id": "exile_frontier:sour_turf",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sour_soil",
+      "required": false
+    }
   ]
 }

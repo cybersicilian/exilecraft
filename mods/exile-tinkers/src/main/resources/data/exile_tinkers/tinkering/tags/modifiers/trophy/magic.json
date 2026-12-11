@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:breakwater",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:bright",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:conductive",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:hallowed",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:heatsink",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:unstable",
+      "required": false
+    }
+  ]
+}

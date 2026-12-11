@@ -465,6 +465,8 @@ on `data/exile_wilderness/landmarks/adopted.json`. Each gets a generated name in
 the same map record. The tour then checks every one against the palette. One that clashes gets a processor list
 (block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds
 pass the tour. Twilight Forest keeps its own names, because it is its own world.
+Cut so far for clashing rather than restyled: Bok's Butterflies' lone grave of the Butterfly Lovers (a plain sign
+with real-world names, and a grave the cold camps already make; 2026-12-11, DESIGN-CALLS).
 
 **Loot by place** (2026-11-29). Every structure's chests, brushable blocks, pots and spawner rewards roll the act of
 where they stand: in the overworld the ring the chest is in (the `exile_wilderness:ring` loot condition picks the

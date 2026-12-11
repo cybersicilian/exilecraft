@@ -8,6 +8,7 @@
   "boss": "exile_frontier:hollow_star",
   "part": "tconstruct:broad_blade",
   "material": "exile_tinkers:hollow_star",
+  "trait": "exile_tinkers:resonant",
   "archetype": "melee",
   "rung": 10
 }

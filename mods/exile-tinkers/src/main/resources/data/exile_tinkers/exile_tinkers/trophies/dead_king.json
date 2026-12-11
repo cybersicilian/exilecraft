@@ -12,6 +12,7 @@
   "boss": "irons_spellbooks:dead_king",
   "part": "tconstruct:broad_blade",
   "material": "exile_tinkers:dead_kings_bone",
+  "trait": "tconstruct:necrotic",
   "archetype": "melee",
   "rung": 5
 }

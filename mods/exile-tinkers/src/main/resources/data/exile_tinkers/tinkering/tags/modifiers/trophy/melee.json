@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:denting",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:hardbite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:immovable",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:resonant",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:smash",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tolling",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:unmoored",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:unpinning",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:uplift",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:withering",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:wrecking",
+      "required": false
+    },
+    {
+      "id": "tconstruct:necrotic",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorching",
+      "required": false
+    }
+  ]
+}

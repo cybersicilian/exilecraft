@@ -8,6 +8,7 @@
   "boss": "exile_frontier:escapement",
   "part": "tconstruct:large_plate",
   "material": "exile_tinkers:escapement_plate",
+  "trait": "exile_tinkers:unpinning",
   "archetype": "melee",
   "rung": 10
 }

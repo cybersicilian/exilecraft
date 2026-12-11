@@ -118,4 +118,18 @@ class ProcessJobTest {
         assertThrows(IllegalArgumentException.class, () -> new ProcessJob.Stage(ProcessJob.Kind.WORK, "tub", -1));
         assertEquals(1, ProcessJob.Stage.work("tub", 0).ticks());
     }
+
+    @org.junit.jupiter.api.Test
+    void realClockSyncsAndCompletesWork() {
+        ProcessJob j = lab(10, 200);
+        for (int i = 0; i < 10; i++) j.tick();
+        assertTrue(j.at(ProcessJob.Kind.WORK));
+        j.syncLeft(120);
+        assertEquals(120, j.left());
+        j.syncLeft(0);
+        assertEquals(1, j.left());
+        ProcessJob.Stage ended = j.completeWork();
+        assertEquals(ProcessJob.Kind.WORK, ended.kind());
+        assertTrue(j.at(ProcessJob.Kind.COLLECT));
+    }
 }

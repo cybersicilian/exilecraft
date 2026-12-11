@@ -28,7 +28,7 @@ import net.minecraft.world.level.saveddata.SavedData;
  * Every delve of the world (docs/emergent-dungeons.md, #2344), saved with the overworld: the plans as they were made
  * at world creation ({@link DelvePlans}), in site order, whose index is each delve's plot in the interior dimension
  * ({@link DelvePlots}); which plots are built; where each site's mouth stands on the surface; and where each player
- * inside goes back to. The plans are kept as bytes, as {@code RealmData} keeps its sites.
+ * inside goes back to; and where each site's doorway arch stands ({@link DelveWindows}). The plans are kept as bytes, as {@code RealmData} keeps its sites.
  */
 public final class DelveData extends SavedData {
     private static final String NAME = "exile_legends_delves";
@@ -51,6 +51,8 @@ public final class DelveData extends SavedData {
     private final Map<Integer, BlockPos> mouths = new HashMap<>();
     private final Map<BlockPos, Integer> mouthAt = new HashMap<>();
     private final Map<UUID, Return> returns = new HashMap<>();
+    /** The lower cell of each site's doorway arch on the surface, once raised. */
+    private final Map<Integer, BlockPos> doors = new HashMap<>();
     /** Layouts as laid this session, by site: not saved, as the same seed lays the same one again. */
     private final Map<Integer, DelveLayout> laid = new HashMap<>();
 
@@ -118,6 +120,15 @@ public final class DelveData extends SavedData {
         setDirty();
     }
 
+    Optional<BlockPos> door(int site) {
+        return Optional.ofNullable(doors.get(site));
+    }
+
+    void door(int site, BlockPos pos) {
+        doors.put(site, pos.immutable());
+        setDirty();
+    }
+
     Optional<Return> returnOf(UUID player) {
         return Optional.ofNullable(returns.get(player));
     }
@@ -151,6 +162,9 @@ public final class DelveData extends SavedData {
         ListTag mouthList = new ListTag();
         mouths.forEach((site, p) -> mouthList.add(new IntArrayTag(new int[] {site, p.getX(), p.getY(), p.getZ()})));
         tag.put("mouths", mouthList);
+        ListTag doorList = new ListTag();
+        doors.forEach((site, p) -> doorList.add(new IntArrayTag(new int[] {site, p.getX(), p.getY(), p.getZ()})));
+        tag.put("doors", doorList);
         ListTag back = new ListTag();
         returns.forEach((id, r) -> {
             CompoundTag t = new CompoundTag();
@@ -188,6 +202,11 @@ public final class DelveData extends SavedData {
                 d.mouths.put(m[0], p);
                 d.mouthAt.put(p, m[0]);
             }
+        }
+        ListTag doorList = tag.getList("doors", Tag.TAG_INT_ARRAY);
+        for (int i = 0; i < doorList.size(); i++) {
+            int[] m = doorList.getIntArray(i);
+            if (m.length == 4) d.doors.put(m[0], new BlockPos(m[1], m[2], m[3]));
         }
         tag.getList("returns", Tag.TAG_COMPOUND).forEach(t -> {
             CompoundTag c = (CompoundTag) t;

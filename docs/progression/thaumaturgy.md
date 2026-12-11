@@ -37,6 +37,12 @@ and no player-facing text says "Thaumcraft" or "aspect". Every piece below passe
 **Costs:** the Focus lens item and Chart exist or are planned; add a use handler, an icon layer and the once-per-thing
 record in Core's progress data. Small.
 
+**Landed 2026-12-11 (uncompiled), with two changes:** `spellcraft/Scan` reads a block for any item in
+`#exile_core:scanning_lenses` (empty until the Focus lens item exists, #3344). Each element shows as its flame colour over
+the block, and the first scan of each thing pays Arcana once (3 x (rarity + 1)). It writes nothing on the Chart: filling
+a square by scan would take the flame test's and the hand's Chemistry firsts away, so the colours only say which flame to
+look for. The icon layer, mobs and plants, and the Ledger gating by scan are left for later.
+
 ## 2. Tap (Act 3, Resonance seeps)
 
 **Verb:** a place gives Resonance, slowly, to whoever builds a tap on it.
