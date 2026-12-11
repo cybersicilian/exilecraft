@@ -65,6 +65,19 @@ class CoreStandingsTest {
     }
 
     @Test
+    void aTitledBeatGivesTheRankAndTheStandingToHoldIt() {
+        CoreFaction crown = read("crown");
+        CoreStandings s = new CoreStandings();
+        assertTrue(s.award(A, crown, Reward.Title.Rank.CHAMPION));
+        assertEquals(3, s.rank(A, crown));
+        assertEquals(crown.rank(3).standing(), s.standing(A, crown));
+        s.move(A, crown, 30);
+        assertFalse(s.award(A, crown, Reward.Title.Rank.WARDEN), "a lower title earns nothing");
+        assertEquals(crown.rank(3).standing() + 30, s.standing(A, crown), "and lowers no standing");
+        assertFalse(s.award(A, read("hollowed"), Reward.Title.Rank.FRIEND), "no Hollowed title before the oath");
+    }
+
+    @Test
     void theHollowedAreSwornAndTheirBandsSpareTheSworn() {
         CoreFaction h = read("hollowed");
         CoreStandings s = new CoreStandings();

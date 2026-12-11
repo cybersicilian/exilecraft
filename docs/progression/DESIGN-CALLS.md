@@ -12318,3 +12318,22 @@ veto any; the spec says what each veto changes.
 - **Shops left alone:** the Realtor's paintings and the Fletcher's arrows to order are not new shop lines (#3290's
   lane); the Gallery lifts Community and the Fletchery raises arrow output, which the shops sell from.
 - **Database towns:** keep, yield, make and coin act only in towns run here until the economy database reads rooms (#3305).
+
+## Core factions in the world: oaths, standing, the Ledger (2026-12-11, #2112, agent defaults)
+
+- **A titled beat gives the standing to hold its rank.** Only an order beat's ending moved standing, so a title alone
+  gave a rank its holder couldn't use (ranks 2 to 4 need standing 20/45/70). `CoreStandings.award` earns the title's
+  rank and lifts standing to that rank's need when it was lower (never lowers it); `CoreFactionHooks.title` is the
+  entry the order-line adapter calls. The thresholds stay as they are.
+- **Swearing to the Hollowed before the Hollow Spire exists.** The Spire is only in docs/capitals.md, so an oath is
+  sworn wherever a Hollowed member is met: **kinship**, sneak-use a member with an empty hand as an Illager-kin
+  character; **bargain**, sneak and hand an evoker a totem of undying (`core_factions/hollowed.json` `bargain`, data;
+  the life it would have spent, and no emeralds). Move it to the Spire's sigil hall once the citadel is built. The
+  **defector** way (#557) is left for the defector's own thread.
+- **A sworn character who kills one of their own loses 10 standing**; striking one already makes bands fight back for
+  30 s (the kin grudge, unchanged). Sworn characters are spared through the same kin rule as Illager players.
+- **The Ledger shows standing as live Diary lines** (`LedgerNotes.source`, the hook Commons' refusal lines use): one
+  line per core faction the character has anything with, "The Crown: Warden of a road, standing 20", noting a rank
+  earned but out of standing. A page of its own waits for a Ledger page owner (no exile-core change here).
+- **Quartermasters wait.** Every core faction's `stock` is still empty (no prefab gear yet), and TownShop gates wares
+  by world flags, not by the buyer's rank; per-buyer rank gating needs the shop's owner (#3290's thread).

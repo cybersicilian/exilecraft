@@ -66,6 +66,19 @@ public final class CoreStandings {
         return r > 0 && earn(character, f, r);
     }
 
+    /**
+     * A titled beat of the order line done (#2112's standing gap: only a beat's ending moves standing, so a title alone
+     * would give a rank whose power the character can't hold): earns the title's rank and lifts standing to that
+     * rank's need if it was lower. Returns whether the earned rank rose.
+     */
+    public boolean award(UUID character, CoreFaction f, Reward.Title.Rank title) {
+        if (!earn(character, f, title)) return false;
+        Entry e = entry(character, f);
+        int need = f.rank(e.earned()).standing();
+        if (e.standing() < need) put(character, f, new Entry(need, e.earned(), e.oath()));
+        return true;
+    }
+
     /** The rank whose power the character has now: the highest earned whose standing they keep; 0 for none. */
     public int rank(UUID character, CoreFaction f) {
         Entry e = entry(character, f);

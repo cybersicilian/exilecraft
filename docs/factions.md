@@ -151,3 +151,9 @@ the story ledger. The issues:
 | The Starwatch's line | story ledger, beats | [#2115](https://github.com/cybersicilian/exilecraft/issues/2115) |
 | The Hollowed's line | story ledger, beats | [#2117](https://github.com/cybersicilian/exilecraft/issues/2117) |
 | The living Vigil: hidden members, the letter and rumour chain, cells, its line | Legends, Exile AI letters, story ledger | [#2119](https://github.com/cybersicilian/exilecraft/issues/2119) |
+
+In the world (#2112, 2026-12-11): `factions/CoreFactions` loads `legends/core_factions/`, `CoreStandingData` saves each
+character's standing, rank and oath, and `CoreFactionHooks` swears a character to the Hollowed (kinship, or a bargain:
+an evoker takes a totem of undying), spares the sworn through the kin rule, gives an order line's titles their rank and
+standing (`title`), and writes each standing in the Ledger's Diary. Defaults in DESIGN-CALLS.md § Core factions in the
+world.

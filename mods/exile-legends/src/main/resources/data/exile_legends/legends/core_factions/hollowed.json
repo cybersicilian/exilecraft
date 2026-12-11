@@ -1,5 +1,5 @@
 {
-  "_comment": "The Hollowed as a core faction: stays locked to towns (legends/factions/hollowed.json); a character swears to it at the Hollow Spire. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made.",
+  "_comment": "The Hollowed as a core faction: stays locked to towns (legends/factions/hollowed.json); a character swears to it at the Hollow Spire. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made. A bargain oath: sneak and hand an evoker a totem of undying (the life it would have spent) until the Hollow Spire stands; kinship: sneak-use a member with an empty hand as an Illager (exile_legends/factions/CoreFactionHooks).",
   "people": "exile_legends:hollowed",
   "ranks": [
     {
@@ -28,5 +28,11 @@
     "KINSHIP",
     "DEFECTOR",
     "BARGAIN"
-  ]
+  ],
+  "bargain": {
+    "with": [
+      "minecraft:evoker"
+    ],
+    "item": "minecraft:totem_of_undying"
+  }
 }

@@ -67,6 +67,7 @@ public final class FactionHooks {
         Enlistment.register(game);
         Delvers.register(game);   // #1283: digs the town's real ore
         AfflictionSightings.register(game);   // #3058: townsfolk who see an affliction think the worse of you
+        CoreFactionHooks.register(game);   // #2112: core factions, standing per character, the Hollowed oath
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */
@@ -166,7 +167,7 @@ public final class FactionHooks {
      * (an envoy) or an enlisted recruit never turns on them unprovoked, even after the town falls to hostile, and the
      * town's own (its golems, its guards) don't take one for a foe though it is a monster. Any faction's members,
      * locked ones too and even on a raid, leave their own kin (a player of their race, docs/characters.md § Prejudice)
-     * be until that player strikes one of them.
+     * and the characters sworn to them ({@link CoreFactionHooks#sworn}) be until that player strikes one of them.
      */
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity target = event.getNewAboutToBeSetTarget();
@@ -220,12 +221,14 @@ public final class FactionHooks {
     }
 
     /**
-     * Whether a member leaves a kin player be: not when the player struck it, nor for {@link #KIN_GRUDGE} ticks after
+     * Whether a member leaves a kin player, or one sworn to the core faction fronting its people (#2112), be: not
+     * when the player struck it, nor for {@link #KIN_GRUDGE} ticks after
      * the player struck any of its faction.
      */
     private static boolean sparesKin(Mob mob, Player player) {
         Optional<Faction> f = member(mob);
-        if (f.isEmpty() || !kin(player, f.get()) || mob.getLastHurtByMob() == player) return false;
+        if (f.isEmpty() || !(kin(player, f.get()) || CoreFactionHooks.sworn(player, f.get()))
+                || mob.getLastHurtByMob() == player) return false;
         LivingEntity struck = player.getLastHurtMob();
         return struck == null || player.tickCount - player.getLastHurtMobTimestamp() >= KIN_GRUDGE
                 || !member(struck).map(f.get()::equals).orElse(false);
