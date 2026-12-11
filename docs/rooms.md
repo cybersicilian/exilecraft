@@ -126,3 +126,28 @@ These came out of fitting the town blueprints and the world's structures to thei
 | Prison Block | 1 | Cell | six iron bars in the walls; three beds; more room than one cell (41 blocks) | stove, bar, wardrobe | **Hold Prisoners** (Watch): the Watch holds more prisoners than one cell can |
 
 Baths are their own furniture category (`bath`) now, not seats; a Bathroom counts them too. The Shrine Altar (`exile_core:shrine_altar`, act 0: cobblestone and a flower) is the plain altar any faith can raise, so an early Chapel or Shrine can be built (#3211).
+
+## Misreads fixed (2026-12-11, #3216)
+
+Ian: "let's improve room scanning". The structure upgrade's list of misreads, fixed in `RoomTypeRules` and its twin
+`tools/structures/room_rules.py`, the room data and the furniture rows. Every town style still fits (`room_fit.py
+check STYLE`, all 0 off); the world families need the pack's mod jars and are checked on the Mac.
+
+- **A holding cell needs no bed.** An iron door and bars make a small room a Cell (a bedless one scores 4 in place of
+  the bed); a Prison Block takes three beds *or* a cell's iron door (`cells_3`), with its bonus raised to 8 so a
+  cauldron in a stronghold prison no longer reads it as an Apothecary.
+- **A fire is a hearth, not a stove.** Campfires and Supplementaries' fire pit are the `hearth` category with no room
+  hint. A hearth cooks only with a pot over it (each then counts 4 toward a Kitchen, and meets its stove need), so a
+  shaman's lodge or a council fire is no kitchen. The Japanese kitchen got a clay cauldron over a fire pit in each
+  variant.
+- **Hay is fodder, not a trough.** Hay bales (vanilla, Macaw's Holidays) are `fodder` with no room hint: a Hayloft
+  takes four of fodder or troughs, a farmhouse counts each at 0.25 and a stable at 0.5. Real feeding troughs keep
+  `trough`.
+- **Hints alone never make a Workshop.** It needs a bench, an anvil, a tool rack or one of its work blocks; the two
+  lamp rows that hinted Workshop hint nothing now.
+- **A Prayer Hall is at most 600 blocks** (a huge carpeted hostile hall is not one), **a Parlour is ruled out by an
+  alchemy bench**, and **Barracks' bonus is 16**, so beds with one weapon rack read as Barracks, not Bedroom.
+- **New furniture rows:** Ars Nouveau's scribe's table (desk), Beachparty's palm bar (bar) and mini fridge (food
+  storage). Cultural Delights' oven already had its row.
+- Left on #3216: the Smithy-vs-Workshop anvil case (a Smithy of 4 or more already outranks its parent since
+  2026-12-11; recheck on the world families) and the census-only items.

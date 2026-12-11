@@ -92,6 +92,7 @@ class RoomCatalogTest {
         assertEquals(RoomType.STRONGROOM, best(room(Map.of("storage", 3), Set.of(), vault, 0, Map.of())));
         assertEquals(0, RoomCatalog.get(RoomType.STRONGROOM).score(room(Map.of("storage", 3), Set.of(), vault, 2, Map.of())));
         assertEquals(RoomType.HAYLOFT, best(room(Map.of("trough", 4), Set.of())));
+        assertEquals(RoomType.HAYLOFT, best(room(Map.of("fodder", 4), Set.of())));   // hay is fodder, not a trough (#3216)
         assertEquals(0, RoomCatalog.get(RoomType.HAYLOFT).score(room(Map.of("trough", 4), Set.of(), Map.of(), 2,
                 Map.of(RoomTraits.ANIMAL, 2))));
     }

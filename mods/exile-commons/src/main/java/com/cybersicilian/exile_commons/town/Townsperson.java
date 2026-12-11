@@ -40,6 +40,11 @@ public final class Townsperson {
     /** False while they share someone else's bedroom (a child at home); leaving or dying frees no room then. */
     public boolean ownsBedroom = true;
     /**
+     * The bed they sleep in (a packed block position), as their body last chose it, or null for none yet: what makes
+     * a bedroom theirs (docs/houses.md § Whose room) while their body is away.
+     */
+    public Long bed;
+    /**
      * Where they keep their post away from town (a packed block position), or null for townsfolk who live in town: a
      * tavern's keeper or a camp's villager on the books of the nearest town (#2744, #2746).
      */

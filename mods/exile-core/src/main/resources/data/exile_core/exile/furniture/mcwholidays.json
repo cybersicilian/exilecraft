@@ -690,7 +690,7 @@
     "act": 0
   },
   "mcwholidays:laying_hay_bale": {
-    "category": "decor",
+    "category": "fodder",
     "value": 1,
     "room": "any",
     "act": 0
@@ -1224,7 +1224,7 @@
     "act": 0
   },
   "mcwholidays:standing_hay_bale": {
-    "category": "decor",
+    "category": "fodder",
     "value": 1,
     "room": "any",
     "act": 0

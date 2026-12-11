@@ -41,6 +41,12 @@ public final class Settlement {
     public final Map<RoomType, Integer> rooms = new EnumMap<>(RoomType.class);
     /** Bedrooms nobody lives in yet. */
     public int freeBedrooms;
+    /**
+     * Beds nobody sleeps in, in the town's bedrooms (the room ledger's count, docs/houses.md § Whose room). Every
+     * settler needs a bed of their own (Ian, 2026-12-11): a newcomer takes one with their bedroom, and a child is born
+     * only when one is free ({@link #bear}; Exile Legends checks it before a couple expects).
+     */
+    public int freeBeds;
     /** Derelict houses and open plots a builder works through to make bedrooms (#469). */
     public final Rebuilding rebuilding = new Rebuilding();
     /** Core trades whose work site stands in town (a composter for the farmer...), reported by the world glue. */
@@ -566,14 +572,17 @@ public final class Settlement {
         newcomer.spawnPending = true;
         people.add(newcomer);
         freeBedrooms--;
+        freeBeds = Math.max(0, freeBeds - 1);
         return Optional.of(newcomer.id);
     }
 
     /**
-     * A child born here: shares a parent's room until {@code grownOn}, then needs one of their own. No bedroom is
-     * taken and no growth check applies; whoever decides a birth (Exile Legends' households) has checked the town.
+     * A child born here: shares a parent's room, in a bed of their own, until {@code grownOn}, then needs a room of
+     * their own. No bedroom is taken, but a free bed is ({@link #freeBeds}); whoever decides a birth (Exile Legends'
+     * households) has checked the town has one.
      */
     public Townsperson bear(UUID id, long grownOn) {
+        freeBeds = Math.max(0, freeBeds - 1);   // the cradle: one of the town's free beds
         Townsperson child = new Townsperson(id, null);
         child.grownOn = grownOn;
         child.ownsBedroom = false;
@@ -619,6 +628,7 @@ public final class Settlement {
             if (t.housed && t.ownsBedroom) {
                 freeBedrooms++;
             }
+            if (t.housed && t.post == null) freeBeds++;   // their bed comes free
         });
         return p;
     }

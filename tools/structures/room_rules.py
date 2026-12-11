@@ -21,7 +21,7 @@ FURNITURE = {
     "kitchen": {"stove": 4, "counter": 1, "food_storage": 1.5, "sink": 1.5},
     "tavern": {"seat": .75, "table": 1.5, "barrel": 1.5, "bar": 3},
     "workshop": {"tool_rack": 1.5, "workbench": 2, "anvil": 3},
-    "farmhouse": {"composter": 3, "trough": 3},
+    "farmhouse": {"composter": 3, "trough": 3, "fodder": .25},
     "storehouse": {"storage": 1, "crate": 1},
     "shop": {"counter": 2, "display": 2.5, "register": 3},
     "study": {"desk": 3, "shelf": 1},
@@ -39,7 +39,7 @@ FURNITURE = {
     "dining_room": {"table": 2, "seat": .75, "tableware": 1.5},
     "library": {"shelf": 1.25, "seat": .5, "desk": .5},
     "bathroom": {"sink": 3, "toilet": 4, "bath": 3},
-    "stable": {"trough": 2},
+    "stable": {"trough": 2, "fodder": .5},
 }
 TRAITS = {"smithy": {"workroom/smithy": 5}, "joinery": {"workroom/joinery": 5}, "apothecary": {"workroom/apothecary": 5},
           "laboratory": {"workroom/lab": 5}, "weaving_room": {"workroom/textile": 5}, "kitchen": {"workroom/kitchen": 3},
@@ -121,6 +121,11 @@ def special(typ, r, s):
         return max(0, s - 3 * min(n(r, "bed"), 2))
     if typ == "tavern":
         return s if n(r, "bar") + n(r, "barrel") > 0 else 0
+    if typ == "workshop":
+        fixed = n(r, "workbench") + n(r, "anvil") + n(r, "tool_rack") > 0 or any(k in b for b in r["work"] for k in WORK["workshop"])
+        return s if fixed else 0
+    if typ == "kitchen":
+        return s + n(r, "hearth") * 4 if n(r, "pot") > 0 else s
     if typ in ("smithy", "joinery", "apothecary", "laboratory", "weaving_room", "clean_room", "cold_store"):
         return s if s > 0 and any(t(r, k) > 0 for k in TRAITS[typ]) else 0
     return s
@@ -140,9 +145,10 @@ def burial(typ, r, s):
 def cell(r, s):
     bars = r["materials"].get("iron_bars", 0)
     door = "iron_door" in r["materials"]
-    if not (bars >= 3 or door and bars >= 1) or n(r, "bed") == 0 or r["volume"] > 40:
+    bed = n(r, "bed") > 0
+    if not (bars >= 3 or door and bars >= 1) or not bed and not door or r["volume"] > 40:
         return 0
-    return s + min(bars, 4) * .75 + (2 if door else 0)
+    return s + (0 if bed else 4) + min(bars, 4) * .75 + (2 if door else 0)
 
 
 def classify(r):

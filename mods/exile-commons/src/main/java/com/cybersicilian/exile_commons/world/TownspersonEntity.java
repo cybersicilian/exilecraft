@@ -264,6 +264,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     void setBed(@Nullable BlockPos pos) {
         if (bed != null && !bed.equals(pos) && level() instanceof ServerLevel server) server.getPoiManager().release(bed);
         bed = pos == null ? null : pos.immutable();
+        // Their town's record keeps the bed too, so their bedroom stays theirs while their body is unloaded.
+        if (level() instanceof ServerLevel server) person(server).ifPresent(p -> p.bed = bed == null ? null : bed.asLong());
     }
 
     Optional<SettlementData.Town> town(ServerLevel level) {

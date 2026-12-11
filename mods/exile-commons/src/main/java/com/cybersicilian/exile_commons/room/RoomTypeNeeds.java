@@ -37,7 +37,7 @@ public final class RoomTypeNeeds {
 
     static {
         NEEDS.put(RoomType.BEDROOM, List.of(count("bed", 1)));
-        NEEDS.put(RoomType.KITCHEN, List.of(n("stove", r -> r.count("stove") > 0 || r.hasAnyWork("smoker")
+        NEEDS.put(RoomType.KITCHEN, List.of(n("stove", r -> r.count("stove") > 0 || r.count("hearth") > 0 && r.count("pot") > 0 || r.hasAnyWork("smoker")
                 || r.hasAnyWork("farmersdelight:stove") || r.trait(RoomTraits.workroom("kitchen")) > 0), count("counter", 1)));
         NEEDS.put(RoomType.TAVERN, List.of(count("bar", 1), count("table", 1), count("seat", 4)));
         NEEDS.put(RoomType.WORKSHOP, List.of(n("workbench", r -> r.count("workbench") + r.count("anvil") > 0

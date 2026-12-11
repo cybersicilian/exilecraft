@@ -76,6 +76,9 @@ public final class FamilyRules {
         if (tree.expecting(a).isPresent() || tree.expecting(b).isPresent()) return Optional.of("expecting");
         if (tree.childrenTogether(a, b) >= MAX_CHILDREN) return Optional.of("enough");
         if (!townCanGrow(s, goods)) return Optional.of("hard_times");
+        // Every settler needs a bed of their own (Ian, 2026-12-11): one free for each child on the way, this one too.
+        long due = tree.expecting.stream().filter(e -> s.id.equals(e.town())).count();
+        if (s.freeBeds <= due) return Optional.of("no_bed");
         return Optional.empty();
     }
 
