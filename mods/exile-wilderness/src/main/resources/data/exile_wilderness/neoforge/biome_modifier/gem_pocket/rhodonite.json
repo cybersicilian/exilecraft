@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:crimson_forest",
+  "features": "exile_wilderness:gem_pocket/rhodonite",
+  "step": "underground_decoration"
+}

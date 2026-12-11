@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_mountain",
+  "features": "exile_wilderness:gem_pocket/cats_eye",
+  "step": "underground_decoration"
+}

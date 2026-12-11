@@ -189,10 +189,10 @@ How it is built (2026-12-11, landed unbuilt):
   at its floor). The client draws the rough's own sprite three times as a cluster. Broken by hand with a pick it gives
   one rough (an Apotheosis gem's purity rolled as a rockhounding find's is: depth, ring, Mining and Gemcutting);
   Fortune does nothing and anything else that breaks it gets nothing. It has no item.
-- **Who has one.** 51 gems have a pocket home. 23 place now (the nine corundums, aquamarine, garnet, moonstone,
-  sunstone, labradorite, tiger's eye, moss agate, citrine, amethyst, fire opal, purpurite, topaz, tourmaline,
-  zircon); the other 28 are new kinds whose gem data waits for #1509, and join when the generator is run again after
-  it lands (with a new world update). No pocket for a gem found in ore or as a specimen in any stone (emerald,
+- **Who has one.** 51 gems have a pocket home, and all 51 place. The first 23 (the nine corundums, aquamarine,
+  garnet, moonstone, sunstone, labradorite, tiger's eye, moss agate, citrine, amethyst, fire opal, purpurite, topaz,
+  tourmaline, zircon) came with epoch 5; the other 28, new kinds whose gem data came with #1509, joined on
+  2026-12-11 with world update epoch 6 (`gem_pockets_2.json`). No pocket for a gem found in ore or as a specimen in any stone (emerald,
   diamond, lapis, malachite, hematite, pyrite, rock crystal, agate, turquoise, chrysocolla, rhodochrosite), whose rock
   is itself the rough (jasper), whose home is not rock (carnelian's gravel, opal's petrified hearts, jet, pearl,
   amber, ammolite, obsidian, fulgurite, moldavite's strewn tektites, jade's boulders, rose quartz) or is not built yet

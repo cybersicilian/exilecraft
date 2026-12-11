@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "exile_wilderness:gem_pocket",
+  "config": {
+    "in": "#minecraft:base_stone_overworld",
+    "nest": {
+      "gem": "exile_tinkers:spell/rutilated_quartz"
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "nests": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "cover": 8,
+    "lining": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:quartz_block"
+      }
+    }
+  }
+}

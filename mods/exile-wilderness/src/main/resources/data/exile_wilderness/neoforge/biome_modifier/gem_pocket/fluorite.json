@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "exile_wilderness:chalk_downs",
+  "features": "exile_wilderness:gem_pocket/fluorite",
+  "step": "underground_decoration"
+}

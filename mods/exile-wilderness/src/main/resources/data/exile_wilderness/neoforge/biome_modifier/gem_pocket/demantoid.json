@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "exile_wilderness:tusk_steppe",
+  "features": "exile_wilderness:gem_pocket/demantoid",
+  "step": "underground_decoration"
+}

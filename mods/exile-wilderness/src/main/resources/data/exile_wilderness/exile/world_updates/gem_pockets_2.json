@@ -1,0 +1,124 @@
+{
+  "epoch": 6,
+  "note": "Gem pockets, second batch (#1513, #1509): the 28 pockets whose gems were new Exile Tinkers gem kinds join now that their gem data has landed. A pocket digs a hollow, so it keeps out of land lived in for more than five minutes.",
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "twilightforest:twilight_forest"
+  ],
+  "replay": [
+    {
+      "feature": "exile_wilderness:gem_pocket/alexandrite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/amazonite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/aventurine",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/bloodstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/cats_eye",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/celestine",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/charoite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/chrysoprase",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/demantoid",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/fire_agate",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/fluorite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/heliodor",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/iolite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/kunzite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/kyanite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/morganite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/onyx",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/peridot",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/red_beryl",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/rhodonite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/rutilated_quartz",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/selenite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/smoky_quartz",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/snow_quartz",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/spessartine",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/spinel",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/tanzanite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/tsavorite",
+      "max_inhabited_ticks": 6000
+    }
+  ]
+}
