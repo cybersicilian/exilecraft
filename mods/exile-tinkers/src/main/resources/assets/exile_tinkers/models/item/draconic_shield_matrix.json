@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_tinkers:item/draconic_shield_matrix"
+  }
+}

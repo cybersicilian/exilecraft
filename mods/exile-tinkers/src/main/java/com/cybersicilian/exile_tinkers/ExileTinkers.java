@@ -80,6 +80,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.SkeletonGuise.register();   // the Bone prefab's guise (#3019)
         com.cybersicilian.exile_tinkers.modifier.SteamGadgets.register();   // the Steampunk prefab's gadgets (#3020)
         com.cybersicilian.exile_tinkers.modifier.AfflictionGear.register();   // hunter prefabs + beast-form fur armour (#3310)
+        com.cybersicilian.exile_tinkers.modifier.DraconicModifiers.register();   // Shielded, Undying, Linked from Draconic fusion (#3245)
         com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
