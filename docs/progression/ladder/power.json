@@ -211,13 +211,12 @@
       "materials": [
         "pyrrhium"
       ],
-      "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Kiln",
+      "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Glassmelt",
       "by": [
         "exile_frontier:reach_gates"
       ],
-      "status": "designed",
-      "issue": "#448",
-      "notes": "Each Reach gate is a mega multiblock that proves one power line (#461 to #464)."
+      "status": "built",
+      "notes": "Each Reach gate is a mega multiblock that proves one power line (#461 to #464); Pyrrhium coils and Glassmelt Pyrrhium ore landed (#448, #3297)."
     }
   }
 }

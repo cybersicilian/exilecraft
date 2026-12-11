@@ -226,22 +226,21 @@
       "notes": "Magic-industry seam 7 (magic-by-act fix 8); the implant adapter is #240 and #939."
     },
     "10": {
-      "verb": "Cast in a Reach's school: each Reach's tech makes one focus with one verb: a Tensium spring stores a cast for the next swing, Pyrrhium kiln glass casts with no fuel or reagent, Fulgurium chains each cast to one more target, a Prismium crystal splits a beam into three. The Hollow seal then gives the schools you never tuned.",
+      "verb": "Cast with a Reach's focus crystal (enchanting apparatus from each Reach's tech and exotic): Stillwork Tensium (evocation), Glassmelt Pyrrhium (fire), Strikefields Fulgurium (lightning), Long Noon Prismium (holy). The Hollow seal then gives the schools you never tuned.",
       "materials": [
         "tensium",
         "pyrrhium",
         "fulgurium",
         "prismium"
       ],
-      "gate": "each Reach's tech gate; Arcana and Engineering 75",
+      "gate": "The four Reaches; Arcana and Engineering 75",
       "by": [
         "exile_frontier:reaches",
-        "exile_frontier:reach_gates",
         "ars_nouveau:apparatus"
       ],
-      "status": "designed",
+      "status": "wired",
       "issue": "#558",
-      "notes": "Magic-industry seam 8: the part made at the Engineering bench, the focus assembled on the apparatus. Waits on the focus items (#736).",
+      "notes": "Magic-industry seam 8 (#3303): four focus crystal materials (exile_tinkers:{tensium,pyrrhium,fulgurium,prismium}_focus) assembled on the enchanting apparatus from Reach dusts and tech parts.",
       "also": [
         {
           "verb": "Steer into the far regions: Tensium, Pyrrhium, Fulgurium, Prismium and Nullium reagents carry a resonant brew to the strongest effects on the map, one region per Reach.",

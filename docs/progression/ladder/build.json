@@ -164,16 +164,16 @@
       "notes": "Waits on its in-world checks (#712) and GameTests (#714). Regolith, the Moon's stone family, is #943's."
     },
     "10": {
-      "verb": "Build to a Reach's rule: in each Reach one rule changes how a base works (rotation only, free heat but costly cooling, salvage instead of ore, power carried by light along silvered mirrors).",
+      "verb": "Build to a Reach's rule (soft; off-rule machines run at a quarter rate, never refused): rotation only in the Stillwork, free heat with costly cooling in the Glassmelt, current only from sky strikes in the Strikefields, power only as light along mirrors in the Long Noon.",
       "materials": [
         "silver"
       ],
-      "gate": "Each Reach's tech gate",
+      "gate": "A stabilized rift (exile_frontier:rift_stabilizer, fed by an Enderic Laser)",
       "by": [
         "exile_frontier:reaches"
       ],
       "status": "designed",
-      "issue": "#1076"
+      "issue": "#2286"
     }
   }
 }

@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {
+    "item": "exile_core:starglass_shard"
+  },
+  "pedestalItems": [
+    {
+      "tag": "c:dusts/fulgurium"
+    },
+    {
+      "tag": "c:dusts/fulgurium"
+    },
+    {
+      "tag": "c:ingots/copper"
+    },
+    {
+      "item": "irons_spellbooks:lightning_bottle"
+    }
+  ],
+  "result": {
+    "id": "exile_tinkers:focus_crystal",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Material": "exile_tinkers:fulgurium_focus"
+      }
+    }
+  },
+  "sourceCost": 4000
+}

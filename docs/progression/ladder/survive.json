@@ -164,17 +164,17 @@
       ]
     },
     "10": {
-      "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
+      "verb": "Weather the two hazardous Reaches (hazards only where the rule itself is the hazard): radiant heat in the Glassmelt (Core's climate) and sky strikes in the Strikefields (drawn to the tallest conductor, answered by the Act 1 Grounding band). The Stillwork and Long Noon have no hazard.",
       "materials": [
         "copper"
       ],
-      "gate": "Each Reach's tech gate",
+      "gate": "Stabilized rifts into the Glassmelt and Strikefields",
       "by": [
         "exile_frontier:reaches",
         "exile_core:climate"
       ],
       "status": "designed",
-      "issue": "#1076",
+      "issue": "#2286",
       "also": [
         {
           "verb": "Grow a creature from a genome: a formed cloning vat fed by a laser reads a netted critter or a gene swab wiped on livestock, and grows it again from biomass, a baby in the vat.",

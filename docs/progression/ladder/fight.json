@@ -290,7 +290,9 @@
       "also": [
         {
           "verb": "Drive the Selenarch over the edge: on the Moon the colossal ram is light, so push it off the observatory Shelf while it is airborne or skidding; each fall breaks a plate, and its Lodestar opens Act 10. Moonhorn, its material, strikes harder at anything off the ground (Unmoored).",
-          "materials": ["Moonhorn"],
+          "materials": [
+            "Moonhorn"
+          ],
           "status": "designed",
           "issue": "#2290",
           "notes": "Act 9's own boss by Ian's card, 2026-12-05 (docs/bosses/ages.md, docs/bosses/26-selenarch.md)."
@@ -299,20 +301,20 @@
       "notes": "The new trio replaced the Loom, Walker and Abbot on 2026-12-03 (Ian's cards; plans docs/bosses/13-15). The metals as Tinkers materials are #934 (C8 folds drill carbide into tungsten and gunmetal into nethersteel); the trophies (Sapper's jaw, Wrecking ball, Harrier's talon) #543. CelesTech's combat drones are Summoning's Act 9 tool."
     },
     "10": {
-      "verb": "Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
+      "verb": "Take the Reaches' keeper halls (no mid-bosses, no citadel shields): the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir each guard a key for the Stellar Cannon; Tensium stores a strike for the next swing, Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
       "materials": [
         "tensium",
         "fulgurium",
         "nullium"
       ],
-      "gate": "each Reach's tech gate; then the four keys from the Stellar Cannon; Smithing 75",
+      "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
       "by": [
         "exile_frontier:reaches",
         "exile_frontier:dark_realm"
       ],
       "status": "designed",
       "issue": "#564",
-      "notes": "The Hollow Star, the Echoes and the Archon are #565; the Reach trophies (Escapement plate, Wyrm core, Tyrant's coil, Choir prism) #543."
+      "notes": "The Hollow Star, the Echoes and the Archon are #565; the Reach trophies (Escapement plate, Wyrm core, Tyrant's coil, Choir prism) #543. Mid-bosses (Governor, Annealer, Capacitor, Occultor) and citadel shields cut under #2286."
     }
   }
 }

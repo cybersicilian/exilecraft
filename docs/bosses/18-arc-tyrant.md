@@ -21,11 +21,10 @@ nothing back. The Key of Current is the fuse in its crown.
 
 ## Summon and arena
 
-**Where.** The Ring Main is the open roof of the Switchhouse, the Stormwire's citadel in the Spire Forest, at about
-y 200 under the Reach's permanent storm (WS&T). You reach it once the Capacitor (see "Citadel mid-boss") falls and the
-citadel's shield drops under the Reach's pillar rule.
+**Where.** The Ring Main is the open roof of the Strikefields' keeper's hall under the Reach's permanent storm (no
+citadel shield or mid-boss; cut under the lean Reach redraft, #2286 / #3303).
 
-**Call.** Fit the Capacitor's Plate into the Master Switch at the throne spire's base and hold use for 40 ticks to
+**Call.** Fit a Fulgurium fuse plate into the Master Switch at the throne spire's base and hold use for 40 ticks to
 close it (a knife switch, heavy `breaker_throw` clack). Arrival takes 120 ticks, and the boss can't be hurt while it
 happens. A real bolt hits the throne spire, then the ten coil rings light from the bottom up, one every 10 ticks.
 The Tyrant pulls itself out of the arc at the top, the six outer spire caps flash in turn, and the boss bar fills.
@@ -391,32 +390,6 @@ phase 2 a jump between two spires sags along their chord (a lane 2 wide, 30%), a
 Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs between charged players within 6 blocks.
 Still to come: the spires and breaker stands as blocks, Live Water, the Ring Main's spokes, the Forked Leader, the
 Crown Charge and Grand Fall, crown segments lost to earthing, and the real sounds.
-
-## Citadel mid-boss: The Capacitor
-
-**What it is.** A bank of six great Leyden jars on insulator legs, which the old order used to smooth the spires'
-surges. It holds the Switchhouse's Battery Hall (30×20, 12 high), and the citadel's shield drops when it falls and
-enough Reach mobs nearby are killed. Level 88, 2-3 minutes, 2 phases. **Its verb: fill it on purpose.** Every hit you
-land charges it, and when its jars are full it dumps the charge. The group chooses when that happens: when everyone is
-standing on insulation. That is not the Tyrant's verb. Nothing is earthed and nothing jumps. It is insulation, and
-timing your own damage.
-
-**Model.** A 48×4×32 px copper top plate over six glass jars 10×16×10 (the glow fill rises inside them), two terminal
-posts 4×12×4 with 6×6×6 ball tops, and four insulator-stack legs 8×20×8. About 3 blocks tall. 128×64 sheet. One
-entity.
-
-**The charge.** Each hit adds charge in proportion to its damage, so 1/40 of its health fills one jar. With six jars
-full: a 40-tick tell (the jars flare, a whine rises), then the **Dump**, a hall-wide discharge of 35% to everyone not
-standing on a rubber mat (four 3×3 mats). After a dump its jars crack, and it takes ×2 damage for 120 ticks.
-
-**Attacks.** Terminal Spark: a 20-tick tell (both balls glow and a line draws to one player), then an arc along the
-line, 20%; step off the line. Jar Toss: a 20-tick tell (it lifts a jar and its landing arc is drawn), then a puddle of
-live water of radius 3 for 100 ticks, 8% a second; it is often aimed at a mat. Leg Stamp: a 15-tick tell (a leg
-lifts), then a ring of radius 4, 15%, which pushes you off a mat. **Phase 2 (50%):** each mat that shields someone
-from a dump chars and is gone, and it charges itself by one jar every 200 ticks. The group has to choose its last
-dumps.
-
-**Drops.** The Capacitor's Plate (which closes the Master Switch), 6 platinum, one rare gem, 2 Fulgurium.
 
 ## Open questions
 

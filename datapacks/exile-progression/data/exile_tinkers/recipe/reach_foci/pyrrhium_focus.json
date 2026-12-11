@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {
+    "item": "exile_core:starglass_shard"
+  },
+  "pedestalItems": [
+    {
+      "tag": "c:dusts/pyrrhium"
+    },
+    {
+      "tag": "c:dusts/pyrrhium"
+    },
+    {
+      "item": "exile_core:pyrrhium_coil"
+    },
+    {
+      "tag": "c:glass_blocks"
+    }
+  ],
+  "result": {
+    "id": "exile_tinkers:focus_crystal",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Material": "exile_tinkers:pyrrhium_focus"
+      }
+    }
+  },
+  "sourceCost": 4000
+}
