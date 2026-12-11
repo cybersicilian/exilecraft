@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 00:12 MST, by claude-code: #325 reconciled with #1474: Monster Expansion's roll (the one dodge) is gated by Agility (rollLevel, hurt leg) and refused on an empty stamina bar at HIGHEST priority, before the Adrenaline burst is spent; at LOWEST it… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 00:15 MST, by claude-code: #1512 gem finds: citrine rough (exile_core:rough_citrine) baked from an amethyst shard in a furnace; lapis ore's heart gives a lapis lazuli more; the Gemcutter's new exile_commons:buy_gems verb buys a held cut gem from… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -257,9 +257,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-11 00:12 MST** · claude-code (after codex-mcp-client) · `h-581bf1` — #325 reconciled with #1474: Monster Expansion's roll (the one dodge) is gated by Agility (rollLevel, hurt leg) and refused on an empty stamina bar at HIGHEST priority, before the Adrenaline burst is spent; at LOWEST it pays Core stamina (Stamina.ROLL_COST 15,… **Next:** #3259: build monster-expansion, exile-core, exile-compat; run the three OneDodge GameTests with -PwithMonsterExpansion; dev-client roll check (≈15 stamina, no hunger; empty bar refuses; hurt leg mess… **Issues:** opened #3259.
-- **2026-12-10 23:13 MST** · claude-code · `h-7034e7` — #1145 pack half: lab item edge (Create funnel feeds it), eight act kits in Exile Core made only by Create sequenced assembly, 78 technologies (one per act and ledger family) and kit recipes from tools/progression/generators/research, lab recipe, ledger rows,… **Next:** Build Manifold, Exile Core, Exile Compat; run ManifoldResearchGameTest -PwithManifold; dev-world brass-kit line into a lab with exile:act1/create_core queued (#1145). **Issues:** opened #3255, #3256, #3257, #3258.
-- **2026-12-10 21:35 MST** · codex-mcp-client · `h-068dd2` — Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). **Next:** Implement persistent per-pixel survey detail and verify map ink, atlas continuation, minimap and shared skill redraw in a dev client; run the new boundary test.
+- **2026-12-11 00:15 MST** · claude-code (after codex-mcp-client) · `h-011ae3` — #1512 gem finds: citrine rough (exile_core:rough_citrine) baked from an amethyst shard in a furnace; lapis ore's heart gives a lapis lazuli more; the Gemcutter's new exile_commons:buy_gems verb buys a held cut gem from the treasury by purity (VerbRules.gemPri… **Next:** #3260: compile Core/Commons/Frontier, run GemFindsGameTest and SpecialistVerbsTest, check the Gemcutter's Sell gem button and ring wares in a dev world, redraw the citrine sprite, add a kiln recipe i… **Issues:** opened #3260.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
