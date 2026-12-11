@@ -28,10 +28,10 @@ research), `mods/exile-compat/.../manifold` (Create belts and labs into the engi
 | # | Outcome (checkable) | Status |
 | --- | --- | --- |
 | 1 | The power ladder is built in code and data: Create kinetics, IE wire on the HV pylons, Electric Heater, drive pulley (Mk1), laser grid with mirror, switched mirror and receiver, beam pulley (Mk2), the Lumen (Mk3) | Landed, uncompiled. The Oritech fork is not built or shipped: #267 (Ian's build) |
-| 2 | One belt (#2369): Create's belt is the only item belt; lane belts, splitters and mergers cut; a Lumen goes with a Manifold line and runs unattended | Belt grades and the engine done; the Lumen goes with a line unattended (ad66704f4b, #3178 closed, uncompiled; fluids and gases #3366). Satiscraftory ports and MineTorio roboports at Create depots remain under #2369 |
+| 2 | One belt (#2369): Create's belt is the only item belt; lane belts, splitters and mergers cut; a Lumen goes with a Manifold line and runs unattended | Belt grades and the engine done; the Lumen goes with a line unattended with items, fluids and gases (ad66704f4b, abd773c1, #3178 and #3366 closed, uncompiled). Satiscraftory ports and MineTorio roboports at Create depots remain under #2369 |
 | 3 | One role per wire and pylon (#1399): CelesTech machines read Oritech's addons; the HV pylon arm takes IE's HV connector | CelesTech reads Oritech's addons as chips: a0c6e21bf8, uncompiled (#1399 open for the in-game check and the chip-row cut); the pylon arm as IE's frame is #3370 |
 | 4 | Research on the engine (#1145): lab, eight kits, 78 technologies, unlocks as world patterns, a Ledger research page | Landed uncompiled (b3631033, 9d1f7732, 5d9c400e). Open: #3257 unload stop and #3256 page (Antigravity), #3255 sprites (art), #3258 big batch (Ian's call) |
-| 5 | Wiring replaces redstone (#2498): each `hook` row built, cut or merged | Open, epic. The switched mirror (#1346) is built and waits on its GameTest |
+| 5 | Wiring replaces redstone (#2498): each `hook` row built, cut or merged | Open, epic. Slice 1, the signal layer, is planned in #3382 (agents). The switched mirror (#1346) is built and waits on its GameTest |
 | 6 | The engine's tests pass so jars build with tests: `buildMods` without `-x test` | #3213 (Antigravity row) |
 | 7 | Nuclear: HBM slices 1-4 landed; slices 5-8 decided and built or cut; Nuclear Science wired as radiochemistry | Slices 1-4 landed. Ian ruled 2026-12-11 to build slices 5-8: #2527-#2530 (agents); #2889 (Antigravity row) |
 | 8 | Seen in game: Oritech fork in the pack, `ManifoldResearchGameTest`, `LaserGridGameTest`, Steam 'n' Rails and pantographs | Ian's build: #267, #1145, #1346, #3219 |
@@ -40,10 +40,10 @@ research), `mods/exile-compat/.../manifold` (Create belts and labs into the engi
 
 ## Status
 
-2026-12-11: about 48% before this lane, about 50% after (the Lumen unattended landed, uncompiled; nothing of the laser
-grid or the Lumen seen in game). Agent work left: #3366 (Lumen fluids), #1399 (CelesTech reads Oritech addons; pylon arm
-takes IE's HV connector), #2369's Satiscraftory and MineTorio ports, #2498 (wiring hooks). The rest waits on Ian's calls,
-his build, art, or the Antigravity rows.
+2026-12-11: about 48% before this lane, about 53% after. Uncompiled: the Lumen unattended (items, fluids, gases) and
+CelesTech reading Oritech's addons. Nothing of the laser grid or the Lumen has been seen in game. Agent work left:
+#3382 (wiring S1), #3370 (pylon arm as IE's frame), #2369 (MineTorio robots at Create depots, Satiscraftory ports),
+#2527-#2530 (HBM slices 5-8, Ian ruled build). The rest waits on Ian's build, art, or the Antigravity rows.
 
 ## Ian's calls in this system
 
