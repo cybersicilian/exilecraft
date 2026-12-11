@@ -13169,3 +13169,13 @@ Ian: "Any wand with that school's crystal; the pages are the school's spell card
   scroll (Act 5, mana from its parts, automata call 6). **Sentry:** any sentry holding the school's cards, which waits
   on sentries that play a deck (#3398).
 Family manifest `magic_school` filled to match; magic ledger's Blood Staff row and the generator name the rule.
+## Realm history beast roster: side bosses and den beasts, never unique ladder rungs (#1694, 2026-12-11, agent default)
+
+Main-ladder rung bosses (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent, Gale Orrery,
+Warden, Wither, Ender Dragon, Act 9 trio, Selenarch, Reach four, Hollow Star, Kaplan, Echoes, Archon) are one-of-a-kind
+set-piece encounters that pre-history must never kill off or duplicate in random caves. The realm history beast roster
+(`mods/exile-legends/src/main/resources/data/exile_legends/legends/realm/beasts/*.json`) therefore holds only side
+bosses with dens (`mire_ooze` -> Ooze Regent, `swarm_queen` -> Thrummother, `gleam_consort` -> Gleam Consort) and
+crowned regional den beasts (`brood_mother` -> crowned Splinter, `dread_stalker` -> crowned Slag Raider, `star_wyrm` ->
+crowned Sand Swimmer), each with a vanilla entity fallback. Living historical beasts spawn named at their lair delve
+(`DelveBeasts`) and raid player-near towns on-screen after the Wake (`RealmBeastRaids`); slain beasts stay dead.

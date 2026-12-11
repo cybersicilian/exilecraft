@@ -306,6 +306,9 @@ final class TownErrands {
             case CLEAR -> placeName(player, a);
             default -> TownShop.goods(a.want()).<Component>map(Item::getDescription).orElse(Component.literal(a.want()));
         };
+        if (a.kind() != Ask.Kind.CLEAR && TownTongues.needsGating(player, a.town())) {
+            what = Component.literal(what.getString().toLowerCase(Locale.ROOT));
+        }
         long days = Math.max(1, a.due() - WorldCalendar.today(player.server) + 1);
         Component town = x.from() == null ? Component.empty() : SettlementData.get(player.server).town(x.from())
                 .filter(t -> t.settlement.name != null).<Component>map(t -> Component.literal(t.settlement.name)).orElse(Component.empty());

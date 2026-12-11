@@ -86,7 +86,7 @@ public final class InvasionPlan {
      * is heralded like a night one once its first has come.
      */
     public static boolean heralds(InvasionDefinition.When when, long day) {
-        if (when == InvasionDefinition.When.SUMMONED) return false;
+        if (when == InvasionDefinition.When.SUMMONED || when == InvasionDefinition.When.SIEGE) return false;
         return when != InvasionDefinition.When.NEW_MOON || Math.floorMod(day + 1, 8) == NEW_MOON;
     }
 
@@ -148,7 +148,17 @@ public final class InvasionPlan {
      */
     public static Step step(int wavesSent, int waveCount, int fieldPoints, int fieldTotal, long ticksSinceWave,
                             int alive, int killedPoints, int sentPoints, long day, long startDay) {
-        if (day >= startDay + 2 && alive > 0) return Step.LOST;
+        return step(wavesSent, waveCount, fieldPoints, fieldTotal, ticksSinceWave, alive, killedPoints, sentPoints,
+                day, startDay, false);
+    }
+
+    /**
+     * As {@link #step(int, int, int, int, long, int, int, int, long, long)}, with the realm-siege win rule (#1910,
+     * Ian 2026-12-02): holding until the second dawn ({@code day >= startDay + 2}) wins a siege rather than losing it.
+     */
+    public static Step step(int wavesSent, int waveCount, int fieldPoints, int fieldTotal, long ticksSinceWave,
+                            int alive, int killedPoints, int sentPoints, long day, long startDay, boolean siege) {
+        if (day >= startDay + 2 && alive > 0) return siege ? Step.WON : Step.LOST;
         if (wavesSent < waveCount) {
             boolean broken = fieldPoints <= fieldTotal * WAVE_BREAK;
             return wavesSent == 0 || broken || ticksSinceWave >= WAVE_TICKS ? Step.NEXT_WAVE : Step.NONE;

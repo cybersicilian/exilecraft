@@ -115,6 +115,7 @@ final class TownTalk {
             options.add(new Talk.Option(COMMISSIONS, Component.translatable("exile_commons.talk.commissions")));
         }
         TownErrands.option(player, e).ifPresent(options::add);   // everyday errands (#2279, #2514)
+        TownTongues.option(player, e).ifPresent(options::add);   // bilingual interpreter for the town's tongue (#2277)
         Lettings.option(player, e).ifPresent(options::add);
         RoomOffers.option(player, e).ifPresent(options::add);   // a free bedroom you stand in (docs/houses.md § Whose room)
         if (e.talkPerson(player.serverLevel()).isPresent()) {
@@ -156,6 +157,7 @@ final class TownTalk {
             case RoomOffers.OFFER -> say(player, e, RoomOffers.press(player, e));
             case TownErrands.ERRAND -> TownErrands.press(player, e);
             case TownErrands.TAKE -> TownErrands.take(player, e);
+            case TownTongues.INTERPRET -> say(player, e, TownTongues.hire(player, e));
             case COMMISSIONS -> e.residentId().ifPresent(id -> e.talkTown(level).ifPresent(t ->
                     Commissions.read(player, t, id).ifPresentOrElse(line -> say(player, e, line), () -> e.listenTo(null))));
             default -> TownTopics.choose(player, e, option);

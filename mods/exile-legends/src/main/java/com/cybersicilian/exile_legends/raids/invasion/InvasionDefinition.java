@@ -76,7 +76,9 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
          * At once when its {@code unlock} flag is first set (a hangar opened, a Reach key taken; #2978): the first begins
          * at a watched town that fits without waiting for night, chance or the pace; after that it recurs like a night one.
          */
-        FIRST_ON
+        FIRST_ON,
+        /** Never rolled by chance: heralded by a realm war's {@code SiegeRaised} event (#1910). */
+        SIEGE
     }
 
     /**
