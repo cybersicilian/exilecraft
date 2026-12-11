@@ -12699,3 +12699,14 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   losses leave dust. Grinding the heart shatters any stone into gem dust.
 - **Skill.** Step, rose and brilliant need Gemcutting 45 (the doc names step and rose; brilliant, above them, is
   gated the same).
+
+## Bok's Butterflies' grave cut (2026-12-11, agent call on Ian's "what's with this structure?")
+
+- **Cut, not rebuilt.** `butterflies:liangshanbo_grave` is Bok's Banging Butterflies' one standalone structure: a
+  spruce plank-and-log marker with stepped stairs, a plain spruce sign reading "Here Lies / Liang Shanbo / Zhu
+  Yingtai" (the Chinese Butterfly Lovers) and lily of the valley on a dirt patch. It breaks three rules at once: a
+  real-world legend's names in a world whose four cultures name their own dead, a vanilla sign of expository text,
+  and visible redundancy, since the wayside's cold camps already make a lone grave in our look (`SettlerWayside`).
+  A rebuild would leave a second grave kind with nothing of its own to say, so the set is switched off: frequency 0
+  through `tools/worldgen/structure_spread.py` `SWITCHED_OFF`, ledger row cut. Nothing is lost: the butterfly sherd
+  still comes from the Lepidopterist's gift, and bottled butterflies are caught and bottled by hand.
