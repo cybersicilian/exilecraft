@@ -155,4 +155,36 @@ public final class FieldWaterGameTest {
         });
         h.succeed();
     }
+
+    /** Crop climate band readout (#3309): damp-band crop reads out of band dry on plains, in band watered; desert crop is drought-hardy. */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void cropBandReadoutShowsOutOfBandWateredAndDroughtHardy(GameTestHelper h) {
+        for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        h.setBlock(SOIL, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 0));
+        // cocoa is in hot-humid (warm/hot, damp), the same warmth+wetness span as paddy rice, and is always registered
+        BlockState dampCrop = Blocks.COCOA.defaultBlockState();
+        inBiome(h, Biomes.PLAINS, () -> {
+            CropBands.Readout dry = CropBands.readout(h.getLevel(), h.absolutePos(CROP), dampCrop);
+            if (dry == null || dry.inBand() || dry.growthPct() != 50 || !dry.waterHelps()) {
+                h.fail("Expected out-of-band 50% with waterHelps on dry plains, got " + dry);
+                return;
+            }
+            h.setBlock(SOIL, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+            CropBands.Readout wet = CropBands.readout(h.getLevel(), h.absolutePos(CROP), dampCrop);
+            if (wet == null || !wet.inBand() || wet.growthPct() != 100) {
+                h.fail("Expected in-band 100% on moist plains farmland, got " + wet);
+            }
+        });
+        var desertBlock = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dragonfruit_fruit"));
+        if (desertBlock.isPresent()) {
+            inBiome(h, Biomes.DESERT, () -> {
+                CropBands.Readout d = CropBands.readout(h.getLevel(), h.absolutePos(CROP), desertBlock.get().defaultBlockState());
+                if (d == null || !d.droughtHardy() || !d.inBand()) {
+                    h.fail("Expected in-band drought-hardy readout in desert, got " + d);
+                }
+            });
+        }
+        h.succeed();
+    }
 }

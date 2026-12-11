@@ -56,9 +56,9 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 public final class CropBands extends SimpleJsonResourceReloadListener {
     public static final CropBands INSTANCE = new CropBands();
 
-    private record Table(double outside, Map<Block, CropBand> crops) {}
+    private record Table(double outside, Map<String, CropBand> bands, Map<Block, CropBand> crops) {}
 
-    private volatile Table table = new Table(CropBand.DEFAULT_OUTSIDE, Map.of());
+    private volatile Table table = new Table(CropBand.DEFAULT_OUTSIDE, Map.of(), Map.of());
 
     private CropBands() { super(new Gson(), "exile/crop_bands"); }
 
@@ -78,6 +78,49 @@ public final class CropBands extends SimpleJsonResourceReloadListener {
     }
 
     /**
+     * What a player looking at a crop sees (#3309): its band, growth percentage here, whether it fits, whether a formed
+     * greenhouse covers it, whether the band is drought-hardy, and whether watering the ground would bring it into band.
+     */
+    public record Readout(CropBand band, int growthPct, boolean inBand, boolean greenhouse,
+                          boolean droughtHardy, boolean waterHelps) {}
+
+    /**
+     * Full climate readout for the crop at {@code pos}, or null when {@code state} has no climate band (#3309).
+     */
+    @Nullable
+    public static Readout readout(ServerLevel level, BlockPos pos, BlockState state) {
+        Table t = INSTANCE.table;
+        CropBand band = t.crops().get(state.getBlock());
+        if (band == null) return null;
+        boolean wet = watered(level, pos);
+        double drain = drainage(level, pos);
+        CropBand.Ground ground = CropBand.Ground.of(wet, drain);
+        RoomClimate.Reading open = RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, pos), RoomClimates.sunNow(level, pos));
+        boolean gh = Greenhouses.climate(level, pos).isPresent();
+        RoomClimate.Reading eff = open;
+        double g;
+        if (band.fits(open, ground) || gh) {
+            g = 1.0;
+        } else {
+            RoomClimate.Reading room = RoomClimates.inRoom(level, pos);
+            eff = room == null ? open : room;
+            g = band.growth(eff, ground, t.outside());
+        }
+        boolean inBand = g >= 1.0;
+        boolean waterHelps = !inBand && !wet && band.fits(eff, CropBand.Ground.of(true, drain));
+        return new Readout(band, (int) Math.round(g * 100), inBand, gh, band.droughtHardy(), waterHelps);
+    }
+
+    /** Band ids (in table order) that fit {@code reading} on plain ground (#3309, Ledger climate line). */
+    public static java.util.List<String> fitting(RoomClimate.Reading reading) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (CropBand band : INSTANCE.table.bands().values()) {
+            if (band.fits(reading)) out.add(band.id());
+        }
+        return java.util.List.copyOf(out);
+    }
+
+    /**
      * The share of growth chances the crop at {@code pos} keeps: 1 with no band, in its band (on its {@link #ground}),
      * or in a formed greenhouse; else the data's {@code outside} share.
      */
@@ -92,13 +135,20 @@ public final class CropBands extends SimpleJsonResourceReloadListener {
         return band.growth(room == null ? open : room, ground, t.outside());
     }
 
+    /** Whether the crop at {@code pos} stands in water or on moist farmland. */
+    public static boolean watered(ServerLevel level, BlockPos pos) {
+        BlockState soil = level.getBlockState(pos.below());
+        return level.getFluidState(pos).is(FluidTags.WATER)
+                || (soil.getBlock() instanceof FarmBlock && soil.getValue(FarmBlock.MOISTURE) > 0);
+    }
+
+    private static double drainage(ServerLevel level, BlockPos pos) {
+        return SoilTable.INSTANCE.soil(level.getBlockState(pos.below())).map(SoilTable.Soil::drainage).orElse(1.0);
+    }
+
     /** The ground under the crop at {@code pos}: watered (moist farmland, or the crop in water) and its soil's drainage. */
     public static CropBand.Ground ground(ServerLevel level, BlockPos pos) {
-        BlockState soil = level.getBlockState(pos.below());
-        boolean watered = level.getFluidState(pos).is(FluidTags.WATER)
-                || (soil.getBlock() instanceof FarmBlock && soil.getValue(FarmBlock.MOISTURE) > 0);
-        double drainage = SoilTable.INSTANCE.soil(soil).map(SoilTable.Soil::drainage).orElse(1.0);
-        return CropBand.Ground.of(watered, drainage);
+        return CropBand.Ground.of(watered(level, pos), drainage(level, pos));
     }
 
     private static void onPre(CropGrowEvent.Pre e) {
@@ -111,7 +161,7 @@ public final class CropBands extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         double outside = CropBand.DEFAULT_OUTSIDE;
-        Map<String, CropBand> bands = new HashMap<>();
+        Map<String, CropBand> bands = new java.util.LinkedHashMap<>();
         Map<ResourceLocation, String> named = new HashMap<>();
         for (Map.Entry<ResourceLocation, JsonElement> file : files.entrySet()) {
             try {
@@ -138,7 +188,7 @@ public final class CropBands extends SimpleJsonResourceReloadListener {
             }
             BuiltInRegistries.BLOCK.getOptional(id).ifPresent(block -> crops.put(block, band));
         });
-        table = new Table(outside, Map.copyOf(crops));
+        table = new Table(outside, java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(bands)), Map.copyOf(crops));
         ExileCore.LOGGER.info("Exile Core: {} crop climate bands over {} crops, x{} outside the band", bands.size(), crops.size(), outside);
     }
 

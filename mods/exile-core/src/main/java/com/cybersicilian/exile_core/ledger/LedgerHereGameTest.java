@@ -35,6 +35,7 @@ public final class LedgerHereGameTest {
             if (!in.read() || !out.read()) h.fail("The readout read nothing");
             else if (!in.indoors() || out.indoors()) h.fail("Indoors should be the room only: in " + in + ", out " + out);
             else if (in.tempC() >= out.tempC()) h.fail("The iced room (" + in.tempC() + " °C) should read colder than the desert (" + out.tempC() + " °C)");
+            else if (!out.cropBands().contains("desert")) h.fail("Desert climate should fit the desert crop band, got " + out.cropBands());
             else h.succeed();
         });
     }
