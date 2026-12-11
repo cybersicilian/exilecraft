@@ -1,0 +1,24 @@
+{
+  "_comment": "Outwash Plain glacial rock flour pressed into gem polishing powder (#3271): a mineral-silt road to gem-cutting polish without crushing gems.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "exile_core:rock_flour"
+    }
+  },
+  "result": {
+    "id": "apotheosis:gem_dust",
+    "count": 1
+  }
+}

@@ -20319,6 +20319,7 @@
 ["nature","biome:exile_wilderness:lichen_woodland","Lichen Woodland","biome",5,"Hardlands ring; palette-only on taiga ground","keep","","","",""],
 ["nature","exile_wilderness:reindeer_lichen","Reindeer Lichen","block",5,"Lichen Woodland (worldgen: lichen_mat)","keep","","","",""],
 ["nature","biome:exile_wilderness:outwash_plain","Outwash Plain","biome",6,"Hardlands ring; palette-only on taiga ground","keep","","","",""],
+["nature","exile_core:rock_flour","Rock Flour","item",6,"Outwash Plain gravel dug with a shovel (25% specimen find; distinct from Immersive Weathering silt)","keep","","","",""],
 ["nature","biome:exile_wilderness:obsidian_flows","Obsidian Flows","biome",7,"Outlands ring; palette-only on Terralith volcanic crater ground","keep","","","",""],
 ["nature","biome:exile_wilderness:titans_rest","Titan's Rest","biome",8,"Outlands ring; palette-only on Terralith arid highlands ground","keep","","","",""],
 ["nature","biome:exile_wilderness:banded_scarps","Banded Scarps","biome",3,"Frontier ring; palette-only on badlands ground","keep","","","",""],
