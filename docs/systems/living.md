@@ -27,7 +27,7 @@ towns lane, `folk/` ageing files).
 | 4 | Artefact verb overlaps ruled and applied (#2599) | Done 33fcf12e (#2599 closed): the card's recommendations 1b 2a 3a 4a 5a as agent defaults; the Ashen Sling anchors to an ash mark (uncompiled); the stand-in summon bodies are art, #3355 |
 | 5 | Lore text says only what happened: the Founding Record from the ledger, memorial stones, artifact histories, placed books, townsfolk pasts (#3277, #3278, #1721, epic #1634) | Antigravity's rows |
 | 6 | Heirloom artifacts render their assembled sprite and carry stats (#3286, #3287, #3288) | Antigravity's rows; the parts library is art (#3285, after Dec 15) |
-| 7 | Family life follow-ups (#682): player-to-player marriage, children who follow | #682 closed: ledger rows and spouse drift were done; player-to-player marriage (#3356) written: both offer a ring within a minute, no births (DESIGN-CALLS.md), uncompiled; children who follow #3357 open |
+| 7 | Family life follow-ups (#682): player-to-player marriage, children who follow | #682 closed: ledger rows and spouse drift were done; player-to-player marriage (#3356) written: both offer a ring within a minute, no births (DESIGN-CALLS.md), uncompiled; children who follow (#3357) written: a parent sneak-uses a grown child with an empty hand to cycle follow, stay and free, as Exile Command's MOVE and HOLD orders stamped with the parent (`ChildOrders`, `ChildFollow`, test `ChildOrdersTest`), no cost (kin aren't hired, so #2516's day hire doesn't apply); uncompiled |
 | 8 | Heat reactions read shared material data (#3227) | Open. #52 closed without block heat points, so Legends' `heat/materials.json` is the table today; #3227 needs whichever lane owns shared material data to add ignite/melt points first. Not started |
 | 9 | Art: shade, coffin, headstone, boards, wanderer bodies (#2941); the artifact parts library (#3285) | Art, after Dec 15 |
 | 10 | Docs current: the Legends README, lore-generation.md, this file | Kept current by this lane |
@@ -38,6 +38,6 @@ The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
 
 About 50% when the lane began; about 55% after the first pass (calls settled, tests fixed in code, Ashen Sling
 reworked, players can wed; nothing compiled or seen). Left, by who: Ian's build (#3091, #3213's test run, #1257's play-through),
-Antigravity (#3277, #3278, #1721, #3286-#3288), agent work not started (#3357, #3227), the Annal / sim-core
+Antigravity (#3277, #3278, #1721, #3286-#3288), agent work not started (#3227), the Annal / sim-core
 thread (#2324, #2325 ports; #1562 realm history), art after Dec 15 (#2941, #3285, #3355). #2138 (Grove lore from
 the Record) waits on #3277.
