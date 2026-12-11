@@ -6,7 +6,13 @@
     "fog_color": 16052479,
     "sky_color": 16447743,
     "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_fog_color": 329011,
+    "particle": {
+      "options": {
+        "type": "minecraft:end_rod"
+      },
+      "probability": 0.0015
+    }
   },
   "carvers": {},
   "features": [

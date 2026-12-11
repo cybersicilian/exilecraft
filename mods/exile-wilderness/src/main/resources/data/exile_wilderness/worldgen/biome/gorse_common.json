@@ -9,6 +9,18 @@
     "water_fog_color": 329011,
     "grass_color": 9345621,
     "foliage_color": 8030788,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.949,
+          0.824,
+          0.235
+        ],
+        "scale": 0.4
+      },
+      "probability": 0.0025
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -65,7 +77,8 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "exile_wilderness:common_scrub",
-      "exile_wilderness:common_bracken"
+      "exile_wilderness:common_bracken",
+      "exile_wilderness:common_erratic"
     ],
     [
       "minecraft:freeze_top_layer",

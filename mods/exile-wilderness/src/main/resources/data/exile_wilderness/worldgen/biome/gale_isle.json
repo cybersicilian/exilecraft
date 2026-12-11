@@ -7,6 +7,18 @@
     "fog_color": 14281983,
     "water_color": 4159204,
     "water_fog_color": 329011,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "scale": 1.4
+      },
+      "probability": 0.004
+    },
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
@@ -26,7 +38,8 @@
     [],
     [],
     [
-      "minecraft:patch_grass_plain"
+      "minecraft:patch_grass_plain",
+      "exile_wilderness:gale_calcite"
     ],
     [
       "minecraft:freeze_top_layer"

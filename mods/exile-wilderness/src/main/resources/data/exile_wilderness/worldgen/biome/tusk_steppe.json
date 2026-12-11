@@ -9,6 +9,18 @@
     "water_fog_color": 329011,
     "grass_color": 12103794,
     "foliage_color": 11051112,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.91,
+          0.878,
+          0.722
+        ],
+        "scale": 0.5
+      },
+      "probability": 0.003
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -64,7 +76,9 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "exile_wilderness:steppe_grass",
-      "exile_wilderness:steppe_tall_grass"
+      "exile_wilderness:steppe_tall_grass",
+      "exile_wilderness:steppe_erratic",
+      "exile_wilderness:steppe_tusks"
     ],
     [
       "minecraft:freeze_top_layer"

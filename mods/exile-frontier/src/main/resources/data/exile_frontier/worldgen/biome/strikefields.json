@@ -6,7 +6,13 @@
     "fog_color": 3428462,
     "sky_color": 2767450,
     "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_fog_color": 329011,
+    "particle": {
+      "options": {
+        "type": "minecraft:electric_spark"
+      },
+      "probability": 0.004
+    }
   },
   "carvers": {},
   "features": [],
