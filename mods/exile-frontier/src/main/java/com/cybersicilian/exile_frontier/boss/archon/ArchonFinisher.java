@@ -17,7 +17,8 @@ public final class ArchonFinisher {
 
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("archon", BossFinisher.Rung.LATE, 2.5, 2.0,
             BossFinisher.Grip.at(2.0, 0.6),
-            new BossFinisher.Clips(null, ArchonRig.COUNTED_OUT, ArchonRig.COUNTED_SEIZE, "take", 0, "put_back"),
+            // His own four beats, cut from counted_out (archon_clips.finishers, #3148): seize 12, the fist closing 36 in.
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", 12, "finisher_kill", 36, "finisher_break"),
             List.of(),
             (level, at) -> {
                 level.sendParticles(ArchonRig.fx(ArchonRig.P_LAMP), at.x, at.y + 1.0, at.z, 30, 0.4, 0.9, 0.4, 0.08);

@@ -23,17 +23,19 @@ public final class EchoFinishers {
     private EchoFinishers() {
     }
 
+    // Each Echo's own four beats (echoes_clips.FINISHERS, #3148): the seize's last frame held, the kill's impact in ticks.
     public static final BossFinisher.Spec FORESEEN = spec(EchoesRig.Echo.FALL, 3.0, 0.0, BossFinisher.Grip.at(0.0, 0.0),
-            "dive_rise", 20, "dive", 10, EchoesRig.STAGGER); // the dive lands 10 ticks in (echoes_clips.py)
+            10, 10); // the dive lands 10 ticks into the kill
     public static final BossFinisher.Spec UNISON = spec(EchoesRig.Echo.CHORD, 4.0, 0.0, BossFinisher.Grip.at(2.0, 1.5),
-            "call", 10, "hold_the_chord", 60, "stagger");
+            10, 60);
     public static final BossFinisher.Spec LAST_WORD = spec(EchoesRig.Echo.VOICE, 2.5, 2.0, BossFinisher.Grip.at(2.0, 1.0),
-            "voice", 4, "sing_line", 25, EchoesRig.STAGGER);
+            8, 25);
 
     private static BossFinisher.Spec spec(EchoesRig.Echo echo, double ring, double forward, BossFinisher.Grip grip,
-            String seize, int seizeAt, String kill, int killAt, String flinch) {
+            int seizeAt, int killAt) {
         return new BossFinisher.Spec(echo.model, BossFinisher.Rung.LATE, ring, forward, grip,
-                new BossFinisher.Clips(null, seize, seizeAt, kill, killAt, flinch),
+                new BossFinisher.Clips("finisher_mark", "finisher_seize", seizeAt, "finisher_kill", killAt,
+                        "finisher_break"),
                 List.of(), (level, at) -> landing(level, at, echo));
     }
 

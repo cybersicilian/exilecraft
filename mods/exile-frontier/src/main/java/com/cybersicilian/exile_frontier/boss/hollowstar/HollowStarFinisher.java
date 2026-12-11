@@ -21,8 +21,8 @@ public final class HollowStarFinisher {
 
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("hollow_star", BossFinisher.Rung.LATE, RING,
             RING_FORWARD, BossFinisher.Grip.at(HOLD_FORWARD, HOLD_UP),
-            new BossFinisher.Clips(null, "cast_motion", HollowStarRig.DRAWN_SEIZE, HollowStarRig.HEART_PULSE, 10,
-                    HollowStarRig.TURN_TELL),
+            // Its own four beats, from cast_motion and heart_pulse (hollow_star_clips.finishers, #3148): seize 10, pulse 14 in.
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", 10, "finisher_kill", 14, "finisher_break"),
             List.of(),
             (level, at) -> {
                 level.sendParticles(HollowStarRig.fx(HollowStarRig.P_MOTE), at.x, at.y + 1.0, at.z,

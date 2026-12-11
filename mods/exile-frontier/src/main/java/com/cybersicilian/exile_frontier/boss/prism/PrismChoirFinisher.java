@@ -20,8 +20,8 @@ public final class PrismChoirFinisher {
 
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("prism_choir", BossFinisher.Rung.LATE, RING, 0.0,
             BossFinisher.Grip.at(0.0, HANG),
-            new BossFinisher.Clips(null, PrismChoirRig.HELD_NOTE, PrismChoirRig.HELD_NOTE_SEIZE, null, 0,
-                    PrismChoirRig.KEYNOTE_REEL),
+            // Its own four beats, cut from held_note (prism_choir_clips.finishers, #3148): seize 10, shatter 30 in.
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", 10, "finisher_kill", 30, "finisher_break"),
             List.of(),
             (level, at) -> {
                 level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_SHARD), at.x, at.y + 1.0, at.z,
