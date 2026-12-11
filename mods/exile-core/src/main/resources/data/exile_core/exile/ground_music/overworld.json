@@ -1,0 +1,16 @@
+{
+  "_comment": "Ground music in the overworld and the Welkin (#1245, docs/music.md groups O and U). biome_disc plays the biome's own disc track (data/exile_core/jukebox_song/biome/); the rings' general tracks hold everywhere else.",
+  "rules": [
+    {"priority": 60, "track": "U02", "biomes": ["#exile_core:is_dissonance"]},
+    {"priority": 55, "track": "U05", "biomes": ["#exile_core:is_starwake"]},
+    {"priority": 50, "track": "U04", "biomes": ["minecraft:deep_dark"]},
+    {"priority": 40, "track": "U03", "dimensions": ["minecraft:overworld"], "underground": true, "max_y": -1},
+    {"priority": 30, "track": "U01", "dimensions": ["minecraft:overworld"], "underground": true},
+    {"priority": 20, "track": "biome_disc", "dimensions": ["minecraft:overworld"]},
+    {"priority": 10, "track": "O01", "dimensions": ["minecraft:overworld", "exile_wilderness:welkin"], "rings": ["wake"]},
+    {"priority": 10, "track": "O05", "dimensions": ["minecraft:overworld", "exile_wilderness:welkin"], "rings": ["settling"]},
+    {"priority": 10, "track": "O09", "dimensions": ["minecraft:overworld", "exile_wilderness:welkin"], "rings": ["frontier"]},
+    {"priority": 10, "track": "O14", "dimensions": ["minecraft:overworld", "exile_wilderness:welkin"], "rings": ["hardlands"]},
+    {"priority": 10, "track": "O17", "dimensions": ["minecraft:overworld", "exile_wilderness:welkin"], "rings": ["outlands"]}
+  ]
+}

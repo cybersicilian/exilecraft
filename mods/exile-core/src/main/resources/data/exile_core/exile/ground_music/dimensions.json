@@ -1,0 +1,17 @@
+{
+  "_comment": "Ground music by dimension (#1245, docs/music.md group D). Highest priority wins; see GroundMusic.",
+  "rules": [
+    {"priority": 100, "track": "D01", "dimensions": ["minecraft:the_nether"]},
+    {"priority": 100, "track": "D02", "dimensions": ["undergarden:undergarden"]},
+    {"priority": 100, "track": "D03", "dimensions": ["twilightforest:twilight_forest"]},
+    {"priority": 100, "track": "D04", "dimensions": ["aether:the_aether"]},
+    {"priority": 100, "track": "D05", "dimensions": ["deeperdarker:otherside"]},
+    {"priority": 100, "track": "D06", "dimensions": ["minecraft:the_end"]},
+    {"priority": 100, "track": "D07", "dimensions": ["rocketnautics:moon", "rocketnautics:space"]},
+    {"priority": 100, "track": "D08", "dimensions": ["exile_frontier:stillwork"]},
+    {"priority": 100, "track": "D09", "dimensions": ["exile_frontier:glassmelt"]},
+    {"priority": 100, "track": "D10", "dimensions": ["exile_frontier:strikefields"]},
+    {"priority": 100, "track": "D11", "dimensions": ["exile_frontier:long_noon"]},
+    {"priority": 100, "track": "D12", "dimensions": ["exile_frontier:dark_realm"]}
+  ]
+}

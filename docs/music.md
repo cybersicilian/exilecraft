@@ -799,11 +799,15 @@ nothing and leaves vanilla's music alone. Gaps, beds, sections from cue sheets a
 - **Files.** Each track as cut by `tools/music/cut.py` (rules 9 to 11 above), under the owning mod's
   `assets/<mod>/sounds/music/`, with `"stream": true` in `sounds.json`, and its cue sheet in
   `assets/<mod>/exile_music/`.
-- **Ground and beds (O, U, D, A).** Our biomes name their track in `effects.music`, written by `tools/gen_wake.py` and
-  its siblings. For vanilla, Terralith and other mods' biomes and dimensions the director reads the ring layout and
-  the dimension. Beds follow the ring and the time of day.
+- **Ground (O, U, D).** Built (2026-12-11, uncompiled): Exile Core's `music/GroundMusic` reads each player's place
+  every two seconds and pushes the Ground layer's track when it changes, by rules in
+  `data/<ns>/exile/ground_music/*.json` (highest priority wins: dimension, Dissonance, Starwake, Deep Dark, caves below
+  and above Y 0, the biome's own disc track, then the ring's general track, the ring from `ExileServices.ring`). Our
+  biomes' tracks are their disc songs (`data/exile_core/jukebox_song/biome/`), so one file names a biome's track for
+  both. A new place's track is a new rule. Beds (A) follow the ring and the time of day once the director plays a bed
+  under the music (#1256).
 - **Towns, events, structures (T, S, A11).** Exile Core's AREA trigger (#1169), the room scanner's home and the event
-  code push a Place or Event layer.
+  code push a Place or Event layer (#3354, not wired yet). Starfall nights push O19 on the Event layer.
 - **The Foundry suite.** Exile Frontier knows the Foundry's levels (`FoundryData`: the Wake Hall, the stair and Archive,
   the Keeper's Hall, each labyrinth layer by its theme, the Descent's room) and pushes a Place layer by the level you
   stand on: F02, S03, S05, S06, S07 (both forge layers), S08, S09. The Keeper's fight pushes B06 over it. Once the

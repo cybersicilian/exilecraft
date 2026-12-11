@@ -25,8 +25,9 @@ import net.minecraft.world.phys.Vec3;
  * Starfall Night, the 7th of Reaping (docs/calendar.md, #1641): the night the stars came down in year 1. Once the
  * Tolling Ring has fallen (Act 1 on), that night is a Starfall night for certain: over every overworld player under
  * the open sky shards streak across the sky ({@link StarStreak}, the Ring's own stars), a few come down as fallen stars
- * ({@link FallenStars#drop}, which fade at dawn as every fallen star does), and O19 "Starfall Night" takes the ground
- * track's place (docs/score-and-scenes.md, moment 9) until dawn. Besides the feast's certain night, about one night a
+ * ({@link FallenStars#drop}, which fade at dawn as every fallen star does), and O19 "Starfall Night" plays over the
+ * ground track until dawn (docs/score-and-scenes.md, moment 9), on the Event layer so the ground's own changes can't
+ * cover it. Besides the feast's certain night, about one night a
  * month is a random Starfall night ({@link StarfallNights}, #3276), rolled from the world's seed and the calendar day,
  * through the same code.
  */
@@ -68,7 +69,7 @@ final class StarfallNight {
             for (ServerPlayer p : overworld.players()) {
                 if (p.isSpectator() || !LocalSky.isNightAt(overworld, p.blockPosition())) continue;
                 now.add(p.getUUID());
-                if (HEARING.add(p.getUUID())) ExileMusic.push(p, MusicLayer.GROUND, KEY, TRACK);
+                if (HEARING.add(p.getUUID())) ExileMusic.push(p, MusicLayer.EVENT, KEY, TRACK);
                 sky(overworld, p);
             }
         }
@@ -76,7 +77,7 @@ final class StarfallNight {
             if (now.contains(id)) continue;
             HEARING.remove(id);
             ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p != null) ExileMusic.pop(p, MusicLayer.GROUND, KEY);
+            if (p != null) ExileMusic.pop(p, MusicLayer.EVENT, KEY);
         }
     }
 
