@@ -3,6 +3,8 @@ package com.cybersicilian.exile.rules.story.facts;
 import com.cybersicilian.exile.rules.story.facts.Said.Slot;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,6 +22,7 @@ import java.util.regex.Pattern;
 public final class Wording {
     private static final Pattern SLOT = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
     private static final Pattern WORD = Pattern.compile("[\\p{L}][\\p{L}'-]*");
+    private static final Pattern NUMBER = Pattern.compile("\\d[\\d,]*\\d|\\d");
     private static final Set<String> ALWAYS = Set.of("I");
 
     private Wording() {
@@ -45,6 +48,33 @@ public final class Wording {
                 out.add("a name of its own: " + word);
             }
         }
+        return out;
+    }
+
+    /**
+     * The check for text already filled (#1634, docs/lore-generation.md rule 4): every name (a word with a capital
+     * anywhere but a sentence's start) and every number in it must stand in one of {@code facts} (the ledger's and the
+     * geography's strings the text was written from) or, for names, in {@code lexicon} (the authored spine's own words:
+     * the Starwatch, the Foundry). Returns what it found that neither holds; empty when the text says only what happened.
+     */
+    public static List<String> unbacked(String text, Collection<String> facts, Set<String> lexicon) {
+        Set<String> words = new HashSet<>(lexicon);
+        Set<String> numbers = new HashSet<>();
+        for (String f : facts) {
+            Matcher w = WORD.matcher(f);
+            while (w.find()) words.add(w.group());
+            Matcher d = NUMBER.matcher(f);
+            while (d.find()) numbers.add(d.group());
+        }
+        List<String> out = new ArrayList<>();
+        Matcher w = WORD.matcher(text);
+        while (w.find()) {
+            String word = w.group();
+            if (Character.isUpperCase(word.charAt(0)) && !ALWAYS.contains(word) && !opens(text, w.start())
+                    && !words.contains(word)) out.add("a name from nowhere: " + word);
+        }
+        Matcher d = NUMBER.matcher(text);
+        while (d.find()) if (!numbers.contains(d.group())) out.add("a number from nowhere: " + d.group());
         return out;
     }
 
