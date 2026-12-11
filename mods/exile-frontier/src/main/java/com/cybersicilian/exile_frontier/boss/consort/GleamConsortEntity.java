@@ -70,7 +70,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
 
     /** Its blows, each its own damage type ({@code exile_frontier:gleam_consort_<name>}), for the death message. */
     enum Blow {
-        SHARD, PLUNGE, TOUCH, STAR, LANCE;
+        SHARD, PLUNGE, TOUCH, STAR, LANCE, DIGEST, SPIT;
 
         final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
                 ExileFrontier.id("gleam_consort_" + name().toLowerCase(Locale.ROOT)));
@@ -85,6 +85,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final ConsortAttacks attacks = new ConsortAttacks(this);
+    private final ConsortSwallow swallow = new ConsortSwallow(this);
     /** A plunge in the air: its arc, how far through, and what its landing does. */
     private @Nullable Leap flight;
     private int flightAt;
@@ -157,6 +158,11 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         return veil > 0;
     }
 
+    /** The swallow and the cradle (#3147). */
+    ConsortSwallow swallow() {
+        return swallow;
+    }
+
     /** Its blows (its shards ask it who a volley has struck). */
     ConsortAttacks attacks() {
         return attacks;
@@ -164,7 +170,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
 
     /** Busy: winding a blow, in the air on a plunge, or in the Veil. */
     boolean busy() {
-        return windingUp() || flight != null || veiled();
+        return windingUp() || flight != null || veiled() || swallow.burdened() || swallow.shattered();
     }
 
     /** The bed it rose from (the arena's centre), or where it hangs when it has none. */
@@ -208,6 +214,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
 
     /** A blow on {@code victim}: its share of the plunge's damage, thrown {@code up}. True when it landed. */
     boolean strike(LivingEntity victim, Blow blow, float weight, double up) {
+        if (blow != Blow.DIGEST && swallow.holds(victim)) return false; // the captive is shielded from all but digestion
         DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(blow.type), this);
         if (!victim.hurt(source, damage(weight))) return false;
@@ -252,6 +259,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (veiled() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (!level().isClientSide && amount > 0.0F) amount = swallow.taken(source, amount);
         return super.hurt(source, amount);
     }
 
@@ -260,6 +268,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
         tickFlight();
+        swallow.tick(level);
         attacks.tickHazards(level);
         if (veil > 0) {
             tickVeil(level);
@@ -300,6 +309,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     protected void phaseBeat(int from, int to) {
         if (!(level() instanceof ServerLevel level)) return;
         attacks.fadeAll();
+        swallow.release(level); // any captive is spat out at once, with grace
         if (to == 2) {
             veil = ConsortRig.VEIL_TICKS;
             act(Act.VEIL);
@@ -364,6 +374,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         flight = null;
         if (level() instanceof ServerLevel server) {
             attacks.clear(server);
+            swallow.release(server);
             ConsortRig.sound(server, position(), ConsortRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -374,6 +385,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void remove(RemovalReason reason) {
+        if (level() instanceof ServerLevel server) swallow.release(server);
         if (reason.shouldDestroy() && level() instanceof ServerLevel server) attacks.clear(server);
         super.remove(reason);
     }

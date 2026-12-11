@@ -355,6 +355,15 @@ leash-home-and-heal, `Resonance.dissonant/hollow/bossFell` and the world-flag-on
 - Void catch, placed-block spit-out, hole refill, and the leash home-and-heal.
 - Dissonant: the split happens at 25% only in Dissonant. Hollow: the top cutter is marked and targeted.
 
+**Built, slice 2 part 1 (#3147, not compiled).** The verb: `ConsortSwallow`. Majors now alternate the plunge (the
+farthest) and the swallow (the nearest). The swallow tells for 30 ticks with its facing locked at 20, then lunges a
+strip 4 wide and 7 long in 6 ticks. It takes the nearest player in the strip and shoves the rest aside. The captive is
+held in the skirt, takes 3% a second and is shielded from its other blows. It turns 2° a tick toward whoever cuts
+most. The cradle is 3% of its health: front hits count double, the captive's 1.5×, and from outside the front it takes
+75% less. A cut within 100 ticks shatters it open for 60 ticks at +50%. At 160 ticks it spits the captive rimward for 8%
+and heals 3%. The Veil, death and unloading let the captive go with grace. Still to come: fans while burdened, the
+gleamlets, the Second Starfall, the plunge pair, the lance, the rim and its catch, and the Glazed Crown.
+
 ## Open questions
 
 **Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):

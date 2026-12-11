@@ -45,7 +45,7 @@ final class ConsortAttacks {
     static final int FAN_SHARDS = 5, BURST_SHARDS = 8, TOUCH_EVERY = 20;
 
     private final GleamConsortEntity consort;
-    private int major = 120, minor = 50;
+    private int major = 120, minor = 50, majors;
     private long majorLands = Long.MIN_VALUE;
     /** Who each volley has struck: one shard a volley a player. */
     private final Map<UUID, Set<UUID>> volleys = new HashMap<>();
@@ -65,14 +65,32 @@ final class ConsortAttacks {
         LivingEntity target = consort.getTarget();
         if (target == null || !target.isAlive()) return;
         boolean late = consort.phase() >= 2;
-        if (--major <= 0 && plunge(level, target)) {
-            major = late ? MAJOR_LATE : MAJOR;
-            return;
+        if (--major <= 0) { // majors alternate the plunge (the farthest) and the swallow (the nearest)
+            boolean swallow = majors % 2 == 1;
+            LivingEntity near = swallow ? nearest(target) : target;
+            if (swallow ? consort.swallow().start(level, near) : plunge(level, target)) {
+                majors++;
+                major = late ? MAJOR_LATE : MAJOR;
+                return;
+            }
         }
         if (--minor <= 0 && now() + ConsortRig.FAN_TELL > majorLands + MINOR_GAP) {
             boolean fired = consort.getRandom().nextBoolean() ? fan(level, target) : burst(level, target);
             minor = fired ? (late ? MINOR_LATE : MINOR) : 10;
         }
+    }
+
+    /** The player nearest it, the swallow's mark ({@code fallback} with nobody near). */
+    private LivingEntity nearest(LivingEntity fallback) {
+        LivingEntity best = fallback;
+        double d = consort.distanceToSqr(fallback);
+        for (Player p : consort.players(GleamConsortEntity.PRESENT)) {
+            if (consort.distanceToSqr(p) < d) {
+                d = consort.distanceToSqr(p);
+                best = p;
+            }
+        }
+        return best;
     }
 
     /** Server, every tick: forgets finished volleys. */
