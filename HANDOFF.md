@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 20:20 MST, by claude-code: #300 forging feel pass, done headless. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 20:28 MST, by me: Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -245,11 +245,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-10 20:28 MST** · me · `h-1bdbdc` — Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. **Next:** Run KindSlotGameTest and verify perk unlock, item filtering and slot presentation in a dev world when game-slot process inspection works; close #265 only after acceptance.
 - **2026-12-10 20:20 MST** · claude-code · `h-fee3da` — #300 forging feel pass, done headless. **Next:** Play check of forging in a client: the #300 line on #2489. **Issues:** closed #300.
 - **2026-12-10 20:05 MST** · me · `h-6ae74d` — Audited #302: folding exists but blade profiles and end-to-end Damascus verification remain incomplete. **Next:** Implement blade profile variants and stat propagation; verify Damascus forge-to-tool and part swaps; reconcile level-30 folding with the level-40 trait perk; run GameTests when requested.
 - **2026-12-10 19:55 MST** · me · `h-9eeef8` — Rechecked #321 and attempted its GameTest; sandbox denied Gradle wrapper lock and game-slot process inspection. **Next:** Run DeepMine GameTests and spark in an environment with game-slot access; verify real Supplementaries cage, powered Create fan, delayed prop, and belt integration #567.
 - **2026-12-10 19:50 MST** · claude-code · `h-1c4b13` — #304: MeltFlaws rule in exile-rules (purity → slag pixels on the anvil, worked out by a blow, grade cap per flaw left, Smithing 60 reads them) with JUnit MeltFlawsTest, passing under plain javac. **Next:** When Ian answers #3040: stamp purity on the chosen carrier, then the 5-step wiring plan in the #304 comment (WorkpieceBlockEntity, CastBlank, Edge Sense, client specks, GameTest).
-- **2026-12-10 19:46 MST** · me · `h-5961f9` — Reviewed existing #321 deep mine and fixed two ventilation defects; added regression GameTest, uncompiled. **Next:** Run GameTests and spark when the build and play-check pause lifts; verify real caged canary, powered fan and delayed prop, and belt integration under #567.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
