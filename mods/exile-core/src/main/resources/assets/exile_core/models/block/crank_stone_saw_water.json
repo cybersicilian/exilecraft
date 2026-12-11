@@ -1,0 +1,33 @@
+{
+  "_doc": "The crank stone saw's trough water, drawn over its dry trough while the saw holds water (blockstate wet=true, #2707); 0.05 above the trough's top so the two never share a plane.",
+  "textures": {
+    "particle": "exile_core:block/stone_saw_water",
+    "water": "exile_core:block/stone_saw_water"
+  },
+  "elements": [
+    {
+      "name": "water",
+      "from": [
+        3.5,
+        8.05,
+        11.5
+      ],
+      "to": [
+        7.5,
+        8.05,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#water",
+          "uv": [
+            3.5,
+            11.5,
+            7.5,
+            14.5
+          ]
+        }
+      }
+    }
+  ]
+}
