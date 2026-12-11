@@ -140,7 +140,23 @@ MICRO = {
     "driftwood_strand": ("log", (3, 6), 1, 0, mix(stripped_oak_log=3, stripped_spruce_log=2, stripped_birch_log=1),
                          mix(stripped_oak_log=1), None, one("minecraft:dead_bush"), 0.1, 0, False, 14, None,
                          "vegetal_decoration", ["#c:is_beach"], "pale driftwood to build with on the first day"),
+    # Shapes added for the second wave: the arch, the ring, and a cone stood in shallow sea (WET).
+    "natural_arch": ("arch", (7, 11), (8, 14), 0, mix(sandstone=3, red_sandstone=2, smooth_sandstone=1),
+                     mix(terracotta=1, orange_terracotta=1), None, None, 0, 0.08, False, 140, "settling",
+                     "local_modifications", ["#c:is_badlands", "#c:is_desert", "#c:is_beach", f"{NS}:banded_scarps"],
+                     "a stone arch to name, climb and look out from"),
+    "fairy_ring": ("ring", (3, 6), 1, 0, one("minecraft:grass_block"), one("minecraft:podzol"), None,
+                   mix(brown_mushroom=3, red_mushroom=1), 0.7, 0.3, False, 60, None, "vegetal_decoration",
+                   ["#c:is_old_growth", "#c:is_dark_forest", "minecraft:meadow", "#c:is_forest",
+                    f"{NS}:hazel_coppice"], "mushrooms standing in a ring, gathered for the kitchen and the still"),
+    "sea_stack": ("cone", (3, 5), (14, 22), 0, mix(stone=4, andesite=2, mossy_cobblestone=1), one("minecraft:stone"),
+                  None, None, 0, 0, False, 50, None, "local_modifications",
+                  ["#c:is_beach", "minecraft:ocean", "minecraft:cold_ocean", "minecraft:lukewarm_ocean",
+                   "minecraft:warm_ocean", f"{NS}:shoals", f"{NS}:kelp_forest"],
+                  "a lone pillar of rock standing in the shallows, where seabirds nest"),
 }
+# Microbiomes that stand in water up to this deep (the rest only on dry ground).
+WET = {"sea_stack": 10}
 # Microbiomes whose fluid or block comes from an optional mod: guard their features and biome modifiers with mod_loaded.
 MODS = {"tar_pit": "oritech"}
 # Pools placed from the drainage plan (#1580, #1582; Ian's rule that every water joins the Boundary Seas), not by chance:
@@ -240,7 +256,8 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
     if name not in PLAN:
         placement.append({"type": "minecraft:in_square"})
     placement += [{"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
-                  {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0}, {"type": "minecraft:biome"}]
+                  {"type": "minecraft:surface_water_depth_filter", "max_water_depth": WET.get(name, 0)},
+                  {"type": "minecraft:biome"}]
     if ring:
         placement.append({"type": f"{NS}:ring", "from": ring})
     w(f"data/{NS}/worldgen/placed_feature/{name}.json", {**cond, "feature": f"{NS}:{name}", "placement": placement})

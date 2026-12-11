@@ -66,7 +66,10 @@
         "hoodoos": ["%s Hoodoos", "%s Chimneys", "%s Spires"],
         "mud_pots": ["%s Pots", "%s Boils", "%s Mudsprings"],
         "tufa_towers": ["%s Towers", "%s Tufa", "%s Pinnacles"],
-        "whale_fall": ["%s Bones", "%s Whalebone", "%s Ribs"]
+        "whale_fall": ["%s Bones", "%s Whalebone", "%s Ribs"],
+        "natural_arch": ["%s Arch", "%s Bridge", "%s Eye"],
+        "fairy_ring": ["%s Ring", "%s Dance", "%s Round"],
+        "sea_stack": ["%s Stack", "%s Stump", "Old Man of %s"]
       }
     },
     "starwatch": {

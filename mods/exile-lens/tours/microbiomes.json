@@ -541,6 +541,75 @@
           ]
         }
       ]
+    },
+    {
+      "name": "natural-arch",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 5480 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 5480 100 1800 run place feature exile_wilderness:natural_arch"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 5504 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fairy-ring",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 5640 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 5640 100 1800 run place feature exile_wilderness:fairy_ring"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 5664 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sea-stack",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 5800 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 5800 100 1800 run place feature exile_wilderness:sea_stack"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 5824 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
     }
   ]
 }

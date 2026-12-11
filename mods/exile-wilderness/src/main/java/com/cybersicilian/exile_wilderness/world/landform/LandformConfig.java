@@ -87,6 +87,16 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
          */
         HEDGE,
         /**
+         * A natural arch (#1671): a span of {@code body} {@code radius * 2} long between two legs on the ground, its crown
+         * {@code height} above the ground at its middle and an open gap beneath, a few of its blocks {@code inner}.
+         */
+        ARCH,
+        /**
+         * A fairy ring (#1671): the ground on a circle {@code radius} out turned to {@code body}, and {@code dressing}
+         * (mushrooms) standing on it; {@code inner} now and then in the ring's ground.
+         */
+        RING,
+        /**
          * In a cave whose ceiling is {@code host}: curtains and columns of {@code body}, and pools on {@code inner} with
          * cave pearls. Placed where it lands, not at its chunk's centre.
          */

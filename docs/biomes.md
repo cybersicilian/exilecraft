@@ -308,6 +308,9 @@ counts as a place the Lens can tour.
 | **Tufa towers** (#1671) | Saltcrust Flats, salt flats, deserts; Frontier outward | Pale calcite and dripstone towers (the column shape) | Tufa, a light porous stone | Masonry |
 | **Whale fall** (#1671) | Beaches and stony shores, every ring | A whale's spine of bone blocks washed up (the log shape) | Bone for meal and carving | Bone, alchemy |
 | **Driftwood strand** (#1671) | Beaches, every ring (unnamed, like the deadfall) | Pale stripped logs lying on the sand | Wood for Act 0 building on a treeless coast | Building |
+| **Natural arch** (#1671) | Badlands, deserts, beaches, Banded Scarps; Settling outward | A sandstone span between two legs, open beneath (the arch shape) | A landmark to name, climb and look out from | Named geography (#1038) |
+| **Fairy ring** (#1671) | Old forests, dark forests, meadows, Hazel Coppice; every ring | A circle of mushrooms on darker ground (the ring shape) | Mushrooms for the kitchen and the still | Foraging, alchemy |
+| **Sea stack** (#1671) | Shallow sea and beaches, every ring | A lone pillar of rock standing in up to ten blocks of water (a cone) | A lookout at sea; seabird eggs wait on a nesting bird | Food |
 
 **Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
 (`world/landform/`), shapes (cone, bowl, shaft, boulders, log, vents; since #1783 terraces, column and flowstone, in

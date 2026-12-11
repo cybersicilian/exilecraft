@@ -132,6 +132,36 @@ final class RockShapes {
         }
     }
 
+    /**
+     * A natural arch (#1671): along one axis, a band of body {@code radius * 2} long and two or three wide, whose crown
+     * stands {@code height} above the centre's ground and droops toward the ends; its two ends are legs built down to
+     * the ground (to the sea bed on a coast), and beneath the band between them is open air. The band is a quarter of the
+     * height thick, at least two blocks, so the gap is at least half the height. A few blocks are inner (a different
+     * stone, or moss).
+     */
+    static void arch(LandformFeature.Site s) {
+        boolean alongX = s.random.nextBoolean();
+        int h = Math.max(6, s.c.height().sample(s.random));
+        int band = Math.max(2, h / 4);
+        int legs = Math.max(2, s.r / 3);
+        int wide = s.r >= 6 ? 3 : 2;
+        for (int t = -s.r; t <= s.r; t++) {
+            double f = (double) t / s.r;
+            int crown = s.y0 + h - (int) Math.round(h * 0.3 * f * f);
+            boolean leg = Math.abs(t) > s.r - legs;
+            for (int u = 0; u < wide; u++) {
+                int px = alongX ? s.x + t : s.x + u - wide / 2;
+                int pz = alongX ? s.z + u - wide / 2 : s.z + t;
+                int from = leg ? Math.max(s.ground(px, pz), crown - h - FOOT) : crown - band + 1;
+                for (int y = from; y <= crown; y++) {
+                    BlockPos pos = new BlockPos(px, y, pz);
+                    s.set(pos, s.random.nextFloat() < s.c.innerChance() ? s.pick(s.c.inner(), pos) : s.pick(s.c.body(), pos));
+                }
+                s.dress(px, pz, crown + 1);
+            }
+        }
+    }
+
     /** The column tile a block belongs to: the nearest centre on a jittered hexagonal grid, packed as its offset. */
     private static long tile(long seed, int dx, int dz) {
         double rowHeight = COLUMN * Math.sqrt(3) / 2;

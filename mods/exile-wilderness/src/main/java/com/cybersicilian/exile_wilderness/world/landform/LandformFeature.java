@@ -53,6 +53,8 @@ public class LandformFeature extends Feature<LandformConfig> {
             case TERRACES -> RockShapes.terraces(s);
             case COLUMN -> RockShapes.columns(s);
             case HEDGE -> hedge(s);
+            case ARCH -> RockShapes.arch(s);
+            case RING -> ring(s);
             case FLOWSTONE -> throw new IllegalStateException("placed in its cave, not at the chunk's centre");
         }
         if (s.c.thaw()) {
@@ -378,6 +380,29 @@ public class LandformFeature extends Feature<LandformConfig> {
         }
         for (BlockPos pos : set) {
             s.set(pos, Block.updateFromNeighbourShapes(s.level.getBlockState(pos), s.level, pos));
+        }
+    }
+
+    /**
+     * A fairy ring: the ground on the outline's last fifth turned to body (inner now and then), dressing standing on it.
+     * Only dry ground is touched, so a ring that crosses water just breaks off there.
+     */
+    private static void ring(Site s) {
+        for (int dx = -s.span; dx <= s.span; dx++) {
+            for (int dz = -s.span; dz <= s.span; dz++) {
+                double d = s.d(dx, dz);
+                if (d < 0.8 || d > 1) {
+                    continue;
+                }
+                int px = s.x + dx;
+                int pz = s.z + dz;
+                BlockPos top = new BlockPos(px, s.ground(px, pz), pz);
+                if (!s.level.getFluidState(top.above()).isEmpty()) {
+                    continue;
+                }
+                s.set(top, s.random.nextFloat() < s.c.innerChance() ? s.pick(s.c.inner(), top) : s.pick(s.c.body(), top));
+                s.dress(px, pz, top.getY() + 1);
+            }
         }
     }
 
