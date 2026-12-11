@@ -104,6 +104,26 @@ STAMPS: dict[str, list[str]] = {
         "OjjwOjjwOjjw",
         "OOOOOOOOOOOW",
     ],
+    # the tables' shelf step (#2848): three planed boards running side to side, lit along their front edges, a dark
+    # gap between, a pot's ring worn into the middle one; the step's top shows rows 8-13
+    "shelf": [
+        "OOOOOOOOOOOOOOOO",
+        "ooooWooooooooWoo",
+        "oooooooWoooooooo",
+        "wwwwwwwwwwwwwwww",
+        "jjjjjjjjjjjjjjjj",
+        "OOOOOOOOOOOOOOOO",
+        "ooWoooooooWooooo",
+        "oooooWwWoooooooo",
+        "ooooWooOWooooWoo",
+        "wwwwwWwWwwwwwwww",
+        "jjjjjjjjjjjjjjjj",
+        "OOOOOOOOOOOOOOOO",
+        "oooooooWoooooooo",
+        "ooWooooooooooWoo",
+        "wwwwwwwwwwwwwwww",
+        "jjjjjjjjjjjjjjjj",
+    ],
     "tag": [
         "nPn",
         "PkP",

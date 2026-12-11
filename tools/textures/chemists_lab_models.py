@@ -56,7 +56,7 @@ def bench() -> dict:
     legs = [box([x, 0, z], [x + 2, 11, z + 2], {"sides": ("wood", [0, 3, 2, 14]), "down": ("boards", [0, 0, 2, 2])},
                 cull_down=True) for x in (1, 13) for z in (1, 13)]
     return model({"top": "chemists_bench_top", "wood": "chemists_bench_wood", "boards": "chemists_bench_boards",
-                  "ware": "chemists_bench_ware", "particle": "chemists_bench_wood"}, [
+                  "ware": "chemists_bench_ware", "shelf": "works/shelf", "particle": "chemists_bench_wood"}, [
         box([0, 11, 0], [16, 14, 16], {"sides": ("wood", [0, 0, 16, 3]), "up": ("top", None),
                                         "down": ("boards", [0, 0, 16, 16])}),
         *legs,
@@ -70,7 +70,7 @@ def bench() -> dict:
         box([11, 17, 11], [13, 19, 13], {"sides": ("ware", [10, 0, 12, 2]), "up": ("ware", [10, 2, 12, 4])}),
         # the shelf's step behind the bottom board (#1863), as the grid benches': what is kept there is drawn where it
         # stands (WorkshopTableBlockEntity's Shelf), so no jars are baked onto it
-        box([2, 4, 8], [14, 6, 14], {"sides": ("wood", [2, 1, 14, 3]), "up": ("boards", [2, 8, 14, 14])}),
+        box([2, 4, 8], [14, 6, 14], {"sides": ("wood", [2, 1, 14, 3]), "up": ("shelf", [2, 8, 14, 14])}),  # #2848
     ])
 
 
