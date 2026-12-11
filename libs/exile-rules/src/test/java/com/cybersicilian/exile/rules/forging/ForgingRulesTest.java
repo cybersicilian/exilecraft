@@ -40,6 +40,31 @@ class ForgingRulesTest {
         assertTrue(ForgeHeat.cooled(1100, 200, 0.25) > after);
     }
 
+    /**
+     * The feel pass (#300): out of a wood fire steel stays workable about 9 s, out of lava about 25 s, and at the
+     * anvil's 8-tick strike rhythm a pick head (40 pixels) is drawn within one wood heat.
+     */
+    @Test
+    void workingWindowsBuyTime() {
+        double steelWork = 950;
+        double onWood = window(HeatLevel.FIRE.celsius() * 0.98, steelWork);
+        double onLava = window(HeatLevel.HOT.celsius() * 0.98, steelWork);
+        assertTrue(onWood > 160 && onWood < 200, "wood window " + onWood);
+        assertTrue(onLava > 470 && onLava < 520, "lava window " + onLava);
+        int strikeTicks = 8;   // WorkpieceBlockEntity.STRIKE_TICKS
+        int pickBlows = (int) Math.ceil(40 * (1 - DrawGrid.LUMP_SHARE) / DrawGrid.PUSH);
+        assertTrue(pickBlows * strikeTicks < onWood, "pick head " + pickBlows * strikeTicks + " ticks");
+    }
+
+    /** Ticks a piece at {@code from} takes to cool in still air to {@code to}. */
+    private static double window(double from, double to) {
+        double ticks = 0;
+        while (ForgeHeat.cooled(from, ticks, 0) >= to) {
+            ticks++;
+        }
+        return ticks;
+    }
+
     @Test
     void temperFollowsQuenchHeat() {
         assertEquals(Temper.SOFT, Temper.at(700, 950));
