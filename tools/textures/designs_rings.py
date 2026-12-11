@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from pixel_style import N, Canvas, clumps, rng, streaks
+from pixel_style import N, Canvas, clumps, path, rng, streaks
 
 ALL = np.ones((N, N), bool)
 
@@ -43,4 +43,74 @@ def peat(seed=1708):
     return c, None
 
 
-DESIGNS = {f.__name__: f for f in (peat,)}
+# Gorse (#3266): a waist-high tangled spiny shrub with woody lower stems, prickly olive-green shoots, and golden
+# yellow pea-blossoms clustered along the upper twigs.
+GORSE_WOODY = [
+    [(7, 15), (6, 12), (4, 9)],
+    [(8, 15), (9, 12), (11, 9)],
+    [(7, 14), (8, 11)],
+]
+GORSE_SHOOTS = [
+    [(6, 12), (3, 10), (1, 8)],
+    [(5, 11), (3, 7), (2, 4)],
+    [(6, 11), (5, 7), (4, 3)],
+    [(7, 11), (7, 6), (6, 2)],
+    [(8, 11), (9, 6), (9, 2)],
+    [(9, 11), (11, 7), (12, 4)],
+    [(10, 12), (13, 10), (14, 7)],
+    [(4, 9), (2, 11)],
+    [(11, 9), (13, 12)],
+    [(7, 8), (5, 5)],
+    [(8, 8), (11, 5)],
+]
+GORSE_BLOOMS = [  # (x, y, shape): 2-3 px bright yellow pea-blossom clusters along upper shoots
+    (2, 6, ["32", "21"]),
+    (4, 3, ["32", "1."]),
+    (6, 2, [".3", "32", "1."]),
+    (9, 2, ["32", "21"]),
+    (11, 4, ["32", ".1"]),
+    (13, 7, ["32", "21"]),
+    (4, 8, ["23", "1."]),
+    (8, 6, ["32", "21"]),
+    (10, 8, ["23", "1."]),
+    (1, 9, ["21"]),
+]
+
+
+def gorse(seed=3266):
+    """Spiny gorse shrub: woody brown stems at the root branching into dense prickly dark-olive shoots, dotted
+    across the crown with warm yellow gorse blossoms (uses shared oak, foliage and gorse_bloom ramps)."""
+    c = Canvas("foliage", 0)
+    filled = np.zeros((N, N), bool)
+    r = rng(seed)
+    for pts in GORSE_WOODY:
+        line = path(pts)
+        for y, x in zip(*np.nonzero(line)):
+            c.mat[y, x] = "oak"
+            c.idx[y, x] = 1 if y >= 14 else 2 if y >= 12 else 3
+        filled |= line
+    for pts in GORSE_SHOOTS:
+        line = path(pts)
+        for y, x in zip(*np.nonzero(line)):
+            if not filled[y, x] or y <= 11:
+                c.mat[y, x] = "foliage"
+                base = 1 if y >= 12 else 2 if y >= 8 else 3 if y >= 5 else 4
+                jitter = int(r.integers(0, 2)) if x <= 7 else 0
+                c.idx[y, x] = min(5, base + jitter)
+                filled[y, x] = True
+    # Short lateral spines poking out from the shoots
+    for x, y in ((2, 7), (4, 5), (5, 9), (8, 4), (10, 6), (12, 6), (13, 9), (3, 12), (12, 11)):
+        c.mat[y, x], c.idx[y, x] = "foliage", 3 if x <= 7 else 2
+        filled[y, x] = True
+    for bx, by, art in GORSE_BLOOMS:
+        for dy, row in enumerate(art):
+            for dx, ch in enumerate(row):
+                yy, xx = by + dy, bx + dx
+                if ch != "." and 0 <= yy < N and 0 <= xx < N:
+                    c.mat[yy, xx], c.idx[yy, xx] = "gorse_bloom", int(ch)
+                    filled[yy, xx] = True
+    c.clear(~filled)
+    return c, None
+
+
+DESIGNS = {f.__name__: f for f in (peat, gorse)}

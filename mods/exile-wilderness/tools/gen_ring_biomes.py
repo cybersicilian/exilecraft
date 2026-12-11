@@ -218,6 +218,11 @@ w(f"data/{NS}/tags/block/ground_cover_replaceable.json", {"_comment": (
 # ---- The ring biomes' own blocks (RingBlocks) --------------------------------------------------------------------
 # Peat (#1708): a plain cube dug with a shovel; drops itself. A slow fuel: 2400 ticks (12 items), coal's is 1600.
 PEAT_BURN = 2400
+# Gorse (#3266): fast, hot scrub fuel. Sprigs catch a kiln as kindling (50 ticks); bound into a faggot (4 sprigs) they
+# burn quick and hot (240 ticks, shorter than a log's 300) and still serve as kiln kindling (exile/fuel/gorse.json
+# overrides the kindling default so a faggot keeps its 240 energy while lighting a kiln at once).
+GORSE_SPRIG_BURN = 50
+GORSE_FAGGOT_BURN = 240
 w(f"assets/{NS}/models/block/peat.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/peat"}})
 w(f"assets/{NS}/blockstates/peat.json", {"variants": {"": {"model": f"{NS}:block/peat"}}})
 w(f"assets/{NS}/models/item/peat.json", {"parent": f"{NS}:block/peat"})
@@ -225,9 +230,52 @@ w(f"data/{NS}/loot_table/blocks/peat.json", {"type": "minecraft:block", "random_
     {"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": i("peat")}],
      "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 merge_tag("block", "minecraft:mineable/shovel", [i("peat")])
+
+# Gorse (#3266): cross-model shrub (block/gorse texture from tools/textures/designs_rings.py); item sprites for sprig
+# and faggot are stand-ins awaiting ChatGPT drafts (#3315).
+w(f"assets/{NS}/models/block/gorse.json", {
+    "parent": "minecraft:block/cross", "textures": {"cross": f"{NS}:block/gorse"}, "render_type": "minecraft:cutout"})
+w(f"assets/{NS}/blockstates/gorse.json", {"variants": {"": {"model": f"{NS}:block/gorse"}}})
+w(f"assets/{NS}/models/item/gorse.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/gorse"}})
+w(f"assets/{NS}/models/item/gorse_sprig.json", {
+    "_comment": "Stand-in until ChatGPT item draft (#3315).",
+    "parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/gorse"}})
+w(f"assets/{NS}/models/item/gorse_faggot.json", {
+    "_comment": "Stand-in until ChatGPT item draft (#3315).",
+    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/wheat"}})
+w(f"data/{NS}/loot_table/blocks/gorse.json", {
+    "type": "minecraft:block", "random_sequence": f"{NS}:blocks/gorse",
+    "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{
+        "type": "minecraft:alternatives",
+        "children": [
+            {"type": "minecraft:item", "name": i("gorse"), "conditions": [{
+                "condition": "minecraft:match_tool", "predicate": {"predicates": {
+                    "minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}]},
+            {"type": "minecraft:item", "name": i("gorse_sprig"),
+             "conditions": [{"condition": "minecraft:any_of", "terms": [
+                 {"condition": "minecraft:match_tool", "predicate": {"items": "#c:tools/shear"}},
+                 {"condition": "minecraft:match_tool", "predicate": {"items": "#minecraft:axes"}}]}],
+             "functions": [{"function": "minecraft:set_count",
+                            "count": {"type": "minecraft:uniform", "min": 2.0, "max": 3.0}}]},
+            {"type": "minecraft:item", "name": i("gorse_sprig"),
+             "conditions": [{"condition": "minecraft:survives_explosion"}]}
+        ]}]}]})
+w(f"data/{NS}/recipe/gorse_faggot.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc",
+    "pattern": ["GG", "GG"], "key": {"G": {"item": i("gorse_sprig")}},
+    "result": {"id": i("gorse_faggot"), "count": 1}})
+w(f"data/{NS}/exile/fuel/gorse.json", {
+    "_comment": "Gorse faggot (#3266): counts as kiln kindling (#exile_core:pottery/kiln_kindling) while keeping its "
+                "short hot burn energy (240 ticks, shorter than a log's 300) ahead of the kindling default (50).",
+    "items": {i("gorse_faggot"): GORSE_FAGGOT_BURN}})
+merge_tag("block", "minecraft:mineable/axe", [i("gorse")])
+merge_tag("item", "exile_core:pottery/kiln_kindling", [i("gorse_sprig"), i("gorse_faggot")])
+
 FUELS = ROOT / "data/neoforge/data_maps/item/furnace_fuels.json"
 fuels = json.loads(FUELS.read_text()) if FUELS.exists() else {"replace": False, "values": {}}
 fuels["values"][i("peat")] = {"burn_time": PEAT_BURN}
+fuels["values"][i("gorse_sprig")] = {"burn_time": GORSE_SPRIG_BURN}
+fuels["values"][i("gorse_faggot")] = {"burn_time": GORSE_FAGGOT_BURN}
 w("data/neoforge/data_maps/item/furnace_fuels.json", fuels)
 
 # Peat's follow-ups (#1806). Cold-smoking: peat in a smoking station's wood slot (Let's Do Smoker's own modifier
@@ -259,11 +307,6 @@ w(f"data/{NS}/exile/specimens/stonewood.json", {
     "exile_core:geode_nodule": {"in": f"#{NS}:petrified_hearts", "chance": 0.35, "xp": 30},
     "exile_core:rough_opal": {"in": f"#{NS}:petrified_hearts", "chance": 0.15, "xp": 60}})
 
-w(f"data/{NS}/tags/worldgen/biome/dense_fog.json", {"_comment": (
-    "Biomes whose fog closes in (#1713, docs/biomes.md: the Fogwood's fog is its colour and distance, nothing else): "
-    "while the camera stands in one, client/sky/DenseFog eases the render fog in to start at a third of the view "
-    "distance and be solid by three quarters of it. Client only, no gameplay effect. Generated by tools/gen_ring_biomes.py."), "replace": False, "values": []})
-
 # Outwash Plain (#1663, docs/biomes.md "One place per act", Act 6): the plain's gravel, dug with a shovel, can give a
 # worn pebble of the Hardlands mountains' Imperial Topaz, a second road to it that needs no climb. Alexandrite and
 # kunzite join when their gems exist (#1509, #3272), as black opal in Titan's Rest's bones does.
@@ -276,8 +319,19 @@ w(f"data/{NS}/exile/specimens/outwash.json", {
                                     "xp": 50}})
 
 # Named sites of the far rings' landforms (#1663): the settler voice's forms are in geography/voices.json.
-LANG = {f"block.{NS}.peat": "Peat", f"{NS}.site.tepui": "Tepui", f"{NS}.site.lava_skylight": "Lava skylight",
+LANG = {f"block.{NS}.peat": "Peat", f"block.{NS}.gorse": "Gorse",
+        f"item.{NS}.gorse_sprig": "Gorse Sprig", f"item.{NS}.gorse_faggot": "Gorse Faggot",
+        f"{NS}.site.tepui": "Tepui", f"{NS}.site.lava_skylight": "Lava skylight",
         f"{NS}.site.titan_bones": "Titan's bones"}
+import sys  # noqa: E402
+if "--blocks-only" in sys.argv:
+    merge_lang(LANG)
+    print("wrote ring block resources and features (--blocks-only)")
+    sys.exit(0)
+w(f"data/{NS}/tags/worldgen/biome/dense_fog.json", {"_comment": (
+    "Biomes whose fog closes in (#1713, docs/biomes.md: the Fogwood's fog is its colour and distance, nothing else): "
+    "while the camera stands in one, client/sky/DenseFog eases the render fog in to start at a third of the view "
+    "distance and be solid by three quarters of it. Client only, no gameplay effect. Generated by tools/gen_ring_biomes.py."), "replace": False, "values": []})
 for name, b in B.items():
     steps = derive_steps(b["base"], b["drop"], b["add"])
     write_biome(name, b["temperature"], b["downfall"], dict(b["effects"]), steps, b["creatures"], b["water"],

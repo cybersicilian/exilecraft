@@ -62,6 +62,7 @@
   "latex": ["9c9a8c", "b8b6a6", "cfcdbe", "e2e0d2", "efeee4", "fafaf4"],
   "peat": ["1a120c", "251910", "332216", "412c1c", "503722", "5f422a", "765537"],
   "peat_fibre": ["4a3a26", "625034", "7c6844", "958055"],
+  "gorse_bloom": ["8a6412", "b88a1c", "e0b52e", "f4d658"],
   "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"],
   "oak": ["2e2016", "45301f", "5e432b", "7a5a3a", "96734b", "b18e60", "c9a877"],
   "parchment": ["3a2a1c", "5e4a32", "8a7352", "ac966e", "b9a47c", "d6c49a", "eedfb8"],
@@ -329,7 +330,8 @@
    {"out": "item/latex", "draw": "latex", "compare": "item/mushroom_stew", "pbr": "none"}
   ]},
   {"name": "fen", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
-   {"out": "block/peat", "draw": "peat", "compare": "block/mud"}
+   {"out": "block/peat", "draw": "peat", "compare": "block/mud"},
+   {"out": "block/gorse", "draw": "gorse", "compare": "block/dandelion", "pbr": "none"}
   ]},
   {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},

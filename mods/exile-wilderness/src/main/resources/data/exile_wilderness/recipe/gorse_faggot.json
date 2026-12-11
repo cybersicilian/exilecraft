@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": {
+      "item": "exile_wilderness:gorse_sprig"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:gorse_faggot",
+    "count": 1
+  }
+}

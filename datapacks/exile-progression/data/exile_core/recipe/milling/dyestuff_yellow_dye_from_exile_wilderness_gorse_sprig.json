@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_wilderness:gorse_sprig"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:gorse_sprig"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:yellow_dye",
+      "count": 2
+    }
+  ]
+}

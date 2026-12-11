@@ -155,6 +155,12 @@
     },
     {
       "colour": "yellow",
+      "kingdom": "plant",
+      "item": "exile_wilderness:gorse_sprig",
+      "from": "yellow gorse blossoms from the Gorse Common (#3266)"
+    },
+    {
+      "colour": "yellow",
       "kingdom": "animal",
       "item": "complicated_bees:pollen",
       "from": "bee pollen"

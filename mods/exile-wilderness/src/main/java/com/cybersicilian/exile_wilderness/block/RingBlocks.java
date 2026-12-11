@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.block;
 
 import java.util.function.Function;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -10,11 +11,13 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * The ring biomes' own blocks (docs/biomes.md "Thirteen of our own", #1659), on {@link WildBlocks}' registers like
- * {@link WakeBlocks}. Peat's resources come from tools/gen_ring_biomes.py; the petrified wood family's from
+ * {@link WakeBlocks}. Peat and gorse resources come from tools/gen_ring_biomes.py; the petrified wood family's from
  * tools/textures/blockdata.py (families.json "petrified_wood", which checks every id below is registered).
  * {@link #bootstrap()} loads the class before the registers fire.
  */
@@ -27,8 +30,20 @@ public final class RingBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.6F).sound(SoundType.MUD)
                     .ignitedByLava());
 
+    /**
+     * Gorse Common shrub (#3266): waist-high spiny shrub with yellow flowers; cut with shears or an axe for sprigs,
+     * bound into fast-burning faggots.
+     */
+    public static final DeferredBlock<GorseBlock> GORSE = WildBlocks.BLOCKS.register("gorse",
+            () -> new GorseBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission()
+                    .strength(0.4F).sound(SoundType.AZALEA).offsetType(BlockBehaviour.OffsetType.XZ)
+                    .ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredItem<Item> GORSE_SPRIG = WildBlocks.ITEMS.registerSimpleItem("gorse_sprig");
+    public static final DeferredItem<Item> GORSE_FAGGOT = WildBlocks.ITEMS.registerSimpleItem("gorse_faggot");
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(PEAT);
+        WildBlocks.ITEMS.registerSimpleBlockItem(GORSE);
     }
 
     // Stonewood Barrens petrified wood (#1711): a stone family with a wood grain. Silica, so it wants a pick; the

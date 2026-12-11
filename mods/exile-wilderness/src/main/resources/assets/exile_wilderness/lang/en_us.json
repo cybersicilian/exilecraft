@@ -781,5 +781,8 @@
   "exile_wilderness.gem.fire_opal": "Fire Opal",
   "exile_wilderness.gem.zircon": "Zircon",
   "exile_wilderness.gem.purpurite": "Purpurite",
-  "exile_wilderness.gem.moldavite": "Moldavite"
+  "exile_wilderness.gem.moldavite": "Moldavite",
+  "block.exile_wilderness.gorse": "Gorse",
+  "item.exile_wilderness.gorse_sprig": "Gorse Sprig",
+  "item.exile_wilderness.gorse_faggot": "Gorse Faggot"
 }

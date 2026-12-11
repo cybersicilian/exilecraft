@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "exile_wilderness:block/gorse"
+  },
+  "render_type": "minecraft:cutout"
+}
