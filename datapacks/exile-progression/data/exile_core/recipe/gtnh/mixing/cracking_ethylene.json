@@ -1,0 +1,33 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:naphtha",
+      "amount": 250
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:ethylene_fluid",
+      "amount": 250
+    }
+  ],
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

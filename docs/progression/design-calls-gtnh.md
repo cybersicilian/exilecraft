@@ -56,8 +56,18 @@ using more complex pieces improves output, like in GregTech)."
 - **Lines reward, grids stay.** Every tier part keeps its grid recipe; the line doubles output. Many roads.
 - **The lab chains add roads, they do not remove the ore's others** (the crusher, the Create washer, Tinkers melting).
 
+## Follow-on chemistry (#3234, 2026-12-11)
+
+- **Cracking**: 250 mB light naphtha (`#c:naphtha`, Oritech's refinery) and 250 mB water, superheated in a basin, give
+  250 mB ethylene (`chemlib:ethylene_fluid`); 500 mB ethylene (`#c:ethylene`) pressed hot sets into a plastic sheet. A
+  Create road to plastic at Act 7 beside Oritech's centrifuge and the latex works; TFMG's own cracking stays cut.
+- **Creosote graphite**: two coke dusts bound with 100 mB creosote (`#c:creosote`), superheated, give a graphite ingot
+  at Act 4, where the Act 1 press takes four dusts. A new yield ladder, "graphite ingots a coke dust", holds it.
+- **Nitric acid into nitro shells**: the Ostwald bucket (`chemlib:nitric_acid_bucket`, Act 8) joins
+  `#createbigcannons:nitro_acidifiers` beside saltpetre. The retort's Act 2 nitric acid item is left out on purpose,
+  so nitro shells do not move earlier.
+
 ## Not done (issues)
 
-See #3233 (boot check) and #3234. Cracking (naphtha to ethylene to plastic) and creosote-to-graphite wait on checked fluid ids; nitric
-acid into `#createbigcannons:nitro_acidifiers`; the Tinkers bronze material id `tconstruct:bronze` and the half-built item
-textures need a boot to confirm.
+See #3233 (boot check: also confirm the three #3234 recipes load and `chemlib:ethylene_fluid` is a registered fluid).
+The Tinkers bronze material id `tconstruct:bronze` and the half-built item textures need a boot to confirm.

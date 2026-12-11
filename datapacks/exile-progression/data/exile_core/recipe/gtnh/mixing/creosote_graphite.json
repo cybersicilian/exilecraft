@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:dusts/coal_coke"
+    },
+    {
+      "tag": "c:dusts/coal_coke"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "c:creosote",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "pantographsandwires:graphite_ingot"
+    }
+  ],
+  "heat_requirement": "superheated",
+  "processing_time": 200,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pantographsandwires"
+    }
+  ]
+}

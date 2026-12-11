@@ -8,6 +8,10 @@
     {
       "id": "#c:dusts/niter",
       "required": false
+    },
+    {
+      "id": "chemlib:nitric_acid_bucket",
+      "required": false
     }
   ]
 }

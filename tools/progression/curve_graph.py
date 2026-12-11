@@ -430,7 +430,13 @@ def gather(idx_dir, scope="pack"):
     if scope == "gtnh":
         # Legacy scoped road expansion: 3 hops from unplaced GTNH needs and parts.
         wanted = set(gtnh_wanted)
-        frontier = {n for n in wanted if n not in seed} | set(parts)
+        # A need the ledger places later than its first use is searched too: an earlier road may make it
+        # (the item drain pours the scrubber's Act 1 acid into Oritech's Act 7 sulphuric acid fluid).
+        need_act = {}
+        for _, a, ns in gtnh_uses:
+            for n in ns:
+                need_act[n] = min(need_act.get(n, 99), a)
+        frontier = {n for n in wanted if seed.get(n, 99) > need_act.get(n, 0)} | set(parts)
         for _ in range(3):
             targets = set()
             for n in frontier:

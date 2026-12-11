@@ -1433,6 +1433,100 @@
         }
       ],
       "_act": 3
+    },
+    "mixing/cracking_ethylene": {
+      "_why": "steam cracking (#3234): Oritech's light naphtha with steam over a superheated burner breaks into ethylene, the monomer of plastic. A Create road to plastic beside Oritech's centrifuge and the latex works",
+      "_act": 7,
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "type": "neoforge:tag",
+          "tag": "c:naphtha",
+          "amount": 250
+        },
+        {
+          "type": "neoforge:tag",
+          "tag": "minecraft:water",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "chemlib:ethylene_fluid",
+          "amount": 250
+        }
+      ],
+      "heat_requirement": "superheated",
+      "processing_time": 200,
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "chemlib"
+        }
+      ]
+    },
+    "compacting/polyethylene_sheet": {
+      "_why": "polymerisation (#3234): ethylene pressed hot under the press sets into a plastic sheet, two cracking passes a sheet",
+      "_act": 7,
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "type": "neoforge:tag",
+          "tag": "c:ethylene",
+          "amount": 500
+        }
+      ],
+      "results": [
+        {
+          "id": "oritech:plastic_sheet"
+        }
+      ],
+      "heat_requirement": "heated",
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "chemlib"
+        }
+      ]
+    },
+    "mixing/creosote_graphite": {
+      "_why": "baked carbon (#3234): coke dust bound with creosote pitch and baked over a superheated burner, the way electrode graphite is made. Two dusts a graphite where the Act 1 press takes four: the creosote is the better piece",
+      "_act": 4,
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "tag": "c:dusts/coal_coke"
+        },
+        {
+          "tag": "c:dusts/coal_coke"
+        },
+        {
+          "type": "neoforge:tag",
+          "tag": "c:creosote",
+          "amount": 100
+        }
+      ],
+      "results": [
+        {
+          "id": "pantographsandwires:graphite_ingot"
+        }
+      ],
+      "heat_requirement": "superheated",
+      "processing_time": 200,
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pantographsandwires"
+        }
+      ]
     }
   },
   "ladders": {
@@ -1527,6 +1621,18 @@
         ],
         [
           "exile_core:gtnh/assembly/precision_mechanism_screwed"
+        ]
+      ]
+    },
+    "graphite ingots a coke dust": {
+      "from": "#c:dusts/coal_coke",
+      "to": "pantographsandwires:graphite_ingot",
+      "rungs": [
+        [
+          "pantographsandwires:compacting/graphite"
+        ],
+        [
+          "exile_core:gtnh/mixing/creosote_graphite"
         ]
       ]
     }
