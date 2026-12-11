@@ -1,0 +1,37 @@
+# Magic: the Resonant Art
+
+Status page for one system (Ian, 2026-12-11: one lane per system, aimed at 100%). Design lives in
+[magic-roots.md](../progression/magic-roots.md) (the Resonant Art, #382), [spellcraft.md](../progression/spellcraft.md)
+(one bar, schools, stains, cards and decks), [magic-by-act.md](../progression/magic-by-act.md) (the act ladder),
+[magic-industry.md](../progression/magic-industry.md) (Resonance as power, #558) and
+[thaumaturgy.md](../progression/thaumaturgy.md) (scan, taps, backlash, steady, #2507). The roadmap rows are
+`docs/progression/plan-100.csv` (Kind=System, Item "Magic: the Resonant Art").
+
+## What the system is
+
+Resonance is the pack's one magic substance: Iron's mana bar is the body's store (`spellcraft/SpellBody`,
+`compat/irons/IronsSpellcraft`), Liquid Resonance the fluid (`compat/resonance`), and Ars Nouveau's Source, Botania's
+mana and NeoVitae's essence read and fill the same bar or fluid (`compat/ars`, `compat/botania`, `compat/vitae`). Nine
+schools open by act; casting banks school marks, stains react with schools, a same-school focus dual-casts, and circles
+gate spell level (`spellcraft/CircleGate`). Spellcraft's cards, wands and decks lay Iron's spells and Ars sentences on a
+wand (`spellcraft/deck`). Thaumcraft's ideas join as mechanics only: magic that overreaches leaves Backlash on the
+place, which salt lines soak (`magic/Backlash`).
+
+## 100% means
+
+| # | Outcome (checkable) | Status |
+| --- | --- | --- |
+| 1 | The core is built and landed: one bar, schools and marks, stains, dual-cast, circles, fallen stars, overflow, decks and wands, scroll forge, unravel and wash, Resonance fluid and faces, Ars/Botania/Vitae bridges | Done in code; uncompiled pieces named in their issues |
+| 2 | Thaumaturgy (#2507): Backlash from overreaching casts and unsteadied apparatus crafts, soaked by salt lines | Done 2026-12-11 (`magic/Backlash`), uncompiled |
+| 3 | Thaumaturgy (#2507): Scan with the Focus lens, and Resonance seeps with a tap | Open, #2507 (the lens item needs its sprite; seeps are new worldgen) |
+| 4 | Every school has its family members or a cut with its reason (holy and blood wand, staff, construct, sentry, pages) | Waits on Ian's call, #1831 |
+| 5 | Spellcraft's last pieces: written named cards (#3041, Ian's call on the shape), tomes hold cards as pages (#735) | #3041 Ian; #735 open |
+| 6 | Act ladder cells all filled: Act 1 scribe cell (#1528), gem staves (#1515, Antigravity), shard bath (#1123, waits on Starglass #948), Act 9 mana implants (#2990, waits on Ian's #2969), Celestisynth (#1454, Antigravity), Arcana perk verbs (#1819, Antigravity) | Open, owners named |
+| 7 | The magic GameTests pass with `-PwithMagic` (#2922, Antigravity lane) | Waits on Ian's build |
+| 8 | Seen in play: edit and cast a wand deck, Acts 1-3 schools (#2489) | Waits on Ian's play check |
+| 9 | Docs current: this page, thaumaturgy.md, spellcraft.md, magic-by-act.md | Done 2026-12-11 |
+
+## Where it stands
+
+About 48% at the start of the lane (2026-12-11): the core is built in code, but four rows wait on Ian's calls, five
+on the Antigravity lane, and nothing magic has been compiled with `-PwithMagic` and seen in play, which is the last 20%.
