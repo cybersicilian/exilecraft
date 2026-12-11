@@ -1,6 +1,18 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "exile_core:item/artificers_bestiary"
+  "_doc": "Open in the hands (#2943), the flat 16 px sprite in the inventory, on the ground and in frames.",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "exile_core:item/artificers_bestiary_open"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "exile_core:item/artificers_bestiary_flat"
+    },
+    "ground": {
+      "parent": "exile_core:item/artificers_bestiary_flat"
+    },
+    "fixed": {
+      "parent": "exile_core:item/artificers_bestiary_flat"
+    }
   }
 }
