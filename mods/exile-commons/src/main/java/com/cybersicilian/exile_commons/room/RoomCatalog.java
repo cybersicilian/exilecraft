@@ -52,8 +52,59 @@ public final class RoomCatalog {
     /** What a room weighs: per furniture piece, per distinct work block holding the fragment, per trait count (capped). */
     public record Weights(Map<String, Double> furniture, Map<String, Double> work, Map<String, Double> traits) {}
 
-    /** What a room opens for townsfolk: who ({@code hands}, a trade, a specialist, {@code watch}, {@code town}) and the verb. */
-    public record Unlock(String who, String verb) {}
+    /**
+     * What a verb does in the town's books (#3198), read by {@code town/RoomVerbs}. A place kind works while the room
+     * stands; every other kind also needs its {@code who} living in town.
+     */
+    public enum Does {
+        /** Each bed in the room is a home for one hand, so a town grows past its bedrooms. */
+        LODGE(true),
+        /** The town's Community need is lifted by {@code amount} while it stands (rest, music, worship). */
+        COMMUNITY(false),
+        /** A festival lifts Community {@code amount} more. */
+        FESTIVAL(false),
+        /** Somewhere to feast: the town can hold a festival with it, as with a tavern. */
+        FEAST(true),
+        /** {@code good} ({@code *}: every good) spoils at {@code amount} of its rate. */
+        KEEP(false),
+        /** {@code trade} makes {@code amount} times its day's work. */
+        YIELD(false),
+        /** Each of {@code trade}'s workers makes {@code amount} of {@code good} a day from {@code from}, per unit. */
+        MAKE(false),
+        /** {@code amount} more guards stand the watch, per room. */
+        GUARDS(false),
+        /** The town is {@code amount} safer. */
+        SAFETY(false),
+        /** {@code amount} copper a day into the treasury, per room. */
+        COIN(false),
+        /** Workers reach level {@code amount} in their trade's skill. */
+        TEACH(false),
+        /** Errands reach towns {@code amount} times as far. */
+        ERRANDS(false),
+        /** Workers count as tooled even when the town is short of tools. */
+        TOOLS(false),
+        /** A death on the town's ground shakes its safety {@code amount} as much. */
+        MOURN(false),
+        /** Worked through the parent the room counts as (a Prison Block is a Cell to the watch). */
+        COUNTS_AS(true);
+
+        private final boolean place;
+
+        Does(boolean place) { this.place = place; }
+
+        /** Whether the room alone does it, with nobody in particular living in town. */
+        public boolean place() { return place; }
+
+        public static Does of(String id) {
+            return valueOf(id.toUpperCase(java.util.Locale.ROOT));
+        }
+    }
+
+    /**
+     * What a room opens for townsfolk: who ({@code hands}, a trade, a specialist, {@code watch}, {@code town}), the
+     * verb, and what it does ({@link Does}): the trade it works on (defaults to who), the good, an amount, the inputs.
+     */
+    public record Unlock(String who, String verb, Does does, String trade, String good, double amount, Map<String, Double> from) {}
 
     public record Entry(RoomType type, int act, String group, double bonus, List<Requirement> requires, Probe forbids,
                         Map<String, Integer> limits, Weights weights, List<Unlock> unlocks) {
@@ -140,13 +191,18 @@ public final class RoomCatalog {
         }
         JsonObject w = o.has("weights") ? o.getAsJsonObject("weights") : new JsonObject();
         List<Unlock> unlocks = new ArrayList<>();
-        if (o.has("unlocks")) for (JsonElement u : o.getAsJsonArray("unlocks")) {
-            unlocks.add(new Unlock(u.getAsJsonObject().get("who").getAsString(), u.getAsJsonObject().get("verb").getAsString()));
-        }
+        if (o.has("unlocks")) for (JsonElement u : o.getAsJsonArray("unlocks")) unlocks.add(unlock(u.getAsJsonObject()));
         return new Entry(type, o.get("act").getAsInt(), o.get("group").getAsString(),
                 o.has("bonus") ? o.get("bonus").getAsDouble() : 0, List.copyOf(requires),
                 o.has("forbids") ? probe(o.getAsJsonObject("forbids")) : probe(new JsonObject()), ints(o, "limits"),
                 new Weights(doubles(w, "furniture"), doubles(w, "work"), doubles(w, "traits")), List.copyOf(unlocks));
+    }
+
+    private static Unlock unlock(JsonObject u) {
+        String who = u.get("who").getAsString();
+        return new Unlock(who, u.get("verb").getAsString(), Does.of(u.get("does").getAsString()),
+                u.has("trade") ? u.get("trade").getAsString() : who, u.has("good") ? u.get("good").getAsString() : "",
+                u.has("amount") ? u.get("amount").getAsDouble() : 0, Map.copyOf(doubles(u, "from")));
     }
 
     private static Probe probe(JsonObject o) {

@@ -131,7 +131,7 @@ public final class Settlement {
      */
     public double safetyWithGuards() {
         double watch = Math.max(0, guards) * SAFETY_PER_GUARD + Math.max(0, postsManned) * SAFETY_PER_POST;
-        return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, watch));
+        return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, watch) + RoomVerbs.safety(this));   // armoury, ossuary... (#3198)
     }
 
     /**
@@ -266,7 +266,7 @@ public final class Settlement {
     private void spoil(CommodityRegistry goods) {
         double scale = SeasonYield.spoilScale(season);
         for (Commodity c : goods.all()) {
-            double share = Math.min(1, c.spoil() * scale);
+            double share = Math.min(1, c.spoil() * scale * RoomVerbs.spoilFactor(this, c.id()));   // a granary keeps seed (#3198)
             if (share > 0) market.addStock(c.id(), -market.stock(c.id()) * share);
         }
     }
@@ -319,7 +319,8 @@ public final class Settlement {
                 continue; // no workplace left for them today
             }
             Map.Entry<String, Double> work = today(goods, job);
-            double amount = job.output() * Profession.levelFactor(p.level(job.skill())) * Mood.outputFactor(p.needs.mood());
+            double amount = job.output() * Profession.levelFactor(p.level(job.skill())) * Mood.outputFactor(p.needs.mood())
+                    * RoomVerbs.yieldFactor(this, p.profession);   // a sawmill's boards, a smeltery's ingots (#3198)
             for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
                 if (in.getValue() > 0) {
                     double spare = market.stock(in.getKey())
@@ -341,6 +342,7 @@ public final class Settlement {
             market.addStock(work.getKey(), amount);
             made.merge(work.getKey(), amount, Double::sum);
         }
+        RoomVerbs.work(this, goods, professions).forEach((good, n) -> made.merge(good, n, Double::sum));   // rooms' verbs (#3198)
         return made;
     }
 
@@ -399,11 +401,13 @@ public final class Settlement {
     private void updateNeeds(CommodityRegistry goods, double fed, int variety, double mealShare) {
         double foodScore = fed * 60 + Math.min(variety, 4) / 4.0 * 25 + mealShare * 15;
         double toolsDays = goods.get("tools").map(this::daysOfStock).orElse(Double.POSITIVE_INFINITY);
+        boolean lent = RoomVerbs.lendsTools(this);   // a tool shed lends its rack's tools (#3198)
+        double community = Needs.clamp(this.community + RoomVerbs.community(this));   // rest, music, worship (#3198)
         for (Townsperson p : people) {
             p.foodVariety = variety;
             double home = p.housed ? Needs.clamp(p.homeValue) : 0;
             double work = p.isChild(day) ? 80 // children play; no job is no hardship yet
-                    : p.isSpecialist() || p.profession != null ? (toolsDays >= 1 ? 80 : 50) : 20;
+                    : p.isSpecialist() || p.profession != null ? (toolsDays >= 1 || lent ? 80 : 50) : 20;
             p.needs.food = smooth(p.needs.food, foodScore);
             p.needs.home = smooth(p.needs.home, home);
             p.needs.work = smooth(p.needs.work, work);
@@ -517,12 +521,14 @@ public final class Settlement {
 
     /** A townsperson died on the town's ground: the town feels less safe ({@link #SAFETY_PER_DEATH}, #2937). */
     public void mourn() {
-        safety = Math.max(0, safety - SAFETY_PER_DEATH);
+        safety = Math.max(0, safety - SAFETY_PER_DEATH * RoomVerbs.mournFactor(this));   // a wake at the mortuary (#3198)
     }
 
     /** Keeps {@link Duties#guardsWanted} guards ({@link #keepDuty}). */
     public void keepWatch() {
-        keepDuty(Duties.GUARD, Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0), posts));
+        int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0), posts);
+        // A barracks musters more (#3198), never past half the town.
+        keepDuty(Duties.GUARD, Math.max(wanted, Math.min(wanted + RoomVerbs.extraGuards(this), population() / 2)));
     }
 
     /** Keeps {@link Duties#lamplightersWanted} lamplighters for the town's {@link #lamps} (#2758), as the watch is kept. */

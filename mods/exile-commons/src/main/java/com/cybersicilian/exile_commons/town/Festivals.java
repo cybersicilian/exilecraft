@@ -19,9 +19,9 @@ public final class Festivals {
 
     private Festivals() {}
 
-    /** Whether the town can hold one: fed, and somewhere to feast (a tavern, or a feast hall). */
+    /** Whether the town can hold one: fed, and somewhere to feast (a tavern, or a room whose verb is a feast: a feast hall). */
     public static boolean canHold(Settlement s, CommodityRegistry goods) {
-        return s.fed(goods) && (s.rooms.getOrDefault(RoomType.TAVERN, 0) > 0 || s.rooms.getOrDefault(RoomType.FEAST_HALL, 0) > 0);
+        return s.fed(goods) && (s.rooms.getOrDefault(RoomType.TAVERN, 0) > 0 || RoomVerbs.feast(s));
     }
 
     /** Whether a bell rung on {@code today} may call one, the last having been on {@code last} (null: never). */
@@ -34,8 +34,8 @@ public final class Festivals {
         return last != null && today - last >= 0 && today - last <= 1;
     }
 
-    /** The festival's lift to the town's Community, capped at 100. */
+    /** The festival's lift to the town's Community, and its rooms' (a dance hall, a tailor's festival dress), capped at 100. */
     public static void lift(Settlement s) {
-        s.community = Math.min(100, s.community + LIFT);
+        s.community = Math.min(100, s.community + LIFT + RoomVerbs.festivalLift(s));
     }
 }

@@ -1,5 +1,5 @@
 {
-  "_comment": "Exile Commons room types written as data (Ian, 2026-12-10). Each room: its act and group; requires (every group met; a group is met by any one of its furniture counts, work-block id fragments, traits, wall materials or shape minimums: volume, windows, crops, light, doors); forbids (any one rules the room out); limits (shape maximums); bonus (added once the room is admitted, so it outranks the parent its furniture also fits); weights (per furniture piece, per distinct work block holding the fragment, per trait count up to 4); unlocks (who in town gains which verb). Read from the jar by RoomCatalog; names are exile_commons.room.<id>, checklist lines exile_commons.room_need.<need>.",
+  "_comment": "Exile Commons room types written as data (Ian, 2026-12-10). Each room: its act and group; requires (every group met; a group is met by any one of its furniture counts, work-block id fragments, traits, wall materials or shape minimums: volume, windows, crops, light, doors); forbids (any one rules the room out); limits (shape maximums); bonus (added once the room is admitted, so it outranks the parent its furniture also fits); weights (per furniture piece, per distinct work block holding the fragment, per trait count up to 4); unlocks (who in town gains which verb, and what it does: does is one of lodge, community, festival, feast, keep, yield, make, guards, safety, coin, teach, errands, tools, mourn, counts_as; trade, good, amount and from by kind, read by town/RoomVerbs, #3198). Read from the jar by RoomCatalog; names are exile_commons.room.<id>, checklist lines exile_commons.room_need.<need>.",
   "bunkroom": {
     "act": 0,
     "group": "home",
@@ -33,7 +33,8 @@
     "unlocks": [
       {
         "who": "hands",
-        "verb": "Take In Hands"
+        "verb": "Take In Hands",
+        "does": "lodge"
       }
     ]
   },
@@ -124,7 +125,9 @@
     "unlocks": [
       {
         "who": "town",
-        "verb": "Pay Calls"
+        "verb": "Pay Calls",
+        "does": "community",
+        "amount": 3
       }
     ]
   },
@@ -155,7 +158,9 @@
     "unlocks": [
       {
         "who": "tailor",
-        "verb": "Fit Festival Dress"
+        "verb": "Fit Festival Dress",
+        "does": "festival",
+        "amount": 4
       }
     ]
   },
@@ -194,7 +199,10 @@
     "unlocks": [
       {
         "who": "cook",
-        "verb": "Pack Meals"
+        "verb": "Pack Meals",
+        "does": "keep",
+        "good": "meals",
+        "amount": 0.5
       }
     ]
   },
@@ -232,11 +240,20 @@
     "unlocks": [
       {
         "who": "collier",
-        "verb": "Char Timber"
+        "verb": "Char Timber",
+        "does": "yield",
+        "amount": 1.5
       },
       {
         "who": "glassblower",
-        "verb": "Fire Wares"
+        "verb": "Fire Wares",
+        "does": "make",
+        "good": "furniture",
+        "amount": 0.1,
+        "from": {
+          "stone": 4,
+          "fuel": 1
+        }
       }
     ]
   },
@@ -272,11 +289,15 @@
     "unlocks": [
       {
         "who": "smith",
-        "verb": "Cast Ingots"
+        "verb": "Cast Ingots",
+        "does": "yield",
+        "amount": 1.5
       },
       {
         "who": "armorer",
-        "verb": "Pour Plate"
+        "verb": "Pour Plate",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -312,7 +333,9 @@
     "unlocks": [
       {
         "who": "woodcutter",
-        "verb": "Mill Boards"
+        "verb": "Mill Boards",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -343,7 +366,9 @@
     "unlocks": [
       {
         "who": "mason",
-        "verb": "Dress Stone"
+        "verb": "Dress Stone",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -376,7 +401,13 @@
     "unlocks": [
       {
         "who": "miner",
-        "verb": "Crush Ore"
+        "verb": "Crush Ore",
+        "does": "make",
+        "good": "gems",
+        "amount": 0.05,
+        "from": {
+          "ore": 1
+        }
       }
     ]
   },
@@ -408,7 +439,10 @@
     "unlocks": [
       {
         "who": "farmer",
-        "verb": "Grind Flour"
+        "verb": "Grind Flour",
+        "does": "yield",
+        "trade": "cook",
+        "amount": 1.25
       }
     ]
   },
@@ -442,11 +476,15 @@
     "unlocks": [
       {
         "who": "fletcher",
-        "verb": "Fletch To Order"
+        "verb": "Fletch To Order",
+        "does": "yield",
+        "amount": 1.5
       },
       {
         "who": "hunter",
-        "verb": "Fletch To Order"
+        "verb": "Fletch To Order",
+        "does": "yield",
+        "amount": 1.25
       }
     ]
   },
@@ -476,7 +514,9 @@
     "unlocks": [
       {
         "who": "glassblower",
-        "verb": "Blow Glass"
+        "verb": "Blow Glass",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -512,7 +552,10 @@
     "unlocks": [
       {
         "who": "brewer",
-        "verb": "Lay Down Casks"
+        "verb": "Lay Down Casks",
+        "does": "keep",
+        "good": "drink",
+        "amount": 0.25
       }
     ]
   },
@@ -550,7 +593,14 @@
     "unlocks": [
       {
         "who": "butcher",
-        "verb": "Cure Meat"
+        "verb": "Cure Meat",
+        "does": "make",
+        "good": "stores",
+        "amount": 0.5,
+        "from": {
+          "meat": 1,
+          "fuel": 0.25
+        }
       }
     ]
   },
@@ -584,7 +634,14 @@
     "unlocks": [
       {
         "who": "salter",
-        "verb": "Brine and Pickle"
+        "verb": "Brine and Pickle",
+        "does": "make",
+        "good": "stores",
+        "amount": 0.5,
+        "from": {
+          "fish": 1,
+          "salt": 0.25
+        }
       }
     ]
   },
@@ -612,7 +669,9 @@
     "unlocks": [
       {
         "who": "builder",
-        "verb": "Print Photographs"
+        "verb": "Print Photographs",
+        "does": "yield",
+        "amount": 1.25
       }
     ]
   },
@@ -647,7 +706,9 @@
     "unlocks": [
       {
         "who": "cartographer",
-        "verb": "Chart Roads"
+        "verb": "Chart Roads",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -678,7 +739,9 @@
     "unlocks": [
       {
         "who": "builder",
-        "verb": "Draw Plans"
+        "verb": "Draw Plans",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -722,7 +785,9 @@
     "unlocks": [
       {
         "who": "arcanist",
-        "verb": "Read The Sky"
+        "verb": "Read The Sky",
+        "does": "coin",
+        "amount": 12
       }
     ]
   },
@@ -761,7 +826,9 @@
     "unlocks": [
       {
         "who": "arcanist",
-        "verb": "Hold Rites"
+        "verb": "Hold Rites",
+        "does": "safety",
+        "amount": 4
       }
     ]
   },
@@ -793,7 +860,9 @@
     "unlocks": [
       {
         "who": "mechanic",
-        "verb": "Stoke The Engine"
+        "verb": "Stoke The Engine",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -823,11 +892,16 @@
     "unlocks": [
       {
         "who": "mechanic",
-        "verb": "Run A Line"
+        "verb": "Run A Line",
+        "does": "yield",
+        "amount": 2.0
       },
       {
         "who": "mechanist",
-        "verb": "Run A Line"
+        "verb": "Run A Line",
+        "does": "yield",
+        "trade": "mechanic",
+        "amount": 2.0
       }
     ]
   },
@@ -860,7 +934,10 @@
     "unlocks": [
       {
         "who": "mechanist",
-        "verb": "Program Turtles"
+        "verb": "Program Turtles",
+        "does": "yield",
+        "trade": "miner",
+        "amount": 1.5
       }
     ]
   },
@@ -895,11 +972,15 @@
     "unlocks": [
       {
         "who": "watch",
-        "verb": "Arm The Watch"
+        "verb": "Arm The Watch",
+        "does": "safety",
+        "amount": 5
       },
       {
         "who": "gunsmith",
-        "verb": "Arm The Watch"
+        "verb": "Arm The Watch",
+        "does": "safety",
+        "amount": 5
       }
     ]
   },
@@ -944,7 +1025,9 @@
     "unlocks": [
       {
         "who": "watch",
-        "verb": "Muster"
+        "verb": "Muster",
+        "does": "guards",
+        "amount": 1
       }
     ]
   },
@@ -976,7 +1059,9 @@
     "unlocks": [
       {
         "who": "scribe",
-        "verb": "Teach Letters"
+        "verb": "Teach Letters",
+        "does": "teach",
+        "amount": 10
       }
     ]
   },
@@ -1009,7 +1094,9 @@
     "unlocks": [
       {
         "who": "town",
-        "verb": "Post Errands"
+        "verb": "Post Errands",
+        "does": "errands",
+        "amount": 2
       }
     ]
   },
@@ -1035,7 +1122,9 @@
     "unlocks": [
       {
         "who": "watch",
-        "verb": "Take Tolls"
+        "verb": "Take Tolls",
+        "does": "coin",
+        "amount": 6
       }
     ]
   },
@@ -1066,11 +1155,15 @@
     "unlocks": [
       {
         "who": "farmer",
-        "verb": "Draw Water"
+        "verb": "Draw Water",
+        "does": "yield",
+        "amount": 1.2
       },
       {
         "who": "gardener",
-        "verb": "Draw Water"
+        "verb": "Draw Water",
+        "does": "yield",
+        "amount": 1.2
       }
     ]
   },
@@ -1115,7 +1208,8 @@
     "unlocks": [
       {
         "who": "cook",
-        "verb": "Hold Feasts"
+        "verb": "Hold Feasts",
+        "does": "feast"
       }
     ]
   },
@@ -1149,7 +1243,9 @@
     "unlocks": [
       {
         "who": "town",
-        "verb": "Play Music"
+        "verb": "Play Music",
+        "does": "community",
+        "amount": 3
       }
     ]
   },
@@ -1188,7 +1284,9 @@
     "unlocks": [
       {
         "who": "town",
-        "verb": "Hold Dances"
+        "verb": "Hold Dances",
+        "does": "festival",
+        "amount": 5
       }
     ]
   },
@@ -1220,7 +1318,9 @@
     "unlocks": [
       {
         "who": "realtor",
-        "verb": "Hang Paintings"
+        "verb": "Hang Paintings",
+        "does": "community",
+        "amount": 2
       }
     ]
   },
@@ -1253,7 +1353,9 @@
     "unlocks": [
       {
         "who": "zoologist",
-        "verb": "Keep Critters"
+        "verb": "Keep Critters",
+        "does": "coin",
+        "amount": 6
       }
     ]
   },
@@ -1295,7 +1397,8 @@
     "unlocks": [
       {
         "who": "zoologist",
-        "verb": "Study Critters"
+        "verb": "Study Critters",
+        "does": "counts_as"
       }
     ]
   },
@@ -1335,7 +1438,9 @@
     "unlocks": [
       {
         "who": "town",
-        "verb": "Lock The Treasury"
+        "verb": "Lock The Treasury",
+        "does": "safety",
+        "amount": 3
       }
     ]
   },
@@ -1368,11 +1473,16 @@
     "unlocks": [
       {
         "who": "angler",
-        "verb": "Tie Tackle"
+        "verb": "Tie Tackle",
+        "does": "yield",
+        "trade": "fisher",
+        "amount": 1.25
       },
       {
         "who": "fisher",
-        "verb": "Tie Tackle"
+        "verb": "Tie Tackle",
+        "does": "yield",
+        "amount": 1.5
       }
     ]
   },
@@ -1414,7 +1524,9 @@
     "unlocks": [
       {
         "who": "cleric",
-        "verb": "Hold Services"
+        "verb": "Hold Services",
+        "does": "community",
+        "amount": 4
       }
     ]
   },
@@ -1447,7 +1559,9 @@
     "unlocks": [
       {
         "who": "hexer",
-        "verb": "Raise Sentries"
+        "verb": "Raise Sentries",
+        "does": "safety",
+        "amount": 5
       }
     ]
   },
@@ -1485,7 +1599,9 @@
     "unlocks": [
       {
         "who": "cleric",
-        "verb": "Lay Out The Dead"
+        "verb": "Lay Out The Dead",
+        "does": "mourn",
+        "amount": 0.5
       }
     ]
   },
@@ -1521,7 +1637,10 @@
     "unlocks": [
       {
         "who": "farmer",
-        "verb": "Keep Seed"
+        "verb": "Keep Seed",
+        "does": "keep",
+        "good": "grain",
+        "amount": 0.25
       }
     ]
   },
@@ -1596,7 +1715,8 @@
     "unlocks": [
       {
         "who": "hands",
-        "verb": "Lend Tools"
+        "verb": "Lend Tools",
+        "does": "tools"
       }
     ]
   },
@@ -1627,7 +1747,10 @@
     "unlocks": [
       {
         "who": "hands",
-        "verb": "File Goods"
+        "verb": "File Goods",
+        "does": "keep",
+        "good": "*",
+        "amount": 0.5
       }
     ]
   },
@@ -1665,11 +1788,15 @@
     "unlocks": [
       {
         "who": "butcher",
-        "verb": "Winter The Herd"
+        "verb": "Winter The Herd",
+        "does": "yield",
+        "amount": 1.25
       },
       {
         "who": "shepherd",
-        "verb": "Winter The Herd"
+        "verb": "Winter The Herd",
+        "does": "yield",
+        "amount": 1.25
       }
     ]
   },
@@ -1709,11 +1836,16 @@
     "unlocks": [
       {
         "who": "gardener",
-        "verb": "Raise Seedlings"
+        "verb": "Raise Seedlings",
+        "does": "yield",
+        "amount": 1.25
       },
       {
         "who": "herbalist",
-        "verb": "Raise Seedlings"
+        "verb": "Raise Seedlings",
+        "does": "yield",
+        "trade": "gardener",
+        "amount": 1.25
       }
     ]
   },
@@ -1750,11 +1882,16 @@
     "unlocks": [
       {
         "who": "cook",
-        "verb": "Bake For The Town"
+        "verb": "Bake For The Town",
+        "does": "yield",
+        "amount": 1.25
       },
       {
         "who": "farmer",
-        "verb": "Bake For The Town"
+        "verb": "Bake For The Town",
+        "does": "keep",
+        "good": "grain",
+        "amount": 0.5
       }
     ]
   },
@@ -1800,11 +1937,19 @@
     "unlocks": [
       {
         "who": "tailor",
-        "verb": "Tan Hides"
+        "verb": "Tan Hides",
+        "does": "make",
+        "good": "cloth",
+        "amount": 0.5,
+        "from": {
+          "hides": 1
+        }
       },
       {
         "who": "hunter",
-        "verb": "Tan Hides"
+        "verb": "Tan Hides",
+        "does": "yield",
+        "amount": 1.25
       }
     ]
   },
@@ -1838,7 +1983,9 @@
     "unlocks": [
       {
         "who": "tailor",
-        "verb": "Dye Cloth"
+        "verb": "Dye Cloth",
+        "does": "yield",
+        "amount": 1.25
       }
     ]
   },
@@ -1872,7 +2019,9 @@
     "unlocks": [
       {
         "who": "town",
-        "verb": "Take The Baths"
+        "verb": "Take The Baths",
+        "does": "community",
+        "amount": 3
       }
     ]
   },
@@ -1963,7 +2112,9 @@
     "unlocks": [
       {
         "who": "cleric",
-        "verb": "Call To Prayer"
+        "verb": "Call To Prayer",
+        "does": "community",
+        "amount": 3
       }
     ],
     "limits": {
@@ -2013,7 +2164,8 @@
     "unlocks": [
       {
         "who": "watch",
-        "verb": "Hold Prisoners"
+        "verb": "Hold Prisoners",
+        "does": "counts_as"
       }
     ]
   }

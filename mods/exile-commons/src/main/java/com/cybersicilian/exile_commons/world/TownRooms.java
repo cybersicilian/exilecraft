@@ -128,6 +128,12 @@ public final class TownRooms {
         long day = town.settlement.day;
         people.sort(Comparator.comparing((Townsperson p) -> p.isChild(day) || p.livesAtHome(day)).thenComparing(p -> p.id));
         java.util.UUID[] owner = new java.util.UUID[bedrooms.size()];
+        // A bunkroom's verb (Take In Hands, #3198) lodges one hand in each of its beds: it is nobody's own room, and
+        // it stays open to newcomers until every bed is slept in. Any other bedroom houses its first sleeper's household.
+        boolean[] lodge = new boolean[bedrooms.size()];
+        int[] sleepers = new int[bedrooms.size()];
+        for (int i = 0; i < bedrooms.size(); i++)
+            lodge[i] = com.cybersicilian.exile_commons.town.RoomVerbs.lodges(RoomType.byId(placed.get(bedrooms.get(i).placed()).type()));
         List<Townsperson> unplaced = new ArrayList<>();
         for (Townsperson person : people) {
             BlockPos bed = bedOf(level, person);
@@ -141,21 +147,25 @@ public final class TownRooms {
             }
             person.housed = true;
             person.homeValue = bedrooms.get(b).value();
-            if (owner[b] == null) owner[b] = person.id;
+            sleepers[b]++;
+            if (owner[b] == null && !lodge[b]) owner[b] = person.id;
         }
         int next = 0;
         for (Townsperson person : unplaced) {
-            while (next < bedrooms.size() && owner[next] != null) next++;
+            while (next < bedrooms.size() && !open(bedrooms.get(next), lodge[next], sleepers[next], owner[next])) next++;
             person.housed = next < bedrooms.size();
             person.homeValue = person.housed ? bedrooms.get(next).value() : 0;
-            if (person.housed) owner[next] = person.id;
+            if (!person.housed) continue;
+            sleepers[next]++;
+            if (!lodge[next]) owner[next] = person.id;
         }
         int free = 0;
         for (int i = 0; i < bedrooms.size(); i++) {
             SettlementData.Town.PlacedRoom room = placed.get(bedrooms.get(i).placed());
-            if (owner[i] == null) free++;
+            int places = lodge[i] ? Math.max(0, Math.max(1, bedrooms.get(i).beds()) - sleepers[i]) : owner[i] == null ? 1 : 0;
+            free += places;
             placed.set(bedrooms.get(i).placed(), new SettlementData.Town.PlacedRoom(room.type(), room.min(), room.max(),
-                    owner[i] == null, owner[i]));
+                    places > 0, owner[i]));
         }
         town.settlement.freeBedrooms = free;
         ownWorkrooms(town, placed, bedrooms);
@@ -201,6 +211,11 @@ public final class TownRooms {
         if (job == null || job.workRoom() == null) return false;
         for (RoomType t = type; t != null; t = t.parent()) if (t == job.workRoom()) return true;
         return false;
+    }
+
+    /** Whether a newcomer may still be given this bedroom: a lodging room with a bed to spare, or anyone else's unowned. */
+    private static boolean open(Bedroom room, boolean lodge, int sleepers, java.util.UUID owner) {
+        return lodge ? sleepers < Math.max(1, room.beds()) : owner == null;
     }
 
     /** A bedroom found by the survey: its place in the ledger, its cells, its worth to whoever sleeps there, its beds. */

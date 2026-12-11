@@ -16,8 +16,9 @@ room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms
   only when the rules scored it (`NEEDS_FIXTURE`).
 - **Counts as.** A room counts as its parent for a town (`TownRooms`), so a parent's trades work there today: a Sawmill
   is a Workshop to the Woodcutter, a Menagerie a Museum to the Zoologist, a Barracks a Guardhouse to the watch.
-- **Opens.** Each room names who in town gains which verb. These are design data (`unlocks`); the town code does not
-  read them yet beyond the parent counts ([#3198](https://github.com/cybersicilian/exilecraft/issues/3198)).
+- **Opens.** Each room names who in town gains which verb, and what the verb does in the town's books (`unlocks`:
+  `does`, with `trade`, `good`, `amount`, `from` by kind). The town reads them from the data (`town/RoomVerbs`,
+  [#3198](https://github.com/cybersicilian/exilecraft/issues/3198)); see [What the verbs do](#what-the-verbs-do).
 - **Act** is when its fixture first comes to hand, not a gate: the room is judged the same in any act.
 
 Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core's kilns,
@@ -138,6 +139,99 @@ These came out of fitting the town blueprints and the world's structures to thei
 | Prison Block | 1 | Cell | six iron bars in the walls; three beds; more room than one cell (41 blocks) | stove, bar, wardrobe | **Hold Prisoners** (Watch): the Watch holds more prisoners than one cell can |
 
 Baths are their own furniture category (`bath`) now, not seats; a Bathroom counts them too. The Shrine Altar (`exile_core:shrine_altar`, act 0: cobblestone and a flower) is the plain altar any faith can raise, so an early Chapel or Shrine can be built (#3211).
+
+## What the verbs do
+
+Every verb in `room_types.json` is wired (2026-12-11, #3198) through one table, the rooms' own `unlocks`, and one
+reader, `exile-commons` `town/RoomVerbs`; no room has code of its own. A verb is open while the town has the room (its
+room count, so a Terrarium also opens what a Menagerie does) and, unless it is a place kind (`lodge`, `feast`,
+`counts_as`), while its *who* lives in town: a trade, a specialist (by the path of its id, so `arcanist` is
+`exile_frontier:arcanist`), `watch` (anyone standing the watch), `hands` (any grown townsperson) or `town`.
+
+| Kind | Read by | What it does |
+| --- | --- | --- |
+| `lodge` | `TownRooms` (the room survey) | each bed in the room houses one hand; it is nobody's own room and stays open to newcomers until every bed is slept in |
+| `community` | `Settlement.updateNeeds` | lifts everyone's Community need; each room kind once, at most 12 together |
+| `festival`, `feast` | `Festivals` | a festival lifts Community more (at most its own lift again); a feast room lets the town hold one, as a tavern does |
+| `keep` | `Settlement.spoil` | a good (or `*`, every good) spoils at a share of its rate; the best keeping wins, never under 0.1 |
+| `yield` | `Settlement.produce` | a trade makes more a day; the best room for the trade wins |
+| `make` | `RoomVerbs.work`, after the trades' day | each worker of the trade, two a room, turns the town's inputs into a good |
+| `guards` | `Settlement.keepWatch` | more guards a room, never past half the town |
+| `safety` | `Settlement.safetyWithGuards` | the town feels safer; each room kind once, at most 15 together |
+| `coin` | `RoomVerbs.work` | copper a day into the treasury, a room |
+| `teach` | `RoomVerbs.work` | workers below the level in their trade's skill are brought up to it |
+| `errands` | `TownErrands.spare` | a fetch errand may send a player to a town that much farther |
+| `tools` | `Settlement.updateNeeds` | workers' Work need counts them tooled when the town is short of tools |
+| `mourn` | `Settlement.mourn` | a death on the town's ground takes that share of the usual safety |
+| `counts_as` | the parent's own code | the room's parent does it (a Prison Block is a Cell and a Barracks a Guardhouse to the watch's `Cells`) |
+
+Per-room kinds count at most three rooms of a kind. A town the economy's database runs makes and spoils there, so
+`keep`, `yield`, `make` and `coin` act only in towns run here until the database reads the rooms too (#3305).
+
+| Room | Verb (who) | Kind | In the books |
+| --- | --- | --- | --- |
+| Bunkroom | **Take In Hands** (hands) | `lodge` | each bed houses one hand (a shared room, open until every bed is slept in) |
+| Parlour | **Pay Calls** (town) | `community` | Community need +3 |
+| Dressing room | **Fit Festival Dress** (tailor) | `festival` | a festival lifts Community 4 more |
+| Pantry | **Pack Meals** (cook) | `keep` | meals spoils at 0.5 of its rate |
+| Kiln house | **Char Timber** (collier) | `yield` | collier makes 1.5x a day |
+| Kiln house | **Fire Wares** (glassblower) | `make` | each glassblower (two a room) makes 0.1 furniture a day from 4 stone, 1 fuel a unit |
+| Smeltery | **Cast Ingots** (smith) | `yield` | smith makes 1.5x a day |
+| Smeltery | **Pour Plate** (armorer) | `yield` | armorer makes 1.5x a day |
+| Sawmill | **Mill Boards** (woodcutter) | `yield` | woodcutter makes 1.5x a day |
+| Masonry | **Dress Stone** (mason) | `yield` | mason makes 1.5x a day |
+| Stamp mill | **Crush Ore** (miner) | `make` | each miner (two a room) makes 0.05 gems a day from 1 ore a unit |
+| Gristmill | **Grind Flour** (farmer) | `yield` | cook makes 1.25x a day |
+| Fletchery | **Fletch To Order** (fletcher) | `yield` | fletcher makes 1.5x a day |
+| Fletchery | **Fletch To Order** (hunter) | `yield` | hunter makes 1.25x a day |
+| Glassworks | **Blow Glass** (glassblower) | `yield` | glassblower makes 1.5x a day |
+| Brewhouse | **Lay Down Casks** (brewer) | `keep` | drink spoils at 0.25 of its rate |
+| Smokehouse | **Cure Meat** (butcher) | `make` | each butcher (two a room) makes 0.5 stores a day from 1 meat, 0.25 fuel a unit |
+| Saltery | **Brine and Pickle** (salter) | `make` | each salter (two a room) makes 0.5 stores a day from 1 fish, 0.25 salt a unit |
+| Darkroom | **Print Photographs** (builder) | `yield` | builder makes 1.25x a day |
+| Map room | **Chart Roads** (cartographer) | `yield` | cartographer makes 1.5x a day |
+| Drafting room | **Draw Plans** (builder) | `yield` | builder makes 1.5x a day |
+| Observatory | **Read The Sky** (arcanist) | `coin` | 12 copper a day into the treasury, a room |
+| Ritual chamber | **Hold Rites** (arcanist) | `safety` | safety +4 |
+| Engine house | **Stoke The Engine** (mechanic) | `yield` | mechanic makes 1.5x a day |
+| Factory floor | **Run A Line** (mechanic) | `yield` | mechanic makes 2x a day |
+| Factory floor | **Run A Line** (mechanist) | `yield` | mechanic makes 2x a day |
+| Computer room | **Program Turtles** (mechanist) | `yield` | miner makes 1.5x a day |
+| Armoury | **Arm The Watch** (watch) | `safety` | safety +5 |
+| Armoury | **Arm The Watch** (gunsmith) | `safety` | safety +5 |
+| Barracks | **Muster** (watch) | `guards` | +1 guard on the watch a room (never past half the town) |
+| Schoolhouse | **Teach Letters** (scribe) | `teach` | workers reach level 10 in their trade's skill |
+| Post house | **Post Errands** (town) | `errands` | fetch errands reach towns 2x as far |
+| Toll house | **Take Tolls** (watch) | `coin` | 6 copper a day into the treasury, a room |
+| Well house | **Draw Water** (farmer) | `yield` | farmer makes 1.2x a day |
+| Well house | **Draw Water** (gardener) | `yield` | gardener makes 1.2x a day |
+| Feast hall | **Hold Feasts** (cook) | `feast` | the town can hold a festival (as with a tavern) |
+| Music room | **Play Music** (town) | `community` | Community need +3 |
+| Dance hall | **Hold Dances** (town) | `festival` | a festival lifts Community 5 more |
+| Gallery | **Hang Paintings** (realtor) | `community` | Community need +2 |
+| Menagerie | **Keep Critters** (zoologist) | `coin` | 6 copper a day into the treasury, a room |
+| Terrarium | **Study Critters** (zoologist) | `counts_as` | worked through its parent (a Menagerie to the Zoologist and the Curating perks) |
+| Strongroom | **Lock The Treasury** (town) | `safety` | safety +3 |
+| Tackle room | **Tie Tackle** (angler) | `yield` | fisher makes 1.25x a day |
+| Tackle room | **Tie Tackle** (fisher) | `yield` | fisher makes 1.5x a day |
+| Chapel | **Hold Services** (cleric) | `community` | Community need +4 |
+| Ossuary | **Raise Sentries** (hexer) | `safety` | safety +5 |
+| Mortuary | **Lay Out The Dead** (cleric) | `mourn` | a death shakes safety 0.5 as much |
+| Granary | **Keep Seed** (farmer) | `keep` | grain spoils at 0.25 of its rate |
+| Tool shed | **Lend Tools** (hands) | `tools` | workers count as tooled when the town is short of tools |
+| Drive room | **File Goods** (hands) | `keep` | every good spoils at 0.5 of its rate |
+| Hayloft | **Winter The Herd** (butcher) | `yield` | butcher makes 1.25x a day |
+| Hayloft | **Winter The Herd** (shepherd) | `yield` | shepherd makes 1.25x a day |
+| Potting shed | **Raise Seedlings** (gardener) | `yield` | gardener makes 1.25x a day |
+| Potting shed | **Raise Seedlings** (herbalist) | `yield` | gardener makes 1.25x a day |
+| Bakery | **Bake For The Town** (cook) | `yield` | cook makes 1.25x a day |
+| Bakery | **Bake For The Town** (farmer) | `keep` | grain spoils at 0.5 of its rate |
+| Tannery | **Tan Hides** (tailor) | `make` | each tailor (two a room) makes 0.5 cloth a day from 1 hides a unit |
+| Tannery | **Tan Hides** (hunter) | `yield` | hunter makes 1.25x a day |
+| Dye works | **Dye Cloth** (tailor) | `yield` | tailor makes 1.25x a day |
+| Bathhouse | **Take The Baths** (town) | `community` | Community need +3 |
+| Prayer hall | **Call To Prayer** (cleric) | `community` | Community need +3 |
+| Prison block | **Hold Prisoners** (watch) | `counts_as` | worked through its parent (a Cell to the watch) |
 
 ## Misreads fixed (2026-12-11, #3216)
 

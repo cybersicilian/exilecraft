@@ -81,8 +81,9 @@ final class Cells {
                 visited.addAll(room.interior());
                 if (!room.enclosed() || room.interior().isEmpty()) continue;
                 RoomType type = RoomTypeRules.classify(RoomSummaries.of(level, room)).best();
-                if (type == RoomType.CELL) return cell(level, type, room);
-                if (type == RoomType.GUARDHOUSE && guardhouse == null) guardhouse = cell(level, type, room).orElse(null);
+                // A Prison Block is a Cell and a Barracks a Guardhouse to the watch (#3198).
+                if (type.is(RoomType.CELL)) return cell(level, type, room);
+                if (type.is(RoomType.GUARDHOUSE) && guardhouse == null) guardhouse = cell(level, type, room).orElse(null);
             }
         }
         return Optional.ofNullable(guardhouse);

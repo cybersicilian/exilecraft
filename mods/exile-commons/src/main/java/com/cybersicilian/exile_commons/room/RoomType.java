@@ -81,6 +81,12 @@ public enum RoomType {
     /** The town type it also counts as (a smithy is a workshop to the town's smith), or null. */
     public RoomType parent() { return parent; }
 
+    /** Whether this is {@code type} or counts as it through its parents (a Prison Block is a Cell). */
+    public boolean is(RoomType type) {
+        for (RoomType t = this; t != null; t = t.parent) if (t == type) return true;
+        return false;
+    }
+
     public String id() {
         return name().toLowerCase();
     }

@@ -205,7 +205,8 @@ final class TownErrands {
         Optional<Commodity> c = DailyTick.goods.get(good);
         if (c.isEmpty()) return Optional.empty();
         SettlementData.Town best = null;
-        double bestDist = NEAR * NEAR;
+        double reach = NEAR * com.cybersicilian.exile_commons.town.RoomVerbs.errandReach(home.settlement);   // a post house's letters (#3198)
+        double bestDist = reach * reach;
         for (SettlementData.Town t : SettlementData.get(level.getServer()).towns()) {
             if (t == home || !t.dimension.equals(home.dimension)) continue;
             double d = t.center.distSqr(home.center);
