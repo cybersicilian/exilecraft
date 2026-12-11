@@ -166,6 +166,11 @@ public enum CompatPatch {
      */
     CELESTECH_SKY_SPRITES(Set.of("SkySpritesMixin", "SkySpritesFrameMixin", "TexturaAccess"), Set.of(), Mods.CELESTECH),
     /**
+     * Oritech's speed, efficiency, yield and capacitor addons standing against a CelesTech machine count as the matching
+     * chips on its upgrade board, at the machine's tier (Ian, 2026-12-01; {@code celestech.OritechAddonChips}, #1399).
+     */
+    CELESTECH_ORITECH_ADDONS(Set.of("UpgradeBoardAddonsMixin", "ControllerAddonsMixin"), Set.of(), Mods.CELESTECH),
+    /**
      * Create Cosmonautics draws its universe only in space: off the overworld, or above the build limit. The overworld's
      * stars are the local sky's ({@code cosmonautics.GroundUniverseMixin}, #2490 M15, #1882).
      */

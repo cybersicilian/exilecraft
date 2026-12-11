@@ -18,6 +18,8 @@
     "benches.EveryCompatBenchFactoryMixin",
     "everycomp.DedicatedTabOnlyMixin",
     "sable.BlockPropertiesOnceMixin",
+    "celestech.UpgradeBoardAddonsMixin",
+    "celestech.ControllerAddonsMixin",
     "sable.SubLevelAttachmentSyncMixin",
     "sable.SablePaintMoveMixin",
     "numismatics.CoinAccessor",

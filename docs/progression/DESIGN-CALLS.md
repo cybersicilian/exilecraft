@@ -12941,3 +12941,19 @@ them. Weather2's storm density (#1397 part 1) changes what players see and stays
    stops ticking on the client, so a vehicle out of sight froze mid-move and snapped when seen again. Ids are from the
    jars' lang files; one that the pack hides or that a later version renames is a harmless string. Undo: drop the ids.
 3. **Cull Leaves** was already settled (one leaf culler: Cull Leaves, MoreCulling's leaves at DEFAULT).
+
+## Oritech addons on CelesTech machines (#1399, 2026-12-11, agent defaults)
+
+Ian, 2026-12-01: Oritech's addons are the one machine-upgrade system for speed, efficiency, yield and capacity, and they
+must work on CelesTech. Built in Exile Compat (`celestech.OritechAddonChips`, two mixins), uncompiled.
+
+1. **An addon counts as the matching chip.** Oritech's speed, efficiency, yield and capacitor addon blocks touching a
+   CelesTech machine (its controller or any wall block) each add one chip of that line to the machine's upgrade board,
+   beside what is slotted. CelesTech's own effect rules (speed, draw, heat, Overclock) then apply unchanged.
+2. **The chip level is the machine's tier** (1-3): an addon on a tier-2 machine works as a chip II. Oritech has one
+   addon per verb and CelesTech three chip levels per act; the machine's tier already follows the act. Alternative: always
+   level 1, with the addon count as the only way up.
+3. **The board's type rules stay.** A chip type a machine refuses (a forge takes no yield chip, say) is refused from an
+   addon too.
+4. **Chip rows stay `hook` until seen in game.** The twelve speed, efficiency, yield and capacity chip rows in
+   late-tech.csv are cut to their addons only once an addon is seen to speed a CelesTech machine.
