@@ -218,7 +218,8 @@ Asked as question cards on 2026-12-04 and answered the same day:
    starving, elders first (N3 step 4).
 2. **War season: soft.** Spring musters, home for the harvest, winter campaigns allowed at a cost (N5).
 3. **Winter cold for players: keep it to storms.** No body-temperature system; winter presses through food, migrants
-   and blizzards.
+   and blizzards. (2026-12-11: body temperature, docs/body-temperature.md, keeps this by biting only at extremes:
+   a temperate winter never chills; snowy winters, peaks and the Nether do, #3304.)
 
 ## Issues
 

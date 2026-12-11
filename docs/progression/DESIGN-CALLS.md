@@ -12279,3 +12279,20 @@ veto any; the spec says what each veto changes.
 - **A pick gives a packet**, as much as a packet holds; sneak-pick one loose stack. Breaking it drops packets, not loose
   seeds. Sneak-use with an empty hand empties every packet and seed you carry into it (fewer clicks).
 - **Recipe:** three wooden slabs, four planks, two paper; Act 0 at the crafting stump. The drawn sprite is a stand-in.
+
+## Body temperature: one need, extremes only (2026-12-11, #3304, agent defaults)
+
+- **Keep: body temperature**, verb *keep warm (or cool)*, one strain from chilled to overheated, rules `body/BodyHeat`,
+  wiring `body/BodyTemperature`, design docs/body-temperature.md. It answers "heat and cold from the one climate system"
+  (Abiotic Factor ideas, #80) and keeps Ian's seasons call 3 (winter cold for players stays with storms) by a wide band:
+  felt air from -10 °C to 34 °C asks nothing, so a temperate winter or desert shade never bites; snowy winters, peaks,
+  the Nether and forge rooms do.
+- **Inputs are the room climate's air** (`RoomClimates.nearby`: biome, altitude, Serene Seasons, room, warm springs),
+  plus worn layers (+3 °C cold side, +1.5 °C hot side each), Cold and Fire pips, a lit room heater within 3 blocks
+  (+20 °C, thaws 3x faster), Warm Belly or a warming drink (+10 °C, 3 min), a cooling drink (-10 °C), wet (-8 °C, a
+  minute after). Fire pips stand in for heat resistance; no new resistance.
+- **No HUD bar.** Cold is vanilla frost at the screen's edge (subtle until fully frozen, then vanilla shake, slowness and
+  freezing harm; leather keeps it off as in blizzards), and breath mist in freezing air. Heat is sweat and extra hunger,
+  heatstroke's slowness and weakness (no icons), then vanilla "dried out" harm. No new damage type or lang.
+- **One system:** no Cold Sweat or Tough As Nails in the pack; none to add. The whiteout's chill stays on top.
+- **Not saved:** the strain lives in memory and resets on login and respawn (lean; revisit if it is exploited).

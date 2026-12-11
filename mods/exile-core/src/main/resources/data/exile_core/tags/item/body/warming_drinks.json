@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "exile_core:herb_tea", "required": false},
+    {"id": "farmersdelight:hot_cocoa", "required": false},
+    {"id": "create_confectionery:hot_chocolate_bottle", "required": false},
+    {"id": "alexscaves:hot_chocolate_bottle", "required": false},
+    {"id": "displaydelight:hot_cocoa", "required": false}
+  ]
+}

@@ -84,6 +84,7 @@ public final class ExileCore {
         BodyInit.init(modBus, container);
         com.cybersicilian.exile_core.body.continence.ExileContinence.init(modBus);
         com.cybersicilian.exile_core.body.Needs.init();
+        com.cybersicilian.exile_core.body.BodyTemperature.init();   // chill and heat: docs/body-temperature.md
         com.cybersicilian.exile_core.forms.Forms.init(modBus);   // werewolf, vampire, lich and their trees
         com.cybersicilian.exile_core.agility.Agility.init(modBus, container);
         com.cybersicilian.exile_core.survey.Survey.init(modBus, container);
