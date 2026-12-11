@@ -64,6 +64,8 @@ public enum LandmarkKind {
     TUNING_TOWER("tuning_tower", LandmarkNames.Culture.ARTIFICER, List.of("%s Tower"), 7, 10, 18, Siting.WAYSIDE_HIGH, TuningTowerBuilder::build),
     /** A roofless Artificer workshop: a cracked kiln, gearwork seized mid-fit, a day book that stops mid-sentence (#43). */
     WORKSHOP_RUIN("workshop_ruin", LandmarkNames.Culture.ARTIFICER, List.of("%s Works"), 6, 6, 7, Siting.WAYSIDE_FLAT, WorkshopRuinBuilder::build),
+    /** A blade driven into a mossy boulder by an Iteration of an earlier cycle; strength or a bar draws it (#1181). */
+    BLADE_STONE("blade_stone", LandmarkNames.Culture.SETTLER, List.of("%s Stone"), 3, 4, 4, Siting.WAYSIDE_FLAT, BladeStone::build),
 
     // The Welkin's summits (docs/welkin.md, "Summits"): sited on a great peak's top by their structure's "summit"
     // field and titled with the peak's own name from the overworld's geography.

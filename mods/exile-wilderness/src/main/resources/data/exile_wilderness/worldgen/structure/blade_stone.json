@@ -1,0 +1,10 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "blade_stone",
+  "biomes": "#exile_wilderness:has_structure/blade_stone",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "min_radius": 1200,
+  "max_radius": 3000
+}

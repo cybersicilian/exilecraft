@@ -103,6 +103,7 @@ public final class ExileWilderness {
         // A bowl at a full tap point on a living rubber tree (Dynamic Trees pod, #7, #812).
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
+        com.cybersicilian.exile_wilderness.world.landmark.BladeStone.init();   // the blade in the stone (#1181)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.capital.Capitals::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);

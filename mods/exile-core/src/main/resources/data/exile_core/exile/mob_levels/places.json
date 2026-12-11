@@ -82,6 +82,7 @@
     {"structure": "exile_wilderness:storm_watch", "act": 5},
     {"structure": "exile_wilderness:summit_cairn", "act": 2},
     {"structure": "exile_wilderness:survey_post", "act": 1},
+    {"structure": "exile_wilderness:blade_stone", "act": 1},
     {"structure": "exile_wilderness:trapper_lodge", "act": 5},
     {"structure": "exile_wilderness:trig_station", "act": 2},
     {"structure": "exile_wilderness:tuning_tower", "act": 1},
