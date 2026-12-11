@@ -1,5 +1,7 @@
 # Agent instructions
 
+**Gemini / Antigravity:** read [GEMINI.md](GEMINI.md) first (onboarding, coordination through Exo and GitHub issues, your queue in `docs/agents/antigravity/PACKETS.md`).
+
 ## One modded Minecraft at a time
 
 **One modded Minecraft per machine (Ian, 29 Nov 2026).** Parallel agents each starting a dev client, GameTest server or pack server swamped the Mac (11 game JVMs, load average past 200). Before `runClient`, `runServer`, `runGameTestServer`, `runData` or `pack/tools/boot-test.sh`, the launch waits for the machine's game slot (`tools/game-slot/game-slot.sh`; it lists who holds it). GameTest servers have a second slot of their own (Ian, #902), so one game plus one GameTest run at most. Stop your game as soon as you have what you need, and never leave a client or server running at the end of a turn. Run tasks get the wait through `tools/game-slot/game-slot.init.gradle`: install it once with `tools/game-slot/install.sh` (links it into `~/.gradle/init.d`), or pass `-I tools/game-slot/game-slot.init.gradle`. `EXILE_GAME_SLOTS` and `EXILE_GAMETEST_SLOTS` raise the limits only when Ian says so; `EXILE_GAME_SLOT_WAIT` (seconds, default 1800) sets the wait.

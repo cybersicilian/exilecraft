@@ -1,0 +1,451 @@
+Kind,Item,Now %,Who,Task,Issue
+Act,Act 0 Landfall (Copper Age),75,Your call,Clay cooking pot needs a verb (campfire stews or the Farmer's Delight pot's Act 0 form),#2910
+Act,Act 0 Landfall (Copper Age),75,Antigravity,"Surface ore samples as a node (copper find, core step 18; spine way is a node ask)",#792
+Act,Act 0 Landfall (Copper Age),75,Claude lane,"Andesite alloy as its own advancement node, split from The Wheel Turns",#3228
+Act,Act 0 Landfall (Copper Age),75,Your build,"Compile, boot and play Act 0 end to end; look for pacing gaps",
+Act,Act 1 Brass Age,70,Antigravity,Gear ladder reaches the Terraria-shaped target at every act; verify Act 1,#2482
+Act,Act 1 Brass Age,70,Claude lane,Iron Tinkers weapon as a node (core step 18),#3228
+Act,Act 1 Brass Age,70,Your build,Magic cell 1 wired: scribe evocation and lightning scrolls from own body; needs code or art finished,#1528
+Act,Act 1 Brass Age,70,Your build,Tool station and iron Tinkers tool as a node (retired Tinker Station dropped); confirm node loads,#3228
+Act,Act 1 Brass Age,70,Your build,Play Act 1 in game,
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,"Build the Strikefields (Reach of the Word), first slice",#3299
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,Build the Long Noon (Reach of the Way),#3300
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,Build the Glassmelt (Reach of the Hearth),#3301
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,Build the Stillwork (Reach of the Hour),#3302
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,"Sprites for raw prismium, prismium ingot, Starlit Lens, ore, rift; rewrite Act 10 ladder cells; four foci; stabilizer GameTest",#3303
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,Alloy Reach exotics at Starfire heat (make cell 10),#52
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,Alchemy far-element reagents on own dusts per Reach,#3225
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,Random Starfall nights from Act 1,#3276
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,"Reach ladder cells 10 (Build, Survive, Explore, Move, Fight, Settle) still designed; re-write to spec",#3303
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,Act 10 frozen note in ages.md is stale; refresh after redraft,
+Act,Act 10 The Reaches and the Cannon,40,Your build,"Compile and look at the stabilizer, four Reaches, Cannon, coil ring; fix boot errors",#2378
+Act,Act 10 The Reaches and the Cannon,40,Your build,"Pyrrhium coils: ring of eight furnace shell, Blazing and Starfire; close after play",#448
+Act,Act 10 The Reaches and the Cannon,40,Your build,"Broken world: sky breaks, gravity wrong, music detunes",#2379
+Act,Act 10 The Reaches and the Cannon,40,Art (after Dec 15),Icons and textures for the Reach keys and Cannon frame,#3298
+Act,Act 10 The Reaches and the Cannon,40,Other thread,Escapement boss build (Reach of the Hour),#3103
+Act,Act 10 The Reaches and the Cannon,40,Other thread,Crucible Wyrm boss build,#3104
+Act,Act 10 The Reaches and the Cannon,40,Other thread,Arc Tyrant boss build,#3105
+Act,Act 10 The Reaches and the Cannon,40,Other thread,Prism Choir boss build,
+Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star: hitboxes, arena, phase 3 dark, gear, motes, sky; Landing approach (spine 'new' way)",#3200
+Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star boss and finale (model, animation, AI, arena, loot)",#2296
+Act,Act 11 The ending,15,Your call,"Pick the end goal: A Star Brought Home (recommended), B Homecoming, or C Afterlight; record in DESIGN-CALLS",#3226
+Act,Act 11 The ending,15,Other thread,After pick: drop unchosen options from tools/stages/extras.json and open one issue per ending piece,#3226
+Act,Act 11 The ending,15,Antigravity,Ledger last page with party names,
+Act,Act 11 The ending,15,Antigravity,Starforge transfer (lift a trophy modifier between archetypes),#2987
+Act,Act 11 The ending,15,Antigravity,Research: each act's last research as a big batch (Space Elevator moment),#3258
+Act,Act 11 The ending,15,Your build,"World heal: rifts seal into scars, none reopen, carried stars set in the sky",#2296
+Act,Act 11 The ending,15,Art (after Dec 15),Ending scene and credits scene,#1257
+Act,Act 2 Silver Age,70,Antigravity,Dissonant mob variant trait (with the shardling),#2182
+Act,Act 2 Silver Age,70,Antigravity,Pacing: Act 2 has 237 rows per level; confirm after build,#2291
+Act,Act 2 Silver Age,70,Claude lane,"Boiler as its own node, split from Steam Engine (core step 6)",#3228
+Act,Act 2 Silver Age,70,Your build,Finish Prepare-spells cell: Field tome keeps three pages; code or art owed,#1528
+Act,Act 2 Silver Age,70,Your build,"Compile and look at the Dissonance biome: spread by contact, Act 8 speed-up, salt wash, shardglass clusters",#3296
+Act,Act 2 Silver Age,70,Your build,Dissonance biome issue still open; close once seen working,#3003
+Act,Act 3 Electric Age,65,Antigravity,"Town fire losses, smoke detector at Act 3",#3068
+Act,Act 3 Electric Age,65,Claude lane,Mossback shrine found as a node (core step 23),#3228
+Act,Act 3 Electric Age,65,Your build,"In-world check of the cell (GameTests cellMakesABatch, cellNeedsTheWire) and pour into tank",#2294
+Act,Act 3 Electric Age,65,Your build,Playtest Act 3 pacing end to end,
+Act,Act 3 Electric Age,65,Art (after Dec 15),Electrolysis cell art pass: textures are placeholders,#2294
+Act,Act 4 Steel Age,65,Claude lane,"Steel armour set, Sunken Foundry found and the Keeper's summon as nodes (core steps 16, 17, 19)",#3228
+Act,Act 4 Steel Age,65,Your build,Cut-out check: Foundry retired in favour of Tinkers prefabs; confirm Sunken Foundry step still has a real structure,#1470
+Act,Act 4 Steel Age,65,Your build,Compile and play Act 4 including the Keeper,
+Act,Act 5 Alloy Age,60,Antigravity,"Give Dragon bone, Dragon scale and Sea serpent scale a ladder job",#2497
+Act,Act 5 Alloy Age,60,Antigravity,"Dragon growth by act, dens, roosts, riding gate",#2497
+Act,Act 5 Alloy Age,60,Antigravity,Act 5 pacing: low in Alloy rows per level; check after compile,#2291
+Act,Act 5 Alloy Age,60,Your build,"Join towns by rail (Settle cell 5 wired): code or art owed, playtest",#29
+Act,Act 5 Alloy Age,60,Your build,Play Act 5 end to end,
+Act,Act 5 Alloy Age,60,Other thread,"Anu, Exhumed Pharaoh side boss",#2533
+Act,Act 6 Echo Age,60,Antigravity,Defence damper from hush husks,#2982
+Act,Act 6 Echo Age,60,Antigravity,Give Gravewax and Dreadvelvet a ladder job,
+Act,Act 6 Echo Age,60,Antigravity,Gas wash plant is not in the matrix; oxygen names no role row (ladder check),
+Act,Act 6 Echo Age,60,Your build,"Compile and play Act 6; pacing report shows 48 rows per level, thin",#2291
+Act,Act 6 Echo Age,60,Other thread,"Warden rework (model, animation, AI, arena, loot); Sculk Tuning Bell step is a spine 'new' way",#2292
+Act,Act 6 Echo Age,60,Other thread,Sculk Tuning Bell as a node and a built item,#2292
+Act,Act 7 Silicon Age,55,Your call,Oritech deep drill opens at Act 8 after cell 7 also 2; move or re-gate (ladder check),
+Act,Act 7 Silicon Age,55,Other thread,Tithe Court is a spine 'new' way: build the structure and node,#2293
+Act,Act 7 Silicon Age,55,Antigravity,Tar pits by the Obsidian Flows for Act 7 oil,#3273
+Act,Act 7 Silicon Age,55,Antigravity,Dissolving plant for make 9 is not in the matrix (ladder check),
+Act,Act 7 Silicon Age,55,Claude lane,"Clean room as its own node, split from the processor (core step 14)",#3228
+Act,Act 7 Silicon Age,55,Art (after Dec 15),Latex works formed model art,#2727
+Act,Act 7 Silicon Age,55,Other thread,"Wither rework (model, animation, AI, arena, loot)",#2293
+Act,Act 7 Silicon Age,55,Other thread,Hundredcar burrowing train worm (Act 7 side boss),#3078
+Act,Act 8 Void Age,55,Your call,"Sealed Gate guardian: Ian picks (a) new boss, (b) keep Wither, (c) door lock; spine 'new' way waits on it",#2849
+Act,Act 8 Void Age,55,Antigravity,"Starwake: alien counter-biome spreading from craters, beats the Dissonance, GameTest",#2288
+Act,Act 8 Void Age,55,Antigravity,Starborn mob variant trait,#2182
+Act,Act 8 Void Age,55,Antigravity,"Give Osmium, Draconium, Radon, Depleted uranium, Thorium, Beryllium, Zirconium a ladder job",
+Act,Act 8 Void Age,55,Antigravity,"HBM laser roads and Act 9 slice (SILEX, ICF, thermonuclear excavation)",#2530
+Act,Act 8 Void Age,55,Your build,"Rift: open, spill, seal, scar from Act 8 to 10; finish and compile",#2377
+Act,Act 8 Void Age,55,Art (after Dec 15),The End restyled with eldritch palette and shapes,#2380
+Act,Act 8 Void Age,55,Other thread,"Ender Dragon rework (model, animation, AI, arena, loot)",#2295
+Act,Act 9 Orbital Age,50,Your call,Which Act 9 drill head takes cemented carbide,#3295
+Act,Act 9 Orbital Age,50,Your call,Hangar Cast Lock key material and Iron Harrier Tinkers material,#3002
+Act,Act 9 Orbital Age,50,Antigravity,Sintering furnace multiblock so carbide comes only from it; set ages.json act 9 built,#3294
+Act,Act 9 Orbital Age,50,Antigravity,Moon and Strikefields mob roster,#2654
+Act,Act 9 Orbital Age,50,Antigravity,Magic cell 9: three CelesTech implants grow the bar,#558
+Act,Act 9 Orbital Age,50,Antigravity,Fusion reactor and daylight breeder not in the matrix (ladder check),
+Act,Act 9 Orbital Age,50,Antigravity,Moondrill Cannon and battery (moonstone source),#3263
+Act,Act 9 Orbital Age,50,Claude lane,"Moon home and Air Lure as nodes (core steps 16, 24)",#3228
+Act,Act 9 Orbital Age,50,Your build,"The Moon's Act 9 content umbrella (ores, biomes, fauna); close when seen",#943
+Act,Act 9 Orbital Age,50,Your build,Fight cell 9 designed: war engines wake at Second Starfall; compile and play,#563
+Act,Act 9 Orbital Age,50,Art (after Dec 15),"Moon fauna models, clips and skins",#2660
+Act,Act 9 Orbital Age,50,Art (after Dec 15),Teleporter pad formed model,#3118
+Act,Act 9 Orbital Age,50,Other thread,Gleam Consort boss build,#3025
+Act,Act 9 Orbital Age,50,Other thread,Concord Engine coupling the three engines,#2074
+Act,"Cross-act: ladder, pacing, spine, ages",70,Antigravity,"Close 2291 done-when: no open ladder cell below Act 10 (Act 5 Settle, Acts 1-2 Magic, Act 9 four cells)",#2291
+Act,"Cross-act: ladder, pacing, spine, ages",70,Antigravity,"Pacing: Acts 4 to 9 rows per level vs neighbours; Act 10 is 5 per level; add content, regenerate report",#2291
+Act,"Cross-act: ladder, pacing, spine, ages",70,Antigravity,"Ages.md: Act 9 process missing, Act 3 partial; update when sintering furnace and cell art land",#3294
+Act,"Cross-act: ladder, pacing, spine, ages",70,Antigravity,Gems umbrella: every gem a mineral,#1517
+Act,"Cross-act: ladder, pacing, spine, ages",70,Claude lane,"Core route: replace the four spine 'new' ways with refs once Bell, Court, Gate, Landing exist",#3228
+Act,"Cross-act: ladder, pacing, spine, ages",70,Your build,"Compile and playtest everything that landed 2026-12-11 (route content, Reaches, Cannon)",
+Boss,Anu (Act 5 side),35,Other thread,"Slice 2: compile, Weighing Hall, Canopic Heart summon, Call the Embalmed, Bone Revival, tower rise",#3099
+Boss,Anu (Act 5 side),35,Other thread,"Feathergold Tinkers material, role row, bestiary, boss share, boss_fights tag, trial run",#2533
+Boss,Anu (Act 5 side),35,Other thread,Heart vat summon depends on Fossils vat,#2532
+Boss,Anu (Act 5 side),35,Other thread,Fit hands to the Anu rig,#3149
+Boss,Anu (Act 5 side),35,Your build,Compile and play,#3091
+Boss,"Kaplan, Lieutenant of Einhar (Act 10 Core)",35,Other thread,"Hand and clamp attacks (Grab, Palm, Rake, Cage Throw, Ember Fan, Coal Lob), Summons, Last Fall, Dissonant Kiln, Hollow counter, Felled",#1942
+Boss,"Kaplan, Lieutenant of Einhar (Act 10 Core)",35,Other thread,"Axe, hand, clamp clips on three controllers; 2458 self-collision pairs",#2202
+Boss,"Kaplan, Lieutenant of Einhar (Act 10 Core)",35,Other thread,Own sounds and theme on the 80 bpm clock,#2200
+Boss,"Kaplan, Lieutenant of Einhar (Act 10 Core)",35,Other thread,Kill table and Bellwood material,#3133
+Boss,"Kaplan, Lieutenant of Einhar (Act 10 Core)",35,Other thread,Recurrence arena for his Great Span,#2950
+Boss,"Kaplan, Lieutenant of Einhar (Act 10 Core)",35,Your build,Compile and play the floor verb,#3091
+Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Other thread,Escapement slice 2 remainder,#3144
+Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Other thread,Crucible Wyrm slice 2 remainder,#3145
+Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Other thread,Arc Tyrant slice 2 remainder,#3146
+Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Other thread,"Prism Choir slice 2: mirrors, beam tracer, scheduler; its 20 finisher clips",#3101
+Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Other thread,Their finisher clips (Lane B),#3148
+Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Your build,Compile and play all four,#3091
+Boss,Shared boss systems (all bosses),55,Your call,2048 skins and large animation files cost memory: decide cut or shrink,#2725
+Boss,Shared boss systems (all bosses),55,Other thread,Boss reveals for 13 bosses and glances,#3252
+Boss,Shared boss systems (all bosses),55,Other thread,Finishers: bespoke clips and effects for built bosses,#2056
+Boss,Shared boss systems (all bosses),55,Other thread,Boss effects choreographed per model,#1992
+Boss,Shared boss systems (all bosses),55,Other thread,Own projectile for every thrown shot,#2065
+Boss,Shared boss systems (all bosses),55,Other thread,A damage type per boss signature attack,#1483
+Boss,Shared boss systems (all bosses),55,Other thread,Boss limbs and clean clips for drafts,#2094
+Boss,Shared boss systems (all bosses),55,Your build,Run the reworked fights' GameTests and trials balance pass,#2165
+Boss,Shared boss systems (all bosses),55,Your build,Wire wreck and passives into every built boss; play-check,#2717
+Boss,Shared boss systems (all bosses),55,Your build,Many-legged bosses sag as legs break: compile and see,#2737
+Boss,Shared boss systems (all bosses),55,Your build,Play-check issues closed by the sweeps,#3091
+Boss,Shared boss systems (all bosses),55,Art (after Dec 15),Own outfits for the Wallwright and the Hollowed defector,#2995
+Boss,The Archon (Afterlight),30,Other thread,Rest of slice 2: pods and attacks,#3112
+Boss,The Archon (Afterlight),30,Other thread,Finish Cold Room fight and Archon's Key; Starforge transfer,#3223
+Boss,The Archon (Afterlight),30,Other thread,"Planted feet drift, fork arm clips",#3151
+Boss,The Archon (Afterlight),30,Your build,Compile and play,#3091
+Boss,The Concord Engine (Act 9 side),10,Your call,"Re-plan the coupling for the new trio, then build",#2074
+Boss,The Concord Engine (Act 9 side),10,Other thread,Old models' 2048 sheets cost memory; retire assets,#2725
+Boss,The Crane Foreman (Act 9),40,Other thread,"119 self-collision pairs (worst 51 px), 14 sinking clips; wrecking-ball and spoil shots",#2094
+Boss,The Crane Foreman (Act 9),40,Your build,Compile and fight,#3000
+Boss,The Dread Lich (Act 6 side),30,Other thread,"Slice 2: compile, Sepulchre, Sexton's Register, Borrowed Lids",#3106
+Boss,The Dread Lich (Act 6 side),30,Other thread,"Sepulchre, Register, Hollow counter, Entomb finisher, Gravewax material",#3201
+Boss,The Dread Lich (Act 6 side),30,Your build,Compile and play,#3091
+Boss,The Dread Lich (Act 6 side),30,Art (after Dec 15),Rig and bestiary page; finisher clip,#2536
+Boss,The Dread Queen (Act 6 side),30,Other thread,"Slice 2: thralls, colours, pairs, Review, Dissonant, Hall of Standards",#3113
+Boss,The Dread Queen (Act 6 side),30,Other thread,"Knighted finisher, Dreadvelvet material, bestiary, boss share, trial",#2537
+Boss,The Dread Queen (Act 6 side),30,Your build,Compile and play,#3091
+Boss,The Echoes (Afterlight),30,Other thread,"Rest of slice 2, then Dissonant third phases and finishers",#3111
+Boss,The Echoes (Afterlight),30,Other thread,Afterlight tier gating and Recurrence,#182
+Boss,The Echoes (Afterlight),30,Other thread,Finisher clips (Lane B),#3148
+Boss,The Echoes (Afterlight),30,Your build,Compile and play,#3091
+Boss,The Ender Dragon (Act 8),3,Your call,Sealed Gate guardian: who guards the End portal,#2849
+Boss,The Ender Dragon (Act 8),3,Other thread,"Route spike, Seal harness model, Tether winch, Sky Breaks, Seal Shard loot starting the Second Starfall",#2295
+Boss,The Foundry Keeper (Act 4),55,Your call,Composed cold-hall music cue for the Keeper's Hall,#2857
+Boss,The Foundry Keeper (Act 4),55,Other thread,Self-collision in planted gait clips (127 pairs),#2961
+Boss,The Foundry Keeper (Act 4),55,Other thread,Cast-copy shot has no own projectile,#2065
+Boss,The Foundry Keeper (Act 4),55,Other thread,"Not built: Great Casting, Tong Grab, double and V pours, sluice blocks, Hollow sluice counter, Remelt",
+Boss,The Foundry Keeper (Act 4),55,Other thread,"Distinct redesign: tall grey cast-iron caster, 103 cubes too few (coordinator overhaul in own session)",
+Boss,The Gale Orrery (Act 5),75,Other thread,Add 29 crack zones to its fight spec (boss_checks fails); downdraft clip; plan tidy,#3098
+Boss,The Gale Orrery (Act 5),75,Other thread,Death clip still clips slightly,#2161
+Boss,The Gale Orrery (Act 5),75,Your build,"Compile, OrreryRings, Vane and Syzygy GameTests, play it",#2165
+Boss,The Gleam Consort (Act 9 side),35,Other thread,"Build the rest of the fight per plan 12, rename Starfall dive to Plunge",#3025
+Boss,The Gleam Consort (Act 9 side),35,Your build,Compile and play,#3091
+Boss,The Hollow Star (Act 10 finale),35,Other thread,Turn hitboxes with the shell; refuse hits on asleep faces and emblems,#3200
+Boss,The Hollow Star (Act 10 finale),35,Other thread,"Arena: Landing slab, 14 islands, crumbling blocks, rubble, Hollow lattice",#3200
+Boss,The Hollow Star (Act 10 finale),35,Other thread,"Phase 3's dark, gear counters (Pyrrhium, Grounding band), motes, sky filling with stars",#3200
+Boss,The Hollow Star (Act 10 finale),35,Other thread,Open the rift from StellarCannonFiredEvent listener,#3200
+Boss,The Hollow Star (Act 10 finale),35,Other thread,"Kill flag path, boss/hollow_star record; compile and play through the Cannon rift",#3220
+Boss,The Hollow Star (Act 10 finale),35,Other thread,"Epic: remaining fight, loot, Nullium (Unmake)",#2296
+Boss,The Hundredcar (Act 7 side),35,Other thread,"Fight Java: path buffer, cars as segments, cutting and turning out, parts spec, loot",#3078
+Boss,The Hundredcar (Act 7 side),35,Other thread,"Check slam clip sinks 23.5 px, reads as head driving in; finisher clip",#3157
+Boss,The Hundredcar (Act 7 side),35,Your build,Compile and play,#3091
+Boss,The Iron Harrier (Act 9),40,Other thread,"Iris ram blocks, grapnel shot, 6 sinking clips",#3001
+Boss,The Iron Harrier (Act 9),40,Your build,"Compile, test the stall lever in game",#3001
+Boss,The Iron Harrier (Act 9),40,Art (after Dec 15),Sail-wings read as scaffolding from below; thicken wings and hull,#3001
+Boss,The Mossback Engine (Act 3),65,Other thread,Rolled finisher; 790 self-collision pairs and 11 sinking clips to clean,#2094
+Boss,The Mossback Engine (Act 3),65,Your build,"Compile, MossbackGameTest and shrine test, lead the burrow into a pier in game",#2489
+Boss,The Mossback Engine (Act 3),65,Art (after Dec 15),"Cog model, heart plinth, shrine tile, sounds",#2648
+Boss,The Mossback Engine (Act 3),65,Art (after Dec 15),Show the living woodlouse under the casing (First Heresy),#2062
+Boss,"The Mother (Act 5 side, Vampirism)",30,Other thread,"Pulse tells, root remains lever, own particles, Gloamroot drop",#3161
+Boss,"The Mother (Act 5 side, Vampirism)",30,Your build,"Play check of the landed chamber half: intro bars, Buried Heart bar name",#3161
+Boss,The Ooze Regent (Act 1 side),65,Other thread,Clips sink up to 66 px under the floor (Drink); ground-check and rebake,#2094
+Boss,The Ooze Regent (Act 1 side),65,Your build,"Compile and play: go-inside dive, corks, film, Spit and Spray, Sounding Weight summon",#3091
+Boss,The Ooze Regent (Act 1 side),65,Your build,Relic and weapon drop; passives wired in play,#2717
+Boss,The Recurrence (boss rush),50,Other thread,Kaplan's Great Span arena and later rungs; summon-fight arenas,#2950
+Boss,The Recurrence (boss rush),50,Your build,Compile and run the rush,#3091
+Boss,The Sapper Leviathan (Act 9),40,Other thread,"The Stall under the Stonewood Barrens, feed chute, gouge ring; retched-spoil shot",#2999
+Boss,The Sapper Leviathan (Act 9),40,Your build,"Compile, LeviathanGameTest, fight it",#2999
+Boss,The Sapper Leviathan (Act 9),40,Art (after Dec 15),"Reads as a straight pipe: taper, vary plates, new head",#2999
+Boss,The Selenarch (Act 9 age boss),55,Other thread,Join #exile_core:boss_fights; fix leg drift in return_windup and skid,#3094
+Boss,The Selenarch (Act 9 age boss),55,Your build,"Compile, SelenarchGameTest, fight on the Shelf through three phases",#3091
+Boss,The Selenarch (Act 9 age boss),55,Art (after Dec 15),"Remodel: 140 cubes, a box on posts; build a colossal ram",#3094
+Boss,The Slag Regent (Act 5),75,Other thread,"Cut slag wave still runs; Dissonant still twin waves; build Bellows Breath, Tapping, damper wheels, Overpour, Hollow counter",
+Boss,The Slag Regent (Act 5),75,Other thread,358 self-collision pairs in planted gait clips,#2961
+Boss,The Slag Regent (Act 5),75,Your build,"Compile, run RegentLeap, Pummel, Organ and Fire GameTests, play the fight",#2165
+Boss,The Splinter Matriarch (Act 2),70,Other thread,"Dissonant phase 3, omen (no playSummon), model mass, two missing clips",#3130
+Boss,The Splinter Matriarch (Act 2),70,Your build,"Arena rules, reset, Resonance modes: compile and playtest",#2049
+Boss,The Splinter Matriarch (Act 2),70,Art (after Dec 15),"Drops, reveal scene, peg model, bestiary art",#2050
+Boss,The Splinter Matriarch (Act 2),70,Art (after Dec 15),"Matriarch overhaul visuals: legs are bare rods, body two boxes, add cubes on a bigger sheet",#3130
+Boss,The Thrummother (Act 2 side),60,Other thread,"Effects on every clip, crack zones and limbs, grounded clips, 78 self-collision pairs",#3093
+Boss,The Thrummother (Act 2 side),60,Other thread,"Reset timing, Fan cone preference, recipe-viewer hiding, worker particles",#2657
+Boss,The Thrummother (Act 2 side),60,Your build,"Compile, ThrumGameTest, see the dance and curtain in a client",#3091
+Boss,The Thrummother (Act 2 side),60,Art (after Dec 15),"Concept-led remodel: lumpy mustard body, comb crust unreadable, too small for 5.4 blocks",#3093
+Boss,The Thrummother (Act 2 side),60,Art (after Dec 15),Royal Chamber block and knife art (vanilla stand-ins),#2656
+Boss,The Tolling Ring (Act 1),70,Other thread,"Add the 20 crack zones to its fight spec so boss_checks passes; build Sympathy, Falter, Dissonant Chords",#3097
+Boss,The Tolling Ring (Act 1),70,Your build,"Compile, run TollingRingGameTest (drop, swoop, loose bells, reload) and fight it end to end",#2165
+Boss,The Tolling Ring (Act 1),70,Art (after Dec 15),Embers in the joints; noisy bell skins redone,
+Boss,The Warden (Act 6),5,Other thread,"Route spike (mixin vs own entity), 1.25 rig with plates and Echo Heart, NoiseField, Stalk, Hushed City arena, loot",#2292
+Boss,The Wither (Act 7),3,Other thread,"Tithe brand, Collection, Tithe Court arena, redrawn three-skull model, Nether Star loot",#2293
+Boss,Vohr Ym Terat (Act 9 side),50,Your call,"Placement: Act 9 side, main rung, Afterlight or elsewhere; Masque Stage and obol",#2068
+Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Dissonant encore, Hollow counter, GameTests, client check",#2069
+Boss,Vohr Ym Terat (Act 9 side),50,Other thread,Hand grip flips 120 degrees in bow and long_step; geo_hands fix and rebake,#3149
+Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Death and sweeps clip slightly; sounds, B23",#2161
+Boss,Vohr Ym Terat (Act 9 side),50,Art (after Dec 15),Obol sprite,#2071
+System,Act 0: primal crafting by hand,75,Your call,Decide the clay cooking pot's verb,#2910
+System,Act 0: primal crafting by hand,75,Your call,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail,
+System,Act 0: primal crafting by hand,75,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
+System,Act 0: primal crafting by hand,75,Antigravity,Add a CI check that gen_act0.py output matches committed Act 0 data,
+System,Act 0: primal crafting by hand,75,Your build,Playtest black powder by ratio as the Act 0-1 pyrotechnics bridge,#986
+System,Alchemy (cauldron brewing),74,Your call,Rule on gilt oil's verb,#2928
+System,Alchemy (cauldron brewing),74,Antigravity,Fix the heated-basin brew GameTest that fails with -PwithMagic,#2922
+System,Alchemy (cauldron brewing),74,Antigravity,Write the Alchemy perk verbs,#1819
+System,Alchemy (cauldron brewing),74,Antigravity,Hunter and fur prefabs for afflictions,#3310
+System,Alchemy (cauldron brewing),74,Your build,Compile steeping; play a full brew-to-bench session incl. scheme UI and Ledger brew pages,#2489
+System,Alchemy (cauldron brewing),74,Art (after Dec 15),Check or draw final sprites for the nine new ingredient items (#3030 closed),
+System,Alchemy (cauldron brewing),74,Art (after Dec 15),Run GreatCauldronGameTest; supply the great cauldron's formed model,#3210
+System,Annal (event log and world-history engine),35,Your call,Decide how draft laws K1-K15 are put before the waist freezes,#3164
+System,Annal (event log and world-history engine),35,Your call,Decide the cut-over and retire the Java realm rules,#3182
+System,Annal (event log and world-history engine),35,Other thread,"Next in plan: #3187, the daemon (sidecar start/stop, loopback identity), #3184",#3189
+System,Annal (event log and world-history engine),35,Other thread,"U7 adapter: apply plan deltas at chunk generation, place mines",#3194
+System,Annal (event log and world-history engine),35,Antigravity,Cap pre-Wake history generation time (2.5-5 min now),#3010
+System,Annal (event log and world-history engine),35,Your build,Compile and run AnnalSeatsTest; see Annal seats and roads on seed 2027,#3197
+System,Annal (event log and world-history engine),35,Your build,Gradle build so Java Manifold reproduces the fifty factory vectors,#3185
+System,Art pipeline,35,Your call,Rule on boss asset size against the memory budget,#2725
+System,Art pipeline,35,Your build,Look at the 12-10 sprite and block-face batch in a client; file misfits,#1794
+System,Art pipeline,35,Art (after Dec 15),Four era texture sheets and the formed multiblock models,#2546
+System,Art pipeline,35,Art (after Dec 15),Retexture Oritech port: role marks on models,#2971
+System,Art pipeline,35,Art (after Dec 15),"Placeholder art queue: SCP, sky critters, HC2 orchard, Legends, research kits",#3281
+System,Art pipeline,35,Art (after Dec 15),Redraw near-repeat perk icons,#2384
+System,Atlas and maps,58,Your call,"Run worldmap quick on seed 2027, rebuild the fantasy map and republish",#3206
+System,Atlas and maps,58,Your call,Redraw the atlas for seed 2027 from the same export,#3205
+System,Atlas and maps,58,Your call,Decide whether recommended levels show on places and the map,#2843
+System,Atlas and maps,58,Antigravity,Share one drawing-rules module between the Ledger page and Node map,#3207
+System,Atlas and maps,58,Your build,"Build, hold a full atlas, confirm lag and name overlaps gone",#3154
+System,Atlas and maps,58,Your build,"Open the Ledger Atlas page: pan, zoom, centring, ground washes",#3207
+System,Atlas and maps,58,Your build,"Play-check theodolite ore and level layers, star chart craters, graticule",#1790
+System,"Body, wounds, sickness and body temperature",45,Your call,Decide the sickness cures left from #80 (closed) and file what remains,
+System,"Body, wounds, sickness and body temperature",45,Your call,"In a client: take a wound, use a draught, catch food poisoning and cure it",#2489
+System,"Body, wounds, sickness and body temperature",45,Antigravity,Fill the warming/cooling drink tags and clothing Cold/Fire pips for pack foods and armour,#3304
+System,"Body, wounds, sickness and body temperature",45,Your build,Compile body temperature; check snowy-winter frost thawed by a fire and desert sweat in armour,#3304
+System,"Body, wounds, sickness and body temperature",45,Your build,"Run BodyHeatTest plus body GameTests (BodyCallers, Radiation, Grime, AreaExposure) and record",
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"Decide irrigation capture steps 2-4 (cistern, dew cairn, wells) or cut to step 1",#475
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,Decide climate by latitude on the sphere,#1600
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,Settle Weather2 storm density and the one-mod-per-job culls,#1397
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"Seed Vault perk: seed spoilage and a vault block, or re-aim it",#3036
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,Defer town famine and campaign seasons until the base is seen working,#2239
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"Boot a client: sun path, nights, sleep, CelesTech, a storm under a spark profile",#2489
+System,"Climate, seasons, weather, sky, calendar and farming",48,Antigravity,"Show a crop's band and whether it fits, in Jade and the Ledger",#3309
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your build,"Compile crop bands; run SoilGameTest, FieldWaterGameTest and seasons tests; see a dry-band crop grow unwatered",#475
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your call,"Rule on implants: keep or cut Core placeholders, which Curios slots",#2969
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your call,"Build a gun at the vise, fire each ammo kind and a turret in a client",#2489
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Antigravity,"Gear: Hollowing, Draconic verbs as modifiers, Infinity as Endless (#3244-#3246)",#3244
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your build,Build and test the roll's Agility gate and stamina cost (three OneDodge GameTests),#3259
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your build,"Compile the implant mirror; fit, read and take off a servo; worn-on-body rendering",#2967
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your build,Compile the gem bonus types and run the gem bonus GameTests,#1511
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your build,Playtest the Shallow Grave boon,#3291
+System,"Conlang, tongues, names, factions and characters",52,Your call,Decide whether Grand Aester's fifth faction is in scope,#2266
+System,"Conlang, tongues, names, factions and characters",52,Your call,"Client pass: creation sheet, sleeper door cards, talk box in a tongue, Linguistics reveals",#2489
+System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Core faction rank powers: tolls, Envoy, rumour letters, Command squads",#3306
+System,"Conlang, tongues, names, factions and characters",52,Antigravity,Core faction quartermasters with prefab stock and a per-buyer rank gate,#3307
+System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Hollowed oath defector's way, the Hollow Spire, order-line titles",#3308
+System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Give town NPCs tongues by locale, dialects and interpreters",#2277
+System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Give each townsperson a voice (temperament, register, idioms)",#2278
+System,"Conlang, tongues, names, factions and characters",52,Antigravity,Load .conlang culture registers in game so tongues share the tool's files,
+System,"Conlang, tongues, names, factions and characters",52,Your build,Compile Legends; run CoreFactionGameTest; swear to the Hollowed and see a band spare you,#2112
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,Cap the Act 9-10 roster until models exist; pick the families that ship,#2487
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,"Settle mob-scaling calls (affixes, verb tiers, nemesis)",#2472
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,Finish the remaining guessed bestiary facts and the four out-of-step pages,#1766
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,Fold Monster Expansion hunts into bounties and gear prefabs (weapons done 12-11),#1470
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,"Beasts in game: roster as data, live beasts at their lairs",#1694
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,"Regional animal populations thinned by kills, regrown by climate (no issue yet)",
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Your build,"Run bestiary, fishing, hunt and CropGenomics GameTests; read a page, catch fish, loupe a hybrid seed in a client",#2489
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Your build,"Compile the crystalback; run CrystalbackGameTest, summon one in a Badlands cave",#3282
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Art (after Dec 15),Remodel rats and weak mobs on GeckoLib,#2710
+System,"Delves, emergent dungeons, SCP and portals",40,Your call,Decide the delve puzzle gate before the hoard,#3158
+System,"Delves, emergent dungeons, SCP and portals",40,Your call,Decide the Iris recompile freeze fix or keep portals overworld-only,#1611
+System,"Delves, emergent dungeons, SCP and portals",40,Antigravity,Cast each delve's story as a Skald quest,#2391
+System,"Delves, emergent dungeons, SCP and portals",40,Antigravity,Haunts: rekindle a cleared delve as a deeper run; set-piece vaults,#3240
+System,"Delves, emergent dungeons, SCP and portals",40,Your build,"Enter a beastless delve: dead rise, Grave Keys drop, strongbox opens once per key",#3155
+System,"Delves, emergent dungeons, SCP and portals",40,Your build,Run DelveRisingGameTest once the Frontier GameTest server boots,#2346
+System,"Delves, emergent dungeons, SCP and portals",40,Your build,"Compile :exile-scp, run GemCrabGameTest; pest and power leech compile and test",#1060
+System,"Delves, emergent dungeons, SCP and portals",40,Art (after Dec 15),Draw the gem crab and missing pest and power leech textures,#3281
+System,"Food, calories, cooking and spoilage",50,Your call,Decide the clay cooking pot's verb (Act 0 stews or FD pot's Act 0 form),#2910
+System,"Food, calories, cooking and spoilage",50,Your call,"Play a day: eat, starve, cook at the Prep Table, watch a larder age food",#2489
+System,"Food, calories, cooking and spoilage",50,Antigravity,Load Farmer's Delight's cooking pot through the kitchen hub as a hand would,#3132
+System,"Food, calories, cooking and spoilage",50,Antigravity,Reshape the 89 same-input recipe pairs between mods,#2231
+System,"Food, calories, cooking and spoilage",50,Antigravity,Refresh the kitchen intermediates exempt ratchet on a fresh index,#3114
+System,"Food, calories, cooking and spoilage",50,Antigravity,"Meat and fish family: cured, smoked, jerky per meat",#3127
+System,"Food, calories, cooking and spoilage",50,Antigravity,Close the #84 kitchen follow-ups and Crabber's/Dusty follow-ups,#1792
+System,"Food, calories, cooking and spoilage",50,Your build,"Run the food GameTests (larder, keg, beverage, cooking pot) and record results",
+System,"Forging, Tinkers, materials, ores and gems",50,Your call,Rule on material-role collisions and which metals gate acts,#1386
+System,"Forging, Tinkers, materials, ores and gems",50,Your call,"Build the lapidary wheel and cut patterns, or cut gemcutting",#683
+System,"Forging, Tinkers, materials, ores and gems",50,Your call,Decide whether ore purity reaches the ingot,#3040
+System,"Forging, Tinkers, materials, ores and gems",50,Antigravity,Fix the 6 exile-tinkers GameTest failures and data errors on world load,#2920
+System,"Forging, Tinkers, materials, ores and gems",50,Antigravity,Jewelry from Tinkers parts on the assembly bench; gem staves,#684
+System,"Forging, Tinkers, materials, ores and gems",50,Your build,Compile Tinkers; run GemDataGameTest and GemBonusesGameTest; /apotheosis gem lists the 56,#1509
+System,"Forging, Tinkers, materials, ores and gems",50,Your build,"Compile and test gem pockets, gem finds and gem bonus types",#1513
+System,"Forging, Tinkers, materials, ores and gems",50,Your build,Look at ore geodes and the ore redraw in a client,#3128
+System,"Forging, Tinkers, materials, ores and gems",50,Art (after Dec 15),Draw rough and cut gem sprites (combat gems have none),#1508
+System,"Forging, Tinkers, materials, ores and gems",50,Art (after Dec 15),Draw the 31 trophy materials instead of recolours,#3236
+System,GTNH-style recipes and Curve laws,50,Your call,Ian owns LAWS.curve: confirm the three drafted laws,#3235
+System,GTNH-style recipes and Curve laws,50,Antigravity,"Cracking, creosote graphite, nitric acid into nitro shells",#3234
+System,GTNH-style recipes and Curve laws,50,Antigravity,Widen the Curve graph to the whole pack and run PROOF.curve,#3235
+System,GTNH-style recipes and Curve laws,50,Your build,"Boot-check the parts batch, assembly lines, lab chemistry and moulds",#3233
+System,"HUD, inventory and panels",45,Your call,"Settle the room panel (room, owner, purpose)",#2454
+System,"HUD, inventory and panels",45,Your call,Curios slots from the implant frame,#2968
+System,"HUD, inventory and panels",45,Antigravity,"HUD rows for second-wave instruments: fish finder, climate gauge, weather radio, lunar calendar",#2949
+System,"HUD, inventory and panels",45,Antigravity,Single-kind inventory slots from Exploration and Construction perks,#265
+System,"HUD, inventory and panels",45,Antigravity,Crop band readout in Jade and the Ledger,#3309
+System,"HUD, inventory and panels",45,Antigravity,Show what killed you on the cryopod panel and Bestiary,#3243
+System,"HUD, inventory and panels",45,Antigravity,Cut HUD and bench render costs from the FPS review,#1880
+System,Houses and rooms,62,Your call,"Settle the room panel: the room you stand in, owner, what it does",#2454
+System,Houses and rooms,62,Your call,Decide the Realtor's verdict through Jev and the better Home page,#1751
+System,Houses and rooms,62,Antigravity,"Have the economy database apply room keep, yield, make and coin",#3305
+System,Houses and rooms,62,Antigravity,Profile room and house rescan in a generated hub; cache by dirty chunk,
+System,Houses and rooms,62,Claude lane,Map room types for themes structures show that none reads,#3217
+System,Houses and rooms,62,Your build,"Compile Core and Commons, run RoomCatalogTest and exile-rules tests; client list: card, outline, Ledger Rooms table",#3091
+System,Houses and rooms,62,Your build,Build and GameTest townsfolk owning rooms and one bed each,#3249
+System,Houses and rooms,62,Your build,Verify the Town Hall room and grounded Town Ledger in generated villages,#3284
+System,"Invasions, raids and base defence",45,Your call,"Defend a town against the Hollowed Muster: bell, portcullis, guards, fed turrets; reload mid-invasion",#2489
+System,"Invasions, raids and base defence",45,Your call,Decide the flier-picking turret fitting and whether Storm Night stays,#2981
+System,"Invasions, raids and base defence",45,Your call,Decide how Superb Warfare and HBM missile defence sit beside Core turrets,#2528
+System,"Invasions, raids and base defence",45,Antigravity,"Build invasion rosters 2-13, war banners and the two residents",#557
+System,"Invasions, raids and base defence",45,Antigravity,Build the damper from hush husks,#2982
+System,"Invasions, raids and base defence",45,Antigravity,Build war engines and crews (bombard role),#1913
+System,"Invasions, raids and base defence",45,Antigravity,Command Post building view tab,#753
+System,"Invasions, raids and base defence",45,Antigravity,Replace vanilla redstone in structure traps with pack parts,#1878
+System,"Invasions, raids and base defence",45,Antigravity,Send siege outcomes back into the realm sim,#1910
+System,"Invasions, raids and base defence",45,Your build,"Run TurretGameTest, TrapGameTest, ListeningDrum, DefenceAnswers, WallSurvey, PostSurvey, Squad, Role GameTests in one pass",
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your call,"Settle which system owns folk lives, family, reeve and the dead",#2325
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your call,"Rule on artefact verb overlaps (Ashen Sling, Mirror Bow, Count Staff)",#2599
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Antigravity,Founding Record as the history's last 60 years from the ledger,#3277
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Antigravity,"Ledger text for memorial stones, artifact histories, placed books",#3278
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Antigravity,Townsfolk pasts as two ledger facts; one hope each; answerable letters,#1721
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Antigravity,"Artifacts: heirloom item renderer, stats adapter, material table (#3287, #3288)",#3286
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your build,"Legends GameTests and a Lens tour of Chronicle, graves, Calling, reeve asks",#3091
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your build,"Play the pack's scenes: W1, V1, Ring reveal and fall, credits",#1257
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),"Draw Legends art: shade, coffin, headstone, boards, wanderer bodies",#2941
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),Draw the 357-part artifact library by inpainting (after 12-15),#3285
+System,Magic: the Resonant Art,48,Your call,Rule on Spellcraft named cards and scrolls,#3041
+System,Magic: the Resonant Art,48,Your call,"Finish holy and blood school foci, constructs and pages",#1831
+System,Magic: the Resonant Art,48,Your call,Decide whether Thaumcraft's ideas land or are cut,#2507
+System,Magic: the Resonant Art,48,Your call,Rule on mana implants for Iron's attributes,#2990
+System,Magic: the Resonant Art,48,Antigravity,"Fix the 7 -PwithMagic GameTest failures (scribe's table XP, lantern face, basin brew)",#2922
+System,Magic: the Resonant Art,48,Antigravity,Gem staves: staff jewel plan picks a school's bolt; fill resonant_settings,#1515
+System,Magic: the Resonant Art,48,Antigravity,Celestisynth weapons as Tinkers prefabs,#1454
+System,Magic: the Resonant Art,48,Antigravity,Write the Arcana perk verbs,#1819
+System,Magic: the Resonant Art,48,Your build,"Edit and cast a wand deck in a client, Acts 1-3 schools",#2489
+System,Music and sound,20,Your call,Decide Euphonium port vs AmbientSounds,#612
+System,Music and sound,20,Antigravity,"Finish the music director: layers, sections, beds, ducking; play-check",#1256
+System,Music and sound,20,Antigravity,Register scene music cues; S5's cut to the pods,#3254
+System,Music and sound,20,Antigravity,Act 10 detuning music and broken sky,#2379
+System,Music and sound,20,Your build,Wire biome effects.music and biome disc oggs; check loudness in game,#1245
+System,Music and sound,20,Art (after Dec 15),"Draft the five anchor tracks (F01, O01, U02, B01, T03) for Ian's approval",#1245
+System,Music and sound,20,Art (after Dec 15),"Then priority-1 tracks (Acts 0-2, frame, first four bosses) as OGG, cut with cut.py",#1245
+System,Pack build and test health,40,Your call,Clear the 6 Dec play-check tracker,#2489
+System,Pack build and test health,40,Antigravity,Fix failing unit tests so buildMods runs without -x test,#3213
+System,Pack build and test health,40,Antigravity,"Drive required GameTest failures to zero: command, core, tinkers, magic",#2916
+System,Pack build and test health,40,Antigravity,Fix GameTest hangs when a chunk never ticks,#3092
+System,Pack build and test health,40,Antigravity,"Fix data errors on world load (Tinkers modifiers, retired-skill books)",#3312
+System,Pack build and test health,40,Your build,Work the 12-10 to-check list until every line is ticked or has a bug,#3091
+System,Pack build and test health,40,Other thread,Fix the Remembered Fall hitbox so the Frontier GameTest server boots,#2165
+System,Performance,45,Your call,"Rule on Weather2 density, Clumps, Cull Leaves",#1397
+System,Performance,45,Antigravity,Cold Ledger catalogue off the client thread,#3074
+System,Performance,45,Antigravity,"Townsfolk, bench and HUD render costs",#1880
+System,Performance,45,Antigravity,Precompute Every Compat resources; compact bench states,#2866
+System,Performance,45,Antigravity,Audit Amendments wall lantern blockstate heap,#2873
+System,Performance,45,Antigravity,"DH under the act fog: halftone band, island curtains",#3153
+System,Performance,45,Your build,Rerun memory tour and boot under -Xmx8G; update memory-budget.md,
+System,Performance,45,Your build,Run perf.json with JFR against the bd1bc15d baseline,#3091
+System,Ponder (the pack's way of showing),55,Antigravity,Scenes for the skills no station trains (135 left),#3238
+System,Ponder (the pack's way of showing),55,Antigravity,"Scenes for remaining how-to cards: storage, defence, town, frontier",#3239
+System,Ponder (the pack's way of showing),55,Antigravity,Rerun gen_form_ponder and gen_room_ponder for 12-11 rooms and frames,
+System,Ponder (the pack's way of showing),55,Your build,"Boot-check the Ponder scenes: frames, rooms and six process cards",#3230
+System,"Power, factories, Create, wiring and research",48,Your call,"Settle one belt and pylon roles across CelesTech, Oritech, IE",#2369
+System,"Power, factories, Create, wiring and research",48,Your call,Decide whether HBM slices 5-8 are cut,#2527
+System,"Power, factories, Create, wiring and research",48,Antigravity,Fix the Manifold and other failing unit tests so buildMods runs without -x test,#3213
+System,"Power, factories, Create, wiring and research",48,Antigravity,"Research: kit sprites, Ledger research page, unload stop, big final batch (#3255-#3258)",#3256
+System,"Power, factories, Create, wiring and research",48,Antigravity,Wire Nuclear Science as radiochemistry,#2889
+System,"Power, factories, Create, wiring and research",48,Your build,"Build the Oritech fork, switch export.sh to it, re-enable the netherite foundry recipe",#267
+System,"Power, factories, Create, wiring and research",48,Your build,Run ManifoldResearchGameTest; a brass-kit line into a lab,#1145
+System,"Power, factories, Create, wiring and research",48,Your build,"Smoke-test Steam 'n' Rails, cannon casts and pantographs",#3219
+System,"Power, factories, Create, wiring and research",48,Art (after Dec 15),"Draw formed models: power loom, great cauldron, observatory, gas-wash, dissolving, fusion",#3210
+System,Pressing (compressed goods as automation),55,Antigravity,"Ledger rows for pressing, a fresh index, boot check",#3229
+System,Pressing (compressed goods as automation),55,Antigravity,"Rerun pressing.py for mods added since (Draconic, Avaritia, Terramity)",#3229
+System,Pressing (compressed goods as automation),55,Your build,Boot: press a block in a basin at each tier; grids gone in JEI,#3229
+System,"Progression machinery (acts, route, gates, advancements)",62,Your call,Rule on the gear ladder target per act,#2482
+System,"Progression machinery (acts, route, gates, advancements)",62,Your call,Define when the pack is complete (end goal),#3226
+System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,"Close the Act 1-9 open cells in #2291's order (check_ladder.py, pacing.py)",#2291
+System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Regenerate ledger outputs for the 12-08/09 mods on a full index,#3070
+System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Add real hint triggers for the remaining approximated nodes,#907
+System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Widen the Curve laws from GTNH recipes to the whole pack,#3235
+System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Finish the tightening plan's remaining phases,#1403
+System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,Take IE village houses and town blueprint stages out of act,#3311
+System,"Progression machinery (acts, route, gates, advancements)",62,Your build,Compile the route locks and Advancements page; walk all ten acts' route in a client,
+System,"Skills, perks and the Artificer's Ledger",58,Your call,Rule on #2232's ~800 extra perks; freeze the count until live share passes 80%,#2232
+System,"Skills, perks and the Artificer's Ledger",58,Your call,"Play-check the Ledger Skills page at GUI scales 2-4, superskills, search and Back",#2489
+System,"Skills, perks and the Artificer's Ledger",58,Antigravity,"Give verbs to the waiting make-skill perks (smithing, engineering, arcana, cooking, construction) and rerun check_perks.py",#1819
+System,"Skills, perks and the Artificer's Ledger",58,Antigravity,"Wire odd-jobs and Lich/Vampire/Werewolf tree perk verbs; bushcraft, coaching, forgery still at zero live",#1821
+System,"Skills, perks and the Artificer's Ledger",58,Antigravity,Settle the remaining perk verbs after the first batch,#1818
+System,"Skills, perks and the Artificer's Ledger",58,Antigravity,Move cold Ledger catalogue and recipe lookup off the client thread and measure,#3074
+System,"Skills, perks and the Artificer's Ledger",58,Antigravity,Regenerate ledger outputs for the 12-08/09 mods with regen.sh on a full index,#3070
+System,"Skills, perks and the Artificer's Ledger",58,Your build,"Compile perk verb batches 1-2 (Larder Lord, Dip and Dye Vats, Grit...) and the Ledger Advancements page; open it in a client",#1819
+System,"Skills, perks and the Artificer's Ledger",58,Art (after Dec 15),Redraw near-repeat and muddy 16 px perk icons,#2384
+System,"Space, the Moon and Act 9-10 endgame",30,Your call,Build the Act 9-10 roster: Moon and Strikefields mobs,#2654
+System,"Space, the Moon and Act 9-10 endgame",30,Antigravity,"Settle the Moon's Act 9 rows: loot, ores, mobs, the Surveyor chase",#943
+System,"Space, the Moon and Act 9-10 endgame",30,Antigravity,"Reach builds: Strikefields, Long Noon, Glassmelt, Stillwork (#3299-#3302)",#3299
+System,"Space, the Moon and Act 9-10 endgame",30,Antigravity,"Pyrrhium coils: foundry adapter, dust source, art, GameTest",#3297
+System,"Space, the Moon and Act 9-10 endgame",30,Antigravity,Sintering furnace for tungsten carbide; carbide drill bit,#3294
+System,"Space, the Moon and Act 9-10 endgame",30,Art (after Dec 15),"Moon fauna models, clips and skins",#2660
+System,"Space, the Moon and Act 9-10 endgame",30,Art (after Dec 15),"Reach sprites, ladder cells, foci and a stabilizer GameTest; key and Cannon icons",#3303
+System,"Space, the Moon and Act 9-10 endgame",30,Other thread,Check Draconic Evolution and Re:Avaritia in game,#3247
+System,"Storage (stockpiles, crates, holders, seed library)",72,Your call,"Client look: ropes sag, slates readable day and night, piles fill bottom first",#2489
+System,"Storage (stockpiles, crates, holders, seed library)",72,Your call,"Settle the cellar courier: refill a started ferment, read barrel clocks",#2739
+System,"Storage (stockpiles, crates, holders, seed library)",72,Antigravity,Single-kind inventory slots from Exploration and Construction perks,#265
+System,"Storage (stockpiles, crates, holders, seed library)",72,Antigravity,Ponder scenes for storage how-to cards,#3239
+System,"Storage (stockpiles, crates, holders, seed library)",72,Antigravity,Profile a busy storehouse with many piles and haulers,
+System,"Storage (stockpiles, crates, holders, seed library)",72,Your build,"Compile the seed library (#2684 closed uncompiled); shelve seeds and saplings, search the world board",
+System,"Storage (stockpiles, crates, holders, seed library)",72,Your build,"Run HolderGameTest and SeedPacketGameTest; work the holder client list (bandolier, creel, jar, tray, belt)",#3091
+System,"Towns, townsfolk, economy and realms",45,Your call,Pick one authority for realm and economy state and retire the Java realm rules,#3182
+System,"Towns, townsfolk, economy and realms",45,Your call,"Freeze CK3 schemes, diplomacy and court (#2311-#2316, #1915-#1920) behind a cut line",#1418
+System,"Towns, townsfolk, economy and realms",45,Other thread,Fix the sim module history diverging from the realm golden at turn 1,#3140
+System,"Towns, townsfolk, economy and realms",45,Antigravity,Town buys from a player's Salepoint,#3283
+System,"Towns, townsfolk, economy and realms",45,Antigravity,Wire one realm order from play (letter or map table) and opinion between people,#2310
+System,"Towns, townsfolk, economy and realms",45,Antigravity,"Cut townsfolk, bench and HUD render costs from the FPS review",#1880
+System,"Towns, townsfolk, economy and realms",45,Your build,"Compile #1181 town life, run its GameTests, check festival, pets and Deep Trader in a boot",#3280
+System,"Towns, townsfolk, economy and realms",45,Your build,"Run the settlements Lens tour: towns found, townsfolk day, market, beds, merchant circuit",#3091
+System,"Towns, townsfolk, economy and realms",45,Art (after Dec 15),Commission Rhev Boul's own model and skin,#2274
+System,"Towns, townsfolk, economy and realms",45,Other thread,"Townsfolk shops stock from the books and Talk a While: compile, GameTest, playtest",#3290
+System,Vehicles,30,Your call,Rule on airships and the Welkin cloud deck,#1607
+System,Vehicles,30,Your call,Decide the EntityCulling vehicle whitelist,#1397
+System,Vehicles,30,Antigravity,Write skid steer and excavator work heads and Act 4 recipes,#3071
+System,Vehicles,30,Antigravity,Townsfolk draw hand and supply carts from the town yard,#1859
+System,Vehicles,30,Antigravity,Trial Create Deep Seas or cut it,#2367
+System,Vehicles,30,Your build,Run a Steam 'n' Rails train on the pack server,#3219
+System,Vehicles,30,Your build,Measure one flying airship's tick cost before keeping it,#381
+System,Vehicles,30,Art (after Dec 15),Draw vehicle parts in each wood and metal,#958
+System,"Worldgen, terrain, structures and settlements",52,Your call,Regenerate loot tables from structure_loot.py; settle Better Strongholds and Ice and Fire,#2845
+System,"Worldgen, terrain, structures and settlements",52,Your call,Decide paved hub-to-hamlet roads and road speed,#2745
+System,"Worldgen, terrain, structures and settlements",52,Your call,Defer the biome-expansion and globe epics explicitly,#1648
+System,"Worldgen, terrain, structures and settlements",52,Antigravity,"Biome endemics: gorse, resin tap, galls, cork oak, lichen, rock flour, tar pits, termite clay, tepui (#3266-#3275)",#3266
+System,"Worldgen, terrain, structures and settlements",52,Antigravity,Make the Sunken Foundry read as a dungeon,#1198
+System,"Worldgen, terrain, structures and settlements",52,Antigravity,"Dissonance follow-ups: Act 8 speed-up, salt wash, shardglass clusters, in-world check",#3296
+System,"Worldgen, terrain, structures and settlements",52,Your build,"Build Wilderness, boot, export the map; biome_audit.py --check shows all 17 new biomes",#1661
+System,"Worldgen, terrain, structures and settlements",52,Your build,"Run AnnalSeatsTest; Lens tour: towns, hamlets and history roads near spawn on seed 2027",#3197
