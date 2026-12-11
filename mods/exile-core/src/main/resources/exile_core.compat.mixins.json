@@ -106,6 +106,7 @@
     "create.BoilerUpgradesMixin",
     "create.SchematicannonFirstWorkMixin",
     "create.TrainBuilderMixin",
+    "create.TrainTownRunMixin",
     "create.ContraptionPaintMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",

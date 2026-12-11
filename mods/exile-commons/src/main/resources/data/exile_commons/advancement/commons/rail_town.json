@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
   "parent": "exile_commons:commons/shop",
@@ -30,6 +34,13 @@
         "count": 2
       }
     },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:rail_between_towns",
+        "count": 1
+      }
+    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -43,6 +54,9 @@
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
     ],
     [
       "after"

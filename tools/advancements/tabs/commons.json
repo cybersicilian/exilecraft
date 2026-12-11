@@ -108,7 +108,7 @@
       "frame": "goal",
       "icon": "create:track_station",
       "title": "Towns by rail",
-      "description": "Place train stations in two towns and run a train between them.",
+      "description": "Place train stations in two towns and ride a train from one town's station to the other's.",
       "criteria": [
         {
           "kind": "hint",
@@ -116,6 +116,11 @@
           "match": "create:track_station",
           "count": 2,
           "say": "Place 2 train stations"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:rail_between_towns",
+          "say": "Ride a train from one town to another"
         }
       ]
     },

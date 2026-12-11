@@ -23,18 +23,12 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
+      "trigger": "exile_core:earned",
       "conditions": {
-        "trigger": "place",
-        "match": "create:packager",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "create:cardboard_package_*",
-        "count": 1
+        "advancements": [
+          "create:packager"
+        ],
+        "any": false
       }
     },
     "after": {
@@ -50,9 +44,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

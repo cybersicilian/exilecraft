@@ -29,6 +29,11 @@ public enum CompatPatch {
     /** Exile Core's paint moves with the blocks Sable moves into and out of sub-levels ({@code sable.SablePaintMoveMixin}, #1597). */
     SABLE_PAINT("SablePaintMoveMixin", null, Mods.SABLE, Mods.EXILE_CORE),
     /**
+     * A block a player places aboard a Sable sub-level (a ship) fires Exile Core's {@code exile_core:placed_aboard}
+     * hint ({@code sable.PlacedAboard}; The Ender Dragon's Airship, #907).
+     */
+    SABLE_PLACED_ABOARD(Set.of(), Set.of(), Mods.SABLE, Mods.EXILE_CORE),
+    /**
      * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
      * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
      */

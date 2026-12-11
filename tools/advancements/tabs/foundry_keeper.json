@@ -77,18 +77,12 @@
       "pillar": "store",
       "icon": "create:packager",
       "title": "Boxed and labelled",
-      "description": "Place a Packager on a chest or vault. Fed items, it boxes them into a package with an address on the label.",
+      "description": "Place a Packager on a chest or vault and have it box items from it into a package with an address on the label.",
       "criteria": [
         {
-          "kind": "hint",
-          "trigger": "place",
+          "kind": "advancement",
           "match": "create:packager",
-          "say": "Place a packager"
-        },
-        {
-          "kind": "have",
-          "match": "create:cardboard_package_*",
-          "say": "A package"
+          "say": "Package items with a packager"
         }
       ],
       "after": [
@@ -145,19 +139,12 @@
       "required": false,
       "icon": "aeronautics:adjustable_burner",
       "title": "Hot air",
-      "description": "Place envelope blocks over an Adjustable Burner on a contraption. The hot air lifts it.",
+      "description": "Seal envelope blocks over an Adjustable Burner on a contraption and fill them with hot air. The hot air lifts it.",
       "criteria": [
         {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "aeronautics:*_envelope",
-          "say": "Place an envelope"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "aeronautics:adjustable_burner",
-          "say": "Place an adjustable burner"
+          "kind": "advancement",
+          "match": "aeronautics:head_in_the_clouds",
+          "say": "Fill a sealed envelope with hot air"
         }
       ],
       "after": [

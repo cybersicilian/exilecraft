@@ -328,13 +328,13 @@
       "required": false,
       "icon": "aeronautics:levitite",
       "title": "Airship",
-      "description": "Place levitite in a ship. It floats on its own and holds the ship up with no burner lit.",
+      "description": "Place levitite in an assembled ship. It floats on its own and holds the ship up with no burner lit.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
+          "trigger": "exile_core:placed_aboard",
           "match": "aeronautics:levitite|aeronautics:pearlescent_levitite",
-          "say": "Place levitite"
+          "say": "Place levitite aboard a ship"
         }
       ]
     },

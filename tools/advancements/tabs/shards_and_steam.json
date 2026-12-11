@@ -1147,6 +1147,34 @@
         "route_hearts",
         "route_steam"
       ]
+    },
+    "harmonizer": {
+      "pillar": "settle",
+      "parent": "matriarch",
+      "after": [
+        "matriarch"
+      ],
+      "required": false,
+      "exists": [
+        "exile_frontier:splinter_core",
+        "exile_frontier:harmonizer"
+      ],
+      "icon": "exile_frontier:harmonizer",
+      "title": "The Harmonizer",
+      "description": "Craft a Harmonizer around the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_frontier:harmonizer",
+          "say": "Place a Harmonizer"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:harmonized",
+          "say": "Watch it tune sour ground back"
+        }
+      ]
     }
   }
 }

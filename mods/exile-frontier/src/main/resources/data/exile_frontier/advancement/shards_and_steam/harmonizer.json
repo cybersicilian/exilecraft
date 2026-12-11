@@ -1,0 +1,65 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:splinter_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:harmonizer"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/matriarch",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:harmonizer"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.harmonizer"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.harmonizer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_frontier:harmonizer",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_frontier:harmonized",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/matriarch"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

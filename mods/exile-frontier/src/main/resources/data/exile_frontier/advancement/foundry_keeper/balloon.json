@@ -23,19 +23,12 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
+      "trigger": "exile_core:earned",
       "conditions": {
-        "trigger": "place",
-        "match": "aeronautics:*_envelope",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "aeronautics:adjustable_burner",
-        "count": 1
+        "advancements": [
+          "aeronautics:head_in_the_clouds"
+        ],
+        "any": false
       }
     },
     "after": {
@@ -51,9 +44,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

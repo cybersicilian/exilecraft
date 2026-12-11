@@ -60,7 +60,8 @@
     "exile_frontier:shards_and_steam/route_raid",
     "exile_frontier:shards_and_steam/route_dissonance",
     "exile_frontier:shards_and_steam/route_hearts",
-    "exile_frontier:shards_and_steam/route_matriarch"
+    "exile_frontier:shards_and_steam/route_matriarch",
+    "exile_frontier:shards_and_steam/harmonizer"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",

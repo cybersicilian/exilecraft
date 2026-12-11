@@ -154,8 +154,13 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_core:salted` | a raw cut is salted at the crafting grid | the salted item |
 | `exile_core:cannon_fired` | a Create Big Cannons round leaves a cannon the player sits at (`CannonShots`; at most once a second) | the round's entity id |
 | `exile_legends:ask_done` | the player's goods close an ask on the reeve's notice board (`ReeveHooks`) | the commodity |
+| `exile_frontier:harmonized` | a running Harmonizer tunes sour ground back; fires for every player within its reach + 4 (`HarmonizerBlockEntity`; at most once in 5 s) | the Harmonizer block |
+| `exile_core:rail_between_towns` | a train a player rides calls at a station in a town other than the last town station it called at with them aboard (`RailTowns`, `TrainTownRunMixin`) | the town's name |
+| `exile_core:placed_aboard` | a player places a block where a Sable sub-level (a ship) holds the spot (Exile Compat `sable.PlacedAboard`) | the block |
 
 Riding a train is vanilla's `started_riding` with the vehicle `create:carriage_contraption` (Slag Regent's Running a line).
+Nodes that a mod's own advancement already proves name it with the `advancement` kind: Create's `create:packager`
+(Foundry Keeper's Boxed and labelled) and Aeronautics' `aeronautics:head_in_the_clouds` (Hot air).
 
 Blocks that code sets for the player fire `place` themselves, as if placed: a lit charcoal pit
 (`exile_core:charcoal_pit`, `CharcoalPitBlockEntity.tryLight`) and a new pit kiln (`exile_core:pit_kiln`,
