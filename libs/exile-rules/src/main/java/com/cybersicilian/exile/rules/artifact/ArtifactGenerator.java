@@ -61,7 +61,8 @@ public final class ArtifactGenerator {
         String title = ArtifactNames.title(name, main, form, epithet);
         Artifact.Stats stats = stats(form, req.act(), rarity, materials, main, rng);
         List<String> history = ArtifactHistory.write(req, form, materials, rng);
-        ArtRecipe art = ArtRecipe.of(form, materials, motif(form, req.life()), rng.nextInt(4), wear(req.life()));
+        ArtRecipe art = ArtRecipe.of(form, materials, motif(form, req.life()),
+                rng.nextInt(ArtLibrary.ENGRAVING_VARIANTS), wear(req.life()));
         return new Artifact(id, form, req.act(), level, rarity, materials, name, epithet, title, trait, stats, history,
                 art);
     }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.realm.history;
 
 import com.cybersicilian.exile.rules.realm.TurnConfig;
+import com.cybersicilian.exile.rules.artifact.ArtifactCard;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
@@ -40,6 +41,8 @@ public final class Annals {
     private final Map<Integer, Integer> held = new HashMap<>();
     private final Map<Integer, LandId> siegedAt = new HashMap<>();
     private final Map<Integer, String> heirlooms = new HashMap<>();
+    /** Each heirloom as its making generated it (#1425), its title as {@link #heirlooms} has it. */
+    private final Map<Integer, ArtifactCard> cards = new HashMap<>();
     private final Map<Integer, HouseId> keepers = new HashMap<>();
     private final Map<Integer, String> beasts = new HashMap<>();
     private final int yearZero;
@@ -73,6 +76,13 @@ public final class Annals {
         return Map.copyOf(heirlooms);
     }
 
+    /** The heirlooms' cards (title as told, trait, history and art), by artifact id, for what a find carries. */
+    public Map<Integer, ArtifactCard> cards() {
+        Map<Integer, ArtifactCard> out = new HashMap<>();
+        cards.forEach((id, c) -> out.put(id, c.titled(heirlooms.get(id))));
+        return out;
+    }
+
     /** Takes titles told before, over the ones spelled from the records (for the maker's house as it is now). */
     public void recall(Map<Integer, String> told) {
         heirlooms.putAll(told);
@@ -87,8 +97,10 @@ public final class Annals {
         a.holder().ifPresent(h -> keepers.put(a.id().v(), h));
         HouseId made = maker != null ? maker.house() : a.holder().orElse(null);
         int turn = a.life().isEmpty() ? 0 : a.life().get(0).turn();
-        heirlooms.put(a.id().v(), Heirlooms.generate(a, c.seed(), bare(a.maker()),
-                made == null || !houses.containsKey(made.v()) ? "a fallen house" : house(made), -(yearZero + turn / 4)).title());
+        var generated = Heirlooms.generate(a, c.seed(), bare(a.maker()),
+                made == null || !houses.containsKey(made.v()) ? "a fallen house" : house(made), -(yearZero + turn / 4));
+        heirlooms.put(a.id().v(), generated.title());
+        cards.put(a.id().v(), ArtifactCard.of(generated));
     }
 
     /** Names a holding by its people's word for its rank and its first land (a higher title keeps its de jure land). */

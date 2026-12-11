@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.sim;
 
+import com.cybersicilian.exile.rules.artifact.ArtifactCard;
 import com.cybersicilian.exile.rules.calendar.Reckoning;
 import com.cybersicilian.exile.rules.calendar.Season;
 import com.cybersicilian.exile.rules.names.Peoples;
@@ -137,6 +138,11 @@ public final class Prehistory {
             this.survey = survey;
             this.ages = ages;
             this.reckoning = reckoning;
+        }
+
+        /** The heirlooms' cards (#1425): what a found heirloom carries, its title as told. */
+        public Map<Integer, ArtifactCard> cards() {
+            return annals.cards();
         }
 
         /** The heirlooms' titles told so far, to be {@link #recall}ed by a teller resumed later. */

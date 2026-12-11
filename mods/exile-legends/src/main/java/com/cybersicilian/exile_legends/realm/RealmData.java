@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.realm;
 
+import com.cybersicilian.exile.rules.artifact.ArtifactCard;
 import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.codec.Tree;
 import com.cybersicilian.exile.rules.realm.model.Site;
@@ -16,6 +17,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -54,6 +56,8 @@ public final class RealmData extends SavedData {
     private final List<Hamlet> hamlets = new ArrayList<>();
     /** The heirlooms' titles as the Chronicle has told them (Annals#titles), for the teller of the next season. */
     private final Map<Integer, String> titles = new HashMap<>();
+    /** The heirlooms' cards (Annals#cards, #1425): trait, history and art, for what a found heirloom carries. */
+    private final Map<Integer, ArtifactCard> cards = new HashMap<>();
 
     static RealmData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(RealmData::new, RealmData::load, null), NAME);
@@ -101,6 +105,14 @@ public final class RealmData extends SavedData {
         setDirty();
     }
 
+    /** Learns the teller's cards; one told again replaces the one kept. */
+    void cards(Map<Integer, ArtifactCard> told) {
+        boolean changed = false;
+        for (Map.Entry<Integer, ArtifactCard> e : told.entrySet())
+            changed |= !e.getValue().equals(cards.put(e.getKey(), e.getValue()));
+        if (changed) setDirty();
+    }
+
     List<Hamlet> hamlets() {
         return List.copyOf(hamlets);
     }
@@ -129,6 +141,12 @@ public final class RealmData extends SavedData {
         return Optional.ofNullable(get(server).titles.get(artifact)).filter(t -> !t.isBlank());
     }
 
+    /** An heirloom's card (its title as told, trait, history and art), by its artifact id; empty if untold. */
+    public static Optional<ArtifactCard> heirloomCard(MinecraftServer server, int artifact) {
+        RealmData d = get(server);
+        return Optional.ofNullable(d.cards.get(artifact)).map(c -> c.titled(d.titles.get(artifact)));
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("owed", owed);
@@ -143,6 +161,16 @@ public final class RealmData extends SavedData {
         CompoundTag named = new CompoundTag();
         titles.forEach((id, title) -> named.putString(Integer.toString(id), title));
         tag.put("titles", named);
+        CompoundTag carded = new CompoundTag();
+        cards.forEach((id, c) -> {
+            CompoundTag t = new CompoundTag();
+            t.putString("title", c.title());
+            t.putString("trait", c.trait());
+            t.put("history", tagOf(c.history()));
+            t.put("art", tagOf(c.art()));
+            carded.put(Integer.toString(id), t);
+        });
+        tag.put("cards", carded);
         return tag;
     }
 
@@ -151,6 +179,12 @@ public final class RealmData extends SavedData {
         d.owed = tag.getBoolean("owed");
         CompoundTag named = tag.getCompound("titles");
         for (String id : named.getAllKeys()) d.titles.put(Integer.parseInt(id), named.getString(id));
+        CompoundTag carded = tag.getCompound("cards");
+        for (String id : carded.getAllKeys()) {
+            CompoundTag t = carded.getCompound(id);
+            d.cards.put(Integer.parseInt(id), new ArtifactCard(t.getString("title"), t.getString("trait"),
+                    linesOf(t.getList("history", Tag.TAG_STRING)), linesOf(t.getList("art", Tag.TAG_STRING))));
+        }
         ListTag planned = tag.getList("hamlets", Tag.TAG_INT_ARRAY);
         for (int i = 0; i < planned.size(); i++) {
             int[] h = planned.getIntArray(i);
@@ -172,5 +206,17 @@ public final class RealmData extends SavedData {
             }
         }
         return d;
+    }
+
+    private static ListTag tagOf(List<String> lines) {
+        ListTag out = new ListTag();
+        lines.forEach(l -> out.add(StringTag.valueOf(l)));
+        return out;
+    }
+
+    private static List<String> linesOf(ListTag tag) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < tag.size(); i++) out.add(tag.getString(i));
+        return out;
     }
 }

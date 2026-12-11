@@ -1,0 +1,36 @@
+{
+  "_doc": "How each artifact material is drawn (#1425): its words for the draft prompt and the palette ramps (tools/textures/palette.json) the fitter snaps it to. Every part is drawn in its own material, never recoloured. Ids are ArtifactMaterials.STARTER's.",
+  "oak": {"words": "warm brown oak wood with a straight grain", "ramps": ["wood"]},
+  "flint": {"words": "dark glassy knapped flint with chipped facets", "ramps": ["flint"]},
+  "stone": {"words": "plain grey stone", "ramps": ["stone"]},
+  "leather": {"words": "brown tanned leather", "ramps": ["leather"]},
+  "cordage": {"words": "pale twisted rope cord", "ramps": ["rope"]},
+  "copper": {"words": "bright orange copper", "ramps": ["copper"]},
+  "bellbronze": {"words": "warm golden bellbronze", "ramps": ["bellbronze"]},
+  "starglass": {"words": "pale starglass crystal with a cool inner glow", "ramps": ["starglass"]},
+  "lead": {"words": "dull blue-grey lead", "ramps": ["lead"]},
+  "silver": {"words": "bright cool silver", "ramps": ["silver"]},
+  "gold": {"words": "rich yellow gold", "ramps": ["gold"]},
+  "rose_gold": {"words": "pinkish rose gold", "ramps": ["rose_gold"]},
+  "amethyst": {"words": "blue-violet amethyst", "ramps": ["amethyst"]},
+  "bronze": {"words": "brown-gold bronze", "ramps": ["bronze"]},
+  "steel": {"words": "blue-grey forged steel", "ramps": ["steel"]},
+  "scorchsteel": {"words": "blackened steel glowing ember-orange along its edges", "ramps": ["scorchsteel"]},
+  "obsidian": {"words": "black obsidian with violet glints", "ramps": ["obsidian"]},
+  "knightmetal": {"words": "pale olive-green knightmetal", "ramps": ["knightmetal"]},
+  "cobalt": {"words": "deep blue cobalt", "ramps": ["cobalt"]},
+  "manyullyn": {"words": "deep violet manyullyn", "ramps": ["manyullyn"]},
+  "_marks": {
+    "engraving": {"ramps": ["gold", "ink"], "words": "a thin engraved mark, gold inlay in a dark groove"},
+    "worn": {"ramps": ["silver"], "words": "a few small pale scuffs"},
+    "battered": {"ramps": ["ink", "silver"], "words": "a few dark nicks and dents with pale bright edges"},
+    "tarnished": {"ramps": ["verdigris"], "words": "blotches of green-grey tarnish"}
+  },
+  "_motifs": {
+    "house_mark": "a house's mark: a simple heraldic sigil, a shield shape with one bar",
+    "battle": "crossed swords",
+    "knot": "an endless knot of two linked loops",
+    "chain": "two links of a broken chain",
+    "star": "a four-pointed star"
+  }
+}

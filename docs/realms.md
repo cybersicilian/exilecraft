@@ -427,6 +427,16 @@ stolen. Its whereabouts are in the ledger, so a rumour can say where it is.
   material, not recoloured (the block-art rule). At runtime an artifact assembles its sprite from its seed. Nothing
   calls an image model in game, so it needs no key, works offline and is deterministic. Jev may polish a name or
   epithet on the same capped, cached judge budget as room naming, with the template name as fallback.
+  Built (#1425, 2026-12-11): the ids and the list the library needs (`ArtLibrary`, `tools/artifacts/library.txt`,
+  357 parts), the assembler (`ArtSprite`: stack bottom first, engravings and wear clipped to the ink beneath, no
+  recolour for a missing part), per-form layouts and the fitter (`tools/artifacts/`). A found heirloom carries its
+  card (`ArtifactCard`: trait and history as lore, art ids in custom data). Left: drawing the parts, by inpainting
+  each part on a base per form, since a whole-object generator won't draw a part alone
+  ([#3285](https://github.com/cybersicilian/exilecraft/issues/3285)); the item that renders the sprite
+  ([#3286](https://github.com/cybersicilian/exilecraft/issues/3286)); the stats adapter
+  ([#3287](https://github.com/cybersicilian/exilecraft/issues/3287)); the pack's material table
+  ([#3288](https://github.com/cybersicilian/exilecraft/issues/3288)); Jev polish
+  ([#3289](https://github.com/cybersicilian/exilecraft/issues/3289)).
 - **What players do.** Hear of it, find it (in a ruin, a lair, a rival's hall), and **recover** it: return it to its
   house (standing, the Champion title), keep it, sell it (a house will pay or go to war to get it back), or display
   it (storied-item display cases; a town's community need). Its life goes on in the Chronicle with the players in it.

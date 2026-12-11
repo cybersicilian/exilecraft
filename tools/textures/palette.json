@@ -252,6 +252,15 @@
     "starfish_bumps": ["fa7b1e", "fba334", "fdab39"],
     "life_crystal": ["2a0508", "5c0b12", "8f1424", "c42634", "e84a58", "ff8a94", "ffd6da"],
     "stamina_crystal": ["0c3a1a", "14592a", "1f7d3a", "33a34e", "5cc86a", "9be89c", "dcffd8"],
-    "mana_crystal": ["0b1440", "15266e", "1f3ea0", "2f5ccc", "4f86e6", "8cb8f4", "e8f4ff"]
+    "mana_crystal": ["0b1440", "15266e", "1f3ea0", "2f5ccc", "4f86e6", "8cb8f4", "e8f4ff"],
+    "flint": ["1c1a1c", "2e2b2e", "45403f", "5f5752", "7d736b", "a09588"],
+    "lead": ["23252c", "343844", "4a4f5d", "626877", "7d8391", "9ca1ad"],
+    "rose_gold": ["4a2420", "7a3f36", "a65e4f", "c98068", "e2a487", "f3c9ad"],
+    "amethyst": ["24123a", "3c2160", "573386", "7449a8", "9468c4", "b993dc"],
+    "bronze": ["3a2410", "5e3c1a", "845828", "a8783a", "c59a52", "dcbb78"],
+    "scorchsteel": ["1d1414", "33201c", "4e2b22", "73382a", "a04a2c", "d06a32"],
+    "obsidian": ["0d0a14", "1a1426", "2a2040", "3d3058", "57487a", "7a6aa0"],
+    "knightmetal": ["2e3324", "4a5238", "687352", "889570", "a8b590", "cbd6b4"],
+    "manyullyn": ["2a0f2e", "47184f", "662475", "8a339a", "a84fb8", "c979d4"]
   }
 }

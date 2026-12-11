@@ -11,4 +11,7 @@ public enum ArtSlot {
     BODY, HEAD, GRIP, GEM, ENGRAVING, WEAR;
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
+
+    /** Whether the layer is cut into what is beneath it (an engraving, wear), so it is clipped to that ink. */
+    public boolean overlay() { return this == ENGRAVING || this == WEAR; }
 }

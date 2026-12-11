@@ -1,0 +1,63 @@
+{
+  "_doc": "Where each part of an artifact sits on its 16x16 sprite (#1425, docs/realms.md R9). A box is [x0, y0, x1, y1], end exclusive, x right and y down. The fitter scales a drawn part's ink into its box (aspect kept, centred), so the parts of one form meet; engravings and wear are fitted into the 'marks' box and clipped to the object at runtime. 'draw' tells the draft how to draw the part alone; '{m}' is the material's words.",
+  "blade": {
+    "head": {"box": [6, 0, 16, 10], "draw": "a straight sword blade of {m}, from just above the crossguard to the point, alone with no hilt, lying on the diagonal from lower left to upper right"},
+    "handle": {"box": [0, 7, 9, 16], "draw": "a sword hilt of {m} with no blade: a short crossguard, the grip and a round pommel, alone, the grip on the diagonal from lower left to upper right and the crossguard across it"},
+    "binding": {"box": [1, 10, 6, 15], "draw": "the wrapping of {m} wound around a sword grip, alone with no grip inside, a short thick wound band on the diagonal from lower left to upper right"},
+    "gem": {"box": [5, 9, 8, 12], "draw": "one small round cut stone of {m}, set in nothing"},
+    "marks": [6, 0, 16, 10]
+  },
+  "axe": {
+    "head": {"box": [7, 0, 16, 9], "draw": "a single bearded axe head of {m}, alone with no haft, its edge to the upper right"},
+    "binding": {"box": [6, 6, 10, 10], "draw": "a short wrapping or collar of {m} where an axe head meets its haft, alone"},
+    "handle": {"box": [0, 4, 12, 16], "draw": "a long straight axe haft of {m}, alone, on the diagonal from lower left to upper right"},
+    "marks": [7, 0, 16, 9]
+  },
+  "helm": {
+    "plate": {"box": [1, 1, 15, 14], "draw": "a closed war helm of {m} seen from the front, with a dark eye slit, alone"},
+    "binding": {"box": [3, 11, 13, 16], "draw": "a chin strap and cheek fastening of {m} for a helm, alone, a U shape"},
+    "gem": {"box": [7, 2, 10, 5], "draw": "one small round cut stone of {m}, set in nothing"},
+    "marks": [1, 1, 15, 14]
+  },
+  "ring": {
+    "setting": {"box": [2, 4, 14, 16], "draw": "a plain finger ring of {m} seen at a slight tilt, with a bezel at the top and the hole dark, alone"},
+    "gem": {"box": [5, 1, 11, 7], "draw": "one round cut stone of {m}, set in nothing"},
+    "marks": [2, 4, 14, 16]
+  },
+  "amulet": {
+    "setting": {"box": [4, 6, 12, 15], "draw": "a round pendant of {m}, alone with no chain"},
+    "binding": {"box": [2, 0, 14, 9], "draw": "a neck cord of {m} hanging in a V loop, alone with no pendant"},
+    "gem": {"box": [6, 8, 10, 12], "draw": "one round cut stone of {m}, set in nothing"},
+    "marks": [4, 6, 12, 15]
+  },
+  "crown": {
+    "setting": {"box": [0, 3, 16, 14], "draw": "a royal crown of {m} seen from the front, a circlet with five points, the inside dark, alone"},
+    "gem": {"box": [6, 7, 10, 11], "draw": "one round cut stone of {m}, set in nothing"},
+    "marks": [0, 3, 16, 14]
+  },
+  "chalice": {
+    "setting": {"box": [2, 0, 14, 16], "draw": "a stemmed chalice of {m} seen from the side, its cup mouth dark, alone"},
+    "gem": {"box": [6, 4, 10, 8], "draw": "one round cut stone of {m}, set in nothing"},
+    "marks": [2, 0, 14, 16]
+  },
+  "idol": {
+    "plate": {"box": [3, 0, 13, 16], "draw": "a small squat carved idol of {m}, a seated robed figure with a round head, alone"},
+    "gem": {"box": [6, 3, 10, 7], "draw": "one round cut stone of {m}, set in nothing"},
+    "marks": [3, 0, 13, 16]
+  },
+  "banner": {
+    "cloth": {"box": [4, 1, 15, 13], "draw": "a hanging war banner of {m}, a long cloth with a swallow-tailed foot, alone with no pole"},
+    "handle": {"box": [1, 0, 5, 16], "draw": "an upright banner pole of {m} with a crossbar at the top, alone"},
+    "marks": [4, 1, 15, 13]
+  },
+  "book": {
+    "cloth": {"box": [1, 1, 15, 15], "draw": "a closed thick book seen from the front, its cover of {m}, alone"},
+    "setting": {"box": [1, 1, 15, 15], "draw": "the four metal corner caps and a clasp of {m} for a book cover, alone with no book, set out where a book's corners and fore-edge would be"},
+    "marks": [1, 1, 15, 15]
+  },
+  "instrument": {
+    "frame": {"box": [0, 2, 16, 14], "draw": "a curved war horn of {m}, its wide bell to the upper right and mouthpiece to the lower left, alone"},
+    "setting": {"box": [9, 0, 16, 8], "draw": "two narrow bands and a rim of {m} for the bell of a horn, alone with no horn"},
+    "marks": [0, 2, 16, 14]
+  }
+}

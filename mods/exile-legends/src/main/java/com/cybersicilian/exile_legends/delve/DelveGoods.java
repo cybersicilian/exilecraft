@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.delve;
 
+import com.cybersicilian.exile.rules.artifact.ArtifactCard;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.story.delve.Delve.Content;
 import com.cybersicilian.exile.rules.story.delve.Goods;
@@ -9,9 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -37,11 +41,14 @@ import net.minecraft.world.phys.Vec3;
  * delve gives one list, every time. No coins, no XP (README rule 8): the tables hold gear, keepsakes and heirlooms.
  *
  * <p>Every good is marked with whose it was: a grave's with the dead's name, an heirloom with its title as the
- * Chronicle told it and its artifact id ({@value #HEIRLOOM} in custom data), for whatever comes to recover it.
+ * Chronicle told it and its artifact id ({@value #HEIRLOOM} in custom data), for whatever comes to recover it, and
+ * with what its making generated: its trait and history as lore and its sprite's parts ({@value #ART}).
  */
 public final class DelveGoods {
     /** Custom-data key on an heirloom stack: its realm artifact id. */
     public static final String HEIRLOOM = "exile_heirloom";
+    /** Custom-data key on an heirloom stack: its sprite's parts library ids, bottom layer first (#1425). */
+    public static final String ART = "exile_artifact_art";
     private static final String ROOT = "delve/goods/";
 
     private DelveGoods() {
@@ -147,6 +154,23 @@ public final class DelveGoods {
                     .orElseGet(() -> Heirlooms.word(h.material()) + " " + Heirlooms.form(h.form()).noun);
             s.set(DataComponents.CUSTOM_NAME, Component.literal(title));
             CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> tag.putInt(HEIRLOOM, id));
+            RealmData.heirloomCard(server, id).ifPresent(card -> carry(s, card));
         });
+    }
+
+    /**
+     * What the heirloom's making generated (#1425): its trait and history as lore, and its sprite's parts library
+     * ids ({@value #ART} in custom data, bottom layer first) for a renderer that assembles them (ArtSprite).
+     */
+    private static void carry(ItemStack s, ArtifactCard card) {
+        List<Component> lore = new ArrayList<>();
+        ArtifactCard.wrap(card.trait(), ArtifactCard.LORE_WIDTH)
+                .forEach(l -> lore.add(Component.literal(l).withStyle(ChatFormatting.GOLD)));
+        card.history().forEach(h -> ArtifactCard.wrap(h, ArtifactCard.LORE_WIDTH)
+                .forEach(l -> lore.add(Component.literal(l).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC))));
+        s.set(DataComponents.LORE, new ItemLore(lore));
+        ListTag art = new ListTag();
+        card.art().forEach(id -> art.add(StringTag.valueOf(id)));
+        CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> tag.put(ART, art));
     }
 }

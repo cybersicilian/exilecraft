@@ -3,12 +3,11 @@ package com.cybersicilian.exile.rules.artifact;
 import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * The parts an artifact's sprite is assembled from, bottom layer first (docs/realms.md R9). Each id names a part in
- * the build-time parts library: {@code <form>/<part>/<material>} for a material part, {@code <form>/engraving/<motif>}
- * and {@code <form>/wear/<state>} for the rest. The assembler composes them; this list never names a file.
+ * the build-time parts library ({@link ArtLibrary} says how ids are made); {@link ArtSprite} composes them. This list
+ * never names a file.
  */
 public record ArtRecipe(List<Layer> layers) {
     public ArtRecipe {
@@ -24,14 +23,16 @@ public record ArtRecipe(List<Layer> layers) {
     /** How worn it looks after its life. */
     public enum Wear { FINE, WORN, BATTERED, TARNISHED }
 
-    /** The recipe for these materials, with an engraving variant {@code 0..3} and the life's motif and wear. */
+    /**
+     * The recipe for these materials, with an engraving variant {@code 0..}{@link ArtLibrary#ENGRAVING_VARIANTS}
+     * {@code -1} and the life's motif and wear; a fine one has no wear layer.
+     */
     static ArtRecipe of(ArtifactForm form, List<Artifact.PartMaterial> materials, Motif motif, int variant, Wear wear) {
-        String f = form.id();
         List<Layer> parts = new ArrayList<>();
         for (Artifact.PartMaterial pm : materials)
-            parts.add(new Layer(pm.part().art, f + "/" + pm.part().id() + "/" + pm.material().id()));
-        parts.add(new Layer(ArtSlot.ENGRAVING, f + "/engraving/" + motif.name().toLowerCase(Locale.ROOT) + "_" + variant));
-        parts.add(new Layer(ArtSlot.WEAR, f + "/wear/" + wear.name().toLowerCase(Locale.ROOT)));
+            parts.add(new Layer(pm.part().art, ArtLibrary.material(form, pm.part(), pm.material().id())));
+        parts.add(new Layer(ArtSlot.ENGRAVING, ArtLibrary.engraving(form, motif, variant)));
+        ArtLibrary.wear(form, wear).ifPresent(w -> parts.add(new Layer(ArtSlot.WEAR, w)));
         return new ArtRecipe(parts);
     }
 }
