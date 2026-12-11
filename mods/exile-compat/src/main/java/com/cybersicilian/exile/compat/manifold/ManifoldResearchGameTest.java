@@ -26,4 +26,13 @@ public final class ManifoldResearchGameTest {
         }
         ManifoldResearchChecks.brassKitsInALabTeachTheWorldAPattern(helper);
     }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void ledgerQueuesResearchAndShowsUnitsRiseAsLabEatsKits(GameTestHelper helper) {
+        if (!CompatPatch.MANIFOLD_RESEARCH.active()) {
+            helper.succeed();
+            return;
+        }
+        ManifoldResearchChecks.ledgerQueuesResearchAndShowsUnitsRiseAsLabEatsKits(helper);
+    }
 }
