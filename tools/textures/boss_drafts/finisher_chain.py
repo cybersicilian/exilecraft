@@ -83,8 +83,9 @@ def chain(clips: dict, mark: Span, seize: Span, kill: Span, release: dict, grip:
         {"t": 0.9, "ease": "in_out", "pose": {}}],
         "marks": [{"t": 0.2, "label": "Broken: the grip opens and the player drops"}]}
     windows = {"finisher_mark": [mark], "finisher_seize": [seize], "finisher_kill": [kill]}
-    if broken:
-        windows["finisher_break"] = [broken]
+    if broken:  # the break clip is 0.9 s long: a longer window would set effects after it ends
+        src, t0, t1 = broken
+        windows["finisher_break"] = [(src, t0, min(t1, t0 + made["finisher_break"]["length"]))]
     return made, windows
 
 

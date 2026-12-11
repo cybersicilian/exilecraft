@@ -21,8 +21,8 @@ public final class DreadLichFinisher {
 
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("dread_lich", BossFinisher.Rung.MID, RING,
             RING_FORWARD, BossFinisher.Grip.at(RING_FORWARD, -1.2),
-            new BossFinisher.Clips(DreadLichRig.Act.ENTOMB.clip, DreadLichRig.Act.ENTOMB.clip, DreadLichRig.ENTOMB_IMPACT,
-                    null, 0, DreadLichRig.Act.REFORM.clip),
+            // Its own four beats, cut from entomb (dread_lich_clips.finishers, #3157): seize 10, the lid shut 6 in.
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", 10, "finisher_kill", 6, "finisher_break"),
             List.of(DreadLichRig.STAFF),
             (level, at) -> {
                 level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y + 0.2, at.z, 30, 0.6, 0.2, 0.6, 0.06);

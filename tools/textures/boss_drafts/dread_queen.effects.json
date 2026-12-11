@@ -311,6 +311,63 @@
     "volume": 2.5,
     "pitch": 0.6
    }
+  ],
+  "finisher_seize": [
+   {
+    "t": 0.6,
+    "sound": "minecraft:item.trident.return",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.6,
+     0.6
+    ],
+    "every": 0.2,
+    "particle": "exile_frontier:dread_queen/crown_ash",
+    "from": "sword",
+    "count": 2,
+    "spread": 0.2
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:item.trident.return",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.0,
+     1.4
+    ],
+    "every": 0.2,
+    "particle": "exile_frontier:dread_queen/crown_ash",
+    "from": "sword",
+    "count": 2,
+    "spread": 0.2
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.3,
+    "sound": "minecraft:item.armor.equip_netherite",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": [
+     0.9,
+     0.9
+    ],
+    "every": 0.05,
+    "particle": "exile_frontier:dread_queen/hoof_spark",
+    "from": "sword",
+    "count": 2,
+    "spread": 0.1
+   }
   ]
  }
 }

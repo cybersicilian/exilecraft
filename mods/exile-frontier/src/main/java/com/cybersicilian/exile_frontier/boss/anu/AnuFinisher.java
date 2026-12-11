@@ -22,9 +22,9 @@ public final class AnuFinisher {
     static final int GROUND_IMPACT = 18;
 
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("anu", BossFinisher.Rung.MID, RING, RING_FORWARD,
-            BossFinisher.Grip.bone(AnuRig.PAN_L, AnuRig.Act.GROUND_HEART.clip, GROUND_IMPACT, RING_FORWARD, 0.0),
-            new BossFinisher.Clips(AnuRig.Act.WEIGH.clip, AnuRig.Act.GROUND_HEART.clip, GROUND_IMPACT, null, 0,
-                    AnuRig.Act.REGATHER.clip),
+            BossFinisher.Grip.bone(AnuRig.PAN_L, "finisher_seize", GROUND_IMPACT, RING_FORWARD, 0.0),
+            // Its own four beats (anu_clips.finishers, #3157): the seize ends where the pan meets the floor, kill 6 in.
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", GROUND_IMPACT, "finisher_kill", 6, "finisher_break"),
             List.of(AnuRig.PAN_L),
             (level, at) -> {
                 level.sendParticles(AnuRig.fx(AnuRig.P_ASH), at.x, at.y + 0.3, at.z, 40, 0.8, 0.2, 0.8, 0.08);

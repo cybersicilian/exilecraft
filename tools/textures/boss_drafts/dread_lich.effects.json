@@ -619,7 +619,7 @@
    {
     "t": [
      0.0,
-     1.0
+     0.9
     ],
     "particle": "exile_frontier:dread_lich/bone_dust",
     "every": 0.1,

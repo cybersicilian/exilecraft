@@ -601,7 +601,7 @@
    {
     "t": [
      0.6,
-     1.0
+     0.9
     ],
     "every": 0.1,
     "particle": "exile_frontier:anu/resin_thread",

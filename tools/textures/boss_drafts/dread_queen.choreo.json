@@ -3717,6 +3717,843 @@
      "note": "the staff's arc lands"
     }
    ]
+  },
+  "finisher_mark": {
+   "length": 0.4,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -20.0,
+        0.0,
+        6.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        -6.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -56.180339887498945,
+        0.0,
+        9.618033988749895
+       ]
+      },
+      "body": {
+       "rotation": [
+        -9.618033988749895,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -30.954915028125264,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "finisher_seize": {
+   "length": 0.6,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -56.180339887498945,
+        0.0,
+        9.618033988749895
+       ]
+      },
+      "body": {
+       "rotation": [
+        -9.618033988749895,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -30.954915028125264,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "body": {
+       "rotation": [
+        -10,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -12,
+        8
+       ]
+      },
+      "staff": [
+       66,
+       0,
+       0
+      ],
+      "gown_mid": [
+       -70,
+       0,
+       0
+      ],
+      "gown_hem": [
+       40,
+       0,
+       0
+      ],
+      "train": [
+       20,
+       0,
+       0
+      ],
+      "arm_l": [
+       -30,
+       0,
+       -6
+      ],
+      "forearm_l": [
+       -30,
+       0,
+       0
+      ],
+      "arm_r": [
+       -60,
+       0,
+       10
+      ],
+      "forearm_r": [
+       -30,
+       0,
+       0
+      ]
+     },
+     "ease": "in_out"
+    },
+    {
+     "t": 0.6,
+     "ease": "out",
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        -3.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.6,
+     "label": "Seized: held aloft"
+    }
+   ]
+  },
+  "finisher_kill": {
+   "length": 2.0,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        -3.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "body": {
+       "rotation": [
+        -4,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -12,
+        8
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66,
+        0,
+        0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70,
+        0,
+        0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40,
+        0,
+        0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20,
+        0,
+        0
+       ]
+      },
+      "arm_l": {
+       "rotation": [
+        -30,
+        0,
+        -6
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30,
+        0,
+        0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -12,
+        0,
+        0
+       ]
+      }
+     },
+     "ease": "in_out"
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        -6.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "marks": [
+    {
+     "t": 1.2,
+     "label": "Killed: knighted"
+    }
+   ]
+  },
+  "finisher_break": {
+   "length": 0.9,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        -3.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "out",
+     "pose": {
+      "arm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        -6.0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -64.24586983568287,
+        0.0,
+        -25.80171894439706
+       ]
+      },
+      "body": {
+       "rotation": [
+        -8.76536686473018,
+        -15.209517756015986,
+        0.0
+       ],
+       "position": [
+        0.0,
+        -12.0,
+        8.0
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -45.53073372946036,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_hem": {
+       "rotation": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown_mid": {
+       "rotation": [
+        -70.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "staff": {
+       "rotation": [
+        66.0,
+        0.0,
+        0.0
+       ]
+      },
+      "train": {
+       "rotation": [
+        20.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown": {
+       "rotation": [
+        0.0,
+        15.209517756015986,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.2,
+     "label": "Broken: the grip opens and the player drops"
+    }
+   ]
   }
  },
  "_doc": "The Dread Queen's dread_queen clips (docs/bosses/29-dread-queen.md). Written by dread_queen_clips.py."

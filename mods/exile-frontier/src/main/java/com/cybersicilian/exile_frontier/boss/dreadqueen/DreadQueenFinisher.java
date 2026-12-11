@@ -21,8 +21,8 @@ public final class DreadQueenFinisher {
 
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("dread_queen", BossFinisher.Rung.MID, RING,
             RING_FORWARD, BossFinisher.Grip.at(RING_FORWARD, 3.5),
-            new BossFinisher.Clips(DreadQueenRig.KNIGHT, DreadQueenRig.KNIGHT, DreadQueenRig.KNIGHT_IMPACT, null, 0,
-                    DreadQueenRig.Act.SWEEP.clip),
+            // Its own four beats, cut from knight (dread_queen_clips.finishers, #3157): seize 12, the dubbing 24 in.
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", 12, "finisher_kill", 24, "finisher_break"),
             List.of(DreadQueenRig.SWORD_BLADE),
             (level, at) -> {
                 level.sendParticles(DreadQueenRig.fx(DreadQueenRig.P_DUST), at.x, at.y + 0.2, at.z, 30, 0.6, 0.2, 0.6, 0.06);
