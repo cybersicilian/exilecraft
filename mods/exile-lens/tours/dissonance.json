@@ -1,0 +1,83 @@
+{
+  "_comment": "The Dissonance (Exile Frontier, #3003): fly to the nearest patch and look at it from above, from the ground, at dusk and at night (its glow and motes). Run before and after any change to its look; see docs/worldgen.md.",
+  "render_distance": 20,
+  "wait_ticks": 240,
+  "setup": [
+    "gamemode spectator",
+    "gamerule doDaylightCycle false",
+    "gamerule doWeatherCycle false",
+    "gamerule doMobSpawning false",
+    "time set 6000",
+    "weather clear"
+  ],
+  "stops": [
+    {
+      "name": "dissonance-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_frontier:dissonance"
+          ],
+          "wait_ticks": 300
+        },
+        {
+          "commands": [
+            "@ground 55 35 32"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-mid",
+      "phases": [
+        {
+          "commands": [
+            "@ground 16 160 18"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-floor",
+      "phases": [
+        {
+          "commands": [
+            "@ground 2 250 0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-floor-back",
+      "phases": [
+        {
+          "commands": [
+            "@ground 2 70 -8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-dusk",
+      "phases": [
+        {
+          "commands": [
+            "time set 12600",
+            "@ground 24 300 14"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-night",
+      "phases": [
+        {
+          "commands": [
+            "time set 18000",
+            "@ground 6 120 10"
+          ]
+        }
+      ]
+    }
+  ]
+}
