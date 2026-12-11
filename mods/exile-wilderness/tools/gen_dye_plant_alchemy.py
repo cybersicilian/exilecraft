@@ -1,6 +1,7 @@
 """The eighteen rare dye plants on the Alchemy map (#1585): each is one more road into a brew its look or lore suggests.
 
-Run: `python3 mods/exile-wilderness/tools/gen_dye_plant_alchemy.py` (with a lang file as its one argument it only
+Run: `python3 mods/exile-wilderness/tools/gen_dye_plant_alchemy.py` (or --check to audit saved roads;
+with a lang file as its one argument it only
 merges the names into that file, for a --compose landing). It writes
 data/exile_wilderness/exile/alchemy_ingredients/dye_plants.json and merges the plants' ingredient names into Exile
 Core's en_us.json (`exile_core.alchemy.ingredient.<id>`). Each path is found by mods/exile-core/tools/alchemy_roads.py
@@ -40,7 +41,7 @@ PLANTS = {
     "nightglory": ("Nightglory", "moonstep_draught", "open only under the moon: half gravity"),
     "ashpetal": ("Ashpetal", "smolder", "an ember flower: nearby enemies catch fire"),
     "soulwick": ("Soulwick", "soulsight_draught", "a cold soul-candle: hostiles glow through walls"),
-    "starwort": ("Starwort", "arcane", "a starburst flecked with light: spell power"),
+    "starwort": ("Starwort", "mana_flask_4", "an End starburst: restores mana"),
 }
 
 
@@ -64,7 +65,35 @@ def merge_names(path):
         f.write(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
 
 
+def check():
+    """Check the saved roster against the plant catalogue and the actual 3D brew maps."""
+    with open(os.path.join(ROOT, "docs/progression/dyes.json"), encoding="utf-8") as f:
+        plants = {p["id"] for p in json.load(f)["rare_plants"]}
+    with open(OUT, encoding="utf-8") as f:
+        ingredients = json.load(f)["ingredients"]
+    roads = alchemy_roads.Roads(os.path.join(CORE, "data/exile_core/exile"))
+    errors = []
+    if plants != set(PLANTS) or plants != set(ingredients):
+        errors.append(f"plant coverage differs: catalogue={plants}, assignments={set(PLANTS)}, roster={set(ingredients)}")
+    for pid in sorted(plants & set(PLANTS) & set(ingredients)):
+        brew = PLANTS[pid][1]
+        row = ingredients[pid]
+        if row.get("items") != [f"exile_wilderness:{pid}"]:
+            errors.append(f"{pid}: wrong ingredient item")
+        if brew not in roads.effects or brew not in roads.homes:
+            errors.append(f"{pid}: missing effect or map node {brew}")
+        elif not roads.check(pid, row["path"], brew):
+            errors.append(f"{pid}: saved path misses {brew}")
+    if errors:
+        print("\n".join(errors))
+        raise SystemExit(1)
+    print(f"OK: {len(plants)} rare dye plants reach their assigned brew")
+
+
 def main():
+    if sys.argv[1:] == ["--check"]:
+        check()
+        return
     if len(sys.argv) > 1:  # a lang file only (a --compose landing of en_us.json)
         merge_names(sys.argv[1])
         return

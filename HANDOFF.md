@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-11 rare dye plant alchemy (#1585):** all 18 plants feed existing brews; Starwort now reaches Mana flask IV (restores mana) instead of the Arcane spell-power stat. `python3 mods/exile-wilderness/tools/gen_dye_plant_alchemy.py --check` checks catalogue coverage, items and saved roads against the 3D brew maps; alchemy walk and language audits pass. Data checked, not played in game. See [dyes](docs/dyes.md#rare-dye-plants).
+
 **2026-12-11 Shallow Grave boon (#3291, open for build and playtest):** new boon (Ian's ask): you rise on safe ground within 32 blocks of your death, and beds and anchors take no spawn. Its class is the Gravecheat (Oddballs). The bed still claims the home; Wayfinder, Loyal Beasts, Homeward, the lodestar and the homing draught use the home's bed (`Houses.bed`); the Wake Hall counts the Iteration without opening the pod (`BoonVerbs.rose`). `check_traits.py` passes; Java not compiled. [Design call](docs/progression/DESIGN-CALLS.md).
 
 **2026-12-11 artifacts' art and cards (#1425, open):** sprite assembler, parts-library tools and heirloom cards landed (Exile Legends part uncompiled); the parts are not drawn yet ([#3285](https://github.com/cybersicilian/exilecraft/issues/3285)). [Details](docs/handoff/current-state-2026-12-11.md).

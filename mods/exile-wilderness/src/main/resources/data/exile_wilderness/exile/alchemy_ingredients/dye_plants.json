@@ -1,5 +1,5 @@
 {
-  "_comment": "The rare dye plants on the Alchemy map (#1585), by mods/exile-wilderness/tools/gen_dye_plant_alchemy.py: each is a road into one brew (pearlrush to kelp_draught; gildleaf to gilt_oil; four_oclock to purging_draught; wispbell to lantern_draught; nightsedge to wary_draught; prismheath to hush_draught; duskthorn to bramble; mirage_lily to mirage_draught; dunebell to cool_draught; weepwort to mending; ochrebloom to prospectors_draught; rimebloom to frostward_draught; brimstone_thistle to ember_hide_draught; ghostbriar to veil_draught; nightglory to moonstep_draught; ashpetal to smolder; soulwick to soulsight_draught; starwort to arcane).",
+  "_comment": "The rare dye plants on the Alchemy map (#1585), by mods/exile-wilderness/tools/gen_dye_plant_alchemy.py: each is a road into one brew (pearlrush to kelp_draught; gildleaf to gilt_oil; four_oclock to purging_draught; wispbell to lantern_draught; nightsedge to wary_draught; prismheath to hush_draught; duskthorn to bramble; mirage_lily to mirage_draught; dunebell to cool_draught; weepwort to mending; ochrebloom to prospectors_draught; rimebloom to frostward_draught; brimstone_thistle to ember_hide_draught; ghostbriar to veil_draught; nightglory to moonstep_draught; ashpetal to smolder; soulwick to soulsight_draught; starwort to mana_flask_4).",
   "ingredients": {
     "pearlrush": {
       "items": [
@@ -262,12 +262,12 @@
       ],
       "path": [
         [
-          -1.237,
-          0.363
+          -0.174,
+          0.728
         ],
         [
-          -0.083,
-          1.287
+          0.624,
+          0.412
         ]
       ]
     }
