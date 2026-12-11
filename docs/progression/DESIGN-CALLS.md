@@ -12245,3 +12245,23 @@ veto any; the spec says what each veto changes.
   Engineering 75, Act 10. A ring costs 32 dust. No Pyrrhium ingot: the dust is the canonical form (chart.json).
 - **Left:** the Tinkers foundry adapter (a foundry over a ring runs Blazing recipes without a blaze), where Pyrrhium dust
   drops (the Glassmelt Reach), drawn art, a GameTest (#3297).
+
+## The Dissonance: sour ground that spreads by contact (2026-12-11, #3003, agent defaults)
+
+- **Keep: the Dissonance**, verb *contain the front* (problems.json `dissonance-front`). Exile Frontier's biome
+  `exile_frontier:dissonance` in the Settling ring (Act 2), placed by slot sharing on dark forest's ground (a palette-only
+  biome) and listed in the ring's guaranteed biomes, since the Discord Hearts and the Splinter Matriarch are found
+  nowhere else.
+- **Contact, over the skin only.** A sour block's random tick sours one face neighbour that has a sour form
+  (`data_maps/block/sours_to.json`: soil and natural stone, never a built block) *and shows a face to air or a plant*.
+  Without the skin rule the front would eat down through the world's continuous stone; with it, it crawls over the land
+  and the walls of open caves, and a buried block sours only once it is dug open.
+- **What stops it:** an air gap (air has no sour form); any water touching the block (a stream, a river, a flooded
+  trench; Minecraft's rivers are still water, so "running" is read as any water); a block in
+  `#exile_frontier:holds_tune` touching it: **bellbronze edging** (new block, 3 ingots make 6; a second use of bellbronze,
+  as world-and-events.md's hook asks: the order's bell-metal kept tune) and a **planted chime lily** (the
+  `exile_core:chime_lily` bulb, planted by using it on soil; the lily gives the bulb back, so the reagent stays one item).
+- **Rate:** game rule `exileDissonanceSpread`, chance in 100 per random tick, default 8 (about a block a quarter hour at
+  the front at vanilla tick speed); 0 stops it. Faster after the Seal breaks (Act 8) is left open (#3296).
+- **Heart hollows:** about one chunk in 28 of the biome has a terraced sour-stone bowl (31 across, 14 deep, terraces at
+  +4, +8, +12) with a grown Discord Heart at its floor's centre (docs/bosses/03-splinter-matriarch.md § The hollow).

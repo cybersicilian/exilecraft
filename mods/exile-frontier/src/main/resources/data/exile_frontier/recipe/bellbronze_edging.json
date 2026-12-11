@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_frontier:bellbronze_ingot"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:bellbronze_edging",
+    "count": 6
+  }
+}

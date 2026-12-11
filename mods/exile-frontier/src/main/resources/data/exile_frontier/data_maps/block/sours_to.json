@@ -1,0 +1,37 @@
+{
+  "_comment": "What healthy ground sours into where the Dissonance touches it (#3003; SourSpread, SourGroundFeature). Natural soil and stone only: a built block never sours. Ids a run lacks are skipped (required false). The way back is tunes_to.json.",
+  "values": {
+    "minecraft:grass_block": "exile_frontier:sour_turf",
+    "minecraft:dirt": "exile_frontier:sour_soil",
+    "minecraft:coarse_dirt": "exile_frontier:sour_soil",
+    "minecraft:podzol": "exile_frontier:sour_turf",
+    "minecraft:rooted_dirt": "exile_frontier:sour_soil",
+    "minecraft:mycelium": "exile_frontier:sour_turf",
+    "minecraft:moss_block": "exile_frontier:sour_turf",
+    "minecraft:mud": "exile_frontier:sour_soil",
+    "minecraft:farmland": "exile_frontier:sour_soil",
+    "minecraft:dirt_path": "exile_frontier:sour_soil",
+    "minecraft:stone": "exile_frontier:sour_stone",
+    "minecraft:granite": "exile_frontier:sour_stone",
+    "minecraft:diorite": "exile_frontier:sour_stone",
+    "minecraft:andesite": "exile_frontier:sour_stone",
+    "minecraft:tuff": "exile_frontier:sour_stone",
+    "minecraft:calcite": "exile_frontier:sour_stone",
+    "minecraft:smooth_basalt": "exile_frontier:sour_stone",
+    "minecraft:cobblestone": "exile_frontier:sour_stone",
+    "minecraft:mossy_cobblestone": "exile_frontier:sour_stone",
+    "minecraft:gravel": "exile_frontier:sour_stone",
+    "create:limestone": {
+      "value": "exile_frontier:sour_stone",
+      "required": false
+    },
+    "quark:shale": {
+      "value": "exile_frontier:sour_stone",
+      "required": false
+    },
+    "bloomingnature:cragstone": {
+      "value": "exile_frontier:sour_stone",
+      "required": false
+    }
+  }
+}

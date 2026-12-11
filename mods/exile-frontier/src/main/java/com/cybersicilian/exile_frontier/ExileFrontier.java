@@ -63,6 +63,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.dissonance.Shardlings.register(modBus); // the shardling and variant flags (#2182)
         com.cybersicilian.exile_frontier.dissonance.DiscordHearts.register(modBus); // the hearts and her call (#3004)
         com.cybersicilian.exile_frontier.dissonance.Harmonizers.register(modBus); // tunes sour ground back (#3005)
+        com.cybersicilian.exile_frontier.dissonance.SourGround.register(modBus); // the sour ground and its spread (#3003)
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);

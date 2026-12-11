@@ -36,6 +36,10 @@
     "exile_wilderness:lichen_woodland",
     "exile_wilderness:outwash_plain",
     "exile_wilderness:obsidian_flows",
-    "exile_wilderness:titans_rest"
+    "exile_wilderness:titans_rest",
+    {
+      "id": "exile_frontier:dissonance",
+      "required": false
+    }
   ]
 }

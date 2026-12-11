@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "exile_frontier:dissonance",
+      "required": false
+    }
+  ]
 }

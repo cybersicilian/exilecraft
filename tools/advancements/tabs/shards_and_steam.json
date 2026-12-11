@@ -537,6 +537,23 @@
       ],
       "required": false
     },
+    "dissonance": {
+      "pillar": "explore",
+      "exists": [
+        "exile_frontier:sour_turf"
+      ],
+      "icon": "exile_frontier:sour_turf",
+      "title": "The Dissonance",
+      "description": "In the Settling, find the violet country where the ground has gone sour. It creeps into the soil and stone it touches; water, an air gap, bellbronze edging or a planted chime lily stops it; a Harmonizer tunes it back.",
+      "criteria": [
+        {
+          "kind": "biome",
+          "match": "exile_frontier:dissonance",
+          "say": "Enter the Dissonance"
+        }
+      ],
+      "required": false
+    },
     "discord_hearts": {
       "pillar": "explore",
       "exists": [

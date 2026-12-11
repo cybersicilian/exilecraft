@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:sour_turf"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:sour_turf"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.dissonance"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.dissonance.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "biome": "exile_frontier:dissonance"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

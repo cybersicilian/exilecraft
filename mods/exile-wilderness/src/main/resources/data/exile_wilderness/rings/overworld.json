@@ -56,7 +56,8 @@
       "exile_wilderness:outwash_plain": "minecraft:taiga",
       "exile_wilderness:obsidian_flows": "terralith:volcanic_crater",
       "exile_wilderness:titans_rest": "terralith:arid_highlands",
-      "exile_wilderness:barrier_reef": "minecraft:warm_ocean"
+      "exile_wilderness:barrier_reef": "minecraft:warm_ocean",
+      "exile_frontier:dissonance": "minecraft:dark_forest"
     }
   },
   "world_border": 10000,
@@ -159,6 +160,7 @@
         "exile_wilderness:wild_rice_mere",
         "exile_wilderness:loess_bluffs",
         "exile_wilderness:gorse_common",
+        "exile_frontier:dissonance",
         "werewolves:werewolf_heaven"
       ],
       "mountain": [
@@ -174,7 +176,8 @@
         "minecraft:savanna",
         "autumnity:maple_forest",
         "exile_wilderness:blackmoss_fen",
-        "exile_wilderness:heathmoor"
+        "exile_wilderness:heathmoor",
+        "exile_frontier:dissonance"
       ]
     },
     {

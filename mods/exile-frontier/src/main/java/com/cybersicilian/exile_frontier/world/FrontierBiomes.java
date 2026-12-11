@@ -12,6 +12,9 @@ public final class FrontierBiomes {
     /** Violet, glittering dunes in eternal twilight, with the ziggurat at their heart (docs/ziggurat.md). */
     public static final ResourceKey<Biome> SCINTILLANT_SANDS =
             ResourceKey.create(Registries.BIOME, ExileFrontier.id("scintillant_sands"));
+    /** Sour ground that spreads by contact, with the heart hollows of the Discord Hearts (#3003). */
+    public static final ResourceKey<Biome> DISSONANCE =
+            ResourceKey.create(Registries.BIOME, ExileFrontier.id("dissonance"));
 
     private FrontierBiomes() {
     }

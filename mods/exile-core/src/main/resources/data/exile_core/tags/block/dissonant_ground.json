@@ -1,4 +1,17 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "exile_frontier:sour_soil",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sour_turf",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sour_stone",
+      "required": false
+    }
+  ]
 }

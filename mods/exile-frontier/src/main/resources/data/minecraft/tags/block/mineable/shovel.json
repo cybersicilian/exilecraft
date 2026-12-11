@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "exile_frontier:scintillant_sand",
-    "exile_frontier:sinking_sand"
+    "exile_frontier:sinking_sand",
+    "exile_frontier:sour_soil",
+    "exile_frontier:sour_turf"
   ]
 }
