@@ -4,7 +4,7 @@
   "inputs": [
     {
       "type": "neoforge:components",
-      "items": "tconstruct:modifier_crystal",
+      "items": ["tconstruct:modifier_crystal"],
       "components": {
         "minecraft:custom_data": {
           "modifier": "exile_tinkers:afterring"

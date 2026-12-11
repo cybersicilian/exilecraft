@@ -4,7 +4,7 @@
     {
       "type": "tconstruct:reduce_tool_damage",
       "formula": [
-        "1"
+        1.0
       ],
       "reinforced_tooltip": true
     }
