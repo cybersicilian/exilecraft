@@ -158,8 +158,7 @@ public class GemCrabEntity extends Specimen {
 
     // --- a pool creature ------------------------------------------------------------------------------------
 
-    @Override
-    public boolean canBreatheUnderwater() { return true; }
+    // Breathes underwater by the minecraft:can_breathe_under_water entity tag (the method is final since 1.21).
 
     @Override
     public boolean isPushedByFluid() { return false; }

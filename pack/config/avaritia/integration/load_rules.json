@@ -1,6 +1,6 @@
 {
   "avaritia_integration_ae2": {"dependencies": [{"modid": "ae2", "minVersion": "", "maxVersion": ""}]},
-  "avaritia_integration_botania": {"dependencies": [{"modid": "botania", "minVersion": "455-SNAPSHOT", "maxVersion": ""}]},
+  "avaritia_integration_botania": {"enabled": false, "dependencies": [{"modid": "botania", "minVersion": "455-SNAPSHOT", "maxVersion": ""}]},
   "avaritia_integration_create": {"dependencies": [{"modid": "create", "minVersion": "", "maxVersion": ""}]},
   "avaritia_integration_enderio": {"enabled": false, "dependencies": [{"modid": "enderio", "minVersion": "", "maxVersion": ""}]},
   "avaritia_integration_gregtech": {"enabled": false, "dependencies": [{"modid": "gtceu", "minVersion": "", "maxVersion": ""}]},

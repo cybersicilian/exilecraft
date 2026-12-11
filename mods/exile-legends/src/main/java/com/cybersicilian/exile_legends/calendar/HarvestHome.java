@@ -56,7 +56,9 @@ public final class HarvestHome {
     /** On Harvest Home, every town that can holds its festival. */
     static void dayTurned(MinecraftServer server, long day) {
         if (WorldCalendar.reckoning().feastOn(day).filter(f -> f.id().equals(FEAST)).isEmpty()) return;
-        for (SettlementData.Town town : List.copyOf(SettlementData.get(server).towns())) {
+        List<SettlementData.Town> towns = new java.util.ArrayList<>();
+        SettlementData.get(server).towns().forEach(towns::add);
+        for (SettlementData.Town town : towns) {
             if (Festivals.canHold(town.settlement, DailyTick.goods)) hold(server, town, FEAST);
         }
     }
