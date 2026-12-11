@@ -249,7 +249,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 12:24 MST** · me · `h-7a76e0` — Assigned MineTorio bosses as optional mid-bosses and made trophies alchemy ingredients (#1529). **Next:** Verify trophy drops and alchemy in game; full progression regeneration awaits a complete pack index.
 - **2026-12-11 12:09 MST** · me · `h-ca078c` — Rechecked existing #1546 landmark implementation and reopened for runtime verification **Next:** Generate both MES landmarks in a game, inspect chest loot and read the shrine lectern; close #1546 once verified.
 - **2026-12-11 12:08 MST** · codex-mcp-client · `h-6b5d66` — Reconciled stale pyrium gear role note; prior #1371 changes already landed. **Next:** Resolve stale generated progression outputs and datapack audit conflicts, then rerun checks for #1371.
