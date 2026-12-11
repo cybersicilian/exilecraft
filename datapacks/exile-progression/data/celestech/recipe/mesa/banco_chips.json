@@ -8,7 +8,7 @@
       "item": "celestech:basic_circuit"
     },
     "I": {
-      "tag": "c:ingots/iron"
+      "tag": "c:plates/iron"
     },
     "R": {
       "tag": "c:dusts/redstone"
@@ -23,5 +23,11 @@
     "count": 1,
     "id": "celestech:chip_bank"
   },
-  "type": "minecraft:crafting_shaped"
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ]
 }

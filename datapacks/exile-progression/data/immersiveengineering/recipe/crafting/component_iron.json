@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:wires/copper"
+    },
+    "i": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "i i",
+    " c ",
+    "i i"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:component_iron"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

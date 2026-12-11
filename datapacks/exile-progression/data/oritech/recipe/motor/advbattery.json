@@ -9,7 +9,7 @@
       "tag": "c:ingots/lithium"
     },
     "w": {
-      "tag": "c:ingots/steel"
+      "tag": "c:plates/steel"
     }
   },
   "pattern": [
@@ -20,5 +20,11 @@
   "result": {
     "count": 1,
     "id": "oritech:advanced_battery"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
 }

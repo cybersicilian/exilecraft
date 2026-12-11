@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:rods/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "satiscraftory:screws",
+      "count": 4
+    }
+  ],
+  "processing_time": 50
+}

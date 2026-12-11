@@ -8,7 +8,7 @@
       "tag": "c:barrels/wooden"
     },
     "Z": {
-      "tag": "c:ingots/iron"
+      "tag": "c:screws"
     }
   },
   "pattern": [
@@ -20,5 +20,11 @@
     "count": 1,
     "id": "create:item_vault"
   },
-  "type": "minecraft:crafting_shaped"
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

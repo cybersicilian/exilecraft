@@ -1,0 +1,29 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "immersiveengineering:connector_insulator"
+    },
+    "i": {
+      "tag": "c:plates/copper"
+    },
+    "l": {
+      "item": "minecraft:lever"
+    }
+  },
+  "pattern": [
+    " l ",
+    "cic"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:breaker_switch"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "I": {
+      "tag": "c:rods/iron"
+    }
+  },
+  "pattern": [
+    " A ",
+    "AIA",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:mechanical_saw"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

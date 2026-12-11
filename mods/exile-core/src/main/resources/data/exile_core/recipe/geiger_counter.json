@@ -1,6 +1,13 @@
 {
   "neoforge:conditions": [
-    { "type": "neoforge:mod_loaded", "modid": "oritech" }
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
   ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
@@ -10,10 +17,18 @@
     " W "
   ],
   "key": {
-    "B": { "tag": "c:ingots/brass" },
-    "G": { "tag": "c:glass_panes" },
-    "P": { "item": "oritech:processing_unit" },
-    "W": { "tag": "c:wires/copper" }
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "P": {
+      "item": "oritech:processing_unit"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
   },
   "result": {
     "id": "exile_core:geiger_counter",

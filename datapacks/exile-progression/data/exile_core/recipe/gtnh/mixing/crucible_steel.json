@@ -1,0 +1,34 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "results": [
+    {
+      "id": "alloyed:steel_ingot"
+    }
+  ],
+  "heat_requirement": "heated",
+  "processing_time": 400,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ]
+}

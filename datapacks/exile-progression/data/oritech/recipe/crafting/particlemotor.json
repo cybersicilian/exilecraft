@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "key": {
+    "i": {
+      "item": "oritech:duratium_ingot"
+    },
+    "o": {
+      "item": "oritech:ion_thruster"
+    },
+    "r": {
+      "tag": "c:wires/electrum"
+    },
+    "t": {
+      "item": "oritech:superconductor"
+    }
+  },
+  "pattern": [
+    " t ",
+    "rrr",
+    "oio"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:accelerator_motor"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

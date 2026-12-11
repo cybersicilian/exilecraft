@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "tag": "createbigcannons:gems_quartz"
+    },
+    "I": {
+      "tag": "c:screws"
+    },
+    "R": {
+      "tag": "createbigcannons:dusts_redstone"
+    }
+  },
+  "pattern": [
+    " A ",
+    "RCR",
+    " I "
+  ],
+  "result": {
+    "count": 4,
+    "id": "createbigcannons:proximity_fuze"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ]
+}

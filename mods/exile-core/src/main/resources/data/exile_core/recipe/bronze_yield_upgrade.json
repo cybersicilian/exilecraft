@@ -8,7 +8,7 @@
   ],
   "key": {
     "F": {
-      "tag": "c:ingots/bronze"
+      "tag": "c:plates/bronze"
     },
     "K": {
       "item": "exile_core:brass_yield_upgrade"
@@ -17,5 +17,11 @@
   "result": {
     "id": "exile_core:bronze_yield_upgrade",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

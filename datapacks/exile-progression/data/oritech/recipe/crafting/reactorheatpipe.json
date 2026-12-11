@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:ingots/electrum"
+    },
+    "o": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    " o ",
+    "oco",
+    " o "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:reactor_heat_pipe"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

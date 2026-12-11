@@ -1,0 +1,510 @@
+{
+ "_note": "Industrial chemistry at the Chemist's lab (GTNH-style chains, tools/progression/gtnh.json; Ian 2026-12-10 'emulate a bit of GTNH'). Ores are worked the way they were in the nineteenth century, each step its own verb and each byproduct the next chain's input: galena is roasted to litharge (the fumes are sulphur dioxide, caught in a retort or lost as smoke), litharge reduced with charcoal gives lead and the silver the ore carried; blende is roasted and the oxide distilled with coke in a retort for zinc; the caught sulphur dioxide goes to the lead chamber with saltpetre and water for sulphuric acid; that acid on salt gives hydrochloric acid, which takes nickel from its ore as a chloride that the cell splits back into nickel and chlorine (the chlorine goes round again); lye on clay gives alumina for the grown gems; cobaltite is roasted in a retort for cobalt and arsenic; and the Hardmode pair, Haber and Ostwald, fixes nitrogen into ammonia and burns it over platinum to nitric acid for the nitro shells. Ring is the Chemist's bench ring; each recipe is one of the many roads, not the only one (the ore's other routes stay).",
+ "exile_core:lab/roast_galena": {
+  "result": {
+   "item": "chemlib:lead_oxide_dust",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "tag": "c:raw_materials/lead"
+   }
+  ],
+  "needs": [
+   "hearth",
+   "heat"
+  ],
+  "ring": 2,
+  "seconds": 30,
+  "calories": 20,
+  "first_xp": 32,
+  "xp": 4,
+  "smoke": 4,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke"
+  }
+ },
+ "exile_core:lab/roast_galena_captured": {
+  "result": {
+   "item": "chemlib:lead_oxide_dust",
+   "count": 2
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:sulfur_dioxide_bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "tag": "c:raw_materials/lead",
+    "count": 2
+   },
+   {
+    "item": "minecraft:bucket"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 2,
+  "seconds": 45,
+  "calories": 25,
+  "first_xp": 40,
+  "xp": 5,
+  "smoke": 1,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke"
+  }
+ },
+ "exile_core:lab/reduce_litharge": {
+  "result": {
+   "item": "chemlib:lead_ingot",
+   "count": 3
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:silver_nugget",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:lead_oxide_dust",
+    "count": 4
+   },
+   {
+    "item": "minecraft:charcoal",
+    "count": 2
+   }
+  ],
+  "needs": [
+   "hearth",
+   "heat"
+  ],
+  "ring": 2,
+  "seconds": 40,
+  "calories": 25,
+  "first_xp": 40,
+  "xp": 5,
+  "smoke": 2,
+  "perks": {
+   "chemistry.clean_cupel": "one_more"
+  }
+ },
+ "exile_core:lab/roast_blende": {
+  "result": {
+   "item": "chemlib:zinc_oxide_dust",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "tag": "c:raw_materials/zinc"
+   }
+  ],
+  "needs": [
+   "hearth",
+   "heat"
+  ],
+  "ring": 2,
+  "seconds": 30,
+  "calories": 20,
+  "first_xp": 32,
+  "xp": 4,
+  "smoke": 4,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke"
+  }
+ },
+ "exile_core:lab/roast_blende_captured": {
+  "result": {
+   "item": "chemlib:zinc_oxide_dust",
+   "count": 2
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:sulfur_dioxide_bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "tag": "c:raw_materials/zinc",
+    "count": 2
+   },
+   {
+    "item": "minecraft:bucket"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 2,
+  "seconds": 45,
+  "calories": 25,
+  "first_xp": 40,
+  "xp": 5,
+  "smoke": 1,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke"
+  }
+ },
+ "exile_core:lab/zinc_retort": {
+  "result": {
+   "item": "create:zinc_ingot",
+   "count": 2
+  },
+  "ingredients": [
+   {
+    "item": "chemlib:zinc_oxide_dust",
+    "count": 2
+   },
+   {
+    "tag": "c:coal_coke"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 2,
+  "seconds": 40,
+  "calories": 25,
+  "first_xp": 40,
+  "xp": 5,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
+ },
+ "exile_core:lab/lead_chamber": {
+  "result": {
+   "item": "oritech:still_sulfuric_acid_bucket",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 2
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:sulfur_dioxide_bucket"
+   },
+   {
+    "tag": "c:dusts/saltpeter"
+   },
+   {
+    "item": "minecraft:water_bucket"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 60,
+  "calories": 15,
+  "first_xp": 48,
+  "xp": 6,
+  "smoke": 1,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  }
+ },
+ "exile_core:lab/salt_cake": {
+  "result": {
+   "item": "chemlib:hydrochloric_acid_bucket",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:sodium_sulfate_dust",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:sodium_chloride_dust",
+    "count": 2
+   },
+   {
+    "item": "oritech:still_sulfuric_acid_bucket"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 3,
+  "seconds": 40,
+  "calories": 20,
+  "first_xp": 48,
+  "xp": 6,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
+ },
+ "exile_core:lab/burn_chlorine": {
+  "result": {
+   "item": "chemlib:hydrochloric_acid_bucket",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:chlorine_bucket"
+   },
+   {
+    "item": "chemlib:hydrogen_bucket"
+   }
+  ],
+  "needs": [
+   "retort"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 5,
+  "first_xp": 40,
+  "xp": 5
+ },
+ "exile_core:lab/bayer_leach": {
+  "result": {
+   "item": "chemlib:aluminum_hydroxide_dust",
+   "count": 2
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "minecraft:clay_ball",
+    "count": 4
+   },
+   {
+    "item": "chemlib:sodium_hydroxide_dust"
+   },
+   {
+    "item": "minecraft:water_bucket"
+   }
+  ],
+  "needs": [
+   "tub",
+   "heat"
+  ],
+  "ring": 3,
+  "seconds": 60,
+  "calories": 20,
+  "first_xp": 48,
+  "xp": 6,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  }
+ },
+ "exile_core:lab/calcine_alumina": {
+  "result": {
+   "item": "chemlib:aluminum_oxide_dust",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "item": "chemlib:aluminum_hydroxide_dust",
+    "count": 2
+   }
+  ],
+  "needs": [
+   "hearth",
+   "heat"
+  ],
+  "ring": 3,
+  "seconds": 30,
+  "calories": 15,
+  "first_xp": 40,
+  "xp": 5
+ },
+ "exile_core:lab/nickel_chloride": {
+  "result": {
+   "item": "chemlib:nickel_chloride_dust",
+   "count": 2
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "tag": "c:raw_materials/nickel"
+   },
+   {
+    "item": "chemlib:hydrochloric_acid_bucket"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 45,
+  "calories": 15,
+  "first_xp": 48,
+  "xp": 6,
+  "smoke": 1,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  }
+ },
+ "exile_core:lab/electrolyse_nickel_chloride": {
+  "result": {
+   "item": "chemlib:nickel_ingot",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:chlorine_bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:nickel_chloride_dust",
+    "count": 2
+   },
+   {
+    "item": "minecraft:bucket"
+   }
+  ],
+  "needs": [
+   "electrolysis",
+   "power"
+  ],
+  "ring": 3,
+  "seconds": 40,
+  "calories": 5,
+  "first_xp": 48,
+  "xp": 6
+ },
+ "exile_core:lab/roast_cobaltite": {
+  "result": {
+   "item": "tconstruct:cobalt_ingot",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:arsenic_dust",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "tag": "c:raw_materials/cobalt"
+   },
+   {
+    "item": "minecraft:charcoal",
+    "count": 2
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 5,
+  "seconds": 60,
+  "calories": 30,
+  "first_xp": 64,
+  "xp": 8,
+  "smoke": 5,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
+ },
+ "exile_core:lab/haber": {
+  "result": {
+   "item": "chemlib:ammonia_bucket",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 3
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:nitrogen_bucket"
+   },
+   {
+    "item": "chemlib:hydrogen_bucket",
+    "count": 3
+   },
+   {
+    "item": "chemlib:iron_oxide_dust"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat",
+   "power"
+  ],
+  "ring": 8,
+  "seconds": 60,
+  "calories": 10,
+  "first_xp": 80,
+  "xp": 10
+ },
+ "exile_core:lab/ostwald": {
+  "result": {
+   "item": "chemlib:nitric_acid_bucket",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 2
+   },
+   {
+    "item": "chemlib:platinum_nugget",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:ammonia_bucket"
+   },
+   {
+    "item": "chemlib:oxygen_bucket",
+    "count": 2
+   },
+   {
+    "tag": "c:nuggets/platinum"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 8,
+  "seconds": 45,
+  "calories": 10,
+  "first_xp": 80,
+  "xp": 10,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke"
+  }
+ }
+}

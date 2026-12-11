@@ -170,6 +170,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.ui.board.BoardRelay.init(modBus);   // world boards seen by the players around
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
+        com.cybersicilian.exile_core.crafting.AssemblyKits.init(modBus);   // half-built tier parts (gtnh.json)
         com.cybersicilian.exile_core.chemistry.FantasyElements.init(modBus);
         com.cybersicilian.exile_core.chemistry.SaltLine.init(modBus);
         com.cybersicilian.exile_core.chemistry.ChemistsChart.init(modBus);

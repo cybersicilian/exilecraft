@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/cobalt"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:cobalt_plate"
+    }
+  ]
+}

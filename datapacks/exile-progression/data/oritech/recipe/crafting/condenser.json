@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "minecraft:ice"
+    },
+    "f": {
+      "tag": "c:glass_blocks"
+    },
+    "t": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " t ",
+    "fcf",
+    "fcf"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:reactor_condenser"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

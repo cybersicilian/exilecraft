@@ -2,20 +2,36 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "FFF",
-    "FCF",
-    "FFF"
+    "PSP",
+    "PCP",
+    "PMP"
   ],
   "key": {
-    "F": {
-      "tag": "c:ingots/brass"
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws"
     },
     "C": {
       "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
     }
   },
   "result": {
     "id": "exile_core:brass_machine_core",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

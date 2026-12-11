@@ -1,0 +1,34 @@
+{
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "K": {
+      "item": "ae2:cell_component_1k"
+    }
+  },
+  "pattern": [
+    "IKI",
+    "G G",
+    "IKI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extendedae:ingredient_buffer"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ]
+}

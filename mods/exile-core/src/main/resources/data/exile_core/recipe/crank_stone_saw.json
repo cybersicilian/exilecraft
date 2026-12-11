@@ -11,7 +11,7 @@
       "tag": "minecraft:logs"
     },
     "I": {
-      "tag": "c:ingots/iron"
+      "tag": "c:plates/iron"
     },
     "C": {
       "tag": "exile_core:cordage"
@@ -26,5 +26,11 @@
   "result": {
     "id": "exile_core:crank_stone_saw",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

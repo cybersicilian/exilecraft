@@ -1,0 +1,29 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "ae2:all_fluix"
+    },
+    "b": {
+      "tag": "c:plates/iron"
+    },
+    "c": {
+      "item": "ae2:formation_core"
+    }
+  },
+  "pattern": [
+    "aaa",
+    "bcb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:formation_plane"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

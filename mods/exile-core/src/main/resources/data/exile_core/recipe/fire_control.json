@@ -8,7 +8,7 @@
   ],
   "key": {
     "B": {
-      "tag": "c:ingots/brass"
+      "tag": "c:plates/brass"
     },
     "O": {
       "item": "minecraft:observer"
@@ -23,5 +23,11 @@
   "result": {
     "id": "exile_core:fire_control",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

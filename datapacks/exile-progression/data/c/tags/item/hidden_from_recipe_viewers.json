@@ -11022,10 +11022,6 @@
       "required": false
     },
     {
-      "id": "chemlib:ammonia_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:ammonium",
       "required": false
     },
@@ -11698,10 +11694,6 @@
       "required": false
     },
     {
-      "id": "chemlib:cobalt_plate",
-      "required": false
-    },
-    {
       "id": "chemlib:cobalt_sulfate",
       "required": false
     },
@@ -12119,10 +12111,6 @@
     },
     {
       "id": "chemlib:hydrochloric_acid",
-      "required": false
-    },
-    {
-      "id": "chemlib:hydrochloric_acid_bucket",
       "required": false
     },
     {
@@ -12674,10 +12662,6 @@
       "required": false
     },
     {
-      "id": "chemlib:nickel_chloride_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:nickel_nitrate",
       "required": false
     },
@@ -12739,10 +12723,6 @@
     },
     {
       "id": "chemlib:nitrate_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:nitric_acid_bucket",
       "required": false
     },
     {
@@ -13374,10 +13354,6 @@
       "required": false
     },
     {
-      "id": "chemlib:sodium_sulfate_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:starch",
       "required": false
     },
@@ -13471,10 +13447,6 @@
     },
     {
       "id": "chemlib:sulfur_dioxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:sulfur_dioxide_bucket",
       "required": false
     },
     {
@@ -13815,10 +13787,6 @@
     },
     {
       "id": "chemlib:zinc_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:zinc_oxide_dust",
       "required": false
     },
     {

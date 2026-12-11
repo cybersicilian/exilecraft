@@ -1,0 +1,1050 @@
+{
+  "_comment": "GTNH-style parts (Ian, 2026-12-10: 'emulate a bit of GTNH in terms of recipes'; audit https://claude.ai/artifact/PM2fCwpuaaFtqFRy6Bv64X, Proposal A). Machines are built from parts, never raw ingots: plates for housings, rods for shafts and cores, wire for whatever carries current, screws where things are fastened, a cogwheel for moving parts, and each age's tier part (precision mechanism Act 1, electron tube Acts 2-3, capacitor Acts 4-5, processing unit Act 7+). tools/progression/gtnh.py reads this file. 'parts': a recipe id, its act, why, then 'swap' (old ingredient -> new, applied to every slot that asks for exactly the old one) and/or 'pattern' plus 'key' (a new shape; key entries are added or replaced). Ingredients are '#tag' or 'item'. A recipe a jar ships gets an override at its own id in the exile-progression data pack; a recipe we ship is rewritten where it lies. 'recipes' are new recipes written as given under exile_core:gtnh/<id>. Edit here, then rerun gtnh.py.",
+  "parts": {
+    "create:crafting/kinetics/mechanical_drill": {
+      "act": 1,
+      "why": "the bit turns on an iron shaft",
+      "swap": {
+        "#c:ingots/iron": "#c:rods/iron"
+      }
+    },
+    "create:crafting/kinetics/mechanical_saw": {
+      "act": 1,
+      "why": "the blade turns on an iron shaft",
+      "swap": {
+        "#c:ingots/iron": "#c:rods/iron"
+      }
+    },
+    "create:crafting/kinetics/flywheel": {
+      "act": 1,
+      "why": "a flywheel is rolled brass round a shaft",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "create:crafting/kinetics/chute": {
+      "act": 1,
+      "why": "riveted sheet",
+      "swap": {
+        "#c:ingots/iron": "#c:screws"
+      }
+    },
+    "create:crafting/kinetics/metal_bracket": {
+      "act": 1,
+      "why": "a bracket is plate bolted on",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:nuggets/iron": "#c:screws"
+      }
+    },
+    "create_connected:crafting/kinetics/brass_chute": {
+      "act": 1,
+      "why": "riveted sheet",
+      "swap": {
+        "create:brass_ingot": "#c:screws"
+      }
+    },
+    "tfmg:crafting/materials/coke_oven": {
+      "act": 1,
+      "why": "cast iron plates bolted round the oven (screws in the corners, so it is not the deco industrial iron hull)",
+      "pattern": [
+        "SCS",
+        "CIC",
+        "SCS"
+      ],
+      "key": {
+        "S": "#c:screws",
+        "C": "#c:plates/cast_iron",
+        "I": "create:industrial_iron_block"
+      }
+    },
+    "exile_core:scrubber": {
+      "act": 1,
+      "why": "sheet-iron hood",
+      "swap": {
+        "minecraft:iron_ingot": "#c:plates/iron"
+      }
+    },
+    "exile_core:kiln_hatch": {
+      "act": 1,
+      "why": "an iron door plate on a rod hinge",
+      "swap": {
+        "#c:ingots/iron": "#c:rods/iron"
+      }
+    },
+    "exile_core:crank_stone_saw": {
+      "act": 1,
+      "why": "the blade is a plate",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "exile_core:cauldron": {
+      "act": 1,
+      "why": "plate, riveted",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "exile_core:brass_machine_core": {
+      "act": 1,
+      "why": "the Brass hull: plate, screws, the Act 1 tier part",
+      "pattern": [
+        "PSP",
+        "PCP",
+        "PMP"
+      ],
+      "key": {
+        "P": "#c:plates/brass",
+        "S": "#c:screws",
+        "C": "create:brass_casing",
+        "M": "create:precision_mechanism"
+      }
+    },
+    "exile_core:brass_capacity_upgrade": {
+      "act": 1,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:brass_efficiency_upgrade": {
+      "act": 1,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:brass_processing_upgrade": {
+      "act": 1,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:brass_speed_upgrade": {
+      "act": 1,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:brass_yield_upgrade": {
+      "act": 1,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:upgrade_extender": {
+      "act": 1,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:survey/brass_compass": {
+      "act": 1,
+      "why": "a pivot on a screw",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass",
+        "#c:nuggets/iron": "#c:screws"
+      }
+    },
+    "create:crafting/logistics/brass_funnel": {
+      "act": 2,
+      "why": "sheet brass",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "create:crafting/logistics/brass_tunnel": {
+      "act": 2,
+      "why": "sheet brass",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:cupel_hearth": {
+      "act": 2,
+      "why": "an iron plate tray",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "create:crafting/kinetics/item_vault": {
+      "act": 3,
+      "why": "riveted",
+      "swap": {
+        "#c:ingots/iron": "#c:screws"
+      }
+    },
+    "exile_core:bronze_machine_core": {
+      "act": 3,
+      "why": "the Bronze hull: plate, screws, the Electric Age's tier part",
+      "pattern": [
+        "PSP",
+        "PCP",
+        "PEP"
+      ],
+      "key": {
+        "P": "#c:plates/bronze",
+        "S": "#c:screws",
+        "C": "exile_core:brass_machine_core",
+        "E": "create:electron_tube"
+      }
+    },
+    "exile_core:bronze_capacity_upgrade": {
+      "act": 3,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/bronze": "#c:plates/bronze"
+      }
+    },
+    "exile_core:bronze_efficiency_upgrade": {
+      "act": 3,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/bronze": "#c:plates/bronze"
+      }
+    },
+    "exile_core:bronze_processing_upgrade": {
+      "act": 3,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/bronze": "#c:plates/bronze"
+      }
+    },
+    "exile_core:bronze_speed_upgrade": {
+      "act": 3,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/bronze": "#c:plates/bronze"
+      }
+    },
+    "exile_core:bronze_yield_upgrade": {
+      "act": 3,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/bronze": "#c:plates/bronze"
+      }
+    },
+    "exile_core:fire_control": {
+      "act": 3,
+      "why": "an instrument case",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "exile_core:survey/sextant": {
+      "act": 3,
+      "why": "an instrument frame",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "createbigcannons:bronze_sliding_breechblock": {
+      "act": 3,
+      "why": "plate on cogs",
+      "swap": {
+        "#c:ingots/bronze": "#c:plates/bronze"
+      }
+    },
+    "createbigcannons:cast_iron_sliding_breechblock": {
+      "act": 3,
+      "why": "plate on cogs",
+      "swap": {
+        "#c:ingots/cast_iron": "#c:plates/cast_iron"
+      }
+    },
+    "createbigcannons:timed_fuze": {
+      "act": 3,
+      "why": "a clockwork fuze is screwed shut",
+      "swap": {
+        "#c:ingots/iron": "#c:screws"
+      }
+    },
+    "createbigcannons:wired_fuze": {
+      "act": 3,
+      "why": "the wire carries the spark",
+      "swap": {
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "immersiveengineering:crafting/coil_lv": {
+      "act": 3,
+      "why": "wound on an iron core rod",
+      "swap": {
+        "#c:ingots/iron": "#c:rods/iron"
+      }
+    },
+    "immersiveengineering:crafting/connector_lv": {
+      "act": 3,
+      "why": "a copper contact rod",
+      "swap": {
+        "#c:ingots/copper": "#c:rods/copper"
+      }
+    },
+    "immersiveengineering:crafting/connector_lv_relay": {
+      "act": 3,
+      "why": "a copper contact rod",
+      "swap": {
+        "#c:ingots/copper": "#c:rods/copper"
+      }
+    },
+    "immersiveengineering:crafting/breaker_switch": {
+      "act": 3,
+      "why": "a copper contact plate",
+      "swap": {
+        "#c:ingots/copper": "#c:plates/copper"
+      }
+    },
+    "immersiveengineering:crafting/voltmeter": {
+      "act": 3,
+      "why": "a wound coil",
+      "swap": {
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "createbigcannons:steel_sliding_breechblock": {
+      "act": 4,
+      "why": "plate on cogs",
+      "swap": {
+        "#c:ingots/steel": "#c:plates/steel"
+      }
+    },
+    "createbigcannons:steel_screw_lock": {
+      "act": 4,
+      "why": "plate on a shaft",
+      "swap": {
+        "#c:ingots/steel": "#c:plates/steel"
+      }
+    },
+    "createbigcannons:proximity_fuze": {
+      "act": 4,
+      "why": "screwed shut",
+      "swap": {
+        "#c:ingots/iron": "#c:screws"
+      }
+    },
+    "createbigcannons:autocannon_ammo_container": {
+      "act": 4,
+      "why": "a brass latch plate",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "immersiveengineering:crafting/coil_mv": {
+      "act": 4,
+      "why": "wound on an iron core rod",
+      "swap": {
+        "#c:ingots/iron": "#c:rods/iron"
+      }
+    },
+    "immersiveengineering:crafting/connector_mv": {
+      "act": 4,
+      "why": "an electrum contact rod",
+      "swap": {
+        "#c:ingots/electrum": "#c:rods/electrum"
+      }
+    },
+    "immersiveengineering:crafting/connector_mv_relay": {
+      "act": 4,
+      "why": "an electrum contact rod",
+      "swap": {
+        "#c:ingots/electrum": "#c:rods/electrum"
+      }
+    },
+    "immersiveengineering:crafting/current_transformer": {
+      "act": 4,
+      "why": "an iron plate frame",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "immersiveengineering:crafting/transformer": {
+      "act": 4,
+      "why": "laminated iron plate",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "exile_core:cobalt_machine_core": {
+      "act": 5,
+      "why": "the Cobalt hull: plate, screws, the Alloy Age's tier part",
+      "pattern": [
+        "PSP",
+        "PCP",
+        "PKP"
+      ],
+      "key": {
+        "P": "#c:plates/cobalt",
+        "S": "#c:screws",
+        "C": "exile_core:bronze_machine_core",
+        "K": "createaddition:capacitor"
+      }
+    },
+    "exile_core:cobalt_capacity_upgrade": {
+      "act": 5,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/cobalt": "#c:plates/cobalt"
+      }
+    },
+    "exile_core:cobalt_efficiency_upgrade": {
+      "act": 5,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/cobalt": "#c:plates/cobalt"
+      }
+    },
+    "exile_core:cobalt_processing_upgrade": {
+      "act": 5,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/cobalt": "#c:plates/cobalt"
+      }
+    },
+    "exile_core:cobalt_speed_upgrade": {
+      "act": 5,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/cobalt": "#c:plates/cobalt"
+      }
+    },
+    "exile_core:cobalt_yield_upgrade": {
+      "act": 5,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/cobalt": "#c:plates/cobalt"
+      }
+    },
+    "immersiveengineering:crafting/component_iron": {
+      "act": 6,
+      "why": "a winding of wire",
+      "swap": {
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "immersiveengineering:crafting/component_steel": {
+      "act": 6,
+      "why": "a winding of wire",
+      "swap": {
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "immersiveengineering:crafting/heavy_engineering": {
+      "act": 6,
+      "why": "electrum contact plates",
+      "swap": {
+        "#c:ingots/electrum": "#c:plates/electrum"
+      }
+    },
+    "oritech:crafting/magnet": {
+      "act": 7,
+      "why": "nickel pole plates round a steel core rod",
+      "swap": {
+        "#c:ingots/nickel": "#c:plates/nickel",
+        "#c:ingots/steel": "#c:rods/steel"
+      }
+    },
+    "oritech:motor/motorcraft": {
+      "act": 7,
+      "why": "a steel plate housing",
+      "swap": {
+        "#c:ingots/steel": "#c:plates/steel"
+      }
+    },
+    "oritech:crafting/_hunter": {
+      "act": 7,
+      "why": "a steel shaft",
+      "swap": {
+        "#c:ingots/steel": "#c:rods/steel"
+      }
+    },
+    "oritech:crafting/addon/acceptor": {
+      "act": 7,
+      "why": "electrum carries the current",
+      "swap": {
+        "#c:ingots/electrum": "#c:wires/electrum"
+      }
+    },
+    "oritech:crafting/addon/burst": {
+      "act": 7,
+      "why": "electrum windings, a steel shaft",
+      "swap": {
+        "#c:ingots/electrum": "#c:wires/electrum",
+        "#c:ingots/steel": "#c:rods/steel"
+      }
+    },
+    "oritech:crafting/addon/eff": {
+      "act": 7,
+      "why": "electrum windings",
+      "swap": {
+        "#c:ingots/electrum": "#c:wires/electrum"
+      }
+    },
+    "oritech:crafting/addon/yield": {
+      "act": 7,
+      "why": "electrum windings",
+      "swap": {
+        "#c:ingots/electrum": "#c:wires/electrum"
+      }
+    },
+    "oritech:crafting/addon/speed": {
+      "act": 7,
+      "why": "a steel shaft",
+      "swap": {
+        "#c:ingots/steel": "#c:rods/steel"
+      }
+    },
+    "ae2:network/cells/item_storage_cell_1k": {
+      "act": 7,
+      "why": "AE2 costs more (strategy call): a plate housing and wired contacts",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "ae2:network/cells/item_storage_cell_4k": {
+      "act": 7,
+      "why": "a plate housing and wired contacts",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "ae2:network/cells/fluid_storage_cell_1k": {
+      "act": 7,
+      "why": "a copper plate housing",
+      "swap": {
+        "#c:ingots/copper": "#c:plates/copper"
+      }
+    },
+    "ae2:network/cells/view_cell": {
+      "act": 7,
+      "why": "a plate housing",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/crafting/patterns_blank": {
+      "act": 7,
+      "why": "a plate and wire",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "ae2:network/blocks/storage_chest": {
+      "act": 7,
+      "why": "a plate and wire",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "ae2:network/blocks/interfaces_interface": {
+      "act": 7,
+      "why": "a plate frame",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/blocks/crystal_processing_growth_accelerator": {
+      "act": 7,
+      "why": "a plate frame",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/crafting/cpu_crafting_unit": {
+      "act": 7,
+      "why": "a plate frame",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/parts/tunnels_me": {
+      "act": 7,
+      "why": "a plate shell",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/parts/formation_plane": {
+      "act": 7,
+      "why": "a plate back",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/parts/formation_plane_alt": {
+      "act": 7,
+      "why": "a plate back",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/parts/annihilation_plane_alt": {
+      "act": 7,
+      "why": "a plate back",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/parts/annihilation_plane_alt2": {
+      "act": 7,
+      "why": "a plate back",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/parts/panels_semi_dark_monitor": {
+      "act": 7,
+      "why": "a plate back",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:materials/basiccard": {
+      "act": 7,
+      "why": "a plate card with gold traces",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/gold": "#c:wires/gold"
+      }
+    },
+    "ae2:materials/advancedcard": {
+      "act": 7,
+      "why": "a plate card",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:tools/network_memory_card": {
+      "act": 7,
+      "why": "a plate card with gold traces",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/gold": "#c:wires/gold"
+      }
+    },
+    "extendedae:ingredient_buffer": {
+      "act": 7,
+      "why": "a plate frame",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/crafting/molecular_assembler": {
+      "act": 8,
+      "why": "a plate frame (assembler at Act 8, strategy call)",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "create:crafting/logistics/redstone_requester": {
+      "act": 8,
+      "why": "a plate back",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "celestech:mesa/banco_chips": {
+      "act": 8,
+      "why": "a plate frame",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "nuclearscience:machine_chemicalextractor": {
+      "act": 8,
+      "why": "steel plate shell",
+      "swap": {
+        "#c:ingots/steel": "#c:plates/steel"
+      }
+    },
+    "nuclearscience:cellempty_glass": {
+      "act": 8,
+      "why": "lead lining is plate",
+      "swap": {
+        "#c:ingots/lead": "#c:plates/lead"
+      }
+    },
+    "oritech:crafting/condenser": {
+      "act": 8,
+      "why": "a steel plate head",
+      "swap": {
+        "#c:ingots/steel": "#c:plates/steel"
+      }
+    },
+    "oritech:crafting/acceleratorring": {
+      "act": 8,
+      "why": "steel plate rings",
+      "swap": {
+        "#c:ingots/steel": "#c:plates/steel"
+      }
+    },
+    "oritech:crafting/energyport": {
+      "act": 8,
+      "why": "a plate frame, copper wire",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/copper": "#c:wires/copper"
+      }
+    },
+    "oritech:crafting/reactorheatpipe": {
+      "act": 8,
+      "why": "heat pipes are copper's role (material-roles.md), not gold's",
+      "swap": {
+        "#c:ingots/gold": "#c:plates/copper"
+      }
+    },
+    "oritech:crafting/particlemotor": {
+      "act": 8,
+      "why": "electrum windings",
+      "swap": {
+        "#c:ingots/electrum": "#c:wires/electrum"
+      }
+    },
+    "oritech:motor/advbattery": {
+      "act": 8,
+      "why": "a steel plate case",
+      "swap": {
+        "#c:ingots/steel": "#c:plates/steel"
+      }
+    },
+    "exile_core:geiger_counter": {
+      "act": 8,
+      "why": "an instrument case",
+      "swap": {
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    },
+    "ae2:network/cells/spatial_storage_cell_2_cubed": {
+      "act": 9,
+      "why": "a plate housing",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/cells/spatial_storage_cell_16_cubed": {
+      "act": 9,
+      "why": "a plate housing",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/cells/spatial_storage_cell_128_cubed": {
+      "act": 9,
+      "why": "a plate housing",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "ae2:network/wireless_booster": {
+      "act": 9,
+      "why": "a plate base",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "immersiveengineering:crafting/coil_hv": {
+      "act": 9,
+      "why": "wound on a steel core rod",
+      "swap": {
+        "#c:ingots/iron": "#c:rods/steel"
+      }
+    },
+    "immersiveengineering:crafting/transformer_hv": {
+      "act": 9,
+      "why": "laminated iron plate",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron"
+      }
+    },
+    "exile_core:factory_controller": {
+      "act": 9,
+      "why": "a plate housing; the brass becomes the Act 1 tier part, the controller's clockwork",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/brass": "create:precision_mechanism"
+      }
+    },
+    "exile_core:factory_port": {
+      "act": 9,
+      "why": "plate",
+      "swap": {
+        "#c:ingots/iron": "#c:plates/iron",
+        "#c:ingots/brass": "#c:plates/brass"
+      }
+    }
+  },
+  "recipes": {
+    "pressing/tin_plate": {
+      "_why": "tin had no plate maker; tin plate is solder and plating stock (tin's role)",
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "tag": "c:ingots/tin"
+        }
+      ],
+      "results": [
+        {
+          "id": "chemlib:tin_plate"
+        }
+      ]
+    },
+    "pressing/cobalt_plate": {
+      "_why": "cobalt had no plate maker; the Cobalt hull needs it",
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "tag": "c:ingots/cobalt"
+        }
+      ],
+      "results": [
+        {
+          "id": "chemlib:cobalt_plate"
+        }
+      ]
+    },
+    "cutting/iron_screws": {
+      "_why": "the line road to screws beside filing at the vise and the grid",
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "tag": "c:rods/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "satiscraftory:screws",
+          "count": 4
+        }
+      ],
+      "processing_time": 50
+    },
+    "assembly/electron_tube": {
+      "_why": "the Electric Age's tier part on a line: an iron plate base, a glass envelope deployed on, a copper filament deployed in, the seal pressed. Two tubes a pass where the grid gives one; the grid stays the hand road",
+      "type": "create:sequenced_assembly",
+      "ingredient": {
+        "tag": "c:plates/iron"
+      },
+      "loops": 1,
+      "results": [
+        {
+          "id": "create:electron_tube",
+          "count": 2,
+          "chance": 95.0
+        },
+        {
+          "id": "minecraft:iron_nugget",
+          "count": 3,
+          "chance": 5.0
+        }
+      ],
+      "sequence": [
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_electron_tube"
+            },
+            {
+              "tag": "c:glass_panes"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_electron_tube"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_electron_tube"
+            },
+            {
+              "tag": "c:wires/copper"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_electron_tube"
+            }
+          ]
+        },
+        {
+          "type": "create:pressing",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_electron_tube"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_electron_tube"
+            }
+          ]
+        }
+      ],
+      "transitional_item": {
+        "id": "exile_core:incomplete_electron_tube"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "exile_core"
+        }
+      ]
+    },
+    "assembly/capacitor": {
+      "_why": "the Alloy Age's tier part on a line: a zinc plate, a paper separator, a wetting of sulphuric acid (the lead chamber's acid), a copper plate, pressed. Two capacitors a pass where the grid gives one",
+      "type": "create:sequenced_assembly",
+      "ingredient": {
+        "tag": "c:plates/zinc"
+      },
+      "loops": 1,
+      "results": [
+        {
+          "id": "createaddition:capacitor",
+          "count": 2,
+          "chance": 90.0
+        },
+        {
+          "id": "minecraft:paper",
+          "chance": 10.0
+        }
+      ],
+      "sequence": [
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            },
+            {
+              "item": "minecraft:paper"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        },
+        {
+          "type": "create:filling",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            },
+            {
+              "type": "neoforge:single",
+              "fluid": "oritech:still_sulfuric_acid",
+              "amount": 50
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            },
+            {
+              "tag": "c:plates/copper"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        },
+        {
+          "type": "create:pressing",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        }
+      ],
+      "transitional_item": {
+        "id": "exile_core:incomplete_capacitor"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "createaddition"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "exile_core"
+        }
+      ]
+    },
+    "mixing/crucible_steel": {
+      "_why": "steel by a process, the Act 4 road beside the superheated alloyer: iron and charcoal sealed in a crucible with sand for a glass flux, at plain heat, slow and costly (two irons a steel)",
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "tag": "c:ingots/iron"
+        },
+        {
+          "tag": "c:ingots/iron"
+        },
+        {
+          "item": "minecraft:charcoal"
+        },
+        {
+          "tag": "c:sands"
+        }
+      ],
+      "results": [
+        {
+          "id": "alloyed:steel_ingot"
+        }
+      ],
+      "heat_requirement": "heated",
+      "processing_time": 400,
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alloyed"
+        }
+      ]
+    }
+  }
+}

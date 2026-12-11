@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "immersiveengineering:connector_insulator"
+    },
+    "e": {
+      "item": "immersiveengineering:component_electronic"
+    },
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "m": {
+      "item": "immersiveengineering:voltmeter"
+    }
+  },
+  "pattern": [
+    " m ",
+    " b ",
+    "iei"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:current_transformer"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

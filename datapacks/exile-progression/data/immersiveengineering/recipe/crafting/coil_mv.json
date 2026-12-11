@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "i": {
+      "tag": "c:rods/iron"
+    },
+    "w": {
+      "item": "immersiveengineering:wirecoil_electrum"
+    }
+  },
+  "pattern": [
+    "www",
+    "wiw",
+    "www"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:coil_mv"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

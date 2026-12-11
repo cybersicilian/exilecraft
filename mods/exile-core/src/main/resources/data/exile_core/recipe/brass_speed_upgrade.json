@@ -8,7 +8,7 @@
   ],
   "key": {
     "F": {
-      "tag": "c:ingots/brass"
+      "tag": "c:plates/brass"
     },
     "K": {
       "item": "create:cogwheel"
@@ -17,5 +17,15 @@
   "result": {
     "id": "exile_core:brass_speed_upgrade",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

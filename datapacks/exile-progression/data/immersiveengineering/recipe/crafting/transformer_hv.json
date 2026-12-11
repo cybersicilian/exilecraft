@@ -1,0 +1,36 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "immersiveengineering:coil_hv"
+    },
+    "e": {
+      "item": "immersiveengineering:component_electronic"
+    },
+    "h": {
+      "item": "immersiveengineering:connector_hv"
+    },
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "m": {
+      "item": "immersiveengineering:connector_mv"
+    }
+  },
+  "pattern": [
+    "mh",
+    "eb",
+    "ii"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:transformer_hv"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

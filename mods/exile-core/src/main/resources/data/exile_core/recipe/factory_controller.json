@@ -7,13 +7,31 @@
     "IPI"
   ],
   "key": {
-    "I": { "tag": "c:ingots/iron" },
-    "P": { "tag": "c:ingots/prometheum" },
-    "B": { "tag": "c:ingots/brass" },
-    "D": { "item": "minecraft:iron_door" }
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "tag": "c:ingots/prometheum"
+    },
+    "B": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "minecraft:iron_door"
+    }
   },
   "result": {
     "id": "exile_core:factory_controller",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

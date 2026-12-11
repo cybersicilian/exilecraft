@@ -4263,6 +4263,8 @@
   "item_text.exile_core.electrolysis_cell.lore": "Two graphite rods in a bronze jar: the wire, taking things apart.",
   "block.exile_core.salt_line": "Salt Line",
   "item.exile_core.tannin": "Tannin",
+  "item.exile_core.incomplete_electron_tube": "Incomplete Electron Tube",
+  "item.exile_core.incomplete_capacitor": "Incomplete Capacitor",
   "item.exile_core.hypo": "Hypo",
   "exile_core.photo.unfixed": "Unfixed: fades in sunlight",
   "item.exile_core.hoof": "Hoof",

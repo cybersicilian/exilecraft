@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "e": {
+      "tag": "c:plates/electrum"
+    },
+    "g": {
+      "item": "immersiveengineering:component_steel"
+    },
+    "i": {
+      "tag": "c:sheetmetals/steel"
+    }
+  },
+  "pattern": [
+    "igi",
+    "geg",
+    "igi"
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersiveengineering:heavy_engineering"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

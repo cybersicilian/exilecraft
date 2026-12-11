@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:wires/copper"
+    },
+    "W": {
+      "tag": "createbigcannons:dusts_redstone"
+    }
+  },
+  "pattern": [
+    "WIW"
+  ],
+  "result": {
+    "count": 4,
+    "id": "createbigcannons:wired_fuze"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ]
+}

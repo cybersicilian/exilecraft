@@ -1,0 +1,53 @@
+{
+  "_comment": "Bronze and lead into the clay moulds (GTNH-style alloys by process, tools/progression/gtnh.json). The crucible melts bronze and lead (crucible_melting/metals.json); bronze casts the same three heads as copper, harder and slower to cool, so bronze scrap and Act 1 alloy go back into tools without a smeltery. Lead casts only ingots (it is too soft for heads). The Tinkers bronze material is tconstruct:bronze (compat alloy, present when an ingot fills #c:ingots/bronze).",
+  "entries": [
+    {
+      "mould": "exile_core:pick_head_mould",
+      "fluid": "#c:molten_bronze",
+      "amount": 180,
+      "cool_ticks": 450,
+      "result": {
+        "item": "tconstruct:pick_head",
+        "material": "tconstruct:bronze"
+      }
+    },
+    {
+      "mould": "exile_core:axe_head_mould",
+      "fluid": "#c:molten_bronze",
+      "amount": 180,
+      "cool_ticks": 450,
+      "result": {
+        "item": "tconstruct:small_axe_head",
+        "material": "tconstruct:bronze"
+      }
+    },
+    {
+      "mould": "exile_core:blade_mould",
+      "fluid": "#c:molten_bronze",
+      "amount": 180,
+      "cool_ticks": 450,
+      "result": {
+        "item": "tconstruct:small_blade",
+        "material": "tconstruct:bronze"
+      }
+    },
+    {
+      "mould": "exile_core:ingot_mould",
+      "fluid": "#c:molten_bronze",
+      "amount": 90,
+      "cool_ticks": 320,
+      "result": {
+        "tag": "c:ingots/bronze"
+      }
+    },
+    {
+      "mould": "exile_core:ingot_mould",
+      "fluid": "#c:molten_lead",
+      "amount": 90,
+      "cool_ticks": 200,
+      "result": {
+        "tag": "c:ingots/lead"
+      }
+    }
+  ]
+}

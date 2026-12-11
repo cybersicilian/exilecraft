@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "chemlib"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -19,7 +23,7 @@
       "item": "chemlib:hydroxylapatite"
     },
     "I": {
-      "tag": "c:ingots/iron"
+      "tag": "c:plates/iron"
     }
   },
   "result": {

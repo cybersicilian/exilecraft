@@ -2,20 +2,36 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "FFF",
-    "FCF",
-    "FFF"
+    "PSP",
+    "PCP",
+    "PEP"
   ],
   "key": {
-    "F": {
-      "tag": "c:ingots/bronze"
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws"
     },
     "C": {
       "item": "exile_core:brass_machine_core"
+    },
+    "E": {
+      "item": "create:electron_tube"
     }
   },
   "result": {
     "id": "exile_core:bronze_machine_core",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

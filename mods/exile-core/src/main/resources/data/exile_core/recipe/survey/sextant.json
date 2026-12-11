@@ -11,7 +11,7 @@
       "item": "minecraft:spyglass"
     },
     "B": {
-      "tag": "c:ingots/brass"
+      "tag": "c:plates/brass"
     },
     "M": {
       "tag": "c:plates/silver"
@@ -23,5 +23,11 @@
   "result": {
     "id": "exile_core:sextant",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

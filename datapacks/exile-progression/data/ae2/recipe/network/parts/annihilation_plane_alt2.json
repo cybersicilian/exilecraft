@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:plates/iron"
+    },
+    "b": {
+      "tag": "ae2:all_fluix"
+    },
+    "c": {
+      "item": "ae2:annihilation_core"
+    }
+  },
+  "pattern": [
+    "ab",
+    "cb",
+    "ab"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:annihilation_plane"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

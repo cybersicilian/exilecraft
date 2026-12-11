@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "immersiveengineering:connector_insulator"
+    },
+    "i": {
+      "tag": "c:rods/copper"
+    }
+  },
+  "pattern": [
+    " i ",
+    "cic",
+    "cic"
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersiveengineering:connector_lv"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

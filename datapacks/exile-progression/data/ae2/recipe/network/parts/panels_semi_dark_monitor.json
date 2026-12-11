@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:dusts/glowstone"
+    },
+    "b": {
+      "item": "ae2:quartz_glass"
+    },
+    "c": {
+      "tag": "c:plates/iron"
+    },
+    "d": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    " ab",
+    "cdb",
+    " ab"
+  ],
+  "result": {
+    "count": 3,
+    "id": "ae2:semi_dark_monitor"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

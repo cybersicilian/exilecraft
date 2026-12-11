@@ -1,0 +1,29 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:wires/copper"
+    },
+    "p": {
+      "item": "minecraft:compass"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " p ",
+    "scs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:voltmeter"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

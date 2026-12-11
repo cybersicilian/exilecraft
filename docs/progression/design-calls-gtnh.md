@@ -1,0 +1,44 @@
+# Design calls: GTNH-style recipes (2026-12-10)
+
+Ian, 2026-12-10: "I want you to emulate a bit of GTNH in terms of recipes." This follows the crafting audit
+(https://claude.ai/artifact/PM2fCwpuaaFtqFRy6Bv64X), which found that the pack makes plates, rods, wire and screws at every
+rung of the processing ladders but that almost nothing asked for them (34% of tech grid recipes used a part; 4 asked for
+screws). The work landed unbuilt and unbooted.
+
+## What landed
+
+1. **Parts batch** (`tools/progression/gtnh.py` + `gtnh.json`, table in `gtnh.md`). 105 machine recipes, Acts 1 to 9, ask
+   for parts instead of raw ingots: plates for housings, rods for shafts and cores, wire for current, `#c:screws` where a
+   thing is fastened. A jar's recipe gets an override at its own id in `datapacks/exile-progression`; ours is rewritten in
+   place. Rerun the script after a mod update; it fails loudly when a recipe id has gone.
+2. **Tier parts on hulls.** The machine cores carry their age's tier part: Brass hull a precision mechanism, Bronze hull
+   an electron tube, Cobalt hull a capacitor, each with plates and screws.
+3. **Tier parts by line.** Create sequenced assembly makes the electron tube (iron plate, glass pane, copper wire, pressed)
+   and the capacitor (zinc plate, paper, 50 mB sulphuric acid, copper plate, pressed), two a pass where the grid gives one.
+   Their half-built items are `exile_core:incomplete_electron_tube` and `incomplete_capacitor` (`crafting/AssemblyKits.java`).
+4. **Industrial chemistry** (`workshop_recipes/lab/industrial_chemistry.json`, 16 recipes). Each byproduct feeds the next
+   chain: galena roasted to litharge (SO₂ caught in a retort, or lost as smoke), litharge to lead plus silver; blende
+   roasted and retorted with coke to zinc; SO₂ + saltpetre + water in the lead chamber to sulphuric acid; that acid on salt
+   to HCl (or Cl₂ burnt in H₂); HCl takes nickel out of its ore as a chloride the cell splits back to nickel and chlorine;
+   lye on clay to alumina; cobaltite to cobalt and arsenic; Haber and Ostwald at Act 8 for ammonia and nitric acid.
+5. **Alloys by process.** Crucible steel as a heated Create mix (2 iron, charcoal, sand flux, slow) beside the alloyer's
+   superheated road. The fireside crucible melts bronze and lead; bronze casts the copper moulds' three heads and ingots,
+   lead casts ingots.
+6. **New plate and screw makers.** Tin and cobalt plates on the press (`chemlib:cobalt_plate` unhidden); screws cut from an
+   iron rod on a Create saw (4 a rod), beside the vise and the grid.
+
+## Calls made (Ian can overturn any)
+
+- **Parts are required from Act 1, not a second road.** The audit proposed parts as a second road at Acts 1-2 and required
+  from Act 3. GTNH requires them from the start, and every part has a hand road from Act 0-1 (vise, crank drawing bench),
+  so the rewrites replace the ingot outright. To soften an act, delete its rows from `gtnh.json` and rerun.
+- **Gold heat pipes become copper** (`oritech:reactorheatpipe`): heat transfer is copper's role in material-roles.md.
+- **The factory controller's brass becomes a precision mechanism**: its clockwork.
+- **Lines reward, grids stay.** Every tier part keeps its grid recipe; the line doubles output. Many roads.
+- **The lab chains add roads, they do not remove the ore's others** (the crusher, the Create washer, Tinkers melting).
+
+## Not done (issues)
+
+See #3233 (boot check) and #3234. Cracking (naphtha to ethylene to plastic) and creosote-to-graphite wait on checked fluid ids; nitric
+acid into `#createbigcannons:nitro_acidifiers`; the Tinkers bronze material id `tconstruct:bronze` and the half-built item
+textures need a boot to confirm.

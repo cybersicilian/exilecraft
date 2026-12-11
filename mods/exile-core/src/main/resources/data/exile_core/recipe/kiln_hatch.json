@@ -11,11 +11,17 @@
       "item": "minecraft:brick"
     },
     "I": {
-      "tag": "c:ingots/iron"
+      "tag": "c:rods/iron"
     }
   },
   "result": {
     "id": "exile_core:kiln_hatch",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
 }

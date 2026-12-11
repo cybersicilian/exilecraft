@@ -2,10 +2,10 @@
   "category": "misc",
   "key": {
     "c": {
-      "tag": "c:ingots/steel"
+      "tag": "c:rods/steel"
     },
     "i": {
-      "tag": "c:ingots/nickel"
+      "tag": "c:plates/nickel"
     },
     "s": {
       "item": "createaddition:copper_spool"
@@ -20,5 +20,15 @@
     "count": 4,
     "id": "oritech:magnetic_coil"
   },
-  "type": "minecraft:crafting_shaped"
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
 }
