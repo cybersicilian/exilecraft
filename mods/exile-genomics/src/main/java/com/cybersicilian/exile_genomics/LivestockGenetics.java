@@ -8,11 +8,14 @@ import com.cybersicilian.exile.rules.genome.Genome;
 import com.cybersicilian.exile.rules.genome.Landrace;
 import com.cybersicilian.exile_core.alchemy.ReagentDraughts;
 import com.cybersicilian.exile_core.world.RoomClimates;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -132,9 +135,24 @@ public final class LivestockGenetics {
         return new Genome(genome.species(), genes, genome.line(), genome.locked());
     }
 
-    /** An animal without genes rolls them; every one takes its temper's goals ({@link LivestockTraits#temper}). */
+    /** A breeding of this tick: a young one another rule adds beside it (Husbandry's twin passive) is of the same cross. */
+    private record Birth(ResourceKey<net.minecraft.world.level.Level> dimension, long tick, BlockPos at, UUID mother, UUID father, int extra) {}
+    private static final List<Birth> THIS_TICK = new ArrayList<>();
+
+    /**
+     * An animal without genes rolls them, unless it is a young one born beside a breeding of this tick, which takes that
+     * cross; every one then takes its temper's goals ({@link LivestockTraits#temper}).
+     */
     private static void onJoin(EntityJoinLevelEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Animal animal) || !bred(animal)) return;
+        if (stored(animal).isEmpty() && animal.isBaby()) {
+            long now = level.getGameTime();
+            for (Birth b : THIS_TICK) {
+                if (b.tick() != now || !b.dimension().equals(level.dimension()) || b.at().distSqr(animal.blockPosition()) > 9) continue;
+                Entity mother = level.getEntity(b.mother()), father = level.getEntity(b.father());
+                if (mother != null && father != null && bred(level, mother, father, animal, b.extra()).isPresent()) break;
+            }
+        }
         Optional<GeneSet> set = set(level.registryAccess());
         genome(level, animal).ifPresent(g -> set.ifPresent(s -> LivestockTraits.temper(animal, s, g)));
     }
@@ -145,6 +163,9 @@ public final class LivestockGenetics {
         if (child == null || a == null || b == null || !(a.level() instanceof ServerLevel level)) return;
         int extra = child.getPersistentData().getInt(ReagentDraughts.EXTRA_MUTATIONS);
         Optional<Genome> young = bred(level, a, b, child, extra);
+        long now = level.getGameTime();
+        THIS_TICK.removeIf(r -> r.tick() != now);
+        if (young.isPresent()) THIS_TICK.add(new Birth(level.dimension(), now, a.blockPosition(), a.getUUID(), b.getUUID(), extra));
         Optional<GeneSet> set = set(level.registryAccess());
         Optional<Genome> mother = stored(a);
         if (young.isEmpty() || set.isEmpty() || mother.isEmpty() || !set.get().has(mother.get(), TWINS)) return;
