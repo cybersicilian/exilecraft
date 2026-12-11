@@ -594,6 +594,22 @@
         }
       ]
     },
+    "carbide": {
+      "pillar": "make",
+      "parent": "plasma_arc",
+      "required": false,
+      "frame": "goal",
+      "icon": "superbwarfare:cemented_carbide_ingot",
+      "title": "Harder Than the Rock",
+      "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the plasma arc furnace. It never melts. It sinters into carbide.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "superbwarfare:cemented_carbide_ingot",
+          "say": "Tungsten carbide"
+        }
+      ]
+    },
     "route_breath": {
       "pillar": "fight",
       "required": true,

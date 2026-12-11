@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/plasma_arc",
+  "display": {
+    "icon": {
+      "id": "superbwarfare:cemented_carbide_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.carbide"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.carbide.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "superbwarfare:cemented_carbide_ingot",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}
