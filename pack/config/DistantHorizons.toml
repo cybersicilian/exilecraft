@@ -5,8 +5,8 @@
 # duty keep its workers off the game's cores. Every key here is an ordinary DH setting: a player changes or turns
 # it off in Video Settings (the DH button) or in this file. Keys not listed keep DH's defaults.
 # Key names checked against the config DH 3.4.1 writes (2026-12-09, #2877).
-# Quality cap: the LOD radius is half DH's default (128 of 256 chunks, about 2 km) and the two quality keys DH says
-# cost memory sit at its LOW preset (DH's default is MEDIUM). Measuring its heap share with the smooth tour is the
+# Quality cap: the LOD radius is half DH's default (128 of 256 chunks, about 2 km) and horizontal quality, which DH
+# says costs memory, sits at its LOW preset (vertical quality is back at MEDIUM, below). Measuring its heap share with the smooth tour is the
 # open check (see docs/memory-budget.md).
 # Act fog (Ian, 2026-12-10, #3153): in the overworld the act fog spans DH's whole view. Exile Core draws DH's far fog
 # below nearer by the act's share (Act 0 about 55%), opaque at its end, and holds enableDhFog on while it is in;
@@ -17,6 +17,10 @@
 # far beacon beams) is on, as DH ships it, and set here so an instance that had it off comes back: Exile Lantern
 # now has the dh_generic program it needs. Without it Iris handed DH a null program and DH shut its whole renderer
 # down with a NullPointerException.
+# Vertical quality MEDIUM, DH's default (Ian, 2026-12-11: torn shards floating in the sky). At LOW a column keeps too
+# few height segments for the minor floating islands, so far islands came apart into slabs and spikes and dragged
+# curtains under them (#3153 item 2). Horizontal quality stays LOW. Its heap share is still to be measured against
+# the 8 GB cap (docs/memory-budget.md); drop it back to LOW there if it costs too much.
 # DH's clouds are off (Ian, 2026-12-11, flying up: huge smeared sheets in the sky). The overworld's sky has one cloud
 # layer, the Welkin's deck at 256 (docs/welkin.md), and WS&T's storm clouds under it; DH's three flat layers were a
 # third renderer drawn through both. Beacon beams stay on. DH also switches Minecraft's fog off; Exile Core turns it
@@ -50,5 +54,5 @@
 
 			[client.advanced.graphics.quality]
 				lodChunkRenderDistanceRadius = 128
-				verticalQuality = "LOW"
+				verticalQuality = "MEDIUM"
 				horizontalQuality = "LOW"

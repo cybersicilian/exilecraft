@@ -6,7 +6,7 @@ hash = "66e3e35633ef6ad69c572876519ea8c34d0f59584bcaeafa63cd66e09b542940"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "c944198e774ca3fc3271a6370752aaf08475d2de4803cf99dd77fd61fb976701"
+hash = "081ab8b53064108300a0dba280c4e5ad4b5b71252f081ae0f56812b706240143"
 
 [[files]]
 file = "config/Weather2/Misc.toml"
