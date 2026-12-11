@@ -179,7 +179,10 @@ public final class TownShop {
             e.setTradingPlayer(player);
             if (e.getOffers().isEmpty()) {
                 e.setTradingPlayer(null);
-                return Optional.of(Component.translatable("exile_commons.talk.sold_out"));
+                // Why there is nothing: out of their goods, no coin to buy, no shop room of their own (2026-12-11).
+                return Optional.of(e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID())
+                                .map(p -> TownChatter.whyEmpty(t, p, e.getRandom())))
+                        .orElseGet(() -> Component.translatable("exile_commons.talk.sold_out")));
             }
             e.openTradingScreen(player, e.getDisplayName(), 1);
             return Optional.empty();

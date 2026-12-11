@@ -111,8 +111,8 @@ the loss up as players' trades. Now:
   what they buy in.
 - **Stock in trade.** A villager who becomes a townsperson brings four days of their trade's product
   (`Settlement.bringStockInTrade`), so a new town's shops open with goods on the first day.
-- Ask a keeper *How's business?* and they say how their goods stand against what the town wants, whether the treasury can
-  pay for inputs, and whether the shop room is their own (docs/townsfolk-talk.md).
+- A keeper with nothing to trade says why: out of their goods, no coin in the treasury to buy, no shop room of their own
+  (docs/townsfolk-talk.md).
 
 ## Prices, and the shopkeeper's reserve
 

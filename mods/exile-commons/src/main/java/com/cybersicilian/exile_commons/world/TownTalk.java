@@ -59,10 +59,7 @@ final class TownTalk {
         ResidentDefinition def = e.residentId().map(ResidentDefinitions::get).orElse(null);
         List<String> lines = def == null ? List.of() : def.dialogue().greet();
         if (lines.isEmpty()) {
-            // Their regard for you, their mood or the hour, else one of the old four (2026-12-11).
-            say(player, e, e.getRandom().nextInt(5) == 0
-                    ? Component.translatable("exile_commons.talk.greet." + (1 + e.getRandom().nextInt(GREETINGS)))
-                    : TownChatter.greeting(player.serverLevel(), e, player));
+            say(player, e, TownChatter.greeting(player.serverLevel(), e, player));   // where you stand with them (2026-12-11)
             return;
         }
         say(player, e, Component.translatable(lines.get(e.getRandom().nextInt(lines.size()))));

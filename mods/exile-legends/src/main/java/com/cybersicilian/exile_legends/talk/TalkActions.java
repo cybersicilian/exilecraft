@@ -133,6 +133,7 @@ public final class TalkActions {
         public List<Talk.Option> options(ServerPlayer player, TownspersonEntity e) {
             return ctx(player, e).filter(c -> !c.folk().refuses(Characters.id(player), c.day()))
                     .map(c -> TalkRules.visible(TalkBook.options(), facts(c)).stream().filter(o -> !o.id().equals("shop"))
+                            .filter(o -> says(c, o.id()))
                             .map(o -> new Talk.Option(BOX + o.id(), Component.translatable("exile_legends.talk.option." + o.id())))
                             .toList()).orElse(List.of());
         }
@@ -149,6 +150,23 @@ public final class TalkActions {
     };
     private static final String BOX = "legends.";
 
+    /**
+     * Whether a button would tell the player anything now (Ian, 2026-12-11: "simplify NPC menus ... don't just have
+     * dialogue for the sake of dialogue"): Work only while the reeve has an ask open, Family only for someone with kin.
+     */
+    private static boolean says(Ctx c, String option) {
+        return switch (option) {
+            case "work" -> !ReeveData.get(c.server()).open(c.town().id).isEmpty();
+            case "family" -> {
+                FamilyTree tree = FamilyData.get(c.server()).tree;
+                UUID id = c.folk().id;
+                yield tree.spouse(id).isPresent() || !tree.parents(id).isEmpty() || !tree.children(id).isEmpty()
+                        || !tree.siblings(id).isEmpty();
+            }
+            default -> true;
+        };
+    }
+
     /** The town's worst need, averaged over its people, in the same words as a person's own complaint. */
     private static void town(Ctx c) {
         String[] names = {"food", "home", "work", "safety", "community"};
@@ -161,6 +179,9 @@ public final class TalkActions {
         for (int i = 1; i < 5; i++) if (sum[i] < sum[worst]) worst = i;
         boolean fine = sum[worst] / Math.max(1, c.town().population()) >= 45;
         MutableComponent said = Component.translatable(fine ? "exile_legends.thought.content" : "exile_legends.thought.need." + names[worst]);
+        // What the town is short of, and what their own trade lacks: the goods its errands ask for (2026-12-11).
+        com.cybersicilian.exile_commons.world.TownChatter.shortages(c.town(), c.person(),
+                c.player().getRandom()).ifPresent(lack -> said.append(" ").append(lack));
         // The season's work where the town stands, and how far its stores would carry it (#2241).
         SeasonTalk.season(c.town(), DailyTick.goods).ifPresent(season -> said.append(" ").append(season));
         c.voice().accept(said);

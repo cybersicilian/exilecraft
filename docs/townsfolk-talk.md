@@ -1,32 +1,37 @@
 # Talking with townsfolk
 
-Ian, 2026-12-11: "We also need vastly more dialogue options." The talk box (Exile Core `cue/Talk`, Terraria style)
-already held Shop, a specialist's verb, Commissions, errands, Rent, a room offer, Happiness, dialogue-tag asks
-(`TaggedTalk`), lessons, hiring, the Scribe, the law's and the watch's replies, and Exile Legends' chat, town, work,
-news, family and courting. Conversation now sits behind one button, **Talk a while**, so the everyday row keeps room
-(the box shows at most 18 buttons). It opens a row of topics that stays up after each answer until **Back**.
+Ian, 2026-12-11, first "we also need vastly more dialogue options", then, seeing the result: "simplify NPC menus,
+please. Don't just have dialogue for the sake of dialogue." So the rule for the talk box (Exile Core `cue/Talk`) is:
+**a button does something or tells the player something they will use; anything else goes.** Information rides on
+what is already there (the greeting, the shop, the town reply) instead of adding buttons.
 
-Every answer is said by the person in the box, from what is true in their town right now; nothing is shown as a figure
-or as screen text (docs/diegetic-tells.md). Code: `exile_commons` `world/TownChatter`, `world/TownTopics`; line counts
-in `town/ChatterLines` and `town/TopicLines`, checked against the lang file by `TownTopicsTest`.
+## The row
 
-| Topic | Who | What they say, from what |
+| Button | Shown | Does |
 | --- | --- | --- |
-| How's your work? | everyone | Four lines a trade (42 trades), the old topic |
-| Who lives here? | everyone | Two neighbours about now, by name |
-| How's the weather? | everyone | Four lines for clear, rain, storm and night |
-| Any advice? | everyone | Sixteen pieces of advice about the town's systems |
-| How's business? | shopkeepers, grown | Their product's stock against the town's want (plenty, some, low, out), whether the treasury can pay for their inputs, whether their shop room is their own |
-| Tell me about yourself. | everyone | Their skill (apprentice, journeyman, master), founder or settled, their room, their mood; children say children's things |
-| Heard any gossip? | everyone | One grown neighbour, by name if about, else by trade: fond of you or sour on you (their regard), miserable or joyful, without a room, can't abide a neighbour's trade (`Affinities`), rich or broke (purse), master of their trade, a founder |
-| What do you make of me? | everyone | Their regard for your character (hostile to devoted, or a stranger's reserve), then the town's standing |
-| What does the town need? | grown | The town's two worst shortages (`TownWants.shortages`, what errands ask for), and an input their own trade lacks |
-| Tell me about this place. | everyone | Hamlet, village, town or city, its name and how many live there |
-| Pay a compliment | everyone | Once a day each: a point of regard from someone at least neutral and not miserable; brushed off otherwise |
+| Shop | keeps a shop | Opens their trade; with nothing to trade, they say why (below) |
+| A specialist's verb, Commissions | specialists | Heal, Quest, Help; their commissions |
+| Errand, Rent, This room could be yours | when one stands | Takes the errand, rents the room, offers a free bedroom |
+| Happiness | everyone | Their mood, what it does to prices, the neighbours they like and don't, their room, the land |
+| Dialogue-tag asks, lesson, hire, Scribe, law, watch | when they apply | As before |
+| Chat (Legends) | everyone | Heads off a black mood; else what they heard you did, or what is on their mind |
+| Town (Legends) | grown | The town's worst need, its real shortages and what their own trade lacks, the season's work |
+| Work (Legends) | grown, while the reeve has an ask open | The reeve's ask |
+| News (Legends) | grown | Realm news, rumours, dear grain in a town near |
+| Family (Legends) | someone with kin | Their family parchment |
+| Court, Start a family, Part ways (Legends) | as the rules allow | As before |
 
-**Greetings** know the speaker: a stranger's hello on first meeting, else their regard when it is more or less than
-neutral, else now and then their mood when it shows, else the hour (morning, day, evening, night); one time in five the
-old four. Specialists keep their own greetings.
+**Cut (2026-12-11):** the four small-talk topics (How's your work?, Who lives here?, How's the weather?, Any advice?)
+and their lines, and the Talk a while row added earlier the same day (business, yourself, gossip, what do you make of
+me, town needs, this place, compliment).
 
-Lines are lang keys `exile_commons.topic.<topic>.<shade>.<n>`; add a shade's lines and its count in `ChatterLines`
-together. Exile Legends' talk (`talk/TalkActions`) adds its own buttons beside these through `TownTopics.register`.
+## Folded in
+
+- **Greetings say where you stand:** a stranger's hello the first time; then their regard when it is warmer or colder
+  than neutral; else their mood when it shows; else one of four plain hellos (`TownChatter.greeting`).
+- **An empty shop says why:** out of their product, no coin in the treasury to buy their inputs, no shop room of their
+  own (`TownChatter.whyEmpty`), in place of a bare "sold out".
+- **Town names the shortages:** the town's two worst shortages and the first their trade uses
+  (`TownChatter.shortages`, `TownWants.shortages`), the same goods its errands ask for.
+
+Lines: `exile_commons.topic.<what>.<n>`, counted in `town/ChatterLines`, checked by `TownTopicsTest`.
