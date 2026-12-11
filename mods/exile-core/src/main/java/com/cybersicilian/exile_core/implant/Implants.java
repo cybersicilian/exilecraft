@@ -7,7 +7,9 @@ import com.cybersicilian.exile.rules.implant.ImplantLoadout;
 import com.cybersicilian.exile.rules.implant.ImplantLoadout.Fit;
 import com.cybersicilian.exile.rules.implant.ImplantSpec;
 import com.cybersicilian.exile.rules.implant.ImplantSpec.Modifier;
+import com.cybersicilian.exile.rules.Accessories;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.HashMap;
@@ -96,11 +98,26 @@ public final class Implants {
         return id.map(s -> new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(s)))).orElse(ItemStack.EMPTY);
     }
 
-    /** Fits the implant frame (Act 9): one more slot in every part. False if it is already fitted. */
+    /**
+     * Fits the implant frame (Act 9): one more slot in every part, and {@link Accessories#FRAME_POOL} more accessory
+     * pool slots (#2968). False if it is already fitted.
+     */
     public static boolean fitFrame(ServerPlayer player) {
         boolean fitted = data(player).loadout.fitFrame();
-        if (fitted) apply(player);
+        if (fitted) {
+            apply(player);
+            framePool(player);
+        }
         return fitted;
+    }
+
+    /**
+     * The frame's accessory pool slots (#2968): there while the frame is fitted, gone without it. The slots are a
+     * transient Curios modifier, so this runs after login and respawn and once a second, as {@link #apply} does; the
+     * frame itself is saved with the player and survives death like the implants.
+     */
+    public static void framePool(ServerPlayer player) {
+        AccessoryPool.grow(player, "implant_frame", data(player).loadout.frame() ? Accessories.FRAME_POOL : 0);
     }
 
     /** Health share of a part, 1 when part health does not exist (no First Aid). */

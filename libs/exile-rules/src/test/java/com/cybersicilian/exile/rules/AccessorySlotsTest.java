@@ -1,11 +1,20 @@
 package com.cybersicilian.exile.rules;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
 class AccessorySlotsTest {
+    @Test
+    void theImplantFrameGrowsThePoolButNeverPastItsMost() {
+        assertEquals(2, Accessories.poolBonus(Accessories.FRAME_POOL, Accessories.POOL_START), "3 grows to 5");
+        assertEquals(1, Accessories.poolBonus(Accessories.FRAME_POOL, 5), "only up to the most");
+        assertEquals(0, Accessories.poolBonus(Accessories.FRAME_POOL, Accessories.POOL_MAX), "Mantlefolk are already full");
+        assertEquals(0, Accessories.poolBonus(0, Accessories.POOL_START), "no frame, no slots");
+    }
+
     @Test
     void playersKeepThePoolTheirOwnSlotsAmmoAndShield() {
         for (String kept : new String[] {"curio", "back", "spellbook", "ammo", "bullets", "shield", "fused"})

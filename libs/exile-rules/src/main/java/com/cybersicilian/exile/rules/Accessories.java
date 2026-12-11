@@ -15,6 +15,11 @@ public final class Accessories {
     public static final int POOL_START = 3;
     /** Pool slots at most. */
     public static final int POOL_MAX = 6;
+    /**
+     * Pool slots the fitted implant frame adds (#2968, DESIGN-CALLS "Implant frame slots"): two, in the generic pool,
+     * never a slot kind of their own, and never past {@link #POOL_MAX}.
+     */
+    public static final int FRAME_POOL = 2;
 
     /** The pool. */
     public static final String POOL = "curio";
@@ -63,6 +68,15 @@ public final class Accessories {
     /** Pool slots shown: every one the pool can grow to, or more when another source has added some. */
     public static int poolShown(int open) {
         return Math.max(POOL_MAX, open);
+    }
+
+    /**
+     * The pool slots a source adds, given the slots the pool has from everything else ({@code others}: its base size
+     * and the other sources' slots): what it wants, cut so the pool never grows past {@link #POOL_MAX}. A body already
+     * at the most (Mantlefolk) gains nothing.
+     */
+    public static int poolBonus(int wanted, int others) {
+        return Math.max(0, Math.min(wanted, POOL_MAX - others));
     }
 
     /** Whether a player keeps the slot kind {@code name} (a Curios name). */

@@ -8,6 +8,10 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
 - Pure rules: `libs/exile-rules/.../rules/implant` (`ImplantKind`, `ImplantSpec`, `ImplantConfig`, `ImplantLoadout`).
 - Parts reuse `BodyPart`. Kinds: optic = head, core = torso, servo = arms and legs.
 - Each part holds `base_slots` implants (1). The implant frame adds `frame_slots` (1) to every part, once.
+- The fitted frame also adds two slots to the accessory pool (#2968; `Accessories.FRAME_POOL`), never past the pool's
+  six (a Mantlefolk body, already at six, gains none). They are pool slots, not a slot kind of their own (Ian's "only
+  these" slot list). A transient Curios modifier (`exile_core:pool/implant_frame`, `AccessoryPool.grow`), re-applied
+  after login and respawn and once a second, so the slots last as long as the frame, which survives death.
 - An implant works at `strengthFloor + (1 - strengthFloor) * partHealthFraction` of its effect (floor 25%: a broken
   part keeps a quarter, a whole one all of it). Without First Aid there is no part health: full strength.
 - Using an implant item puts it in the emptiest part that accepts it with a free slot, ties broken head, torso, right
@@ -88,7 +92,6 @@ it applies without a held item. No Oritech ids are shipped yet, because no augme
 
 - Oritech augment adapter (above), if Oritech's augments ever come back (they are cut: DESIGN-CALLS late-tech 4).
 - Worn-on-body rendering (#2967), and the mirror's real art; the mirror itself is in, not yet tried in a dev client.
-- Curios slots opened by the frame (the frame only adds implant slots so far); which slots is Ian's call.
 - Talent-like effects (an implant granting a perk/verb), real art and a recipe for each item; and whether Core's
   placeholder implants stay beside CelesTech's at all (one mod per job).
 - The GameTest uses a `FakePlayer`: `makeMockServerPlayerInLevel()` throws on login with First Aid on the classpath.

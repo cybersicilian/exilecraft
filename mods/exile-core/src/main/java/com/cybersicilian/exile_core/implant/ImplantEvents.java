@@ -58,6 +58,7 @@ public final class ImplantEvents {
     public void onTick(PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
             Implants.apply(p);
+            Implants.framePool(p);   // the frame's pool slots (#2968)
             CelestechImplants.tick(p);   // CelesTech's implants weaken with a hurt limb too (#939)
             Implants.settleUses(p);   // Cybernetics for an implant used this second (#3017)
         }
@@ -66,11 +67,17 @@ public final class ImplantEvents {
     /** A new login or respawn entity has no transient modifiers yet; write them without waiting a second. */
     @SubscribeEvent
     public void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) Implants.apply(p);
+        if (event.getEntity() instanceof ServerPlayer p) {
+            Implants.apply(p);
+            Implants.framePool(p);
+        }
     }
 
     @SubscribeEvent
     public void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) Implants.apply(p);
+        if (event.getEntity() instanceof ServerPlayer p) {
+            Implants.apply(p);
+            Implants.framePool(p);
+        }
     }
 }

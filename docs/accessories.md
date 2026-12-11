@@ -8,7 +8,7 @@ to add to it.
 
 | Slot | Holds | Size |
 | --- | --- | --- |
-| Accessory pool (`curio`) | any accessory of any mod but wings, packs, ammo and shields (Ian, 2026-11-30): rings, necklaces, belts, charms, hats, gloves, shoes, goggles, the atlas, Tide's gauges, the Aether's gloves and pendants | 3, growing to 6 |
+| Accessory pool (`curio`) | any accessory of any mod but wings, packs, ammo and shields (Ian, 2026-11-30): rings, necklaces, belts, charms, hats, gloves, shoes, goggles, the atlas, Tide's gauges, the Aether's gloves and pendants | 3, growing to 6 (the implant frame adds 2, #2968; Mantlefolk have all 6) |
 | Back (`back`) | one backpack, or wings (the elytra): fly or carry. The Paraglider is held, not worn | 1 |
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
 | Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |

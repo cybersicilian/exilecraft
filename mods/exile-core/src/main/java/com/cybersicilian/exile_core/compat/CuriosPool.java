@@ -63,6 +63,7 @@ public final class CuriosPool {
         AccessoryPool.provideWear(CuriosPool::wear);
         AccessoryPool.provideOpen(CuriosPool::open);
         AccessoryPool.provideWorn(CuriosPool::worn);
+        AccessoryPool.provideGrow(CuriosPool::grow);
         CuriosApi.registerCurioPredicate(POOL_VALIDATOR, result -> fits(result.stack()));
         CuriosApi.registerCurioPredicate(MIRROR_VALIDATOR, result -> result.stack().has(AccessoryRegistry.MIRROR.get()));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CuriosPool::nativeStats);
@@ -112,6 +113,28 @@ public final class CuriosPool {
         if (pool == null || pool.getModifiers().containsKey(OPEN) == all) return;
         if (all) inv.addTransientSlotModifier(AccessoryPool.POOL, OPEN, Accessories.POOL_MAX - Accessories.POOL_START, AttributeModifier.Operation.ADD_VALUE);
         else inv.removeSlotModifier(AccessoryPool.POOL, OPEN);
+    }
+
+    /**
+     * One source's pool slots (the implant frame, #2968) as a transient slot modifier named for it, sized by
+     * {@link Accessories#poolBonus} from the pool's base size and every other ADD_VALUE modifier on it, so the pool
+     * stays at {@link Accessories#POOL_MAX} at most whatever else opened it. Curios syncs the slots itself; a worn
+     * item in a slot that goes is handed back by Curios as for any shrinking slot.
+     */
+    private static void grow(ServerPlayer player, String source, int slots) {
+        ICuriosItemHandler inv = CuriosApi.getCuriosInventory(player).orElse(null);
+        ICurioStacksHandler pool = inv == null ? null : inv.getStacksHandler(AccessoryPool.POOL).orElse(null);
+        if (pool == null) return;
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("exile_core", "pool/" + source);
+        int others = CuriosApi.getSlot(AccessoryPool.POOL, player.level()).map(ISlotType::getSize).orElse(Accessories.POOL_START);
+        for (Map.Entry<ResourceLocation, AttributeModifier> e : pool.getModifiers().entrySet()) {
+            if (!e.getKey().equals(id) && e.getValue().operation() == AttributeModifier.Operation.ADD_VALUE) others += (int) e.getValue().amount();
+        }
+        int bonus = Accessories.poolBonus(slots, others);
+        AttributeModifier old = pool.getModifiers().get(id);
+        if (old == null ? bonus == 0 : (int) old.amount() == bonus) return;
+        if (old != null) inv.removeSlotModifier(AccessoryPool.POOL, id);
+        if (bonus > 0) inv.addTransientSlotModifier(AccessoryPool.POOL, id, bonus, AttributeModifier.Operation.ADD_VALUE);
     }
 
     /** The kind of slot the stack was made for: its first Curios slot tag besides the pool and the own slots. */

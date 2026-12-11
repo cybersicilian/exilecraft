@@ -41,6 +41,13 @@ public final class AccessoryPool {
     private static volatile Predicate<ItemStack> more = stack -> false;
     private static volatile BiConsumer<ServerPlayer, Boolean> opener = (player, all) -> {};
     private static volatile Function<Player, List<ItemStack>> wornIn = player -> List.of();
+    private static volatile Grower grower = (player, source, slots) -> {};
+
+    /** Grows the pool for one source of slots ({@link #grow}). */
+    @FunctionalInterface
+    public interface Grower {
+        void grow(ServerPlayer player, String source, int slots);
+    }
 
     private AccessoryPool() {}
 
@@ -76,6 +83,16 @@ public final class AccessoryPool {
 
     /** Opens the pool to {@link Accessories#POOL_MAX} for this player, or puts it back; no change when it is so already. */
     public static void open(ServerPlayer player, boolean all) { opener.accept(player, all); }
+
+    /** Set once at setup by the accessory mod's compat: sets the pool slots one source adds ({@link #grow}). */
+    public static void provideGrow(Grower grow) { grower = grow; }
+
+    /**
+     * Sets the pool slots {@code source} (a path, such as {@code implant_frame}) adds for this player to {@code slots},
+     * cut so the pool never passes {@link Accessories#POOL_MAX} ({@link Accessories#poolBonus}); 0 takes them away.
+     * Transient: call it again after login and respawn (callers re-apply once a second). No change when it is so already.
+     */
+    public static void grow(ServerPlayer player, String source, int slots) { grower.grow(player, source, slots); }
 
     /** Puts one of the stack in a free pool slot; true when it went (or, on the client, would go) there. */
     public static boolean wear(Player player, ItemStack stack) {
