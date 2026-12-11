@@ -379,6 +379,15 @@
         {"id": "minecraft:torch", "count": 8}],
       "boon": "terrier",
       "flaw": "sickly", "flaw_text": "Sickly. Wounds get infected and bad food sickens you twice as fast."
+    },
+    {
+      "id": "gravecheat", "name": "Gravecheat", "group": "oddball", "head_start": ["recovery", "resilience"],
+      "kit_text": "bandages and candles",
+      "kit": [
+        {"id": "exile_core:bandage", "count": 3},
+        {"id": "minecraft:candle", "count": 2}],
+      "boon": "shallow_grave",
+      "flaw": "thin_blooded", "flaw_text": "Thin-blooded. Resonance sickness sets in twice as fast."
     }
   ]
 }

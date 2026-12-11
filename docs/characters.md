@@ -493,9 +493,9 @@ Wake Hall: the home is where it is from, not where it starts.
 
 A background is Crawl's: **a starting kit plus a skill head start**, and one boon and one flaw (#1707; Ian, 1 Dec 2026, by
 card: all twelve of the first new ones; 2 Dec: "more unique and interesting boons and penalties … same with races and
-classes"; 4 Dec: twelve more, in two new groups, for the odd skills). Forty-two, in eight groups, kept by hand in `exile/backgrounds/landfall.json`. The kit is handed over when the sheet
+classes"; 4 Dec: twelve more, in two new groups, for the odd skills). Forty-three, in eight groups, kept by hand in `exile/backgrounds/landfall.json`. The kit is handed over when the sheet
 is signed, and the boon with it (`BackgroundPick`; characters made before backgrounds had boons get theirs at login). The
-Unremembered draws its two skills and two boons at random and is handed another background's kit. Each of the 41 boons
+Unremembered draws its two skills and two boons at random and is handed another background's kit. Each of the 42 boons
 belongs to one background. The sheet calls these **classes** (above).
 
 | Group | Background | Head start | Kit | Boon | Flaw |
@@ -542,6 +542,7 @@ belongs to one background. The sheet calls these **classes** (above).
 | Oddballs | Gourmand | Eating and licking | a cake and four loaves of bread | Always Room | Picky eater |
 | Oddballs | Layabout | Napping and standing still | a sleeping bag and herb tea | Idle Mending | Soft hands |
 | Oddballs | Ratcatcher | Pest control and trapfinding | a flint dagger and torches | Terrier | Sickly |
+| Oddballs | Gravecheat | Recovery and resilience | bandages and candles | Shallow Grave | Thin-blooded |
 
 ### The life before the pod (the Background page)
 
@@ -679,6 +680,7 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Always Room | You can eat when you're full. | Gourmand |
 | Idle Mending | Stand still for 10 seconds and your wounds start to close. | Layabout |
 | Terrier | Silverfish, endermites, rats and cave spiders die to one blow from you. | Ratcatcher |
+| Shallow Grave | When you die, you rise within 32 blocks of where you fell. No bed or anchor can hold your spawn. | Gravecheat |
 
 Flaws are `exile/characters/flaws.json`; all of them act.
 
@@ -686,7 +688,7 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 |---|---|---|---|
 | Burn-scarred | Once alight, you burn until you reach water or crouch for 2 seconds. | Cinderborn, Mosskin | Ember acolyte, Smith's apprentice |
 | Weak lungs | Your stamina takes twice as long to start refilling, and lung sickness sets in twice as fast. | nobody | Hedge chemist, Potholer |
-| Thin-blooded | Resonance sickness sets in twice as fast. | nobody | Spellsword, Hedge mage |
+| Thin-blooded | Resonance sickness sets in twice as fast. | nobody | Spellsword, Hedge mage, Gravecheat |
 | Glass bones | A fall that hurts you leaves you slow for a minute. | Myrmid | Hexshot, Jeweller, Stuntman |
 | Sickly | Wounds get infected and bad food sickens you twice as fast. | nobody | Sexton, Unremembered, Ratcatcher |
 | Nearsighted | You can't see past 48 blocks, except through a spyglass. | nobody | Field engineer |
@@ -704,6 +706,15 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 | Jumpy | Every few minutes you hear a foe that isn't there. | nobody | Footpad, Stormcaller, Beekeeper |
 | Queasy | Riding makes you weak, and slow for 10 seconds after you step off. | nobody | Threadwalker |
 | Vertigo | At the edge of a drop of 10 blocks or more, you can only creep. | Myrmid | Cartographer |
+
+**Shallow Grave** (Ian, 11 Dec 2026: "When you die, you respawn within 32 blocks of where you died. You can't set
+your respawn point"). The body rises on the nearest safe ground 6 to 32 blocks from the death, in the death's
+dimension, then nearer in if nothing further out will do; rooted earth breaking and a few souls mark the spot. With
+nowhere to stand (a lava sea, the void with no ground in reach) the pod takes the body as usual. A bed or anchor takes
+no spawn (a wisp of souls leaves it), but sleeping in your bed still **claims the house as your home** (Houses), and
+Wayfinder and Loyal Beasts find the home's bed. **Every death still counts an Iteration** on the pod's panel; only the
+pod's wake is skipped. Taken with Rootless, the grave holds once: sleep a night before the next death. A lich's
+phylactery and a sleeper's own landing still win. Code: `BoonVerbs` (shallow grave), `CryoWake.respawned`.
 
 `python3 tools/skills/check_traits.py` checks that species, backgrounds, boons, flaws, icons and code agree.
 

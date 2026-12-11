@@ -150,8 +150,8 @@ public final class NavigationPerks {
         String world = p.level().dimension().location().toString();
         Optional<BlockPos> mark = d.contains(MARK) && world.equals(d.getString(MARK_IN)) && ExileSkills.has(p, WAYMARK)
                 ? Optional.of(BlockPos.of(d.getLong(MARK))) : Optional.empty();
-        Optional<BlockPos> bed = p.getRespawnPosition() != null && p.getRespawnDimension() == p.level().dimension()
-                && ExileSkills.has(p, HOMEWARD) ? Optional.of(p.getRespawnPosition()) : Optional.empty();
+        Optional<BlockPos> bed = ExileSkills.has(p, HOMEWARD)
+                ? Optional.ofNullable(com.cybersicilian.exile_core.house.Houses.bed(p, p.level().dimension())) : Optional.empty();
         Optional<BlockPos> lead = d.contains(LEAD) && world.equals(d.getString(LEAD_IN))
                 && p.level().getGameTime() < d.getLong(LEAD_UNTIL) ? Optional.of(BlockPos.of(d.getLong(LEAD))) : Optional.empty();
         return new Marks(mark, bed, lead, lent(p));

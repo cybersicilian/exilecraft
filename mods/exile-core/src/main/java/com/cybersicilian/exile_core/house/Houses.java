@@ -382,6 +382,21 @@ public final class Houses {
         return h != null && h.dimension.equals(owner.level().dimension().location().toString());
     }
 
+    /**
+     * The bed the player's home is claimed by, when that home is in {@code dimension}. For those whose bed is not their
+     * spawn (Shallow Grave sets none), so what points or sends things home still finds it.
+     */
+    public static Optional<BlockPos> homeBed(ServerPlayer owner, ResourceKey<net.minecraft.world.level.Level> dimension) {
+        HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
+        return h != null && h.bed != null && h.dimension.equals(dimension.location().toString()) ? Optional.of(h.bed) : Optional.empty();
+    }
+
+    /** The player's bed in {@code dimension}: the spawn they set there, else their home's bed there, else null. */
+    public static BlockPos bed(ServerPlayer p, ResourceKey<net.minecraft.world.level.Level> dimension) {
+        if (p.getRespawnPosition() != null && p.getRespawnDimension() == dimension) return p.getRespawnPosition();
+        return homeBed(p, dimension).orElse(null);
+    }
+
     /** Whether this block is inside a room of the player's own home, in the dimension they stand in. */
     public static boolean inHome(ServerPlayer owner, BlockPos at) {
         HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));

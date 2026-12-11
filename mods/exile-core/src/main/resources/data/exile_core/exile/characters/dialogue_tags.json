@@ -51,6 +51,7 @@
     {"id": "gourmand", "name": "Gourmand", "background": ["gourmand"]},
     {"id": "layabout", "name": "Layabout", "background": ["layabout"]},
     {"id": "ratcatcher", "name": "Ratcatcher", "background": ["ratcatcher"]},
+    {"id": "gravecheat", "name": "Gravecheat", "background": ["gravecheat"]},
     {"id": "bounty_hunter", "name": "Bounty hunter", "background": ["bounty_hunter"]},
     {"id": "penitent", "name": "Penitent", "background": ["penitent"]},
     {"id": "caravan_guard", "name": "Caravan guard", "background": ["caravan_guard"]},

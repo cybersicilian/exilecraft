@@ -273,6 +273,13 @@
       "legs": {"item": "exile_core:clothes/baggy_trousers"},
       "feet": {"item": "exile_core:clothes/sandals"}
     },
+    "gravecheat": {
+      "head": {"item": "exile_core:clothes/hood"},
+      "chest": {"item": "exile_core:clothes/robe"},
+      "waist": {"item": "exile_core:clothes/rope_belt"},
+      "legs": {"item": "exile_core:clothes/trousers"},
+      "feet": {"item": "exile_core:clothes/boots"}
+    },
     "ratcatcher": {
       "head": {"item": "exile_core:clothes/cap"},
       "neck": {"item": "exile_core:clothes/tooth_necklace"},

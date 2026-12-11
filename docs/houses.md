@@ -35,7 +35,8 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
 ## In the game (Exile Core `house/`)
 
 - **Claiming** is the vanilla act of setting your spawn at a bed (`PlayerSetSpawnEvent`). The house around that bed
-  becomes your home; one home per player, shared houses are fine. Breaking the bed ends the claim.
+  becomes your home; one home per player, shared houses are fine. Breaking the bed ends the claim. A Shallow Grave
+  character (docs/characters.md) claims the same way, though the bed then takes no spawn: the claim is made first.
 - **Whose house** (Ian, 2 Dec 2026: a townsperson's bed or a pre-placed one doesn't make a home, "even if the bed is
   broken and placed"). Places are judged, not beds (`OthersBeds`, rule in `BedRights`):
   - A building that held a bed when its chunk was made is never a home, whichever room yours stands in.

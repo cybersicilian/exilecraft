@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.character.BoonVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.HandOverPlace;
 import com.cybersicilian.exile_core.character.SleeperWokeEvent;
@@ -21,8 +22,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * The pack's opening, and every return after it. A player's first login puts them in their own sealed cryopod in
  * the Wake Hall on top of the Sunken Foundry, as Iteration 1. Every death moves them on an Iteration, and
  * respawning without a bed (at the world spawn) wakes them in their pod again, with the new number on the title
- * and on the pod's panel. The cycle itself (hiss, frost, unseal, the door) is the pod's own:
- * {@link CryopodBlockEntity}. Pods and Iterations belong to characters, not accounts (docs/characters.md): each of an
+ * and on the pod's panel; one who rose from a shallow grave (the boon) counts the Iteration without the pod. The
+ * cycle itself (hiss, frost, unseal, the door) is the pod's own: {@link CryopodBlockEntity}. Pods and Iterations belong to characters, not accounts (docs/characters.md): each of an
  * account's sleepers has its own, keyed by {@link Characters#id}, and a newly made one wakes here as Iteration 1.
  */
 public final class CryoWake {
@@ -44,6 +45,11 @@ public final class CryoWake {
     @SubscribeEvent
     public static void respawned(PlayerEvent.PlayerRespawnEvent event) {
         if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()) {
+            return;
+        }
+        // A shallow grave (the boon) gives the body back where it fell: the death still counts, but no pod opens.
+        if (BoonVerbs.rose(player)) {
+            CryoData.get(player.getServer()).nextIteration(Characters.id(player));
             return;
         }
         // A bed or anchor takes you there instead; the pods are for the world spawn.

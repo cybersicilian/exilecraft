@@ -296,7 +296,7 @@ public final class DraughtVerbs {
 
     /** Stars on the horizon toward the bed and the last death, in this dimension. */
     private static void lodestar(ServerPlayer p) {
-        BlockPos bed = p.getRespawnDimension() == p.level().dimension() ? p.getRespawnPosition() : null;
+        BlockPos bed = com.cybersicilian.exile_core.house.Houses.bed(p, p.level().dimension());
         if (bed != null) star(p, Vec3.atCenterOf(bed));
         Optional<GlobalPos> death = p.getLastDeathLocation();
         death.filter(g -> g.dimension() == p.level().dimension()).ifPresent(g -> star(p, Vec3.atCenterOf(g.pos())));

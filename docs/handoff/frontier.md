@@ -6,7 +6,7 @@ Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper
 - The surface gatehouse is now the Wake Hall, the world spawn, where every player first wakes from a cryopod.
 - Below the Keeper's Hall is an irregular 3D labyrinth with the Descent at its far end.
 - The walls are Foundry stone, which is blast-proof and nearly unbreakable without a post-dungeon tool (the first Nether-side Tinkers metal, Ian's call; Exile Tinkers now registers the breaker test, heads in `#exile_tinkers:foundry_breakers`, #65 needs a dev-world check).
-- Cryopods are block entities with a door animation, sounds and an Iteration counter per death. A first wake ends with a wake log on a lectern by the door, two hints and starter barrels (#67).
+- Cryopods are block entities with a door animation, sounds and an Iteration counter per death (a Shallow Grave rise counts one too, without the pod: `CryoWake.respawned` asks `BoonVerbs.rose`). A first wake ends with a wake log on a lectern by the door, two hints and starter barrels (#67).
 - No other structure starts within 32 chunks of (0,0) in the overworld (`FoundryClearing` and Frontier's first mixin, exempt tag `exile_frontier:allowed_near_foundry`, #47).
 - The Foundry's guardian roster is data (`exile/foundry_spawns/{upper,deep}.json`), still vanilla stand-ins until #56's own mobs land. The see-through Descent doorway (#48) waits on the Immersive Portals jar and a Mac test.
 

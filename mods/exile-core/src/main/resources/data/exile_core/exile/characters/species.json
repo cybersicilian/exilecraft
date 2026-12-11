@@ -232,7 +232,7 @@
       "text": "People who died in the Fall and rose again.",
       "verb": "Fed by death", "verb_text": "Each kill mends your wounds.",
       "price": "Unmendable", "price_text": "No medicine, brew or spell heals you.",
-      "recommended": ["pit_fighter", "cloistered", "sexton", "potholer", "blood_oathed", "penitent"],
+      "recommended": ["pit_fighter", "cloistered", "sexton", "potholer", "blood_oathed", "penitent", "gravecheat"],
       "effects": {"verbs": ["fed_by_death", "unmendable"]}
     },
     {
@@ -339,7 +339,7 @@
       "text": "Possum people of the hedgerows.",
       "verb": "Play dead", "verb_text": "Crouch still under half health and foes lose sight of you.",
       "price": "Skittish", "price_text": "A hit of 3 hearts or more knocks what you hold out of your hand.",
-      "recommended": ["con_artist", "layabout", "footpad", "burglar"],
+      "recommended": ["con_artist", "layabout", "footpad", "burglar", "gravecheat"],
       "effects": {"verbs": ["play_dead", "butterfingers"]}
     },
     {

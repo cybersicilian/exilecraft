@@ -204,6 +204,11 @@
       "id": "stingproof",
       "name": "Stingproof",
       "text": "Bee stings never hurt you, and smoke never gives you lung sickness."
+    },
+    {
+      "id": "shallow_grave",
+      "name": "Shallow Grave",
+      "text": "When you die, you rise within 32 blocks of where you fell. No bed or anchor can hold your spawn."
     }
   ]
 }

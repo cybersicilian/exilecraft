@@ -8,6 +8,6 @@ loyal_beasts=hound+house flint_fingers=hand+flame grudge=skull+target sapper=dyn
 magpie=feathers+gem fire_blooded=fire+blood arrow_catcher=arrow+hand light_step=feathers+boot
 cats_feet=cat+down wader=wave+boot silver_tongue=tongue_out+heart quick_draw=blade+haste hard_headed=anvil+shield
 always_room=cake+plus idle_mending=statue+heart terrier=silverfish+sword marked=wall+target ward_of_faith=brew_flask+shield
-road_hardened=road+shield stingproof=bee+shield
+road_hardened=road+shield stingproof=bee+shield shallow_grave=grave_mound+up
 goat_kin=bull+shield slime_kin=bubbles+heart polar_kin=big_paw+snow puffer_proof=fish+shield spit_shy=lips+no
 fang_dancer=fang+boot clear_sighted=eye+sun tireless=ore_pick+bolt frostproof=thermometer_cold+shield

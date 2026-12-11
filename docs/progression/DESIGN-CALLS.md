@@ -12172,3 +12172,19 @@ on, depth, biome, ring; Exile Core's `SpecimenTable.parse`), so homes and finds 
   the Python twin `room_rules.py`).
 - **The desk itself** stands on a full plinth instead of four 1-px corner feet (`works_models.py`), and a hall that
   still carries the ledger sets it on the floor under its sign point.
+
+## Shallow Grave: rise where you fell (2026-12-11, Ian's ask, agent defaults)
+
+- **Ian:** "let's add a new boon where 'When you die, you respawn within 32 blocks of where you died. You can't set your
+  respawn point'." **Keep: Shallow Grave**, verb *rise where you fell* (docs/characters.md § Boons and flaws).
+- **Its own class, the Gravecheat** (Oddballs: Recovery and resilience, bandages and candles, flaw Thin-blooded),
+  because every boon belongs to one class (`check_traits.py`). Recommended to the Revenari and the Opossari.
+- **The spot:** safe ground (no lava, fire or magma underfoot; room to stand) 6 to 32 blocks out first, since what killed
+  you is still standing on the grave, then nearer in; the death's own height first. Nothing safe (a lava sea, the void
+  with no ground near) and the pod takes the body as before.
+- **Fits the house and the pods:** the bed still claims the home (the claim runs before the spawn is refused), and
+  Wayfinder, Loyal Beasts, Homeward, the lodestar and the homing draught fall back to the home's bed. Every death still
+  counts an Iteration; only the pod's wake is skipped. Lich phylactery and a sleeper's landing still win.
+- **Rootless bites it too:** the grave holds once, then a night's sleep before the next death, so no flaw is free.
+- **Diegetic only:** a wisp of souls leaves a bed or anchor that won't take you; rooted earth breaking and souls where
+  you rise. Open question for playtest (#3291): whether rising near a boss arena is too strong.

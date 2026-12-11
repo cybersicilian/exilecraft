@@ -38,6 +38,7 @@
     "marked": {"verbs": ["marked"]},
     "ward_of_faith": {"damage": {"minecraft:magic": 0.5, "minecraft:indirect_magic": 0.5}},
     "road_hardened": {"attributes": [{"attribute": "minecraft:generic.movement_efficiency", "amount": 1, "operation": "add_value"}]},
-    "stingproof": {"damage": {"minecraft:sting": 0}, "sickness": {"lung_sickness": 0}}
+    "stingproof": {"damage": {"minecraft:sting": 0}, "sickness": {"lung_sickness": 0}},
+    "shallow_grave": {"verbs": ["shallow_grave"]}
   }
 }

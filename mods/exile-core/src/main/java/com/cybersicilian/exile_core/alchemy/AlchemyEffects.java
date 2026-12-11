@@ -268,6 +268,10 @@ public final class AlchemyEffects {
             case "homing" -> {
                 ServerLevel target = player.server.getLevel(player.getRespawnDimension());
                 BlockPos at = player.getRespawnPosition();
+                if (at == null) {   // no spawn set (a shallow grave sets none): the home's bed, if any
+                    target = player.server.overworld();
+                    at = com.cybersicilian.exile_core.house.Houses.homeBed(player, net.minecraft.world.level.Level.OVERWORLD).orElse(null);
+                }
                 if (target == null || at == null) {
                     target = player.server.overworld();
                     at = target.getSharedSpawnPos();

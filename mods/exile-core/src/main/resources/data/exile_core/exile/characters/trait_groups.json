@@ -13,7 +13,7 @@
      "flaws": ["heavy_footed"]},
     {"id": "beasts", "boons": ["beast_friend", "loyal_beasts"],
      "flaws": ["squeamish"]},
-    {"id": "daily", "boons": ["packrat", "magpie", "flint_fingers", "death_grip", "polyglot", "hardy_traveller", "silver_tongue", "always_room", "idle_mending"],
+    {"id": "daily", "boons": ["packrat", "magpie", "flint_fingers", "death_grip", "shallow_grave", "polyglot", "hardy_traveller", "silver_tongue", "always_room", "idle_mending"],
      "flaws": ["picky_eater", "soft_hands", "rootless", "notorious"]}
   ]
 }
