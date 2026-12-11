@@ -1,6 +1,7 @@
 //! The records of a line and the measured step (F1).
 
 use crate::belt::Belt;
+use crate::link::Link;
 use annal_det::Fix;
 
 /// Ticks one measured step covers.
@@ -46,10 +47,14 @@ pub struct Line {
     pub stages: Vec<Stage>,
     /// Conveyors between the stores; they move before the stages run.
     pub belts: Vec<Belt>,
+    /// Fluid segments and power networks: stores that level out after the stages run.
+    pub links: Vec<Link>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LineError {
+    /// A link naming a store twice, a store it lacks, or stores of two goods.
+    BadLink,
     /// A flow names a store the line does not have.
     NoSuchStore,
     NegativeRate,
@@ -160,6 +165,9 @@ impl Line {
         if self.belts.iter().any(|b| !b.sound(&self.stores)) {
             return Err(LineError::BadBelt);
         }
+        if self.links.iter().any(|l| !l.sound(&self.stores)) {
+            return Err(LineError::BadLink);
+        }
         Ok(())
     }
 
@@ -172,6 +180,9 @@ impl Line {
         for i in 0..self.stages.len() {
             let ran = if self.stages[i].adaptable(&self.stores) { replay(&mut self.stages[i], &mut self.stores, dt) } else { 0 };
             self.stages[i].ran = Fix::from_raw(ran as i64);
+        }
+        for link in &self.links {
+            link.level(&mut self.stores);
         }
         self.time += u64::from(dt);
     }
@@ -230,7 +241,7 @@ mod tests {
             // A sixteenth a tick is exact in binary: 125 in 2,000 ticks. A twentieth is not: it is stored a hair
             // low, so the hundredth unit is a hair from done (4 units short over a real year).
             for (per, want) in [(16, 125), (20, 99)] {
-                let mut line = Line { time: 0, stores: vec![store(1, 1000, 1000), store(1, 0, 1000)], stages: vec![mover(rate(1, per))], belts: vec![] };
+                let mut line = Line { time: 0, stores: vec![store(1, 1000, 1000), store(1, 0, 1000)], stages: vec![mover(rate(1, per))], belts: vec![], links: vec![] };
                 while line.time < 2000 {
                     line.step(dt.min((2000 - line.time) as u32));
                 }
@@ -242,7 +253,7 @@ mod tests {
 
     #[test]
     fn a_stage_stops_when_starved_or_blocked() {
-        let mut line = Line { time: 0, stores: vec![store(1, 5, 100), store(1, 0, 3)], stages: vec![mover(rate(1, 1))], belts: vec![] };
+        let mut line = Line { time: 0, stores: vec![store(1, 5, 100), store(1, 0, 3)], stages: vec![mover(rate(1, 1))], belts: vec![], links: vec![] };
         line.advance(200);
         // The fourth unit is made, all but a hair, and waits in the stage for room.
         assert_eq!((line.stores[0].amount, line.stores[1].amount), (1, 3), "blocked by a full store");
@@ -256,7 +267,7 @@ mod tests {
     #[test]
     fn matter_never_comes_from_nothing() {
         let free = Stage::new(0, vec![], vec![Flow { store: 0, per_tick: rate(1, 1) }]);
-        let mut line = Line { time: 0, stores: vec![store(1, 0, 100)], stages: vec![free], belts: vec![] };
+        let mut line = Line { time: 0, stores: vec![store(1, 0, 100)], stages: vec![free], belts: vec![], links: vec![] };
         line.advance(100);
         assert_eq!(line.stores[0].amount, 0);
         line.stores[0].matter = false;

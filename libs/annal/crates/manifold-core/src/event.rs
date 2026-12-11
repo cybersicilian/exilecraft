@@ -123,7 +123,7 @@ impl Line {
     /// measured steps it did not have to take one by one.
     pub fn advance_by_events(&mut self, to: u64) -> u64 {
         // A belt's stacks move every step: a line with belts is run by measured steps, with nothing skipped.
-        if !self.belts.is_empty() {
+        if !self.belts.is_empty() || !self.links.is_empty() {
             self.advance(to);
             return 0;
         }
@@ -198,7 +198,7 @@ mod tests {
         ];
         let smelter = Stage::new(2, vec![Flow { store: 1, per_tick: rate(1, 40) }], vec![Flow { store: 2, per_tick: rate(1, 40) }]);
         let miner = Stage::new(1, vec![Flow { store: 0, per_tick: rate(1, 30) }], vec![Flow { store: 1, per_tick: rate(1, 30) }]);
-        let mut line = Line { time: 0, stores, stages: vec![smelter, miner], belts: vec![] };
+        let mut line = Line { time: 0, stores, stages: vec![smelter, miner], belts: vec![], links: vec![] };
         let year = 20 * 60 * 60 * 24 * 365u64;
         let mut measured = line.clone();
         measured.advance(2_000_000);

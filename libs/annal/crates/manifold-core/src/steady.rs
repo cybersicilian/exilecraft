@@ -42,7 +42,7 @@ pub enum SteadyError {
 /// The steady state of `line` over `span` ticks, for a line of at most `limit` stages.
 pub fn steady(line: &Line, span: u64, limit: usize) -> Result<Steady, SteadyError> {
     line.check().map_err(SteadyError::Line)?;
-    if !line.belts.is_empty() {
+    if !line.belts.is_empty() || !line.links.is_empty() {
         return Err(SteadyError::Belts);
     }
     let n = line.stages.len();
@@ -164,6 +164,7 @@ mod tests {
             stores: vec![store(1, 100, 1_000), store(2, 0, 60), store(3, 0, 1_000)],
             stages: vec![Stage::new(1, vec![flow(0, 1, 1)], vec![flow(1, 1, 1)]), Stage::new(2, vec![flow(1, 2, 1)], vec![flow(2, 1, 1)])],
             belts: vec![],
+            links: vec![],
         };
         let s = steady(&line, 200, 64).unwrap();
         // Over 200 ticks the smelter can run 100 (its ore); the press 50 (two ingots each), so 50 plates.

@@ -11,18 +11,26 @@
 //!
 //! [`belt`] is the conveyor: stacks in transit between two stores, a gap apart, with their own conservation.
 //!
+//! [`link`] joins stores of one good that level out: fluid segments and power networks.
+//!
+//! [`adapter`] is the record a game fills in, in its own names, to hand a line over and read it back.
+//!
 //! [`handover`] is the protocol that moves a line between the game and the engine with one owner at a time.
 //!
 //! Depends on `annal-det` alone: fixed point and seeded draws. No ledger, no game, no host.
 #![forbid(unsafe_code)]
 
+pub mod adapter;
 pub mod belt;
 pub mod event;
 pub mod handover;
 pub mod line;
+pub mod link;
 pub mod sample;
 pub mod steady;
 pub mod vectors;
 
 pub use belt::{Belt, Draw, Lane, Parcel};
 pub use line::{Flow, Line, LineError, Stage, Store, STEP_TICKS};
+pub use link::{Link, Medium};
+pub use adapter::{AdaptError, Record};

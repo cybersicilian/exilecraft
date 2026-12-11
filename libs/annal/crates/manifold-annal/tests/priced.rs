@@ -25,6 +25,7 @@ fn tool_line(ore: i64) -> Line {
             Stage::new(2, vec![Flow { store: 1, per_tick: rate(4, 40) }], vec![Flow { store: 2, per_tick: rate(1, 40) }]),
         ],
         belts: vec![],
+        links: vec![],
     }
 }
 

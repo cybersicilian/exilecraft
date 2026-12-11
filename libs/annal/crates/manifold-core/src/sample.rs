@@ -2,6 +2,7 @@
 //! three is a production chain (a node, a miner, machines, buffers, a chest at the end).
 
 use crate::belt::{Belt, Draw, Lane};
+use crate::link::{Link, Medium};
 use crate::line::{Flow, Line, Stage, Store};
 use annal_det::{Fix, Stream};
 
@@ -32,7 +33,7 @@ fn chain(s: &Stream) -> Line {
     }
     // The game ticks downstream first.
     stages.reverse();
-    Line { time: s.below(5, 100_000), stores, stages, belts: vec![] }
+    Line { time: s.below(5, 100_000), stores, stages, belts: vec![], links: vec![] }
 }
 
 fn tangle(s: &Stream) -> Line {
@@ -62,7 +63,7 @@ fn tangle(s: &Stream) -> Line {
             Stage::new(j as u32, flows(1, 2), flows(500, 2))
         })
         .collect();
-    Line { time: s.below(5, 100_000), stores, stages, belts: vec![] }
+    Line { time: s.below(5, 100_000), stores, stages, belts: vec![], links: vec![] }
 }
 
 /// The line for `seed`: always the same, and always one that passes [`Line::check`].
@@ -112,5 +113,35 @@ pub fn belt_line(seed: u64) -> Line {
         }
         line.belts.push(belt);
     }
+    line
+}
+
+/// The link line for `seed`: a fluid segment of tanks fed by a pump and drained by a machine, and a power network of
+/// batteries charged by a generator and drawn on by that machine, some with a throughput cap.
+pub fn link_line(seed: u64) -> Line {
+    let s = Stream::new(0x11AC_5EED, seed);
+    let mut line = Line { time: s.below(1, 100_000), ..Line::default() };
+    let group = |line: &mut Line, at: u64, good: u32, matter: bool| -> Vec<u32> {
+        (0..2 + s.below(at, 4))
+            .map(|k| {
+                let n = line.stores.len() as u32;
+                let capacity = [1_000, 4_000, 16_000, 100_000][s.below(at + 1 + k, 4) as usize];
+                line.stores.push(Store { good, amount: s.below(at + 10 + k, capacity + 1) as i64, capacity: capacity as i64, matter });
+                n
+            })
+            .collect()
+    };
+    let tanks = group(&mut line, 10, 20, true);
+    let grid = group(&mut line, 30, 99, false);
+    let (source, out) = (line.stores.len() as u32, line.stores.len() as u32 + 1);
+    line.stores.push(Store { good: 1, amount: 1_000_000, capacity: 1_000_000, matter: true });
+    line.stores.push(Store { good: 2, amount: 0, capacity: 640, matter: true });
+    line.stages.push(Stage::new(1, vec![Flow { store: source, per_tick: rate(&s, 20) }], vec![Flow { store: tanks[0], per_tick: rate(&s, 21) }]));
+    line.stages.push(Stage::new(90, vec![], vec![Flow { store: grid[0], per_tick: rate(&s, 22) }]));
+    let (tank, battery) = (*tanks.last().expect("two or more"), *grid.last().expect("two or more"));
+    line.stages.push(Stage::new(2, vec![Flow { store: tank, per_tick: rate(&s, 23) }, Flow { store: battery, per_tick: rate(&s, 24) }], vec![Flow { store: out, per_tick: rate(&s, 25) }]));
+    let cap = |at| (s.below(at, 2) == 0).then(|| 1 + s.below(at + 1, 400) as i64);
+    line.links.push(Link::new(Medium::Fluid, tanks, cap(40)));
+    line.links.push(Link::new(Medium::Power, grid, cap(42)));
     line
 }

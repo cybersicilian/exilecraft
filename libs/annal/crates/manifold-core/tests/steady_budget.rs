@@ -11,7 +11,7 @@ fn chain(n: u32) -> Line {
     let stores = (0..=n).map(|i| Store { good: i, amount: if i == 0 { 50_000 } else { 0 }, capacity: 100_000, matter: true }).collect();
     let rate = |k: u32| Fix::ratio(i64::from(1 + k % 3), i64::from(1 + k % 4)).unwrap();
     let stages = (0..n).map(|k| Stage::new(k, vec![Flow { store: k, per_tick: rate(k) }], vec![Flow { store: k + 1, per_tick: rate(k + 1) }])).collect();
-    Line { time: 0, stores, stages, belts: vec![] }
+    Line { time: 0, stores, stages, belts: vec![], links: vec![] }
 }
 
 #[test]

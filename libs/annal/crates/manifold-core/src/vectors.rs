@@ -12,16 +12,19 @@
 //! draw <store> <per tick> <charge>         at most one, for the belt above
 //! lane <from> <to> <stack>
 //! parcel <count> <at>                      nearest the tail first
+//! link <f|p> <per step|-> <store>...      f fluid, p power; - for no limit; stores in remainder order
 //! after
 //! line ...                                 the line after running to <tick>, in the same form
 //! end
 //! ```
 //!
 //! Rates, speeds, positions, fractions and `ran` are raw Q32.32: the number times 2^32, as an integer.
-//! `vectors/belts.txt` holds twenty lines with belts, in the same form.
+//! `vectors/belts.txt` holds twenty lines with belts, and `vectors/links.txt` twenty with fluid segments and power
+//! networks, in the same form.
 
 use crate::belt::{Belt, Draw, Lane, Parcel};
 use crate::line::{Flow, Line, Stage, Store};
+use crate::link::{Link, Medium};
 use crate::sample;
 use annal_det::{Fix, Stream};
 use std::fmt::Write;
@@ -59,6 +62,12 @@ fn line_text(line: &Line, out: &mut String) {
                 writeln!(out, "parcel {} {}", p.count, p.at.raw()).unwrap();
             }
         }
+    }
+    for l in &line.links {
+        let medium = if l.medium == Medium::Fluid { 'f' } else { 'p' };
+        let cap = l.per_step.map_or("-".to_string(), |c| c.to_string());
+        let stores: Vec<String> = l.stores.iter().map(u32::to_string).collect();
+        writeln!(out, "link {medium} {cap} {}", stores.join(" ")).unwrap();
     }
 }
 
@@ -131,6 +140,13 @@ pub fn parse(text: &str) -> Result<Vec<Vector>, String> {
                 let lane = lines.last_mut().and_then(|l| l.belts.last_mut()).and_then(|b| b.lanes.last_mut()).ok_or_else(bad)?;
                 lane.carried.push(Parcel { count: num(1)? as u32, at: Fix::from_raw(num(2)?) });
             }
+            "link" => {
+                let line = lines.last_mut().ok_or_else(bad)?;
+                let medium = match words.get(1) { Some(&"f") => Medium::Fluid, Some(&"p") => Medium::Power, _ => return Err(bad()) };
+                let per_step = if words.get(2) == Some(&"-") { None } else { Some(num(2)?) };
+                let stores = (3..words.len()).map(|k| num(k).map(|n| n as u32)).collect::<Result<Vec<_>, _>>()?;
+                line.links.push(Link::new(medium, stores, per_step));
+            }
             "end" if lines.len() == 2 => {
                 let after = lines.pop().expect("two lines");
                 vectors.push(Vector { before: lines.pop().expect("two lines"), to, after });
@@ -168,9 +184,22 @@ pub fn standard_belts() -> Vec<Vector> {
         .collect()
 }
 
+/// The link twenty: link lines 0 to 19, each run for up to a game day.
+pub fn standard_links() -> Vec<Vector> {
+    (0..20u64)
+        .map(|seed| {
+            let before = sample::link_line(seed);
+            let to = before.time + 1 + Stream::new(0x11AC, seed).below(0, 24_000);
+            let mut after = before.clone();
+            after.advance(to);
+            Vector { before, to, after }
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{parse, render, standard, standard_belts, Vector};
+    use super::{parse, render, standard, standard_belts, standard_links, Vector};
 
     /// The stored vectors are the standard ones, and both ways of stepping reach each one's answer. Run with
     /// `ANNAL_BLESS=1` to write the files after a deliberate change of rules.
@@ -206,5 +235,13 @@ mod tests {
         assert!(twenty.iter().filter(|v| v.after.belts.iter().any(|b| b.load() > 0)).count() >= 5, "cargo in transit in several");
         assert!(twenty.iter().any(|v| v.after.belts.iter().any(|b| b.dropped > 0)), "and some dropped");
         hold("belts.txt", twenty);
+    }
+
+    #[test]
+    fn the_link_vectors_hold() {
+        let twenty = standard_links();
+        assert!(twenty.iter().any(|v| v.after.links.iter().any(|l| l.medium == crate::link::Medium::Power)));
+        assert!(twenty.iter().any(|v| v.after.links.iter().any(|l| l.medium == crate::link::Medium::Fluid)));
+        hold("links.txt", twenty);
     }
 }
