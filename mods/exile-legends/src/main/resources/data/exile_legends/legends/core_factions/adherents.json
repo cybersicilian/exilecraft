@@ -1,0 +1,26 @@
+{
+  "_comment": "The Adherents, the faith of the returning Light (Ian's card 2026-12-04, docs/places/grand-aester.md): the fifth core faction, joined freely; the Vigil hides among its clergy. Verb: absolve. Seat Grand Aester (not built yet, #2266). Rank powers are ids the rank-power wiring reads (confession: confess and do a penance for a pardon; sanctuary: the faith's wardens leave you be inside its chapels; absolve: win a pardon for another; lens_keeper: speak for the Basilica). Ranks and powers: docs/factions.md § Joining and ranks. Stock is empty until the faction's prefab gear is made.",
+  "ranks": [
+    {
+      "title": "exile_legends.core_faction.adherents.rank1",
+      "power": "confession",
+      "standing": 0
+    },
+    {
+      "title": "exile_legends.core_faction.adherents.rank2",
+      "power": "sanctuary",
+      "standing": 20
+    },
+    {
+      "title": "exile_legends.core_faction.adherents.rank3",
+      "power": "absolve",
+      "standing": 45
+    },
+    {
+      "title": "exile_legends.core_faction.adherents.rank4",
+      "power": "lens_keeper",
+      "standing": 70
+    }
+  ],
+  "stock": []
+}

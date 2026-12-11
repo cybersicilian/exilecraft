@@ -14,6 +14,10 @@ rarely repeats a name.
   - *Starwatch*, the astronomers: long open vowels, star-houses and "ap" lineages (Aelith Vael, Serion ap Lumor).
   - *Artificer*, the old order: clipped, brassy, Latinate (Fausta Corvinus, Torvus Aurex Ferrant).
   - *Hollowed*, the raiders: hard stops, bynames and titles (Grokvrag Gutbrand, Pell the Unrung).
+  - *Adherent*, the faith of the returning Light (#2266): liturgical and Greek-sounding, saints' names and
+    devotional houses, pilgrims named for the town they walked from (Photine Lampadas, Kyril of Phanaria, Thekla the
+    Shriven). Grand Aester's people and the faith's clergy draw it (population `adherents`); a few townsfolk of the
+    Settling and Frontier rings keep it.
 
   A **population** weighs the cultures: townsfolk are mostly Settlers with old-order names kept in some families,
   merchants travel and mix more, the Founding Record's order is Artificer with some Starwatch, raiders are Hollowed.

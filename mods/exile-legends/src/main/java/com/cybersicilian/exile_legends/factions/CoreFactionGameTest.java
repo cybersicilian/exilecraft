@@ -43,7 +43,7 @@ public final class CoreFactionGameTest {
 
     @GameTest(template = "empty")
     public static void aSwornCharacterIsLeftBeByTheBands(GameTestHelper h) {
-        for (String id : new String[] {"crown", "starwatch", "hollowed", "vigil"}) {
+        for (String id : new String[] {"crown", "starwatch", "hollowed", "vigil", "adherents"}) {
             if (CoreFactions.INSTANCE.get(id).isEmpty()) { h.fail("core faction " + id + " should load"); return; }
         }
         Optional<Faction> people = Factions.INSTANCE.get("exile_legends:hollowed");

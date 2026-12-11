@@ -21,8 +21,9 @@ class PeoplesTest {
 
     @Test
     void everyCultureAndPopulationLoads() {
-        assertEquals(Set.of("settler", "starwatch", "artificer", "hollowed"), PEOPLES.cultures().keySet());
-        assertTrue(PEOPLES.populations().keySet().containsAll(List.of("townsfolk", "merchants", "survivors", "order", "raiders")));
+        assertEquals(Set.of("settler", "starwatch", "artificer", "hollowed", "adherent"), PEOPLES.cultures().keySet());
+        assertTrue(PEOPLES.populations().keySet().containsAll(List.of("townsfolk", "merchants", "survivors", "order", "raiders",
+                "adherents")));
         for (Culture c : PEOPLES.cultures().values()) {
             assertTrue(c.has("given"), c.id() + " has no given names");
             assertTrue(c.has("family"), c.id() + " has no family names");

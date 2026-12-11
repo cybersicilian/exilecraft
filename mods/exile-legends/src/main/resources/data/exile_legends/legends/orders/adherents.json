@@ -1,0 +1,58 @@
+{
+  "_comment": "The Adherents' order line (#2111 mechanism, #2266 content; docs/factions.md § The order lines). Verb: absolve. Five bands: I the pilgrim (walk to a shrine of the faith and speak with its keeper), II a penance (find a wanted soul and absolve them, or give them up to their ruler), III the lens (watch for the Light's return from the far ring and bring the sighting to the order's house), the Director's crisis, IV the confessor (one of the clergy who hears confessions is the Vigil's: expose them, or keep the seal of confession), V the return (keep faith with the Light at Afterlight, or decline). Ranks: Penitent (I), Almoner (II, absolving), Confessor (III), Keeper of the Lens (V, keeping faith). Roles are cast per world by picks (story/OrderCast).",
+  "faction": "adherents",
+  "crisis_band": 4,
+  "beats": [
+    {
+      "band": 1, "key": "pilgrim",
+      "cast": {"PLACE": ["site:SHRINE", "ruin", "seat"]},
+      "steps": [{"verb": "REACH", "target": "PLACE"}, {"verb": "TALK", "target": "PATRON"}],
+      "rewards": [{"kind": "title", "rank": "FRIEND"}]
+    },
+    {
+      "band": 2, "key": "penance",
+      "cast": {"TARGET": ["cadet", "neighbour", "rival"], "LIEGE": ["ruler", "patron"]},
+      "steps": [{"verb": "FIND", "target": "TARGET"}],
+      "choice": [
+        {"key": "absolve", "steps": [{"verb": "TALK", "target": "TARGET"}],
+         "deeds": [{"kind": "FIGURE_ATONED", "subject": "TARGET"}],
+         "rewards": [{"kind": "title", "rank": "WARDEN"}],
+         "standing": {"adherents": 15}},
+        {"key": "denounce", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "PROOF"}],
+         "deeds": [{"kind": "BETRAYER_EXPOSED", "subject": "TARGET"}],
+         "standing": {"adherents": -10, "crown": 10}}
+      ]
+    },
+    {
+      "band": 3, "key": "lens",
+      "cast": {"PLACE": ["ring:3", "far"], "SITE": ["site:ORDER_HOUSE", "seat"]},
+      "steps": [{"verb": "READ", "target": "PLACE"}, {"verb": "REACH", "target": "SITE"}],
+      "rewards": [{"kind": "title", "rank": "CHAMPION"}]
+    },
+    {
+      "band": 4, "key": "confessor",
+      "cast": {"TARGET": ["cadet", "neighbour", "rival"], "LIEGE": ["ruler", "patron"], "PLACE": ["seat"]},
+      "steps": [{"verb": "TALK", "target": "TARGET"}],
+      "choice": [
+        {"key": "expose", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "PROOF"}],
+         "deeds": [{"kind": "BETRAYER_EXPOSED", "subject": "TARGET"}],
+         "standing": {"adherents": 10, "vigil": -20}},
+        {"key": "seal", "steps": [{"verb": "TAKE", "target": "PLACE", "carry": "PROOF"}],
+         "deeds": [{"kind": "PROOF_BURIED", "subject": "PLACE"}],
+         "standing": {"adherents": -5, "vigil": 15}}
+      ]
+    },
+    {
+      "band": 5, "key": "return",
+      "cast": {"PLACE": ["far"], "LIEGE": ["ruler", "patron"]},
+      "steps": [{"verb": "TALK", "target": "LIEGE"}],
+      "choice": [
+        {"key": "keep_faith", "steps": [{"verb": "READ", "target": "PLACE"}],
+         "deeds": [{"kind": "SIDE_TAKEN", "subject": "HOUSE"}],
+         "rewards": [{"kind": "title", "rank": "LEAD"}]},
+        {"key": "decline", "steps": [{"verb": "DELIVER", "target": "LIEGE", "carry": "WARNING"}],
+         "rewards": [{"kind": "standing_loss"}]}
+      ]
+    }
+  ]
+}

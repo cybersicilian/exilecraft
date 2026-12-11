@@ -1,0 +1,666 @@
+{
+  "_comment": "The Adherents, the faith of the returning Light (Ian's card 2026-12-04, docs/places/grand-aester.md, #2266): a liturgical, Greek-sounding voice of light and cleanness (phos, leukos, lychnos), saints' names and devotional house names; pilgrims are often named for the town they walked from. Grand Aester's people and the faith's clergy draw it (population 'adherents'); a few townsfolk of the Settling and Frontier rings keep it. docs/naming.md.",
+  "title": "Adherents",
+  "corpora": {
+    "female": [
+      "Irene",
+      "Theodora",
+      "Photine",
+      "Eudoxia",
+      "Agathe",
+      "Anthousa",
+      "Kallista",
+      "Melania",
+      "Zoe",
+      "Theophane",
+      "Euphemia",
+      "Thekla",
+      "Xenia",
+      "Kassia",
+      "Sophronia",
+      "Hesychia",
+      "Pelagia",
+      "Makrina",
+      "Olympias",
+      "Paraskeve",
+      "Anastasia",
+      "Domna",
+      "Euthymia",
+      "Galene",
+      "Charis",
+      "Elpis",
+      "Phoebe",
+      "Agape",
+      "Myrrhine",
+      "Chrysanthe",
+      "Eulalia",
+      "Theodote",
+      "Kyra",
+      "Marina",
+      "Sophia",
+      "Eugenia",
+      "Philothea",
+      "Thais",
+      "Akakia",
+      "Eupraxia",
+      "Leukippe",
+      "Nymphodora",
+      "Matrona",
+      "Hagne",
+      "Photeine",
+      "Eirene",
+      "Kalliope",
+      "Synkletike",
+      "Theoktiste",
+      "Apollonia"
+    ],
+    "male": [
+      "Theodore",
+      "Anatole",
+      "Kyril",
+      "Photios",
+      "Gregor",
+      "Basil",
+      "Demetrios",
+      "Evander",
+      "Philo",
+      "Nikephoros",
+      "Sophron",
+      "Isidore",
+      "Lukas",
+      "Theophil",
+      "Hilarion",
+      "Kosmas",
+      "Damian",
+      "Stephanos",
+      "Ignatios",
+      "Elias",
+      "Zosimos",
+      "Athanas",
+      "Method",
+      "Symeon",
+      "Lazar",
+      "Prokop",
+      "Eusebios",
+      "Agathon",
+      "Barnabas",
+      "Leontios",
+      "Kallinikos",
+      "Gennadios",
+      "Ephraim",
+      "Akakios",
+      "Pachom",
+      "Gerasimos",
+      "Hesychios",
+      "Onouphrios",
+      "Pamphilos",
+      "Euthymios",
+      "Sabbas",
+      "Theodosios",
+      "Mamas",
+      "Philemon",
+      "Chariton"
+    ],
+    "houses": [
+      "Phosterin",
+      "Lampadas",
+      "Kathareos",
+      "Leukas",
+      "Chrysolamp",
+      "Agathides",
+      "Theophanes",
+      "Hagiorites",
+      "Euphrosyn",
+      "Kalliklos",
+      "Sophronides",
+      "Lychnos",
+      "Eulogos",
+      "Photinos",
+      "Katharides",
+      "Hesperides",
+      "Aglaides",
+      "Myrrhon",
+      "Lampros",
+      "Leukonides",
+      "Kandelas",
+      "Aktinos",
+      "Selaphor",
+      "Thyreos",
+      "Kerygmas",
+      "Eleousa",
+      "Hagnides",
+      "Phanarion",
+      "Stylites",
+      "Doxaras"
+    ],
+    "lands": [
+      "Aester",
+      "Leukadia",
+      "Phanaria",
+      "Lychnis",
+      "Katharos",
+      "Photeia",
+      "Hagnos",
+      "Kalliste",
+      "Aglaia",
+      "Eleusa",
+      "Doxa",
+      "Lampsa",
+      "Selene",
+      "Theophania",
+      "Myrrha",
+      "Akte",
+      "Chrysopolis",
+      "Hesychia",
+      "Euphoria",
+      "Anaphe",
+      "Thyrea",
+      "Photike",
+      "Melaina",
+      "Stylis",
+      "Pharos",
+      "Kandela",
+      "Hagia",
+      "Lykos",
+      "Leuke",
+      "Orthia",
+      "Asteria",
+      "Phaistos",
+      "Thera",
+      "Aigle",
+      "Kerkyra",
+      "Doxara",
+      "Amarynth",
+      "Elpida",
+      "Sophene",
+      "Kallion"
+    ]
+  },
+  "parts": {
+    "given_female": {
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 3,
+          "kind": "list",
+          "corpus": "female"
+        },
+        {
+          "weight": 3,
+          "kind": "markov",
+          "corpus": "female",
+          "order": 2,
+          "min": 4,
+          "max": 10
+        },
+        {
+          "weight": 2,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Phot",
+                "Theo",
+                "Agath",
+                "Leuk",
+                "Chrys",
+                "Kall",
+                "Soph",
+                "Euph",
+                "Hagn",
+                "Lamp",
+                "Myrr",
+                "Kath",
+                "Doxa",
+                "Elp",
+                "Sym",
+                "Anat",
+                "Kyr",
+                "Hes",
+                "Pel",
+                "Mak",
+                "Zos",
+                "Eus",
+                "Ign",
+                "Phil",
+                "Thyr",
+                "Aster",
+                "Lych",
+                "Kand",
+                "Phan",
+                "Gal"
+              ]
+            },
+            {
+              "parts": [
+                "o",
+                "e",
+                "i",
+                "a"
+              ],
+              "chance": 0.35
+            },
+            {
+              "parts": [
+                "a",
+                "e",
+                "ia",
+                "ine",
+                "issa",
+                "eia",
+                "ene",
+                "ike",
+                "ousa",
+                "ippe",
+                "ote",
+                "ais"
+              ]
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "kind": "phonetic",
+          "onsets": {
+            "th": 3,
+            "ph": 2,
+            "k": 3,
+            "l": 2,
+            "s": 2,
+            "m": 2,
+            "n": 1,
+            "d": 1,
+            "g": 1,
+            "ch": 1,
+            "z": 0.5,
+            "p": 1,
+            "x": 0.3
+          },
+          "nuclei": {
+            "a": 3,
+            "e": 3,
+            "i": 3,
+            "o": 3,
+            "eu": 1,
+            "ai": 0.5,
+            "y": 1,
+            "ou": 0.5
+          },
+          "codas": {
+            "s": 3,
+            "n": 2,
+            "r": 2,
+            "l": 1,
+            "k": 1,
+            "m": 1
+          },
+          "endings": {
+            "a": 3,
+            "e": 2,
+            "ia": 2,
+            "ine": 2,
+            "ousa": 1,
+            "ike": 1,
+            "issa": 1
+          },
+          "syllables": {
+            "2": 3,
+            "3": 4,
+            "4": 2
+          },
+          "onset_chance": 0.8,
+          "coda_chance": 0.25
+        }
+      ]
+    },
+    "given_male": {
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 3,
+          "kind": "list",
+          "corpus": "male"
+        },
+        {
+          "weight": 3,
+          "kind": "markov",
+          "corpus": "male",
+          "order": 2,
+          "min": 4,
+          "max": 10
+        },
+        {
+          "weight": 2,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Phot",
+                "Theo",
+                "Agath",
+                "Leuk",
+                "Chrys",
+                "Kall",
+                "Soph",
+                "Euph",
+                "Hagn",
+                "Lamp",
+                "Myrr",
+                "Kath",
+                "Doxa",
+                "Elp",
+                "Sym",
+                "Anat",
+                "Kyr",
+                "Hes",
+                "Pel",
+                "Mak",
+                "Zos",
+                "Eus",
+                "Ign",
+                "Phil",
+                "Thyr",
+                "Aster",
+                "Lych",
+                "Kand",
+                "Phan",
+                "Gal"
+              ]
+            },
+            {
+              "parts": [
+                "o",
+                "e",
+                "i",
+                "a"
+              ],
+              "chance": 0.35
+            },
+            {
+              "parts": [
+                "os",
+                "ios",
+                "on",
+                "as",
+                "ides",
+                "ar",
+                "ios",
+                "eon",
+                "ikos",
+                "ian",
+                "ias",
+                "ophor"
+              ]
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "kind": "phonetic",
+          "onsets": {
+            "th": 3,
+            "ph": 2,
+            "k": 3,
+            "l": 2,
+            "s": 2,
+            "m": 2,
+            "n": 1,
+            "d": 1,
+            "g": 1,
+            "ch": 1,
+            "z": 0.5,
+            "p": 1,
+            "x": 0.3
+          },
+          "nuclei": {
+            "a": 3,
+            "e": 3,
+            "i": 3,
+            "o": 3,
+            "eu": 1,
+            "ai": 0.5,
+            "y": 1,
+            "ou": 0.5
+          },
+          "codas": {
+            "s": 3,
+            "n": 2,
+            "r": 2,
+            "l": 1,
+            "k": 1,
+            "m": 1
+          },
+          "endings": {
+            "os": 4,
+            "ios": 3,
+            "on": 2,
+            "as": 2,
+            "ar": 1,
+            "eon": 1
+          },
+          "syllables": {
+            "2": 3,
+            "3": 4,
+            "4": 2
+          },
+          "onset_chance": 0.8,
+          "coda_chance": 0.25
+        }
+      ]
+    },
+    "family": {
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 3,
+          "kind": "list",
+          "corpus": "houses"
+        },
+        {
+          "weight": 3,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Phot",
+                "Theo",
+                "Agath",
+                "Leuk",
+                "Chrys",
+                "Kall",
+                "Soph",
+                "Euph",
+                "Hagn",
+                "Lamp",
+                "Myrr",
+                "Kath",
+                "Doxa",
+                "Elp",
+                "Sym",
+                "Anat",
+                "Kyr",
+                "Hes",
+                "Pel",
+                "Mak",
+                "Zos",
+                "Eus",
+                "Ign",
+                "Phil",
+                "Thyr",
+                "Aster",
+                "Lych",
+                "Kand",
+                "Phan",
+                "Gal"
+              ]
+            },
+            {
+              "parts": [
+                "o",
+                "e",
+                "i",
+                "a"
+              ],
+              "chance": 0.4
+            },
+            {
+              "parts": [
+                "os",
+                "as",
+                "ides",
+                "anos",
+                "oros",
+                "eon",
+                "ites",
+                "onides",
+                "aras",
+                "inos"
+              ]
+            }
+          ]
+        },
+        {
+          "weight": 1.5,
+          "kind": "derived",
+          "from": "given_male",
+          "forms": {
+            "%s": 1
+          }
+        },
+        {
+          "weight": 1.5,
+          "kind": "markov",
+          "corpus": "houses",
+          "order": 2,
+          "min": 5,
+          "max": 11
+        }
+      ]
+    },
+    "epithet": [
+      "Penitent",
+      "Lamplit",
+      "Unstained",
+      "Patient",
+      "Faithful",
+      "Almoner",
+      "Clean",
+      "Watchful",
+      "Lightward",
+      "Pilgrim",
+      "Absolved",
+      "Mild",
+      "White",
+      "Candled",
+      "Hopeful",
+      "Kneeling",
+      "Gentle",
+      "Lampbearer",
+      "Steadfast",
+      "Shriven"
+    ],
+    "land": {
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 3,
+          "kind": "list",
+          "corpus": "lands"
+        },
+        {
+          "weight": 5,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Phot",
+                "Theo",
+                "Agath",
+                "Leuk",
+                "Chrys",
+                "Kall",
+                "Soph",
+                "Euph",
+                "Hagn",
+                "Lamp",
+                "Myrr",
+                "Kath",
+                "Doxa",
+                "Elp",
+                "Sym",
+                "Anat",
+                "Kyr",
+                "Hes",
+                "Pel",
+                "Mak",
+                "Zos",
+                "Eus",
+                "Ign",
+                "Phil",
+                "Thyr",
+                "Aster",
+                "Lych",
+                "Kand",
+                "Phan",
+                "Gal",
+                "Aest",
+                "Thal",
+                "Ner",
+                "Pyr",
+                "Ost"
+              ]
+            },
+            {
+              "parts": [
+                "o",
+                "e",
+                "i",
+                "a"
+              ],
+              "chance": 0.4
+            },
+            {
+              "parts": [
+                "ia",
+                "eia",
+                "os",
+                "polis",
+                "ike",
+                "ene",
+                "ara",
+                "ion",
+                "issa",
+                "eion",
+                "on",
+                "ane"
+              ]
+            }
+          ]
+        },
+        {
+          "weight": 2,
+          "kind": "markov",
+          "corpus": "lands",
+          "order": 3,
+          "min": 4,
+          "max": 11
+        }
+      ]
+    },
+    "place": {
+      "kind": "derived",
+      "from": "land",
+      "forms": [
+        "%s"
+      ]
+    }
+  },
+  "forms": {
+    "person": {
+      "{given} {family}": 8,
+      "{given} of {place}": 3,
+      "{given} the {epithet}": 1,
+      "{given} {given} {family}": 1
+    }
+  }
+}

@@ -16,6 +16,16 @@ carry questlines.
 | **Peoples** | Deep Ones, Umvuthana, Kobolds, the Hunters' Lodge, the Blood Courts, the Moon Packs (open); Cinder Host, Gleaning (locked); the Hush (not a people) | Standing with towns, envoys, recruits, bargains, kin races | [mob-uses-and-factions.md](mob-uses-and-factions.md) § 4, [characters.md](characters.md) § The factions' races |
 | **The spine's dead** | The order of artificers, the Vigil's dead, Kaplan's colliers, the Archon and his Eleven | Never joined. They are what the order lines uncover | [lore/history.md](lore/history.md) |
 
+**The fifth: the Adherents** (Ian's card, 2026-12-04; [places/grand-aester.md](places/grand-aester.md),
+[#2266](https://github.com/cybersicilian/exilecraft/issues/2266)). The faith of the returning Light, seated at Grand
+Aester; their answer is **keep faith with it** (the Light will come back for those who kept clean), their verb
+*absolve*: confession, a penance and a pardon through the crime system's pardon. Joined freely like the Crown. The
+Vigil hides among their clergy, so the Adherents' band-IV beat is finding that one confessor is the Vigil's. Ranks:
+Penitent (confession), Almoner (sanctuary), Confessor (absolve another), Keeper of the Lens (lead). Data:
+`legends/core_factions/adherents.json`, `legends/orders/adherents.json` (I the pilgrim, II a penance, III the lens,
+the Director's crisis, IV the confessor, V the return); names in their own voice (`naming/cultures/adherent.json`).
+The city, the basilica and the pardon's wiring stay with #2266; the rank powers with the other factions' (#3306).
+
 The procedural layer underneath, realms' houses, baronies and kingdoms ([realms.md](realms.md)), stays procedural.
 The Crown is the realm ledger's kingdom in the Settling ring, so its rulers and crisis come from that world's history.
 

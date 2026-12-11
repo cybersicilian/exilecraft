@@ -158,6 +158,9 @@ class OrderBeatsTest {
     @Test
     void theFilesReadAndABadOneIsRefused() {
         CORE.forEach(f -> assertEquals(f, read(f).faction()));
+        // The Adherents (#2266): read and checked here; their line is cast once Grand Aester's house is in the ledger.
+        assertEquals("adherents", read("adherents").faction());
+        assertEquals(Map.of("adherents", 10, "vigil", -20), read("adherents").standing("story.order.adherents.confessor.expose"));
         assertThrows(IllegalArgumentException.class, () -> OrderBeats.parse("""
                 {"faction": "x", "beats": [
                   {"band": 1, "key": "a", "steps": [{"verb": "TALK", "target": "PATRON"}]},

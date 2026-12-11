@@ -12631,3 +12631,20 @@ docs/languages.md). Defaults applied; each is easy to change in data:
   calendar day (`exile-rules` `calendar/StarfallNights`), so no state is saved and every `/time add` replays the same
   nights; it runs through `StarfallNight`'s one code path (streaks, a few fallen stars, O19 till dawn). Overrule by
   changing `StarfallNights.ONE_IN`.
+
+## The Adherents in scope as the fifth core faction (2026-12-11, #2266, agent default)
+
+The plan row "Decide whether Grand Aester's fifth faction is in scope" already leaned yes: Ian's card of 2026-12-04
+(§ Structures from models, item 3) made the Adherents a fifth core faction with the Vigil inside it. Default: **in
+scope as data now; the city waits.** Defaults under README rule 10; Ian can overrule any.
+
+- **Data now:** `legends/core_factions/adherents.json` (ranks Penitent, Almoner, Confessor, Keeper of the Lens; powers
+  `confession`, `sanctuary`, `absolve`, `lens_keeper`, standing 0/20/45/70 like the others) and
+  `legends/orders/adherents.json` (I the pilgrim to a shrine, II a penance: absolve a wanted soul or denounce them,
+  III the lens: a sighting from the far ring, the Director's crisis, IV the confessor who is the Vigil's: expose
+  (Adherents +10, Vigil -20) or keep the seal (Adherents -5, Vigil +15), V the return: keep faith (lead) or decline).
+- **Their names are a sixth voice** (`naming/cultures/adherent.json`): liturgical, Greek-sounding, so they read
+  apart from the Artificers' Latin and the Starwatch's liquids. Population `adherents` for Grand Aester and the
+  clergy; 5 in the Settling and Frontier rings' townsfolk weights, where the pilgrim roads run.
+- **Waits for #2266's build:** the capital, the basilica, the pardon wiring and the rank powers (with #3306's
+  wiring). The line is not cast in OrderBeatsTest's five-house world until Grand Aester's house is in the ledger.
