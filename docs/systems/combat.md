@@ -1,0 +1,58 @@
+# System: combat and weapons (guns, Tinkers, explosives, accessories, implants)
+
+Owner lane: s-combat (2026-12-11). Plan rows: `docs/progression/plan-100.csv`, Kind=System, this Item (52% when the
+push began).
+
+## What it is
+
+How the player fights and what they fight with.
+
+- **Archetypes** ([combat-classes.md](../progression/combat-classes.md)): melee, ranged, magic and summoning, with the
+  Rogue, Healer, Bard and Sentinel roles; no class pick, you are what you hold. Fight skills: Warrior, Sentinel,
+  Archery, Gunnery, Channeling, Throwing, Siegecraft.
+- **Weapons are Tinkers** (Exile Tinkers, `mods/exile-tinkers`): the class tool types (sling, quarterstaff, mace,
+  throwing knife, chakram, whips, flail, repeater), trophy parts per boss, prefabs and legendaries. Materials and the
+  anvil belong to the forging lane ([forging.md](forging.md)).
+- **Guns** ([guns-and-brewing.md](../guns-and-brewing.md), [gun-forms.md](../gun-forms.md)): Iron's Arms and Create:
+  Gunsmithing guns put together from Tinkers barrel, lock and stock on the assembly bench; houses, forms and relics;
+  modifiers at the vise. **Ammo and turrets** ([ammo-and-turrets.md](../ammo-and-turrets.md)): worn ammo slots, ammo
+  stores, charge cells, the arrow turret and fire control on Create Big Cannons. Superb Warfare for base defence, its
+  perks as vise modifiers (`docs/warfare.md`).
+- **Explosives** ([explosives.md](../explosives.md)): thirteen thrown charges, casings, black powder by ratio,
+  Siegecraft's Fuse Lore and Mines (Exile Core `explosive/`).
+- **Accessories** ([accessories.md](../accessories.md)): one generic pool of 3 to 6 slots, back, spellbook, shield, ammo
+  and kind slots; affixes, combinations, class accessories.
+- **Implants** ([implants.md](../implants.md)): Core's per-part implant slots scaled by limb health, the frame, the
+  mirror; CelesTech's implants read Core's body.
+- **Moves**: the one dodge (Monster Expansion's roll, Agility-gated, stamina cost, #325/#1474), parry windows.
+
+Not this lane: bosses and their fights, the loot rework and heirloom stats (#3287), Avaritia/Draconic gear (#3244-#3246,
+Antigravity), Tinkers materials, forging and gems (forging lane), skills' perk tally (skills lane).
+
+## 100% means
+
+| # | Outcome | Status |
+| --- | --- | --- |
+| 1 | Every archetype has a weapon form or trophy part every third act; class tool types, trophy parts and class accessories built (#542, #2488, #543, #2985) | Built (issues closed), not compiled or seen. Class accessories' 16 px sprites owed (**Art**, after Dec 15) |
+| 2 | Guns: bench assembly from Tinkers parts, houses, forms, relics, form sprites (#727, #728) | Built, not seen. **Ian's build**: build a gun at the vise, fire each ammo kind and a turret in a client (#2489) |
+| 3 | Superb Warfare perks as vise modifiers (#609) | Mapping written, ~25 modifiers unbuilt (epic). Agent work, open |
+| 4 | Ammo slots, ammo stores, charge cells, turrets, fire control, turret cards (#460, #1173, #1924) | Built, not seen. **Ian's build** (#2489) |
+| 5 | Explosives: thirteen charges, casings, black powder, Fuse Lore, Mines, GameTests (#1956, #1957) | Built, not compiled. Left for later: Fuse Sight, Snip, Hot Potato, wired trigger, Defuse/Breaching/Undermine (need raiders' charges) |
+| 6 | Accessories: one pool, kind slots, worn shield, affixes, combinations | Built. Boot log shows Curios "slot type not registered" errors for `curio` and the cut per-kind slots with the Accessories compat layer on (#3317): **Ian's client look** that the pool shows and takes a ring |
+| 7 | Implants: Core slots, frame, mirror, CelesTech on Core's body (#240, #939, #2967) | Built, mirror uncompiled. **Ian's calls**: placeholders keep or cut (#2969), mana implants follow it (#2990). Frame slots (#2968): default applied, see Log. **Ian's build**: fit, read and take off a servo at the mirror (#2967) |
+| 8 | The one dodge: roll gated by Agility, costs stamina (#3259) | Landed, not compiled. **Ian's build**: three OneDodge GameTests (#3259) |
+| 9 | Celestisynth's eight weapons as Tinkers prefabs (#1454) | Not started. Agent work, open |
+| 10 | Compiled and seen: Tinkers GameTests pass (#2920), the Shallow Grave boon played (#3291) | **Ian's build/play** |
+
+The last 20% of every coded outcome is Ian's build: compiled and seen in a game. All code in this lane is uncompiled.
+
+## Questions for Ian
+
+- #2969: Core's placeholder implants (optic lens, regulator, servo) overlap CelesTech: (a) cut, (b) keep each with its
+  own verb, sprite and recipe, (c) cut and reuse core.json for #2990's mana implants.
+- #2599: artefact verb overlaps (Ashen Sling, Mirror Bow, Count Staff, temporary summons).
+- #3291: is rising beside a boss arena (or in the Recurrence) too strong for the Shallow Grave?
+
+## Log
+
+- 2026-12-11: system doc written.
