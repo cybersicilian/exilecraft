@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 07:24 MST, by codex-mcp-client: Verified all 18 dye plants reach their assigned brews; changed Starwort from spell power to mana restoration and added a saved-road coverage check. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 08:25 MST, by me: Added initial DF yardstick and synthetic XML test for #1665. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -242,12 +242,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-11 08:25 MST** · me · `h-81aedc` — Added initial DF yardstick and synthetic XML test for #1665. **Next:** Obtain a real Legends export with Ian approval for any DF download; validate schema and comparison, then file confirmed gaps as realm issues.
 - **2026-12-11 07:24 MST** · codex-mcp-client · `h-0874b8` — Verified all 18 dye plants reach their assigned brews; changed Starwort from spell power to mana restoration and added a saved-road coverage check. **Next:** Alchemy gameplay verification remains on #1955; no game was launched.
 - **2026-12-11 05:52 MST** · claude-code · `h-1cec41` — #1425 artifacts: the parts library's contract (ArtLibrary ids, 357 required parts, library.txt kept equal by ArtSpriteTest), a pure sprite assembler (ArtSprite: stack bottom first, overlays clipped to the ink beneath, missing material parts reported, never re… **Next:** #3288 pack material table (pure Java); #3285 draw the parts library by inpainting each part on a base per form (codex credits back 2026-12-15, or PixelLab inpaint); #3286 compile Exile Legends and ad… **Issues:** opened #3285, #3286, #3287, #3288, #3289.
 - **2026-12-11 05:13 MST** · claude-code (after me, codex-mcp-client) · `h-7170b9` — #1515 gem staves built (unbuilt, unbooted): exile_tinkers:gem_staff is a Tinkers tool (new jewel_setting part on head stats + wand shaft) built at the assembly bench by Tinkers' tool-building recipe, with one socket, its own held loot category (jewel/GemStaff… **Next:** #1515: build exile-tinkers (build.py, when Ian asks), run runGameTestServer -PwithSpells for GemStavesGameTest, then cast a firebolt and swap to icicle in a dev client.
-- **2026-12-11 05:05 MST** · claude-code (after codex-mcp-client) · `h-e6b53a` — #907: replaced the remaining progression approximations with real triggers (d9107868 on main, not compiled). **Next:** Build exile-core, exile-compat and exile-frontier when Ian asks for a build, then check each trigger in the dev client: a Harmonizer tuning sour ground, a train ridden between two towns, levitite pla… **Issues:** opened #3283.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-11 04:29 MST** · me · `h-8af29f` — Recognize photograph bounty proof on the board and tracker; corrected progression note. **Next:** Implement sketch proof and run BountyGameTest; Gradle wrapper lock denied by sandbox.
+- **2026-12-11 05:05 MST** · claude-code (after codex-mcp-client) · `h-e6b53a` — #907: replaced the remaining progression approximations with real triggers (d9107868 on main, not compiled). **Next:** Build exile-core, exile-compat and exile-frontier when Ian asks for a build, then check each trigger in the dev client: a Harmonizer tuning sour ground, a train ridden between two towns, levitite pla… **Issues:** opened #3283.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
