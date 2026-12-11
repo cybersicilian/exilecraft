@@ -379,12 +379,63 @@ compost = json.loads(COMPOST.read_text()) if COMPOST.exists() else {"replace": F
 compost["values"][i("reindeer_lichen")] = {"chance": 0.5}
 w("data/neoforge/data_maps/item/compostables.json", compost)
 
+# Termite Savanna refractory clay (#3274): harvested from cathedral mounds (terracotta/packed mud in Termite Savanna)
+# and Wilder Nature termite mounds; fires 2:1 into Tinkers seared bricks in a kiln (no grout) and yields 4 fireclay
+# balls per 2 clay.
+w(f"assets/{NS}/models/item/termite_clay.json", {
+    "_comment": "Stand-in until ChatGPT item draft (#3315).",
+    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/clay_ball"}})
+_NO_SILK = {"condition": "minecraft:inverted", "term": {"condition": "minecraft:match_tool", "predicate": {
+    "predicates": {"minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}}
+w(f"data/{NS}/loot_table/gameplay/termite_clay_mound.json", {
+    "type": "minecraft:block",
+    "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+               "entries": [{"type": "minecraft:item", "name": i("termite_clay"),
+                            "functions": [
+                                {"function": "minecraft:set_count",
+                                 "count": {"type": "minecraft:uniform", "min": 2.0, "max": 4.0}},
+                                {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune",
+                                 "formula": "minecraft:uniform_bonus_count", "parameters": {"bonusMultiplier": 1}}]}],
+               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+w(f"data/{NS}/loot_table/gameplay/termite_clay_cathedral.json", {
+    "type": "minecraft:block",
+    "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+               "entries": [{"type": "minecraft:item", "name": i("termite_clay"),
+                            "functions": [{"function": "minecraft:set_count",
+                                           "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]}],
+               "conditions": [
+                   {"condition": "minecraft:survives_explosion"},
+                   {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune",
+                    "chances": [0.35, 0.45, 0.6, 0.75]}]}]})
+w(f"data/{NS}/loot_modifiers/termite_clay_mound.json", {
+    "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "wildernature"}],
+    "type": "neoforge:add_table",
+    "conditions": [
+        {"condition": "neoforge:loot_table_id", "loot_table_id": "wildernature:blocks/termite_mound"},
+        _NO_SILK],
+    "table": f"{NS}:gameplay/termite_clay_mound"})
+w(f"data/{NS}/loot_modifiers/termite_clay_cathedral.json", {
+    "type": "neoforge:add_table",
+    "conditions": [
+        {"condition": "minecraft:any_of", "terms": [
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:blocks/terracotta"},
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:blocks/red_terracotta"},
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:blocks/packed_mud"}]},
+        {"condition": "minecraft:location_check", "predicate": {"biomes": i("termite_savanna")}},
+        _NO_SILK],
+    "table": f"{NS}:gameplay/termite_clay_cathedral"})
+w(f"data/{NS}/exile/kiln_firing/termite_clay.json", {
+    "_comment": "Termite clay (#3274): fires directly into 2 Tinkers seared bricks per lump in a kiln (no grout).",
+    "entries": [{"input": i("termite_clay"), "result": "tconstruct:seared_brick", "count": 2,
+                 "ticks": 12000, "energy": 1600}]})
+merge_tag("item", "exile_core:pottery/firable", [i("termite_clay")])
+
 # Named sites of the far rings' landforms (#1663): the settler voice's forms are in geography/voices.json.
 LANG = {f"block.{NS}.peat": "Peat", f"block.{NS}.gorse": "Gorse",
         f"block.{NS}.reindeer_lichen": "Reindeer Lichen",
         f"item.{NS}.gorse_sprig": "Gorse Sprig", f"item.{NS}.gorse_faggot": "Gorse Faggot",
         f"item.{NS}.pine_resin": "Pine Resin", f"item.{NS}.pitch": "Pitch",
-        f"item.{NS}.oak_gall": "Oak Gall",
+        f"item.{NS}.oak_gall": "Oak Gall", f"item.{NS}.termite_clay": "Termite Clay",
         f"{NS}.site.tepui": "Tepui", f"{NS}.site.lava_skylight": "Lava skylight",
         f"{NS}.site.titan_bones": "Titan's bones"}
 import sys  # noqa: E402

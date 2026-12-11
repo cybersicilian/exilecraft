@@ -20313,6 +20313,7 @@
 ["nature","exile_wilderness:gorse_faggot","Gorse Faggot","item",1,"Four Gorse Sprigs (2x2)","keep","","","",""],
 ["nature","biome:exile_wilderness:tepui","Tepui","biome",3,"Frontier ring; palette-only on Terralith jungle mountains ground (slot_sharing like)","keep","","","",""],
 ["nature","biome:exile_wilderness:termite_savanna","Termite Savanna","biome",3,"Frontier ring; palette-only on Blooming Nature baobab savanna ground","keep","","","",""],
+["nature","exile_wilderness:termite_clay","Termite Clay","item",3,"Broken from Wilder Nature termite mounds (2-4) or cathedral mound terracotta/packed mud in Termite Savanna (35%, 1-2)","keep","","","",""],
 ["nature","biome:exile_wilderness:cactus_forest","Cactus Forest","biome",3,"Frontier ring; palette-only on savanna plateau ground","keep","","","",""],
 ["nature","biome:exile_wilderness:cork_dehesa","Cork Dehesa","biome",3,"Frontier ring; palette-only on Terralith hot shrubland ground","keep","","","",""],
 ["nature","biome:exile_wilderness:polygon_tundra","Polygon Tundra","biome",5,"Hardlands ring; palette-only on Terralith steppe ground","keep","","","",""],

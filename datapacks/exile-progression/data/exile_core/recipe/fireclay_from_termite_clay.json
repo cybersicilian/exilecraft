@@ -1,0 +1,26 @@
+{
+  "_comment": "Termite clay mixes with sand into 4 TFMG fireclay balls (#3274): rich refractory clay from Termite Savanna cathedral mounds.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:termite_clay"
+    },
+    {
+      "item": "exile_wilderness:termite_clay"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "result": {
+    "id": "tfmg:fireclay_ball",
+    "count": 4
+  }
+}

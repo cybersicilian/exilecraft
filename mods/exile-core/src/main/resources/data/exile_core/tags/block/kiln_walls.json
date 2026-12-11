@@ -9,6 +9,7 @@
     "minecraft:deepslate_bricks",
     "minecraft:cracked_deepslate_bricks",
     "#minecraft:terracotta",
+    "#exile_core:refractory_walls",
     "exile_core:kiln_hatch",
     "#exile_core:machine_cores"
   ]

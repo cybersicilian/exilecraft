@@ -7,6 +7,7 @@
     "minecraft:nether_bricks",
     "minecraft:polished_blackstone_bricks",
     "#exile_core:machine_cores",
+    "#exile_core:refractory_walls",
     {
       "id": "tconstruct:seared_bricks",
       "required": false

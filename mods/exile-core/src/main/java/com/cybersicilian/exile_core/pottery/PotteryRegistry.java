@@ -60,6 +60,8 @@ public final class PotteryRegistry {
     public static final TagKey<Block> CHARCOAL_LOGS = blockTag("pottery/charcoal_pit_logs");
     /** What a built kiln's chamber is walled with (the hatch counts as wall). */
     public static final TagKey<Block> KILN_WALLS = blockTag("kiln_walls");
+    /** High-grade refractory linings (#3274): seared/fireproof bricks and termite mounds; cuts kiln fuel need by 25%. */
+    public static final TagKey<Block> REFRACTORY_WALLS = blockTag("refractory_walls");
 
     // --- data component ---
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Molten>> MOLTEN =

@@ -57,6 +57,12 @@ public final class RingBlocks {
     public static final DeferredItem<Item> OAK_GALL = WildBlocks.ITEMS.registerSimpleItem("oak_gall");
 
     /**
+     * Termite Savanna refractory clay (#3274): harvested from cathedral mounds and termite mounds; fires 2:1 into
+     * Tinkers seared bricks in a kiln (no grout) and yields 4 fireclay balls per 2 clay.
+     */
+    public static final DeferredItem<Item> TERMITE_CLAY = WildBlocks.ITEMS.registerSimpleItem("termite_clay");
+
+    /**
      * Lichen Woodland reindeer lichen (#3270): pale grey-green carpet-like ground cover; crushes to purple dye
      * (orchil) and feeds grazing livestock as winter fodder.
      */
