@@ -346,7 +346,7 @@ System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (a
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),Draw the 357-part artifact library by inpainting (after 12-15),#3285
 System,Magic: the Resonant Art,48,Your call,Rule on Spellcraft named cards and scrolls,#3041
 System,Magic: the Resonant Art,48,Your call,"Finish holy and blood school foci, constructs and pages",#1831
-System,Magic: the Resonant Art,48,Your call,Decide whether Thaumcraft's ideas land or are cut,#2507
+System,Magic: the Resonant Art,48,Claude lane,Ian ruled land (2026-12-06); Backlash 9cbb2829 and Scan a63252d9 landed uncompiled; seeps and taps left; Warp cut by default,#2507
 System,Magic: the Resonant Art,48,Your call,Rule on mana implants for Iron's attributes,#2990
 System,Magic: the Resonant Art,48,Antigravity,"Fix the 7 -PwithMagic GameTest failures (scribe's table XP, lantern face, basin brew)",#2922
 System,Magic: the Resonant Art,48,Antigravity,Gem staves: staff jewel plan picks a school's bolt; fill resonant_settings,#1515

@@ -12699,3 +12699,14 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   losses leave dust. Grinding the heart shatters any stone into gem dust.
 - **Skill.** Step, rose and brilliant need Gemcutting 45 (the doc names step and rose; brilliant, above them, is
   gated the same).
+
+## thaumaturgy (#2507, docs/progression/thaumaturgy.md, magic lane 2026-12-11)
+
+1. **Warp: cut (thaumaturgy.md § 5 default).** The eldritch school leaves no lasting mark on its caster; Backlash on
+   the place is magic's only bill. Options were (a) cut, (b) a mark salt lines don't clear, cured by a Hollowed or
+   Vigil rite. Default applied: (a). Ian can still pick (b) on #2507.
+2. **Scan fills no Chart square.** The draft had a first scan fill an element's square; that would take the flame
+   test's and the hand's Chemistry firsts away. Default applied: the lens shows the flame colours only and pays Arcana
+   once per thing.
+3. **Steady is one flat amount.** Every finished apparatus craft makes 12 Backlash unless eight salt lines lie within
+   3 blocks; no instability-by-tier table and no spoiled output until play shows the flat bill is too soft.
