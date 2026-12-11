@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/natural_arch",
+  "features": "exile_wilderness:natural_arch",
+  "step": "local_modifications"
+}

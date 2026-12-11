@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/fairy_ring",
+  "features": "exile_wilderness:fairy_ring",
+  "step": "vegetal_decoration"
+}

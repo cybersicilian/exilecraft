@@ -1,0 +1,58 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "arch",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 7,
+      "max_inclusive": 11
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 8,
+      "max_inclusive": 14
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:sandstone"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:red_sandstone"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:smooth_sandstone"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:terracotta"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:orange_terracotta"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.08,
+    "site": "natural_arch"
+  }
+}

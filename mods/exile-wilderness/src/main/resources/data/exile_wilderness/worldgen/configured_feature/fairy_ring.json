@@ -1,0 +1,44 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "ring",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "height": 1,
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:grass_block"
+      }
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:podzol"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:brown_mushroom"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:red_mushroom"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.7,
+    "inner_chance": 0.3,
+    "site": "fairy_ring"
+  }
+}
