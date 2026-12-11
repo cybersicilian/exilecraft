@@ -12535,3 +12535,17 @@ data room in `room_types.json` with one verb through the room-verb table (#3198)
   ranks onto existing `exile_tinkers` Tinkers prefabs plus faction non-gear supplies (Crown: banners, lanterns,
   Warrior/Heavy/Divine; Starwatch: spyglasses, clocks, Robe/Moonweave/Silkweave; Hollowed: black banners, bells,
   Bone/Athame/Wither/Duskrend/Shattercry; Vigil: candles, cipher books, bells, Bogshade/Ghostveil/Bloomwrap/Ghost/Dread).
+
+## Hollowed oath ways, Hollow Spire sigil hall, and order-line title adapter (2026-12-11, #3308, agent defaults)
+
+- **All three Hollowed oath ways in `CoreFactionHooks.way`.** `KINSHIP` (empty-hand sneak-use while Illager-kin),
+  `DEFECTOR` (empty-hand sneak-use with an `exile_frontier:hollowed_defector` townsperson within 16 blocks), and
+  `BARGAIN` (handing an evoker a totem of undying).
+- **Hollow Spire place check.** Whenever `exile_wilderness:capital_hollowed` is registered and the world generates
+  structures (`spireRequired`), `BARGAIN` requires standing inside `capital_hollowed` within 12 blocks of the Hollow
+  Spire's chiseled polished blackstone sigil and polished blackstone bricks (`atHollowSpire`). In flat GameTest worlds
+  without Exile Wilderness, `spireRequired` is false so existing tests keep running while the `#3308` test exercises
+  `way(..., requireSpire = true)` directly.
+- **In-game order-line adapter (`OrderLineAdapter`).** Loads `legends/orders/*.json` via `OrderBeats.parse`;
+  `completeBeat` and `applyRewards` forward titled beats to `CoreFactionHooks.title`, apply standing gifts and
+  cross-faction ending shifts to `CoreStandingData`, and mark each completed beat per character so it awards once.

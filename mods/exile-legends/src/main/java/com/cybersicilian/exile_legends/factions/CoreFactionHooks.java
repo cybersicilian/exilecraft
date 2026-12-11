@@ -8,20 +8,26 @@ import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
+import com.cybersicilian.exile_legends.folk.Towns;
 import com.cybersicilian.exile_legends.realm.RealmRumours;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,6 +39,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -41,21 +49,27 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * The core factions in the world (#2112, #3306, #3307, docs/factions.md § Joining and ranks): loads
- * {@link CoreFactions}, swears a character to a faction locked to towns (the Hollowed), lets its bands spare the sworn
- * ({@link #sworn}, read by {@link FactionHooks}'s kin rule), takes standing from a sworn character who kills one of
- * their own, gives an order line's titles their rank and standing ({@link #title}), checks rank powers ({@link #has}),
- * rallies and enlists Hollowed bands for Raider/Captain/Warlord's Hand, delivers Starwatch and Vigil dispatches by
- * letter, gates each faction quartermaster's wares in {@link TownShop} by the buyer's held rank, and writes each
- * standing and rank in the Ledger's Diary.
+ * The core factions in the world (#2112, #3306, #3307, #3308, docs/factions.md § Joining and ranks): loads
+ * {@link CoreFactions} and {@link OrderLineAdapter}, swears a character to a faction locked to towns (the Hollowed),
+ * lets its bands spare the sworn ({@link #sworn}, read by {@link FactionHooks}'s kin rule), takes standing from a
+ * sworn character who kills one of their own, gives an order line's titles their rank and standing ({@link #title}),
+ * checks rank powers ({@link #has}), rallies and enlists Hollowed bands for Raider/Captain/Warlord's Hand, delivers
+ * Starwatch and Vigil dispatches by letter, gates each faction quartermaster's wares in {@link TownShop} by the
+ * buyer's held rank, and writes each standing and rank in the Ledger's Diary.
  *
- * <p>Swearing, until the Hollow Spire stands: sneak and use a member of the people with an empty hand while kin of them
- * (Illager kinship), or hand one of the faction's {@code bargain} takers its {@code bargain} item (a bargain). The
- * defector's way (#557) is not wired yet.
+ * <p>Swearing to the Hollowed (#3308): sneak and use a member with an empty hand while Illager-kin ({@code KINSHIP}),
+ * walk in beside the Hollowed Defector ({@code exile_frontier:hollowed_defector}, {@code DEFECTOR}), or hand an evoker
+ * a totem of undying ({@code BARGAIN}) in the Hollow Spire's sigil hall ({@code exile_wilderness:capital_hollowed},
+ * enforced whenever the citadel structure is registered in a structure-generating world).
  */
 public final class CoreFactionHooks {
     /** Standing a sworn character loses for killing one of their own people (struck first or not). */
     public static final int KILLED_KIN = 10;
+    /** Specialist id of the Hollowed Defector (#557, #3308). */
+    public static final String DEFECTOR_SPECIALIST = "exile_frontier:hollowed_defector";
+    /** Hollowed citadel structure holding the Hollow Spire and its sigil hall (docs/capitals.md, #3308). */
+    public static final ResourceKey<Structure> HOLLOW_SPIRE = ResourceKey.create(Registries.STRUCTURE,
+            ResourceLocation.fromNamespaceAndPath("exile_wilderness", "capital_hollowed"));
     /** Power ids named in {@code legends/core_factions/*.json} (#3306). */
     public static final String TOLLS_WAIVED = "tolls_waived",
             ROAD_WARDEN = "road_warden",
@@ -83,12 +97,17 @@ public final class CoreFactionHooks {
     private static final int LETTER_CHECK_TICKS = 200;
     private static final double RALLY_RANGE = 24.0;
     private static final double WARLORD_MUSTER_RANGE = 16.0;
+    private static final double DEFECTOR_RANGE = 16.0;
+    private static final int SIGIL_REACH = 12;
 
     private CoreFactionHooks() {
     }
 
     public static void register(IEventBus game) {
-        game.addListener((AddReloadListenerEvent e) -> e.addListener(CoreFactions.INSTANCE));
+        game.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(CoreFactions.INSTANCE);
+            e.addListener(OrderLineAdapter.INSTANCE);
+        });
         game.addListener(CoreFactionHooks::onInteract);
         game.addListener(CoreFactionHooks::onDeath);
         game.addListener(CoreFactionHooks::onDamage);
@@ -237,7 +256,7 @@ public final class CoreFactionHooks {
             if (!enlistBand(level, player, mob, people.get())) Cue.no(player, member, Why.TURNED);
             return;
         }
-        Optional<CoreFaction.Oath> way = way(player, people.get(), core.get(), type, hand);
+        Optional<CoreFaction.Oath> way = way(level, player, people.get(), core.get(), member, hand, spireRequired(level));
         if (way.isEmpty()) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -250,19 +269,74 @@ public final class CoreFactionHooks {
         Cue.done(level, member.blockPosition());
     }
 
-    /** The way this character can swear here: kinship with an empty hand, or the faction's bargain in hand. */
-    static Optional<CoreFaction.Oath> way(Player player, Faction people, CoreFaction core, String member, ItemStack hand) {
+    /**
+     * The way this character can swear here (#3308): kinship with an empty hand, walking in beside the Hollowed
+     * Defector ({@link #DEFECTOR_SPECIALIST}) with an empty hand, or the faction's bargain in hand (requiring the
+     * Hollow Spire's sigil hall when {@code requireSpire} is true).
+     */
+    static Optional<CoreFaction.Oath> way(ServerLevel level, Player player, Faction people, CoreFaction core,
+                                          LivingEntity member, ItemStack hand, boolean requireSpire) {
         if (hand.isEmpty() && core.oaths().contains(CoreFaction.Oath.KINSHIP) && FactionHooks.kin(player, people)) {
             return Optional.of(CoreFaction.Oath.KINSHIP);
+        }
+        if (hand.isEmpty() && core.oaths().contains(CoreFaction.Oath.DEFECTOR) && defectorNear(level, player, member)) {
+            return Optional.of(CoreFaction.Oath.DEFECTOR);
         }
         if (!hand.isEmpty() && core.oaths().contains(CoreFaction.Oath.BARGAIN)) {
             Optional<CoreFactions.Bargain> b = CoreFactions.INSTANCE.bargain(core);
             String item = BuiltInRegistries.ITEM.getKey(hand.getItem()).toString();
-            if (b.isPresent() && b.get().with().contains(member) && b.get().item().equals(item)) {
-                return Optional.of(CoreFaction.Oath.BARGAIN);
+            if (b.isPresent() && b.get().with().contains(type(member)) && b.get().item().equals(item)) {
+                if (!requireSpire || atHollowSpire(level, member.blockPosition())) {
+                    return Optional.of(CoreFaction.Oath.BARGAIN);
+                }
             }
         }
         return Optional.empty();
+    }
+
+    /** Whether a Hollowed Defector townsperson ({@link #DEFECTOR_SPECIALIST}) walks in beside the player or member. */
+    static boolean defectorNear(ServerLevel level, Player player, LivingEntity member) {
+        MinecraftServer server = level.getServer();
+        for (TownspersonEntity e : level.getEntitiesOfClass(TownspersonEntity.class,
+                member.getBoundingBox().inflate(DEFECTOR_RANGE), LivingEntity::isAlive)) {
+            if (e.distanceToSqr(player) > DEFECTOR_RANGE * DEFECTOR_RANGE
+                    && e.distanceToSqr(member) > DEFECTOR_RANGE * DEFECTOR_RANGE) continue;
+            if (Towns.find(server, e.getUUID())
+                    .map(f -> DEFECTOR_SPECIALIST.equals(f.person().specialist)).orElse(false)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Whether a world enforces the Hollow Spire place check for bargains: true whenever the Hollowed citadel
+     * structure ({@link #HOLLOW_SPIRE}) is registered and this world generates structures.
+     */
+    static boolean spireRequired(ServerLevel level) {
+        return level.getServer().getWorldData().worldGenOptions().generateStructures()
+                && level.registryAccess().registryOrThrow(Registries.STRUCTURE).containsKey(HOLLOW_SPIRE);
+    }
+
+    /**
+     * Whether {@code pos} stands in the Hollow Spire's sigil hall: inside {@link #HOLLOW_SPIRE} beside its chiseled
+     * blackstone sigil when the citadel structure is registered, else beside a chiseled blackstone sigil framed in
+     * polished blackstone bricks (for flat GameTest worlds without Exile Wilderness).
+     */
+    static boolean atHollowSpire(ServerLevel level, BlockPos pos) {
+        boolean hasCapital = level.registryAccess().registryOrThrow(Registries.STRUCTURE).containsKey(HOLLOW_SPIRE);
+        if (hasCapital && !level.structureManager().getStructureWithPieceAt(pos, h -> h.is(HOLLOW_SPIRE)).isValid()) {
+            return false;
+        }
+        boolean sigil = false, bricks = false;
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-SIGIL_REACH, -4, -SIGIL_REACH),
+                pos.offset(SIGIL_REACH, 8, SIGIL_REACH))) {
+            var state = level.getBlockState(p);
+            if (state.is(Blocks.CHISELED_POLISHED_BLACKSTONE)) sigil = true;
+            else if (state.is(Blocks.POLISHED_BLACKSTONE_BRICKS)) bricks = true;
+            if (sigil && bricks) return true;
+        }
+        return false;
     }
 
     /** A sworn character who kills one of their own people stands the worse with the faction. */

@@ -2,9 +2,11 @@ package com.cybersicilian.exile_legends.factions;
 
 import com.cybersicilian.exile.rules.order.CoreFaction;
 import com.cybersicilian.exile.rules.story.Reward;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.ExileLegends;
@@ -17,6 +19,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +27,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -169,6 +173,83 @@ public final class CoreFactionGameTest {
             h.fail("Warden of a Road should unlock rank-2 wares (lantern)"); return;
         }
         MockPlayers.leave(buyer);
+        h.succeed();
+    }
+
+    /** #3308: all three Hollowed oath ways swear, Hollow Spire gates bargains, and completed order beats raise rank. */
+    @GameTest(template = "empty")
+    public static void allThreeHollowedOathsAndOrderLineTitleRaiseRank(GameTestHelper h) {
+        CoreFaction hollowed = CoreFactions.INSTANCE.get("hollowed").orElseThrow();
+        Faction people = Factions.INSTANCE.get(hollowed.people()).orElseThrow();
+        CoreStandingData standing = CoreStandingData.get(h.getLevel().getServer());
+
+        // 1. Kinship: empty-hand sneak-use on a Pillager as an Illager-kin character.
+        ServerPlayer kin = MockPlayers.join(h, "hollowed_kin");
+        CompoundTag kinTag = kin.getData(Characters.DATA).serializeNBT(kin.registryAccess());
+        kinTag.putString("species", "illager");
+        kin.getData(Characters.DATA).deserializeNBT(kin.registryAccess(), kinTag);
+        kin.moveTo(h.absolutePos(new BlockPos(1, 2, 2)).getCenter());
+        Mob pillager = h.spawn(EntityType.PILLAGER, new BlockPos(1, 2, 1));
+        kin.setShiftKeyDown(true);
+        kin.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        kin.interactOn(pillager, InteractionHand.MAIN_HAND);
+        kin.setShiftKeyDown(false);
+        if (!Optional.of(CoreFaction.Oath.KINSHIP).equals(standing.rules().entry(Characters.id(kin), hollowed).oath())) {
+            h.fail("Illager kinship should swear KINSHIP oath"); return;
+        }
+        MockPlayers.leave(kin);
+
+        // 2. Defector: empty-hand sneak-use on a Pillager beside a Hollowed Defector townsperson.
+        ServerPlayer escorted = MockPlayers.join(h, "hollowed_defector_oath");
+        escorted.moveTo(h.absolutePos(new BlockPos(3, 2, 2)).getCenter());
+        SettlementData.Town town = SettlementData.get(h.getLevel().getServer())
+                .found(h.getLevel(), h.absolutePos(new BlockPos(3, 2, 3)), "DefectorPost");
+        Townsperson defectorRecord = new Townsperson(UUID.randomUUID(), CoreFactionHooks.DEFECTOR_SPECIALIST);
+        town.settlement.people.add(defectorRecord);
+        TownspersonEntity defector = CommonsRegistries.TOWNSPERSON.get().create(h.getLevel());
+        if (defector == null) { h.fail("could not spawn TownspersonEntity"); return; }
+        defector.setUUID(defectorRecord.id);
+        defector.moveTo(h.absolutePos(new BlockPos(3, 2, 3)).getCenter());
+        h.getLevel().addFreshEntity(defector);
+        escorted.setShiftKeyDown(true);
+        escorted.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        escorted.interactOn(pillager, InteractionHand.MAIN_HAND);
+        escorted.setShiftKeyDown(false);
+        if (!Optional.of(CoreFaction.Oath.DEFECTOR).equals(standing.rules().entry(Characters.id(escorted), hollowed).oath())) {
+            h.fail("walking in beside the Hollowed Defector should swear DEFECTOR oath"); return;
+        }
+        MockPlayers.leave(escorted);
+
+        // 3. Bargain at the Hollow Spire sigil hall: refused without the sigil hall, accepted with it.
+        ServerPlayer bargainer = MockPlayers.join(h, "hollowed_bargain_spire");
+        bargainer.moveTo(h.absolutePos(new BlockPos(5, 2, 2)).getCenter());
+        Mob evoker = h.spawn(EntityType.EVOKER, new BlockPos(5, 2, 1));
+        ItemStack totem = new ItemStack(Items.TOTEM_OF_UNDYING);
+        if (CoreFactionHooks.way(h.getLevel(), bargainer, people, hollowed, evoker, totem, true).isPresent()) {
+            h.fail("bargain should be refused when spire check is active outside the sigil hall"); return;
+        }
+        h.setBlock(new BlockPos(5, 1, 1), Blocks.POLISHED_BLACKSTONE_BRICKS);
+        h.setBlock(new BlockPos(5, 2, 0), Blocks.CHISELED_POLISHED_BLACKSTONE);
+        Optional<CoreFaction.Oath> bargainWay = CoreFactionHooks.way(
+                h.getLevel(), bargainer, people, hollowed, evoker, totem, true);
+        if (!Optional.of(CoreFaction.Oath.BARGAIN).equals(bargainWay)
+                || !CoreFactionHooks.swear(bargainer, hollowed, bargainWay.get())) {
+            h.fail("bargain at the Hollow Spire sigil hall should swear BARGAIN oath"); return;
+        }
+
+        // 4. Order-line adapter: completing a titled beat raises core rank via CoreFactionHooks.title.
+        if (OrderLineAdapter.INSTANCE.get("crown").isEmpty()) {
+            h.fail("legends/orders/crown.json should load"); return;
+        }
+        if (!OrderLineAdapter.completeBeat(bargainer, "crown", "count", "swear")
+                || CoreFactionHooks.rank(bargainer, "crown") != 1) {
+            h.fail("completing Crown's 'count' beat should raise Crown rank to 1 (Friend of the Crown)"); return;
+        }
+        if (!OrderLineAdapter.completeBeat(bargainer, "crown", "seal", null)
+                || CoreFactionHooks.rank(bargainer, "crown") != 2) {
+            h.fail("completing Crown's 'seal' beat should raise Crown rank to 2 (Warden of a road)"); return;
+        }
+        MockPlayers.leave(bargainer);
         h.succeed();
     }
 }
