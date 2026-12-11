@@ -15,7 +15,7 @@ by level (`exile_frontier/foundry/FoundryMusic`), bosses through `FrontierBoss`,
 `data/exile_core/exile/ground_music/`). Biome music discs (`music/BiomeDiscs`) record a biome's track. The tracks are
 made in Suno v6 from `docs/music.md`'s prompts and cut by `tools/music/cut.py`; a track with no sound file yet plays
 nothing and leaves vanilla's music alone, so the wiring can name every track before it exists. Ambient world sound is
-AmbientSounds today; Euphonium, ported natively, is to replace it (#612).
+AmbientSounds, the pack's one ambient engine (Ian kept it 2026-12-11; the Euphonium port is dropped, #612).
 
 ## 100% means
 
@@ -23,19 +23,19 @@ AmbientSounds today; Euphonium, ported natively, is to replace it (#612).
 | --- | --- | --- |
 | 1 | The director is built: layers, hand-overs, breath, silence, ducking; then gaps between ground pieces, beds under the music, sections from cue sheets | Layers, hand-overs, breath, silence and ducking in code; gaps, beds and sections open on #1256 (Antigravity lane) |
 | 2 | Every place pushes its track: ground by dimension, depth, biome and ring; places (Foundry, towns, structures); events; bosses; scene cues | Foundry, Starfall and bosses in code; ground done 2026-12-11 (`GroundMusic`, 26 rules over O, U and D), uncompiled; towns, structures (T01, S01, S02, S04, A11) and events (T04-T07) open on #3354; scene cues #3254 (Antigravity lane) |
-| 3 | The five anchors (F01, O01, U02, B01, T03) are made and approved by Ian | Ian ruled "go" 2026-12-11 (#1245). Agent drafts from PixelLab exist (2026-11-30, two takes each, list below) but the score's model is Suno v6 (rule 6), which agents can't drive (DESIGN-CALLS "Score and scenes" 10): Ian's Suno session |
+| 3 | The five anchors (F01, O01, U02, B01, T03) are made and approved by Ian | Ian ruled 2026-12-11 (#1245): the PixelLab drafts are references only, and he makes the anchors himself in Suno. Agent drafts from PixelLab exist (2026-11-30, two takes each, list below) but the score's model is Suno v6 (rule 6), which agents can't drive (DESIGN-CALLS "Score and scenes" 10): Ian's Suno session |
 | 4 | Priority-1 tracks (Acts 0-2, the frame, the first four bosses) cut in as OGG with cue sheets | 8 of the Foundry suite in (F02, S03, S05-S09, B06); the rest wait on the anchors (#1245, Ian's Suno session, then `cut.py`) |
 | 5 | Biome discs play their tracks, and music sits at vanilla loudness in game | Disc songs for all 13 of our biomes in data; loudness check waits on Ian's build (#1245) |
 | 6 | Act 10's broken world detunes the music | #2379 (Antigravity lane) |
-| 7 | One ambient-sound engine: Euphonium ported natively, AmbientSounds out | Ian chose the port (2026-11-29); waits on Ian's answer on #612 for how its source comes in (clone allowed, he clones, or keep AmbientSounds) |
+| 7 | One ambient-sound engine | Done: AmbientSounds stays (Ian, 2026-12-11: "Keep AmbientSounds instead"); the Euphonium port is dropped, #612 closed |
 | 8 | Docs current: music.md "Wiring", score-and-scenes.md, this page | Current 2026-12-11 |
 | 9 | Compiled and heard in game | Waits on Ian's build |
 
 ## Anchor drafts (PixelLab, 2026-11-30)
 
 Two takes each in Ian's PixelLab music library: F01 Eleven Pods, O01 Landfall, U02 The Dissonance, B01 The Tolling
-Ring, T03 Hymn of the Hollowed. They were made before the score moved to Suno v6 for the Foundry suite; use them as
-references for the Suno takes, or approve one as the anchor and the model rule changes with it (music.md rule 6).
+Ring, T03 Hymn of the Hollowed. They were made before the score moved to Suno v6 for the Foundry suite. Ian ruled
+2026-12-11 (#1245): they are references only; he makes the anchors in Suno himself.
 
 ## Ground rules (GroundMusic)
 

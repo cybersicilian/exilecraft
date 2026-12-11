@@ -589,7 +589,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Create: Overdrive | Only modpacks by that name on Modrinth (no addon) | Out until the addon is identified |
 | Destroy, Interactive, Steam 'n' Rails official, Dynamic Village | 1.20.1 only (design doc) | Out unless ported |
 | Debugify | Modrinth's 1.21.1 builds are Fabric only (Forge builds stop before 1.21) | Out (asked for 2026-11-29). It patches vanilla bugs from Mojira; no NeoForge port exists to take its place |
-| Euphonium | Its NeoForge build is a Fabric jar that needs Sinytra Connector and Forgified Fabric API | Port it natively and let it replace AmbientSounds (Ian, 2026-11-29, [#612](https://github.com/cybersicilian/exilecraft/issues/612)) |
+| Euphonium | Its NeoForge build is a Fabric jar that needs Sinytra Connector and Forgified Fabric API | Out: Ian kept AmbientSounds (2026-12-11, [#612](https://github.com/cybersicilian/exilecraft/issues/612)), so there is no port; it had been chosen for a native port on 2026-11-29 |
 | Exordium | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
 | Grass Overhaul | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
 | Hearth & Home | Builds stop at 1.20.1 | Out (asked for 2026-11-29); Let's Do Hearth & Timber is in the pack |

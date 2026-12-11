@@ -68,12 +68,13 @@ lost the next time someone regenerates, and the score drifts.
 
 And every Exclude ends with `, EDM, dubstep, trap, pop vocals, lo-fi hip hop, sound effects`.
 
-**3. No sound effects in the music.** The world makes its own (Ambient Sounds, the pack's cues, each boss's sound
-events). A bird or a thunderclap baked into a track doubles the real one and gives away the loop. Suggest a sound with
+**3. No sound effects in the music.** The world makes its own (Ambient Sounds, the pack's one ambient engine, which
+Ian kept over a Euphonium port on 2026-12-11, #612; the pack's cues; each boss's sound events). A bird or a thunderclap baked into a track doubles the real one and gives away the loop. Suggest a sound with
 an instrument instead: a flute trill for birdsong, timpani for thunder, a harp for running water.
 
 **4. Anchors first.** Five tracks set the sound for the rest. Make them first, in this order, and have Ian approve each
-before its group goes on:
+before its group goes on. Ian makes the anchors himself in Suno (2026-12-11, #1245); the PixelLab drafts of 2026-11-30
+are references only:
 
 | Anchor | Sets | Judge against it |
 |---|---|---|
