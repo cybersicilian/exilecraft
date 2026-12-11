@@ -3571,7 +3571,7 @@ finds that the pack has most of Terraria already; the gaps are verbs no system t
    **are kept**.
 2. **Travel between towns** (#1180): **not kept.** #29's no-teleport rule stands; Recall stays a Recurrence reward.
 3. **Charged weapons** (#1173): **kept** as charge cells, a third ammo kind for guns and turrets; the 28 Nov cut of
-   powered tools and armour stands.
+   powered tools and armour stands. Ian confirmed on 2026-12-11 ("Yes": guns and turrets fire charge cells).
 4. **The Dissonance** (#13): **kept**: spreads by contact, held by terrain and several lenses (`problems.json`
    `dissonance-front`).
 5. **The Deep** (#1170): **kept**: breath, pressure and light by depth at Act 5, on Core's AREA trigger (#1169).
