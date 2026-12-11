@@ -254,6 +254,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-11 12:45 MST** · me · `h-0b1d1e` — Reviewed existing collier and bookbinder implementation (#1526) **Next:** Verify both jobs are chosen and shops sell stocked fuel and books in game; close #1526 after verification.
+- **2026-12-11 12:44 MST** · me · `h-206760` — Generated 79 mineral-coloured rough and cut gem sprite pairs and review sheet (#1508) **Next:** Connect gem models to Apotheosis and the cut property when #683 defines it; review sprites in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
