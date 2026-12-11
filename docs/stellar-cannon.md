@@ -122,11 +122,17 @@ charges it.
 ## In the acts
 
 - **Act 9** ends with reaching the Cannon and waking its four chargers. The Act 10 tab's node *The Stellar Cannon*
-  (`hollow_star/stellar_cannon`) is earned on entering the structure (`minecraft:location`). Default: star matter
-  wakes each charger (a later build; until then reaching it is the gate).
-- **Act 10** loads the four Reach keys into the chargers, and the Cannon fires (the Hollow Star's call,
-  [bosses/20-hollow-star.md](bosses/20-hollow-star.md)). The rift opens over the muzzle, and the scene is S4
-  ([score-and-scenes.md](score-and-scenes.md)).
+  (`hollow_star/stellar_cannon`) is earned on entering the structure (`minecraft:location`). Star matter (any of
+  CelesTech's `materia_estelar_*`, tag `exile_frontier:star_matter`) used on a charger's lodestone cradle wakes it, and
+  a light rises on each of its four grates.
+- **Act 10** builds the **Cannon's frame** from the three war engines' cores (`exile_frontier:cannon_frame`, node
+  `hollow_star/cannon_frame`) and seats it on the crown; the Starlit Lens is set in it. The four Reach keys
+  (`exile_frontier:key_of_motion`, `_heat`, `_current`, `_light`) go into the woken chargers, one each (node
+  `hollow_star/cannon_charged`). Used with an empty hand, the frame fires (node `hollow_star/cannon_fired`): the world
+  flag `cannon_fired`, the hint trigger `exile_frontier:cannon_fired`, and `StellarCannonFiredEvent`, on which the
+  rift over the muzzle (the Hollow Star's call, [bosses/20-hollow-star.md](bosses/20-hollow-star.md), #3200), the
+  Vigil's ash (#1961) and the S4 scene ([score-and-scenes.md](score-and-scenes.md), #3251) hang. The keys stay in;
+  it can fire again after a day. Code: `exile_frontier` `boss/cannon/` (not compiled yet).
 
 **Getting there:** sail due south from the Foundry to the Boundary Seas and look for the gate in the sea wall, or
 come up the Rising from below and climb the ledge out of the bore.
@@ -143,7 +149,7 @@ Open:
 - The lower sections, the crossings and the hatch: [#1576](https://github.com/cybersicilian/exilecraft/issues/1576).
 - The acolytes and revenants, and their going up with the shot:
   [#1961](https://github.com/cybersicilian/exilecraft/issues/1961).
-- The chargers that wake with star matter and take the keys, and the firing (#533's Reach-gate rule now reads against
-  a Cannon that can't be moved): [#1962](https://github.com/cybersicilian/exilecraft/issues/1962).
+- The chargers, the frame and the shot are written (#1962, `boss/cannon/`, not compiled; #533's Reach-gate rule is
+  dropped, DESIGN-CALLS.md). Left: a compile and `CannonGameTest`, and the rift the shot opens (#3200).
 - A look at the Cannon and the Vigil in a client: [#1963](https://github.com/cybersicilian/exilecraft/issues/1963).
 - Maserrinth's acolytes' writings, and where he is now: [#1964](https://github.com/cybersicilian/exilecraft/issues/1964).

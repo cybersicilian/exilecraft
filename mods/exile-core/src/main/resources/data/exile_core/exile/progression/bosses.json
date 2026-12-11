@@ -343,6 +343,11 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:cannon_frame",
+      "act": 10,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"

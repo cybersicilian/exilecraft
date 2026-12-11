@@ -53,6 +53,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.foreman.ForemanRegistry.register(modBus); // the Crane Foreman (#3000)
         com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.register(modBus); // the Belfry's mirrors (#3101)
         com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.register(modBus); // the Iron Harrier (#3001)
+        com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
@@ -73,6 +74,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.ziggurat.ZigguratGameTest.class);
             e.register(com.cybersicilian.exile_frontier.delver.DelverGameTest.class);
             e.register(com.cybersicilian.exile_frontier.boss.prism.PrismBeamGameTest.class); // the Prism's beam rules (#3101)
+            e.register(com.cybersicilian.exile_frontier.boss.cannon.CannonGameTest.class); // the Cannon's chargers and shot (#1962)
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);

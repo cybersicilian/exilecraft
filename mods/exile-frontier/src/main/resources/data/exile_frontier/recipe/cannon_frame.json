@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TDT",
+    "LFH",
+    "TDT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/tungsten"
+    },
+    "D": {
+      "item": "minecraft:chiseled_deepslate"
+    },
+    "L": {
+      "item": "exile_frontier:leviathan_core"
+    },
+    "F": {
+      "item": "exile_frontier:foreman_core"
+    },
+    "H": {
+      "item": "exile_frontier:harrier_core"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:cannon_frame",
+    "count": 1
+  }
+}

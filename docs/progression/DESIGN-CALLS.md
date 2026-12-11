@@ -12215,3 +12215,20 @@ veto any; the spec says what each veto changes.
 6. **The residents are seated near the landing** the first time anyone lands, until the keeper's halls exist, and
    freed by the Reach boss's flag (no mid-boss). Their wares are their Reach's exotic dust; their repair verb waits on
    Reach gear.
+
+## The Stellar Cannon's chargers and shot (2026-12-11, #1962, agent defaults)
+
+- **Keep: one way to fire the Cannon**, verb *charge and fire*: star matter wakes each of the crown's four chargers, a
+  Reach key loads each, and the frame fires. The chargers are the lodestone cradles Exile Wilderness already lays; no
+  worldgen change, so worlds made before this charge the same way.
+- **The frame (spine step 10 "frame")** is a block crafted from the three war engines' cores in a tungsten cage
+  (`exile_frontier:cannon_frame`). Seated anywhere inside the Stellar Cannon it is the firing seat; it also holds the
+  Starlit Lens (#2284: "the crown accepts it before it can fire").
+- **#533's Reach-gate rule is dropped** for the Cannon: the gun is fixed at the pole and can't stand by the four gates,
+  so the keys in the chargers are the whole charge. The Reach gates' output stays the Reaches' own business.
+- **Star matter** is any of CelesTech's `materia_estelar_*` items (tag `exile_frontier:star_matter`), one per charger.
+- **The keys stay in.** The Cannon can fire again once a full day has passed since the last shot (the Hollow Star's
+  repeat table, option A in docs/bosses/20-hollow-star.md); sneak with an empty hand to take a key back out.
+- **The shot** sets the world flag `cannon_fired`, fires the hint trigger `exile_frontier:cannon_fired` for everyone
+  within 160 blocks, and posts `StellarCannonFiredEvent`. The rift (#3200), the Vigil's ash (#1961) and S4 (#3251)
+  subscribe to that event instead of being built here.

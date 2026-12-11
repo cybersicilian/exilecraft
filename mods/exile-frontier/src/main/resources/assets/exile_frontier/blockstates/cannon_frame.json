@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lens=false": {
+      "model": "exile_frontier:block/cannon_frame"
+    },
+    "lens=true": {
+      "model": "exile_frontier:block/cannon_frame_lens"
+    }
+  }
+}

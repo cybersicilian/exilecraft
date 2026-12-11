@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:cannon_frame"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "exile_frontier:blocks/cannon_frame"
+}

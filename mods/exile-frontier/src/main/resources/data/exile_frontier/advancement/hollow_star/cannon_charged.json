@@ -1,0 +1,99 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:key_of_motion"
+    }
+  ],
+  "parent": "exile_frontier:hollow_star/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:key_of_light"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.cannon_charged"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.cannon_charged.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_frontier:cannon",
+        "match": "charged",
+        "count": 1
+      }
+    },
+    "after:exile_frontier:hollow_star/cannon_frame": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/cannon_frame"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/escapement": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/escapement"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/crucible_wyrm": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/crucible_wyrm"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/arc_tyrant": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/arc_tyrant"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/prism_choir": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/prism_choir"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after:exile_frontier:hollow_star/cannon_frame"
+    ],
+    [
+      "after:exile_frontier:hollow_star/escapement"
+    ],
+    [
+      "after:exile_frontier:hollow_star/crucible_wyrm"
+    ],
+    [
+      "after:exile_frontier:hollow_star/arc_tyrant"
+    ],
+    [
+      "after:exile_frontier:hollow_star/prism_choir"
+    ]
+  ]
+}
