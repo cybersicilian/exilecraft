@@ -1,0 +1,7 @@
+{
+  "_comment": "No in_square or biome filter: SourRiftFeature centres itself on the chunk's middle and checks the biome there.",
+  "feature": "exile_frontier:sour_rift",
+  "placement": [
+    {"type": "minecraft:rarity_filter", "chance": 10}
+  ]
+}

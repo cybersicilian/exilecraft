@@ -12273,6 +12273,36 @@ veto any; the spec says what each veto changes.
   the front at vanilla tick speed); 0 stops it. Faster after the Seal breaks (Act 8) is left open (#3296).
 - **Heart hollows:** about one chunk in 28 of the biome has a terraced sour-stone bowl (31 across, 14 deep, terraces at
   +4, +8, +12) with a grown Discord Heart at its floor's centre (docs/bosses/03-splinter-matriarch.md § The hollow).
+
+## The Dissonance's look pass (2026-12-11, Ian: "the dissonance is terribly bland", agent defaults)
+
+The biome was sour-tinted ground under vanilla plains trees, white ash and the cave mood. What it is now
+(`exile_frontier` `dissonance/SourWilds` and its features; tour `mods/exile-lens/tours/dissonance.json`):
+- **Glassed trees** (`GlassedTreeFeature`, 1-4 a chunk) replace the vanilla trees: a dark-oak stump, a cloudy lilac
+  shardglass trunk, slanting crystal limbs that end in shardglass clusters instead of leaves. New block
+  `exile_frontier:sour_shardglass` (glows 4, drops itself, pickaxe); not a wood family, so logical completion asks
+  nothing of it.
+- **Shardglass spires** (`ShardglassSpireFeature`, one chunk in 2): one to four leaning blades, the tallest 10-16 high,
+  rising from a sour stone collar (docs/music.md U02's "chiming spires").
+- **Sour rifts** (`SourRiftFeature`, one chunk in 10): crooked chasms up to 40 long, 14-26 deep, lined with sour stone,
+  walls studded with clusters, floors with swell vents. Terraria's world evil splits the land; so does ours.
+- **Swell vents** (new block `exile_frontier:swell_vent`): rest 3.5-6 s, draw for 1.2 s (glow, inhale: the tell),
+  then heave everything above them about seven blocks up with no fall from the throw. Verb *ride it out of a rift*;
+  it drops itself and keeps its beat anywhere, so a player can carry one home as a launch step.
+- **Tuning posts** (`TuningPostFeature`, one chunk in 14): two to four ruined stone posts banded with bellbronze edging,
+  chains strung or hanging broken, each in a ring of living turf with a chime lily or two: the order's last line still
+  holding. Verb *salvage* (edging and lilies are the two things that hold the front); the ring erodes at the normal
+  spread rate where no edging or lily touches it, which is the point.
+- **Ringing ground** (`SourWilds.ringingGround`): sprinting on `#exile_core:dissonant_ground` pings every 8 ticks and
+  every idle hostile within 20 blocks walks to the sound. Verb *tread softly*: walking and crouching are silent.
+  Feedback is the sound and a lilac puff, nothing written.
+- **Clusters reuse #3296's `shardglass_cluster`** (mined for shardglass), now drawn (it wore amethyst's) and given a
+  hum and motes (`ShardglassClusterBlock`); no second cluster block.
+- **Palette and air:** sky #6a5a8a, fog #8d7fa8, water #3a2b55 / #241b36, living-green grass only in the posts' rings;
+  lilac dust motes; a 24 s ambient loop (sour drone, drifting glass harmonica, thin wind), far sour chimes as
+  additions, the Draw (a bell played backwards) as the dark mood cue (`tools/sounds/dissonance_sounds.py`). Rabbits
+  are gone from its spawns; hostiles stay (Dissonant variants) beside the shardling.
+- **Not done:** no new mobs (Ian's card 2026-12-04: one native mob), no music track (U02 is the music thread's).
 ## The seed library (2026-12-11, #2684, agent defaults)
 
 - **Keep: `exile_genomics:seed_library`**, verb *keeps every line of every seed kind in one place*. It reuses the seed

@@ -11,6 +11,14 @@ in mods/exile-frontier/src/main/resources/assets/exile_frontier/textures/block/:
 - sour_stone: chitin ink-violet clumps cut by two lilac-lipped cracks (Resonance soured in the rock).
 - bellbronze_edging: bell-metal strips, a riveted band in running courses: the order's tune-keeping trim.
 - chime_lily_plant: a cross sprite of two stems hung with small pale bells, Resonance-white at the mouth.
+
+The look pass (2026-12-11, "the dissonance is terribly bland"): what grows on the sour ground.
+- sour_shardglass: soured shardglass grown solid (spires, glassed trees): cloudy lilac facets, each lit top-left and
+  shadowed bottom-right, cut by dark violet seams, a few Resonance-white glints (the emissive mask).
+- shardglass_cluster: a cross sprite of lilac blades, tallest in the middle, Resonance-white at the tips (#3296's
+  cluster; it wore amethyst's until now).
+- swell_vent_top / _top_drawing / _side: a sour stone collar round a ring of shardglass lips about a dark throat; drawing,
+  the throat glows Resonance-white. The side is sour stone with lilac seams climbing to the lip.
 """
 from __future__ import annotations
 
@@ -116,6 +124,76 @@ def chime_lily() -> tuple[ps.Canvas, np.ndarray]:
     return c, m["w"]
 
 
+def sour_shardglass() -> tuple[ps.Canvas, np.ndarray]:
+    c = ps.Canvas("shardglass", 2)
+    label, seams = ps.cells(3341, 7)
+    c.set(ALL, ps.clumps(3342, [0, 1, 2], [2, 5, 3], grain=2))
+    ps.per_unit(c, label, 3343, (-1, 0, 0, 1))
+    ps.bevel(c, label, top=+2, left=+1, bottom=-1, right=-1, lo=0, hi=4)
+    c.set(seams, 3, "violet_chitin")
+    glints = np.zeros((N, N), bool)
+    for x, y in ps.rng(3344).integers(0, N, (5, 2)):
+        if not seams[y, x]:
+            glints[y, x] = True
+    c.set(glints, 5, "resonance")
+    return c, glints
+
+
+CLUSTER = [
+    "................",
+    ".......w........",
+    ".......B........",
+    "......bBb.......",
+    "..w...bBb...w...",
+    "..B...bBb...B...",
+    "..bb..bBb..bB...",
+    "..bB..bBb..bB...",
+    "...bB.bBb.bB....",
+    "...bB.bBb.bB.w..",
+    "....bBbBbbB..B..",
+    ".w..bBbBbbB.bB..",
+    ".B..dbbBbbBbB...",
+    "..bBdbbBbbbB....",
+    "...ddbbbbbbd....",
+    "....dddddddd....",
+]
+
+
+def shardglass_cluster() -> tuple[ps.Canvas, np.ndarray]:
+    c = ps.Canvas("shardglass", 2)
+    c.clear(ALL)
+    m = ps.stamp(CLUSTER)
+    for ch, (mat, shade) in {"b": ("shardglass", 2), "B": ("shardglass", 4), "d": ("violet_chitin", 4),
+                             "w": ("resonance", 5)}.items():
+        c.set(m[ch], shade, mat)
+        c.alpha[m[ch]] = 255
+    return c, m["w"]
+
+
+def swell_vent_top(drawing: bool) -> tuple[ps.Canvas, np.ndarray]:
+    c, _ = sour_stone()
+    d = ps.rings(7.5, 7.5, 2.0)
+    lips = (d >= 3.2) & (d < 4.6)
+    throat = d < 3.2
+    c.set(lips, ps.clumps(3351, [2, 3, 4], [2, 4, 2], grain=0), "shardglass")
+    c.shift(lips & (np.mgrid[0:N, 0:N][0] > 8), -1, 0)  # the lower lip in shadow
+    glow = np.zeros((N, N), bool)
+    if drawing:
+        c.set(throat, np.clip(6 - (d * 1.6).astype(int), 2, 6), "resonance")
+        glow = throat
+    else:
+        c.set(throat, np.clip((d * 0.9).astype(int), 0, 2), "violet_chitin")
+    return c, glow
+
+
+def swell_vent_side() -> ps.Canvas:
+    c, _ = sour_stone()
+    seams = ps.path([(4, 15), (5, 11), (4, 7), (6, 3), (6, 0)]) | ps.path([(11, 15), (12, 10), (10, 6), (11, 0)])
+    c.set(seams, 2, "shardglass")
+    c.set(np.zeros((N, N), bool) | (np.mgrid[0:N, 0:N][0] < 2), 3, "shardglass")  # the lip's edge
+    return c
+
+
 def save(name: str, c: ps.Canvas, kind: str, glow: np.ndarray | None = None) -> None:
     img = c.render(RAMPS)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -134,6 +212,14 @@ def main() -> None:
     save("bellbronze_edging", bellbronze_edging(), "metal")
     lily, mouths = chime_lily()
     save("chime_lily_plant", lily, "stone", mouths)
+    glass, glints = sour_shardglass()
+    save("sour_shardglass", glass, "stone", glints)
+    cluster, tips = shardglass_cluster()
+    save("shardglass_cluster", cluster, "stone", tips)
+    for drawing in (False, True):
+        top, glow = swell_vent_top(drawing)
+        save("swell_vent_top_drawing" if drawing else "swell_vent_top", top, "stone", glow)
+    save("swell_vent_side", swell_vent_side(), "stone")
     print("dissonance textures written to", OUT)
 
 

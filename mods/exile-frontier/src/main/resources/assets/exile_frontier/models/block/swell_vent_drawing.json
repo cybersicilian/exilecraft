@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "exile_frontier:block/swell_vent_top_drawing",
+    "side": "exile_frontier:block/swell_vent_side",
+    "bottom": "exile_frontier:block/sour_stone"
+  }
+}

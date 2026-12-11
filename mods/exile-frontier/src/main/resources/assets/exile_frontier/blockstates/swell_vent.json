@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "drawing=false": {"model": "exile_frontier:block/swell_vent"},
+    "drawing=true": {"model": "exile_frontier:block/swell_vent_drawing"}
+  }
+}

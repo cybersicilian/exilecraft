@@ -8,23 +8,40 @@
   },
   "downfall": 0.4,
   "effects": {
-    "fog_color": 9075368,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "sky_color": 9209528,
-    "water_color": 5982854,
+    "sky_color": 6969994,
+    "fog_color": 9273256,
+    "water_color": 3812181,
     "water_fog_color": 2366262,
-    "grass_color": 8220558,
-    "foliage_color": 7102334,
+    "grass_color": 7314012,
+    "foliage_color": 6060622,
     "particle": {
       "options": {
-        "type": "minecraft:white_ash"
+        "type": "minecraft:dust",
+        "color": [
+          0.73,
+          0.66,
+          0.9
+        ],
+        "scale": 0.8
       },
-      "probability": 0.004
+      "probability": 0.012
+    },
+    "ambient_sound": {
+      "sound_id": "exile_frontier:ambient.dissonance.loop"
+    },
+    "additions_sound": {
+      "sound": {
+        "sound_id": "exile_frontier:ambient.dissonance.chime"
+      },
+      "tick_chance": 0.006
+    },
+    "mood_sound": {
+      "sound": {
+        "sound_id": "exile_frontier:ambient.dissonance.draw"
+      },
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
     }
   },
   "features": [
@@ -79,13 +96,15 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen",
-      "minecraft:trees_plains",
-      "minecraft:brown_mushroom_normal"
+      "minecraft:glow_lichen"
     ],
     [
       "exile_frontier:sour_ground",
-      "exile_frontier:heart_hollow"
+      "exile_frontier:sour_rift",
+      "exile_frontier:heart_hollow",
+      "exile_frontier:tuning_posts",
+      "exile_frontier:shardglass_spire",
+      "exile_frontier:glassed_tree"
     ]
   ],
   "has_precipitation": true,
@@ -100,14 +119,7 @@
       }
     ],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 4
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {

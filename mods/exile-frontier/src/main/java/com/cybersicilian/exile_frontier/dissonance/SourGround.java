@@ -92,10 +92,11 @@ public final class SourGround {
             p -> new ChimeLilyBlock(MobEffects.NIGHT_VISION, 5.0F, p), BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak().sound(SoundType.AMETHYST_CLUSTER)
                     .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY).lightLevel(s -> 3));
-    /** Shardglass crystal clusters growing on Dissonance ground and heart hollows (#3296): mine for Shardglass. */
-    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> SHARDGLASS_CLUSTER =
+    /** Shardglass crystal clusters growing on Dissonance ground and heart hollows (#3296): mine for Shardglass.
+     * It hums and sheds lilac motes near a player ({@link ShardglassClusterBlock}). */
+    public static final DeferredBlock<ShardglassClusterBlock> SHARDGLASS_CLUSTER =
             BLOCKS.registerBlock("shardglass_cluster",
-                    p -> new net.minecraft.world.level.block.AmethystClusterBlock(7.0F, 3.0F, p),
+                    p -> new ShardglassClusterBlock(7.0F, 3.0F, p),
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).forceSolidOn().noOcclusion()
                             .strength(1.5F).sound(SoundType.AMETHYST_CLUSTER).requiresCorrectToolForDrops()
                             .lightLevel(s -> 5).pushReaction(PushReaction.DESTROY));
