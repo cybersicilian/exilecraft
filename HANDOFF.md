@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 20:31 MST, by claude-code: #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animat… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 20:50 MST, by claude-code: Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -249,12 +249,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-10 20:31 MST** · claude-code · `h-c43eff` — #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animations unchanged); six machines register g… **Next:** Boot a dev client (game slot) and look at the Act 7 machines working (animation and glow); add the remaining GeckoLib machines to MACHINES in oritech_machines.py; cables and pipes need a flat-texture…
-- **2026-12-10 20:28 MST** · me · `h-1bdbdc` — Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. **Next:** Run KindSlotGameTest and verify perk unlock, item filtering and slot presentation in a dev world when game-slot process inspection works; close #265 only after acceptance.
-- **2026-12-10 20:20 MST** · claude-code · `h-fee3da` — #300 forging feel pass, done headless. **Next:** Play check of forging in a client: the #300 line on #2489. **Issues:** closed #300.
-- **2026-12-10 20:05 MST** · me · `h-6ae74d` — Audited #302: folding exists but blade profiles and end-to-end Damascus verification remain incomplete. **Next:** Implement blade profile variants and stat propagation; verify Damascus forge-to-tool and part swaps; reconcile level-30 folding with the level-40 trait perk; run GameTests when requested.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-10 19:55 MST** · me · `h-9eeef8` — Rechecked #321 and attempted its GameTest; sandbox denied Gradle wrapper lock and game-slot process inspection. **Next:** Run DeepMine GameTests and spark in an environment with game-slot access; verify real Supplementaries cage, powered Create fan, delayed prop, and belt integration #567.
+- **2026-12-10 20:50 MST** · claude-code · `h-9f2e59` — Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). **Next:** Compile Core and try the mirror in a dev client (#2967), then worn-on-body rendering; regen.sh for ledger.json/master list; art #2071; Ian's calls #2968 (frame slots) and #2969 (placeholder implants).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
