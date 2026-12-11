@@ -127,5 +127,29 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:anvil"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "exile_core:oak_crafting_stump",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:anvil",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

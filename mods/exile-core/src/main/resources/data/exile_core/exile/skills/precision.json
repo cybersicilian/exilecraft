@@ -81,5 +81,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:clock"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:lectern",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:clock"
+  }
 }

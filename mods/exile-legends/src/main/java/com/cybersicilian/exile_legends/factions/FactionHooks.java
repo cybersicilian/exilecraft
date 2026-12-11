@@ -115,7 +115,7 @@ public final class FactionHooks {
             Cue.no(player, member, Why.TURNED);   // no town to stand for, or enough gifts for today
             return;
         }
-        if (kin(player, faction.get())) {   // a gift from one of their own counts twice
+        if (kin(player, faction.get()) || CoreFactionHooks.has(player, CoreFactionHooks.ENVOY)) {   // a gift from kin or a Starwatch Envoy counts twice (#3306)
             step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(Characters.id(player)));
         }
         gift.consume(1, player);

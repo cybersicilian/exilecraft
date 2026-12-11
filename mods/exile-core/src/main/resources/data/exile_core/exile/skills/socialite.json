@@ -105,5 +105,39 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:bell"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:bell",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:villager",
+        "at": [
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "minecraft:villager",
+        "at": [
+          3,
+          1,
+          3
+        ]
+      }
+    ]
+  }
 }

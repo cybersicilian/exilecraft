@@ -176,5 +176,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:trident"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:target",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    ],
+    "item": "minecraft:trident"
+  }
 }

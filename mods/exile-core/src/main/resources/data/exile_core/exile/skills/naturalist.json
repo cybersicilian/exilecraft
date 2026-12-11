@@ -102,5 +102,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:spyglass"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:oxeye_daisy",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:frog",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:spyglass"
+  }
 }

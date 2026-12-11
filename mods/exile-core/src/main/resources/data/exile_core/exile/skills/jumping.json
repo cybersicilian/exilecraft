@@ -82,5 +82,38 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:slime_block"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:stone_bricks",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:stone_bricks",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:stone_bricks",
+        "at": [
+          3,
+          2,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:rabbit_foot"
+  }
 }

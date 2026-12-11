@@ -86,5 +86,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:clock"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:red_bed[part=foot,facing=north]",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:phantom",
+        "at": [
+          2,
+          3,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:clock"
+  }
 }

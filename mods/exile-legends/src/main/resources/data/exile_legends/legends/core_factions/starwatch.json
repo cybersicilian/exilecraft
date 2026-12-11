@@ -1,5 +1,5 @@
 {
-  "_comment": "The Starwatch: measure the Star and wait for it to fall. Seat Aelaris of the Great Glass. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made.",
+  "_comment": "The Starwatch: measure the Star and wait for it to fall. Seat Aelaris of the Great Glass. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112, #3307).",
   "ranks": [
     {
       "title": "exile_legends.core_faction.starwatch.rank1",
@@ -22,5 +22,20 @@
       "standing": 70
     }
   ],
-  "stock": []
+  "stock": [
+    { "item": "minecraft:spyglass", "rank": 1 },
+    { "item": "exile_tinkers:robe_helmet", "rank": 1 },
+    { "item": "exile_tinkers:robe_boots", "rank": 1 },
+    { "item": "minecraft:clock", "rank": 2 },
+    { "item": "exile_tinkers:robe_chestplate", "rank": 2 },
+    { "item": "exile_tinkers:robe_leggings", "rank": 2 },
+    { "item": "exile_tinkers:moonweave_hood", "rank": 3 },
+    { "item": "exile_tinkers:moonweave_mantle", "rank": 3 },
+    { "item": "exile_tinkers:moonweave_bindings", "rank": 3 },
+    { "item": "exile_tinkers:moonweave_footwraps", "rank": 3 },
+    { "item": "exile_tinkers:silkweave_hood", "rank": 4 },
+    { "item": "exile_tinkers:silkweave_mantle", "rank": 4 },
+    { "item": "exile_tinkers:silkweave_bindings", "rank": 4 },
+    { "item": "exile_tinkers:silkweave_footwraps", "rank": 4 }
+  ]
 }

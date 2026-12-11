@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 12:44 MST, by me: Generated 79 mineral-coloured rough and cut gem sprite pairs and review sheet (#1508) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 12:45 MST, by me: Reviewed existing collier and bookbinder implementation (#1526) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-11 #1526:** Both trades already implemented; game verification remains. [Details](docs/handoff/current-state-2026-12-11.md).
 
 **2026-12-11 MineTorio bosses (#1529, open for game verification):** Queen and Overmind are optional named mid-bosses; their visible trophies feed Bane Oil and Hooked Oil. The biter-part alchemy walk audit passes and neither trophy is in the generated hidden tag. Game-slot status refuses because process inspection is unavailable in this sandbox; verify drops, visibility and brewing in game. Progression coverage reports two unrelated Satiscraftory IDs and stale shared outputs; the datapack audit reports unrelated ore and cut-recipe conflicts.
 
@@ -253,6 +255,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-11 12:45 MST** · me · `h-0b1d1e` — Reviewed existing collier and bookbinder implementation (#1526) **Next:** Verify both jobs are chosen and shops sell stocked fuel and books in game; close #1526 after verification.
 - **2026-12-11 12:44 MST** · me · `h-206760` — Generated 79 mineral-coloured rough and cut gem sprite pairs and review sheet (#1508) **Next:** Connect gem models to Apotheosis and the cut property when #683 defines it; review sprites in game.
 <!-- /composite:deltas -->
 

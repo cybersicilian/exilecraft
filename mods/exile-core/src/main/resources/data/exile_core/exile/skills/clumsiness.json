@@ -92,5 +92,37 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:scaffolding"
+    ],
+    "ground": "minecraft:coarse_dirt",
+    "show": [
+      {
+        "id": "minecraft:scaffolding",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:scaffolding",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:sweet_berry_bush",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

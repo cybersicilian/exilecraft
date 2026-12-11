@@ -82,5 +82,29 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:blue_bed"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:blue_bed[part=foot,facing=north]",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:blue_bed[part=head,facing=north]",
+        "at": [
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  }
 }

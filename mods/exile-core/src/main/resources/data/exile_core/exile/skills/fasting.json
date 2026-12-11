@@ -104,5 +104,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:bowl"
+    ],
+    "ground": "minecraft:coarse_dirt",
+    "show": [
+      {
+        "id": "minecraft:barrel",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:bowl"
+  }
 }

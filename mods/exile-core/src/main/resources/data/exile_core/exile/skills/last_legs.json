@@ -94,5 +94,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:golden_apple"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "entity": [
+      {
+        "id": "minecraft:zombie",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:golden_apple"
+  }
 }

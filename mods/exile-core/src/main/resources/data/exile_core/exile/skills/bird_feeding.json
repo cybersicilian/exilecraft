@@ -82,5 +82,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:wheat_seeds"
+    ],
+    "ground": "minecraft:grass_block",
+    "entity": [
+      {
+        "id": "minecraft:parrot",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:wheat_seeds"
+  }
 }

@@ -104,4 +104,23 @@ class CoreStandingsTest {
         assertEquals(s.entries(), back.entries());
         assertThrows(IllegalArgumentException.class, () -> CoreFaction.parse("x", "{\"ranks\": []}"));
     }
+
+    @Test
+    void quartermasterStockOpensByRank() {
+        CoreStandings s = new CoreStandings();
+        for (String id : CORE) {
+            CoreFaction f = read(id);
+            assertFalse(f.stock().isEmpty(), id + " quartermaster should carry stock");
+            assertTrue(f.stockAt(0).isEmpty(), id + " rank 0 sees nothing");
+            assertFalse(f.stockAt(1).isEmpty(), id + " rank 1 sees rank-1 stock");
+            assertTrue(f.stockAt(CoreFaction.LEAD).size() > f.stockAt(1).size(), id + " higher ranks open more stock");
+        }
+        CoreFaction crown = read("crown");
+        assertTrue(s.stock(A, crown).isEmpty());
+        s.award(A, crown, Reward.Title.Rank.FRIEND);
+        assertTrue(s.stock(A, crown).contains("minecraft:white_banner"));
+        assertFalse(s.stock(A, crown).contains("minecraft:lantern"), "Friend of the Crown must not see rank-2 stock");
+        s.award(A, crown, Reward.Title.Rank.WARDEN);
+        assertTrue(s.stock(A, crown).contains("minecraft:lantern"), "Warden of a Road opens rank-2 stock");
+    }
 }

@@ -1,5 +1,5 @@
 {
-  "_comment": "The Hollowed as a core faction: stays locked to towns (legends/factions/hollowed.json); a character swears to it at the Hollow Spire. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made. A bargain oath: sneak and hand an evoker a totem of undying (the life it would have spent) until the Hollow Spire stands; kinship: sneak-use a member with an empty hand as an Illager (exile_legends/factions/CoreFactionHooks).",
+  "_comment": "The Hollowed as a core faction: stays locked to towns (legends/factions/hollowed.json); a character swears to it at the Hollow Spire. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112, #3307). A bargain oath: sneak and hand an evoker a totem of undying (the life it would have spent) until the Hollow Spire stands; kinship: sneak-use a member with an empty hand as an Illager (exile_legends/factions/CoreFactionHooks).",
   "people": "exile_legends:hollowed",
   "ranks": [
     {
@@ -23,7 +23,21 @@
       "standing": 70
     }
   ],
-  "stock": [],
+  "stock": [
+    { "item": "minecraft:black_banner", "rank": 1 },
+    { "item": "exile_tinkers:bone_helmet", "rank": 1 },
+    { "item": "exile_tinkers:bone_boots", "rank": 1 },
+    { "item": "minecraft:bell", "rank": 2 },
+    { "item": "exile_tinkers:bone_chestplate", "rank": 2 },
+    { "item": "exile_tinkers:bone_leggings", "rank": 2 },
+    { "item": "exile_tinkers:athame", "rank": 2 },
+    { "item": "exile_tinkers:wither_helmet", "rank": 3 },
+    { "item": "exile_tinkers:wither_chestplate", "rank": 3 },
+    { "item": "exile_tinkers:wither_leggings", "rank": 3 },
+    { "item": "exile_tinkers:wither_boots", "rank": 3 },
+    { "item": "exile_tinkers:duskrend", "rank": 4 },
+    { "item": "exile_tinkers:horn_of_the_shattercry", "rank": 4 }
+  ],
   "oaths": [
     "KINSHIP",
     "DEFECTOR",

@@ -83,5 +83,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:armor_stand"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:oak_planks",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:armor_stand",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:carved_pumpkin"
+  }
 }

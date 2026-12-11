@@ -614,6 +614,481 @@
         {"focus": [2, 1, 2], "say": "Use it the next day to lift the cap, named by its print."},
         {"item": "exile_wilderness:chanterelle", "focus": [2, 1, 2], "say": "To lay one, hold a cap in your main hand and paper in the other and use the top of a block."}
       ]
+    },
+    "storage_jar": {
+      "family": "storage", "skill": "pottery", "title": "Storage Jar", "card": "exile_core.hint.process.storage_jar", "components": ["exile_core:storage_jar"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:storage_jar", "at": [2, 1, 2]}], "item": "minecraft:apple", "focus": [2, 1, 2], "say": "Use a stack on it to put it in, up to six stacks."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to take the last stack out."},
+        {"item": "minecraft:bread", "focus": [2, 1, 2], "say": "Food keeps longer inside."}
+      ]
+    },
+    "brew_shelf": {
+      "family": "storage", "skill": "alchemy", "title": "Brew Shelf", "card": "exile_core.hint.process.brew_shelf", "components": ["exile_core:brew_shelf"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:brew_shelf", "at": [2, 1, 2]}], "item": "exile_core:flask", "focus": [2, 1, 2], "say": "Use brews on it to shelve the stack, up to 16 to a spot."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to take one; use again at once to take the rest of that spot."}
+      ]
+    },
+    "listening_shelf": {
+      "family": "storage", "skill": "engineering", "title": "Listening Shelf", "card": "exile_core.hint.process.listening_shelf", "components": ["exile_core:listening_shelf"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:listening_shelf", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [0, 1, 2]}, {"id": "minecraft:barrel", "at": [4, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Use it with an item in hand."},
+        {"focus": [0, 1, 2], "say": "Every chest, crate, stockpile and pack animal within 32 blocks that holds the item clicks and breathes sculk."},
+        {"focus": [2, 1, 2], "say": "A low click from the shelf means none does."}
+      ]
+    },
+    "ammo_crate": {
+      "family": "storage", "skill": "archery", "title": "Ammo Stores", "card": "exile_core.hint.process.ammo_store", "components": ["exile_core:arrow_rack", "exile_core:ammo_crate", "exile_core:munitions_rack"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:arrow_rack", "at": [1, 1, 2]}, {"id": "exile_core:ammo_crate", "at": [2, 1, 2]}, {"id": "exile_core:munitions_rack", "at": [3, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2], "say": "Use arrows on it to stand them where you point (bullets and rounds for the crate)."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to fill your worn ammo slots from it; when they are full, you take the stack you point at."}
+      ]
+    },
+    "arrow_turret": {
+      "family": "power", "skill": "engineering", "title": "Arrow Turret", "card": "exile_core.hint.process.arrow_turret", "components": ["exile_core:arrow_turret"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:arrow_turret", "at": [2, 1, 2]}, {"id": "exile_core:arrow_rack", "at": [3, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2], "say": "Set a container of arrows touching it; it shoots hostiles within 16 blocks."},
+        {"focus": [2, 1, 2], "say": "Use it to see how many arrows it can reach."}
+      ]
+    },
+    "musket_turret": {
+      "family": "power", "skill": "gunsmithing", "title": "Musket Turret", "card": "exile_core.hint.process.musket_turret", "components": ["exile_core:musket_turret"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:musket_turret", "at": [2, 1, 2]}, {"id": "exile_core:ammo_crate", "at": [3, 1, 2]}], "item": "minecraft:iron_nugget", "focus": [2, 1, 2], "say": "Set an ammo crate of bullets touching it; it shoots hostiles within 24 blocks, one shot every two seconds."},
+        {"focus": [2, 1, 2], "say": "Use it to see how many bullets it can reach."}
+      ]
+    },
+    "coin_turret": {
+      "family": "power", "skill": "engineering", "title": "Coin Turret", "card": "exile_core.hint.process.coin_turret", "components": ["exile_core:coin_turret"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:coin_turret", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [3, 1, 2]}], "item": "minecraft:gold_nugget", "focus": [2, 1, 2], "say": "Set a container of beads touching it; it fires them at hostiles within 16 blocks, and each bead fired is spent."},
+        {"focus": [2, 1, 2], "say": "Use it to see how many it can reach."}
+      ]
+    },
+    "fire_control": {
+      "family": "power", "skill": "gunnery", "title": "Fire Control", "card": "exile_core.hint.process.fire_control", "components": ["exile_core:fire_control"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:fire_control", "at": [2, 1, 2]}, {"id": "exile_core:munitions_rack", "at": [3, 1, 2]}], "item": "minecraft:gunpowder", "focus": [2, 1, 2], "say": "Face it toward a built cannon mount and set a munitions rack touching it; it fires the cannon at hostiles within 48 blocks."},
+        {"focus": [2, 1, 2], "say": "Use it to see how many rounds it can reach."}
+      ]
+    },
+    "barbed_coping": {
+      "family": "power", "skill": "construction", "title": "Barbed Coping", "card": "exile_core.hint.process.barbed_coping", "components": ["exile_core:barbed_coping"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_brick_wall", "from": [1, 1, 2], "to": [3, 2, 2]}, {"id": "exile_core:barbed_coping", "from": [1, 3, 2], "to": [3, 3, 2]}], "focus": [2, 3, 2], "say": "Set it as the top of a wall, looking out: its lip leans the way you look."},
+        {"entity": [{"id": "minecraft:spider", "at": [2, 1, 3]}], "focus": [2, 3, 2], "say": "Anything whose head reaches the lip from below, climber or you, is cut for 2 hearts and thrown off."}
+      ]
+    },
+    "listening_drum": {
+      "family": "power", "skill": "watchkeeping", "title": "Listening Drum", "card": "exile_core.hint.process.listening_drum", "components": ["exile_core:listening_drum"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:listening_drum", "at": [2, 1, 2]}, {"id": "minecraft:stone_bricks", "from": [0, 1, 0], "to": [4, 2, 0]}], "focus": [2, 1, 2], "say": "Set it near your wall."},
+        {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 4]}], "focus": [2, 1, 2], "say": "When a raiders' sapper digs within 24 blocks, its skin shivers, the peas jump and the needle points at the digging."},
+        {"show": [{"id": "minecraft:redstone_wire", "at": [3, 1, 2]}, {"id": "exile_command:alarm_bell", "at": [4, 1, 2]}], "focus": [3, 1, 2], "say": "While it hears, it gives a redstone signal, stronger the nearer the dig: wire it to an alarm."},
+        {"focus": [2, 1, 2], "say": "It doesn't hear your own digging."}
+      ]
+    },
+    "bound_chest": {
+      "family": "storage", "skill": "property", "title": "Bound Chest", "card": "exile_core.hint.process.bound_chest", "components": ["exile_core:bound_chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:bound_chest", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [0, 1, 2]}], "entity": [{"id": "minecraft:pillager", "at": [0, 1, 3]}], "focus": [2, 1, 2], "say": "Raiding thieves pass it by and take the biggest stack from your other chests and crates instead; kill one to get it back."},
+        {"item": "minecraft:diamond", "focus": [2, 1, 2], "say": "Keep what they would take in it: nine slots."}
+      ]
+    },
+    "alarm_bell": {
+      "family": "town", "skill": "commanding", "title": "Alarm Bell", "card": "exile_command.hint.process.alarm_bell", "components": ["exile_command:alarm_bell"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_command:alarm_bell", "at": [2, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 2, 2], "say": "Use it, shoot it with an arrow, or power it with redstone to call the town to arms."},
+        {"entity": [{"id": "minecraft:villager", "at": [1, 1, 3]}, {"id": "minecraft:pillager", "at": [4, 1, 3]}], "focus": [2, 2, 2], "say": "Guards gather at the bell, everyone else takes shelter, and invaders within 48 blocks glow."}
+      ]
+    },
+    "census_board": {
+      "family": "town", "skill": "social", "title": "Census Board", "card": "exile_legends.hint.process.census_board", "components": ["exile_legends:census_board"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_legends:census_board", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use it in a town to pin up a face for everyone who lives there."},
+        {"entity": [{"id": "minecraft:villager", "at": [2, 1, 3]}], "focus": [2, 1, 2], "say": "Point at one to read their work and what is on their mind."}
+      ]
+    },
+    "notice_board": {
+      "family": "town", "skill": "bounty_hunting", "title": "Notice Board", "card": "exile_legends.hint.process.notice_board", "components": ["exile_legends:notice_board"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_legends:notice_board", "at": [2, 1, 2]}], "item": "minecraft:paper", "focus": [2, 1, 2], "say": "Use it to pin the town's asks on it."},
+        {"item": "minecraft:emerald", "focus": [2, 1, 2], "say": "Pick an ask to take it on; sneak-pick it to hand in what you carry for it."}
+      ]
+    },
+    "display_case": {
+      "family": "town", "skill": "collector", "title": "Display Case", "card": "exile_legends.hint.process.display_case", "components": ["exile_legends:display_case"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_legends:display_case", "at": [2, 1, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Use an item on the empty case to set it inside."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to take it back out."}
+      ]
+    },
+    "burial": {
+      "family": "town", "skill": "undertaking", "title": "Burial", "card": "exile_legends.hint.process.burial", "components": ["exile_legends:coffin", "exile_legends:headstone"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_legends:coffin", "at": [2, 1, 2]}, {"id": "exile_legends:headstone", "at": [2, 1, 1]}], "focus": [2, 1, 2], "say": "Set a filled coffin down in town within 2 blocks of a headstone."},
+        {"focus": [2, 1, 1], "say": "Use the headstone to carve the name and lay them to rest."}
+      ]
+    },
+    "rat_trap": {
+      "family": "town", "skill": "pest_control", "title": "Rat Trap", "card": "exile_legends.hint.process.rat_trap", "components": ["exile_legends:rat_trap"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_legends:rat_trap", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [2, 1, 1]}], "focus": [2, 1, 2], "say": "Set it on the floor near your stores; a rat that steps on it is caught."},
+        {"focus": [2, 1, 2], "say": "Use a sprung trap to set it again."}
+      ]
+    },
+    "feeding_trough": {
+      "family": "land", "skill": "husbandry", "title": "Feeding Trough", "card": "exile_core.hint.process.feeding_trough", "components": ["animal_feeding_trough:feeding_trough"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "animal_feeding_trough:feeding_trough", "at": [2, 1, 2]}], "item": "minecraft:wheat", "focus": [2, 1, 2], "say": "Stock it with the animals' breeding food: wheat for cows, sheep and goats, seeds for hens."},
+        {"entity": [{"id": "minecraft:cow", "at": [2, 1, 3]}], "focus": [2, 1, 2], "say": "An animal that eats here or from your hand gives milk, lays eggs and regrows wool that day."},
+        {"item": "minecraft:bucket", "focus": [2, 1, 2], "say": "One that hasn't eaten turns the bucket away and lays nothing."},
+        {"focus": [2, 1, 2], "say": "Young animals, and ones bred in the last five minutes, won't eat."}
+      ]
+    },
+    "toilet": {
+      "family": "town", "skill": "farming", "title": "Toilet", "card": "exile_core.hint.process.toilet", "components": ["exile_core:toilet"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:toilet", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use it to go."},
+        {"focus": [2, 1, 2], "say": "It holds 8 night soil and spills the rest."},
+        {"show": [{"id": "minecraft:hopper", "at": [2, 1, 3]}], "focus": [2, 1, 2], "say": "Use the foot of its bowl with an empty hand to scoop it out, or put a hopper under it."}
+      ]
+    },
+    "command_post": {
+      "family": "town", "skill": "middle_management", "title": "Command Post", "card": "exile_core.hint.first_command_post_work", "components": ["exile_command:command_post"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_bricks", "from": [2, 1, 2], "to": [2, 2, 2]}, {"id": "exile_command:command_post", "at": [2, 3, 2]}], "focus": [2, 3, 2], "say": "Use the post with an empty hand to look out over the town; it must stand at least 12 blocks above the ground around it."},
+        {"show": [{"id": "exile_core:work_crate", "at": [0, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [1, 1, 3]}], "focus": [0, 1, 2], "say": "Select townsfolk, then right-click a station to set them to work."},
+        {"item": "minecraft:gold_nugget", "focus": [0, 1, 2], "say": "Once a day they take a wage in beads from the station's in crates, at least one garnet."},
+        {"focus": [2, 3, 2], "say": "After three unpaid days they quit."}
+      ]
+    },
+    "work_crate_card": {
+      "family": "storage", "skill": "industrialist", "title": "Work Crate", "card": "exile_core.hint.first_work_crate", "components": ["exile_core:work_crate"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:work_crate", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "A Work Crate."},
+        {"show": [{"id": "minecraft:furnace", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Set it against a station; it takes nothing until it touches one."},
+        {"focus": [2, 1, 2], "say": "Use the arrow board on its side to turn it: down for in, up for out."},
+        {"item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Use an item on the lid's board to set a sample: haulers keep an in crate stocked with it, and an out crate by a crafting station makes it."},
+        {"show": [{"id": "minecraft:hopper", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Hoppers and Create fill in crates and empty out crates."}
+      ]
+    },
+    "descent_gate": {
+      "family": "land", "skill": "exploration", "title": "Descent Gate", "card": "exile_frontier.hint.process.descent_gate", "components": ["exile_frontier:descent_gate"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:descent_gate", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "It stays shut until the Foundry Keeper falls."},
+        {"focus": [2, 1, 2], "say": "Then use it to go down to the layer below."}
+      ]
+    },
+    "ascent_gate": {
+      "family": "land", "skill": "exploration", "title": "Ascent Gate", "card": "exile_frontier.hint.process.ascent_gate", "components": ["exile_frontier:ascent_gate"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:ascent_gate", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use it to go back up to the Descent chamber."}
+      ]
+    },
+    "egress_stone": {
+      "family": "land", "skill": "exploration", "title": "Egress Stone", "card": "exile_frontier.hint.process.egress_stone", "components": ["exile_frontier:egress_stone"], "plate": 5, "ground": ["minecraft:sandstone"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:egress_stone", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "It lights when your floor is cleared."},
+        {"focus": [2, 1, 2], "say": "Use it then to take your whole party out to the foot of the ziggurat; the ziggurat is left for good."}
+      ]
+    },
+    "cast_lock": {
+      "family": "land", "skill": "spelunking", "title": "Cast Lock", "card": "exile_frontier.hint.process.cast_lock", "components": ["exile_frontier:cast_lock"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:cast_lock", "at": [2, 1, 2]}], "item": "exile_frontier:cast_key", "focus": [2, 1, 2], "say": "Use a Cast Key on it to open the whole lock."},
+        {"focus": [2, 1, 2], "say": "The key is used up."}
+      ]
+    },
+    "keeper_seal": {
+      "family": "land", "skill": "combat", "title": "Keeper Seal", "card": "exile_frontier.hint.process.keeper_seal", "components": ["exile_frontier:keeper_seal"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:keeper_seal", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "It breaks when the Foundry Keeper falls."},
+        {"focus": [2, 1, 2], "say": "Use any seal still standing after that to open it."}
+      ]
+    },
+    "cryopod": {
+      "family": "land", "skill": "wayfarer", "title": "Cryopod", "card": "exile_frontier.hint.process.cryopod", "components": ["exile_frontier:cryopod"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:cryopod", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "When the pod isn't waking anyone, use it to hand over to another sleeper."}
+      ]
+    },
+    "resonance_panel": {
+      "family": "power", "skill": "bravery", "title": "Resonance Panel", "card": "exile_frontier.hint.process.resonance_panel", "components": ["exile_frontier:resonance_panel"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:resonance_panel", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Press it to raise the world's danger one step: one tube lit for Standard, two for Dissonant, three for Hollow, then back to Standard."},
+        {"focus": [2, 1, 2], "say": "Once a boss has fallen it won't go lower."}
+      ]
+    },
+    "wild_garden": {
+      "family": "land", "skill": "foraging", "title": "Wild Garden", "card": "exile_wilderness.hint.process.wild_garden", "components": ["exile_wilderness:wild_garden"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_wilderness:wild_garden", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "When it ripens in its season, use it with an empty hand to forage seeds and crops."},
+        {"focus": [2, 1, 2], "say": "It ripens again later."}
+      ]
+    },
+    "wild_mushroom": {
+      "family": "land", "skill": "foraging", "title": "Wild Mushrooms", "card": "exile_wilderness.hint.process.wild_mushroom", "components": ["exile_wilderness:chanterelle"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "exile_wilderness:chanterelle", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "When caps are up, use it to pick 1 to 2."},
+        {"focus": [2, 1, 2], "say": "The threads put up caps again after rain in season."}
+      ]
+    },
+    "keystone_herb": {
+      "family": "land", "skill": "alchemy", "title": "Keystone Herbs", "card": "exile_core.hint.process.keystone_herb", "components": ["exile_core:sunwort"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:sunwort", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use the open flower to pick its bloom; it rests until its moment comes again."},
+        {"focus": [2, 1, 2], "say": "Each opens at its own time: sunwort in the noon sun, nightlace at night, flickerroot on and off, rainleaf in rain, frostspine on a frosty morning, gravebell under a full moon, cinderbloom by day near lava, stormbloom high in the sky under a thunderstorm."},
+        {"focus": [2, 1, 2], "say": "Break it to take the plant."}
+      ]
+    },
+    "workshop_table": {
+      "family": "science", "skill": "chemistry", "title": "Chemist's Bench", "card": "exile_core.hint.process.workshop_table", "components": ["exile_core:chemists_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:chemists_bench", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use it to stand up its recipe cards; picking one starts a batch, sneak-picking up to 16."},
+        {"show": [{"id": "exile_core:retort", "at": [3, 1, 2]}, {"id": "exile_core:leaching_tub", "at": [1, 1, 2]}], "focus": [3, 1, 2], "say": "The batch goes to an appliance in the room that the recipe needs, so build those nearby."},
+        {"focus": [2, 1, 2], "say": "With an empty hand, use the retort standing on its top to make the last recipe again."}
+      ]
+    },
+    "lab_appliance": {
+      "family": "science", "skill": "chemistry", "title": "Lab Appliances", "card": "exile_core.hint.process.appliance", "components": ["exile_core:retort", "exile_core:leaching_tub", "exile_core:cupel_hearth"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:retort", "at": [2, 1, 2]}, {"id": "exile_core:chemists_bench", "at": [1, 1, 2]}], "focus": [2, 1, 2], "say": "The chemist's bench hands it batches."},
+        {"item": "exile_core:bellows", "focus": [2, 1, 2], "say": "While it works, each use is a stroke that cuts the time left; a paddle or bellows counts double."},
+        {"show": [{"id": "exile_core:work_crate", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "When it is done, use it to take what it made, unless an out crate beside it has taken it already."}
+      ]
+    },
+    "grow_room": {
+      "family": "land", "skill": "gardening", "title": "Grow Room", "card": "exile_core.hint.process.grow_room", "components": ["minecraft:glowstone", "minecraft:farmland"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:farmland", "at": [2, 1, 2]}, {"id": "minecraft:wheat", "at": [2, 2, 2]}, {"id": "minecraft:glowstone", "at": [2, 4, 2]}], "focus": [2, 4, 2], "say": "Underground, in the dark or out of season, crops stop growing unless their room is lit: walls, a roof, and one glowstone, shroomlight, froglight, sea lantern or lit lamp for every 16 floor blocks."},
+        {"show": [{"id": "minecraft:torch", "at": [1, 1, 2]}], "focus": [1, 1, 2], "say": "Torches and fires don't count."},
+        {"focus": [2, 2, 2], "say": "A stalled crop shows a glowstone over it."}
+      ]
+    },
+    "curing_chamber": {
+      "family": "food", "skill": "cooking", "title": "Curing Chamber", "card": "exile_core.hint.process.curing_chamber", "components": ["minecraft:chain"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_bricks", "at": [2, 3, 2]}, {"id": "minecraft:chain", "at": [2, 2, 2]}], "item": "minecraft:porkchop", "focus": [2, 2, 2], "say": "Hang salted cuts or cheese wheels on the chains, four to a chain."},
+        {"show": [{"id": "minecraft:packed_ice", "at": [1, 1, 2]}], "focus": [1, 1, 2], "say": "The chamber doesn't chill: like a larder, it cures only on cool days, so build it in a cellar or icehouse."},
+        {"focus": [2, 2, 2], "say": "Use a chain with an empty hand to take down its most-cured cut."}
+      ]
+    },
+    "hub_lift": {
+      "family": "power", "skill": "engineering", "title": "Hub Lift", "card": "exile_command.hint.process.hub_lift", "components": ["create:elevator_pulley"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "create:elevator_pulley", "at": [2, 4, 2]}], "focus": [2, 4, 2], "say": "Lift to the seam."},
+        {"show": [{"id": "minecraft:oak_planks", "from": [1, 1, 1], "to": [3, 1, 3]}], "focus": [2, 1, 2], "say": "1."},
+        {"focus": [2, 4, 2], "say": "Use the pulley once with an empty hand to hang the car."},
+        {"show": [{"id": "minecraft:oak_fence_gate", "at": [2, 2, 3]}], "focus": [2, 2, 3], "say": "2."},
+        {"focus": [2, 2, 2], "say": "Step on through the gate; the controls on board pick the floor."},
+        {"show": [{"id": "minecraft:stone_button", "at": [3, 2, 3]}], "focus": [3, 2, 3], "say": "3."},
+        {"focus": [3, 2, 3], "say": "A landing's button calls the car."}
+      ]
+    },
+    "drawn_vehicle": {
+      "family": "town", "skill": "caravaneering", "title": "Drawn Vehicles", "card": "exile_core.hint.process.drawn_vehicle", "components": ["exile_core:wheelbarrow", "astikorcartsredux:oak_supply_cart"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "astikorcartsredux:supply_cart", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use it to take hold, and again to let go."},
+        {"entity": [{"id": "minecraft:horse", "at": [2, 1, 3]}], "focus": [2, 1, 2], "say": "On a horse, use it to hitch the horse."},
+        {"focus": [2, 1, 2], "say": "Sneak-use a cart to open its hold."},
+        {"item": "minecraft:cobblestone", "focus": [2, 1, 2], "say": "A hold carries only so much weight: stone and metal fill it before its slots do, and a heavy load slows you."},
+        {"show": [{"id": "minecraft:chest", "at": [4, 1, 2]}], "focus": [4, 1, 2], "say": "While pushing a wheelbarrow at a stockpile or chest, sneak-use it to tip the load out."}
+      ]
+    },
+    "snuffed_flame": {
+      "family": "hand", "skill": "bushcraft", "title": "Snuffed Flame", "card": "exile_compat.hint.process.snuffed", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=false]", "at": [2, 1, 2]}], "set": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}], "item": "minecraft:flint_and_steel", "focus": [2, 1, 2], "say": "Use flint and steel, a fire charge or a bow drill on it to light it again."},
+        {"set": [{"id": "minecraft:campfire[lit=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "It won't light where flames die out."}
+      ]
+    },
+    "purex": {
+      "family": "science", "skill": "chemistry", "title": "PUREX Reprocessing", "card": "hbm.hint.process.purex", "components": ["hbm:purex"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:purex", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "PUREX: 1."},
+        {"item": "hbm:rbmk_fuel_ueu", "focus": [2, 1, 2], "say": "Use a spent fuel rod on it (75% burnt, hull under 200 °C)."},
+        {"focus": [2, 1, 2], "say": "2."},
+        {"item": "minecraft:glass_bottle", "focus": [2, 1, 2], "say": "Use 2 nitric acid on it."},
+        {"focus": [2, 1, 2], "say": "3."},
+        {"show": [{"id": "minecraft:copper_block", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "FE on its wire: 100 FE/t for 20 s."},
+        {"focus": [2, 1, 2], "say": "4."},
+        {"item": "hbm:nuclear_waste", "focus": [2, 1, 2], "say": "Empty hand takes out uranium, plutonium, neptunium and waste."}
+      ]
+    },
+    "waste_drum": {
+      "family": "power", "skill": "engineering", "title": "Waste Drum", "card": "hbm.hint.process.waste_drum", "components": ["hbm:waste_drum"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:waste_drum", "at": [2, 1, 2]}], "item": "hbm:nuclear_waste", "focus": [2, 1, 2], "say": "Waste drum: use nuclear waste on it, 16 at most."},
+        {"show": [{"id": "minecraft:water", "at": [1, 1, 2]}, {"id": "minecraft:water", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Hot waste needs 1 water face per 4 waste (a pond)."},
+        {"focus": [2, 1, 2], "say": "Dry for 5 minutes, or broken, it spills into the land."}
+      ]
+    },
+    "pile_channel": {
+      "family": "power", "skill": "engineering", "title": "Graphite Pile", "card": "hbm.hint.process.pile_channel", "components": ["hbm:pile_channel"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:pile_channel", "at": [2, 1, 2]}], "item": "hbm:pile_control_rod", "focus": [2, 1, 2], "say": "Pile channel: load natural uranium, a Ra-226Be source rod or a control rod."},
+        {"show": [{"id": "hbm:rbmk_moderator", "at": [1, 1, 2]}, {"id": "hbm:pile_channel", "at": [0, 1, 2]}], "focus": [2, 1, 2], "say": "Neutrons cross 1+ graphite to count, 5 blocks at most."},
+        {"show": [{"id": "minecraft:lever", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "A control rod is in unless powered."},
+        {"focus": [2, 1, 2], "say": "Bred uranium comes out under 200 °C."}
+      ]
+    },
+    "rtg": {
+      "family": "power", "skill": "engineering", "title": "RTG", "card": "hbm.hint.process.rtg", "components": ["hbm:rtg"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:rtg", "at": [2, 1, 2]}], "item": "hbm:rtg_pellet", "focus": [2, 1, 2], "say": "RTG: use Pu-238 pellets on it, 6 at most."},
+        {"show": [{"id": "minecraft:copper_block", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "10 FE/t per fresh pellet into any wire against it; halves every 2 years."},
+        {"focus": [2, 1, 2], "say": "Empty hand takes the oldest out."}
+      ]
+    },
+    "rbmk_console": {
+      "family": "power", "skill": "engineering", "title": "RBMK Console", "card": "hbm.hint.process.rbmk_console", "components": ["hbm:rbmk_console"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:rbmk_console", "at": [2, 1, 3]}, {"id": "hbm:rbmk_fuel", "at": [2, 1, 1]}, {"id": "hbm:rbmk_lid", "at": [2, 2, 1]}], "focus": [2, 1, 3], "say": "RBMK: 1."},
+        {"item": "hbm:rbmk_fuel_ueu", "focus": [2, 2, 1], "say": "Fuel rods into fuel column lids (a Ra-Be or Po-Be source in one)."},
+        {"show": [{"id": "hbm:rbmk_lever", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "2."},
+        {"focus": [1, 1, 3], "say": "Lever up draws manual rods out."},
+        {"show": [{"id": "hbm:rbmk_boiler", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "3."},
+        {"focus": [3, 1, 1], "say": "Boiler columns heat a Create tank above them."},
+        {"show": [{"id": "hbm:rbmk_az5", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "4."},
+        {"focus": [3, 1, 3], "say": "AZ-5 drops every rod."},
+        {"smoke": true, "focus": [2, 2, 1], "say": "A column over 1,500 °C melts the core down."}
+      ]
+    },
+    "rbmk_lever": {
+      "family": "power", "skill": "engineering", "title": "RBMK Rod Lever", "card": "hbm.hint.process.rbmk_lever", "components": ["hbm:rbmk_lever"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:rbmk_lever", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Upper half: rods out 25%."},
+        {"focus": [2, 1, 2], "say": "Lower half: rods in 25%."}
+      ]
+    },
+    "rbmk_lid": {
+      "family": "power", "skill": "engineering", "title": "RBMK Column Lid", "card": "hbm.hint.process.rbmk_lid", "components": ["hbm:rbmk_lid"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:rbmk_fuel", "at": [2, 1, 2]}, {"id": "hbm:rbmk_lid", "at": [2, 2, 2]}], "item": "hbm:rbmk_fuel_ueu", "focus": [2, 2, 2], "say": "Use a rod or outgasser input on it to load the column below."},
+        {"focus": [2, 2, 2], "say": "Empty hand takes the rod out (hull under 200 °C) or the outgasser's output."}
+      ]
+    },
+    "rbmk_breeder": {
+      "family": "power", "skill": "engineering", "title": "RBMK Breeder Rod", "card": "hbm.hint.process.rbmk_breeder", "components": ["hbm:rbmk_fuel", "hbm:rbmk_moderator"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:rbmk_fuel", "at": [1, 1, 2]}, {"id": "hbm:rbmk_moderator", "at": [2, 1, 2]}, {"id": "hbm:rbmk_fuel", "at": [3, 1, 2]}, {"id": "hbm:rbmk_lid", "at": [3, 2, 2]}], "focus": [3, 2, 2], "say": "Breeder rod: 1."},
+        {"item": "hbm:rbmk_fuel_ueu", "focus": [3, 2, 2], "say": "Load it in a fuel column lid beside running fuel."},
+        {"focus": [2, 1, 2], "say": "2."},
+        {"focus": [2, 1, 2], "say": "It burns nothing; every neutron it catches breeds it (U-238 any, Th-232 slow only: put graphite between)."},
+        {"focus": [3, 2, 2], "say": "3."},
+        {"focus": [3, 2, 2], "say": "At 100% bred, take it out (hull under 200 °C): U-238 is a MOX rod, Th-232 an HEU-233 rod."},
+        {"focus": [3, 1, 2], "say": "Yield upgrades breed faster."}
+      ]
+    },
+    "fusion_core": {
+      "family": "power", "skill": "engineering", "title": "Fusion Crafting Core", "card": "draconicevolution.hint.process.fusion_core", "components": ["draconicevolution:crafting_core"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "draconicevolution:crafting_core", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "A fusion."},
+        {"show": [{"id": "draconicevolution:basic_crafting_injector", "at": [0, 1, 2]}, {"id": "draconicevolution:basic_crafting_injector", "at": [4, 1, 2]}], "item": "minecraft:diamond", "focus": [0, 1, 2], "say": "Set injectors facing the core, in line with it on its sides, each holding one ingredient (use an item on an injector to lay it in)."},
+        {"item": "draconicevolution:draconium_core", "focus": [2, 1, 2], "say": "Use the catalyst on the core."},
+        {"focus": [2, 1, 2], "say": "Use the core with an empty hand to start: it draws power through the injectors, then fuses."},
+        {"focus": [2, 1, 2], "say": "Use it again to see how far along it is, and to take what it made."},
+        {"focus": [2, 1, 2], "say": "A knock means the injectors hold the wrong things, are too weak for the recipe, too close, or the core's output is full."},
+        {"focus": [2, 1, 2], "say": "The Starseed and the chaotic core fuse only in a clean room."},
+        {"focus": [2, 1, 2], "say": "Sneak-use for the core's own panel."},
+        {"focus": [2, 1, 2], "say": "An empty hand on its brass plate opens its panel."}
+      ]
+    },
+    "fusion_injector": {
+      "family": "power", "skill": "engineering", "title": "Fusion Crafting Injector", "card": "draconicevolution.hint.process.fusion_injector", "components": ["draconicevolution:basic_crafting_injector", "draconicevolution:wyvern_crafting_injector", "draconicevolution:awakened_crafting_injector", "draconicevolution:chaotic_crafting_injector"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "draconicevolution:basic_crafting_injector", "at": [0, 1, 2]}, {"id": "draconicevolution:crafting_core", "at": [2, 1, 2]}], "focus": [0, 1, 2], "say": "An injector."},
+        {"item": "minecraft:diamond", "focus": [0, 1, 2], "say": "Use an item on it to lay it in; an empty hand takes it back."},
+        {"focus": [0, 1, 2], "say": "It must face the fusion core and stand in line with it."},
+        {"set": [{"id": "draconicevolution:wyvern_crafting_injector", "at": [0, 1, 2]}], "focus": [0, 1, 2], "say": "A weak injector cannot feed a strong recipe: draconium, then wyvern, awakened and chaotic."}
+      ]
+    },
+    "energy_core": {
+      "family": "power", "skill": "engineering", "title": "Draconic Energy Core", "card": "draconicevolution.hint.process.energy_core", "components": ["draconicevolution:energy_core"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "draconicevolution:energy_core", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "An Energy Core."},
+        {"show": [{"id": "minecraft:redstone_block", "at": [2, 1, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [0, 2, 2]}, {"id": "draconicevolution:energy_core_stabilizer", "at": [4, 2, 2]}], "focus": [0, 2, 2], "say": "Build its frame around it from draconium and redstone blocks, then set four stabilizers level with it, one on each side."},
+        {"focus": [2, 2, 2], "say": "Use the core with an empty hand to light it; on a broken frame it knocks and shows where blocks are missing."},
+        {"focus": [2, 2, 2], "say": "Use a lit core to see how full it is."},
+        {"show": [{"id": "draconicevolution:energy_pylon", "at": [2, 1, 4]}, {"id": "minecraft:glass", "at": [2, 2, 4]}], "focus": [2, 1, 4], "say": "A pylon on glass beside it moves power in and out."},
+        {"focus": [2, 2, 2], "say": "Sneak-use for the core's panel."},
+        {"focus": [2, 2, 2], "say": "An empty hand on its brass plate opens its panel."}
+      ]
+    },
+    "energy_pylon": {
+      "family": "power", "skill": "engineering", "title": "Energy Pylon", "card": "draconicevolution.hint.process.energy_pylon", "components": ["draconicevolution:energy_pylon"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "draconicevolution:energy_pylon", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "A pylon."},
+        {"show": [{"id": "minecraft:glass", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "Set it by an Energy Core with a glass block over or under it; the sphere on that glass draws power out of the core or pours it in."},
+        {"show": [{"id": "minecraft:comparator", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "A comparator beside it reads the core's fill."}
+      ]
+    },
+    "draconic_crystals": {
+      "family": "power", "skill": "engineering", "title": "Energy Crystals", "card": "draconicevolution.hint.process.crystals", "components": ["draconicevolution:basic_relay_crystal", "draconicevolution:basic_io_crystal", "draconicevolution:basic_wireless_crystal"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "draconicevolution:basic_relay_crystal", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "A crystal carries power through the air."},
+        {"show": [{"id": "draconicevolution:basic_io_crystal", "at": [0, 1, 2]}], "focus": [0, 1, 2], "say": "Bind two with the crystal binder (use one, then the other)."},
+        {"show": [{"id": "draconicevolution:basic_wireless_crystal", "at": [4, 1, 2]}], "focus": [4, 1, 2], "say": "An I/O crystal on a machine's face feeds or drains it; a relay passes power on; a wireless crystal reaches machines it can see without touching them."}
+      ]
+    },
+    "draconic_reactor": {
+      "family": "power", "skill": "engineering", "title": "Draconic Reactor", "card": "draconicevolution.hint.process.reactor", "components": ["draconicevolution:reactor_core"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "draconicevolution:reactor_core", "at": [2, 2, 2]}], "focus": [2, 2, 2], "say": "The Draconic Reactor."},
+        {"show": [{"id": "draconicevolution:reactor_stabilizer", "at": [0, 2, 2]}, {"id": "draconicevolution:reactor_stabilizer", "at": [4, 2, 2]}, {"id": "draconicevolution:reactor_injector", "at": [2, 1, 2]}], "focus": [2, 2, 2], "say": "A core between two lines of stabilizers and an injector, all on one axis."},
+        {"item": "draconicevolution:awakened_draconium_ingot", "focus": [2, 2, 2], "say": "Charge it, fill it with awakened draconium, and start it from its console; keep its field and saturation up or it will burn through and blow."},
+        {"focus": [2, 2, 2], "say": "It is the console's work: sneak-use or use the core to open it."},
+        {"focus": [2, 2, 2], "say": "An empty hand on its brass plate opens its panel."}
+      ]
+    },
+    "neutron_compressor": {
+      "family": "power", "skill": "engineering", "title": "Neutronium Compressor", "card": "avaritia.hint.process.compressor", "components": ["avaritia:neutron_compressor"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "avaritia:neutron_compressor", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "The Neutronium Compressor."},
+        {"item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Feed it 4,096 of one metal (by hand, or a hopper or pipe into its side) and it presses a singularity of that metal."},
+        {"focus": [2, 1, 2], "say": "Anything else spoils the batch."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to see how full the batch is."},
+        {"focus": [2, 1, 2], "say": "Sneak-use for its panel, where you set which faces take and give."},
+        {"focus": [2, 1, 2], "say": "An empty hand on its brass plate opens its panel."}
+      ]
+    },
+    "neutron_collector": {
+      "family": "power", "skill": "engineering", "title": "Neutron Collector", "card": "avaritia.hint.process.collector", "components": ["avaritia:neutron_collector"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "avaritia:neutron_collector", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "A neutron collector."},
+        {"set": [{"id": "avaritia:dense_neutron_collector", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "It gathers neutron pile out of nothing, slowly; the denser ones faster."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to see how near the next pile is."},
+        {"show": [{"id": "minecraft:hopper", "at": [3, 1, 2]}], "focus": [3, 1, 2], "say": "Pipe it out of a side, or sneak-use for its panel."},
+        {"focus": [2, 1, 2], "say": "An empty hand on its brass plate opens its panel."}
+      ]
+    },
+    "avaritia_tables": {
+      "family": "power", "skill": "engineering", "title": "Extreme Crafting Tables", "card": "avaritia.hint.process.tables", "components": ["avaritia:sculk_crafting_table", "avaritia:nether_crafting_table", "avaritia:end_crafting_table", "avaritia:extreme_crafting_table"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "avaritia:sculk_crafting_table", "at": [1, 1, 2]}], "focus": [1, 1, 2], "say": "An Avaritia table: a larger crafting grid."},
+        {"show": [{"id": "avaritia:nether_crafting_table", "at": [2, 1, 2]}, {"id": "avaritia:end_crafting_table", "at": [3, 1, 2]}, {"id": "avaritia:extreme_crafting_table", "at": [4, 1, 2]}], "focus": [4, 1, 2], "say": "Each table is made on the one before: Sculk (fused at an awakened core), then Nether, End and Extreme."},
+        {"focus": [4, 1, 2], "say": "Use it to open its grid."}
+      ]
+    },
+    "lockpick": {
+      "family": "town", "skill": "lockpicking", "title": "Lockpick", "card": "exile_core.hint.thief_lockpick", "components": ["exile_core:lockpick"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}], "item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "A lockpick."},
+        {"item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Hold it and use a locked door or container."},
+        {"focus": [2, 1, 2], "say": "Click a pin, or use the arrow keys and Space, to lift it; you feel which one binds."},
+        {"focus": [2, 1, 2], "say": "When the tension runs out the pins drop and the pick wears."}
+      ]
+    },
+    "locked_door": {
+      "family": "town", "skill": "burglary", "title": "Locked Doors and Chests", "card": "exile_core.hint.thief_locked", "components": ["minecraft:oak_door", "minecraft:chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Locked."},
+        {"item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "A lockpick opens it: two iron nuggets and a stick, at the workbench."},
+        {"focus": [2, 1, 2], "say": "Town locks open again at dawn."},
+        {"entity": [{"id": "minecraft:villager", "at": [4, 1, 2]}], "focus": [4, 1, 2], "say": "Picking an owned lock is a crime if anyone sees."}
+      ]
     }
   }
 }

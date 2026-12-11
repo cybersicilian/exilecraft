@@ -88,5 +88,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "create:wrench"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "create:cogwheel",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "create:wrench"
+  }
 }

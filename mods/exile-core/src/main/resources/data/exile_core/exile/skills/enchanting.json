@@ -186,5 +186,38 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:enchanting_table"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:enchanting_table",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:bookshelf",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "minecraft:bookshelf",
+        "at": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:lapis_lazuli"
+  }
 }

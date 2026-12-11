@@ -83,5 +83,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:oak_boat"
+    ],
+    "ground": "minecraft:water",
+    "entity": [
+      {
+        "id": "minecraft:boat",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:oak_boat"
+  }
 }

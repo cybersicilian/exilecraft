@@ -82,5 +82,22 @@
       ]
     }
   ],
-  "character_level": false
+  "character_level": false,
+  "ponder": {
+    "components": [
+      "minecraft:nether_star"
+    ],
+    "ground": "minecraft:deepslate_bricks",
+    "show": [
+      {
+        "id": "minecraft:beacon",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:nether_star"
+  }
 }

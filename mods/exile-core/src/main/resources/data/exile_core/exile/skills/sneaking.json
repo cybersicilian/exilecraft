@@ -82,5 +82,31 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:sculk_sensor"
+    ],
+    "ground": "minecraft:deepslate_bricks",
+    "show": [
+      {
+        "id": "minecraft:sculk_sensor",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:skeleton",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    ]
+  }
 }
