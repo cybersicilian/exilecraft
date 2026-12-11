@@ -130,7 +130,9 @@ public final class SettlementStructure extends Structure {
         if (lots.isEmpty()) return Optional.empty();
         Blueprints.Layout chosen = layout.get();
         List<SettlementPiece> buildings = new ArrayList<>();
-        for (int i = 0; i < lots.size(); i++) buildings.add(new SettlementPiece(lots.get(i), i == 0, chosen.id(), size, cavern));
+        // The Town Ledger stands in the style's Town Hall room when one was laid out (it brings its own); else on the hall.
+        boolean room = lots.stream().anyMatch(l -> TownPlan.townHall(l.blueprint()));
+        for (int i = 0; i < lots.size(); i++) buildings.add(new SettlementPiece(lots.get(i), i == 0, chosen.id(), size, cavern, !room));
         // The streets wear to a path as they generate and are drawn as the town's roads at founding (#2808); a cavern's
         // wear into its chamber's floor after the hollow is cut (#2816), and are drawn too, growth lining them there (#2826).
         Optional<StreetPiece> streets = plan.streets().isEmpty() ? Optional.empty()

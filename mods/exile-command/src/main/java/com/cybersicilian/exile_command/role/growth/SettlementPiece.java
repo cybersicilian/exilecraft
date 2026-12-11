@@ -46,6 +46,11 @@ public final class SettlementPiece extends StructurePiece {
     final BlockPos size;
     final int ground;
     final boolean hall;
+    /**
+     * Whether this hall sets the Town Ledger itself: when the settlement has no Town Hall room
+     * ({@link TownPlan#townHall}), which brings its own; a piece saved before that sets it as every hall did.
+     */
+    final boolean ledger;
     /** The settlement's layout and size, on its first piece only (empty layout on the others). */
     final String layout;
     final Settlements.Size settlement;
@@ -58,6 +63,11 @@ public final class SettlementPiece extends StructurePiece {
     final int[] street;
 
     SettlementPiece(TownPlan.Lot lot, boolean first, ResourceLocation layout, Settlements.Size settlement, boolean cavern) {
+        this(lot, first, layout, settlement, cavern, true);
+    }
+
+    SettlementPiece(TownPlan.Lot lot, boolean first, ResourceLocation layout, Settlements.Size settlement, boolean cavern,
+                    boolean ledger) {
         super(Settlements.PIECE.get(), 0, box(lot.origin(), lot.rotation(), lot.stage().size(), lot.stage().ground()));
         this.blueprint = lot.blueprint();
         this.variant = lot.variant();
@@ -67,6 +77,7 @@ public final class SettlementPiece extends StructurePiece {
         this.size = lot.stage().size();
         this.ground = lot.stage().ground();
         this.hall = lot.tier() == com.cybersicilian.exile.rules.growth.VillageGrowth.Tier.CENTRE;
+        this.ledger = hall && ledger;
         this.layout = first ? layout.toString() : "";
         this.settlement = settlement;
         this.cavern = cavern;
@@ -89,6 +100,7 @@ public final class SettlementPiece extends StructurePiece {
         this.size = BlockPos.of(tag.getLong("size"));
         this.ground = tag.getInt("ground");
         this.hall = tag.getBoolean("hall");
+        this.ledger = tag.contains("ledger") ? tag.getBoolean("ledger") : hall;
         this.layout = tag.getString("layout");
         this.settlement = Settlements.Size.CODEC.byName(tag.getString("settlement"), Settlements.Size.HAMLET);
         this.cavern = tag.getBoolean("cavern");
@@ -105,6 +117,7 @@ public final class SettlementPiece extends StructurePiece {
         tag.putLong("size", size.asLong());
         tag.putInt("ground", ground);
         tag.putBoolean("hall", hall);
+        tag.putBoolean("ledger", ledger);
         tag.putString("layout", layout);
         tag.putString("settlement", settlement.getSerializedName());
         tag.putBoolean("cavern", cavern);
@@ -135,7 +148,7 @@ public final class SettlementPiece extends StructurePiece {
         BlockPos at = StageSteps.place(origin, rotation, size, BlockPos.ZERO);
         template.get().placeInWorld(level, at, at, settings, random, Block.UPDATE_CLIENTS);
         fittings(level, chunkBox);
-        if (hall) ledger(level, chunkBox);
+        if (ledger) ledger(level, chunkBox);
     }
 
     /**
@@ -168,15 +181,35 @@ public final class SettlementPiece extends StructurePiece {
         }
     }
 
-    /** The Town Ledger on the hall's first sign point (Millénaire's village sign), where Commons' desk stands. */
+    /**
+     * The Town Ledger by the hall's first sign point (Millénaire's village sign), where Commons' desk stands, set down on
+     * the floor under it: a sign point is a wall sign's, a block or more above the floor, and a desk there floated (Ian,
+     * 2026-12-11). Used only when the settlement has no Town Hall room of its own.
+     */
     void ledger(WorldGenLevel level, BoundingBox chunkBox) {
         Optional<Block> block = BuiltInRegistries.BLOCK.getOptional(LEDGER);
         if (block.isEmpty()) return;
         Blueprints.INSTANCE.get(blueprint).flatMap(b -> b.variant(variant)).flatMap(v -> v.stage(0))
                 .flatMap(st -> st.points().stream().filter(pt -> pt.kind().equals("sign")).findFirst())
                 .map(pt -> StageSteps.place(origin, rotation, size, pt.pos()))
+                .map(at -> floored(level, at))
                 .filter(chunkBox::isInside)
                 .ifPresent(at -> level.setBlock(at, block.get().defaultBlockState(), 2));
+    }
+
+    /** How far a sign point's desk may drop to the floor under it. */
+    static final int DROP = 6;
+
+    /** The spot over the first floor under {@code at}: down through air and plants, at most {@link #DROP}. */
+    static BlockPos floored(WorldGenLevel level, BlockPos at) {
+        BlockPos p = at;
+        for (int i = 0; i < DROP; i++) {
+            BlockPos below = p.below();
+            BlockState under = level.getBlockState(below);
+            if (!under.canBeReplaced() || under.isFaceSturdy(level, below, net.minecraft.core.Direction.UP)) break;
+            p = below;
+        }
+        return p;
     }
 
     /** An older start's street line as {x, z} points; empty on every other piece and on newer starts ({@link StreetPiece}). */

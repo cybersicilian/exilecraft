@@ -31,6 +31,17 @@ Tomb, Command Post, Market Hall, Museum, Cell, Smithy, Joinery, Apothecary, Labo
 Room, Apiary, Cold Store, Dining Room, Library, Bathroom, Stable, Mine. Their rules stay in `RoomTypeRules` and
 `RoomTypeNeeds`.
 
+### The Town Hall room
+
+The Town Ledger anchors the Town Hall: a room with the ledger in it is one, whatever else it holds, and the town owns it
+(a shared room, docs/houses.md § Whose room). Its meeting table is a bell, or any table with two seats at it (Ian,
+2026-12-11). A generated settlement lays out a one-room Town Hall in its style's materials beside its hall, on the first
+lot by the street, with the ledger on its floor facing the door, a table and two benches, two banners and a lantern
+(`<style>/town_hall`, written by `tools/command/town_hall_rooms.py`; `TownPlan.townHall`). The style's big hall keeps
+its own rooms for its trades and grows stage by stage as before. Only when no Town Hall room fits does the hall carry
+the ledger, set down on the floor under its first sign point (`SettlementPiece.ledger`); before 2026-12-11 it stood on
+the sign point itself, a block or more up, and floated.
+
 ## The new rooms
 
 ### Homes

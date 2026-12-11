@@ -138,6 +138,7 @@ public final class TownPlan {
                 hall = new int[] {m.getX(), m.getZ()};
                 if (size.hall) street = bp.get().variant(lot.get().variant())
                         .map(hv -> new Street(lot.get(), hv.orientation(), size == Settlements.Size.HUB, ground, seed)).orElse(null);
+                if (size.hall) townHall(bp.get(), act, rng, lookup, lots, hall, street, ground).ifPresent(lots::add);
                 continue;
             }
             Optional<Blueprint.Variant> v = variant(bp.get(), act, rng);
@@ -337,6 +338,33 @@ public final class TownPlan {
     static int beds(VillageGrowth.Slot s, Function<String, Optional<Blueprint>> lookup) {
         return lookup.apply(s.blueprint()).flatMap(b -> b.variants().stream().findFirst()).flatMap(v -> v.stage(0))
                 .map(Blueprint.Stage::beds).orElse(0);
+    }
+
+    /** A style's Town Hall room blueprint: {@code <style>/town_hall} beside its other buildings. */
+    static final String TOWN_HALL = "town_hall";
+
+    /**
+     * The style's Town Hall room (Ian, 2026-12-11: the Town Ledger "should have its own room"): a one-room hall with the
+     * Town Ledger on its floor ({@code tools/command/town_hall_rooms.py}), on the first lot by the street, else round
+     * the hall, so the town's book is indoors from the first day while the style's own hall grows stage by stage. Empty
+     * when the style has none or no ground is found; the hall then carries the ledger ({@link SettlementPiece#ledger}).
+     */
+    static Optional<Lot> townHall(Blueprint hallBp, int act, SplittableRandom rng, Function<String, Optional<Blueprint>> lookup,
+                                  List<Lot> lots, int[] hall, Street street, Ground ground) {
+        Optional<Blueprint> bp = lookup.apply(hallBp.id().getNamespace() + ":" + hallBp.style() + "/" + TOWN_HALL);
+        if (bp.isEmpty()) return Optional.empty();
+        Optional<Blueprint.Variant> v = variant(bp.get(), act, rng);
+        if (v.isEmpty()) return Optional.empty();
+        List<Sites.Rect> taken = new ArrayList<>();
+        for (Lot l : lots) taken.add(l.rect());
+        Optional<Lot> lot = street == null ? Optional.empty() : street.lot(bp.get(), v.get(), VillageGrowth.Tier.START, taken, ground);
+        return lot.isPresent() ? lot
+                : around(bp.get(), v.get(), VillageGrowth.Tier.START, hall, taken, street == null ? List.of() : street.roads(), rng, ground);
+    }
+
+    /** Whether a lot is a style's Town Hall room, which brings its own Town Ledger. */
+    static boolean townHall(ResourceLocation blueprint) {
+        return blueprint.getPath().endsWith("/" + TOWN_HALL);
     }
 
     /** The first building: centred on (x, z) as near as its ground allows, in any turn its draw gives it. */

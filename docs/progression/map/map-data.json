@@ -17398,7 +17398,7 @@
    "name": "Settlements and townspeople",
    "pillar": "settle",
    "act": 1,
-   "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers.",
+   "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall.",
    "gap": "",
    "takes": [
     {
@@ -33079,9 +33079,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25743,
+   "rows": 25744,
    "byChange": {
-    "keep": 12604,
+    "keep": 12605,
     "loot": 548,
     "cut": 5582,
     "hide": 2562,
@@ -33096,7 +33096,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2496,
+     "keep": 2497,
      "merge": 236,
      "recipe": 437,
      "hook": 36,

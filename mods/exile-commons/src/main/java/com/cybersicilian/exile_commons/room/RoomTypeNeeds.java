@@ -50,7 +50,8 @@ public final class RoomTypeNeeds {
         NEEDS.put(RoomType.CLINIC, List.of(n("basin", r -> r.count("basin") + r.count("flask_shelf") > 0), count("bed", 1)));
         NEEDS.put(RoomType.GUARDHOUSE, List.of(count("weapon_rack", 1), count("armor_stand", 1)));
         NEEDS.put(RoomType.TOWN_HALL, List.of(n("town_ledger", r -> r.count("town_ledger") > 0 || r.has("exile_commons:town_ledger")),
-                count("meeting_table", 1)));
+                // a meeting table: one made as such, or any table with two seats at it (a generated Town Hall's, Ian 2026-12-11)
+                n("meeting_table", r -> r.count("meeting_table") > 0 || r.count("table") > 0 && r.count("seat") >= 2)));
         NEEDS.put(RoomType.GRAVE, List.of(count("coffin", 1), count("headstone", 1), n("kept_light", r -> r.light() >= 4)));
         NEEDS.put(RoomType.TOMB, List.of(count("coffin", 2), count("headstone", 1), n("kept_light", r -> r.light() >= 4)));
         NEEDS.put(RoomType.COMMAND_POST, List.of(count("command_post", 1)));
