@@ -8,6 +8,7 @@ Run: python3 -m unittest discover -s pack/tools -p test_pack_configs.py  (no gam
 import hashlib
 import json
 import re
+import tomllib
 import unittest
 from pathlib import Path
 from typing import NamedTuple
@@ -17,7 +18,7 @@ PACK = Path(__file__).resolve().parents[1]
 
 class Pin(NamedTuple):
     file: str  # path under pack/, as index.toml names it
-    key: str
+    key: str   # top-level key for JSON, or dotted table path for TOML
     value: object
     why: str
 
@@ -26,6 +27,13 @@ PINS = [
     Pin("config/seamless_loading_screen.json", "disableCamera", False,
         "Seamless Loading Screen cancels every mouse move while its join fade is unfinished; the creation sheet opens "
         "over 'Loading terrain' before the fade starts, so the mouse froze and clicks missed (2026-12-10, 23b88bc1)."),
+    Pin("config/DistantHorizons.toml", "common.worldGenerator.generatorPlan", "SURFACE_THEN_CHUNKS",
+        "Rough surface fills far terrain first and FEATURES chunk gen replaces it with real blocks and trees."),
+    Pin("config/DistantHorizons.toml", "common.worldGenerator.chunkGeneratorMode", "FEATURES",
+        "PRE_EXISTING_ONLY disabled DH 3.4.1's chunk LOD builder under SURFACE_THEN_CHUNKS, leaving missing-chunk "
+        "holes in partially-visited 64x64 sections and solid-white rough snow monoliths on cold peaks (2026-12-11)."),
+    Pin("config/DistantHorizons.toml", "client.advanced.graphics.genericRendering.enableGenericRendering", False,
+        "DH 3.4.1 builds no generic shader program on macOS and NPEs binding null on frame 1 (2026-12-11, 791271e65)."),
 ]
 
 
@@ -34,13 +42,22 @@ def index_hashes() -> dict[str, str]:
     return dict(re.findall(r'\[\[files\]\]\nfile = "([^"]+)"\nhash = "([0-9a-f]{64})"', text))
 
 
+def load_config(path: Path) -> dict:
+    if path.suffix == ".toml":
+        return tomllib.loads(path.read_text())
+    return json.loads(path.read_text())
+
+
 class PinnedConfigs(unittest.TestCase):
     def test_values_hold(self):
         for pin in PINS:
             with self.subTest(file=pin.file, key=pin.key):
-                data = json.loads((PACK / pin.file).read_text())
-                self.assertIn(pin.key, data, f"{pin.file} lost {pin.key}: {pin.why}")
-                self.assertEqual(data[pin.key], pin.value, f"{pin.file} {pin.key} must be {pin.value!r}: {pin.why}")
+                cur = load_config(PACK / pin.file)
+                for part in pin.key.split("."):
+                    self.assertIsInstance(cur, dict, f"{pin.file} missing table before {part} in {pin.key}: {pin.why}")
+                    self.assertIn(part, cur, f"{pin.file} lost {pin.key}: {pin.why}")
+                    cur = cur[part]
+                self.assertEqual(cur, pin.value, f"{pin.file} {pin.key} must be {pin.value!r}: {pin.why}")
 
     def test_index_ships_current_file(self):
         hashes = index_hashes()

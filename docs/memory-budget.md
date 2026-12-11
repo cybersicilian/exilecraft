@@ -198,9 +198,10 @@ What else holds memory, and where it is tracked:
   Default: no schema change for at most about 30 MB (Every Compat alone is 836,621 states); revisit only if a heap run
   shows the wall lanterns matter. Seven of the 44 (`amendments:mcwlights/wall_*`) shadow Macaw's own wall lanterns.
 - Render distance 12 is the default the budget is measured at. Distant Horizons is back (8 Dec 2026), client only and
-  capped in `pack/config/DistantHorizons.toml`: far terrain only from chunks that exist (`PRE_EXISTING_ONLY`), 2
-  worker threads at half duty, LOD radius 128 chunks (half DH's default), vertical and horizontal quality at DH's LOW
-  preset. Its heap share is not measured yet: the check is a smooth-tour run at 8 GB with DH on, no full-GC stalls
+  capped in `pack/config/DistantHorizons.toml`: `SURFACE_THEN_CHUNKS` with `FEATURES` chunk LODs (saves no `.mca`
+  chunks; `PRE_EXISTING_ONLY` left missing-chunk holes and rough snow monoliths), 2
+  worker threads at half duty, LOD radius 128 chunks (half DH's default), horizontal quality LOW and vertical quality
+  MEDIUM. Its heap share is not measured yet: the check is a smooth-tour run at 8 GB with DH on, no full-GC stalls
   past this budget (#2877). A player who raises the radius or quality spends the heap they free elsewhere.
 - **Garbage counts as much as the live set.** A mixin `@Inject` on a hot method allocates a callback object per call;
   on `Block`, `BlockState`, `ItemStack` or `ResourceLocation` methods that is gigabytes a minute, and G1 then runs
