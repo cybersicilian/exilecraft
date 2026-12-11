@@ -1,0 +1,57 @@
+{
+ "_note": "Process cards for Draconic Evolution and Re:Avaritia's machines, worked by hand (design-calls-endgame-1211.md \u00a7 5; mixin/compat/draconicevolution, mixin/compat/avaritia, compat/EndgameMachines). Text in Exile Compat's lang for each mod's namespace.",
+ "fusion_core": {
+  "trigger": "look",
+  "match": "draconicevolution:crafting_core",
+  "text": "draconicevolution.hint.process.fusion_core",
+  "tooltip": true
+ },
+ "fusion_injector": {
+  "trigger": "look",
+  "match": "draconicevolution:basic_crafting_injector|draconicevolution:wyvern_crafting_injector|draconicevolution:awakened_crafting_injector|draconicevolution:chaotic_crafting_injector",
+  "text": "draconicevolution.hint.process.fusion_injector",
+  "tooltip": true
+ },
+ "energy_core": {
+  "trigger": "look",
+  "match": "draconicevolution:energy_core|draconicevolution:energy_core_stabilizer",
+  "text": "draconicevolution.hint.process.energy_core",
+  "tooltip": true
+ },
+ "energy_pylon": {
+  "trigger": "look",
+  "match": "draconicevolution:energy_pylon",
+  "text": "draconicevolution.hint.process.energy_pylon",
+  "tooltip": true
+ },
+ "crystals": {
+  "trigger": "look",
+  "match": "draconicevolution:basic_relay_crystal|draconicevolution:basic_io_crystal|draconicevolution:basic_wireless_crystal|draconicevolution:wyvern_relay_crystal|draconicevolution:wyvern_io_crystal|draconicevolution:wyvern_wireless_crystal|draconicevolution:draconic_relay_crystal|draconicevolution:draconic_io_crystal|draconicevolution:draconic_wireless_crystal",
+  "text": "draconicevolution.hint.process.crystals",
+  "tooltip": true
+ },
+ "reactor": {
+  "trigger": "look",
+  "match": "draconicevolution:reactor_core|draconicevolution:reactor_stabilizer|draconicevolution:reactor_injector",
+  "text": "draconicevolution.hint.process.reactor",
+  "tooltip": true
+ },
+ "compressor": {
+  "trigger": "look",
+  "match": "avaritia:neutron_compressor|avaritia:dense_neutron_compressor|avaritia:denser_neutron_compressor|avaritia:densest_neutron_compressor",
+  "text": "avaritia.hint.process.compressor",
+  "tooltip": true
+ },
+ "collector": {
+  "trigger": "look",
+  "match": "avaritia:neutron_collector|avaritia:dense_neutron_collector|avaritia:denser_neutron_collector|avaritia:densest_neutron_collector",
+  "text": "avaritia.hint.process.collector",
+  "tooltip": true
+ },
+ "tables": {
+  "trigger": "look",
+  "match": "avaritia:sculk_crafting_table|avaritia:nether_crafting_table|avaritia:end_crafting_table|avaritia:extreme_crafting_table",
+  "text": "avaritia.hint.process.tables",
+  "tooltip": true
+ }
+}

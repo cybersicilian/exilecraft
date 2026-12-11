@@ -194,3 +194,25 @@ Infinity's storage forms come back to Re:Avaritia's own recipes (`minecraft:infi
   (the reactor), Act 2 (the Haunt Lantern, once it registers).
 - Hooks (issues): Haunts (Exile Legends), the last Iteration (Exile Core), Hollowing and the three Draconic modifiers
   and the Infinity material (gear family), the compressor recipes generator and the Starseed rename (#1114).
+
+## 5. Into the pack's diegetics and systems (Ian, 2026-12-11)
+
+Ian: "I of course want you to take avaritia and draconic evolution and move them ito our diegetics", then "I also
+mean the existing systems". Each piece of the two mods meets the system the pack already has for that job; nothing new
+is invented where a system exists.
+
+| Pack system | Draconic Evolution | Re:Avaritia | Where |
+| --- | --- | --- | --- |
+| Hand first, screen a sneak away (rule 4) | Fusion core: an item lays the catalyst, an empty hand starts, glances, takes the product. Energy Core: an empty hand lights it or glances. Sneak opens DE's screen for injector modes, colours, energy target | Compressor and collectors: empty-hand glances; sneak opens the side config and recipe lock. The tables stay grids (the grid is for general crafting) | `compat/EndgameMachines`, `mixin/compat/{draconicevolution,avaritia}` |
+| Cue kit (no expository text) | DE's fusion status line ("No Valid Recipe", "Injector tier too low", "Output Obstructed") becomes the knock's reason; a broken core frame knocks and raises DE's own build guide (ghost blocks) | An empty compressor knocks; the dials carry the metal | same |
+| Reactor console | Stays DE's screen: a reactor's controls are a console by nature, as HBM's RBMK console | | rule 4 "with a reason" |
+| First-run pay (Engineering) | Each fusion recipe, the core's first lighting, the reactor's first run | The first singularity, the first pile | `MachineRuns` |
+| Machine hum (sculk) | Fusing core, lit Energy Core, running reactor | Working collectors | `MachineHum` |
+| Clean rooms | The Starseed and the chaotic core fuse only in a clean room (`#exile_core:clean_room_products`), as AE2's processors are pressed | | `CleanRooms` |
+| Process cards and the Diary | Fusion core, injectors, Energy Core, pylon, crystals, reactor | Compressor, collectors, the tables | `exile_core/exile/hints/endgame.json`, Exile Compat lang |
+| Skills and acts | `recipe_skills` gates (Engineering), the ledger's acts | `recipe_skills/avaritia*.json` (65 and 75, hard) | § 3 |
+| Advancements | Our tabs only; DE's HUD elements belong to its cut modular gear and never show | Avaritia's own tab is dropped by `AdvancementFilter` like every foreign tab | `tools/advancements/tabs` |
+| Panels and plates | Filed: #3292 | #3292 | |
+| Bestiary, landmarks, sprite style | Chaos Guardian, chaos islands, icons: #3293 | icons: #3293 | |
+
+Not built or booted; checks listed on #3247.
