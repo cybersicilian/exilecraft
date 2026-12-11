@@ -1178,5 +1178,31 @@
     "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.mossback.death",
     "sounds": [{"name": "exile_frontier:boss/mossback/death_1"}]
+  },
+  "ambient.dissonance.loop": {
+    "sounds": [{"name": "exile_frontier:ambient/dissonance/loop_1", "volume": 0.5}]
+  },
+  "ambient.dissonance.chime": {
+    "subtitle": "subtitles.exile_frontier.ambient.dissonance.chime",
+    "sounds": [{"name": "exile_frontier:ambient/dissonance/chime_1", "volume": 0.6}, {"name": "exile_frontier:ambient/dissonance/chime_2", "volume": 0.6}, {"name": "exile_frontier:ambient/dissonance/chime_3", "volume": 0.6}, {"name": "exile_frontier:ambient/dissonance/chime_4", "volume": 0.6}]
+  },
+  "ambient.dissonance.draw": {
+    "sounds": [{"name": "exile_frontier:ambient/dissonance/draw_1", "volume": 0.7}]
+  },
+  "block.sour_shardglass.hum": {
+    "subtitle": "subtitles.exile_frontier.block.sour_shardglass.hum",
+    "sounds": ["exile_frontier:block/sour_shardglass/hum_1", "exile_frontier:block/sour_shardglass/hum_2"]
+  },
+  "block.swell_vent.draw": {
+    "subtitle": "subtitles.exile_frontier.block.swell_vent.draw",
+    "sounds": ["exile_frontier:block/swell_vent/draw_1"]
+  },
+  "block.swell_vent.swell": {
+    "subtitle": "subtitles.exile_frontier.block.swell_vent.swell",
+    "sounds": ["exile_frontier:block/swell_vent/swell_1", "exile_frontier:block/swell_vent/swell_2"]
+  },
+  "block.sour_ground.ring": {
+    "subtitle": "subtitles.exile_frontier.block.sour_ground.ring",
+    "sounds": ["exile_frontier:block/sour_ground/ring_1", "exile_frontier:block/sour_ground/ring_2", "exile_frontier:block/sour_ground/ring_3"]
   }
 }

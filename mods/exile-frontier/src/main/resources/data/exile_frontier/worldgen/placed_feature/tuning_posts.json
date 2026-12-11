@@ -1,0 +1,7 @@
+{
+  "_comment": "No in_square or biome filter: TuningPostFeature centres itself on the chunk's middle and checks the biome there.",
+  "feature": "exile_frontier:tuning_posts",
+  "placement": [
+    {"type": "minecraft:rarity_filter", "chance": 14}
+  ]
+}
