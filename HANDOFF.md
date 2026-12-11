@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 11:12 MST, by me: Corrected Glow Coat verification status and reopened #1596; terrain emission is implemented but not visually verified. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 11:44 MST, by me: Documented existing dev-only Seamless Loading Screen exclusion for #1588; boot remains unverified. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-11 dev pack client (#1588, open for boot verification):** Exile Lens already sets Seamless Loading Screen aside for `-PlensPack` and excludes it from `-PlensJars`; the original jar is restored after a normal or failed Gradle run. The client has not been booted to verify this: the game-slot status check could not inspect processes in this sandbox and refused to start.
 
 **2026-12-11 Glow Coat (#1596, reopened):** terrain emission is implemented in Iris and Exile Lantern, but the Java is uncompiled and the earlier paint tour checked only lamplight. A night screenshot of painted stone and glass is still needed; the game-slot status check could not inspect processes in this sandbox, so no client was launched. Block entities and Flywheel parts remain lamplight. See [paint](docs/dyes.md#how-paint-is-drawn).
 
@@ -146,6 +148,7 @@ Other lanes (Artefact verbs #2586, Ice and Fire #2497, Dread bosses #2536 are in
 **Monolith (Ian, 2026-12-01).** Work in the main checkout on `main`. Make no new worktrees unless Ian asks, and run one root Gradle build per task, after all its edits. The whole rule is in AGENTS.md § "Monolith: one checkout, few builds".
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile-core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
+Full pack dev client: `cd mods/exile-lens && ../../gradlew runClient -PlensPack=<client-instance-dir> -PlensXmx=8G` (see [Lens README](mods/exile-lens/README.md) for required Exile mods). The instance retains Seamless Loading Screen; Lens temporarily moves its jar to `mods-dev-aside` for the dev run and restores it afterward. `-PlensJars=<mods-dir>` also excludes it from the dev classpath (#1588). Production clients load it normally.
 Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Core GameTests with Botania, Ars Nouveau, Neo Vitae, Create and CEI (the Resonance faces, #384): `./gradlew :exile-core:runGameTestServer -PwithMagic` (the congruency audit then fails on the magic mods' blocks by design; run it in a copy of the tree when other sessions are building, since a shared `build/` can vanish mid-run). Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `(cd mods/exile-wilderness && ../../gradlew build)`, then `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (or `redwoods`) (`-PlensPreset=minecraft:flat` or `minecraft:amplified` for another world preset; `-PlensWithFoundry -PlensTour=wake-stair` looks at the Foundry's stair) (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
 
 Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix> ./gradlew :<mod>:runGameTestServer` (Exile Core's `OnlyBatches`, any mod, no build change). A test whose floor or action reaches past its template uses Exile Core's `Arena` (the runner walls and roofs each template in barriers), and fake players never join a boss's fight (`BossFights.fighter`).
@@ -244,12 +247,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 11:44 MST** · me · `h-f8a7d4` — Documented existing dev-only Seamless Loading Screen exclusion for #1588; boot remains unverified. **Next:** Run the full Exile Lens pack client with the Seamless Loading Screen jar present through the game slot; verify startup and jar restoration, then close #1588.
 - **2026-12-11 11:12 MST** · me · `h-ee9f5d` — Corrected Glow Coat verification status and reopened #1596; terrain emission is implemented but not visually verified. **Next:** Compile and run the paint tour at night with Iris and Exile Lantern; capture painted stone and glass and check bloom.
 - **2026-12-11 10:52 MST** · me · `h-c656a5` — Rechecked #1408: Reach hazard, alloy and focus criteria still lack real content IDs and triggers; generation and route walk pass. **Next:** After Reach redraft #2286 and content #52, #1076, #736 and #558 land, add the per-Reach criteria and rerun the ID audit and runtime checks.
 - **2026-12-11 08:27 MST** · local-agent-mode-eng-journal · `h-154ea7` — Boss work, all uncompiled (no-build rule). **Next:** Compile when Ian allows Gradle; then the rest of each slice 2 (each issue's last comment lists it), and #3093–#3096, #3099, #3000, #3149.
 - **2026-12-11 08:25 MST** · me · `h-81aedc` — Added initial DF yardstick and synthetic XML test for #1665. **Next:** Obtain a real Legends export with Ian approval for any DF download; validate schema and comparison, then file confirmed gaps as realm issues.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-11 07:24 MST** · codex-mcp-client · `h-0874b8` — Verified all 18 dye plants reach their assigned brews; changed Starwort from spell power to mana restoration and added a saved-road coverage check. **Next:** Alchemy gameplay verification remains on #1955; no game was launched.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
