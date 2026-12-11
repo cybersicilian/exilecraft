@@ -65,6 +65,8 @@ public enum RoomType {
     CHAPEL(SHRINE), OSSUARY(SHRINE), MORTUARY,
     // Storage and farm
     GRANARY(STOREHOUSE), TOOL_SHED(STOREHOUSE), DRIVE_ROOM(STOREHOUSE), HAYLOFT(STABLE), POTTING_SHED(FARMHOUSE),
+    // Six more from fitting the structures to their rooms (2026-12-10, #3198)
+    BAKERY(KITCHEN), TANNERY(WEAVING_ROOM), DYE_WORKS(WEAVING_ROOM), BATHHOUSE(BATHROOM), PRAYER_HALL(SHRINE), PRISON_BLOCK(CELL),
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.story.delve.DelveLayout.Box;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout.Cell;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout.Corridor;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout.Thing;
+import com.cybersicilian.exile_legends.dead.CoffinBlockEntity;
 import com.cybersicilian.exile_legends.dead.DeadInit;
 import com.cybersicilian.exile_legends.dead.GraveBlock;
 import com.cybersicilian.exile_legends.dead.HeadstoneBlockEntity;
@@ -29,6 +30,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -103,6 +106,7 @@ public final class DelveBuilder {
         for (Box b : layout.rooms()) carve(b);
         for (Corridor c : layout.corridors()) carve(c);
         for (Corridor c : layout.corridors()) stairs(c);
+        for (Corridor c : layout.corridors()) doors(c);
         for (Box b : layout.rooms()) dress(b);
         for (Thing t : layout.things()) scar(t);
         for (Box b : layout.rooms()) light(b);
@@ -194,6 +198,40 @@ public final class DelveBuilder {
             int top = top(path, i);
             for (int y = p.y(); y < top; y++) air(p.x(), y, p.z());
         }
+    }
+
+    /**
+     * A door where a corridor passes through a room's wall, so the room closes and reads as its kind (#3212): with every
+     * corridor open, a delve flooded as one space and no room in it read as anything. Only a corridor's two ends are
+     * looked at, so one that runs along a wall gets no row of doors.
+     */
+    private void doors(Corridor c) {
+        List<Cell> path = c.path();
+        for (int i = 0; i < path.size(); i++) {
+            if (i > 1 && i < path.size() - 2) continue;
+            Cell p = path.get(i);
+            for (Box b : layout.rooms()) {
+                Direction side = wallSide(b, p);
+                if (side == null) continue;
+                if (!level.getBlockState(pos(p.x(), p.y(), p.z())).isAir() || !level.getBlockState(pos(p.x(), p.y() + 1, p.z())).isAir()
+                        || level.getBlockState(pos(p.x(), p.y() - 1, p.z())).isAir()) break;
+                BlockState door = Blocks.SPRUCE_DOOR.defaultBlockState().setValue(DoorBlock.FACING, side);
+                set(p.x(), p.y(), p.z(), door.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+                set(p.x(), p.y() + 1, p.z(), door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+                break;
+            }
+        }
+    }
+
+    /** The side of {@code b} whose wall {@code p} stands in (one block outside the box, beside it), or null. */
+    private static Direction wallSide(Box b, Cell p) {
+        if (p.y() < b.min().y() || p.y() + 1 > b.max().y()) return null;
+        boolean inX = p.x() >= b.min().x() && p.x() <= b.max().x(), inZ = p.z() >= b.min().z() && p.z() <= b.max().z();
+        if (inZ && p.x() == b.min().x() - 1) return Direction.WEST;
+        if (inZ && p.x() == b.max().x() + 1) return Direction.EAST;
+        if (inX && p.z() == b.min().z() - 1) return Direction.NORTH;
+        if (inX && p.z() == b.max().z() + 1) return Direction.SOUTH;
+        return null;
     }
 
     /** Where a corridor steps up or down, a stair in the higher cell's floor, facing the climb. */
@@ -428,11 +466,15 @@ public final class DelveBuilder {
         BlockState stone = DeadInit.HEADSTONE.get().defaultBlockState().setValue(GraveBlock.FACING, face);
         if (!set(at.x(), at.y(), at.z(), stone)) return;
         Cell front = new Cell(at.x() + face.getStepX(), at.y(), at.z() + face.getStepZ());
+        boolean coffin = false;
         if (b.contains(front)) {
             boolean den = planned.delve().room(b.room()).map(r -> r.kind() == Room.Kind.DEN).orElse(false);
             double r = roll(front.x(), front.y() - 1, front.z(), NEST);
             Block earth = den ? Blocks.BONE_BLOCK : r < 0.5 ? Blocks.COARSE_DIRT : Blocks.ROOTED_DIRT;
             set(front.x(), front.y() - 1, front.z(), earth.defaultBlockState());
+            // The dead lie in a coffin on the grave, so the room reads as a Grave, not as nothing (#3212).
+            coffin = !den && level.getBlockState(pos(front.x(), front.y(), front.z())).isAir()
+                    && set(front.x(), front.y(), front.z(), DeadInit.COFFIN.get().defaultBlockState().setValue(GraveBlock.FACING, face));
         }
         bury(b.contains(front) ? front : at, grave);
         int person = grave.dead().v();
@@ -440,6 +482,9 @@ public final class DelveBuilder {
         if (name == null || name.isBlank()) return;
         if (level.getBlockEntity(pos(at.x(), at.y(), at.z())) instanceof HeadstoneBlockEntity carved) {
             carved.set(departed(person), name.strip());
+        }
+        if (coffin && level.getBlockEntity(pos(front.x(), front.y(), front.z())) instanceof CoffinBlockEntity laid) {
+            laid.set(departed(person), name.strip());
         }
     }
 

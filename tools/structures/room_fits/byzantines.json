@@ -3,7 +3,7 @@
     "want": {"nave [3,1,4,12,10,16]": "chapel"},
     "why": "The cross-plan chapel (tag praying) held only chests; an altar in the apse and four spruce benches in the transept arms make the nave a Chapel. The altar is Alex's Caves' abyssal altar, the only non-dark altar the furniture table knows.",
     "edits": [
-      {"file": "a_5", "pos": [7, 1, 15], "block": "alexscaves:abyssal_altar"},
+      {"file": "a_5", "pos": [7, 1, 15], "block": "exile_core:shrine_altar"},
       {"file": "a_5", "pos": [4, 1, 9], "block": "handcrafted:spruce_bench", "props": {"facing": "east"}},
       {"file": "a_5", "pos": [4, 1, 10], "block": "handcrafted:spruce_bench", "props": {"facing": "east"}},
       {"file": "a_5", "pos": [11, 1, 9], "block": "handcrafted:spruce_bench", "props": {"facing": "west"}},

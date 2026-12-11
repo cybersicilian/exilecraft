@@ -55,7 +55,9 @@ final class RoomGlyphs {
             Map.entry("menagerie", "lead"), Map.entry("strongroom", "iron_door"), Map.entry("tackle_room", "fishing_rod"),
             Map.entry("chapel", "bell"), Map.entry("ossuary", "bone"), Map.entry("mortuary", "wither_rose"),
             Map.entry("granary", "hay_block"), Map.entry("tool_shed", "iron_shovel"), Map.entry("drive_room", "chest"),
-            Map.entry("hayloft", "wheat_seeds"), Map.entry("potting_shed", "flower_pot"));
+            Map.entry("hayloft", "wheat_seeds"), Map.entry("potting_shed", "flower_pot"),
+            Map.entry("bakery", "bread"), Map.entry("tannery", "leather"), Map.entry("dye_works", "blue_dye"),
+            Map.entry("bathhouse", "water_bucket"), Map.entry("prayer_hall", "white_carpet"), Map.entry("prison_block", "iron_bars"));
 
     private RoomGlyphs() {}
 

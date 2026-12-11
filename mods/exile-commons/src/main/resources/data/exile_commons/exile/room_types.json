@@ -67,19 +67,25 @@
         "tableware": 1
       },
       "work": [
+        "_drying_rack",
         "_mould",
         "arrow_rack",
+        "baker_station",
         "blast_furnace",
+        "cauldron",
         "computercraft:computer",
         "create:crushing_wheel",
         "create:mechanical_saw",
         "crucible",
+        "culturaldelights:oven",
+        "dye_cauldron",
         "enchanting_apparatus",
         "exile_core:brine",
         "factory_controller",
         "fermentation_barrel",
         "generator",
         "glassblower",
+        "hide_sack",
         "imbuement_chamber",
         "keg",
         "kiln",
@@ -1617,6 +1623,257 @@
       {
         "who": "herbalist",
         "verb": "Raise Seedlings"
+      }
+    ]
+  },
+  "bakery": {
+    "act": 0,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "bread_oven",
+        "work": [
+          "baker_station",
+          "culturaldelights:oven"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "bar": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "baker_station": 5.0,
+        "culturaldelights:oven": 5.0
+      },
+      "furniture": {
+        "food_storage": 0.5,
+        "counter": 0.5,
+        "table": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cook",
+        "verb": "Bake For The Town"
+      },
+      {
+        "who": "farmer",
+        "verb": "Bake For The Town"
+      }
+    ]
+  },
+  "tannery": {
+    "act": 0,
+    "group": "craft",
+    "bonus": 5.0,
+    "requires": [
+      {
+        "need": "drying_rack",
+        "work": [
+          "_drying_rack"
+        ]
+      },
+      {
+        "need": "hide_store",
+        "work": [
+          "hide_sack",
+          "cauldron"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1,
+        "food_storage": 1
+      },
+      "work": [
+        "alchemy_bench"
+      ]
+    },
+    "weights": {
+      "work": {
+        "_drying_rack": 3.0,
+        "hide_sack": 2.0,
+        "cauldron": 1.0
+      },
+      "furniture": {
+        "tool_rack": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "tailor",
+        "verb": "Tan Hides"
+      },
+      {
+        "who": "hunter",
+        "verb": "Tan Hides"
+      }
+    ]
+  },
+  "dye_works": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "dye_vat",
+        "work": [
+          "dye_cauldron"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "dye_cauldron": 5.0,
+        "loom": 1.0
+      },
+      "traits": {
+        "workroom/textile": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "tailor",
+        "verb": "Dye Cloth"
+      }
+    ]
+  },
+  "bathhouse": {
+    "act": 1,
+    "group": "civic",
+    "bonus": 5.0,
+    "requires": [
+      {
+        "need": "bath_2",
+        "furniture": {
+          "bath": 2
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1,
+        "bar": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "bath": 4.0,
+        "sink": 1.0,
+        "seat": 0.25,
+        "toilet": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Take The Baths"
+      }
+    ]
+  },
+  "prayer_hall": {
+    "act": 0,
+    "group": "faith",
+    "bonus": 4.0,
+    "requires": [
+      {
+        "need": "prayer_rugs",
+        "furniture": {
+          "rug": 4
+        }
+      },
+      {
+        "need": "hall_60",
+        "shape": {
+          "volume": 60
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "altar": 1,
+        "stove": 1,
+        "bar": 1,
+        "seat": 3,
+        "table": 1,
+        "tableware": 1,
+        "wardrobe": 1,
+        "shelf": 3,
+        "candle": 3,
+        "desk": 2
+      }
+    },
+    "weights": {
+      "furniture": {
+        "rug": 1.5,
+        "desk": 1.0,
+        "lamp": 0.25,
+        "banner": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cleric",
+        "verb": "Call To Prayer"
+      }
+    ]
+  },
+  "prison_block": {
+    "act": 1,
+    "group": "civic",
+    "bonus": 6.0,
+    "requires": [
+      {
+        "need": "bars_6",
+        "materials": {
+          "iron_bars": 6
+        }
+      },
+      {
+        "need": "bed_3",
+        "furniture": {
+          "bed": 3
+        }
+      },
+      {
+        "need": "block_41",
+        "shape": {
+          "volume": 41
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "stove": 1,
+        "bar": 1,
+        "wardrobe": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "bed": 3.0,
+        "toilet": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "watch",
+        "verb": "Hold Prisoners"
       }
     ]
   }

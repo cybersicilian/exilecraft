@@ -3120,6 +3120,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:shrine_altar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:toilet",
       "act": 0,
       "change": "keep"

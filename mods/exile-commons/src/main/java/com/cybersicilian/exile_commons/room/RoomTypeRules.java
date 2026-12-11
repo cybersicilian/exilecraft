@@ -102,7 +102,7 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.COLD_STORE, Map.of("storage", 0.5, "food_storage", 1.0));
         FURNITURE.put(RoomType.DINING_ROOM, Map.of("table", 2.0, "seat", 0.75, "tableware", 1.5));
         FURNITURE.put(RoomType.LIBRARY, Map.of("shelf", 1.25, "seat", 0.5, "desk", 0.5));
-        FURNITURE.put(RoomType.BATHROOM, Map.of("sink", 3.0, "toilet", 4.0));
+        FURNITURE.put(RoomType.BATHROOM, Map.of("sink", 3.0, "toilet", 4.0, "bath", 3.0));
         FURNITURE.put(RoomType.STABLE, Map.of("trough", 2.0));
 
         WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "minecraft:crafter", 3.0, "create:mechanical_crafter", 4.0,

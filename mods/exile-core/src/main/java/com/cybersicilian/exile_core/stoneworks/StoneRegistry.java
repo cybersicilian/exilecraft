@@ -35,6 +35,16 @@ public final class StoneRegistry {
                     .sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> CRANK_STONE_SAW_ITEM = ITEMS.registerSimpleBlockItem(CRANK_STONE_SAW);
 
+    /**
+     * A plain stone altar, the act-0 altar every faith can raise (#3211): before it only Goety's pedestals, the dark
+     * altar and Alex's Caves' abyssal altar counted as altars, so no early chapel, shrine, mandir or kami shrine could
+     * be built. Furniture category {@code altar}; no use of its own.
+     */
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> SHRINE_ALTAR = BLOCKS.registerSimpleBlock("shrine_altar",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE).noOcclusion());
+    public static final DeferredItem<BlockItem> SHRINE_ALTAR_ITEM = ITEMS.registerSimpleBlockItem(SHRINE_ALTAR);
+
     public static final Supplier<BlockEntityType<CrankStoneSawBlockEntity>> CRANK_STONE_SAW_BE = BLOCK_ENTITIES.register(
             "crank_stone_saw", () -> BlockEntityType.Builder.of(CrankStoneSawBlockEntity::new, CRANK_STONE_SAW.get()).build(null));
 
@@ -49,6 +59,7 @@ public final class StoneRegistry {
                 CRANK_STONE_SAW_BE.get(), (saw, side) -> saw.trough()));   // pipes fill the trough (#2681)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(CRANK_STONE_SAW_ITEM);
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SHRINE_ALTAR_ITEM);
         });
     }
 }

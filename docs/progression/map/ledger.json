@@ -12916,6 +12916,7 @@
 ["gear","exile_core:unfired_storage_jar","Unfired Storage Jar","item",0,"Clay formed by hand (16 voxels a clay ball)","keep","","","",""],
 ["gear","exile_core:storage_jar","Storage Jar","item",0,"Unfired Storage Jar fired in a pit kiln","keep","","","",""],
 ["gear","exile_core:unfired_toilet","Unfired Toilet","item",0,"Clay formed by hand (16 voxels a clay ball)","keep","","","",""],
+["gear","exile_core:shrine_altar","Shrine Altar","item",0,"Cobblestone and a flower on the stump","keep","","","",""],
 ["gear","exile_core:toilet","Clay Toilet","item",0,"Unfired Toilet fired in a pit kiln","keep","","","",""],
 ["gear","exile_tinkers:knapping_surface","Knapping Stone","block",0,"Sneak-use a flint or hard loose rock on a block","keep","","","",""],
 ["gear","exile_tinkers:fallen_sticks","Fallen Sticks","block",0,"Generated on forest floors; picked up by hand","keep","","","",""],

@@ -5,6 +5,7 @@
     "anvil": ["tconstruct:tinkers_anvil", {"block": "minecraft:damaged_anvil", "fallback": true}],
     "barrel": [{"block": "minecraft:barrel", "weight": 3}, "dustydecorations:potato_barrel", "dustydecorations:salmon_barrel", "dustydecorations:empty_barrel", {"block": "minecraft:barrel", "fallback": true}],
     "bell": [{"block": "supplementaries:cracked_bell", "state": {"attachment": "ceiling"}}, {"block": "goety:hook_bell", "state": {"attachment": "ceiling"}}, {"block": "minecraft:bell", "state": {"attachment": "ceiling"}, "fallback": true}],
+    "bunk": [{"block": "minecraft:gray_bed", "fallback": true}],
     "bench": ["handcrafted:{wood}_bench", "handcrafted:{wood}_dining_bench", "furniture:{wood}_bench", {"block": "minecraft:{wood}_slab", "fallback": true}],
     "boiler": [{"block": "dndecor:andesite_boiler", "state": {"axis": "y"}}, {"block": "dndecor:brass_boiler", "state": {"axis": "y"}}, {"block": "dndecor:copper_boiler", "weight": 2, "state": {"axis": "y"}}, "tconstruct:seared_fuel_tank", "tconstruct:scorched_fuel_tank", {"block": "minecraft:blast_furnace", "fallback": true}],
     "cabinet": ["handcrafted:{wood}_cupboard", "handcrafted:{wood}_drawer", "handcrafted:{wood}_nightstand", "furniture:{wood}_cabinet", {"block": "minecraft:barrel", "fallback": true}],

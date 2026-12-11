@@ -22,6 +22,7 @@
   "minecraft:stonecutter": {"category": "workbench", "value": 3, "room": "workshop", "act": 0},
   "exile_core:clay_cauldron": {"category": "pot", "value": 1, "room": "any", "act": 0},
   "exile_core:toilet": {"category": "toilet", "value": 3, "room": "any", "act": 0},
+  "exile_core:shrine_altar": {"category": "altar", "value": 4, "room": "any", "act": 0},
   "exile_core:cauldron": {"category": "pot", "value": 2, "room": "any", "act": 1},
   "minecraft:jukebox": {"category": "decor", "value": 5, "room": "any", "act": 2},
   "minecraft:note_block": {"category": "decor", "value": 2, "room": "any", "act": 1},

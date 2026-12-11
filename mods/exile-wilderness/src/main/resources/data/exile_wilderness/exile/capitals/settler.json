@@ -145,7 +145,7 @@
       {"role": "bench", "at": "around", "near": "table", "n": 2, "by": "jev pass3 r1"},
       {"role": "long_table", "at": "center", "n": 1, "by": "jev pass3 r2"},
       {"role": "tableware", "at": "on_table", "near": "table", "n": 1, "by": "jev pass3 r3"}]},
-    "chapel": {"purpose": "a chapel with pews facing an altar, where the town remembers the Wake", "type": "shrine", "items": [
+    "chapel": {"purpose": "a chapel with pews facing an altar, where the town remembers the Wake", "type": "chapel", "items": [
       {"role": "altar", "at": "focal"},
       {"role": "candle", "at": "beside_focal", "n": 2},
       {"role": "bench", "at": "center", "per": 6, "max": 12, "face": "focal"},

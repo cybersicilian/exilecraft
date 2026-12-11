@@ -81,7 +81,52 @@ final class LabyrinthRooms {
         }
         furnish(r, openings);
         accents.room(r, styleFor.apply(r.node.k()), lamp(r), furnish.keepClear(r, openings));
+        doors(r, openings);
         return points;
+    }
+
+    /**
+     * Hangs a door in each way into the room and walls up the rest of that gap, so the room closes and reads as its kind
+     * (#3212): rooms opened straight onto the maze, so a whole layer flooded as one space and no room read as anything.
+     * The Descent and the entry hall stay open; a way in something already fills (a vault's bars) is left as it is.
+     */
+    private void doors(Room r, List<int[]> openings) {
+        if (r.kind == Kind.DESCENT || r.kind == Kind.ENTRY) {
+            return;
+        }
+        FoundryBuilder.Style style = styleFor.apply(r.node.k());
+        Set<Long> gap = new HashSet<>();
+        for (int[] o : openings) {
+            if (o[1] == r.f + 1) gap.add(BlockPos.asLong(o[0], 0, o[2]));
+        }
+        Set<Long> done = new HashSet<>();
+        for (long c : gap) {
+            if (done.contains(c)) continue;
+            int x = BlockPos.getX(c), z = BlockPos.getZ(c);
+            boolean alongX = Math.abs(z - r.cz) == r.hz + 1;   // a north or south wall runs along x
+            int dx = alongX ? 1 : 0, dz = alongX ? 0 : 1;
+            while (gap.contains(BlockPos.asLong(x - dx, 0, z - dz))) { x -= dx; z -= dz; }
+            List<int[]> run = new ArrayList<>();
+            while (gap.contains(BlockPos.asLong(x, 0, z))) {
+                run.add(new int[]{x, z});
+                done.add(BlockPos.asLong(x, 0, z));
+                x += dx;
+                z += dz;
+            }
+            int[] mid = run.get(run.size() / 2);
+            boolean hang = !air(mid[0], r.f, mid[1]) && air(mid[0], r.f + 1, mid[1]) && air(mid[0], r.f + 2, mid[1]);
+            for (int[] col : run) {
+                for (int y = r.f + 1; y <= r.f + r.h; y++) {
+                    if (hang && col == mid && y <= r.f + 2) continue;
+                    if (air(col[0], y, col[1])) b.mix(col[0], y, col[1], style.wall());
+                }
+            }
+            if (hang) {
+                Direction out = alongX ? (mid[1] < r.cz ? Direction.NORTH : Direction.SOUTH)
+                        : (mid[0] < r.cx ? Direction.WEST : Direction.EAST);
+                b.door(mid[0], r.f + 1, mid[1], Blocks.SPRUCE_DOOR, out, false);
+            }
+        }
     }
 
     /** Furnishes the room as its suite, as thickly as its kind asks; the Descent chamber is dressed by hand. */

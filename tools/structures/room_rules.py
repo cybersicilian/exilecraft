@@ -38,7 +38,7 @@ FURNITURE = {
     "cold_store": {"storage": .5, "food_storage": 1},
     "dining_room": {"table": 2, "seat": .75, "tableware": 1.5},
     "library": {"shelf": 1.25, "seat": .5, "desk": .5},
-    "bathroom": {"sink": 3, "toilet": 4},
+    "bathroom": {"sink": 3, "toilet": 4, "bath": 3},
     "stable": {"trough": 2},
 }
 TRAITS = {"smithy": {"workroom/smithy": 5}, "joinery": {"workroom/joinery": 5}, "apothecary": {"workroom/apothecary": 5},

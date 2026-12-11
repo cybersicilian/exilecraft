@@ -102,5 +102,21 @@ class RoomCatalogTest {
         assertEquals(RoomType.CHAPEL, best(room(Map.of("altar", 1, "seat", 6), Set.of())));
         assertEquals(RoomType.MORTUARY, best(room(Map.of("coffin", 1, "table", 1), Set.of())));
         assertEquals(0, RoomCatalog.get(RoomType.MORTUARY).score(room(Map.of("coffin", 1, "table", 1, "headstone", 1), Set.of())));
+        assertEquals(RoomType.CHAPEL, best(room(Map.of("altar", 1, "seat", 4), Set.of())));   // a Shrine Altar serves (#3211)
+    }
+
+    /** The six from fitting structures to their rooms (2026-12-10). */
+    @Test
+    void sixMoreRooms() {
+        assertEquals(RoomType.BAKERY, best(room(Map.of("counter", 1, "food_storage", 2), Set.of("bakery:baker_station"))));
+        assertEquals(RoomType.TANNERY, best(room(Map.of(), Set.of("twilightforest:canopy_drying_rack", "exile_core:hide_sack"))));
+        assertEquals(RoomType.DYE_WORKS, best(room(Map.of(), Set.of("amendments:dye_cauldron", "minecraft:loom"))));
+        assertEquals(RoomType.BATHHOUSE, best(room(Map.of("bath", 3, "sink", 1), Set.of())));
+        assertEquals(RoomType.BATHROOM, best(room(Map.of("bath", 1, "sink", 1, "toilet", 1), Set.of())));
+        RoomSummary hall = new RoomSummary(90, Map.of("rug", 8, "desk", 1), Map.of(), Map.of(), Set.of(), 10, 0, 1, 0);
+        assertEquals(RoomType.PRAYER_HALL, best(hall));
+        RoomSummary block = new RoomSummary(80, Map.of("bed", 4, "toilet", 2), Map.of(), Map.of("iron_bars", 12), Set.of(), 10, 0, 1, 0);
+        assertEquals(RoomType.PRISON_BLOCK, best(block));
+        assertEquals(RoomType.CELL, RoomType.PRISON_BLOCK.parent());
     }
 }

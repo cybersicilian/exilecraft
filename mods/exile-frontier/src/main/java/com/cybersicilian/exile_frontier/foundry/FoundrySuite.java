@@ -31,14 +31,15 @@ enum FoundrySuite {
     PATTERNS(Palette.FORGE, "desk/papers/chair shelf cabinet/instrument table/papers/chair gear", "tool_wall lamp_wall",
             "lamp_hanging", "table/papers"),
     SCRAPHEAP(Palette.FORGE, "scrap scrap casing/scrap casing gear shot", "gauge lamp_wall", "hook", "casing/gear"),
-    QUARTERS(Palette.FORGE, "bench table/tableware/chair cabinet/lamp_table barrel crate pot", "lamp_wall tool_wall", "lamp_hanging",
+    // The crew slept here: three bunks make it a Bunkroom, and the lab's chemist's bench a Laboratory (#3212).
+    QUARTERS(Palette.FORGE, "bunk bunk bunk table/tableware/chair cabinet/lamp_table barrel", "lamp_wall tool_wall", "lamp_hanging",
             "table/tableware"),
 
     ARCANUM(Palette.DEEP, "bookcase/books desk/papers/chair desk/lamp_table/chair table/lab/chair cabinet/relic crystal_lamp", "lamp_wall wall_relic",
             "lamp_hanging", "altar/relic"),
     GROTTO(Palette.DEEP, "crystal crystal crystal_lamp growth bones", "lamp_wall", "chain", "crystal_lamp/crystal"),
     RELIQUARY(Palette.DEEP, "coffin statue urn altar/relic brazier", "lamp_wall wall_relic", "lamp_hanging cage", "altar/relic"),
-    LABORATORY(Palette.DEEP, "table/lab/chair table/lab cabinet/lab shelf barrel", "lamp_wall wall_relic", "cage lamp_hanging",
+    LABORATORY(Palette.DEEP, "lab_station table/lab/chair table/lab cabinet/lab shelf", "lamp_wall wall_relic", "cage lamp_hanging",
             "table/lab"),
     VIGIL(Palette.DEEP, "bench throne brazier statue urn", "lamp_wall", "lamp_hanging chain", "brazier"),
 

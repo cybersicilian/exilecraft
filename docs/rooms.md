@@ -111,3 +111,18 @@ Room, Apiary, Cold Store, Dining Room, Library, Bathroom, Stable, Mine. Their ru
 | --- | --- | --- | --- | --- | --- |
 | Hayloft | 0 | Stable | four hay bales or troughs | bed, animals in it, crops | **Winter The Herd** (Butcher, Shepherd): the town's animals are fed through winter |
 | Potting Shed | 1 | Farmhouse | three potted plants; a composter | bed, crops | **Raise Seedlings** (Gardener, Herbalist): saplings and seedlings for the Gardener and Herbalist |
+
+### Six more (2026-12-10)
+
+These came out of fitting the town blueprints and the world's structures to their rooms (#3198). Each is a theme those buildings kept showing, with no room to read as.
+
+| Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
+| --- | --- | --- | --- | --- | --- |
+| Bakery | 0 | Kitchen | a baking station or bread oven | bed, bar | **Bake For The Town** (Cook, Farmer): bread and pastry for the town's tables |
+| Tannery | 0 | Weaving Room | a drying rack; a hide sack or a soaking cauldron | bed, stove, food storage, alchemy bench | **Tan Hides** (Tailor, Hunter): the hunters' hides are tanned to leather |
+| Dye Works | 1 | Weaving Room | a dye vat | bed, stove | **Dye Cloth** (Tailor): cloth and wool are dyed to order |
+| Bathhouse | 1 | Bathroom | two baths | bed, stove, bar | **Take The Baths** (Town): townsfolk bathe here and come away rested |
+| Prayer Hall | 0 | Shrine | four prayer rugs or carpets; room for a congregation (60 blocks) | bed, altar, stove, bar, three seats, table, tableware, wardrobe, three shelves, three candles, two desks | **Call To Prayer** (Cleric): prayers kept at their hours, without an altar |
+| Prison Block | 1 | Cell | six iron bars in the walls; three beds; more room than one cell (41 blocks) | stove, bar, wardrobe | **Hold Prisoners** (Watch): the Watch holds more prisoners than one cell can |
+
+Baths are their own furniture category (`bath`) now, not seats; a Bathroom counts them too. The Shrine Altar (`exile_core:shrine_altar`, act 0: cobblestone and a flower) is the plain altar any faith can raise, so an early Chapel or Shrine can be built (#3211).

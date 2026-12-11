@@ -18,6 +18,7 @@
     "crystal_lamp": ["quark:violet_crystal_lamp", "quark:indigo_crystal_lamp", "quark:blue_crystal_lamp", {"block": "exile_frontier:lit_resonance_crystal", "fallback": true}],
     "desk": ["handcrafted:{wood}_desk", "handcrafted:{wood}_counter", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "growth": ["undergarden:ink_mushroom", "undergarden:mogmoss_rug", "species:alphacene_moss_carpet", {"block": "minecraft:moss_carpet", "fallback": true}],
+    "lab_station": [{"block": "exile_core:chemists_bench", "fallback": true}],
     "lab": ["supplementaries:jar_tinted", "dustydecorations:jars", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, {"block": "minecraft:flower_pot", "fallback": true}],
     "lamp_hanging": ["mcwlights:golden_small_chandelier", {"block": "irons_spellbooks:brazier_soul", "state": {"hanging": "true"}}, {"block": "undergarden:cloggrum_lantern", "state": {"face": "ceiling"}}, {"block": "minecraft:soul_lantern", "state": {"hanging": "true"}, "fallback": true}],
     "lamp_table": ["goety:soul_candlestick", "mcwlights:golden_low_candle_holder", {"block": "minecraft:purple_candle", "state": {"candles": "3", "lit": "true"}, "fallback": true}],
