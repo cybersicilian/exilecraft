@@ -13,6 +13,7 @@
     "exile_core:unfired_blade_mould",
     "exile_core:unfired_ingot_mould",
     "exile_core:unfired_bricks",
-    "minecraft:clay"
+    "minecraft:clay",
+    "exile_core:unfired_jewel_band_mould"
   ]
 }

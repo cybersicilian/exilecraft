@@ -1,0 +1,7 @@
+{
+  "loader": "tconstruct:material",
+  "parent": "neoforge:item/default",
+  "textures": {
+    "texture": "exile_tinkers:item/jewel_setting"
+  }
+}

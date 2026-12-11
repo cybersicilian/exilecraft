@@ -20,6 +20,9 @@ public final class PortItems {
     /** Shed by fairies now and then; the fairystone's ingredient. */
     public static final DeferredItem<Item> FAIRY_DUST = ITEMS.registerSimpleItem("fairy_dust", new Item.Properties());
 
+    /** Lunar shard rained down by the Moondrill Cannon; four craft into four Moonstone blocks (#3263). */
+    public static final DeferredItem<Item> MOONSTONE_ROCK = ITEMS.registerSimpleItem("moonstone_rock", new Item.Properties());
+
     /** A cave gnome's hat, bought for a diamond: the key that calls Gob at the golden gnome statue. Upstream's id. */
     public static final DeferredItem<Item> RED_GNOME_HAT = ITEMS.registerSimpleItem("red_gnome_hat_helmet",
             new Item.Properties().stacksTo(1));

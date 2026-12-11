@@ -181,7 +181,7 @@ public final class HeirloomRenderer extends BlockEntityWithoutLevelRenderer {
     private static ResourceLocation fallbackIcon(String form) {
         return switch (form) {
             case "crown" -> ResourceLocation.withDefaultNamespace("textures/item/golden_helmet.png");
-            case "ring" -> ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "textures/item/betrothal_ring.png");
+            case "ring" -> ResourceLocation.fromNamespaceAndPath("exile_tinkers", "textures/item/ring.png");
             case "chalice" -> ResourceLocation.withDefaultNamespace("textures/item/flower_pot.png");
             case "banner" -> ResourceLocation.withDefaultNamespace("textures/item/globe_banner_pattern.png");
             case "amulet" -> ResourceLocation.withDefaultNamespace("textures/item/heart_of_the_sea.png");

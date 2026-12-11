@@ -3,11 +3,13 @@
   "_doc_files": "files: asset paths under assets/terramity/ copied as they are (prefix match), for entity geo, animations and textures whose names differ from the entity id.",
   "blocks": [
     "battery",
+    "moondrill_cannon",
     "spikes",
     "stygian_bud"
   ],
   "items": [
     "fairy_dust",
+    "moonstone_rock",
     "red_gnome_hat_helmet",
     "cave_gnome_spawn_egg",
     "royal_gnome_spawn_egg",
@@ -51,7 +53,9 @@
     "electric_shock",
     "laser",
     "turret_start",
-    "ting"
+    "ting",
+    "moondrill_cannon",
+    "moon_exploding"
   ],
   "files": [
     "geo/bluefairy.",
@@ -67,7 +71,9 @@
     "textures/mob_effect/hexed.png",
     "textures/mob_effect/electric_shock_effect.png",
     "blockstates/stygian_blood.json",
-    "models/block/stygian_blood.json"
+    "models/block/stygian_blood.json",
+    "textures/block/conductite_block.png",
+    "textures/item/moonstone_rock.png"
   ],
   "lang": [
     "effect.terramity.trembling",
@@ -76,6 +82,9 @@
     "effect.terramity.electric_shock_effect",
     "fluid.terramity.stygian_blood",
     "block.terramity.battery.description_0",
+    "block.terramity.moondrill_cannon.description_0",
+    "block.terramity.moondrill_cannon.description_1",
+    "block.terramity.moondrill_cannon.description_2",
     "death.attack.energy",
     "death.attack.energy.player",
     "death.attack.energy.item",
@@ -161,6 +170,7 @@
   ],
   "mineable": [
     "battery",
+    "moondrill_cannon",
     "spikes",
     "stygian_bud"
   ],

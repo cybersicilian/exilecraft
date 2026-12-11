@@ -1000,7 +1000,7 @@
     },
     "fulgurium_reagent": {
       "items": [
-        "minecraft:lightning_rod"
+        "exile_core:fulgurium_dust"
       ],
       "path": [
         [
@@ -1021,7 +1021,7 @@
     },
     "tensium_reagent": {
       "items": [
-        "minecraft:breeze_rod"
+        "exile_core:tensium_dust"
       ],
       "path": [
         [
@@ -1042,7 +1042,7 @@
     },
     "nullium_reagent": {
       "items": [
-        "minecraft:ender_pearl"
+        "exile_core:nullium_dust"
       ],
       "path": [
         [
@@ -1063,7 +1063,7 @@
     },
     "pyrrhium_reagent": {
       "items": [
-        "minecraft:fire_charge"
+        "exile_core:pyrrhium_dust"
       ],
       "path": [
         [
@@ -1084,7 +1084,7 @@
     },
     "prismium_reagent": {
       "items": [
-        "minecraft:prismarine_shard"
+        "exile_core:prismium_dust"
       ],
       "path": [
         [

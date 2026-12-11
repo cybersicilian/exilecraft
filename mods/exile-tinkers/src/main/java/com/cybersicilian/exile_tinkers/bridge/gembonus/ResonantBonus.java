@@ -53,7 +53,7 @@ public final class ResonantBonus extends AttributeBonus {
 
     /** Whether the item carries Resonance: a resonant setting, or a Tinkers build with an electrum part. */
     public static boolean carries(ItemStack stack) {
-        if (stack.is(SETTINGS)) {
+        if (stack.is(SETTINGS) || com.cybersicilian.exile_tinkers.jewel.JewelTraits.isResonant(stack)) {
             return true;
         }
         if (!(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {

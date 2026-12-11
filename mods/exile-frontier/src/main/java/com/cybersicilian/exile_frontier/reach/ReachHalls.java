@@ -19,13 +19,8 @@ public final class ReachHalls {
 
     /**
      * Ensures the Reach's Keeper Hall exists (once per world) and returns the resident's seat position inside it.
-     * Reaches without a custom hall fall back to the landing offset.
      */
     public static BlockPos ensureHall(ServerLevel level, Reach reach, BlockPos landing) {
-        if (reach != Reach.STRIKEFIELDS && reach != Reach.LONG_NOON) {
-            int x = landing.getX() + 6, z = landing.getZ();
-            return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-        }
         int cx = landing.getX() + HALL_DISTANCE;
         int cz = landing.getZ();
         level.getChunk(cx >> 4, cz >> 4);
@@ -35,11 +30,122 @@ public final class ReachHalls {
         FoundryData data = FoundryData.get(level.getServer());
         String flag = "reach/" + reach.id + "/hall_built";
         if (!data.hasFlag(flag)) {
-            if (reach == Reach.STRIKEFIELDS) buildStrikefieldsHall(level, center);
-            else if (reach == Reach.LONG_NOON) buildLongNoonHall(level, center);
+            switch (reach) {
+                case STRIKEFIELDS -> buildStrikefieldsHall(level, center);
+                case LONG_NOON -> buildLongNoonHall(level, center);
+                case GLASSMELT -> buildGlassmeltHall(level, center);
+                case STILLWORK -> buildStillworkHall(level, center);
+            }
             data.setFlag(flag);
         }
         return center.offset(0, 1, -10);
+    }
+
+    /**
+     * Builds the Escapement's Keeper Hall in the Stillwork (#3302): a 25x25 deepslate and waxed-copper horology court
+     * ringed by eight brass-and-gold pendulum columns, a central Tensium Ore escapement dais, and a quiet north
+     * workshop alcove seating the Horologist.
+     */
+    public static void buildStillworkHall(ServerLevel level, BlockPos center) {
+        int flags = Block.UPDATE_CLIENTS;
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                boolean rim = Math.abs(dx) == 12 || Math.abs(dz) == 12;
+                boolean innerRing = Math.abs(dx) <= 3 && Math.abs(dz) <= 3;
+                Block floor = rim ? Blocks.POLISHED_DEEPSLATE
+                        : (innerRing ? Blocks.WAXED_CUT_COPPER : Blocks.DEEPSLATE_TILES);
+                level.setBlock(center.offset(dx, 0, dz), floor.defaultBlockState(), flags);
+                for (int dy = 1; dy <= 10; dy++) {
+                    level.setBlock(center.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), flags);
+                }
+            }
+        }
+        // Central Tensium Ore escapement dais
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                level.setBlock(center.offset(dx, 0, dz), ReachRegistry.TENSIUM_ORE.get().defaultBlockState(), flags);
+            }
+        }
+        level.setBlock(center.offset(0, 1, 0), Blocks.CHISELED_COPPER.defaultBlockState(), flags);
+        level.setBlock(center.offset(0, 2, 0), Blocks.GOLD_BLOCK.defaultBlockState(), flags);
+
+        // Eight pendulum pillars around the perimeter
+        int[][] pillars = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};
+        for (int[] p : pillars) {
+            int sx = p[0], sz = p[1];
+            for (int dy = 1; dy <= 6; dy++) {
+                Block b = (dy % 2 == 0) ? Blocks.WAXED_CUT_COPPER : Blocks.DEEPSLATE_BRICKS;
+                level.setBlock(center.offset(sx, dy, sz), b.defaultBlockState(), flags);
+            }
+            level.setBlock(center.offset(sx, 7, sz), Blocks.LANTERN.defaultBlockState(), flags);
+        }
+
+        // Quiet north horology alcove for the Horologist
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -12; dz <= -9; dz++) {
+                level.setBlock(center.offset(dx, 4, dz), Blocks.WAXED_CUT_COPPER_SLAB.defaultBlockState(), flags);
+            }
+            level.setBlock(center.offset(dx, 1, -12), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), flags);
+            level.setBlock(center.offset(dx, 2, -12), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), flags);
+            level.setBlock(center.offset(dx, 3, -12), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), flags);
+        }
+        level.setBlock(center.offset(-2, 1, -9), Blocks.WAXED_COPPER_GRATE.defaultBlockState(), flags);
+        level.setBlock(center.offset(2, 1, -9), Blocks.WAXED_COPPER_GRATE.defaultBlockState(), flags);
+        level.setBlock(center.offset(-2, 2, -9), Blocks.LANTERN.defaultBlockState(), flags);
+        level.setBlock(center.offset(2, 2, -9), Blocks.LANTERN.defaultBlockState(), flags);
+    }
+
+    /**
+     * Builds the Crucible Wyrm's Keeper Hall in the Glassmelt (#3301): a 25x25 basalt and polished blackstone kiln
+     * court ringed by eight red-glass furnace stacks, a central Pyrrhium Ore hearth, and a blue-ice cooled north
+     * alcove seating the Glassblower.
+     */
+    public static void buildGlassmeltHall(ServerLevel level, BlockPos center) {
+        int flags = Block.UPDATE_CLIENTS;
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                boolean rim = Math.abs(dx) == 12 || Math.abs(dz) == 12;
+                boolean innerRing = Math.abs(dx) <= 3 && Math.abs(dz) <= 3;
+                Block floor = rim ? Blocks.POLISHED_BLACKSTONE_BRICKS
+                        : (innerRing ? Blocks.SMOOTH_BASALT : Blocks.BLACKSTONE);
+                level.setBlock(center.offset(dx, 0, dz), floor.defaultBlockState(), flags);
+                for (int dy = 1; dy <= 10; dy++) {
+                    level.setBlock(center.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), flags);
+                }
+            }
+        }
+        // Central Pyrrhium Ore crucible hearth
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                level.setBlock(center.offset(dx, 0, dz), ReachRegistry.PYRRHIUM_ORE.get().defaultBlockState(), flags);
+            }
+        }
+        level.setBlock(center.offset(0, 1, 0), Blocks.MAGMA_BLOCK.defaultBlockState(), flags);
+
+        // Eight kiln-glass furnace stacks around the perimeter
+        int[][] stacks = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};
+        for (int[] s : stacks) {
+            int sx = s[0], sz = s[1];
+            for (int dy = 1; dy <= 6; dy++) {
+                Block b = (dy % 2 == 0) ? Blocks.RED_STAINED_GLASS : Blocks.POLISHED_BASALT;
+                level.setBlock(center.offset(sx, dy, sz), b.defaultBlockState(), flags);
+            }
+            level.setBlock(center.offset(sx, 7, sz), Blocks.SHROOMLIGHT.defaultBlockState(), flags);
+        }
+
+        // Cooled north alcove for the Glassblower
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -12; dz <= -9; dz++) {
+                level.setBlock(center.offset(dx, 4, dz), Blocks.POLISHED_BLACKSTONE_SLAB.defaultBlockState(), flags);
+            }
+            level.setBlock(center.offset(dx, 1, -12), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), flags);
+            level.setBlock(center.offset(dx, 2, -12), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), flags);
+            level.setBlock(center.offset(dx, 3, -12), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), flags);
+        }
+        level.setBlock(center.offset(-2, 1, -9), Blocks.BLUE_ICE.defaultBlockState(), flags);
+        level.setBlock(center.offset(2, 1, -9), Blocks.BLUE_ICE.defaultBlockState(), flags);
+        level.setBlock(center.offset(-2, 2, -9), Blocks.ORANGE_STAINED_GLASS.defaultBlockState(), flags);
+        level.setBlock(center.offset(2, 2, -9), Blocks.ORANGE_STAINED_GLASS.defaultBlockState(), flags);
     }
 
     /**

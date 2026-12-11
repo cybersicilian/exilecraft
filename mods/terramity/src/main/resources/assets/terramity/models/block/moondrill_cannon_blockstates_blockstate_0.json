@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "terramity:block/conductite_block",
+    "up": "terramity:block/moondrill_cannon_top",
+    "north": "terramity:block/moondrill_cannon_side",
+    "east": "terramity:block/moondrill_cannon_side",
+    "south": "terramity:block/moondrill_cannon_side",
+    "west": "terramity:block/moondrill_cannon_side",
+    "particle": "terramity:block/conductite_block"
+  },
+  "render_type": "solid"
+}

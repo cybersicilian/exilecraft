@@ -26,11 +26,15 @@ public final class ReachRegistry {
     public static final DeferredHolder<Block, Block> PRISMIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("prismium_ore"));
     public static final DeferredHolder<Block, Block> PYRRHIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("pyrrhium_ore"));
     public static final DeferredHolder<Block, Block> FULGURIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("fulgurium_ore"));
+    public static final DeferredHolder<Block, Block> TENSIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("tensium_ore"));
     public static final DeferredHolder<Item, Item> RAW_PRISMIUM = DeferredHolder.create(Registries.ITEM, id("raw_prismium"));
     public static final DeferredHolder<Item, Item> PRISMIUM_INGOT = DeferredHolder.create(Registries.ITEM, id("prismium_ingot"));
     public static final DeferredHolder<Item, Item> RAW_FULGURIUM = DeferredHolder.create(Registries.ITEM, id("raw_fulgurium"));
     public static final DeferredHolder<Item, Item> FULGURIUM_INGOT = DeferredHolder.create(Registries.ITEM, id("fulgurium_ingot"));
     public static final DeferredHolder<Item, Item> FULGURIUM_NUGGET = DeferredHolder.create(Registries.ITEM, id("fulgurium_nugget"));
+    public static final DeferredHolder<Item, Item> RAW_TENSIUM = DeferredHolder.create(Registries.ITEM, id("raw_tensium"));
+    public static final DeferredHolder<Item, Item> TENSIUM_INGOT = DeferredHolder.create(Registries.ITEM, id("tensium_ingot"));
+    public static final DeferredHolder<Item, Item> TENSIUM_NUGGET = DeferredHolder.create(Registries.ITEM, id("tensium_nugget"));
     public static final DeferredHolder<Item, Item> STARLIT_LENS = DeferredHolder.create(Registries.ITEM, id("starlit_lens"));
     /** One raw rift a Reach ({@link RiftBlock}, #2377): {@code exile_frontier:<reach>_rift}, in {@code #exile_frontier:rifts/<reach>}. */
     private static final java.util.Map<Reach, DeferredHolder<Block, Block>> RIFTS = new java.util.EnumMap<>(Reach.class);
@@ -58,6 +62,9 @@ public final class ReachRegistry {
             h.register(id("fulgurium_ore"), new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN).strength(5.0F, 9.0F).requiresCorrectToolForDrops()
                     .sound(SoundType.COPPER).lightLevel(s -> 5)));
+            h.register(id("tensium_ore"), new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD).strength(5.0F, 9.0F).requiresCorrectToolForDrops()
+                    .sound(SoundType.COPPER).lightLevel(s -> 4)));
             for (Reach r : Reach.values()) {
                 h.register(id(r.id + "_rift"), new RiftBlock(BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3_600_000.0F).noLootTable().noCollission()
@@ -69,11 +76,15 @@ public final class ReachRegistry {
             h.register(id("prismium_ore"), new BlockItem(PRISMIUM_ORE.get(), new Item.Properties()));
             h.register(id("pyrrhium_ore"), new BlockItem(PYRRHIUM_ORE.get(), new Item.Properties().fireResistant()));
             h.register(id("fulgurium_ore"), new BlockItem(FULGURIUM_ORE.get(), new Item.Properties()));
+            h.register(id("tensium_ore"), new BlockItem(TENSIUM_ORE.get(), new Item.Properties()));
             h.register(id("raw_prismium"), new Item(new Item.Properties()));
             h.register(id("prismium_ingot"), new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
             h.register(id("raw_fulgurium"), new Item(new Item.Properties()));
             h.register(id("fulgurium_ingot"), new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
             h.register(id("fulgurium_nugget"), new Item(new Item.Properties()));
+            h.register(id("raw_tensium"), new Item(new Item.Properties()));
+            h.register(id("tensium_ingot"), new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+            h.register(id("tensium_nugget"), new Item(new Item.Properties()));
             h.register(id("starlit_lens"), new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
         });
     }

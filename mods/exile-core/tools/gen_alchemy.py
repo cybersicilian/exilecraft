@@ -131,11 +131,11 @@ FAR = {
     "resonium": (330, 30), "fulgurium": (30, 90), "tensium": (90, 150),
     "nullium": (150, 210), "pyrrhium": (210, 270), "prismium": (270, 330),
 }
-# Resonium is Exile Core's own dust (milled from a starglass shard); the other five keep a vanilla stand-in until their
-# Reach makes the dust FantasyElements registers (#3225).
+# All six far-element reagents now use FantasyElements' own dusts (#3225): resonium from starglass, four from the
+# Act 10 Reaches (#3299-#3302), and nullium from the Hollow Star.
 REAGENT_ITEMS = {
-    "resonium": "exile_core:resonium_dust", "fulgurium": "minecraft:lightning_rod", "tensium": "minecraft:breeze_rod",
-    "nullium": "minecraft:ender_pearl", "pyrrhium": "minecraft:fire_charge", "prismium": "minecraft:prismarine_shard",
+    "resonium": "exile_core:resonium_dust", "fulgurium": "exile_core:fulgurium_dust", "tensium": "exile_core:tensium_dust",
+    "nullium": "exile_core:nullium_dust", "pyrrhium": "exile_core:pyrrhium_dust", "prismium": "exile_core:prismium_dust",
 }
 
 
@@ -151,13 +151,12 @@ def polar(bearing, r):
     return (r * math.sin(t), r * math.cos(t))
 
 
+# Far reagents walk to the resonant base's outer ring (r = 18); the four full-grind curdle crossings flagged by
+# alchemy_walks.py (resonium/fulgurium on gravewater, pyrrhium on oil, nullium near resonant (-1, -17.5)) are
+# intentional — far reagents are meant to be used ground partway or on their home base (#3225).
 for el in FAR:
     bx, by = polar(centre_bearing(el), 9)
     ING[el + "_reagent"] = ([REAGENT_ITEMS[el]], [(round(bx, 3), round(by, 3))] * 2, el, el.capitalize() + " reagent")
-
-ING["prismium_dust"] = (["minecraft:prismarine_shard"], [(-0.5, 1.0)], None, "Prismium dust")
-# prismium dust shares the prismium reagent's placeholder item; keep it data-only until the chemistry thread lands
-del ING["prismium_dust"]
 
 
 # ---------------------------------------------------------------- depth (#1219)

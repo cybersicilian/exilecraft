@@ -1,0 +1,40 @@
+{
+  "entity": "exile_frontier:pendulum_stalker",
+  "kind": "monster",
+  "act": 10,
+  "level": 52,
+  "habitat": [
+    "exile_frontier:stillwork"
+  ],
+  "lore": "exile_frontier.bestiary.pendulum_stalker.lore",
+  "behaviour": "exile_frontier.bestiary.pendulum_stalker.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 4,
+      "reveals": [
+        "behaviour"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

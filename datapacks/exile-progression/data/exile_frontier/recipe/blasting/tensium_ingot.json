@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "tag": "c:raw_materials/tensium"
+  },
+  "result": {
+    "id": "exile_frontier:tensium_ingot"
+  },
+  "experience": 0.0,
+  "cookingtime": 100
+}

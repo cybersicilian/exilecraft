@@ -96,6 +96,12 @@
       "count": 1,
       "ticks": 16000,
       "energy": 2000
+    },
+    {
+      "input": "exile_core:unfired_jewel_band_mould",
+      "result": "exile_core:jewel_band_mould",
+      "count": 1,
+      "ticks": 16000
     }
   ]
 }

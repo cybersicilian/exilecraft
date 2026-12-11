@@ -26,6 +26,20 @@
                 "flawless": 3.5,
                 "perfect": 5.0
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "minecraft:generic.luck",
+            "gem_class": "exile_tinkers:accessory",
+            "operation": "add_value",
+            "values": {
+                "cracked": 0.5,
+                "chipped": 1.0,
+                "flawed": 1.5,
+                "normal": 2.0,
+                "flawless": 3.0,
+                "perfect": 4.0
+            }
         }
     ]
 }

@@ -80,6 +80,8 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.boss.cannon.CannonGameTest.class); // the Cannon's chargers and shot (#1962)
             e.register(com.cybersicilian.exile_frontier.reach.StrikefieldsGameTest.class); // Strikefields Reach (#3299)
             e.register(com.cybersicilian.exile_frontier.reach.LongNoonGameTest.class); // Long Noon Reach (#3300)
+            e.register(com.cybersicilian.exile_frontier.reach.GlassmeltGameTest.class); // Glassmelt Reach (#3301)
+            e.register(com.cybersicilian.exile_frontier.reach.StillworkGameTest.class); // Stillwork Reach (#3302)
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);

@@ -10250,5 +10250,8 @@
   "exile_frontier.adv.foundry_keeper.excavator.desc": "Steel sheet and a steel block make a Borehead Bearing. Fit Rock Cutting Wheels to it on a vehicle built with a Physics Assembler and drive into rock: it digs, and the driver earns Mining.",
   "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.c0": "Place a borehead bearing",
   "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.c1": "Place a rock cutting wheel",
-  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.after": "After: The Gearwork Heart"
+  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.after": "After: The Gearwork Heart",
+  "block.exile_core.jewel_band_mould": "Jewel Band Mould",
+  "item.exile_core.jewel_band_mould": "Jewel Band Mould",
+  "item.exile_core.unfired_jewel_band_mould": "Unfired Jewel Band Mould"
 }

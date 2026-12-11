@@ -2146,5 +2146,14 @@
   "modifier.exile_tinkers.undying.description": "Spends stored FE to refuse a fatal blow with a brief surge of resistance, then recharges over a cooldown shortened at higher tiers.",
   "modifier.exile_tinkers.linked": "Linked",
   "modifier.exile_tinkers.linked.flavor": "Drawn straight from the core",
-  "modifier.exile_tinkers.linked.description": "Sneak-use a Draconic Energy Core, pylon or wireless crystal to bind your gear so Shielded, Undying and carried capacitors draw charge over the link."
+  "modifier.exile_tinkers.linked.description": "Sneak-use a Draconic Energy Core, pylon or wireless crystal to bind your gear so Shielded, Undying and carried capacitors draw charge over the link.",
+  "item.exile_tinkers.jewel_band": "Jewel Band",
+  "item.exile_tinkers.jewel_setting": "Jewel Setting",
+  "item.exile_tinkers.jewel_chain": "Jewel Chain",
+  "item.exile_tinkers.ring": "Ring",
+  "item.exile_tinkers.pendant": "Pendant",
+  "item.exile_tinkers.circlet": "Circlet",
+  "tooltip.exile_tinkers.jewel.grade": "Grade: %s",
+  "tooltip.exile_tinkers.jewel.silver_ward": "Silver Ward: Undead attackers take silver's bane",
+  "tooltip.exile_tinkers.jewel.electrum_resonant": "Resonant: Conducts spell gems"
 }
