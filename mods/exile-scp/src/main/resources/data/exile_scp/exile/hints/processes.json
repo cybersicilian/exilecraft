@@ -1,0 +1,8 @@
+{
+  "glowbulb_plant": {
+    "trigger": "look",
+    "match": "exile_scp:glowbulb_plant",
+    "text": "exile_scp.hint.process.glowbulb_plant",
+    "tooltip": true
+  }
+}

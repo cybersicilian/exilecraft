@@ -189,7 +189,7 @@
   },
   "mould": {
     "trigger": "look",
-    "match": "exile_core:pick_head_mould|exile_core:axe_head_mould|exile_core:blade_mould|exile_core:ingot_mould",
+    "match": "exile_core:pick_head_mould|exile_core:axe_head_mould|exile_core:blade_mould|exile_core:ingot_mould|exile_core:jewel_band_mould",
     "text": "exile_core.hint.process.mould",
     "tooltip": true
   },
@@ -299,6 +299,24 @@
     "trigger": "look",
     "match": "exile_core:drawing_bench",
     "text": "exile_core.hint.process.drawing_bench",
+    "tooltip": true
+  },
+  "implant_mirror": {
+    "trigger": "look",
+    "match": "exile_core:implant_mirror",
+    "text": "exile_core.hint.process.implant_mirror",
+    "tooltip": true
+  },
+  "nullium_bin": {
+    "trigger": "look",
+    "match": "exile_core:nullium_bin",
+    "text": "exile_core.hint.process.nullium_bin",
+    "tooltip": true
+  },
+  "spinning_wheel": {
+    "trigger": "look",
+    "match": "exile_core:spinning_wheel",
+    "text": "exile_core.hint.process.spinning_wheel",
     "tooltip": true
   }
 }

@@ -1,0 +1,8 @@
+{
+  "seed_library": {
+    "trigger": "look",
+    "match": "exile_genomics:seed_library",
+    "text": "exile_genomics.hint.process.seed_library",
+    "tooltip": true
+  }
+}

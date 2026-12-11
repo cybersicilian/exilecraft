@@ -23,5 +23,17 @@
     "match": "exile_wilderness:chanterelle|exile_wilderness:oyster|exile_wilderness:puffball|exile_wilderness:ink_cap|exile_wilderness:death_cap",
     "text": "exile_wilderness.hint.process.wild_mushroom",
     "tooltip": true
+  },
+  "dart_trap": {
+    "trigger": "look",
+    "match": "exile_wilderness:dart_trap",
+    "text": "exile_wilderness.hint.process.dart_trap",
+    "tooltip": true
+  },
+  "warding_eye": {
+    "trigger": "look",
+    "match": "exile_wilderness:warding_eye",
+    "text": "exile_wilderness.hint.process.warding_eye",
+    "tooltip": true
   }
 }

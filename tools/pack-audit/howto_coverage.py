@@ -32,6 +32,7 @@ EXEMPT: dict[str, str] = {
     "exile_core:hide_sack": "an empty hand opens it like a chest",
     "exile_core:weapon_rack": "works like an item frame: use a piece to hang it, an empty hand to take it",
     "exile_core:armour_rack": "works like an item frame: use a piece to hang it, an empty hand to take it",
+    "exile_core:dart_trap": "a structure's trap: a wall stone to the hand (useWithoutItem passes); its tell is the click before it fires",
     "exile_core:set_down_brews": "the bottles themselves, set down by sneak-using a brew; picking one up is the only use",
 }
 

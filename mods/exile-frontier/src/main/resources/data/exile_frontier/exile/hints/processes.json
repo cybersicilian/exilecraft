@@ -41,5 +41,23 @@
     "match": "exile_frontier:resonance_panel",
     "text": "exile_frontier.hint.process.resonance_panel",
     "tooltip": true
+  },
+  "cannon_frame": {
+    "trigger": "look",
+    "match": "exile_frontier:cannon_frame",
+    "text": "exile_frontier.hint.process.cannon_frame",
+    "tooltip": true
+  },
+  "choir_mirror": {
+    "trigger": "look",
+    "match": "exile_frontier:choir_mirror",
+    "text": "exile_frontier.hint.process.choir_mirror",
+    "tooltip": true
+  },
+  "mossback_plinth": {
+    "trigger": "look",
+    "match": "exile_frontier:mossback_plinth",
+    "text": "exile_frontier.hint.process.mossback_plinth",
+    "tooltip": true
   }
 }
