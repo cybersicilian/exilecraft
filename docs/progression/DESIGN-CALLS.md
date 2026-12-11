@@ -11178,6 +11178,17 @@ Ian: "get rid of all the popups when a character spawns in". Applied:
    (`SkillLevels`, 2026-12-05), which feeds that skill's flat bonuses and is scaled by the part's health like any
    other implant modifier.
 
+## Implant mirror: the reflection is the interface (#2967, 2026-12-10)
+
+1. **Take-off is the part of the reflection you touch.** The mirror's glass is laid out as the player model is (head,
+   arms and torso, legs; sides as the viewer sees them). Use on a part reads it (action bar), sneak-use takes its last
+   implant off into the inventory: one click each, no menu, and the taken implant goes back by using it again
+   (reversible, so no confirmation). The back and sides list the whole body, as the typed command does.
+2. **Silver backs it.** Silver's role is mirrors and wards; sticks, one silver ingot and a glass pane, Act 7 in the
+   ledger (the first implants). The recipe asks nothing past Act 2, so the mirror is never the gate; implants are.
+3. **Core's slots only.** CelesTech's implants keep CelesTech's surgery and table (#939); the mirror does not reach
+   into them.
+
 ## Crabber's and Dusty follow-ups settled (#667, #621, 2026-12-09)
 
 1. **Create Cafe's coconut drinks are back.** Both coconuts (Crabber's from beach palms, Fish of Thieves' from coconut

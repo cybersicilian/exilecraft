@@ -9,6 +9,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -22,8 +23,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * {@code /exile implant list} and {@code /exile implant remove <part> [slot]}: the way to take an implant off until the
- * mirror block shows the slots (typing is an allowed interface). Slots count from 1; omitting it takes the last one.
+ * {@code /exile implant list} and {@code /exile implant remove <part> [slot]}: the typed way to read and take off
+ * implants (the mirror block, {@link ImplantMirrorBlock}, is the one in the world; both share {@link #entries} and
+ * {@link #takeOut}). Slots count from 1; omitting it takes the last one.
  */
 final class ImplantCommand {
     private ImplantCommand() {}
@@ -47,18 +49,33 @@ final class ImplantCommand {
         c.getSource().sendSuccess(() -> Component.translatable("exile_core.implant.list.header",
                 cfg.slots(d.loadout.frame()), Component.translatable(d.loadout.frame() ? "exile_core.implant.list.frame" : "exile_core.implant.list.no_frame")), false);
         for (BodyPart part : BodyPart.values()) {
-            List<String> items = d.loadout.at(part);
-            if (items.isEmpty()) continue;
-            int pct = (int) Math.round(cfg.strength(Implants.healthFraction(body, part)) * 100);
-            for (int i = 0; i < items.size(); i++) {
-                Component name = BuiltInRegistries.ITEM.get(ResourceLocation.parse(items.get(i))).getDescription();
-                int slot = i + 1;
-                c.getSource().sendSuccess(() -> Component.translatable("exile_core.implant.list.entry",
-                        ExileBody.name(part), slot, name, pct), false);
-            }
+            for (Component line : entries(p, part, body, cfg)) c.getSource().sendSuccess(() -> line, false);
         }
         if (d.loadout.isEmpty()) c.getSource().sendSuccess(() -> Component.translatable("exile_core.implant.list.none"), false);
         return 1;
+    }
+
+    /** One line per implant in {@code part}: its slot, name and strength at the part's health. Empty when it has none. */
+    static List<Component> entries(ServerPlayer p, BodyPart part, BodyHealth body, ImplantConfig cfg) {
+        List<String> items = Implants.data(p).loadout.at(part);
+        int pct = (int) Math.round(cfg.strength(Implants.healthFraction(body, part)) * 100);
+        List<Component> out = new ArrayList<>(items.size());
+        for (int i = 0; i < items.size(); i++) {
+            Component name = BuiltInRegistries.ITEM.get(ResourceLocation.parse(items.get(i))).getDescription();
+            out.add(Component.translatable("exile_core.implant.list.entry", ExileBody.name(part), i + 1, name, pct));
+        }
+        return out;
+    }
+
+    /**
+     * Takes the implant in {@code slot} (counted from 1; 0 = the last) out of {@code part} and puts it in the player's
+     * inventory (or at their feet). Returns it, or empty when the part holds nothing there.
+     */
+    static ItemStack takeOut(ServerPlayer p, BodyPart part, int slot) {
+        int count = Implants.data(p).loadout.count(part);
+        ItemStack back = count == 0 ? ItemStack.EMPTY : Implants.remove(p, part, slot == 0 ? count - 1 : slot - 1);
+        if (!back.isEmpty()) p.getInventory().placeItemBackInInventory(back.copy());
+        return back;
     }
 
     private static int remove(CommandContext<CommandSourceStack> c, int slot) throws CommandSyntaxException {
@@ -68,14 +85,12 @@ final class ImplantCommand {
             c.getSource().sendFailure(Component.translatable("exile_core.implant.unknown_part"));
             return 0;
         }
-        int count = Implants.data(p).loadout.count(part);
-        ItemStack back = count == 0 ? ItemStack.EMPTY : Implants.remove(p, part, slot == 0 ? count - 1 : slot - 1);
+        ItemStack back = takeOut(p, part, slot);
         if (back.isEmpty()) {
             c.getSource().sendFailure(Component.translatable("exile_core.implant.nothing_there", ExileBody.name(part)));
             return 0;
         }
         Component name = back.getHoverName();
-        p.getInventory().placeItemBackInInventory(back);
         c.getSource().sendSuccess(() -> Component.translatable("exile_core.implant.removed", name, ExileBody.name(part)), false);
         return 1;
     }
