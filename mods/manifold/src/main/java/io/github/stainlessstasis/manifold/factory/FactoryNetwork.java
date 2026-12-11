@@ -688,7 +688,7 @@ public class FactoryNetwork extends SavedData {
 
     private LineExport.View view() {
         return new LineExport.View(producers, machines, containers, consumers, splitters, mergers, generators,
-                laneManager, powerGrid, this::outputsOf, this::resolveNode, machineOutputPos);
+                laneManager, powerGrid, this::outputsOf, this::resolveNode, machineOutputPos, adapters::tank);
     }
 
     /** Each line's nodes by its id ({@link LineExport#lineId}). */

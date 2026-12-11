@@ -16,6 +16,9 @@ import java.util.function.Predicate;
  * at their two ends are one line, handed and taken back together. Runs on the server thread.
  */
 public final class LineBelts {
+    /** The prefix of a fluid's good in a line's stores ({@code fluid:<id>}), so it never meets an item of the same id (#3366). */
+    public static final String FLUID = "fluid:";
+
     /** The stores a belt's lanes and drive may name, all of the line being handed; null where it has none. */
     public interface Stores {
         /** The store a place of the line gives {@code good} out of (a container, a machine's output, a producer). */
@@ -29,6 +32,12 @@ public final class LineBelts {
 
         /** The good a place of the line gives out (a producer's, a machine's first output, what a container holds), for an empty belt (#2626). */
         default @Nullable ResourceLocation good(GlobalPos place) { return null; }
+
+        /** The store a place of the line gives {@code fluid} out of (a container's tank holding it, #3366). */
+        default @Nullable Integer fromFluid(GlobalPos place, ResourceLocation fluid) { return null; }
+
+        /** The store a place of the line takes {@code fluid} in at (a container's tank with room for it, #3366). */
+        default @Nullable Integer toFluid(GlobalPos place, ResourceLocation fluid) { return null; }
     }
 
     /** A belt joining two ends: the places beside its head and beside its tail, nearest first (#2626). */

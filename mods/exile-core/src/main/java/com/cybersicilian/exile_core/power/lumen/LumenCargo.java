@@ -17,7 +17,7 @@ public record LumenCargo(ItemStack item, FluidStack fluid, double from, long sin
         return new LumenCargo(stack, FluidStack.EMPTY, at, now);
     }
 
-    static LumenCargo ofFluid(FluidStack stack, double at, long now) {
+    public static LumenCargo ofFluid(FluidStack stack, double at, long now) {
         return new LumenCargo(ItemStack.EMPTY, stack, at, now);
     }
 

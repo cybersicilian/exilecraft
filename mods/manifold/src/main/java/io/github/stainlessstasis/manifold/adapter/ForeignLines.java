@@ -237,9 +237,22 @@ public final class ForeignLines {
                 Consumer consumer = consumers.apply(pos);
                 yield consumer != null && consumer.isLab() ? labSink : null;
             }
-            case FLUID -> tankAt(pos);
+            case FLUID -> tankHeld.test(pos) ? null : tankAt(pos); // a handed lumen's tank is the keeper's (#3366)
             case ENERGY -> energy.get(pos);
         };
+    }
+
+    /** Tanks whose count is with the factory engine (a handed lumen's fluid lane, #3366): adapted lines leave them be. */
+    private static volatile Predicate<GlobalPos> tankHeld = p -> false;
+
+    /** Installs the test of whether a container's tank is held by the engine (Exile Compat's {@code ManifoldLumens}). */
+    public static void holdTanks(Predicate<GlobalPos> held) {
+        tankHeld = held;
+    }
+
+    /** The tank at a container, for a line's export (#3366); null where there is no container. */
+    public @Nullable ContainerTank tank(GlobalPos pos) {
+        return tankAt(pos);
     }
 
     /** The tank at a container, made empty if its block entity has not loaded since the server started. */

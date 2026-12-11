@@ -3,6 +3,7 @@ package io.github.stainlessstasis.manifold.factory;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltLane;
 import io.github.stainlessstasis.manifold.factory_component.consumer.Consumer;
 import io.github.stainlessstasis.manifold.factory_component.container.Container;
+import io.github.stainlessstasis.manifold.factory_component.container.ContainerTank;
 import io.github.stainlessstasis.manifold.factory_component.generator.Generator;
 import io.github.stainlessstasis.manifold.factory_component.machine.Machine;
 import io.github.stainlessstasis.manifold.factory_component.merger.Merger;
@@ -51,7 +52,11 @@ final class LineExport {
                 Map<GlobalPos, Consumer> consumers, Map<GlobalPos, Splitter> splitters, Map<GlobalPos, Merger> mergers,
                 Map<GlobalPos, Generator> generators, LaneManager lanes, PowerGrid grid,
                 Function<Object, List<Object>> outputsOf, Function<GlobalPos, Object> resolve,
-                Map<GlobalPos, List<GlobalPos>> machineOut) {}
+                Map<GlobalPos, List<GlobalPos>> machineOut, Function<GlobalPos, ContainerTank> tanks) {}
+
+    /** A container tank's store id prefix (#3366); its good is {@link LineBelts#FLUID} and the fluid's id. */
+    static final String TANK = "tank:";
+    private static final String FLUID = LineBelts.FLUID;
 
     private LineExport() {}
 
@@ -93,6 +98,14 @@ final class LineExport {
 
             @Override public @Nullable ResourceLocation good(GlobalPos place) {
                 return own.contains(place) ? b.goodOut(place) : null;
+            }
+
+            @Override public @Nullable Integer fromFluid(GlobalPos place, ResourceLocation fluid) {
+                return own.contains(place) ? b.tank(place, fluid, true) : null;
+            }
+
+            @Override public @Nullable Integer toFluid(GlobalPos place, ResourceLocation fluid) {
+                return own.contains(place) ? b.tank(place, fluid, false) : null;
             }
         };
     }
@@ -165,6 +178,12 @@ final class LineExport {
                 if (!held.isEmpty()) {
                     c.clear();
                     for (Store st : held) c.put(ResourceLocation.parse(st.good), whole(st));
+                }
+                ContainerTank tank = v.tanks().apply(p);
+                List<Store> fluid = startingWith(byId, TANK + at + ":");
+                if (tank != null && !fluid.isEmpty()) { // a lumen's fluid lane named it (#3366): the keeper's count stands
+                    Store st = fluid.getFirst();
+                    tank.set(ResourceLocation.parse(st.good.substring(FLUID.length())), whole(st));
                 }
             }
             Consumer k = v.consumers().get(p);
@@ -275,6 +294,20 @@ final class LineExport {
                 return store("producer:" + at, good(good), pr.getBufferedCount(), pr.getBufferCapacity(), true);
             }
             return null;
+        }
+
+        /**
+         * The store of a container's fluid tank ({@code ContainerTank}) for {@code fluid}, or null: one that gives it out
+         * holds it now; one that takes it in has room for it (#3366, a lumen's fluid lane). Its good is
+         * {@code fluid:<id>}, so it never meets an item store of the same id.
+         */
+        @Nullable Integer tank(GlobalPos p, ResourceLocation fluid, boolean out) {
+            if (!v.containers().containsKey(p)) return null;
+            ContainerTank t = v.tanks().apply(p);
+            if (t == null) return null;
+            int have = t.countOf(fluid), room = t.roomFor(fluid);
+            if (out ? have <= 0 : room <= 0 && have <= 0) return null;
+            return store(TANK + where(p) + ":" + fluid, FLUID + fluid, have, have + room, true);
         }
 
         /** The grid store already in the line for the power network at {@code p}, or null. */
