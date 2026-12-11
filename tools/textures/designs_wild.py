@@ -13,6 +13,7 @@ import numpy as np
 
 from pixel_style import N, Canvas, bevel, cells, clumps, courses, crack, path, per_unit, rings, stamp, streaks
 from designs import masonry, polished
+from ore_grains import grains, paint, speckle
 
 ALL = np.ones((N, N), bool)
 
@@ -275,26 +276,6 @@ def withy(seed=82):
 # ---------------------------------------------------------------- ores
 
 
-CASSITERITE = [  # stubby tin-stone crystals in stone: 'c' crystal, 'h' resinous glint, 'd' deep face, 'k' twin seam
-    "................",
-    "..hc............",
-    ".hccd.......hc..",
-    ".cckd......hccd.",
-    "..cdd......cckd.",
-    "...d........cd..",
-    "................",
-    "......hc........",
-    ".....hccd.......",
-    ".....cckdd......",
-    "......cdd.......",
-    "................",
-    "..........hcc...",
-    ".hc......hcckd..",
-    ".cd.......cdd...",
-    "................",
-]
-
-
 def stone_face(seed: int) -> Canvas:
     """Plain stone as vanilla draws it: clumps of three middle shades, a few lit and dark specks, no joints."""
     c = Canvas("stone", 3)
@@ -306,17 +287,20 @@ def stone_face(seed: int) -> Canvas:
     return c
 
 
+def sunk(c: Canvas, g, ramp: str, seed: int, lift: int = 0, rim: int = 1):
+    """Ore grains (ore_grains.py) on a rock face we draw ourselves: the rock just below and right of each grain a shade
+    darker, so the grain sits in a socket, then the grains in vanilla's light."""
+    sock = (np.roll(g.mask, 1, 0) | np.roll(g.mask, 1, 1)) & ~g.mask
+    c.shift(sock, -1, 0)
+    paint(c, g, ramp, seed, lift=lift, rim=rim)
+
+
 def cassiterite_ore(seed=113):
-    """Tin stone (cassiterite, SnO2) in stone: stubby brown-black crystals with a resinous amber glint on their
-    top-left, a darker twin seam, and a shadow cast on the stone below and to the right."""
+    """Tin stone (cassiterite, SnO2) in stone, in vanilla's ore grammar (2026-12-10): small brown-black grains spread
+    over the stone, lit from the top-left inside each grain with a resinous amber glint, each sunk in a socket.
+    Its granite, diorite and andesite forms wear the same grains as Seamless's tin overlay (designs_ores.py)."""
     c = stone_face(seed)
-    m = stamp(CASSITERITE)
-    xl = m["c"] | m["h"] | m["d"] | m["k"]
-    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl, -1, 1)
-    c.set(m["c"], clumps(seed + 3, [2, 3], [2, 3]), "cassiterite")
-    c.set(m["d"], 1, "cassiterite")
-    c.set(m["k"], 0, "cassiterite")
-    c.set(m["h"], 5, "cassiterite")
+    sunk(c, grains(seed + 3, radius=(1.1, 1.9), glint=0.7), "cassiterite", seed + 4, lift=1, rim=0)
     return c, None
 
 
@@ -341,26 +325,6 @@ def rushlight(seed=131):
     return c, None
 
 
-ECHO = [  # echo crystal in deepslate: 'c' crystal, 'h' bone-white glint, 'd' deep face, 's' sculk vein
-    "................",
-    "...hc.......ss..",
-    "..hccd.....s....",
-    "..ccdd....s.....",
-    "...dd.....s.....",
-    ".........hc.....",
-    "........hccd....",
-    ".ss.....ccdd....",
-    "...s.....dd.....",
-    "....s...........",
-    "....s.hc.....hc.",
-    ".....hccd...hccd",
-    ".....ccdd...cdd.",
-    "......dd....s...",
-    "...........s....",
-    "................",
-]
-
-
 def deepslate_face(seed: int) -> Canvas:
     """Deepslate as vanilla draws it: dark grey in short horizontal streaks (its bedding), a few lit specks."""
     c = Canvas("deepslate", 2)
@@ -371,37 +335,15 @@ def deepslate_face(seed: int) -> Canvas:
 
 
 def echo_ore(seed=131):
-    """Echo-bearing deepslate (Act 6): sculk-teal echo crystals with a bone-white glint on their top-left, threaded
-    by thin sculk veins, each crystal casting a shadow down and to the right on the deepslate."""
+    """Echo-bearing deepslate (Act 6), in vanilla's ore grammar (2026-12-10): small sculk-teal echo grains spread over
+    the deepslate, lit from the top-left with a bone-white glint on most, a dark sculk fleck through some, each sunk."""
     c = deepslate_face(seed)
-    m = stamp(ECHO)
-    xl = m["c"] | m["h"] | m["d"]
-    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl & ~m["s"], -1, 0)
-    c.set(m["s"], 1, "echo")
-    c.set(m["c"], clumps(seed + 3, [3, 4], [3, 2]), "echo")
-    c.set(m["d"], 2, "echo")
-    c.set(m["h"], 5, "echo")
+    g = grains(seed + 3, count=7, radius=(1.0, 1.8), glint=0.8)
+    sunk(c, g, "echo", seed + 4, lift=1)
+    speckle(c, g, "echo", 0.12, 1, seed + 5)
     return c, None
 
 
-ENDERITE = [  # enderite nuggets in end stone: 'c' metal, 'h' glint, 'l' lit edge, 'd' shadowed face, 'k' rim
-    "................",
-    "................",
-    "...hl...........",
-    "..hccd......hl..",
-    "..lccdk....hccd.",
-    "...cddk....lcdk.",
-    "....kk......kk..",
-    "................",
-    ".......hl.......",
-    "......hccd......",
-    "......lcccd.....",
-    ".......cddk.....",
-    "........kk......",
-    ".hl.........hl..",
-    ".cdk.......lccd.",
-    "..k.........dkk.",
-]
 END_PITS = ((5, 9), (13, 2), (10, 6), (2, 12), (14, 11), (8, 14))
 
 
@@ -417,17 +359,10 @@ def end_stone_face(seed: int) -> Canvas:
 
 
 def enderite_ore(seed=149):
-    """Enderite-bearing end stone (Act 8, #1073): angular nuggets of indigo-violet metal, lit along their top-left
-    with a pale glint, shadowed on their lower-right rim, each casting a shadow down and to the right on the stone."""
+    """Enderite-bearing end stone (Act 8, #1073), in vanilla's ore grammar (2026-12-10): small indigo-violet metal
+    grains spread over the pale stone, lit from the top-left with a pale glint, each sunk in a socket."""
     c = end_stone_face(seed)
-    m = stamp(ENDERITE)
-    xl = m["c"] | m["h"] | m["l"] | m["d"] | m["k"]
-    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl, -2, 0)
-    c.set(m["c"], clumps(seed + 3, [2, 3], [3, 2]), "enderite")
-    c.set(m["d"], 1, "enderite")
-    c.set(m["k"], 0, "enderite")
-    c.set(m["l"], 5, "enderite")
-    c.set(m["h"], 6, "enderite")
+    sunk(c, grains(seed + 3, count=7, radius=(1.1, 1.9), glint=0.7), "enderite", seed + 4, lift=1, rim=0)
     return c, None
 
 
