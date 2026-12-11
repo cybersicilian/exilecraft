@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:wither/drive",
+  "display": {
+    "icon": {
+      "id": "ae2:level_emitter"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.level_emitter"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.level_emitter.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "ae2:level_emitter",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

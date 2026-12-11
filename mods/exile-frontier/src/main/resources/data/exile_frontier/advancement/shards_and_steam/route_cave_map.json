@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/root",
+  "display": {
+    "icon": {
+      "id": "alexscaves:cave_map"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.route_cave_map"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.route_cave_map.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/deep_map"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_survey"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

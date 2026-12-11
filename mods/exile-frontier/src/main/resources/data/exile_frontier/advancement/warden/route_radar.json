@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_things_and_misc"
+    }
+  ],
+  "parent": "exile_frontier:warden/route_echo",
+  "display": {
+    "icon": {
+      "id": "create_things_and_misc:vibration_mechanism"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_radar"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_radar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/sculk_radar"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

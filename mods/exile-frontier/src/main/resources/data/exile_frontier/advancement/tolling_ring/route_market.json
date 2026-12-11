@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/route_road",
+  "display": {
+    "icon": {
+      "id": "exile_commons:garnet_bead"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.route_market"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.route_market.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/market",
+          "exile_commons:commons/town"
+        ],
+        "any": true
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astikorcartsredux"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/route_anvil",
+  "display": {
+    "icon": {
+      "id": "astikorcartsredux:oak_supply_cart"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.route_road"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.route_road.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/cart",
+          "exile_frontier:tolling_ring/horse_crank"
+        ],
+        "any": true
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

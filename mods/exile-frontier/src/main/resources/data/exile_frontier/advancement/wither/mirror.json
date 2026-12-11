@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "parent": "exile_frontier:wither/laser",
+  "display": {
+    "icon": {
+      "id": "oritech:laser_mirror"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.mirror"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.mirror.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "oritech:laser_mirror",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

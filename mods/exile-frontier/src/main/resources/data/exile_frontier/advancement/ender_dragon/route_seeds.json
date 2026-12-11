@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/route_star",
+  "display": {
+    "icon": {
+      "id": "mysticalagriculture:infusion_altar"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.route_seeds"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.route_seeds.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/essence_seeds"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

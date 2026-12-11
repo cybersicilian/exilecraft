@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:wither/drive",
+  "display": {
+    "icon": {
+      "id": "ae2:crafting_terminal"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.crafting_terminal"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.crafting_terminal.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "ae2:crafting_terminal",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

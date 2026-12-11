@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/route_crush",
+  "display": {
+    "icon": {
+      "id": "create:brass_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.route_brass"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.route_brass.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/brass"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_zinc",
+          "exile_frontier:tolling_ring/route_press"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

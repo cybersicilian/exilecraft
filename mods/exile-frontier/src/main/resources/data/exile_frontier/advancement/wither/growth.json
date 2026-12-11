@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:wither/certus",
+  "display": {
+    "icon": {
+      "id": "ae2:growth_accelerator"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.growth"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.growth.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "ae2:growth_accelerator",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

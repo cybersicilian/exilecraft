@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/route_timetable",
+  "display": {
+    "icon": {
+      "id": "create:track_station"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_rail_town"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_rail_town.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_commons:commons/rail_town"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

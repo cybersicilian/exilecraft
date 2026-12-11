@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/spark",
+  "display": {
+    "icon": {
+      "id": "createaddition:electric_motor"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.motor"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.motor.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "createaddition:electric_motor",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -32,7 +32,8 @@
           "match": "exile_frontier:splinter_core",
           "say": "The Splinter Core"
         }
-      ]
+      ],
+      "required": false
     },
     "spark": {
       "pillar": "power",
@@ -58,7 +59,8 @@
       ],
       "flags": [
         "electricity"
-      ]
+      ],
+      "required": false
     },
     "wiring": {
       "pillar": "power",
@@ -73,7 +75,8 @@
           "count": 16,
           "say": "16 energy wires"
         }
-      ]
+      ],
+      "required": false
     },
     "diesel": {
       "pillar": "power",
@@ -100,7 +103,7 @@
       "pillar": "fight",
       "parent": "spark",
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "alloyed:bronze_ingot",
       "title": "Bronze",
       "description": "Mine tin stone at y -16 to 80, in stone but not deepslate, and smelt it. In a heated mixer, 3 copper and 1 tin make 4 bronze ingots.",
@@ -115,7 +118,7 @@
     "facade": {
       "pillar": "build",
       "parent": "spark",
-      "required": true,
+      "required": false,
       "icon": "exile_core:conduit_facade",
       "title": "Conduit Facade",
       "description": "8 conduit binder in a ring make a facade. It hides a wire run in the wall behind the look of a block.",
@@ -130,7 +133,7 @@
     "computer": {
       "pillar": "make",
       "parent": "spark",
-      "required": true,
+      "required": false,
       "icon": "computercraft:computer_normal",
       "title": "Computer",
       "description": "At the Workbench, make a Computer (iron and tin sheets, glass panes, an electron tube, copper wire, redstone) and Monitors (iron sheets, glass panes, a tube). Place both.",
@@ -164,7 +167,8 @@
           "match": "storagedrawers:*_full_drawers_1",
           "say": "A drawer"
         }
-      ]
+      ],
+      "required": false
     },
     "drawer_controller": {
       "pillar": "store",
@@ -180,7 +184,8 @@
           "match": "storagedrawers:controller",
           "say": "Place a drawer controller"
         }
-      ]
+      ],
+      "required": false
     },
     "overhead": {
       "pillar": "power",
@@ -212,12 +217,13 @@
       "after": [
         "spark",
         "magnet"
-      ]
+      ],
+      "required": true
     },
     "wheels": {
       "pillar": "move",
       "parent": "spark",
-      "required": true,
+      "required": false,
       "icon": "simulated:steering_wheel",
       "title": "On Wheels",
       "description": "Build a contraption with a Physics Assembler and a Steering Wheel on it, and it comes loose from the ground and drives where you steer.",
@@ -265,7 +271,7 @@
     "magnet": {
       "pillar": "make",
       "parent": "wheels",
-      "required": true,
+      "required": false,
       "icon": "alexscaves:scarlet_magnet",
       "title": "Magnets",
       "description": "Bring raw neodymium up from the Magnetic Caves, make it into ingots with iron, and make a magnet at the Workbench. Red ones pull, blue ones push.",
@@ -329,7 +335,7 @@
         "splinter_core"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "create:spout",
       "title": "Machine Kitchen",
       "description": "Place a Spout. Mix 2 sugar and water in a heated mixer for caramel and spout it into a bucket, or mix fruit, milk and caramel into milk tea and spout it into a cup.",
@@ -369,7 +375,7 @@
         "splinter_core"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "ars_nouveau:novice_spell_book",
       "title": "Novice Spell Book",
       "description": "At the Arcana Bench (Arcana 15): a book, 2 source gems, leather, a gold ingot and common ink. A source gem is an amethyst shard left in a mana pool at 5,000 mana; an Endoflame burning fuel fills it via a spreader.",
@@ -409,7 +415,8 @@
           "match": "create:item_vault",
           "say": "Place an item vault"
         }
-      ]
+      ],
+      "required": false
     },
     "jungle_temple": {
       "pillar": "explore",
@@ -471,7 +478,8 @@
           "count": 3,
           "say": "Kill 3 Elder Guardians"
         }
-      ]
+      ],
+      "required": false
     },
     "drive_pulley": {
       "pillar": "make",
@@ -524,6 +532,599 @@
           "match": "exile_frontier:mossback_engine",
           "say": "Kill the Mossback Engine"
         }
+      ],
+      "required": false
+    },
+    "compacting": {
+      "pillar": "store",
+      "parent": "drawers",
+      "required": false,
+      "frame": "task",
+      "icon": "storagedrawers:compacting_drawers_3",
+      "title": "Three Sizes in One",
+      "description": "Nuggets, ingots and blocks crowd three drawers. A compacting drawer holds one metal at all three sizes: put ingots in, take nuggets or blocks out.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "storagedrawers:compacting_drawers_3|storagedrawers:compacting_half_drawers_2",
+          "say": "Place a compacting drawer"
+        }
+      ]
+    },
+    "drawer_upgrades": {
+      "pillar": "store",
+      "parent": "drawers",
+      "required": false,
+      "frame": "task",
+      "icon": "storagedrawers:upgrade_template",
+      "title": "A Drawer That Does More",
+      "description": "An upgrade template from the carpentry bench becomes an upgrade: one shows on the front how full a drawer is, another shares one stack evenly across its slots.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:fill_level_upgrade|storagedrawers:balanced_fill_upgrade",
+          "say": "A drawer upgrade"
+        }
+      ]
+    },
+    "drawer_keys": {
+      "pillar": "store",
+      "parent": "drawers",
+      "required": false,
+      "frame": "task",
+      "icon": "storagedrawers:drawer_key",
+      "title": "Keys to the Drawers",
+      "description": "A drawer key locks a drawer to what it holds, so it keeps the place even when empty. A quantify key writes the count on its face.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:drawer_key|storagedrawers:quantify_key",
+          "say": "A drawer or quantify key"
+        }
+      ]
+    },
+    "accumulator": {
+      "pillar": "power",
+      "parent": "spark",
+      "required": false,
+      "frame": "task",
+      "icon": "createaddition:modular_accumulator",
+      "title": "Power Kept",
+      "description": "A calm night stops the wind and the wheel. A modular accumulator (a capacitor and copper wire) stores power; several side by side join into one bank.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createaddition:modular_accumulator",
+          "say": "Place an accumulator"
+        }
+      ]
+    },
+    "motor": {
+      "pillar": "power",
+      "parent": "spark",
+      "required": false,
+      "frame": "task",
+      "icon": "createaddition:electric_motor",
+      "title": "Wire to Shaft",
+      "description": "Power sent down a wire can turn shafts again far from the source. An electric motor, made at the mechanical crafter, does it, losing about 15 in every 100.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createaddition:electric_motor",
+          "say": "Place an electric motor"
+        }
+      ]
+    },
+    "tesla": {
+      "pillar": "power",
+      "parent": "spark",
+      "required": false,
+      "frame": "task",
+      "icon": "createaddition:tesla_coil",
+      "title": "Charged by the Coil",
+      "description": "A tesla coil, made at the mechanical crafter, charges what sits on a depot under it, and green copper comes out bright again.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createaddition:tesla_coil",
+          "say": "Place a tesla coil"
+        }
+      ]
+    },
+    "carriage": {
+      "pillar": "fight",
+      "parent": "cannon",
+      "required": false,
+      "frame": "task",
+      "icon": "createbigcannons:cannon_carriage",
+      "title": "On a Carriage",
+      "description": "A barrel lying in the mud shoots nowhere. A cannon carriage (cast iron sheets and a log) holds a barrel you can aim and wheel where you need it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createbigcannons:cannon_carriage",
+          "say": "A cannon carriage"
+        }
+      ]
+    },
+    "loading": {
+      "pillar": "fight",
+      "parent": "cannon",
+      "required": false,
+      "frame": "task",
+      "icon": "createbigcannons:ram_rod",
+      "title": "Rammed Home",
+      "description": "A cannon fires only what is pushed down its bore. Ram a powder charge in first, then the shot, with a ram rod, then fire.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createbigcannons:packed_gunpowder",
+          "say": "A powder charge"
+        },
+        {
+          "kind": "have",
+          "match": "createbigcannons:ram_rod",
+          "say": "A ram rod"
+        }
+      ]
+    },
+    "lantern": {
+      "pillar": "magic",
+      "parent": "spark",
+      "required": false,
+      "frame": "task",
+      "icon": "create_enchantment_industry:experience_lantern",
+      "title": "Resonance Caught",
+      "description": "What a kill, an ore or a smelt gives off need not drift away. An experience lantern (resonium dust, glass, copper casing) gathers it within 8 blocks as Liquid Resonance.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create_enchantment_industry:experience_lantern",
+          "say": "Place an experience lantern"
+        }
+      ]
+    },
+    "printer": {
+      "pillar": "make",
+      "parent": "spark",
+      "required": false,
+      "frame": "task",
+      "icon": "create_enchantment_industry:printer",
+      "title": "Copied Out",
+      "description": "A printer (brass sheet, spout, iron block) copies a book, a schematic or an address onto blanks fed to it, as many times as you like.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create_enchantment_industry:printer",
+          "say": "Place a printer"
+        }
+      ]
+    },
+    "route_core": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:splinter_core",
+      "title": "The Splinter Core",
+      "frame": "task",
+      "description": "Core step 1 of 24. Any one way does it: The Splinter Core (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/splinter_core",
+          "say": "Any way: The Splinter Core"
+        }
+      ],
+      "exists": [
+        "exile_frontier:splinter_core"
+      ]
+    },
+    "route_spark": {
+      "pillar": "power",
+      "required": true,
+      "icon": "createaddition:capacitor",
+      "title": "First spark",
+      "frame": "task",
+      "description": "Core step 2 of 24. Any one way does it: First Spark (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/spark",
+          "say": "Any way: First Spark"
+        }
+      ],
+      "after": [
+        "route_core",
+        "exile_frontier:shards_and_steam/route_alloys"
+      ]
+    },
+    "route_bronze": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "alloyed:bronze_ingot",
+      "title": "Bronze",
+      "frame": "task",
+      "description": "Core step 3 of 24. Any one way does it: Bronze (First Spark), Bronze (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/bronze|exile_core:smithing/bronze",
+          "say": "Any way: Bronze / Bronze"
+        }
+      ],
+      "parent": "route_spark",
+      "after": [
+        "exile_frontier:tolling_ring/route_smeltery"
+      ]
+    },
+    "route_wires": {
+      "pillar": "power",
+      "required": true,
+      "icon": "exile_core:red_wire",
+      "title": "Energy wires",
+      "frame": "task",
+      "description": "Core step 4 of 24. Any one way does it: Energy Wires (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/wiring",
+          "say": "Any way: Energy Wires"
+        }
+      ],
+      "parent": "route_spark",
+      "after": [
+        "exile_frontier:tolling_ring/route_wire"
+      ]
+    },
+    "route_overhead": {
+      "pillar": "power",
+      "required": true,
+      "icon": "immersiveengineering:wirecoil_copper",
+      "title": "Power across the yard",
+      "frame": "challenge",
+      "description": "Core step 5 of 24. Any one way does it: Power Across the Yard (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/overhead",
+          "say": "Any way: Power Across the Yard"
+        }
+      ],
+      "parent": "route_wires",
+      "after": [
+        "exile_frontier:shards_and_steam/route_steam"
+      ]
+    },
+    "route_generator": {
+      "pillar": "power",
+      "required": true,
+      "icon": "createdieselgenerators:burner",
+      "title": "Burn plant oil for power",
+      "frame": "task",
+      "description": "Core step 6 of 24. Any one way does it: Plant Oil Burner (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/diesel",
+          "say": "Any way: Plant Oil Burner"
+        }
+      ],
+      "parent": "route_wires"
+    },
+    "route_facade": {
+      "pillar": "build",
+      "required": true,
+      "icon": "exile_core:conduit_facade",
+      "title": "Conduit facade",
+      "frame": "task",
+      "description": "Core step 7 of 24. Any one way does it: Conduit Facade (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/facade",
+          "say": "Any way: Conduit Facade"
+        }
+      ],
+      "parent": "route_wires"
+    },
+    "route_drawers": {
+      "pillar": "store",
+      "required": true,
+      "icon": "storagedrawers:oak_full_drawers_1",
+      "title": "Drawers",
+      "frame": "task",
+      "description": "Core step 8 of 24. Any one way does it: Drawers (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/drawers",
+          "say": "Any way: Drawers"
+        }
+      ],
+      "after": [
+        "exile_frontier:shards_and_steam/route_crafter"
+      ]
+    },
+    "route_controller": {
+      "pillar": "store",
+      "required": true,
+      "icon": "storagedrawers:controller",
+      "title": "Drawer controller",
+      "frame": "task",
+      "description": "Core step 9 of 24. Any one way does it: Drawer Controller (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/drawer_controller",
+          "say": "Any way: Drawer Controller"
+        }
+      ],
+      "parent": "route_drawers"
+    },
+    "route_vault": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:item_vault",
+      "title": "Item vault",
+      "frame": "task",
+      "description": "Core step 10 of 24. Any one way does it: Item Vault (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/vault",
+          "say": "Any way: Item Vault"
+        }
+      ],
+      "parent": "route_controller"
+    },
+    "route_computer": {
+      "pillar": "make",
+      "required": true,
+      "icon": "computercraft:computer_normal",
+      "title": "A computer",
+      "frame": "task",
+      "description": "Core step 11 of 24. Any one way does it: Computer (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/computer",
+          "say": "Any way: Computer"
+        }
+      ],
+      "parent": "route_spark"
+    },
+    "route_logic": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:comparator",
+      "title": "Logic: breakers and gates",
+      "frame": "task",
+      "description": "Core step 12 of 24. Any one way does it: Logic (Engineering), On a breaker (Engineering).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:engineering/logic|exile_core:engineering/breaker",
+          "say": "Any way: Logic / On a breaker"
+        }
+      ],
+      "parent": "route_computer"
+    },
+    "route_wheels": {
+      "pillar": "move",
+      "required": true,
+      "icon": "simulated:steering_wheel",
+      "title": "On wheels",
+      "frame": "task",
+      "description": "Core step 13 of 24. Any one way does it: On Wheels (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/wheels",
+          "say": "Any way: On Wheels"
+        }
+      ],
+      "parent": "route_bronze",
+      "after": [
+        "exile_frontier:shards_and_steam/route_battery"
+      ]
+    },
+    "route_magnet": {
+      "pillar": "make",
+      "required": true,
+      "icon": "alexscaves:scarlet_magnet",
+      "title": "Magnets",
+      "frame": "task",
+      "description": "Core step 14 of 24. Any one way does it: Magnets (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/magnet",
+          "say": "Any way: Magnets"
+        }
+      ],
+      "parent": "route_wheels"
+    },
+    "route_magnetic": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "alexscaves:scarlet_neodymium_ingot",
+      "title": "The Magnetic Caves",
+      "frame": "task",
+      "description": "Core step 15 of 24. Any one way does it: Magnetic Caves (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/magnetic",
+          "say": "Any way: Magnetic Caves"
+        }
+      ],
+      "parent": "route_magnet"
+    },
+    "route_cannon": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "createbigcannons:solid_shot",
+      "title": "Fire a cannon",
+      "frame": "task",
+      "description": "Core step 16 of 24. Any one way does it: Cannon (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/cannon",
+          "say": "Any way: Cannon"
+        }
+      ],
+      "parent": "route_bronze"
+    },
+    "route_kitchen": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "create:spout",
+      "title": "Machine kitchen",
+      "frame": "task",
+      "description": "Core step 17 of 24. Any one way does it: Machine Kitchen (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/machine_kitchen",
+          "say": "Any way: Machine Kitchen"
+        }
+      ],
+      "after": [
+        "exile_frontier:shards_and_steam/route_feast"
+      ]
+    },
+    "route_novice": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "ars_nouveau:novice_spell_book",
+      "title": "Novice spell book",
+      "frame": "task",
+      "description": "Core step 18 of 24. Any one way does it: Novice Spell Book (First Spark), Source (Glyphcraft).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/novice|exile_core:glyphcraft/source",
+          "say": "Any way: Novice Spell Book / Source"
+        }
+      ],
+      "after": [
+        "exile_frontier:shards_and_steam/route_tome"
+      ]
+    },
+    "route_library": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:arcana_bench",
+      "title": "A library",
+      "frame": "task",
+      "description": "Core step 19 of 24. Any one way does it: The library (The Library).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:library/library",
+          "say": "Any way: The library"
+        }
+      ],
+      "parent": "route_novice"
+    },
+    "route_mana": {
+      "pillar": "make",
+      "required": true,
+      "icon": "botania:mana_pool",
+      "title": "A mana pool",
+      "frame": "task",
+      "description": "Core step 20 of 24. Any one way does it: A pool of light (Botany).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:botany/mana_pool",
+          "say": "Any way: A pool of light"
+        }
+      ],
+      "parent": "route_novice"
+    },
+    "route_upgrade": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:bronze_speed_upgrade",
+      "title": "Bronze machine upgrade",
+      "frame": "task",
+      "description": "Core step 21 of 24. Any one way does it: Bronze upgrades (Engineering).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:engineering/bronze_upgrade",
+          "say": "Any way: Bronze upgrades"
+        }
+      ],
+      "parent": "route_bronze"
+    },
+    "route_monument": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:prismarine_shard",
+      "title": "The Monument",
+      "frame": "challenge",
+      "description": "Core step 22 of 24. Any one way does it: The Monument (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/monument",
+          "say": "Any way: The Monument"
+        }
+      ],
+      "parent": "route_cannon",
+      "after": [
+        "exile_frontier:shards_and_steam/route_conduit"
+      ]
+    },
+    "route_shrine": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Find the Mossback shrine",
+      "frame": "task",
+      "description": "Core step 23 of 24, not in the pack yet: Mossback shrine found as a node.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_3_shrine_pending"
+      ],
+      "after": [
+        "route_magnetic"
+      ]
+    },
+    "route_mossback": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:gearwork_heart",
+      "title": "The Mossback Engine falls",
+      "frame": "challenge",
+      "description": "Core step 24 of 24. Any one way does it: The Mossback Engine (First Spark).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:first_spark/mossback",
+          "say": "Any way: The Mossback Engine"
+        }
+      ],
+      "exists": [
+        "exile_frontier:gearwork_heart"
+      ],
+      "after": [
+        "route_shrine",
+        "route_monument"
       ]
     }
   }

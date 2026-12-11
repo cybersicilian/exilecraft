@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/route_nether",
+  "display": {
+    "icon": {
+      "id": "goety:dark_wand"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_dark"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_dark.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/servant",
+          "exile_core:dark_arts/dark_altar"
+        ],
+        "any": true
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

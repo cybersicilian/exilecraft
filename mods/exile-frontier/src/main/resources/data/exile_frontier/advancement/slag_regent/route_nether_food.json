@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/route_nether",
+  "display": {
+    "icon": {
+      "id": "farmersdelight:nether_salad"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_nether_food"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_nether_food.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/far_cuisine"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

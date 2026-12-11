@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_frontier:warden/route_aether",
+  "display": {
+    "icon": {
+      "id": "aether:skyroot_planks"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_skyroot"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_skyroot.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/skyroot"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

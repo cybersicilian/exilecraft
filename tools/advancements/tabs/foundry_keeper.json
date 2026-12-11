@@ -31,7 +31,8 @@
           "match": "exile_frontier:gearwork_heart",
           "say": "The Gearwork Heart"
         }
-      ]
+      ],
+      "required": false
     },
     "sealed_door": {
       "pillar": "explore",
@@ -51,7 +52,8 @@
       ],
       "after": [
         "gearwork_heart"
-      ]
+      ],
+      "required": false
     },
     "steel": {
       "pillar": "make",
@@ -68,7 +70,8 @@
           "match": "alloyed:steel_ingot",
           "say": "A steel ingot"
         }
-      ]
+      ],
+      "required": false
     },
     "packager": {
       "pillar": "store",
@@ -90,7 +93,8 @@
       ],
       "after": [
         "gearwork_heart"
-      ]
+      ],
+      "required": false
     },
     "frogport": {
       "pillar": "store",
@@ -109,7 +113,8 @@
       "frame": "challenge",
       "after": [
         "packager"
-      ]
+      ],
+      "required": true
     },
     "pylons": {
       "pillar": "power",
@@ -132,7 +137,8 @@
           "match": "immersiveengineering:transformer",
           "say": "Place a transformer"
         }
-      ]
+      ],
+      "required": false
     },
     "balloon": {
       "pillar": "move",
@@ -172,7 +178,8 @@
           "count": 4,
           "say": "4 obsidian"
         }
-      ]
+      ],
+      "required": false
     },
     "blast_proof": {
       "pillar": "build",
@@ -186,7 +193,8 @@
           "match": "exile_core:hardened_conduit_facade",
           "say": "A hardened conduit facade"
         }
-      ]
+      ],
+      "required": false
     },
     "undergarden": {
       "pillar": "explore",
@@ -201,7 +209,8 @@
           "match": "undergarden:undergarden",
           "say": "Enter the Undergarden"
         }
-      ]
+      ],
+      "required": false
     },
     "under_table": {
       "pillar": "survive",
@@ -216,7 +225,8 @@
           "match": "undergarden:roasted_underbeans|undergarden:gloomgourd_pie|undergarden:dweller_steak|undergarden:cooked_gwibling|undergarden:bloody_stew|undergarden:inky_stew|undergarden:indigo_stew|undergarden:veiled_stew",
           "say": "Eat an Undergarden dish"
         }
-      ]
+      ],
+      "required": false
     },
     "froststeel": {
       "pillar": "fight",
@@ -231,7 +241,8 @@
           "match": "undergarden:froststeel_ingot",
           "say": "A froststeel ingot"
         }
-      ]
+      ],
+      "required": false
     },
     "stoneborn": {
       "pillar": "settle",
@@ -279,7 +290,8 @@
           "match": "computercraft:turtle_normal|computercraft:turtle_advanced",
           "say": "Place a turtle"
         }
-      ]
+      ],
+      "required": false
     },
     "hover_pack": {
       "pillar": "move",
@@ -295,7 +307,8 @@
           "match": "create_jetpack:jetpack",
           "say": "A jetpack"
         }
-      ]
+      ],
+      "required": false
     },
     "apparatus": {
       "pillar": "magic",
@@ -313,7 +326,8 @@
           "match": "ars_nouveau:enchanting_apparatus",
           "say": "Place an enchanting apparatus"
         }
-      ]
+      ],
+      "required": false
     },
     "manasteel": {
       "pillar": "make",
@@ -372,6 +386,542 @@
         "turtle",
         "hover_pack",
         "apparatus"
+      ],
+      "required": false
+    },
+    "void": {
+      "pillar": "store",
+      "parent": "steel",
+      "required": false,
+      "frame": "task",
+      "icon": "storagedrawers:void_upgrade",
+      "title": "Enough Is Enough",
+      "description": "A farm left running fills every drawer and stalls. A void upgrade (obsidian) makes a full drawer destroy whatever more arrives, so the line never backs up.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:void_upgrade",
+          "say": "A void upgrade"
+        }
+      ]
+    },
+    "density": {
+      "pillar": "store",
+      "parent": "steel",
+      "required": false,
+      "frame": "task",
+      "icon": "storagedrawers:obsidian_storage_upgrade",
+      "title": "Twice the Room",
+      "description": "Drawers fill faster than the walls grow. An obsidian storage upgrade (iron and obsidian) doubles what a drawer holds.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:obsidian_storage_upgrade",
+          "say": "An obsidian upgrade"
+        }
+      ]
+    },
+    "blast_bricks": {
+      "pillar": "make",
+      "parent": "steel",
+      "required": false,
+      "frame": "task",
+      "icon": "immersiveengineering:blastbrick",
+      "title": "Steel by the Ton",
+      "description": "Steel by hand is slow. 27 blast bricks from the masonry table, built 3 by 3 by 3 and struck with a hammer, form a blast furnace that turns iron and coke into steel.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersiveengineering:blastbrick",
+          "say": "27 blast bricks",
+          "count": 27
+        }
+      ]
+    },
+    "coke_bricks": {
+      "pillar": "power",
+      "parent": "steel",
+      "required": false,
+      "frame": "task",
+      "icon": "immersiveengineering:cokebrick",
+      "title": "A Larger Coke Oven",
+      "description": "27 coke bricks, built 3 by 3 by 3 and struck with a hammer, form a coke oven: coal coke in bulk, and creosote to treat the wood that wire posts stand on.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersiveengineering:cokebrick",
+          "say": "27 coke bricks",
+          "count": 27
+        }
+      ]
+    },
+    "redstone_link": {
+      "pillar": "power",
+      "parent": "packager",
+      "required": false,
+      "frame": "task",
+      "icon": "create:redstone_link",
+      "title": "A Signal Without Wire",
+      "description": "Wire across a whole yard is a chore. A redstone link sends a signal to every link set to the same two items, no wire between.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:redstone_link",
+          "say": "Place a redstone link"
+        }
+      ]
+    },
+    "stockpile_switch": {
+      "pillar": "store",
+      "parent": "packager",
+      "required": false,
+      "frame": "task",
+      "icon": "create:stockpile_switch",
+      "title": "Full Enough",
+      "description": "A stockpile switch on a vault or drawer gives redstone when it is fuller or emptier than you set: machines that rest when the store is full and wake when it runs low.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:stockpile_switch",
+          "say": "Place a stockpile switch"
+        }
+      ]
+    },
+    "welder": {
+      "pillar": "fight",
+      "parent": "steel",
+      "required": false,
+      "frame": "task",
+      "icon": "createbigcannons:cannon_welder",
+      "title": "Built-Up Barrels",
+      "description": "Steel lets a cannon grow. A cannon welder joins barrel and chamber pieces into one gun that takes a bigger charge without bursting.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createbigcannons:cannon_welder",
+          "say": "A cannon welder"
+        }
+      ]
+    },
+    "quickfire": {
+      "pillar": "fight",
+      "parent": "steel",
+      "required": false,
+      "frame": "task",
+      "icon": "createbigcannons:quickfiring_mechanism",
+      "title": "Quick to Fire",
+      "description": "Ramming every shot is slow in a fight. A quick-firing mechanism (steel spring wire) used on a sliding breech makes it load and fire again in moments.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createbigcannons:quickfiring_mechanism",
+          "say": "A quick-firing mechanism"
+        }
+      ]
+    },
+    "ench_library": {
+      "pillar": "magic",
+      "parent": "apparatus",
+      "required": false,
+      "frame": "task",
+      "icon": "apothic_enchanting:library",
+      "title": "A Library of Enchantments",
+      "description": "Enchanted books pile up unused. A library from the arcana bench takes them in and keeps each enchantment, so you can draw out the one you want at the level you want.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "apothic_enchanting:library",
+          "say": "Place a library"
+        }
+      ]
+    },
+    "route_heart": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:gearwork_heart",
+      "title": "The Gearwork Heart",
+      "frame": "task",
+      "description": "Core step 1 of 21. Any one way does it: The Gearwork Heart (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/gearwork_heart",
+          "say": "Any way: The Gearwork Heart"
+        }
+      ],
+      "exists": [
+        "exile_frontier:gearwork_heart"
+      ]
+    },
+    "route_steel": {
+      "pillar": "make",
+      "required": true,
+      "icon": "alloyed:steel_ingot",
+      "title": "Steel",
+      "frame": "task",
+      "description": "Core step 2 of 21. Any one way does it: Steel (The Foundry Keeper), Steel (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/steel|exile_core:smithing/steel",
+          "say": "Any way: Steel / Steel"
+        }
+      ],
+      "after": [
+        "route_heart",
+        "exile_frontier:first_spark/route_upgrade"
+      ]
+    },
+    "route_forge": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:foundry_controller",
+      "title": "A hotter Tinkers forge",
+      "frame": "task",
+      "description": "Core step 3 of 21. Any one way does it: The foundry (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/foundry",
+          "say": "Any way: The foundry"
+        }
+      ],
+      "parent": "route_steel"
+    },
+    "route_superheat_press": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Superheat the press for gem blocks",
+      "frame": "task",
+      "description": "Core step 4 of 21, not in the pack yet: Superheat the press for gem blocks.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_4_superheat_press_pending"
+      ],
+      "after": [
+        "route_forge"
+      ]
+    },
+    "route_obsidian": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:obsidian",
+      "title": "Obsidian",
+      "frame": "task",
+      "description": "Core step 5 of 21. Any one way does it: Black glass (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/obsidian",
+          "say": "Any way: Black glass"
+        }
+      ],
+      "parent": "route_steel"
+    },
+    "route_hardened": {
+      "pillar": "build",
+      "required": true,
+      "icon": "exile_core:hardened_conduit_facade",
+      "title": "Walls that stand",
+      "frame": "task",
+      "description": "Core step 6 of 21. Any one way does it: Walls that stand (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/blast_proof",
+          "say": "Any way: Walls that stand"
+        }
+      ],
+      "parent": "route_obsidian",
+      "after": [
+        "exile_frontier:first_spark/route_facade"
+      ]
+    },
+    "route_packager": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:packager",
+      "title": "Packager",
+      "frame": "task",
+      "description": "Core step 7 of 21. Any one way does it: Boxed and labelled (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/packager",
+          "say": "Any way: Boxed and labelled"
+        }
+      ],
+      "after": [
+        "exile_frontier:first_spark/route_vault"
+      ]
+    },
+    "route_frogport": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:package_frogport",
+      "title": "Parcel post",
+      "frame": "challenge",
+      "description": "Core step 8 of 21. Any one way does it: Parcel post (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/frogport",
+          "say": "Any way: Parcel post"
+        }
+      ],
+      "parent": "route_packager"
+    },
+    "route_ticker": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:stock_ticker",
+      "title": "Stock ticker",
+      "frame": "task",
+      "description": "Core step 9 of 21. Any one way does it: What the base is short of (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/stock_ticker",
+          "say": "Any way: What the base is short of"
+        }
+      ],
+      "parent": "route_frogport",
+      "after": [
+        "exile_frontier:first_spark/route_computer"
+      ]
+    },
+    "route_hv": {
+      "pillar": "power",
+      "required": true,
+      "icon": "light_bulb_addon_create_crafts_and__addions:pylon_top",
+      "title": "High voltage",
+      "frame": "task",
+      "description": "Core step 10 of 21. Any one way does it: High voltage (The Foundry Keeper), Substations (Engineering).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/pylons|exile_core:engineering/transformer",
+          "say": "Any way: High voltage / Substations"
+        }
+      ],
+      "parent": "route_steel",
+      "after": [
+        "exile_frontier:first_spark/route_overhead"
+      ]
+    },
+    "route_turtle": {
+      "pillar": "build",
+      "required": true,
+      "icon": "computercraft:turtle_normal",
+      "title": "A program on legs",
+      "frame": "task",
+      "description": "Core step 11 of 21. Any one way does it: A program on legs (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/turtle",
+          "say": "Any way: A program on legs"
+        }
+      ],
+      "after": [
+        "exile_frontier:first_spark/route_computer"
+      ]
+    },
+    "route_fly": {
+      "pillar": "move",
+      "required": true,
+      "icon": "create_jetpack:jetpack",
+      "title": "Leave the ground",
+      "frame": "task",
+      "description": "Core step 12 of 21. Any one way does it: A hover pack (The Foundry Keeper), Hot air (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/hover_pack|exile_frontier:foundry_keeper/balloon",
+          "say": "Any way: A hover pack / Hot air"
+        }
+      ],
+      "parent": "route_steel",
+      "after": [
+        "route_hv"
+      ]
+    },
+    "route_apparatus": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "ars_nouveau:enchanting_apparatus",
+      "title": "Enchanting apparatus",
+      "frame": "task",
+      "description": "Core step 13 of 21. Any one way does it: Around a core (The Foundry Keeper), The apparatus (Glyphcraft).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/apparatus|exile_core:glyphcraft/apparatus",
+          "say": "Any way: Around a core / The apparatus"
+        }
+      ],
+      "after": [
+        "exile_frontier:first_spark/route_mana"
+      ]
+    },
+    "route_manasteel": {
+      "pillar": "make",
+      "required": true,
+      "icon": "botania:manasteel_ingot",
+      "title": "Manasteel",
+      "frame": "task",
+      "description": "Core step 14 of 21. Any one way does it: Manasteel (The Foundry Keeper), Runes (Botany).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/manasteel|exile_core:botany/runes",
+          "say": "Any way: Manasteel / Runes"
+        }
+      ],
+      "parent": "route_apparatus"
+    },
+    "route_enchanter": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create_enchantment_industry:blaze_enchanter",
+      "title": "Blaze enchanter",
+      "frame": "task",
+      "description": "Core step 15 of 21. Any one way does it: The Blaze Enchanter (The Library).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:library/blaze_enchanter",
+          "say": "Any way: The Blaze Enchanter"
+        }
+      ],
+      "after": [
+        "exile_frontier:first_spark/route_library"
+      ]
+    },
+    "route_gatling": {
+      "pillar": "make",
+      "required": true,
+      "icon": "cgs:gatling",
+      "title": "A gatling",
+      "frame": "task",
+      "description": "Core step 16 of 21. Any one way does it: Many barrels (Gunsmithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:gunsmithing/gatling",
+          "say": "Any way: Many barrels"
+        }
+      ],
+      "parent": "route_steel"
+    },
+    "route_armour": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "A full steel armour set",
+      "frame": "task",
+      "description": "Core step 17 of 21, not in the pack yet: Steel armour set as a node.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_4_armour_pending"
+      ],
+      "after": [
+        "route_forge"
+      ]
+    },
+    "route_foundry": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Find the Sunken Foundry",
+      "frame": "task",
+      "description": "Core step 18 of 21, not in the pack yet: Sunken Foundry found as a node.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_4_foundry_pending"
+      ],
+      "after": [
+        "route_armour"
+      ]
+    },
+    "route_stair": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "exile_frontier:chiseled_foundry_stone",
+      "title": "The sealed stair",
+      "frame": "task",
+      "description": "Core step 19 of 21. Any one way does it: The sealed stair (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/sealed_door",
+          "say": "Any way: The sealed stair"
+        }
+      ],
+      "after": [
+        "route_foundry"
+      ]
+    },
+    "route_call": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Call the Keeper",
+      "frame": "task",
+      "description": "Core step 20 of 21, not in the pack yet: The Keeper's summon as a node.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_4_call_pending"
+      ],
+      "after": [
+        "route_stair"
+      ]
+    },
+    "route_keeper": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:keepers_crucible",
+      "title": "The Foundry Keeper falls",
+      "frame": "challenge",
+      "description": "Core step 21 of 21. Any one way does it: The Keeper (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/keeper",
+          "say": "Any way: The Keeper"
+        }
+      ],
+      "parent": "route_gatling",
+      "after": [
+        "route_call"
       ]
     }
   }

@@ -1,0 +1,46 @@
+{
+  "parent": "exile_frontier:tolling_ring/route_brass",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:cracked_tuning_fork"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.route_fork"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.route_fork.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/night_bells"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/route_amethyst"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

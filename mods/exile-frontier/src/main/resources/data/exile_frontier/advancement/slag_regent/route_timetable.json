@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/route_rails",
+  "display": {
+    "icon": {
+      "id": "create:schedule"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_timetable"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_timetable.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/timetable"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

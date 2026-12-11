@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/route_geiger",
+  "display": {
+    "icon": {
+      "id": "chemlib:lead_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.route_lining"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.route_lining.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/lead_lining"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+# Steel by the Ton (exile_frontier:foundry_keeper/blast_bricks), act 4
+gamemode survival @s
+exile flag set boss/tolling_ring
+exile flag set boss/splinter_matriarch
+exile flag set boss/mossback_engine
+advancement grant @s from exile_core:landfall/root
+advancement grant @s from exile_frontier:tolling_ring/root
+advancement grant @s from exile_frontier:shards_and_steam/root
+advancement grant @s from exile_frontier:first_spark/root
+advancement grant @s only exile_frontier:foundry_keeper/root
+advancement grant @s until exile_frontier:foundry_keeper/steel
+exile trial skill all 22
+give @s alloyed:steel_ingot 1
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Steel by the Ton"}]

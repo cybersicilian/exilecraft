@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/arm",
+  "display": {
+    "icon": {
+      "id": "create:brass_tunnel"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.tunnel"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.tunnel.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:brass_tunnel|create:brass_funnel",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

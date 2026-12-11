@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/reactor",
+  "display": {
+    "icon": {
+      "id": "oritech:machine_processing_addon"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.machine_addons"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.machine_addons.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "oritech:machine_processing_addon|oritech:machine_extender",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

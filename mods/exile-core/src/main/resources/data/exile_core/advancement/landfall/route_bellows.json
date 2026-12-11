@@ -1,0 +1,47 @@
+{
+  "parent": "exile_core:landfall/route_leather",
+  "display": {
+    "icon": {
+      "id": "exile_core:bellows"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.route_bellows"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.route_bellows.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/bellows"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_leather",
+          "exile_core:landfall/route_charcoal"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

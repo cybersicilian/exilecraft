@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "light_bulb_addon_create_crafts_and__addions"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "display": {
+    "icon": {
+      "id": "light_bulb_addon_create_crafts_and__addions:pylon_top"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_hv"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_hv.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/pylons",
+          "exile_core:engineering/transformer"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_overhead"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

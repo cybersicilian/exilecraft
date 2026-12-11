@@ -32,7 +32,8 @@
           "match": "deeperdarker:heart_of_the_deep",
           "say": "The Heart of the Deep"
         }
-      ]
+      ],
+      "required": false
     },
     "otherside": {
       "pillar": "explore",
@@ -47,7 +48,8 @@
           "match": "deeperdarker:otherside",
           "say": "Enter the Otherside"
         }
-      ]
+      ],
+      "required": false
     },
     "three_skulls": {
       "pillar": "fight",
@@ -70,7 +72,8 @@
           "count": 4,
           "say": "4 soul sand"
         }
-      ]
+      ],
+      "required": false
     },
     "certus": {
       "pillar": "magic",
@@ -87,7 +90,8 @@
           "match": "ae2:certus_quartz_crystal",
           "say": "A certus quartz crystal"
         }
-      ]
+      ],
+      "required": false
     },
     "fluix": {
       "pillar": "store",
@@ -102,7 +106,8 @@
           "match": "ae2:fluix_crystal",
           "say": "A fluix crystal"
         }
-      ]
+      ],
+      "required": false
     },
     "legendary_ink": {
       "pillar": "magic",
@@ -135,7 +140,8 @@
       ],
       "after": [
         "heart_of_the_deep"
-      ]
+      ],
+      "required": false
     },
     "refinery": {
       "pillar": "make",
@@ -155,7 +161,8 @@
           "match": "oritech:refinery_block",
           "say": "Place a refinery"
         }
-      ]
+      ],
+      "required": false
     },
     "asphalt": {
       "pillar": "build",
@@ -170,7 +177,8 @@
           "count": 8,
           "say": "8 asphalt blocks"
         }
-      ]
+      ],
+      "required": false
     },
     "diesel_engine": {
       "pillar": "power",
@@ -186,7 +194,8 @@
           "match": "createdieselgenerators:diesel_engine|createdieselgenerators:large_diesel_engine",
           "say": "Place a diesel engine"
         }
-      ]
+      ],
+      "required": false
     },
     "laser": {
       "pillar": "power",
@@ -202,7 +211,8 @@
           "match": "oritech:laser_arm_block",
           "say": "Place a laser arm"
         }
-      ]
+      ],
+      "required": false
     },
     "beam_pulley": {
       "pillar": "move",
@@ -238,7 +248,8 @@
           "match": "ae2:silicon",
           "say": "Silicon"
         }
-      ]
+      ],
+      "required": false
     },
     "processor": {
       "pillar": "make",
@@ -253,7 +264,8 @@
           "match": "ae2:logic_processor|ae2:calculation_processor|ae2:engineering_processor",
           "say": "A processor"
         }
-      ]
+      ],
+      "required": true
     },
     "catenary": {
       "pillar": "move",
@@ -276,7 +288,8 @@
           "match": "pantographsandwires:wire_coil",
           "say": "A wire coil"
         }
-      ]
+      ],
+      "required": false
     },
     "lost_castle": {
       "pillar": "explore",
@@ -339,7 +352,8 @@
           "match": "create_mechanical_extruder:mechanical_extruder|create_mechanical_extruder:mechanical_brass_extruder",
           "say": "Place a mechanical extruder"
         }
-      ]
+      ],
+      "required": false
     },
     "radiance": {
       "pillar": "build",
@@ -387,7 +401,639 @@
         "processor",
         "catenary",
         "extruder"
+      ],
+      "required": false
+    },
+    "inscriber": {
+      "pillar": "make",
+      "parent": "silicon",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:inscriber",
+      "title": "Pressed Circuits",
+      "description": "Every processor is stamped. An inscriber (steel and nickel on a mechanical press) presses silicon, gold and certus between the presses found in a fallen star.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:inscriber",
+          "say": "Place an inscriber"
+        }
       ]
+    },
+    "drive": {
+      "pillar": "store",
+      "parent": "processor",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:drive",
+      "title": "Goods in Cells",
+      "description": "A network keeps its goods in cells. An ME drive holds 10 storage cells; a 1k cell holds only things that can't be placed, so blocks still go to drawers and vaults.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:drive",
+          "say": "Place an ME drive"
+        },
+        {
+          "kind": "have",
+          "match": "ae2:item_storage_cell_1k",
+          "say": "A 1k storage cell"
+        }
+      ]
+    },
+    "crafting_terminal": {
+      "pillar": "make",
+      "parent": "drive",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:crafting_terminal",
+      "title": "Your Grid at a Distance",
+      "description": "A crafting terminal is your own crafting grid at a distance: it draws on the network's cells and makes only what your own hands could make.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:crafting_terminal",
+          "say": "Place a crafting terminal"
+        }
+      ]
+    },
+    "p2p": {
+      "pillar": "store",
+      "parent": "drive",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:me_p2p_tunnel",
+      "title": "Tunnels",
+      "description": "A cable carries 8 channels and no more. A P2P tunnel sends one channel, power or fluid down a single line to its twin, however far the cable runs.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ae2:me_p2p_tunnel",
+          "say": "A P2P tunnel"
+        }
+      ]
+    },
+    "level_emitter": {
+      "pillar": "store",
+      "parent": "drive",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:level_emitter",
+      "title": "Only When Low",
+      "description": "A level emitter gives redstone when the network holds more or less of a thing than you set: the machine runs only while the stock is low.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ae2:level_emitter",
+          "say": "A level emitter"
+        }
+      ]
+    },
+    "energy_acceptor": {
+      "pillar": "power",
+      "parent": "current",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:energy_acceptor",
+      "title": "Feeding the Network",
+      "description": "The network runs on power. An energy acceptor takes current from the cables into the ME network.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:energy_acceptor",
+          "say": "Place an energy acceptor"
+        }
+      ]
+    },
+    "growth": {
+      "pillar": "make",
+      "parent": "certus",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:growth_accelerator",
+      "title": "Faster Quartz",
+      "description": "Certus grows slowly from budding quartz. A growth accelerator beside the buds, given power, makes them grow far faster.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:growth_accelerator",
+          "say": "Place a growth accelerator"
+        }
+      ]
+    },
+    "machine_core": {
+      "pillar": "make",
+      "parent": "current",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:machine_core_1",
+      "title": "Machine Cores",
+      "description": "The big machines stand in a frame of machine cores (andesite casing round a cogwheel). The better the core, the further addons chain out from the machine.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:machine_core_1",
+          "say": "A machine core"
+        }
+      ]
+    },
+    "motor": {
+      "pillar": "make",
+      "parent": "current",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:motor",
+      "title": "A Motor",
+      "description": "Two magnetic coils and steel on a precision mechanism make a motor, the part every one of these machines turns on.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:motor",
+          "say": "A motor"
+        }
+      ]
+    },
+    "endless_water": {
+      "pillar": "power",
+      "parent": "current",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:pump_block",
+      "title": "Water That Never Runs Out",
+      "description": "Every pond drains in the end. A pump lowered into a body of water draws from it without emptying it: the first water that never runs out.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "oritech:pump_block",
+          "say": "Place a pump"
+        }
+      ]
+    },
+    "mirror": {
+      "pillar": "power",
+      "parent": "laser",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:laser_mirror",
+      "title": "Round the Corner, by Light",
+      "description": "A beam runs straight. A laser mirror (silver plates, clear glass, steel) sends it out of the face it points, on to the next block in the way.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "oritech:laser_mirror",
+          "say": "Place a laser mirror"
+        }
+      ]
+    },
+    "designator": {
+      "pillar": "power",
+      "parent": "laser",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:target_designator",
+      "title": "Aimed",
+      "description": "The laser must be told where to fire. Click the target with a target designator, then the laser; it also links power poles.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:target_designator",
+          "say": "A target designator"
+        }
+      ]
+    },
+    "route_heart": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "deeperdarker:heart_of_the_deep",
+      "title": "The Heart of the Deep",
+      "frame": "task",
+      "description": "Core step 1 of 25. Any one way does it: The Heart of the Deep (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/heart_of_the_deep",
+          "say": "Any way: The Heart of the Deep"
+        }
+      ]
+    },
+    "route_otherside": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "deeperdarker:heart_of_the_deep",
+      "title": "The Otherside",
+      "frame": "task",
+      "description": "Core step 2 of 25. Any one way does it: The Otherside (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/otherside",
+          "say": "Any way: The Otherside"
+        }
+      ],
+      "parent": "route_heart"
+    },
+    "route_otherside_food": {
+      "pillar": "make",
+      "required": true,
+      "icon": "deeperdarker:bloom_berries",
+      "title": "Forage the Otherside",
+      "frame": "task",
+      "description": "Core step 3 of 25. Any one way does it: Bloom berries (Foraging).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:foraging/otherside",
+          "say": "Any way: Bloom berries"
+        }
+      ],
+      "parent": "route_otherside"
+    },
+    "route_certus": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "ae2:certus_quartz_crystal",
+      "title": "Certus",
+      "frame": "task",
+      "description": "Core step 4 of 25. Any one way does it: Certus (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/certus",
+          "say": "Any way: Certus"
+        }
+      ],
+      "parent": "route_otherside"
+    },
+    "route_fluix": {
+      "pillar": "store",
+      "required": true,
+      "icon": "ae2:fluix_crystal",
+      "title": "Fluix",
+      "frame": "task",
+      "description": "Core step 5 of 25. Any one way does it: Fluix (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/fluix",
+          "say": "Any way: Fluix"
+        }
+      ],
+      "parent": "route_certus"
+    },
+    "route_current": {
+      "pillar": "make",
+      "required": true,
+      "icon": "oritech:powered_furnace_block",
+      "title": "Current",
+      "frame": "task",
+      "description": "Core step 6 of 25. Any one way does it: Current (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/current",
+          "say": "Any way: Current"
+        }
+      ],
+      "after": [
+        "exile_frontier:warden/route_excavator"
+      ]
+    },
+    "route_nickel": {
+      "pillar": "make",
+      "required": true,
+      "icon": "oritech:raw_nickel",
+      "title": "Nickel",
+      "frame": "task",
+      "description": "Core step 7 of 25. Any one way does it: Nickel and certus (Mining).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:mining/nickel",
+          "say": "Any way: Nickel and certus"
+        }
+      ],
+      "parent": "route_current"
+    },
+    "route_oil": {
+      "pillar": "make",
+      "required": true,
+      "icon": "oritech:refinery_block",
+      "title": "Crude oil and a refinery",
+      "frame": "task",
+      "description": "Core step 8 of 25. Any one way does it: Crude (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/refinery",
+          "say": "Any way: Crude"
+        }
+      ],
+      "parent": "route_current"
+    },
+    "route_engine": {
+      "pillar": "power",
+      "required": true,
+      "icon": "createdieselgenerators:diesel_engine",
+      "title": "Combustion",
+      "frame": "task",
+      "description": "Core step 9 of 25. Any one way does it: Combustion (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/diesel_engine",
+          "say": "Any way: Combustion"
+        }
+      ],
+      "parent": "route_oil"
+    },
+    "route_asphalt": {
+      "pillar": "build",
+      "required": true,
+      "icon": "createdieselgenerators:asphalt_block",
+      "title": "A paved road",
+      "frame": "task",
+      "description": "Core step 10 of 25. Any one way does it: A paved road (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/asphalt",
+          "say": "Any way: A paved road"
+        }
+      ],
+      "parent": "route_oil"
+    },
+    "route_catenary": {
+      "pillar": "move",
+      "required": true,
+      "icon": "pantographsandwires:pantograph",
+      "title": "Under the wire",
+      "frame": "task",
+      "description": "Core step 11 of 25. Any one way does it: Under the wire (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/catenary",
+          "say": "Any way: Under the wire"
+        }
+      ],
+      "parent": "route_current"
+    },
+    "route_laser": {
+      "pillar": "power",
+      "required": true,
+      "icon": "oritech:laser_arm_block",
+      "title": "Power as light",
+      "frame": "task",
+      "description": "Core step 12 of 25. Any one way does it: Power as light (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/laser",
+          "say": "Any way: Power as light"
+        }
+      ],
+      "parent": "route_current"
+    },
+    "route_silicon": {
+      "pillar": "make",
+      "required": true,
+      "icon": "ae2:silicon",
+      "title": "Silicon",
+      "frame": "task",
+      "description": "Core step 13 of 25. Any one way does it: Silicon (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/silicon",
+          "say": "Any way: Silicon"
+        }
+      ],
+      "parent": "route_current"
+    },
+    "route_cleanroom": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Seal a clean room",
+      "frame": "task",
+      "description": "Core step 14 of 25, not in the pack yet: Clean room as its own node (split from the processor).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_7_cleanroom_pending"
+      ],
+      "after": [
+        "route_silicon"
+      ]
+    },
+    "route_processor": {
+      "pillar": "make",
+      "required": true,
+      "icon": "ae2:logic_processor",
+      "title": "Printed in a clean room",
+      "frame": "challenge",
+      "description": "Core step 15 of 25. Any one way does it: Printed in a clean room (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/processor",
+          "say": "Any way: Printed in a clean room"
+        }
+      ],
+      "parent": "route_fluix",
+      "after": [
+        "route_cleanroom"
+      ]
+    },
+    "route_extruder": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create_mechanical_extruder:mechanical_extruder",
+      "title": "Stone without end",
+      "frame": "task",
+      "description": "Core step 16 of 25. Any one way does it: Stone without end (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/extruder",
+          "say": "Any way: Stone without end"
+        }
+      ],
+      "parent": "route_processor"
+    },
+    "route_hammer": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:sledge_hammer",
+      "title": "Trip hammer",
+      "frame": "task",
+      "description": "Core step 17 of 25. Any one way does it: The trip hammer (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/trip_hammer",
+          "say": "Any way: The trip hammer"
+        }
+      ],
+      "after": [
+        "exile_frontier:warden/route_excavator"
+      ]
+    },
+    "route_assembly": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:grand_assembly_table",
+      "title": "Grand assembly",
+      "frame": "task",
+      "description": "Core step 18 of 25. Any one way does it: The grand assembly (Engineering).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:engineering/grand_assembly",
+          "say": "Any way: The grand assembly"
+        }
+      ],
+      "parent": "route_processor",
+      "after": [
+        "route_hammer"
+      ]
+    },
+    "route_ink": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "irons_spellbooks:legendary_ink",
+      "title": "Legendary ink",
+      "frame": "task",
+      "description": "Core step 19 of 25. Any one way does it: Legendary ink (The Wither), Legendary ink (Spellcraft).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/legendary_ink|exile_core:spellcraft/legendary_ink",
+          "say": "Any way: Legendary ink / Legendary ink"
+        }
+      ],
+      "after": [
+        "exile_frontier:warden/route_eldritch"
+      ]
+    },
+    "route_opal": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:rough_opal",
+      "title": "Opal",
+      "frame": "task",
+      "description": "Core step 20 of 25. Any one way does it: Opal (Gemcutting).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:gemcutting/opal",
+          "say": "Any way: Opal"
+        }
+      ],
+      "after": [
+        "exile_frontier:warden/route_excavator"
+      ]
+    },
+    "route_castle": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:iron_bars",
+      "title": "The Lost Castle",
+      "frame": "task",
+      "description": "Core step 21 of 25. Any one way does it: The Lost Castle (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/lost_castle",
+          "say": "Any way: The Lost Castle"
+        }
+      ],
+      "after": [
+        "exile_frontier:warden/route_queen"
+      ]
+    },
+    "route_sun": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "aether:hellfire_stone",
+      "title": "The Sun Spirit",
+      "frame": "challenge",
+      "description": "Core step 22 of 25. Any one way does it: The Sun Spirit (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/sun_spirit",
+          "say": "Any way: The Sun Spirit"
+        }
+      ],
+      "parent": "route_castle"
+    },
+    "route_court": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Find the Tithe Court",
+      "frame": "task",
+      "description": "Core step 23 of 25, not in the pack yet: Tithe Court (#2293).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_7_court_pending"
+      ],
+      "after": [
+        "route_otherside"
+      ]
+    },
+    "route_skulls": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:wither_skeleton_skull",
+      "title": "Three skulls",
+      "frame": "task",
+      "description": "Core step 24 of 25. Any one way does it: Three Skulls (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/three_skulls",
+          "say": "Any way: Three Skulls"
+        }
+      ],
+      "after": [
+        "route_court"
+      ]
+    },
+    "route_wither": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:wither_skeleton_skull",
+      "title": "The Wither falls",
+      "frame": "challenge",
+      "description": "Core step 25 of 25. Any one way does it: The Wither (The Wither).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:wither/wither_falls",
+          "say": "Any way: The Wither"
+        }
+      ],
+      "parent": "route_skulls"
     }
   }
 }

@@ -38,7 +38,8 @@
           "match": "exile_frontier:scorchsteel_ingot",
           "say": "A scorchsteel ingot"
         }
-      ]
+      ],
+      "required": false
     },
     "nether": {
       "pillar": "explore",
@@ -55,7 +56,8 @@
       ],
       "after": [
         "scorchsteel"
-      ]
+      ],
+      "required": false
     },
     "foundry": {
       "pillar": "make",
@@ -71,7 +73,8 @@
           "match": "tconstruct:foundry_controller",
           "say": "Place a foundry controller"
         }
-      ]
+      ],
+      "required": false
     },
     "fortress": {
       "pillar": "explore",
@@ -176,7 +179,8 @@
           },
           "say": "Ride a train"
         }
-      ]
+      ],
+      "required": false
     },
     "dead_king": {
       "pillar": "fight",
@@ -207,7 +211,8 @@
           "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:soul_khana|garnished:vermilion_stew|garnished:molten_stew|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle",
           "say": "Eat a Nether dish"
         }
-      ]
+      ],
+      "required": false
     },
     "blazing": {
       "pillar": "power",
@@ -222,7 +227,8 @@
           "match": "create:blaze_cake",
           "say": "A blaze cake"
         }
-      ]
+      ],
+      "required": false
     },
     "fireproof": {
       "pillar": "build",
@@ -237,7 +243,8 @@
           "count": 8,
           "say": "8 crimson or warped planks"
         }
-      ]
+      ],
+      "required": false
     },
     "apprentice": {
       "pillar": "magic",
@@ -252,7 +259,8 @@
           "match": "ars_nouveau:apprentice_spell_book",
           "say": "An apprentice spell book"
         }
-      ]
+      ],
+      "required": false
     },
     "cobalt": {
       "pillar": "fight",
@@ -267,7 +275,8 @@
           "match": "tconstruct:cobalt_ingot",
           "say": "A cobalt ingot"
         }
-      ]
+      ],
+      "required": false
     },
     "manyullyn": {
       "pillar": "fight",
@@ -297,7 +306,8 @@
           "match": "minecraft:netherite_ingot",
           "say": "A netherite ingot"
         }
-      ]
+      ],
+      "required": false
     },
     "timetable": {
       "pillar": "store",
@@ -321,7 +331,8 @@
       "frame": "challenge",
       "after": [
         "rails"
-      ]
+      ],
+      "required": true
     },
     "servant": {
       "pillar": "magic",
@@ -370,7 +381,8 @@
           "match": "exile_frontier:kindled_crucible",
           "say": "The Kindled Crucible"
         }
-      ]
+      ],
+      "required": false
     },
     "regent": {
       "pillar": "fight",
@@ -399,7 +411,8 @@
         "netherite",
         "timetable",
         "kindled"
-      ]
+      ],
+      "required": false
     },
     "lens": {
       "pillar": "fight",
@@ -415,7 +428,8 @@
           "match": "exile_frontier:storm_lens",
           "say": "A storm lens"
         }
-      ]
+      ],
+      "required": false
     },
     "orrery": {
       "pillar": "fight",
@@ -444,7 +458,8 @@
         "netherite",
         "timetable",
         "lens"
-      ]
+      ],
+      "required": false
     },
     "storm_night": {
       "pillar": "survive",
@@ -461,6 +476,485 @@
           "say": "Survive a storm night"
         }
       ]
+    },
+    "symmetry": {
+      "pillar": "build",
+      "parent": "rails",
+      "required": false,
+      "frame": "task",
+      "icon": "create:wand_of_symmetry",
+      "title": "Built Twice at Once",
+      "description": "Two wings of a hall should match. A wand of symmetry (obsidian, ender pearl, precision mechanism) mirrors every block you place across the plane you set.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:wand_of_symmetry",
+          "say": "A wand of symmetry"
+        }
+      ]
+    },
+    "handcar": {
+      "pillar": "move",
+      "parent": "rails",
+      "required": false,
+      "frame": "task",
+      "icon": "railways:handcar",
+      "title": "A Handcar",
+      "description": "A handcar runs the rails with no engine at all: you pump it along, and it costs you food.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "railways:handcar",
+          "say": "A handcar"
+        }
+      ]
+    },
+    "fuel_tank": {
+      "pillar": "move",
+      "parent": "timetable",
+      "required": false,
+      "frame": "task",
+      "icon": "railways:fuel_tank",
+      "title": "Fuel for the Line",
+      "description": "Trains here burn fuel, and an empty one stops on the line. A fuel tank (a sturdy sheet) on the train, filled at the station, keeps it running.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "railways:fuel_tank",
+          "say": "A fuel tank"
+        }
+      ]
+    },
+    "blaze_forger": {
+      "pillar": "magic",
+      "parent": "blazing",
+      "required": false,
+      "frame": "task",
+      "icon": "create_enchantment_industry:blaze_forger",
+      "title": "The Blaze Forger",
+      "description": "Joining books at the anvil is slow work. A blaze forger (a blaze burner and an anvil) joins enchanted books on Liquid Resonance, by machine.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create_enchantment_industry:blaze_forger",
+          "say": "Place a blaze forger"
+        }
+      ]
+    },
+    "smart_propeller": {
+      "pillar": "move",
+      "parent": "rails",
+      "required": false,
+      "frame": "task",
+      "icon": "aeronautics:smart_propeller",
+      "title": "Holding a Course",
+      "description": "An airship drifts the moment you let go. A smart propeller (a gyroscopic mechanism) holds height and heading on its own.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "aeronautics:smart_propeller",
+          "say": "A smart propeller"
+        }
+      ]
+    },
+    "route_scorch": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:scorchsteel_ingot",
+      "title": "Scorchsteel and the Crucible",
+      "frame": "task",
+      "description": "Core step 1 of 24. Any one way does it: Scorchsteel (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/scorchsteel",
+          "say": "Any way: Scorchsteel"
+        }
+      ]
+    },
+    "route_under": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "undergarden:depthrock",
+      "title": "Into the Undergarden",
+      "frame": "task",
+      "description": "Core step 2 of 24. Any one way does it: The Undergarden (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/undergarden",
+          "say": "Any way: The Undergarden"
+        }
+      ],
+      "parent": "route_scorch"
+    },
+    "route_under_food": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "undergarden:gloomgourd_pie",
+      "title": "Eat what grows below",
+      "frame": "task",
+      "description": "Core step 3 of 24. Any one way does it: What grows below (The Foundry Keeper), Under the world (Foraging).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/under_table|exile_core:foraging/undergarden",
+          "say": "Any way: What grows below / Under the w…"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_froststeel": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "undergarden:froststeel_ingot",
+      "title": "Froststeel",
+      "frame": "task",
+      "description": "Core step 4 of 24. Any one way does it: Froststeel (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/froststeel",
+          "say": "Any way: Froststeel"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_nether": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:obsidian",
+      "title": "Into the Nether",
+      "frame": "task",
+      "description": "Core step 5 of 24. Any one way does it: Into the Nether (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/nether",
+          "say": "Any way: Into the Nether"
+        }
+      ],
+      "parent": "route_scorch",
+      "after": [
+        "exile_frontier:foundry_keeper/route_obsidian"
+      ]
+    },
+    "route_nether_food": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "farmersdelight:nether_salad",
+      "title": "Eat the Nether",
+      "frame": "task",
+      "description": "Core step 6 of 24. Any one way does it: Eating the Nether (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/far_cuisine",
+          "say": "Any way: Eating the Nether"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_fireproof": {
+      "pillar": "build",
+      "required": true,
+      "icon": "minecraft:crimson_planks",
+      "title": "Wood that won't burn",
+      "frame": "task",
+      "description": "Core step 7 of 24. Any one way does it: Wood that won't burn (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/fireproof",
+          "say": "Any way: Wood that won't burn"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_blaze": {
+      "pillar": "power",
+      "required": true,
+      "icon": "create:blaze_cake",
+      "title": "Blazing",
+      "frame": "task",
+      "description": "Core step 8 of 24. Any one way does it: Blazing (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/blazing",
+          "say": "Any way: Blazing"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_foundry": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:foundry_controller",
+      "title": "Tinkers foundry",
+      "frame": "task",
+      "description": "Core step 9 of 24. Any one way does it: A hotter foundry (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/foundry",
+          "say": "Any way: A hotter foundry"
+        }
+      ],
+      "parent": "route_blaze",
+      "after": [
+        "exile_frontier:foundry_keeper/route_forge"
+      ]
+    },
+    "route_cobalt": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "tconstruct:cobalt_ingot",
+      "title": "Cobalt",
+      "frame": "task",
+      "description": "Core step 10 of 24. Any one way does it: Cobalt (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/cobalt",
+          "say": "Any way: Cobalt"
+        }
+      ],
+      "parent": "route_foundry"
+    },
+    "route_manyullyn": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "tconstruct:manyullyn_ingot",
+      "title": "Manyullyn",
+      "frame": "task",
+      "description": "Core step 11 of 24. Any one way does it: Manyullyn (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/manyullyn",
+          "say": "Any way: Manyullyn"
+        }
+      ],
+      "parent": "route_cobalt"
+    },
+    "route_netherite": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:netherite_ingot",
+      "title": "Netherite",
+      "frame": "task",
+      "description": "Core step 12 of 24. Any one way does it: Netherite (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/netherite",
+          "say": "Any way: Netherite"
+        }
+      ],
+      "parent": "route_foundry",
+      "after": [
+        "route_fortress"
+      ]
+    },
+    "route_apprentice": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "ars_nouveau:apprentice_spell_book",
+      "title": "Apprentice spell book",
+      "frame": "task",
+      "description": "Core step 13 of 24. Any one way does it: A longer sentence (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/apprentice",
+          "say": "Any way: A longer sentence"
+        }
+      ],
+      "parent": "route_blaze",
+      "after": [
+        "exile_frontier:first_spark/route_novice"
+      ]
+    },
+    "route_dark": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "goety:dark_wand",
+      "title": "The dead, kept",
+      "frame": "task",
+      "description": "Core step 14 of 24. Any one way does it: The dead, kept (Heat and Storm), The dark altar (The Dark Arts).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/servant|exile_core:dark_arts/dark_altar",
+          "say": "Any way: The dead, kept / The dark altar"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_fortress": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:nether_bricks",
+      "title": "A Nether fortress",
+      "frame": "task",
+      "description": "Core step 15 of 24. Any one way does it: Black brick halls (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/fortress",
+          "say": "Any way: Black brick halls"
+        }
+      ],
+      "parent": "route_nether"
+    },
+    "route_twilight": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "twilightforest:twilight_oak_sapling",
+      "title": "The Twilight Forest",
+      "frame": "task",
+      "description": "Core step 16 of 24. Any one way does it: Endless dusk (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/twilight",
+          "say": "Any way: Endless dusk"
+        }
+      ],
+      "parent": "route_froststeel"
+    },
+    "route_rails": {
+      "pillar": "move",
+      "required": true,
+      "icon": "create:track_station",
+      "title": "Running a line",
+      "frame": "task",
+      "description": "Core step 17 of 24. Any one way does it: Running a line (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/rails",
+          "say": "Any way: Running a line"
+        }
+      ],
+      "after": [
+        "exile_frontier:foundry_keeper/route_steel",
+        "exile_frontier:foundry_keeper/route_hv"
+      ]
+    },
+    "route_timetable": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:schedule",
+      "title": "On a timetable",
+      "frame": "challenge",
+      "description": "Core step 18 of 24. Any one way does it: On a timetable (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/timetable",
+          "say": "Any way: On a timetable"
+        }
+      ],
+      "parent": "route_rails"
+    },
+    "route_rail_town": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:track_station",
+      "title": "Link two towns by rail",
+      "frame": "task",
+      "description": "Core step 19 of 24. Any one way does it: Towns by rail (The Commons).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_commons:commons/rail_town",
+          "say": "Any way: Towns by rail"
+        }
+      ],
+      "parent": "route_timetable"
+    },
+    "route_cobalt_up": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:cobalt_speed_upgrade",
+      "title": "Cobalt machine upgrade",
+      "frame": "task",
+      "description": "Core step 20 of 24. Any one way does it: Cobalt upgrades (Engineering).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:engineering/cobalt_upgrade",
+          "say": "Any way: Cobalt upgrades"
+        }
+      ],
+      "parent": "route_cobalt"
+    },
+    "route_kindled": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:kindled_crucible",
+      "title": "The Kindled Crucible",
+      "frame": "task",
+      "description": "Core step 21 of 24. Any one way does it: A kindled crucible (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/kindled",
+          "say": "Any way: A kindled crucible"
+        }
+      ],
+      "parent": "route_netherite"
+    },
+    "route_regent": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:kindled_crucible",
+      "title": "The Slag Regent falls",
+      "frame": "challenge",
+      "description": "Core step 22 of 24. Any one way does it: The Slag Regent (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/regent",
+          "say": "Any way: The Slag Regent"
+        }
+      ],
+      "parent": "route_kindled"
+    },
+    "route_lens": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:storm_lens",
+      "title": "A storm lens",
+      "frame": "task",
+      "description": "Core step 23 of 24. Any one way does it: A storm lens (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/lens",
+          "say": "Any way: A storm lens"
+        }
+      ],
+      "parent": "route_twilight"
+    },
+    "route_orrery": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:storm_lens",
+      "title": "The Gale Orrery falls",
+      "frame": "challenge",
+      "description": "Core step 24 of 24. Any one way does it: The Gale Orrery (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/orrery",
+          "say": "Any way: The Gale Orrery"
+        }
+      ],
+      "parent": "route_lens"
     }
   }
 }
