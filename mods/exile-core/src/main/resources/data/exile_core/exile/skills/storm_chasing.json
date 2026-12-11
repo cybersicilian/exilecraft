@@ -86,5 +86,21 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:lightning_rod"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:lightning_rod",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

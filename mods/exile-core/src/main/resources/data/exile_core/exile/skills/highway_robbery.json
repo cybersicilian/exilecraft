@@ -83,5 +83,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:emerald"
+    ],
+    "ground": "minecraft:coarse_dirt",
+    "show": [
+      {
+        "id": "minecraft:oak_fence",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:wandering_trader",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:iron_sword"
+  }
 }

@@ -88,5 +88,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:gold_nugget"
+    ],
+    "ground": "minecraft:oak_planks",
+    "entity": [
+      {
+        "id": "minecraft:villager",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:gold_nugget"
+  }
 }

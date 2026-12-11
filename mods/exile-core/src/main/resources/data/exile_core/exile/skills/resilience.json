@@ -82,5 +82,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:iron_ingot"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:anvil",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:shield"
+  }
 }

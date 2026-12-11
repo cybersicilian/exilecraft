@@ -85,5 +85,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:tripwire_hook"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:stone_pressure_plate",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:dispenser",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    ],
+    "item": "minecraft:shears"
+  }
 }

@@ -98,5 +98,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:sugar"
+    ],
+    "ground": "minecraft:grass_block",
+    "entity": [
+      {
+        "id": "minecraft:zombie",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    ],
+    "item": "minecraft:sugar"
+  }
 }

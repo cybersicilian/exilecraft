@@ -92,5 +92,29 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:hay_block"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:hay_block",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:oak_planks",
+        "at": [
+          2,
+          4,
+          2
+        ]
+      }
+    ]
+  }
 }

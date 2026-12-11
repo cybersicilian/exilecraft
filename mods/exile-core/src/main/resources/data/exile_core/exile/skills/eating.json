@@ -83,5 +83,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:cake"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:cake",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:cooked_beef"
+  }
 }

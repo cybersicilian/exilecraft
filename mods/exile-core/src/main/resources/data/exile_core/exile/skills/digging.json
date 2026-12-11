@@ -90,5 +90,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:brush"
+    ],
+    "ground": "minecraft:coarse_dirt",
+    "show": [
+      {
+        "id": "minecraft:suspicious_sand",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:gravel",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:brush"
+  }
 }

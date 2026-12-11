@@ -91,14 +91,71 @@ def scene(skill: str, data: dict, places: list[tuple[str, str, str, str | None]]
             "plate": plate, "ground": ["minecraft:grass_block"], "beats": beats}
 
 
+def _clean_sentence(text: str) -> str:
+    text = text.strip()
+    if not text:
+        return ""
+    return text if text[-1] in ".!?" else text + "."
+
+
+def ponder_scene(skill: str, data: dict) -> dict:
+    """Build a Ponder scene for a skill trained by acts (not a station) from its skill file's `ponder` block (#3238)."""
+    p = data["ponder"]
+    plate = p.get("plate", 5)
+    mid = [plate // 2, 1, plate // 2]
+    ground = p.get("ground", ["minecraft:grass_block"])
+    if isinstance(ground, str):
+        ground = [ground]
+    name = data.get("root", {}).get("name", skill.replace("_", " ").title())
+    trained = data.get("trained_by", "").strip()
+    comps = list(dict.fromkeys(p.get("components") or []))
+    assert comps, f"skill {skill}: ponder block needs at least one item in components so Ponder registers it"
+
+    b1: dict = {}
+    for k in ("show", "set", "dig", "entity", "drop", "item", "smoke"):
+        if k in p:
+            b1[k] = p[k]
+    b1["focus"] = p.get("focus", mid)
+    b1["say"] = f"{name} grows with {trained}." if trained else f"{name}."
+    beats = [b1]
+
+    unlocks = data.get("unlocks") or []
+    bonuses = data.get("bonuses") or []
+    b2_say = ""
+    if unlocks:
+        u = unlocks[0]
+        b2_say = _clean_sentence(f"At level {u['level']}: {u['text']}")
+    elif bonuses:
+        bn = bonuses[0]
+        b2_say = _clean_sentence(f"Grows {bn['text']}")
+    if b2_say:
+        b2: dict = {}
+        for src, dst in (("show2", "show"), ("set2", "set"), ("entity2", "entity"), ("drop2", "drop"), ("item2", "item")):
+            if src in p:
+                b2[dst] = p[src]
+        b2["focus"] = p.get("focus2", mid)
+        b2["say"] = b2_say
+        beats.append(b2)
+
+    return {"family": "skills", "title": name, "components": comps[:3],
+            "plate": plate, "ground": ground, "beats": beats}
+
+
 def build() -> tuple[dict, list[str]]:
     lang = all_lang()
     places = trainers(lang)
     skills = {Path(p).stem: json.load(open(p))
               for p in sorted(glob.glob(str(ROOT / "mods" / "*" / "src" / "main" / "resources" / "data" / "*" / "exile" / "skills" / "*.json")))}
-    scenes = {f"skill_{s}": scene(s, data, places[s]) for s, data in skills.items() if s in places}
-    untold = sorted(s for s in skills if s not in places)
-    return {"_doc": DOC, "scenes": scenes}, untold
+    scenes = {}
+    untold = []
+    for s, data in skills.items():
+        if s in places:
+            scenes[f"skill_{s}"] = scene(s, data, places[s])
+        elif "ponder" in data:
+            scenes[f"skill_{s}"] = ponder_scene(s, data)
+        else:
+            untold.append(s)
+    return {"_doc": DOC, "scenes": scenes}, sorted(untold)
 
 
 def main() -> int:

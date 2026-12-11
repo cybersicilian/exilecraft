@@ -82,5 +82,29 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:lightning_rod"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:copper_block",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:lightning_rod",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  }
 }

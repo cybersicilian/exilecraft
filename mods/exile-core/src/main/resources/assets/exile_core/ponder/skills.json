@@ -5,6 +5,20 @@
     "scenes.json, with a title and per-beat say lines in place of a process card."
   ],
   "scenes": {
+    "skill_afterglow": {
+      "family": "skills", "title": "Afterglow", "components": ["hbm:waste_drum"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "hbm:waste_drum", "at": [2, 1, 2]}], "item": "hbm:nuclear_waste", "smoke": true, "focus": [2, 1, 2], "say": "Afterglow grows with radiation you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Background: every ten seconds, one hit of radiation harm is halved."}
+      ]
+    },
+    "skill_agility": {
+      "family": "skills", "title": "Agility", "components": ["minecraft:leather_boots"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_brick_wall", "at": [2, 1, 2]}, {"id": "minecraft:stone_brick_wall", "at": [2, 2, 2]}], "item": "minecraft:feather", "focus": [2, 1, 2], "say": "Agility grows with rolling, climbing, wall running, and rooftop courses in towns."},
+        {"focus": [2, 1, 2], "say": "At level 1: rolls and ledge climbs."}
+      ]
+    },
     "skill_alchemy": {
       "family": "skills", "title": "Alchemy", "components": ["minecraft:campfire", "exile_core:alchemy_bench", "exile_core:brew_shelf"], "plate": 7, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -14,6 +28,20 @@
         {"show": [{"id": "exile_core:brew_shelf", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Brew Shelf", "item": "exile_core:flask"},
         {"show": [{"id": "exile_core:sunwort", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Keystone Herbs"},
         {"focus": [3, 1, 3], "say": "Alchemy grows with steering new brews at the cauldron, repeating recipe cards by hand, and finishing brews."}
+      ]
+    },
+    "skill_allergies": {
+      "family": "skills", "title": "Allergies", "components": ["minecraft:dandelion"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:dandelion", "at": [1, 1, 2]}, {"id": "minecraft:poppy", "at": [3, 1, 2]}], "entity": [{"id": "minecraft:bee", "at": [2, 2, 2]}], "focus": [2, 1, 2], "say": "Allergies grows with sneezing in flower fields and near bees in spring."},
+        {"focus": [2, 1, 2], "say": "At level 20: Stifle: hold a sneeze in while you sneak."}
+      ]
+    },
+    "skill_antivenom": {
+      "family": "skills", "title": "Antivenom", "components": ["minecraft:spider_eye"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"entity": [{"id": "minecraft:cave_spider", "at": [2, 1, 2]}], "item": "minecraft:milk_bucket", "focus": [2, 1, 2], "say": "Antivenom grows with poison and venom harm you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Queasy: every ten seconds, one hit of poison harm is halved."}
       ]
     },
     "skill_arcana": {
@@ -31,6 +59,48 @@
         {"focus": [2, 1, 2], "say": "Archery grows with fighting with bows and crossbows."}
       ]
     },
+    "skill_architect": {
+      "family": "skills", "title": "Architect", "components": ["minecraft:stone_bricks"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_bricks", "at": [1, 1, 2]}, {"id": "minecraft:oak_planks", "at": [2, 1, 2]}, {"id": "minecraft:bricks", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Architect grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: an Architect skill you find starts at level 5."}
+      ]
+    },
+    "skill_arson": {
+      "family": "skills", "title": "Arson", "components": ["minecraft:flint_and_steel"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_planks", "at": [2, 1, 2]}, {"id": "minecraft:fire", "at": [2, 2, 2]}], "item": "minecraft:flint_and_steel", "smoke": true, "focus": [2, 1, 2], "say": "Arson grows with setting fire to other people's property or hostile camps."},
+        {"focus": [2, 1, 2], "say": "At level 20: Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames."}
+      ]
+    },
+    "skill_artisan": {
+      "family": "skills", "title": "Artisan", "components": ["minecraft:anvil"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:oak_crafting_stump", "at": [1, 1, 2]}, {"id": "minecraft:anvil", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Artisan grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: an Artisan skill you find starts at level 5."}
+      ]
+    },
+    "skill_bartering": {
+      "family": "skills", "title": "Bartering", "components": ["minecraft:gold_ingot"], "plate": 5, "ground": ["minecraft:netherrack"],
+      "beats": [
+        {"entity": [{"id": "minecraft:piglin", "at": [2, 1, 2]}], "drop": [{"id": "minecraft:ender_pearl", "at": [2, 1, 3]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Bartering grows with trading gold with piglins."},
+        {"focus": [2, 1, 2], "say": "At level 20: Appraise: see the best a piglin could give for your gold before you hand it over."}
+      ]
+    },
+    "skill_bird_feeding": {
+      "family": "skills", "title": "Bird Feeding", "components": ["minecraft:wheat_seeds"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:parrot", "at": [2, 1, 2]}], "item": "minecraft:wheat_seeds", "focus": [2, 1, 2], "say": "Bird Feeding grows with feeding wild birds by hand."},
+        {"focus": [2, 1, 2], "say": "At level 20: Birdseed: scattered seeds draw every bird within 16 blocks."}
+      ]
+    },
+    "skill_bomb_squad": {
+      "family": "skills", "title": "Bomb Squad", "components": ["minecraft:tnt"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:tnt", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:creeper", "at": [3, 1, 2]}], "item": "minecraft:shears", "smoke": true, "focus": [2, 1, 2], "say": "Bomb Squad grows with surviving explosions, killing creepers mid-hiss, and snuffing lit charges."},
+        {"focus": [2, 1, 2], "say": "At level 20: Fuse Sight: a lit fuse shows a ring that closes as it burns."}
+      ]
+    },
     "skill_bounty_hunting": {
       "family": "skills", "title": "Bounty Hunting", "components": ["exile_legends:notice_board"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -43,6 +113,13 @@
       "beats": [
         {"show": [{"id": "exile_frontier:resonance_panel", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Resonance Panel"},
         {"focus": [2, 1, 2], "say": "Bravery grows with hitting bosses and hostiles with at least twice your health, or any hostile while three or more hunt you."}
+      ]
+    },
+    "skill_bribery": {
+      "family": "skills", "title": "Bribery", "components": ["minecraft:gold_nugget"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:villager", "at": [2, 1, 2]}], "item": "minecraft:gold_nugget", "focus": [2, 1, 2], "say": "Bribery grows with paying off witnesses, guards, toll keepers and officials."},
+        {"focus": [2, 1, 2], "say": "At level 20: Read the Room: see what a witness or guard would take."}
       ]
     },
     "skill_burglary": {
@@ -66,6 +143,20 @@
         {"focus": [2, 1, 2], "say": "Caravaneering grows with travelling with a caravan until it arrives."}
       ]
     },
+    "skill_carousing": {
+      "family": "skills", "title": "Carousing", "components": ["minecraft:barrel"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 1]}, {"id": "minecraft:oak_stairs", "at": [2, 1, 3]}], "entity": [{"id": "minecraft:villager", "at": [1, 1, 2]}], "item": "minecraft:honey_bottle", "focus": [2, 1, 2], "say": "Carousing grows with drinking alcohol, especially in company at a tavern."},
+        {"focus": [2, 1, 2], "say": "At level 20: Hold Your Drink: one more drink before Tipsy turns to Drunk."}
+      ]
+    },
+    "skill_channeling": {
+      "family": "skills", "title": "Channeling", "components": ["minecraft:amethyst_shard"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:enchanting_table", "at": [2, 1, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Channeling grows with casting with staves, wands, tomes and spellcraft circles."},
+        {"focus": [2, 1, 2], "say": "At level 20: cast while sprinting."}
+      ]
+    },
     "skill_chemistry": {
       "family": "skills", "title": "Chemistry", "components": ["exile_core:roasting_hearth", "exile_core:chemists_bench", "exile_core:retort"], "plate": 7, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -75,6 +166,20 @@
         {"show": [{"id": "exile_core:retort", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Lab Appliances", "item": "exile_core:bellows"},
         {"show": [{"id": "hbm:purex", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "PUREX Reprocessing", "item": "hbm:rbmk_fuel_ueu"},
         {"focus": [3, 1, 3], "say": "Chemistry grows with leaching, roasting, distilling and cupelling at the Chemist's bench."}
+      ]
+    },
+    "skill_clumsiness": {
+      "family": "skills", "title": "Clumsiness", "components": ["minecraft:scaffolding"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:scaffolding", "at": [2, 1, 2]}, {"id": "minecraft:scaffolding", "at": [2, 2, 2]}, {"id": "minecraft:sweet_berry_bush", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Clumsiness grows with hurting yourself with your own blasts, traps, fires and scaffolding."},
+        {"focus": [2, 1, 2], "say": "At level 20: Saw It Coming: your own charges and traps glow a warning at you."}
+      ]
+    },
+    "skill_coaching": {
+      "family": "skills", "title": "Coaching", "components": ["minecraft:goat_horn"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:wolf", "at": [1, 1, 2]}, {"id": "minecraft:skeleton", "at": [3, 1, 2]}], "item": "minecraft:goat_horn", "focus": [2, 1, 2], "say": "Coaching grows with allies killing foes within 8 blocks while you hold back."},
+        {"focus": [2, 1, 2], "say": "At level 20: Callout: point at a foe and it glows for your allies."}
       ]
     },
     "skill_collector": {
@@ -121,11 +226,102 @@
         {"focus": [3, 1, 3], "say": "Cooking grows with cooking at any kitchen, by hand or with Create."}
       ]
     },
+    "skill_corrosion": {
+      "family": "skills", "title": "Corrosion", "components": ["minecraft:slime_ball"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:cauldron", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:slime", "at": [2, 1, 3]}], "item": "minecraft:slime_ball", "focus": [2, 1, 2], "say": "Corrosion grows with acid harm you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Rinse: every ten seconds, one hit of acid harm is halved."}
+      ]
+    },
+    "skill_criminal": {
+      "family": "skills", "title": "Criminal", "components": ["exile_core:lockpick"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [3, 1, 2]}], "item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Criminal grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: a Criminal skill you find starts at level 5."}
+      ]
+    },
     "skill_curating": {
       "family": "skills", "title": "Curating", "components": ["minecraft:poppy"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:poppy", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Specimen case: Pin netted insects in a glass case; a whole family is a collection.", "item": "exile_core:netted_critter"},
         {"focus": [2, 1, 2], "say": "Curating grows with displaying new kinds of things in your home."}
+      ]
+    },
+    "skill_cursed": {
+      "family": "skills", "title": "Cursed", "components": ["minecraft:crying_obsidian"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:crying_obsidian", "at": [2, 1, 2]}], "item": "minecraft:enchanted_book", "focus": [2, 1, 2], "say": "Cursed grows with fighting while wearing or wielding cursed gear."},
+        {"focus": [2, 1, 2], "say": "At level 20: Curse Sense: an item's curses show before you put it on."}
+      ]
+    },
+    "skill_cybernetics": {
+      "family": "skills", "title": "Cybernetics", "components": ["celestech:implant_table"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "celestech:implant_table", "at": [2, 1, 2]}], "item": "minecraft:redstone", "focus": [2, 1, 2], "say": "Cybernetics grows with living with implants and using them."},
+        {"focus": [2, 1, 2], "say": "At level 20: Diagnostics: see each implant's strength, and the part health holding it back."}
+      ]
+    },
+    "skill_deep_breaths": {
+      "family": "skills", "title": "Deep Breaths", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:sand"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire", "at": [2, 1, 2]}], "smoke": true, "focus": [2, 1, 2], "say": "Deep Breaths grows with sandstorm grit, smoke, dust and choking you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Cough: every ten seconds, one hit of foul air harm is halved."}
+      ]
+    },
+    "skill_digging": {
+      "family": "skills", "title": "Digging", "components": ["minecraft:brush"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:suspicious_sand", "at": [2, 1, 2]}, {"id": "minecraft:gravel", "at": [3, 1, 2]}], "item": "minecraft:brush", "focus": [2, 1, 2], "say": "Digging grows with digging with a shovel, and brushing suspicious blocks."},
+        {"focus": [2, 1, 2], "say": "At level 20: Buried Sense: suspicious sand and gravel within 8 blocks glint."}
+      ]
+    },
+    "skill_disguise": {
+      "family": "skills", "title": "Disguise", "components": ["minecraft:zombie_head"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:zombie_head", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:zombie", "at": [3, 1, 2]}], "item": "minecraft:zombie_head", "focus": [2, 1, 2], "say": "Disguise grows with going unnoticed among hostiles while wearing a mob's head."},
+        {"focus": [2, 1, 2], "say": "At level 20: Family Resemblance: a head fools its whole family (a zombie head fools husks and drowned)."}
+      ]
+    },
+    "skill_dodging": {
+      "family": "skills", "title": "Dodging", "components": ["minecraft:feather"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:skeleton", "at": [2, 1, 1]}], "item": "minecraft:feather", "focus": [2, 1, 2], "say": "Dodging grows with rolling through a hit, and arrows, shots and swings narrowly missing you."},
+        {"focus": [2, 1, 2], "say": "At level 20: Near Miss: arrows that miss you drop where they land, ready to pick up."}
+      ]
+    },
+    "skill_doing_time": {
+      "family": "skills", "title": "Doing Time", "components": ["minecraft:iron_bars"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:iron_bars", "from": [1, 1, 2], "to": [3, 2, 2]}], "item": "exile_core:lockpick", "focus": [2, 1, 2], "say": "Doing Time grows with serving jail time, and breaking out of jail."},
+        {"focus": [2, 1, 2], "say": "At level 20: Model Prisoner: good behaviour cuts your sentence by a third."}
+      ]
+    },
+    "skill_dyeing": {
+      "family": "skills", "title": "Dyeing", "components": ["minecraft:white_wool"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:cauldron", "at": [2, 1, 2]}, {"id": "minecraft:blue_wool", "at": [3, 1, 2]}], "item": "minecraft:blue_dye", "focus": [2, 1, 2], "say": "Dyeing grows with dyeing cloth, wool, leather, glass and banners."},
+        {"focus": [2, 1, 2], "say": "At level 20: Colour Match: see the exact dye mix behind any colour you look at."}
+      ]
+    },
+    "skill_eating": {
+      "family": "skills", "title": "Eating", "components": ["minecraft:cake"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:cake", "at": [2, 1, 2]}], "item": "minecraft:cooked_beef", "focus": [2, 1, 2], "say": "Eating grows with eating, especially large dishes and ones new to you."},
+        {"focus": [2, 1, 2], "say": "At level 20: Eat on the Move: eat at full walking speed."}
+      ]
+    },
+    "skill_emberskin": {
+      "family": "skills", "title": "Emberskin", "components": ["minecraft:magma_block"], "plate": 5, "ground": ["minecraft:netherrack"],
+      "beats": [
+        {"show": [{"id": "minecraft:magma_block", "at": [2, 1, 2]}, {"id": "minecraft:fire", "at": [2, 2, 2]}], "smoke": true, "focus": [2, 1, 2], "say": "Emberskin grows with fire, lava and molten metal harm you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Singed: every ten seconds, one hit of fire harm is halved."}
+      ]
+    },
+    "skill_enchanting": {
+      "family": "skills", "title": "Enchanting", "components": ["minecraft:enchanting_table"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:enchanting_table", "at": [2, 1, 2]}, {"id": "minecraft:bookshelf", "at": [2, 1, 0]}, {"id": "minecraft:bookshelf", "at": [0, 1, 2]}], "item": "minecraft:lapis_lazuli", "focus": [2, 1, 2], "say": "Enchanting grows with enchanting, turning enchantments into Tinkers modifiers, writing runes and handling curses."},
+        {"focus": [2, 1, 2], "say": "At level 1: enchant at the table."}
       ]
     },
     "skill_engineering": {
@@ -166,12 +362,33 @@
         {"focus": [2, 1, 2], "say": "Exploration grows with surveying, studying creatures, clearing maps and dungeons, and beating bosses."}
       ]
     },
+    "skill_falling": {
+      "family": "skills", "title": "Falling", "components": ["minecraft:hay_block"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:hay_block", "at": [2, 1, 2]}, {"id": "minecraft:oak_planks", "at": [2, 4, 2]}], "focus": [2, 1, 2], "say": "Falling grows with surviving falls, more for longer ones."},
+        {"focus": [2, 1, 2], "say": "At level 20: Splat Sense: the block you're falling toward glows red when the landing would down you."}
+      ]
+    },
     "skill_farming": {
       "family": "skills", "title": "Farming", "components": ["minecraft:wheat", "exile_core:toilet"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:wheat[age=0]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Seed breeding: Breeds crops and bees into named lines with better traits.", "item": "exile_genomics:breeders_loupe"},
         {"show": [{"id": "exile_core:toilet", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Toilet"},
         {"focus": [2, 1, 2], "say": "Farming grows with planting in a crop's climate, harvesting, and breeding crops and trees."}
+      ]
+    },
+    "skill_fasting": {
+      "family": "skills", "title": "Fasting", "components": ["minecraft:bowl"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 2]}], "item": "minecraft:bowl", "focus": [2, 1, 2], "say": "Fasting grows with going hungry."},
+        {"focus": [2, 1, 2], "say": "At level 20: Hunger Pangs: when you're hungry, you smell the nearest cooked food."}
+      ]
+    },
+    "skill_fencing": {
+      "family": "skills", "title": "Fencing", "components": ["minecraft:barrel"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:wandering_trader", "at": [2, 1, 3]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Fencing grows with selling stolen goods to a fence."},
+        {"focus": [2, 1, 2], "say": "At level 20: Regular: a fence's cut drops by half. He still robs you, just less."}
       ]
     },
     "skill_fermentation": {
@@ -205,6 +422,20 @@
         {"focus": [2, 1, 2], "say": "Foraging grows with picking wild plants, herbs, mushrooms and berries, and netting critters."}
       ]
     },
+    "skill_forgery": {
+      "family": "skills", "title": "Forgery", "components": ["minecraft:writable_book"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:lectern", "at": [2, 1, 2]}], "item": "minecraft:writable_book", "focus": [2, 1, 2], "say": "Forgery grows with forging papers at a writing desk."},
+        {"focus": [2, 1, 2], "say": "At level 20: Steady Hand: forged papers pass a quick look."}
+      ]
+    },
+    "skill_freeloading": {
+      "family": "skills", "title": "Freeloading", "components": ["minecraft:red_bed"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:red_bed[part=foot,facing=north]", "at": [2, 1, 2]}, {"id": "minecraft:red_bed[part=head,facing=north]", "at": [2, 1, 1]}], "item": "minecraft:bread", "focus": [2, 1, 2], "say": "Freeloading grows with eating or sleeping in another player's home."},
+        {"focus": [2, 1, 2], "say": "At level 20: Smell Dinner: you know when a friend finishes a dish within 64 blocks."}
+      ]
+    },
     "skill_gardening": {
       "family": "skills", "title": "Gardening", "components": ["minecraft:farmland"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -217,6 +448,55 @@
       "beats": [
         {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Gem setting: Sets gems in gear at the gunsmith's vise, adds sockets and takes gems out.", "item": "exile_tinkers:throwing_knife"},
         {"focus": [2, 1, 2], "say": "Gemcutting grows with cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils."}
+      ]
+    },
+    "skill_getting_ambushed": {
+      "family": "skills", "title": "Getting Ambushed", "components": ["minecraft:lantern"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"entity": [{"id": "minecraft:creeper", "at": [2, 1, 1]}], "item": "minecraft:lantern", "focus": [2, 1, 2], "say": "Getting Ambushed grows with being hit by foes you couldn't see."},
+        {"focus": [2, 1, 2], "say": "At level 20: Neck Hairs: the edge of your screen flickers when something sneaks up behind you."}
+      ]
+    },
+    "skill_getting_lost": {
+      "family": "skills", "title": "Getting Lost", "components": ["minecraft:map"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_sign", "at": [2, 1, 2]}], "item": "minecraft:map", "focus": [2, 1, 2], "say": "Getting Lost grows with travelling where none of your maps reach."},
+        {"focus": [2, 1, 2], "say": "At level 20: Breadcrumbs: for an hour you leave footprints only you can see."}
+      ]
+    },
+    "skill_gift_giving": {
+      "family": "skills", "title": "Gift Giving", "components": ["minecraft:poppy"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:villager", "at": [2, 1, 2]}], "item": "minecraft:poppy", "focus": [2, 1, 2], "say": "Gift Giving grows with giving items to townsfolk and other players."},
+        {"focus": [2, 1, 2], "say": "At level 20: Wrap It: wrap an item in paper, and whoever opens it gets a little burst of confetti."}
+      ]
+    },
+    "skill_gliding": {
+      "family": "skills", "title": "Gliding", "components": ["minecraft:elytra"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_bricks", "at": [2, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [2, 2, 2]}], "item": "minecraft:elytra", "focus": [2, 1, 2], "say": "Gliding grows with distance glided."},
+        {"focus": [2, 1, 2], "say": "At level 20: Thermals: rising air over fires, campfires and lava lifts you."}
+      ]
+    },
+    "skill_gossip": {
+      "family": "skills", "title": "Gossip", "components": ["minecraft:bell"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:villager", "at": [1, 1, 2]}, {"id": "minecraft:villager", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Gossip grows with chatting with townsfolk without trading, and overhearing them."},
+        {"focus": [2, 1, 2], "say": "At level 20: Rumour: once a day each townsfolk can point you at a place the town has heard of."}
+      ]
+    },
+    "skill_grave_robbing": {
+      "family": "skills", "title": "Grave Robbing", "components": ["exile_legends:coffin"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "exile_legends:coffin", "at": [2, 1, 2]}, {"id": "exile_legends:headstone", "at": [2, 1, 1]}], "item": "minecraft:iron_shovel", "focus": [2, 1, 2], "say": "Grave Robbing grows with taking goods from coffins, tombs and graves."},
+        {"focus": [2, 1, 2], "say": "At level 20: Fresh Earth: opening a grave marks others nearby that still hold goods."}
+      ]
+    },
+    "skill_grounding": {
+      "family": "skills", "title": "Grounding", "components": ["minecraft:lightning_rod"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:copper_block", "at": [2, 1, 2]}, {"id": "minecraft:lightning_rod", "at": [2, 2, 2]}], "focus": [2, 1, 2], "say": "Grounding grows with lightning, shocks and live wires you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Tingle: every ten seconds, one hit of lightning harm is halved."}
       ]
     },
     "skill_gunnery": {
@@ -234,6 +514,69 @@
         {"focus": [2, 1, 2], "say": "Gunsmithing grows with drawing gun plans, fitting parts, casting barrels, making rounds and repairing guns."}
       ]
     },
+    "skill_hats": {
+      "family": "skills", "title": "Hats", "components": ["minecraft:armor_stand"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_planks", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:armor_stand", "at": [2, 2, 2]}], "item": "minecraft:carved_pumpkin", "focus": [2, 1, 2], "say": "Hats grows with wearing hats you've never worn before."},
+        {"focus": [2, 1, 2], "say": "At level 20: Tip Your Hat: tip it to a townsfolk and they greet you warmly."}
+      ]
+    },
+    "skill_helm": {
+      "family": "skills", "title": "Helm", "components": ["minecraft:oak_boat"], "plate": 5, "ground": ["minecraft:water"],
+      "beats": [
+        {"entity": [{"id": "minecraft:boat", "at": [2, 1, 2]}], "item": "minecraft:oak_boat", "focus": [2, 1, 2], "say": "Helm grows with distance steered in boats, ships and airships."},
+        {"focus": [2, 1, 2], "say": "At level 20: Read the Wind: see the wind's direction and strength at the helm."}
+      ]
+    },
+    "skill_highway_robbery": {
+      "family": "skills", "title": "Highway Robbery", "components": ["minecraft:emerald"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_fence", "at": [1, 1, 2]}], "entity": [{"id": "minecraft:wandering_trader", "at": [2, 1, 2]}], "item": "minecraft:iron_sword", "focus": [2, 1, 2], "say": "Highway Robbery grows with holding up travellers on the road with a drawn weapon."},
+        {"focus": [2, 1, 2], "say": "At level 20: Size Them Up: see what a caravan carries and how many ride as its escort."}
+      ]
+    },
+    "skill_history": {
+      "family": "skills", "title": "History", "components": ["minecraft:chiseled_stone_bricks"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chiseled_stone_bricks", "at": [2, 1, 2]}, {"id": "minecraft:lectern", "at": [3, 1, 2]}], "item": "minecraft:book", "focus": [2, 1, 2], "say": "History grows with visiting the sites of past events, witnessing new ones, and reading chronicles, memorials, journals and letters."},
+        {"focus": [2, 1, 2], "say": "At level 20: Footnote: where a major event happened, you learn it in full, not as a glimpse."}
+      ]
+    },
+    "skill_hitchhiking": {
+      "family": "skills", "title": "Hitchhiking", "components": ["minecraft:saddle"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:horse", "at": [2, 1, 2]}], "item": "minecraft:saddle", "focus": [2, 1, 2], "say": "Hitchhiking grows with distance ridden as a passenger."},
+        {"focus": [2, 1, 2], "say": "At level 20: Thumb: signal a passing vehicle and its driver sees you on their screen."}
+      ]
+    },
+    "skill_hoarding": {
+      "family": "skills", "title": "Hoarding", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [1, 1, 2]}, {"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:chest", "at": [3, 1, 2]}], "item": "minecraft:cobblestone", "focus": [2, 1, 2], "say": "Hoarding grows with stockpiling more of one item than ever before."},
+        {"focus": [2, 1, 2], "say": "At level 20: Count It: the Ledger shows your biggest pile of each item."}
+      ]
+    },
+    "skill_hosting": {
+      "family": "skills", "title": "Hosting", "components": ["minecraft:white_bed"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:white_bed[part=foot,facing=north]", "at": [2, 1, 2]}, {"id": "minecraft:white_bed[part=head,facing=north]", "at": [2, 1, 1]}, {"id": "minecraft:cake", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Hosting grows with friends eating or sleeping in your home."},
+        {"focus": [2, 1, 2], "say": "At level 20: Keep It Warm: a dish set out in your home doesn't turn while guests are there."}
+      ]
+    },
+    "skill_hugging": {
+      "family": "skills", "title": "Hugging", "components": ["minecraft:pink_tulip"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:pink_tulip", "at": [2, 1, 1]}], "entity": [{"id": "minecraft:villager", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Hugging grows with hugging other players."},
+        {"focus": [2, 1, 2], "say": "At level 20: Warm Hug: a hug clears chill."}
+      ]
+    },
+    "skill_hunting": {
+      "family": "skills", "title": "Hunting", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:fox", "at": [3, 1, 2]}], "item": "minecraft:arrow", "focus": [2, 1, 2], "say": "Hunting grows with tracking and killing game, field-dressing kills and mounting trophies."},
+        {"focus": [2, 1, 2], "say": "At level 1: tracks show in snow, sand and mud."}
+      ]
+    },
     "skill_husbandry": {
       "family": "skills", "title": "Husbandry", "components": ["animal_feeding_trough:feeding_trough"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -241,11 +584,81 @@
         {"focus": [2, 1, 2], "say": "Husbandry grows with herding, breeding, milking and shearing livestock, and keeping bees."}
       ]
     },
+    "skill_hydrology": {
+      "family": "skills", "title": "Hydrology", "components": ["minecraft:water_bucket"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:water", "at": [2, 1, 2]}, {"id": "minecraft:farmland", "at": [1, 1, 2]}, {"id": "minecraft:farmland", "at": [3, 1, 2]}], "item": "minecraft:water_bucket", "focus": [2, 1, 2], "say": "Hydrology grows with fields drawing water from channels, wells and cisterns you made."},
+        {"focus": [2, 1, 2], "say": "At level 20: Water Table: see how deep the water table lies under you."}
+      ]
+    },
+    "skill_improvised_armour": {
+      "family": "skills", "title": "Improvised Armour", "components": ["minecraft:bucket"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:barrel", "at": [2, 1, 2]}], "item": "minecraft:bucket", "focus": [2, 1, 2], "say": "Improvised Armour grows with taking hits while wearing junk as armour."},
+        {"focus": [2, 1, 2], "say": "At level 20: Bucket Head: a bucket on your head stops arrows to the face, and rings like a bell."}
+      ]
+    },
+    "skill_improvised_weapons": {
+      "family": "skills", "title": "Improvised Weapons", "components": ["minecraft:stick"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 2]}], "item": "minecraft:stick", "focus": [2, 1, 2], "say": "Improvised Weapons grows with hitting foes with things that aren't weapons."},
+        {"focus": [2, 1, 2], "say": "At level 20: Bonk: pans and pots stagger, with the sound."}
+      ]
+    },
     "skill_industrialist": {
       "family": "skills", "title": "Industrialist", "components": ["exile_core:work_crate"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_core:work_crate", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Work Crate", "item": "minecraft:iron_ingot"},
         {"focus": [2, 1, 2], "say": "Industrialist grows with training any skill under it."}
+      ]
+    },
+    "skill_insomnia": {
+      "family": "skills", "title": "Insomnia", "components": ["minecraft:clock"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:red_bed[part=foot,facing=north]", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:phantom", "at": [2, 3, 2]}], "item": "minecraft:clock", "focus": [2, 1, 2], "say": "Insomnia grows with staying up all night, more for each night in a row."},
+        {"focus": [2, 1, 2], "say": "At level 20: Second Shift: after a sleepless night, morning doesn't make you tired."}
+      ]
+    },
+    "skill_intimidation": {
+      "family": "skills", "title": "Intimidation", "components": ["minecraft:goat_horn"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:pillager", "at": [2, 1, 2]}], "item": "minecraft:goat_horn", "focus": [2, 1, 2], "say": "Intimidation grows with threatening witnesses, merchants and weak hostiles into backing down."},
+        {"focus": [2, 1, 2], "say": "At level 20: Loom: a witness you stare down doesn't report what it saw."}
+      ]
+    },
+    "skill_jumping": {
+      "family": "skills", "title": "Jumping", "components": ["minecraft:slime_block"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_bricks", "at": [1, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [3, 1, 2]}, {"id": "minecraft:stone_bricks", "at": [3, 2, 2]}], "item": "minecraft:rabbit_foot", "focus": [2, 1, 2], "say": "Jumping grows with jumps that clear three blocks or land you a block higher."},
+        {"focus": [2, 1, 2], "say": "At level 20: Bent Knees: you can drop a block farther before it hurts."}
+      ]
+    },
+    "skill_last_legs": {
+      "family": "skills", "title": "Last Legs", "components": ["minecraft:golden_apple"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 2]}], "item": "minecraft:golden_apple", "focus": [2, 1, 2], "say": "Last Legs grows with surviving hits that leave you under a tenth of your health."},
+        {"focus": [2, 1, 2], "say": "At level 20: Pulse: at low health your heartbeat points toward the nearest threat."}
+      ]
+    },
+    "skill_lich": {
+      "family": "skills", "title": "Lich", "components": ["minecraft:skeleton_skull"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:soul_lantern", "at": [2, 1, 2]}, {"id": "minecraft:skeleton_skull", "at": [3, 1, 2]}], "item": "minecraft:bone", "focus": [2, 1, 2], "say": "Lich grows with killing as a lich."},
+        {"focus": [2, 1, 2], "say": "At level 20: Grave Sight: undead and spirits within 24 blocks show through walls."}
+      ]
+    },
+    "skill_licking": {
+      "family": "skills", "title": "Licking", "components": ["minecraft:honey_bottle"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:honey_block", "at": [2, 1, 2]}], "item": "minecraft:honey_bottle", "focus": [2, 1, 2], "say": "Licking grows with licking blocks, brews and drops."},
+        {"focus": [2, 1, 2], "say": "At level 20: Taste Test: lick an unknown brew to learn its effect without drinking it."}
+      ]
+    },
+    "skill_linguistics": {
+      "family": "skills", "title": "Linguistics", "components": ["minecraft:writable_book"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_sign", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [2, 1, 3]}], "item": "minecraft:book", "focus": [2, 1, 2], "say": "Linguistics grows with overhearing and reading foreign tongues."},
+        {"focus": [2, 1, 2], "say": "At level 20: First Words: the commonest words of any tongue come through, studied or not."}
       ]
     },
     "skill_lockpicking": {
@@ -274,6 +687,27 @@
         {"focus": [2, 1, 2], "say": "Logistics grows with your trains reaching their scheduled stops."}
       ]
     },
+    "skill_looting": {
+      "family": "skills", "title": "Looting", "components": ["minecraft:bundle"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"entity": [{"id": "minecraft:pillager", "at": [2, 1, 2]}], "drop": [{"id": "minecraft:emerald", "at": [2, 1, 3]}], "item": "minecraft:bundle", "focus": [2, 1, 2], "say": "Looting grows with searching fallen humanoid foes."},
+        {"focus": [2, 1, 2], "say": "At level 20: Turn Out Their Pockets: a search also takes whatever pickpockets left behind."}
+      ]
+    },
+    "skill_lying": {
+      "family": "skills", "title": "Lying", "components": ["minecraft:paper"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:villager", "at": [2, 1, 2]}], "item": "minecraft:paper", "focus": [2, 1, 2], "say": "Lying grows with guards, owners and merchants believing your lies."},
+        {"focus": [2, 1, 2], "say": "At level 20: Poker Face: see how sure a guard is it was you."}
+      ]
+    },
+    "skill_magic": {
+      "family": "skills", "title": "Magic", "components": ["minecraft:amethyst_cluster"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:enchanting_table", "at": [2, 1, 2]}, {"id": "minecraft:amethyst_cluster", "at": [2, 2, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Magic grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: a Magic skill you find starts at level 5."}
+      ]
+    },
     "skill_masonry": {
       "family": "skills", "title": "Masonry", "components": ["exile_legends:memorial_stone", "exile_core:crank_stone_saw", "chipped:mason_table"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -299,11 +733,95 @@
         {"focus": [2, 1, 2], "say": "Mining grows with breaking ore and stone by hand, and prospecting."}
       ]
     },
+    "skill_musicianship": {
+      "family": "skills", "title": "Musicianship", "components": ["minecraft:jukebox"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:jukebox", "at": [2, 1, 2]}], "item": "minecraft:music_disc_cat", "focus": [2, 1, 2], "say": "Musicianship grows with playing songs outside a fight, more for new ones."},
+        {"focus": [2, 1, 2], "say": "At level 20: By Ear: hear a song once and you can play it."}
+      ]
+    },
+    "skill_napping": {
+      "family": "skills", "title": "Napping", "components": ["minecraft:blue_bed"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:blue_bed[part=foot,facing=north]", "at": [2, 1, 2]}, {"id": "minecraft:blue_bed[part=head,facing=north]", "at": [2, 1, 1]}], "focus": [2, 1, 2], "say": "Napping grows with sleeping through the night, and sitting down for a while."},
+        {"focus": [2, 1, 2], "say": "At level 20: Power Nap: a minute in a chair refills stamina."}
+      ]
+    },
+    "skill_naturalist": {
+      "family": "skills", "title": "Naturalist", "components": ["minecraft:spyglass"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oxeye_daisy", "at": [1, 1, 2]}], "entity": [{"id": "minecraft:frog", "at": [3, 1, 2]}], "item": "minecraft:spyglass", "focus": [2, 1, 2], "say": "Naturalist grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: a Naturalist skill you find starts at level 5."}
+      ]
+    },
+    "skill_navigation": {
+      "family": "skills", "title": "Navigation", "components": ["minecraft:compass"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:lodestone", "at": [2, 1, 2]}], "item": "minecraft:compass", "focus": [2, 1, 2], "say": "Navigation grows with travelling with a compass carried or worn."},
+        {"focus": [2, 1, 2], "say": "At level 20: Waymarks: the compass bar shows the half-points, and the places you've found show on it as pips."}
+      ]
+    },
+    "skill_observation": {
+      "family": "skills", "title": "Observation", "components": ["minecraft:spyglass"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:sunflower", "at": [2, 1, 2]}], "item": "minecraft:spyglass", "focus": [2, 1, 2], "say": "Observation grows with looking at kinds of things you've never looked at, and watching a better hand work a station."},
+        {"focus": [2, 1, 2], "say": "At level 20: Sizing Up: a creature's health, armour and owner, a crop's growth and the right tool show on the look-at panel."}
+      ]
+    },
+    "skill_overachiever": {
+      "family": "skills", "title": "Overachiever", "components": ["minecraft:nether_star"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:beacon", "at": [2, 1, 2]}], "item": "minecraft:nether_star", "focus": [2, 1, 2], "say": "Overachiever grows with skill XP you earn past level 99 in any other skill."},
+        {"focus": [2, 1, 2], "say": "At level 20: Show-Off: a skill page at 99 shows how far past it you've gone."}
+      ]
+    },
+    "skill_percussive_maintenance": {
+      "family": "skills", "title": "Percussive Maintenance", "components": ["create:wrench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "create:cogwheel", "at": [2, 1, 2]}], "item": "create:wrench", "focus": [2, 1, 2], "say": "Percussive Maintenance grows with hitting broken Create machines back into place."},
+        {"focus": [2, 1, 2], "say": "At level 20: Good Thump: one thump in three puts a broken machine back."}
+      ]
+    },
+    "skill_performance": {
+      "family": "skills", "title": "Performance", "components": ["minecraft:note_block"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:note_block", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [2, 1, 3]}], "item": "minecraft:goat_horn", "focus": [2, 1, 2], "say": "Performance grows with playing instruments in a fight."},
+        {"focus": [2, 1, 2], "say": "At level 1: play a Tinkers instrument; notes on the beat fill Inspiration; each instrument knows one song."}
+      ]
+    },
     "skill_pest_control": {
       "family": "skills", "title": "Pest Control", "components": ["exile_legends:rat_trap"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_legends:rat_trap", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Rat Trap"},
         {"focus": [2, 1, 2], "say": "Pest Control grows with killing vermin: silverfish, endermites, ants and cave spiders."}
+      ]
+    },
+    "skill_petting": {
+      "family": "skills", "title": "Petting", "components": ["minecraft:bone"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:wolf", "at": [1, 1, 2]}, {"id": "minecraft:cat", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Petting grows with petting animals, once a day each."},
+        {"focus": [2, 1, 2], "say": "At level 20: Friendly: wild animals you've petted don't flee you."}
+      ]
+    },
+    "skill_photography": {
+      "family": "skills", "title": "Photography", "components": ["minecraft:spyglass"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oxeye_daisy", "at": [1, 1, 2]}], "entity": [{"id": "minecraft:fox", "at": [3, 1, 2]}], "item": "minecraft:spyglass", "focus": [2, 1, 2], "say": "Photography grows with the first photo of each creature, biome, structure and boss."},
+        {"focus": [2, 1, 2], "say": "At level 20: Viewfinder: the camera names what's in frame."}
+      ]
+    },
+    "skill_pickpocketing": {
+      "family": "skills", "title": "Pickpocketing", "components": ["minecraft:bundle"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:villager", "at": [2, 1, 2]}], "drop": [{"id": "minecraft:gold_nugget", "at": [2, 1, 3]}], "focus": [2, 1, 2], "say": "Pickpocketing grows with lifting items from townsfolk unseen."},
+        {"focus": [2, 1, 2], "say": "At level 20: Light Touch: see what a townsfolk carries before you try."}
+      ]
+    },
+    "skill_plundering": {
+      "family": "skills", "title": "Plundering", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [3, 1, 2]}], "item": "minecraft:gold_ingot", "focus": [2, 1, 2], "say": "Plundering grows with taking goods from the stores of hostile factions and towns at war with yours."},
+        {"focus": [2, 1, 2], "say": "At level 20: Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it."}
       ]
     },
     "skill_pottery": {
@@ -316,12 +834,26 @@
         {"focus": [2, 1, 2], "say": "Pottery grows with forming, firing and glazing clay."}
       ]
     },
+    "skill_precision": {
+      "family": "skills", "title": "Precision", "components": ["minecraft:clock"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:lectern", "at": [2, 1, 2]}], "item": "minecraft:clock", "focus": [2, 1, 2], "say": "Precision grows with reading the figures on a card for an item you carry, once a kind a day."},
+        {"focus": [2, 1, 2], "say": "At level 20: Ballpark: figures keep two significant figures, still \"ish\"."}
+      ]
+    },
     "skill_preserving": {
       "family": "skills", "title": "Preserving", "components": ["exile_core:crock", "exile_core:oak_crafting_stump"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_core:crock", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Pickling crock: Keeps vegetables, eggs and fish six times as long.", "item": "minecraft:potion"},
         {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Larder and curing: Cures salted cuts and cheese in a cool room.", "item": "exile_core:sea_salt"},
         {"focus": [2, 1, 2], "say": "Preserving grows with smoking and drying food."}
+      ]
+    },
+    "skill_programming": {
+      "family": "skills", "title": "Programming", "components": ["minecraft:redstone"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:comparator", "at": [2, 1, 2]}, {"id": "minecraft:redstone_lamp", "at": [2, 1, 1]}], "item": "minecraft:redstone", "focus": [2, 1, 2], "say": "Programming grows with running programs you wrote."},
+        {"focus": [2, 1, 2], "say": "At level 20: Plain Error: when your program fails, the computer tells you the line and what went wrong, in plain words."}
       ]
     },
     "skill_property": {
@@ -331,11 +863,123 @@
         {"focus": [2, 1, 2], "say": "Property grows with townsfolk moving into houses you built, and staying."}
       ]
     },
+    "skill_pyrotechnics": {
+      "family": "skills", "title": "Pyrotechnics", "components": ["minecraft:firework_rocket"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:dispenser", "at": [2, 1, 2]}], "item": "minecraft:firework_rocket", "smoke": true, "focus": [2, 1, 2], "say": "Pyrotechnics grows with launching fireworks, more for new shapes."},
+        {"focus": [2, 1, 2], "say": "At level 20: Signal Flare: a firework you launch shows on your allies' maps."}
+      ]
+    },
+    "skill_reading": {
+      "family": "skills", "title": "Reading", "components": ["minecraft:book"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:lectern", "at": [2, 1, 2]}, {"id": "minecraft:oak_sign", "at": [3, 1, 2]}], "item": "minecraft:book", "focus": [2, 1, 2], "say": "Reading grows with opening books and looking at signs you've never read."},
+        {"focus": [2, 1, 2], "say": "At level 20: Plain Print: every word of a near, well-lit sign or original book reads."}
+      ]
+    },
+    "skill_recovery": {
+      "family": "skills", "title": "Recovery", "components": ["minecraft:glistering_melon_slice"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire", "at": [2, 1, 2]}], "item": "minecraft:glistering_melon_slice", "focus": [2, 1, 2], "say": "Recovery grows with health you get back."},
+        {"focus": [2, 1, 2], "say": "At level 20: Comfort Food: eating at under half your health mends a heart."}
+      ]
+    },
+    "skill_resilience": {
+      "family": "skills", "title": "Resilience", "components": ["minecraft:iron_ingot"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:anvil", "at": [2, 1, 2]}], "item": "minecraft:shield", "focus": [2, 1, 2], "say": "Resilience grows with harm you take and live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Thick Skin: a hit for less than half a heart does nothing."}
+      ]
+    },
+    "skill_riding": {
+      "family": "skills", "title": "Riding", "components": ["minecraft:saddle"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:horse", "at": [2, 1, 2]}], "item": "minecraft:saddle", "focus": [2, 1, 2], "say": "Riding grows with distance ridden on a living mount."},
+        {"focus": [2, 1, 2], "say": "At level 20: Bareback: ride a tamed horse without a saddle, a little slower."}
+      ]
+    },
+    "skill_rotproof": {
+      "family": "skills", "title": "Rotproof", "components": ["minecraft:wither_rose"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:wither_rose", "at": [2, 1, 2]}], "item": "minecraft:milk_bucket", "focus": [2, 1, 2], "say": "Rotproof grows with withering, blood and soul harm you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Pallor: every ten seconds, one hit of decay harm is halved."}
+      ]
+    },
+    "skill_rummaging": {
+      "family": "skills", "title": "Rummaging", "components": ["minecraft:barrel"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:decorated_pot", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Rummaging grows with opening loot containers for the first time."},
+        {"focus": [2, 1, 2], "say": "At level 20: Rattle: rattle a container to hear whether it's worth opening."}
+      ]
+    },
+    "skill_running_away": {
+      "family": "skills", "title": "Running Away", "components": ["minecraft:sugar"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 0]}], "item": "minecraft:sugar", "focus": [2, 1, 2], "say": "Running Away grows with escaping a hostile while under half health."},
+        {"focus": [2, 1, 2], "say": "At level 20: Hear Them Coming: whatever is chasing you sounds louder, from its direction."}
+      ]
+    },
+    "skill_rustling": {
+      "family": "skills", "title": "Rustling", "components": ["minecraft:lead"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_fence", "at": [1, 1, 2]}], "entity": [{"id": "minecraft:cow", "at": [2, 1, 2]}], "item": "minecraft:lead", "focus": [2, 1, 2], "say": "Rustling grows with leading owned animals off their owner's land."},
+        {"focus": [2, 1, 2], "say": "At level 20: Sweet Talk: an owned animal follows you with no lead while you hold its food."}
+      ]
+    },
+    "skill_salvage": {
+      "family": "skills", "title": "Salvage", "components": ["minecraft:grindstone"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:grindstone", "at": [2, 1, 2]}], "drop": [{"id": "minecraft:iron_nugget", "at": [2, 1, 3]}], "item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Salvage grows with breaking down worn gear, broken machines and wrecks."},
+        {"focus": [2, 1, 2], "say": "At level 20: Scrap Value: see what parts a broken thing would give."}
+      ]
+    },
+    "skill_scholar": {
+      "family": "skills", "title": "Scholar", "components": ["minecraft:lectern"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:lectern", "at": [2, 1, 2]}, {"id": "minecraft:bookshelf", "at": [2, 1, 0]}], "item": "minecraft:book", "focus": [2, 1, 2], "say": "Scholar grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: a Scholar skill you find starts at level 5."}
+      ]
+    },
+    "skill_seed_spitting": {
+      "family": "skills", "title": "Seed Spitting", "components": ["minecraft:melon_seeds"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:melon", "at": [2, 1, 2]}], "drop": [{"id": "minecraft:melon_seeds", "at": [2, 1, 3]}], "item": "minecraft:melon_slice", "focus": [2, 1, 2], "say": "Seed Spitting grows with spitting seeds after eating fruit."},
+        {"focus": [2, 1, 2], "say": "At level 20: Spit: after eating fruit, spit its seed as a little shot."}
+      ]
+    },
+    "skill_self_awareness": {
+      "family": "skills", "title": "Self Awareness", "components": ["minecraft:apple"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire", "at": [2, 1, 2]}], "item": "minecraft:apple", "focus": [2, 1, 2], "say": "Self Awareness grows with being hurt, and running your stamina dry."},
+        {"focus": [2, 1, 2], "say": "At level 20: Finer Feel: health, calories, stamina and mana read in eighths instead of quarters."}
+      ]
+    },
     "skill_sentinel": {
       "family": "skills", "title": "Sentinel", "components": ["exile_core:arrow_turret"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_core:arrow_turret[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Base defence: Turrets, bells, coping and drums that hold your walls.", "item": "minecraft:arrow"},
         {"focus": [2, 1, 2], "say": "Sentinel grows with taking hits in armour, blocking, and holding a foe's attention."}
+      ]
+    },
+    "skill_shivering": {
+      "family": "skills", "title": "Shivering", "components": ["minecraft:powder_snow_bucket"], "plate": 5, "ground": ["minecraft:snow_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:powder_snow", "at": [2, 1, 2]}, {"id": "minecraft:campfire", "at": [3, 1, 2]}], "focus": [2, 1, 2], "say": "Shivering grows with being cold."},
+        {"focus": [2, 1, 2], "say": "At level 20: Goosebumps: feel a cold snap or blizzard coming an hour ahead."}
+      ]
+    },
+    "skill_siegecraft": {
+      "family": "skills", "title": "Siegecraft", "components": ["minecraft:tnt"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:arrow_turret", "at": [2, 1, 2]}, {"id": "exile_core:munitions_rack", "at": [3, 1, 2]}], "item": "minecraft:gunpowder", "focus": [2, 1, 2], "say": "Siegecraft grows with firing cannons and turrets by hand, loading munitions, setting charges, and repairing defences during a raid."},
+        {"focus": [2, 1, 2], "say": "At level 20: turrets and cannons you placed show their arc of fire."}
+      ]
+    },
+    "skill_skating": {
+      "family": "skills", "title": "Skating", "components": ["minecraft:packed_ice"], "plate": 5, "ground": ["minecraft:packed_ice"],
+      "beats": [
+        {"show": [{"id": "minecraft:blue_ice", "at": [2, 1, 2]}], "item": "minecraft:leather_boots", "focus": [2, 1, 2], "say": "Skating grows with moving fast on ice."},
+        {"focus": [2, 1, 2], "say": "At level 20: Coast: sprinting on ice costs no stamina."}
       ]
     },
     "skill_smithing": {
@@ -361,6 +1005,20 @@
         {"focus": [2, 1, 2], "say": "Smuggling grows with selling banned goods past a town's guards."}
       ]
     },
+    "skill_sneaking": {
+      "family": "skills", "title": "Sneaking", "components": ["minecraft:sculk_sensor"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:sculk_sensor", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:skeleton", "at": [2, 1, 0]}], "focus": [2, 1, 2], "say": "Sneaking grows with moving at a crouch in sight of hostiles that aren't after you."},
+        {"focus": [2, 1, 2], "say": "At level 20: Duck Walk: you sneak half again as fast."}
+      ]
+    },
+    "skill_snowball_fights": {
+      "family": "skills", "title": "Snowball Fights", "components": ["minecraft:snowball"], "plate": 5, "ground": ["minecraft:snow_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:snow_block", "at": [2, 1, 0]}], "entity": [{"id": "minecraft:snow_golem", "at": [2, 1, 2]}], "item": "minecraft:snowball", "focus": [2, 1, 2], "say": "Snowball Fights grows with hitting other players with snowballs."},
+        {"focus": [2, 1, 2], "say": "At level 20: Packed: crouch to pack a snowball harder, and it knocks a friend back."}
+      ]
+    },
     "skill_social": {
       "family": "skills", "title": "Social", "components": ["exile_legends:census_board"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -368,11 +1026,74 @@
         {"focus": [2, 1, 2], "say": "Social grows with any skill XP you earn with a party member near; a tenth of it trains Social."}
       ]
     },
+    "skill_socialite": {
+      "family": "skills", "title": "Socialite", "components": ["minecraft:bell"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:bell", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [1, 1, 3]}, {"id": "minecraft:villager", "at": [3, 1, 3]}], "focus": [2, 1, 2], "say": "Socialite grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: a Socialite skill you find starts at level 5."}
+      ]
+    },
+    "skill_spellshock": {
+      "family": "skills", "title": "Spellshock", "components": ["minecraft:amethyst_shard"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:amethyst_block", "at": [2, 1, 2]}], "item": "minecraft:amethyst_shard", "focus": [2, 1, 2], "say": "Spellshock grows with spell, harming potion and Resonance harm you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Numb: every ten seconds, one hit of arcane harm is halved."}
+      ]
+    },
     "skill_spelunking": {
       "family": "skills", "title": "Spelunking", "components": ["exile_frontier:cast_lock"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_frontier:cast_lock", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Cast Lock", "item": "exile_frontier:cast_key"},
         {"focus": [2, 1, 2], "say": "Spelunking grows with moving through pitch-dark caves."}
+      ]
+    },
+    "skill_sprinting": {
+      "family": "skills", "title": "Sprinting", "components": ["minecraft:sugar"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:dirt_path", "at": [1, 1, 2]}, {"id": "minecraft:dirt_path", "at": [2, 1, 2]}, {"id": "minecraft:dirt_path", "at": [3, 1, 2]}], "item": "minecraft:sugar", "focus": [2, 1, 2], "say": "Sprinting grows with distance sprinted."},
+        {"focus": [2, 1, 2], "say": "At level 20: Shake It Off: Slowness can't take hold while you sprint."}
+      ]
+    },
+    "skill_standing_still": {
+      "family": "skills", "title": "Standing Still", "components": ["minecraft:moss_block"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_log", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Standing Still grows with standing and doing nothing for ten seconds or more."},
+        {"focus": [2, 1, 2], "say": "At level 20: Part of the Scenery: standing still, mobs that haven't noticed you go on not noticing."}
+      ]
+    },
+    "skill_stargazing": {
+      "family": "skills", "title": "Stargazing", "components": ["minecraft:spyglass"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_brick_wall", "at": [2, 1, 2]}], "item": "minecraft:spyglass", "focus": [2, 1, 2], "say": "Stargazing grows with looking at the night sky through a spyglass."},
+        {"focus": [2, 1, 2], "say": "At level 20: Tell the Time: one look at the sky gives you the exact hour."}
+      ]
+    },
+    "skill_storm_chasing": {
+      "family": "skills", "title": "Storm Chasing", "components": ["minecraft:lightning_rod"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:lightning_rod", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Storm Chasing grows with standing out in thunderstorms, more for lightning close by."},
+        {"focus": [2, 1, 2], "say": "At level 20: Strike Sense: where lightning is about to land glows a second ahead."}
+      ]
+    },
+    "skill_summoning": {
+      "family": "skills", "title": "Summoning", "components": ["minecraft:carved_pumpkin"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:carved_pumpkin", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:iron_golem", "at": [2, 1, 3]}], "item": "minecraft:lead", "focus": [2, 1, 2], "say": "Summoning grows with fighting with constructs, whips, sentries and clay soldiers."},
+        {"focus": [2, 1, 2], "say": "At level 1: one construct, and a warband of four clay soldiers (one more every ten levels)."}
+      ]
+    },
+    "skill_survivor": {
+      "family": "skills", "title": "Survivor", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire", "at": [2, 1, 2]}], "item": "minecraft:cooked_beef", "focus": [2, 1, 2], "say": "Survivor grows with training any skill under it."},
+        {"focus": [2, 1, 2], "say": "At level 20: a Survivor skill you find starts at level 5."}
+      ]
+    },
+    "skill_swimming": {
+      "family": "skills", "title": "Swimming", "components": ["minecraft:kelp"], "plate": 5, "ground": ["minecraft:water"],
+      "beats": [
+        {"show": [{"id": "minecraft:seagrass", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:dolphin", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Swimming grows with distance swum."},
+        {"focus": [2, 1, 2], "say": "At level 20: Tread Water: use items and eat while swimming."}
       ]
     },
     "skill_tailoring": {
@@ -383,12 +1104,54 @@
         {"focus": [2, 1, 2], "say": "Tailoring grows with spinning, weaving, tanning and sewing."}
       ]
     },
+    "skill_tax_evasion": {
+      "family": "skills", "title": "Tax Evasion", "components": ["exile_legends:toll_post"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "exile_legends:toll_post", "at": [2, 1, 2]}], "item": "minecraft:emerald", "focus": [2, 1, 2], "say": "Tax Evasion grows with carrying taxable cargo around toll posts, and paying short on tithes."},
+        {"focus": [2, 1, 2], "say": "At level 20: Back Roads: the atlas shows a path round each toll post."}
+      ]
+    },
+    "skill_teaching": {
+      "family": "skills", "title": "Teaching", "components": ["minecraft:lectern"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:lectern", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:villager", "at": [1, 1, 3]}, {"id": "minecraft:villager", "at": [3, 1, 3]}], "item": "minecraft:book", "focus": [2, 1, 2], "say": "Teaching grows with friends nearby training a skill you're at least ten levels ahead in."},
+        {"focus": [2, 1, 2], "say": "At level 20: Show Me: do an action slowly while a friend watches, and its steps go into their Ledger."}
+      ]
+    },
+    "skill_throwing": {
+      "family": "skills", "title": "Throwing", "components": ["minecraft:trident"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:target", "at": [2, 1, 0]}], "item": "minecraft:trident", "focus": [2, 1, 2], "say": "Throwing grows with fighting with thrown weapons."},
+        {"focus": [2, 1, 2], "say": "At level 20: throw while sprinting."}
+      ]
+    },
+    "skill_tidying": {
+      "family": "skills", "title": "Tidying", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [3, 1, 2]}], "item": "minecraft:oak_planks", "focus": [2, 1, 2], "say": "Tidying grows with sorting containers, and adding items to chests that already hold them."},
+        {"focus": [2, 1, 2], "say": "At level 20: Label: a chest shows its main item on its face."}
+      ]
+    },
     "skill_trade": {
       "family": "skills", "title": "Trade", "components": ["exile_commons:market_stall", "exile_commons:trade_post"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_commons:market_stall[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Market stall: Buys and sells with a merchant standing by it.", "item": "exile_commons:garnet_bead"},
         {"show": [{"id": "exile_commons:trade_post[facing=south]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Trade post: Sells factory output for beads.", "item": "minecraft:wheat"},
         {"focus": [2, 1, 2], "say": "Trade grows with buying, selling and haggling with townsfolk, and finishing their requests."}
+      ]
+    },
+    "skill_trapfinding": {
+      "family": "skills", "title": "Trapfinding", "components": ["minecraft:tripwire_hook"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:stone_pressure_plate", "at": [2, 1, 2]}, {"id": "minecraft:dispenser", "at": [2, 1, 0]}], "item": "minecraft:shears", "focus": [2, 1, 2], "say": "Trapfinding grows with setting off or disarming traps in structures."},
+        {"focus": [2, 1, 2], "say": "At level 20: Glint: tripwires and pressure plates in structures glint within 6 blocks."}
+      ]
+    },
+    "skill_under_pressure": {
+      "family": "skills", "title": "Under Pressure", "components": ["minecraft:conduit"], "plate": 5, "ground": ["minecraft:water"],
+      "beats": [
+        {"show": [{"id": "minecraft:conduit", "at": [2, 1, 2]}], "item": "minecraft:nautilus_shell", "focus": [2, 1, 2], "say": "Under Pressure grows with pressure you live through."},
+        {"focus": [2, 1, 2], "say": "At level 20: Pop: every ten seconds, one hit of pressure harm is halved."}
       ]
     },
     "skill_undertaking": {
@@ -398,11 +1161,32 @@
         {"focus": [2, 1, 2], "say": "Undertaking grows with recovering a fallen friend's belongings from their grave."}
       ]
     },
+    "skill_vampire": {
+      "family": "skills", "title": "Vampire", "components": ["minecraft:redstone"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:soul_lantern", "at": [2, 1, 2]}], "entity": [{"id": "minecraft:bat", "at": [2, 2, 2]}], "item": "minecraft:glass_bottle", "focus": [2, 1, 2], "say": "Vampire grows with feeding and killing as a vampire."},
+        {"focus": [2, 1, 2], "say": "At level 20: Dark Sight: you see in the dark."}
+      ]
+    },
+    "skill_vandalism": {
+      "family": "skills", "title": "Vandalism", "components": ["minecraft:decorated_pot"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:decorated_pot", "at": [2, 1, 2]}, {"id": "minecraft:barrel", "at": [3, 1, 2]}], "item": "minecraft:iron_axe", "focus": [2, 1, 2], "say": "Vandalism grows with smashing pots, barrels, windows and furniture in structures you didn't build."},
+        {"focus": [2, 1, 2], "say": "At level 20: Pot Luck: smashed pots in structures can drop coin or a key."}
+      ]
+    },
     "skill_warding": {
       "family": "skills", "title": "Warding", "components": ["minecraft:oak_sapling"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:oak_sapling", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Salt line: A line of salt the undead will not cross.", "item": "exile_core:sea_salt"},
         {"focus": [2, 1, 2], "say": "Warding grows with healing, warding and shielding allies, and treating wounds."}
+      ]
+    },
+    "skill_warrior": {
+      "family": "skills", "title": "Warrior", "components": ["minecraft:shield"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"entity": [{"id": "minecraft:zombie", "at": [2, 1, 2]}], "item": "minecraft:shield", "focus": [2, 1, 2], "say": "Warrior grows with fighting with melee weapons."},
+        {"focus": [2, 1, 2], "say": "At level 20: sharp: lunge; blunt: overhead slam; polearm: haft strike."}
       ]
     },
     "skill_waste_management": {
@@ -424,6 +1208,13 @@
       "beats": [
         {"show": [{"id": "exile_frontier:cryopod", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Cryopod"},
         {"focus": [2, 1, 2], "say": "Wayfarer grows with training any skill under it."}
+      ]
+    },
+    "skill_werewolf": {
+      "family": "skills", "title": "Werewolf", "components": ["minecraft:bone"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"entity": [{"id": "minecraft:wolf", "at": [2, 1, 2]}], "item": "minecraft:mutton", "focus": [2, 1, 2], "say": "Werewolf grows with turning at the full moon, and killing as a werewolf."},
+        {"focus": [2, 1, 2], "say": "At level 20: Keen Nose: in beast shape, wounded creatures within 16 blocks show through walls."}
       ]
     }
   }

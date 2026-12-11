@@ -82,5 +82,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:magma_block"
+    ],
+    "ground": "minecraft:netherrack",
+    "show": [
+      {
+        "id": "minecraft:magma_block",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:fire",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "smoke": true
+  }
 }

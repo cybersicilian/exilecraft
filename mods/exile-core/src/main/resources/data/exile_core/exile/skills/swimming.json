@@ -91,5 +91,31 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:kelp"
+    ],
+    "ground": "minecraft:water",
+    "show": [
+      {
+        "id": "minecraft:seagrass",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:dolphin",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

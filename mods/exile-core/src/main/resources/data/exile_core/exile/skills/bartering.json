@@ -90,5 +90,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:gold_ingot"
+    ],
+    "ground": "minecraft:netherrack",
+    "entity": [
+      {
+        "id": "minecraft:piglin",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "id": "minecraft:ender_pearl",
+        "at": [
+          2,
+          1,
+          3
+        ]
+      }
+    ],
+    "item": "minecraft:gold_ingot"
+  }
 }

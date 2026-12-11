@@ -82,5 +82,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:spider_eye"
+    ],
+    "ground": "minecraft:coarse_dirt",
+    "entity": [
+      {
+        "id": "minecraft:cave_spider",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:milk_bucket"
+  }
 }

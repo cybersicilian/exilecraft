@@ -174,5 +174,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:bone"
+    ],
+    "ground": "minecraft:grass_block",
+    "entity": [
+      {
+        "id": "minecraft:wolf",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:mutton"
+  }
 }

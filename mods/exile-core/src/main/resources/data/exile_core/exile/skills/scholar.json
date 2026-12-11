@@ -87,5 +87,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:lectern"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:lectern",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:bookshelf",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    ],
+    "item": "minecraft:book"
+  }
 }
