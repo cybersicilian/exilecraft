@@ -12204,8 +12204,11 @@ veto any; the spec says what each veto changes.
    from its landing by code (`reach/ReachTravel`): no world border per dimension in vanilla, and a flat generator is
    pure data. Options not taken: noise terrain (more look, much more data to tune); one dimension with four quarters.
 4. **The door is the rift stabilizer**, a formed multiblock that holds a rift open; it never makes a rift of its own,
-   so until the rift (#2377) lands the Reaches are reachable only by command. Which Reach a rift leads to is the rift
-   block's tag (`#exile_frontier:rifts/<reach>`), so the rift's own issue only fills four tags. A crossing costs a
+   and the raw rift is built only as far as the stabilizer needs (no lane held #2377): four bodiless rift blocks,
+   one a Reach, erupting near players after the Selenarch (1 in 30 a minute, 32-96 blocks out), closing within
+   about an hour unless crying obsidian (the anchors) stands within 3 blocks; the Diamond Magnum Torch's 64 blocks
+   stay clear, its placements kept by Frontier since Magnum Torch keeps its own wards private. Which Reach a rift
+   leads to is the block's tag (`#exile_frontier:rifts/<reach>`). A crossing costs a
    minute of one laser from its port (the Act 9 laser grid, as the teleporter pad's). The way back is the lodestone
    at the landing, not a second stabilizer: the Reach side has no grid to feed one.
 5. **Prismium needs Starfire heat as a hard need** (`needs: hearth, @heat/starfire` at the Chemist's lab), the one
