@@ -465,6 +465,16 @@ def zoologist(L: Layer, s: int):
     boots(L, "leather", s + 3, height=6)
 
 
+def lineman(L: Layer, s: int):
+    """Insulated storm-blue coat, heavy leather gloves, and copper belt clasp (#3299)."""
+    trousers(L, "soot", s, knees=True)
+    shirt(L, "navy", s + 1, sleeves="long", collar="round")
+    coat(L, "slate", s + 2, skirts=8, trim="ochre")
+    gloves(L, "dark_leather", s + 3, rows=5)
+    belt(L, "dark_leather", row=8, pouches="leather", buckle="iron")
+    boots(L, "dark_leather", s + 4, height=6, cuff="iron")
+
+
 # Weights are (female, male): how often each sex wears it.
 BOTH = (1, 1)
 
@@ -491,4 +501,5 @@ OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerk
 # specialist id -> outfit, Frontier
 SPECIALISTS = {"mender": mender, "mechanist": mechanist, "peddler": shopkeeper, "wayfinder": wayfinder,
                "archivist": archivist, "builder": master_builder, "angler": angler, "arcanist": arcanist,
-               "gunsmith": gunsmith, "herbalist": herbalist, "hexer": hexer, "sapper": sapper, "zoologist": zoologist}
+               "gunsmith": gunsmith, "herbalist": herbalist, "hexer": hexer, "sapper": sapper, "zoologist": zoologist,
+               "lineman": lineman}
