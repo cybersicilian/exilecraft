@@ -147,3 +147,15 @@ The fork only changes what data cannot:
    `#c:glass_panes` (generated tag and `BlockTagGenerator`), so a beam cuts ordinary glass like any block. Exile Core
    adds its sapphire glass and pane (`power/LaserOptics`), the one window a beam crosses into a sealed room; the
    exile-progression datapack replaces the tag with the same list, so the upstream jar the pack ships behaves alike.
+17. **Machines repainted to the Foundry look (#268).** `tools/textures/oritech_machines.py` repaints the GeckoLib
+   sheets of the Act 7 machines (pulverizer, fragment forge, foundry, centrifuge, assembler, refinery and its module)
+   and the generators (basic, bio, fuel, lava, steam engine): brass casings, cast-iron frames, steel works, iron
+   plates, glass windows, copper fittings and amber lamps, from `palette.json` ramps. Models, UVs and animations are
+   untouched. Upstream's sheet (read from git at the pinned commit `UPSTREAM`) only decides which part a texel
+   belongs to and whether it is raised or sunken; every face is painted afresh, so none of upstream's colours or
+   shading survive, though the layout of its panels does. Lamps go on a `_glowmask.png`, and `ModRenderers` now
+   registers those six machines glowing (the assembler and basic generator were `false`); the refinery's own
+   renderer has no glow layer. The eight colour variants under `models/colored/` keep upstream's art, since the
+   paints that select them are cut. `--check` fails if a sheet is stale; `--sheet DIR` writes before/after contact
+   sheets with the working clip (`docs/media/oritech-machines/machines-268.png`). Not yet: a dev-client look, the
+   other machines and the cables.

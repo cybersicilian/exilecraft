@@ -109,19 +109,62 @@ def extent(geo: dict, pose: dict, skip: set[str] | None = None) -> tuple[float, 
     return low, high
 
 
+SIDES = ("north", "south", "east", "west", "up", "down")
+
+
+def face_rects(cube: dict) -> dict[str, tuple[float, float, float, float]]:
+    """Each face's texture rect (x, y, w, h) in model pixels, read the way the box-UV layout reads it. A box-UV cube
+    unfolds from its ``uv`` corner; a per-face cube (``uv`` a dict, Blockbench's per-face export) names each face's
+    ``uv`` corner and ``uv_size``, where a negative size reads the rect backwards. Box UV reads every face forwards
+    except the underside, which Blockbench writes with a negative height, so that one is the face read as is. A face a
+    per-face cube leaves out is not drawn. A negative w or h in the result means: read that way backwards."""
+    (w, h, d), uv = cube["size"], cube["uv"]
+    if not isinstance(uv, dict):
+        u, v = uv
+        return dict(zip(SIDES, [(u + d, v + d, w, h), (u + 2 * d + w, v + d, w, h), (u, v + d, d, h),
+                                (u + d + w, v + d, d, h), (u + d, v, w, d), (u + d + w, v + d, w, -d)]))
+    out = {}
+    for side in SIDES:
+        f = uv.get(side)
+        if f is None:
+            continue
+        (fu, fv), (fw, fh) = f["uv"], f.get("uv_size", [0, 0])
+        if fw == 0 or fh == 0:
+            continue
+        out[side] = (fu, fv, fw, fh)
+    return out
+
+
 def faces(cube: dict):
-    """Each face of a box-UV cube: its texture rect and its 3D origin and edge vectors (s across, t down)."""
-    (x0, y0, z0), (w, h, d), (u, v) = cube["origin"], cube["size"], cube["uv"]
+    """Each face of a cube: its texture rect (x, y, w, h, never negative) and its 3D origin and edge vectors (s across
+    the rect, t down it). A rect read backwards turns its edge vector round instead, so callers read every rect
+    forwards; a box-UV cube gives exactly the rects and vectors of its unfolded layout."""
+    (x0, y0, z0), (w, h, d) = cube["origin"], cube["size"]
     x1, y1, z1 = x0 + w, y0 + h, z0 + d
     P = lambda *c: np.array(c, dtype=float)
-    return [  # s x t is each face's outward normal
-        ((u + d, v + d, w, h), P(x0, y1, z0), P(w, 0, 0), P(0, -h, 0)),           # north (front, -z)
-        ((u + 2 * d + w, v + d, w, h), P(x1, y1, z1), P(-w, 0, 0), P(0, -h, 0)),   # south
-        ((u, v + d, d, h), P(x1, y1, z0), P(0, 0, d), P(0, -h, 0)),                # east (+x)
-        ((u + d + w, v + d, d, h), P(x0, y1, z1), P(0, 0, -d), P(0, -h, 0)),       # west (-x)
-        ((u + d, v, w, d), P(x1, y1, z0), P(-w, 0, 0), P(0, 0, d)),                # top
-        ((u + d + w, v, w, d), P(x1, y0, z1), P(-w, 0, 0), P(0, 0, -d)),           # bottom
-    ]
+    geom = {  # s x t is each face's outward normal
+        "north": (P(x0, y1, z0), P(w, 0, 0), P(0, -h, 0)),     # front, -z
+        "south": (P(x1, y1, z1), P(-w, 0, 0), P(0, -h, 0)),
+        "east": (P(x1, y1, z0), P(0, 0, d), P(0, -h, 0)),      # +x
+        "west": (P(x0, y1, z1), P(0, 0, -d), P(0, -h, 0)),     # -x
+        "up": (P(x1, y1, z0), P(-w, 0, 0), P(0, 0, d)),
+        "down": (P(x1, y0, z0), P(-w, 0, 0), P(0, 0, d)),      # read backwards in v: the box-UV underside
+    }
+    if not isinstance(cube["uv"], dict):  # box UV, exactly as unfolded (no arithmetic on the rects)
+        u, v = cube["uv"]
+        geom["down"] = (P(x1, y0, z1), P(-w, 0, 0), P(0, 0, -d))
+        rects = [(u + d, v + d, w, h), (u + 2 * d + w, v + d, w, h), (u, v + d, d, h), (u + d + w, v + d, d, h),
+                 (u + d, v, w, d), (u + d + w, v, w, d)]
+        return [(r, *geom[side]) for side, r in zip(SIDES, rects)]
+    out = []
+    for side, (fx, fy, fw, fh) in face_rects(cube).items():
+        o, s, t = geom[side]
+        if fw < 0:
+            fx, fw, o, s = fx + fw, -fw, o + s, -s
+        if fh < 0:
+            fy, fh, o, t = fy + fh, -fh, o + t, -t
+        out.append(((fx, fy, fw, fh), o, s, t))
+    return out
 
 
 def render(geo: dict, tex: np.ndarray, glow: np.ndarray | None, yaw: float, scale: int, pose: dict,

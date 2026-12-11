@@ -94,6 +94,8 @@ their own tools: `geo_build.py` (rings and rods out of rotated cubes), `anim.py`
 `anim_fx.py` (a clip's particles and sounds, `<model>.effects.json`, baked in as GeckoLib keyframes),
 `geo_preview.py` (a still or a strip of a clip, without a game), `geo_cracks.py` (a parted boss's damage crack map),
 `geo_zfight.py` (stands flush faces apart so joints don't flicker),
+`oritech_machines.py` (Oritech's machine models repainted in the Foundry look on their own UVs, #268; `geo_preview.py`
+reads Blockbench's per-face UVs as well as box UV),
 `bosses.py` (writes them into Exile Frontier) and
 `geo_viewer/` (a browser page that plays the mod's clips as the game layers them, with the server's timings on the
 timeline; serve the repository with the `geo-viewer` entry in `.claude/launch.json`).
