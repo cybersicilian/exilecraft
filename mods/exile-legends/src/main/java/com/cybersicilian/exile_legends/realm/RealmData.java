@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.codec.Tree;
 import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.world.LandSurvey;
+import com.cybersicilian.exile.rules.story.facts.SiteAccount;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -30,10 +31,14 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class RealmData extends SavedData {
     private static final String NAME = "exile_legends_realm";
 
-    /** The history as it stood when the world was made. */
-    public record Made(LandSurvey survey, List<Site> sites) {
+    /**
+     * The history as it stood when the world was made, and each site's account as it was told then (#1634): what its
+     * books and stones say. A world made before accounts reads with none, and its books are told without the ledger.
+     */
+    public record Made(LandSurvey survey, List<Site> sites, @Tree.Sparse List<SiteAccount> accounts) {
         public Made {
             sites = List.copyOf(sites);
+            accounts = List.copyOf(accounts);
         }
     }
 
