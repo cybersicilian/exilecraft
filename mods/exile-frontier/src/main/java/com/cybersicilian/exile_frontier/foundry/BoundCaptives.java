@@ -27,7 +27,8 @@ import net.minecraft.world.phys.AABB;
  * <p>The Mechanist is locked in a cell beside the Descent. The Keeper holds the keys; once it falls, talking to
  * her sets {@code rescued/mechanist} and she leaves for town.
  *
- * <p>Other bound captives answer here too: the Delver in the Ancient City ({@link com.cybersicilian.exile_frontier.delver.DelverCaptive}).
+ * <p>Other bound captives answer here too: the Delver in the Ancient City ({@link com.cybersicilian.exile_frontier.delver.DelverCaptive})
+ * and the Reaches' residents ({@link com.cybersicilian.exile_frontier.reach.ReachResidents}).
  */
 public final class BoundCaptives {
     public static final String ARCHIVIST = "exile_frontier:archivist";
@@ -48,7 +49,11 @@ public final class BoundCaptives {
             case MECHANIST -> mechanist(level, town, captive, player);
             case com.cybersicilian.exile_frontier.delver.DelverCaptive.ID ->
                     com.cybersicilian.exile_frontier.delver.DelverCaptive.interact(level, town, captive, player);
-            default -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive, Why.TURNED); }
+            default -> {
+                // The Reaches' residents (#1074) answer for themselves; anyone else turns away.
+                if (!com.cybersicilian.exile_frontier.reach.ReachResidents.interact(level, town, captive, player)
+                        && player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive, Why.TURNED);
+            }
         }
     }
 
@@ -75,6 +80,10 @@ public final class BoundCaptives {
             level.playSound(null, keeperPos, SoundEvents.ANVIL_LAND, captive.getSoundSource(), 3.0F, 0.5F);
             level.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.foundry_keeper.awakens"), false);
+            // the foundry_keeper/keeper_call node (#3228)
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:keeper_called", "archivist");
+            }
         }
     }
 
