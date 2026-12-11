@@ -1,0 +1,243 @@
+{
+  "_note": "The crystalbacks' homes (#1514, docs/gemstones.md § Gem critters; Exile Wilderness's GemCritterHomes): one row per roster gem (docs/progression/gems.json) that has a rough item or an Apotheosis gem today. colour is the roster's (check_gems.py holds them equal). The place reads as a rockhounding row: in is the block the critter stands on, then min_y/max_y, biome and ring. The find is the rough item (find) or the Apotheosis gem uncut at min_purity (gem): a gem whose rough is a bulk material with another job (diamond, emerald, lapis) gives its socket gem instead, so a hunt never makes diamonds. The new kinds (#1509) join when their gems exist.",
+  "ruby": {
+    "colour": "C2152B",
+    "find": "quark:red_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_badlands",
+    "min_y": 0,
+    "max_y": 48
+  },
+  "padparadscha": {
+    "colour": "F28C6E",
+    "find": "quark:orange_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_savanna",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "yellow_sapphire": {
+    "colour": "F2C230",
+    "find": "quark:yellow_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_desert",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "green_sapphire": {
+    "colour": "2E8B57",
+    "find": "quark:green_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_jungle",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "sapphire": {
+    "colour": "1F4FBF",
+    "find": "quark:blue_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_ocean",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "indigo_sapphire": {
+    "colour": "3B3B9E",
+    "find": "quark:indigo_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_forest",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "violet_sapphire": {
+    "colour": "7F4FBF",
+    "find": "quark:violet_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "white_sapphire": {
+    "colour": "E8EEF5",
+    "find": "quark:white_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_snowy",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "black_star_sapphire": {
+    "colour": "2B2B33",
+    "find": "quark:black_corundum_cluster",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_swamp",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "emerald": {
+    "colour": "1FA35A",
+    "gem": "apotheosis:overworld/earth",
+    "min_purity": "flawed",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": -16
+  },
+  "aquamarine": {
+    "colour": "7FD6E0",
+    "find": "exile_core:beryl_crystal",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": 64
+  },
+  "diamond": {
+    "colour": "D7F3F7",
+    "gem": "apotheosis:core/breach",
+    "in": "#minecraft:base_stone_overworld",
+    "min_y": -64,
+    "max_y": -40
+  },
+  "amethyst": {
+    "colour": "9A5CC6",
+    "find": "minecraft:amethyst_shard",
+    "in": "#minecraft:crystal_sound_blocks"
+  },
+  "citrine": {
+    "colour": "F0B030",
+    "find": "exile_core:rough_citrine",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_desert",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "rock_crystal": {
+    "colour": "EAF4F7",
+    "find": "exile_core:quartz_point",
+    "in": "#minecraft:base_stone_overworld",
+    "min_y": 0,
+    "max_y": 128
+  },
+  "pyrite": {
+    "colour": "C8B060",
+    "find": "exile_core:pyrite_cube",
+    "in": "#minecraft:base_stone_overworld",
+    "min_y": -32,
+    "max_y": 64
+  },
+  "agate": {
+    "colour": "B88A6A",
+    "find": "exile_core:geode_nodule",
+    "in": "#minecraft:base_stone_overworld",
+    "max_y": 0
+  },
+  "ammolite": {
+    "colour": "C87A3A",
+    "find": "exile_core:fossil",
+    "in": "#c:sandstone/blocks",
+    "min_y": 0,
+    "max_y": 128
+  },
+  "hematite": {
+    "colour": "4A4A52",
+    "gem": "apotheosis:core/ballast",
+    "in": "#c:ores/iron"
+  },
+  "malachite": {
+    "colour": "1E8F5E",
+    "find": "exile_core:malachite",
+    "in": "#c:ores/copper",
+    "min_y": -16,
+    "max_y": 112
+  },
+  "amber": {
+    "colour": "E8A030",
+    "find": "alexscaves:amber",
+    "in": "#minecraft:mineable/pickaxe",
+    "biome": "alexscaves:primordial_caves"
+  },
+  "tourmaline": {
+    "colour": "D04E7A",
+    "in": "#exile_core:rockhound/granite",
+    "biome": "exile_wilderness:heathmoor",
+    "gem": "apotheosis:core/lightning"
+  },
+  "moonstone": {
+    "colour": "D8E2F0",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:fogwood",
+    "gem": "apotheosis:core/lunar"
+  },
+  "sunstone": {
+    "colour": "E07A3A",
+    "in": "#minecraft:base_stone_nether",
+    "biome": "#exile_wilderness:has_microbiome/cinder_cone",
+    "min_y": 40,
+    "gem": "apotheosis:core/solar"
+  },
+  "carnelian": {
+    "colour": "C8502A",
+    "in": "#c:gravels",
+    "biome": "exile_wilderness:sedgemere",
+    "gem": "apotheosis:core/brawlers"
+  },
+  "tigers_eye": {
+    "colour": "A8742A",
+    "in": "#exile_core:rockhound/banded_stone",
+    "biome": "exile_wilderness:banded_scarps",
+    "gem": "apotheosis:core/combatant"
+  },
+  "topaz": {
+    "colour": "F0A030",
+    "in": "#minecraft:base_stone_overworld",
+    "ring": "hardlands",
+    "biome": "#c:is_mountain",
+    "gem": "apotheosis:overworld/royalty",
+    "min_purity": "flawed"
+  },
+  "labradorite": {
+    "colour": "3D6B8C",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "twilightforest:glacier",
+    "gem": "apotheosis:twilight/queen",
+    "min_purity": "flawed"
+  },
+  "moss_agate": {
+    "colour": "6F8F5A",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#twilightforest:in_twilight_forest",
+    "gem": "apotheosis:twilight/forest",
+    "min_purity": "flawed"
+  },
+  "garnet": {
+    "colour": "7A0F1E",
+    "in": "#c:netherracks",
+    "biome": "minecraft:crimson_forest",
+    "gem": "apotheosis:the_nether/blood_lord",
+    "min_purity": "flawed"
+  },
+  "fire_opal": {
+    "colour": "F2601E",
+    "in": "#minecraft:base_stone_nether",
+    "biome": "minecraft:basalt_deltas",
+    "gem": "apotheosis:the_nether/inferno",
+    "min_purity": "flawed"
+  },
+  "zircon": {
+    "colour": "4FA8D8",
+    "in": "#minecraft:soul_fire_base_blocks",
+    "biome": "minecraft:soul_sand_valley",
+    "gem": "apotheosis:the_nether/molten_breach",
+    "min_purity": "flawed"
+  },
+  "purpurite": {
+    "colour": "7B3F8F",
+    "in": "#c:end_stones",
+    "biome": "#c:is_outer_end_island",
+    "gem": "apotheosis:the_end/endersurge",
+    "min_purity": "flawless"
+  },
+  "moldavite": {
+    "colour": "5A7A2A",
+    "in": "#c:end_stones",
+    "biome": "#c:is_outer_end_island",
+    "gem": "apotheosis:the_end/mageslayer",
+    "min_purity": "normal"
+  }
+}

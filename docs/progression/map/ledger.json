@@ -9034,6 +9034,7 @@
 ["fauna","mob:fossilslegacy:mammoth","Mammoth (Legacy)","mob",null,"Never revived","cut","","","","mob:naturalist:mammoth"],
 ["fauna","mob:fossilslegacy:anu","Anu","boss",5,"Held back: becomes a pack boss in the Weighing Hall","hide","","","",""],
 ["fauna","mob:fossilslegacy:tamed_zombified_piglin","Embalmed Piglin","mob",5,"Anu's adds only","hide","","","",""],
+["fauna","mob:exile_wilderness:crystalback","Crystalback","mob",1,"Spawns: dark caves on a gem's home rock (exile/gem_critters), overworld, Nether, End","keep","","","",""],
 ["fishing","mechanic:tide_fishing","Tide fishing","mechanic",0,"Any rod that casts Tide's hook (Tide's rods, and the Tinkers rod through #tide:casts_tide_hook, #349), in water, lava or the void","keep","fishing","1","",""],
 ["fishing","mechanic:fishing_regions","Fresh-water fishing regions","mechanic",0,"Fishing 1","keep","fishing","1","",""],
 ["fishing","mechanic:sky_waters","Sky water","mechanic",3,"Fishing 20, in the Welkin","keep","fishing","20","",""],
