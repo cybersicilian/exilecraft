@@ -208,11 +208,11 @@ Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Dissonant encore, Hollow counte
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,Hand grip flips 120 degrees in bow and long_step; geo_hands fix and rebake,#3149
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Death and sweeps clip slightly; sounds, B23",#2161
 Boss,Vohr Ym Terat (Act 9 side),50,Art (after Dec 15),Obol sprite,#2071
-System,Act 0: primal crafting by hand,75,Your call,Decide the clay cooking pot's verb,#2910
-System,Act 0: primal crafting by hand,75,Your call,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail,
-System,Act 0: primal crafting by hand,75,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
-System,Act 0: primal crafting by hand,75,Antigravity,Add a CI check that gen_act0.py output matches committed Act 0 data,
-System,Act 0: primal crafting by hand,75,Your build,Playtest black powder by ratio as the Act 0-1 pyrotechnics bridge,#986
+System,Act 0: primal crafting by hand,80,Your call,Decide the clay cooking pot's verb,#2910
+System,Act 0: primal crafting by hand,80,Your call,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail,#3337
+System,Act 0: primal crafting by hand,80,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
+System,Act 0: primal crafting by hand,80,Antigravity,Add a CI check that gen_act0.py output matches committed Act 0 data,
+System,Act 0: primal crafting by hand,80,Your build,Playtest black powder by ratio as the Act 0-1 pyrotechnics bridge,#986
 System,Alchemy (cauldron brewing),74,Your call,Rule on gilt oil's verb,#2928
 System,Alchemy (cauldron brewing),74,Antigravity,Fix the heated-basin brew GameTest that fails with -PwithMagic,#2922
 System,Alchemy (cauldron brewing),74,Antigravity,Write the Alchemy perk verbs,#1819
