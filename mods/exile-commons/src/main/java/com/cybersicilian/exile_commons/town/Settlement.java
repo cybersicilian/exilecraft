@@ -499,7 +499,8 @@ public final class Settlement {
 
     /**
      * Feelings fade a point a day ({@link Relationship.Event#DAILY_DRIFT}) back toward the first impression (neutral,
-     * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten.
+     * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten. A prejudice
+     * that was won over (regard brought up to {@link Relationship.Level#WARY}) fades only to wary, and is kept there.
      */
     public void drift() {
         for (Townsperson p : people) {
@@ -507,9 +508,13 @@ public final class Settlement {
             while (it.hasNext()) {
                 var e = it.next();
                 if (Relationship.bond.keeps(p.id, e.getKey())) continue;
-                int base = Relationship.firstImpression.of(p, e.getKey());
+                int first = Relationship.firstImpression.of(p, e.getKey());
+                // A prejudice below the trade floor, once won over, fades only to the floor and is kept there: won over
+                // stays won over (an Illager's "won't serve you until you win them over"), not refused a day later.
+                boolean wonOver = first < Relationship.Level.WARY.from && e.getValue() >= Relationship.Level.WARY.from;
+                int base = wonOver ? Relationship.Level.WARY.from : first;
                 int v = base + Relationship.apply(e.getValue() - base, Relationship.Event.DAILY_DRIFT);
-                if (v == base) it.remove();
+                if (v == first) it.remove();
                 else e.setValue(v);
             }
         }
