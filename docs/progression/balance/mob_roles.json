@@ -605,6 +605,10 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_scp:gem_crab": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
   "exile_scp:pest": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"

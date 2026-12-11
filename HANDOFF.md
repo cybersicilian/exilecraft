@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 03:47 MST, by claude-code: #1181 town life built (not compiled, not booted). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 04:03 MST, by me: Restored roll key and strengthened evade XP test for #1474 Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-11 one dodge audit (#1474, open):** restored Monster Expansion roll to X in pack defaults, removed the stale Adrenaline key from the key inventory, and changed the Dodging XP GameTest to send an actual hit through roll i-frames. Keybind checker passes; Java and GameTests are unrun. Verify burst distance in a client: `RollEventsClient` overwrites horizontal velocity during the roll, potentially diminishing the server-set burst. The existing burst test posts the start event rather than driving a roll packet.
+
+**2026-12-11 Exile: SCP's gem crab, EX-005 (#1060, open until its GameTest runs):** `exile_scp:gem_crab` (`mods/exile-scp/.../gemcrab/`, *Gemmicancer insidians*) lies on the floor of a dark, still pool and clamps whatever wades within 2 blocks, dragging it down and pinching it until it drowns or the crab is struck; ashore it holds nothing, so it is fished out with a rod and cleaned for rock crystal (Core's `quartz_point`). New `opaline` mutation (Stonewood Barrens) adds rough opal. Bestiary, lang (pest and power leech lines filled too), spawns, role, ledger row and `GemCrabGameTest` are in; uncompiled, not booted. Textures are placeholders, and the pest's and power leech's are missing: [#3281](https://github.com/cybersicilian/exilecraft/issues/3281). Calls in `docs/progression/DESIGN-CALLS.md` § "Exile: SCP's gem crab".
+
 **2026-12-11 town life (#1181, closed; checks #3280):** six pieces, not compiled, not booted. The **Terrarium** room has three kept creatures and a plant (Core room trait `kept` from `critters/KeptCreatures`). **Harvest Home** and the meeting bell's festival are Legends `calendar/HarvestHome` and Commons `town/Festivals`: a gathering at the square, Community +10, a merchant detour through `MerchantRules.next`'s pull, and presents as gifts. Towns gained a saved `lastDay` map and `pet`. **Town pets** are Commons `world/TownPets` and `town/Strays`: a Decocraft pet bed draws a stray. The **Deep Trader's camps** are Legends `roads/DeepCamps`: in mineshafts below y 0, a lasting wandering trader that sells rope, a lamp and a cage, buys raw ore and keeps goodwill. The canary cage is #3279. The **Blade in the Stone** wayside is Wilderness `landmark/BladeStone`: Construction 20 or a mattock draws an Act 1-2 legendary. **Biome music discs** are Core `music/BiomeDiscs`: a wax disc records a biome's song from `jukebox_song/biome/...`, and the oggs come with #1245.
 **2026-12-11 #1634 correction:** Site accounts no longer infer a keeper from a birth or death; landmark books ignore that field in older saved accounts too. Six targeted pure-Java tests pass. #1634 remains open: the Founding Record still simulates independent history (#3277), and books, stones, artifacts and in-game consistency remain (#3278). The existing name-and-digit check does not catch invented events or spelled-out counts. No Gradle build or game run.
 
@@ -80,9 +84,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-11 the roll's gate and stamina (#325, folded into #1474):** Monster Expansion's roll, the one dodge, is gated by Agility (`rollLevel`, a hurt leg) and refused on an empty stamina bar before anything else sees it (so the Adrenaline burst is kept), and costs Core stamina (`Stamina.ROLL_COST` 15, scaled by Dodging's `stamina_dodge` and Roll With It through `PlayerRollEvent.Start#costShare`) instead of food (`OneDodge.gate`/`pay`). GameTest `aRollCostsStaminaAndAnEmptyBarRefusesIt` added. Not compiled; build and test on #3259.
 
-**2026-12-10 entries** (research kits #1145, the pack's scenes #1257, atlas continuity #520, boss slice 2s, realms on the atlas and more): [docs/handoff/current-state-2026-12-10.md](docs/handoff/current-state-2026-12-10.md).
-
-**2026-12-11 endgame mods (Ian):** Draconic Evolution 1.21.1-3.1.4.633 (with Brandon's Core, CodeChicken Lib) and Re:Avaritia 1.4.5 are in `pack/mods` (packwiz, commit 2a7da7ae) and placed in a new `endgame` family: DE at Acts 8-10 (End draconium only, fusion crafting, Energy Core, Chaos Guardian as an optional Act 9 hunt, the reactor at 10; its gear cut), Re:Avaritia's compressor makes the 40 pack metals' singularities (#1114) and its catalyst is the Starseed, fused at a chaotic core; the rest cut. MC Endgame is Fabric only: its loop is being rebuilt as **Haunts** on our delves, with DCSS-style set pieces (Ian, card and chat). Data, ledger, recipe rules, advancements and map written; nothing booted or built. Calls: `docs/progression/design-calls-endgame-1211.md`; check #3247; build #3240-#3246.
+**2026-12-10 entries** (endgame mods DE and Re:Avaritia, Ponder everywhere, research kits #1145, the pack's scenes #1257, atlas continuity #520, boss slice 2s, realms on the atlas and more): [docs/handoff/current-state-2026-12-10.md](docs/handoff/current-state-2026-12-10.md).
 
 **8 and 9 December, what is true now:** `main` carries a large amount of code landed **unbuilt and unbooted** under the monolith rule; every play check is a line on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489). The entries (mods audit, room types, Exile Portals, startup window, perf passes, beam processing, transmission towers, no spawners, fish in planned water, Ascent doorway and more) are in [docs/handoff/current-state-2026-12-08-09.md](docs/handoff/current-state-2026-12-08-09.md).
 
@@ -98,10 +100,9 @@ Entries of 4–5 December and earlier summaries: [December history](docs/handoff
 
 **Waiting on Ian:** the perk-tree draft ([#547](https://github.com/cybersicilian/exilecraft/issues/547)); the sickness cures ([#80](https://github.com/cybersicilian/exilecraft/issues/80) item 2, board card c-ac62c3). The rest of #80 is on main: First Aid's config, its wounds key unbound, sprint blocking inside vanilla's check (`client/SprintGate`), hit location left to First Aid (DESIGN-CALLS § Body follow-ups, #80); its medicines go to Core draughts in [#1796](https://github.com/cybersicilian/exilecraft/issues/1796).
 
-- **Ponder everywhere (2026-12-10):** 195 Ponder scenes: every process card, every crafting how-to card (told sentence by sentence from the card), every formed frame (built, struck, then its card), every Commons room type and every skill something placeable trains (28 of 163; `gen_skill_ponder.py --untold` lists the rest). The Ledger plays them from the Processes, Skills, Home, Works and Recipes pages. Generators and rules in tools/diegetics/README.md § Ponder scenes. Not compiled or booted: #3230. Next: skills no station trains #3238, the remaining how-to cards #3239.
-
 ## Triage
 
+- Agents (Ian's build): [#1060](https://github.com/cybersicilian/exilecraft/issues/1060) small: compile `:exile-scp`, run `GemCrabGameTest`.
 - Agents (Ian's build, game slot): [#1661](https://github.com/cybersicilian/exilecraft/issues/1661) and [#1663](https://github.com/cybersicilian/exilecraft/issues/1663) small: build exile-wilderness, boot, export the world map, run `tools/worldgen/biome_audit.py --check`; done when all seventeen new biomes show and the hedges join.
 - Agents (Ian's build, game slot): [#1513](https://github.com/cybersicilian/exilecraft/issues/1513) small: build Core and Wilderness, run `GemPocketGameTest`, then `/place feature exile_wilderness:gem_pocket/ruby` in stone in a dev client; done when nests show their gem, light the pocket and give one rough each.
 - Agents (Ian's build, one client): [#3265](https://github.com/cybersicilian/exilecraft/issues/3265) small: boot the Terramity S4/S5 port (gnomes, Gob, Trial Spire) and play each fight; then S6 sniffers [#3261](https://github.com/cybersicilian/exilecraft/issues/3261) (medium, from `mods/terramity/specs/sniffers.md`).
@@ -121,7 +122,7 @@ Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/change
 - Agents (Python only): [#3248](https://github.com/cybersicilian/exilecraft/issues/3248) small: `python3 tools/progression/build.py --check` fails on `main` (8 ledger row errors in depths, fauna, food, nether; 20 stale generated files); fix the rows, `build.py --write`, done when the check passes.
 - Agents: the rest of the lanes (art slice after 2026-12-15, build checks, town systems, hubs, Punchy!, Nuclear Science, audits), #90 (family gaps, 227 open on #1826-#1833) and others: [triage overflow](docs/handoff/triage-2026-12-09.md).
 
-Other lanes (Artefact verbs #2586, Ice and Fire #2497, Dread bosses #2536 are in its last section): the [7 December triage backlog](docs/handoff/triage-backlog-2026-12-07.md) (perks tally #2421, CK3 layer #2309, Act ladder #2291, balance #1835, perf #1332, tongues #2282, Jev checks #2427), the [6 December snapshot](docs/handoff/triage-2026-12-06.md) and the [older backlog](docs/handoff/triage-backlog.md). Check live issues before starting.
+Other lanes (Artefact verbs #2586, Ice and Fire #2497, Dread bosses #2536 are in its last section): the [7 December triage backlog](docs/handoff/triage-backlog-2026-12-07.md), the [6 December snapshot](docs/handoff/triage-2026-12-06.md) and the [older backlog](docs/handoff/triage-backlog.md). Check live issues before starting.
 
 ## Set up/run/test/deploy
 
@@ -227,13 +228,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-11 04:03 MST** · me · `h-d56e1e` — Restored roll key and strengthened evade XP test for #1474 **Next:** Run GameTests and client checks; investigate client roll velocity overriding burst distance before closing #1474
+- **2026-12-11 03:50 MST** · claude-code · `h-9bc16f` — Exile: SCP's gem crab, EX-005 (#1060): exile_scp:gem_crab (Gemmicancer insidians), a Specimen that lies on the floor of a dark, still pool and clamps anything that wades within 2 blocks, dragging it down and pinching it until it drowns or the crab is hit. **Next:** Compile :exile-scp and run GemCrabGameTest (the hold, the blow, dry land) to close #1060. **Issues:** opened #3281.
+- **2026-12-11 03:49 MST** · claude-code · `h-59e281` — Gem staves (#1515) mechanism landed unbuilt: jewel/GemStaves (data map gem→school→bolt, purity→level), compat/irons/GemStaffCasting (imbues #exile_tinkers:gem_staves items with the bolt and casts on use), vise re-imbue in GemSetting, jewel_plans/gem_staff.jso… **Next:** #684 registers exile_tinkers:gem_staff (wand_shaft + jewel_setting), loads jewel_plans/gem_staff.json and calls GemStaves.refresh on the seated staff; #1509 adds the exile_tinkers:spell/* gems; then…
 - **2026-12-11 03:47 MST** · claude-code · `h-09284d` — #1181 town life built (not compiled, not booted). **Next:** #3280: compile the touched mods (rules, core, commons, legends, wilderness), run the new JUnit tests and GameTests, and check by eye in a boot: the blade's arm pose, recording a disc, the terrarium c… **Issues:** opened #3279, #3280; closed #1181.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 03:46 MST** · me · `h-86940a` — Removed unsupported keeper inference from site accounts and legacy landmark rendering; six targeted pure Java tests pass. **Next:** Complete #3277 and #3278; audit invented events and spelled-out counts, then verify #1634 in game.
 - **2026-12-11 03:40 MST** · claude-code · `h-004be5` — #1634: every ledger site now has an account (libs/exile-rules story/facts SiteAccounts), saved with the world (RealmData.Made.accounts) and passed to worldgen (RealmSites.Placed.account). **Next:** #3277 the Founding Record as the history's last 60 years (pure Java). **Issues:** opened #3277, #3278.
 - **2026-12-11 03:28 MST** · claude-code · `h-5b065e` — #1650 fish-oil half (b76c92c): alexsmobs:fish_oil is a merge row onto wildernature:fish_oil; #alexsmobs:bald_eagle_tameables takes Wilder Nature's oil; Alex's bottle-and-four-blobfish recipe is off (recipe_rules/merges.json; Wilder Nature's two-fish press tak… **Next:** Play check: feed Wilder Nature fish oil to a bald eagle and confirm it tames (assumes Alex's taming reads the tag, as the index's tag suggests). **Issues:** closed #1650.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 02:45 MST** · claude-code (after codex-mcp-client) · `h-96dc37` — #1663 built (not compiled, not booted): nine palette-only biomes for the Frontier, Hardlands and Outlands, landed on main as 548e52f9 and pushed. **Next:** Build exile-wilderness, boot, export the world map and run tools/worldgen/biome_audit.py --check. **Issues:** opened #3269, #3270, #3271, #3272, #3273, #3274, #3275.
 - **2026-12-11 01:33 MST** · me · `h-2afe4d` — Investigated #1692: current stream_area is 8, but no seed 2027 terrain cache was found in the checkout; existing census was at 12. **Next:** Run a seed 2027 real-ground Watercourses census inside the border, update stream and river densities while retaining the tour river contribution, then verify #1692.
+- **2026-12-11 01:00 MST** · claude-code · `h-296c54` — #1661 built (not compiled, not booted): eight palette-only ring biomes. **Next:** Build exile-wilderness, boot, export the world map and run biome_audit.py --check: all eight must show, and a Hedgerow field must have joined hedges. **Issues:** opened #3266, #3267, #3268.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

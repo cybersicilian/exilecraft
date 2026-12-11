@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:entity",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:quartz_point"
+        }
+      ]
+    }
+  ]
+}

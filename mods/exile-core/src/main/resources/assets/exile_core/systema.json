@@ -1309,6 +1309,12 @@
       "Cubiformes",
       "Gelatinosidae"
     ],
+    "Gemmicancer": [
+      "Sidera",
+      "Astrozoa",
+      "Cancriformes",
+      "Gemmicancridae"
+    ],
     "Gemmipatella": [
       "Animalia",
       "Gastropoda",
@@ -3965,6 +3971,7 @@
     "exile_legends:wayfarer": "Homo sapiens",
     "exile_scp:carbuncle": "Carbunculus pendens",
     "exile_scp:composer": "Cantor susurrans",
+    "exile_scp:gem_crab": "Gemmicancer insidians",
     "exile_scp:pest": "Muristella ruderalis",
     "exile_scp:power_leech": "Fulgurisuga sitiens",
     "exile_wilderness:cicada": "Lyristes plebejus",

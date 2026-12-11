@@ -13,5 +13,19 @@
   "item.exile_scp.composer_organ": "Composer Organ",
   "block.exile_scp.breach": "Breach",
   "bestiary.exile_scp.composer.lore": "Specimen EX-002. The order's first breach opened on a town in fog, and the town's people were gone. These came back through before the breach was shut. The file is short: it sees, it does not hear; it does not fit through a door.",
-  "bestiary.exile_scp.composer.behaviour": "Hunts only what it sees and forgets what it loses sight of. Too tall for a door under four paces high, but its arms reach through one, and the grab kills. Only a blast hurts it, and any other blow just staggers it."
+  "bestiary.exile_scp.composer.behaviour": "Hunts only what it sees and forgets what it loses sight of. Too tall for a door under four paces high, but its arms reach through one, and the grab kills. Only a blast hurts it, and any other blow just staggers it.",
+  "entity.exile_scp.pest": "Pest",
+  "item.exile_scp.pest_spawn_egg": "Pest Spawn Egg",
+  "mutation.exile_scp.volatile": "Volatile",
+  "bestiary.exile_scp.pest.lore": "Specimen EX-003. Bred in the order's cells from whatever came through with the first openings. Much like a rat, and never seen in a village; the file says a pack shares one mind.",
+  "bestiary.exile_scp.pest.behaviour": "Runs in packs of three to five through the dark below the surface. When one takes prey, every pest near it with none takes the same. The volatile form, from dripstone caves and the badlands, bursts when it dies.",
+  "entity.exile_scp.power_leech": "Power Leech",
+  "item.exile_scp.power_leech_spawn_egg": "Power Leech Spawn Egg",
+  "bestiary.exile_scp.power_leech.lore": "Specimen EX-004. It ate the order's lamps first, then its engines. The file says: if the lights dim, look behind the machines.",
+  "bestiary.exile_scp.power_leech.behaviour": "Smells a powered block at eight paces, crawls to it, latches on and drains it, mending as it feeds. It sparks while it eats. A blow knocks it loose, and it lets go of a flat battery by itself. It bites only what hurts it.",
+  "entity.exile_scp.gem_crab": "Gem Crab",
+  "item.exile_scp.gem_crab_spawn_egg": "Gem Crab Spawn Egg",
+  "mutation.exile_scp.opaline": "Opaline",
+  "bestiary.exile_scp.gem_crab.lore": "Specimen EX-005. The order kept them in flooded cells for the stones on their backs, until the keepers stopped wading in to collect. The file says: fish for it, never wade.",
+  "bestiary.exile_scp.gem_crab.behaviour": "Lies on the floor of a dark, still pool with its crust of rough gem showing. Whatever wades within reach is clamped, dragged under and pinched until it drowns or something strikes the crab. Ashore it can only crawl: hook it with a rod, reel it out and clean it for its gem. The opaline form, from opal country, carries rough opal too."
 }
