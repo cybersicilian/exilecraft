@@ -485,6 +485,8 @@
   "exile_wilderness.hint.process.spore_paper": "Leave it out through a night. Use it the next day to lift the cap, named by its print. To lay one, hold a cap in your main hand and paper in the other and use the top of a block.",
   "exile_wilderness.hint.process.wild_garden": "When it ripens in its season, use it with an empty hand to forage seeds and crops. It ripens again later.",
   "exile_wilderness.hint.process.wild_mushroom": "When caps are up, use it to pick 1 to 2. The threads put up caps again after rain in season.",
+  "exile_wilderness.hint.process.dart_trap": "It fires its darts, arrows or water on a redstone pulse. Use a wrench on it to let the spring down: it never fires again, and what it holds can still be taken out.",
+  "exile_wilderness.hint.process.warding_eye": "It gives a pulse when what it watches changes. Use a magic wand on it to dispel it: it closes and gives no signal again.",
   "block.exile_wilderness.cloudcotton": "Cloudcotton",
   "item.exile_wilderness.cloudcotton_seeds": "Cloudcotton Seeds",
   "item.exile_wilderness.cloudcotton_boll": "Cloudcotton Boll",

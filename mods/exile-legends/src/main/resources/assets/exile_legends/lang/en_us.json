@@ -492,6 +492,7 @@
   "exile_legends.hint.process.display_case": "Use an item on the empty case to set it inside. Use it with an empty hand to take it back out.",
   "exile_legends.hint.process.notice_board": "Use it to pin the town's asks on it. Pick an ask to take it on; sneak-pick it to hand in what you carry for it.",
   "exile_legends.hint.process.rat_trap": "Set it on the floor near your stores; a rat that steps on it is caught. Use a sprung trap to set it again.",
+  "exile_legends.hint.process.haunt_lantern": "Use a carved omen on it to set it in the frame, up to three; sneak-use it with an empty hand to pull the last one back out. Use it with an empty hand to rekindle the cleared delve and go into its next Haunt. Broken, it keeps its depth and omens.",
   "exile_legends.tracker.calling": "Calling: %s",
   "exile_legends.notice.taken": " (taken on)",
   "exile_legends.outrider.name": "Hollowed Outrider",
