@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/iron"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.iron",
+  "ingredient": {
+    "tag": "c:ingots/iron"
+  },
+  "name": "avaritia:iron",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 8678342,
+  "underlayColor": 6048394
+}

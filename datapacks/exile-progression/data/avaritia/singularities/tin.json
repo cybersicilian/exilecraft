@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tin"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.tin",
+  "ingredient": {
+    "tag": "c:ingots/tin"
+  },
+  "name": "avaritia:tin",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 13003656,
+  "underlayColor": 9063007
+}

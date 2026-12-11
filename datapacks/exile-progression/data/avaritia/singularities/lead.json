@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.lead",
+  "ingredient": {
+    "tag": "c:ingots/lead"
+  },
+  "name": "avaritia:lead",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 7056326,
+  "underlayColor": 4880266
+}

@@ -34,7 +34,9 @@
     "exile_frontier:hollow_star/route_chargers",
     "exile_frontier:hollow_star/route_fire",
     "exile_frontier:hollow_star/route_landing",
-    "exile_frontier:hollow_star/route_star"
+    "exile_frontier:hollow_star/route_star",
+    "exile_frontier:hollow_star/draconic_reactor",
+    "exile_frontier:hollow_star/starseed"
   ],
   "required": [
     "exile_frontier:hollow_star/lens",

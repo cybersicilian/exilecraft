@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-11 endgame mods (Ian):** Draconic Evolution 1.21.1-3.1.4.633 (with Brandon's Core, CodeChicken Lib) and Re:Avaritia 1.4.5 are in `pack/mods` (packwiz, commit 2a7da7ae) and placed in a new `endgame` family: DE at Acts 8-10 (End draconium only, fusion crafting, Energy Core, Chaos Guardian as an optional Act 9 hunt, the reactor at 10; its gear cut), Re:Avaritia's compressor makes the 40 pack metals' singularities (#1114) and its catalyst is the Starseed, fused at a chaotic core; the rest cut. MC Endgame is Fabric only: its loop is being rebuilt as **Haunts** on our delves, with DCSS-style set pieces (Ian, card and chat). Data, ledger, recipe rules, advancements and map written; nothing booted or built. Calls: `docs/progression/design-calls-endgame-1211.md`; check #3247; build #3240-#3246.
+
 **2026-12-10 implant mirror (#2967, open):** `exile_core:implant_mirror` takes implants off with no command: use a part of your reflection on the glass to read it, sneak-use to take its last implant out (`implant/ImplantMirrorBlock`, layout in `rules/implant/MirrorFace`, javac-tested; docs/implants.md, DESIGN-CALLS). Not compiled with Gradle or tried in a client. Left on #2967: worn-on-body rendering and the dev-client check; art on #2071; frame slots (#2968) and Core's placeholder implants (#2969) wait on Ian.
 
 **2026-12-10 wield levels (#241, closed):** the trophy heads added after #2946 had no wield act, so `check_wield_acts.py` (CI) failed and their weapons asked no level; `tools/progression/trophies.py` now writes each trophy head into its boss's `#exile_tinkers:wield/act_N` tag and CI runs `trophies.py --check`. A new boss material outside that table needs its act tag by hand. #241's dev-world check is on `docs/changelog/2026-12-09-to-check.md` (#3091), next to #2945's GameTest. Data and Python only.
@@ -154,6 +156,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3240](https://github.com/cybersicilian/exilecraft/issues/3240) — Haunts: rekindle a cleared delve as a repeatable, deeper run (MC Endgame's loop, Exile Legends).
+- [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) — Set pieces: DCSS-style vaults spliced into delve layouts.
+- [#3242](https://github.com/cybersicilian/exilecraft/issues/3242), [#3243](https://github.com/cybersicilian/exilecraft/issues/3243) — Haunt foes (Magpies, Former Selves); the last Iteration death recap.
+- [#3244](https://github.com/cybersicilian/exilecraft/issues/3244), [#3245](https://github.com/cybersicilian/exilecraft/issues/3245), [#3246](https://github.com/cybersicilian/exilecraft/issues/3246) — Gear hooks: Hollowing; Shielded, Undying, Linked; Infinity as a Tinkers material.
+- [#3247](https://github.com/cybersicilian/exilecraft/issues/3247) — Check Draconic Evolution and Re:Avaritia in game; DE config file; content index run for the endgame family.
 One line per piece of work lives in the issues; the full open-work list (every item with its issue links) is [docs/handoff/history-2026-12.md § Open work, in full](docs/handoff/history-2026-12.md). Open items by area: CK3 #2309, processing #2331, delves #1677, ages #2294, progression #2291, town NPCs #2282, bosses (Kaplan #1942, Selenarch #2290), conlang #2197, crafting stations, factions #2111, superskills #2011, Stellar Cannon #1500s, perks #2421, upgrades #2402, sim core #2319-#2327, Spacetime epic #1442 (#1756 story port, now #2433-#2439, #2216 played check, #2428 factory sales), room panel #2454 (unbuilt: compile and see it in a client), room verbs #3198 (50 room kinds as data, docs/rooms.md; room tests pass; each storey is its own room; every town style and world family fitted with `tools/structures/room_census.py` and `room_fit.py`, fits in `tools/structures/room_fits/`, all 0 off), room rule misreads #3216, themes with no room #3217, out-of-act blocks left in structures #3218.
 
 - [#3156](https://github.com/cybersicilian/exilecraft/issues/3156) — Lock packwiz runs machine-wide: parallel runs corrupted its cache index and `export.sh` panicked.
@@ -212,6 +219,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-11 (Ian): add Draconic Evolution and Re:Avaritia (reverses the 30 Nov call to keep Avaritia out; #1114's singularity calls stand, its machine is now Avaritia's compressor and its cradle is a DE fusion); MC Endgame is rebuilt in our mods, not ported (card), and delves take DCSS vaults as the model for set pieces. Defaults in `docs/progression/design-calls-endgame-1211.md`.
 - **Ores are drawn in vanilla's grammar (2026-12-10).** The 2026-12-09 ore overlays (two or three big stamped shapes with an outline and cast shadow) read as stickers in game. Every ore overlay and Exile Wilderness's tin, echo and enderite ores now use `tools/textures/ore_grains.py`: six to nine small rounded grains lit inside themselves, no outline, so they sit in any host rock. Iron got its own `siderite` ramp so it no longer reads as copper. Sheet: `docs/art/ore-look-vanilla-grammar.png`. Not yet seen in a client (#3128).
 - **Copper fittings stay bright (2026-12-10, #1490).** About 45 copper pieces have no weathered twin. Drawing stages for all of them is a large art job, and cutting them breaks Create Deco's per-metal set. So only copper surfaces patina, and trim, lamps, frames, furniture and rolling stock read as lacquered fittings, as machines already do. Ian can overrule in #3232 (DESIGN-CALLS § the 2026-11-29 wave, call 10).
 - Older long entries: [docs/handoff/decisions-moved-2026-12-10.md](docs/handoff/decisions-moved-2026-12-10.md).

@@ -965,6 +965,66 @@
         }
       ],
       "parent": "route_dragon"
+    },
+    "draconium": {
+      "pillar": "make",
+      "parent": "the_end",
+      "icon": "draconicevolution:draconium_ingot",
+      "title": "Draconium",
+      "description": "Mine draconium in the End and smelt it. It holds charge and throws it: the Energy Core, the crystals and the fusion injectors are made of it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:draconium_ingot",
+          "say": "A draconium ingot"
+        }
+      ],
+      "required": false
+    },
+    "fusion": {
+      "pillar": "make",
+      "parent": "draconium",
+      "icon": "draconicevolution:crafting_core",
+      "title": "Fusion",
+      "description": "Set injectors around a fusion core, lay the ingredients on them and charge it. Each injector tier fuses its own tier of recipe.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:crafting_core",
+          "say": "A fusion crafting core"
+        }
+      ],
+      "required": false
+    },
+    "energy_core": {
+      "pillar": "power",
+      "parent": "draconium",
+      "icon": "draconicevolution:energy_core",
+      "title": "The Energy Core",
+      "description": "Build the Energy Core: a store for the whole grid that grows tier by tier as you build it larger.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:energy_core",
+          "say": "An Energy Core"
+        }
+      ],
+      "required": false
+    },
+    "singularity": {
+      "pillar": "store",
+      "parent": "fusion",
+      "icon": "avaritia:neutron_compressor",
+      "title": "A pure feed",
+      "description": "Feed a Neutronium Compressor 4,096 ingots of one metal, and nothing else, until it closes into that metal's singularity.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "avaritia:singularity",
+          "say": "A singularity"
+        }
+      ],
+      "required": false
     }
   }
 }

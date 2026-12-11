@@ -236,4 +236,8 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
 - [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Live beasts at their lairs: the den's beast.
 - [#1662](https://github.com/cybersicilian/exilecraft/issues/1662) Deeds back into the world turn.
 - [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) Letters answered in play.
+- [#3240](https://github.com/cybersicilian/exilecraft/issues/3240) Haunts: a cleared delve rekindled as a repeatable,
+  deeper run with omens (MC Endgame's loop, `docs/progression/design-calls-endgame-1211.md`).
+- [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) Set pieces: Dungeon Crawl Stone Soup-style vaults,
+  hand-drawn glyph rooms spliced into the layout (Ian, 2026-12-11).
 - [#2391](https://github.com/cybersicilian/exilecraft/issues/2391) A delve's story as a Skald quest cast from its plan.

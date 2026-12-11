@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/enderite"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.enderite",
+  "ingredient": {
+    "tag": "c:ingots/enderite"
+  },
+  "name": "avaritia:enderite",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 3107422,
+  "underlayColor": 2116161
+}

@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/cinderslime"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.cinderslime",
+  "ingredient": {
+    "tag": "c:ingots/cinderslime"
+  },
+  "name": "avaritia:cinderslime",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 14703162,
+  "underlayColor": 10239528
+}

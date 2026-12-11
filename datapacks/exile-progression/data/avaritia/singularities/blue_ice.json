@@ -1,0 +1,10 @@
+{
+  "_comment": "Not a pack metal (design-calls-endgame-1211.md, #1114 call 3): off.",
+  "displayName": "singularity.avaritia.blue_ice",
+  "ingredient": {
+    "item": "minecraft:barrier"
+  },
+  "name": "avaritia:blue_ice",
+  "enabled": false,
+  "recipeEnabled": false
+}

@@ -1,0 +1,187 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+draconicevolution,draconicevolution:*,,item,8,Draconic Evolution content not placed by a later row: Act 8 (the End),,,,keep,,,catch-all; design-calls-endgame-1211.md
+draconicevolution,draconicevolution:overworld_draconium_ore,Draconium Ore,block,-,Not generated: draconium is an End ore (biome modifier set to neoforge:none),,,,cut,datapack,draconicevolution:end_draconium_ore,
+draconicevolution,draconicevolution:nether_draconium_ore,Nether Draconium Ore,block,-,Not generated: draconium is an End ore (biome modifier set to neoforge:none),,,,cut,datapack,draconicevolution:end_draconium_ore,
+draconicevolution,draconicevolution:deepslate_draconium_ore,Deepslate Draconium Ore,block,-,Not generated: draconium is an End ore (biome modifier set to neoforge:none),,,,cut,datapack,draconicevolution:end_draconium_ore,
+draconicevolution,draconicevolution:end_draconium_ore,Ender Draconium Ore,block,8,Generates in the End; Mining 55 with an Act 8 pick,,mining,55,worldgen,none,,
+draconicevolution,draconicevolution:draconium_ingot,Draconium Ingot,item,8,"From End draconium ore, and the Ender Dragon drops draconium dust",,,,keep,,,role: holds and throws charge (material-roles.md)
+draconicevolution,draconicevolution:draconium_dust,Draconium Dust,item,8,"From End draconium ore, and the Ender Dragon drops draconium dust",,,,keep,,,role: holds and throws charge (material-roles.md)
+draconicevolution,draconicevolution:draconium_nugget,Draconium Nugget,item,8,"From End draconium ore, and the Ender Dragon drops draconium dust",,,,keep,,,role: holds and throws charge (material-roles.md)
+draconicevolution,draconicevolution:draconium_block,Draconium Block,block,8,"From End draconium ore, and the Ender Dragon drops draconium dust",,,,keep,,,role: holds and throws charge (material-roles.md)
+draconicevolution,draconicevolution:dragon_heart,Dragon Heart,item,8,Ender Dragon drop,,,,keep,,,wakes draconium at a fusion core
+draconicevolution,draconicevolution:awakened_draconium_ingot,Awakened Draconium Ingot,item,9,"Fusion crafting with a Dragon Heart, draconic injectors",draconicevolution:crafting_core,engineering,65,keep,,,the draconic tier ingredient only
+draconicevolution,draconicevolution:awakened_draconium_dust,Awakened Draconium Dust,item,9,"Fusion crafting with a Dragon Heart, draconic injectors",draconicevolution:crafting_core,engineering,65,keep,,,the draconic tier ingredient only
+draconicevolution,draconicevolution:awakened_draconium_nugget,Awakened Draconium Nugget,item,9,"Fusion crafting with a Dragon Heart, draconic injectors",draconicevolution:crafting_core,engineering,65,keep,,,the draconic tier ingredient only
+draconicevolution,draconicevolution:awakened_draconium_block,Awakened Draconium Block,block,9,"Fusion crafting with a Dragon Heart, draconic injectors",draconicevolution:crafting_core,engineering,65,keep,,,the draconic tier ingredient only
+draconicevolution,draconicevolution:crafting_core,Fusion Crafting Core,block,8,Engineering 55 at the engineering bench; draconium,exile:engineering_bench,engineering,55,gate,datapack,,"fusion crafting: items on injectors around a core (in-world, rule 4)"
+draconicevolution,draconicevolution:basic_crafting_injector,Draconium Fusion Crafting Injector,block,8,Engineering 55,exile:engineering_bench,engineering,55,gate,datapack,,
+draconicevolution,draconicevolution:wyvern_crafting_injector,Wyvern Fusion Crafting Injector,block,8,"Fusion, wyvern core",draconicevolution:crafting_core,engineering,55,keep,,,
+draconicevolution,draconicevolution:awakened_crafting_injector,Draconic Fusion Crafting Injector,block,9,"Fusion, draconic core",draconicevolution:crafting_core,engineering,65,keep,,,
+draconicevolution,draconicevolution:chaotic_crafting_injector,Chaotic Fusion Crafting Injector,block,10,"Fusion, chaotic core (Chaos Guardian shards)",draconicevolution:crafting_core,engineering,75,keep,,,
+draconicevolution,draconicevolution:draconium_core,Draconium Core,item,8,Fusion crafting intermediate,draconicevolution:crafting_core,engineering,55,keep,,,
+draconicevolution,draconicevolution:wyvern_core,Wyvern Core,item,8,Fusion crafting intermediate,draconicevolution:crafting_core,engineering,55,keep,,,
+draconicevolution,draconicevolution:awakened_core,Draconic Core,item,9,Fusion crafting intermediate,draconicevolution:crafting_core,engineering,65,keep,,,
+draconicevolution,draconicevolution:chaotic_core,Chaotic Core,item,10,Fusion crafting intermediate,draconicevolution:crafting_core,engineering,75,keep,,,
+draconicevolution,draconicevolution:wyvern_energy_core,Wyvern Energy Controller,item,8,Fusion crafting intermediate,draconicevolution:crafting_core,engineering,55,keep,,,
+draconicevolution,draconicevolution:draconic_energy_core,Draconic Energy Controller,item,9,Fusion crafting intermediate,draconicevolution:crafting_core,engineering,65,keep,,,
+draconicevolution,draconicevolution:chaotic_energy_core,Chaotic Energy Controller,item,10,Fusion crafting intermediate,draconicevolution:crafting_core,engineering,75,keep,,,
+draconicevolution,draconicevolution:energy_core,Energy Core,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,gate,datapack,,the grid store: grown tier by tier by building it larger
+draconicevolution,draconicevolution:energy_core_stabilizer,Energy Core Stabilizer,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,gate,datapack,,the grid store: grown tier by tier by building it larger
+draconicevolution,draconicevolution:energy_pylon,Energy Pylon,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,gate,datapack,,the grid store: grown tier by tier by building it larger
+draconicevolution,draconicevolution:basic_relay_crystal,Basic Energy Relay Crystal,block,8,Linked charge without wire; bound by hand with the crystal binder,exile:engineering_bench,engineering,55,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:basic_io_crystal,Basic Energy I/O Crystal,block,8,Linked charge without wire; bound by hand with the crystal binder,exile:engineering_bench,engineering,55,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:basic_wireless_crystal,Basic Wireless Energy Crystal,block,8,Linked charge without wire; bound by hand with the crystal binder,exile:engineering_bench,engineering,55,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:wyvern_relay_crystal,Wyvern Energy Relay Crystal,block,8,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,55,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:wyvern_io_crystal,Wyvern Energy I/O Crystal,block,8,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,55,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:wyvern_wireless_crystal,Wyvern Wireless Energy Crystal,block,8,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,55,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:draconic_relay_crystal,Draconic Energy Relay Crystal,block,9,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,65,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:draconic_io_crystal,Draconic Energy I/O Crystal,block,9,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,65,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:draconic_wireless_crystal,Draconic Wireless Energy Crystal,block,9,Linked charge without wire; bound by hand with the crystal binder,draconicevolution:crafting_core,engineering,65,keep,,,a road beside wires and lasers (rule 13)
+draconicevolution,draconicevolution:crystal_binder,Crystal Binder,item,8,Engineering 55,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:flux_gate,Flux Gate,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:fluid_gate,Fluid Gate,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:energy_transfuser,Energy Transfuser,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:entity_detector,Entity Detector,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:entity_detector_advanced,Advanced Entity Detector,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:particle_generator,Particle Generator,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:infused_obsidian,Draconium Infused Obsidian,block,8,Engineering 55; draconium,exile:engineering_bench,engineering,55,keep,,,
+draconicevolution,draconicevolution:placed_item,Placed Item,block,8,Any item set down as a block,,,,keep,,,decor mechanic
+draconicevolution,draconicevolution:wyvern_capacitor,Wyvern Capacitor,item,8,Fusion crafting,draconicevolution:crafting_core,,,keep,,,carried charge for FE gear and implants
+draconicevolution,draconicevolution:draconic_capacitor,Draconic Capacitor,item,9,Fusion crafting,draconicevolution:crafting_core,,,keep,,,carried charge for FE gear and implants
+draconicevolution,draconicevolution:chaotic_capacitor,Chaotic Capacitor,item,10,Fusion crafting,draconicevolution:crafting_core,,,keep,,,carried charge for FE gear and implants
+draconicevolution,draconicevolution:grinder,Mob Grinder,block,8,Engineering 55; a kill room in a box waits for Act 7 (rule 5),exile:engineering_bench,engineering,55,gate,datapack,,
+draconicevolution,mob:draconicevolution:draconic_guardian,,boss,9,"Chaos Island in the outer End: an optional hunt, never an act boss",,,,keep,,,Chaos Guardian; drops the chaos shards that open the chaotic tier
+draconicevolution,mob:draconicevolution:guardian_wither,,mob,9,Summoned by the Chaos Guardian,,,,keep,,,
+draconicevolution,mob:draconicevolution:guardian_crystal,,mob,9,Chaos Island,,,,keep,,,
+draconicevolution,structure:draconicevolution:chaos_island,,structure,9,"Outer End, far out",,,,keep,,,
+draconicevolution,draconicevolution:chaos_crystal,Chaos Crystal,block,9,The Chaos Guardian and its island,,,,keep,,,
+draconicevolution,draconicevolution:chaos_shard,Chaos Shard,item,9,The Chaos Guardian and its island,,,,keep,,,
+draconicevolution,draconicevolution:large_chaos_frag,Large Chaos Fragment,item,9,The Chaos Guardian and its island,,,,keep,,,
+draconicevolution,draconicevolution:medium_chaos_frag,Small Chaos Fragment,item,9,The Chaos Guardian and its island,,,,keep,,,
+draconicevolution,draconicevolution:small_chaos_frag,Tiny Chaos Fragment,item,9,The Chaos Guardian and its island,,,,keep,,,
+draconicevolution,draconicevolution:reactor_core,Draconic Reactor Core,block,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:reactor_stabilizer,Reactor Stabilizer,block,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:reactor_injector,Reactor Energy Injector,block,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:reactor_prt_focus_ring,Reactor Stabilizer Focus Ring,item,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:reactor_prt_in_rotor,Reactor Stabilizer Inner Rotor,item,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:reactor_prt_out_rotor,Reactor Stabilizer Outer Rotor,item,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:reactor_prt_rotor_full,Reactor Stabilizer Rotor Assembly,item,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:reactor_prt_stab_frame,Reactor Stabilizer Frame,item,10,Chaos shards and awakened draconium; Engineering 75,draconicevolution:crafting_core,engineering,75,gate,,,the chaos-fed reactor: a live balance that can explode (rule 13 road beside fission)
+draconicevolution,draconicevolution:chaotic_axe,Chaotic Axe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:chaotic_bow,Chaotic Bow,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:chaotic_chestpiece,Chaotic Chestpiece,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:chaotic_hoe,Chaotic Hoe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:chaotic_pickaxe,Chaotic Pickaxe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:chaotic_shovel,Chaotic Shovel,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:chaotic_staff,Chaotic Staff of Power,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:chaotic_sword,Chaotic Sword,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_axe,Draconic Axe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_bow,Draconic Bow,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_chestpiece,Draconic Chestpiece,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_hoe,Draconic Hoe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_pickaxe,Draconic Pickaxe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_shovel,Draconic Shovel,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_staff,Draconic Staff of Power,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:draconic_sword,Draconic Sword,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:wyvern_axe,Wyvern Axe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:wyvern_bow,Wyvern Bow,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:wyvern_chestpiece,Wyvern Chestpiece,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:wyvern_hoe,Wyvern Hoe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:wyvern_pickaxe,Wyvern Pickaxe,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:wyvern_shovel,Wyvern Shovel,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:wyvern_sword,Wyvern Sword,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,"Tinkers gear; modifiers Shielded, Undying, Linked (hook)",
+draconicevolution,draconicevolution:item_*,,item,-,Cut with the modular gear (rule 6),,,,cut,datapack,"Tinkers modifiers Shielded, Undying, Linked (hook)",every module
+draconicevolution,draconicevolution:module_core,Module Core,item,-,Cut with the modular gear,,,,cut,datapack,Tinkers modifiers (hook),
+draconicevolution,draconicevolution:dislocator,Dislocator,item,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:advanced_dislocator,Advanced Dislocator,item,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:p2p_dislocator,Bound Dislocator (Point-to-Point),item,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:p2p_dislocator_unbound,Un-Bound Dislocator (Point-to-Point),item,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:player_dislocator,Bound Dislocator (Player),item,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:player_dislocator_unbound,Un-Bound Dislocator (Player),item,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:dislocator_pedestal,Dislocator Pedestal,block,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:dislocator_receptacle,Dislocator Receptacle,block,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:dislocation_inhibitor,Dislocation Normalization Field Projector,block,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:portal,Portal,block,-,Cut: teleport items,,,,cut,datapack,"Recall, Outpost Deeds, Exile Portals windows",
+draconicevolution,draconicevolution:magnet,Item Dislocator,item,-,Cut,,,,cut,datapack,exile_core magnet draught (alchemy),
+draconicevolution,draconicevolution:advanced_magnet,Awakened Item Dislocator,item,-,Cut,,,,cut,datapack,exile_core magnet draught (alchemy),
+draconicevolution,draconicevolution:stabilized_spawner,Stabilized Mob Spawner,block,-,Cut: spawners are cut pack-wide (#49),,,,cut,datapack,none (rule),
+draconicevolution,draconicevolution:mob_soul,Soul,item,-,Cut with the stabilized spawner,,,,cut,datapack,none (rule),
+draconicevolution,draconicevolution:disenchanter,Disenchanter,block,-,Cut: no vanilla XP or enchanting table (rule 8),,,,cut,datapack,Apotheosis salvage,
+draconicevolution,draconicevolution:celestial_manipulator,Celestial Manipulator,block,-,Cut: time and weather are the calendar and seasons,,,,cut,datapack,"sereneseasons, calendar",
+draconicevolution,draconicevolution:generator,Generator,block,-,Cut: fuel generators are the earlier grids,,,,cut,datapack,createaddition and Oritech generators (the one fuel table),
+draconicevolution,draconicevolution:draconium_chest,Draconium Chest,block,-,Cut,,,,cut,datapack,AE2 and Storage Drawers,
+draconicevolution,draconicevolution:rain_sensor,Rain Sensor,block,-,Cut,,,,cut,datapack,Exile wiring sensors,
+draconicevolution,draconicevolution:potentiometer,Potentiometer,block,-,Cut,,,,cut,datapack,Exile wiring,
+draconicevolution,draconicevolution:info_tablet,Information Tablet,item,8,Hidden: the Ledger replaces guide books (rule 4),,,,hide,datapack,,
+draconicevolution,draconicevolution:creative_capacitor,Creative Capacitor,item,8,Creative only,,,,hide,datapack,,
+draconicevolution,draconicevolution:creative_op_capacitor,Creative Power Source,block,8,Creative only,,,,hide,datapack,,
+draconicevolution,draconicevolution:structure_block,,block,8,Creative only,,,,hide,datapack,,
+avaritia,avaritia:*,Re:Avaritia (default),item,-,Not placed by a later row: cut,,,,cut,datapack,see design-calls-endgame-1211.md,catch-all; every recipe the jar ships is removed (recipe_rules/avaritia.json)
+avaritia,avaritia:infinity_*,Infinity gear and gadgets,item,-,Cut: no vanilla-style gear (rule 6),,,,cut,datapack,Tinkers Infinity material (#3246),"sword, tools, bow, crossbow, trident, mace, shield, armour, elytra, totem, ring, clock, umbrella, bucket, chest"
+avaritia,avaritia:crystal_*,Crystal gear,item,-,Cut (rule 6),,,,cut,datapack,Tinkers gear,
+avaritia,avaritia:blaze_*,Blaze gear,item,-,Cut (rule 6),,,,cut,datapack,Tinkers gear,
+avaritia,avaritia:neutron_compressor,Neutronium Compressor,block,8,Fusion at a wyvern core: steel plates and draconium,draconicevolution:crafting_core,engineering,55,recipe,datapack,,"the singularity machine (#1114; replaces the AE2 condenser mixin): a pure feed of 4,096 ingots of one metal"
+avaritia,avaritia:singularity,Singularity,item,8,"The compressor, 4,096 ingots of one pack metal; data/avaritia/singularities (40 metals, generated)",avaritia:neutron_compressor,,,recipe,datapack,,"one item, its metal a component; only job: the Starseed (#1114 call 11)"
+avaritia,avaritia:infinity_catalyst,Starseed,item,10,Fused at a chaotic core from one singularity of every metal (exile_core:endgame/starseed),draconicevolution:crafting_core,engineering,75,recipe,datapack,,renamed the Starseed; loaded into the Stellar Cannon to start the Recurrence (#1114). Fusion replaces the cradle of #1114 call 8 (rule 1)
+avaritia,avaritia:infinity_ingot,Infinity Ingot,item,10,"The Recurrence's reward, one per won run",,,,hook,core-hook,,"Tinkers material, trait Endless (#3246)"
+avaritia,avaritia:infinity_nugget,Infinity Nugget,item,-,Cut: the ingot is the reward unit,,,,cut,datapack,avaritia:infinity_ingot,
+avaritia,avaritia:infinity,Infinity Block,item,-,Cut: the ingot is the reward unit,,,,cut,datapack,avaritia:infinity_ingot,
+avaritia,avaritia:extreme_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:nether_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:end_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:sculk_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:compressed_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:double_compressed_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:recipe_generator_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:extreme_smithing_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:extreme_anvil,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
+avaritia,avaritia:neutron_collector,,block,-,"Cut: free matter from a box, and number tiers (rules 2, 5)",,,,cut,datapack,avaritia:neutron_compressor,
+avaritia,avaritia:dense_neutron_collector,,block,-,"Cut: free matter from a box, and number tiers (rules 2, 5)",,,,cut,datapack,avaritia:neutron_compressor,
+avaritia,avaritia:denser_neutron_collector,,block,-,"Cut: free matter from a box, and number tiers (rules 2, 5)",,,,cut,datapack,avaritia:neutron_compressor,
+avaritia,avaritia:densest_neutron_collector,,block,-,"Cut: free matter from a box, and number tiers (rules 2, 5)",,,,cut,datapack,avaritia:neutron_compressor,
+avaritia,avaritia:dense_neutron_compressor,,block,-,"Cut: free matter from a box, and number tiers (rules 2, 5)",,,,cut,datapack,avaritia:neutron_compressor,
+avaritia,avaritia:denser_neutron_compressor,,block,-,"Cut: free matter from a box, and number tiers (rules 2, 5)",,,,cut,datapack,avaritia:neutron_compressor,
+avaritia,avaritia:densest_neutron_compressor,,block,-,"Cut: free matter from a box, and number tiers (rules 2, 5)",,,,cut,datapack,avaritia:neutron_compressor,
+avaritia,avaritia:neutron_pile,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:neutron_nugget,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:neutron_ingot,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:neutron,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:crystal_matrix_ingot,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:crystal_matrix,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:diamond_lattice,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:diamond_lattice_block,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:neutron_gear,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:matter_cluster,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:full_matter_cluster,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:eternal_singularity,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:enhancement_core,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:infinity_upgrade,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:upgrade_smithing_template,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:refined_coal,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:refined_coal_block,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:star_fuel,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:star_fuel_block,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:blaze_cube,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:blaze_cube_block,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:record_fragment,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:side_config_card,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:tesseract,,item,-,Cut: no role once the gear and tables go (rule 11),,,,cut,datapack,none (no job),
+avaritia,avaritia:neutron_ring,,item,-,Cut (rule 6),,,,cut,datapack,Tinkers gear and the accessories pool,
+avaritia,avaritia:neutron_horse_armor,,item,-,Cut (rule 6),,,,cut,datapack,Tinkers gear and the accessories pool,
+avaritia,avaritia:neutron_wolf_armor,,item,-,Cut (rule 6),,,,cut,datapack,Tinkers gear and the accessories pool,
+avaritia,avaritia:cosmic_meatballs,Cosmic Meatballs,item,-,Cut: the kitchen's dishes (rule 1),,,,cut,datapack,food family dishes,
+avaritia,avaritia:ultimate_stew,Ultimate Stew,item,-,Cut: the kitchen's dishes (rule 1),,,,cut,datapack,food family dishes,
+avaritia,avaritia:endless_cake,Endless Cake,item,-,Cut: the kitchen's dishes (rule 1),,,,cut,datapack,food family dishes,
+avaritia,avaritia:endest_pearl,Endest Pearl,item,10,Hidden: a block-eating void toy with no job,,,,hide,datapack,,
+avaritia,mob:avaritia:black_hole_debris,Black Hole Debris,mob,10,Only from the Endest Pearl,,,,hide,datapack,,
+avaritia,avaritia:compressed_chest,,block,-,Cut,,,,cut,datapack,AE2 and Storage Drawers,
+avaritia,avaritia:infinity_chest,,block,-,Cut,,,,cut,datapack,AE2 and Storage Drawers,
+avaritia,avaritia:soul_farmland,Soul Farmland,block,-,Cut,,,,cut,datapack,farmland and soil fertility,
+exile_legends,mechanic:exile_legends:haunts,Haunts,mechanic,2,"A cleared delve, rekindled with a Haunt Lantern (Act 2, silver; Exploration 10)",exile:survey_desk,exploration,10,hook,core-hook,,"MC Endgame's loop rebuilt: repeatable, deeper each clear, omens chosen before entry (#3240)"
+exile_legends,mechanic:exile_legends:set_pieces,Set pieces,mechanic,0,Laid in every delve and Haunt,,,,hook,core-hook,,DCSS-style vaults: hand-drawn glyph rooms spliced into delve layouts (#3241)
+exile_legends,mechanic:exile_legends:omens,Omens,mechanic,2,Dropped by a delve's lord; set into a Haunt Lantern,,,,hook,core-hook,,MC Endgame's aspects as verbs (#3240)
+exile_legends,mechanic:exile_legends:haunt_foes,Magpies and Former Selves,mechanic,2,In Haunts,,,,hook,core-hook,,loot goblins and bandits rebuilt (#3242)
+exile_core,mechanic:exile_core:last_iteration,The last Iteration,mechanic,0,On waking in your pod after a death,,,,hook,core-hook,,MC Endgame's /killer as the pod panel and Bestiary (#3243)
+exile_tinkers,mechanic:exile_tinkers:hollowing,Hollowing,mechanic,2,At a Haunt's heart,,,,hook,core-hook,,MC Endgame's corruption for Apotheosis gear (#3244)
+exile_tinkers,mechanic:exile_tinkers:draconic_modifiers,"Shielded, Undying, Linked",mechanic,8,Fusion crafting at the injector tier,draconicevolution:crafting_core,,,hook,core-hook,,Draconic Evolution's module verbs as Tinkers modifiers (#3245)
+mcendgame,mcendgame:*,MC Endgame,item,-,"Not in the pack: Fabric only (1.21.11, 26.x); rebuilt as Haunts",,,,cut,none,mechanic:exile_legends:haunts,"Ian 2026-12-11 card: rebuild, not port. Its gear, totems and crystal forge are not carried (rules 1, 2, 6)"

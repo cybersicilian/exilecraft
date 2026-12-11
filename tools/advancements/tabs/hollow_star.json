@@ -724,6 +724,34 @@
       "after": [
         "route_landing"
       ]
+    },
+    "draconic_reactor": {
+      "pillar": "power",
+      "icon": "draconicevolution:reactor_core",
+      "title": "A held star",
+      "description": "Build the chaos-fed reactor and keep its field and heat in balance. Let either slip and it leaves a crater.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:reactor_core",
+          "say": "A reactor core"
+        }
+      ],
+      "required": false
+    },
+    "starseed": {
+      "pillar": "make",
+      "icon": "avaritia:infinity_catalyst",
+      "title": "The Starseed",
+      "description": "Fuse one singularity of every metal around a chaotic core into the Starseed. Loaded into the Stellar Cannon after the Archon, it starts the Recurrence.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "avaritia:infinity_catalyst",
+          "say": "The Starseed"
+        }
+      ],
+      "required": false
     }
   }
 }

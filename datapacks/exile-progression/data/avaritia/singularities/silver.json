@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.silver",
+  "ingredient": {
+    "tag": "c:ingots/silver"
+  },
+  "name": "avaritia:silver",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 13003644,
+  "underlayColor": 9062998
+}

@@ -54,7 +54,11 @@
     "exile_frontier:ender_dragon/route_gate",
     "exile_frontier:ender_dragon/route_end",
     "exile_frontier:ender_dragon/route_dragon",
-    "exile_frontier:ender_dragon/route_eclipse"
+    "exile_frontier:ender_dragon/route_eclipse",
+    "exile_frontier:ender_dragon/draconium",
+    "exile_frontier:ender_dragon/fusion",
+    "exile_frontier:ender_dragon/energy_core",
+    "exile_frontier:ender_dragon/singularity"
   ],
   "required": [
     "exile_frontier:ender_dragon/autocraft",

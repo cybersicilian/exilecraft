@@ -1042,6 +1042,36 @@
       "after": [
         "route_lure"
       ]
+    },
+    "awakened": {
+      "pillar": "make",
+      "parent": "dragons_breath",
+      "icon": "draconicevolution:awakened_draconium_ingot",
+      "title": "The heart wakes",
+      "description": "Fuse draconium with the Dragon's heart into awakened draconium, the draconic tier's metal.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:awakened_draconium_ingot",
+          "say": "Awakened draconium"
+        }
+      ],
+      "required": false
+    },
+    "chaos_guardian": {
+      "pillar": "fight",
+      "parent": "outer_end",
+      "icon": "draconicevolution:chaos_shard",
+      "title": "The Chaos Guardian",
+      "description": "Far out in the End, a guardian keeps an island and a crystal. Break its crystals' shields, then the guardian, and take the chaos shards.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "draconicevolution:draconic_guardian",
+          "say": "Slay the Chaos Guardian"
+        }
+      ],
+      "required": false
     }
   }
 }

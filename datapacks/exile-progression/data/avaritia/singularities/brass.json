@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/brass"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.brass",
+  "ingredient": {
+    "tag": "c:ingots/brass"
+  },
+  "name": "avaritia:brass",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 7062982,
+  "underlayColor": 4884874
+}

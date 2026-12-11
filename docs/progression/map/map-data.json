@@ -1350,7 +1350,7 @@
    "material": "Ruby (red corundum)",
    "act": 2,
    "acts": "2",
-   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 7, doped with chromium oxide from nickel ore (#1527). Also the Warlord socket gem",
+   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8, doped with chromium oxide (#1527; furnace and gating still needed). Also the Warlord socket gem",
    "where": "machine, gear",
    "status": "ok (Ian, 2026-12-01)"
   },
@@ -1358,7 +1358,7 @@
    "material": "Sapphire (blue corundum)",
    "act": 2,
    "acts": "2",
-   "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum or white corundum grown from alumina from Act 7 (#1527). Also the Guardian socket gem",
+   "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum (#1516). Also the Guardian socket gem",
    "where": "machine, gear",
    "status": "ok (Ian, 2026-12-01)"
   },
@@ -1497,6 +1497,22 @@
    "role": "Contacts and pivots that never wear: the Bedrock Extractor's drill string turns on an osmium pivot, and the laser receiver's beam contacts are osmium. The opposite of graphite's contacts, which wear (C13). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium",
    "where": "machine",
    "status": "ok (#1507; default from the Mekanism audit, docs/multiblocks.md)"
+  },
+  {
+   "material": "Draconium",
+   "act": 8,
+   "acts": "8",
+   "role": "Holds and throws charge: the Energy Core, the energy crystals and the fusion injectors (Draconic Evolution, End ore only, 2026-12-11). Awakened draconium (the Dragon's heart, Act 9) is the draconic tier's ingredient only. Catalysts stay platinum's, contacts graphite's and osmium's",
+   "where": "machine",
+   "status": "ok (endgame family)"
+  },
+  {
+   "material": "Infinity",
+   "act": null,
+   "acts": "post",
+   "role": "Endless: a Tinkers part that cannot break and never needs repair; the Recurrence's reward, one ingot per won run (Re:Avaritia, 2026-12-11)",
+   "where": "gear",
+   "status": "hook (#3246)"
   },
   {
    "material": "Uranium",
@@ -31836,7 +31852,21 @@
     "gate": "The Warden (Act 6); Engineering 38 at the engineering bench",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Wash ore with gas: raw ore in the gas-wash plant's drum, washed with oxygen, gives three of its metal; at the plant's Act 7 grade, hydrochloric acid gives four.",
+      "materials": [
+       "oxygen"
+      ],
+      "gate": "an Act 6 formed multiblock; oxygen from the electrolysis cell (#2294)",
+      "by": [
+       "exile_core:gas_wash_plant"
+      ],
+      "status": "designed",
+      "issue": "#2340",
+      "notes": "Written, not compiled (chemistry/gaswash/GasWashPlant). Create crushing stays x2 for Acts 1-6; Oritech's chain stays Act 7."
+     }
+    ]
    },
    "7": {
     "verb": "Process electrically: Oritech's FE machines run the third tier of the ore chain (pulverizer, fragment forge, foundry, centrifuge), the assembler winds nickel coils and motors, quartz is reduced to silicon for processors, and the refinery turns crude into plastic.",
@@ -32219,7 +32249,22 @@
     "gate": "Second Starfall (Act 9); Engineering 65",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Ignite and hold a plasma: the fusion reactor's laser port takes an Enderic Laser's charge to light it, and lit it burns tritium that a daylight breeder breeds from lithium while the local sun is up, so the place's latitude and season set the fuel rate.",
+      "materials": [
+       "lithium"
+      ],
+      "gate": "Second Starfall (Act 9); the Enderic Laser (Act 7)",
+      "by": [
+       "exile_core:fusion_reactor",
+       "exile_core:daylight_breeder"
+      ],
+      "status": "designed",
+      "issue": "#2342",
+      "notes": "Written, not compiled (power/fusion). The second Act 9 power road beside CelesTech's star power (rule 13); Oritech keeps fission at Act 8."
+     }
+    ]
    },
    "10": {
     "verb": "Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input.",
@@ -33034,27 +33079,28 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25499,
+   "rows": 25710,
    "byChange": {
-    "keep": 12488,
-    "loot": 547,
-    "cut": 5471,
-    "hide": 2562,
-    "merge": 1227,
+    "keep": 12575,
+    "loot": 548,
+    "cut": 5582,
+    "hide": 2560,
+    "merge": 1228,
     "retag": 52,
-    "recipe": 1709,
+    "recipe": 1712,
     "config": 95,
-    "gate": 873,
-    "hook": 304,
-    "worldgen": 171
+    "gate": 888,
+    "hook": 297,
+    "worldgen": 172,
+    "": 1
    },
    "byActChange": {
     "1": {
-     "keep": 2484,
+     "keep": 2489,
      "merge": 236,
-     "recipe": 435,
-     "hook": 37,
-     "hide": 462,
+     "recipe": 436,
+     "hook": 36,
+     "hide": 460,
      "loot": 62,
      "worldgen": 27,
      "retag": 13,
@@ -33065,8 +33111,8 @@
     "2": {
      "loot": 71,
      "merge": 108,
-     "keep": 1238,
-     "hook": 35,
+     "keep": 1241,
+     "hook": 38,
      "worldgen": 21,
      "recipe": 127,
      "retag": 2,
@@ -33079,7 +33125,7 @@
      "loot": 140,
      "merge": 100,
      "recipe": 203,
-     "keep": 1041,
+     "keep": 1044,
      "worldgen": 17,
      "cut": 5,
      "hide": 104,
@@ -33089,24 +33135,24 @@
      "retag": 1
     },
     "5": {
-     "loot": 85,
-     "keep": 783,
-     "hide": 178,
+     "loot": 86,
+     "keep": 790,
+     "hide": 177,
      "retag": 3,
      "recipe": 93,
      "config": 14,
-     "merge": 48,
+     "merge": 49,
      "gate": 78,
-     "hook": 31,
+     "hook": 27,
      "worldgen": 24
     },
     "8": {
      "loot": 26,
-     "keep": 592,
-     "recipe": 53,
-     "gate": 155,
-     "hide": 153,
-     "worldgen": 23,
+     "keep": 619,
+     "recipe": 55,
+     "gate": 162,
+     "hide": 157,
+     "worldgen": 24,
      "hook": 23,
      "config": 6,
      "merge": 87,
@@ -33114,13 +33160,14 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5415
+     "cut": 5526,
+     "merge": 1
     },
     "0": {
      "hide": 1142,
-     "keep": 4010,
+     "keep": 4019,
      "merge": 475,
-     "hook": 20,
+     "hook": 19,
      "loot": 53,
      "config": 31,
      "retag": 15,
@@ -33130,37 +33177,38 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1200,
-     "merge": 72,
-     "recipe": 170,
+     "keep": 1197,
+     "merge": 71,
+     "recipe": 171,
      "gate": 116,
-     "hide": 252,
+     "hide": 249,
      "loot": 43,
      "worldgen": 20,
-     "hook": 31,
+     "hook": 30,
      "cut": 3,
      "config": 10,
+     "": 1,
      "retag": 10
     },
     "6": {
-     "keep": 385,
+     "keep": 390,
      "retag": 1,
      "loot": 32,
-     "recipe": 46,
+     "recipe": 45,
      "gate": 26,
      "worldgen": 7,
-     "hook": 21,
+     "hook": 19,
      "hide": 14,
      "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 451,
+     "keep": 455,
      "loot": 35,
-     "hide": 141,
-     "recipe": 98,
+     "hide": 139,
+     "recipe": 97,
      "worldgen": 4,
-     "hook": 20,
+     "hook": 18,
      "gate": 46,
      "config": 1,
      "cut": 2,
@@ -33169,7 +33217,7 @@
     },
     "9": {
      "hook": 28,
-     "keep": 231,
+     "keep": 254,
      "recipe": 46,
      "retag": 1,
      "hide": 41,
@@ -33178,12 +33226,12 @@
      "cut": 5
     },
     "10": {
-     "hook": 31,
-     "keep": 73,
-     "gate": 38,
-     "hide": 1,
-     "merge": 1,
-     "recipe": 18
+     "hook": 32,
+     "keep": 77,
+     "gate": 46,
+     "recipe": 19,
+     "hide": 3,
+     "merge": 1
     }
    },
    "byFamilyAct": {
@@ -33305,12 +33353,12 @@
     },
     "depths": {
      "3": 59,
-     "4": 74,
+     "4": 75,
      "5": 87,
      "0": 11,
      "6": 72,
      "2": 61,
-     "8": 42
+     "8": 41
     },
     "dragons": {
      "5": 66,
@@ -33321,6 +33369,13 @@
      "6": 10,
      "4": 5
     },
+    "endgame": {
+     "8": 40,
+     "9": 20,
+     "10": 16,
+     "2": 4,
+     "0": 2
+    },
     "explosives": {
      "1": 7,
      "2": 4,
@@ -33330,8 +33385,8 @@
     "factory-sim": {
      "7": 49,
      "4": 18,
-     "1": 20,
-     "6": 30,
+     "1": 21,
+     "6": 29,
      "3": 24,
      "5": 15,
      "8": 4,
@@ -33341,10 +33396,10 @@
     },
     "fauna": {
      "0": 297,
-     "1": 151,
+     "1": 150,
      "4": 15,
-     "5": 40,
-     "3": 155,
+     "5": 42,
+     "3": 151,
      "8": 13,
      "2": 76,
      "6": 5,
@@ -33365,7 +33420,7 @@
     },
     "food": {
      "1": 461,
-     "3": 634,
+     "3": 632,
      "4": 114,
      "0": 772,
      "8": 72,
@@ -33387,15 +33442,15 @@
     "gear": {
      "1": 216,
      "0": 321,
-     "4": 122,
+     "4": 123,
      "8": 56,
-     "6": 35,
+     "6": 38,
      "5": 63,
      "2": 74,
      "3": 80,
      "10": 16,
-     "7": 34,
-     "9": 40
+     "7": 37,
+     "9": 43
     },
     "goety": {
      "5": 254,
@@ -33443,9 +33498,9 @@
      "10": 55
     },
     "letsdo": {
-     "0": 1509,
+     "0": 1508,
      "1": 402,
-     "4": 9,
+     "4": 10,
      "3": 68,
      "2": 131,
      "8": 2,
@@ -33469,23 +33524,23 @@
     },
     "materials": {
      "0": 50,
-     "3": 40,
+     "3": 39,
      "9": 55,
-     "7": 60,
-     "8": 34,
-     "1": 131,
-     "5": 43,
-     "2": 51,
+     "7": 56,
+     "8": 36,
+     "1": 130,
+     "5": 45,
+     "2": 53,
      "4": 41,
      "6": 4
     },
     "nature": {
-     "0": 585,
+     "0": 592,
      "4": 62,
-     "1": 150,
+     "1": 154,
      "8": 221,
      "2": 55,
-     "3": 39,
+     "3": 40,
      "7": 240,
      "5": 20,
      "6": 5,

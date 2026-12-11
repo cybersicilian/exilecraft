@@ -1,0 +1,10 @@
+{
+  "_comment": "Not a pack metal (design-calls-endgame-1211.md, #1114 call 3): off.",
+  "displayName": "singularity.avaritia.refined_obsidian",
+  "ingredient": {
+    "item": "minecraft:barrier"
+  },
+  "name": "avaritia:refined_obsidian",
+  "enabled": false,
+  "recipeEnabled": false
+}

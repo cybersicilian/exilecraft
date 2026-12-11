@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/knightmetal"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.knightmetal",
+  "ingredient": {
+    "tag": "c:ingots/knightmetal"
+  },
+  "name": "avaritia:knightmetal",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 12151750,
+  "underlayColor": 8473226
+}

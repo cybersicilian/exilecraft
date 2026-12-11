@@ -1,0 +1,62 @@
+{
+  "type": "draconicevolution:fusion_crafting",
+  "catalyst": {
+    "item": "draconicevolution:wyvern_core"
+  },
+  "ingredients": [
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:plates/steel"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:plates/steel"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:plates/steel"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:plates/steel"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:ingots/draconium"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:ingots/draconium"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:ingots/draconium"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "tag": "c:ingots/draconium"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "avaritia:neutron_compressor"
+  },
+  "techLevel": "wyvern",
+  "totalEnergy": 8000000
+}

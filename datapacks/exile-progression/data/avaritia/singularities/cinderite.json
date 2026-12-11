@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/cinderite"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.cinderite",
+  "ingredient": {
+    "tag": "c:ingots/cinderite"
+  },
+  "name": "avaritia:cinderite",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 14181930,
+  "underlayColor": 9914141
+}

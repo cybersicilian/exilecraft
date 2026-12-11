@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/manasteel"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.manasteel",
+  "ingredient": {
+    "tag": "c:ingots/manasteel"
+  },
+  "name": "avaritia:manasteel",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 9137094,
+  "underlayColor": 6376074
+}

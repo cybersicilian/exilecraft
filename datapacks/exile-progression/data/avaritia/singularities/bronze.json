@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/bronze"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.bronze",
+  "ingredient": {
+    "tag": "c:ingots/bronze"
+  },
+  "name": "avaritia:bronze",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 13015403,
+  "underlayColor": 9071434
+}

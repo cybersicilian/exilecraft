@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/nickel"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.nickel",
+  "ingredient": {
+    "tag": "c:ingots/nickel"
+  },
+  "name": "avaritia:nickel",
+  "count": 4096,
+  "timeCost": 240,
+  "overlayColor": 9225835,
+  "underlayColor": 6457930
+}

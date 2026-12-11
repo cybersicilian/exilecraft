@@ -1,0 +1,414 @@
+{
+  "type": "draconicevolution:fusion_crafting",
+  "catalyst": {
+    "item": "draconicevolution:chaotic_core"
+  },
+  "ingredients": [
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:adamant"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:aluminum"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:bellbronze"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:brass"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:bronze"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:cast_iron"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:cinderite"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:cinderslime"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:cloggrum"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:cobalt"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:copper"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:duratium"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:electrum"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:elementium"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:enderite"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:energite"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:forgotten_metal"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:froststeel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:gold"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:iron"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:knightmetal"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:lead"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:lithium"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:manasteel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:netherite"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:nethersteel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:nickel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:platinum"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:prometheum"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:scorchsteel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:silver"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:starsteel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:steel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:terrasteel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:tin"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:titanium"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:tungsten"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:uranium"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:verdigris_alloy"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:zinc"
+        }
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "avaritia:infinity_catalyst"
+  },
+  "techLevel": "chaotic",
+  "totalEnergy": 2000000000
+}
