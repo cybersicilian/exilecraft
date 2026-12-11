@@ -26,6 +26,20 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 public final class TownRooms {
     private TownRooms() {}
 
+    /** How often the ledger is rebuilt, in ticks ({@code DailyTick}). */
+    public static final int EVERY_TICKS = 1200;
+
+    /** Whether every chunk of the town's ground is loaded, so a rebuild sees all of it; until then it keeps the old count. */
+    public static boolean loaded(ServerLevel level, SettlementData.Town town) {
+        int r = SettlementData.TOWN_RADIUS;
+        int minX = town.center.getX() - r, maxX = town.center.getX() + r;
+        int minZ = town.center.getZ() - r, maxZ = town.center.getZ() + r;
+        for (int cx = minX >> 4; cx <= maxX >> 4; cx++)
+            for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++)
+                if (!level.hasChunk(cx, cz)) return false;
+        return true;
+    }
+
     public static void refresh(ServerLevel level, SettlementData.Town town) {
         int r = SettlementData.TOWN_RADIUS;
         int minX = town.center.getX() - r, maxX = town.center.getX() + r;
@@ -33,9 +47,7 @@ public final class TownRooms {
         int minY = Math.max(level.getMinBuildHeight(), town.center.getY() - r);
         int maxY = Math.min(level.getMaxBuildHeight() - 1, town.center.getY() + r);
         // Never replace a complete ledger with an incomplete view of an unloaded town.
-        for (int cx = minX >> 4; cx <= maxX >> 4; cx++)
-            for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++)
-                if (!level.hasChunk(cx, cz)) return;
+        if (!loaded(level, town)) return;
 
         List<BlockPos> doors = new ArrayList<>();
         Set<String> features = new HashSet<>();   // tier features standing on town ground (#29)
@@ -82,7 +94,7 @@ public final class TownRooms {
             HouseScan.House house = HouseScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
             List<HomeScore.HouseRoom> scores = new ArrayList<>();
             List<RoomScan.Room> kept = new ArrayList<>();
-            List<Integer> at = new ArrayList<>();
+            List<Integer> placedAt = new ArrayList<>();
             for (RoomScan.Room room : house.rooms()) {
                 visited.addAll(room.interior());
                 if (room.interior().stream().noneMatch(p -> town.contains(level, new BlockPos(p.x(), p.y(), p.z())))) continue;
@@ -98,10 +110,10 @@ public final class TownRooms {
                 scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0),
                         HomeScore.bedroomProblems(room).isEmpty()));
                 kept.add(room);
-                at.add(placed.size() - 1);
+                placedAt.add(placed.size() - 1);
             }
             for (int j = 0; j < scores.size(); j++) {
-                if (scores.get(j).bed()) bedrooms.add(new Bedroom(at.get(j), kept.get(j).interior(), ownValue(scores, j),
+                if (scores.get(j).bed()) bedrooms.add(new Bedroom(placedAt.get(j), kept.get(j).interior(), ownValue(scores, j),
                         bedsIn(level, kept.get(j))));
             }
         }

@@ -44,7 +44,7 @@ public final class CreditsScreen extends Screen {
 
     private record Row(FormattedCharSequence text, Style style) {}
 
-    public static void init() {
+    public static void register() {
         Credits.onClient(roll -> Minecraft.getInstance().setScreen(new CreditsScreen(roll.lines())));
     }
 
