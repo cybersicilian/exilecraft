@@ -213,6 +213,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- **Ores are drawn in vanilla's grammar (2026-12-10).** The 2026-12-09 ore overlays (two or three big stamped shapes with an outline and cast shadow) read as stickers in game. Every ore overlay and Exile Wilderness's tin, echo and enderite ores now use `tools/textures/ore_grains.py`: six to nine small rounded grains lit inside themselves, no outline, so they sit in any host rock. Iron got its own `siderite` ramp so it no longer reads as copper. Sheet: `docs/art/ore-look-vanilla-grammar.png`. Not yet seen in a client (#3128).
 - Older long entries: [docs/handoff/decisions-moved-2026-12-10.md](docs/handoff/decisions-moved-2026-12-10.md).
 - 2026-12-10 (#1511): nine custom gem bonus types (`exile_tinkers:effect_ward`, `worn_effect`, `by_daylight`, `sight`, `aura`, `calm`, `mount_ward`, `storm_call`, `skill_xp`) in `mods/exile-tinkers/.../bridge/gembonus/`, registered into Apotheosis's `GemBonus.CODEC` at common setup; events in `GemBonuses`, a GameTest each in `GemBonusesGameTest` against test gems in `data/exile_tinkers/gems/test/`. Sight is cut through a new `ExileServices.dampSight` factor read by `Wariness`. **Written unbuilt, never compiled or booted** (no-build rule); the 13 real gems' data is #1509. Only armour slots and the main hand are scanned (Curios not yet).
 
