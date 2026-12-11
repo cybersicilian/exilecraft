@@ -52,6 +52,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CrankStoneSawBlock extends BaseEntityBlock implements Part.Parted {
     public static final MapCodec<CrankStoneSawBlock> CODEC = simpleCodec(CrankStoneSawBlock::new);
     public static final BooleanProperty LOADED = BooleanProperty.create("loaded");
+    /** The trough holds water: its model draws the water over the dry trough (#2707). */
+    public static final BooleanProperty WET = BooleanProperty.create("wet");
     static final String CRANK = "crank", TRAY = "tray", GUIDE = "guide";
     /** As it faces north: the crank on the east side, the tray at the front (north), the rip fence on the west. */
     private static final List<Part> PARTS = List.of(Part.of(CRANK, 14, 4, 3, 16, 15, 13), Part.of(TRAY, 2, 2, 0, 14, 7, 3),
@@ -64,14 +66,14 @@ public class CrankStoneSawBlock extends BaseEntityBlock implements Part.Parted {
 
     public CrankStoneSawBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH).setValue(LOADED, false));
+        registerDefaultState(stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH).setValue(LOADED, false).setValue(WET, false));
     }
 
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(HorizontalDirectionalBlock.FACING, LOADED);
+        b.add(HorizontalDirectionalBlock.FACING, LOADED, WET);
     }
 
     @Override

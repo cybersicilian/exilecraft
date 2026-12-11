@@ -699,10 +699,11 @@
           "texture": "#bed"
         },
         "up": {
-          "texture": "#water"
+          "texture": "#bed"
         }
       },
       "name": "trough"
     }
-  ]
+  ],
+  "_doc_trough": "dry trough; the water is models/block/crank_stone_saw_water.json, shown when wet=true (#2707)"
 }

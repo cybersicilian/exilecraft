@@ -128,6 +128,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             if (mb > 0 && action.execute()) {
                 water += Stone.waterParts(mb);
                 setChanged();
+                showLoad();
             }
             return mb;
         }
@@ -183,6 +184,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         if (Stone.roomMb(water) < Stone.BUCKET_MB) return false;
         water += Stone.waterParts(Stone.BUCKET_MB);
         setChanged();
+        showLoad();
         level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8f, 1.0f);
         return true;
     }
@@ -261,6 +263,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         }
         grit--;
         water -= Stone.CUT_PARTS;
+        showLoad();
         cuts++;
         items.extractItem(BED, 1, false);
         for (ItemStack s : made(made, cuts)) intoTray(s);
@@ -331,13 +334,13 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         if (!left.isEmpty()) Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, left);
     }
 
+    /** The block state shows the bed's stone (loaded) and the trough's water (wet). */
     private void showLoad() {
         if (level == null || level.isClientSide()) return;
         BlockState state = level.getBlockState(worldPosition);   // the level's: air while the saw is being broken
-        boolean loaded = loaded();
-        if (state.hasProperty(CrankStoneSawBlock.LOADED) && state.getValue(CrankStoneSawBlock.LOADED) != loaded) {
-            level.setBlock(worldPosition, state.setValue(CrankStoneSawBlock.LOADED, loaded), 3);
-        }
+        if (!state.hasProperty(CrankStoneSawBlock.LOADED)) return;
+        BlockState shown = state.setValue(CrankStoneSawBlock.LOADED, loaded()).setValue(CrankStoneSawBlock.WET, water > 0);
+        if (shown != state) level.setBlock(worldPosition, shown, 3);
     }
 
     /** Drops everything when the saw is broken. */

@@ -4,18 +4,16 @@ nicer; to help make things more aesthetic"). Merged into the design table by bui
 **Ore overlays.** Every placed ore is one overlay: the mineral alone on a clear ground, laid over whatever rock holds it.
 Seamless Ores already draws each ore as host rock plus `seamlessores:block/<ore>_overlay` (docs/worldgen.md § Ores), so
 one overlay restyles an ore in stone, deepslate, granite and every other country rock at once. Exile Core's `ore_look`
-top pack ships the overlays over Seamless's own and draws the base ore blocks the same way (tools/textures/ore_models.py). Each ore is its
-real mineral's habit, so ores tell apart by shape before colour:
+top pack ships the overlays over Seamless's own and draws the base ore blocks the same way (tools/textures/ore_models.py).
 
-- coal: glossy bedded lenses; iron: rusty hematite nodules in an ochre stain; copper: native copper twigs with
-  malachite spots; gold: flakes in a milky quartz stringer; redstone: sharp rhomb crystals; lapis: mottled lazurite
-  with pyrite and calcite flecks; diamond: octahedra in a dark kimberlite rind; emerald: hexagonal prisms in white
-  calcite; zinc: amber sphalerite tetrahedra; nickel: dull bronze pentlandite grains; Nether quartz: white prisms;
-  Nether gold: loose grains.
-
-Shapes are hand-drawn ASCII ('#' the mineral, '*' a glint on it, '+' and '-' its companion minerals); `mineral` lights
-each grain by vanilla's rule (top-left edge bright, bottom-right edge dark, a clumpy face) and casts a one-pixel shadow
-below and right of it onto the rock, so the grain reads as set into the stone on any host.
+**Vanilla's grammar (redrawn 2026-12-10).** The first pass drew two or three big hand-stamped shapes per face with an
+outline and a cast shadow, and in game they read as stickers (Ian: "oh good lord, the ores look like shit"). Each ore is
+now vanilla's kind of face, drawn by `ore_grains.py`: six to nine small rounded grains spread evenly, lit inside
+themselves from the top-left, sunk into the rock by their own dark lower rim, with no outline. The mineral shows in
+the colour, the grain's habit (coal's bedded lenses, emerald's upright prisms, lapis's larger lumps) and a companion
+speckled through it: rust on iron's siderite, malachite patina on copper, quartz in gold, pyrite in lapis,
+pyrrhotite in nickel. The look was picked best of three (rough edges and shade jitter, smooth, rougher and denser),
+judged beside vanilla on stone and deepslate.
 
 **Geodes** (datapacks/tools/gen_ores.py § GEODES): each metal's vug is lined with its own druse and grows its own
 crystals. The druse is a building stone; the crystals are what the metal comes from.
@@ -24,308 +22,45 @@ from __future__ import annotations
 
 import numpy as np
 
+from ore_grains import grains, paint, speckle
 from pixel_style import N, Canvas, bevel, cells, clumps, rings, stamp
 
 ALL = np.ones((N, N), bool)
 
-
-def _down(m, n=1):
-    return np.roll(m, n, 0)
-
-
-def _right(m, n=1):
-    return np.roll(m, n, 1)
-
-
-def mineral(c: Canvas, m: np.ndarray, ramp: str, seed: int, glint: np.ndarray | None = None, shadow: bool = True):
-    """Draw grains of one mineral: face clumps 2-3, top-left edge 4, bottom-right edge 1, glints 5, and a shadow (0)
-    below and right of each grain where nothing else is drawn yet. Ramps have 6 shades, darkest first."""
-    drawn = c.alpha > 0
-    if shadow:
-        sh = (_down(m) | _right(m)) & ~m & ~drawn
-        c.alpha[sh] = 255
-        c.set(sh, 0, ramp)
-    c.alpha[m] = 255
-    c.set(m, clumps(seed, [2, 3], [1, 2]), ramp)
-    lit = m & (~_down(m) | ~_right(m))          # upper or left neighbour is not this mineral
-    dark = m & (~np.roll(m, -1, 0) | ~np.roll(m, -1, 1)) & ~lit
-    c.set(dark, 1)
-    c.set(lit, 4)
-    if glint is not None:
-        c.set(glint & m, 5)
-
-
-def overlay(art: list[str], seed: int, main: str, plus: str | None = None, minus: str | None = None) -> Canvas:
-    """An ore overlay from a stamp: companions ('+', '-') first so the main mineral's shadow falls on bare rock only."""
-    c = Canvas(main, 0)
-    c.clear(ALL)
-    s = stamp(art)
-    none = np.zeros((N, N), bool)
-    if plus:
-        mineral(c, s.get("+", none), plus, seed + 1)
-    if minus:
-        mineral(c, s.get("-", none), minus, seed + 2, shadow=False)
-    grain = s.get("#", none) | s.get("*", none)
-    mineral(c, grain, main, seed, glint=s.get("*", none))
-    return c
-
-
-COAL = [
-    "................",
-    "................",
-    "..####..........",
-    ".#######*.......",
-    "...#####........",
-    "................",
-    "..........###...",
-    ".........######.",
-    "........#*####..",
-    "..........##....",
-    "................",
-    "...##...........",
-    "..#####.........",
-    ".####*##........",
-    "...###..........",
-    "................",
-]
-IRON = [
-    "................",
-    "..+.............",
-    ".####...........",
-    "######*.........",
-    ".#####......+...",
-    "..###......###..",
-    "..+.......####*.",
-    "..........#####.",
-    "...........###..",
-    "....+...........",
-    "...####.........",
-    "..######*.......",
-    "..#######...+...",
-    "...#####....##..",
-    "....##.....###*.",
-    "............##..",
-]
-COPPER = [
-    "................",
-    ".....#..........",
-    "..#.#...........",
-    "...##.#.....++..",
-    "....###....+++..",
-    ".....#*.....+...",
-    "......##........",
-    "......#.#.......",
-    ".....#...#......",
-    "...........#.#..",
-    "..++........##..",
-    ".+++.......#*...",
-    "..+.......#.##..",
-    "............#...",
-    "................",
-    "................",
-]
-GOLD = [
-    "................",
-    "..........+.....",
-    ".........++#....",
-    "........+++*....",
-    ".......+#+......",
-    "......+++.......",
-    "................",
-    "..##............",
-    ".#*#............",
-    "..#.......+.....",
-    "..........++....",
-    "...........+#...",
-    "..........+#*+..",
-    "...........+++..",
-    "............+...",
-    "................",
-]
-REDSTONE = [
-    "................",
-    "....#...........",
-    "...###..........",
-    "..##*##.........",
-    "...###......#...",
-    "....#......###..",
-    "...........#*#..",
-    "............#...",
-    "................",
-    "..#.............",
-    ".###.....#......",
-    "..#.....###.....",
-    ".......##*##....",
-    "........###.....",
-    ".........#......",
-    "................",
-]
-LAPIS = [
-    "................",
-    "..###...........",
-    ".######.........",
-    ".####-##........",
-    "..#####......##.",
-    "...####.....####",
-    "....##.....##-##",
-    "............###.",
-    "...+............",
-    "..###...........",
-    ".#####-.........",
-    ".######...####..",
-    "..####...######.",
-    "...##+...##-###.",
-    "..........####..",
-    "................",
-]
-DIAMOND = [
-    "................",
-    "...+#+..........",
-    "..+###+.........",
-    "..#*###.........",
-    "..+###+.........",
-    "...+#+......+#+.",
-    "...........+###+",
-    "...........#*##+",
-    "...........+###+",
-    "............+#+.",
-    "................",
-    "......+#+.......",
-    ".....+#*#+......",
-    ".....+###+......",
-    "......+#+.......",
-    "................",
-]
-EMERALD = [
-    "................",
-    "....#...........",
-    "...###..........",
-    "...#*#..........",
-    "...###..........",
-    "...###......#...",
-    "...###.....###..",
-    "..+###+....#*#..",
-    ".++++++....###..",
-    "...........###..",
-    "..........+###+.",
-    "..........+++++.",
-    "................",
-    "......#.........",
-    ".....#*#........",
-    "....++#++.......",
-]
-ZINC = [
-    "................",
-    "....#...........",
-    "...##...........",
-    "..#*#...........",
-    ".####......#....",
-    "..........##....",
-    ".........#*#....",
-    "........#####...",
-    "................",
-    "...#............",
-    "..##.........#..",
-    ".#*#........##..",
-    "####.......#*#..",
-    "..........#####.",
-    "................",
-    "................",
-]
-NICKEL = [
-    "................",
-    "..#.#...........",
-    ".##+##..........",
-    "..#+#*.....#.#..",
-    "...##.....##+#..",
-    "..........#+##..",
-    "...........#*...",
-    "................",
-    "....#.#.........",
-    "...##+##........",
-    "....#+#*........",
-    "...##.#.....#.#.",
-    "...........##+..",
-    "............#*#.",
-    "................",
-    "................",
-]
-NETHER_QUARTZ = [
-    "................",
-    "..##............",
-    "..*##...........",
-    "...###......##..",
-    "....###.....*#..",
-    ".....##....###..",
-    "...........##...",
-    "..........##....",
-    "................",
-    "....##..........",
-    "....*##.....##..",
-    ".....###....*##.",
-    "......##.....##.",
-    "................",
-    "................",
-    "................",
-]
-NETHER_GOLD = [
-    "................",
-    "...##...........",
-    "...#*.......#...",
-    "...........#*...",
-    "......#.........",
-    ".....##.........",
-    "..........##....",
-    ".#........*#....",
-    "................",
-    "....##..........",
-    "....*#......#...",
-    "............##..",
-    "........#.......",
-    ".......#*.......",
-    "..#.............",
-    "................",
-]
-
-# name -> (stamp, seed, mineral ramp, '+' ramp, '-' ramp)
-TIN = [
-    "................",
-    "...#............",
-    "..###.......#...",
-    ".##*##.....###..",
-    "..###.....##*#..",
-    "...#.......###..",
-    "............#...",
-    ".....#..........",
-    "....###.........",
-    "...##*##........",
-    "....###.....#...",
-    ".....#.....###..",
-    "..........##*##.",
-    "..#........###..",
-    ".###........#...",
-    "..#.............",
-]
+# name -> grain habit (ore_grains.grains), main ramp, paint options, companions speckled in: (ramp, share, shade)
 OVERLAYS = {
-    "coal": (COAL, 401, "coal", None, None),
-    "iron": (IRON, 403, "limonite", "ochre_stain", None),
-    "copper": (COPPER, 405, "native_copper", "malachite", None),
-    "gold": (GOLD, 407, "gild", "milky_quartz", None),
-    "redstone": (REDSTONE, 409, "cinnabar", None, None),
-    "lapis": (LAPIS, 411, "lazurite", "milky_quartz", "gild"),
-    "diamond": (DIAMOND, 413, "diamond", "kimberlite", None),
-    "emerald": (EMERALD, 415, "beryl", "milky_quartz", None),
-    "zinc": (ZINC, 417, "sphalerite", None, None),
-    "nickel": (NICKEL, 419, "pentlandite", "pyrrhotite", None),
-    "nether_quartz": (NETHER_QUARTZ, 421, "milky_quartz", None, None),
-    "nether_gold": (NETHER_GOLD, 423, "gild", None, None),
-    "tin": (TIN, 425, "cassiterite", None, None),   # #3129: tin stone's dark resinous grains, in every host rock
+    "coal": dict(seed=401, main="coal", habit=dict(radius=(1.2, 2.0), stretch=(0.8, 1.3), glint=1.0),
+                 lift=1, rim=0),
+    "iron": dict(seed=403, main="siderite", habit=dict(radius=(1.2, 2.0)), rim=0, companions=[("ochre_stain", 0.2, 3)]),
+    "copper": dict(seed=405, main="native_copper", habit=dict(radius=(1.2, 2.0)), companions=[("malachite", 0.2, 3)]),
+    "gold": dict(seed=407, main="gild", habit=dict(count=8, radius=(1.0, 1.7), glint=0.8),
+                 companions=[("milky_quartz", 0.12, 4)]),
+    "redstone": dict(seed=409, main="cinnabar", habit=dict(count=8, radius=(1.0, 1.8), glint=0.8)),
+    "lapis": dict(seed=411, main="lazurite", habit=dict(radius=(1.3, 2.1), glint=0.3), companions=[("gild", 0.05, 4)]),
+    "diamond": dict(seed=413, main="diamond", habit=dict(count=8, radius=(1.0, 1.7), glint=0.9)),
+    "emerald": dict(seed=415, main="beryl", habit=dict(radius=(0.9, 1.5), stretch=(1.4, 0.8), glint=0.9)),
+    "zinc": dict(seed=417, main="sphalerite", habit=dict(count=8, radius=(1.0, 1.8), glint=0.7)),
+    "nickel": dict(seed=419, main="pentlandite", habit=dict(radius=(1.1, 1.9), glint=0.8), lift=-1, rim=0, companions=[("pyrrhotite", 0.25, 2)]),
+    "nether_quartz": dict(seed=421, main="milky_quartz", habit=dict(count=8, radius=(0.9, 1.6), stretch=(0.8, 1.3))),
+    "nether_gold": dict(seed=423, main="gild", habit=dict(count=9, radius=(0.8, 1.3), glint=0.7, spacing=4.0)),
+    "tin": dict(seed=425, main="cassiterite", habit=dict(radius=(1.1, 1.9), glint=0.7), lift=1, rim=0),  # #3129: every host
 }
 
 
+def ore_face(name: str) -> Canvas:
+    """One ore's overlay: its grains on a clear ground."""
+    o = OVERLAYS[name]
+    c = Canvas(o["main"], 0)
+    c.clear(ALL)
+    g = grains(o["seed"], **o["habit"])
+    paint(c, g, o["main"], o["seed"] + 1, lift=o.get("lift", 0), rim=o.get("rim", 1))
+    for i, (ramp, share, shade) in enumerate(o.get("companions", [])):
+        speckle(c, g, ramp, share, shade, o["seed"] + 2 + i)
+    return c
+
+
 def ore_overlay(name: str):
-    art, seed, main, plus, minus = OVERLAYS[name]
-    return lambda: (overlay(art, seed, main, plus, minus), None)
+    return lambda: (ore_face(name), None)
 
 
 # ---------------------------------------------------------------- geode druses (6-shade ramps: 0 seam .. 5 glint)

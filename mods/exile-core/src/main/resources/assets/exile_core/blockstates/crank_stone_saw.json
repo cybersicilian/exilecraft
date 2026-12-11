@@ -1,34 +1,121 @@
 {
-  "variants": {
-    "facing=north,loaded=false": {
-      "model": "exile_core:block/crank_stone_saw"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "loaded": "false"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw"
+      }
     },
-    "facing=north,loaded=true": {
-      "model": "exile_core:block/crank_stone_saw_loaded"
+    {
+      "when": {
+        "facing": "north",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_loaded"
+      }
     },
-    "facing=east,loaded=false": {
-      "model": "exile_core:block/crank_stone_saw",
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "loaded": "false"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw",
+        "y": 90
+      }
     },
-    "facing=east,loaded=true": {
-      "model": "exile_core:block/crank_stone_saw_loaded",
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_loaded",
+        "y": 90
+      }
     },
-    "facing=south,loaded=false": {
-      "model": "exile_core:block/crank_stone_saw",
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "loaded": "false"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw",
+        "y": 180
+      }
     },
-    "facing=south,loaded=true": {
-      "model": "exile_core:block/crank_stone_saw_loaded",
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_loaded",
+        "y": 180
+      }
     },
-    "facing=west,loaded=false": {
-      "model": "exile_core:block/crank_stone_saw",
-      "y": 270
+    {
+      "when": {
+        "facing": "west",
+        "loaded": "false"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw",
+        "y": 270
+      }
     },
-    "facing=west,loaded=true": {
-      "model": "exile_core:block/crank_stone_saw_loaded",
-      "y": 270
+    {
+      "when": {
+        "facing": "west",
+        "loaded": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_loaded",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wet": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_water"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wet": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_water",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wet": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_water",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wet": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/crank_stone_saw_water",
+        "y": 270
+      }
     }
-  }
+  ]
 }
