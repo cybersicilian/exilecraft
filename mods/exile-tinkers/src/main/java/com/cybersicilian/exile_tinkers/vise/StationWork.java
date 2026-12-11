@@ -39,7 +39,7 @@ public final class StationWork implements ItemFitter {
 
     @Override
     public boolean handles(ItemStack held) {
-        return held.getItem() instanceof IModifiable;
+        return held.getItem() instanceof IModifiable && !com.cybersicilian.exile_tinkers.bridge.Hollowing.isHollowed(held);
     }
 
     /**

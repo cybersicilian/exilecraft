@@ -2053,5 +2053,11 @@
   "modifier.exile_tinkers.duskrend_counter.flavor": "Answer every blow",
   "modifier.exile_tinkers.duskrend_counter.description": "With a Duskrend in each hand: hold use to guard, parry the next blow and counter with a dash through the attacker.",
   "item.exile_tinkers.starforge_plate": "Starforge Plate",
-  "item.exile_tinkers.echo_glass": "Echo Glass"
+  "item.exile_tinkers.echo_glass": "Echo Glass",
+  "block.exile_tinkers.haunt_heart": "Haunt Heart",
+  "exile_tinkers.hollowing.badge": "Hollowed",
+  "exile_tinkers.hollowing.outcome.overcap": "Surged Past Cap (+%s%%)",
+  "exile_tinkers.hollowing.outcome.add_socket": "Opened a Socket",
+  "exile_tinkers.hollowing.outcome.strip_affix": "An Affix Was Torn Away",
+  "exile_tinkers.hollowing.outcome.sealed": "Sealed Forever — No Further Changes"
 }
