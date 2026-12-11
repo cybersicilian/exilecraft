@@ -761,9 +761,9 @@
     "sounds": [{"name": "exile_frontier:entity/kaplan/key_pull_1"}]
   },
   "boss.phase_roar": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.phase_roar",
-    "sounds": [{"name": "minecraft:entity.ravager.roar", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/phase_roar_1"}]
   },
   "entity.slag_regent.slag_hiss": {
     "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",

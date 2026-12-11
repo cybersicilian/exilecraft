@@ -1118,5 +1118,15 @@
     "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/2f4b6050-da0f-40d7-82ad-0e1d0b002d28/exile-frontier-entity-selenarch-death.wav"
    }
   ]
+ },
+ "exile_frontier:boss.phase_roar": {
+  "prompt": "a deep beastly war roar of a huge monster, rising then breaking off",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "3fe60ef5-146f-4fea-9a13-a43cfbe6a71e",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/e0b225b4-e304-4c6f-bc9c-03b0b4d06d7f/exile-frontier-boss-phase-roar.wav"
+   }
+  ]
  }
 }
