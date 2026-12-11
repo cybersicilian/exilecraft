@@ -165,6 +165,7 @@ final class RealmSeasons {
                 data.plan(new RealmData.Hamlet(m.site().id().v(), at.x(), at.z()));
             }
         }
+        RealmBeastRaids.onSeason(server, s.turn());   // on-screen beast raids on player-near towns (#1694)
         ExileLegends.LOG.info("A season of the realms turned ({}): {} events, {} told, {} hamlets to raise", s.turn(),
                 s.events().size(), lines.size(), data.hamlets().size());
     }

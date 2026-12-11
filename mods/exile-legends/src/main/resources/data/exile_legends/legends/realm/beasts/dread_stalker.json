@@ -1,0 +1,13 @@
+{
+  "id": "dread_stalker",
+  "dens": ["VOLCANIC", "PEAK"],
+  "ruins": true,
+  "might": 110,
+  "reach": 2,
+  "wakePermille": 6,
+  "raidPermille": 55,
+  "epithet": "epithet.the_cinderbane",
+  "entity": "exile_frontier:slag_raider",
+  "fallback": "minecraft:wither_skeleton",
+  "crown": true
+}

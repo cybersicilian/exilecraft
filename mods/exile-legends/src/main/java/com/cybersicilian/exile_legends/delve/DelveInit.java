@@ -22,7 +22,11 @@ public final class DelveInit {
         RadiantPlaces.init();   // camps and delves for radiant errands (#2726)
         DelveRising.init();     // the dead rise when the living come in (#2346), the trial chambers folded in
         DelveQuests.init();     // each delve's Skald quest cast from its plan (#2391)
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(DelveQuestGameTest.class));
+        DelveBeasts.init();     // live historical beasts at lairs and slaying records (#1694)
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(DelveQuestGameTest.class);
+            e.register(LairBeastsGameTest.class);
+        });
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SetPieceTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> {
             if (e.getLevel() instanceof ServerLevel level && level == level.getServer().overworld()) {

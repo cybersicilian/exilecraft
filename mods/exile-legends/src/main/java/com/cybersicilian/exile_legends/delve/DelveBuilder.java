@@ -651,13 +651,22 @@ public final class DelveBuilder {
     }
 
     /**
-     * The lair. A living beast's cell stays clear for it (live beasts are #1694) and its nest is the floor round it,
-     * skulls at its edge; a slain beast leaves its bones.
+     * The lair (#1694). A living beast's nest is laid round its cell and the named beast itself spawns there carrying
+     * its history; a cleared lair holds its bones and the remains of any hunters who fell in the den.
      */
     private void lair(Cell at, Box b, Content.Lair lair) {
+        DelveData.LairBeast info = DelveData.get(level.getServer()).beast(lair.beast().id().v()).orElse(null);
         if (!lair.alive()) {
             set(at.x(), at.y(), at.z(), Blocks.BONE_BLOCK.defaultBlockState());
             if (at.y() + 1 <= b.max().y()) set(at.x(), at.y() + 1, at.z(), skull(at, NEST + 1));
+            if (info != null && info.heroes() > 0) {
+                for (int[] d : new int[][]{{2, 0}, {-2, 0}, {0, 2}, {0, -2}}) {
+                    Cell k = new Cell(at.x() + d[0], at.y(), at.z() + d[1]);
+                    if (b.contains(k) && !reserved.contains(k)) {
+                        set(k.x(), k.y(), k.z(), skull(k, NEST + 2));
+                    }
+                }
+            }
             return;
         }
         for (int dx = -2; dx <= 2; dx++) {
@@ -676,6 +685,7 @@ public final class DelveBuilder {
                 set(k.x(), k.y(), k.z(), skull(k, NEST));
             }
         }
+        DelveBeasts.spawn(level, pos(at.x(), at.y(), at.z()), planned.site(), lair.beast().id().v(), info);
     }
 
     private BlockState skull(Cell at, int salt) {

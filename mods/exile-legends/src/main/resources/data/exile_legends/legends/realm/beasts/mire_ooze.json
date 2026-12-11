@@ -1,0 +1,13 @@
+{
+  "id": "mire_ooze",
+  "dens": ["MARSH"],
+  "ruins": true,
+  "might": 70,
+  "reach": 1,
+  "wakePermille": 8,
+  "raidPermille": 50,
+  "epithet": "epithet.the_gelbreaker",
+  "entity": "exile_frontier:ooze_regent",
+  "fallback": "minecraft:slime",
+  "crown": false
+}

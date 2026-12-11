@@ -1,0 +1,13 @@
+{
+  "id": "swarm_queen",
+  "dens": ["FLOODPLAIN"],
+  "ruins": true,
+  "might": 80,
+  "reach": 2,
+  "wakePermille": 6,
+  "raidPermille": 60,
+  "epithet": "epithet.the_swarmbane",
+  "entity": "exile_frontier:thrummother",
+  "fallback": "minecraft:bee",
+  "crown": false
+}

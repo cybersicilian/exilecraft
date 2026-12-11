@@ -639,5 +639,17 @@
   "exile_legends.delve.risen.wrath.vengeful": "%s rises in wrath, crying out over %s.",
   "exile_legends.delve.risen.kinship": "%s halts a pace off, knowing one of the faithful or undying. Kneel and speak to lay the dead to rest.",
   "exile_legends.delve.quest.laid": "%s lies still at last. The dead of %s are laid to rest.",
-  "exile_legends.delve.quest.plundered": "%s has been cleared by the sword, and its hoard claimed."
+  "exile_legends.delve.quest.plundered": "%s has been cleared by the sword, and its hoard claimed.",
+  "exile_legends.beast.mire_ooze": "Mire Ooze",
+  "exile_legends.beast.swarm_queen": "Swarm Queen",
+  "exile_legends.beast.brood_mother": "Brood Mother",
+  "exile_legends.beast.dread_stalker": "Dread Stalker",
+  "exile_legends.beast.gleam_consort": "Gleam Consort",
+  "exile_legends.beast.star_wyrm": "Star Wyrm",
+  "epithet.the_gelbreaker": "the Gelbreaker",
+  "epithet.the_swarmbane": "the Swarmbane",
+  "epithet.the_broodbane": "the Broodbane",
+  "epithet.the_cinderbane": "the Cinderbane",
+  "epithet.the_veilbreaker": "the Veilbreaker",
+  "epithet.the_wyrmslayer": "the Wyrmslayer"
 }

@@ -1,0 +1,13 @@
+{
+  "id": "gleam_consort",
+  "dens": ["CRATER", "CAVE"],
+  "ruins": true,
+  "might": 125,
+  "reach": 2,
+  "wakePermille": 5,
+  "raidPermille": 55,
+  "epithet": "epithet.the_veilbreaker",
+  "entity": "exile_frontier:gleam_consort",
+  "fallback": "minecraft:slime",
+  "crown": false
+}

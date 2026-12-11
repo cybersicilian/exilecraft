@@ -43,17 +43,51 @@ public final class DelvePlans {
     public static void keep(MinecraftServer server, StoryWorld w, LedgerNames names, LandSurvey survey,
                             SimService.Spec spec, Prehistory.Ages ages) {
         List<DelvePlanned> made;
+        List<DelveData.LairBeast> beasts;
         try {
             made = make(w, names, survey, spec, ages);
+            beasts = collectBeasts(w, names, made);
         } catch (RuntimeException ex) {
             ExileLegends.LOG.error("The world's delves could not be planned", ex);
             return;
         }
         server.execute(() -> {
             if (!server.isRunning()) return;
-            DelveData.get(server).keep(made);
-            ExileLegends.LOG.info("The world's delves: {} planned", made.size());
+            DelveData data = DelveData.get(server);
+            data.keep(made);
+            data.keepBeasts(beasts);
+            ExileLegends.LOG.info("The world's delves: {} planned ({} lair beasts)", made.size(), beasts.size());
         });
+    }
+
+    /** Resolves each lair beast's kind, name, raid count, wronged houses and fallen hunters while history is in hand (#1694). */
+    public static List<DelveData.LairBeast> collectBeasts(StoryWorld w, LedgerNames names, List<DelvePlanned> delves) {
+        Map<Integer, Integer> raidsByBeast = new HashMap<>();
+        Map<Integer, Integer> heroesBySite = new HashMap<>();
+        for (RealmEvent e : w.history()) {
+            if (e instanceof RealmEvent.BeastRaided br) {
+                raidsByBeast.merge(br.beast().v(), 1, Integer::sum);
+            } else if (e instanceof RealmEvent.PersonDied pd && pd.death() == RealmEvent.Death.BEAST) {
+                e.head().site().ifPresent(s -> heroesBySite.merge(s.v(), 1, Integer::sum));
+            }
+        }
+        Map<Integer, DelveData.LairBeast> out = new HashMap<>();
+        for (DelvePlanned dp : delves) {
+            for (Content c : dp.delve().contents()) {
+                if (!(c instanceof Content.Lair lair)) continue;
+                int id = lair.beast().id().v();
+                if (out.containsKey(id)) continue;
+                w.beast(lair.beast().id()).ifPresent(b -> {
+                    List<String> wronged = b.wronged().stream()
+                            .map(h -> names.name(com.cybersicilian.exile.rules.story.Ref.of(h)))
+                            .toList();
+                    int raids = raidsByBeast.getOrDefault(id, 0);
+                    int heroes = heroesBySite.getOrDefault(b.lair().v(), 0);
+                    out.put(id, new DelveData.LairBeast(id, b.kind(), names.name(lair.beast()), raids, wronged, heroes));
+                });
+            }
+        }
+        return List.copyOf(out.values());
     }
 
     /**

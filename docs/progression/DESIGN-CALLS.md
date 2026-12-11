@@ -13156,3 +13156,14 @@ Arcana bench puts it there), the scroll spends no charge laid on a wand (`CardSo
 `IronsCards.knows`) and is not used up when read by hand (`mixin/compat/irons/KnownScrollKeptMixin` on Iron's
 `Scroll.removeScrollAfterCast`). "Known" reads the learned list itself, not Iron's `isSpellLearned`, which is true for
 every spell that needs no learning. A scroll of a spell you don't know burns and has charges as before.
+
+## Realm history beast roster: side bosses and den beasts, never unique ladder rungs (#1694, 2026-12-11, agent default)
+
+Main-ladder rung bosses (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent, Gale Orrery,
+Warden, Wither, Ender Dragon, Act 9 trio, Selenarch, Reach four, Hollow Star, Kaplan, Echoes, Archon) are one-of-a-kind
+set-piece encounters that pre-history must never kill off or duplicate in random caves. The realm history beast roster
+(`mods/exile-legends/src/main/resources/data/exile_legends/legends/realm/beasts/*.json`) therefore holds only side
+bosses with dens (`mire_ooze` -> Ooze Regent, `swarm_queen` -> Thrummother, `gleam_consort` -> Gleam Consort) and
+crowned regional den beasts (`brood_mother` -> crowned Splinter, `dread_stalker` -> crowned Slag Raider, `star_wyrm` ->
+crowned Sand Swimmer), each with a vanilla entity fallback. Living historical beasts spawn named at their lair delve
+(`DelveBeasts`) and raid player-near towns on-screen after the Wake (`RealmBeastRaids`); slain beasts stay dead.
