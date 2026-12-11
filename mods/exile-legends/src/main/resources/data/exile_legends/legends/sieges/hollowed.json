@@ -1,0 +1,18 @@
+{
+  "name": "Hollowed Siege",
+  "when": "siege",
+  "target": "block",
+  "block": { "id": "#minecraft:banners", "health": 40 },
+  "chance": 0.0,
+  "cooldown_days": 0,
+  "muster": {
+    "budget": [14, 18, 22, 26],
+    "roster": [
+      { "entity": "minecraft:skeleton", "role": "ranged", "points": 2 },
+      { "entity": "minecraft:vindicator", "role": "breacher", "points": 3 },
+      { "entity": "minecraft:zombie", "role": "shield", "points": 2 },
+      { "entity": "minecraft:evoker", "role": "fighter", "points": 5 },
+      { "entity": "minecraft:ravager", "role": "breacher", "points": 8 }
+    ]
+  }
+}

@@ -163,6 +163,8 @@ final class RealmSeasons {
             if (e instanceof RealmEvent.SiteMade m && m.site().kind() == Site.Kind.HAMLET) {
                 LandSurvey.Spot at = survey.at(m.site());
                 data.plan(new RealmData.Hamlet(m.site().id().v(), at.x(), at.z()));
+            } else if (e instanceof RealmEvent.SiegeRaised r) {
+                com.cybersicilian.exile_legends.raids.siege.RealmSieges.raised(server, r, s.after());
             }
         }
         RealmBeastRaids.onSeason(server, s.turn());   // on-screen beast raids on player-near towns (#1694)

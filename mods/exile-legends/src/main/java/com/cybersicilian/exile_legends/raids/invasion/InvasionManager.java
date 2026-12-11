@@ -92,7 +92,13 @@ public final class InvasionManager {
                 data.setDirty();
                 town.ifPresent(t -> alarm(server, t.dimension, l -> CommandDefence.herald(l, h.town(), false)));
             } else if (InvasionPlan.begins(def.get().when(), h.day(), day, townNight(server, town.get()))) { // the town's (#2758)
-                begin(server, data, def.get(), town.get(), day, h.angle(), h.roles());
+                int sw = h.siegeWar(), st = h.siegeTown();
+                if (begin(server, data, def.get(), town.get(), day, h.angle(), h.roles()).isEmpty()
+                        && data.active != null && sw >= 0 && st >= 0) {
+                    data.active.siegeWar = sw;
+                    data.active.siegeTown = st;
+                    data.setDirty();
+                }
             } else if (def.get().landers() && townNight(server, town.get())) {
                 // The Wreckers' herald (#1295): lights over the shore where they will land, the night before, by the
                 // town's own night (#1689).
@@ -202,7 +208,15 @@ public final class InvasionManager {
         ServerLevel level = RaidManager.level(server, t.dimension);
         if (level == null) return Optional.empty();
         if (def.block().isEmpty()) return Optional.of(InvasionTargets.first(level, t.center, def.target())); // #2978
-        return TargetBlocks.find(level, t.center, def.block().get().block());
+        Optional<BlockPos> found = TargetBlocks.find(level, t.center, def.block().get().block());
+        if (found.isPresent() || def.when() != InvasionDefinition.When.SIEGE) return found;
+        // Every town can be besieged (#1910): plant a standing standard at the town centre's surface if none stands.
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                t.center.getX(), t.center.getZ());
+        BlockPos stand = new BlockPos(t.center.getX(), Math.max(level.getMinBuildHeight() + 1, y), t.center.getZ());
+        if (!level.isLoaded(stand)) return Optional.empty();
+        level.setBlockAndUpdate(stand, net.minecraft.world.level.block.Blocks.WHITE_BANNER.defaultBlockState());
+        return Optional.of(stand);
     }
 
     /**
@@ -219,6 +233,17 @@ public final class InvasionManager {
         if (fit.isEmpty()) return false;
         herald(server, data, def.get(), fit.get(RNG.nextInt(fit.size())), ChronicleData.day(server));
         return true;
+    }
+
+    /** Heralds an on-screen realm siege carrying its {@code siegeWar} and {@code siegeTown} ids (#1910). */
+    public static void heraldSiege(MinecraftServer server, InvasionData data, InvasionDefinition def,
+                                   SettlementData.Town town, long day, int siegeWar, int siegeTown) {
+        herald(server, data, def, town, day);
+        if (data.herald != null) {
+            InvasionData.Herald h = data.herald;
+            data.herald = new InvasionData.Herald(h.id(), h.town(), h.day(), h.angle(), h.roles(), siegeWar, siegeTown);
+            data.setDirty();
+        }
     }
 
     /**
@@ -336,7 +361,7 @@ public final class InvasionManager {
         int last = InvasionPlan.lastWave(def.get().waveCount(), a.stopAt);
         InvasionPlan.Step step = InvasionPlan.step(a.wavesSent, last, a.fieldPoints(),
                 a.lastWavePoints, now - a.lastWaveTick, a.alive.size() + com.cybersicilian.exile_legends.raids.Eruptions.pending(a.runId),
-                a.killedPoints, a.sentPoints, day, a.startDay);
+                a.killedPoints, a.sentPoints, day, a.startDay, def.get().when() == InvasionDefinition.When.SIEGE);
         switch (step) {
             case NEXT_WAVE -> sendWave(level, a, def.get(), center, now);
             case WON, LOST, FADED -> {
@@ -428,12 +453,25 @@ public final class InvasionManager {
                 64F, 1F, net.minecraft.core.particles.ParticleTypes.SMOKE, 6);
     }
 
+    /** Ends the active invasion with {@code how}; public for GameTests (#1910). */
+    public static void finish(MinecraftServer server, InvasionData data, InvasionPlan.Step how, long day) {
+        if (data.active != null) end(server, data, how, day);
+    }
+
     private static void end(MinecraftServer server, InvasionData data, InvasionPlan.Step how, long day) {
         InvasionData.Active a = data.active;
         data.active = null;
         data.lastEnded.put(a.id, day);
         InvasionAftermath.ended(data, a, how); // its record at the town: a win makes the repeat bigger (#1909)
         data.setDirty();
+        if (a.isSiege() && (how == InvasionPlan.Step.WON || how == InvasionPlan.Step.LOST)) {
+            com.cybersicilian.exile_core.api.ExileServices.sim().deed(
+                    "siege:" + a.siegeWar + ":" + a.siegeTown,
+                    new com.cybersicilian.exile.rules.realm.world.SiegeOutcome(
+                            new com.cybersicilian.exile.rules.realm.model.Ids.WarId(a.siegeWar),
+                            new com.cybersicilian.exile.rules.realm.model.Ids.TownId(a.siegeTown),
+                            how == InvasionPlan.Step.LOST));
+        }
         TownPace pace = TownPace.get(server);
         pace.blow(a.town, Blow.INVASION, a.id); // the rest starts when it ends
         if (how == InvasionPlan.Step.LOST) pace.hurt(a.town, PaceHooks.SACKED);
