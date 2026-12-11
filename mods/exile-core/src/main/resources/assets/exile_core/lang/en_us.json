@@ -1579,7 +1579,7 @@
   "exile_core.ledger.no_effects": "No effects.",
   "exile_core.ledger.cure.restorative_flask": "Cured by a restorative flask.",
   "exile_core.ledger.cure.good_home_bed": "Cured by sleeping in a good home.",
-  "exile_core.ledger.cure.medicinal_dish": "Cured by a medicinal dish.",
+  "exile_core.ledger.cure.medicinal_dish": "Cured by a medicinal dish: any dish a Remedy Cook made.",
   "exile_core.ledger.cure.town_healer": "Cured by a town healer.",
   "exile_core.ledger.cure.iodine_draught": "Cured by an iodine draught.",
   "exile_core.ledger.cure.sealed_room_bed": "Cured by sleeping in a sealed room.",

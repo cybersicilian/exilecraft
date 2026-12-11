@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Food;
+import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.body.Treatments;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -20,7 +21,8 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
  * <ul>
  *   <li>Big Pot: a cooking pot meal its cook holds the perk for serves four ({@link #bigPot}, from the pot's mixin).</li>
  *   <li>Remedy Cook: a dish the holder cooks at the kitchen is a remedy ({@link #REMEDY_KEY}); eaten, it splints the
- *       eater's neediest limb, settles a turning stomach (nausea, food hunger) and warms off any frost.</li>
+ *       eater's neediest limb, settles a turning stomach (nausea, food hunger), warms off any frost, and is the
+ *       medicinal dish that cures infection ({@code Sickness.Cure.MEDICINAL_DISH}, #80).</li>
  *   <li>Banquet: a dish the holder eats counts as variety for every player eating with them, within {@link #TABLE}
  *       blocks.</li>
  * </ul>
@@ -64,9 +66,10 @@ public final class CookingPerks {
         if (ExileSkills.has(p, BANQUET)) share(p, food);
     }
 
-    /** A remedy dish: splint, settle, warm. */
-    private static void mend(ServerPlayer p) {
+    /** A remedy dish: splint, settle, warm, and cure an infected wound (the medicinal dish, #80). */
+    static void mend(ServerPlayer p) {
         ExileBody.treatNeediest(p, Treatments.Treatment.SPLINT);
+        ExileBody.cure(p, Sickness.Cure.MEDICINAL_DISH);
         p.removeEffect(MobEffects.CONFUSION);
         p.removeEffect(MobEffects.HUNGER);
         p.setTicksFrozen(0);

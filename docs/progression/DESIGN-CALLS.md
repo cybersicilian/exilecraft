@@ -12496,3 +12496,12 @@ data room in `room_types.json` with one verb through the room-verb table (#3198)
   Room is an Act 0 room type that needs a rod holder, so a fisher's loft can only read as one with it; the holders
   are the fisher's fixtures. If breaking one hands an early player the block, the fix belongs to the room type or the
   block's drop, not the town: #3314.
+
+## Infection's medicinal dish is the remedy dish (#80, #98, 2026-12-11)
+
+1. **A Remedy Cook's dish cures infection.** #80 left infection's cure, "a medicinal dish", waiting on a dish property
+   (core-a2 item 1). The Remedy Cook perk now marks every dish its holder makes at a kitchen (`CookingPerks.REMEDY_KEY`),
+   so that mark is the property. Options: (a) any remedy dish cures infection; (b) a new medicinal-dish tag of chosen
+   recipes. Applied: (a). The perk already splints, settles and warms, so curing the wound's infection is the same verb
+   (mend), Cooking keeps the cure (another system than the wound, as every sickness's cure is), and no second list of
+   dishes appears. `CookingPerks.mend` calls `ExileBody.cure(MEDICINAL_DISH)`; `RemedyDishGameTest` covers it.
