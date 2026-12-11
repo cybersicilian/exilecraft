@@ -1,0 +1,30 @@
+{
+  "type": "apotheosis:gem",
+  "min_purity": "flawed",
+  "weights": {
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "attribute": "apothic_attributes:current_hp_damage",
+      "operation": "add_value",
+      "values": {
+        "flawed": 0.06,
+        "normal": 0.078,
+        "flawless": 0.096,
+        "perfect": 0.12
+      }
+    }
+  ]
+}

@@ -47,7 +47,7 @@
       "parent": "sow",
       "icon": "vinery:red_grape",
       "title": "The vineyard",
-      "description": "Pick grapes off a vine and press them into grape juice.",
+      "description": "Pick grapes off a vine, put them in a grapevine pot and stomp them into juice.",
       "criteria": [
         {
           "kind": "have",
@@ -55,9 +55,9 @@
           "say": "Grapes"
         },
         {
-          "kind": "have",
-          "match": "vinery:red_grapejuice|vinery:white_grapejuice|vinery:red_savanna_grapejuice|vinery:white_savanna_grapejuice",
-          "say": "Grape juice"
+          "kind": "hint",
+          "trigger": "exile_core:stomp",
+          "say": "Stomp grapes into juice"
         }
       ]
     },

@@ -1,0 +1,34 @@
+{
+  "type": "apotheosis:gem",
+  "min_purity": "flawed",
+  "weights": {
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "attribute": "apothic_attributes:overheal",
+      "operation": "add_value",
+      "values": {
+        "flawed": 0.15,
+        "normal": 0.195,
+        "flawless": 0.24,
+        "perfect": 0.3
+      }
+    }
+  ]
+}

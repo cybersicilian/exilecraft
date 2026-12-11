@@ -1,0 +1,43 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:sight",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "apotheosis:helmet",
+          "apotheosis:chestplate",
+          "apotheosis:leggings",
+          "apotheosis:boots"
+        ]
+      },
+      "values": {
+        "cracked": 0.03,
+        "chipped": 0.0525,
+        "flawed": 0.075,
+        "normal": 0.0975,
+        "flawless": 0.12,
+        "perfect": 0.15
+      }
+    }
+  ]
+}

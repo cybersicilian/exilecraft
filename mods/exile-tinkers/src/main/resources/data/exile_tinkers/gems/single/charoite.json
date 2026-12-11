@@ -1,0 +1,35 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:aura",
+      "gem_class": "apotheosis:helmet",
+      "effect": "minecraft:strength",
+      "targets": "tamed",
+      "on_hurt": false,
+      "radius": 12,
+      "values": {
+        "cracked": 0,
+        "chipped": 0,
+        "flawed": 0,
+        "normal": 0,
+        "flawless": 0,
+        "perfect": 1
+      }
+    }
+  ]
+}

@@ -55,6 +55,7 @@ public final class GemBonuses {
         GemBonus.CODEC.register(id("mount_ward"), MountWardBonus.CODEC);
         GemBonus.CODEC.register(id("storm_call"), StormCallBonus.CODEC);
         GemBonus.CODEC.register(id("skill_xp"), SkillXpBonus.CODEC);
+        GemBonus.CODEC.register(id("resonant"), ResonantBonus.CODEC);
         ExileXp.boost(GemBonuses::skillXpFactor);
         ExileServices.dampSight(GemBonuses::sightFactor);
     }

@@ -1,0 +1,41 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "apotheosis:helmet",
+          "apotheosis:chestplate",
+          "apotheosis:leggings",
+          "apotheosis:boots"
+        ]
+      },
+      "attribute": "minecraft:generic.burning_time",
+      "operation": "add_multiplied_total",
+      "values": {
+        "cracked": -0.05,
+        "chipped": -0.0875,
+        "flawed": -0.125,
+        "normal": -0.1625,
+        "flawless": -0.2,
+        "perfect": -0.25
+      }
+    }
+  ]
+}

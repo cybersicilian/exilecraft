@@ -1031,6 +1031,8 @@
   "subtitles.exile_frontier.boss.mossback.vent_rattle": "Vent rattles",
   "subtitles.exile_frontier.boss.mossback.vent_burst": "Steam bursts",
   "subtitles.exile_frontier.boss.mossback.death": "Mossback Engine dies",
+  "exile_frontier.credits.iteration": "Iteration %s",
+  "exile_frontier.scene.archon.say": "Eleven woke. I only slept.",
   "exile_frontier.adv.above_the_sky.root": "Above the Sky",
   "exile_frontier.adv.above_the_sky.root.desc": "Cross to the outer End islands, build a crewed rocket, reach orbit and the Moon, and kill the three war engines.",
   "exile_frontier.adv.above_the_sky.dragons_breath": "The dragon's breath",
@@ -3151,7 +3153,5 @@
   "betteradvancements.criterion.exile_frontier:wither/route_skulls.after": "After: Find the Tithe Court",
   "exile_frontier.adv.wither.route_wither": "The Wither falls",
   "exile_frontier.adv.wither.route_wither.desc": "Core step 25 of 25. Any one way does it: The Wither (The Wither).",
-  "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither",
-  "exile_frontier.credits.iteration": "Iteration %s",
-  "exile_frontier.scene.archon.say": "Eleven woke. I only slept."
+  "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither"
 }

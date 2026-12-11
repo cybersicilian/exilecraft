@@ -25,8 +25,8 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "furniture:terrarium",
+        "trigger": "exile_core:room",
+        "match": "terrarium",
         "count": 1
       }
     }

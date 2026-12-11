@@ -1,0 +1,37 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:worn_effect",
+      "gem_class": "apotheosis:helmet",
+      "effect": "minecraft:night_vision",
+      "when": "always",
+      "values": {
+        "cracked": 0,
+        "chipped": 0,
+        "flawed": 0,
+        "normal": 0,
+        "flawless": 0,
+        "perfect": 0
+      }
+    }
+  ]
+}
