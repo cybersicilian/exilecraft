@@ -244,11 +244,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 11:12 MST** · me · `h-ee9f5d` — Corrected Glow Coat verification status and reopened #1596; terrain emission is implemented but not visually verified. **Next:** Compile and run the paint tour at night with Iris and Exile Lantern; capture painted stone and glass and check bloom.
 - **2026-12-11 10:52 MST** · me · `h-c656a5` — Rechecked #1408: Reach hazard, alloy and focus criteria still lack real content IDs and triggers; generation and route walk pass. **Next:** After Reach redraft #2286 and content #52, #1076, #736 and #558 land, add the per-Reach criteria and rerun the ID audit and runtime checks.
 - **2026-12-11 08:27 MST** · local-agent-mode-eng-journal · `h-154ea7` — Boss work, all uncompiled (no-build rule). **Next:** Compile when Ian allows Gradle; then the rest of each slice 2 (each issue's last comment lists it), and #3093–#3096, #3099, #3000, #3149.
 - **2026-12-11 08:25 MST** · me · `h-81aedc` — Added initial DF yardstick and synthetic XML test for #1665. **Next:** Obtain a real Legends export with Ian approval for any DF download; validate schema and comparison, then file confirmed gaps as realm issues.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 07:24 MST** · codex-mcp-client · `h-0874b8` — Verified all 18 dye plants reach their assigned brews; changed Starwort from spell power to mana restoration and added a saved-road coverage check. **Next:** Alchemy gameplay verification remains on #1955; no game was launched.
 <!-- /composite:deltas -->
 
