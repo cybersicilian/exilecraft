@@ -1,5 +1,5 @@
 {
-  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7), Core's tannin and Iron's common ink (iron-gall, #1124); the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Salt keeps its own sources (rule 1); alum is made here from clay, sulfur and potash (#1404); saltpeter is made here, from night soil and potash (#1651) or the Guano Caves' guano and potash (#3384); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
+  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7), Core's tannin and Iron's common ink (iron-gall, #1124); the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Salt keeps its own sources (rule 1); alum is made here from clay, sulfur and potash (#1404); saltpeter is made here, from night soil and potash (#1651); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
   "exile_core:lab/potash": {
     "result": {
       "item": "chemlib:potassium_carbonate_dust",
@@ -33,34 +33,6 @@
     "ingredients": [
       {
         "item": "exile_core:night_soil",
-        "count": 2
-      },
-      {
-        "item": "chemlib:potassium_carbonate_dust"
-      }
-    ],
-    "needs": [
-      "tub",
-      "heat"
-    ],
-    "ring": 3,
-    "seconds": 25,
-    "calories": 15,
-    "first_xp": 30,
-    "perks": {
-      "chemistry.quick_leach": "half_time"
-    },
-    "xp": 4
-  },
-  "exile_core:lab/saltpeter_from_guano": {
-    "_note": "Saltpetre from the Guano Caves' bat roosts (#3384, #1669): guano is richer in nitrates than night soil, so one leaching of two guano and a potash makes two. Leached in the tub's water and crystallised over the fire, as the nitre bed.",
-    "result": {
-      "item": "chemlib:potassium_nitrate_dust",
-      "count": 2
-    },
-    "ingredients": [
-      {
-        "item": "alexscaves:guano",
         "count": 2
       },
       {

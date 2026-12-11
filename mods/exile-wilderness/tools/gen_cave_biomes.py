@@ -10,9 +10,8 @@ without the dripstone (biomegen.derive_steps), so the global feature order stays
 floors and ceilings are vegetation patches appended to the vegetal step, as lush caves' moss is. Blocks from another
 mod (Alex's Caves' guano, Meadow's salt) join by a biome modifier guarded by mod_loaded.
 
-What each gives: guano leaches to saltpetre in the Chemist's tub and feeds soil (#3384, Exile Core's hand_chemistry
-and soil data); the brine pools count as seawater for Exile Core's salt pan (#3385). Calcite stands in for the selenite
-crystal until it is drawn (#3383). Terralith's eleven cave biomes are placed beside these (#3386, TerraBlenderCompat).
+What stands in until its issue lands: the selenite crystal and plaster (#3383), guano to saltpetre (#3384), brine salt
+(#3385). Terralith's eleven cave biomes and their placement under the surface they suit are #3386.
 
 Check an export with tools/worldgen/cave_volume.py.
 """
@@ -108,8 +107,8 @@ cave("selenite_caves", "Selenite Caves", 1.2, 0.0,
       UNDERGROUND: [ore("selenite_gypsum", "calcite", 33, 6)]})
 
 cave("guano_caves", "Guano Caves", 1.0, 0.9,
-     # Bat roosts: many bats, and the floors deep in their guano (Alex's Caves' guano block and layer; guano leaches
-     # to saltpetre, #3384).
+     # Bat roosts: many bats, and the floors deep in their guano (Alex's Caves' guano block and layer, #3384 for the
+     # saltpetre).
      {VEGETAL: [patch("guano_damp", mix(coarse_dirt=2, mud=1), NOTHING, 0.0, count=30)]},
      ambient=[mob("minecraft:bat", 60, 8, 12)],
      extra=[("guano_caves_alexscaves", "alexscaves", "vegetal_decoration",
@@ -118,7 +117,7 @@ cave("guano_caves", "Guano Caves", 1.0, 0.9,
 
 cave("brine_caves", "Brine Caves", 0.8, 0.8,
      # Pools of brine in calcite basins (waterlogged patches, as lush caves' clay pools); halite in the walls where
-     # Meadow's alpine salt ore is; a salt pan by a pool leaves salt (#3385).
+     # Meadow's alpine salt ore is (#3385 for the salt itself).
      {VEGETAL: [patch("brine_pools", mix(calcite=3, diorite=1), NOTHING, 0.0, count=50, wet=True)]},
      extra=[("brine_caves_meadow", "meadow", "underground_ores",
              [ore("brine_halite", "meadow:alpine_salt_ore", 17, 10, cond=guarded("meadow"))])])
@@ -139,8 +138,6 @@ for name, c in C.items():
     for tag in ["minecraft:is_overworld", "c:is_cave", "c:is_underground"]:
         merge_tag("worldgen/biome", tag, [i(name)])
     lang[f"biome.{NS}.{name}"] = c["title"]
-# The Brine Caves' pools are brine: Exile Core's salt pan leaves salt from them as from seawater (#3385).
-merge_tag("worldgen/biome", "exile_core:salt_water", [i("brine_caves")])
 merge_lang(lang)
 
 # The Lens can't fly to a cave biome by @biome from the air reliably, so the tour locates each and looks from inside.

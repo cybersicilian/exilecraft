@@ -35,7 +35,6 @@
     { "items": "chemlib:hydroxylapatite", "add": [0.0, 0.35, 0.0], "ph": 0.1, "radius": 0, "replaces_bonemeal": true },
     { "items": "chemlib:potassium_carbonate_dust", "add": [0.0, 0.0, 0.35], "ph": 0.3, "radius": 0, "replaces_bonemeal": true },
     { "items": ["chemlib:potassium_nitrate_dust", "#c:dusts/saltpeter"], "add": [0.3, 0.0, 0.15], "radius": 0, "replaces_bonemeal": true },
-    { "items": "alexscaves:guano", "add": [0.3, 0.25, 0.05], "radius": 0, "replaces_bonemeal": true },
     { "items": "chemlib:ammonia", "add": [0.5, 0.0, 0.0], "ph": -0.2, "radius": 1, "replaces_bonemeal": true },
     { "items": "chemlib:calcium_oxide_dust", "add": [0.0, 0.0, 0.0], "ph": 1.0, "radius": 1, "replaces_bonemeal": true },
     { "items": "chemlib:calcium_hydroxide_dust", "add": [0.0, 0.0, 0.0], "ph": 0.8, "radius": 1, "replaces_bonemeal": true }
