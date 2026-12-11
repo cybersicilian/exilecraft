@@ -526,3 +526,5 @@ quark,quark:black_framed_glass_pane,Stained framed glass pane,block,1,Merged int
 quark,mechanic:quark_double_door_opening,Double door opening,mechanic,-,Off,,,,cut,config,Double Doors (double-doors),"Rule 1: Double Doors opens pairs of doors, gates and trapdoors, Macaw's included"
 supplementaries,supplementaries:bunting,Buntings,block,0,Flax or wool at the loom,exile:loom,tailoring,1,keep,none,,verb: placed: hung on ropes (code)
 quark,quark:*_furnace,Variant furnaces,block,-,Cut: see replaced_by,,,,cut,datapack,exile_core:kiln_hatch,"Rule 3: the vanilla furnace is cut for the kiln hatch (#410) and #exile_core:retired_furnaces keeps these cold, so a crafted one never lit; their recipes go too (content pass 2026-11-30)"
+quark,mechanic:quark_food_tooltips,Food tooltips,mechanic,-,Off,,,,cut,config,AppleSkin (appleskin),"Rule 1: AppleSkin draws food values in the tooltip; Quark's was a second row of shanks plus a saturation word"
+quark,mechanic:quark_fuel_time_tooltips,Fuel time tooltips,mechanic,-,Off,,,,cut,config,exile_core fuel line,"Rule 1: Exile Core's fuel tooltip gives burn energy; Quark's was a second figure"

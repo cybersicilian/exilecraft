@@ -183,3 +183,12 @@
 	Pipes = false
 	# Keeping items on death is the gravestone mod.
 	"Totem Of Holding" = false
+
+[client]
+
+	[client.improved_tooltips]
+		# Food values are AppleSkin's (kept, design-calls-mod-wave-1129f #6); Quark's row drew a second set of shanks
+		# and a "Light Meal" line on every food. One food tooltip.
+		"Food Tooltips" = false
+		# Burn time is Exile Core's fuel line (fire/client/FuelTooltip, in joules); Quark's would be a second figure.
+		"Fuel Time Tooltips" = false

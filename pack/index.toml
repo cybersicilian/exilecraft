@@ -626,7 +626,7 @@ hash = "aaf041e8e850e89e7b90a6c4287fbac49bb9caaef644b993eca5c96df8633aa7"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "abe831eff923acbdb5050da91d04e1fc8a56ef16e778be811baae5aa29b55e8b"
+hash = "c57677c5d70c93752c97c4d6297febbbfa5c67c3e174278f70f872453c903d05"
 
 [[files]]
 file = "config/railways-server.toml"

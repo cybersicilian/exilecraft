@@ -51,6 +51,12 @@ public record IconLine(List<Piece> pieces) implements TooltipComponent {
         /** An icon with its figure over its lower right corner, as a stack's count is; none at 1 or less. */
         static Piece counted(Piece icon, int count) { return count > 1 ? new Counted(icon, count) : icon; }
 
+        /** A periodic-table chip: {@code text} on a tile of {@code rgb}, in black or white, whichever reads. */
+        static Piece chip(String text, int rgb) { return new Chip(text, rgb & 0xFFFFFF); }
+
+        /** A pip meter: {@code filled} of {@code total} pips lit in {@code argb}, the rest dim (a gauge in place of a word). */
+        static Piece meter(int filled, int total, int argb) { return new Meter(filled, total, argb); }
+
         /** The dim "Alt" that ends a line whose icons a player may want named. */
         static Piece hint() { return text("Alt", HINT); }
     }
@@ -114,6 +120,40 @@ public record IconLine(List<Piece> pieces) implements TooltipComponent {
 
         @Override
         public void draw(GuiGraphics g, Font font, int x, int y) { g.drawString(font, text, x, y, color, true); }
+    }
+
+    private record Chip(String text, int rgb) implements Piece {
+        @Override
+        public int width(Font font) { return font.width(text) + 3; }
+
+        @Override
+        public int height() { return TEXT_H + 1; }
+
+        @Override
+        public void draw(GuiGraphics g, Font font, int x, int y) {
+            g.fill(x, y, x + width(font), y + height(), 0xFF000000 | rgb);
+            int r = rgb >> 16 & 0xFF, gr = rgb >> 8 & 0xFF, b = rgb & 0xFF;
+            boolean light = (r * 299 + gr * 587 + b * 114) / 1000 >= 140;
+            g.drawString(font, text, x + 2, y + 1, light ? 0xFF101010 : 0xFFFFFFFF, false);
+        }
+    }
+
+    private record Meter(int filled, int total, int argb) implements Piece {
+        private static final int PIP_W = 3, PIP_H = 6, DIM = 0xFF3A3A3A;
+
+        @Override
+        public int width(Font font) { return total * (PIP_W + 1) - 1; }
+
+        @Override
+        public int height() { return PIP_H; }
+
+        @Override
+        public void draw(GuiGraphics g, Font font, int x, int y) {
+            for (int i = 0; i < total; i++) {
+                int px = x + i * (PIP_W + 1);
+                g.fill(px, y, px + PIP_W, y + PIP_H, i < filled ? argb : DIM);
+            }
+        }
     }
 
     private record Gap(int px) implements Piece {

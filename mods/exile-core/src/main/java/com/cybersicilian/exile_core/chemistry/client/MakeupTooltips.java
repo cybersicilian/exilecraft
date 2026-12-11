@@ -5,10 +5,12 @@ import com.cybersicilian.exile_core.chemistry.MakeupData;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
 import com.cybersicilian.exile_core.rockhound.Assay;
+import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,13 +30,15 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
  * Every item's makeup in its tooltip (design bible: Chemistry and alchemy, "every item has a makeup"): the elements
- * it is made of, main element first, each in its chart colour; with Shift held, their names. A chemical's formula
+ * it is made of, main element first, drawn as periodic-table chips in their chart colours (Alt for the symbols as words,
+ * Shift for their names). A chemical's formula
  * ("KNO₃") or an ore block's mineral and formula ("Hematite Fe₂O₃") is its {@link ItemSubtitles} line, right under the
  * name.
  *
@@ -63,6 +67,7 @@ public final class MakeupTooltips {
         modBus.addListener((RegisterClientReloadListenersEvent e) ->
                 e.registerReloadListener((ResourceManagerReloadListener) MakeupTooltips::load));
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> append(e.getItemStack(), e.getToolTip()));
+        NeoForge.EVENT_BUS.addListener(MakeupTooltips::chips);
         ItemSubtitles.register(MakeupTooltips::subtitle);
     }
 
@@ -139,8 +144,14 @@ public final class MakeupTooltips {
         if (Assay.hidden(id)) return;   // an unassayed mineral shows no makeup either (#983)
         Component assay = Assay.line(id);
         if (assay != null) tooltip.add(assay);
+        Component words = words(stack);
+        if (words != null) tooltip.add(words);
+    }
+
+    /** The makeup line as words: symbols in chart colour, or names with Shift held; {@code null} for no makeup. */
+    static @Nullable Component words(ItemStack stack) {
         List<String> makeup = MakeupData.of(stack).elements();
-        if (makeup.isEmpty()) return;
+        if (makeup.isEmpty()) return null;
         boolean names = Screen.hasShiftDown();
         MutableComponent line = Component.empty();
         for (int i = 0; i < makeup.size(); i++) {
@@ -149,7 +160,24 @@ public final class MakeupTooltips {
             String text = el != null && names ? el.name() : makeup.get(i);
             line.append(Component.literal(text).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(brighten(el != null ? el.color() : 0xAAAAAA)))));
         }
-        tooltip.add(Component.translatable("exile_core.makeup.elements", line).withStyle(ChatFormatting.GRAY));
+        return Component.translatable("exile_core.makeup.elements", line).withStyle(ChatFormatting.GRAY);
+    }
+
+    /**
+     * Icons before words (docs/feedback.md): the makeup drawn as periodic-table chips, one per element in its chart
+     * colour, main element first; Alt (or Shift, for names) gives the words line back.
+     */
+    static void chips(RenderTooltipEvent.GatherComponents e) {
+        ItemStack stack = e.getItemStack();
+        if (stack.isEmpty() || Screen.hasShiftDown() || Assay.hidden(id(stack))) return;
+        Component words = words(stack);
+        if (words == null) return;
+        List<IconLine.Piece> pieces = new ArrayList<>();
+        for (String symbol : MakeupData.of(stack).elements()) {
+            Element el = elements.get(symbol);
+            pieces.add(IconLine.Piece.chip(symbol, el != null ? el.color() : 0xAAAAAA));
+        }
+        IconLine.swap(e.getTooltipElements(), words, pieces);
     }
 
     /** Chart colours run dark (lead, carbon); lift them so every symbol reads on the tooltip's near-black. */

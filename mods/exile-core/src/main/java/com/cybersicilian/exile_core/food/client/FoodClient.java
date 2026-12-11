@@ -11,6 +11,8 @@ import com.cybersicilian.exile_core.hud.client.HudGauge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.hud.client.HudPlate;
 import com.cybersicilian.exile_core.hud.client.InnerEar;
+import com.cybersicilian.exile_core.ui.client.IconLine;
+import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -19,6 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -37,6 +40,7 @@ public final class FoodClient {
     public static void init(IEventBus modBus) {
         HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
+        NeoForge.EVENT_BUS.addListener(RenderTooltipEvent.GatherComponents.class, FoodClient::freshnessMeter);
         KeepsTooltip.init();   // where food in an open container keeps (#2923)
         TaintClient.init(modBus);   // the tell on food carrying mercury or arsenic (#981)
         modBus.addListener(FoodClient::drinkFluids);
@@ -76,15 +80,7 @@ public final class FoodClient {
                     effects, (int) signature.minutes()).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         if (stamp == null || mc.level == null) return;
-        Spoilage.Stage stage = stamp.stage(FoodStacks.today(mc.level));
-        ChatFormatting colour = switch (stage) {
-            case FRESH -> ChatFormatting.GREEN;
-            case GOOD -> ChatFormatting.DARK_GREEN;
-            case STALE -> ChatFormatting.YELLOW;
-            case SPOILING -> ChatFormatting.GOLD;
-            case ROTTEN -> ChatFormatting.DARK_RED;
-        };
-        event.getToolTip().add(Component.translatable("exile_core.food.stage." + stage.name().toLowerCase(Locale.ROOT)).withStyle(colour));
+        event.getToolTip().add(stageWords(stamp.stage(FoodStacks.today(mc.level))));
         boolean nitre = event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get());
         if (event.getItemStack().has(ExileFood.CURED.get())) {
             event.getToolTip().add(Component.translatable(nitre ? "exile_core.food.cured_nitre" : "exile_core.food.cured").withStyle(ChatFormatting.GRAY));
@@ -96,6 +92,36 @@ public final class FoodClient {
         if (stamp.grade() > 0) {
             event.getToolTip().add(Component.translatable("exile_core.food.grade", stamp.grade()).withStyle(ChatFormatting.AQUA));
         }
+    }
+
+    /** The spoilage stage as words, in its colour: what search reads and Alt shows. */
+    static Component stageWords(Spoilage.Stage stage) {
+        return Component.translatable("exile_core.food.stage." + stage.name().toLowerCase(Locale.ROOT)).withStyle(stageColour(stage));
+    }
+
+    static ChatFormatting stageColour(Spoilage.Stage stage) {
+        return switch (stage) {
+            case FRESH -> ChatFormatting.GREEN;
+            case GOOD -> ChatFormatting.DARK_GREEN;
+            case STALE -> ChatFormatting.YELLOW;
+            case SPOILING -> ChatFormatting.GOLD;
+            case ROTTEN -> ChatFormatting.DARK_RED;
+        };
+    }
+
+    /**
+     * Icons before words (docs/feedback.md): the stage as a freshness meter, five pips for fresh down to one for
+     * rotten, in the stage's colour; Alt gives the word back.
+     */
+    static void freshnessMeter(RenderTooltipEvent.GatherComponents e) {
+        FoodStamp stamp = e.getItemStack().get(ExileFood.STAMP.get());
+        Minecraft mc = Minecraft.getInstance();
+        if (stamp == null || mc.level == null) return;
+        Spoilage.Stage stage = stamp.stage(FoodStacks.today(mc.level));
+        Integer rgb = stageColour(stage).getColor();
+        int total = Spoilage.Stage.values().length;
+        IconLine.swap(e.getTooltipElements(), stageWords(stage),
+                List.of(IconLine.Piece.meter(total - stage.ordinal(), total, 0xFF000000 | (rgb == null ? 0xAAAAAA : rgb))));
     }
 
     /**
