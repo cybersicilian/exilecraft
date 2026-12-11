@@ -8,6 +8,7 @@
   "boss": "minecraft:wither",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:starheart",
+  "trait": "exile_tinkers:hallowed",
   "archetype": "magic",
   "rung": 7
 }

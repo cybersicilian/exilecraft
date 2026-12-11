@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:echolocation",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:marking",
+      "required": false
+    }
+  ]
+}

@@ -195,9 +195,16 @@ def files() -> dict[Path, dict]:
         out[ASSETS / f"tinkering/materials/{t.material}.json"] = recolour(t)
         out[DATA / f"exile_tinkers/trophies/{boss_path(t)}.json"] = {
             "neoforge:conditions": loaded(t), "boss": t.boss, "part": t.part,
-            "material": f"exile_tinkers:{t.material}", "archetype": t.archetype, "rung": t.act}
+            "material": f"exile_tinkers:{t.material}", "trait": t.trait, "archetype": t.archetype, "rung": t.act}
         out[DATA / f"loot_table/trophies/{boss_path(t)}.json"] = loot(t)
         out[DATA / f"loot_modifiers/trophy_{boss_path(t)}.json"] = modifier(t)
+    # Trophy modifier tags per archetype (#2987), including the two hand-written trophies (Tolling Ring, Dead King).
+    by_arch: dict[str, set[str]] = {M: {"exile_tinkers:tolling", "tconstruct:necrotic"}, R: set(), G: set(), S: set()}
+    for t in TROPHIES:
+        by_arch[t.archetype].add(t.trait)
+    for arch, traits in by_arch.items():
+        out[DATA / f"tinkering/tags/modifiers/trophy/{arch}.json"] = {
+            "values": [{"id": trait, "required": False} for trait in sorted(traits)]}
     return out
 
 

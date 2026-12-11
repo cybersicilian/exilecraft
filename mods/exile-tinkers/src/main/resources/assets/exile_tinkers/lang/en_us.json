@@ -2051,5 +2051,7 @@
   "modifier.exile_tinkers.rimescourge_slam.description": "Hold use to raise the hammer; on release it slams down a field of ice spikes. Its blows can leave Frostvein in the wound.",
   "modifier.exile_tinkers.duskrend_counter": "Duskrend's counter",
   "modifier.exile_tinkers.duskrend_counter.flavor": "Answer every blow",
-  "modifier.exile_tinkers.duskrend_counter.description": "With a Duskrend in each hand: hold use to guard, parry the next blow and counter with a dash through the attacker."
+  "modifier.exile_tinkers.duskrend_counter.description": "With a Duskrend in each hand: hold use to guard, parry the next blow and counter with a dash through the attacker.",
+  "item.exile_tinkers.starforge_plate": "Starforge Plate",
+  "item.exile_tinkers.echo_glass": "Echo Glass"
 }

@@ -8,6 +8,7 @@
   "boss": "exile_frontier:vohr_ym_terat",
   "part": "tconstruct:small_blade",
   "material": "exile_tinkers:charons_edge",
+  "trait": "exile_tinkers:withering",
   "archetype": "melee",
   "rung": 9
 }

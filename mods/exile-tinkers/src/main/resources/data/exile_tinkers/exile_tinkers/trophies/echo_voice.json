@@ -8,6 +8,7 @@
   "boss": "exile_frontier:echo_voice",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:echo_of_the_voice",
+  "trait": "exile_tinkers:conductive",
   "archetype": "magic",
   "rung": 10
 }

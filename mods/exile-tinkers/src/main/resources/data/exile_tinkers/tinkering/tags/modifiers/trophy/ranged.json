@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:broadhead",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:burrowing",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:displace",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:serrated",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:thornshot",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:thunderstrike",
+      "required": false
+    }
+  ]
+}

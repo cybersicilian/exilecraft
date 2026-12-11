@@ -8,6 +8,7 @@
   "boss": "exile_frontier:arc_tyrant",
   "part": "tconstruct:bow_limb",
   "material": "exile_tinkers:tyrants_coil",
+  "trait": "exile_tinkers:thunderstrike",
   "archetype": "ranged",
   "rung": 10
 }

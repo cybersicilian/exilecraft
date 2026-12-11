@@ -8,6 +8,7 @@
   "boss": "exile_frontier:sapper_leviathan",
   "part": "tconstruct:large_plate",
   "material": "exile_tinkers:sappers_jaw",
+  "trait": "exile_tinkers:hardbite",
   "archetype": "melee",
   "rung": 9
 }

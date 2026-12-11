@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_tinkers.vise;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
+import com.cybersicilian.exile_tinkers.registry.TinkersItems;
+import com.cybersicilian.exile_tinkers.trophy.StarforgeTransfer;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayList;
@@ -24,18 +27,21 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 
 /**
- * What the vise holds: the clamped item, and a fitting laid on it waiting for the hammer. Both go to the client for
- * the renderer.
+ * What the vise holds: the clamped item, a fitting laid on it waiting for the hammer, and whether the Archon's
+ * Starforge Plate ({@link TinkersItems#STARFORGE_PLATE}) has been set on it to make it a Starforge (#2987). All go to
+ * the client for the renderer.
  */
-@KeepsState.Exempt("A worksite: a clamped item and a laid fitting; breaking it drops both.")
+@KeepsState.Exempt("A worksite: a clamped item, a laid fitting, and any Starforge Plate; breaking it drops all.")
 public class ViseBlockEntity extends BlockEntity {
     /** XP (in the fitter's skill) for a fitting seated; the first of each fitting counts five times. */
     static final double XP_PER_SEAT = 6.0;
 
     private ItemStack clamped = ItemStack.EMPTY;
     private ItemStack laid = ItemStack.EMPTY;
+    private boolean starforge = false;
 
     public ViseBlockEntity(BlockPos pos, BlockState state) {
         super(Vise.VISE_ENTITY.get(), pos, state);
@@ -49,6 +55,29 @@ public class ViseBlockEntity extends BlockEntity {
         return laid;
     }
 
+    public boolean isStarforge() {
+        return starforge;
+    }
+
+    /** Sets the Archon's Starforge Plate on this vise, upgrading it into a Starforge (#2987). */
+    public boolean setStarforge(ServerPlayer player, ItemStack plate) {
+        if (starforge) {
+            Cue.no(player, worldPosition, Why.DONE);
+            return false;
+        }
+        if (!plate.is(TinkersItems.STARFORGE_PLATE.get())) {
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
+            return false;
+        }
+        starforge = true;
+        plate.consume(1, player);
+        level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9F, 1.0F);
+        level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.6F, 1.2F);
+        Cue.done(player.serverLevel(), worldPosition);
+        sync();
+        return true;
+    }
+
     /** Whether a use with this stack does something: clamp it into the empty jaws, or lay it on what is clamped. */
     boolean takes(ItemStack stack) {
         if (stack.isEmpty()) {
@@ -57,7 +86,9 @@ public class ViseBlockEntity extends BlockEntity {
         if (clamped.isEmpty()) {
             return !Vise.fitters(stack).isEmpty();
         }
-        return laid.isEmpty() && (GunWear.mends(clamped, stack) || Vise.fitter(clamped, stack).isPresent());
+        return laid.isEmpty() && (GunWear.mends(clamped, stack)
+                || (starforge && StarforgeTransfer.canLay(clamped, stack))
+                || Vise.fitter(clamped, stack).isPresent());
     }
 
     /** Clamps the stack (one of it) in the empty jaws. */
@@ -96,6 +127,37 @@ public class ViseBlockEntity extends BlockEntity {
             Cue.done(player.serverLevel(), worldPosition);
             sync();
             return true;
+        }
+        if (starforge && StarforgeTransfer.canLay(clamped, laid)) {   // Act 11 Starforge transfer (#2987)
+            StarforgeTransfer.Outcome pre = StarforgeTransfer.check(clamped, laid);
+            if (pre.ok()) {
+                StarforgeTransfer.Outcome done = StarforgeTransfer.transfer(clamped, laid, player);
+                if (done.result().isPresent()) {
+                    Beats.beat(player, WorkBeat.STRIKE, "smithy");
+                    clamped = done.result().get();
+                    ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_SEAT,
+                            "starforge:" + done.lifted().map(ModifierId::toString).orElse(""));
+                    ItemStack kept = laid;   // lift = copy: the trophy part keeps its verb and returns intact
+                    laid = ItemStack.EMPTY;
+                    if (!player.getInventory().add(kept)) {
+                        player.drop(kept, false);
+                    }
+                    level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9F, 1.1F);
+                    level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.4F);
+                    Cue.done(player.serverLevel(), worldPosition);
+                    sync();
+                    return true;
+                }
+                Cue.no(player, worldPosition, StarforgeTransfer.why(done.refusal().orElse(StarforgeTransfer.Refusal.NO_FUEL)));
+                return false;
+            }
+            // Same-archetype part swaps (e.g. a melee trophy head onto a matching melee tool) still fall through to
+            // StationWork; any other refusal (already starforged, or same archetype without a swap) fails with Cue.no.
+            if (pre.refusal().orElseThrow() != StarforgeTransfer.Refusal.SAME_ARCHETYPE
+                    || Vise.fitter(clamped, laid).isEmpty()) {
+                Cue.no(player, worldPosition, StarforgeTransfer.why(pre.refusal().orElseThrow()));
+                return false;
+            }
         }
         Optional<ItemFitter> fitter = Vise.fitter(clamped, laid);
         Optional<ItemStack> after = laid.isEmpty() || fitter.isEmpty() ? Optional.empty()
@@ -172,6 +234,10 @@ public class ViseBlockEntity extends BlockEntity {
     /** Everything held, for breaking the block. */
     List<ItemStack> takeAll() {
         List<ItemStack> out = new ArrayList<>(List.of(clamped, laid));
+        if (starforge) {
+            out.add(new ItemStack(TinkersItems.STARFORGE_PLATE.get()));
+            starforge = false;
+        }
         out.removeIf(ItemStack::isEmpty);
         clamped = ItemStack.EMPTY;
         laid = ItemStack.EMPTY;
@@ -194,6 +260,9 @@ public class ViseBlockEntity extends BlockEntity {
         if (!laid.isEmpty()) {
             tag.put("Laid", laid.save(registries));
         }
+        if (starforge) {
+            tag.putBoolean("Starforge", true);
+        }
     }
 
     @Override
@@ -201,6 +270,7 @@ public class ViseBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         clamped = ItemStack.parseOptional(registries, tag.getCompound("Clamped"));
         laid = ItemStack.parseOptional(registries, tag.getCompound("Laid"));
+        starforge = tag.getBoolean("Starforge");
     }
 
     @Override

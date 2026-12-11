@@ -8,6 +8,7 @@
   "boss": "exile_frontier:tolling_ring",
   "part": "tconstruct:hammer_head",
   "material": "exile_tinkers:tolling_bell",
+  "trait": "exile_tinkers:tolling",
   "archetype": "melee",
   "rung": 1
 }

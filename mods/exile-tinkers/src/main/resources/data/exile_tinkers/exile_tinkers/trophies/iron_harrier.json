@@ -8,6 +8,7 @@
   "boss": "exile_frontier:iron_harrier",
   "part": "tconstruct:bow_limb",
   "material": "exile_tinkers:harriers_talon",
+  "trait": "exile_tinkers:serrated",
   "archetype": "ranged",
   "rung": 9
 }
