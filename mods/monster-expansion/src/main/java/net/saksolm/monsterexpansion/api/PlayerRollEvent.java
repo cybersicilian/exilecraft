@@ -25,13 +25,21 @@ public abstract class PlayerRollEvent extends PlayerEvent {
         private double speed;
         private int iframeTicks;
         private float exhaustion;
+        private final float baseExhaustion;
 
         public Start(ServerPlayer player, double speed, int iframeTicks, float exhaustion) {
             super(player);
             this.speed = speed;
             this.iframeTicks = iframeTicks;
             this.exhaustion = exhaustion;
+            this.baseExhaustion = exhaustion;
         }
+
+        /**
+         * The roll's cost after listeners changed it, as a share of what it was posted with (1 = unchanged, 0 = free).
+         * A listener that charges the roll in another currency reads this, then zeroes {@link #setExhaustion}.
+         */
+        public float costShare() { return baseExhaustion <= 0.0F ? 0.0F : exhaustion / baseExhaustion; }
 
         /** Food exhaustion the roll costs (upstream: 0.5). */
         public float exhaustion() { return exhaustion; }

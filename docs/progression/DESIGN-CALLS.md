@@ -4788,7 +4788,9 @@ and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK
    act-opening core.
 3. **One dodge (Ian, 2026-12-01: "I also want a single dodge").** Monster Expansion's roll is the pack's one dodge,
    on one key. Adrenaline keeps its meter but loses its own dash: a full meter makes the next roll a longer,
-   invulnerable burst. Rolling trains Dodging (#1474).
+   invulnerable burst. Rolling trains Dodging (#1474). The roll costs Core stamina (15, less with Dodging's
+   `stamina_dodge`, free under Roll With It), not food; Agility's `rollLevel` and a hurt leg gate it, and an empty bar
+   refuses it before the burst is spent (#325, which was folded into this call; 2026-12-11).
 4. **Gear becomes prefabs; the Foundry goes with them.** Every monster weapon and armor set has a verb, so none is cut.
    They stay live (hook) until #1470. Vanilla-tier maces and spears are cut now.
 5. **Damage types for Tinkers** (`weapon_data/exilecraft_tinkers.json`). The mattock and kama count as SLASHING,

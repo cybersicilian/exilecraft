@@ -184,7 +184,7 @@ public final class ProfessionWares extends SimpleJsonResourceReloadListener {
     private static ItemStack make(ServerLevel level, Ware w, long seed) {
         if (w.item().isPresent()) {
             return Wares.stack(level, new ResidentDefinition.Ware(w.item().get(), w.count(), w.copper(), Optional.empty(),
-                    w.perDay(), w.components(), Optional.empty(), 0));
+                    w.perDay(), w.components(), Optional.empty(), 0, Optional.empty()));
         }
         if (w.loot().isEmpty()) return ItemStack.EMPTY;
         ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, w.loot().get());

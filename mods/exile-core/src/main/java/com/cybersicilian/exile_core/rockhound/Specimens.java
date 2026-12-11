@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -45,6 +46,8 @@ public final class Specimens {
             DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ExileCore.MODID);
     public static final Map<String, DeferredBlock<SpecimenBlock>> SPECIMENS = new LinkedHashMap<>();
     public static final Map<String, DeferredItem<BlockItem>> SPECIMEN_ITEMS = new LinkedHashMap<>();
+    /** Citrine's rough (#1512): amethyst baked in a furnace or kiln, heat treatment as in life (recipe/rough_citrine). */
+    public static final DeferredItem<Item> ROUGH_CITRINE = ITEMS.registerSimpleItem("rough_citrine");
 
     static {
         for (String id : IDS) {
@@ -77,7 +80,10 @@ public final class Specimens {
         ITEMS.register(modBus);
         LOOT_MODIFIERS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) SPECIMEN_ITEMS.values().forEach(i -> e.accept(i.get()));
+            if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+                SPECIMEN_ITEMS.values().forEach(i -> e.accept(i.get()));
+                e.accept(ROUGH_CITRINE.get());
+            }
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(Assay.KIT.get());
         });
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SpecimenTable.INSTANCE));

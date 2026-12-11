@@ -29,6 +29,94 @@
       "item": "minecraft:quartz",
       "count": 4,
       "copper": 30
+    },
+    {
+      "item": "exile_core:malachite",
+      "count": 1,
+      "copper": 40,
+      "per_day": 2,
+      "ring": "wake"
+    },
+    {
+      "item": "apotheosis:gem",
+      "copper": 30,
+      "per_day": 1,
+      "ring": "wake",
+      "components": {
+        "apotheosis:gem": "apotheosis:core/brawlers",
+        "apotheosis:purity": "cracked"
+      }
+    },
+    {
+      "item": "exile_core:beryl_crystal",
+      "count": 1,
+      "copper": 80,
+      "per_day": 2,
+      "ring": "settling"
+    },
+    {
+      "item": "apotheosis:gem",
+      "copper": 45,
+      "per_day": 1,
+      "ring": "settling",
+      "components": {
+        "apotheosis:gem": "apotheosis:core/lightning",
+        "apotheosis:purity": "cracked"
+      }
+    },
+    {
+      "item": "apotheosis:gem",
+      "copper": 45,
+      "per_day": 1,
+      "ring": "settling",
+      "components": {
+        "apotheosis:gem": "apotheosis:core/lunar",
+        "apotheosis:purity": "cracked"
+      }
+    },
+    {
+      "item": "apotheosis:gem",
+      "copper": 90,
+      "per_day": 1,
+      "ring": "frontier",
+      "components": {
+        "apotheosis:gem": "apotheosis:core/solar",
+        "apotheosis:purity": "chipped"
+      }
+    },
+    {
+      "item": "apotheosis:gem",
+      "copper": 90,
+      "per_day": 1,
+      "ring": "frontier",
+      "components": {
+        "apotheosis:gem": "apotheosis:core/combatant",
+        "apotheosis:purity": "chipped"
+      }
+    },
+    {
+      "item": "apotheosis:gem",
+      "copper": 200,
+      "per_day": 1,
+      "ring": "hardlands",
+      "components": {
+        "apotheosis:gem": "apotheosis:overworld/royalty",
+        "apotheosis:purity": "flawed"
+      }
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1,
+      "copper": 240,
+      "per_day": 2,
+      "ring": "hardlands"
+    },
+    {
+      "item": "exile_core:rough_opal",
+      "count": 1,
+      "copper": 320,
+      "per_day": 2,
+      "ring": "outlands"
     }
   ],
   "likes": [
@@ -37,5 +125,11 @@
   ],
   "dislikes": [
     "exile_frontier:hexer"
-  ]
+  ],
+  "verb": {
+    "id": "exile_commons:buy_gems",
+    "copper": 15,
+    "per_day": 6
+  },
+  "_note": "Wares with ring (#1512): the rough of the town's home ring's gems (docs/gemstones.md \u00a7 Finds, Trade), the gems with no rough item sold uncut at the lowest purity they are found at; amethyst and quartz everywhere. The verb buys cut gems by purity (VerbRules.gemPrice)."
 }

@@ -69,7 +69,7 @@ _quartz and chalcedony; every spell gem is one._
 | **Aventurine** (spell) `SiO2 (fuchsite)` | 3 | Chalk Downs quartzite | uncut gem | cabochon | Evocation school | evocation spell power | data: `exile_tinkers:spell/aventurine` |
 | **Bloodstone** (spell) `SiO2 (Fe2O3 spots)` | 3 | Blackmoss Fen | uncut gem | cabochon | Blood school | blood spell power | data: `exile_tinkers:spell/bloodstone` |
 | **Chrysoprase** (spell) `SiO2 (Ni)` | 3 | Lush caves | uncut gem | cabochon | Nature school | nature spell power | data: `exile_tinkers:spell/chrysoprase` |
-| **Citrine** (spell) `SiO2 (Fe3+)` | 3 | Desert stone; or amethyst baked in a kiln | `minecraft:amethyst_shard (baked)` | facet | Fire school | fire spell power | data: `exile_tinkers:spell/citrine` |
+| **Citrine** (spell) `SiO2 (Fe3+)` | 3 | Desert stone; or amethyst baked in a kiln | `exile_core:rough_citrine` | facet | Fire school | fire spell power | data: `exile_tinkers:spell/citrine` |
 | **Jasper** (spell) `SiO2 (Fe2O3)` | 3 | Banded Scarps (Quark jasper) | `quark:jasper` | cabochon | Spell Ward | spell resistance | data: `exile_tinkers:spell/jasper` |
 | **Onyx** (spell) `SiO2` | 3 | Badlands banded chalcedony | uncut gem | cabochon | Summoner | summon damage | data: `exile_tinkers:spell/onyx` |
 | **Rock Crystal** (spell) `SiO2` | 3 | Any stone (the quartz point specimen); Nether quartz | `exile_core:quartz_point`, `minecraft:quartz` | facet | Holy school | holy spell power. Also: Nether quartz, one of its roughs, is the oscillator | data: `exile_tinkers:spell/rock_crystal` |

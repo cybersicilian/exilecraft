@@ -7627,6 +7627,7 @@
   "exile_core.ledger.fishing.bait.burns": "Burns in lava: no effect there",
   "block.exile_core.rough_opal": "Rough opal",
   "block.exile_core.rough_jet": "Rough jet",
+  "item.exile_core.rough_citrine": "Rough citrine",
   "item.exile_core.price_slip": "Price slip: %s",
   "item.exile_core.price_slip.age": "Copied %s days ago, %s goods",
   "exile_core.recipes.plan.prices": "Prices on your slips",

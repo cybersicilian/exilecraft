@@ -56,6 +56,14 @@ public final class VerbRules {
         return h ^ (h >>> 32);
     }
 
+    /**
+     * What the Gemcutter pays for a cut gem before the price level and their mood (#1512): {@code base} copper for a
+     * cracked one (purity step 0), doubling each step up to perfect (step 5, 32 times). At least 1.
+     */
+    public static long gemPrice(long base, int purityStep) {
+        return Math.max(1, Math.max(0, base) << Math.max(0, Math.min(purityStep, 5)));
+    }
+
     /** How the Herbalist reads the town's air, from its pollution pressure (0 clean to 1 choked). */
     public enum Air { CLEAN, HAZY, SOURING, CHOKED }
 

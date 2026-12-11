@@ -3,6 +3,7 @@ package com.cybersicilian.exile.compat.monsterexpansion;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.adrenaline.Adrenaline;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.skills.SkillsGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -43,6 +44,44 @@ final class OneDodgeChecks {
             helper.assertTrue(Math.abs(roll(p).speed() - SPEED) < 1e-6, "the roll after a burst is plain again");
         } finally {
             rule.set(was, helper.getLevel().getServer());
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
+    }
+
+    /** Runs {@code body} with a game rule on, then puts the rule back. */
+    private static void with(GameTestHelper helper, GameRules.Key<GameRules.BooleanValue> key, Runnable body) {
+        GameRules.BooleanValue rule = helper.getLevel().getGameRules().getRule(key);
+        boolean was = rule.get();
+        rule.set(true, helper.getLevel().getServer());
+        try {
+            body.run();
+        } finally {
+            rule.set(was, helper.getLevel().getServer());
+        }
+    }
+
+    /** #325: a roll costs Core stamina, not food; an empty bar refuses it before the Adrenaline burst is spent. */
+    static void aRollCostsStaminaAndAnEmptyBarRefusesIt(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.join(helper, "od_stamina");
+        try {
+            with(helper, Stamina.RULE, () -> with(helper, Adrenaline.RULE, () -> {
+                Stamina.refill(p);
+                float before = Stamina.get(p);
+                PlayerRollEvent.Start paid = roll(p);
+                float spent = before - Stamina.get(p);
+                helper.assertTrue(!paid.isCanceled(), "a rested Agility 1 player can roll");
+                helper.assertTrue(paid.exhaustion() == 0.0F, "the roll costs no food (" + paid.exhaustion() + ")");
+                helper.assertTrue(spent > 0.0F && spent <= Stamina.ROLL_COST + 1e-3F,
+                        "the roll costs up to " + Stamina.ROLL_COST + " stamina (spent " + spent + ")");
+
+                Stamina.spend(p, Stamina.max(p) * 10);
+                helper.assertTrue(Stamina.get(p) == 0.0F, "the bar is drained");
+                Adrenaline.fill(p);
+                helper.assertTrue(roll(p).isCanceled(), "an empty bar refuses the roll");
+                helper.assertTrue(Adrenaline.level(p) > 0.0F, "a refused roll keeps the Adrenaline burst");
+            }));
+        } finally {
             MockPlayers.leave(p);
         }
         helper.succeed();

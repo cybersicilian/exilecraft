@@ -96,10 +96,12 @@ public record ResidentDefinition(String name, int order, Optional<Boolean> slim,
      * price level and their mood), at most {@code per_day} times a day per town, once the flag {@code after} is set
      * and the town's museum prestige ({@code Settlement.prestige()}, species exhibited) has reached {@code prestige}.
      * {@code components} are item components as JSON, read with the world's registries when offered (a
-     * dyed item's colour); {@code native} is a {@code #biome} tag where it grows wild, so it isn't sold in a town there.
+     * dyed item's colour); {@code native} is a {@code #biome} tag where it grows wild, so it isn't sold in a town there;
+     * {@code ring} the one globe ring whose towns sell it (the Gemcutter's rough of the home ring, #1512).
      */
     public record Ware(ResourceLocation item, int count, long copper, Optional<String> after, int perDay,
-                       Optional<JsonElement> components, Optional<String> nativeTo, int prestige) {
+                       Optional<JsonElement> components, Optional<String> nativeTo, int prestige,
+                       Optional<String> ring) {
         public static final Codec<Ware> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("item").forGetter(Ware::item),
                 Codec.INT.optionalFieldOf("count", 1).forGetter(Ware::count),
@@ -108,7 +110,8 @@ public record ResidentDefinition(String name, int order, Optional<Boolean> slim,
                 Codec.INT.optionalFieldOf("per_day", 4).forGetter(Ware::perDay),
                 ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Ware::components),
                 Codec.STRING.optionalFieldOf("native").forGetter(Ware::nativeTo),
-                Codec.INT.optionalFieldOf("prestige", 0).forGetter(Ware::prestige)
+                Codec.INT.optionalFieldOf("prestige", 0).forGetter(Ware::prestige),
+                Codec.STRING.optionalFieldOf("ring").forGetter(Ware::ring)
         ).apply(i, Ware::new));
     }
 

@@ -35,7 +35,7 @@ public final class MuseumPrestigeGameTest {
         TownShopGameTest.Shop1 shop = TownShopGameTest.shop(helper, "shepherd");
         Settlement s = shop.town().settlement;
         ResidentDefinition.Ware ware = new ResidentDefinition.Ware(ResourceLocation.withDefaultNamespace("glass"), 1, 100L,
-                Optional.empty(), 1, Optional.empty(), Optional.empty(), FIRST);
+                Optional.empty(), 1, Optional.empty(), Optional.empty(), FIRST, Optional.empty());
 
         Townsperson zoologist = new Townsperson(UUID.randomUUID(), ZOOLOGIST.toString());
         s.people.add(zoologist);

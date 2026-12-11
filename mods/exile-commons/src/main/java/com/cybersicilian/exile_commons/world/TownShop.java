@@ -156,7 +156,7 @@ public final class TownShop {
         ResourceLocation id = p.isSpecialist() ? ResourceLocation.tryParse(p.specialist) : null;
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
         return def != null && (def.goods().stream().anyMatch(c -> deals(s, c))
-                || def.wares().stream().anyMatch(w -> carries(level, s, w))
+                || def.wares().stream().anyMatch(w -> carries(level, town, w))
                 || Commissions.by(id).stream().anyMatch(e -> rewards(level, s, e)));
     }
 
@@ -253,7 +253,7 @@ public final class TownShop {
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
-            if (!carries(level, s, ware)) continue;
+            if (!carries(level, town, ware)) continue;
             sellWare(stall, town, Wares.stack(level, ware), p.specialist + "#" + i, ware.perDay(), ware.copper(), price, exact);
         }
         // Rewards of the commissions this town has done for them, one a day (#486).
@@ -298,6 +298,12 @@ public final class TownShop {
     static boolean carries(ServerLevel level, Settlement s, ResidentDefinition.Ware ware) {
         return (ware.after().isEmpty() || SpecialistArrivals.flag(level, ware.after().get()))
                 && s.prestige() >= ware.prestige() && !Wares.grownHere(ware, s.biomes);
+    }
+
+    /** {@link #carries(ServerLevel, Settlement, ResidentDefinition.Ware)} and the ware's ring, if it names one, is the town's. */
+    static boolean carries(ServerLevel level, SettlementData.Town town, ResidentDefinition.Ware ware) {
+        return carries(level, town.settlement, ware)
+                && Wares.inRing(ware, com.cybersicilian.exile_core.api.ExileServices.ring(level, town.center));
     }
 
     /** Whether the town has done this commission and its reward is for sale. */
