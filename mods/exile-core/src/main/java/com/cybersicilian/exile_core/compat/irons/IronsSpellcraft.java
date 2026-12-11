@@ -55,6 +55,13 @@ public final class IronsSpellcraft {
     public static void init() {
         Spellcraft.body(new Body());
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onCast);
+        // Backlash (#2507): read last, once every cost change has had its say; Iron's charges the cost after this.
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (SpellOnCastEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) {
+                SpellBody b = Spellcraft.body();
+                com.cybersicilian.exile_core.spellcraft.Backlash.cast(p, b.mana(p), b.maxMana(p), e.getManaCost());
+            }
+        });
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onDamage);
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onHeal);
         IronsCards.init();

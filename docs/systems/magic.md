@@ -15,14 +15,14 @@ mana and NeoVitae's essence read and fill the same bar or fluid (`compat/ars`, `
 schools open by act; casting banks school marks, stains react with schools, a same-school focus dual-casts, and circles
 gate spell level (`spellcraft/CircleGate`). Spellcraft's cards, wands and decks lay Iron's spells and Ars sentences on a
 wand (`spellcraft/deck`). Thaumcraft's ideas join as mechanics only: magic that overreaches leaves Backlash on the
-place, which salt lines soak (`magic/Backlash`).
+place, which salt lines soak (`spellcraft/Backlash`).
 
 ## 100% means
 
 | # | Outcome (checkable) | Status |
 | --- | --- | --- |
 | 1 | The core is built and landed: one bar, schools and marks, stains, dual-cast, circles, fallen stars, overflow, decks and wands, scroll forge, unravel and wash, Resonance fluid and faces, Ars/Botania/Vitae bridges | Done in code; uncompiled pieces named in their issues |
-| 2 | Thaumaturgy (#2507): Backlash from overreaching casts and unsteadied apparatus crafts, soaked by salt lines | Done 2026-12-11 (`magic/Backlash`), uncompiled |
+| 2 | Thaumaturgy (#2507): Backlash from overreaching casts and unsteadied apparatus crafts, soaked by salt lines | Done 2026-12-11 (`spellcraft/Backlash`, `BacklashGameTest`), uncompiled; a third cause (hot Resonance machines) stays on #2507 |
 | 3 | Thaumaturgy (#2507): Scan with the Focus lens, and Resonance seeps with a tap | Open, #2507 (the lens item needs its sprite; seeps are new worldgen) |
 | 4 | Every school has its family members or a cut with its reason (holy and blood wand, staff, construct, sentry, pages) | Waits on Ian's call, #1831 |
 | 5 | Spellcraft's last pieces: written named cards (#3041, Ian's call on the shape), tomes hold cards as pages (#735) | #3041 Ian; #735 open |

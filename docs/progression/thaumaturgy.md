@@ -68,6 +68,11 @@ overlay. Medium. Chunk-level, so no per-tick load beyond the tap.
 
 **Costs:** one `PollutionService.add` call from three places and a config row. Small. The wisp read is a later polish.
 
+**Landed 2026-12-11 (uncompiled):** `spellcraft/Backlash`. A cast that leaves the bar under a tenth adds 4 air to the
+caster's chunk (Iron's `SpellOnCastEvent`, read last); a finished apparatus craft adds 12 (`ApparatusActMixin`). Eight
+or more salt lines within 3 blocks of the spot take all of it, for both. Still open in #2507: running Resonance
+machines hot as a third cause, and the wisp read.
+
 ## 4. Steady the apparatus (Act 4 on, merged infusion)
 
 **Verb:** a big working needs a clean room.
@@ -79,6 +84,10 @@ overlay. Medium. Chunk-level, so no per-tick load beyond the tap.
   Act 2's chemistry.
 
 **Costs:** one rule in Core's recipe rules plus a check on the apparatus craft event. Small.
+
+**Landed 2026-12-11 (uncompiled), simpler than drafted:** every finished apparatus craft is unsteady (one flat amount,
+no tier table yet) and a salt ring cancels it; spoiling a share of the output is left out until play shows Backlash
+alone is too soft.
 
 ## 5. Question for Ian: Warp
 
