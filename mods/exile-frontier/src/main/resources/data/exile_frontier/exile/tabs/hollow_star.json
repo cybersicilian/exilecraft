@@ -37,7 +37,14 @@
     "exile_frontier:hollow_star/route_landing",
     "exile_frontier:hollow_star/route_star",
     "exile_frontier:hollow_star/draconic_reactor",
-    "exile_frontier:hollow_star/starseed"
+    "exile_frontier:hollow_star/starseed",
+    "exile_frontier:hollow_star/rift_stabilizer",
+    "exile_frontier:hollow_star/reach_stillwork",
+    "exile_frontier:hollow_star/reach_glassmelt",
+    "exile_frontier:hollow_star/reach_strikefields",
+    "exile_frontier:hollow_star/reach_long_noon",
+    "exile_frontier:hollow_star/prismium",
+    "exile_frontier:hollow_star/reach_residents"
   ],
   "required": [
     "exile_frontier:hollow_star/lens",
