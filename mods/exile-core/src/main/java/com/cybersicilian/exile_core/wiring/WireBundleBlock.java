@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -34,29 +35,52 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The one wire block: a tile of up to four energy wire colours ({@link WireBundleBlockEntity}). Shaped like its
- * strands, or a full cube behind a facade (except for whoever holds a wrench or wears goggles, who aims at the
- * strands). A hardened facade makes it blast-proof and as hard to break as obsidian.
+ * The wire block: a tile of up to four wire colours ({@link WireBundleBlockEntity}), energy wires in
+ * {@link Wiring#BUNDLE} and signal wires in {@link Wiring#SIGNAL_BUNDLE} (#3382). Shaped like its strands, or a full
+ * cube behind a facade (except for whoever holds a wrench or wears goggles, who aims at the strands). A hardened facade
+ * makes it blast-proof and as hard to break as obsidian. A signal tile is a redstone source: a lit colour gives 15 out
+ * of every side it gives out of ({@link WireSignals}).
  */
 public final class WireBundleBlock extends BaseEntityBlock {
     public static final MapCodec<WireBundleBlock> CODEC = simpleCodec(WireBundleBlock::new);
+    public static final MapCodec<WireBundleBlock> SIGNAL_CODEC = simpleCodec(p -> new WireBundleBlock(p, true));
+
+    /** Whether this is the signal wires' tile rather than the energy wires'. */
+    public final boolean signal;
 
     public WireBundleBlock(Properties props) {
+        this(props, false);
+    }
+
+    public WireBundleBlock(Properties props, boolean signal) {
         super(props);
+        this.signal = signal;
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+    protected MapCodec<? extends BaseEntityBlock> codec() { return signal ? SIGNAL_CODEC : CODEC; }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new WireBundleBlockEntity(pos, state); }
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return signal ? WireBundleBlockEntity.signalTile(pos, state) : new WireBundleBlockEntity(pos, state);
+    }
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, Wiring.BUNDLE_BE.get(), WireBundleBlockEntity::serverTick);
+        if (level.isClientSide) return null;
+        return createTickerHelper(type, signal ? Wiring.SIGNAL_BUNDLE_BE.get() : Wiring.BUNDLE_BE.get(), WireBundleBlockEntity::serverTick);
+    }
+
+    @Override
+    protected boolean isSignalSource(BlockState state) { return signal; }
+
+    /** {@code towardEmitter} points from the block asking to this tile, so the side it asks of is its opposite. */
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction towardEmitter) {
+        return signal && level.getBlockEntity(pos) instanceof WireBundleBlockEntity be ? be.signalOut(towardEmitter.getOpposite()) : 0;
     }
 
     private static WireLook look(BlockGetter level, BlockPos pos) {
@@ -82,13 +106,17 @@ public final class WireBundleBlock extends BaseEntityBlock {
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block from, BlockPos fromPos, boolean moving) {
         super.neighborChanged(state, level, pos, from, fromPos, moving);
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof WireBundleBlockEntity be) be.relink();
+        if (level.isClientSide || !(level.getBlockEntity(pos) instanceof WireBundleBlockEntity be)) return;
+        be.relink();
+        // a trigger beside the tile changed; another wire tile's change settles its own networks (WireSignals.around)
+        if (signal && !(level.getBlockEntity(fromPos) instanceof WireBundleBlockEntity)) WireSignals.update(level, pos);
     }
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity by, ItemStack stack) {
         super.setPlacedBy(level, pos, state, by, stack);
-        if (!level.isClientSide && stack.getItem() instanceof WireItem w && level.getBlockEntity(pos) instanceof WireBundleBlockEntity be) {
+        if (!level.isClientSide && stack.getItem() instanceof WireItem w && w.signal == signal
+                && level.getBlockEntity(pos) instanceof WireBundleBlockEntity be) {
             be.add(w.colour);
         }
     }
@@ -122,9 +150,9 @@ public final class WireBundleBlock extends BaseEntityBlock {
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         if (level.getBlockEntity(pos) instanceof WireBundleBlockEntity be) {
-            for (WireColour c : WireColour.values()) if (be.has(c)) return new ItemStack(Wiring.wire(c));
+            for (WireColour c : WireColour.values()) if (be.has(c)) return new ItemStack(Wiring.wire(c, signal));
         }
-        return new ItemStack(Wiring.wire(WireColour.RED));
+        return new ItemStack(Wiring.wire(WireColour.RED, signal));
     }
 
     private static boolean hardened(BlockGetter level, BlockPos pos) {

@@ -83,5 +83,25 @@ the wrench's mode clicks and sparks, tooltips. [#1252](https://github.com/cybers
 - More colours: add a `WireColour` (libs/exile-rules) and a `CORNER` in `WireGeometry`; the link packing has room for
   five colours in a `long`.
 - A later tier would be a new verb, not a faster wire (rule 2); the power ladder's next step is lasers (#1104).
-- The signal wiring (#22) reuses `WireColour` and can reuse the bundle's colour/side model.
+- The signal wiring reuses the bundle whole: see Signal wires below.
 - `TestBatteries` gives any GameTest an FE battery on a lodestone outside production.
+
+## Signal wires (#3382, slice 1 of #2498)
+
+The Terraria-style wiring that replaces redstone starts here. Four signal wires (`exile_core:red_signal_wire`, blue,
+green, yellow; red at Act 1, all four at Act 3) place `exile_core:signal_bundle`, the same tile class as the energy
+wires (`WireBundleBlockEntity`, flagged `isSignal()`) in a block of its own, so the two kinds never share a tile or
+join. Laying, the wrench, the cutters, facades and the reveal work as for energy wires.
+
+- `WireSignals`: a colour's network (a kept `WireGrid` walk) is on while any trigger beside one of its tiles is on. A
+  trigger is any redstone source that is not a wire tile (lever, button, pressure plate, a block a lever powers), read on
+  a side whose mode takes in (extract or both). A trigger change re-reads the triggers along the kept walk; a wire
+  change re-walks (`bump`).
+- Redstone is the hidden carrier: a lit colour gives weak signal 15 out of each side that gives out (insert or both),
+  through `WireBundleBlock.getSignal`, so doors, pistons, lamps and Create's readers respond unchanged. A lit signal
+  tile beside an energy wire trips it as any redstone does (the breaker rule).
+- `SignalWireGameTest`: a lever, a 20-tile run and an iron door; an off side ignores the lever; signal and energy
+  wires never join. Uncompiled and not yet run (Ian's build).
+- Art: the signal wires borrow the energy wires' item icons and strands for now (#3387 tracks their own look).
+- Next slices: S2 actuators and timers (#3388), S3 logic gates and gate lamps, S4 the `hook` rows and removing dust,
+  repeaters, comparators and observers (#2498).

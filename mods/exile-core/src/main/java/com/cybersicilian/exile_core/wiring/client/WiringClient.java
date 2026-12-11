@@ -3,12 +3,14 @@ package com.cybersicilian.exile_core.wiring.client;
 import com.cybersicilian.exile_core.wiring.WireBundleBlockEntity;
 import com.cybersicilian.exile_core.wiring.WireReveal;
 import com.cybersicilian.exile_core.wiring.Wiring;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -27,7 +29,7 @@ public final class WiringClient {
             if (level == null || pos == null || !(level.getBlockEntity(pos) instanceof WireBundleBlockEntity be)) return -1;
             BlockState paint = be.look().facade();
             return paint == null ? -1 : Minecraft.getInstance().getBlockColors().getColor(paint, level, pos, tint);
-        }, Wiring.BUNDLE.get()));
+        }, Wiring.BUNDLE.get(), Wiring.SIGNAL_BUNDLE.get()));
         NeoForge.EVENT_BUS.addListener(WiringClient::tick);
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
             if (e.getLevel().isClientSide()) WireReveal.facades().clear();
@@ -37,10 +39,12 @@ public final class WiringClient {
     private static void wrap(ModelEvent.ModifyBakingResult e) {
         WireBundleModel.clear();
         Map<ModelResourceLocation, BakedModel> models = e.getModels();
-        for (BlockState state : Wiring.BUNDLE.get().getStateDefinition().getPossibleStates()) {
-            ModelResourceLocation key = BlockModelShaper.stateToModelLocation(state);
-            BakedModel model = models.get(key);
-            if (model != null) models.put(key, new WireBundleModel(model));
+        for (Block block : List.of(Wiring.BUNDLE.get(), Wiring.SIGNAL_BUNDLE.get())) {
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                ModelResourceLocation key = BlockModelShaper.stateToModelLocation(state);
+                BakedModel model = models.get(key);
+                if (model != null) models.put(key, new WireBundleModel(model));
+            }
         }
     }
 

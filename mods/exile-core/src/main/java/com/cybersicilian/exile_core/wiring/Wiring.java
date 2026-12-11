@@ -37,7 +37,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The pack's energy wires, Exile Core's own since Ender IO left (#1230; docs/wiring-conduits.md): four colours share a
  * tile and never join, each its own FE network at {@link #RATE} FE a tick; a wrench sets each side; facades painted at
- * the bench hide them. The binder they are made of is here too. Ids follow Ender IO's where it had them.
+ * the bench hide them. The signal wires (#3382) share the tile code in a block of their own. The binder they are made
+ * of is here too. Ids follow Ender IO's where it had them.
  */
 public final class Wiring {
     /** FE a tick one wire connection moves (20 MW). */
@@ -62,6 +63,17 @@ public final class Wiring {
     public static final Supplier<BlockEntityType<WireBundleBlockEntity>> BUNDLE_BE = BLOCK_ENTITIES.register("wire_bundle",
             () -> BlockEntityType.Builder.of(WireBundleBlockEntity::new, BUNDLE.get()).build(null));
 
+    /**
+     * The signal wires' tile (#3382, wiring S1 of #2498): the same four colours, kept apart from the energy wires, each
+     * colour a network that is on while a trigger beside it is on ({@link WireSignals}); redstone is its hidden carrier.
+     */
+    public static final DeferredBlock<WireBundleBlock> SIGNAL_BUNDLE = BLOCKS.registerBlock("signal_bundle",
+            p -> new WireBundleBlock(p, true),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5f).sound(SoundType.COPPER)
+                    .noOcclusion().dynamicShape().noLootTable());
+    public static final Supplier<BlockEntityType<WireBundleBlockEntity>> SIGNAL_BUNDLE_BE = BLOCK_ENTITIES.register("signal_bundle",
+            () -> BlockEntityType.Builder.of(WireBundleBlockEntity::signalTile, SIGNAL_BUNDLE.get()).build(null));
+
     /** The breaker on an FE line (#1117): trips on a steady overload until a player throws it back. */
     public static final DeferredBlock<BreakerBlock> BREAKER = BLOCKS.registerBlock("breaker", BreakerBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6f).sound(SoundType.METAL)
@@ -76,11 +88,13 @@ public final class Wiring {
                     .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
 
     private static final Map<WireColour, DeferredItem<WireItem>> WIRES = new EnumMap<>(WireColour.class);
+    private static final Map<WireColour, DeferredItem<WireItem>> SIGNAL_WIRES = new EnumMap<>(WireColour.class);
     private static final Map<FacadeKind, DeferredItem<FacadeItem>> FACADES = new EnumMap<>(FacadeKind.class);
 
     static {
         for (WireColour c : WireColour.values()) {
             WIRES.put(c, ITEMS.register(c.wirePath(), () -> new WireItem(c, new Item.Properties())));
+            SIGNAL_WIRES.put(c, ITEMS.register(signalPath(c), () -> new WireItem(c, true, new Item.Properties())));
         }
         for (FacadeKind k : FacadeKind.values()) {
             FACADES.put(k, ITEMS.register(k.itemPath, () -> new FacadeItem(k, new Item.Properties())));
@@ -96,6 +110,12 @@ public final class Wiring {
     private Wiring() {}
 
     public static Item wire(WireColour c) { return WIRES.get(c).get(); }
+
+    /** Colour {@code c}'s signal wire ({@code signal}) or energy wire. */
+    public static Item wire(WireColour c, boolean signal) { return (signal ? SIGNAL_WIRES : WIRES).get(c).get(); }
+
+    /** The registry path of colour {@code c}'s signal wire, e.g. {@code red_signal_wire}. */
+    public static String signalPath(WireColour c) { return c.id() + "_signal_wire"; }
 
     public static Item facade(FacadeKind k) { return FACADES.get(k).get(); }
 
@@ -119,6 +139,7 @@ public final class Wiring {
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             WIRES.values().forEach(e::accept);
+            SIGNAL_WIRES.values().forEach(e::accept);
             FACADES.values().forEach(e::accept);
             e.accept(BREAKER_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {

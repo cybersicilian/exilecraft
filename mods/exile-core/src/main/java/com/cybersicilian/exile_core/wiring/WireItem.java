@@ -16,15 +16,23 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 
 /**
- * One colour of energy wire. Used on a wire tile that lacks its colour (or on a block face with such a tile in front)
- * it joins that tile; otherwise it places a new tile, as a block item does. All four place the same block.
+ * One colour of energy wire, or of signal wire (#3382). Used on a wire tile of its own kind that lacks its colour (or
+ * on a block face with such a tile in front) it joins that tile; otherwise it places a new tile, as a block item does.
+ * The four energy wires place one block and the four signal wires another, so the two kinds never share a tile.
  */
 public final class WireItem extends BlockItem {
     public final WireColour colour;
+    /** A signal wire rather than an energy wire. */
+    public final boolean signal;
 
     public WireItem(WireColour colour, Properties props) {
-        super(Wiring.BUNDLE.get(), props);
+        this(colour, false, props);
+    }
+
+    public WireItem(WireColour colour, boolean signal, Properties props) {
+        super(signal ? Wiring.SIGNAL_BUNDLE.get() : Wiring.BUNDLE.get(), props);
         this.colour = colour;
+        this.signal = signal;
     }
 
     @Override
@@ -40,7 +48,7 @@ public final class WireItem extends BlockItem {
     }
 
     private boolean join(UseOnContext ctx, BlockPos pos) {
-        if (!(ctx.getLevel().getBlockEntity(pos) instanceof WireBundleBlockEntity be) || be.has(colour)) return false;
+        if (!(ctx.getLevel().getBlockEntity(pos) instanceof WireBundleBlockEntity be) || be.isSignal() != signal || be.has(colour)) return false;
         if (ctx.getPlayer() != null && !ctx.getPlayer().mayUseItemAt(pos, ctx.getClickedFace(), ctx.getItemInHand())) return false;
         if (!ctx.getLevel().isClientSide) {
             be.add(colour);
@@ -56,8 +64,12 @@ public final class WireItem extends BlockItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.exile_core.energy_wire.rate", EnergyUnits.watts(Wiring.RATE))
-                .withStyle(ChatFormatting.GRAY));
+        if (signal) {
+            tooltip.add(Component.translatable("tooltip.exile_core.signal_wire.carries").withStyle(ChatFormatting.GRAY));
+        } else {
+            tooltip.add(Component.translatable("tooltip.exile_core.energy_wire.rate", EnergyUnits.watts(Wiring.RATE))
+                    .withStyle(ChatFormatting.GRAY));
+        }
         tooltip.add(Component.translatable("tooltip.exile_core.energy_wire.colour").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

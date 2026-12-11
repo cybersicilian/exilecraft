@@ -44,6 +44,9 @@ public final class WireGrid {
         }
 
         boolean stale() { return stale; }
+
+        /** The tiles the walk reached, as {@link BlockPos#asLong} values; read only. */
+        long[] tiles() { return tiles; }
     }
 
     /** The wire at {@code at} changed its colours, links or modes, or came or went: walks on it or beside it are stale. */
