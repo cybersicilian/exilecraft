@@ -1963,6 +1963,7 @@
   "bonus.exile_tinkers.mount_ward.desc": "Your mount takes %2$s less harm and never throws you",
   "bonus.exile_tinkers.storm_call.desc": "In a thunderstorm, critical hits call lightning (%2$s)",
   "bonus.exile_tinkers.skill_xp.desc": "Skills train %2$s faster",
+  "bonus.exile_tinkers.resonant.desc": " (in electrum)",
   "material.exile_tinkers.dead_kings_bone": "Dead King's Bone",
   "material.exile_tinkers.dead_kings_bone.flavor": "Carved from the core the Dead King leaves; it still drinks",
   "material.exile_tinkers.regents_gel": "Regent's Gel",

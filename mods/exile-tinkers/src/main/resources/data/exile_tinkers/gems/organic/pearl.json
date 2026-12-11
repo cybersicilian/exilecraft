@@ -1,0 +1,58 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "haven": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:multi_attribute",
+      "gem_class": "apotheosis:helmet",
+      "desc": "bonus.apotheosis:multi_attr.desc.and",
+      "modifiers": [
+        {
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "operation": "add_value",
+          "values": {
+            "cracked": 0.6,
+            "chipped": 1.05,
+            "flawed": 1.5,
+            "normal": 1.95,
+            "flawless": 2.4,
+            "perfect": 3
+          }
+        },
+        {
+          "attribute": "minecraft:player.submerged_mining_speed",
+          "operation": "add_value",
+          "values": {
+            "cracked": 0.16,
+            "chipped": 0.28,
+            "flawed": 0.4,
+            "normal": 0.52,
+            "flawless": 0.64,
+            "perfect": 0.8
+          }
+        }
+      ]
+    }
+  ]
+}

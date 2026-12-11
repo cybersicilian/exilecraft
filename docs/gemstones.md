@@ -109,6 +109,18 @@ circlets on the assembly bench (#684). Two additions:
   or tamed animals (Rhodonite, Charoite), calm (Kunzite), a mount ward (Turquoise), storm call (Fulgurite) and skill
   XP (Lapis Lazuli).
 
+**The new gems as data** (#1509). Each of the 56 new gems' bonus is a row in
+[progression/gem_bonuses.json](progression/gem_bonuses.json) (its item class, bonus type and value at perfect
+purity), and `tools/progression/gen_gem_data.py` writes the Apotheosis gem files
+(`data/exile_tinkers/gems/<family>/<id>.json`, spell gems `gems/spell/<id>.json`) and their names; `check_gems.py`
+fails when they are stale. Defaults (rule 10, not tuned): lower purities take 20, 35, 50, 65 and 80% of the perfect
+value (enchantment levels round up, at least 1); an effect's duration scales, its strength and cooldown stay; each gem
+drops at weight 25 (a core Apotheosis gem's is 100) on the world tiers from its act's tier on; gems from Act 7 drop
+flawed and up; Rhodonite drops only in the Nether. Spell gems use `exile_tinkers:resonant`, Apotheosis's attribute
+bonus counted only in an item that carries Resonance: one in `#exile_tinkers:resonant_settings` or a Tinkers build
+with an `exile_tinkers:resonant` material part (electrum). They set in jewels (`exile_tinkers:accessory`) and wear
+Iron's own gem art.
+
 ## Other jobs (material roles)
 
 The bulk items keep their roles; being a gem is one job more.
@@ -181,7 +193,7 @@ rough; caught, it lives in a terrarium and keeps its crystal. It never regrows t
 | --- | --- |
 | [#1517](https://github.com/cybersicilian/exilecraft/issues/1517) | Umbrella |
 | [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) | Apotheosis's 23 gems become minerals: names, sprites, makeup; Opal's XP bonus |
-| [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) | 56 new gem kinds as data (30 combat, 13 spell) |
+| [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) | 56 new gem kinds as data (30 combat, 13 spell, 13 hook): written by `gen_gem_data.py` |
 | [#1511](https://github.com/cybersicilian/exilecraft/issues/1511) | Custom bonus types for the 13 hook verbs |
 | [#1508](https://github.com/cybersicilian/exilecraft/issues/1508) | Rough and cut sprites, generated from colour and cut |
 | [#1512](https://github.com/cybersicilian/exilecraft/issues/1512) | Finds: rockhounding rows, Heartstone, baking, drops, the Gemcutter |

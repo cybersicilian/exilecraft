@@ -1,0 +1,71 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "haven": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:mob_effect",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "mob_effect": "minecraft:wither",
+      "target": "attack_target",
+      "values": {
+        "cracked": {
+          "duration": 20,
+          "amplifier": 1,
+          "cooldown": 100
+        },
+        "chipped": {
+          "duration": 35,
+          "amplifier": 1,
+          "cooldown": 100
+        },
+        "flawed": {
+          "duration": 50,
+          "amplifier": 1,
+          "cooldown": 100
+        },
+        "normal": {
+          "duration": 65,
+          "amplifier": 1,
+          "cooldown": 100
+        },
+        "flawless": {
+          "duration": 80,
+          "amplifier": 1,
+          "cooldown": 100
+        },
+        "perfect": {
+          "duration": 100,
+          "amplifier": 1,
+          "cooldown": 100
+        }
+      }
+    }
+  ]
+}

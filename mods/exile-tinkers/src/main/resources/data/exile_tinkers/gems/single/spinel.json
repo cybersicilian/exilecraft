@@ -1,0 +1,50 @@
+{
+  "type": "apotheosis:gem",
+  "min_purity": "flawed",
+  "weights": {
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:mob_effect",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "mob_effect": "apothic_attributes:grievous",
+      "target": "attack_target",
+      "values": {
+        "flawed": {
+          "duration": 80,
+          "amplifier": 0,
+          "cooldown": 60
+        },
+        "normal": {
+          "duration": 104,
+          "amplifier": 0,
+          "cooldown": 60
+        },
+        "flawless": {
+          "duration": 128,
+          "amplifier": 0,
+          "cooldown": 60
+        },
+        "perfect": {
+          "duration": 160,
+          "amplifier": 0,
+          "cooldown": 60
+        }
+      }
+    }
+  ]
+}

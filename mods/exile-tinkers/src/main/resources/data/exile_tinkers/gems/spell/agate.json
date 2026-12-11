@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:resonant",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "irons_spellbooks:max_mana",
+      "operation": "add_value",
+      "values": {
+        "cracked": 15,
+        "chipped": 26.25,
+        "flawed": 37.5,
+        "normal": 48.75,
+        "flawless": 60,
+        "perfect": 75
+      }
+    }
+  ]
+}

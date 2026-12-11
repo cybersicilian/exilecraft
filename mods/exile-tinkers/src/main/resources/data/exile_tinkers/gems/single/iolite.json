@@ -1,0 +1,37 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "apotheosis:boots",
+      "attribute": "minecraft:generic.water_movement_efficiency",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.2,
+        "chipped": 0.35,
+        "flawed": 0.5,
+        "normal": 0.65,
+        "flawless": 0.8,
+        "perfect": 1
+      }
+    }
+  ]
+}

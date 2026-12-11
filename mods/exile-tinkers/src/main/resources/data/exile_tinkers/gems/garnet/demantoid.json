@@ -1,0 +1,39 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:enchantment",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "enchantment": "minecraft:fire_aspect",
+      "mode": "single",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 2,
+        "normal": 2,
+        "flawless": 3,
+        "perfect": 3
+      }
+    }
+  ]
+}

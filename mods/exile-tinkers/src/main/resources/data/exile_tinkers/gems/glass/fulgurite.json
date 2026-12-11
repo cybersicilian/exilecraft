@@ -1,0 +1,45 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "haven": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:storm_call",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "values": {
+        "cracked": 0.1,
+        "chipped": 0.175,
+        "flawed": 0.25,
+        "normal": 0.325,
+        "flawless": 0.4,
+        "perfect": 0.5
+      }
+    }
+  ]
+}

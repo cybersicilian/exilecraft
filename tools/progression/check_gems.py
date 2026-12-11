@@ -132,6 +132,23 @@ def renamed_errors(gems):
     return errs
 
 
+def data_errors(gems):
+    """Each new gem has its bonus in gem_bonuses.json and its Apotheosis data written (#1509, gen_gem_data.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen_gem_data as gen
+    specs = json.load(open(gen.SPECS, encoding="utf-8"))["gems"]
+    errs = gen.errors(gems, specs)
+    if errs:
+        return errs
+    files, names = gen.outputs(gems, specs)
+    lang = json.load(open(gen.LANG, encoding="utf-8")) if os.path.exists(gen.LANG) else {}
+    errs = [f"{os.path.relpath(p, ROOT)} is missing or stale" for p, t in files.items()
+            if not os.path.exists(p) or open(p, encoding="utf-8").read() != t]
+    errs += [f"{os.path.relpath(p, ROOT)} has no roster gem" for p in sorted(gen.owned_existing() - files.keys())]
+    errs += [f"{gen.LANG[len(ROOT) + 1:]} lacks {k}" for k, v in names.items() if lang.get(k) != v]
+    return errs + (["run tools/progression/gen_gem_data.py"] if errs else [])
+
+
 def grown_errors(gid, g):
     """A gem with a job besides its socket can be made, by a real process, once the pack allows renewables."""
     r = g.get("grown")
@@ -197,7 +214,7 @@ def render(gems):
 def main(argv):
     gems = json.load(open(ROSTER, encoding="utf-8"))["gems"]
     errs = check(gems)
-    errs += renamed_errors(gems) if not errs else []
+    errs += renamed_errors(gems) + data_errors(gems) if not errs else []
     text = render(gems) if not errs else ""
     if not errs and "--check" in argv:
         old = open(REPORT, encoding="utf-8").read() if os.path.exists(REPORT) else ""

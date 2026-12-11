@@ -1,0 +1,69 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:mob_effect",
+      "gem_class": {
+        "key": "armor",
+        "types": [
+          "apotheosis:helmet",
+          "apotheosis:chestplate",
+          "apotheosis:leggings",
+          "apotheosis:boots"
+        ]
+      },
+      "mob_effect": "minecraft:speed",
+      "target": "hurt_self",
+      "values": {
+        "cracked": {
+          "duration": 20,
+          "amplifier": 1,
+          "cooldown": 400
+        },
+        "chipped": {
+          "duration": 35,
+          "amplifier": 1,
+          "cooldown": 400
+        },
+        "flawed": {
+          "duration": 50,
+          "amplifier": 1,
+          "cooldown": 400
+        },
+        "normal": {
+          "duration": 65,
+          "amplifier": 1,
+          "cooldown": 400
+        },
+        "flawless": {
+          "duration": 80,
+          "amplifier": 1,
+          "cooldown": 400
+        },
+        "perfect": {
+          "duration": 100,
+          "amplifier": 1,
+          "cooldown": 400
+        }
+      }
+    }
+  ]
+}
