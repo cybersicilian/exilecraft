@@ -72,7 +72,7 @@ public record Saga(Kind kind, Lead lead, List<Beat> beats) {
     /** The conflict's thread: the salient events its cast figures in, plus its hook, spread over the ring bands. */
     private static Optional<Saga> thread(Lead l, Kind kind, StoryWorld w, Director.Config cfg) {
         Set<Long> ids = new HashSet<>();
-        l.cast().forEach(c -> ids.add((long) c.ref().v()));
+        l.cast().stream().map(Cast::ref).filter(Saga::figure).forEach(r -> ids.add((long) r.v()));
         List<RealmEvent> thread = w.history().stream()
                 .filter(e -> e.id() == l.hook().event()
                         || e.salience() >= SALIENT && e.figures().stream().anyMatch(ids::contains))
@@ -93,7 +93,15 @@ public record Saga(Kind kind, Lead lead, List<Beat> beats) {
     /** The first of the cast the event names, else who asks. */
     private static Ref about(Lead l, RealmEvent e) {
         return l.cast().stream().filter(c -> c.role() != Role.PLACE && c.role() != Role.HOME)
-                .filter(c -> e.figures().contains((long) c.ref().v())).map(Cast::ref).findFirst()
+                .filter(c -> figure(c.ref()) && e.figures().contains((long) c.ref().v())).map(Cast::ref).findFirst()
                 .or(() -> l.role(Role.PATRON)).orElse(l.cast().get(0).ref());
+    }
+
+    /**
+     * Whether an event's figures can name this ref: realm ids share one counter with the events' figures, but lands and
+     * towns are numbered by the world, so a town 5 would match house 5.
+     */
+    private static boolean figure(Ref r) {
+        return !(r instanceof Ref.LandRef || r instanceof Ref.TownRef);
     }
 }
