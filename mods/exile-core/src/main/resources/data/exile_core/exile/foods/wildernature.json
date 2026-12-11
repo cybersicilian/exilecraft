@@ -1,0 +1,39 @@
+{
+  "wildernature:cassowary_meat": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.25
+  },
+  "wildernature:cooked_cassowary_meat": {
+    "calories": 340,
+    "carbs": 0,
+    "protein": 11,
+    "fat": 5,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "wildernature:hazelnut": {
+    "calories": 110,
+    "carbs": 2,
+    "protein": 3,
+    "fat": 5,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "wildernature:truffle": {
+    "calories": 90,
+    "carbs": 3,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  }
+}

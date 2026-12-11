@@ -1,0 +1,30 @@
+{
+  "alpinewhispers:bread_on_a_stick": {
+    "calories": 260,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "bread"
+  },
+  "alpinewhispers:cooked_reindeer": {
+    "calories": 390,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "alpinewhispers:reindeer": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.25
+  }
+}

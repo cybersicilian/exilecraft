@@ -25,5 +25,44 @@
     "vitamins": 5,
     "tier": "campfire",
     "group": "cooked"
+  },
+  "lilis_lucky_lures:salmon_rolls": {
+    "calories": 380,
+    "carbs": 11,
+    "protein": 10,
+    "fat": 4,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "lilis_lucky_lures:uncooked_cod_meal": {
+    "calories": 260,
+    "carbs": 6,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.2
+  },
+  "lilis_lucky_lures:uncooked_puffer_plater": {
+    "calories": 240,
+    "carbs": 8,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.35
+  },
+  "lilis_lucky_lures:uncooked_tropical_fish": {
+    "calories": 220,
+    "carbs": 6,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.2
   }
 }

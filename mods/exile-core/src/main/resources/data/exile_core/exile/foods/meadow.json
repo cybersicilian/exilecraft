@@ -1,4 +1,61 @@
 {
+  "meadow:cheese_roll": {
+    "calories": 340,
+    "carbs": 11,
+    "protein": 7,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "meadow:cheese_stick": {
+    "calories": 240,
+    "carbs": 7,
+    "protein": 5,
+    "fat": 5,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "meadow:cheese_tart_slice": {
+    "calories": 360,
+    "carbs": 10,
+    "protein": 7,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "warm_belly"
+  },
+  "meadow:cheesecake_slice": {
+    "calories": 380,
+    "carbs": 12,
+    "protein": 6,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "warm_belly"
+  },
+  "meadow:cooked_buffalo_meat": {
+    "calories": 420,
+    "carbs": 0,
+    "protein": 13,
+    "fat": 7,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "meadow:raw_buffalo_meat": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 10,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.25
+  },
   "meadow:sausage_with_cheese": {
     "calories": 170,
     "carbs": 1,

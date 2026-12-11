@@ -1,959 +1,968 @@
 {
- "fruitsdelight:bayberry": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:blueberry": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:fig": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:hawberry": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:kiwi": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:lemon": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:lychee": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:mango": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:mangosteen": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:orange": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:peach": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:pear": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:persimmon": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:durian_flesh": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:hamimelon_slice": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:lemon_slice": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:orange_slice": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:pineapple_slice": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
- "fruitsdelight:apple_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:apple_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:bayberry_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:bayberry_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:blueberry_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:blueberry_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:chorus_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:chorus_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:cranberry_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:cranberry_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:durian_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:durian_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:fig_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:fig_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:glowberry_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:glowberry_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hamimelon_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:hamimelon_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hawberry_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:hawberry_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:kiwi_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:kiwi_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:lemon_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:lemon_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:lychee_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:lychee_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:mango_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:mango_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:mangosteen_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:mangosteen_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:melon_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:melon_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:orange_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:orange_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:peach_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:peach_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:pear_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:pear_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:persimmon_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:persimmon_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:pineapple_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:pineapple_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:sweetberry_jam": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved",
-  "intermediate": true
- },
- "fruitsdelight:sweetberry_jello": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:bayberry_cookie": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:cranberry_cookie": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:lemon_cookie": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:persimmon_cookie": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:blueberry_muffin": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:cranberry_muffin": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:blueberry_custard": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:lemon_tart": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:fig_tart": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:fig_pudding_slice": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hawberry_roll": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hawberry_sheet": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hawberry_stick": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:pear_with_rock_sugar": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hamimelon_popsicle": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:kiwi_popsicle": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hamimelon_shaved_ice": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:dried_persimmon": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
- "fruitsdelight:hamimelon_juice": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:kiwi_juice": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:lemon_juice": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:orange_juice": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:pear_juice": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:hawberry_tea": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:lychee_cherry_tea": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:mango_tea": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:mangosteen_tea": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:peach_tea": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:mango_milkshake": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:bellini_cocktail": {
-  "calories": 120,
-  "carbs": 7,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 8,
-  "tier": "cooked",
-  "group": "fruit"
- },
- "fruitsdelight:baked_durian": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
-  "tier": "campfire",
-  "group": "cooked"
- },
- "fruitsdelight:baked_pear": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
-  "tier": "campfire",
-  "group": "cooked"
- },
- "fruitsdelight:bayberry_soup": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:fig_chicken_stew": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:lychee_chicken": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:orange_chicken": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:orange_marinated_pork": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:pineapple_marinated_pork": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:mango_salad": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:bowl_of_pineapple_fried_rice": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked",
-  "table_effect": "thorn_walk"
- },
- "fruitsdelight:jam_bread": {
-  "calories": 300,
-  "carbs": 14,
-  "protein": 3,
-  "fat": 2,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "bread"
- }
+  "fruitsdelight:apple_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:apple_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:baked_durian": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fruitsdelight:baked_pear": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "fruitsdelight:bayberry": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:bayberry_cookie": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:bayberry_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:bayberry_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:bayberry_soup": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:bellini_cocktail": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:blueberry": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:blueberry_custard": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:blueberry_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:blueberry_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:blueberry_muffin": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:bowl_of_pineapple_fried_rice": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:chorus_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:chorus_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:cranberry_cookie": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:cranberry_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:cranberry_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:cranberry_muffin": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:dried_persimmon": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:durian_flesh": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:durian_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:durian_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:fig": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:fig_chicken_stew": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:fig_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:fig_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:fig_pudding_slice": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:fig_tart": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:glowberry_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:glowberry_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hamimelon": {
+    "calories": 120,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:hamimelon_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:hamimelon_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hamimelon_juice": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:hamimelon_popsicle": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hamimelon_shaved_ice": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hamimelon_slice": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:hawberry": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:hawberry_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:hawberry_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hawberry_roll": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hawberry_sheet": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hawberry_stick": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:hawberry_tea": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:jam_bread": {
+    "calories": 300,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "fruitsdelight:kiwi": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:kiwi_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:kiwi_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:kiwi_juice": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:kiwi_popsicle": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:lemon": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:lemon_cookie": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:lemon_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:lemon_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:lemon_juice": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:lemon_slice": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:lemon_tart": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:lychee": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:lychee_cherry_tea": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:lychee_chicken": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:lychee_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:lychee_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:mango": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:mango_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:mango_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:mango_milkshake": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:mango_salad": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:mango_tea": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:mangosteen": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:mangosteen_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:mangosteen_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:mangosteen_tea": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:melon_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:melon_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:orange": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:orange_chicken": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:orange_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:orange_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:orange_juice": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:orange_marinated_pork": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:orange_slice": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:peach": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:peach_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:peach_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:peach_tea": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:pear": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:pear_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:pear_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:pear_juice": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "fruitsdelight:pear_with_rock_sugar": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:persimmon": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:persimmon_cookie": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:persimmon_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:persimmon_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:pineapple_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:pineapple_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "fruitsdelight:pineapple_marinated_pork": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "thorn_walk"
+  },
+  "fruitsdelight:pineapple_slice": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "fruitsdelight:sweetberry_jam": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "intermediate": true
+  },
+  "fruitsdelight:sweetberry_jello": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  }
 }
