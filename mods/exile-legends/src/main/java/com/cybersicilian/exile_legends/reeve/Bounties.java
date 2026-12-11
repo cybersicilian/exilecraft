@@ -328,10 +328,11 @@ public final class Bounties implements TownEvents.Listener {
         return new ItemStack(egg != null ? egg : Items.BONE);
     }
 
-    private static boolean carries(ServerPlayer player, Bounty b) {
+    static boolean carries(ServerPlayer player, Bounty b) {
         Inventory inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
-            if (holds(player.registryAccess(), inv.getItem(i), b.species)) return true;
+            if (holds(player.registryAccess(), inv.getItem(i), b.species)
+                    || PhotoSubjects.shows(inv.getItem(i), b.species)) return true;
         }
         return false;
     }

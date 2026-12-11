@@ -98,6 +98,7 @@ public final class BountyGameTest {
             hunter.getInventory().clearContent();
             if (Bounties.handIn(level, board, hunter, town, b)) { h.fail("handed in with no proof at all"); return; }
             hunter.getInventory().add(new ItemStack(Items.PAPER));
+            if (!Bounties.carries(hunter, b)) { h.fail("the board should recognize the print as proof"); return; }
             long purse = Purse.balance(hunter), treasury = s.market.treasury(), half = Bounties.printPay(b.copper);
             if (!Bounties.handIn(level, board, hunter, town, b)) { h.fail("a print of the wolf was not taken as proof"); return; }
             if (half != b.copper / 2 || half <= 0) { h.fail("a print should pay half of " + b.copper + ", pays " + half); return; }
