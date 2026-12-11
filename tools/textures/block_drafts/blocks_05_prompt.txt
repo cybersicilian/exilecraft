@@ -1,0 +1,23 @@
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself. One square 1024x1024 image. 5 columns by 4 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 speed upgrade face: a dark iron plate framing a small brass flywheel with three spokes and a lightning-like arrow notch, unlit.
+2 efficiency upgrade face: a dark iron plate framing a small brass pressure valve wheel over a narrow pipe, unlit.
+3 capacity upgrade face: a dark iron plate framing three stacked brass cylinders like storage cells, unlit.
+4 processing upgrade face: a dark iron plate framing two meshing brass gears side by side, unlit.
+5 yield upgrade face: a dark iron plate framing a brass funnel over a small heap of ore nuggets, unlit.
+6 speed upgrade face lit: the same as tile 1 with the flywheel's centre and notch glowing warm orange.
+7 efficiency upgrade face lit: the same as tile 2 with the valve's centre glowing warm orange.
+8 capacity upgrade face lit: the same as tile 3 with the cylinders' bands glowing warm orange.
+9 processing upgrade face lit: the same as tile 4 with the gears' hubs glowing warm orange.
+10 yield upgrade face lit: the same as tile 5 with the funnel's mouth glowing warm orange.
+11 brass grade side: riveted polished brass sheet panels with a darker seam cross.
+12 bronze grade side: riveted dull bronze sheet panels with a darker seam cross and a little green patina.
+13 cobalt grade side: riveted deep cobalt-blue steel panels with a darker seam cross.
+14 upgrade extender face: a dark iron plate with a thick brass pipe coupling running straight across it.
+15 brass machine core: a brass frame around a dark recessed socket holding a small clear crystal.
+16 bronze machine core: a bronze frame around a dark recessed socket holding a small amber crystal.
+17 cobalt machine core: a cobalt-blue frame around a dark recessed socket holding a small pale blue crystal.
+18 upgrade extender face lit: the same as tile 14 with the coupling's middle glowing warm orange.
+19 dark iron casing: plain dark riveted iron plate, the sides of the cores.
+20 dark iron casing worn: the same plate with scratches and one dented corner.

@@ -544,5 +544,173 @@
     }
    }
   ]
+ },
+ "blocks_05": {
+  "grid": [
+   5,
+   4
+  ],
+  "cells": [
+   {
+    "exile_core:block/upgrade/speed": {
+     "ramps": [
+      "brass",
+      "blackened_iron"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/efficiency": {
+     "ramps": [
+      "brass",
+      "blackened_iron"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/capacity": {
+     "ramps": [
+      "brass",
+      "blackened_iron"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/processing": {
+     "ramps": [
+      "brass",
+      "blackened_iron"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/yield": {
+     "ramps": [
+      "brass",
+      "blackened_iron"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/speed_lit": {
+     "ramps": [
+      "brass",
+      "blackened_iron",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/efficiency_lit": {
+     "ramps": [
+      "brass",
+      "blackened_iron",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/capacity_lit": {
+     "ramps": [
+      "brass",
+      "blackened_iron",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/processing_lit": {
+     "ramps": [
+      "brass",
+      "blackened_iron",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/yield_lit": {
+     "ramps": [
+      "brass",
+      "blackened_iron",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/brass_side": {
+     "ramps": [
+      "brass"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/bronze_side": {
+     "ramps": [
+      "engine_bronze",
+      "verdigris"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/cobalt_side": {
+     "ramps": [
+      "cobalt"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/extender": {
+     "ramps": [
+      "brass",
+      "blackened_iron"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/brass_core": {
+     "ramps": [
+      "brass",
+      "blackened_iron",
+      "quartz"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/bronze_core": {
+     "ramps": [
+      "engine_bronze",
+      "verdigris",
+      "blackened_iron",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/cobalt_core": {
+     "ramps": [
+      "cobalt",
+      "blackened_iron",
+      "sapphire"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/extender_lit": {
+     "ramps": [
+      "brass",
+      "blackened_iron",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_core:block/upgrade/casing": {
+     "ramps": [
+      "blackened_iron"
+     ]
+    }
+   },
+   {}
+  ]
  }
 }
