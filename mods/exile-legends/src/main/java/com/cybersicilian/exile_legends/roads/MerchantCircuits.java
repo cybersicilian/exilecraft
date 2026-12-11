@@ -311,7 +311,7 @@ final class MerchantCircuits {
     }
 
     /** Coins for a price in copper: copper up to 99, else silver (rounded down, at least one). */
-    private static ItemStack coins(long copper) {
+    static ItemStack coins(long copper) {
         if (copper < Coins.TOPAZ) return new ItemStack(CommonsRegistries.coin(Coins.Kind.GARNET), (int) Math.max(1, copper));
         return new ItemStack(CommonsRegistries.coin(Coins.Kind.TOPAZ), (int) Math.max(1, Math.min(64, copper / Coins.TOPAZ)));
     }
