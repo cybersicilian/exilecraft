@@ -89,8 +89,9 @@ A **card** is one slot's worth of magic. There are three kinds:
 
 - **Sentence cards**: Ars' spell parchment, written from your spell book at the scribe's table (Ars does this now).
   Any item can carry an Ars sentence (`SpellCasterRegistry.register`), so a card is a plain Exile item with Ars' caster.
-- **Named cards**: an Iron's spell written onto a card at the inscription table, from a scroll and a crystal chip. The
-  card carries Iron's spell container with one slot.
+- **Named cards**: an Iron's scroll laid on a wand; it carries Iron's spell container with one slot. No separate card
+  or crystal chip (Ian, 2026-12-11, #3041: "a scroll of a spell you know stops using up charges (no new items)"): a
+  scroll of a spell you have learned is your written card.
 - **Deck cards**: new Exile Core items that change how the cards after them are cast.
 
 | Deck card | What it does | Opens |
@@ -293,7 +294,8 @@ Tier I words are made at the scribe's table, as in Ars now. Everything above tha
   you trade.
 
 **Charges** (Noita's limited spells): a card you **found** but haven't learned has charges, shown on it. A spent card
-is refilled at the scribe or a Sanctum's font with Liquid Resonance, from a jar or a pipe. A card you write from words you **know** has no charges. So
+is refilled at the scribe or a Sanctum's font with Liquid Resonance, from a jar or a pipe. A card of words you **know** has no charges: an Iron's scroll of a spell on your learned list spends no charge on a
+wand and isn't used up when read by hand (#3041, `IronsCards.knows`, `KnownScrollKeptMixin`). So
 finding a Black Hole card is a few big moments; learning it makes it yours.
 
 *Cost:* loot tables and the scribe's stock are data. Unravelling, copying and charges are small Core handlers.
@@ -487,7 +489,7 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
 - **The deck runtime** (#552, `spellcraft/deck/`): `DeckRuntime.play` reads the cards on a vessel, lets the rules'
   `Deck` draw one cast, refuses it when its circle is beyond Channeling, spends found cards' charges, and walks the
   shot. Cards come through `CardSource` adapters: Ars written parchment is a sentence card (`compat/ars/ArsCards`,
-  no charges), an Iron's scroll a named card (`compat/irons/IronsCards`, found, so it has charges), and Core's
+  no charges), an Iron's scroll a named card (`compat/irons/IronsCards`: found, with charges, unless its holder has learned the spell), and Core's
   `exile_core:deck_card` carries the deck card's kind. Twin and Triple go off together; Fan spreads 30 degrees; Divide
   goes off three times at a third of the damage (the damage adapters read `DeckRuntime.strength`); Echo copies.
   Projectiles a card spawns are caught as they join the level, moved to the card's origin and followed by `Follows`:

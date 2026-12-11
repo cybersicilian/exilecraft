@@ -25,7 +25,7 @@ place, which salt lines soak (`spellcraft/Backlash`).
 | 2 | Thaumaturgy (#2507): Backlash from overreaching casts and unsteadied apparatus crafts, soaked by salt lines | Done 2026-12-11 (`spellcraft/Backlash`, `BacklashGameTest`), uncompiled; a third cause (hot Resonance machines) stays on #2507 |
 | 3 | Thaumaturgy (#2507): Scan with the Focus lens, and Resonance seeps with a tap | Scan's verb done 2026-12-11 (`spellcraft/Scan`, `ScanGameTest`), uncompiled; the lens item waits on art, #3344; seeps and taps open on #2507 |
 | 4 | Every school has its family members or a cut with its reason (holy and blood wand, staff, construct, sentry, pages) | Waits on Ian's call, #1831 |
-| 5 | Spellcraft's last pieces: written named cards (#3041, Ian's call on the shape), tomes hold cards as pages (#735) | #3041 Ian; #735 open |
+| 5 | Spellcraft's last pieces: written named cards (#3041), tomes hold cards as pages (#735) | #3041 done 2026-12-11 (Ian: a known spell's scroll spends no charges, no new items), uncompiled; #735 open |
 | 6 | Act ladder cells all filled: Act 1 scribe cell (#1528), gem staves (#1515, Antigravity), shard bath (#1123, waits on Starglass #948), Act 9 mana implants (#2990, waits on Ian's #2969), Celestisynth (#1454, Antigravity), Arcana perk verbs (#1819, Antigravity) | Open, owners named |
 | 7 | The magic GameTests pass with `-PwithMagic` (#2922, Antigravity lane) | Waits on Ian's build |
 | 8 | Seen in play: edit and cast a wand deck, Acts 1-3 schools (#2489) | Waits on Ian's play check |

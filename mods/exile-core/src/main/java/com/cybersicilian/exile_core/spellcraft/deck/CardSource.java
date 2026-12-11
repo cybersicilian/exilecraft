@@ -22,6 +22,12 @@ public interface CardSource {
     default boolean found(ItemStack card) { return false; }
 
     /**
+     * Whether {@code card} is found for {@code holder}: a card of words they have learned spends no charges (Iron's
+     * scrolls, Ian 2026-12-11, #3041). Defaults to {@link #found(ItemStack)}.
+     */
+    default boolean found(ServerPlayer holder, ItemStack card) { return found(card); }
+
+    /**
      * Makes {@code card} go off for {@code caster}, from the caster or from {@code origin}, paying from the one bar.
      * Projectiles it spawns are found by the runtime (they join the level owned by the caster) and moved to the
      * origin, so a source moves only what isn't a projectile. Returns false when it fizzled (no Resonance, refused,

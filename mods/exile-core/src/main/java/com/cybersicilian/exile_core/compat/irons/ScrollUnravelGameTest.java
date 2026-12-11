@@ -102,4 +102,33 @@ public final class ScrollUnravelGameTest {
         p.setShiftKeyDown(false);
         h.succeed();
     }
+
+    /**
+     * A scroll of a spell you know stops using up charges (Ian, 2026-12-11, #3041): read by hand it isn't spent, and on
+     * a wand it is no found card. Fireball needs no learning, so this also checks that "known" is the learned list
+     * itself, not Iron's {@code isSpellLearned}.
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
+    public static void aKnownScrollIsNotUsedUp(GameTestHelper h) {
+        AbstractSpell spell = SpellRegistry.FIREBALL_SPELL.get();
+        ServerPlayer p = SpellcraftTestKit.caster(h, "exile_known_scroll");
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);   // Iron's never spends a creative reader's scroll
+        MagicData data = MagicData.getPlayerMagicData(p);
+        data.getSyncedData().forgetAllSpells();
+
+        ItemStack found = scroll(spell);
+        h.assertTrue(com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.found(p, found), "an unknown scroll has no charges");
+        data.setPlayerCastingItem(found);
+        io.redspace.ironsspellbooks.item.Scroll.attemptRemoveScrollAfterCast(p);
+        h.assertTrue(found.isEmpty(), "reading an unknown scroll did not use it up");
+
+        data.getSyncedData().learnSpell(spell);
+        ItemStack known = scroll(spell);
+        h.assertFalse(com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.found(p, known), "a known scroll still has charges");
+        data.setPlayerCastingItem(known);
+        io.redspace.ironsspellbooks.item.Scroll.attemptRemoveScrollAfterCast(p);
+        h.assertTrue(known.getCount() == 1, "reading a known scroll used it up");
+        data.setPlayerCastingItem(ItemStack.EMPTY);
+        h.succeed();
+    }
 }

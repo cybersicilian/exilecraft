@@ -118,6 +118,8 @@
     "oritech.OritechHumMixin",
     "irons.PortalFrameCrossingMixin",
     "irons.ScrollForgeActMixin",
+    "irons.KnownScrollKeptMixin",
+    "irons.LearnedSpellsAccess",
     "sereneseasons.SeasonHooksMixin",
     "sereneseasons.ModFertilityMixin",
     "sereneseasons.RandomUpdateHandlerMixin",

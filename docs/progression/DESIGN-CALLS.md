@@ -13147,3 +13147,12 @@ Ian asked to audit every biome for content after the Dissonance pass. Calls made
 - Every Wilderness biome gets its own air (particles) from one table, `mods/exile-wilderness/tools/atmosphere.py`. Sound beds stay with AmbientSounds by biome tag, so biomes don't double them.
 - Bland biomes get set pieces made from the landform shapes we already have, not new blocks or code (`setpieces.py`). Lean, and they regenerate with the ring tools.
 - What needs new content (Act 10 Reaches #3392, Welkin flora #3393, sea finds #3394, Verdigris verb #3395) is left to its own issue rather than filled with decoration.
+
+## A scroll of a spell you know spends no charges (#3041, Ian 2026-12-11)
+
+Ian: "A scroll of a spell you know stops using up charges (no new items)". No crystal chip and no separate written card:
+an Iron's scroll is the named card. When its holder has the spell on their own Iron's learned list (unravelling at the
+Arcana bench puts it there), the scroll spends no charge laid on a wand (`CardSource.found(holder, card)`,
+`IronsCards.knows`) and is not used up when read by hand (`mixin/compat/irons/KnownScrollKeptMixin` on Iron's
+`Scroll.removeScrollAfterCast`). "Known" reads the learned list itself, not Iron's `isSpellLearned`, which is true for
+every spell that needs no learning. A scroll of a spell you don't know burns and has charges as before.

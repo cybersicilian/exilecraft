@@ -32,8 +32,10 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Iron's Spells' named spells in the deck and the circles (docs/progression/spellcraft.md, Cards and decks, Circles).
  * <ul>
- *   <li><b>Named cards.</b> An Iron's scroll laid on a wand is a named card: its one spell at its level. A scroll is a
- *   found card, so it has charges. It goes off through Iron's own cast ({@code castSpell}) and draws on the one bar.</li>
+ *   <li><b>Named cards.</b> An Iron's scroll laid on a wand is a named card: its one spell at its level. A scroll of a
+ *   spell its holder hasn't learned is a found card, so it has charges; one of a spell they know has none (#3041), and
+ *   read by hand it isn't used up ({@code mixin/compat/irons/KnownScrollKeptMixin}). It goes off through Iron's own
+ *   cast ({@code castSpell}) and draws on the one bar.</li>
  *   <li><b>Casting.</b> A spellbook or imbued cast beyond the caster's Channeling circle is refused at Iron's pre-cast.
  *   Scrolls are exempt: anyone can read one, which is how a mage hands a spell to a friend.</li>
  *   <li><b>Writing.</b> Inscribing a spell into a spellbook beyond the caster's Arcana circle is refused.</li>
@@ -78,14 +80,33 @@ public final class IronsCards implements CardSource {
         });
     }
 
+    /** With no holder to ask, a scroll is a found card. */
     @Override
     public boolean found(ItemStack card) { return true; }
+
+    /** A scroll is found, with charges, unless its holder has learned its spell (Ian, 2026-12-11, #3041). */
+    @Override
+    public boolean found(ServerPlayer holder, ItemStack card) { return !knows(holder, card); }
+
+    /**
+     * Whether {@code p} has learned {@code spell}: it is on their own Iron's learned list (unravelling puts it there).
+     * Not Iron's {@code isSpellLearned}, which is true for every spell that needs no learning.
+     */
+    public static boolean knows(ServerPlayer p, AbstractSpell spell) {
+        var synced = MagicData.getPlayerMagicData(p).getSyncedData();
+        return ((com.cybersicilian.exile_core.mixin.compat.irons.LearnedSpellsAccess) synced).exile$learned()
+                .learnedSpells.contains(spell.getSpellResource());
+    }
+
+    /** Whether {@code scroll} is an Iron's scroll of a spell {@code p} has learned: it spends neither itself nor a charge. */
+    public static boolean knows(ServerPlayer p, ItemStack scroll) {
+        return scrollSpell(scroll).map(d -> knows(p, d.getSpell())).orElse(false);
+    }
 
     /** The scroll's spell, when its reader hasn't learned it (a found wand's unravelling, #3042). */
     @Override
     public java.util.List<String> unknown(ServerPlayer learner, ItemStack card) {
-        return scrollSpell(card).map(SpellData::getSpell)
-                .filter(s -> !MagicData.getPlayerMagicData(learner).getSyncedData().isSpellLearned(s))
+        return scrollSpell(card).map(SpellData::getSpell).filter(s -> !knows(learner, s))
                 .map(s -> java.util.List.of(s.getSpellId())).orElse(java.util.List.of());
     }
 

@@ -88,6 +88,11 @@ public final class DeckRuntime {
         return sourceOf(s).map(src -> src.found(s)).orElse(false);
     }
 
+    /** Whether a stack is a found card for {@code holder}: a card of words they have learned has no charges (#3041). */
+    public static boolean found(ServerPlayer holder, ItemStack s) {
+        return sourceOf(s).map(src -> src.found(holder, s)).orElse(false);
+    }
+
     /** The words on {@code card} that {@code p} doesn't know yet, by id (#3042); empty for a deck or logic card. */
     public static List<String> unknown(ServerPlayer p, ItemStack card) {
         return sourceOf(card).map(src -> src.unknown(p, card)).orElse(List.of());
@@ -246,7 +251,7 @@ public final class DeckRuntime {
         Set<Card.Payload> spent = Collections.newSetFromMap(new IdentityHashMap<>());
         for (Card.Payload c : shot.payloads()) {
             ItemStack s = laid.stacks().get(c);
-            if (s == null || sourceOf(s).map(src -> !src.found(s)).orElse(true)) continue;
+            if (s == null || sourceOf(s).map(src -> !src.found(p, s)).orElse(true)) continue;
             Casting.Charges ch = s.getOrDefault(DeckItems.CHARGES.get(), Casting.foundCharges(c.circle()));
             if (ch.spent()) {
                 spent.add(c);
