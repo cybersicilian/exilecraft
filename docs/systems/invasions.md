@@ -34,11 +34,11 @@ glue (CK3 lane), townsfolk talk (#3290).
 | 5 | The heavy layer sits beside the turrets with one verb each | Decided: DESIGN-CALLS "Invasions system lane" 2 (HBM's CIWS cut for Superb Warfare's; ABM battery kept for strategic missiles; Core turrets for mobs). Build: #2528 (HBM slice 6) |
 | 6 | Realm sieges play on screen and their outcome goes back to the realm | #1910 (Antigravity row; waits on the CK3 lane's `SiegeRaised`) |
 | 7 | Structure traps use pack parts, so vanilla redstone parts can leave | #1878 (needs-ian, Antigravity row) |
-| 8 | Each invasion is on the Ledger (an advancement for living through it) | Hollowed Muster, Engine Crews, Eclipse have nodes. The rest: this lane, see Progress |
+| 8 | Each invasion is on the Ledger (an advancement for living through it) | Done for every written invasion but Storm Night (ccd10483, 2e0543d4): Undermining, Gleaning, Drowned Muster, Wreckers, Cinder Host, Long Toll, Smog Night, Starwatch Wakes joined Hollowed Muster, Engine Crews, Eclipse. Storm Night waits on #3325; new rosters get one as they land (#557). The stage map (tools/stages/build.py) is not rerun: it would carry other lanes' uncommitted tab edits |
 | 9 | Seen in play: a town defended against the Hollowed Muster (bell, portcullis, guards, fed turrets; reload mid-invasion) | Ian's play check, #2489 |
 | 10 | Docs current | This lane keeps invasions-and-defense.md, this page and the calls in step |
 
-Honest percentage: about 60% (code and data for most of it on main; nothing here is compiled-and-seen, which is the
+Honest percentage: about 62% (code and data for most of it on main; nothing here is compiled-and-seen, which is the
 last 20%, and the roster and Command Post gaps are Antigravity's).
 
 ## The GameTest pass (plan row "Your build")
@@ -71,4 +71,5 @@ mid-invasion and the boss bar, waves and leader resume; a win plants the flag an
 
 ## Progress
 
-- 2026-12-11: this page; calls for #2981 and #2528 recorded in DESIGN-CALLS.md; Storm Night split to #3325.
+- 2026-12-11: this page; calls for #2981 and #2528 recorded in DESIGN-CALLS.md; Storm Night split to #3325 (6543c627).
+- 2026-12-11: eight invasion advancements on the Ledger (ccd10483, lang order fixed 2e0543d4); gen.py and walk.py --quiet pass.

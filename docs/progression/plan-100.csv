@@ -324,8 +324,8 @@ System,Houses and rooms,62,Your build,"Compile Core and Commons, run RoomCatalog
 System,Houses and rooms,62,Your build,Build and GameTest townsfolk owning rooms and one bed each,#3249
 System,Houses and rooms,62,Your build,Verify the Town Hall room and grounded Town Ledger in generated villages,#3284
 System,"Invasions, raids and base defence",45,Your call,"Defend a town against the Hollowed Muster: bell, portcullis, guards, fed turrets; reload mid-invasion",#2489
-System,"Invasions, raids and base defence",45,Your call,Decide the flier-picking turret fitting and whether Storm Night stays,#2981
-System,"Invasions, raids and base defence",45,Your call,Decide how Superb Warfare and HBM missile defence sit beside Core turrets,#2528
+System,"Invasions, raids and base defence",45,Your call,"DONE 6543c627 fitting cut (Fliers peg); Storm Night keep or strike is Ian's, #3325",#2981
+System,"Invasions, raids and base defence",45,Your call,"DONE 6543c627 HBM CIWS cut for Superb Warfare's, ABM battery kept, Core turrets the mob layer",#2528
 System,"Invasions, raids and base defence",45,Antigravity,"Build invasion rosters 2-13, war banners and the two residents",#557
 System,"Invasions, raids and base defence",45,Antigravity,Build the damper from hush husks,#2982
 System,"Invasions, raids and base defence",45,Antigravity,Build war engines and crews (bombard role),#1913
