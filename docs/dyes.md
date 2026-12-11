@@ -112,7 +112,8 @@ not move is left alone and the mordant is kept.
 So tannin then green vitriol takes a red wall to black, as the ink-makers did. Nacre has no block shift: its sheen is
 drawn, and blocks take no drawn looks. Beds, banners and shulker boxes are left out (two halves or a block entity).
 Paint on a block is lost when a mordant shifts it, as with any change of block. Unmordanted cloth does not fade (see
-design-calls-dyes.md): builds stay as built.
+design-calls-dyes.md): builds stay as built. The loom and the dye vat have no mordant step: mordant the cloth once
+it is placed (design-calls-dyes.md call 20).
 
 ## Wearable dyes
 
