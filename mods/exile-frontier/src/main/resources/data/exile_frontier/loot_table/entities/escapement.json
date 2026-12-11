@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "key_first",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/escapement"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:key_of_motion"
+        }
+      ]
+    }
+  ]
+}
