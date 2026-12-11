@@ -1,5 +1,12 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile.rules.judge.Json;
+import com.cybersicilian.exile.rules.realm.codec.Tree;
+import com.cybersicilian.exile.rules.story.facts.SiteAccount;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.RealmSites;
+import com.cybersicilian.exile_wilderness.ExileWilderness;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -13,8 +20,9 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 
 /**
- * A landmark's single piece. It carries the landmark's generated identity (name, founder, keeper) so the structure,
- * its lore book, the discovery title and the map all agree.
+ * A landmark's single piece. It carries the landmark's identity (its name, and the account of the ledger site it stands
+ * for, #1634) so the structure, its lore book, the discovery title and the map all agree. A landmark on no ledger site
+ * has no account, and its book names no one (docs/lore-generation.md rule 4).
  */
 public final class LandmarkPiece extends StructurePiece {
     final LandmarkKind kind;
@@ -22,8 +30,7 @@ public final class LandmarkPiece extends StructurePiece {
     final long seed;
     final Direction facing;
     final String name;
-    final String founder;
-    final String keeper;
+    final Optional<SiteAccount> account;
 
     /**
      * Titles a landmark from where it stands (its region, peak or river; world/places), or returns null to keep its
@@ -50,15 +57,19 @@ public final class LandmarkPiece extends StructurePiece {
         RandomSource rnd = RandomSource.create(seed);
         Direction drawn = Direction.Plane.HORIZONTAL.getRandomDirection(rnd);
         this.facing = fixed == null ? drawn : fixed;
+        Optional<RealmSites.Placed> site = HistorySeats.site(ExileServices.realmSites(), kind.culture.id(), kind.stands(),
+                origin.getX(), origin.getZ());
+        this.account = site.flatMap(RealmSites.Placed::account);
         String place = LandmarkNames.name(kind.culture, rnd);
-        String own = String.format(kind.titles.get(rnd.nextInt(kind.titles.size())), place);
-        // Announced landmarks take their title from their site when it has one; the draw order stays the same, so
-        // founder and keeper don't change with it.
-        String sited = siting == null || !kind.announce ? null : siting.title(kind.id, origin, place, seed ^ 0x517EL);
-        this.name = sited != null ? sited : LandmarkNames.claim("landmark:" + kind.id + ":" + origin.getX() + "," + origin.getZ(),
-                own, kind.culture, kind.titles, seed);
-        this.founder = LandmarkNames.person(kind.culture, rnd);
-        this.keeper = LandmarkNames.person(kind.culture, rnd);
+        int title = rnd.nextInt(kind.titles.size());
+        String own = String.format(kind.titles.get(title), place);
+        // A landmark on a named ledger site bears the name its people gave it (#1634); else an announced landmark takes
+        // its title from where it stands, when the world has named geography.
+        String ledger = site.map(RealmSites.Placed::name).filter(n -> !n.isEmpty()).map(n -> String.format(kind.titles.get(title), n))
+                .orElse(null);
+        String sited = ledger != null || siting == null || !kind.announce ? null : siting.title(kind.id, origin, place, seed ^ 0x517EL);
+        this.name = ledger != null ? ledger : sited != null ? sited
+                : LandmarkNames.claim("landmark:" + kind.id + ":" + origin.getX() + "," + origin.getZ(), own, kind.culture, kind.titles, seed);
     }
 
     public LandmarkPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -69,8 +80,17 @@ public final class LandmarkPiece extends StructurePiece {
         this.seed = tag.getLong("seed");
         this.facing = Direction.from2DDataValue(tag.getInt("facing"));
         this.name = tag.getString("name");
-        this.founder = tag.getString("founder");
-        this.keeper = tag.getString("keeper");
+        this.account = readAccount(tag.getString("account"));
+    }
+
+    private static Optional<SiteAccount> readAccount(String json) {
+        if (json.isEmpty()) return Optional.empty();
+        try {
+            return Optional.of((SiteAccount) Tree.decode(Json.parse(json), SiteAccount.class));
+        } catch (RuntimeException ex) {
+            ExileWilderness.LOGGER.warn("A landmark's site account could not be read; its book is told without it", ex);
+            return Optional.empty();
+        }
     }
 
     @Override
@@ -80,8 +100,7 @@ public final class LandmarkPiece extends StructurePiece {
         tag.putLong("seed", seed);
         tag.putInt("facing", facing.get2DDataValue());
         tag.putString("name", name);
-        tag.putString("founder", founder);
-        tag.putString("keeper", keeper);
+        account.ifPresent(a -> tag.putString("account", Json.write(Tree.encode(a))));
     }
 
     @Override
@@ -107,6 +126,12 @@ public final class LandmarkPiece extends StructurePiece {
 
     public BlockPos origin() {
         return origin;
+    }
+
+    /** What its book is written from: its name, the way to the Foundry and how far, and its site's account. */
+    LandmarkPages.Story story() {
+        long paces = Math.round(Math.hypot(origin.getX(), origin.getZ()) / 100.0) * 100;
+        return new LandmarkPages.Story(name, towardFoundry(), paces, account);
     }
 
     /** The compass direction from here to the Sunken Foundry at (0, 0), for lore that points the way. */

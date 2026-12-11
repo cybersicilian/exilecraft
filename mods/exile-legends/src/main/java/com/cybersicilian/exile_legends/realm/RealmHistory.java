@@ -6,14 +6,19 @@ import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.world.LandSurvey;
 import com.cybersicilian.exile.rules.sim.Prehistory;
 import com.cybersicilian.exile.rules.sim.SimService;
+import com.cybersicilian.exile.rules.story.StoryWorld;
+import com.cybersicilian.exile.rules.story.facts.LedgerNames;
+import com.cybersicilian.exile.rules.story.facts.SiteAccounts;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.LandSurveyor;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_legends.chronicle.ChronicleText;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -105,11 +110,22 @@ final class RealmHistory {
             ChronicleData.recordOn(server, l.day(), l.kind(), overworld, new BlockPos(l.at().x(), sea, l.at().z()),
                     Map.of("line", l.text(), "place", l.place()), List.of(), l.salience() >= MAJOR);
         }
-        data.make(new RealmData.Made(survey, records.sites()));
+        StoryWorld world = RealmLore.world(spec, records, events);
+        LedgerNames names = RealmLore.names(world, spec.config().seed(), ages.get());
+        data.make(new RealmData.Made(survey, records.sites(), SiteAccounts.of(world, names, atSites(told))));
         data.titles(teller.titles());
-        RealmLore.flesh(server, spec, records, events, ages.get(), survey);   // story facts, off the server thread (#1658)
+        RealmLore.flesh(server, spec, world, names, ages.get(), survey);   // story facts, off the server thread (#1658)
         ExileLegends.LOG.info("The world's history: {} lands, {} seasons, {} lines in the Chronicle, {} sites", survey.lands().size(),
                 spec.turns(), told.size(), records.sites().size());
+    }
+
+    /** The Chronicle's lines by the site they happened at, dated as the Chronicle dates them (#1634). */
+    private static Map<Integer, List<String>> atSites(List<Prehistory.Line> told) {
+        Map<Integer, List<String>> out = new HashMap<>();
+        for (Prehistory.Line l : told) {
+            l.site().ifPresent(s -> out.computeIfAbsent(s.v(), k -> new ArrayList<>()).add(ChronicleText.when(l.day()) + ", " + l.text()));
+        }
+        return out;
     }
 
     /** The map read as lands (the slow part: every region's terrain); empty when it can't be or the server stops. */

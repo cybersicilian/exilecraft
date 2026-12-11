@@ -67,3 +67,5 @@ Moved from HANDOFF.md's Current state on 2026-12-11 (#1663, size limit):
 **Bakes:** the Archon's finisher bake (`tools/textures`, under load 80) and two queues behind it are still running. The Java finisher rows in `*Finisher.java` (Anu, Archon, Lich, Queen, Echoes, Hollow Star, Prism) stay uncommitted on purpose: they land together with their baked clips (#3148, #3157).
 
 **Still open:** the remaining slice 2s and overhauls (#3093–#3096, #3099, #3111, #3144–#3147), #3000 (the Raising Yard) and #3149 (the Vohr `geo_hands` fix).
+
+**2026-12-10 Curating reads displays (#1008, closed):** all nine skills #1008 listed already train (follow-ups #3014-#3017 closed). The last partial hook is done: a home rescan pays Curating for items held by `#exile_core:niche/displays` (trophy stands, item shelf, jar, display case, fish tank) and for creatures kept in them, through a new mod-agnostic reader `storage/ShownThings` that `hunt/TrophyStands` now uses too. Two GameTests added in `NicheSkillsGameTest`. Not compiled (no-build rule); on `docs/changelog/2026-12-10-to-check.md`.

@@ -1051,10 +1051,11 @@ it stands on the top block of the summit its chunk owns, and takes the peak's na
 **Changing (2026-12-01):** landmarks become sites the history makes (`docs/lore-generation.md`). Each is founded
 where its feature is (a peak, a ford, a coast, a crater) and the ring sets its era and act; its founder, keeper,
 dates and book come from the site ledger, not from a random roll (#1633, #1634). The roster below is the list of
-site kinds.
+site kinds. Since #1634 a landmark near a ledger site its kind stands for (`LandmarkKind.stands`) bears that site's
+name and its book tells the site's account; one on no site names no one. Steering placement onto sites is #3278.
 
-Each new landmark is one `LandmarkKind` entry, a builder, a structure, a structure set and a loot table. Its lore
-pool lives in `LandmarkLore`. Issue #129 tracks the roster.
+Each new landmark is one `LandmarkKind` entry, a builder, a structure, a structure set and a loot table. Its book's
+words live in `LandmarkPages` (pure, tested by `LandmarkPagesTest`); `LandmarkLore` makes the item. Issue #129 tracks the roster.
 
 ## The wayside
 

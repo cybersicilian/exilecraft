@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile_core.api.RealmSites;
 import java.util.Comparator;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Which of the history's sites a people's landmark stands on (#1685): its seat, the house seat a landed people built
@@ -37,6 +38,18 @@ public final class HistorySeats {
         return sites.sites().stream().filter(p -> isSeat(p, people))
                 .filter(p -> Math.hypot(p.at().x() - x, p.at().z() - z) <= NEAR)
                 .min(Comparator.comparingDouble(p -> Math.hypot(p.at().x() - x, p.at().z() - z)));
+    }
+
+    /**
+     * The site of one of {@code kinds} its people built nearest a landmark, within {@link #NEAR} blocks: the place the
+     * landmark stands for, whose account its book tells (#1634). Empty in a world without a history, and for no kinds.
+     */
+    public static Optional<RealmSites.Placed> site(RealmSites sites, String people, Set<Site.Kind> kinds, int x, int z) {
+        if (kinds.isEmpty()) return Optional.empty();
+        return sites.sites().stream().filter(p -> kinds.contains(p.site().kind()) && p.site().builder().v().equals(people))
+                .filter(p -> Math.hypot(p.at().x() - x, p.at().z() - z) <= NEAR)
+                .min(Comparator.comparingDouble((RealmSites.Placed p) -> Math.hypot(p.at().x() - x, p.at().z() - z))
+                        .thenComparingInt(p -> p.site().id().v()));
     }
 
     private static boolean isSeat(RealmSites.Placed p, String people) {

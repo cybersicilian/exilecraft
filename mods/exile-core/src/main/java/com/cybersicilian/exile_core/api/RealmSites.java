@@ -2,7 +2,9 @@ package com.cybersicilian.exile_core.api;
 
 import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.world.LandSurvey;
+import com.cybersicilian.exile.rules.story.facts.SiteAccount;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * The sites the world's history left (#1677, #1685), each where it stands on the map and by the name it bears now, as
@@ -17,7 +19,13 @@ public record RealmSites(List<Placed> sites) {
         sites = List.copyOf(sites);
     }
 
-    /** A site, its block position on the map, and its current name ({@code calc.SiteNames}; empty when it has none). */
-    public record Placed(Site site, LandSurvey.Spot at, String name) {
+    /**
+     * A site, its block position on the map, its current name ({@code calc.SiteNames}; empty when it has none), and what
+     * its books may say of it ({@link SiteAccount}, #1634; empty in a world made before accounts were kept).
+     */
+    public record Placed(Site site, LandSurvey.Spot at, String name, Optional<SiteAccount> account) {
+        public Placed(Site site, LandSurvey.Spot at, String name) {
+            this(site, at, name, Optional.empty());
+        }
     }
 }
