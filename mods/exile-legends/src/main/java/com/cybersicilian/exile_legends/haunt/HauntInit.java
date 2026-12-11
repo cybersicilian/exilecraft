@@ -7,6 +7,8 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -20,13 +22,15 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Registration for Haunts (#3240): the Haunt Lantern, its block entity, state component, omens and reload table. */
+/** Registration for Haunts (#3240, #3242): the Haunt Lantern, its block entity, state component, omens and Haunt foes. */
 public final class HauntInit {
     static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileLegends.MOD_ID);
@@ -34,6 +38,8 @@ public final class HauntInit {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileLegends.MOD_ID);
     static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileLegends.MOD_ID);
+    static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, ExileLegends.MOD_ID);
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<LanternState>> LANTERN_STATE =
             COMPONENTS.registerComponentType("lantern_state",
@@ -55,6 +61,14 @@ public final class HauntInit {
     public static final DeferredItem<OmenItem> OMEN =
             ITEMS.registerItem("omen", OmenItem::new, new Item.Properties().stacksTo(16));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<MagpieEntity>> MAGPIE =
+            ENTITIES.register("magpie", () -> EntityType.Builder.<MagpieEntity>of(MagpieEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileLegends.MOD_ID + ":magpie"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FormerSelfEntity>> FORMER_SELF =
+            ENTITIES.register("former_self", () -> EntityType.Builder.<FormerSelfEntity>of(FormerSelfEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileLegends.MOD_ID + ":former_self"));
+
     private HauntInit() {}
 
     public static void init(IEventBus modBus) {
@@ -62,6 +76,16 @@ public final class HauntInit {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        ENTITIES.register(modBus);
+
+        modBus.addListener((EntityAttributeCreationEvent e) -> {
+            e.put(MAGPIE.get(), MagpieEntity.createAttributes().build());
+            e.put(FORMER_SELF.get(), FormerSelfEntity.createAttributes().build());
+        });
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(HauntGameTest.class);
+            e.register(HauntFoesGameTest.class);
+        });
 
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {

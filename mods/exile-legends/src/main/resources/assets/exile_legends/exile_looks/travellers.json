@@ -89,6 +89,48 @@
      }
     ]
    }
+  },
+  "magpie": {
+   "outfits": [
+    {
+     "part": "refugee"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/hood",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/hood.png",
+        "tint": "#2c303a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "former_self": {
+   "outfits": [
+    {
+     "part": "pilgrim"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/hood",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/hood.png",
+        "tint": "#6a828a"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }
