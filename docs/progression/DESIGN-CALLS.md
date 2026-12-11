@@ -12024,3 +12024,15 @@ of its own; the RBMK's own power is the open question, and the crane follows wha
 The earlier entry is an implementation note, not a resolution of #1553. Description and Trail have no GameTests and have not been verified in game. Description marks every custom-named hostile in a 48-block box, without a line-of-sight check; verify that this is the intended definition of knowing a foe on sight. Trail currently reveals the destination coordinates immediately rather than leaving a physical trail. The escape callback also runs for `BAND_FADED` when a chief is loaded, not only `LEADER_ESCAPED`; test both outcomes and decide whether that is intended. The callback records only the last player to hit the foe, and an offline hunter receives no notification.
 
 The other six perks remain unimplemented, not cut or re-scoped: First Pick needs siege outcomes and a sack; Trophy needs faction-linked banners, halls and raid attribution; Dread Name needs faction identity and persistent plunder counts; Heirloom needs the R9 artifact system; Barrow King needs a master tomb with guardian activation; Stakeout needs camp roads and captain travel. Do not mark #1553 complete until each has an explicit design disposition or is implemented and GameTested, and Description and Trail have meaningful coverage and in-game verification.
+
+
+### Trophy verbs are the agent's call (Ian, 2026-12-11)
+
+Asked who sets the trophy parts' verbs (#2984), Ian answered "no clue", so the agent sets each one and records it here
+as the default, open to Ian's change. A verb is the trophy material's trait; an existing Tinkers or Exile Tinkers
+modifier is preferred over a new one.
+
+- **The Dead King (#3045):** a broad blade of Dead King's Bone, trait Tinkers' Necrotic (hits heal the wielder: the
+  blood school he casts). His core is a share file and his loot table is Iron's Spellbooks', so the trophy is made
+  from the core at the part builder (one core, one blade) instead of dropping; it is still boss-only, since only he
+  leaves the core. Rung 5, Melee.
