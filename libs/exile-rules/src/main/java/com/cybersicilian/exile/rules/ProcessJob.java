@@ -139,6 +139,17 @@ public final class ProcessJob {
     /** Lets a stopped job run on. */
     public void resume() { stopped = null; }
 
+    /** Syncs a work stage's remaining ticks to a real station's own clock (e.g. Farmer's Delight's pot, #3132). */
+    public void syncLeft(int ticks) {
+        if (!at(Kind.WORK)) return;
+        left = Math.max(1, Math.min(ticks, stages.get(index).ticks()));
+    }
+
+    /** Ends the current work stage once the real station has finished its batch, advancing to the next stage. */
+    public Stage completeWork() {
+        return at(Kind.WORK) ? advance() : null;
+    }
+
     /** Where stage {@code i} stands. */
     public Status status(int i) {
         if (i < index) return Status.DONE;

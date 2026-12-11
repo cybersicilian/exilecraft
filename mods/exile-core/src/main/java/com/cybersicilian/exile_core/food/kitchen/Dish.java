@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile.rules.Toxins;
 import com.cybersicilian.exile.rules.Workshop;
+import com.cybersicilian.exile_core.compat.fd.FarmersPot;
 import com.cybersicilian.exile_core.process.hub.Courier;
 import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
 import com.cybersicilian.exile_core.workshop.WorkshopScanner;
@@ -16,6 +17,7 @@ import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -23,6 +25,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 /**
  * One dish under way at the Cook's Table, the kitchen hub (docs/process-command-centers.md, #2671). The table picks a
@@ -36,6 +39,10 @@ import net.minecraft.world.item.ItemStack;
  * of its time at a free prep appliance, the rest where it cooks, with a carry between; the same total, never less. With
  * no prep appliance free it cooks its whole time where it cooks, as before. A prep appliance is free again once its
  * stage is done; where it cooks stays held until the dish is served.
+ *
+ * <p>A Farmer's Delight cooking-pot recipe ({@link #fdPot}, #3132) carries real ingredients and its container into a
+ * heated {@code farmersdelight:cooking_pot}, tracks FD's own cooking clock and heat state, and carries the finished
+ * dish back from FD's output slot.
  */
 final class Dish {
     /** Kinds that are never a dish's station: where things are kept, bare counters, and room conditions. */
@@ -62,9 +69,26 @@ final class Dish {
     final double hot;
     @Nullable final UUID cook;
     final boolean forTake;
+    /** True when this job loads and reads a real Farmer's Delight cooking pot (#3132). */
+    final boolean fdPot;
+    /** Ingredients carried out to an FD pot (until loaded), or drained remainders carried back on finish. */
+    final List<ItemStack> carried;
+    /** Container item (e.g. bowl) carried out to an FD pot's side slot until loaded. */
+    ItemStack potContainer;
+    /** Finished meal extracted from an FD pot's output slot, carried back and served. */
+    ItemStack potOut;
+    /** True once the courier has loaded the FD pot's slots. */
+    boolean potLoaded;
 
     Dish(ResourceLocation recipe, List<Station> route, ProcessJob job, int grade, int cookLevel, Toxins.Load taint, double hot,
          @Nullable UUID cook, boolean forTake) {
+        this(recipe, route, job, grade, cookLevel, taint, hot, cook, forTake, false, List.of(), ItemStack.EMPTY,
+                ItemStack.EMPTY, false);
+    }
+
+    Dish(ResourceLocation recipe, List<Station> route, ProcessJob job, int grade, int cookLevel, Toxins.Load taint, double hot,
+         @Nullable UUID cook, boolean forTake, boolean fdPot, List<ItemStack> carried, ItemStack potContainer,
+         ItemStack potOut, boolean potLoaded) {
         if (route.isEmpty()) throw new IllegalArgumentException("a dish with no station");
         this.recipe = recipe;
         this.route = List.copyOf(route);
@@ -76,6 +100,12 @@ final class Dish {
         this.hot = hot;
         this.cook = cook;
         this.forTake = forTake;
+        this.fdPot = fdPot;
+        this.carried = new ArrayList<>();
+        for (ItemStack s : carried) if (!s.isEmpty()) this.carried.add(s.copy());
+        this.potContainer = potContainer.isEmpty() ? ItemStack.EMPTY : potContainer.copy();
+        this.potOut = potOut.isEmpty() ? ItemStack.EMPTY : potOut.copy();
+        this.potLoaded = potLoaded;
     }
 
     /**
@@ -119,9 +149,7 @@ final class Dish {
         List<String> needs = new ArrayList<>(r.needs().stream().filter(Dish::station).toList());
         if (needs.isEmpty()) return busy.contains(table) ? null : List.of(new Station(table, TABLE));
         java.util.Collections.reverse(needs);
-        List<Map.Entry<Pos, Set<String>>> blocks = new ArrayList<>(kitchen.blocks().entrySet());
-        blocks.sort(Comparator.comparingInt((Map.Entry<Pos, Set<String>> e) -> e.getKey().y())
-                .thenComparingInt(e -> e.getKey().x()).thenComparingInt(e -> e.getKey().z()));
+        List<Map.Entry<Pos, Set<String>>> blocks = sorted(kitchen);
         for (String need : needs) {
             Station cookAt = free(blocks, need, busy, null);
             if (cookAt == null) continue;
@@ -130,6 +158,34 @@ final class Dish {
             return prep == null ? List.of(cookAt) : List.of(prep, cookAt);
         }
         return null;
+    }
+
+    /** The first free, heated, empty Farmer's Delight cooking pot in {@code kitchen}, or null (#3132). */
+    @Nullable
+    static BlockPos pickFdPot(@Nullable Level level, Workshop.Layout kitchen, Collection<Dish> under) {
+        if (!FarmersPot.loaded() || level == null) return null;
+        List<BlockPos> busy = under.stream().flatMap(d -> d.holding().stream()).toList();
+        for (var e : sorted(kitchen)) {
+            BlockPos at = new BlockPos(e.getKey().x(), e.getKey().y(), e.getKey().z());
+            if (!busy.contains(at) && FarmersPot.heated(level, at) && FarmersPot.isEmpty(level, at)) return at;
+        }
+        return null;
+    }
+
+    /** True when at least one Farmer's Delight cooking pot in {@code kitchen} has heat beneath it. */
+    static boolean anyHeatedFdPot(@Nullable Level level, Workshop.Layout kitchen) {
+        if (!FarmersPot.loaded() || level == null) return false;
+        for (Pos p : kitchen.blocks().keySet()) {
+            if (FarmersPot.heated(level, new BlockPos(p.x(), p.y(), p.z()))) return true;
+        }
+        return false;
+    }
+
+    private static List<Map.Entry<Pos, Set<String>>> sorted(Workshop.Layout kitchen) {
+        List<Map.Entry<Pos, Set<String>>> blocks = new ArrayList<>(kitchen.blocks().entrySet());
+        blocks.sort(Comparator.comparingInt((Map.Entry<Pos, Set<String>> e) -> e.getKey().y())
+                .thenComparingInt(e -> e.getKey().x()).thenComparingInt(e -> e.getKey().z()));
+        return blocks;
     }
 
     /** The first free appliance of {@code kind} in scan order, never {@code not}. */
@@ -189,24 +245,80 @@ final class Dish {
 
     /**
      * One tick: the courier drawn along the leg under way, smoke over a working appliance, the set-down when a carry
-     * ends. True when the dish has come back and waits to be served.
+     * ends. True when the dish has come back and waits to be served. For an FD pot dish (#3132), the work stage runs
+     * on the real pot's own clock: ingredients and container are loaded on arrival and the meal is lifted on finish.
      */
     boolean tick(ServerLevel level, BlockPos table, ItemStack ingredients, ItemStack dish) {
         int index = job.index();
         ProcessJob.Stage now = job.current();
         if (now == null) return false;
+        if (fdPot && now.kind() == ProcessJob.Kind.WORK) return tickFdPot(level);
         if (now.kind() == ProcessJob.Kind.CARRY) {
             int leg = before(index, ProcessJob.Kind.CARRY);
             double share = 1 - (job.left() - 1) / (double) Math.max(1, now.ticks());
-            Courier.step(level, stop(table, leg), stop(table, leg + 1), leg == route.size() ? dish : ingredients, share, level.getGameTime());
+            ItemStack carriedIcon = leg == route.size() ? (!potOut.isEmpty() ? potOut : dish) : ingredients;
+            Courier.step(level, stop(table, leg), stop(table, leg + 1), carriedIcon, share, level.getGameTime());
         } else if (now.kind() == ProcessJob.Kind.WORK && level.getGameTime() % 20 == 0) {
             BlockPos at = route.get(Math.min(route.size() - 1, before(index, ProcessJob.Kind.WORK))).at();
             level.sendParticles(ParticleTypes.SMOKE, at.getX() + 0.5, at.getY() + 1.05, at.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);
         }
         ProcessJob.Stage ended = job.tick();
-        if (ended != null && ended.kind() == ProcessJob.Kind.CARRY)
-            Courier.arrive(level, stop(table, before(index, ProcessJob.Kind.CARRY) + 1));
+        if (ended != null && ended.kind() == ProcessJob.Kind.CARRY) {
+            int leg = before(index, ProcessJob.Kind.CARRY);
+            Courier.arrive(level, stop(table, leg + 1));
+            if (fdPot && leg == 0 && !potLoaded) loadFdPot(level);
+        }
         return job.at(ProcessJob.Kind.COLLECT);
+    }
+
+    /** Loads the carried ingredients and container into the real FD pot, or stops with {@code busy} if occupied. */
+    private void loadFdPot(ServerLevel level) {
+        if (!FarmersPot.isPot(level, station)) {
+            job.stop("missing");
+            return;
+        }
+        if (FarmersPot.load(level, station, carried, potContainer)) {
+            potLoaded = true;
+            carried.clear();
+            potContainer = ItemStack.EMPTY;
+            job.resume();
+        } else {
+            job.stop("busy");
+        }
+    }
+
+    /** Tracks the real FD pot's own cooking clock and lifts the finished meal once FD puts it in the output slot. */
+    private boolean tickFdPot(ServerLevel level) {
+        if (!FarmersPot.isPot(level, station)) {
+            job.stop("missing");
+            return false;
+        }
+        if (!potLoaded) {
+            loadFdPot(level);
+            return false;
+        }
+        FarmersPot.PotClock clock = FarmersPot.clock(level, station);
+        if (clock.outputReady()) {
+            ItemStack out = FarmersPot.takeOutput(level, station);
+            if (!out.isEmpty()) {
+                potOut = out;
+                carried.addAll(FarmersPot.drainRemainders(level, station));
+                job.resume();
+                job.completeWork();
+                return job.at(ProcessJob.Kind.COLLECT);
+            }
+        }
+        if (!clock.heated()) {
+            job.stop("cold");
+            return false;
+        }
+        job.resume();
+        job.syncLeft(clock.ticksLeft(cookTotal()));
+        if (level.getGameTime() % 20 == 0) {
+            level.sendParticles(ParticleTypes.SMOKE, station.getX() + 0.5, station.getY() + 1.05, station.getZ() + 0.5,
+                    2, 0.2, 0.05, 0.2, 0.01);
+        }
+        return false;
     }
 
     /** Ticks of work left at every station, the whole time while the ingredients are still on their way out. */
@@ -221,7 +333,7 @@ final class Dish {
         return job.stages().stream().filter(s -> s.kind() == ProcessJob.Kind.WORK).mapToInt(ProcessJob.Stage::ticks).sum();
     }
 
-    CompoundTag save() {
+    CompoundTag save(HolderLookup.Provider provider) {
         CompoundTag t = new CompoundTag();
         t.putString("recipe", recipe.toString());
         t.putLong("station", station.asLong());
@@ -237,6 +349,7 @@ final class Dish {
         t.putInt("cook", cookTotal());
         t.putInt("stage", job.index());
         t.putInt("left", job.left());
+        if (job.stopped() != null) t.putString("why", job.stopped());
         t.putInt("grade", grade);
         t.putInt("cookLevel", cookLevel);
         if (cook != null) t.putUUID("who", cook);
@@ -246,12 +359,23 @@ final class Dish {
             t.putInt("as", taint.arsenic());
         }
         if (hot > 0) t.putDouble("load", hot);
+        if (fdPot) {
+            t.putBoolean("fdPot", true);
+            if (potLoaded) t.putBoolean("potLoaded", true);
+            if (!carried.isEmpty()) {
+                ListTag items = new ListTag();
+                for (ItemStack s : carried) if (!s.isEmpty()) items.add(s.save(provider));
+                t.put("carried", items);
+            }
+            if (!potContainer.isEmpty()) t.put("potContainer", potContainer.save(provider));
+            if (!potOut.isEmpty()) t.put("potOut", potOut.save(provider));
+        }
         return t;
     }
 
     /** A saved dish of the table at {@code table}; a save from before the route (#2856) is one station, as it was. */
     @Nullable
-    static Dish load(CompoundTag t, BlockPos table) {
+    static Dish load(CompoundTag t, BlockPos table, HolderLookup.Provider provider) {
         ResourceLocation id = ResourceLocation.tryParse(t.getString("recipe"));
         if (id == null) return null;
         List<Station> route = new ArrayList<>();
@@ -261,9 +385,22 @@ final class Dish {
         }
         if (route.isEmpty()) route.add(new Station(BlockPos.of(t.getLong("station")), t.getString("kind")));
         int cook = Math.max(1, t.getInt("cook"));
-        ProcessJob job = ProcessJob.restore(job(table, route, cook).stages(), t.getInt("stage"), t.getInt("left"), null);
+        String why = t.contains("why") ? t.getString("why") : null;
+        ProcessJob job = ProcessJob.restore(job(table, route, cook).stages(), t.getInt("stage"), t.getInt("left"), why);
+        boolean fd = t.getBoolean("fdPot");
+        List<ItemStack> carried = new ArrayList<>();
+        if (fd) {
+            for (Tag s : t.getList("carried", Tag.TAG_COMPOUND)) {
+                ItemStack stack = ItemStack.parseOptional(provider, (CompoundTag) s);
+                if (!stack.isEmpty()) carried.add(stack);
+            }
+        }
+        ItemStack container = fd && t.contains("potContainer")
+                ? ItemStack.parseOptional(provider, t.getCompound("potContainer")) : ItemStack.EMPTY;
+        ItemStack potOut = fd && t.contains("potOut")
+                ? ItemStack.parseOptional(provider, t.getCompound("potOut")) : ItemStack.EMPTY;
         return new Dish(id, route, job, t.getInt("grade"), t.getInt("cookLevel"),
                 new Toxins.Load(t.getInt("hg"), t.getInt("as")), t.getDouble("load"), t.hasUUID("who") ? t.getUUID("who") : null,
-                t.getBoolean("forTake"));
+                t.getBoolean("forTake"), fd, carried, container, potOut, fd && t.getBoolean("potLoaded"));
     }
 }
