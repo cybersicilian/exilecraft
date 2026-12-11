@@ -148,7 +148,7 @@ final class WakeHall {
         level.setBlock(p, state, Block.UPDATE_CLIENTS);
     }
 
-    /** The arched doorway, three wide, south, under a portal with a skull on its keystone. */
+    /** The arched doorway south into the library, a door under a portal with a skull on its keystone. */
     private void door(int y) {
         for (int dy = 1; dy <= 3; dy++) {
             for (int x = -1; x <= 1; x++) {
@@ -158,6 +158,12 @@ final class WakeHall {
         b.set(-1, y + 3, R, FoundryBuilder.stair(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.EAST, true));
         b.set(1, y + 3, R, FoundryBuilder.stair(Blocks.DEEPSLATE_BRICK_STAIRS, Direction.WEST, true));
         b.set(0, y + 3, R, Blocks.IRON_BARS); // the foot of a raised portcullis
+        // One door under the arch, hung like the library's own, so the library closes into a room of its own: left
+        // open, its room ran on into the hall and down the shaft, and never read as a Library (Ian, 2026-12-11).
+        for (int x : new int[]{-1, 1}) {
+            for (int dy = 1; dy <= 2; dy++) b.set(x, y + dy, R, Blocks.DEEPSLATE_BRICKS);
+        }
+        b.door(0, y + 1, R, Blocks.DARK_OAK_DOOR, Direction.NORTH, false);
         for (int x : new int[]{-2, 2}) {
             for (int dy = 1; dy <= 3; dy++) {
                 b.set(x, y + dy, R + 1, Blocks.CHISELED_STONE_BRICKS);
