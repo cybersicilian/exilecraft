@@ -69,6 +69,7 @@ public final class ExileGenomics {
         LOOT_MODIFIERS.register(modBus);
         ITEMS.register(modBus);
         PinnedPackets.register(modBus);
+        com.cybersicilian.exile_genomics.library.SeedLibrary.register(modBus);   // seeds of every kind, line by line (#2684)
         modBus.addListener((DataPackRegistryEvent.NewRegistry e) ->
                 e.dataPackRegistry(GenomeKind.REGISTRY, GenomeKind.CODEC, GenomeKind.CODEC));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {

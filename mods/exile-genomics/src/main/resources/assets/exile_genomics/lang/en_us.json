@@ -74,5 +74,6 @@
   "species.complicated_bees.exile:verdigris.flavor_text": "Green as old copper. Keeps to the Verdigris Wilds and the azalea in bloom there.",
   "species.complicated_bees.exile:verdigris.flavor_author": "a keeper's tally board",
   "flower.complicated_bees.exile:waxen": "Hollow Blooms",
-  "flower.complicated_bees.exile:verdigris": "Flowering Azalea"
+  "flower.complicated_bees.exile:verdigris": "Flowering Azalea",
+  "block.exile_genomics.seed_library": "Seed Library"
 }

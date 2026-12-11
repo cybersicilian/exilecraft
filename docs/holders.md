@@ -87,6 +87,24 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
   `CropTraits.pinnedSeed` and `planted` (Genomics installs them), so seed sown from the field's stock keeps its genes
   too. Taking the seed settles the cell, so the pin doesn't replant it a second time.
 
+## Seed library
+
+A cabinet of drawers for seeds and saplings of every kind, past what a packet holds (#2684, `exile_genomics:seed_library`,
+Act 0: three wooden slabs over four planks and two paper at the crafting stump).
+
+- **Putting in.** Use it with a seed packet (every line goes in) or with anything a packet takes. Sneak-use it with an
+  empty hand to empty every packet and loose seed in your own 36 slots into it. Hoppers, funnels and pipes feed it
+  loose seeds, and packets only whole; nothing is pulled out of it that way.
+- **Lines stay whole.** It keeps lines as a packet does (`HolderLines.Line`: same item, same components), lines of one
+  kind side by side: 128 lines of up to 1024 each.
+- **The board.** Use it with an empty hand (or holding anything it doesn't take) and its lines stand up on a world
+  board over it: a card per line, its count, the plate's search. With a Breeder's Loupe carried, the name written on the
+  board carries the line's genes ("Wheat Seeds · Bountiful, Brisk"), so the search finds a line by a gene.
+- **Taking out.** Use a card for a seed packet of that line (as much as a packet holds); sneak-use it for one loose stack.
+- **Broken,** it drops everything packed in seed packets.
+- Code: `mods/exile-genomics/.../library/` (`SeedLibrary` registration and server rules, `SeedLibraryBlock`,
+  `SeedLibraryEntity`, `LibraryPayloads`, `client/SeedShelf`).
+
 ## Where it lives
 
 - **Core**, `mods/exile-core/src/main/java/com/cybersicilian/exile_core/holder/`:
@@ -121,4 +139,4 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
 
 - Sprites are vanilla stand-ins (#2685).
 - Nothing is compiled or booted yet; the check is #2712.
-- A seed library, storage made for seeds beyond the packet, is #2684.
+- The seed library (above) is uncompiled; its sprite is a drawn stand-in.

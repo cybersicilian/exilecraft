@@ -12268,3 +12268,14 @@ veto any; the spec says what each veto changes.
   the front at vanilla tick speed); 0 stops it. Faster after the Seal breaks (Act 8) is left open (#3296).
 - **Heart hollows:** about one chunk in 28 of the biome has a terraced sour-stone bowl (31 across, 14 deep, terraces at
   +4, +8, +12) with a grown Discord Heart at its floor's centre (docs/bosses/03-splinter-matriarch.md § The hollow).
+## The seed library (2026-12-11, #2684, agent defaults)
+
+- **Keep: `exile_genomics:seed_library`**, verb *keeps every line of every seed kind in one place*. It reuses the seed
+  packet's line (`HolderLines.Line`), not a new model, and lives in Exile Genomics beside the packet.
+- **Size:** 128 lines of up to 1024 each (16 stacks of a 64-stack seed). Rejected: unlimited (a bottomless block is a
+  storage-tier skip in Act 0).
+- **Hoppers put in, nothing pulls out.** A library is a place you choose a line from at the board; machines that need
+  seed draw from a pinned packet or a crate. A packet comes in through a hopper only whole.
+- **A pick gives a packet**, as much as a packet holds; sneak-pick one loose stack. Breaking it drops packets, not loose
+  seeds. Sneak-use with an empty hand empties every packet and seed you carry into it (fewer clicks).
+- **Recipe:** three wooden slabs, four planks, two paper; Act 0 at the crafting stump. The drawn sprite is a stand-in.

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "exile_genomics:block/seed_library_front",
+    "side": "exile_genomics:block/seed_library_side",
+    "top": "exile_genomics:block/seed_library_top"
+  }
+}
