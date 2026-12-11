@@ -5015,6 +5015,11 @@
      "what": "upkeep in coins"
     },
     {
+     "to": "exile_command:town_growth",
+     "via": "trade",
+     "what": "building goods handed in at the notice board are paid from the town's treasury"
+    },
+    {
      "to": "ribbits:villages",
      "via": "hook",
      "what": "coin trades instead of amethyst (#591)"
@@ -7853,6 +7858,11 @@
      "to": "exile_commons:towns",
      "via": "hook",
      "what": "the town's stores"
+    },
+    {
+     "to": "exile_command:town_growth",
+     "via": "hook",
+     "what": "the town's roped yard and stores pay for every block"
     }
    ]
   },
@@ -17391,6 +17401,41 @@
    ]
   },
   {
+   "id": "exile_command:town_growth",
+   "family": "exile",
+   "mod": "exile_command",
+   "modName": "Exile Command",
+   "name": "Town growth, construction and town stores",
+   "pillar": "settle",
+   "act": 1,
+   "role": "Towns raise their culture's Millénaire buildings stage by stage, even while nobody is near: growth runs on the town's books and is set in the world block by block from its stores when its chunks load. Works stand in style-wood scaffolding; each town ropes a stockpile yard and stands a notice board by its hall, where the goods its builders wait on are pinned and paid for; a town's ground gives it a specialty (fishing, timber, quarry, farming, sand, market) its growth leans to; every layout borrows its style's other buildings.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_commons:towns",
+     "via": "host",
+     "what": "Commons towns are the towns that grow; their needs pick what goes up",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stockpiles",
+     "via": "hook",
+     "what": "the town's roped yard and stores pay for every block",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_commons:market",
+     "via": "trade",
+     "what": "building goods handed in at the notice board are paid from the town's treasury",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "exile_commons:towns",
    "family": "exile",
    "mod": "exile_commons",
@@ -17475,6 +17520,11 @@
      "to": "exile_command:command_post",
      "via": "host",
      "what": "it works only in a town's Command Post room and orders only on the town's ground; townspeople are its first units"
+    },
+    {
+     "to": "exile_command:town_growth",
+     "via": "host",
+     "what": "Commons towns are the towns that grow; their needs pick what goes up"
     },
     {
      "to": "exposure:photography",
@@ -33074,8 +33124,8 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 523,
-   "links": 1803,
+   "subsystems": 524,
+   "links": 1806,
    "mods": 265
   },
   "ledger": {

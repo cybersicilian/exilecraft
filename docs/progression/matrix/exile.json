@@ -506,6 +506,13 @@
             {"from": "exile_commons:towns", "via": "host", "what": "it works only in a town's Command Post room and orders only on the town's ground; townspeople are its first units"},
             {"from": "clay:warband", "via": "host", "what": "clay soldiers take its orders (#exile_command:commandable)"},
             {"from": "minecraft:wood", "via": "material", "what": "planks, paper and a map on the crafting stump"}
+          ]},
+        "town_growth": {"name": "Town growth, construction and town stores", "pillar": "settle", "act": 1,
+          "role": "Towns raise their culture's Millénaire buildings stage by stage, even while nobody is near: growth runs on the town's books and is set in the world block by block from its stores when its chunks load. Works stand in style-wood scaffolding; each town ropes a stockpile yard and stands a notice board by its hall, where the goods its builders wait on are pinned and paid for; a town's ground gives it a specialty (fishing, timber, quarry, farming, sand, market) its growth leans to; every layout borrows its style's other buildings.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "host", "what": "Commons towns are the towns that grow; their needs pick what goes up"},
+            {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's roped yard and stores pay for every block"},
+            {"from": "exile_commons:market", "via": "trade", "what": "building goods handed in at the notice board are paid from the town's treasury"}
           ]}
       }
     },

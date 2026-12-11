@@ -68,6 +68,7 @@ public final class DailyTick {
                     TownRooms.refresh(l, town);
                     TownPets.tend(l, data, town); // a stray comes to a pet bed (#1181)
                     TownVehicles.stock(l, town); // carts and barrows in the town yard
+                    StoreKeeping.keep(l, town); // the books' goods carried out to the stores; goods gone struck off (Ian, 2026-12-11)
                     data.setDirty();
                 }
             });

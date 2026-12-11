@@ -1,0 +1,210 @@
+package com.cybersicilian.exile_command.role.growth;
+
+import com.cybersicilian.exile.rules.growth.VillageGrowth;
+import com.cybersicilian.exile_command.compat.CommonsTowns;
+import com.cybersicilian.exile_command.compat.CoreStores;
+import com.cybersicilian.exile_command.role.PlanBook;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.SplittableRandom;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Towns build while nobody is near (Ian 2026-12-11: "structures should develop over time, even if the player isn't
+ * around"). Kept cheap: nothing in an unloaded town is touched. Its growth runs on its books instead ({@link
+ * TownBuilds.Town}): every minute its builders are owed {@link #STEPS_PER_MINUTE} steps of whatever it has under way,
+ * and every few minutes, with room for another work, it chooses its next building as a loaded town would, paid for from
+ * its tally (what its stores held when last seen, less what its away choices have spent). An upgrade of a building
+ * that stands begins at once; a new building is remembered and sited the moment its ground loads.
+ *
+ * <p>When the hall loads again the owed steps are set in the world ({@link #catchUp}), a pass at a time, as if the
+ * builders had been at it all along: the ground is cut and filled, then each step is raised in order, each block taken
+ * from the town's stores. A block the stores don't have stops the catch-up for that work, and the menders carry on
+ * from there as they always do, so nothing is ever raised free and nothing is lost. A player who comes back finds the
+ * new house standing, or half up in its scaffolding, and the stockpile lighter by what it cost.
+ */
+final class AwayGrowth {
+    /** How often an unloaded town's builders are paid their steps, and how many (ticks; steps). */
+    static final int AWAY_EVERY = 1200, STEPS_PER_MINUTE = 48;
+    /** How often an unloaded town chooses (ticks). */
+    static final int CHOOSE_EVERY = 6000;
+    /** The most steps a town can be owed: about a day and a half of building. */
+    static final int OWED_CAP = 4096;
+    /** Steps set in the world per catch-up pass, so a town coming back into sight never hitches the server. */
+    static final int PER_PASS = 96;
+
+    private AwayGrowth() {
+    }
+
+    /** A town whose hall is loaded: it is seen now, and its tally is what its stores hold (refreshed once a minute). */
+    static boolean seen(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, long now) {
+        boolean first = t.seen < 0;
+        t.seen = now;
+        if (!first && now % AWAY_EVERY != 0) return false;
+        t.tally.clear();
+        t.tally.putAll(TownGrowth.stores(level, t, town.hall()));
+        return true;
+    }
+
+    /** One minute of a town nobody is near; true when its books changed. */
+    static boolean away(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
+        if (t.seen < 0 || now % AWAY_EVERY != 0) return false; // never seen: founded when its chunk loads
+        boolean changed = false;
+        if (!t.works.isEmpty() || t.awayPick != null) {
+            int was = t.owed;
+            t.owed = Math.min(OWED_CAP, t.owed + STEPS_PER_MINUTE);
+            changed = t.owed != was;
+        }
+        if (now % CHOOSE_EVERY == 0 && t.awayPick == null) changed |= choose(level, book, t, town, now);
+        return changed;
+    }
+
+    /** An away town's growth choice, paid from its tally; true when it chose. */
+    static boolean choose(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
+        Blueprints bps = Blueprints.INSTANCE;
+        if (t.layout == null) return false;
+        Optional<Blueprints.Layout> layout = bps.layout(t.layout);
+        if (layout.isEmpty()) return false;
+        Map<Item, Integer> claims = TownGrowth.workClaims(level, t);
+        VillageGrowth.Purse purse = (stage, afterClaims) -> TownGrowth.lacking(level, stage, t.tally,
+                afterClaims ? claims : Map.of()).isEmpty();
+        SplittableRandom rng = new SplittableRandom(now ^ town.id().getMostSignificantBits());
+        Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.get().growth(), bps.upTo(town.act()),
+                t.buildings(), t.works.size(), Specialty.needs(t, town.needs()), purse, now, rng);
+        if (c.isEmpty()) return false;
+        spend(level, t, c.get().stage());
+        if (c.get().upgrade()) {
+            TownBuilds.Site s = t.sites.get(c.get().building());
+            if (s != null && s.complete) book.upgrade(t, s);
+            return true;
+        }
+        VillageGrowth.Stage st = c.get().stage();
+        t.awayPick = new VillageGrowth.Pending(st.blueprint(), st.variant(), st.stage(), null);
+        return true;
+    }
+
+    /** Takes a chosen stage's cost off the tally, so the next away choice can't spend it again. */
+    private static void spend(ServerLevel level, TownBuilds.Town t, VillageGrowth.Stage stage) {
+        Optional<Blueprint> bp = Blueprints.INSTANCE.get(stage.blueprint());
+        Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(stage.variant()));
+        Optional<Blueprint.Stage> st = v.flatMap(x -> x.stage(stage.stage()));
+        if (st.isEmpty()) return;
+        Fittings.steps(level, bp.get(), v.get(), st.get()).ifPresent(steps -> steps.cost().forEach((item, n) ->
+                t.tally.computeIfPresent(BuiltInRegistries.ITEM.getKey(item), (k, have) -> Math.max(0, have - n))));
+    }
+
+    /**
+     * Sites the building a town chose while away, now its ground is loaded; true when it was sited or given up. A pick
+     * with no room is struck as a loaded town's would be.
+     */
+    static boolean site(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
+        VillageGrowth.Pending p = t.awayPick;
+        if (p == null) return false;
+        t.awayPick = null;
+        Optional<Blueprint> bp = Blueprints.INSTANCE.get(p.blueprint());
+        Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(p.variant()));
+        if (v.isEmpty()) return true;
+        Optional<Sites.Placement> at = Sites.find(level, town, bp.get(), v.get(), t.sites.values());
+        if (at.isEmpty()) {
+            t.growth.struck(p.blueprint(), now);
+            return true;
+        }
+        t.growth.placed(p.blueprint());
+        book.start(t, bp.get().id(), v.get().name(), at.get().origin(), at.get().rotation());
+        return true;
+    }
+
+    /**
+     * One catch-up pass for a town back in sight: up to {@link #PER_PASS} of its owed steps set in the world, each paid
+     * from the stores round the hall. True when anything changed.
+     */
+    static boolean catchUp(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, TownPlan.Ground ground) {
+        if (t.owed <= 0) return false;
+        int budget = Math.min(PER_PASS, t.owed), start = budget;
+        PlanBook plans = PlanBook.get(level);
+        for (Iterator<TownBuilds.Work> it = t.works.values().iterator(); it.hasNext() && budget > 0; ) {
+            TownBuilds.Work w = it.next();
+            TownBuilds.Site site = t.sites.get(w.site);
+            if (site == null || !level.isLoaded(site.origin)) continue;
+            Optional<BuildWork.Job> job = BuildWork.job(level, site, w);
+            if (job.isEmpty()) continue; // the live pass drops it
+            if (!w.grounded) {
+                Optional<BuildWork.Earthworks> e = BuildWork.earthworks(level, site, job.get(), ground);
+                if (e.isEmpty()) continue;
+                boolean done = true;
+                for (BlockPos p : e.get().cuts()) {
+                    if (budget <= 0) break;
+                    if (plans.at(p).isPresent() || plans.clearing(p)) { done = false; continue; }
+                    takeDown(level, town.hall(), p);
+                    budget--;
+                }
+                for (BlockPos p : e.get().fills()) {
+                    if (budget <= 0) { done = false; break; }
+                    if (plans.at(p).isPresent()) { done = false; continue; }
+                    if (CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(Items.DIRT), 1).isEmpty()) { done = false; break; }
+                    level.setBlock(p, Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
+                    budget--;
+                }
+                if (!done || budget <= 0) continue;
+                w.grounded = true;
+                w.skipped += e.get().stuck();
+            }
+            List<StageSteps.Step> steps = job.get().steps();
+            while (budget > 0 && w.cursor < steps.size()) {
+                StageSteps.Step step = steps.get(w.cursor);
+                BlockPos pos = step.rel();
+                if (!level.isLoaded(pos) || plans.at(pos).isPresent() || plans.clearing(pos)) break; // a mender has it
+                BlockState now = level.getBlockState(pos), want = step.state();
+                if (want.isAir()) {
+                    if (!now.isAir() && PlanBook.clearable(level, pos, now)) takeDown(level, town.hall(), pos);
+                } else if (!now.is(want.getBlock())) {
+                    if (!now.canBeReplaced()) {
+                        if (!PlanBook.clearable(level, pos, now)) {
+                            w.skipped++;
+                            w.cursor++;
+                            continue;
+                        }
+                        takeDown(level, town.hall(), pos);
+                    }
+                    Item cost = step.cost();
+                    if (cost != Items.AIR && CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(cost), 1).isEmpty()) {
+                        break; // the stores lack it: the menders wait for it as they always do
+                    }
+                    level.setBlock(pos, want, Block.UPDATE_ALL);
+                }
+                w.cursor++;
+                budget--;
+            }
+            if (w.cursor >= steps.size() && w.outstanding.isEmpty()) {
+                BuildWork.finish(site, w, job.get());
+                site.unchalked = !Fittings.chalk(level, site, job.get());
+                Scaffolds.strike(level, w);
+                it.remove();
+                t.growth.finished();
+            }
+        }
+        // Owed steps nothing could use (every work waits on the stores or a mender) are kept, not lost; but a town with
+        // nothing under way has none to keep.
+        t.owed -= start - budget;
+        if (t.works.isEmpty() && t.awayPick == null) t.owed = 0;
+        return budget != start || t.owed == 0;
+    }
+
+    /** Takes a block down into the stores round the hall, as a mender would. */
+    private static void takeDown(ServerLevel level, BlockPos hall, BlockPos pos) {
+        BlockState was = level.getBlockState(pos);
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        Item item = was.getBlock().asItem();
+        if (item != Items.AIR) CoreStores.put(level, hall, TownGrowth.STORES, new ItemStack(item));
+    }
+}

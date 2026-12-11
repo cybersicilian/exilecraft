@@ -74,6 +74,8 @@ public final class TownBuilds extends SavedData {
          * For a cavern room ({@link CavernRooms#afford}, #2791): whether the stores could dress it, so its digging began.
          */
         public boolean grounded;
+        /** The scaffold poles standing round the work ({@link Scaffolds}), by position, struck when it stands. */
+        public final List<Long> scaffold = new ArrayList<>();
 
         Work(String site, int stage) {
             this.site = site;
@@ -104,6 +106,23 @@ public final class TownBuilds extends SavedData {
         @Nullable Work cutting;
         int cuttingAt = -1;
         public final VillageGrowth.State growth = new VillageGrowth.State();
+        /**
+         * Growth while nobody is near ({@link AwayGrowth}, Ian 2026-12-11): the game time the hall was last loaded,
+         * the builder steps the town has worked since and not yet set in the world, what its stores held when last
+         * seen (its tally, by item, drawn down by the away work), and the new building it chose while away, sited when
+         * its ground loads.
+         */
+        public long seen = -1;
+        public int owed;
+        public final Map<ResourceLocation, Long> tally = new HashMap<>();
+        @Nullable public VillageGrowth.Pending awayPick;
+        /**
+         * The town's own fittings ({@link TownFixtures}): its stockpile yard's first corner post and its notice board,
+         * set once; null until laid. The yard's side is {@link TownFixtures#YARD_SIDE}.
+         */
+        @Nullable public BlockPos yard, board;
+        /** What the town is known for, from its ground ({@link Specialty}); null until read. */
+        @Nullable public String specialty;
         public final Map<String, Site> sites = new LinkedHashMap<>();
         public final Map<String, Work> works = new LinkedHashMap<>();
         int nextId;
@@ -205,6 +224,23 @@ public final class TownBuilds extends SavedData {
                 c.putInt("cutting_at", t.cuttingAt);
             }
             c.putInt("next", t.nextId);
+            if (t.seen >= 0) c.putLong("seen", t.seen);
+            if (t.owed > 0) c.putInt("owed", t.owed);
+            if (!t.tally.isEmpty()) {
+                CompoundTag tally = new CompoundTag();
+                t.tally.forEach((item, n) -> tally.putLong(item.toString(), n));
+                c.put("tally", tally);
+            }
+            if (t.awayPick != null) {
+                CompoundTag ap = new CompoundTag();
+                ap.putString("blueprint", t.awayPick.blueprint());
+                ap.putString("variant", t.awayPick.variant());
+                ap.putInt("stage", t.awayPick.stage());
+                c.put("away_pick", ap);
+            }
+            if (t.yard != null) c.putLong("yard", t.yard.asLong());
+            if (t.board != null) c.putLong("board", t.board.asLong());
+            if (t.specialty != null) c.putString("specialty", t.specialty);
             c.put("growth", saveGrowth(t.growth));
             ListTag sites = new ListTag();
             for (Site s : t.sites.values()) {
@@ -247,6 +283,20 @@ public final class TownBuilds extends SavedData {
             for (long l : c.getLongArray("lamps")) t.lamps.add(BlockPos.of(l));
             t.sunScale = Math.max(1, c.getInt("sun_scale"));
             t.nextId = c.getInt("next");
+            t.seen = c.contains("seen") ? c.getLong("seen") : -1;
+            t.owed = c.getInt("owed");
+            CompoundTag tally = c.getCompound("tally");
+            for (String k : tally.getAllKeys()) {
+                ResourceLocation item = ResourceLocation.tryParse(k);
+                if (item != null) t.tally.put(item, tally.getLong(k));
+            }
+            if (c.contains("away_pick")) {
+                CompoundTag ap = c.getCompound("away_pick");
+                t.awayPick = new VillageGrowth.Pending(ap.getString("blueprint"), ap.getString("variant"), ap.getInt("stage"), null);
+            }
+            if (c.contains("yard")) t.yard = BlockPos.of(c.getLong("yard"));
+            if (c.contains("board")) t.board = BlockPos.of(c.getLong("board"));
+            if (c.contains("specialty")) t.specialty = c.getString("specialty");
             loadGrowth(t.growth, c.getCompound("growth"));
             for (Tag st : c.getList("sites", Tag.TAG_COMPOUND)) {
                 CompoundTag s = (CompoundTag) st;
@@ -287,6 +337,7 @@ public final class TownBuilds extends SavedData {
         wt.putInt("skipped", w.skipped);
         wt.putBoolean("grounded", w.grounded);
         wt.put("outstanding", new LongArrayTag(w.outstanding.stream().mapToLong(Long::longValue).toArray()));
+        if (!w.scaffold.isEmpty()) wt.put("scaffold", new LongArrayTag(w.scaffold.stream().mapToLong(Long::longValue).toArray()));
         return wt;
     }
 
@@ -297,6 +348,7 @@ public final class TownBuilds extends SavedData {
         // A work saved before ground work (#2519) that had begun its steps stands on its ground already.
         work.grounded = w.contains("grounded") ? w.getBoolean("grounded") : work.cursor > 0;
         for (long p : w.getLongArray("outstanding")) work.outstanding.add(p);
+        for (long p : w.getLongArray("scaffold")) work.scaffold.add(p);
         return work;
     }
 

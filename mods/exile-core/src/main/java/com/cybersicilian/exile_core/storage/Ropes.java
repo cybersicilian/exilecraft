@@ -290,6 +290,44 @@ public final class Ropes {
                 com.cybersicilian.exile_core.hints.HintTip.Where.of(level.getBlockState(new BlockPos(x0, y, z0)), new BlockPos(x0, y, z0)));
     }
 
+    /**
+     * A stockpile roped by a town's own folk, not a player (towns' physical stores, Ian 2026-12-11: "shouldn't
+     * settlements have physical stockpiles?"): four stick posts at the corners of a square {@code side} blocks of ground
+     * across, the first at {@code corner}, tied round with rope as a player ties them (each rope costs nothing, so
+     * cutting them gives nothing back), and closed into a stockpile {@code height} high. The stockpile is an ordinary
+     * one: anyone can see it fill, and anyone can take from it. False, with nothing placed, when a corner can't take a
+     * post, a post would stand in another block, or the ground is part of a stockpile already.
+     */
+    public static boolean ropeYard(ServerLevel level, BlockPos corner, int side, int height) {
+        if (side < 1 || height < 1) return false;
+        int x0 = corner.getX(), z0 = corner.getZ(), x1 = x0 + side + 1, z1 = z0 + side + 1, y = corner.getY();
+        List<BlockPos> posts = List.of(new BlockPos(x0, y, z0), new BlockPos(x1, y, z0), new BlockPos(x1, y, z1), new BlockPos(x0, y, z1));
+        net.minecraft.world.level.block.state.BlockState post = StockpileRegistry.STICK_POST.get().defaultBlockState();
+        for (BlockPos p : posts) {
+            if (!level.isLoaded(p) || !level.getBlockState(p).canBeReplaced() || !post.canSurvive(level, p)) return false;
+        }
+        StockpileData data = StockpileData.get(level);
+        Stockpiles.Area area = Stockpiles.Area.inside(new Pos(x0, y, z0), new Pos(x1, y, z1), height);
+        if (!data.touching(new BlockPos(area.minX(), y, area.minZ()), new BlockPos(area.maxX(), area.topY(), area.maxZ())).isEmpty()) {
+            return false;
+        }
+        for (BlockPos p : posts) level.setBlock(p, post, Block.UPDATE_ALL);
+        Item cord = net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(StockpileRegistry.CORDAGE)
+                .flatMap(t -> t.stream().findFirst()).map(net.minecraft.core.Holder::value)
+                .orElse(net.minecraft.world.item.Items.STRING);
+        for (int i = 0; i < 4; i++) {
+            BlockPos a = posts.get(i), b = posts.get((i + 1) % 4);
+            StickPostBlockEntity pa = post(level, a), pb = post(level, b);
+            if (pa == null || pb == null) return false;   // the posts stand; a player can finish the loop by hand
+            pa.addRope(new StickPostBlockEntity.Rope(b, 0, cord));
+            pb.addRope(new StickPostBlockEntity.Rope(a, 0, cord));
+        }
+        data.add(area, height);
+        StockpileWatcher.recompute(level, area);
+        level.playSound(null, posts.get(0), SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 1f, 0.9f);
+        return true;
+    }
+
     // --- cutting and breaking ---------------------------------------------------------------------------------
 
     /** Shears or a blade on a post: cut every rope tied to it, giving the cordage back. */

@@ -77,7 +77,7 @@ public final class Blueprints implements VillageGrowth.Catalogue {
                 LOG.error("Town layout {} skipped: {}", rl, e.getMessage());
             }
         });
-        layouts = Map.copyOf(next);
+        layouts = Map.copyOf(borrow(next));
     });
 
     private Blueprints() {
@@ -202,6 +202,55 @@ public final class Blueprints implements VillageGrowth.Catalogue {
         for (String n : Blueprint.strings(o, "never")) never.add(n.contains(":") ? n : ns + ":" + (style.isEmpty() ? n : style + "/" + n));
         return new Layout(id, Blueprint.intOr(o, "weight", 1), Blueprint.strings(o, "peoples"), Blueprint.strings(o, "biome_tags"),
                 new VillageGrowth.Layout(List.copyOf(slots), Set.copyOf(never), Blueprint.intOr(o, "max_constructions", 1)));
+    }
+
+    /**
+     * Buildings no converted layout names, though their plans came over with the rest (Ian 2026-12-11, "we need more
+     * variety in villager structures"): each style's own, offered to every town of that style as an extra.
+     */
+    static final Map<String, List<String>> UNUSED = Map.of(
+            "mayan", List.of("mayanbakery", "mayanballcourt"),
+            "indian", List.of("guesthouse", "armyforge"));
+
+    /**
+     * Every layout also borrows, as {@link VillageGrowth.Tier#EXTRA} slots, the buildings its sister layouts of the same
+     * style raise and it does not (a farming village that grows big enough builds the watchtower its style's military
+     * villages have), and its style's {@link #UNUSED} buildings; never a centre building (another hall), and never one
+     * its own {@code never} list refuses. So two towns of one style and layout grow apart, and every plan a style has
+     * stands somewhere. Done here, not in the converted data, so regenerating the layouts keeps it.
+     */
+    static Map<ResourceLocation, Layout> borrow(Map<ResourceLocation, Layout> all) {
+        Map<String, java.util.Set<String>> byStyle = new java.util.HashMap<>();
+        java.util.Set<String> centres = new java.util.HashSet<>();
+        for (Layout l : all.values()) {
+            for (VillageGrowth.Slot s : l.growth().slots()) {
+                if (s.tier() == VillageGrowth.Tier.CENTRE) centres.add(s.blueprint());
+                else byStyle.computeIfAbsent(style(l.id()), k -> new java.util.TreeSet<>()).add(s.blueprint());
+            }
+        }
+        Map<ResourceLocation, Layout> out = new LinkedHashMap<>();
+        for (Layout l : all.values()) {
+            String style = style(l.id());
+            java.util.Set<String> mine = new java.util.HashSet<>();
+            for (VillageGrowth.Slot s : l.growth().slots()) mine.add(s.blueprint());
+            java.util.Set<String> lend = new java.util.TreeSet<>(byStyle.getOrDefault(style, java.util.Set.of()));
+            for (String u : UNUSED.getOrDefault(style, List.of())) lend.add(l.id().getNamespace() + ":" + style + "/" + u);
+            List<VillageGrowth.Slot> slots = new ArrayList<>(l.growth().slots());
+            for (String b : lend) {
+                if (mine.contains(b) || centres.contains(b) || l.growth().never().contains(b)) continue;
+                slots.add(new VillageGrowth.Slot(b, VillageGrowth.Tier.EXTRA, 0));
+            }
+            out.put(l.id(), new Layout(l.id(), l.weight(), l.peoples(), l.biomes(),
+                    new VillageGrowth.Layout(List.copyOf(slots), l.growth().never(), l.growth().maxConstructions())));
+        }
+        return out;
+    }
+
+    /** A layout's style: the folder its file is in ({@code norman/agricole} is Norman). */
+    static String style(ResourceLocation layout) {
+        String p = layout.getPath();
+        int slash = p.indexOf('/');
+        return slash < 0 ? "" : p.substring(0, slash);
     }
 
     /** A JSON folder handed to a parser on each reload. */

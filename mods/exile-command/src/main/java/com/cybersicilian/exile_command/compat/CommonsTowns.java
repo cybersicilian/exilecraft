@@ -93,6 +93,15 @@ public final class CommonsTowns {
         };
     }
 
+    /**
+     * Hands Commons' notice board what each town's building waits on ({@code BuildAsks}, Ian 2026-12-11): the goods its
+     * works under way and its next project lack from its stores ({@code TownGrowth.wanted}).
+     */
+    public static void installBuildAsks() {
+        com.cybersicilian.exile_commons.world.BuildAsks.wanted = (level, town) ->
+                com.cybersicilian.exile_command.role.growth.TownGrowth.wanted(level, town.settlement.id, town.center);
+    }
+
     /** The work points of the buildings raised by the town whose ground {@code at} is on (#2519); empty in no town. */
     public static List<BlockPos> workSpots(ServerLevel level, BlockPos at) {
         return SettlementData.get(level.getServer()).townAt(level, at)
