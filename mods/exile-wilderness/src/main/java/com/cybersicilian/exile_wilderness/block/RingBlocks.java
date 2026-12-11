@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.block;
 import java.util.function.Function;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -17,8 +18,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * The ring biomes' own blocks (docs/biomes.md "Thirteen of our own", #1659), on {@link WildBlocks}' registers like
- * {@link WakeBlocks}. Peat and gorse resources come from tools/gen_ring_biomes.py; the petrified wood family's from
- * tools/textures/blockdata.py (families.json "petrified_wood", which checks every id below is registered).
+ * {@link WakeBlocks}. Peat, gorse and reindeer lichen resources come from tools/gen_ring_biomes.py; the petrified wood
+ * family's from tools/textures/blockdata.py (families.json "petrified_wood", which checks every id below is registered).
  * {@link #bootstrap()} loads the class before the registers fire.
  */
 public final class RingBlocks {
@@ -55,9 +56,18 @@ public final class RingBlocks {
      */
     public static final DeferredItem<Item> OAK_GALL = WildBlocks.ITEMS.registerSimpleItem("oak_gall");
 
+    /**
+     * Lichen Woodland reindeer lichen (#3270): pale grey-green carpet-like ground cover; crushes to purple dye
+     * (orchil) and feeds grazing livestock as winter fodder.
+     */
+    public static final DeferredBlock<CarpetBlock> REINDEER_LICHEN = WildBlocks.BLOCKS.register("reindeer_lichen",
+            () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
+                    .strength(0.1F).sound(SoundType.MOSS_CARPET).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(PEAT);
         WildBlocks.ITEMS.registerSimpleBlockItem(GORSE);
+        WildBlocks.ITEMS.registerSimpleBlockItem(REINDEER_LICHEN);
     }
 
     // Stonewood Barrens petrified wood (#1711): a stone family with a wood grain. Silica, so it wants a pick; the

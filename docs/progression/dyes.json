@@ -246,6 +246,12 @@
     },
     {
       "colour": "purple",
+      "kingdom": "plant",
+      "item": "exile_wilderness:reindeer_lichen",
+      "from": "orchil dye from reindeer lichen in the Lichen Woodland (#3270)"
+    },
+    {
+      "colour": "purple",
       "kingdom": "animal",
       "item": "spawn:sea_urchin",
       "from": "urchin purple"

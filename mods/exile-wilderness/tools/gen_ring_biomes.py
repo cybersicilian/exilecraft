@@ -357,8 +357,27 @@ w(f"data/{NS}/exile/specimens/outwash.json", {
                                     "gem": "apotheosis:overworld/royalty", "min_purity": "flawed", "chance": 0.004,
                                     "xp": 50}})
 
+# Reindeer lichen (#3270): pale grey-green carpet-like ground cover (block/reindeer_lichen from designs_rings.py);
+# crushes/mills into purple dye (orchil, dyes.json) and feeds grazing livestock year-round as winter fodder.
+w(f"assets/{NS}/models/block/reindeer_lichen.json", {
+    "parent": "minecraft:block/carpet", "textures": {"wool": f"{NS}:block/reindeer_lichen"}})
+w(f"assets/{NS}/blockstates/reindeer_lichen.json", {"variants": {"": {"model": f"{NS}:block/reindeer_lichen"}}})
+w(f"assets/{NS}/models/item/reindeer_lichen.json", {"parent": f"{NS}:block/reindeer_lichen"})
+w(f"data/{NS}/loot_table/blocks/reindeer_lichen.json", {
+    "type": "minecraft:block", "random_sequence": f"{NS}:blocks/reindeer_lichen",
+    "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": i("reindeer_lichen")}],
+               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+merge_tag("block", "minecraft:mineable/hoe", [i("reindeer_lichen")])
+for food_tag in ("cow_food", "sheep_food", "goat_food", "horse_food", "llama_food"):
+    merge_tag("item", f"minecraft:{food_tag}", [i("reindeer_lichen")])
+COMPOST = ROOT / "data/neoforge/data_maps/item/compostables.json"
+compost = json.loads(COMPOST.read_text()) if COMPOST.exists() else {"replace": False, "values": {}}
+compost["values"][i("reindeer_lichen")] = {"chance": 0.5}
+w("data/neoforge/data_maps/item/compostables.json", compost)
+
 # Named sites of the far rings' landforms (#1663): the settler voice's forms are in geography/voices.json.
 LANG = {f"block.{NS}.peat": "Peat", f"block.{NS}.gorse": "Gorse",
+        f"block.{NS}.reindeer_lichen": "Reindeer Lichen",
         f"item.{NS}.gorse_sprig": "Gorse Sprig", f"item.{NS}.gorse_faggot": "Gorse Faggot",
         f"item.{NS}.pine_resin": "Pine Resin", f"item.{NS}.pitch": "Pitch",
         f"item.{NS}.oak_gall": "Oak Gall",

@@ -137,4 +137,25 @@ def pine_resin_drip(seed=3267):
     return c, None
 
 
-DESIGNS = {f.__name__: f for f in (peat, gorse, pine_resin_drip)}
+def reindeer_lichen(seed=3270):
+    """Pale grey-green tufted reindeer lichen mat (#3270, Cladonia rangiferina): tight coral-like cushions lit
+    top-left over deep shadowy hollows, tiling seamlessly as a ground-cover carpet."""
+    c = Canvas("reindeer_lichen", 2)
+    c.set(ALL, clumps(seed, [1, 2, 3, 4], [2, 4, 5, 3], grain=1))
+    # Tiny branched coral-like tufts rising from the mat, lit on top-left and shaded below-right
+    r = rng(seed + 1)
+    for _ in range(18):
+        x, y = int(r.integers(N)), int(r.integers(N))
+        c.idx[y, x] = 5
+        c.idx[y, (x + 1) % N] = 4
+        c.idx[(y + 1) % N, x] = 4
+        c.idx[(y + 1) % N, (x + 1) % N] = 1
+        c.idx[(y - 1) % N, (x + 1) % N] = 3
+    # Deep moss/peat pores between cushions
+    for _ in range(9):
+        x, y = int(r.integers(N)), int(r.integers(N))
+        c.idx[y, x] = 0
+    return c, None
+
+
+DESIGNS = {f.__name__: f for f in (peat, gorse, pine_resin_drip, reindeer_lichen)}

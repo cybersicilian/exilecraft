@@ -54,6 +54,9 @@
     },
     "exile_wilderness:ashpetal": {
       "chance": 0.65
+    },
+    "exile_wilderness:reindeer_lichen": {
+      "chance": 0.5
     }
   }
 }

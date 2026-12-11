@@ -99,9 +99,8 @@ biome("polygon_tundra", "Polygon Tundra", "hardlands", "terralith:steppe", "snow
 biome("lichen_woodland", "Lichen Woodland", "hardlands", "taiga", "snowy_taiga", 0.2, 0.5,
       {"grass_color": 0x7E8F6A, "foliage_color": 0x5E7A54, "sky": 0x7FA3DE},
       drop=["trees_taiga", "patch_sugar_cane", "patch_pumpkin", "patch_berry_rare"],
-      # Open spruce far apart (Dynamic Trees, sparse) over pale lichen ground; until reindeer lichen lands (#3270)
-      # moss and podzol stand in for it. Reindeer graze it.
-      add={VEGETAL: [flowers("lichen_mat", mix(moss_carpet=3, short_grass=1), 32, 3)],
+      # Open spruce far apart (Dynamic Trees, sparse) over pale reindeer lichen ground (#3270); reindeer graze it.
+      add={VEGETAL: [flowers("lichen_mat", mix(exile_wilderness__reindeer_lichen=4, short_grass=1), 32, 4)],
            TOP: [ground("lichen_ground", "lichen_woodland",
                         [layer(patches(1677, "podzol", "moss_block", "coarse_dirt", "moss_block", "podzol"), 1)])]},
       creatures=[mob("minecraft:wolf", 4, 2, 4), mob("minecraft:fox", 4, 1, 2), mob("minecraft:rabbit", 4, 2, 3)],

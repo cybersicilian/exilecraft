@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_wilderness:reindeer_lichen"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:reindeer_lichen"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:purple_dye",
+      "count": 2
+    }
+  ]
+}
