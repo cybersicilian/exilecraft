@@ -84,6 +84,7 @@
   "item.exile_wilderness.atlas.contents": "%s maps",
   "screen.exile_wilderness.atlas.held": "%s maps here · %s in all",
   "screen.exile_wilderness.atlas.blocks": "%s blocks",
+  "exile_wilderness.ledger.atlas.tab": "Atlas",
   "screen.exile_wilderness.atlas.bind_all": "Bind all",
   "screen.exile_wilderness.atlas.empty": "No maps of this land yet. Carry the atlas and it maps the land as you walk.",
   "screen.exile_wilderness.atlas.hint": "Drag to pan · Scroll to zoom · Click a region for its entry · Click a landmark to go to it · Space finds you · Right-click sends a spidertron, its remote in hand (Shift adds a stop)",

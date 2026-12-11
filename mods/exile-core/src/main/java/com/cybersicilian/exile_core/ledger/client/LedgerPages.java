@@ -16,7 +16,9 @@ public final class LedgerPages {
     /** Where an added page stands. */
     public enum Slot {
         /** In Nature, after Fishing: what grows and breeds. */
-        NATURE(Spread.ADDED_NATURE);
+        NATURE(Spread.ADDED_NATURE),
+        /** In the World, after the Library: the lie of the land. */
+        WORLD(Spread.ADDED_WORLD);
 
         private final Spread spread;
 
@@ -39,6 +41,9 @@ public final class LedgerPages {
 
         /** The wheel over the page, in canvas units; true when the page used it (else the wheel turns the page). */
         default boolean scrolled(double mouseX, double mouseY, double dy) { return false; }
+
+        /** A drag over the page, in canvas units; true when the page used it. */
+        default boolean dragged(double mouseX, double mouseY, double dx, double dy) { return false; }
     }
 
     private static final Map<Spread, Page> PAGES = new EnumMap<>(Spread.class);
@@ -68,6 +73,11 @@ public final class LedgerPages {
     static ListSearch<?> search(Spread s) {
         Page p = PAGES.get(s);
         return p == null ? null : p.search();
+    }
+
+    static boolean dragged(Spread s, double mouseX, double mouseY, double dx, double dy) {
+        Page p = PAGES.get(s);
+        return p != null && p.dragged(mouseX, mouseY, dx, dy);
     }
 
     static boolean scrolled(Spread s, double mouseX, double mouseY, double dy) {

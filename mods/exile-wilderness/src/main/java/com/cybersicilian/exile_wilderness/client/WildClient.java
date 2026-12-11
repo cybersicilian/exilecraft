@@ -33,6 +33,7 @@ public final class WildClient {
         event.enqueueWork(() -> WoodSet.all().forEach(w -> Sheets.addWoodType(w.type)));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             PlaceSync.clear();
+            FantasySheets.clear();
             com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport.clear();
         });
     }

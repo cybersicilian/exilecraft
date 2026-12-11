@@ -93,7 +93,7 @@ public final class LedgerScreen extends Screen {
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF), REALM(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
-        PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
+        PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD), ADDED_WORLD(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE), ADDED_NATURE(Chapter.NATURE),
         PROCESSES(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
@@ -348,7 +348,7 @@ public final class LedgerScreen extends Screen {
             case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
-            case ADDED_NATURE -> LedgerPages.draw(spread, c);
+            case ADDED_NATURE, ADDED_WORLD -> LedgerPages.draw(spread, c);
             case TREE -> { }
         }
         g.disableScissor();
@@ -427,7 +427,7 @@ public final class LedgerScreen extends Screen {
             case BREWS -> !RememberedBrews.latest.all().isEmpty();
             case WORKS -> WorksPage.any();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
-            case ADDED_NATURE -> LedgerPages.shown(s);
+            case ADDED_NATURE, ADDED_WORLD -> LedgerPages.shown(s);
             default -> true;
         };
     }
@@ -489,7 +489,7 @@ public final class LedgerScreen extends Screen {
             case HISTORY -> historySpread.search;
             case WORKS -> worksPage.search;
             case HOME -> HomePage.SEARCH;
-            case ADDED_NATURE -> LedgerPages.search(spread);
+            case ADDED_NATURE, ADDED_WORLD -> LedgerPages.search(spread);
             default -> settings.search(spread);
         };
     }
@@ -539,7 +539,9 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k) || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
+                || LedgerPages.dragged(spread, mouseX / k, mouseY / k, dragX / k, dragY / k)
+                || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
     @Override
