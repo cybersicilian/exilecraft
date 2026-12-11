@@ -40,10 +40,12 @@ research), `mods/exile-compat/.../manifold` (Create belts and labs into the engi
 
 ## Status
 
-2026-12-11: about 48% before this lane, about 53% after. Uncompiled: the Lumen unattended (items, fluids, gases) and
-CelesTech reading Oritech's addons. Nothing of the laser grid or the Lumen has been seen in game. Agent work left:
-#3382 (wiring S1), #3370 (pylon arm as IE's frame), #2369 (MineTorio robots at Create depots, Satiscraftory ports),
-#2527-#2530 (HBM slices 5-8, Ian ruled build). The rest waits on Ian's build, art, or the Antigravity rows.
+2026-12-11, second pass: about 53% before, about 58% after. Landed uncompiled and pushed: wiring S1, signal wires
+(8490fbda, #3382 closed); the pylon arm as IE's frame (97678372, #3370 closed); factory ports meet Create's funnels,
+chutes and arms (64d82081, #2369); HBM slice 5a, the crater engine (b21f1c14, #2527). Nothing of this has been compiled
+or seen in game. Agent work left: wiring S2 #3388, MineTorio robots at Create depots #3399, HBM 5b devices #3400 and 5c
+guard, plume and benchmark #3401, slices 6-8 #2528-#2530. Art: signal wire look #3387. The rest waits on Ian's build,
+art, or the Antigravity rows.
 
 ## Ian's calls in this system
 
