@@ -4,6 +4,7 @@ import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.datafixers.util.Pair;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
@@ -27,6 +28,12 @@ import terrablender.api.VanillaParameterOverlayBuilder;
  * possible biome that the climate map never returns, placed only by the ring layer's slot sharing (#1654).
  */
 public final class TerraBlenderCompat {
+    /** Cave biomes by depth (#1669): written by tools/gen_cave_biomes.py, placed by the overlay below. */
+    static final ResourceKey<Biome> RIME_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("rime_caves"));
+    static final ResourceKey<Biome> SELENITE_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("selenite_caves"));
+    static final ResourceKey<Biome> GUANO_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("guano_caves"));
+    static final ResourceKey<Biome> BRINE_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("brine_caves"));
+
     private TerraBlenderCompat() {
     }
 
@@ -50,9 +57,32 @@ public final class TerraBlenderCompat {
                     .weirdness(Climate.Parameter.span(-1.0F, 1.0F))
                     .depth(Climate.Parameter.span(0.55F, 1.0F))
                     .build().forEach(point -> overlay.add(point, WildBiomes.FOXFIRE_HOLLOWS));
+            // Cave biomes by depth (#1669, docs/biome-expansion.md 3e), each under the surface climate that suits it.
+            // Depth 0.2 lies about 25 blocks under the surface; the four keep apart from each other and the hollows.
+            cave(overlay, RIME_CAVES, Climate.Parameter.span(-1.0F, -0.45F), Climate.Parameter.span(-1.0F, 1.0F),
+                    Climate.Parameter.span(-0.11F, 1.0F), Climate.Parameter.span(0.2F, 0.55F));
+            cave(overlay, SELENITE_CAVES, Climate.Parameter.span(0.55F, 1.0F), Climate.Parameter.span(-1.0F, -0.1F),
+                    Climate.Parameter.span(-0.11F, 1.0F), Climate.Parameter.span(0.6F, 1.0F));
+            cave(overlay, GUANO_CAVES, Climate.Parameter.span(0.55F, 1.0F), Climate.Parameter.span(0.3F, 1.0F),
+                    Climate.Parameter.span(-0.11F, 1.0F), Climate.Parameter.span(0.2F, 0.55F));
+            cave(overlay, BRINE_CAVES, Climate.Parameter.span(-0.45F, 0.55F), Climate.Parameter.span(-1.0F, 1.0F),
+                    Climate.Parameter.span(-0.455F, -0.11F), Climate.Parameter.span(0.25F, 0.55F));
             overlay.build().forEach(mapper);
             registry.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(biome -> biome.unwrapKey()
                     .ifPresent(key -> mapper.accept(Pair.of(PALETTE_POINT, key)))));
+        }
+
+        /** A cave biome's points: its temperature, humidity, continentalness and depth, any erosion and weirdness. */
+        private static void cave(VanillaParameterOverlayBuilder overlay, ResourceKey<Biome> biome, Climate.Parameter temperature,
+                                 Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter depth) {
+            new ParameterUtils.ParameterPointListBuilder()
+                    .temperature(temperature)
+                    .humidity(humidity)
+                    .continentalness(continentalness)
+                    .erosion(Climate.Parameter.span(-1.0F, 1.0F))
+                    .weirdness(Climate.Parameter.span(-1.0F, 1.0F))
+                    .depth(depth)
+                    .build().forEach(point -> overlay.add(point, biome));
         }
 
         /** Past every reachable climate on all six axes, with an offset no real slot pays (PaletteOnly). */

@@ -808,5 +808,9 @@
   "exile_wilderness.site.whale_fall": "Whale fall",
   "exile_wilderness.site.natural_arch": "Natural arch",
   "exile_wilderness.site.fairy_ring": "Fairy ring",
-  "exile_wilderness.site.sea_stack": "Sea stack"
+  "exile_wilderness.site.sea_stack": "Sea stack",
+  "biome.exile_wilderness.rime_caves": "Rime Caves",
+  "biome.exile_wilderness.selenite_caves": "Selenite Caves",
+  "biome.exile_wilderness.guano_caves": "Guano Caves",
+  "biome.exile_wilderness.brine_caves": "Brine Caves"
 }

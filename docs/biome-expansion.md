@@ -231,6 +231,15 @@ exile-wilderness `world/heights/HeightsEvents`):
 
 ### 3e. Cave biomes by depth (#1669)
 
+**Built (#1669, 2026-12-11, uncompiled):** the four Exile caves, written by `mods/exile-wilderness/tools/gen_cave_biomes.py`
+and placed by TerraBlenderCompat's overlay: Rime Caves under cold ground (depth 0.2 to 0.55, packed ice and snow floors,
+icicles from ice ceilings), Selenite Caves deep under hot, dry ground (depth 0.6 and down, calcite ground and standing
+calcite columns for the crystals), Guano Caves under hot, wet ground (many bats; Alex's Caves' guano block and layer on
+the floors), Brine Caves under the coast (water pools in calcite basins; Meadow's alpine salt ore in the walls).
+Feature lists are dripstone caves' without the dripstone. Stand-ins and verbs: the selenite crystal and plaster #3383,
+guano to saltpetre #3384, brine to salt #3385; Terralith's eleven #3386. Check with `tools/worldgen/cave_volume.py`
+on a full export.
+
 Like the Foxfire Hollows, each lies under the surface climate that suits it, by depth. Caves still cross rings,
 because depth is their gate. Terralith's eleven cave biomes get the same placement instead of almost never
 appearing: thermal caves under volcanic land, fungal under wet woods, the underground jungle under jungle, andesite,
