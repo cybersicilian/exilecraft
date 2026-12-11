@@ -174,7 +174,7 @@ hash = "5cc3101b9f2ff8c701c8bc34d1ba8acb8d8df6ba7fa69e0df9196e96a9ce15bc"
 
 [[files]]
 file = "config/avaritia/integration/load_rules.json"
-hash = "de4aa5c32399e919d9e33b356bf4075984bf1e95958156f76bae3e64929e29ee"
+hash = "1368bef7c9450ea9cd021fd4c646a67bcab0dd671fd187cdee832f1c84f68ca5"
 
 [[files]]
 file = "config/betteradvancements-client.toml"

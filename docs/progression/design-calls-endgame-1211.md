@@ -153,12 +153,13 @@ the Starseed opens the Recurrence); the mod now supplies their machine and items
 | Singularities | **Keep**, one item with its metal as a component (Re:Avaritia's own data-driven singularities); its own metal list cut down to the pack's | #1114 calls 3 and 5 |
 | Infinity Catalyst | **Keep, renamed the Starseed**: built in the Starseed Cradle (#1114 call 8), one singularity of each metal, loaded into the Stellar Cannon to start the Recurrence. Its Extreme Table recipe is removed. | One item, not two |
 | Infinity ingot | **Keep, post-game**: the Recurrence's reward, one per win. It becomes a Tinkers material (hook, gear family) with one trait: **Endless**, a part that cannot break and never needs repair. | Rule 6, rule 11 |
-| Extreme Crafting Table and the compressed crafting tables | **Cut**: the grand assembly table's ring 6 is the large grid; the crafting table is gone pack-wide | Rule 1 |
-| Neutron Collector, neutronium (pile, nugget, ingot), crystal matrix, diamond lattice | **Cut**: free matter from a box, and materials with no role once the gear goes | Rules 2, 11 |
-| Infinity and Skullfire gear, Infinity armour | **Cut** (rule 6); Infinity's trait rides on the Tinkers material above | |
-| Cosmic Meatballs, Ultimate Stew | Cut: the kitchen's dishes | Rule 1 |
-| Endest Pearl | Hide (a block-eating void toy with no job) | |
-| Record Fragment | Cut | |
+| Sculk, Nether, End and Extreme Crafting Tables | **Keep, Act 9** (Ian, 2026-12-11: "We can have those things, we just need to properly make them Tier 9+"). The chain starts at a fusion craft at an awakened core (echo shards, a sculk shrieker, awakened draconium), since the pack has no crafting table; each table is then made on the one before. Two unobtainable vanilla blocks are swapped: the End table takes infused obsidian for portal frames, the Extreme table awakened draconium blocks for reinforced deepslate. Engineering 65, hard. The compressed crafting tables stay cut (made from the vanilla crafting table). | Act 9 by material and skill |
+| Neutron Collectors (four tiers) and the denser compressors, neutronium (pile, nugget, ingot, block, gear), crystal matrix, diamond lattice, blaze cube, refined coal, matter clusters, side config card | **Keep, Act 9**, at the tables. Late infinite matter is fine at Act 9. Blaze Cube, Crystal Matrix and Neutronium are also Tinkers materials (below). | Tier 9+ |
+| Extreme Smithing Table, Extreme Anvil, enhancement core, upgrade templates, star fuel; Infinity Bucket, Clock and Umbrella; Cosmic Meatballs, Ultimate Stew, Endless Cake | **Keep, Act 10**: all need Infinity or the Starseed. Engineering 75, hard. The smithing table's retired vanilla block is swapped for awakened cores. | Gadgets are verbs, not gear |
+| Infinity, Blaze and Crystal gear, Infinity armour, elytra, totem and rings, neutron horse and wolf armour | **Cut** (rule 6: all gear is Tinkers + Apotheosis); the materials come back as Tinkers materials | Rule 6 |
+| Endest Pearl | **Keep, Act 9**: a thrown black hole | |
+| Compressed and Infinity Chests | Cut: built on the vanilla chest, which the pack cuts; AE2 cells and drawers store | Rule 1 |
+| Creative items for other mods, the 63 `minecraft:` recipes, debris, bedrock, netherite and record-fragment recipes, the Eternal Singularity | Cut: creative items and free rarities; the Eternal Singularity's only use is the Starseed recipe the pack does by fusion | Rules 2, 5 |
 
 ### Avaritia Integration (Ian, 2026-12-11: "let's of course make sure avaritia is cohered with other mods")
 
@@ -169,12 +170,12 @@ and nothing the pack cut comes back through another mod's door.
 
 | Add-on | Call | Why |
 | --- | --- | --- |
-| Tinkers | **On, Infinity only.** Its Infinity material, molten Infinity and casting stay; the material's stats are ours (a post-game row just above the Hollow Star material, not 255 attack and 511 speed) and its one trait is **Endless** (`exile_tinkers:endless`: no wear, no repair). Blaze Cube, Crystal Matrix and Neutronium materials hidden, their fluids, star fuel, arrows and modifiers removed. | Rule 2, rule 11. This is #3246's material, without code of our own |
-| Core parts (49 plates, rods, gears, wires... of four materials) | Cut: no recipes reach them | Infinity's only job is the Tinkers material |
-| Mystical Agriculture (Infinity and Crystal Matrix crops, cruxes, essence into the Starseed) | **Off** | A crop that grows the Starseed or Infinity skips the Recurrence (Agradditions has no Act 10 grade for the same reason) |
-| Botania (Asgard Dandelion, Infinity Mana Pool, Alpha Spark) | **Off** | Free mana (rules 2, 5) |
-| Create (Extreme basin, burner, depot, fan, crushing wheels, creative mechanism) | **Off** | Built on cut neutronium and crystal matrix; the creative mechanism is free power |
-| AE2 (Infinity cells) | **Off** | Bottomless storage is only a number past the storage ladder's quantum tier |
+| Tinkers | **On.** Infinity (Act 10) keeps our stats and its one trait **Endless** (`exile_tinkers:endless`: no wear, no repair). Blaze Cube, Crystal Matrix and Neutronium (Act 9) are visible again with the jar's stats and traits, at netherite tier below Infinity. Only Crystaluix and Superheat are removed: they read 1.20 `forge:` tags and could never be made. | Rule 2, rule 11; #3246 |
+| Core parts (plates, rods, gears, wires... of four materials) | **Keep**, Act 9 (Infinity's Act 10): parts for the Create and AE2 add-ons | |
+| Mystical Agriculture (Crystal Matrix and Infinity crops, cruxes, essence) | **On, Act 9**: you grow a material once you have it; Infinity essence needs the Infinity crux (Act 10). Agradditions' Creative Essence stays removed | Tier 9+ (Ian, 2026-12-11) |
+| Botania (Asgard Dandelion, Infinity Mana Pool, Alpha Spark) | **On, Act 10** (the dandelion needs the Starseed, the soarleander Infinity) | Tier 9+ |
+| Create (Extreme basin, burner, depot, fan, crushing wheels, mechanisms) | **On, Act 9**, built from neutronium and crystal matrix; the creative mechanism needs Infinity (Act 10) | Tier 9+ |
+| AE2 (Infinity cells) | **On, Act 10** | Tier 9+ |
 | Ender IO, GregTech, Industrial Foregoing, Mekanism, PneumaticCraft, Refined Storage, SlashBlade, Thermal | Off (not in the pack) | |
 
 Infinity's storage forms come back to Re:Avaritia's own recipes (`minecraft:infinity_block_from_infinity_ingot`,

@@ -1058,6 +1058,21 @@
       ],
       "required": false
     },
+    "extreme_table": {
+      "pillar": "make",
+      "parent": "awakened",
+      "icon": "avaritia:extreme_crafting_table",
+      "title": "Room for everything",
+      "description": "Fuse a Sculk Crafting Table at an awakened core, then build each larger table on the one before, up to the Extreme Crafting Table.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "avaritia:extreme_crafting_table",
+          "say": "Extreme Crafting Table"
+        }
+      ],
+      "required": false
+    },
     "chaos_guardian": {
       "pillar": "fight",
       "parent": "outer_end",
