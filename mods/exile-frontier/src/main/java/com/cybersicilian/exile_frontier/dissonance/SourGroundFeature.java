@@ -52,20 +52,30 @@ public final class SourGroundFeature extends Feature<NoneFeatureConfiguration> {
                     level.setBlock(p, Blocks.AIR.defaultBlockState(), 2); // grass, flowers, both halves of a tall plant
                     p.move(0, 1, 0);
                 }
+                boolean soured = false;
                 for (int d = 1; d <= DEPTH; d++) {
                     p.setY(top - d);
                     Block sour = level.getBlockState(p).getBlockHolder().getData(SourGround.SOURS_TO);
                     if (sour == null) break;
                     level.setBlock(p, sour.defaultBlockState(), 2);
                     placed = true;
+                    soured = true;
+                }
+                if (soured && ctx.random().nextInt(96) == 0) {
+                    p.setY(top);
+                    if (level.getBlockState(p).isAir()) {
+                        level.setBlock(p, SourGround.SHARDGLASS_CLUSTER.get().defaultBlockState()
+                                .setValue(net.minecraft.world.level.block.AmethystClusterBlock.FACING, net.minecraft.core.Direction.UP), 2);
+                    }
                 }
             }
         }
         return placed;
     }
 
-    /** Small plants the sour ground clears: grass, ferns, flowers, both halves of a tall plant. */
+    /** Small plants the sour ground clears: grass, ferns, flowers (sparing keystone herbs like Gravebell, #3296). */
     private static boolean plant(BlockState s) {
+        if (s.getBlock() instanceof com.cybersicilian.exile_core.alchemy.KeystoneHerbBlock) return false;
         return !s.isAir() && s.getFluidState().isEmpty() && (s.canBeReplaced() || s.is(BlockTags.FLOWERS));
     }
 

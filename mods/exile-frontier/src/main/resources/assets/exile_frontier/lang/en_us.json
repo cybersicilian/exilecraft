@@ -623,6 +623,7 @@
   "block.exile_frontier.sour_soil": "Sour Soil",
   "block.exile_frontier.sour_turf": "Sour Turf",
   "block.exile_frontier.sour_stone": "Sour Stone",
+  "block.exile_frontier.shardglass_cluster": "Shardglass Cluster",
   "block.exile_frontier.bellbronze_edging": "Bellbronze Edging",
   "block.exile_frontier.chime_lily_plant": "Chime Lily",
   "gamerule.exileDissonanceSpread": "Dissonance spread (chance in 100 per random tick; 0 stops it)",

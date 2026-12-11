@@ -75,6 +75,8 @@ public final class ReagentBrews {
     private static final List<Flare> FLARES = new CopyOnWriteArrayList<>();
     /** A soured block and the block it was. */
     private static final Map<Block, Block> SOURS = new ConcurrentHashMap<>();
+    /** Mod-installed sour-ground purifiers called per block by {@link #SALT_WASH} (e.g. Frontier's {@code Harmonizers::tune}). */
+    private static final List<java.util.function.BiPredicate<ServerLevel, BlockPos>> TUNERS = new CopyOnWriteArrayList<>();
 
     private ReagentBrews() {}
 
@@ -85,6 +87,11 @@ public final class ReagentBrews {
     /** For whatever sours the land (#13): the salt wash turns {@code sour} back into {@code clean}, keeping its state. */
     public static void sour(Block sour, Block clean) {
         SOURS.put(sour, clean);
+    }
+
+    /** Registers a purifier (such as Frontier's {@code Harmonizers::tune}) that {@code salt_wash} calls per block (#3296). */
+    public static void tuner(java.util.function.BiPredicate<ServerLevel, BlockPos> tuner) {
+        if (tuner != null) TUNERS.add(tuner);
     }
 
     /** Whether {@code action} acts on a place rather than on whoever stands in the splash. */
@@ -160,10 +167,21 @@ public final class ReagentBrews {
         return true;
     }
 
-    private static boolean saltWash(ServerLevel level, BlockPos at, int reach) {
-        if (SOURS.isEmpty()) return false;
+    public static boolean saltWash(ServerLevel level, BlockPos at, int reach) {
+        if (SOURS.isEmpty() && TUNERS.isEmpty()) return false;
         int turned = 0;
         for (BlockPos p : BlockPos.betweenClosed(at.offset(-reach, -reach, -reach), at.offset(reach, reach, reach))) {
+            boolean tuned = false;
+            for (var tuner : TUNERS) {
+                if (tuner.test(level, p)) {
+                    tuned = true;
+                    break;
+                }
+            }
+            if (tuned) {
+                turned++;
+                continue;
+            }
             BlockState state = level.getBlockState(p);
             Block clean = SOURS.get(state.getBlock());
             if (clean == null) continue;

@@ -70,6 +70,7 @@ public final class Harmonizers {
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener(Harmonizers::tab);
         modBus.addListener(Harmonizers::dataMaps);
+        com.cybersicilian.exile_core.alchemy.ReagentBrews.tuner(Harmonizers::tune);
     }
 
     private static void dataMaps(RegisterDataMapTypesEvent event) {
