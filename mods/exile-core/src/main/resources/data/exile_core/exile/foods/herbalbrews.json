@@ -17,6 +17,15 @@
     "tier": "cooked",
     "group": "preserved"
   },
+  "herbalbrews:herbal_infusion": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
   "herbalbrews:hibiscus_tea": {
     "calories": 70,
     "carbs": 4,

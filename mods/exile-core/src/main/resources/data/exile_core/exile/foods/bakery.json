@@ -1,4 +1,13 @@
 {
+  "bakery:apple_cupcake": {
+    "calories": 260,
+    "carbs": 11,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "bread"
+  },
   "bakery:baguette": {
     "calories": 200,
     "carbs": 7,
@@ -58,6 +67,64 @@
     "group": "bread",
     "table_effect": "bee_friend"
   },
+  "bakery:bundt_cake_slice": {
+    "calories": 320,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 5,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
+  "bakery:chocolate_bread": {
+    "calories": 290,
+    "carbs": 12,
+    "protein": 3,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:chocolate_cake_slice": {
+    "calories": 350,
+    "carbs": 15,
+    "protein": 3,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
+  "bakery:chocolate_gateau_slice": {
+    "calories": 360,
+    "carbs": 15,
+    "protein": 3,
+    "fat": 7,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
+  "bakery:chocolate_glazed_cookie": {
+    "calories": 180,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:chocolate_tart_slice": {
+    "calories": 330,
+    "carbs": 13,
+    "protein": 3,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
   "bakery:chocolate_truffle": {
     "calories": 120,
     "carbs": 4,
@@ -67,6 +134,15 @@
     "tier": "complex",
     "group": "cooked",
     "table_effect": "bee_friend"
+  },
+  "bakery:cornet": {
+    "calories": 270,
+    "carbs": 11,
+    "protein": 3,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
   },
   "bakery:cornet_shell": {
     "calories": 200,
@@ -98,6 +174,25 @@
     "group": "bread",
     "table_effect": "bee_friend"
   },
+  "bakery:donut": {
+    "calories": 250,
+    "carbs": 11,
+    "protein": 2,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:glowberry_pie_slice": {
+    "calories": 320,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 4,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
   "bakery:grilled_bacon_sandwich": {
     "calories": 200,
     "carbs": 7,
@@ -117,12 +212,59 @@
     "tier": "cooked",
     "group": "bread"
   },
+  "bakery:jam_roll": {
+    "calories": 280,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:jam_sandwich": {
+    "calories": 290,
+    "carbs": 12,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:linzer_tart_slice": {
+    "calories": 340,
+    "carbs": 13,
+    "protein": 3,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
+  "bakery:milk_bread": {
+    "calories": 270,
+    "carbs": 11,
+    "protein": 4,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
   "bakery:misslilitu_biscuit": {
     "calories": 200,
     "carbs": 5,
     "protein": 6,
     "fat": 5,
     "vitamins": 5,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
+  "bakery:pudding_slice": {
+    "calories": 310,
+    "carbs": 13,
+    "protein": 3,
+    "fat": 5,
+    "vitamins": 1,
     "tier": "complex",
     "group": "bread",
     "table_effect": "bee_friend"
@@ -145,6 +287,62 @@
     "tier": "complex",
     "group": "cooked",
     "table_effect": "bee_friend"
+  },
+  "bakery:strawberry_cake_slice": {
+    "calories": 330,
+    "carbs": 13,
+    "protein": 3,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
+  "bakery:strawberry_cupcake": {
+    "calories": 260,
+    "carbs": 11,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:strawberry_glazed_cookie": {
+    "calories": 170,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:sweetberry_cake_slice": {
+    "calories": 330,
+    "carbs": 13,
+    "protein": 3,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "bee_friend"
+  },
+  "bakery:sweetberry_cupcake": {
+    "calories": 260,
+    "carbs": 11,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:sweetberry_glazed_cookie": {
+    "calories": 170,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "bread"
   },
   "bakery:toast": {
     "calories": 200,

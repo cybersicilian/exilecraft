@@ -179,4 +179,32 @@ public final class BestiaryGameTest {
         }
         helper.succeed();
     }
+
+    /** #3243: dying to an armed mob records killer, gear and harmful effects on the player and on that creature's page. */
+    @GameTest(template = "empty")
+    public static void deathRecapRecordsKillerGearAndEffectsOnBestiaryPage(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        net.minecraft.world.entity.monster.Zombie killer = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        killer.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        killer.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200));
+        Bestiary.killedBy(p, helper.getLevel().damageSources().mobAttack(killer));
+        killer.discard();
+
+        LastIteration last = Bestiary.lastDeath(p);
+        if (!"minecraft:zombie".equals(last.entity())
+                || !last.gear().contains("minecraft:iron_sword")
+                || !last.gear().contains("minecraft:iron_helmet")
+                || !last.effects().contains("minecraft:poison")) {
+            helper.fail("LastIteration missed killer, gear or effect: " + last);
+            return;
+        }
+        BestiaryView round = BestiaryView.read(Bestiary.view(p).write());
+        BestiaryView.Page page = round.pages().stream().filter(pg -> "minecraft:zombie".equals(pg.entity())).findFirst().orElse(null);
+        if (page == null || !page.lastDeath().equals(last)) {
+            helper.fail("Bestiary page did not carry the LastIteration recap: " + page);
+            return;
+        }
+        helper.succeed();
+    }
 }

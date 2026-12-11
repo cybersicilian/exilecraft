@@ -17,11 +17,13 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
  * the biome they first saw it in, and the level of the last one they studied in the flesh (#242); kept through death.
  */
 public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
-    private static final String FOODS = "foods", SEEN = "seen", LEVELS = "levels";
+    private static final String FOODS = "foods", SEEN = "seen", LEVELS = "levels", LAST_DEATH = "last_death", DEATHS = "deaths";
     private final Map<ResourceLocation, Integer> counts = new HashMap<>();
     private final Map<ResourceLocation, Set<String>> foods = new HashMap<>();
     private final Map<ResourceLocation, String> seen = new HashMap<>();
     private final Map<ResourceLocation, Integer> levels = new HashMap<>();
+    private LastIteration lastDeath = LastIteration.EMPTY;
+    private final Map<ResourceLocation, LastIteration> deaths = new HashMap<>();
 
     public int count(ResourceLocation entity) { return counts.getOrDefault(entity, 0); }
 
@@ -45,6 +47,20 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
     /** Notes the level of the one just studied; the page shows it over the species' usual level. */
     public void noteLevel(ResourceLocation entity, int level) { if (level > 0) levels.put(entity, level); }
 
+    /** What ended the player's last Iteration, or {@link LastIteration#EMPTY} if no creature did (#3243). */
+    public LastIteration lastDeath() { return lastDeath; }
+
+    /** Updates the most recent Iteration death record (#3243). */
+    public void noteLastDeath(LastIteration rec) { lastDeath = rec == null ? LastIteration.EMPTY : rec; }
+
+    /** The last time this creature ended an Iteration of the player, or {@link LastIteration#EMPTY} (#3243). */
+    public LastIteration death(ResourceLocation entity) { return deaths.getOrDefault(entity, LastIteration.EMPTY); }
+
+    /** Notes a death to this creature on its Bestiary page (#3243). */
+    public void noteDeath(ResourceLocation entity, LastIteration rec) {
+        if (rec != null && !rec.empty()) deaths.put(entity, rec);
+    }
+
     public Map<ResourceLocation, Integer> all() { return Map.copyOf(counts); }
 
     @Override
@@ -64,6 +80,12 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
         CompoundTag lv = new CompoundTag();
         levels.forEach((id, n) -> lv.putInt(id.toString(), n));
         tag.put(LEVELS, lv);
+        if (!lastDeath.empty()) tag.put(LAST_DEATH, lastDeath.write());
+        if (!deaths.isEmpty()) {
+            CompoundTag d = new CompoundTag();
+            deaths.forEach((id, rec) -> { if (!rec.empty()) d.put(id.toString(), rec.write()); });
+            tag.put(DEATHS, d);
+        }
         return tag;
     }
 
@@ -73,6 +95,13 @@ public final class BestiaryStudies implements INBTSerializable<CompoundTag> {
         foods.clear();
         seen.clear();
         levels.clear();
+        lastDeath = LastIteration.read(tag.getCompound(LAST_DEATH));
+        deaths.clear();
+        CompoundTag d = tag.getCompound(DEATHS);
+        for (String key : d.getAllKeys()) {
+            ResourceLocation id = ResourceLocation.tryParse(key);
+            if (id != null) noteDeath(id, LastIteration.read(d.getCompound(key)));
+        }
         CompoundTag lv = tag.getCompound(LEVELS);
         for (String key : lv.getAllKeys()) {
             ResourceLocation id = ResourceLocation.tryParse(key);

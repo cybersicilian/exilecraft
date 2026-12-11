@@ -50,7 +50,10 @@ public final class ExileCommand {
         com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);
         com.cybersicilian.exile_command.squad.SquadsInit.init(modBus, NeoForge.EVENT_BUS);
         // Stall points of the buildings towns raise from blueprints, for shopkeepers in towns with no Market Hall (#2519).
-        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
+            com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
+            com.cybersicilian.exile_command.compat.CommonsTowns.installBuildAsks();   // building goods on the notice board
+        }
         // The generated settlements' road tree: hamlets and steadings to their hub, hubs toward the Foundry (#2699).
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.SettlementHubs.install();
         // The Annal pre-history's seats for worldgen and its roads for Commons (#3197): read as a world opens.

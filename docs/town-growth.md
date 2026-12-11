@@ -1,0 +1,81 @@
+# Town growth: away building, scaffolding, stores and notice boards
+
+Ian, 2026-12-11: "we need more variety in villager structures, continuing to lean into Millenaire gameplay and
+development of course (structures should develop over time, even if the player isn't around), and continue to add
+variety and mechanisms." Then: "shouldn't settlements have physical stockpiles?" and "we probably will want
+noticeboards of course too."
+
+Code on main, **not compiled yet** (AGENTS.md: no Gradle by default). Compile, GameTest and look: #3336.
+Base system: [docs/handoff/town-systems/lanes/settlements.md](handoff/town-systems/lanes/settlements.md) (Millénaire
+layouts, `TownGrowth`, `BuildWork`, menders raise plans from the stores).
+
+## Growth while nobody is near (`AwayGrowth`)
+
+Kept cheap: nothing in an unloaded town is touched, and no chunk is loaded for it.
+
+| When | What happens |
+|---|---|
+| Hall loaded | `seen` is now; once a minute the town's **tally** is what its stores hold (`TownGrowth.stores`) |
+| Hall unloaded, each minute | With a work under way (or a building chosen away), the builders are **owed** 48 steps (cap 4,096, about a day and a half) |
+| Hall unloaded, every 5 minutes | With room for a work, `VillageGrowth.evaluate` picks the next building, paid from the tally (its cost comes off the tally). An upgrade starts at once; a new building is remembered (`awayPick`) |
+| Hall loads again | The away pick is sited (`Sites.find`) as a loaded pick would be; then the owed steps are set in the world, 96 a pass (once a second): ground cut and filled, then each step in order, **each block taken from the stores**. A block the stores lack stops that work's catch-up; the menders carry on from there as always |
+
+So a player who comes back finds the house standing, or half up in its scaffolding, and the yard lighter by what it
+cost. Nothing is raised free, and owed steps nothing can use are kept, not lost.
+
+## Construction you can see (`Scaffolds`)
+
+A work stands in scaffolding: a pole at each outside corner of its footprint, from the ground to a block over the
+highest course laid, at most 24 high. Poles are the style's wood (Norman and Inuit spruce, Japanese bamboo, Mayan
+jungle, Indian acacia, Seljuk oak, Byzantine dark oak). They go only into air, and only the work's own poles are struck
+when it stands.
+
+## Every town's yard and notice board (`TownFixtures`)
+
+Laid once, on the first growth pass the hall is loaded with room for them, and kept off by `Sites.cut` so no building
+lands on them:
+
+- **A stockpile yard**: 4 by 4 ground, 2 high, 8 to 28 blocks from the hall on flat, dry ground, roped by the town's
+  folk with stick posts and rope like a player's (Core `Ropes.ropeYard`; the ropes cost nothing, so cutting them gives
+  nothing back). An ordinary stockpile: anyone sees it fill and anyone can take from it.
+- **A notice board** (`exile_legends:notice_board`) 3 to 7 blocks from the hall, when Legends is installed.
+
+A fixture a player takes away is not put back.
+
+## Books and stores in step (`StoreKeeping`, Commons)
+
+The books (the market's stock, or the economy database while linked) stay the truth of what a town has. Once a minute
+in a loaded town:
+
+1. **Goods carried out**: of each good the books hold beyond what the stores show, up to 16 (64 in all) are set down
+   in the stores, as the good's first tagged item. A town's wealth stands where a player can see, buy or steal it.
+2. **Goods gone struck off**: what left the stores since the last look, beyond what the town's own trade moved
+   (`TownStock` notes every take and put), is struck from the books: builders used it, or someone took it.
+
+Last looks are kept in memory, so a restart starts fresh rather than counting a loss. Taking from the yard is not
+yet a crime: #3338.
+
+## Building asks on the notice board (`BuildAsks`, Commons; read by Legends' `NoticeBoard`)
+
+What the town's works under way and its next project lack from its stores (`TownGrowth.wanted`, installed by
+`CommonsTowns.installBuildAsks`) is pinned on the board, up to six cards, most wanted first ("Ashford's builders want
+40 Spruce Planks"). Picking a card hands over what you carry of it: into the stores, up to what is wanted and what
+fits, paid at the market's price out of the town's treasury (never more than it holds).
+
+## More variety
+
+- **Borrowed buildings** (`Blueprints.borrow`): every layout also offers, as EXTRA slots, the buildings its style's
+  other layouts raise and it doesn't (never another hall, never one its `never` list refuses), plus plans that came
+  over in the conversion and no layout named: the Mayan bakery and ballcourt, the Indian guesthouse and army forge.
+  Done in code, so regenerating the converted layouts keeps it.
+- **Specialties** (`Specialty`): read once from the ground round the hall: water a quarter or more is a fishing town,
+  bare rock or steep ground a quarry town, sand a glass and brick town, woods a timber town, flat grass a farming town,
+  else a market town. Growth weighs the specialty's trades as trades the town is short of, so two towns of one layout
+  grow apart. Pure rule `Specialty.choose`, unit-tested in `SpecialtyTest`.
+
+## Open
+
+- #3336 compile, GameTest and look.
+- #3338 taking from a town's yard is theft.
+- #3339 towns draw their building style from their people, not only the biome.
+- #3340 storehouses (a town whose stores are full raises one) and the new rooms as buildings towns raise.

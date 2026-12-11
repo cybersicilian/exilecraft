@@ -193,6 +193,15 @@
     "tier": "raw",
     "group": "fruit"
   },
+  "farm_and_charm:nettle_tea_cup": {
+    "calories": 70,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "fruit"
+  },
   "farm_and_charm:oatmeal_with_strawberries": {
     "calories": 280,
     "carbs": 9,
@@ -230,6 +239,15 @@
     "tier": "complex",
     "group": "cooked",
     "table_effect": "sure_foot"
+  },
+  "farm_and_charm:ribwort_tea_cup": {
+    "calories": 70,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "fruit"
   },
   "farm_and_charm:roasted_chicken": {
     "calories": 200,
@@ -278,6 +296,15 @@
     "fat": 0,
     "vitamins": 6,
     "tier": "raw",
+    "group": "fruit"
+  },
+  "farm_and_charm:strawberry_tea_cup": {
+    "calories": 80,
+    "carbs": 5,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
     "group": "fruit"
   },
   "farm_and_charm:stuffed_chicken": {

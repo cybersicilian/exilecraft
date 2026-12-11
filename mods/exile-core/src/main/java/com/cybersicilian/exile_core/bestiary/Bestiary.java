@@ -136,6 +136,26 @@ public final class Bestiary {
         return kept;
     }
 
+    /**
+     * Records the creature that ended {@code victim}'s Iteration (#3243): saved as their latest death (for the cryopod
+     * panel on wake) and on that creature's Bestiary page (opening the page with one study if not yet met).
+     */
+    public static void killedBy(ServerPlayer victim, net.minecraft.world.damagesource.DamageSource source) {
+        LastIteration rec = LastIteration.capture(victim, source);
+        BestiaryStudies st = studies(victim);
+        st.noteLastDeath(rec);
+        if (rec.empty()) return;
+        ResourceLocation id = ResourceLocation.tryParse(rec.entity());
+        if (id == null) return;
+        BestiaryEntry entry = BestiaryBook.of(id).orElse(null);
+        ResourceLocation pageId = entry != null ? ResourceLocation.parse(entry.entity()) : id;
+        st.noteDeath(pageId, rec);
+        if (entry != null && st.count(pageId) == 0) study(victim, id, 1);
+    }
+
+    /** The creature that ended {@code player}'s last Iteration, or {@link LastIteration#EMPTY} (#3243). */
+    public static LastIteration lastDeath(ServerPlayer player) { return studies(player).lastDeath(); }
+
     public static Component name(ResourceLocation entity) {
         return BuiltInRegistries.ENTITY_TYPE.getOptional(entity).map(EntityType::getDescription).orElse(Component.literal(entity.toString()));
     }
@@ -186,7 +206,7 @@ public final class Bestiary {
                     shown.contains(Field.TRAITS) ? BestiaryNature.traits(entry.entity()) : List.of(),
                     shown.contains(Field.ECOLOGY) ? BestiaryNature.ecology(entry.entity()).seen(known, here) : Ecology.NONE,
                     shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : "",
-                    eats, BestiaryNature.foods(entry.entity()).size() - eats.size()));
+                    eats, BestiaryNature.foods(entry.entity()).size() - eats.size(), studies(p).death(e.getKey())));
         }
         return new BestiaryView(pages, unstudied);
     }

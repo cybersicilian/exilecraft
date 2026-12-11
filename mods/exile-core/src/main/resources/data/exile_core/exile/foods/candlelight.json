@@ -28,6 +28,15 @@
     "group": "cooked",
     "table_effect": "keen_nose"
   },
+  "candlelight:beetroot_salad": {
+    "calories": 240,
+    "carbs": 6,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
   "candlelight:bolognese": {
     "calories": 220,
     "carbs": 5,
@@ -97,6 +106,15 @@
     "tier": "complex",
     "group": "cooked",
     "table_effect": "green_thumb"
+  },
+  "candlelight:fresh_garden_salad": {
+    "calories": 220,
+    "carbs": 5,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 11,
+    "tier": "cooked",
+    "group": "cooked"
   },
   "candlelight:harvest_plate": {
     "calories": 100,
@@ -206,6 +224,15 @@
     "tier": "complex",
     "group": "cooked",
     "table_effect": "sure_foot"
+  },
+  "candlelight:salad": {
+    "calories": 210,
+    "carbs": 5,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
   },
   "candlelight:salmon_on_white_wine": {
     "calories": 280,

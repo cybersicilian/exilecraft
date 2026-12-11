@@ -140,13 +140,13 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     }
 
     /**
-     * The climate where the player stood when the book opened (#807: Complicated Bees' meter folded in): the room's
-     * when in a closed one, else outdoors. beeTemperature and beeHumidity are the bee bands' lang keys, or "" without
-     * Complicated Bees.
+     * The climate where the player stood when the book opened (#807: Complicated Bees' meter folded in; #3309: fitting
+     * crop climate bands): the room's when in a closed one, else outdoors. beeTemperature and beeHumidity are the bee
+     * bands' lang keys, or "" without Complicated Bees.
      */
     public record Here(boolean read, double tempC, double humidity, boolean indoors, String beeTemperature,
-                       String beeHumidity) {
-        static final Here NONE = new Here(false, 0, 0, false, "", "");
+                       String beeHumidity, List<String> cropBands) {
+        static final Here NONE = new Here(false, 0, 0, false, "", "", List.of());
 
         public RoomClimate.Warmth warmth() { return RoomClimate.Warmth.of(tempC); }
 
@@ -446,13 +446,19 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             t.putString("bee_t", bees[0]);
             t.putString("bee_h", bees[1]);
         }
+        ListTag crops = new ListTag();
+        for (String id : com.cybersicilian.exile_core.world.CropBands.fitting(r)) crops.add(StringTag.valueOf(id));
+        if (!crops.isEmpty()) t.put("crops", crops);
         return t;
     }
 
     static Here readHere(CompoundTag t) {
         if (!t.contains("c")) return Here.NONE;
+        List<String> crops = new ArrayList<>();
+        ListTag cl = t.getList("crops", Tag.TAG_STRING);
+        for (int i = 0; i < cl.size(); i++) crops.add(cl.getString(i));
         return new Here(true, t.getDouble("c"), t.getDouble("h"), t.getBoolean("indoors"), t.getString("bee_t"),
-                t.getString("bee_h"));
+                t.getString("bee_h"), List.copyOf(crops));
     }
 
     // ---- Client: read ---------------------------------------------------------------------------------------

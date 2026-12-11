@@ -1,4 +1,49 @@
 {
+  "camping:marshmallow_on_a_stick": {
+    "calories": 90,
+    "carbs": 5,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "preserved"
+  },
+  "camping:marshmallow_on_a_stick_charred": {
+    "calories": 100,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "camping:marshmallow_on_a_stick_melted": {
+    "calories": 140,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "camping:marshmallow_on_a_stick_totally_burnt": {
+    "calories": 40,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "camping:marshmallow_on_a_stick_warmed": {
+    "calories": 120,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
   "camping:roasted_marshmallow": {
     "calories": 130,
     "carbs": 3,

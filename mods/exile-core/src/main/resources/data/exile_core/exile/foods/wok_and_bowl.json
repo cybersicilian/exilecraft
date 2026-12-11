@@ -193,6 +193,15 @@
     "tier": "cooked",
     "group": "preserved"
   },
+  "wok_and_bowl:sticky_rice": {
+    "calories": 280,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "cooked"
+  },
   "wok_and_bowl:stir_fried_noodles": {
     "calories": 450,
     "carbs": 9,

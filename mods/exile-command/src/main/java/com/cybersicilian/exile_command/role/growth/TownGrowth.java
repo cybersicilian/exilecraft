@@ -30,6 +30,11 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * act (its ring's first act, #2535). A cavern town also cuts rooms into its walls while it is short of beds
  * ({@link CavernRooms}, #2784); the room's dressing is one of the town's claims, and its digging waits until the stores
  * hold it (#2791). Nothing is shown by name: a building is known by what it is for.
+ *
+ * <p>Since 2026-12-11 (Ian: "structures should develop over time, even if the player isn't around") a town also grows
+ * while unloaded, on its books ({@link AwayGrowth}), and its works are set in the world when it loads; each work stands
+ * in scaffolding ({@link Scaffolds}); every town ropes a stockpile yard and stands a notice board by its hall
+ * ({@link TownFixtures}); and its ground gives it a specialty its growth leans to ({@link Specialty}).
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class TownGrowth {
@@ -48,9 +53,24 @@ public final class TownGrowth {
         long now = level.getGameTime();
         TownBuilds book = TownBuilds.get(level);
         for (CommonsTowns.View town : CommonsTowns.in(level)) {
-            if (!level.isLoaded(town.hall())) continue;
+            if (!level.isLoaded(town.hall())) {
+                // Nobody near: the town builds on its books, and its works are set in the world when it loads (Ian 2026-12-11).
+                book.existing(town.id()).ifPresent(t -> {
+                    if (AwayGrowth.away(level, book, t, town, now)) book.setDirty();
+                });
+                continue;
+            }
             TownBuilds.Town t = book.town(town.id());
-            if (work(level, t, LiveGround.of(level, town))) book.setDirty();
+            TownPlan.Ground ground = LiveGround.of(level, town);
+            if (AwayGrowth.seen(level, t, town, now)) book.setDirty();
+            if (AwayGrowth.site(level, book, t, town, now)) book.setDirty();
+            if (AwayGrowth.catchUp(level, t, town, ground)) book.setDirty();
+            if (work(level, t, ground)) book.setDirty();
+            if (now % GROW_EVERY == 0) {
+                if (Specialty.read(level, t, town.hall())) book.setDirty();
+                if (TownFixtures.lay(level, t, town, ground)) book.setDirty();
+                if (scaffold(level, t, ground)) book.setDirty();
+            }
             if (now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
             // A cavern town's cut rooms (#2784): the room being cut goes forward, and while beds are short another is begun.
             if (CavernRooms.work(level, t)) book.setDirty();
@@ -80,6 +100,7 @@ public final class TownGrowth {
             TownBuilds.Site site = t.sites.get(w.site);
             Optional<BuildWork.Job> job = site == null ? Optional.empty() : BuildWork.job(level, site, w);
             if (job.isEmpty()) {
+                Scaffolds.strike(level, w);
                 it.remove(); // its blueprint left the data: the site keeps what stands
                 if (site != null) site.complete = true;
                 changed = true;
@@ -95,6 +116,7 @@ public final class TownGrowth {
             if (BuildWork.advance(level, site, w, job.get())) {
                 BuildWork.finish(site, w, job.get());
                 site.unchalked = !Fittings.chalk(level, site, job.get()); // a workshop's in crates take their samples (#2451, #2796)
+                Scaffolds.strike(level, w);
                 it.remove();
                 t.growth.finished();
                 changed = true;
@@ -103,6 +125,18 @@ public final class TownGrowth {
             }
         }
         return changed;
+    }
+
+    /** Raises the scaffolding round each of a town's works under way ({@link Scaffolds}); true when a pole went up. */
+    static boolean scaffold(ServerLevel level, TownBuilds.Town t, TownPlan.Ground ground) {
+        boolean raised = false;
+        for (TownBuilds.Work w : t.works.values()) {
+            TownBuilds.Site site = t.sites.get(w.site);
+            if (site == null || !level.isLoaded(site.origin)) continue;
+            Optional<BuildWork.Job> job = BuildWork.job(level, site, w);
+            if (job.isPresent()) raised |= Scaffolds.raise(level, site, w, job.get(), ground);
+        }
+        return raised;
     }
 
     /** One growth choice for a town; true when it started something or its memory changed. */
@@ -122,7 +156,7 @@ public final class TownGrowth {
         VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock.get(), afterClaims ? claims.get() : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
         Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.works.size(),
-                town.needs(), purse, now, rng);
+                Specialty.needs(t, town.needs()), purse, now, rng);
         if (c.isEmpty()) return true; // idle time and the pending project are remembered
         launch(level, book, t, town, c.get(), now);
         return true;

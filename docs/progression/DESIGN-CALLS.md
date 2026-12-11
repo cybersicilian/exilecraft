@@ -11709,8 +11709,10 @@ spellcraft.md § 2b (Psi) and magic-roots.md § Borrowed from ChromatiCraft.
 - **Fish are not cured, smoked or salted:** the pack eats fish fresh and cooked, and has no brine or salt-fish verb.
   Revisit if a brine or smokehouse verb lands.
 - **No cooked pufferfish:** cooking doesn't take the poison out, so it would be a worse raw one.
-- Still open on #3127: the shellfish, squid, bushmeat, monster and dimension meats, and Tide's catch, each to fill from
-  the content index or cut.
+- **Remaining 27 variants settled (2026-12-11, #3127):**
+  - Land, monster and dimension meats (bushmeat, naga, yeti, tenebrous, chupacabra, trilocaris, grub, dweller) each dry into `wok_and_bowl:cured_meat` on Farm & Charm's drying rack (`cured_{bushmeat,naga,yeti,tenebrous,chupacabra,trilocaris,grub,dweller}.json`) and share the same cured/smoked/jerky/stock merges; tenebrous meat is processed (no bestiary mob drop).
+  - Shellfish (crab, lobster, clam, mussel) and squid (`amcdelight:calamari` / `fried_calamari`) follow the fresh-and-cooked seafood rule (mussel is harvested from shoreline blocks, no bestiary mob drop).
+  - Tide's 14 catch variants cook into `tide:cooked_fish` (or `tide:large_cooked_fish` for snatcher squid), except chorus cod (teleporting chorus fruit eaten raw) and volcano tuna (fireproof lava fish); added the missing `tide/exile/bestiary/largemouth_bass.json` page. `#3127` is closed with 0 open members.
 
 ## Ore geodes and how ores look (2026-12-09, agent defaults)
 

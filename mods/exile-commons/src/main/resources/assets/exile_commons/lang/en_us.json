@@ -236,6 +236,7 @@
   "exile_commons.errand.fuel_before_frost": "Frost's coming. Bring me %1$s %2$s for the fires within %3$s days and I'll pay you.",
   "exile_commons.errand.grain_in_hunger": "The stores are thin this Hunger. %4$s has %2$s to spare: fetch me %1$s from there within %3$s days and I'll pay you well.",
   "exile_commons.errand.board_line": "%1$s %2$s: %3$s",
+  "exile_commons.build_ask.line": "%1$s's builders want %2$s %3$s",
   "exile_commons.errand.board_taken": "Taken: hand it in to %s.",
   "exile_commons.hire.yes": "I'm yours until this time tomorrow.",
   "exile_commons.hire.extended": "Another day, then.",

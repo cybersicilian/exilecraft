@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.reeve;
 
 import com.cybersicilian.exile_commons.law.watch.WantedNotices;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.world.BuildAsks;
 import com.cybersicilian.exile_commons.world.ErrandBoard;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.ask.Asks;
@@ -33,6 +34,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The notice board as a world board (#2146, the third after the card rack and the tally): using it stands the town's
  * asks up on it as cards, relief first, then the reeve's, then townsfolk's own errands ({@link ErrandBoard}, #2279), then
+ * the goods the town's builders wait on ({@link BuildAsks}; sneak-pick to hand them in, paid from the treasury), then
  * the reeve's bounties ({@link Bounties}) and the camps of raid leaders who got away ({@link LairAsks}), then the
  * watch's wanted notices. Each card is the goods'
  * picture and how many are still wanted, lit while you carry some. Pick a card to take the ask on (the quest tracker
@@ -72,6 +74,12 @@ public final class NoticeBoard {
         if (m.id().startsWith(ErrandBoard.PREFIX)) {   // promised here, handed in to the giver, who pays
             if (ErrandBoard.take(player, town.get(), m.id())) Cue.took(level, pos);
             else Cue.no(player, pos, Why.EMPTY);
+            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
+            return;
+        }
+        if (m.id().startsWith(BuildAsks.PREFIX)) {   // building goods: handed straight into the town's stores, paid for
+            if (BuildAsks.deliver(player, town.get(), m.id())) Cue.took(level, pos);
+            else Cue.no(player, pos, Why.MISSING);
             ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
             return;
         }
@@ -118,6 +126,9 @@ public final class NoticeBoard {
             rows.add(new Row(a.id, icon(a.commodity), a.remaining(), carried(player, a) > 0, line));
         }
         for (ErrandBoard.Posting p : ErrandBoard.postings(player, town)) {
+            rows.add(new Row(p.id(), p.icon(), p.remaining(), p.ready(), p.line()));
+        }
+        for (BuildAsks.Posting p : BuildAsks.postings(player, town)) {   // what the town's builders wait on
             rows.add(new Row(p.id(), p.icon(), p.remaining(), p.ready(), p.line()));
         }
         if (ReeveRules.hasReeve(s)) rows.addAll(Bounties.rows(level, s, player, today, shift));

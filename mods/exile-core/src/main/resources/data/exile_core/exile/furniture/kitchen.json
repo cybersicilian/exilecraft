@@ -1,0 +1,44 @@
+{
+  "exile_core:cooks_table": {
+    "category": "counter",
+    "value": 8,
+    "room": "kitchen",
+    "act": 1
+  },
+  "exile_core:prep_table": {
+    "category": "counter",
+    "value": 5,
+    "room": "kitchen",
+    "act": 0
+  },
+  "exile_core:roasting_hearth": {
+    "category": "stove",
+    "value": 4,
+    "room": "kitchen",
+    "act": 0
+  },
+  "exile_core:larder": {
+    "category": "food_storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "exile_core:pickling_crock": {
+    "category": "food_storage",
+    "value": 3,
+    "room": "kitchen",
+    "act": 0
+  },
+  "exile_core:salt_pan": {
+    "category": "pot",
+    "value": 3,
+    "room": "kitchen",
+    "act": 0
+  },
+  "smoker:smoking_station": {
+    "category": "stove",
+    "value": 6,
+    "room": "kitchen",
+    "act": 1
+  }
+}

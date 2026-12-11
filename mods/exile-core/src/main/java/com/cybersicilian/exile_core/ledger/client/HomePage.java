@@ -232,6 +232,15 @@ final class HomePage {
             tip.add(tr("here_bees", Component.translatable(here.beeTemperature()), Component.translatable(here.beeHumidity()))
                     .copy().withStyle(ChatFormatting.GOLD));
         }
+        if (!here.cropBands().isEmpty()) {
+            net.minecraft.network.chat.MutableComponent bands = Component.empty();
+            for (int i = 0; i < here.cropBands().size(); i++) {
+                if (i > 0) bands.append(", ");
+                String id = here.cropBands().get(i);
+                bands.append(Component.translatableWithFallback("exile_core.crop_band." + id, id));
+            }
+            tip.add(tr("here_crops", bands).copy().withStyle(ChatFormatting.GREEN));
+        }
         c.hot().add(x, y - 1, w(), 10, null, tip);
     }
 

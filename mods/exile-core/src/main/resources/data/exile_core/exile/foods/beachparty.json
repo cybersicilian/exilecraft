@@ -1,0 +1,75 @@
+{
+  "beachparty:cocoa_cocktail": {
+    "calories": 180,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "beachparty:coconut_cocktail": {
+    "calories": 170,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "beachparty:cooked_mussel_meat": {
+    "calories": 200,
+    "carbs": 1,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "beachparty:honey_cocktail": {
+    "calories": 180,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "beachparty:melon_cocktail": {
+    "calories": 140,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "beachparty:pumpkin_cocktail": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "beachparty:raw_mussel_meat": {
+    "calories": 120,
+    "carbs": 1,
+    "protein": 6,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.25
+  },
+  "beachparty:sweetberries_cocktail": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "preserved"
+  }
+}

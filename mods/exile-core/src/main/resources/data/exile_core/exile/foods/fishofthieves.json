@@ -19,6 +19,15 @@
     "group": "raw_fish",
     "poison": 0.1
   },
+  "fishofthieves:coconut": {
+    "calories": 140,
+    "carbs": 4,
+    "protein": 2,
+    "fat": 6,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "fruit"
+  },
   "fishofthieves:cooked_ancientscale": {
     "calories": 300,
     "carbs": 0,
@@ -138,6 +147,15 @@
     "tier": "raw",
     "group": "raw_fish",
     "poison": 0.1
+  },
+  "fishofthieves:pomegranate": {
+    "calories": 100,
+    "carbs": 5,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 7,
+    "tier": "raw",
+    "group": "fruit"
   },
   "fishofthieves:pondie": {
     "calories": 200,

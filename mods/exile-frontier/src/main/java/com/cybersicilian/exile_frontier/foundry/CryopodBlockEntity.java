@@ -43,6 +43,9 @@ public class CryopodBlockEntity extends BlockEntity {
     private int iteration;
     /** Heart Containers fitted into the shown sleeper's pattern ({@link PodFitting}). */
     private int hearts;
+    /** What ended the sleeper's previous Iteration, shown on the pod's inner panel on wake (#3243). */
+    private com.cybersicilian.exile_core.bestiary.LastIteration lastDeath =
+            com.cybersicilian.exile_core.bestiary.LastIteration.EMPTY;
     private int cycle = -1;
     /** Client only: the game time the door began to open, for the animation. */
     long openedAt = Long.MIN_VALUE;
@@ -68,6 +71,10 @@ public class CryopodBlockEntity extends BlockEntity {
         return hearts;
     }
 
+    public com.cybersicilian.exile_core.bestiary.LastIteration lastDeath() {
+        return lastDeath;
+    }
+
     boolean busy() {
         return cycle >= 0;
     }
@@ -77,12 +84,15 @@ public class CryopodBlockEntity extends BlockEntity {
     }
 
     /** Puts a player in the pod, shuts it, and starts the wake cycle. */
-    void wake(ServerPlayer player, int iteration) {
+    void wake(ServerPlayer player, int iteration, boolean afterDeath) {
         ServerLevel level = (ServerLevel) this.level;
         this.sleeper = player.getUUID();
         this.sleeperName = com.cybersicilian.exile_core.character.Characters.name(player);
         this.iteration = iteration;
         this.hearts = PodFitting.fitted(player);
+        this.lastDeath = afterDeath
+                ? com.cybersicilian.exile_core.bestiary.Bestiary.lastDeath(player)
+                : com.cybersicilian.exile_core.bestiary.LastIteration.EMPTY;
         this.cycle = 0;
         CryopodBlock.setOpen(level, worldPosition, false);
         Direction out = facing();
@@ -181,6 +191,9 @@ public class CryopodBlockEntity extends BlockEntity {
         tag.putString("SleeperName", sleeperName);
         tag.putInt("Iteration", iteration);
         tag.putInt("Hearts", hearts);
+        if (!lastDeath.empty()) {
+            tag.put("LastDeath", lastDeath.write());
+        }
     }
 
     @Override
@@ -190,6 +203,7 @@ public class CryopodBlockEntity extends BlockEntity {
         sleeperName = tag.getString("SleeperName");
         iteration = tag.getInt("Iteration");
         hearts = tag.getInt("Hearts");
+        lastDeath = com.cybersicilian.exile_core.bestiary.LastIteration.read(tag.getCompound("LastDeath"));
     }
 
     @Override
@@ -198,6 +212,9 @@ public class CryopodBlockEntity extends BlockEntity {
         tag.putString("SleeperName", sleeperName);
         tag.putInt("Iteration", iteration);
         tag.putInt("Hearts", hearts);
+        if (!lastDeath.empty()) {
+            tag.put("LastDeath", lastDeath.write());
+        }
         return tag;
     }
 

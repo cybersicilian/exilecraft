@@ -103,10 +103,11 @@ public final class Sites {
 
     /**
      * What a cavern town's kit keeps clear of new buildings (#2826): each cut room bay, and its walls' mouth and lift
-     * (not the chamber itself, which a hub's room digging keeps clear and its buildings stand in). Empty on the surface.
+     * (not the chamber itself, which a hub's room digging keeps clear and its buildings stand in); and on any ground the
+     * town's stockpile yard and notice board ({@link TownFixtures}).
      */
     static List<Rect> cut(TownBuilds.Town t) {
-        List<Rect> out = new ArrayList<>();
+        List<Rect> out = new ArrayList<>(TownFixtures.taken(t));
         for (CavernKitPiece.Cut c : t.kit) out.add(rect(c.bay().box()));
         if (t.walls != null) {
             for (net.minecraft.world.level.levelgen.structure.BoundingBox b : t.walls.keep()) if (!b.equals(t.walls.chamber())) out.add(rect(b));
