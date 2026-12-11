@@ -246,11 +246,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-10 20:31 MST** · claude-code · `h-c43eff` — #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animations unchanged); six machines register g… **Next:** Boot a dev client (game slot) and look at the Act 7 machines working (animation and glow); add the remaining GeckoLib machines to MACHINES in oritech_machines.py; cables and pipes need a flat-texture…
 - **2026-12-10 20:28 MST** · me · `h-1bdbdc` — Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. **Next:** Run KindSlotGameTest and verify perk unlock, item filtering and slot presentation in a dev world when game-slot process inspection works; close #265 only after acceptance.
 - **2026-12-10 20:20 MST** · claude-code · `h-fee3da` — #300 forging feel pass, done headless. **Next:** Play check of forging in a client: the #300 line on #2489. **Issues:** closed #300.
 - **2026-12-10 20:05 MST** · me · `h-6ae74d` — Audited #302: folding exists but blade profiles and end-to-end Damascus verification remain incomplete. **Next:** Implement blade profile variants and stat propagation; verify Damascus forge-to-tool and part swaps; reconcile level-30 folding with the level-40 trait perk; run GameTests when requested.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-10 19:55 MST** · me · `h-9eeef8` — Rechecked #321 and attempted its GameTest; sandbox denied Gradle wrapper lock and game-slot process inspection. **Next:** Run DeepMine GameTests and spark in an environment with game-slot access; verify real Supplementaries cage, powered Create fan, delayed prop, and belt integration #567.
 <!-- /composite:deltas -->
 
