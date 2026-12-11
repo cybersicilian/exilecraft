@@ -21,12 +21,12 @@ Cannons) and turrets ride the same family from Act 3.
 | # | Outcome (checkable) | Status |
 | --- | --- | --- |
 | 1 | Built and landed: the act ladder's recipes and configs (gen_dp.py), carts like Eco (CartControls, Loads, HoldMenu, LoadPile), the wheelbarrow and town yards (TownVehicles), Paragliders' stamina wheel, updrafts and gusts, the jetpack's hover cap and `#exile_core:no_armor`, machine XP, the fuel table and goggle readout, the borehead's Mining (#30, #335, #544, #654, #912, #956, #970, #1858, #1860, #1861, #2246, #2502, #2607, #2608 closed) | Done in code |
-| 2 | Wired into the Ledger, one node per rung: paraglider and barrow/cart (Act 0), supply cart (1), On Wheels (3), digging machine, hot air and hover pack (4), running a line, handcar, fuel tank, smart propeller (5), under the wire (7), airship (8) | Done 2026-12-11: the `landfall/barrow` and `foundry_keeper/excavator` nodes added, the rest already there. Uncompiled data |
+| 2 | Wired into the Ledger, one node per rung: paraglider and barrow/cart (Act 0), supply cart (1), On Wheels (3), digging machine, hot air and hover pack (4), running a line, handcar, fuel tank, smart propeller (5), under the wire (7), airship (8) | Done 2026-12-11 (2aae80a8, 47d7e9e3): the `landfall/barrow` and `foundry_keeper/excavator` nodes added, and `landfall/ride` no longer asks for the Act 3 Copper Horn in an Act 0 tab; the rest were already there. Uncompiled data |
 | 3 | Work heads for the industrial vehicles: skid steer and excavator bucket, dump-truck bed, garbage truck (Exile Core) | Antigravity lane, #3071 (epic #381; the garbage truck waits on #16's bins) |
 | 4 | Towns draw hand carts and supply carts from the yard, not only barrows | Antigravity lane, #1859 |
 | 5 | Sealed hulls and underwater travel: trial Create Deep Seas or cut it | Antigravity lane, #2367 |
 | 6 | Steam 'n' Rails' unofficial 1.21.1 port runs a train; CBC casts take Tinkers' molten metal; wires move no FE without a tensioner | Ian's build and play, #3219 |
-| 7 | One flying airship's tick cost measured with the one-substep Sable config before keeping airships | Ian's build, #381 (procedure in the issue) |
+| 7 | One flying airship's tick cost measured with the one-substep Sable config before keeping airships | Ian's build, #381 (the measuring steps are in the issue's 2026-12-11 comment) |
 | 8 | Vehicle parts in every pack wood and metal (Steam 'n' Rails tracks for redwood, rubber, date palm, mango; Bells & Whistles parts in tin, zinc, bronze, steel and the act metals) | Art after Dec 15, #958 (the jetpack half landed 0a8ddbc7) |
 | 9 | Hooks that wait on other systems: cut Simulated's redstone accumulator and inductor when signal wiring lands; cut CBC's gas mask when the respirator modifier lands | #2498 (wiring), #935 (Tinkers respirator) |
 | 10 | Ian's calls settled: airships across the Welkin cloud deck; the EntityCulling vehicle tick whitelist | Waits on Ian, #1607, #1397 |
