@@ -34,6 +34,8 @@ viewer beside it in resources (`viewer.html` and its modules, inlined into one p
   cave biomes, the surface line.
 - **Capture.** A PNG of the current view; a WebM of a tour (an automatic flight) or of what you do.
 
+To check cave-biome presence for #1669, run `python3 tools/worldgen/cave_volume.py <world>/exile_worldmap/overworld.json` on a full export. It reports sample counts by band midpoint and fails for any missing requested biome; optional biome IDs replace the default list. The grid samples biome assignments, including solid ground, and its 32-block bands cannot prove carved cave volume, exact height boundaries, surface-climate fit or playable resources. Those require further checks in the world.
+
 ## Data: worldmap JSON, version 2
 
 Version 1's fields stay at the top level and describe the overworld; version 2 adds `globe`, `maps`, `volume`,
