@@ -46,6 +46,7 @@ class Species:
     weaknesses: tuple[str, ...] = ()
     resistances: tuple[str, ...] = ()
     level: int | None = None
+    drops: str | None = None  # a loot table other than the entity's own (Drop the Meat's goat); listed even without a pool
 
     @property
     def ns(self) -> str:
@@ -100,8 +101,8 @@ def page(s: Species, drops: bool) -> dict:
     if s.level is not None:
         out["level"] = s.level
     out["habitat"] = list(s.habitat)
-    if drops:
-        out["drops"] = f"{s.ns}:entities/{s.path}"
+    if s.drops or drops:
+        out["drops"] = s.drops or f"{s.ns}:entities/{s.path}"
     if s.weaknesses:
         out["weaknesses"] = list(s.weaknesses)
     if s.resistances:
@@ -210,7 +211,7 @@ def act_of(mob: str, acts: dict[str, int]) -> int | None:
 
 
 def json_table(table_path: str, ledger: str | Iterable[str], namespaces: Iterable[str], label: str) -> Table:
-    """A Table from a hand-kept JSON of rows ({entity: {kind, habitat, lore, behaviour, weaknesses?, resistances?, level?}})
+    """A Table from a hand-kept JSON of rows ({entity: {kind, habitat, lore, behaviour, weaknesses?, resistances?, level?, drops?}})
     whose acts come from the family ledger, or several (a mod's bosses can sit in bosses.csv), exact rows first, then
     wildcard rows. "_loot" lists the entities whose loot table has a pool."""
     with open(table_path, encoding="utf-8") as f:
@@ -226,7 +227,8 @@ def json_table(table_path: str, ledger: str | Iterable[str], namespaces: Iterabl
             missing.append(mob)
             continue
         species.append(Species(mob, r["kind"], act, tuple(r["habitat"]), r["lore"], r["behaviour"],
-                               tuple(r.get("weaknesses", [])), tuple(r.get("resistances", [])), r.get("level")))
+                               tuple(r.get("weaknesses", [])), tuple(r.get("resistances", [])), r.get("level"),
+                               r.get("drops")))
     if missing:
         where = ", ".join(os.path.relpath(p, ROOT) for p in ([ledger] if isinstance(ledger, str) else ledger))
         sys.exit(f"{label}: no mob row with an act in {where} for " + ", ".join(missing))

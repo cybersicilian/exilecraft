@@ -19,7 +19,7 @@ HABITAT = {"forests": "#minecraft:is_forest", "plains": "#c:is_plains", "jungles
            "wetlands": "#c:is_swamp", "savannas": "#minecraft:is_savanna", "villages": "#minecraft:village",
            "hills": "#minecraft:is_hill", "plateaus": "#c:is_plateau", "ice": "#c:is_icy",
            "nether": "minecraft:the_nether", "end": "minecraft:the_end"}
-NO_HABITAT = {"light": ["minecraft:overworld"], "peacemaker": ["#minecraft:is_jungle"]}  # Bok's spawns these in code
+NO_HABITAT = {"light": ["minecraft:overworld"], "peacemaker": ["minecraft:overworld"]}  # Bok's spawns these in code: peacemakers come from the lairs it places under every overworld biome (butterflies:peacemaker_lair) and latch onto villagers, illagers, witches and cows anywhere
 ACTS = {"lava": 4, "obsidian": 8}
 PLACES = {"nether": "the Nether", "end": "the End", "ice": "snow and ice", "villages": "villages", "wetlands": "wetlands"}
 WHEN = {"diurnal": "by day", "nocturnal": "by night", "crepuscular": "at dusk", "cathemeral": "at any hour"}

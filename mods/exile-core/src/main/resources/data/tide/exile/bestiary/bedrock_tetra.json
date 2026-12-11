@@ -7,10 +7,6 @@
     "minecraft:overworld"
   ],
   "drops": "tide:entities/bedrock_tetra",
-  "resistances": [
-    "blades",
-    "piercing"
-  ],
   "lore": "exile_bestiary.account.tide.bedrock_tetra",
   "behaviour": "exile_core.bestiary.tide.bedrock_tetra.behaviour"
 }

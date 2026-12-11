@@ -7,11 +7,11 @@
     "minecraft:overworld"
   ],
   "drops": "mowziesmobs:entities/grottol",
-  "weaknesses": [
-    "blunt"
-  ],
   "resistances": [
-    "blades"
+    "blades",
+    "blunt",
+    "piercing",
+    "ranged"
   ],
   "lore": "exile_bestiary.account.mowziesmobs.grottol",
   "behaviour": "exile_core.bestiary.mowziesmobs.grottol.behaviour"

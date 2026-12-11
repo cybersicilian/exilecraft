@@ -7,9 +7,6 @@
     "minecraft:overworld"
   ],
   "drops": "tide:entities/iron_tetra",
-  "resistances": [
-    "blades"
-  ],
   "lore": "exile_bestiary.account.tide.iron_tetra",
   "behaviour": "exile_core.bestiary.tide.iron_tetra.behaviour"
 }

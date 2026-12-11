@@ -4,14 +4,13 @@
   "act": 8,
   "level": 650,
   "habitat": [
-    "legendary_monsters:space_station"
+    "legendary_monsters:space_station",
+    "exile_frontier:scintillant_sands"
   ],
   "drops": "legendary_monsters:entities/flameborn_guard",
-  "weaknesses": [
-    "cold"
-  ],
   "resistances": [
-    "fire"
+    "fire",
+    "ranged"
   ],
   "lore": "exile_bestiary.account.legendary_monsters.flameborn_guard",
   "behaviour": "exile_core.bestiary.legendary_monsters.flameborn_guard.behaviour"

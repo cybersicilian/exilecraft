@@ -8,11 +8,10 @@
   ],
   "drops": "tide:entities/obsidian_pike",
   "weaknesses": [
-    "blunt"
+    "cold"
   ],
   "resistances": [
-    "fire",
-    "blades"
+    "fire"
   ],
   "lore": "exile_bestiary.account.tide.obsidian_pike",
   "behaviour": "exile_core.bestiary.tide.obsidian_pike.behaviour"

@@ -7,6 +7,9 @@
     "minecraft:the_nether"
   ],
   "drops": "tide:entities/warped_guppy",
+  "weaknesses": [
+    "cold"
+  ],
   "resistances": [
     "fire"
   ],

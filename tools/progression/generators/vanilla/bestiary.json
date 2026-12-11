@@ -171,7 +171,8 @@
   "minecraft:goat": {
     "kind": "creature",
     "lore": "A mountain animal that rams. Its horns break off on hard blocks.",
-    "behaviour": "Leaps high, rams mobs and players off ledges, and loses a horn when it rams stone, logs, packed ice or ore; it can be milked. Gives milk for cheese and the Musk draught, and horns for tool handles, bow limbs and the Titan brew."
+    "behaviour": "Leaps high, rams mobs and players off ledges, and loses a horn when it rams stone, logs, packed ice or ore; it can be milked. Gives milk for cheese and the Musk draught, and horns for tool handles, bow limbs and the Titan brew.",
+    "drops": "dropthemeat:entities/goat"
   },
   "minecraft:parrot": {
     "kind": "critter",

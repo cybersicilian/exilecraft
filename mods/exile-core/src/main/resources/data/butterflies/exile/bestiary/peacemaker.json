@@ -3,7 +3,7 @@
   "kind": "critter",
   "act": 0,
   "habitat": [
-    "#minecraft:is_jungle"
+    "minecraft:overworld"
   ],
   "lore": "exile_core.bestiary.butterflies.peacemaker.lore",
   "behaviour": "exile_core.bestiary.butterflies.peacemaker.behaviour"
