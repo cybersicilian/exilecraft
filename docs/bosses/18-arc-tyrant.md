@@ -385,6 +385,13 @@ runs 800 ticks with trips every 200, Charged Air is off, motes are capped at 2. 
 **Eight:** charge 400 ticks with trips every 60, Forked Leaders fork to two pairs, and the lashes add a fourth lane.
 Tell lengths are the same for every group size.
 
+**Built, slice 2 part 1 (#3146, not compiled).** It now follows the phase: jumps every 240, 200, then 180 ticks, and
+earthed 160, 140, then 120. The lash is one lane, then the Twin Lash (±20°), then the Fan Lash (−25°, 0, +25°). From
+phase 2 a jump between two spires sags along their chord (a lane 2 wide, 30%), and a missed earthing throws two Arc
+Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs between charged players within 6 blocks.
+Still to come: the spires and breaker stands as blocks, Live Water, the Ring Main's spokes, the Forked Leader, the
+Crown Charge and Grand Fall, crown segments lost to earthing, and the real sounds.
+
 ## Citadel mid-boss: The Capacitor
 
 **What it is.** A bank of six great Leyden jars on insulator legs, which the old order used to smooth the spires'

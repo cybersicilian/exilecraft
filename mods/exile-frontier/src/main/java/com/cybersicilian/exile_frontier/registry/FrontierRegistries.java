@@ -239,6 +239,12 @@ public final class FrontierRegistries {
             ENTITIES.register("arc_tyrant", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity>of(
                     com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity::new, MobCategory.MONSTER)
                     .sized(2.0F, 7.5F).fireImmune().clientTrackingRange(20).build(ExileFrontier.MOD_ID + ":arc_tyrant"));
+    /** The Arc Tyrant's ball lightning, thrown off a missed earthing (#3146). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.tyrant.ArcMote>> ARC_MOTE =
+            ENTITIES.register("arc_mote", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.tyrant.ArcMote>of(
+                    com.cybersicilian.exile_frontier.boss.tyrant.ArcMote::new, MobCategory.MISC)
+                    .sized(0.75F, 0.75F).fireImmune().noSave().clientTrackingRange(10).updateInterval(2)
+                    .build(ExileFrontier.MOD_ID + ":arc_mote"));
     // The Mossback Engine, the First Heresy (Act 3, docs/bosses/05-mossback-engine.md): a brass-cased woodlouse 6.1
     // blocks long; its monster parts carry the long body's hits.
     public static final DeferredHolder<EntityType<?>, EntityType<MossbackEngineEntity>> MOSSBACK_ENGINE = ENTITIES.register("mossback_engine",

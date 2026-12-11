@@ -72,7 +72,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
 
     /** Its blows, each its own damage type ({@code exile_frontier:arc_tyrant_<name>}), for the death message. */
     enum Blow {
-        SWAT, LASH, LANDFALL, STROKE;
+        SWAT, LASH, LANDFALL, STROKE, SAG, MOTE, CHARGE;
 
         final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
                 ExileFrontier.id("arc_tyrant_" + name().toLowerCase(Locale.ROOT)));

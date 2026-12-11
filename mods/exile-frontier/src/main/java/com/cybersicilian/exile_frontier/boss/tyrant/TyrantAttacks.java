@@ -37,11 +37,42 @@ final class TyrantAttacks {
             RECOIL_RADIUS = 5.0;
     private static final float SWAT_TURN = 3.0F;
 
+    /** Phases 2 and 3 (§ Phase 2, § Phase 3; #3146): jumps every 200 then 180, earthed 140 then 120. */
+    static final int JUMP_EVERY_2 = 200, JUMP_EVERY_3 = 180, EARTHED_2 = 140, EARTHED_3 = 120;
+    /** The Sag's lane (half width) and weight (30%); motes a live Landfall throws, and the cap on them. */
+    static final double SAG_HALF = 1.0;
+    static final float SAG = 1.2F;
+    static final int MOTES = 2;
+
     private final ArcTyrantEntity tyrant;
+    private final TyrantCharge charge;
     private int jumpIn = 120, lashIn = 60, earthedFor, swatIn;
 
     TyrantAttacks(ArcTyrantEntity tyrant) {
         this.tyrant = tyrant;
+        this.charge = new TyrantCharge(tyrant);
+    }
+
+    private int jumpEvery() {
+        int phase = tyrant.phase();
+        return phase >= 3 ? JUMP_EVERY_3 : phase == 2 ? JUMP_EVERY_2 : JUMP_EVERY;
+    }
+
+    private int earthedTicks() {
+        int phase = tyrant.phase();
+        return phase >= 3 ? EARTHED_3 : phase == 2 ? EARTHED_2 : EARTHED_TICKS;
+    }
+
+    /** Lash lanes by phase, degrees off the line to the hunted: one, the Twin Lash's two, the Fan Lash's three. */
+    private double[] lanes() {
+        int phase = tyrant.phase();
+        return phase >= 3 ? new double[]{-25.0, 0.0, 25.0} : phase == 2 ? new double[]{-20.0, 20.0} : new double[]{0.0};
+    }
+
+    /** Arc Motes allowed at once: 2, 4, 6 for one, four, eight players. */
+    private int moteCap() {
+        int n = tyrant.players(ArcTyrantEntity.PRESENT).size();
+        return Math.min(6, 2 + 2 * ((Math.max(1, n) - 1) / 3));
     }
 
     private long now() {
@@ -50,6 +81,7 @@ final class TyrantAttacks {
 
     /** Server: what it does this tick, perched or earthed. */
     void tick(ServerLevel level) {
+        if (tyrant.phase() >= 3) charge.tick(level);
         if (tyrant.windingUp() || tyrant.riding()) return;
         if (tyrant.earthed()) {
             tickEarthed(level);
@@ -59,7 +91,7 @@ final class TyrantAttacks {
         if (hunted == null) return;
         tyrant.face(hunted.position());
         if (--jumpIn <= 0) {
-            jumpIn = JUMP_EVERY;
+            jumpIn = jumpEvery();
             ride(level, hunted);
         } else if (--lashIn <= 0) {
             lashIn = LASH_EVERY;
@@ -74,6 +106,7 @@ final class TyrantAttacks {
     }
 
     void cancel() {
+        charge.cancel();
         jumpIn = Math.max(jumpIn, 60);
         lashIn = Math.max(lashIn, 40);
     }
@@ -86,8 +119,12 @@ final class TyrantAttacks {
     // ---- Ride the Arc ----
 
     private void ride(ServerLevel level, Player hunted) {
-        int to = tyrant.nearestSpire(hunted.position());
+        int to = tyrant.nearestSpire(hunted.position()), was = tyrant.spire();
         Vec3 from = tyrant.position(), cap = tyrant.cap(to), foot = tyrant.foot(to);
+        boolean sags = tyrant.phase() >= 2 && was != to;
+        if (sags) { // the Sag: the leader drawn low along its chord, a lane 2 wide on the floor
+            tyrant.windUp(TyrantRig.LEADER_TICKS, new GroundLane(tyrant.foot(was), foot, SAG_HALF, TyrantRig.ARC), () -> {});
+        }
         tyrant.act(Act.LEADER);
         tyrant.spin(TyrantRig.SPIN_LEADER);
         TyrantRig.sound(level, from, TyrantRig.S_LEADER, 3.0F, 1.0F);
@@ -98,13 +135,16 @@ final class TyrantAttacks {
             tyrant.act(Act.RIDE);
             tyrant.windUp(TyrantRig.STROKE, null, () -> {
                 tyrant.setState(0);
-                stroke(level, to);
+                stroke(level, to, sags ? was : -1);
             });
         });
     }
 
-    /** The return stroke: it is at spire {@code to}, earthed if someone holds its foot, else Landfall down it. */
-    private void stroke(ServerLevel level, int to) {
+    /**
+     * The return stroke: it is at spire {@code to}, earthed if someone holds its foot, else Landfall down it. From
+     * phase 2 an unearthed stroke also sags along the chord from {@code sagFrom}'s foot (30%) and throws Arc Motes.
+     */
+    private void stroke(ServerLevel level, int to, int sagFrom) {
         Vec3 cap = tyrant.cap(to), foot = tyrant.foot(to);
         tyrant.setSpire(to);
         tyrant.setPos(cap.x, cap.y, cap.z);
@@ -117,12 +157,36 @@ final class TyrantAttacks {
             earth(level, to);
             return;
         }
+        if (sagFrom >= 0) sag(level, tyrant.foot(sagFrom), foot);
         tyrant.act(Act.LANDFALL);
         level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), foot.x, foot.y + 0.3, foot.z, 60, LANDFALL_RADIUS / 2, 0.2,
                 LANDFALL_RADIUS / 2, 0.3);
         for (Player p : tyrant.players(ArcTyrantEntity.PRESENT)) {
             if (p.position().distanceTo(foot) <= LANDFALL_RADIUS && Math.abs(p.getY() - foot.y) < 3.0) {
                 tyrant.strike(p, Blow.LANDFALL, LANDFALL, foot, 2.0);
+            }
+        }
+        if (tyrant.phase() >= 2) { // a missed earthing throws ball lightning off the cap
+            int room = moteCap() - ArcMote.count(level, tyrant, ArcTyrantEntity.PRESENT);
+            for (int i = 0; i < Math.min(MOTES, room); i++) ArcMote.spark(level, tyrant, cap.add(i == 0 ? 0.8 : -0.8, 0.5, 0.0));
+        }
+    }
+
+    /** The Sag: the stroke runs low along the floor from {@code a} to {@code b}, a lane 2 wide. */
+    private void sag(ServerLevel level, Vec3 a, Vec3 b) {
+        Vec3 d = b.subtract(a).multiply(1.0, 0.0, 1.0);
+        double len = d.length();
+        if (len < 1.0E-3) return;
+        Vec3 fwd = d.scale(1.0 / len);
+        for (int i = 0; i <= (int) len; i++) {
+            Vec3 s = a.add(fwd.scale(i));
+            level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), s.x, s.y + 2.0, s.z, 2, 0.2, 0.2, 0.2, 0.05);
+        }
+        for (Player p : tyrant.players(ArcTyrantEntity.PRESENT)) {
+            Vec3 o = p.position().subtract(a);
+            double along = o.x * fwd.x + o.z * fwd.z, side = Math.abs(o.x * -fwd.z + o.z * fwd.x);
+            if (along >= 0.0 && along <= len && side <= SAG_HALF && Math.abs(o.y) < 3.0) {
+                tyrant.strike(p, Blow.SAG, SAG, p.position().subtract(fwd), 1.0);
             }
         }
     }
@@ -133,7 +197,7 @@ final class TyrantAttacks {
         tyrant.spin(TyrantRig.SPIN_NONE);
         tyrant.setState(2);
         tyrant.setPos(foot.x, foot.y, foot.z);
-        earthedFor = EARTHED_TICKS;
+        earthedFor = earthedTicks();
         swatIn = SWAT_EVERY;
         level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), foot.x, foot.y + 0.5, foot.z, 50, 1.0, 1.5, 1.0, 0.25);
     }
@@ -205,9 +269,14 @@ final class TyrantAttacks {
         if (!tyrant.director().admit(hunted.getUUID(), now(), TyrantRig.LASH_TELL + TyrantRig.LASH_RUN)) return;
         Vec3 from = tyrant.foot(tyrant.spire());
         Vec3 dir = hunted.position().subtract(from).multiply(1.0, 0.0, 1.0);
-        Vec3 fwd = dir.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, tyrant.getYRot()) : dir.normalize();
-        Vec3 to = from.add(fwd.scale(LASH_LONG));
+        Vec3 aim = dir.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, tyrant.getYRot()) : dir.normalize();
         tyrant.act(Act.LASH);
+        for (double turn : lanes()) laneLash(level, from, aim.yRot((float) Math.toRadians(turn)));
+    }
+
+    /** One busbar lane from {@code from} along {@code fwd}: drawn for the tell, then an arc runs it. */
+    private void laneLash(ServerLevel level, Vec3 from, Vec3 fwd) {
+        Vec3 to = from.add(fwd.scale(LASH_LONG));
         TyrantRig.sound(level, from, TyrantRig.S_BUSBAR, 3.0F, 1.0F);
         tyrant.windUp(TyrantRig.LASH_TELL, new GroundLane(from, to, LASH_HALF, TyrantRig.ARC), () -> {
             for (Player p : tyrant.players(ArcTyrantEntity.PRESENT)) {
