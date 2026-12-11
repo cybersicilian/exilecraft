@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 20:31 MST, by claude-code: #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animat… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 20:50 MST, by claude-code: Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-10 implant mirror (#2967, open):** `exile_core:implant_mirror` takes implants off with no command: use a part of your reflection on the glass to read it, sneak-use to take its last implant out (`implant/ImplantMirrorBlock`, layout in `rules/implant/MirrorFace`, javac-tested; docs/implants.md, DESIGN-CALLS). Not compiled with Gradle or tried in a client. Left on #2967: worn-on-body rendering and the dev-client check; art on #2071; frame slots (#2968) and Core's placeholder implants (#2969) wait on Ian.
 
 **2026-12-10 wield levels (#241, closed):** the trophy heads added after #2946 had no wield act, so `check_wield_acts.py` (CI) failed and their weapons asked no level; `tools/progression/trophies.py` now writes each trophy head into its boss's `#exile_tinkers:wield/act_N` tag and CI runs `trophies.py --check`. A new boss material outside that table needs its act tag by hand. #241's dev-world check is on `docs/changelog/2026-12-09-to-check.md` (#3091), next to #2945's GameTest. Data and Python only.
 
@@ -144,6 +146,7 @@ Entries of 4–5 December and earlier summaries: [December history](docs/handoff
 - Agents (Ian's build, game slot): [#3155](https://github.com/cybersicilian/exilecraft/issues/3155) small: build exile-rules (`StoryRisingTest`) and Exile Legends, then enter a beastless delve and see its dead rise, the Grave Keys drop and the strongbox open once per key.
 - Agents (Ian's build, one client): [#3053](https://github.com/cybersicilian/exilecraft/issues/3053) small-medium: compile Core, Commons and exile-rules, run their tests, then check the new room types, the card, the outline, the Ledger Rooms table and the four home-room verbs in a client.
 - Agents (Ian's build, one client): [#1351](https://github.com/cybersicilian/exilecraft/issues/1351) small: compile Manifold, Satiscraftory and Exile Compat; in a client run a tower-to-tower cable at 128 blocks (32 to anything else), and a MineTorio red wire combinator -> pole -> tower -> tower -> lamp that the lamp follows; then close #1351.
+- Agents (Ian's build, one client): [#2967](https://github.com/cybersicilian/exilecraft/issues/2967) small: compile Core, place an implant mirror, fit a servo, read and take it off by the arm of the reflection; then worn-on-body rendering.
 - Ian (a game boot): [#3206](https://github.com/cybersicilian/exilecraft/issues/3206) small: on a seed 2027 server run `/exile_wilderness worldmap quick`, then `node tools/fantasy-map/build.mjs --world <server>/<world> --out tools/fantasy-map/out/2027` and republish the folder; done when the published map's terrain is the real export's.
 Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/changelog/2026-12-10-to-check.md](docs/changelog/2026-12-10-to-check.md) is the build, test and in-game list. Medium-large; done when every line is ticked or has a bug issue.
 - Agents (Ian's build, one client): [#3233](https://github.com/cybersicilian/exilecraft/issues/3233) small: boot-check the GTNH-style recipes landed 2026-12-10 unbuilt (105 machines on parts, tube and capacitor assembly lines, 16 lab chemistry recipes, bronze/lead moulds; [design-calls-gtnh.md](docs/progression/design-calls-gtnh.md)); then [#3234](https://github.com/cybersicilian/exilecraft/issues/3234) cracking, creosote graphite, nitric acid into nitro shells.
@@ -250,12 +253,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-10 20:31 MST** · claude-code · `h-c43eff` — #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animations unchanged); six machines register g… **Next:** Boot a dev client (game slot) and look at the Act 7 machines working (animation and glow); add the remaining GeckoLib machines to MACHINES in oritech_machines.py; cables and pipes need a flat-texture…
-- **2026-12-10 20:28 MST** · me · `h-1bdbdc` — Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. **Next:** Run KindSlotGameTest and verify perk unlock, item filtering and slot presentation in a dev world when game-slot process inspection works; close #265 only after acceptance.
-- **2026-12-10 20:20 MST** · claude-code · `h-fee3da` — #300 forging feel pass, done headless. **Next:** Play check of forging in a client: the #300 line on #2489. **Issues:** closed #300.
-- **2026-12-10 20:05 MST** · me · `h-6ae74d` — Audited #302: folding exists but blade profiles and end-to-end Damascus verification remain incomplete. **Next:** Implement blade profile variants and stat propagation; verify Damascus forge-to-tool and part swaps; reconcile level-30 folding with the level-40 trait perk; run GameTests when requested.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-10 19:55 MST** · me · `h-9eeef8` — Rechecked #321 and attempted its GameTest; sandbox denied Gradle wrapper lock and game-slot process inspection. **Next:** Run DeepMine GameTests and spark in an environment with game-slot access; verify real Supplementaries cage, powered Create fan, delayed prop, and belt integration #567.
+- **2026-12-10 20:50 MST** · claude-code · `h-9f2e59` — Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). **Next:** Compile Core and try the mirror in a dev client (#2967), then worn-on-body rendering; regen.sh for ledger.json/master list; art #2071; Ian's calls #2968 (frame slots) and #2969 (placeholder implants).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

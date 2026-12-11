@@ -34,6 +34,15 @@ public interface Launcher {
     /** Called on each re-aim with no target in sight: stop firing. */
     default void idle(ServerLevel level, BlockPos pos) {}
 
+    /**
+     * What goes back to the stores after {@code round} was fired: empty for a round the shot used up (an arrow, a
+     * bullet), the round itself, spent a little, for one that is kept (a charge cell, #3237).
+     */
+    default ItemStack afterShot(ItemStack round) { return ItemStack.EMPTY; }
+
+    /** Shots a stack in the stores holds for this launcher, for the dial: its count, or a cell's charge in shots. */
+    default int shotsIn(ItemStack stack) { return stack.getCount(); }
+
     /** Whether each shot draws one round from the stores (the arrow turret) or the launcher loads itself (fire control). */
     default boolean drawsRounds() { return true; }
 }

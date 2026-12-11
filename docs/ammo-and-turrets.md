@@ -60,8 +60,11 @@ take, so a gun fed by it is the first weapon it can't drain.
 - **What fires it.** A gun built with a **Coil barrel** (docs/gun-forms.md; `"feed": "cells"` on the form) loads from
   the cells carried, bullet slots first, then the bag, and never from bullets. Iron's Arms guns only so far
   (`compat/guns/IronsArmsAmmo`, the reload mixin); the gun is read from the main hand.
-- **Not built yet (#1173):** a cell launcher for the turret core (a turret that draws charge from a cell in its
-  store), and Act 7's beam-charged cell filled in a laser line.
+- **Turrets (#3237):** the musket turret fires from a charged cell in its crate as well as from bullets: each shot
+  takes one shot of charge (`Launcher.afterShot`), the cell goes back to the crate, and a spent one stays there for
+  a charger. Its dial counts a cell's charge in shots. GameTest `TurretGameTest.musketTurretFiresFromAChargeCell`.
+- **One cell, no Act 7 beam cell (2026-12-11, DESIGN-CALLS).** Act 7's laser lines fill the grid the chargers draw
+  on; a second cell filled only by a beam would be a second item for the same job.
 
 ## Turrets: one targeting core, launchers per ammo kind
 

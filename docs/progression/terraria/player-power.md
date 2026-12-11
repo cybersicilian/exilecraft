@@ -171,7 +171,7 @@ Read-only pass. Mechanics and shapes only: no Terraria or mod names, art or item
    where you start arming against it, not just working. Plugs into `Ammo`/`AmmoSlots`, the turret core's launcher per
    kind and the power ladder. Size M. Ian kept it (call 1, (b), 2026-11-30). Act 3 built 2026-12-09 (#1173): the
    charge cell (`exile_core:charge_cell`, rides the bullet slots) and the Coil barrel, whose gun loads from it
-   (docs/ammo-and-turrets.md § Charge cells). Still open on #1173: the cell turret launcher and the Act 7 beam-charged cell.
+   (docs/ammo-and-turrets.md § Charge cells). The musket turret fires from cells too (#3237); the Act 7 beam-charged cell is cut (one cell, DESIGN-CALLS 2026-12-11).
 2. **Carried instruments feed the HUD; an instrument case fuses them.** Acts 1 to 6, following the survey tools.
    Original verb: carry info gadgets for a standing readout, then combine them into one. Hook: the Starwatch's and the
    order's survey kits, found piecemeal in ruins and put back together. Reuses `HudPlate.gauge` and the combination

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile.rules.ChargeCell;
 import com.cybersicilian.exile.rules.Turrets;
+import com.cybersicilian.exile_core.gear.ChargeCells;
 import com.cybersicilian.exile_core.storage.StorageRegistry;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
@@ -21,8 +23,9 @@ import net.minecraft.world.phys.Vec3;
  * The musket turret's launcher (#478): it draws one loose Iron's Arms bullet ({@code #irons_artifice:ammo}, which the
  * ammo crate holds as {@code #exile_core:ammo/bullets}) from the stores touching it and fires it as a musket would.
  * Core never names Iron's Arms here: {@code compat/guns/IronsArmsTurret} installs the {@link Shot} when the mod is
- * loaded, and with none installed the turret accepts nothing and holds fire. Bullet boxes, charge cells and Create:
- * Gunsmithing's cartridges stay in the crate for the hand guns that take them. Its shots belong to no one: a turret's
+ * loaded, and with none installed the turret accepts nothing and holds fire. It also fires from a charged charge cell
+ * (#3237, Ian's call on #1173): a shot of the cell's charge, the cell back in the crate after, a spent one left there.
+ * Bullet boxes and Create: Gunsmithing's cartridges stay in the crate for the hand guns that take them. Its shots belong to no one: a turret's
  * kills train nothing.
  */
 public final class GunLauncher implements Launcher {
@@ -52,7 +55,23 @@ public final class GunLauncher implements Launcher {
 
     @Override
     public boolean accepts(ItemStack stack) {
-        return shot != null && !stack.isEmpty() && stack.is(StorageRegistry.ammoTag("bullets")) && stack.is(BULLETS);
+        if (shot == null || stack.isEmpty()) return false;
+        if (ChargeCells.isCell(stack)) return ChargeCell.rounds(ChargeCells.charge(stack)) > 0;
+        return stack.is(StorageRegistry.ammoTag("bullets")) && stack.is(BULLETS);
+    }
+
+    /** A charge cell fires a shot of its charge and goes back to the crate; a spent one stays there, kept (#3237). */
+    @Override
+    public ItemStack afterShot(ItemStack round) {
+        if (!ChargeCells.isCell(round)) return ItemStack.EMPTY;
+        ItemStack cell = round.copy();
+        ChargeCells.setCharge(cell, ChargeCell.afterShots(ChargeCells.charge(cell), 1));
+        return cell;
+    }
+
+    @Override
+    public int shotsIn(ItemStack stack) {
+        return ChargeCells.isCell(stack) ? ChargeCell.rounds(ChargeCells.charge(stack)) * stack.getCount() : stack.getCount();
     }
 
     @Override

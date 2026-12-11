@@ -204,8 +204,11 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         parts.set(this, PITCH, ((float) aim.elevation() + 90) / 180);
         ItemStack round = launcher.drawsRounds() ? draw(level, pos, launcher) : ItemStack.EMPTY;
         if (launcher.drawsRounds() && round.isEmpty()) return;
-        if (launcher.fire(level, pos, muzzle, target, aim, round)) parts.pulse(this, KICK);
-        else if (!round.isEmpty()) giveBack(level, pos, round);
+        if (launcher.fire(level, pos, muzzle, target, aim, round)) {
+            parts.pulse(this, KICK);
+            ItemStack kept = launcher.afterShot(round);   // a charge cell goes back, a shot lighter (#3237)
+            if (!kept.isEmpty()) giveBack(level, pos, kept);
+        } else if (!round.isEmpty()) giveBack(level, pos, round);
     }
 
     static Turrets.Aim aimAt(Vec3 muzzle, LivingEntity target, Turrets.Profile p) {
@@ -302,7 +305,7 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         for (IItemHandler h : neighbours(level, pos)) {
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack s = h.getStackInSlot(i);
-                if (launcher.accepts(s)) n += s.getCount();
+                if (launcher.accepts(s)) n += launcher.shotsIn(s);
             }
         }
         return n;
