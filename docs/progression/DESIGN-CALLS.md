@@ -12719,3 +12719,20 @@ stars, the Draw goes silent, the Ledger writes its last page and the ending scen
 Recurrence stay optional. B (Homecoming at the twelfth pod) and C (Afterlight as the end) stay on the map as options and
 nothing is cut for them yet. Overrule on #3226; the ending's pieces (world heal, last page, credits) belong to the Hollow
 Star thread, so no ending code was written for this default.
+
+## The living Vigil in a live world: cells, the letter, the mark (2026-12-11, #2119, agent defaults)
+
+Defaults under README rule 10; Ian can overrule any.
+
+- **Cells by town, not by the whole world.** `VigilCells.plan` ranks every town at once, so a live world founding towns
+  one by one would move its cells. In play a town hides a cell by its own id (`VigilCells.hides`, one in three, never a
+  hamlet), and its members are the first in a seeded line (`VigilCells.order`, `size` as before). Members are saved
+  once chosen (Legends `factions/VigilMarks`), so a mark stays on its bearer; one who leaves or dies is replaced by the
+  next in line. A world may hide no cell until it has three or so villages; then no letter comes.
+- **The letter comes on the third day**, to a character with no Vigil rank standing in a town: it names a member of
+  the nearest cell and the cell's town (`VigilHooks`). Sneak-use that member with an empty hand to finish the Vigil's
+  band-I beat (`OrderLineAdapter.completeBeat(..., "vigil", "letter")`): the character kneels (rank 1, `cells_open`).
+  The rumour chain of tellers (`VigilCells.chain`) waits on the townsfolk-talk thread (#3290): the letter names the
+  town outright instead.
+- **The mark is a faint soul flame** over each member within 24 blocks, sent only to a player who sees the Vigil's mark
+  (`CoreFactionHooks.seesMark`). Nobody else sees anything.

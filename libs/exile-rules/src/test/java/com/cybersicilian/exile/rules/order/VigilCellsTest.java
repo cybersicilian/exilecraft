@@ -63,4 +63,18 @@ class VigilCellsTest {
             }
         }
     }
+
+    /** A live world's cells (#2119): one town in three, the same answer however many towns the world gains. */
+    @Test
+    void aTownHidesACellByItsOwnNumberAlone() {
+        int hidden = 0;
+        for (long town = 0; town < 3_000; town++) {
+            if (VigilCells.hides(2027, town)) hidden++;
+            assertEquals(VigilCells.hides(2027, town), VigilCells.hides(2027, town));
+        }
+        assertTrue(hidden > 850 && hidden < 1_150, "about one in three: " + hidden);
+        assertEquals(VigilCells.FEWEST, VigilCells.size(3));
+        assertEquals(2, VigilCells.size(60));
+        assertEquals(VigilCells.MOST, VigilCells.size(400));
+    }
 }

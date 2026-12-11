@@ -55,7 +55,7 @@ public record VigilCells(List<Cell> cells) {
         int n = fit.isEmpty() ? 0 : Math.max(1, fit.size() / SHARE);
         List<Cell> out = new ArrayList<>();
         for (TownView t : fit.subList(0, n)) {
-            int size = Math.max(FEWEST, Math.min(MOST, t.population() / PER));
+            int size = size(t.population());
             SplittableRandom r = new SplittableRandom(mix(seed ^ 0x5161L, t.id().v()));
             TreeSet<Integer> members = new TreeSet<>();
             while (members.size() < size) members.add(r.nextInt(t.population()));
@@ -106,6 +106,25 @@ public record VigilCells(List<Cell> cells) {
         int slot = new SplittableRandom(mix(seed ^ 0x7e11L, t.id().v())).nextInt(pop);
         for (int i = 0; i < pop && member(t.id(), slot); i++) slot = (slot + 1) % pop;
         return slot;
+    }
+
+    /** How many members a cell of {@code population} residents keeps: one per {@link #PER}, within the bounds. */
+    public static int size(int population) {
+        return Math.max(FEWEST, Math.min(MOST, population / PER));
+    }
+
+    /**
+     * Whether a town hides a cell, by a number of its own ({@code town}, a hash of its id): one in {@link #SHARE}.
+     * Unlike {@link #plan}, one town's answer never changes as the world gains towns, so a live world whose towns are
+     * founded one by one (Exile Legends' {@code VigilMarks}) keeps its cells where they were.
+     */
+    public static boolean hides(long seed, long town) {
+        return Math.floorMod(mix(seed ^ 0xC311L, Long.hashCode(town)), SHARE) == 0;
+    }
+
+    /** A resident's place in line to carry a cell's mark, lowest first: members are the first {@link #size} in line. */
+    public static long order(long seed, long person) {
+        return mix(seed ^ 0x5161L, Long.hashCode(person));
     }
 
     private static long mix(long seed, int id) {

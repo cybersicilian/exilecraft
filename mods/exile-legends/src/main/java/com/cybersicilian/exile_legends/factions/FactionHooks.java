@@ -69,6 +69,7 @@ public final class FactionHooks {
         AfflictionSightings.register(game);   // #3058: townsfolk who see an affliction think the worse of you
         CoreFactionHooks.register(game);   // #2112: core factions, standing per character, the Hollowed oath
         AdherentConfession.register(game);   // #2266: a Penitent confesses to a cleric and is pardoned
+        VigilHooks.register(game);   // #2119: the Vigil's letter, its first member found, marks shown to the Vigil
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */

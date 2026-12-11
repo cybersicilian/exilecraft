@@ -167,3 +167,8 @@ character's standing, rank and oath, and `CoreFactionHooks` swears a character t
 an evoker takes a totem of undying), spares the sworn through the kin rule, gives an order line's titles their rank and
 standing (`title`), and writes each standing in the Ledger's Diary. Defaults in DESIGN-CALLS.md § Core factions in the
 world.
+
+The living Vigil (#2119, 2026-12-11): `factions/VigilMarks` keeps which townsfolk of which towns carry the mark (a
+town hides a cell by its own id, one in three); `factions/VigilHooks` sends the third-day letter naming a member,
+makes the character a Kneeler when they find that member, and shows the mark (a faint soul flame) to whoever sees it.
+Defaults in DESIGN-CALLS.md § The living Vigil in a live world.
