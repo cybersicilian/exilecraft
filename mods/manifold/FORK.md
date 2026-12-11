@@ -219,6 +219,11 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   line gives only into containers. What a technology unlocks goes to an installed sink (exile-compat writes Exile
   Core patterns). The pack's kits, kit recipes and technology files are data outside this mod
   (`tools/progression/generators/research`).
+- **Ports meet Create (#2369, one belt).** `factory_component.PortItemHandlers` gives every `ProducerBlock` (a miner's
+  output buffer, extract only), `GeneratorBlock` (a burner's fuel, insert only, what it burns) and `MachineBlock` (each
+  face as its panel assigns it: an input face takes that input, an output face gives that output) a
+  `Capabilities.ItemHandler.BLOCK`, so Create's funnels, chutes, belt ends and arms work the buildings with no second
+  item network. Uncompiled; the in-game check is a funnel off a miner onto a Create belt and a chute into a burner.
 
 ## Known gaps (to check in a dev client)
 
