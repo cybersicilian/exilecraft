@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.CropBand;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.greenhouse.Greenhouses;
+import com.cybersicilian.exile_core.soil.SoilTable;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -22,9 +23,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -42,6 +45,13 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  * <p>Where the crop grows: the open air ({@link RoomClimates#outdoor}); a crop in a formed greenhouse (#2381) is
  * exempt, since holding a climate is that house's verb; a crop in another closed room (a heated glass room) reads the
  * room's climate, scanned only when the open air is out of band, as frost does ({@link FieldWater#frostHolds}).</p>
+ *
+ * <p>The ground under it ({@link CropBand.Ground}, #475): moist farmland, or a crop standing in water (paddy rice),
+ * reads one wetness band wetter; a soil of the soil table ({@link SoilTable}) that holds water (drainage 0.5 or less,
+ * clay) one wetter again, a sandy one (2 or more) one drier. Ground only ever helps. Every crop of the pack has a band,
+ * generated into {@code crops.json} by {@code tools/progression/generators/nature/crop_bands.py}; a band that takes dry
+ * air but not damp is drought-hardy, so {@link FieldWater} lets its crops go unwatered in a dry place
+ * ({@link #droughtHardy}).</p>
  */
 public final class CropBands extends SimpleJsonResourceReloadListener {
     public static final CropBands INSTANCE = new CropBands();
@@ -61,18 +71,34 @@ public final class CropBands extends SimpleJsonResourceReloadListener {
     @Nullable
     public static CropBand band(BlockState state) { return INSTANCE.table.crops().get(state.getBlock()); }
 
+    /** Whether the crop {@code state}'s band is of the dry places, so it needs no watering where the air is dry (#475). */
+    public static boolean droughtHardy(BlockState state) {
+        CropBand band = band(state);
+        return band != null && band.droughtHardy();
+    }
+
     /**
-     * The share of growth chances the crop at {@code pos} keeps: 1 with no band, in its band, or in a formed greenhouse;
-     * else the data's {@code outside} share.
+     * The share of growth chances the crop at {@code pos} keeps: 1 with no band, in its band (on its {@link #ground}),
+     * or in a formed greenhouse; else the data's {@code outside} share.
      */
     public static double growth(ServerLevel level, BlockPos pos, BlockState state) {
         Table t = INSTANCE.table;
         CropBand band = t.crops().get(state.getBlock());
         if (band == null) return 1.0;
+        CropBand.Ground ground = ground(level, pos);
         RoomClimate.Reading open = RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, pos), RoomClimates.sunNow(level, pos));
-        if (band.fits(open) || Greenhouses.climate(level, pos).isPresent()) return 1.0;
+        if (band.fits(open, ground) || Greenhouses.climate(level, pos).isPresent()) return 1.0;
         RoomClimate.Reading room = RoomClimates.inRoom(level, pos);
-        return band.growth(room == null ? open : room, t.outside());
+        return band.growth(room == null ? open : room, ground, t.outside());
+    }
+
+    /** The ground under the crop at {@code pos}: watered (moist farmland, or the crop in water) and its soil's drainage. */
+    public static CropBand.Ground ground(ServerLevel level, BlockPos pos) {
+        BlockState soil = level.getBlockState(pos.below());
+        boolean watered = level.getFluidState(pos).is(FluidTags.WATER)
+                || (soil.getBlock() instanceof FarmBlock && soil.getValue(FarmBlock.MOISTURE) > 0);
+        double drainage = SoilTable.INSTANCE.soil(soil).map(SoilTable.Soil::drainage).orElse(1.0);
+        return CropBand.Ground.of(watered, drainage);
     }
 
     private static void onPre(CropGrowEvent.Pre e) {

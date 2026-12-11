@@ -29,21 +29,22 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  * table's {@code irrigation}). Only crops standing on farmland count; cactus, cane and saplings are untouched.
  * <ul>
  *   <li><b>Parched.</b> Where the outdoor band is dry and the farmland is dry (vanilla moisture 0: no water within
- *   4), a crop keeps a third of vanilla's growth, unless it is in {@code #exile_core:crops/dry}.</li>
+ *   4), a crop keeps a third of vanilla's growth, unless it is drought-hardy: in {@code #exile_core:crops/dry}, or of
+ *   a dry-place climate band ({@link CropBands#droughtHardy}: desert, dryland).</li>
  *   <li><b>Watered.</b> Moist farmland grows at full speed, and each stage grown adds its draw to the chunk's
  *   ledger ({@link FieldWaterData}). Each whole bucket owed drinks the nearest still water block (a source, or a
  *   waterlogged block) within vanilla's hydration box of the crop's farmland, then within {@link #WIDE} blocks; with
  *   none in reach the debt waits for the next stage.</li>
  * </ul>
  * Frost stops crops where the air is freezing, unless they stand in a warm room ({@link #frostHolds}, #750).
- * A crop outside its climate band grows slower ({@link CropBands}, #3006).
+ * A crop outside its climate band grows slower ({@link CropBands}, #3006); watering it reads one band wetter (#475).
  * Sky crops ({@link SkyGround}) grow only high up (the Welkin, or the overworld from y 150), and need no watering (they are {@code crops/dry}).
  * A crop's own genes can make it frost or drought hardy ({@link ExileServices#cropTraits}, Exile Genomics, #54).
  * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
  * one is in reach. Ditches, ollas and cisterns (#475 steps 2 and 3) will become further places to draw from.
  */
 public final class FieldWater {
-    /** Crops of the dry band, which need no watering (millet, sorghum and the like as they join the pack). */
+    /** Crops that need no watering beyond the dry climate bands ({@link CropBands#droughtHardy}): the sky crops. */
     public static final TagKey<Block> DRY_CROPS =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crops/dry"));
     /** Crops frost doesn't stop (#750): Serene Seasons' winter crops and any the pack adds. */
@@ -80,7 +81,7 @@ public final class FieldWater {
         BlockState soil = level.getBlockState(crop.below());
         if (!(soil.getBlock() instanceof FarmBlock)) return null;
         boolean watered = soil.hasProperty(FarmBlock.MOISTURE) && soil.getValue(FarmBlock.MOISTURE) > 0;
-        boolean dry = state.is(DRY_CROPS) || ExileServices.cropTraits().droughtHardy(level, crop, state);
+        boolean dry = state.is(DRY_CROPS) || CropBands.droughtHardy(state) || ExileServices.cropTraits().droughtHardy(level, crop, state);
         return Irrigation.field(RoomClimates.outdoor(level, crop), dry, watered);
     }
 

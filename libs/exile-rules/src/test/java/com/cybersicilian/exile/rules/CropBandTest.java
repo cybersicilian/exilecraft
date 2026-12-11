@@ -47,4 +47,34 @@ class CropBandTest {
         Reading inside = RoomClimate.read(glassRoom, new RoomClimate.Outdoor(tundra.tempC(), tundra.humidity()), 1.0);
         assertTrue(HOT_HUMID.fits(inside), "inside: " + inside);
     }
+
+    static final CropBand PADDY = new CropBand("paddy", EnumSet.of(Warmth.WARM, Warmth.HOT), EnumSet.of(Wetness.DAMP));
+    static final CropBand DRYLAND =
+            new CropBand("dryland", EnumSet.of(Warmth.WARM, Warmth.HOT), EnumSet.of(Wetness.DRY, Wetness.NORMAL));
+
+    @Test
+    void waterMakesAPlainsPaddyAndClayMakesADesertOne() {
+        Reading plains = biome(0.8f, 0.4), desert = biome(2.0f, 0.0);
+        assertFalse(PADDY.fits(plains), "dry rice in the plains");
+        assertTrue(PADDY.fits(plains, CropBand.Ground.of(true, 1.0)), "watered rice in the plains");
+        assertFalse(PADDY.fits(desert, CropBand.Ground.of(true, 1.0)), "watering lifts the desert only to normal");
+        assertTrue(PADDY.fits(desert, CropBand.Ground.of(true, 0.5)), "clay holds the water: two bands wetter");
+    }
+
+    @Test
+    void groundOnlyEverHelps() {
+        Reading desert = biome(2.0f, 0.0), plains = biome(0.8f, 0.4);
+        assertTrue(DESERT.fits(desert, CropBand.Ground.of(true, 0.5)), "watering a cactus never slows it");
+        assertFalse(DESERT.fits(plains), "a desert crop in the plains");
+        assertTrue(DESERT.fits(plains, CropBand.Ground.of(false, 2.5)), "sandy soil reads one drier");
+        assertEquals(0.5, DESERT.growth(plains, CropBand.Ground.of(true, 1.0), 0.5));
+    }
+
+    @Test
+    void dryBandsAreDroughtHardy() {
+        assertTrue(DESERT.droughtHardy());
+        assertTrue(DRYLAND.droughtHardy());
+        assertFalse(HOT_HUMID.droughtHardy());
+        assertFalse(new CropBand("any", EnumSet.of(Warmth.WARM), Set.of()).droughtHardy(), "any wetness takes damp too");
+    }
 }

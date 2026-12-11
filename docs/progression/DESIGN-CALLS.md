@@ -12337,3 +12337,21 @@ veto any; the spec says what each veto changes.
   earned but out of standing. A page of its own waits for a Ledger page owner (no exile-core change here).
 - **Quartermasters wait.** Every core faction's `stock` is still empty (no prefab gear yet), and TownShop gates wares
   by world flags, not by the buyer's rank; per-buyer rank gating needs the shop's owner (#3290's thread).
+
+## Crop climate bands for every crop (2026-12-11, #475, #3006, agent defaults)
+
+- **One table, generated:** `tools/progression/generators/nature/crop_bands.py` finds every crop of the pack (the jars'
+  `#minecraft:crops`, Serene Seasons' season tags, Exile Core's fruit blocks) and gives each a band by its common name;
+  it writes `exile_core/exile/crop_bands/crops.json` (234 crops) and stops on any crop with no band, so the table can't
+  fall behind the pack. Fruits Delight's and Rustic Delight's band files folded into it, bands unchanged.
+- **Eleven bands** (bands.json): temperate, cool-season, summer, warm, hot-humid, paddy, wetland, cold, desert, dryland,
+  beach, set from each crop's real growing climate. Outside its band a crop keeps half its growth chances (unchanged).
+  Mushrooms, cane, cactus, bamboo, nether wart, magic and resource crops, and the sky and underground crops have none.
+- **Ground stretches wetness, never narrows it:** watered (moist farmland or standing in water) one band wetter, clay
+  (drainage 0.5 or less) one wetter, sand (2 or more) one drier; a crop fits if any wetness in the span is in its band.
+  Rejected: shifting the reading outright (watering a cactus would slow it).
+- **Drought-hardy = a band that takes dry air but not damp** (desert, dryland): FieldWater lets those crops go unwatered
+  in a dry place. `#exile_core:crops/dry` stays for the sky crops only.
+- **Seasons stay Serene Seasons' tags** (several generators write them): the band table holds where, not when, so there
+  is one source of each. The generator checks the two against each other (a winter crop's band must take cold air, a
+  summer-only crop's warm or hot) and stops on a clash. `fertility.toml` needed no change.
