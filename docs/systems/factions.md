@@ -35,8 +35,9 @@ Gemini Antigravity's.
 
 ## Status, 2026-12-11
 
-About 65% (from 52%): everything this lane can write without a build is in, except the Vigil's night meetings and
-the Archon's offer (#3346) and Grand Aester's Basilica template and delta siting (#2266). Waiting on Ian: a build and the GameTests (#2112), play checks (#2489, #3126),
-art (#2995, #3059), the NeoVitae soul network call (#2841).
+About 70% (from 52%): everything this lane can write without a build is in, Grand Aester's city included (edbe5f81c7),
+except the Vigil's night meetings and the Archon's offer (#3346), the Adherents' later powers (#3335), and Grand Aester's
+Blender Basilica as a template and true delta siting (#2266). Waiting on Ian: a build and the GameTests (#2112), play
+checks (#2489, #3126), art (#2995, #3059), the NeoVitae soul network call (#2841).
 
 The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
