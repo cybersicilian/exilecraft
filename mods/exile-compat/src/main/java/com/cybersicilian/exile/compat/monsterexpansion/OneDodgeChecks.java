@@ -13,6 +13,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.neoforge.common.NeoForge;
 import net.saksolm.monsterexpansion.api.PlayerRollEvent;
+import net.saksolm.monsterexpansion.event.RollEventsServer;
 
 /** The bodies of {@link OneDodgeGameTest}; they name Monster Expansion's and Exile Core's classes. */
 final class OneDodgeChecks {
@@ -90,7 +91,9 @@ final class OneDodgeChecks {
     static void aRollThatEvadesAHitTrainsDodging(GameTestHelper helper) {
         Zombie foe = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
         foe.setNoAi(true);
-        SkillsGameTest.gains(helper, "od_evade", Skill.require("dodging"), 1, p -> NeoForge.EVENT_BUS.post(
-                new PlayerRollEvent.Evaded(p, helper.getLevel().damageSources().mobAttack(foe))));
+        SkillsGameTest.gains(helper, "od_evade", Skill.require("dodging"), 1, p -> {
+            RollEventsServer.startIframes(p, IFRAMES);
+            p.hurt(helper.getLevel().damageSources().mobAttack(foe), 2.0F);
+        });
     }
 }

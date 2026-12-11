@@ -369,8 +369,7 @@ chime first. Melee gets drop windows and reforms; ranged gets the high pegs and 
 
 **The hardest combination:** in phase three, a converge on you while a harp run is lighting and volley II is
 charging. Way out: the scheduler keeps your ring off the next curtain lines, so run perpendicular to the lit strands
-into a lane that has already fallen, and put a ridge between you and the volley. Adrenaline (on in Dissonant) dashes
-through any one of the three.
+into a lane that has already fallen, and put a ridge between you and the volley. A full Adrenaline meter (on in Dissonant) turns the next roll into a burst through any one of the three.
 
 ## Adds
 

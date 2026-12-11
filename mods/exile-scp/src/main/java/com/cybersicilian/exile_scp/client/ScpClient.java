@@ -19,6 +19,7 @@ public final class ScpClient {
         event.registerLayerDefinition(CarbuncleModel.LAYER, CarbuncleModel::createLayer);
         event.registerLayerDefinition(ComposerModel.LAYER, ComposerModel::createLayer);
         event.registerLayerDefinition(PestModel.LAYER, PestModel::createLayer);
+        event.registerLayerDefinition(GemCrabModel.LAYER, GemCrabModel::createLayer);
     }
 
     @SubscribeEvent
@@ -27,6 +28,7 @@ public final class ScpClient {
         event.registerEntityRenderer(ScpRegistry.COMPOSER.get(), ComposerRenderer::new);
         event.registerEntityRenderer(ScpRegistry.PEST.get(), PestRenderer::new);
         event.registerEntityRenderer(ScpRegistry.POWER_LEECH.get(), PowerLeechRenderer::new);
+        event.registerEntityRenderer(ScpRegistry.GEM_CRAB.get(), GemCrabRenderer::new);
     }
 
     @SubscribeEvent
