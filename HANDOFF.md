@@ -249,7 +249,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 12:08 MST** · codex-mcp-client · `h-6b5d66` — Reconciled stale pyrium gear role note; prior #1371 changes already landed. **Next:** Resolve stale generated progression outputs and datapack audit conflicts, then rerun checks for #1371.
 - **2026-12-11 11:44 MST** · me · `h-f8a7d4` — Documented existing dev-only Seamless Loading Screen exclusion for #1588; boot remains unverified. **Next:** Run the full Exile Lens pack client with the Seamless Loading Screen jar present through the game slot; verify startup and jar restoration, then close #1588.
 - **2026-12-11 11:12 MST** · me · `h-ee9f5d` — Corrected Glow Coat verification status and reopened #1596; terrain emission is implemented but not visually verified. **Next:** Compile and run the paint tour at night with Iris and Exile Lantern; capture painted stone and glass and check bloom.
