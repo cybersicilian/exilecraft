@@ -1047,7 +1047,10 @@
       "furniture": {
         "bed": 1,
         "bar": 1
-      }
+      },
+      "work": [
+        "ars_nouveau:scribes_table"
+      ]
     },
     "weights": {
       "furniture": {
@@ -2166,6 +2169,127 @@
         "who": "watch",
         "verb": "Hold Prisoners",
         "does": "counts_as"
+      }
+    ]
+  },
+  "bell_tower": {
+    "act": 0,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "bell",
+        "work": [
+          "minecraft:bell"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1,
+        "bar": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "minecraft:bell": 4.0
+      },
+      "furniture": {
+        "lamp": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Ring The Hours",
+        "does": "community",
+        "amount": 2
+      }
+    ]
+  },
+  "scriptorium": {
+    "act": 3,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "scribes_table",
+        "work": [
+          "ars_nouveau:scribes_table"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "ars_nouveau:scribes_table": 4.0
+      },
+      "furniture": {
+        "desk": 1.0,
+        "shelf": 0.25,
+        "candle": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "scribe",
+        "verb": "Copy Books",
+        "does": "make",
+        "good": "books",
+        "amount": 0.25,
+        "from": {
+          "paper": 2
+        }
+      }
+    ]
+  },
+  "press_house": {
+    "act": 1,
+    "group": "farm",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "fruit_press",
+        "work": [
+          "apple_press",
+          "fruit_press",
+          "olive_press"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "apple_press": 4.0,
+        "fruit_press": 4.0,
+        "olive_press": 4.0
+      },
+      "furniture": {
+        "barrel": 0.5,
+        "storage": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "gardener",
+        "verb": "Press Fruit",
+        "does": "make",
+        "good": "drink",
+        "amount": 0.5,
+        "from": {
+          "produce": 1
+        }
       }
     ]
   }

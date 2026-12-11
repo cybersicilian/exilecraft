@@ -42,7 +42,7 @@ class RoomCatalogTest {
         try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
             lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
-        assertEquals(51, RoomCatalog.types().size());
+        assertEquals(54, RoomCatalog.types().size());
         RoomSummary empty = room(Map.of(), Set.of());
         Set<String> names = new HashSet<>();
         for (RoomType t : RoomCatalog.types()) {
@@ -119,6 +119,19 @@ class RoomCatalogTest {
         RoomSummary block = new RoomSummary(80, Map.of("bed", 4, "toilet", 2), Map.of(), Map.of("iron_bars", 12), Set.of(), 10, 0, 1, 0);
         assertEquals(RoomType.PRISON_BLOCK, best(block));
         assertEquals(RoomType.CELL, RoomType.PRISON_BLOCK.parent());
+    }
+
+    /** The default pick of the themes the structures showed with no room (#3217). */
+    @Test
+    void bellScriptoriumAndPress() {
+        assertEquals(RoomType.BELL_TOWER, best(room(Map.of("lamp", 2), Set.of("minecraft:bell"))));
+        assertEquals(0, RoomCatalog.get(RoomType.BELL_TOWER).score(room(Map.of("bed", 1), Set.of("minecraft:bell"))));
+        assertEquals(RoomType.SCRIPTORIUM, best(room(Map.of("desk", 2, "shelf", 2), Set.of("ars_nouveau:scribes_table"))));
+        assertEquals(RoomType.STUDY, RoomType.SCRIPTORIUM.parent());
+        assertEquals(RoomType.SCRIPTORIUM, best(room(Map.of("desk", 3, "rug", 10), Set.of("ars_nouveau:scribes_table"))),
+                "a scribe's table makes a room of desks a scriptorium, not a schoolhouse");
+        assertEquals(RoomType.PRESS_HOUSE, best(room(Map.of("barrel", 2), Set.of("vinery:apple_press"))));
+        assertEquals(0, RoomCatalog.get(RoomType.PRESS_HOUSE).score(room(Map.of(), Set.of("minecraft:stone_pressure_plate"))));
     }
 
     /** Live critters kept among plants (#1181): three kept and a plant make a terrarium; a big room stays a menagerie. */

@@ -2,7 +2,7 @@
 
 Ian, 2026-12-10: "We need a long list of rooms to flesh out room options." Towns are freeform; the rules name each
 room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms the rules already weighed in code and
-44 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
+54 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
 `room/RoomCatalog` and scored by `RoomTypeRules` beside the rest.
 
 ## How a data room is judged
@@ -84,7 +84,7 @@ the sign point itself, a block or more up, and floated.
 | --- | --- | --- | --- | --- | --- |
 | Armoury | 3 | Guardhouse | a munitions rack or ammo crate | bed | **Arm The Watch** (Watch, Gunsmith): the watch carries guns |
 | Barracks | 1 | Guardhouse | three beds; a weapon rack, armour stand or munitions rack | basin, flask shelf, iron bars | **Muster** (Watch): more guards stand the watch |
-| Schoolhouse | 2 |  | three desks | bed, bar | **Teach Letters** (Scribe): new hands arrive able to take a skilled trade |
+| Schoolhouse | 2 |  | three desks | bed, bar, a scribe's table | **Teach Letters** (Scribe): new hands arrive able to take a skilled trade |
 | Post House | 1 |  | a notice board | bed | **Post Errands** (Town): townsfolk post errands for players, and letters go between towns |
 | Toll House | 2 |  | a toll post or toll bar | none | **Take Tolls** (Watch): the watch takes coin from travellers on the town's roads |
 | Well House | 0 |  | a well or rain cistern | bed | **Draw Water** (Farmer, Gardener): fields stay watered through a dry spell |
@@ -139,6 +139,20 @@ These came out of fitting the town blueprints and the world's structures to thei
 | Prison Block | 1 | Cell | six iron bars in the walls; three beds; more room than one cell (41 blocks) | stove, bar, wardrobe | **Hold Prisoners** (Watch): the Watch holds more prisoners than one cell can |
 
 Baths are their own furniture category (`bath`) now, not seats; a Bathroom counts them too. The Shrine Altar (`exile_core:shrine_altar`, act 0: cobblestone and a flower) is the plain altar any faith can raise, so an early Chapel or Shrine can be built (#3211).
+
+### Three more (2026-12-11, #3217)
+
+Themes the structure upgrade met with no room to read as. The default pick (DESIGN-CALLS § Room verbs) is the three
+whose fixture the pack already has as a block of its own; the rest of #3217's list waits on Ian.
+
+| Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
+| --- | --- | --- | --- | --- | --- |
+| Bell Tower | 0 |  | a bell | bed, stove, bar | **Ring The Hours** (Town): the hours rung over town lift Community |
+| Scriptorium | 3 | Study | a scribe's table (Ars Nouveau) | bed, stove | **Copy Books** (Scribe): scribes copy the town's paper into books |
+| Press House | 1 | Farmhouse | a fruit or olive press (Vinery's apple press) | bed, stove | **Press Fruit** (Gardener): the gardener's produce is pressed into drink |
+
+A holding cell needs no room of its own: a bedless room with an iron door and bars reads as a Cell since #3216, and a
+fire with no pot over it is a hearth, not a stove, so a council fire is no kitchen.
 
 ## What the verbs do
 
@@ -232,6 +246,9 @@ Per-room kinds count at most three rooms of a kind. A town the economy's databas
 | Bathhouse | **Take The Baths** (town) | `community` | Community need +3 |
 | Prayer hall | **Call To Prayer** (cleric) | `community` | Community need +3 |
 | Prison block | **Hold Prisoners** (watch) | `counts_as` | worked through its parent (a Cell to the watch) |
+| Bell tower | **Ring The Hours** (town) | `community` | Community need +2 |
+| Scriptorium | **Copy Books** (scribe) | `make` | each scribe (two a room) makes 0.25 books a day from 2 paper a unit |
+| Press house | **Press Fruit** (gardener) | `make` | each gardener (two a room) makes 0.5 drink a day from 1 produce a unit |
 
 ## Misreads fixed (2026-12-11, #3216)
 

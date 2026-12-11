@@ -118,9 +118,9 @@
   },
   "ars_additions:nexus_tower/purple": {
     "want": {
-      "mage's study [6,16,6,12,22,12]": "study"
+      "mage's study [6,16,6,12,22,12]": "scriptorium"
     },
-    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it a Study, and its scribe's table the Scriptorium it is (#3217).",
     "edits": [
       {
         "pos": [
@@ -152,9 +152,9 @@
   },
   "ars_additions:nexus_tower/green": {
     "want": {
-      "mage's study [6,16,6,12,22,12]": "study"
+      "mage's study [6,16,6,12,22,12]": "scriptorium"
     },
-    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it a Study, and its scribe's table the Scriptorium it is (#3217).",
     "edits": [
       {
         "pos": [
@@ -186,9 +186,9 @@
   },
   "ars_additions:nexus_tower/blue": {
     "want": {
-      "mage's study [6,16,6,12,22,12]": "study"
+      "mage's study [6,16,6,12,22,12]": "scriptorium"
     },
-    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it a Study, and its scribe's table the Scriptorium it is (#3217).",
     "edits": [
       {
         "pos": [
@@ -220,9 +220,9 @@
   },
   "ars_additions:nexus_tower/red": {
     "want": {
-      "mage's study [6,16,6,12,22,12]": "study"
+      "mage's study [6,16,6,12,22,12]": "scriptorium"
     },
-    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it a Study, and its scribe's table the Scriptorium it is (#3217).",
     "edits": [
       {
         "pos": [

@@ -12395,3 +12395,15 @@ veto any; the spec says what each veto changes.
   one dye per eight items, and the cauldron loses a level.
 - **Dye Vats** (Tailoring) dyes a placed block in the world, one dye a block, with a sneak-use; its "needs" is now
   just a dye. Blocks with a block entity (beds, banners, shulker boxes) are left out so nothing inside is lost.
+
+## Room themes with no room: the default pick (2026-12-11, #3217, agent defaults)
+
+- **Three new data rooms**, each with a fixture the pack already has as a block of its own: **Bell Tower** (a bell;
+  Ring The Hours, Community +2), **Scriptorium** (Ars Nouveau's scribe's table, counts as Study; Copy Books, scribes make
+  books from paper) and **Press House** (Vinery's apple press, or a fruit or olive press, counts as Farmhouse; Press
+  Fruit, gardeners press produce into drink). Verbs through the one room-verb table (#3198).
+- **Already covered, no new room:** the holding cell (a bedless Cell reads since #3216) and the fire hall's hearth (a fire
+  with no pot is no stove since #3216).
+- **Left for Ian on #3217:** treasury, council hall, mess hall, hamam and onsen, distillery, fisher's hut, early
+  observatory, ossuary pits, aquarium and butterfly house. Each needs a new furniture category or a seats-only rule that
+  risks misreading halls; rejected as a default for that reason.
