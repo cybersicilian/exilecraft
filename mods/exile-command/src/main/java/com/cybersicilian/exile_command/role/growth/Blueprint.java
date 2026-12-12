@@ -58,6 +58,11 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
     static final Set<String> STOREHOUSES = Set.of("norman/guildhouse", "byzantines/market", "seljuk/market", "seljuk/gmarket",
             "japanese/japanesemarket", "mayan/mayanmarket", "inuits/market", "indian/bazaar", "stamp/storehouse");
 
+    /** The growth trade a bathhouse counts as (#3340). */
+    public static final String BATHHOUSE = "bathhouse";
+    /** Each style's buildings whose rooms read as a Bathhouse (the onsen and the hamam, fitted in #3217). */
+    static final Set<String> BATHHOUSES = Set.of("japanese/bath", "seljuk/hamambath");
+
     /** A stage as the growth rules see it. */
     public VillageGrowth.Stage growth(Variant v, Stage s) {
         Set<String> tags = new LinkedHashSet<>(this.tags);
@@ -67,6 +72,8 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
         // A style's market or warehouse is a storehouse to growth: a town whose stores are full weighs it as it weighs a
         // trade it is short of (#3340; Ian 2026-12-11, physical stockpiles and storehouses).
         if (STOREHOUSES.contains(id.getPath())) works.add(STOREHOUSE);
+        // A town grown past a hamlet without baths wants its style's bathhouse the same way (#3340).
+        if (BATHHOUSES.contains(id.getPath())) works.add(BATHHOUSE);
         return new VillageGrowth.Stage(id.toString(), v.name(), s.n(), s.priority(), s.beds(), Set.copyOf(works),
                 Set.copyOf(tags), s.requiredTags(), s.forbiddenVillageTags(), s.requiredVillageTags());
     }

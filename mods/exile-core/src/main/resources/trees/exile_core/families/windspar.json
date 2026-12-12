@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "common_species": "exile_core:windspar",
+  "common_leaves": "exile_core:windspar",
+  "primitive_log": "exile_wilderness:windspar_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Windspar"
+  },
+  "primitive_stripped_log": "exile_wilderness:stripped_windspar_log"
+}

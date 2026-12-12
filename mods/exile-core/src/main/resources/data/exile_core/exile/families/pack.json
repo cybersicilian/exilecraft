@@ -7783,6 +7783,181 @@
               "item": "everycomp:tf/exile_wilderness/starfruit_drying_rack"
             }
           }
+        },
+        "windspar": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "handcrafted",
+            "macaw_furniture",
+            "roof",
+            "cabinet",
+            "create_window",
+            "chisel_variants",
+            "tinkers_handle",
+            "dynamic_tree",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:windspar_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_windspar_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:windspar_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_windspar_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:windspar_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:windspar_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:windspar_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:windspar_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:windspar_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:windspar_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:windspar_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:windspar_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:windspar_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:windspar_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:windspar_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:windspar_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:windspar_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "handcrafted": {
+              "item": "everycomp:hc/exile_wilderness/windspar_chair"
+            },
+            "macaw_furniture": {
+              "item": "everycomp:mcfur/exile_wilderness/windspar_wardrobe"
+            },
+            "roof": {
+              "item": "everycomp:mcr/exile_wilderness/windspar_roof"
+            },
+            "cabinet": {
+              "item": "everycomp:fd/exile_wilderness/windspar_cabinet"
+            },
+            "create_window": {
+              "item": "everycomp:c/exile_wilderness/windspar_window"
+            },
+            "chisel_variants": {
+              "item": "everycomp:ch/exile_wilderness/windspar_planks_panel"
+            },
+            "tinkers_handle": {
+              "item": "exile_wilderness:windspar_log",
+              "tags": [
+                "tconstruct:wood_variants/logs"
+              ]
+            },
+            "dynamic_tree": {
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/wild_windspar.json"
+            },
+            "crafting_stump": {
+              "item": "exile_core:windspar_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:windspar_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/windspar_drying_rack"
+            }
+          }
         }
       }
     },

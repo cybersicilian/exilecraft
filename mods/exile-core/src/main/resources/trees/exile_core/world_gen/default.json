@@ -88,12 +88,17 @@
     "apply": { "species": { "random": { "birch": 2, "oak": 1, "oak_undergrowth": 1 } }, "density": "noise() * 0.3", "chance": 0.75 }
   },
   {
+    "_comment": "The windspar, the Welkin's own tree (#3393): thin stands on the summit flanks above the cloud sea and on the bare Gale Isles; no other tree grows up here.",
+    "select": { "names": [ "exile_wilderness:welkin", "exile_wilderness:gale_isle" ] },
+    "apply": { "species": { "random": { "exile_core:windspar": 1 } }, "density": "noise() * 0.25", "chance": 0.35 }
+  },
+  {
     "_comment": "The sky isles' birches and oaks (exile_wilderness:sky_isle_trees was birch and oak, every other chunk): the Welkin is no overworld biome, so the canceller never reached it, and the isle now lists no trees of its own.",
     "select": { "names": [ "exile_wilderness:sky_isle" ] },
     "apply": { "species": { "random": { "birch": 3, "oak": 2 } }, "density": "noise() * 0.2", "chance": 0.4 }
   },
   {
-    "_comment": "docs/sky-life.md: the Bloom Isles' orchard birches and oaks, a little thicker than the Sky Isle's; Gale Isles stand bare.",
+    "_comment": "docs/sky-life.md: the Bloom Isles' orchard birches and oaks, a little thicker than the Sky Isle's; Gale Isles grow only windspar (above).",
     "select": { "names": [ "exile_wilderness:bloom_isle" ] },
     "apply": { "species": { "random": { "birch": 2, "oak": 2 } }, "density": "noise() * 0.3", "chance": 0.5 }
   },

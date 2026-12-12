@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "aeronautics:wooden_propeller",
+  "pattern": [
+    " P ",
+    "PSP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "exile_wilderness:windspar_planks"
+    },
+    "S": {
+      "item": "exile_wilderness:stripped_windspar_log"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "aeronautics:wooden_propeller"
+  }
+}

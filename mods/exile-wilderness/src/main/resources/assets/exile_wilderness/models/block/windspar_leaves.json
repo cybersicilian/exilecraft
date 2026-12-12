@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "exile_wilderness:block/windspar_leaves"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

@@ -27,6 +27,7 @@ public final class WildBoats {
     public static final EnumProxy<Boat.Type> PAWPAW = boat("pawpaw", () -> WildBlocks.PAWPAW);
     public static final EnumProxy<Boat.Type> GUAVA = boat("guava", () -> WildBlocks.GUAVA);
     public static final EnumProxy<Boat.Type> STARFRUIT = boat("starfruit", () -> WildBlocks.STARFRUIT);
+    public static final EnumProxy<Boat.Type> WINDSPAR = boat("windspar", () -> WildBlocks.WINDSPAR);   // the Welkin (#3393)
 
     private static EnumProxy<Boat.Type> boat(String name, Supplier<WoodSet> wood) {
         return new EnumProxy<>(Boat.Type.class,

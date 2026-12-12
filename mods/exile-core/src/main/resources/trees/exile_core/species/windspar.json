@@ -1,0 +1,32 @@
+{
+  "_comment": "The Welkin's own tree (#3393, docs/sky-life.md): a stunted conifer of the summits and Gale Isles above the cloud sea, low, its crown kept thin by the wind. Its timber is the rigging wood.",
+  "family": "exile_core:windspar",
+  "leaves_properties": "exile_core:windspar",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "lang_overrides": {
+    "species": "Windspar",
+    "seed": "Windspar Cone"
+  },
+  "tapering": 0.3,
+  "signal_energy": 10.0,
+  "up_probability": 2,
+  "lowest_branch_height": 1,
+  "growth_rate": 0.6,
+  "growth_logic_kit": "dynamictrees:conifer",
+  "preferred_climate": "cold",
+  "climate_tolerance": 0.8,
+  "acceptable_soils": [
+    "dirt_like",
+    "snow_like",
+    "stone_like"
+  ],
+  "world_gen_acceptable_soils": [
+    "snow_like",
+    "stone_like",
+    "dirt_like"
+  ],
+  "features": [
+    "conifer_topper"
+  ]
+}

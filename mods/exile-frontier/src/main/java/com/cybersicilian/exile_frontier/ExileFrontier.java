@@ -103,6 +103,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.SealedGateLock.class); // End frames wait for the gate's guardian (#1543)
         NeoForge.EVENT_BUS.register(CutDrops.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.VerdigrisScrape.class); // scrape verdigris off the Wilds' patina boulders (#3395)
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.RegentCourt.class); // the Regent's Forge on the Nether's axis (#1594)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);

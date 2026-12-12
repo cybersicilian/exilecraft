@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "exile_wilderness:block/windspar_slab"
+    },
+    "type=top": {
+      "model": "exile_wilderness:block/windspar_slab_top"
+    },
+    "type=double": {
+      "model": "exile_wilderness:block/windspar_planks"
+    }
+  }
+}

@@ -125,6 +125,15 @@
         "class": "com/cybersicilian/exile_wilderness/block/WildBoats",
         "field": "STARFRUIT"
       }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "EXILE_WILDERNESS_WINDSPAR",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "com/cybersicilian/exile_wilderness/block/WildBoats",
+        "field": "WINDSPAR"
+      }
     }
   ]
 }

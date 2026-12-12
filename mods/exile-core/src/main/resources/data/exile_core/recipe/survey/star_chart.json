@@ -14,7 +14,7 @@
   ],
   "key": {
     "G": {
-      "item": "minecraft:glow_ink_sac"
+      "tag": "exile_core:chart_ink"
     },
     "I": {
       "item": "irons_spellbooks:legendary_ink"

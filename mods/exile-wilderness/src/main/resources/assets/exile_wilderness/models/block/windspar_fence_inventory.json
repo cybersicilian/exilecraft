@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "exile_wilderness:block/windspar_planks"
+  }
+}

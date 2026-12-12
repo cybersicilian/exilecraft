@@ -10,6 +10,8 @@ Each is told apart by its habit:
 - sunmelon: a low sprawling vine of broad leaves; yellow flowers, then a green-gold fruit that ripens to a round gold
   melon with sunburst stripes, sitting on the ground in the middle of the vine.
 - starmoss: pale sage strands hanging from the block above, with gold star specks.
+- starheath (#3393): a low domed cushion of tiny dark leaves on the summits; shut by day, buds tight; open by night,
+  pale star-flowers with gold eyes across its top.
 
     python3 tools/textures/sky_crops.py                 # write textures and models
     python3 tools/textures/sky_crops.py --sheet <png>   # also a review sheet at 8x
@@ -166,6 +168,36 @@ def starmoss() -> Canvas:
     return c
 
 
+# ---------------------------------------------------------------- starheath
+
+CUSHION = [  # rows from the ground up: (first x, last x)
+    (2, 13), (1, 14), (1, 14), (2, 13), (3, 12), (5, 10)]
+STARS = [(3, 12), (6, 11), (9, 12), (12, 13), (5, 14), (8, 14), (11, 11), (7, 10)]  # (x, y) of each flower
+
+
+def starheath(open_: bool) -> Canvas:
+    c = Canvas("salt", 0)
+    filled = np.zeros((N, N), bool)
+    for i, (x0, x1) in enumerate(CUSHION):
+        y = N - 1 - i
+        for x in range(x0, x1 + 1):
+            edge = x in (x0, x1) or i == len(CUSHION) - 1
+            c.mat[y, x], c.idx[y, x] = "foliage", (2 if edge else 3) + ((x * 7 + y) % 3 == 0)
+            filled[y, x] = True
+    for x, y in STARS:
+        if open_:
+            for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
+                xx, yy = x + dx, y + dy
+                if 0 <= xx < N and 0 <= yy < N:
+                    c.mat[yy, xx], c.idx[yy, xx] = ("gold", 6) if (dx, dy) == (0, 0) else ("salt", 6)
+                    filled[yy, xx] = True
+        else:
+            c.mat[y, x], c.idx[y, x] = "sky_slime", 2
+            filled[y, x] = True
+    c.clear(~filled)
+    return c
+
+
 # ---------------------------------------------------------------- outputs
 
 
@@ -175,6 +207,8 @@ def textures() -> dict[str, Image.Image]:
         out[f"block/cloudcotton_stage{s}"] = cloudcotton(s).render(RAMPS)
         out[f"block/sunmelon_stage{s}"] = sunmelon(s).render(RAMPS)
     out["block/starmoss"] = starmoss().render(RAMPS)
+    out["block/starheath"] = starheath(False).render(RAMPS)
+    out["block/starheath_open"] = starheath(True).render(RAMPS)
     return out
 
 
@@ -186,6 +220,9 @@ def models() -> dict[str, dict]:
                                              "textures": {"crop": f"exile_wilderness:block/{crop}_stage{s}"}}
     out["block/starmoss"] = {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
                              "textures": {"cross": "exile_wilderness:block/starmoss"}}
+    for k in ("starheath", "starheath_open"):
+        out[f"block/{k}"] = {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
+                             "textures": {"cross": f"exile_wilderness:block/{k}"}}
     return out
 
 
@@ -199,7 +236,7 @@ def sheet(path: Path) -> None:
     """Cloudcotton's stages, sunmelon's, then starmoss, at 8x on a grass-dark ground."""
     imgs = textures()
     rows = [[f"block/cloudcotton_stage{s}" for s in range(STAGES)], [f"block/sunmelon_stage{s}" for s in range(STAGES)],
-            ["block/starmoss"]]
+            ["block/starmoss", "block/starheath", "block/starheath_open"]]
     out = Image.new("RGBA", (STAGES * 136 + 8, len(rows) * 136 + 8), (52, 58, 44, 255))
     for j, row in enumerate(rows):
         for i, k in enumerate(row):

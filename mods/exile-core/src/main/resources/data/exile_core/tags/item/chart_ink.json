@@ -1,0 +1,10 @@
+{
+  "_comment": "Ink the Starwatch charted the sky with: glow ink, or the starheath that opens on the summits above the clouds (#3393).",
+  "values": [
+    "minecraft:glow_ink_sac",
+    {
+      "id": "exile_wilderness:starheath_flower",
+      "required": false
+    }
+  ]
+}

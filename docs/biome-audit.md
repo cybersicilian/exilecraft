@@ -14,7 +14,7 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 - #3392 The four Act 10 Reaches (Glassmelt, Long Noon, Stillwork, Strikefields): set pieces, Strikefields features/fulgurium ore, and four Lens tours added (`mods/exile-frontier/tools/gen_reach_setpieces.py`), pending Lens boot check.
 - #3393 The Welkin and Sky Isle need flora of their own.
 - #3394 Sargasso and Trench: submerged landmarks (`sargasso_drift_wreck`, `trench_whale_cache`), seafloor landforms (`gen_sea_finds.py`), and dive stops in `sea-biomes.json` added; pending compile/GameTest/Lens tour.
-- #3395 Verdigris Wilds needs a native creature or its shrine's verb.
+- #3395 done 2026-12-12: scrape verdigris off the boulders.
 - Broad `is_overworld` biome modifiers add fairies, gnomes, lunar craters and life crystals to every biome, the Dissonance included. Worth a pass when each biome gets its own roster.
 
 ## Every biome
@@ -23,7 +23,7 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 |---|---|---|---|---|---|
 | `exile_frontier:dissonance` | Settling (Act 2) | strong | some | strong | Rebuilt 2026-12-11 (#3358): glassed trees, spires, rifts, swell vents, tuning posts, ringing ground, own sound. |
 | `exile_frontier:scintillant_sands` | Frontier | strong | some | strong | Keep: violet dunes, glimmer crystals, eternal twilight, the ziggurat. |
-| `exile_frontier:verdigris_wilds` | Frontier | strong | thin | some | Keep the look (moss floor, azalea groves, verdigris boulders). Owed: a native creature or the Mossback shrine's verb (#3395). |
+| `exile_frontier:verdigris_wilds` | Frontier | strong | thin | strong | Keep the look (moss floor, azalea groves, verdigris boulders). Verb (#3395, 2026-12-12): scrape verdigris off the patina boulders with an axe, one dust per scrape, for cyan dye and verdigris alloy; plus the Mossback shrine. No native creature (the cap is Ian's). |
 | `exile_frontier:glassmelt` | Act 10 Reach | strong | strong | some | Set pieces (#3392): magma vents, tinted-glass slag bowls, crucible arches, plus ash air and Lens tour (`reach-glassmelt`). Pending Lens boot check. |
 | `exile_frontier:long_noon` | Act 10 Reach | strong | strong | some | Set pieces (#3392): calcite-quartz prism spires, terraced mirror fields, sun arches, plus light motes and Lens tour (`reach-long-noon`). Pending Lens boot check. |
 | `exile_frontier:stillwork` | Act 10 Reach | strong | strong | some | Set pieces (#3392): cogwheel clockwork rings, pendulum arches, brass-and-copper columns, plus brass motes and Lens tour (`reach-stillwork`). Pending Lens boot check. |
