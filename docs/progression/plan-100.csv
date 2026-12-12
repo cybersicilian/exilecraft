@@ -207,7 +207,6 @@ Boss,Vohr Ym Terat (Act 9 side),50,Your call,"Placement: Act 9 side, main rung, 
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Dissonant encore, Hollow counter, GameTests, client check",#2069
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,Hand grip flips 120 degrees in bow and long_step; geo_hands fix and rebake,#3149
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Death and sweeps clip slightly; sounds, B23",#2161
-Boss,Vohr Ym Terat (Act 9 side),50,Art (after Dec 15),Obol sprite,#2071
 System,Act 0: primal crafting by hand,80,Your call,DONE fb6910846f Clay cooking pot is the FD pot's Act 0 form (Ian 12-11; uncompiled),#2910
 System,Act 0: primal crafting by hand,80,Your build,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail (Ian 2026-12-11: after the next build),#3337
 System,Act 0: primal crafting by hand,80,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
