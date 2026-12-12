@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:stone_ore_replaceables",
+    {
+      "id": "rocketnautics:lunar_rock",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:lunar_fragmented_rock",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:lunar_regolith",
+      "required": false
+    }
+  ]
+}

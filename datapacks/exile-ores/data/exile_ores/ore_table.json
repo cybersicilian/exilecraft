@@ -691,6 +691,58 @@
       ]
     }
   ],
+  "moon_ores": [
+    {
+      "name": "lunar_titanium",
+      "act": 9,
+      "blocks": [
+        "rocketnautics:titanium_ore",
+        "rocketnautics:deepslate_titanium_ore"
+      ],
+      "dimension": "rocketnautics:moon",
+      "min_y": -64,
+      "max_y": 128,
+      "size": 9,
+      "count": 12,
+      "requires_mods": [
+        "rocketnautics"
+      ]
+    },
+    {
+      "name": "lunar_spodumene",
+      "act": 9,
+      "blocks": [
+        "celestech:spodumene_ore",
+        "celestech:deepslate_spodumene_ore"
+      ],
+      "dimension": "rocketnautics:moon",
+      "min_y": -64,
+      "max_y": 96,
+      "size": 8,
+      "count": 8,
+      "requires_mods": [
+        "rocketnautics",
+        "celestech"
+      ]
+    },
+    {
+      "name": "lunar_nickel",
+      "act": 9,
+      "blocks": [
+        "oritech:nickel_ore",
+        "oritech:deepslate_nickel_ore"
+      ],
+      "dimension": "rocketnautics:moon",
+      "min_y": -64,
+      "max_y": 96,
+      "size": 16,
+      "count": 8,
+      "requires_mods": [
+        "rocketnautics",
+        "oritech"
+      ]
+    }
+  ],
   "removed_vanilla_features": [
     "minecraft:ore_coal_upper",
     "minecraft:ore_coal_lower",
