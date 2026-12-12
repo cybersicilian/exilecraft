@@ -72,7 +72,7 @@ public final class DeadDrops extends SavedData {
 
     private static void placed(BlockEvent.EntityPlaceEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)
-                || !e.getPlacedBlock().is(Blocks.BARREL) || !ExileSkills.has(p, DEAD_DROP)) return;
+                || !e.getPlacedBlock().is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) || !ExileSkills.has(p, DEAD_DROP)) return;
         BlockPos pos = e.getPos();
         Optional<UUID> town = SettlementData.get(level.getServer()).townAt(level, pos)
                 .map(t -> t.settlement.id).filter(id -> Fences.fenceIn(level, id).isPresent());
@@ -111,7 +111,7 @@ public final class DeadDrops extends SavedData {
         ServerPlayer owner = server.getPlayerList().getPlayer(d.owner());
         if (level == null || owner == null || !level.isLoaded(d.pos())) return false;   // waits for them and the place
         BlockEntity be = level.getBlockEntity(d.pos());
-        if (!(be instanceof Container box) || !level.getBlockState(d.pos()).is(Blocks.BARREL)) return true;
+        if (!(be instanceof Container box) || !level.getBlockState(d.pos()).is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN)) return true;
         Optional<SettlementData.Town> town = d.town() == null ? Optional.empty() : SettlementData.get(server).town(d.town());
         long paid = 0;
         for (int i = 0; i < box.getContainerSize(); i++) {

@@ -26,6 +26,8 @@
     "exile_core:basket",
     "exile_core:hide_sack",
     "exile_core:storage_jar",
-    "exile_core:crock"
+    "exile_core:crock",
+    "#exile_core:pack_chests",
+    "#exile_core:pack_barrels"
   ]
 }

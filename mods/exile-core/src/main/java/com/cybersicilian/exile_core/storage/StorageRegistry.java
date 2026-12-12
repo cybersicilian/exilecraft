@@ -148,6 +148,12 @@ public final class StorageRegistry {
     /** {@code <wood>_crate}, by wood: {@link #WOODS}, then {@link PackWoodCrates#IDS}. */
     public static final Map<String, DeferredBlock<StorageBoxBlock>> CRATES;
     public static final Map<String, DeferredItem<BlockItem>> CRATE_ITEMS;
+    /** {@code <wood>_chest} (#3437): the pack's chest, in place of minecraft:chest, one per crate wood. */
+    public static final Map<String, DeferredBlock<PackChestBlock>> CHESTS;
+    public static final Map<String, DeferredItem<BlockItem>> CHEST_ITEMS;
+    /** {@code <wood>_barrel} (#3437): the pack's barrel, bulk of one kind, in place of minecraft:barrel. */
+    public static final Map<String, DeferredBlock<PackBarrelBlock>> BARRELS;
+    public static final Map<String, DeferredItem<BlockItem>> BARREL_ITEMS;
 
     static {
         Map<String, DeferredBlock<StorageBoxBlock>> crates = new LinkedHashMap<>();
@@ -161,6 +167,25 @@ public final class StorageRegistry {
         }
         CRATES = Collections.unmodifiableMap(crates);
         CRATE_ITEMS = Collections.unmodifiableMap(items);
+        Map<String, DeferredBlock<PackChestBlock>> chests = new LinkedHashMap<>();
+        Map<String, DeferredItem<BlockItem>> chestItems = new LinkedHashMap<>();
+        Map<String, DeferredBlock<PackBarrelBlock>> barrels = new LinkedHashMap<>();
+        Map<String, DeferredItem<BlockItem>> barrelItems = new LinkedHashMap<>();
+        for (String wood : crates.keySet()) {
+            BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f)
+                    .sound(SoundType.WOOD).noOcclusion();
+            if (!NETHER_WOODS.contains(wood)) props = props.ignitedByLava();
+            DeferredBlock<PackChestBlock> chest = BLOCKS.registerBlock(wood + "_chest", PackChestBlock::new, props);
+            chests.put(wood, chest);
+            chestItems.put(wood, ITEMS.registerSimpleBlockItem(chest));
+            DeferredBlock<PackBarrelBlock> barrel = BLOCKS.registerBlock(wood + "_barrel", PackBarrelBlock::new, props);
+            barrels.put(wood, barrel);
+            barrelItems.put(wood, ITEMS.registerSimpleBlockItem(barrel));
+        }
+        CHESTS = Collections.unmodifiableMap(chests);
+        CHEST_ITEMS = Collections.unmodifiableMap(chestItems);
+        BARRELS = Collections.unmodifiableMap(barrels);
+        BARREL_ITEMS = Collections.unmodifiableMap(barrelItems);
     }
 
     public static final Supplier<BlockEntityType<StorageBoxBlockEntity>> STORAGE_BOX_BE = BLOCK_ENTITIES.register("storage_box",
@@ -169,6 +194,8 @@ public final class StorageRegistry {
                 valid.add(BASKET.get());
                 valid.add(HIDE_SACK.get());
                 CRATES.values().forEach(c -> valid.add(c.get()));
+                CHESTS.values().forEach(c -> valid.add(c.get()));
+                BARRELS.values().forEach(c -> valid.add(c.get()));
                 valid.add(ARROW_RACK.get());
                 valid.add(AMMO_CRATE.get());
                 valid.add(MUNITIONS_RACK.get());
@@ -184,6 +211,7 @@ public final class StorageRegistry {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        StorageGrade.COMPONENTS.register(modBus);   // graded storage (#3436)
         container.registerConfig(ModConfig.Type.COMMON, StorageConfig.SPEC, "exile_core-storage.toml");
 
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
@@ -215,6 +243,8 @@ public final class StorageRegistry {
             e.accept(BASKET_ITEM);
             e.accept(HIDE_SACK_ITEM);
             for (DeferredItem<BlockItem> crate : CRATE_ITEMS.values()) e.accept(crate);
+            for (DeferredItem<BlockItem> chest : CHEST_ITEMS.values()) e.accept(chest);
+            for (DeferredItem<BlockItem> barrel : BARREL_ITEMS.values()) e.accept(barrel);
             e.accept(ARROW_RACK_ITEM);
             e.accept(AMMO_CRATE_ITEM);
             e.accept(MUNITIONS_RACK_ITEM);

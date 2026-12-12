@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/pack_barrel_g0",
+  "textures": {
+    "side": "exile_core:block/crate/bloodshroom_side",
+    "top": "exile_core:block/crate/bloodshroom_top",
+    "fit": "exile_core:block/twine"
+  }
+}

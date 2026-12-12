@@ -43198,6 +43198,10 @@
       "required": false
     },
     {
+      "id": "minecraft:barrel",
+      "required": false
+    },
+    {
       "id": "minecraft:barrier",
       "required": false
     },
@@ -43279,6 +43283,10 @@
     },
     {
       "id": "minecraft:chainmail_leggings",
+      "required": false
+    },
+    {
+      "id": "minecraft:chest",
       "required": false
     },
     {
@@ -43923,6 +43931,10 @@
     },
     {
       "id": "minecraft:trader_llama_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:trapped_chest",
       "required": false
     },
     {

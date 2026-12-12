@@ -503,7 +503,7 @@ public final class OddJobsWaveFourPerks {
 
     private static boolean hasComposterNear(ServerLevel level, BlockPos center) {
         for (BlockPos probe : BlockPos.betweenClosed(center.offset(-6, -2, -6), center.offset(6, 2, 6))) {
-            if (level.isLoaded(probe) && (level.getBlockState(probe).is(Blocks.COMPOSTER) || level.getBlockState(probe).is(Blocks.BARREL))) {
+            if (level.isLoaded(probe) && (level.getBlockState(probe).is(Blocks.COMPOSTER) || level.getBlockState(probe).is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN))) {
                 return true;
             }
         }

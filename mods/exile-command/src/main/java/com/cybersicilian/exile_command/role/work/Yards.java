@@ -58,9 +58,11 @@ final class Yards {
     private static boolean barrel(ServerLevel level, Yard yard, BlockPos stores) {
         Optional<BlockPos> spot = free(level, yard);
         if (spot.isEmpty()) return false;
-        ItemStack b = CoreStores.take(level, stores, Hauler.STORES, s -> s.is(Items.BARREL), 1);
+        // the pack's barrels (#3437): any wood's; the vanilla barrel is retired
+        ItemStack b = CoreStores.take(level, stores, Hauler.STORES, s -> s.is(net.neoforged.neoforge.common.Tags.Items.BARRELS_WOODEN)
+                && s.getItem() instanceof net.minecraft.world.item.BlockItem, 1);
         if (b.isEmpty()) return false;
-        level.setBlockAndUpdate(spot.get(), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(spot.get(), ((net.minecraft.world.item.BlockItem) b.getItem()).getBlock().defaultBlockState());
         return true;
     }
 

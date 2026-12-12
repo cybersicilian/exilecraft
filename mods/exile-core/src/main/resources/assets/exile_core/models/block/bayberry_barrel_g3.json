@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/pack_barrel_g3",
+  "textures": {
+    "side": "exile_core:block/crate/bayberry_side",
+    "top": "exile_core:block/crate/bayberry_top",
+    "fit": "minecraft:block/iron_block"
+  }
+}

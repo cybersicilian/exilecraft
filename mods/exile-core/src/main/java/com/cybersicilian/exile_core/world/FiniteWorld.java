@@ -62,6 +62,7 @@ public final class FiniteWorld {
         StructureSpawns.init();  // spawns added inside structures (mineshaft cave spiders, #2875)
         Roosts.init();           // a disturbed roost's bats wake and bite (#2184)
         RetiredStations.init();
+        Hearths.init();   // every furnace a multiblock: stoves and ovens work only in a hearth (#3438)
         NameTagWriting.init();   // a name tag takes a sign's writing (#2481)
         TableSides.init();
         DropFreeBuild.init();

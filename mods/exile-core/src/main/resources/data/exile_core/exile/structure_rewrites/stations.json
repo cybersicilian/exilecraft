@@ -1,5 +1,5 @@
 {
-  "_comment": "Cut stations put back in structures as the pack's own, chosen by the building around them (docs/structure-rewrites.md). Rules run in order after the ledger swaps (ledger.json); the first that fits a block takes it. Since 2026-12-05 (Ian: no vanilla work blocks in world generation, stations built as multiblocks, the building reworked where one doesn't fit; docs/plans/multiblock-upgrades.md) a rule's stamps are tried first: multiblocks written with the station's front to the south, [0,0,0] where it stood (world/rewrite/Stamp), then its single blocks. Code-built pieces take the single blocks only (StructurePieceRewriteMixin). Decor stand-ins are Exile Wilderness's structure motifs (#1864), not these.",
+  "_comment": "Cut stations put back in structures as the pack's own, chosen by the building around them (docs/structure-rewrites.md). Rules run in order after the ledger swaps (ledger.json); the first that fits a block takes it. Since 2026-12-05 (Ian: no vanilla work blocks in world generation, stations built as multiblocks, the building reworked where one doesn't fit; docs/plans/multiblock-upgrades.md) a rule's stamps are tried first: multiblocks written with the station's front to the south, [0,0,0] where it stood (world/rewrite/Stamp), then its single blocks. Code-built pieces take the single blocks only (StructurePieceRewriteMixin). Decor stand-ins are Exile Wilderness's structure motifs (#1864), not these. Since 2026-12-12 (Ian: every furnace a multiblock, #3438) each stove and smoking station is stamped with its hearth: a brick chimney breast behind it, three high (world/Hearths).",
   "wood_aliases": {
     "pine": [
       "meadow_pine",
@@ -382,6 +382,30 @@
                 0
               ],
               "block": "exile_core:prep_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ],
           "absorbs": [
@@ -415,6 +439,30 @@
                 0
               ],
               "block": "exile_core:prep_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ],
           "absorbs": [
@@ -444,6 +492,30 @@
                 0
               ],
               "block": "exile_core:cooks_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ]
         },
@@ -469,6 +541,30 @@
                 0
               ],
               "block": "exile_core:cooks_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ]
         }
@@ -515,6 +611,30 @@
                 0
               ],
               "block": "exile_core:prep_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ]
         },
@@ -536,6 +656,30 @@
                 0
               ],
               "block": "exile_core:prep_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ]
         }
@@ -597,6 +741,30 @@
                 0
               ],
               "block": "exile_core:prep_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ],
           "absorbs": [
@@ -626,6 +794,30 @@
                 0
               ],
               "block": "exile_core:cooks_table[facing=south]"
+            },
+            {
+              "at": [
+                0,
+                0,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                1,
+                -1
+              ],
+              "block": "minecraft:bricks"
+            },
+            {
+              "at": [
+                0,
+                2,
+                -1
+              ],
+              "block": "minecraft:bricks"
             }
           ]
         }

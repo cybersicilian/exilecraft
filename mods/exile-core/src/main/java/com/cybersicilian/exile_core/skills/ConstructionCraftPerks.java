@@ -133,12 +133,17 @@ public final class ConstructionCraftPerks {
         ItemStack held = p.getMainHandItem();
 
         // 1. Built-ins: sneak-use a chest/barrel into a bookshelf/plank wall to build a recessed built-in cupboard
-        if ((held.is(Items.CHEST) || held.is(Items.BARREL))
+        if ((held.is(net.neoforged.neoforge.common.Tags.Items.CHESTS_WOODEN) || held.is(net.neoforged.neoforge.common.Tags.Items.BARRELS_WOODEN))
                 && (state.is(Blocks.BOOKSHELF) || state.is(BlockTags.PLANKS)) && ExileSkills.has(p, BUILT_INS)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
+            // the cupboard is the store that went in (the pack's own chest or barrel, #3437)
+            BlockState cupboard = held.getItem() instanceof net.minecraft.world.item.BlockItem bi
+                    && bi.getBlock() instanceof com.cybersicilian.exile_core.storage.StorageBoxBlock
+                    ? bi.getBlock().defaultBlockState()
+                    : com.cybersicilian.exile_core.storage.StorageRegistry.BARRELS.get("oak").get().defaultBlockState();
             if (!p.getAbilities().instabuild) held.shrink(1);
-            level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+            level.setBlockAndUpdate(pos, cupboard);
             p.getPersistentData().putBoolean(BUILT_IN_KEY, true);
             level.playSound(null, pos, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.8F, 1.1F);
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 4.0, "built_ins");

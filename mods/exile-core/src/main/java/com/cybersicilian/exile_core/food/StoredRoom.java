@@ -48,7 +48,13 @@ public final class StoredRoom {
 
     /** The storage class food in a container block ages at: its room's, as {@link StoredFood#settle} reads it. */
     static Spoilage.Storage of(Level level, BlockEntity be) {
-        return RoomClimates.nearby(level, be.getBlockPos(), false, RoomClimate.AVERAGE_SUN).storage();
+        Spoilage.Storage room = RoomClimates.nearby(level, be.getBlockPos(), false, RoomClimate.AVERAGE_SUN).storage();
+        // a graded store (#3436): a Rough one is draughty, a Fine one sealed
+        if (be instanceof com.cybersicilian.exile_core.storage.StorageBoxBlockEntity box && box.getBlockState().getBlock()
+                instanceof com.cybersicilian.exile_core.storage.StorageBoxBlock b && b.graded()) {
+            return com.cybersicilian.exile_core.storage.StorageGrade.keeps(room, box.grade());
+        }
+        return room;
     }
 
     /** Tells {@code p} where the food in its open menu {@code containerId}, behind {@code be}, keeps. Server side. */

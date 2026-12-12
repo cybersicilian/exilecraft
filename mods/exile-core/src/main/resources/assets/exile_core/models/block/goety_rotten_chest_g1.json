@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/pack_chest_g1",
+  "textures": {
+    "side": "exile_core:block/crate/goety_rotten_side",
+    "top": "exile_core:block/crate/goety_rotten_top"
+  }
+}

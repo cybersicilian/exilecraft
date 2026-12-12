@@ -41,10 +41,10 @@
       ]
     },
     "room_storehouse": {
-      "family": "rooms", "requires": "exile_commons", "title": "Storehouse", "components": ["minecraft:spruce_planks"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "family": "rooms", "requires": "exile_commons", "title": "Storehouse", "components": ["exile_core:oak_chest"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
-        {"focus": [1, 1, 1], "say": "three chests, barrels or crates", "show": [{"id": "minecraft:chest", "at": [1, 1, 1]}, {"id": "minecraft:chest", "at": [2, 1, 1]}, {"id": "minecraft:chest", "at": [3, 1, 1]}], "item": "minecraft:chest"},
+        {"focus": [1, 1, 1], "say": "three chests, barrels or crates", "show": [{"id": "exile_core:oak_chest", "at": [1, 1, 1]}, {"id": "exile_core:oak_chest", "at": [2, 1, 1]}, {"id": "exile_core:oak_chest", "at": [3, 1, 1]}], "item": "exile_core:oak_chest"},
         {"focus": [3, 1, 3], "say": "Storehouse."}
       ]
     },
@@ -448,11 +448,11 @@
       ]
     },
     "room_strongroom": {
-      "family": "rooms", "requires": "exile_commons", "title": "Strongroom", "components": ["minecraft:spruce_planks"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "family": "rooms", "requires": "exile_commons", "title": "Strongroom", "components": ["exile_core:oak_chest"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
         {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
         {"focus": [3, 1, 6], "say": "an iron door", "set": [{"id": "minecraft:iron_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:iron_door[half=upper,facing=south]", "at": [3, 2, 6]}], "item": "minecraft:iron_door"},
-        {"focus": [1, 1, 1], "say": "two chests, barrels or crates", "show": [{"id": "minecraft:chest", "at": [1, 1, 1]}, {"id": "minecraft:chest", "at": [2, 1, 1]}], "item": "minecraft:chest"},
+        {"focus": [1, 1, 1], "say": "two chests, barrels or crates", "show": [{"id": "exile_core:oak_chest", "at": [1, 1, 1]}, {"id": "exile_core:oak_chest", "at": [2, 1, 1]}], "item": "exile_core:oak_chest"},
         {"focus": [3, 1, 3], "say": "Strongroom. Town: Lock The Treasury."}
       ]
     },

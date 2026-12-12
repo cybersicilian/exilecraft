@@ -50,6 +50,8 @@
     "exile_core:crank_stone_saw",
     "exile_core:drawing_bench",
     "exile_core:spinning_wheel",
-    "exile_core:implant_mirror"
+    "exile_core:implant_mirror",
+    "#exile_core:pack_chests",
+    "#exile_core:pack_barrels"
   ]
 }

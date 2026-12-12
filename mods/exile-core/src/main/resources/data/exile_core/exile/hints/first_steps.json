@@ -139,5 +139,17 @@
     "text": "exile_core.hint.first_brew",
     "delay": 10,
     "tooltip": true
+  },
+  "first_hearth": {
+    "trigger": "look",
+    "match": "#exile_core:hearths",
+    "text": "exile_core.hint.first_hearth",
+    "tooltip": true
+  },
+  "first_graded_store": {
+    "trigger": "craft",
+    "match": "#exile_core:pack_chests|#exile_core:pack_barrels|#exile_core:pack_wood_crates",
+    "text": "exile_core.hint.first_graded_store",
+    "tooltip": true
   }
 }

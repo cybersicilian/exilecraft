@@ -30,12 +30,14 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     private static final double NEAR = 3;
     @Override
     public java.util.Set<String> spilledKeys() {
-        return getBlockState().getBlock() instanceof StorageBoxBlock b && b.carried() ? java.util.Set.of("Overflow") : java.util.Set.of("Items", "Overflow");
+        return carried() ? java.util.Set.of("Overflow") : java.util.Set.of("Items", "Overflow");
     }
 
     private final PartState parts = new PartState(1);
     private final int rows;
-    private final int open;
+    private int open;
+    /** Its grade (#3436): Plain unless a bench made it otherwise. */
+    private com.cybersicilian.exile.rules.forging.ForgeQuality grade = StorageGrade.DEFAULT;
     private final NonNullList<ItemStack> items;
     /** Items saved in slots this box no longer has (crates were bigger once); handed back on the next open. */
     private final java.util.List<ItemStack> overflow = new java.util.ArrayList<>();
@@ -44,7 +46,7 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         super(StorageRegistry.STORAGE_BOX_BE.get(), pos, state);
         StorageBoxBlock b = state.getBlock() instanceof StorageBoxBlock box ? box : null;
         rows = b != null ? b.rows() : 1;
-        open = b != null ? b.slots() : rows * 9;
+        open = b != null ? b.slots(grade) : rows * 9;
         items = NonNullList.withSize(rows * 9, ItemStack.EMPTY);
     }
 
@@ -60,11 +62,87 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
 
     @Override
     public java.util.List<Shown> shown() {
-        return getBlockState().getBlock() instanceof AmmoStoreBlock store ? store.shown(this) : java.util.List.of();
+        if (getBlockState().getBlock() instanceof AmmoStoreBlock store) return store.shown(this);
+        return faced() ? face() : java.util.List.of();
     }
 
     /** Slots that take items; the rest of the row is closed. */
     public int openSlots() { return open; }
+
+    /** Its grade (#3436). */
+    public com.cybersicilian.exile.rules.forging.ForgeQuality grade() { return grade; }
+
+    /** Sets its grade: its open slots follow, and what no longer fits waits in the overflow for the next open. */
+    public void setGrade(com.cybersicilian.exile.rules.forging.ForgeQuality g) {
+        grade = g == null ? StorageGrade.DEFAULT : g;
+        regrade();
+        setChanged();
+        BlockState st = getBlockState();
+        if (level != null && !level.isClientSide() && st.hasProperty(PackChestBlock.GRADE) && st.getValue(PackChestBlock.GRADE) != grade.ordinal()) {
+            level.setBlock(worldPosition, st.setValue(PackChestBlock.GRADE, grade.ordinal()), net.minecraft.world.level.block.Block.UPDATE_ALL);
+        }
+    }
+
+    private void regrade() {
+        if (!(getBlockState().getBlock() instanceof StorageBoxBlock b) || !b.graded()) return;
+        open = Math.min(b.slots(grade), items.size());
+        for (int i = open; i < items.size(); i++) {
+            if (items.get(i).isEmpty()) continue;
+            overflow.add(items.get(i));
+            items.set(i, ItemStack.EMPTY);
+        }
+    }
+
+    private boolean graded() { return getBlockState().getBlock() instanceof StorageBoxBlock b && b.graded(); }
+
+    /** Breaks into its item with its contents inside: the hide sack, or any Masterwork store. */
+    public boolean carried() {
+        return getBlockState().getBlock() instanceof StorageBoxBlock b && (b.carried() || b.graded() && StorageGrade.carried(grade));
+    }
+
+    private boolean rigged;
+
+    /** A pack chest rigged with a tripwire hook: opening it sends a signal (#3437, in place of the trapped chest). */
+    public boolean rigged() { return rigged; }
+
+    void rig() { rigged = true; setChanged(); }
+
+    /** A Superior or finer store shows what it holds most of on its front. */
+    public boolean faced() { return graded() && StorageGrade.faced(grade); }
+
+    /** The item it holds most of, one on each side as a label (the chest and barrel face one way: their front). */
+    private java.util.List<Shown> face() {
+        ItemStack most = ItemStack.EMPTY;
+        java.util.Map<net.minecraft.world.item.Item, Integer> counts = new java.util.HashMap<>();
+        int best = 0;
+        for (ItemStack s : items) {
+            if (s.isEmpty()) continue;
+            int n = counts.merge(s.getItem(), s.getCount(), Integer::sum);
+            if (n > best) { best = n; most = s; }
+        }
+        if (most.isEmpty()) return java.util.List.of();
+        ItemStack one = most.copyWithCount(1);
+        if (getBlockState().hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
+            return java.util.List.of(new Shown(one, 8, 7, -0.3f, 0, 0, 0, 0.4f));
+        }
+        return java.util.List.of(new Shown(one, 8, 8, -0.3f, 0, 0, 0, 0.4f), new Shown(one, 8, 8, 16.3f, 0, 180, 0, 0.4f),
+                new Shown(one, -0.3f, 8, 8, 0, 90, 0, 0.4f), new Shown(one, 16.3f, 8, 8, 0, 270, 0, 0.4f));
+    }
+
+    // --- the grade on the item (#3436) -------------------------------------------------------------------------
+
+    @Override
+    protected void applyImplicitComponents(BlockEntity.DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        Integer g = input.get(StorageGrade.GRADE.get());
+        if (g != null) { grade = StorageGrade.at(g); regrade(); }
+    }
+
+    @Override
+    protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        if (graded() && grade != StorageGrade.DEFAULT) components.set(StorageGrade.GRADE.get(), grade.ordinal());
+    }
 
     java.util.List<ItemStack> overflow() { return overflow; }
 
@@ -111,6 +189,13 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         if (getBlockState().getBlock() instanceof GearRackBlock rack) return rack.accepts(slot, stack);
         // An ammo store takes its tag and nothing else, placeable or not (CBC's shells are blocks).
         if (getBlockState().getBlock() instanceof StorageBoxBlock b && b.holds() != null) return stack.is(b.holds());
+        // a barrel holds one kind of thing (#3437)
+        if (getBlockState().getBlock() instanceof PackBarrelBlock) {
+            for (int i = 0; i < open; i++) {
+                ItemStack in = items.get(i);
+                if (i != slot && !in.isEmpty() && !in.is(stack.getItem())) return false;
+            }
+        }
         return !StorageRules.refuses(this, stack);
     }
 
@@ -121,7 +206,7 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
                 : Container.super.getMaxStackSize();
     }
 
-    private boolean seen() { return getBlockState().getBlock() instanceof StorageBoxBlock b && b.shown(); }
+    private boolean seen() { return getBlockState().getBlock() instanceof StorageBoxBlock b && (b.shown() || faced()); }
 
     /** A rack or shelf shows what it holds, so its changes reach the clients that draw it. */
     @Override
@@ -187,6 +272,8 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
             list.add(s.save(registries, t));
         }
         tag.put("Items", list);
+        if (graded() && grade != StorageGrade.DEFAULT) tag.putInt(StorageGrade.KEY, grade.ordinal());
+        if (rigged) tag.putBoolean("Rigged", true);
         if (!overflow.isEmpty()) {
             ListTag extra = new ListTag();
             for (ItemStack s : overflow) extra.add(s.save(registries));
@@ -197,6 +284,9 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        grade = tag.contains(StorageGrade.KEY) ? StorageGrade.at(tag.getInt(StorageGrade.KEY)) : StorageGrade.DEFAULT;
+        rigged = tag.getBoolean("Rigged");
+        if (getBlockState().getBlock() instanceof StorageBoxBlock b && b.graded()) open = Math.min(b.slots(grade), items.size());
         for (int i = 0; i < items.size(); i++) items.set(i, ItemStack.EMPTY);
         ListTag list = tag.getList("Items", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {

@@ -35,7 +35,7 @@ OUT = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "
 # A furniture category's block in a scene: the first of these its category lists, else its first exile_/minecraft one.
 ENTITIES = {"minecraft:painting", "minecraft:item_frame", "minecraft:armor_stand"}   # placed as creatures, not blocks
 PREFER = {"bed": "minecraft:red_bed", "table": "handcrafted:oak_table", "seat": "handcrafted:oak_chair",
-          "storage": "minecraft:chest", "crate": "chipped:oak_crate", "desk": "handcrafted:oak_desk",
+          "storage": "exile_core:oak_chest", "crate": "chipped:oak_crate", "desk": "handcrafted:oak_desk",
           "shelf": "handcrafted:oak_shelf", "counter": "handcrafted:oak_counter", "lamp": "minecraft:lantern",
           "tool_rack": "create:brown_toolbox", "wardrobe": "furniture:oak_wardrobe", "rug": "farmersdelight:canvas_rug",
           "food_storage": "farmersdelight:oak_cabinet", "plant": "minecraft:flower_pot", "picture": "minecraft:painting",

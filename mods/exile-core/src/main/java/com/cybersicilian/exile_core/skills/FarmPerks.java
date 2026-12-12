@@ -237,7 +237,7 @@ public final class FarmPerks {
         net.minecraft.world.item.ItemStack held = p.getMainHandItem();
         if (!isSeed(held)) return;
         Block b = e.getLevel().getBlockState(e.getPos()).getBlock();
-        if (b != net.minecraft.world.level.block.Blocks.BARREL && b != net.minecraft.world.level.block.Blocks.CHEST) return;
+        if (!b.defaultBlockState().is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) && !b.defaultBlockState().is(net.neoforged.neoforge.common.Tags.Blocks.CHESTS_WOODEN)) return;
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         if (vaulted(held)) {
