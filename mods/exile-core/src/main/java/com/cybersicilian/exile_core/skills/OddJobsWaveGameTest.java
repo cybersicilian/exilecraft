@@ -92,6 +92,11 @@ public final class OddJobsWaveGameTest {
         OddJobsWaveNinePerks.markPreserved(fish, OddJobsWaveNinePerks.BRINED_KEY);
         h.assertTrue(OddJobsWaveNinePerks.isPreserved(fish, OddJobsWaveNinePerks.BRINED_KEY), "Brined marker sticks on fish");
         h.assertTrue(OddJobsWaveNinePerks.isRummageJunk(new ItemStack(Items.ROTTEN_FLESH)), "Rotten flesh counts as rummaging junk");
+        ItemStack receipt = new ItemStack(Items.PAPER);
+        OddJobsWaveTenPerks.stampTaxDocument(receipt, true);
+        h.assertTrue(OddJobsWaveTenPerks.hasTaxStamp(receipt, true), "Cooked books ledger stamp sticks");
+        h.assertTrue(OddJobsWaveTenPerks.isTrapBlock(Blocks.TRIPWIRE.defaultBlockState()), "Tripwire counts as a trap block");
+        h.assertTrue(OddJobsWaveTenPerks.isIceOrSnow(Blocks.ICE.defaultBlockState()), "Ice counts as skateable ground");
         h.succeed();
     }
 }

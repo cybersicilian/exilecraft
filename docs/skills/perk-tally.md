@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**1158 of 1194 perks live (96%), 36 waiting.**
+**1194 of 1194 perks live (100%), 0 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -30,15 +30,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | gunsmithing | 15 | 15 | 15 |
 | make | smithing | 21 | 21 | 21 |
 | make | tailoring | 15 | 15 | 15 |
-| odd | teaching | 0 | 5 | 5 |
-| odd | undertaking | 0 | 5 | 5 |
-| odd | watchkeeping | 0 | 5 | 5 |
-| odd | skating | 1 | 5 | 5 |
-| odd | stargazing | 1 | 5 | 5 |
-| odd | tidying | 1 | 5 | 5 |
-| odd | snowball_fights | 2 | 5 | 5 |
-| odd | tax_evasion | 2 | 5 | 5 |
-| odd | trapfinding | 2 | 5 | 5 |
 | odd | afterglow | 5 | 5 | 5 |
 | odd | allergies | 5 | 5 | 5 |
 | odd | antivenom | 5 | 5 | 5 |
@@ -136,19 +127,28 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | seed_spitting | 5 | 5 | 5 |
 | odd | self_awareness | 5 | 5 | 5 |
 | odd | shivering | 5 | 5 | 5 |
+| odd | skating | 5 | 5 | 5 |
 | odd | smuggling | 5 | 5 | 5 |
 | odd | sneaking | 5 | 5 | 5 |
+| odd | snowball_fights | 5 | 5 | 5 |
 | odd | social | 5 | 5 | 5 |
 | odd | spellshock | 5 | 5 | 5 |
 | odd | spelunking | 5 | 5 | 5 |
 | odd | sprinting | 5 | 5 | 5 |
 | odd | standing_still | 5 | 5 | 5 |
+| odd | stargazing | 5 | 5 | 5 |
 | odd | storm_chasing | 5 | 5 | 5 |
 | odd | swimming | 5 | 5 | 5 |
+| odd | tax_evasion | 5 | 5 | 5 |
+| odd | teaching | 5 | 5 | 5 |
+| odd | tidying | 5 | 5 | 5 |
+| odd | trapfinding | 5 | 5 | 5 |
 | odd | under_pressure | 5 | 5 | 5 |
+| odd | undertaking | 5 | 5 | 5 |
 | odd | vampire | 15 | 15 | 15 |
 | odd | vandalism | 5 | 5 | 5 |
 | odd | waste_management | 5 | 5 | 5 |
+| odd | watchkeeping | 5 | 5 | 5 |
 | odd | werewolf | 15 | 15 | 15 |
 | settle | agility | 15 | 15 | 15 |
 | settle | exploration | 15 | 15 | 15 |
