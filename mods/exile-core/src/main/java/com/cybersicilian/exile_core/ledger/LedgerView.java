@@ -379,6 +379,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.put(HistoryPage.KEY, HistoryPage.write(player));
         t.put(TonguesPage.KEY, TonguesPage.write(player));
         t.put(RealmPage.KEY, RealmPage.write(player));
+        t.put(WantedPage.KEY, WantedPage.write(player));
         t.put(ResearchPage.KEY, ResearchPage.write(player));
         t.put(LastPage.KEY, LastPage.write(player));
         t.put("bestiary", Bestiary.view(player).write());
