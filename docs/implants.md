@@ -7,7 +7,7 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
 
 - Pure rules: `libs/exile-rules/.../rules/implant` (`ImplantKind`, `ImplantSpec`, `ImplantConfig`, `ImplantLoadout`).
 - Parts reuse `BodyPart`. Kinds: optic = head, core = torso, servo = arms and legs.
-- Each part holds `base_slots` implants (1). The implant frame adds `frame_slots` (1) to every part, once.
+- Each Core adapter part holds `base_slots` implants (1). The implant frame adds `frame_slots` (1) to every Core adapter part, once. These slots do not currently increase CelesTech capacity (#3389).
 - The fitted frame also adds two slots to the accessory pool (#2968; `Accessories.FRAME_POOL`), never past the pool's
   six (a Mantlefolk body, already at six, gains none). They are pool slots, not a slot kind of their own (Ian's "only
   these" slot list). A transient Curios modifier (`exile_core:pool/implant_frame`, `AccessoryPool.grow`), re-applied
@@ -67,7 +67,7 @@ They keep CelesTech's own recipes at its implant table (Acts 8-10) and its art.
 ## Player interface
 
 Use a non-CelesTech adapter implant item or the frame to fit it (the frame is consumed once: two more accessory-pool
-slots per `#2968`, plus an extra per-part adapter slot). The **implant mirror** (`exile_core:implant_mirror`,
+slots per `#2968`, plus an extra per-part adapter slot, currently unused by pack content). The **implant mirror** (`exile_core:implant_mirror`,
 #2967) is a standing mirror whose glass faces whoever places it: your reflection fills the glass the way the player
 model fills its skin (head the top quarter; arms, torso, arms across the middle three eighths; legs below; your right
 side on your right, `rules/implant/MirrorFace`). Use the glass on a part to read what is fitted there — both
@@ -112,3 +112,7 @@ it applies without a held item. No Oritech ids are shipped yet, because no augme
 - Worn-on-body rendering (#2967), and the mirror's real art; the mirror itself is in, not yet tried in a dev client.
 - Talent-like effects (an implant granting a perk/verb).
 - The GameTest uses a `FakePlayer`: `makeMockServerPlayerInLevel()` throws on login with First Aid on the classpath.
+
+## Frame integration outstanding (#3389)
+
+The mirror already reads CelesTech implants by zone; the frame currently expands only the accessory pool and Core adapter slots, not CelesTech zones. CelesTech 0.1.10 checks `ReglasZona.abiertos(chairLevel)` inside `ReglasImplantes.puedeInstalar`, a static rule without a player argument. `OperacionesImplantes.instalar` has the player and calls that rule. A player-aware capacity hook must preserve chair-level, energy-core, family-upgrade and neural-load checks, and account for the surgery UI; do not raise the chair level as a substitute. Verify the hook and mirror with CelesTech present in GameTests.
