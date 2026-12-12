@@ -102,7 +102,19 @@ being a square padded with blank columns (DESIGN-CALLS § "RBMK tall columns and
 | `api/StrikeGuard` | none | the claims seam: shields, fallout share, no-go (spawn's 256 blocks until the pack installs its own), the strike record |
 | `nuke/CraterGameTest` | | a radius-4 crater in stone, with one shielded block |
 
-Not yet: the devices (#3400) and the pack's guard, plume, crater biomes and benchmark (#3401).
+### Slice 5b (2026-12-11, #3400): the devices
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `nuke/NukeBlock`, `nuke/NukeDevice` | `bomb/NukeBoy`, `NukeMan`, `TileEntityNukeBoy` | one block class for both devices; arming in two steps (the core, then the arming key), refused on forbidden ground; a 30 s countdown with a siren (the raid horn) heard within three radii and the device outlined through walls (a glowing block display); sneak-turning the key disarms; then `Craters.detonate` and a flash to players within 1,024 blocks |
+| `nuke/MushroomCloud` | `EntityNukeTorex` | no model: client particles on a budget of 48 a tick, falling with distance to none past eight radii; stem, cap and ground ring; not saved |
+| `nuke/NukeRegistry` | `ModBlocks`, `ModItems` | the devices, HEU slug, Po-Be initiator, plutonium pit, arming key, the cloud entity |
+| `nuke/NukeDeviceGameTest` | | arm, refuse on forbidden ground, count down, crater, cloud |
+
+Alex's Caves' nuclear bomb merges into the gun-type: `recipe_rules/hbm_merges.json` removes its recipe. Placeholder
+art: vanilla textures until the devices and cores are drawn. The sky tint past render distance is not built (#3401).
+
+Not yet: the pack's guard, plume, crater biomes and benchmark (#3401).
 
 ### Cut from upstream (plan § 2)
 

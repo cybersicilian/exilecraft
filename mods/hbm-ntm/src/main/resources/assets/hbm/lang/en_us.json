@@ -95,5 +95,18 @@
   "item.hbm.rbmk_fuel.bred": "%s%% bred",
   "item.hbm.rbmk_fuel.breeds": "Breeder: catches neutrons; comes out as a %s when fully bred",
   "hbm.rbmk.panel.flow.bred": "%d %s, %d%% bred; each becomes a %s",
-  "hbm.hint.process.rbmk_breeder": "Breeder rod: 1. Load it in a fuel column lid beside running fuel. 2. It burns nothing; every neutron it catches breeds it (U-238 any, Th-232 slow only: put graphite between). 3. At 100% bred, take it out (hull under 200 °C): U-238 is a MOX rod, Th-232 an HEU-233 rod. Yield upgrades breed faster."
+  "hbm.hint.process.rbmk_breeder": "Breeder rod: 1. Load it in a fuel column lid beside running fuel. 2. It burns nothing; every neutron it catches breeds it (U-238 any, Th-232 slow only: put graphite between). 3. At 100% bred, take it out (hull under 200 °C): U-238 is a MOX rod, Th-232 an HEU-233 rod. Yield upgrades breed faster.",
+  "block.hbm.nuke_gun_type": "Gun-Type Bomb",
+  "block.hbm.nuke_implosion": "Implosion Bomb",
+  "item.hbm.heu_slug": "HEU Slug",
+  "item.hbm.pobe_initiator": "Po-Be Initiator",
+  "item.hbm.plutonium_pit": "Plutonium Pit",
+  "item.hbm.arming_key": "Arming Key",
+  "entity.hbm.mushroom_cloud": "Mushroom Cloud",
+  "hbm.nuke.loaded": "Core loaded. Turn the arming key to start the countdown.",
+  "hbm.nuke.needs_core": "Load the core first.",
+  "hbm.nuke.wrong_core": "That core is for the other device.",
+  "hbm.nuke.forbidden": "The key won't turn: no crater may fall this close to the world spawn or a Wake Hall.",
+  "hbm.nuke.armed": "Armed: 30 seconds. Sneak and turn the key back to disarm.",
+  "hbm.nuke.disarmed": "Disarmed."
 }

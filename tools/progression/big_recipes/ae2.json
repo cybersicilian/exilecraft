@@ -48,7 +48,7 @@
    ],
    "key": {
     "a": "ae2:smooth_sky_stone_block",
-    "b": "ae2:fluix_crystal",
+    "b": "#c:gems/fluix",
     "c": "ae2:engineering_processor",
     "L": "ae2:logic_processor",
     "d": "#c:nether_stars"

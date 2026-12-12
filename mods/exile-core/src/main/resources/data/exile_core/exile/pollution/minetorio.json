@@ -1,5 +1,5 @@
 {
-  "_comment": "MineTorio's withered leaves, grown by Exile Core's air instead of MineTorio's own tree-killing (pollutionKillsTrees=false; #1146, docs/progression/families/factory-sim.md). Where a chunk's air is at or over wither_pressure (pollution.json), its top leaves turn into these. A dead crown soaks less smoke: 0.4 air a minute, like bare dirt, against living leaves' 1.5 (a block id beats the #minecraft:leaves tag MineTorio puts them in), so a forest under heavy air stops cleaning it. Skipped without MineTorio. Nests (biters played for horror): every loaded biter spawner blights blight_columns random columns within blight_radius each step (leaves wither by the rows above; plants and ground turn by 'blights'), and about once per creep_minutes founds a new nest creep_step blocks toward the strongest polluter within reach_chunks, halting stop_short blocks from it, never within min_spawn_distance of spawn (nestMinDistanceFromSpawn in minetorio-server.toml: keep them equal), player_clearance of a player, 8 blocks of another nest, or where max_nearby nests stand within 48 blocks. MineTorio's own random expansion (nestExpansionMinutes) runs beside it.",
+  "_comment": "MineTorio's withered leaves, grown by Exile Core's air instead of MineTorio's own tree-killing (pollutionKillsTrees=false; #1146, docs/progression/families/factory-sim.md). Where a chunk's air is at or over wither_pressure (pollution.json), its top leaves turn into these. A dead crown soaks less smoke: 0.4 air a minute, like bare dirt, against living leaves' 1.5 (a block id beats the #minecraft:leaves tag MineTorio puts them in), so a forest under heavy air stops cleaning it. Skipped without MineTorio. Nests (biters played for horror): every loaded biter spawner blights blight_columns random columns within blight_radius each step (leaves wither by the rows above; plants and ground turn by 'blights'), and about once per creep_minutes founds a new nest creep_step blocks toward the strongest polluter within reach_chunks, halting stop_short blocks from it, never within min_spawn_distance of spawn (nestMinDistanceFromSpawn in minetorio-server.toml: keep them equal), player_clearance of a player, 8 blocks of another nest, or where max_nearby nests stand within 48 blocks. MineTorio's own random expansion (nestExpansionMinutes) runs beside it. Biters come from the Dissonance (Ian, 2026-12-12; docs/progression/DESIGN-CALLS.md): the biter spawner's own 'blights' win over the global ones and turn the ground round a nest to Exile Frontier's sour ground (mirroring exile_frontier's sours_to.json data map: soil to sour_soil/sour_turf, stone to sour_stone), so the Dissonance spreads from every nest; plants on it are cleared to air (sour ground holds no dead bush). Ids a run lacks are dropped, so without Exile Frontier the ground blights by the global rows (coarse dirt) as before, though plants still clear to air.",
   "requires": [
     "minetorio"
   ],
@@ -37,7 +37,40 @@
       "reach_chunks": 8,
       "min_spawn_distance": 3000,
       "player_clearance": 32,
-      "max_nearby": 6
+      "max_nearby": 6,
+      "blights": {
+        "minecraft:short_grass": "minecraft:air",
+        "minecraft:tall_grass": "minecraft:air",
+        "minecraft:fern": "minecraft:air",
+        "minecraft:large_fern": "minecraft:air",
+        "minecraft:dead_bush": "minecraft:air",
+        "#minecraft:small_flowers": "minecraft:air",
+        "#minecraft:saplings": "minecraft:air",
+        "minecraft:moss_carpet": "minecraft:air",
+        "minecraft:grass_block": "exile_frontier:sour_turf",
+        "minecraft:dirt": "exile_frontier:sour_soil",
+        "minecraft:coarse_dirt": "exile_frontier:sour_soil",
+        "minecraft:podzol": "exile_frontier:sour_turf",
+        "minecraft:rooted_dirt": "exile_frontier:sour_soil",
+        "minecraft:mycelium": "exile_frontier:sour_turf",
+        "minecraft:moss_block": "exile_frontier:sour_turf",
+        "minecraft:mud": "exile_frontier:sour_soil",
+        "minecraft:farmland": "exile_frontier:sour_soil",
+        "minecraft:dirt_path": "exile_frontier:sour_soil",
+        "minecraft:stone": "exile_frontier:sour_stone",
+        "minecraft:granite": "exile_frontier:sour_stone",
+        "minecraft:diorite": "exile_frontier:sour_stone",
+        "minecraft:andesite": "exile_frontier:sour_stone",
+        "minecraft:tuff": "exile_frontier:sour_stone",
+        "minecraft:calcite": "exile_frontier:sour_stone",
+        "minecraft:smooth_basalt": "exile_frontier:sour_stone",
+        "minecraft:cobblestone": "exile_frontier:sour_stone",
+        "minecraft:mossy_cobblestone": "exile_frontier:sour_stone",
+        "minecraft:gravel": "exile_frontier:sour_stone",
+        "create:limestone": "exile_frontier:sour_stone",
+        "quark:shale": "exile_frontier:sour_stone",
+        "bloomingnature:cragstone": "exile_frontier:sour_stone"
+      }
     }
   },
   "blights": {

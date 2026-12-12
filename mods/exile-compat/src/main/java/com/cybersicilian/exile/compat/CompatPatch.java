@@ -34,6 +34,11 @@ public enum CompatPatch {
      */
     SABLE_PLACED_ABOARD(Set.of(), Set.of(), Mods.SABLE, Mods.EXILE_CORE),
     /**
+     * Airships fly through the Welkin's cloud deck: a Sable sub-level that rises to y 293 moves whole into the Welkin
+     * with its crew, and back below 290 ({@code sable.ShipCrossing}, Ian 2026-12-11, #1607).
+     */
+    SABLE_SHIP_CROSSING(Set.of(), Set.of(), Mods.SABLE, "exile_wilderness"),
+    /**
      * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
      * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
      */

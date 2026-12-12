@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "terralith:lush_valley",
+  "features": "exile_wilderness:foreign/valley_deadfall",
+  "step": "vegetal_decoration"
+}

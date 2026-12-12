@@ -1924,10 +1924,7 @@
     {
       "id": "alexscaves:nuclear_bomb",
       "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "alexscaves:nuclear_furnace",

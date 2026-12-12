@@ -19,7 +19,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * nest of the table's {@code nests} rows (MineTorio's biter spawner) blights a few random columns round itself, and
  * now and then founds a new nest a step toward the strongest polluter in reach ({@link NestCreep}). The nests come
  * from the step's one block entity pass ({@link PollutionService}), so nothing ticks per block; with no nest rows (the
- * nests' mod absent) this does nothing.
+ * nests' mod absent) this does nothing. A nest row's own {@code blights} win over the table's: MineTorio's biter
+ * spawner turns the ground round it to Exile Frontier's sour ground (biters come from the Dissonance), by data alone,
+ * so without Frontier those rows drop and the global blight (coarse dirt, dead bushes) runs instead.
  */
 final class NestBlight {
     /** Blocks down a blighted column one sample reaches: a plant, the ground under it, or a crown's top leaves. */
@@ -48,7 +50,11 @@ final class NestBlight {
         }
     }
 
-    /** Blights a nest row's columns: leaves wither, then plants and ground turn by the {@code blights} rows. */
+    /**
+     * Blights a nest row's columns: leaves wither, then plants and ground turn by the row's own {@code blights}, or
+     * failing those the table's global ones (the biter spawner's own rows sour the ground: the Dissonance spreads from
+     * every nest, DESIGN-CALLS 2026-12-12).
+     */
     static void blight(ServerLevel level, BlockPos nest, PollutionTable.Nest row, PollutionTable table) {
         RandomSource rng = level.random;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -64,7 +70,8 @@ final class NestBlight {
                     level.setBlock(pos, dead, Block.UPDATE_CLIENTS); // a dead crown, as the air's withering leaves it
                     continue;
                 }
-                dead = table.blighted(here);
+                dead = row.blighted(here); // the nest's own rows first (the biter spawner's sour the ground)
+                if (dead == null) dead = table.blighted(here);
                 if (dead == null) {
                     if (here.isAir() || here.is(BlockTags.LEAVES)) continue; // through gaps and already-dead leaves
                     break;

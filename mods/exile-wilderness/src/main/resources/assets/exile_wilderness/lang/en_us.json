@@ -826,5 +826,9 @@
   "block.exile_wilderness.ram_trap": "Ram Trap",
   "block.exile_wilderness.hooked_ram_trap": "Hooked Ram Trap",
   "block.exile_wilderness.spill_trap": "Spill Trap",
-  "block.exile_wilderness.conjuring_frame": "Conjuring Frame"
+  "block.exile_wilderness.conjuring_frame": "Conjuring Frame",
+  "exile_wilderness.site.sea_cave": "Sea cave",
+  "exile_wilderness.site.painted_shelter": "Painted shelter",
+  "exile_wilderness.site.frozen_waterfall": "Frozen waterfall",
+  "exile_wilderness.site.bird_cliff": "Bird cliff"
 }

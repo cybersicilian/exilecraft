@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/frozen_waterfall",
+  "features": "exile_wilderness:frozen_waterfall",
+  "step": "local_modifications"
+}

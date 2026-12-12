@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "terralith:scarlet_mountains",
+  "features": "exile_wilderness:foreign/scarlet_tors",
+  "step": "vegetal_decoration"
+}

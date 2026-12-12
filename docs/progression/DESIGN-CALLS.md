@@ -13194,3 +13194,46 @@ Not built yet (uncompiled build, #1607 stays open with the spec); docs/welkin.md
 ## Full biome audit: every biome scored (2026-12-12)
 
 Ian asked to audit every biome for structural, decorative and functional use (docs/biome-audit.md). Calls made: a biome counts as done when it has at least one structure, one feature or air, and one ore, plant or creature *of its own* (in few biomes of its dimension), measured by `tools/worldgen/biome_content`. Variety comes from two set pieces of different landform shapes plus one landmark per biome. Other mods' biomes (Terralith, vanilla) get theirs through generated overrides in datapacks/exile-world that only append (#3403). Broad everywhere modifiers are narrowed to fitting biomes (#3406).
+
+## Biters come from the Dissonance (2026-12-12)
+
+Ian: "it is from the dissonance the biters should originate" and "biter hives etc. should originate as such from
+there". MineTorio's biters and their nests are the Dissonance's (Exile Frontier's Act 2 corruption) brood, not a
+separate plague:
+- **Nests sour the land.** A nest row in Exile Core's pollution table may carry its own `blights`, which win over the
+  table's global ones (`PollutionTable.Nest`, `NestBlight.blight`). The biter spawner's row in
+  `exile_core/exile/pollution/minetorio.json` mirrors Frontier's `sours_to.json`: grass, podzol, mycelium and moss to
+  sour turf, dirt and the other soils to sour soil, stone and its kin to sour stone; the plants on it go (sour ground
+  holds no dead bush). Leaves still wither as before. So the Dissonance spreads from every nest, and every nest that
+  creeps toward a polluter carries it there. Data only: Core never depends on Frontier, and without it the rows drop
+  and the ground takes the old coarse-dirt blight.
+- **Lairs stand on sour turf.** An escaped biter leader's lair (`raid_forces/biters.json`) is laid on
+  `exile_frontier:sour_turf`; `RaidLairs` skips a ground block that isn't registered and keeps the spawner.
+- **Hives come up from below.** The deep Dissonance chasms' arteries end in brood chambers holding biter spawners
+  (Exile Frontier's chasm work, landed separately), so the hives have a source under the sour ground.
+
+## The Dissonance's deep chasms and arteries (2026-12-12)
+
+Ian: "deepen the Dissonance's chasms dramatically to be more like Terraria's chasms, and give way into a crimson like artery system that connects thus to the biter tunnels", and "the color scheme for the dissonance should go amethyst to blood ruby to whatever we're theming for Minetorio's biters". A mechanic of the same kind, in our own palette and blocks:
+
+- **Sour chasms** (`exile_frontier:sour_chasm`, a structure so it can run across chunks; `ChasmShape`, `SourChasmPiece`): a crooked slot 56 to 88 blocks deep, narrowing and drifting sideways as it goes down, about one per 12 chunks of Dissonance. The shallow sour rifts stay as surface cracks.
+- **Arteries:** two or three round tunnels from each chasm floor, 70 to 120 blocks out and down, swelling and pinching like vessels, each ending in a brood chamber.
+- **Colour ramp by depth:** sour stone and shardglass (amethyst) in the upper third, Sour Vein (blood ruby) lit by Vein Bulbs to the floor and along the arteries, Hive Crust with packed mud and bone (the biters' umber) in the chambers. The Vein Bulb's ruby glow is a new kind of glow beside Resonance's blue-white and heat's ember (tools/textures/README.md), allowed for the Dissonance's blood-ruby band only.
+- **Brood chambers:** a nest of MineTorio biter spawners past the Wake ring (acts are soft gates: the chasm's chambers are the first place a player can meet biters, deep down and by choice; nest creep still keeps 3,000 from spawn); from the Outlands (Act 7, Ian's burrow card) a burrow mouth in the chamber floor too, so the arteries join the biter tunnels into the hive. Inside the Wake the chambers are sealed.
+- Water and lava never pour in: a hollow block beside a fluid is lined instead of cut; chasms don't start under water.
+
+### Airships through the deck: built (#1607, 2026-12-11)
+
+Built uncompiled in exile-compat `sable/ShipCrossing` (with `PlotShift` and `ShipCrossingGameTest`). The ship's blocks
+rise above the Welkin's floor because Sable saves plot sections by index: loaded into the Welkin they land 336 higher.
+Agent defaults: scheduled block ticks on a crossing ship are dropped; a ship built above y 655 in the Welkin can't come
+down and stays up; players aboard near the deck carry the scoreboard tag `exile_wilderness.aboard` so `SkyCrossing`
+leaves them to the ship.
+
+### Resonance seeps: the crater's sky stone is the seep, a pump the tap (#2507, 2026-12-11, agent default)
+
+thaumaturgy.md § 2 asked for a seep worldgen feature and a brass tap block. The smallest version needs neither:
+inside a Starfall crater, AE2's sky stone shell has a drain-only Liquid Resonance face, so any Create pump or pipe
+on it is the tap. The cap is per crater (5 mB a tick, 1,000 mB a day, refills each morning), so more pipes don't
+give more. Sky stone outside a crater gives nothing. Options not taken: a new seep block placed by a feature, and a
+brass tap block; either can come later if play wants a visible spigot (it would need a sprite).

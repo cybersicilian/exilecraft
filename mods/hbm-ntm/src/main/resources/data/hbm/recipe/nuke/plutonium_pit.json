@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    "PIP",
+    "TPT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "P": {
+      "tag": "c:dusts/plutonium"
+    },
+    "I": {
+      "item": "hbm:pobe_initiator"
+    }
+  },
+  "result": {
+    "id": "hbm:plutonium_pit",
+    "count": 1
+  }
+}

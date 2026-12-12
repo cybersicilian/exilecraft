@@ -115,9 +115,9 @@ MICRO = {
                 [f"{NS}:obsidian_flows", "terralith:volcanic_crater", "terralith:volcanic_peaks",
                  "terralith:ashen_savanna", "#c:is_badlands"],
                 "a dark crude-oil seep (Oritech crude oil) by the Obsidian Flows and Outlands volcanic edges"),
-    # The second wave (#1671, docs/biome-expansion.md 3g): the rows the existing shapes can make. The rest (sea stack,
-    # sea cave, beaver dam, natural arch, painted shelter, bird cliff, fairy ring, bee tree, frozen waterfall, cut bank,
-    # quicksand flat) need a new shape or placement and are #1671's still.
+    # The second wave (#1671, docs/biome-expansion.md 3g): the rows the existing shapes can make, then the arch, ring
+    # and wet cone, then the cliff faces. Still #1671's: the beaver dam and cut bank (on the drainage plan's streams),
+    # the bee tree (a wild hive with bees) and the quicksand flat (a quicksand block; its caches are the loot thread's).
     "pingo": ("cone", (6, 9), (6, 10), 0, mix(coarse_dirt=3, dirt=2, gravel=1), one("minecraft:packed_ice"), None,
               one("minecraft:snow"), 0.5, 0, False, 120, "hardlands", "local_modifications",
               ["#c:is_snowy_plains", f"{NS}:polygon_tundra", f"{NS}:lichen_woodland", f"{NS}:outwash_plain"],
@@ -154,11 +154,32 @@ MICRO = {
                   ["#c:is_beach", "minecraft:ocean", "minecraft:cold_ocean", "minecraft:lukewarm_ocean",
                    "minecraft:warm_ocean", f"{NS}:shoals", f"{NS}:kelp_forest"],
                   "a lone pillar of rock standing in the shallows, where seabirds nest"),
+    # Set into a cliff face (#1671): CliffShapes finds the steepest face near the chunk's centre that falls `height`,
+    # and places nothing without one. An alcove hollows its foot; a curtain hangs down it (with rim: ledges).
+    "sea_cave": ("alcove", (4, 7), (6, 12), 0, mix(gravel=3, sand=1), one("minecraft:gravel"), WATER, None, 0, 0,
+                 False, 40, None, "local_modifications",
+                 ["minecraft:stony_shore", "#c:is_stony_shores", "#c:is_beach", f"{NS}:black_sand_coast"],
+                 "a cave the sea cut into the cliff's foot, where wreck goods wash in"),
+    "painted_shelter": ("alcove", (3, 5), (6, 12), 0, one("minecraft:coarse_dirt"),
+                        mix(red_terracotta=2, yellow_terracotta=1, white_terracotta=1), None, None, 0, 0.3, False, 150,
+                        None, "local_modifications",
+                        ["#c:is_badlands", "#c:is_mountain_slope", "#c:is_hill", "#c:is_windswept", "#c:is_savanna",
+                         f"{NS}:banded_scarps", f"{NS}:loess_bluffs"],
+                        "an overhang with old ochre paintings on its walls: a line for the Chronicle"),
+    "frozen_waterfall": ("curtain", (2, 4), (10, 20), 0, mix(packed_ice=3, blue_ice=1, ice=1), one("minecraft:packed_ice"),
+                         None, None, 0, 0, False, 60, "hardlands", "local_modifications",
+                         ["minecraft:frozen_peaks", "minecraft:jagged_peaks", "minecraft:snowy_slopes", "#c:is_snowy",
+                          f"{NS}:ice_shelf"],
+                         "a waterfall frozen down a cliff: clear ice to cut for building and cold storage"),
+    "bird_cliff": ("curtain", (4, 7), (12, 24), 3, mix(stone=2, calcite=1), one("alexscaves:guano_block"), None,
+                   one("alexscaves:guano_layer"), 0.5, 0.15, False, 40, None, "local_modifications",
+                   ["minecraft:stony_shore", "#c:is_stony_shores", f"{NS}:black_sand_coast"],
+                   "a sea cliff of nesting ledges white with guano, for saltpetre"),
 }
 # Microbiomes that stand in water up to this deep (the rest only on dry ground).
-WET = {"sea_stack": 10}
+WET = {"sea_stack": 10, "sea_cave": 4}
 # Microbiomes whose fluid or block comes from an optional mod: guard their features and biome modifiers with mod_loaded.
-MODS = {"tar_pit": "oritech"}
+MODS = {"tar_pit": "oritech", "bird_cliff": "alexscaves"}
 # Pools placed from the drainage plan (#1580, #1582; Ian's rule that every water joins the Boundary Seas), not by chance:
 # exile_wilderness:plan_water gives each headwater's spring a few blocks up the slope from where its stream rises (a
 # spring head at every named stream's source; in cold country past the Settling a warm pool on it, one source in the

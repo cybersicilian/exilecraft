@@ -69,7 +69,11 @@
         "whale_fall": ["%s Bones", "%s Whalebone", "%s Ribs"],
         "natural_arch": ["%s Arch", "%s Bridge", "%s Eye"],
         "fairy_ring": ["%s Ring", "%s Dance", "%s Round"],
-        "sea_stack": ["%s Stack", "%s Stump", "Old Man of %s"]
+        "sea_stack": ["%s Stack", "%s Stump", "Old Man of %s"],
+        "sea_cave": ["%s Hole", "%s Cove Cave", "%s Zawn"],
+        "painted_shelter": ["%s Shelter", "%s Painted Rock", "%s Hand Cave"],
+        "frozen_waterfall": ["%s Icefall", "%s Frozen Force", "%s Glassfall"],
+        "bird_cliff": ["%s Noup", "%s Bird Rock", "%s Gull Cliff"]
       }
     },
     "starwatch": {
