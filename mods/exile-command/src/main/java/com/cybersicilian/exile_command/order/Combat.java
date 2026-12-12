@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -133,8 +134,14 @@ final class Combat {
     }
 
     void walk(BlockPos to) {
+        double pace = Commanding.pace(mob, SPEED);
         if (repath <= 0 || mob.getNavigation().isDone()) {
-            mob.getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, Commanding.pace(mob, SPEED));
+            if (near(to, 2.0)) {
+                mob.getMoveControl().setWantedPosition(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, pace);
+                return;
+            }
+            Path path = mob.getNavigation().createPath(to, 0);
+            if (path != null) mob.getNavigation().moveTo(path, pace);
             repath = 20;
         }
     }
