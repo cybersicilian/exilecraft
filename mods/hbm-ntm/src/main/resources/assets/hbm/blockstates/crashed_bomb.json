@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/crashed_bomb"
+    },
+    "facing=east": {
+      "model": "hbm:block/crashed_bomb",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/crashed_bomb",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/crashed_bomb",
+      "y": 270
+    }
+  }
+}

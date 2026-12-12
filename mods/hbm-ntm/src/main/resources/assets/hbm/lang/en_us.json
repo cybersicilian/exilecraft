@@ -135,5 +135,9 @@
   "hbm.launch_pad.no_power": "Not enough power.",
   "hbm.launch_pad.forbidden": "No strike may fall there.",
   "hbm.abm.status": "%s interceptors, %s kFE. Watching.",
-  "hbm.abm.blind": "%s interceptors, %s kFE. Blind: set a radar within 3 blocks."
+  "hbm.abm.blind": "%s interceptors, %s kFE. Blind: set a radar within 3 blocks.",
+  "block.hbm.crashed_bomb": "Crashed Bomb",
+  "block.hbm.trinitite": "Trinitite",
+  "hbm.crashed_bomb.cut": "Wire cut (%s of %s). Keep low and steady.",
+  "hbm.crashed_bomb.defused": "Defused. It comes apart for parts."
 }

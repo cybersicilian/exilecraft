@@ -162,6 +162,17 @@ and side (#3190) are drawn too, by `tools/textures/block_faces.py` (sheets `bloc
 
 NTM's CIWS (`TurretHoward`) is not ported (DESIGN-CALLS "Invasions system lane" 2). Placeholder art: vanilla textures.
 
+### Slice 7, first part (2026-12-11, #2529): what the found places hold
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `place/CrashedBomb` (`hbm:crashed_bomb`) | `BlockCrashedBomb`, `TileEntityCrashedBomb` | no GUI or defuser item: three wires cut with shears while crouched (a block-state counter); a standing cut or a pickaxe sets it off (a TNT-sized blast and a spill of 60 through `ContaminationSink`). Defused, it gives `hbm:gameplay/crashed_bomb` |
+| `place/Trinitite` (`hbm:trinitite`) | `ModBlocks.sellafield`-style hot ground, trinitite ore | a random-ticking glass that keeps its chunk at 20 contamination (worldgen places blocks without updates, so the tick seeds it) |
+| `place/PlaceGameTest` | | defuse, set off, trinitite's floor |
+
+The missile silo and the atomic test range themselves are not built yet: structure templates through
+`docs/structures-from-models.md` (#2529). Placeholder art: vanilla textures.
+
 ## Build and test
 
 One ModDevGradle project in the house pattern of `mods/clay-soldiers` (Java 21, NeoForge 21.1.267, Parchment

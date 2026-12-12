@@ -13289,3 +13289,14 @@ Each is marked "default, Ian may overrule"; change any of them by editing the fi
    passing over to somewhere else is let go. Radar within 3 blocks, 10 kFE and one interceptor a shot.
 6. **The great circle is the overworld's** (Exile Core `HbmFlightPath`, the azimuthal-equidistant globe round the
    Foundry); other dimensions fly straight.
+
+## HBM slice 7: the crashed bomb and trinitite (#2529, agent defaults, 2026-12-11)
+
+1. **Defusing is a verb, not a roll:** three wires cut with shears while crouched. A standing cut, or a pickaxe before
+   the last wire, sets it off (a TNT-sized blast and a spill of old contamination). No defuser item and no GUI.
+2. **The parts** are iron, TNT and an arming key (`hbm:gameplay/crashed_bomb`, a loot table the pack's drop rules can
+   override); the core is long spent, so no HEU or plutonium comes out.
+3. **The test range is hot from trinitite**, its ground: each block keeps its chunk at 20 contamination (a crater's
+   ground zero takes 400), so a Geiger counter reads the range before players make fallout.
+4. The Bomb Squad perk has no hook yet (its `deferred.json` row); a defusal could award its XP through a port seam
+   later.

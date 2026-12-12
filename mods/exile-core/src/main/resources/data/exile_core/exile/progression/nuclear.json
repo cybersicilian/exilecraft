@@ -3625,6 +3625,11 @@
       "level": 55
     },
     {
+      "id": "hbm:crashed_bomb",
+      "act": 8,
+      "change": "keep"
+    },
+    {
       "id": "hbm:depleted_uranium",
       "act": 8,
       "change": "keep",
@@ -3877,6 +3882,11 @@
     },
     {
       "id": "hbm:strategic_missile",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "hbm:trinitite",
       "act": 8,
       "change": "keep"
     },
