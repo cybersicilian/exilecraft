@@ -17,7 +17,7 @@
   "ledge_hang": "a steel carabiner clip with a red gate and a short rope loop",
   "shimmy": "a red crab with raised claws and stubby legs",
   "mountaineer": "an iron ice axe with a wooden shaft and a blue leather grip",
-  "combat_roll": "a brown armadillo curled into a tight round ball with grey plates",
+  "combat_roll": "a round brown leather ball with stitched seams",
   "wall_kick": "a grey stone brick with a diagonal crack and a puff of dust",
   "air_turn": "a blue paper kite with a long red tail",
   "flip": "a green frog mid-leap with its legs stretched out",
@@ -82,7 +82,7 @@
   "weak_spot": "a round straw target disc with a single bright red bullseye dot",
   "arc_shot": "a curved yellow wooden longbow bent into a bold arc with a white string",
   "piercing": "a long iron arrowhead with a steel shaft and red fletching",
-  "deadeye": "a polished brass monocle lens on a short chain with a gold rim",
+  "deadeye": "a round red and white archery target with one arrow in its centre",
   "quick_draw": "a leather arrow quiver with a brown strap and three bright feather tips",
   "split_shot": "a forked wooden arrow shaft splitting into two iron tips with green fletching",
   "rain": "a dark grey storm cloud dropping three blue raindrops",
@@ -137,7 +137,7 @@
   "shaped_charge": "a red tin wedge-shaped charge with a copper nozzle tip"
  },
  "bounty_hunting": {
-  "description": "a brass-rimmed monocle with a glinting lens and a thin gold chain",
+  "description": "a torn parchment poster with a charcoal sketch of a face and a red pin, no letters",
   "manacles": "a pair of iron shackles joined by a short chain",
   "stakeout": "a small wooden camp stool with a brown leather seat",
   "no_escape": "an iron bear trap with open jagged jaws and a steel chain",
@@ -151,7 +151,7 @@
   "don_t_look_away": "a red wax candle with a bright flame in an iron holder"
  },
  "bribery": {
-  "no_hard_feelings": "a white dove carrying a green olive branch",
+  "no_hard_feelings": "a short stack of gold coins tied with a white ribbon",
   "iou": "a rolled parchment scroll sealed with a blob of red wax",
   "hush_money": "a fat brown leather coin pouch with a gold drawstring",
   "wave_through": "a red and white striped wooden barrier pole on an iron post",
@@ -174,7 +174,7 @@
  "caravaneering": {
   "load_check": "a small wooden cart loaded with brown sacks and two wheels",
   "spare_wheel": "a spoked wooden wheel with an iron rim",
-  "fair_share": "a brass balance scale with two hanging pans",
+  "fair_share": "a round wheel of yellow cheese cut into two equal halves",
   "ambush_sense": "a rusty iron caltrop, a spiked ball with four points",
   "partner": "a gold signet ring with a red stone"
  },
@@ -203,7 +203,7 @@
   "cut_the_deck": "a small pair of silver scissors with red handles",
   "trade_cards": "a brown leather card wallet with a gold snap",
   "palm": "a single gold-edged playing card with a blue back",
-  "next_card": "a brass pocket watch with a white face and a chain",
+  "next_card": "a brass card-dealing shoe with one card sliding out of its mouth",
   "field_shuffle": "a fan of five cream playing cards with red backs",
   "reprise": "a round brass music box with a small crank handle",
   "grand_deck": "a thick stack of gold-edged cards bound with a leather strap"
@@ -223,7 +223,7 @@
   "trip": "a banana-yellow peel with a brown tip lying curled flat",
   "fumble": "an iron pickaxe tumbling end over end, its wooden handle up",
   "stop_drop_and_roll": "a wooden barrel on its side with a blue water-wave band",
-  "chain_of_events": "a row of five red wooden dominoes in a toppling slant",
+  "chain_of_events": "a cracked blue and white china plate",
   "disaster_magnet": "a red horseshoe-shaped iron magnet with silver tips and little sparks"
  },
  "coaching": {
@@ -248,11 +248,11 @@
   "master_at_arms": "a steel halberd with a long shaft and a blue tassel"
  },
  "commanding": {
-  "double_time": "a small bronze whistle on a red cord",
+  "double_time": "a small red marching drum with two crossed wooden drumsticks",
   "steady_ranks": "a tall rectangular wooden shield with an iron rim",
   "pay_parade": "a gold-trimmed brown wooden payroll chest with a brass lock",
   "second_wind": "a round loaf of bread with a golden crust",
-  "not_today": "a golden four-leaf clover charm"
+  "not_today": "a battered red banner on a short wooden pole"
  },
  "construction": {
   "joinery": "two interlocking pale oak blocks joined by a dovetail",
@@ -317,7 +317,7 @@
   "bad_luck_charm": "a black rabbit's foot charm on a chain with a red bead",
   "pass_it_on": "a short ebony baton with a purple cord",
   "hexed_ground": "a dark stone paving block with a glowing purple crack",
-  "mirror_curse": "a two-sided silver boomerang with a purple glow",
+  "mirror_curse": "a round silver hand mirror with cracked glass and a purple glow",
   "thirteen": "a bone six-sided die with red dots"
  },
  "cybernetics": {
@@ -329,7 +329,7 @@
  },
  "deep_breaths": {
   "wet_rag": "a knotted grey rag with blue water drops",
-  "smoke_sight": "a gold monocle with a thin chain",
+  "smoke_sight": "a leather gas mask with two round green glass eyes",
   "fan_it_out": "a folding red paper hand fan with gold ribs",
   "share_a_breath": "a pair of leather bellows with a brass nozzle",
   "blow_it_back": "a long wooden blowgun with a green feathered dart"
@@ -433,7 +433,7 @@
   "field_notes": "a leather-bound pocket journal with a green ribbon bookmark",
   "naturalist": "a tall wicker specimen basket with a green fern leaf sticking out",
   "monster_lore": "a bone tablet etched with a fanged jaw and a red gem eye",
-  "calls_and_lures": "a carved wooden bird whistle with a blue feather tied on",
+  "calls_and_lures": "a carved wooden duck decoy, brown with a green head",
   "blaze_trail": "a hand axe with a wooden shaft and a notched yellow chip of bark",
   "map_sense": "a folded square map with a wax seal and tiny glowing blue runes",
   "echo_runner": "a conch shell in pearl pink with a gold rim",
@@ -566,13 +566,13 @@
  "getting_ambushed": {
   "check_corners": "a brass periscope tube with two elbow bends",
   "back_to_the_wall": "a large wooden tower shield with iron studs",
-  "counter_ambush": "a steel bear trap with jagged open jaws",
+  "counter_ambush": "a small brass bell hanging from a taut red tripwire",
   "jumpy": "a grey rabbit sitting upright with ears raised",
   "i_knew_it": "a brass alarm gong disc hung in a wooden frame"
  },
  "getting_lost": {
   "bushwhack": "a curved steel machete with a green wrapped handle",
-  "asking_for_directions": "a wooden signpost with two pointed arms and a white post",
+  "asking_for_directions": "a brass weather vane arrow on a short rod",
   "lucky_find": "a four-leaf green clover on a short stem with a gold coin",
   "feral": "a brown wolf-tooth necklace on a leather cord with a red bead",
   "trail_gone_cold": "a smooth grey river stone with a blue stream ripple pattern"
@@ -595,12 +595,12 @@
   "eavesdrop": "a brass ear trumpet with a wide flared bell",
   "name_drop": "a gold pin brooch with a green gem",
   "tall_tales": "a long white quill pen beside a blue ink pot",
-  "snitch": "a silver whistle with a short chain",
+  "snitch": "a folded paper note sealed with a red wax blob",
   "spin_doctor": "a wooden spinning top with red stripes"
  },
  "grave_robbing": {
   "quiet_spade": "a narrow spade with a black iron blade wrapped in grey cloth",
-  "witching_hour": "a pale yellow crescent moon charm with a silver chain",
+  "witching_hour": "a rusty iron spade with a cracked wooden handle and a clump of earth",
   "fill_it_in": "a small mound of dark earth with a little wooden cross stuck in it",
   "restless_help": "a bone-white skeletal arm rising out of a brown dirt mound, green glow at the wrist",
   "let_them_lie": "a round stone sarcophagus lid with an iron lock band"
@@ -620,7 +620,7 @@
   "last_round": "a single brass bullet with a copper tip and a red base",
   "rest": "a tall wooden forked rifle rest stick with a leather top",
   "windage": "a small blue cloth windsock on an iron pole with a white stripe",
-  "crippling_shot": "a steel bear trap with open jagged teeth and a chain",
+  "crippling_shot": "a chain shot: two black iron balls joined by a short chain",
   "through_and_through": "a long drilled iron bolt with a spiral steel thread",
   "one_shot": "a long sniper rifle with a brass scope and a walnut stock",
   "hip_brace": "a broad leather shoulder harness with brass buckles and a metal hook",
@@ -654,14 +654,14 @@
   "mad_hatter": "a tall lopsided purple witch hat with a yellow buckle"
  },
  "helm": {
-  "steady_deck": "a black iron ship anchor with a coil of rope",
+  "steady_deck": "a wooden ship's wheel with brass caps on its spokes",
   "ice_run": "a steel ice skate with a brown boot and a bright blade",
   "man_overboard": "an orange and white lifebuoy ring with a rope",
   "hard_about": "a wooden ship wheel with a brass hub and eight spokes",
   "dark_running": "a small black triangular sail on a grey mast"
  },
  "highway_robbery": {
-  "lie_in_wait": "a cupped bronze ear trumpet with a wooden mouthpiece",
+  "lie_in_wait": "a dark green hooded cloak folded with its hood up",
   "spook_the_horses": "a brown clay flask of red pepper powder with a small cork",
   "toll_collector": "a wooden arrow-shaped toll signboard with a gold coin nailed to it",
   "over_the_hedge": "a dense green hedge bush shaped like a rounded block with a small red berry",
@@ -669,7 +669,7 @@
  },
  "history": {
   "ground_sense": "a forked wooden dowsing rod with a leather-wrapped handle",
-  "oral_history": "a flared brass ear trumpet",
+  "oral_history": "a wooden talking stick carved with rings and a white feather tied at its top",
   "annalist": "a white feather quill standing in a brass inkwell",
   "cold_trail": "a tan clay tablet with a footprint pressed into it",
   "lecture": "a wooden lectern with a slanted top and a green cloth"
@@ -770,7 +770,7 @@
   "coffee_run": "a brown clay coffee mug with a curl of white steam",
   "phantom_bait": "a ragged translucent blue-grey wing membrane",
   "zombie_walk": "a green chunk of rotten flesh with a bone stub",
-  "witching_hour": "a brass twin-bell alarm clock with black hands",
+  "witching_hour": "a brown owl with wide yellow eyes",
   "up_all_night": "a small brown owl with large yellow eyes"
  },
  "intimidation": {
@@ -819,7 +819,7 @@
   "tastes_like_victory": "a red swirled lollipop on a white stick"
  },
  "linguistics": {
-  "good_ear": "a curved brass ear trumpet",
+  "good_ear": "a black rubber stethoscope with a silver chest piece",
   "interpreter": "a white parrot with a yellow crest on a wooden perch",
   "marginalia": "a slim blue notebook with leather corners and a ribbon bookmark",
   "cognates": "a plain grey clay tablet with a few cut grooves",
@@ -834,10 +834,10 @@
  },
  "logging": {
   "timber": "a red-handled iron felling axe with a bright edge",
-  "limbing": "a bundle of kindling sticks tied with twine",
+  "limbing": "a lopped pine branch with its twigs cut short",
   "notch": "a short log with a V-shaped cut showing orange heartwood",
   "crown_drop": "a round green leaf crown holding a twig nest with blue eggs",
-  "domino": "three upright wooden dominoes tilting in a row, with plain dots",
+  "domino": "an upright wooden log with a wedge-shaped notch cut in its side",
   "stump_puller": "a heavy iron chain with a grab hook",
   "lumberlord": "a giant double-bit axe with a golden head",
   "sawdust": "a small burlap bag of pale wood sawdust",
@@ -860,7 +860,7 @@
   "consolidate": "a pair of nested wooden crates joined by a steel band",
   "milk_run": "a tin milk can with a handle and a yellow tag",
   "cross_dock": "a wooden two-way crossroads fork sign with white arrows painted on it",
-  "just_in_time": "a small brass pocket watch with a blue enamel face"
+  "just_in_time": "a brass hourglass with almost all its sand in the lower bulb"
  },
  "looting": {
   "quick_hands": "a leather work glove with cut fingertips and a brass snap",
@@ -872,14 +872,14 @@
  "lying": {
   "wasn_t_me": "a broken blue clay vase with a jagged top",
   "tall_tale": "a large silver fish with a wide tail and blue back",
-  "lost_my_way": "a wooden fork signpost with two blank boards",
+  "lost_my_way": "a brass compass with a bent red needle",
   "seeds_of_doubt": "a white dandelion seed head",
   "word_of_honour": "a gold wax seal stamp with a wooden handle"
  },
  "magic": {
   "prickle": "a spiky purple thistle flower on a green stem",
   "fine_print": "a folded paper letter sealed with blue wax",
-  "backlash": "a coiled steel spring with a purple glow",
+  "backlash": "a cracked purple crystal shard with a bright white split",
   "shed": "a pale curled snakeskin shed",
   "unbind": "an open pair of silver shears with a purple thread between the blades",
   "counterspell": "a purple spell bolt broken in two pieces with a silver ring around the break",
@@ -931,7 +931,7 @@
  },
  "napping": {
   "catnap": "a plush white pillow with blue trim",
-  "sleep_talk": "a blue crescent moon with a small gold star",
+  "sleep_talk": "a blue nightcap with a white pompom",
   "well_rested": "a golden sun disc with short rays",
   "early_bird": "a brass twin-bell alarm clock with a red hand",
   "dream_walk": "a dream catcher hoop with a web and two feathers"
@@ -952,7 +952,7 @@
   "field_notes": "a thin tan notebook with a brown ribbon and a single pencil",
   "tells": "a red-handled round hand fan with a white feather trim",
   "weak_spot": "a plain steel pointer rod with a glowing red tip",
-  "appraiser": "a small brass balance scale with two gold pans",
+  "appraiser": "a jeweller's loupe: a short black tube with a glinting glass lens",
   "long_look": "a tall wooden periscope tube with two angled brass mirrors"
  },
  "overachiever": {
@@ -1044,7 +1044,7 @@
  },
  "programming": {
   "rubber_duck": "a yellow rubber duck with an orange beak",
-  "watchdog": "a brass alarm clock with two bells on top",
+  "watchdog": "a small brass clockwork dog with a winding key in its back",
   "turtle_recall": "a green turtle with an iron plate on its shell",
   "puppet_show": "a wooden marionette on a crossbar with strings",
   "remote_hands": "a brass remote control box with a red lever and a cable"
@@ -1103,12 +1103,12 @@
   "grab_bag": "a patchwork cloth bag with a drawstring and bright patches",
   "junk_sense": "a dented grey tin can with a rusty rim",
   "pawn": "three gold balls hanging from a brass bracket",
-  "jackpot": "a four-leaf clover with a gold coin"
+  "jackpot": "a small open wooden chest spilling gold coins"
  },
  "running_away": {
   "distraction": "a juicy red ham bone with a brown meaty end",
   "play_dead": "a small grey possum with a stiff tail lying belly-up",
-  "scream": "a brass whistle with a red cord and a puff of white sound",
+  "scream": "a brown running shoe with small white wings at the heel",
   "not_the_fastest": "a pair of running sneakers in white with blue laces",
   "live_to_run_again": "a rabbit's foot charm with brown fur and a gold chain"
  },
@@ -1116,7 +1116,7 @@
   "quiet_gate": "a small iron gate latch bolt wrapped in grey felt",
   "hush": "a leather muzzle noseband with a brass buckle",
   "hide_in_the_herd": "a brown and white cow standing side-on",
-  "horse_thief": "a rusty iron grappling hook with a rope",
+  "horse_thief": "a coiled tan rope lasso with a running loop",
   "long_rope": "a coiled yellow hemp lasso with an open loop"
  },
  "salvage": {
@@ -1232,7 +1232,7 @@
  "sneaking": {
   "soft_feet": "a soft grey wool sock with a plain brown sole",
   "distraction": "a smooth round grey throwing pebble with a small white tail ripple",
-  "cling": "a small iron grappling hook with a coiled brown rope",
+  "cling": "an iron climbing claw with four hooked spikes on a leather band",
   "tail": "a dark hooded cloak with a thin red thread trailing behind",
   "vanish": "a round purple smoke bomb with a short black fuse"
  },
@@ -1259,12 +1259,12 @@
   "hold_the_thought": "a purple pointed wizard hat with a gold star band",
   "read_it": "a blue crystal ball on a gold stand",
   "drink_it_in": "a blue glowing teardrop gem pendant on a thin chain",
-  "return_to_sender": "a curved wooden boomerang with a red stripe",
+  "return_to_sender": "a sealed brown envelope with a red curved-arrow stamp",
   "dead_air": "a glass bell jar dome on a wooden base"
  },
  "spelunking": {
   "glow_smear": "a clump of glowing cyan lichen on a grey stone slab",
-  "cave_ears": "a brass ear trumpet with a wide flared bell and a blue band",
+  "cave_ears": "a large pointed bat's ear, grey with a pink inside",
   "stalactite_drop": "a pointed brown dripstone stalactite with a hanging drip",
   "cave_in": "a wooden mine support beam cracked under a grey rock pile",
   "deep_dweller": "a pale blind cave salamander with white skin and pink gills"
@@ -1280,7 +1280,7 @@
   "steady": "a brass spirit level with a green bubble",
   "moss": "a rounded grey stone covered in thick green moss",
   "waiting_game": "a brown garden snail with a spiral shell",
-  "coiled": "a coiled iron spring",
+  "coiled": "a green snake coiled and ready to strike",
   "immovable_object": "a heavy black iron weight with a ring handle"
  },
  "stargazing": {
@@ -1303,7 +1303,7 @@
   "baton_mark": "a leather whip with a braided handle and a red tag",
   "swap": "two meshing brass gears",
   "orchestra": "a squat stone golem with copper joints and a glowing blue slit",
-  "rewind": "an open brass pocket watch on a chain",
+  "rewind": "a black gramophone record with a red centre label",
   "custom_chassis": "a copper chassis box with a blue socket and rivets",
   "spotter": "a copper dish antenna with a red dot",
   "salvage": "a red and silver bar magnet",
@@ -1335,7 +1335,7 @@
   "tanning_pits": "a stretched brown hide on a round wooden drying frame",
   "tooling": "a leather belt with a stamped pattern and a brass buckle",
   "quivers": "a long brown fabric tube with a flap lid and red-fletched arrows poking out",
-  "saddler": "a brown leather saddle with silver stirrups and a red blanket",
+  "saddler": "a steel saddler's awl with a round wooden handle and a waxed yellow thread",
   "hidebound": "a thick leather-bound beast hide scroll with a stitched claw print",
   "bedroll": "a short rolled-up green bedroll tied with a rope and a pillow end",
   "tents": "a small triangular canvas tent in tan with a red door flap",
@@ -1407,7 +1407,7 @@
  },
  "under_pressure": {
   "equalise": "a small brass pressure gauge with a red needle",
-  "trench_legs": "a heavy iron anchor with a rope loop",
+  "trench_legs": "a brass diving helmet with round glass ports",
   "pass_the_air": "a brass air tank with a red valve",
   "tremor": "a small blue whale with a pale belly",
   "pop_the_cork": "a round red and white float buoy"
@@ -1434,7 +1434,7 @@
   "wall_crawl": "a pale gecko with round sticky toe pads",
   "shroud": "a black parasol with a red lace edge",
   "fade": "a grey moth with dusty wings",
-  "lord_of_night": "a silver crescent moon with a purple gem"
+  "lord_of_night": "a high-collared black cape with a blood-red lining"
  },
  "vandalism": {
   "brick_through_the_window": "a red clay brick with a few shattered shards of glass beside it",
@@ -1478,7 +1478,7 @@
   "keep_back": "a long ash spear with a steel head and a red tassel",
   "pole_vault": "a long straight wooden pole with an iron end cap",
   "brace": "a boar spear with a crossbar below the blade",
-  "mounted": "a leather horse saddle with iron stirrups",
+  "mounted": "an iron stirrup on a brown leather strap",
   "pin": "a steel pike with a two-pronged fork tip",
   "charge": "a jousting lance with a red and white striped pennant",
   "dragoon": "a steel winged helmet with a white wing"
@@ -1505,11 +1505,11 @@
  "werewolf": {
   "scent_trail": "a white bone with gnawed knobbed ends",
   "pounce": "a large grey wolf leaping with open paws",
-  "hamstring": "a steel bear trap with jagged jaws",
+  "hamstring": "a long curved grey wolf claw with a red tip",
   "run_them_down": "a brown rabbit running with ears back",
   "apex": "a long curved white fang",
   "wolf_kin": "a small grey wolf pup sitting",
-  "alphas_call": "a carved bone whistle on a leather cord",
+  "alphas_call": "a grey wolf's head raised in a howl, ears laid back",
   "moonsworn": "a full yellow moon disc with grey craters",
   "pack_tactics": "a rolled grey fur pelt tied with leather",
   "lord_of_the_hunt": "a black iron spiked crown",

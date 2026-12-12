@@ -27,17 +27,17 @@ QUEUE = ROOT / "docs/art/queue.json"
 OUT = ROOT / "docs/art/queue.md"
 PLAN = ROOT / "docs/progression/plan-100.csv"
 SYSTEMS = ROOT / "docs/systems"
-DRAFT_DIRS = ("tools/textures/item_drafts", "tools/textures/block_drafts")
+DRAFT_DIRS = ("tools/textures/item_drafts", "tools/textures/block_drafts", "tools/skills/icons/whole_drafts/perks")
 ISSUE = re.compile(r"#(\d{3,5})\b")
 SEGMENT = re.compile(r";|\. |\), ")
 ARTY = re.compile(r"\bart\b|\bsprites?\b|\bArt\b", re.I)
 WAVES = {0: "Checks and calls (no drawing)", 1: "Item icon sheets", 2: "Block faces and texture sheets",
          3: "Formed models (cuboids on wave 2's sheets)", 4: "Creatures, skins and townsfolk",
-         5: "Boss art (after #2725's size call)", 6: "Large runs: parts library, scenes, music",
+         5: "Boss art, every skin layer 1024x1024 (#2725 ruled)", 6: "Large runs: parts library, scenes, music",
          9: "Not ours or already done"}
 URL = "https://github.com/cybersicilian/exilecraft/issues/"
 
-Entry = dict  # one queue.json entry: id, wave, issues, title, pipeline, draws, owner, status, optional match/prompt/cells/after
+Entry = dict  # one queue.json entry: id, wave, issues, title, pipeline, draws, owner, status, optional match/prompts/cells/after (prompts and cells are lists of paths)
 
 
 def plan_rows() -> list[dict[str, str]]:
@@ -92,7 +92,7 @@ def gaps(entries: list[Entry]) -> list[str]:
     """missing_art.py's gaps that no entry's cells list will draw."""
     run = subprocess.run([sys.executable, str(ROOT / "tools/textures/missing_art.py")], cwd=ROOT,
                          capture_output=True, text=True)
-    covered = {c[0] for e in entries if e.get("cells") for c in json.loads((ROOT / e["cells"]).read_text())}
+    covered = {c[0] for e in entries for f in e.get("cells", []) for c in json.loads((ROOT / f).read_text())}
     out = []
     for line in run.stdout.splitlines():
         kind, _, rest = line.partition(": ")
@@ -147,10 +147,15 @@ def render() -> tuple[str, list[str]]:
         "",
         "1. Draw the staged item sheets (Codex, command sandbox off): "
         "`tools/textures/item_drafts/draft.sh " + " ".join(
-            e["prompt"].split("/")[-1][: -len("_prompt.txt")] for e in ordered if e.get("prompt")) + "`.",
+            Path(p).name[: -len("_prompt.txt")] for e in ordered for p in e.get("prompts", [])
+            if p.startswith("tools/textures/item_drafts/")) + "`; the perk sheets: "
+        "`python3 tools/skills/icons/perk_sheets.py draw` (it draws only sheets with no draft).",
         "2. Bind and fit each: `python3 tools/textures/item_drafts_bind.py NAME 5 tools/textures/item_drafts/NAME_cells.json`, "
-        "then `python3 tools/textures/item_drafts.py` and `--sheet /tmp/NAME.png` to look before and after at 1x.",
-        "3. Point each stand-in model at its new texture, rerun `tools/textures/missing_art.py` (it should lose those lines), "
+        "then `python3 tools/textures/item_drafts.py` and `--sheet /tmp/NAME.png` to look before and after at 1x. "
+        "Perks: `python3 tools/textures/whole_icons.py tools/skills/icons/whole_drafts/perks tools/skills/icons/whole`, "
+        "then `python3 tools/skills/skill_icons.py && python3 tools/skills/skill_icons.py --check` (a later sheet's "
+        "drawing replaces an earlier one's, so perks_42 and perks_43 supersede the 44 rewritten perks' old cells).",
+        "3. Point each stand-in model at its new texture (room glyphs and trophy parts need no model: RoomGlyphs and Tinkers find them by path), rerun `tools/textures/missing_art.py` (it should lose those lines), "
         "land, and set the entry's status here.",
         "4. Then work down the waves: write the next prompt, draw, fit, look. A set is redrawn whole or left alone.",
         "",
@@ -163,7 +168,7 @@ def render() -> tuple[str, list[str]]:
                   "| # | Entry | Issues | Pipeline | Calls | Prompt | Owner | Status | Asked by |",
                   "|---|-------|--------|----------|-------|--------|-------|--------|----------|"]
         for i, e in enumerate([e for e in ordered if e["wave"] == wave], 1):
-            prompt = f"`{e['prompt'].split('/')[-1]}`" if e.get("prompt") else "-"
+            prompt = ", ".join(f"`{Path(p).name}`" for p in e.get("prompts", [])) or "-"
             asked = sorted(set(rows_by.get(e["id"], []))) + [f"systems/{d}" for d in docs_by.get(e["id"], [])]
             status = e["status"] + (f". After: {e['after']}" if e.get("after") else "")
             lines.append(f"| {wave}.{i} | {e['title']} | {issue_links(e['issues'])} | {e['pipeline']} | {e['draws']} "
