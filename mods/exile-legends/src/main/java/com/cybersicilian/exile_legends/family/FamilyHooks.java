@@ -190,20 +190,21 @@ public final class FamilyHooks implements TownEvents.Listener {
         data.tree.member(them, theirName, true);
         Optional<String> no = FamilyRules.refusesPlayers(me, them, data.tree);
         if (no.isPresent()) {
-            player.sendSystemMessage(Component.translatable("exile_legends.family.ring." + no.get(), theirName));
+            Cue.no(player, other, "already_married".equals(no.get()) ? Why.DONE : Why.TURNED);
+            Cue.overheard(player, other, Component.translatable("exile_legends.family.ring." + no.get(), theirName));
             return;
         }
         long now = server.overworld().getGameTime();
         OFFERS.expire(now);
         if (OFFERS.offer(me, them, now) == RingOffers.Answer.OFFERED) {
-            player.sendSystemMessage(Component.translatable("exile_legends.family.ring.offered", theirName));
-            other.sendSystemMessage(Component.translatable("exile_legends.family.ring.asked", myName));
+            Cue.overheard(player, player, Component.translatable("exile_legends.family.ring.offered", theirName));
+            Cue.overheard(other, player, Component.translatable("exile_legends.family.ring.asked", myName));
             return;
         }
         data.tree.marry(me, them);
         if (!player.getAbilities().instabuild) player.getMainHandItem().shrink(1);
-        player.sendSystemMessage(Component.translatable("exile_legends.family.ring.wed", theirName));
-        other.sendSystemMessage(Component.translatable("exile_legends.family.ring.wed", myName));
+        Cue.say(player, Component.translatable("exile_legends.family.ring.wed", theirName));
+        Cue.say(other, Component.translatable("exile_legends.family.ring.wed", myName));
         for (ServerPlayer p : List.of(player, other)) {
             p.serverLevel().sendParticles(ParticleTypes.HEART, p.getX(), p.getEyeY() + 0.4, p.getZ(), 8, 0.4, 0.3, 0.4, 0);
         }

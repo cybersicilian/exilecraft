@@ -1,17 +1,22 @@
 package com.cybersicilian.exile_frontier.boss.cannon;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -52,14 +57,20 @@ public final class CannonShot {
         return Optional.empty();
     }
 
-    /** A player asks the frame to fire. True when it fired; otherwise they are told what is missing. */
+    /** A player asks the frame to fire. True when it fired; otherwise they cue what is missing. */
     public static boolean tryFire(ServerLevel level, BlockPos frame, boolean lens, ServerPlayer player) {
         CannonData data = CannonData.get(level.getServer());
         Map<BlockPos, CannonKey> loaded = data.loadedNear(frame, CannonChargers.REACH);
         Optional<Missing> m = missing(CannonChargers.inCannon(level, frame), lens, CannonData.keys(loaded),
                 level.getGameTime(), data.lastFired());
         if (m.isPresent()) {
-            CannonChargers.tell(player, "missing." + m.get().name().toLowerCase(java.util.Locale.ROOT));
+            switch (m.get()) {
+                case CROWN -> Cue.no(player, frame, Why.PLACE);
+                case LENS -> BuiltInRegistries.ITEM.getOptional(CannonRegistry.STARLIT_LENS)
+                        .ifPresentOrElse(l -> Cue.want(player, frame, l), () -> Cue.no(player, frame, Why.MISSING));
+                case KEYS -> Cue.want(player, frame, Arrays.stream(CannonKey.values()).map(CannonChargers::keyStack).toArray(ItemStack[]::new));
+                case COOLING -> Cue.no(player, frame, Why.TIME);
+            }
             return false;
         }
         fire(level, muzzle(loaded.keySet(), frame), player);
@@ -103,8 +114,8 @@ public final class CannonShot {
         }
         for (ServerPlayer p : audience) {
             ExileHints.fire(p, HINT, "stellar_cannon");
-            CannonChargers.tell(p, "fired");
         }
+        Cue.done(level, muzzle);
         NeoForge.EVENT_BUS.post(new StellarCannonFiredEvent(level, muzzle, firer, first, audience));
     }
 }

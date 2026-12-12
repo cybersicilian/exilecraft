@@ -8807,6 +8807,7 @@
   "exile_core.ponder.skill_stargazing.header": "Stargazing",
   "exile_core.ponder.skill_stargazing.text_1": "Stargazing grows with looking at the night sky through a spyglass.",
   "exile_core.ponder.skill_stargazing.text_2": "At level 20: Tell the Time: one look at the sky gives you the exact hour.",
+  "exile_core.stargazing.calendar.note": "The moon, tonight on: %s",
   "exile_core.ponder.skill_storm_chasing.header": "Storm Chasing",
   "exile_core.ponder.skill_storm_chasing.text_1": "Storm Chasing grows with standing out in thunderstorms, more for lightning close by.",
   "exile_core.ponder.skill_storm_chasing.text_2": "At level 20: Strike Sense: where lightning is about to land glows a second ahead.",
