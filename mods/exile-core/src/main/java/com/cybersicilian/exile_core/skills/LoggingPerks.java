@@ -71,9 +71,11 @@ public final class LoggingPerks {
     public static final String BARK_STRIPPER = "logging.bark_stripper", TIMBER = "logging.timber", LIMBING = "logging.limbing",
             THINNING = "logging.thinning", SAWDUST = "logging.sawdust", SEED_POCKET = "logging.seed_pocket",
             FROE_WORK = "logging.froe_work", FINE_GRAIN = "logging.fine_grain", QUARTER_SAWING = "logging.quarter_sawing",
-            PITCH_KILN = "logging.pitch_kiln", COPPICING = "logging.coppicing", WINDBREAK = "logging.windbreak";
+            PITCH_KILN = "logging.pitch_kiln", COPPICING = "logging.coppicing", WINDBREAK = "logging.windbreak",
+            NOTCH = "logging.notch", CROWN_DROP = "logging.crown_drop", CURVED_TIMBER = "logging.curved_timber",
+            GROVE_SENSE = "logging.grove_sense", OLD_GROWTH = "logging.old_growth", LIVING_TIMBER = "logging.living_timber";
     static final String FINE_GRAIN_KEY = "exile_fine_grain", QUARTER_SAWN_KEY = "exile_quarter_sawn",
-            PITCH_KEY = "exile_pitch";
+            PITCH_KEY = "exile_pitch", CURVED_BEAM_KEY = "exile_curved_beam";
     /** Sawdust: how much a hand-sawn log gives. Seed Pocket: the chance a broken leaf block holds a foreign seed. */
     static final int SAWDUST_COUNT = 2, WINDBREAK_EVERY = 200, WINDBREAK_RANGE = 8;
     static final float SEED_CHANCE = 0.04F;
@@ -85,6 +87,7 @@ public final class LoggingPerks {
     static final int CLEAR_RADIUS = 8, BRANCHES_PER_STICK = 3, MAX_STICKS = 16;
     private static final TagKey<Item> BARK_STRIPS =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "bark_strips"));
+    private static final java.util.Map<Long, net.minecraft.core.Direction> NOTCHES = new java.util.HashMap<>();
 
     private LoggingPerks() {}
 
@@ -95,6 +98,54 @@ public final class LoggingPerks {
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onCoppiceBreak);
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onWindbreakTick);
         TreeFellPerks.init();
+    }
+
+    /** Notch: fall direction notched into the trunk at {@code cut}, or null if none. */
+    public static net.minecraft.core.Direction notchDirection(BlockPos cut) {
+        return NOTCHES.get(cut.asLong());
+    }
+
+    /** Curved Timber: creates a curved timber beam item carved from a log. */
+    public static ItemStack makeCurvedBeam(BlockState logState) {
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(logState.getBlock());
+        String wood = woodName(id.getPath());
+        Item stairs = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), wood + "_stairs"))
+                .orElse(Items.OAK_STAIRS);
+        ItemStack beam = new ItemStack(stairs, 2);
+        beam.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.curved_beam"));
+        CustomData.update(DataComponents.CUSTOM_DATA, beam, tag -> tag.putBoolean(CURVED_BEAM_KEY, true));
+        appendLore(beam, Component.translatable("exile_core.logging.curved_beam").withStyle(ChatFormatting.GOLD));
+        return beam;
+    }
+
+    /** Whether {@code stack} is a Curved Timber beam ({@link #CURVED_TIMBER}). */
+    public static boolean isCurvedBeam(ItemStack stack) {
+        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CURVED_BEAM_KEY);
+    }
+
+    /** Grove Sense: ratio [0..1] of mature/standing trees vs young saplings in an 8-block grove around {@code center}. */
+    public static float groveRegrowthRatio(ServerLevel level, BlockPos center) {
+        int trees = 0, young = 0;
+        for (BlockPos q : BlockPos.betweenClosed(center.offset(-GROVE, -2, -GROVE), center.offset(GROVE, 4, GROVE))) {
+            BlockState s = level.getBlockState(q);
+            if (s.is(BlockTags.SAPLINGS) || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("rooty")) young++;
+            else if (s.is(BlockTags.LOGS) && level.getBlockState(q.below()).is(BlockTags.DIRT)) trees++;
+        }
+        int total = trees + young;
+        return total == 0 ? 0F : (float) trees / total;
+    }
+
+    /** Old Growth: true when at least 4 standing trees shelter {@code center} within an 8-block protected grove. */
+    public static boolean isOldGrowth(ServerLevel level, BlockPos center) {
+        int trees = 0;
+        for (BlockPos q : BlockPos.betweenClosed(center.offset(-GROVE, -2, -GROVE), center.offset(GROVE, 4, GROVE))) {
+            BlockState s = level.getBlockState(q);
+            if ((s.is(BlockTags.LOGS) || s.is(TreeFellPerks.BRANCHES))
+                    && (level.getBlockState(q.below()).is(BlockTags.DIRT) || level.getBlockState(q.below()).is(TreeFellPerks.ROOTY))) {
+                if (++trees >= 4) return true;
+            }
+        }
+        return false;
     }
 
     /** Sawdust: {@code p} finished sawing a log on the sawhorse at {@code pos}; the dust falls with the planks. */
@@ -145,7 +196,7 @@ public final class LoggingPerks {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(PITCH_KEY);
     }
 
-    /** Froe Work (sneak-axe on log -> shingles & fence rails) and Pitch Kiln (sneak-resin/charcoal on lit fire). */
+    /** Notch, Froe Work, Curved Timber, Living Timber, Grove Sense, and Pitch Kiln interactions. */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -153,9 +204,84 @@ public final class LoggingPerks {
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
+
+        // 0a. Grove Sense: sneak-use bare hand on a sapling or stump to read grove regrowth diegetically
+        if (held.isEmpty() && (state.is(BlockTags.SAPLINGS) || state.is(BlockTags.LOGS) || state.is(TreeFellPerks.ROOTY))
+                && ExileSkills.has(p, GROVE_SENSE)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            float ratio = groveRegrowthRatio(level, pos);
+            Cue.burst(level, pos.getCenter().add(0, 0.35, 0), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    0.5F, 0.85F + 0.65F * ratio, ratio >= 0.5F ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.COMPOSTER, 6);
+            return;
+        }
+
         if (held.isEmpty()) return;
 
-        // 1. Froe Work: sneak-use an axe on a placed log to rive it into shingles (slabs) and rails (fences)
+        // 0b. Living Timber: sneak-use string or stick on a sapling to train it horizontally into a living timber beam/bridge
+        if (state.is(BlockTags.SAPLINGS) && (held.is(Items.STRING) || held.is(Items.STICK))
+                && ExileSkills.has(p, LIVING_TIMBER)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            net.minecraft.core.Direction dir = p.getDirection();
+            Block log = logForSapling(state);
+            BlockState beam = log.defaultBlockState();
+            if (beam.hasProperty(net.minecraft.world.level.block.RotatedPillarBlock.AXIS)) {
+                beam = beam.setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, dir.getAxis());
+            }
+            int placed = 0;
+            for (int step = 0; step < 3; step++) {
+                BlockPos target = pos.relative(dir, step);
+                if (step == 0 || level.getBlockState(target).isAir()) {
+                    level.setBlockAndUpdate(target, beam);
+                    placed++;
+                }
+            }
+            if (placed > 0) {
+                if (!p.getAbilities().instabuild) held.shrink(1);
+                Cue.burst(level, pos.getCenter(), SoundEvents.WOOD_PLACE, 0.9F, 1.05F, ParticleTypes.HAPPY_VILLAGER, 8);
+                ExileXp.awardFirst(p, Skill.LOGGING, 5.0, "living_timber:" + BuiltInRegistries.BLOCK.getKey(log));
+            }
+            return;
+        }
+
+        // 0c. Curved Timber: sneak-use a saw on a placed log to cut curved architectural beams
+        if (state.is(BlockTags.LOGS) && held.is(Sawing.SAWS) && ExileSkills.has(p, CURVED_TIMBER)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            ItemStack beams = makeCurvedBeam(state);
+            level.removeBlock(pos, false);
+            Block.popResource(level, pos, beams);
+            if (!p.getAbilities().instabuild) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
+            level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.85F, 1.25F);
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
+                    pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.25, 0.25, 0.25, 0.04);
+            ExileXp.awardFirst(p, Skill.LOGGING, 4.0, "curved_timber:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+            return;
+        }
+
+        // 1a. Notch: sneak-use an axe on a standing tree trunk (log with trunk above or DT branch) to aim its fall direction
+        boolean standingTrunk = (state.is(BlockTags.LOGS) && level.getBlockState(pos.above()).is(BlockTags.LOGS))
+                || state.is(TreeFellPerks.BRANCHES);
+        if (standingTrunk && !held.is(Sawing.SAWS)
+                && (held.is(ItemTags.AXES) || held.canPerformAction(ItemAbilities.AXE_STRIP))
+                && ExileSkills.has(p, NOTCH)) {
+            net.minecraft.core.Direction face = e.getFace();
+            if (face != null && face.getAxis().isHorizontal()) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                NOTCHES.put(pos.asLong(), face);
+                if (NOTCHES.size() > 256) NOTCHES.clear();
+                level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.9F, 0.85F);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
+                        pos.getX() + 0.5 + face.getStepX() * 0.55, pos.getY() + 0.5, pos.getZ() + 0.5 + face.getStepZ() * 0.55,
+                        8, 0.15, 0.15, 0.15, 0.04);
+                ExileXp.awardFirst(p, Skill.LOGGING, 3.0, "notch:" + pos.asLong());
+                return;
+            }
+        }
+
+        // 1b. Froe Work: sneak-use an axe on a felled/single log to rive it into shingles (slabs) and rails (fences)
         if (state.is(BlockTags.LOGS) && !held.is(Sawing.SAWS)
                 && (held.is(ItemTags.AXES) || held.canPerformAction(ItemAbilities.AXE_STRIP))
                 && ExileSkills.has(p, FROE_WORK)) {
@@ -189,6 +315,14 @@ public final class LoggingPerks {
         }
     }
 
+    static Block logForSapling(BlockState saplingState) {
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(saplingState.getBlock());
+        String path = id.getPath();
+        String wood = path.endsWith("_sapling") ? path.substring(0, path.length() - "_sapling".length()) : "oak";
+        Block found = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), wood + "_log")).orElse(null);
+        return found != null ? found : Blocks.OAK_LOG;
+    }
+
     /** Resolves shingles (slabs) and fence rails for a riven log, falling back to planks and sticks. */
     static ItemStack[] riveLog(ServerLevel level, BlockState logState) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(logState.getBlock());
@@ -205,13 +339,37 @@ public final class LoggingPerks {
         return new ItemStack[]{new ItemStack(Items.OAK_SLAB, 3), new ItemStack(Items.OAK_FENCE, 2)};
     }
 
-    /** Coppicing: sneak-breaking a base log rooted on dirt sprouts a matching sapling shoot in its place. */
+    /** Coppicing (sneak-felling base log -> sapling shoot) and Crown Drop (felling top crown -> fruit, leaves & nests). */
     private static void onCoppiceBreak(BlockEvent.BreakEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
+        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         BlockState state = e.getState();
-        if (!state.is(BlockTags.LOGS) || !ExileSkills.has(p, COPPICING)) return;
+        if (!state.is(BlockTags.LOGS) && !state.is(TreeFellPerks.BRANCHES)) return;
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
+
+        // Crown Drop: breaking an upper log/branch surrounded by canopy drops the crown's fruit, sticks, and nests first
+        if (ExileSkills.has(p, CROWN_DROP) && hasCanopy(level, pos)) {
+            int dropped = 0;
+            for (BlockPos q : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 2, 2))) {
+                if (dropped >= 12) break;
+                if (level.getBlockState(q).is(BlockTags.LEAVES)) {
+                    level.destroyBlock(q, true, p);
+                    dropped++;
+                }
+            }
+            if (dropped > 0) {
+                Block.popResource(level, pos, new ItemStack(Items.STICK, Math.min(4, dropped / 2)));
+                if (level.random.nextFloat() < 0.35F) Block.popResource(level, pos, new ItemStack(Items.APPLE));
+                if (level.random.nextFloat() < 0.25F) {
+                    Block.popResource(level, pos, new ItemStack(Items.FEATHER, 2));
+                    Block.popResource(level, pos, new ItemStack(Items.EGG));
+                }
+                level.playSound(null, pos, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 0.9F, 0.95F);
+                ExileXp.awardFirst(p, Skill.LOGGING, 4.0, "crown_drop:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+            }
+        }
+
+        if (!p.isSecondaryUseActive() || !state.is(BlockTags.LOGS) || !ExileSkills.has(p, COPPICING)) return;
         if (!level.getBlockState(pos.below()).is(BlockTags.DIRT)) return;
         Block sapling = saplingFor(state);
         if (sapling == null) return;
@@ -223,6 +381,15 @@ public final class LoggingPerks {
         ExileXp.awardFirst(p, Skill.LOGGING, 3.0, "coppice:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
     }
 
+    private static boolean hasCanopy(ServerLevel level, BlockPos pos) {
+        if (level.getBlockState(pos.above()).is(BlockTags.LEAVES)) return true;
+        int leaves = 0;
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            if (level.getBlockState(pos.relative(d)).is(BlockTags.LEAVES)) leaves++;
+        }
+        return leaves >= 2;
+    }
+
     /** Finds the matching sapling block for a log block, falling back to oak sapling for unrecognized woods. */
     static Block saplingFor(BlockState logState) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(logState.getBlock());
@@ -232,13 +399,23 @@ public final class LoggingPerks {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.withDefaultNamespace(wood + "_sapling")).orElse(Blocks.OAK_SAPLING);
     }
 
-    /** Windbreak: during rain or thunder, crops sheltered behind a row of 3+ trees get a protective growth pulse. */
+    /** Windbreak (storm shelter for crops) and Old Growth (protected groves mature faster into giants). */
     private static void onWindbreakTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % WINDBREAK_EVERY != 13
-                || !NicheActs.real(p) || !ExileSkills.has(p, WINDBREAK)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % WINDBREAK_EVERY != 13 || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
-        if (!level.isRaining()) return;
         BlockPos center = p.blockPosition();
+        if (ExileSkills.has(p, OLD_GROWTH) && isOldGrowth(level, center)) {
+            for (BlockPos q : BlockPos.betweenClosed(center.offset(-GROVE, -1, -GROVE), center.offset(GROVE, 2, GROVE))) {
+                BlockState s = level.getBlockState(q);
+                if (s.isRandomlyTicking() && (s.is(BlockTags.SAPLINGS)
+                        || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("rooty"))) {
+                    s.randomTick(level, q, level.random);
+                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 2, 0.2, 0.2, 0.2, 0);
+                    break;
+                }
+            }
+        }
+        if (!level.isRaining() || !ExileSkills.has(p, WINDBREAK)) return;
         int quickened = 0;
         for (int i = 0; i < 10 && quickened < 4; i++) {
             BlockPos at = center.offset(level.random.nextInt(17) - 8, level.random.nextInt(5) - 2, level.random.nextInt(17) - 8);

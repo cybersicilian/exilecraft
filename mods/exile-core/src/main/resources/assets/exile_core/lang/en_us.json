@@ -10325,5 +10325,8 @@
   "exile_core.alchemy.ingredient.hoplite_spearhead": "Hoplite Spearhead",
   "item.exile_core.pitch": "Wood Pitch",
   "exile_core.logging.fine_grain": "Fine Grain",
-  "exile_core.logging.quarter_sawn": "Quarter-Sawn"
+  "exile_core.logging.quarter_sawn": "Quarter-Sawn",
+  "item.exile_core.glow_jar": "Glow Jar",
+  "item.exile_core.curved_beam": "Curved Beam",
+  "exile_core.logging.curved_beam": "Curved Timber"
 }

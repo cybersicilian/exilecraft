@@ -129,6 +129,15 @@ public final class SettlePerksWaveTwoGameTest {
                 "Vein Map should count 2 connected iron ore blocks");
         h.assertTrue(HusbandryPerks.isParlourStation(Blocks.CAULDRON.defaultBlockState()),
                 "Cauldron counts as a Milking Parlour station");
+
+        // Settle Wave 5: Foraging & Logging completion helpers
+        h.assertTrue(!ForagePerks.inSeasonPlants(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2))).isEmpty(),
+                "Season Sense should report wild plants in season");
+        h.assertTrue(ForagePerks.isGlowJar(ForagePerks.makeGlowJar()), "Glowkeeper Glow Jar should carry marker");
+        h.assertTrue(LoggingPerks.isCurvedBeam(LoggingPerks.makeCurvedBeam(Blocks.OAK_LOG.defaultBlockState())),
+                "Curved Timber beam should carry curved-beam marker");
+        h.assertTrue(LoggingPerks.logForSapling(Blocks.SPRUCE_SAPLING.defaultBlockState()) == Blocks.SPRUCE_LOG,
+                "Living Timber should map spruce sapling to spruce log");
         h.succeed();
     }
 }
