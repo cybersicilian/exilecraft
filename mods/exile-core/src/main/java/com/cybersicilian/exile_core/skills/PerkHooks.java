@@ -17,5 +17,7 @@ public final class PerkHooks {
         GiftPerks.init();       // Gift Giving: Token
         DyePerks.init();        // Dyeing: Dip; Tailoring: Dye Vats
         AffinityPerks.init();   // Grounding: Rubber Soles; Spellshock: Read It; Under Pressure: Equalise (#1837)
+        SmithingMakePerks.init(); // Smithing: Field Rivets, Layering, Tempered Shell, Maker's Mark (#1819)
+        com.cybersicilian.exile_core.alchemy.AlchemyPerks.init(); // Alchemy: Infusion (#1819)
     }
 }

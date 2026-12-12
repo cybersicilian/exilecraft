@@ -205,12 +205,29 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         } else if (stack.is(AlchemyRegistry.RECIPE_CARD.get()) && stack.has(AlchemyRegistry.CARD.get())) {
             msg = be.repeatCard(sp, stack.get(AlchemyRegistry.CARD.get()));
             if (msg == null) msg = Component.translatable("exile_core.alchemy.card_repeated");   // read as done below
+        } else if (AlchemyPerks.isMotherLiquor(stack)) {
+            msg = be.repeatCard(sp, stack.get(AlchemyRegistry.CARD.get()));
+            if (msg == null) {
+                if (!player.getAbilities().instabuild) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
+                }
+                msg = Component.translatable("exile_core.alchemy.card_repeated");
+            }
         } else if (stack.is(Items.PAPER)) {
             ItemStack card = be.writeCard();
             if (card.isEmpty()) msg = Component.translatable("exile_core.alchemy.nothing_brewed");
             else {
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 give(player, card);
+                msg = Component.translatable("exile_core.alchemy.card_written");
+            }
+        } else if (stack.is(Items.GLASS_BOTTLE) && player.isShiftKeyDown()
+                && com.cybersicilian.exile_core.skills.ExileSkills.has(sp, AlchemyPerks.MOTHER_LIQUOR)) {
+            ItemStack dregs = AlchemyPerks.captureMotherLiquor(sp, be);
+            if (dregs.isEmpty()) msg = Component.translatable("exile_core.alchemy.nothing_brewed");
+            else {
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                give(player, dregs);
                 msg = Component.translatable("exile_core.alchemy.card_written");
             }
         } else if (stack.is(Items.GLASS_BOTTLE) || stack.is(AlchemyRegistry.FLASK_BODY.get())) {
