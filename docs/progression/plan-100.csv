@@ -318,7 +318,7 @@ System,"HUD, inventory and panels",45,Antigravity,Cut HUD and bench render costs
 System,Houses and rooms,62,Your call,"Settle the room panel: the room you stand in, owner, what it does",#2454
 System,Houses and rooms,62,Your call,"DONE Ian 2026-12-11: ""Yes, keep them"" (Home page, grade values, 20-copper fee)",#1751
 System,Houses and rooms,62,Antigravity,"Have the economy database apply room keep, yield, make and coin",#3305
-System,Houses and rooms,62,Antigravity,Profile room and house rescan in a generated hub; cache by dirty chunk,
+System,Houses and rooms,62,Antigravity,Profile room and house rescan in a generated hub; cache by dirty chunk,#3419
 System,Houses and rooms,62,Claude lane,DONE f880019c Map room types for themes structures show that none reads,#3217
 System,Houses and rooms,62,Your build,"Compile Core and Commons, run RoomCatalogTest and exile-rules tests; client list: card, outline, Ledger Rooms table",#3091
 System,Houses and rooms,62,Your build,Build and GameTest townsfolk owning rooms and one bed each,#3249

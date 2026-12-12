@@ -195,6 +195,7 @@ public final class Houses {
         HouseData.House old = data.of(Characters.id(player));
         boolean same = old != null && bed.equals(old.bed) && level.dimension().location().toString().equals(old.dimension);
         if (same && old.found()) return; // sleeping in your own bed again: nothing to say
+        long stamp = ChunkStamps.version(level);
         Scanned s = scan(level, bed, System.currentTimeMillis());
         boolean lodging = Leases.lodges(level, Characters.id(player), bed, s.house());
         if (!lodging && (OthersBeds.theirs(level, bed, s.house(), player)
@@ -208,6 +209,8 @@ public final class Houses {
         h.bed = bed;
         h.lodging = lodging;
         apply(h, s, ConstructionPerks.of(h.owner, player));
+        h.scannedStamp = stamp;
+        h.scannedChunks = ChunkStamps.chunksOf(h.bounds);
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
         LAST_SCAN.put(Characters.id(player), System.currentTimeMillis());
@@ -273,6 +276,14 @@ public final class Houses {
             if (!change && !settle && !periodic) continue;
             ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(h.dimension)));
             if (level == null || !level.isLoaded(h.bed)) continue; // stays due until the chunk is loaded
+            if (!change && !settle && h.found() && h.scannedStamp > 0
+                    && h.rooms.stream().noneMatch(r -> r.source().equals("pending"))
+                    && level.getBlockState(h.bed).is(BlockTags.BEDS)
+                    && ChunkStamps.unchanged(level, h.scannedChunks, h.scannedStamp)) {
+                LAST_SCAN.put(h.owner, now);
+                if (owner != null) setScore(owner, h.score);
+                continue;
+            }
             if (change) h.rescanAtMs = 0;
             if (settle) h.settleAtMs = 0;
             rescan(data, h, level, owner, change);
@@ -288,6 +299,7 @@ public final class Houses {
         }
         double before = h.score;
         boolean wasFound = h.found();
+        long stamp = ChunkStamps.version(level);
         Scanned s = scan(level, h.bed, h.lastChangeMs);
         boolean lodging = Leases.lodges(level, h.owner, h.bed, s.house());
         if (!lodging && OthersBeds.theirs(level, h.bed, s.house(), owner)) {
@@ -297,6 +309,8 @@ public final class Houses {
         if (lodging) s = s.lodging();
         h.lodging = lodging;
         apply(h, s, ConstructionPerks.of(h.owner, owner));
+        h.scannedStamp = stamp;
+        h.scannedChunks = ChunkStamps.chunksOf(h.bounds);
         data.setDirty();
         if (h.rooms.stream().anyMatch(r -> r.source().equals("pending")) && h.pendingChecks < PENDING_CHECKS) {
             h.pendingChecks++;

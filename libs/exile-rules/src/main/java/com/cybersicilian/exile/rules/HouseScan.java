@@ -47,6 +47,16 @@ public final class HouseScan {
      */
     public static House scan(BlockGrid grid, Pos start, int maxVolume, Predicate<Pos> within) {
         RoomScan.Room first = RoomScan.scan(grid, start, maxVolume, within);
+        return fromFirst(grid, first, maxVolume, within);
+    }
+
+    /** Continues a house walk from an already-scanned seed room without rescanning that first room (#3419). */
+    public static House fromFirst(BlockGrid grid, RoomScan.Room first, int maxVolume) {
+        return fromFirst(grid, first, maxVolume, p -> true);
+    }
+
+    /** Continues a house walk from an already-scanned seed room, bounded by {@code within}. */
+    public static House fromFirst(BlockGrid grid, RoomScan.Room first, int maxVolume, Predicate<Pos> within) {
         if (!first.enclosed()) return new House(List.of(), List.of());
         List<RoomScan.Room> rooms = new ArrayList<>();
         Set<Pos> inside = new HashSet<>();

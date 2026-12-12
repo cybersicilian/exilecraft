@@ -41,8 +41,10 @@ public final class RoomUses {
         return card != null ? card : typeAt(p.serverLevel(), p.blockPosition());
     }
 
-    /** The room type round {@code pos} (an open cell: feet, an animal's place), by one scan; "" outside any room. */
+    /** The room type round {@code pos} (an open cell: feet, an animal's place), by cached or fresh scan; "" outside any room. */
     public static String typeAt(ServerLevel level, BlockPos pos) {
+        String cached = RoomCards.cachedType(level, pos);
+        if (cached != null) return cached;
         if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) return "";
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
         Pos seed = new Pos(pos.getX(), pos.getY(), pos.getZ());

@@ -99,12 +99,14 @@ public final class HouseData extends SavedData {
         /** What a Realtor made of its rooms, newest last. */
         private final List<Assessment> assessments = new ArrayList<>();
 
-        // Not saved: the rescan schedule.
+        // Not saved: the rescan schedule and dirty-chunk cache stamp (#3419).
         long lastChangeMs;
         long rescanAtMs;
         long settleAtMs;
         int pendingChecks;
         BlockPos changedAt;
+        long scannedStamp;
+        long[] scannedChunks;
 
         House(UUID owner) { this.owner = owner; }
 

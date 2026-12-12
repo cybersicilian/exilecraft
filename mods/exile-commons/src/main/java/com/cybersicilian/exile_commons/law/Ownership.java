@@ -213,7 +213,7 @@ final class Ownership {
                 RoomScan.Room first = RoomScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
                 visited.addAll(first.interior());
                 if (!first.enclosed()) continue;
-                HouseScan.House house = HouseScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
+                HouseScan.House house = HouseScan.fromFirst(grid, first, RoomScan.DEFAULT_MAX_VOLUME);
                 for (RoomScan.Room room : house.rooms()) visited.addAll(room.interior());
                 if (house.valid()) deed(level, town, house, beds, map);
             }

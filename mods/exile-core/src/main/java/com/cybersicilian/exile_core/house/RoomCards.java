@@ -42,34 +42,55 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * kept a few seconds while the player stays in the room, so standing still costs nothing.
  */
 public final class RoomCards {
-    /** Ticks between looks, how long a room's card stands, and how long a place in no room does. */
-    private static final int EVERY = 20, ROOM_TICKS = 100, NOWHERE_TICKS = 60;
+    /** Ticks between looks, how long a player's card stands while clean, how long a cached room stands, and how long a place in no room does. */
+    private static final int EVERY = 20, ROOM_TICKS = 200, CACHED_ROOM_TICKS = 12000, NOWHERE_TICKS = 60;
+    /** Maximum cached rooms per dimension. */
+    private static final int MAX_CACHED_ROOMS = 256;
     /** How far a player moves before a place in no room is looked at again. */
     private static final int NOWHERE_REACH = 2;
 
-    private record Last(ResourceKey<Level> dimension, BlockPos at, Set<Pos> interior, RoomCard sent, long until) {
+    private record CachedRoom(long key, Set<Pos> interior, long[] chunks, long stamp, long until,
+                              RoomScan.Room room, RoomSummary summary, String type,
+                              List<RoomCard.Near> near, List<Long> floor) {
+        boolean holds(BlockPos p) { return interior.contains(pos(p)) || interior.contains(pos(p.above())); }
+        boolean valid(ServerLevel level, long now) { return now < until && ChunkStamps.unchanged(level, chunks, stamp); }
+    }
+
+    private record Last(ResourceKey<Level> dimension, BlockPos at, Set<Pos> interior, long[] chunks, long stamp, RoomCard sent, long until) {
         boolean stands(ServerLevel level, BlockPos feet, long now) {
             if (dimension != level.dimension() || now >= until) return false;
-            return interior != null ? interior.contains(pos(feet)) || interior.contains(pos(feet.above()))
-                    : at.distSqr(feet) <= NOWHERE_REACH * NOWHERE_REACH;
+            return interior != null
+                    ? (interior.contains(pos(feet)) || interior.contains(pos(feet.above()))) && ChunkStamps.unchanged(level, chunks, stamp)
+                    : at.distSqr(feet) <= NOWHERE_REACH * NOWHERE_REACH && ChunkStamps.unchangedChunk(level, at, stamp);
         }
     }
 
-    private record Found(Set<Pos> interior, RoomCard card) {}
+    private record Found(Set<Pos> interior, long[] chunks, long stamp, RoomCard card) {}
 
     private static final Map<UUID, Last> LAST = new HashMap<>();
+    private static final Map<ResourceKey<Level>, List<CachedRoom>> ROOMS = new HashMap<>();
+    private static long cacheHits, cacheMisses;
 
     private RoomCards() {}
 
     public static void init() {
+        ChunkStamps.init();
         CoreRoomFacts.init();
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % EVERY == 5) look(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> LAST.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> LAST.remove(e.getEntity().getUUID()));
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LAST.clear());
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            LAST.clear();
+            ROOMS.clear();
+            cacheHits = 0;
+            cacheMisses = 0;
+        });
     }
+
+    public static long cacheHits() { return cacheHits; }
+    public static long cacheMisses() { return cacheMisses; }
 
     /**
      * The type of the room the player stands in, as their card has it while it stands; null when the card is stale or
@@ -79,6 +100,21 @@ public final class RoomCards {
         Last last = LAST.get(p.getUUID());
         if (last == null || !last.stands(p.serverLevel(), p.blockPosition(), p.serverLevel().getGameTime())) return null;
         return last.sent.none() ? "" : last.sent.room();
+    }
+
+    /** Cached room type at {@code pos} if an unchanged scan already covers it; null on cache miss (#3419). */
+    static String cachedType(ServerLevel level, BlockPos pos) {
+        List<CachedRoom> kept = ROOMS.get(level.dimension());
+        if (kept == null || kept.isEmpty()) return null;
+        long now = level.getGameTime();
+        kept.removeIf(r -> !r.valid(level, now));
+        for (CachedRoom r : kept) {
+            if (r.holds(pos)) {
+                cacheHits++;
+                return r.type;
+            }
+        }
+        return null;
     }
 
     /** Looks again at once (a room's blocks or owner changed under them). */
@@ -93,17 +129,41 @@ public final class RoomCards {
         if (last != null && last.stands(level, feet, now)) return;
         // In the doorway of the room it was in: the card stays rather than flicker off and on (2026-12-09).
         if (last != null && last.interior != null && last.dimension == level.dimension()
+                && ChunkStamps.unchanged(level, last.chunks, last.stamp)
                 && new LoadedBlockGrid(level).kind(feet.getX(), feet.getY(), feet.getZ()) == BlockGrid.Kind.DOOR) return;
+        long stamp = ChunkStamps.version(level);
         Found found = find(p, level, feet);
         RoomCard card = found == null ? RoomCard.NONE : found.card;
         if (last == null || !card.equals(last.sent)) ToClient.send(p, card);
-        LAST.put(p.getUUID(), new Last(level.dimension(), feet, found == null ? null : found.interior, card,
+        LAST.put(p.getUUID(), new Last(level.dimension(), feet, found == null ? null : found.interior,
+                found == null ? null : found.chunks, found == null ? stamp : found.stamp, card,
                 now + (found == null ? NOWHERE_TICKS : ROOM_TICKS)));
     }
 
     /** The card for the closed room round {@code feet}, or null when they stand in none. */
     static Found find(ServerPlayer p, ServerLevel level, BlockPos feet) {
+        CachedRoom cached = roomAt(level, feet);
+        if (cached == null) return null;
+        RoomFacts.Here here = new RoomFacts.Here(p, level, feet, cached.room, cached.summary, cached.type);
+        RoomCard card = new RoomCard(cached.key, cached.type, owner(p, level, cached.interior), RoomFacts.of(here),
+                new RoomCard.More(grade(level, feet, cached.room), cached.near, cached.floor));
+        return new Found(cached.interior, cached.chunks, cached.stamp, card);
+    }
+
+    /** Cached or freshly scanned room around {@code feet}, keyed by interior and invalidated by dirty chunks (#3419). */
+    private static CachedRoom roomAt(ServerLevel level, BlockPos feet) {
+        long now = level.getGameTime();
+        List<CachedRoom> kept = ROOMS.computeIfAbsent(level.dimension(), d -> new ArrayList<>());
+        kept.removeIf(r -> !r.valid(level, now));
+        for (CachedRoom r : kept) {
+            if (r.holds(feet)) {
+                cacheHits++;
+                return r;
+            }
+        }
         if (feet.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, feet.getX(), feet.getZ())) return null;
+        cacheMisses++;
+        long stamp = ChunkStamps.version(level);
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
         Pos seed = pos(feet);
         if (!Buildings.open(grid, seed)) seed = seed.offset(0, 1, 0);   // standing on a slab or a carpet
@@ -115,17 +175,6 @@ public final class RoomCards {
         // As though it had just changed: the rules answer and the judge is left out of it.
         String type = ExileServices.roomTyper().type(summary, System.currentTimeMillis(), dim, null).type();
         long key = room.interior().stream().mapToLong(c -> new BlockPos(c.x(), c.y(), c.z()).asLong()).min().orElse(1);
-        RoomFacts.Here here = new RoomFacts.Here(p, level, feet, room, summary, type);
-        RoomCard card = new RoomCard(key == 0 ? 1 : key, type, owner(p, level, room.interior()), RoomFacts.of(here),
-                more(level, feet, room, summary, type));
-        return new Found(room.interior(), card);
-    }
-
-    /** How many types the card lists as near: what the room could become, or what it also reads as. */
-    private static final int NEAR = 2;
-
-    /** The card's grade, the types the room is near, and its floor for the outline. */
-    private static RoomCard.More more(ServerLevel level, BlockPos feet, RoomScan.Room room, RoomSummary summary, String type) {
         List<RoomCard.Near> near = new ArrayList<>();
         for (RoomTyper.Progress pr : ExileServices.roomTyper().progress(summary, type, NEAR)) {
             near.add(new RoomCard.Near(pr.type(), pr.close(),
@@ -136,8 +185,15 @@ public final class RoomCards {
             if (floor.size() >= RoomCard.More.OUTLINE_MAX) break;
             if (!room.interior().contains(c.offset(0, -1, 0))) floor.add(BlockPos.asLong(c.x(), c.y(), c.z()));
         }
-        return new RoomCard.More(grade(level, feet, room), near, floor);
+        CachedRoom built = new CachedRoom(key == 0 ? 1 : key, room.interior(), ChunkStamps.chunksOf(room.interior()),
+                stamp, now + CACHED_ROOM_TICKS, room, summary, type, List.copyOf(near), List.copyOf(floor));
+        if (kept.size() >= MAX_CACHED_ROOMS) kept.remove(0);
+        kept.add(built);
+        return built;
     }
+
+    /** How many types the card lists as near: what the room could become, or what it also reads as. */
+    private static final int NEAR = 2;
 
     /**
      * The Realtor's grade where a home's room was assessed, else the grade its furnishing earns on the same points scale

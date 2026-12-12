@@ -20,7 +20,11 @@ abstract class ChunkBlockChangePaintMixin {
     @ModifyExpressionValue(method = "setBlockState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/"
             + "LevelChunkSection;setBlockState(IIILnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/state/BlockState;"))
     private BlockState exile$unpaint(BlockState was, @Local(argsOnly = true) BlockPos pos, @Local(argsOnly = true) BlockState now) {
-        if (was != now) Paints.blockChanged((LevelChunk) (Object) this, pos, was, now);
+        if (was != now) {
+            LevelChunk chunk = (LevelChunk) (Object) this;
+            Paints.blockChanged(chunk, pos, was, now);
+            com.cybersicilian.exile_core.house.ChunkStamps.mark(chunk, pos);
+        }
         return was;
     }
 }
