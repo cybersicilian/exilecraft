@@ -1,14 +1,18 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,19 +21,27 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EnchantingTableBlock;
+import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * Enchanting's table perks (#2421, #1819), each triggered on an enchanting table:
+ * Enchanting's table, library, and curse perks (#2421, #1819):
  * <ul>
  *   <li><b>Eterna Sense</b> ({@code enchanting.eterna_sense}): sneak-use an enchanting table bare-handed to read its
  *       surrounding shelf ring (bookshelf count, total enchant power, and active shelf particles).</li>
@@ -40,26 +52,62 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *       +1 bonus level (up to {@code maxLevel + 1}), once per item.</li>
  *   <li><b>Break Curse</b>: sneak-use with a cursed item to strip every curse and one other enchantment.</li>
  *   <li><b>Reroll</b>: sneak-use with any enchantable item to reroll the table's offers, once per item.</li>
+ *   <li><b>Turn Curse</b> ({@code enchanting.turn_curse}): hitting a foe with a cursed weapon turns the curse onto
+ *       the target (Weakness + Wither).</li>
+ *   <li><b>Curse Forge</b> ({@code enchanting.curse_forge}): sneak-use an enchanting table holding an enchanted item
+ *       with a Wither Rose, Fermented Spider Eye, or Echo Shard in the off hand to boost its first enchantment by +1
+ *       in exchange for a curse drawback.</li>
+ *   <li><b>Mirror Shelf</b> ({@code enchanting.mirror_shelf}): an empty chiseled bookshelf beside a stronger shelf
+ *       mirrors that neighbour's enchant power bonus.</li>
+ *   <li><b>Index</b> ({@code enchanting.index}): sneak-use a Lectern near chiseled bookshelves to pull the first
+ *       stored enchanted book straight into your hand.</li>
  * </ul>
  */
 public final class EnchantingPerks {
     public static final String LIFT = "enchanting.lift", BREAK_CURSE = "enchanting.break_curse", REROLL = "enchanting.reroll";
-    public static final String ETERNA_SENSE = "enchanting.eterna_sense", RUNESMITH = "enchanting.runesmith";
+    public static final String ETERNA_SENSE = "enchanting.eterna_sense", RUNESMITH = "enchanting.runesmith",
+            TURN_CURSE = "enchanting.turn_curse", CURSE_FORGE = "enchanting.curse_forge",
+            MIRROR_SHELF = "enchanting.mirror_shelf", INDEX = "enchanting.index";
     /** Custom-data flags for once-per-item table verbs. */
-    static final String REROLLED = "exile_rerolled", RUNEFUSED = "exile_runefused";
+    static final String REROLLED = "exile_rerolled", RUNEFUSED = "exile_runefused", CURSE_FORGED = "exile_curse_forged";
 
     private EnchantingPerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EnchantingPerks::onTable);
+        NeoForge.EVENT_BUS.addListener(EnchantingPerks::onTurnCurse);
+    }
+
+    /** Turn Curse: striking a foe with a cursed weapon turns the curse onto the target. */
+    private static void onTurnCurse(LivingIncomingDamageEvent e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p
+                || !NicheActs.real(p) || !ExileSkills.has(p, TURN_CURSE)) return;
+        ItemStack weapon = p.getMainHandItem();
+        if (weapon.isEmpty() || !EnchantmentHelper.hasTag(weapon, EnchantmentTags.CURSE)) return;
+        LivingEntity target = e.getEntity();
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+        target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
+        p.serverLevel().sendParticles(ParticleTypes.WITCH, target.getX(), target.getY() + 1.0, target.getZ(),
+                8, 0.3, 0.4, 0.3, 0.02);
     }
 
     private static void onTable(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isSecondaryUseActive()
-                || e.getHand() != InteractionHand.MAIN_HAND
-                || !(p.level().getBlockState(e.getPos()).getBlock() instanceof EnchantingTableBlock)) return;
-        ItemStack held = p.getMainHandItem(), source = p.getOffhandItem();
+                || e.getHand() != InteractionHand.MAIN_HAND) return;
         BlockPos at = e.getPos();
+        BlockState clicked = p.level().getBlockState(at);
+
+        // Index: sneak-use a Lectern to pull a stored enchanted book from nearby chiseled bookshelves
+        if (clicked.is(Blocks.LECTERN) && ExileSkills.has(p, INDEX)) {
+            if (pullIndexedBook(p, at)) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+            }
+            return;
+        }
+
+        if (!(clicked.getBlock() instanceof EnchantingTableBlock)) return;
+        ItemStack held = p.getMainHandItem(), source = p.getOffhandItem();
 
         // Eterna Sense: bare-hand sneak-use on table reads surrounding shelf enchanting power
         if (held.isEmpty()) {
@@ -71,7 +119,9 @@ public final class EnchantingPerks {
         }
 
         boolean done;
-        if (source.isEnchanted() || source.is(Items.ENCHANTED_BOOK)) {
+        if (held.isEnchanted() && isCurseReagent(source) && ExileSkills.has(p, CURSE_FORGE)) {
+            done = curseForge(p, held, source);
+        } else if (source.isEnchanted() || source.is(Items.ENCHANTED_BOOK)) {
             if (held.isEnchanted() && ExileSkills.has(p, RUNESMITH) && !isRunefused(held)) {
                 done = runesmithFuse(p, source, held);
             } else if (ExileSkills.has(p, LIFT)) {
@@ -94,14 +144,74 @@ public final class EnchantingPerks {
         }
     }
 
+    static boolean isCurseReagent(ItemStack s) {
+        return !s.isEmpty() && (s.is(Items.WITHER_ROSE) || s.is(Items.FERMENTED_SPIDER_EYE) || s.is(Items.ECHO_SHARD));
+    }
+
+    /** Curse Forge: boosts the item's first non-curse enchantment by +1 and binds a curse drawback. */
+    static boolean curseForge(ServerPlayer p, ItemStack target, ItemStack reagent) {
+        if (target.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CURSE_FORGED)) return false;
+        ItemEnchantments current = EnchantmentHelper.getEnchantmentsForCrafting(target);
+        Holder<Enchantment> picked = null;
+        for (Holder<Enchantment> h : current.keySet()) {
+            if (!h.is(EnchantmentTags.CURSE)) { picked = h; break; }
+        }
+        if (picked == null) return false;
+        var reg = p.serverLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        Holder<Enchantment> curse = reg.getOrThrow(target.getItem() instanceof ArmorItem
+                ? Enchantments.BINDING_CURSE : Enchantments.VANISHING_CURSE);
+        Holder<Enchantment> chosen = picked;
+        int nextLvl = current.getLevel(chosen) + 1;
+        EnchantmentHelper.updateEnchantments(target, m -> {
+            m.set(chosen, nextLvl);
+            m.set(curse, 1);
+        });
+        CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(CURSE_FORGED, true));
+        if (!p.getAbilities().instabuild) reagent.shrink(1);
+        ExileXp.awardFirst(p, Skill.ENCHANTING, 6.0, "curse_forge:" + chosen.getRegisteredName());
+        return true;
+    }
+
+    /** Index: pulls the first stored enchanted book from any chiseled bookshelf within 5 blocks of {@code lectern}. */
+    static boolean pullIndexedBook(ServerPlayer p, BlockPos lectern) {
+        ServerLevel level = p.serverLevel();
+        for (BlockPos q : BlockPos.betweenClosed(lectern.offset(-5, -2, -5), lectern.offset(5, 3, 5))) {
+            if (!(level.getBlockEntity(q) instanceof ChiseledBookShelfBlockEntity shelf)) continue;
+            for (int i = 0; i < shelf.getContainerSize(); i++) {
+                ItemStack book = shelf.getItem(i);
+                if (!book.is(Items.ENCHANTED_BOOK)) continue;
+                ItemStack pulled = shelf.removeItem(i, 1);
+                if (!pulled.isEmpty()) {
+                    if (!p.getInventory().add(pulled)) p.drop(pulled, false);
+                    level.playSound(null, lectern, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.8f, 1.2f);
+                    Cue.done(level, lectern);
+                    return true;
+                }
+            }
+        }
+        Cue.no(p, lectern, Why.EMPTY);
+        return false;
+    }
+
     /** Eterna Sense: scans the 5x3x5 bookshelf ring around {@code table}, lights active shelves, and reports power. */
     public static float scanPower(ServerLevel level, BlockPos table, boolean particles) {
+        return scanPower(level, table, particles, false);
+    }
+
+    /** Scans the bookshelf ring; with {@code mirrorShelf}, chiseled shelves copy their strongest neighbour's power. */
+    public static float scanPower(ServerLevel level, BlockPos table, boolean particles, boolean mirrorShelf) {
         float total = 0f;
         for (BlockPos offset : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
             if (!EnchantingTableBlock.isValidBookShelf(level, table, offset)) continue;
             BlockPos shelf = table.offset(offset);
             BlockState state = level.getBlockState(shelf);
             float bonus = state.getEnchantPowerBonus(level, shelf);
+            if (mirrorShelf && state.is(Blocks.CHISELED_BOOKSHELF)) {
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    BlockPos n = shelf.relative(d);
+                    bonus = Math.max(bonus, level.getBlockState(n).getEnchantPowerBonus(level, n));
+                }
+            }
             if (bonus > 0f) {
                 total += bonus;
                 if (particles) {
@@ -116,7 +226,7 @@ public final class EnchantingPerks {
 
     private static void senseEterna(ServerPlayer p, BlockPos table) {
         ServerLevel level = p.serverLevel();
-        float power = scanPower(level, table, true);
+        float power = scanPower(level, table, true, ExileSkills.has(p, MIRROR_SHELF));
         int maxLevel = Math.min(30, Math.round(power * 2.0f));
         Cue.read(p, List.of(
                 Component.translatable("exile_core.enchanting.eterna_header"),

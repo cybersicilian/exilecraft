@@ -20,6 +20,8 @@ public final class PerkHooks {
         SmithingMakePerks.init(); // Smithing: Field Rivets, Layering, Tempered Shell, Maker's Mark, Forge Welding, Slag Glass (#1819)
         com.cybersicilian.exile_core.alchemy.AlchemyPerks.init(); // Alchemy: Infusion, Cask Ageing, Essences (#1819)
         com.cybersicilian.exile_core.chemistry.ChemistryPerks.init(); // Chemistry: Streak Reader, Nose for It, Assay Grade, Flash Test (#1819)
+        TailoringPerks.init();  // Tailoring: Upholstery, Resonant Weave, Tanning Pits, Tooling (#1819)
+        GemcuttingPerks.init(); // Gemcutting: Cleave Rough, Crack Geode, Bezel, Inlay (#1819)
         com.cybersicilian.exile_core.food.EatingPerks.init(); // Eating: Sniff, Leftovers, Spread, Eating Contest (#1821)
         com.cybersicilian.exile_core.implant.CyberneticsPerks.init(); // Cybernetics: Phantom Feel, Interface, Hardened, Uplink (#1821)
         OddJobsWaveThreePerks.init(); // Firemaking, Spelunking, Hugging, Licking, Getting Ambushed, Improvised Armour, Rustling, Pyrotechnics, Vandalism (#1821)

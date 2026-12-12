@@ -95,6 +95,12 @@ public final class MakePerksWaveGameTest {
         ItemStack powder = new ItemStack(Items.GUNPOWDER);
         h.assertTrue(ChemistryPerks.powderGrade(powder) >= 1, "Gunpowder should have at least grade 1 on flash test");
         h.assertTrue(ChemistryPerks.assayGrade(new ItemStack(Items.IRON_INGOT)) == 0, "Unrefined ingot has assay grade 0");
+
+        ItemStack graded = TailoringPerks.makeGradedLeather(2);
+        h.assertTrue(TailoringPerks.tanGrade(graded) == 2, "Tanning Pits graded leather should read back grade 2");
+        h.assertTrue(TailoringPerks.woolColour(new ItemStack(Items.RED_WOOL)) != null, "Red wool resolves dye colour for Upholstery");
+        h.assertFalse(GemcuttingPerks.isCleaved(new ItemStack(Items.DIAMOND)), "Fresh diamond is not cleaved");
+        h.assertTrue(GemcuttingPerks.isFurniture(Blocks.BOOKSHELF.defaultBlockState()), "Bookshelf counts as inlayable furniture");
         h.succeed();
     }
 }
