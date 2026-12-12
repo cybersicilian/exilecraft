@@ -78,7 +78,7 @@ public class AssemblyBlockEntity extends BlockEntity {
     }
 
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
-    boolean add(ServerPlayer player, ItemStack stack) {
+    public boolean add(ServerPlayer player, ItemStack stack) {
         if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
             Cue.no(player, worldPosition, Why.FULL);
             return false;
@@ -130,7 +130,7 @@ public class AssemblyBlockEntity extends BlockEntity {
      * A hammer blow {@code offset} blocks to the smith's right of the centre at game time {@code now}; true when it
      * struck the joint (and so wears the hammer).
      */
-    boolean strike(ServerPlayer player, double offset, long now) {
+    public boolean strike(ServerPlayer player, double offset, long now) {
         Optional<Plan> chosen = plan == null ? Optional.empty() : ToolPlans.plan(level, parts, plan);
         if (chosen.isEmpty()) {
             Cue.no(player, worldPosition, Why.MISSING);   // these parts don't make a tool yet

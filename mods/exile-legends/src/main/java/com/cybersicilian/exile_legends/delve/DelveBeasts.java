@@ -51,7 +51,10 @@ public final class DelveBeasts {
         RealmPeoples.BeastEntry entry = RealmPeoples.INSTANCE.beast(kindId).orElse(null);
         EntityType<?> type = resolveType(entry);
         Entity created = type.create(level);
-        if (!(created instanceof Mob mob)) {
+        Mob mob;
+        if (created instanceof Mob made) {
+            mob = made;
+        } else {
             if (created != null) created.discard();
             mob = EntityType.RAVAGER.create(level);
             if (mob == null) return Optional.empty();

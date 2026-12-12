@@ -179,7 +179,7 @@ final class TownPage {
         }
         for (PathfinderMob m : screen.inSight) {
             Optional<UnitState> s = UnitBook.state(m.getId());
-            if (isUnassigned(m) && s.map(u -> u.role() == RoleKind.WORKER || u.role() == RoleKind.IDLE).orElse(false)) {
+            if (isUnassigned(m) && s.map(u -> u.role() == RoleKind.WORKER || u.role() == RoleKind.CIVILIAN).orElse(false)) {
                 return m;
             }
         }

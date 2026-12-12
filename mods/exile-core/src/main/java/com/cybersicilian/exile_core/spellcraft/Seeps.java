@@ -46,7 +46,9 @@ public final class Seeps {
 
     /** The seep at {@code pos}: a drain-only face when it is in a Starfall crater, else null. */
     static IFluidHandler seep(ServerLevel level, BlockPos pos) {
-        StructureStart crater = level.structureManager().getStructureWithPieceAt(pos, CRATER);
+        Structure kind = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CRATER);
+        if (kind == null) return null;
+        StructureStart crater = level.structureManager().getStructureWithPieceAt(pos, kind);
         if (!crater.isValid()) return null;
         return new Face(level, crater.getChunkPos().toLong());
     }

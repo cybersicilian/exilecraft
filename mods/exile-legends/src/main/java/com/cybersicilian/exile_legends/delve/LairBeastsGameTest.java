@@ -107,7 +107,7 @@ public final class LairBeastsGameTest {
         Ref.BeastRef beast = new Ref.BeastRef(new Ids.BeastId(beastId));
         List<Delve.Room> rooms = List.of(
                 new Delve.Room(0, Delve.Room.Kind.THRESHOLD, 0, Delve.Room.Size.SMALL, List.of()),
-                new Delve.Room(1, Delve.Room.Kind.LAIR, 1, Delve.Room.Size.LARGE,
+                new Delve.Room(1, Delve.Room.Kind.DEN, 1, Delve.Room.Size.LARGE,
                         List.of(new Delve.Content.Lair(beast, alive, 1L))));
         Delve d = new Delve(new Ref.SiteRef(new Ids.SiteId(site)), Site.Kind.LAIR, Delve.Shell.DEN,
                 new Ids.CultureId("wild"), Delve.Decay.OLD, 50, new ActBand(1, 3), rooms,

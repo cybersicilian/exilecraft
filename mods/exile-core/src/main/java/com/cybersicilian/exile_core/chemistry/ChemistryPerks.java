@@ -157,7 +157,7 @@ public final class ChemistryPerks {
             if (shown.isPresent() && shown.get().first()) {
                 for (Skill s : entry.skills()) ExileXp.award(p, s, ElementChartData.flameXp());
             } else {
-                ExileXp.awardFirst(p, Skill.CHEMISTRY, 3.0, "streak:" + entry.symbol());
+                ExileXp.awardFirst(p, Skill.named("chemistry"), 3.0, "streak:" + entry.symbol());
             }
             return;
         }
@@ -180,7 +180,7 @@ public final class ChemistryPerks {
             p.serverLevel().sendParticles(ParticleTypes.FIREWORK, x, y + 0.2, z, 4 * grade, 0.1, 0.15, 0.1, 0.05);
             p.serverLevel().playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.55f, 1.1f + grade * 0.25f);
             Cue.glance(p, pos, Cue.Gauge.HEAT, grade / 3.0);
-            ExileXp.awardFirst(p, Skill.CHEMISTRY, 4.0, "flash:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+            ExileXp.awardFirst(p, Skill.named("chemistry"), 4.0, "flash:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
         }
     }
 
@@ -200,7 +200,7 @@ public final class ChemistryPerks {
         if (out.isEmpty() || !isMetalProduct(out) || !ExileSkills.has(p, ASSAY_GRADE)) return;
         int next = Math.min(3, assayGrade(out) + 1);
         CustomData.update(DataComponents.CUSTOM_DATA, out, tag -> tag.putInt(ASSAY_GRADE_KEY, next));
-        ExileXp.awardFirst(p, Skill.CHEMISTRY, 3.0, "assay:" + BuiltInRegistries.ITEM.getKey(out.getItem()));
+        ExileXp.awardFirst(p, Skill.named("chemistry"), 3.0, "assay:" + BuiltInRegistries.ITEM.getKey(out.getItem()));
     }
 
     static boolean isStreakPlate(BlockState state) {

@@ -139,7 +139,7 @@ public final class MiningSense {
         Vec3 dir = Vec3.atCenterOf(source).subtract(p.getEyePosition());
         Vec3 show = dir.lengthSqr() > 1.0 ? p.getEyePosition().add(dir.normalize().scale(2.5)) : p.getEyePosition().add(0, 0.3, 0);
         level.sendParticles(p, net.minecraft.core.particles.ParticleTypes.SNEEZE, true, show.x, show.y, show.z, 5, 0.25, 0.15, 0.25, 0.01);
-        p.playNotifySound(SoundEvents.PUFFERFISH_BLOW_OUT, SoundSource.PLAYERS, 0.5F, 1.5F);
+        p.playNotifySound(SoundEvents.PUFFER_FISH_BLOW_OUT, SoundSource.PLAYERS, 0.5F, 1.5F);
         Cue.glance(p, at, Cue.Gauge.HEAT, Math.min(1.0, worst));
         return true;
     }

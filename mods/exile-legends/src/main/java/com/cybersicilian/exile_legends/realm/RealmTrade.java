@@ -89,7 +89,7 @@ public final class RealmTrade {
         if (index == null || read != records.get()) {
             if (spec == null) spec = Prehistory.spec(server.overworld().getSeed(), made.get().survey(),
                     RealmPeoples.INSTANCE.peoples(), PeopleNames.peoples(), ages.get());
-            WorldView w = new WorldView(spec.lands(), towns.get().towns(), towns.get().ties(), List.of(),
+            WorldView w = new WorldView(spec.lands(), towns.get().towns(), towns.get().ties(), List.of(), List.of(),
                     RealmOrders.allQueued(), List.of());
             index = new Index(records.get(), w, Geo.of(spec.lands()), spec.config());
             read = records.get();

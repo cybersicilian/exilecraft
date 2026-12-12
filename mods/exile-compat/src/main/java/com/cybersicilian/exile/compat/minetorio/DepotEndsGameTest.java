@@ -2,7 +2,6 @@ package com.cybersicilian.exile.compat.minetorio;
 
 import com.cybersicilian.exile.compat.ExileCompat;
 import com.projectreddog.minetorio.logistics.LogisticRole;
-import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.logistics.funnel.AbstractDirectionalFunnelBlock;
 import com.simibubi.create.content.logistics.funnel.FunnelBlock;
@@ -10,6 +9,9 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -39,9 +41,9 @@ public final class DepotEndsGameTest {
             for (int z = 0; z <= 4; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
         }
         ServerLevel level = h.getLevel();
-        h.setBlock(PROVIDER, AllBlocks.DEPOT.getDefaultState());
-        h.setBlock(REQUESTER, AllBlocks.DEPOT.getDefaultState());
-        h.setBlock(FUNNEL, AllBlocks.BRASS_FUNNEL.getDefaultState()
+        h.setBlock(PROVIDER, create("depot"));
+        h.setBlock(REQUESTER, create("depot"));
+        h.setBlock(FUNNEL, create("brass_funnel")
                 .setValue(AbstractDirectionalFunnelBlock.FACING, Direction.SOUTH).setValue(FunnelBlock.EXTRACTING, true));
         h.setBlock(FUNNEL.south(), Blocks.STONE);  // nothing for the funnel to drop into
         h.startSequence()
@@ -75,5 +77,10 @@ public final class DepotEndsGameTest {
                     h.assertTrue(from.isRemoved() && DepotEnds.at(level, provider) == null, "a broken depot leaves the network");
                 })
                 .thenSucceed();
+    }
+
+    // By registry id, not AllBlocks: its entries are Registrate's BlockEntry, which exile-compat does not compile against.
+    private static BlockState create(String id) {
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", id)).defaultBlockState();
     }
 }
