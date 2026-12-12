@@ -42,6 +42,9 @@ public final class HbmClient {
         e.registerBlockEntityRenderer(RbmkRegistry.DISPLAY_BE.get(), DisplayRenderer::new);
         // the mushroom cloud draws itself as particles (#3400)
         e.registerEntityRenderer(com.hbm.ntm.nuke.NukeRegistry.MUSHROOM_CLOUD.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        // the strategic missile draws as its airframe item, large (#2528)
+        e.registerEntityRenderer(com.hbm.ntm.missile.MissileRegistry.MISSILE.get(),
+                ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 4f, true));
     }
 
     private static void bucketTints(RegisterColorHandlersEvent.Item e) {

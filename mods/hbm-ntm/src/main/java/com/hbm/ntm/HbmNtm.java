@@ -28,6 +28,7 @@ public final class HbmNtm {
         RbmkRegistry.init(modBus);
         CycleRegistry.init(modBus);
         com.hbm.ntm.nuke.NukeRegistry.init(modBus);   // slice 5 (#2527): the crater engine, the devices (#3400)
+        com.hbm.ntm.missile.MissileRegistry.init(modBus);   // slice 6 (#2528): the strategic missile, pad, ABM battery
         if (FMLEnvironment.dist == Dist.CLIENT) HbmClient.init(modBus);
     }
 

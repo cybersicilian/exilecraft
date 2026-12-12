@@ -3604,6 +3604,20 @@
       "change": "hide"
     },
     {
+      "id": "hbm:abm_battery",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 60
+    },
+    {
+      "id": "hbm:abm_interceptor",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 60
+    },
+    {
       "id": "hbm:arming_key",
       "act": 8,
       "change": "keep",
@@ -3617,6 +3631,20 @@
       "skill": "engineering",
       "level": 46,
       "station": "oritech:centrifuge_block"
+    },
+    {
+      "id": "hbm:designator",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 60
+    },
+    {
+      "id": "hbm:emp_warhead",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 60
     },
     {
       "id": "hbm:fluorspar",
@@ -3645,6 +3673,20 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55
+    },
+    {
+      "id": "hbm:launch_pad",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 60
+    },
+    {
+      "id": "hbm:missile_airframe",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 60
     },
     {
       "id": "hbm:mushroom_cloud",
@@ -3832,6 +3874,11 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55
+    },
+    {
+      "id": "hbm:strategic_missile",
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "hbm:tritium_cell",

@@ -103,11 +103,18 @@ public final class NukeDevice extends BlockEntity {
         countdown = -1;
         unglow(level);
         level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-        if (!Craters.detonate(level, pos, kind, owner, r)) {
+        if (!strike(level, pos, kind, owner, r)) {
             Block.popResource(level, pos, new net.minecraft.world.item.ItemStack(NukeRegistry.core(kind)));
             level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1f, 0.5f);
-            return;
         }
+    }
+
+    /**
+     * A fission strike at {@code pos}: the crater starts, the cloud rises, the flash is seen. False (nothing happens)
+     * where the guard forbids it. A device's countdown and a missile's nuclear warhead (#2528) both end here.
+     */
+    public static boolean strike(ServerLevel level, BlockPos pos, NukeKind kind, @Nullable UUID owner, int r) {
+        if (!Craters.detonate(level, pos, kind, owner, r)) return false;
         MushroomCloud cloud = new MushroomCloud(NukeRegistry.MUSHROOM_CLOUD.get(), level);
         cloud.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         cloud.setRadius(r);
@@ -118,6 +125,7 @@ public final class NukeDevice extends BlockEntity {
             level.sendParticles(p, ParticleTypes.FLASH, true, pos.getX() + 0.5, pos.getY() + r, pos.getZ() + 0.5, 1, 0, 0, 0, 0);
             p.playNotifySound(SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 4f, 0.4f);
         }
+        return true;
     }
 
     /** The outline that shows through walls: a glowing, full-bright block display of the device. */

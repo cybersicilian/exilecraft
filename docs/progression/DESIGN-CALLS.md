@@ -13272,3 +13272,20 @@ Each is marked "default, Ian may overrule"; change any of them by editing the fi
   find no storage end and bring it home.
 - Robots stack their deliveries onto a requesting depot up to one stack (Create's own handler would refuse a second
   delivery). Exile Compat `minetorio/DepotEnd*`, two mixins; uncompiled until Ian's build.
+
+## HBM slice 6: the strategic missile (#2528, agent defaults, 2026-12-11)
+
+1. **One block for assembly, launch table and pad.** Upstream's missile assembly and launch table fold into the
+   launch pad (fewer blocks, fewer clicks): its slots are the assembly, a designator used on it is the table.
+2. **Fuel is gunpowder by default** (`#hbm:missile_fuel`, 250 blocks each, 16 for the 4,000-block cap); the pack may
+   add its rocket fuels to the tag. The sustainer stage is Superb Warfare's missile engine, as the plan says.
+3. **The flight is not a loaded entity.** It is figures saved with the level; a missile is drawn only near players and
+   only the impact's cells are loaded (a crater's reach until the crater is done). Plan: "the flight chunk-loads only
+   the cell it is in"; this loads less.
+4. **EMP drains, it does not switch off.** Every FE store in 48 blocks that gives energy up is drained twice a second for
+   two minutes, so generators, batteries and wires go dead and machines starve; `Emp.stopped` lets the pack stop its
+   own machines outright. In memory only: a restart ends a blackout.
+5. **The ABM battery shoots what comes down on its ground**, past the top of its arc, within 384 blocks; a missile
+   passing over to somewhere else is let go. Radar within 3 blocks, 10 kFE and one interceptor a shot.
+6. **The great circle is the overworld's** (Exile Core `HbmFlightPath`, the azimuthal-equidistant globe round the
+   Foundry); other dimensions fly straight.

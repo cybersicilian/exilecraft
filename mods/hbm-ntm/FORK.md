@@ -147,6 +147,21 @@ notch faces), `textures/item/rbmk_fuel_*.png` and `textures/item/tritium_cell.pn
 Slice 4's blocks (#2526: PUREX, waste drum, RTG, pile channel side and its five tops) and the RBMK crane's own top
 and side (#3190) are drawn too, by `tools/textures/block_faces.py` (sheets `blocks_01`, `blocks_02`, 2026-12-10).
 
+### Slice 6 (2026-12-11, #2528): the strategic missile
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `missile/LaunchPad` (`hbm:launch_pad`) | `TileEntityLaunchPad`, `MachineMissileAssembly`, the launch table | one block: four slots (airframe, sustainer stage `#hbm:missile_engines` = Superb Warfare's missile engine, warhead, fuel `#hbm:missile_fuel` at 250 blocks each to 4,000), aimed with a designator, fired by a redstone edge for 50 kFE; refuses a target the guard forbids before spending anything |
+| `missile/Flight`, `missile/Flights` | `EntityMissileBaseNT` | the flight is figures saved with the level (`hbm_missiles`), not an entity: 4 blocks a tick along `api/FlightPath` (straight; Exile Core installs the globe's great circle), an arc to 320 over the higher end. Nothing is loaded on the way; at the mark a ticket (`hbm:missile`) holds the impact's cells, or a crater's reach until the crater queue is idle |
+| `missile/MissileEntity` | the missile models | drawn only near players (320 blocks), never saved, as the airframe item at 4x; hurting it shoots the flight down, so Superb Warfare's CIWS meets it (`superbwarfare:destroyable_projectile`) |
+| `missile/Warhead` | missile tiers 0-4 | not ported as tiers: `#hbm:warheads/he`, `cluster`, `incendiary`, `penetrator` are Superb Warfare's four heads; `gun_type` and `implosion` the slice 5 cores on the crater engine (`NukeDevice.strike`); `emp` the port's own |
+| `missile/Emp` | `ItemEMP`-style blackout | every extractable FE store within 48 blocks drained twice a second for two minutes; `Emp.stopped` for the pack's machines; in memory only |
+| `missile/Designator` | `ItemDesignator` | a 512-block beam marks a block; the mark is custom data (`hbm_target`) the Ledger's map can write |
+| `missile/AbmBattery` (`hbm:abm_battery`, `hbm:abm_interceptor`) | `EntityMissileAntiBallistic` | a battery, not a missile you fire: guards 256 blocks, meets a missile past its apex within 384 that is coming down on its ground; needs a block in `#hbm:abm_sensors` (Create Things and Misc's radar) within 3; 10 kFE and one interceptor a shot, 2 s reload |
+| `missile/MissileGameTest` | | refusals, a 2,000-block EMP strike on its mark, an ABM battery letting a passing missile go and shooting down an incoming one |
+
+NTM's CIWS (`TurretHoward`) is not ported (DESIGN-CALLS "Invasions system lane" 2). Placeholder art: vanilla textures.
+
 ## Build and test
 
 One ModDevGradle project in the house pattern of `mods/clay-soldiers` (Java 21, NeoForge 21.1.267, Parchment
