@@ -33392,10 +33392,10 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25929,
+   "rows": 25934,
    "byChange": {
-    "keep": 12926,
-    "loot": 533,
+    "keep": 12931,
+    "loot": 532,
     "cut": 5571,
     "hide": 2572,
     "merge": 1230,
@@ -33404,7 +33404,7 @@
     "config": 100,
     "gate": 925,
     "hook": 97,
-    "worldgen": 186
+    "worldgen": 187
    },
    "byActChange": {
     "1": {
@@ -33436,7 +33436,7 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1078,
+     "keep": 1082,
      "recipe": 211,
      "worldgen": 17,
      "cut": 5,
@@ -33447,15 +33447,15 @@
      "retag": 1
     },
     "5": {
-     "loot": 84,
-     "keep": 822,
+     "loot": 83,
+     "keep": 823,
      "hide": 181,
      "retag": 3,
      "recipe": 93,
      "config": 14,
      "merge": 50,
      "gate": 78,
-     "worldgen": 25,
+     "worldgen": 26,
      "cut": 1,
      "hook": 9
     },
@@ -33778,8 +33778,8 @@
     "guns": {
      "3": 18,
      "2": 31,
-     "4": 22,
-     "5": 7,
+     "4": 26,
+     "5": 8,
      "0": 10,
      "1": 11,
      "6": 1
