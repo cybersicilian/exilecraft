@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_tinkers.act0.WorkTarget;
@@ -14,6 +15,7 @@ import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -43,7 +45,7 @@ import org.jetbrains.annotations.Nullable;
  * Wood and bone are cut at the pixel instead, on a carving ({@code act0/carving}).
  */
 @KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
-public class KnapSurfaceBlockEntity extends BlockEntity {
+public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose {
     /** Smithing XP for a finished head (five times for the first of each kind, Core's "first" rule). */
     static final double XP_PER_HEAD = 6.0;
     /** Knapping trains Smithing only at its lowest levels; past this it gives nothing. */
@@ -103,6 +105,30 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         this.target.clear();
         this.patternMask = 0;
         sync();
+    }
+
+    /**
+     * Ponder (#2544): a stone laid as a sneak-use lays it, then a hammerstone's beat shows the first head this stone
+     * makes struck free, every chip outside it gone.
+     */
+    @Override
+    public boolean pose(ItemStack used) {
+        if (source.isEmpty()) {
+            Optional<KnapTable.Stone> row = KnapTable.stoneFor(used).filter(KnapTable.Stone::knappable);
+            row.ifPresent(r -> lay(used, r));
+            return row.isPresent();
+        }
+        if (!used.is(Act0.HAMMERSTONES)) {
+            return false;
+        }
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
+        if (patterns.isEmpty()) {
+            return false;
+        }
+        choose(patterns.getFirst());
+        chips = patterns.getFirst().mask();
+        sync();
+        return true;
     }
 
     /** Sneak-use: turns to the next head this stone can still become, and shows its outline. */

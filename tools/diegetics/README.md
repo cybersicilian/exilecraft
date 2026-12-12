@@ -96,3 +96,9 @@ The journal plays them: a ▶ beside a process (Processes), a skill (its page), 
 on a recipe kind's stations (Recipes) opens that scene first (`ledger/client/WatchMark`, `HowToKey`). A room need no block can show (a new work
 fragment or furniture category) is printed as "left out": add it to `WORK`, `TRAITS` or `PREFER` in
 `gen_room_ponder.py`. The rooms whose needs live in Java (`RoomTypeNeeds`) are mirrored in its `ENUM_ROOMS`.
+
+A block that draws only what it holds (a carving, a knapping surface, a clay blank, a forge workpiece, a wire bundle)
+implements `hints/ScenePose`: each beat hands it the scene's held item and it takes the look that use gives it in play,
+so it never stands empty. Each beat also shows the station's floating verb mark (ADD, FUEL, WORK, TAKE, WAIT, with
+what goes in) beside the block (`compat/ponder/SceneTells`): a beat's own `"tell"` (or `"none"`), else the process's
+`lit` steps, else a left click with a tool is WORK and a right click on a block already standing is ADD.

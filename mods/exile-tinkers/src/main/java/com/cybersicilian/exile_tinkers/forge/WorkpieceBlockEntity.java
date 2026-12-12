@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.character.Characters;
@@ -47,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
  * renderer.
  */
 @KeepsState.Exempt("A worksite: metal laid on an anvil; breaking it drops the metal with its work.")
-public class WorkpieceBlockEntity extends BlockEntity implements Tell {
+public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose {
     /** Ticks between blows: holding use repeats every 4, so a held hammer rings every other repeat. */
     public static final int STRIKE_TICKS = 8;
 
@@ -74,6 +75,16 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell {
     void lay(ItemStack metal, long now) {
         piece = metal.copy();
         sync(now);
+    }
+
+    /** Ponder (#2544): a forgeable metal laid on the empty anvil, as the smith lays it. */
+    @Override
+    public boolean pose(ItemStack used) {
+        if (!piece.isEmpty() || ForgeTable.metalFor(used).isEmpty()) {
+            return false;
+        }
+        lay(used.copyWithCount(1), level == null ? 0 : level.getGameTime());
+        return true;
     }
 
     /** Lifts the piece off (work and heat kept) and leaves the block empty. */
