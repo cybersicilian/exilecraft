@@ -94,6 +94,7 @@ public final class ZigguratRegistry {
         PARTICLES.register(modBus);
         FEATURES.register(modBus);
         modBus.addListener(ZigguratRegistry::tab);
+        ZigguratStrikeGround.init();   // unclimbed ziggurats stand in a nuke's crater (#3401)
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {

@@ -100,6 +100,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
         com.cybersicilian.exile_core.character.Characters.init(modBus, container);   // sleepers and character creation (docs/characters.md)
         com.cybersicilian.exile_core.company.Fellows.init(modBus, container);   // parties, houses, the rubber band (docs/companies.md)
+        com.cybersicilian.exile_core.strike.StrikeConfig.register(container);   // nukes.claims: claimed ground in a crater (#3401)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init(modBus);
         com.cybersicilian.exile_core.lockpick.Lockpick.init(modBus);   // locks and picks (#1431)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
