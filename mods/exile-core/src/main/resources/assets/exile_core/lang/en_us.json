@@ -10322,5 +10322,8 @@
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
   "exile_core.alchemy.ingredient.larvikite_core": "Larvikite Core",
   "exile_core.alchemy.ingredient.gorgon_eye": "Gorgon Eye",
-  "exile_core.alchemy.ingredient.hoplite_spearhead": "Hoplite Spearhead"
+  "exile_core.alchemy.ingredient.hoplite_spearhead": "Hoplite Spearhead",
+  "item.exile_core.pitch": "Wood Pitch",
+  "exile_core.logging.fine_grain": "Fine Grain",
+  "exile_core.logging.quarter_sawn": "Quarter-Sawn"
 }

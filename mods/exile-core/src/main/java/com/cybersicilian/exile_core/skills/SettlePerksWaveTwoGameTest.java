@@ -82,4 +82,44 @@ public final class SettlePerksWaveTwoGameTest {
                 "Lit campfire within 8 blocks should shelter crops for Smudge Pots");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void loggingHusbandryAndFarmingWaveThreePerks(GameTestHelper h) {
+        ServerPlayer sawyer = FishingPerksGameTest.angler(h, "wave3_sawyer",
+                LoggingPerks.FINE_GRAIN, LoggingPerks.QUARTER_SAWING, LoggingPerks.FROE_WORK, LoggingPerks.PITCH_KILN);
+        ItemStack planks = new ItemStack(Items.OAK_PLANKS, 6);
+        sawyer.setShiftKeyDown(true);
+        LoggingPerks.sawn(sawyer, h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)), planks);
+        h.assertTrue(LoggingPerks.isFineGrain(planks), "Fine Grain should mark hand-sawn planks");
+        h.assertTrue(LoggingPerks.isQuarterSawn(planks), "Quarter-Sawing while sneaking should mark planks");
+        h.assertTrue(planks.getCount() == 7, "Quarter-Sawing should yield one extra plank");
+
+        ItemStack[] riven = LoggingPerks.riveLog(h.getLevel(), Blocks.OAK_LOG.defaultBlockState());
+        h.assertTrue(riven.length == 2 && riven[0].is(Items.OAK_SLAB) && riven[1].is(Items.OAK_FENCE),
+                "Froe Work should rive an oak log into oak slabs and fences");
+        h.assertTrue(LoggingPerks.isPitch(LoggingPerks.makePitch()), "Pitch Kiln pitch item should carry pitch marker");
+        h.assertTrue(LoggingPerks.saplingFor(Blocks.BIRCH_LOG.defaultBlockState()) == Blocks.BIRCH_SAPLING,
+                "Coppicing should resolve birch sapling from birch log");
+
+        h.setBlock(new BlockPos(1, 2, 1), Blocks.OAK_LOG);
+        h.setBlock(new BlockPos(2, 2, 1), Blocks.OAK_LOG);
+        h.setBlock(new BlockPos(3, 2, 1), Blocks.OAK_LOG);
+        h.assertTrue(LoggingPerks.shelteredByWindbreak(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 4))),
+                "Row of 3 oak logs within 8 blocks should shelter crops as a windbreak");
+
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.WHEAT);
+        h.setBlock(new BlockPos(3, 2, 2), Blocks.CARROTS);
+        h.assertTrue(FarmPerks.hasCompanion(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)),
+                Blocks.WHEAT.defaultBlockState()), "Wheat beside carrots should count as companion planting");
+
+        h.setBlock(new BlockPos(5, 2, 5), Blocks.FARMLAND);
+        h.setBlock(new BlockPos(6, 3, 5), Blocks.DIRT);
+        h.assertTrue(FarmPerks.isTerraced(h.getLevel(), h.absolutePos(new BlockPos(5, 2, 5))),
+                "Farmland stepped beside higher dirt should count as terraced");
+
+        h.setBlock(new BlockPos(4, 2, 4), Blocks.DANDELION);
+        h.assertTrue(HusbandryPerks.hasFlowersNear(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 5))),
+                "Hive Reading should detect nearby flowers");
+        h.succeed();
+    }
 }

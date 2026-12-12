@@ -32,10 +32,11 @@ public final class FarmPerks {
             HAND_POLLINATION = "farming.hand_pollination", TREE_SENSE = "farming.tree_sense",
             SEED_SAVING = "farming.seed_saving", COVER_CROPS = "farming.cover_crops",
             MUTATION_SENSE = "farming.mutation_sense", HOT_COMPOST = "farming.hot_compost",
-            SMUDGE_POTS = "farming.smudge_pots", SEED_VAULT = "farming.seed_vault";
+            SMUDGE_POTS = "farming.smudge_pots", SEED_VAULT = "farming.seed_vault",
+            COMPANION_PLANTING = "farming.companion_planting", TERRACING = "farming.terracing";
     static final String VAULTED_KEY = "exile_seed_vaulted";
     static final int CROWN = 5, CROWN_UP = 12, SHAKE_EVERY = 20, COVER_REACH = 32,
-            COMPOST_RIM = 3, SMUDGE_REACH = 8;
+            COMPOST_RIM = 3, SMUDGE_REACH = 8, FIELD_EVERY = 100, FIELD_RADIUS = 10;
     /** Nitrogen restored per growth step for a cover crop tended by a holder of {@link #COVER_CROPS}. */
     static final double COVER_NITROGEN_FLOOR = 0.05;
 
@@ -45,6 +46,75 @@ public final class FarmPerks {
         NeoForge.EVENT_BUS.addListener(FarmPerks::onStrike);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onTouch);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onVaultSeeds);
+        NeoForge.EVENT_BUS.addListener(FarmPerks::onFieldTick);
+    }
+
+    /** Companion Planting (adjacent differing crops boost growth) and Terracing (hillside farmland stays wet). */
+    private static void onFieldTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % FIELD_EVERY != 29 || !NicheActs.real(p)) return;
+        boolean companion = ExileSkills.has(p, COMPANION_PLANTING);
+        boolean terracing = ExileSkills.has(p, TERRACING);
+        if (!companion && !terracing) return;
+        ServerLevel level = p.serverLevel();
+        BlockPos origin = p.blockPosition();
+        if (terracing) {
+            for (BlockPos probe : BlockPos.betweenClosed(
+                    origin.offset(-FIELD_RADIUS, -3, -FIELD_RADIUS), origin.offset(FIELD_RADIUS, 3, FIELD_RADIUS))) {
+                if (!level.isLoaded(probe)) continue;
+                BlockState s = level.getBlockState(probe);
+                if (s.getBlock() instanceof net.minecraft.world.level.block.FarmBlock
+                        && s.getValue(net.minecraft.world.level.block.FarmBlock.MOISTURE) < net.minecraft.world.level.block.FarmBlock.MAX_MOISTURE
+                        && isTerraced(level, probe)) {
+                    level.setBlock(probe, s.setValue(net.minecraft.world.level.block.FarmBlock.MOISTURE,
+                            net.minecraft.world.level.block.FarmBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
+                }
+            }
+        }
+        if (companion) {
+            int boosted = 0;
+            for (int i = 0; i < 12 && boosted < 4; i++) {
+                BlockPos at = origin.offset(level.random.nextInt(FIELD_RADIUS * 2 + 1) - FIELD_RADIUS,
+                        level.random.nextInt(5) - 2, level.random.nextInt(FIELD_RADIUS * 2 + 1) - FIELD_RADIUS);
+                if (!level.isLoaded(at)) continue;
+                BlockState s = level.getBlockState(at);
+                if (!(s.getBlock() instanceof net.minecraft.world.level.block.CropBlock c) || c.isMaxAge(s)) continue;
+                if (!hasCompanion(level, at, s)) continue;
+                s.randomTick(level, at, level.random);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.COMPOSTER,
+                        at.getX() + 0.5, at.getY() + 0.4, at.getZ() + 0.5, 2, 0.2, 0.1, 0.2, 0);
+                boosted++;
+            }
+        }
+    }
+
+    /** Companion Planting ({@link #COMPANION_PLANTING}): true when an adjacent block is a different crop or flower. */
+    public static boolean hasCompanion(ServerLevel level, BlockPos pos, BlockState state) {
+        Block self = state.getBlock();
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos n = pos.relative(d);
+            if (!level.isLoaded(n)) continue;
+            BlockState ns = level.getBlockState(n);
+            if (ns.getBlock() == self) continue;
+            if (ns.getBlock() instanceof net.minecraft.world.level.block.CropBlock
+                    || ns.is(net.minecraft.tags.BlockTags.FLOWERS)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Terracing ({@link #TERRACING}): true when farmland is stepped into a hillside (a solid wall 1 block higher beside it). */
+    public static boolean isTerraced(ServerLevel level, BlockPos farmlandPos) {
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos step = farmlandPos.relative(d).above();
+            if (!level.isLoaded(step)) continue;
+            BlockState s = level.getBlockState(step);
+            if (s.is(net.minecraft.tags.BlockTags.DIRT) || s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                    || s.getBlock() instanceof net.minecraft.world.level.block.FarmBlock) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Whether {@code seeds} were sealed in a Seed Vault ({@link #SEED_VAULT}) so they never spoil. */
