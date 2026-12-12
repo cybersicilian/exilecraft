@@ -148,6 +148,12 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     anywhere, so they are not shown twice. The depth meter's hazard band warning (`item.tide.depth_meter.band`, change
     12) keeps its line.
 
+19. **The line leaves the rod's tip.** `TideFishingHookRenderer` knew a rod only as a `FishingRodItem`, so with another
+    mod's rod in hand (the Tinkers rod, change 5) the line was drawn from the other, empty hand: from the left edge of
+    the screen in first person. A rod is now also a `#tide:casts_tide_hook` item, the hand that holds one is used (main
+    hand first), and `FOREIGN_OFFSETS` moves the line's start to each foreign rod's tip by item id, as upstream's
+    `OFFSETS` does for Tide's own rods. Add a row there when a rod with another shape joins the tag.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
