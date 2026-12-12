@@ -59,10 +59,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class HusbandryPerks {
     public static final String GRAZING = "husbandry.rotational_grazing", POLLINATION = "husbandry.pollination_routes",
             HIVE_READING = "husbandry.hive_reading", SWARM_CALLING = "husbandry.swarm_calling",
-            TRAINING = "husbandry.training", DROVER = "husbandry.drover";
+            TRAINING = "husbandry.training", DROVER = "husbandry.drover",
+            MILKING_PARLOUR = "husbandry.milking_parlour", TRUE_QUEEN = "husbandry.true_queen",
+            DRAFT_LINE = "husbandry.draft_line";
     public static final String PEDIGREE = "husbandry.pedigree", CROSSBREED = "husbandry.crossbreed",
             HARDY_LINE = "husbandry.hardy_line", WILD_BLOOD = "husbandry.wild_blood";
-    static final String DOG_MODE_KEY = "exile_dog_mode";
+    static final String DOG_MODE_KEY = "exile_dog_mode", DRAFT_KEY = "exile_draft_line";
+    private static final java.util.Set<Long> TRUE_QUEENS = new java.util.HashSet<>();
     static final int GRAZE_EVERY = 200, ROUTE_EVERY = 200, DOG_EVERY = 60, GRAZE_REACH = 24, HIVE_CHUNKS = 2,
             ROUTE = 8, FLIGHTS = 6, MAX_GRAZERS = 24, MAX_HIVES = 8, FLOWER_RADIUS = 6,
             WHISTLE_RANGE = 48, DROVE_RANGE = 16, MAX_DROVE = 12;
@@ -78,14 +81,50 @@ public final class HusbandryPerks {
         NeoForge.EVENT_BUS.addListener(HusbandryPerks::onEntityUse);
     }
 
+    /** True when the hive at {@code pos} holds a true-breeding queen ({@link #TRUE_QUEEN}). */
+    public static boolean isTrueQueen(BlockPos pos) {
+        return TRUE_QUEENS.contains(pos.asLong());
+    }
+
+    /** True when {@code mob} was bred/trained as strong Draft Line stock ({@link #DRAFT_LINE}). */
+    public static boolean isDraftStock(net.minecraft.world.entity.LivingEntity mob) {
+        return mob.getPersistentData().getBoolean(DRAFT_KEY);
+    }
+
+    /** True when {@code state} is a dairy parlour basin/hopper station ({@link #MILKING_PARLOUR}). */
+    public static boolean isParlourStation(BlockState state) {
+        return state.is(Blocks.CAULDRON) || state.is(Blocks.HOPPER)
+                || net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("basin");
+    }
+
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         if (p.tickCount % GRAZE_EVERY == 0 && ExileSkills.has(p, GRAZING)) graze(p);
         if (p.tickCount % ROUTE_EVERY == 7 && ExileSkills.has(p, POLLINATION)) pollinate(p);
         if (p.tickCount % DOG_EVERY == 17 && ExileSkills.has(p, TRAINING)) workTrainedDogs(p);
+        if (p.tickCount % GRAZE_EVERY == 23 && ExileSkills.has(p, MILKING_PARLOUR)) queueParlour(p);
     }
 
-    /** Hive Reading (sneak-empty-hand on hive), Swarm Calling (sneak-beehive on hive), and Drover (sneak-lead/wheat). */
+    /** Milking Parlour: nearby dairy cows and goats line up neatly at the parlour cauldron/basin. */
+    private static void queueParlour(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        BlockPos station = null;
+        for (BlockPos probe : BlockPos.betweenClosed(p.blockPosition().offset(-8, -2, -8), p.blockPosition().offset(8, 2, 8))) {
+            if (level.isLoaded(probe) && isParlourStation(level.getBlockState(probe))) {
+                station = probe.immutable();
+                break;
+            }
+        }
+        if (station == null) return;
+        for (Animal a : level.getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(12),
+                a -> a.isAlive() && !a.isBaby() && (a instanceof net.minecraft.world.entity.animal.Cow
+                        || a instanceof net.minecraft.world.entity.animal.goat.Goat))) {
+            a.getNavigation().moveTo(station.getX() + 0.5, station.getY(), station.getZ() + 0.5, 1.0);
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, a.getX(), a.getY() + 1.0, a.getZ(), 1, 0.15, 0.1, 0.15, 0);
+        }
+    }
+
+    /** Hive Reading, Swarm Calling, True Queen (honey bottle on hive), and Drover (sneak-lead/wheat). */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
@@ -105,6 +144,22 @@ public final class HusbandryPerks {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 splitSwarm(p, level, pos, be, held);
+                return;
+            }
+            if (held.is(Items.HONEY_BOTTLE) && ExileSkills.has(p, TRUE_QUEEN)) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                TRUE_QUEENS.add(pos.asLong());
+                if (be instanceof BeehiveBlockEntity hive && !hive.isFull()) {
+                    hive.storeBee(BeehiveBlockEntity.Occupant.create(0));
+                }
+                if (!p.getAbilities().instabuild) {
+                    held.shrink(1);
+                    if (!p.getInventory().add(new ItemStack(Items.GLASS_BOTTLE))) p.drop(new ItemStack(Items.GLASS_BOTTLE), false);
+                }
+                level.playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 0.9F, 1.2F);
+                Cue.done(level, pos);
+                ExileXp.awardFirst(p, Skill.HUSBANDRY, 5.0, "true_queen:" + pos.asLong());
                 return;
             }
         }
@@ -132,18 +187,34 @@ public final class HusbandryPerks {
         }
     }
 
-    /** Training: sneak-use a stick or bone on an owned wolf to switch between guard and herd stances. */
+    /** Training (stick/bone on wolf) and Draft Line (hay block on tamed horse or grown cow for hauling strength). */
     private static void onEntityUse(PlayerInteractEvent.EntityInteract e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !p.isSecondaryUseActive() || !NicheActs.real(p) || !ExileSkills.has(p, TRAINING)) return;
-        if (!(e.getTarget() instanceof Wolf wolf) || !wolf.isOwnedBy(p)) return;
+                || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
         ItemStack held = p.getMainHandItem();
+        ServerLevel level = p.serverLevel();
+
+        if (held.is(Items.HAY_BLOCK) && ExileSkills.has(p, DRAFT_LINE)
+                && (e.getTarget() instanceof AbstractHorse || e.getTarget() instanceof net.minecraft.world.entity.animal.Cow)
+                && e.getTarget() instanceof Animal draft && !draft.isBaby()) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            draft.getPersistentData().putBoolean(DRAFT_KEY, true);
+            draft.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0, true, false));
+            draft.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 0, true, false));
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            level.playSound(null, draft.blockPosition(), SoundEvents.HORSE_EAT, SoundSource.NEUTRAL, 0.9F, 1.0F);
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, draft.getX(), draft.getY() + 1.2, draft.getZ(), 6, 0.3, 0.2, 0.3, 0);
+            ExileXp.awardFirst(p, Skill.HUSBANDRY, 5.0, "draft_line:" + draft.getType());
+            return;
+        }
+
+        if (!ExileSkills.has(p, TRAINING) || !(e.getTarget() instanceof Wolf wolf) || !wolf.isOwnedBy(p)) return;
         if (!held.is(Items.STICK) && !held.is(Items.BONE)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         String next = "guard".equals(dogMode(wolf)) ? "herd" : "guard";
         wolf.getPersistentData().putString(DOG_MODE_KEY, next);
-        ServerLevel level = p.serverLevel();
         level.playSound(null, wolf.blockPosition(), SoundEvents.WOLF_AMBIENT, SoundSource.NEUTRAL, 0.9F,
                 "guard".equals(next) ? 0.85F : 1.25F);
         level.sendParticles("guard".equals(next) ? ParticleTypes.CRIT : ParticleTypes.HEART,

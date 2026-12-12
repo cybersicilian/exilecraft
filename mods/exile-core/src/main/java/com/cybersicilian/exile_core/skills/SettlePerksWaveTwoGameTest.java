@@ -120,6 +120,15 @@ public final class SettlePerksWaveTwoGameTest {
         h.setBlock(new BlockPos(4, 2, 4), Blocks.DANDELION);
         h.assertTrue(HusbandryPerks.hasFlowersNear(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 5))),
                 "Hive Reading should detect nearby flowers");
+
+        // Settle Wave 4: Farming, Mining, Hunting, Husbandry completion helpers
+        h.assertTrue(FarmPerks.isFruitScion(new ItemStack(Items.APPLE)), "Apple counts as a fruit scion for Topworking");
+        h.setBlock(new BlockPos(7, 2, 7), Blocks.IRON_ORE);
+        h.setBlock(new BlockPos(7, 2, 8), Blocks.IRON_ORE);
+        h.assertTrue(MiningVeins.countVein(h.getLevel(), h.absolutePos(new BlockPos(7, 2, 7)), Blocks.IRON_ORE) == 2,
+                "Vein Map should count 2 connected iron ore blocks");
+        h.assertTrue(HusbandryPerks.isParlourStation(Blocks.CAULDRON.defaultBlockState()),
+                "Cauldron counts as a Milking Parlour station");
         h.succeed();
     }
 }

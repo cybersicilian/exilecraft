@@ -37,7 +37,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class HuntingPerks {
     public static final String FIELD_DRESSING = "hunting.field_dressing";
     public static final String MOUNT = "hunting.mount", TROPHY_SCORE = "hunting.trophy_score",
-            HUNTING_LODGE = "hunting.hunting_lodge";
+            HUNTING_LODGE = "hunting.hunting_lodge", BEDDING_GROUNDS = "hunting.bedding_grounds",
+            QUARRY_SIGN = "hunting.quarry_sign", LEGENDARY_GAME = "hunting.legendary_game";
+    static final String LEGENDARY_KEY = "exile_legendary_game", LEGENDARY_DAY_KEY = "exile_legendary_day",
+            TRACKS_KEY = "exile_quarry_tracks";
     /** Guaranteed mount drop cadence and per-kill random odds (1 in N) under {@link #MOUNT}. */
     public static final int MOUNT_EVERY = 10, MOUNT_ODDS = 5;
     /** Blades that dress a kill: {@code c:tools/knife} (Farmer's Delight's knives, Tinkers' dagger). */
@@ -48,6 +51,19 @@ public final class HuntingPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(HuntingPerks::onInspectTrophy);
+        NeoForge.EVENT_BUS.addListener(HuntingPerks::onTrackTick);
+        NeoForge.EVENT_BUS.addListener(HuntingPerks::onLegendaryDeath);
+    }
+
+    /** Whether {@code entity} is crowned as a biome's Legendary Quarry ({@link #LEGENDARY_GAME}). */
+    public static boolean isLegendaryQuarry(LivingEntity entity) {
+        return entity.getPersistentData().getBoolean(LEGENDARY_KEY);
+    }
+
+    /** Tracked quarry species recorded on {@code p}'s map via {@link #QUARRY_SIGN}. */
+    public static List<String> trackedQuarries(ServerPlayer p) {
+        String raw = p.getPersistentData().getString(TRACKS_KEY);
+        return raw.isEmpty() ? List.of() : List.of(raw.split(","));
     }
 
     /** Whether {@code hunter}'s kill is dressed on the spot: Field Dressing and a knife in the main hand. */
@@ -84,12 +100,80 @@ public final class HuntingPerks {
                 && RoomUses.HUNTING_LODGE.equals(RoomUses.typeAt(hunter));
     }
 
-    /** Trophy Score: right-clicking a mounted trophy bare-handed shows its species and score on a parchment page. */
+    /** Legendary Game: slaying a crowned Legendary Quarry always drops a prime-score trophy. */
+    private static void onLegendaryDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        LivingEntity victim = e.getEntity();
+        if (!isLegendaryQuarry(victim)) return;
+        net.minecraft.world.item.ItemStack trophy = HuntTrophies.trophyFor(victim, 50);
+        if (!trophy.isEmpty()) {
+            net.minecraft.world.level.block.Block.popResource(p.serverLevel(), victim.blockPosition(), trophy);
+        }
+        com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.HUNTING, 12.0,
+                "legendary:" + BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()));
+    }
+
+    /** Slow tick: Bedding Grounds (night highlights resting game) and Legendary Game (daily biome quarry sign). */
+    private static void onTrackTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 160 != 53 || !NicheActs.real(p)) return;
+        ServerLevel level = p.serverLevel();
+        if (level.isNight() && p.isSecondaryUseActive() && ExileSkills.has(p, BEDDING_GROUNDS)) {
+            for (net.minecraft.world.entity.animal.Animal a : level.getEntitiesOfClass(
+                    net.minecraft.world.entity.animal.Animal.class, p.getBoundingBox().inflate(32), LivingEntity::isAlive)) {
+                a.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                        net.minecraft.world.effect.MobEffects.GLOWING, 160, 0, true, false));
+            }
+        }
+        if (ExileSkills.has(p, LEGENDARY_GAME)) {
+            long today = level.getDayTime() / 24000L;
+            if (!p.getPersistentData().contains(LEGENDARY_DAY_KEY) || p.getPersistentData().getLong(LEGENDARY_DAY_KEY) < today) {
+                for (net.minecraft.world.entity.animal.Animal a : level.getEntitiesOfClass(
+                        net.minecraft.world.entity.animal.Animal.class, p.getBoundingBox().inflate(32),
+                        x -> x.isAlive() && !x.isBaby() && !isLegendaryQuarry(x))) {
+                    a.getPersistentData().putBoolean(LEGENDARY_KEY, true);
+                    a.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.GLOWING, 2400, 0, true, false));
+                    a.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 2400, 0, true, false));
+                    p.getPersistentData().putLong(LEGENDARY_DAY_KEY, today);
+                    Cue.mark(p, a.blockPosition());
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                            a.getX(), a.getY() + 1.2, a.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
+                    break;
+                }
+            }
+        }
+    }
+
+    /** Trophy Score (inspect mounted trophy) and Quarry Sign (sneak-use knife or hand on ground to read nearby tracks). */
     private static void onInspectTrophy(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !p.getMainHandItem().isEmpty() || !NicheActs.real(p) || !ExileSkills.has(p, TROPHY_SCORE)
-                || !(e.getLevel() instanceof ServerLevel level)) return;
+                || !NicheActs.real(p) || !(e.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = e.getPos();
+
+        // Quarry Sign: sneak-use bare hand or knife on ground to read nearest wild creature's tracks
+        if (p.isSecondaryUseActive() && (p.getMainHandItem().isEmpty() || p.getMainHandItem().is(KNIVES))
+                && ExileSkills.has(p, QUARRY_SIGN)) {
+            net.minecraft.world.entity.animal.Animal quarry = level.getEntitiesOfClass(
+                    net.minecraft.world.entity.animal.Animal.class, p.getBoundingBox().inflate(32), LivingEntity::isAlive)
+                    .stream().min(java.util.Comparator.comparingDouble(a -> a.distanceToSqr(p))).orElse(null);
+            if (quarry != null) {
+                String id = BuiltInRegistries.ENTITY_TYPE.getKey(quarry.getType()).toString();
+                String prev = p.getPersistentData().getString(TRACKS_KEY);
+                if (!prev.contains(id)) {
+                    p.getPersistentData().putString(TRACKS_KEY, prev.isEmpty() ? id : prev + "," + id);
+                }
+                Cue.mark(p, quarry.blockPosition());
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,
+                        pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 5, 0.2, 0.1, 0.2, 0.02);
+                com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.HUNTING, 3.0, "quarry:" + id);
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                return;
+            }
+        }
+
+        if (!p.getMainHandItem().isEmpty() || !ExileSkills.has(p, TROPHY_SCORE)) return;
         Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, pos);
         if (species.isEmpty()) return;
         BlockEntity be = level.getBlockEntity(pos);
