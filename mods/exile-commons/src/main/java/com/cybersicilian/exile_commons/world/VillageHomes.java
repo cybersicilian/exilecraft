@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.character.Folk;
 import com.cybersicilian.exile_commons.town.PlaceNamer;
 import com.cybersicilian.exile_core.character.CharacterTable;
 import com.cybersicilian.exile_core.character.Homes;
+import com.cybersicilian.exile_core.world.gen.QuickSite;
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
@@ -15,18 +16,28 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.Registry;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /**
@@ -34,7 +45,8 @@ import net.minecraft.world.level.saveddata.SavedData;
  * A Commons town is only on the books once its villagers load and found it ({@link VillagerConversion}), so a new
  * world's first character had no town to call home: the sheet said "No town known yet". Before a world's spawn is
  * prepared, the villages and faction capitals within a few thousand blocks of the hall are charted from the world's
- * structure placement, the way a locate finds them, without building their chunks. Each gets the name its place gives
+ * structure placement ({@link #placed}: each placement cell's start, kept by the structure's biome and its
+ * {@link QuickSite} word, without planning it or building its chunks). Each gets the name its place gives
  * ({@link PlaceNamer}, the name the town takes when founded) and a Settler-led mix of folk. They are offered as homes
  * while no town stands on them; when villagers found a town on one, the town takes the charted name and folk
  * ({@link #adopt}), so a character whose home it is arrives among the people the sheet promised. Kept in the
@@ -44,6 +56,8 @@ public final class VillageHomes {
     private static final String KEY = "village:";
     /** Where the charting looks from: the hall, then rings around it, in blocks. */
     private static final int[] RINGS = {0, 1000, 2000};
+    /** How far from the hall villages are charted from their placement, in blocks (the rings reach about as far). */
+    private static final int RADIUS = 3000;
     /** Probes on each ring past the hall. */
     private static final int PROBES = 8;
     /** How far each probe looks, in placement cells (a village cell is about 540 blocks). */
@@ -134,12 +148,17 @@ public final class VillageHomes {
         if (sets.isEmpty()) return List.of();
         BlockPos hall = level.getSharedSpawnPos();
         Map<Long, BlockPos> starts = new LinkedHashMap<>();
-        for (int ring : RINGS) {
+        List<HolderSet<Structure>> located = new ArrayList<>();
+        for (HolderSet<Structure> set : sets) {
+            if (!placed(level, set, hall, starts)) located.add(set);
+        }
+        // Placements that can't be walked cell by cell (a landmark's own) are found the way a locate finds them.
+        for (int ring : located.isEmpty() ? new int[0] : RINGS) {
             int probes = ring == 0 ? 1 : PROBES;
             for (int i = 0; i < probes; i++) {
                 double a = 2 * Math.PI * i / probes;
                 BlockPos probe = hall.offset((int) Math.round(Math.sin(a) * ring), 0, (int) Math.round(-Math.cos(a) * ring));
-                for (HolderSet<Structure> set : sets) {
+                for (HolderSet<Structure> set : located) {
                     Pair<BlockPos, Holder<Structure>> hit = level.getChunkSource().getGenerator()
                             .findNearestMapStructure(level, set, probe, REACH, false);
                     if (hit != null) starts.putIfAbsent(new ChunkPos(hit.getFirst()).toLong(), hit.getFirst());
@@ -158,6 +177,54 @@ public final class VillageHomes {
             out.add(new Site(at.getX(), at.getZ(), name, folk));
         }
         return out;
+    }
+
+    /**
+     * The starts of {@code set}'s random-spread placements within {@link #RADIUS} of the hall, from the placement alone:
+     * each cell's start chunk where the placement puts one (frequency and exclusion zones included), kept when one of the
+     * set's structures may stand there by its biome at the ground, not on water, and by its own {@link QuickSite} word.
+     * It does not plan the structure (a planned town reads hundreds of noise columns per start: 163 s for one world's
+     * chart, 2026-12-11), so a charted village can still be one the generator gives up on; a town founded near it adopts
+     * it ({@link #adopt}). False when a placement isn't a random spread, for the locate to find.
+     */
+    private static boolean placed(ServerLevel level, HolderSet<Structure> set, BlockPos hall, Map<Long, BlockPos> starts) {
+        ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
+        Map<RandomSpreadStructurePlacement, List<Holder<Structure>>> byPlacement = new LinkedHashMap<>();
+        for (Holder<Structure> s : set) {
+            for (StructurePlacement p : state.getPlacementsForStructure(s)) {
+                if (!(p instanceof RandomSpreadStructurePlacement spread)) return false;
+                byPlacement.computeIfAbsent(spread, k -> new ArrayList<>()).add(s);
+            }
+        }
+        ChunkGenerator gen = level.getChunkSource().getGenerator();
+        RandomState noise = level.getChunkSource().randomState();
+        int hx = SectionPos.blockToSectionCoord(hall.getX()), hz = SectionPos.blockToSectionCoord(hall.getZ());
+        int reach = SectionPos.blockToSectionCoord(RADIUS);
+        for (Map.Entry<RandomSpreadStructurePlacement, List<Holder<Structure>>> e : byPlacement.entrySet()) {
+            RandomSpreadStructurePlacement p = e.getKey();
+            int spacing = Math.max(1, p.spacing());
+            for (int rx = Math.floorDiv(hx - reach, spacing); rx <= Math.floorDiv(hx + reach, spacing); rx++) {
+                for (int rz = Math.floorDiv(hz - reach, spacing); rz <= Math.floorDiv(hz + reach, spacing); rz++) {
+                    ChunkPos c = p.getPotentialStructureChunk(state.getLevelSeed(), rx * spacing, rz * spacing);
+                    long dx = c.x - hx, dz = c.z - hz;
+                    if (dx * dx + dz * dz > (long) reach * reach || starts.containsKey(c.toLong())) continue;
+                    if (!p.isStructureChunk(state, c.x, c.z)) continue;
+                    int x = c.getMiddleBlockX(), z = c.getMiddleBlockZ();
+                    int y = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, noise);
+                    Holder<Biome> biome = gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y),
+                            QuartPos.fromBlock(z), noise.sampler());
+                    if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) continue;
+                    for (Holder<Structure> s : e.getValue()) {
+                        Structure st = s.value();
+                        if (!st.biomes().contains(biome)) continue;
+                        if (st instanceof QuickSite q && !q.mayStand(x, z)) continue;
+                        starts.put(c.toLong(), new BlockPos(x, y, z));
+                        break;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     static final class Data extends SavedData {

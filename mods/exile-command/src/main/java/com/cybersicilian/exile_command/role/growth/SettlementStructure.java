@@ -32,7 +32,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * into the hollow's walls (wall rooms and ledges, shelf farms, bridges) for the people drawn to lead it
  * ({@link CavernKitPiece}, #2759).
  */
-public final class SettlementStructure extends Structure {
+public final class SettlementStructure extends Structure implements com.cybersicilian.exile_core.world.gen.QuickSite {
     public static final MapCodec<SettlementStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
             Settlements.Size.CODEC.fieldOf("size").forGetter(s -> s.size),
@@ -68,12 +68,18 @@ public final class SettlementStructure extends Structure {
         this.surface = surface;
     }
 
+    /** Its band of distance from the Foundry, the one test that needs no terrain. */
+    @Override
+    public boolean mayStand(int blockX, int blockZ) {
+        double r = Math.hypot(blockX, blockZ);
+        return r >= minRadius && r <= maxRadius;
+    }
+
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
         ChunkPos chunk = ctx.chunkPos();
         int mx = chunk.getMiddleBlockX(), mz = chunk.getMiddleBlockZ();
-        double r = Math.hypot(mx, mz);
-        if (r < minRadius || r > maxRadius) return Optional.empty();
+        if (!mayStand(mx, mz)) return Optional.empty();
         ChunkGenerator gen = ctx.chunkGenerator();
         LevelHeightAccessor height = ctx.heightAccessor();
         RandomState noise = ctx.randomState();

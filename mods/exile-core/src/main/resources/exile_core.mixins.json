@@ -193,6 +193,7 @@
     "DebugInstrumentsMixin",
     "character.SleeperSkinMixin",
     "character.WorldListEntrySlotsMixin",
+    "saves.WorldDeleteMixin",
     "character.ServerEntrySlotsMixin",
     "character.DoorWorldsMixin",
     "MenuBackdropMixin",

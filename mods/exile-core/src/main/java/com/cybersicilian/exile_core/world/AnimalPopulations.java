@@ -80,11 +80,18 @@ public final class AnimalPopulations {
         AnimalPopulationData.get(level).reset(pos, species);
     }
 
+    /**
+     * The population gate on natural spawns. A chunk's first animals are spawned on a world-generation worker, where
+     * the level's random and the population table (plain maps the server thread writes) must not be touched: the
+     * level's random threw "Accessing LegacyRandomSource from multiple threads" and crashed a new world 20 s in
+     * (2026-12-11). Off the server thread the gate stands aside; a new chunk's region has seen no hunting anyway.
+     */
     private static void onPosition(MobSpawnEvent.PositionCheck e) {
         MobSpawnType why = e.getSpawnType();
         if (why != MobSpawnType.NATURAL && why != MobSpawnType.CHUNK_GENERATION) return;
         if (!isTracked(e.getEntity())) return;
         ServerLevel level = e.getLevel().getLevel();
+        if (!level.getServer().isSameThread()) return;
         BlockPos pos = BlockPos.containing(e.getX(), e.getY(), e.getZ());
         ResourceLocation species = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType());
         if (!allowsNaturalSpawn(level, pos, species, level.getRandom().nextDouble())) {
