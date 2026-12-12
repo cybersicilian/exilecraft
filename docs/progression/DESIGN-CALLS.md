@@ -13457,3 +13457,21 @@ guards them:
    `Cue.done`/`Cue.took`.
 
 Uncompiled; seen in play waits on Ian's build.
+
+## Verdigris Wilds: scrape verdigris (#3395, agent default 2026-12-12)
+
+The biome audit found the Verdigris Wilds rich to look at but with no verb of its own beyond the Mossback shrine.
+- **Verb: scrape.** Scrape a patina boulder with an axe (anything that can `axe_scrape`: a Tinkers hand axe, or an
+  axe) and the green crust comes away as one verdigris (`chemlib:copper_carbonate_dust`), the pack's existing
+  verdigris item: the blue-green pigment (cyan dye, #1288), verdigris alloy's ingredient (#934) and its alchemy rows.
+  The block steps back one weathering stage, as vanilla scraping does, so each boulder gives one scrape now and
+  another only once it greens again (finite early). Code `exile_frontier.world.VerdigrisScrape`; which blocks shed it
+  is `#exile_frontier:verdigris_scrapeable` (oxidized copper only, so cut copper can't multiply it); what they shed is
+  `exile_frontier:gameplay/verdigris_scrape`.
+- **No new item, no new source.** The dust was already the Wilds' yield through Create crushing (#427), which stays
+  the bulk way (two and a half per block, and it eats the block); scraping is the hand way before the crusher
+  (skeuomorphic first). The Mossback Engine's verdigris scrapings stay its drop.
+- **No native creature.** Native mobs are capped at one per world-evil (Ian, 2026-12-04); a Wilds creature stays his
+  call and is not added.
+
+
