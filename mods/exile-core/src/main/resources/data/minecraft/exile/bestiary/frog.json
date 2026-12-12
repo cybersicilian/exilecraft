@@ -4,7 +4,8 @@
   "act": 1,
   "habitat": [
     "minecraft:mangrove_swamp",
-    "minecraft:swamp"
+    "minecraft:swamp",
+    "exile_wilderness:salt_marsh"
   ],
   "prey": [
     "#minecraft:frog_food"

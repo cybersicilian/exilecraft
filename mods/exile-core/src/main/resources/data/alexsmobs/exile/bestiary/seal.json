@@ -4,7 +4,8 @@
   "act": 2,
   "level": 200,
   "habitat": [
-    "#c:is_snowy"
+    "#c:is_snowy",
+    "exile_wilderness:kelp_forest"
   ],
   "drops": "alexsmobs:entities/seal",
   "lore": "exile_core.bestiary.alexsmobs.seal.lore",

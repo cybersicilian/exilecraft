@@ -7,7 +7,9 @@
     "minecraft:lukewarm_ocean",
     "minecraft:lush_caves",
     "minecraft:mangrove_swamp",
-    "minecraft:warm_ocean"
+    "minecraft:warm_ocean",
+    "exile_wilderness:vent_field",
+    "exile_wilderness:sargasso"
   ],
   "drops": "minecraft:entities/tropical_fish",
   "lore": "exile_core.bestiary.minecraft.tropical_fish.lore",
