@@ -91,21 +91,19 @@ public final class ShotMemory {
      * and offer a per-shot hook for only some stats (NTGL, #727).
      */
     public static Map<GunForm.Stat, GunForm.Change> beyondBuild(LivingEntity shooter, ItemStack gun, int roundsLeft) {
-        List<GunForm.Effect> effects = effects(shooter, gun.get(Gunsmith.GUN_BUILD.get()));
+        List<GunForm.Effect> effects = effects(shooter, gun, gun.get(Gunsmith.GUN_BUILD.get()));
         return effects.isEmpty() ? Map.of() : GunForm.beyondIdle(effects, shot(shooter, roundsLeft));
     }
 
     /**
-     * Every effect on this shot: the gun's forms (none without a build) and what the shooter's armour adds
-     * ({@link GunHats#worn}). Worn effects never hold at {@link GunForm.Shot#IDLE}, so they are never baked in.
+     * Every effect on this shot: the gun's forms (none without a build), what the shooter's armour adds
+     * ({@link GunHats#worn}) and what the gun's perks add ({@link GunPerks#shot}). Worn and perk effects never hold at
+     * {@link GunForm.Shot#IDLE}, so they are never baked in.
      */
-    public static List<GunForm.Effect> effects(LivingEntity shooter, @Nullable GunBuild build) {
-        List<GunForm.Effect> worn = GunHats.worn(shooter);
-        if (build == null || worn.isEmpty()) {
-            return build == null ? worn : build.effects();
-        }
-        List<GunForm.Effect> all = new ArrayList<>(build.effects());
-        all.addAll(worn);
+    public static List<GunForm.Effect> effects(LivingEntity shooter, ItemStack gun, @Nullable GunBuild build) {
+        List<GunForm.Effect> all = new ArrayList<>(build == null ? List.of() : build.effects());
+        all.addAll(GunHats.worn(shooter));
+        all.addAll(GunPerks.shot(gun));
         return all;
     }
 

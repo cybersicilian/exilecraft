@@ -35,7 +35,7 @@ Antigravity), Tinkers materials, forging and gems (forging lane), skills' perk t
 | --- | --- | --- |
 | 1 | Every archetype has a weapon form or trophy part every third act; class tool types, trophy parts and class accessories built (#542, #2488, #543, #2985) | Built (issues closed), not compiled or seen. Class accessories' 16 px sprites owed (**Art**, after Dec 15) |
 | 2 | Guns: bench assembly from Tinkers parts, houses, forms, relics, form sprites (#727, #728) | Built, not seen. **Ian's build**: build a gun at the vise, fire each ammo kind and a turret in a client (#2489) |
-| 3 | Superb Warfare perks as vise modifiers (#609) | Pattern and design landed (44faaaf8, docs/warfare.md § How perks are built); 13 of ~20 built (65c6904a, and the 2026-12-12 slice: Riot, Aqua, Vorpal, Gutshot Straight, Killing Tally, Target Lock, Heal Clip, Subsistence), uncompiled. Agent work left: Brain Storm, Fourth Time's the Charm, Firefly, High Impact Reserves, Fair Means, Desperado, Magnificent Howl, Field Doctor (these need the per-shot path: fire rate, magazine); **Art**: perk sprites |
+| 3 | Superb Warfare perks as vise modifiers (#609) | Pattern and design landed (44faaaf8, docs/warfare.md § How perks are built); 18 perks built (65c6904a, 1136ad02, and the shot-path slice), uncompiled; a perk can scale a hit, act on a hit or a kill, or change the shot. Agent work left: Brain Storm, Firefly, Magnificent Howl, the bayonet links (Cast No Shadows, One-Two Punch), Turbocharger and Powerful Cooler as NTGL config; **Art**: 18 perk sprites (vanilla placeholders now) |
 | 4 | Ammo slots, ammo stores, charge cells, turrets, fire control, turret cards (#460, #1173, #1924) | Built, not seen. **Ian's build** (#2489) |
 | 5 | Explosives: thirteen charges, casings, black powder, Fuse Lore, Mines, GameTests (#1956, #1957) | Built, not compiled. Left for later: Fuse Sight, Snip, Hot Potato, wired trigger, Defuse/Breaching/Undermine (need raiders' charges) |
 | 6 | Accessories: one pool, kind slots, worn shield, affixes, combinations | Built. Boot log shows Curios "slot type not registered" errors for `curio` and the cut per-kind slots with the Accessories compat layer on (#3317): **Ian's client look** that the pool shows and takes a ring |
@@ -78,3 +78,6 @@ The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
   Killing Tally, Target Lock, Heal Clip, Subsistence. `GunPerk` gained `onHit` and `onKill`; the hit carries gut shots,
   the kill streak and the run of hits on one target. A third GameTest weighs the hits with no gun mod. Uncompiled,
   placeholder vanilla textures. #3389 was landed by Antigravity (a5badb1a).
+- 2026-12-12: #609 fourth slice: the shot path. `GunPerk.shot` effects join `ShotMemory.effects(shooter, gun, build)`
+  (Iron's `ComposeShotEvent` and NTGL's `perShot` both read it). Desperado, High Impact Reserves, Fair Means, Fourth
+  Time's the Charm, Field Doctor. The GameTest covers Fair Means, Field Doctor's ally test and both shot perks.

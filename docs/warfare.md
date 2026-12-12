@@ -115,7 +115,14 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
     from: Iron's `Bullet.getProfile().itemStack()`, or NTGL's `ProjectileEntity.getWeapon()`.
   - Then each perk on that gun multiplies the hit by `GunPerk.damage`.
   - Built so far: Silver Round, JHP Round, Monster Hunter, Head Seeker (headshot), Kill Clip (on-kill); then Riot
-    Round, Aqua Round, Vorpal, Gutshot Straight, Killing Tally, Target Lock, Heal Clip and Subsistence.
+    Round, Aqua Round, Vorpal, Gutshot Straight, Killing Tally, Target Lock, Heal Clip and Subsistence; then
+    Desperado, High Impact Reserves, Fair Means, Fourth Time's the Charm and Field Doctor.
+  - Shot perks (`GunPerk.shot`: Desperado's fire rate after a kill, High Impact Reserves' last round) are
+    `GunForm.Effect`s joined to the forms' and hats' in `ShotMemory.effects(shooter, gun, build)`, so both gun mods'
+    per-shot paths read them. None holds at idle, so none is baked into a build. NTGL reads fire rate at build time,
+    so Desperado works on Iron's Arms guns only.
+  - High Impact Reserves is the magazine's last round (`When.LAST_ROUND`), not Superb Warfare's last third: the shot
+    knows rounds left but not the magazine's size. Field Doctor cancels a round's hit on another player and heals them.
   - A perk may also act on a landed round (`GunPerk.onHit`: Riot's slowness and weakness) or on a kill
     (`GunPerk.onKill`: Heal Clip's heal, Subsistence's refill through `GunAdapter.refill` on the gun in hand).
   - The hit carries the shooter's runs: kills in the open kill window (renewed by each kill with any perked gun) and

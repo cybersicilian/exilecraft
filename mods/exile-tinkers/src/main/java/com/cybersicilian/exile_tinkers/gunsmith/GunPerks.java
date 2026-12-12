@@ -172,6 +172,39 @@ public final class GunPerks implements ItemFitter {
         }
     }
 
+    /** Per shooter: headshots in a row (Fourth Time's the Charm). */
+    private static final Map<UUID, Integer> HEADSHOTS = new ConcurrentHashMap<>();
+    /** How many headshots in a row refill the gun (Fourth Time's the Charm). */
+    static final int CHARM_EVERY = 4;
+
+    /** The shot effects the perks on {@code gun} add (fire rate, damage by the magazine; empty for most). */
+    public static List<com.cybersicilian.exile.rules.gunsmithing.GunForm.Effect> shot(ItemStack gun) {
+        List<com.cybersicilian.exile.rules.gunsmithing.GunForm.Effect> out = new ArrayList<>();
+        for (GunPerk p : on(gun)) out.addAll(p.shot());
+        return out;
+    }
+
+    /** Fourth Time's the Charm's hit: a headshot counts one more in a row, any other hit starts over. */
+    static void charm(GunPerk.Hit hit) {
+        LivingEntity shooter = hit.shooter();
+        if (shooter == null) {
+            return;
+        }
+        int run = hit.headshot() ? HEADSHOTS.getOrDefault(shooter.getUUID(), 0) + 1 : 0;
+        if (run >= CHARM_EVERY) {
+            ItemStack held = shooter.getMainHandItem();
+            Gunsmith.adapter(held).ifPresent(a -> a.refill(shooter, held));
+            run = 0;
+        }
+        HEADSHOTS.put(shooter.getUUID(), run);
+    }
+
+    /** Whether the hit is one player's round striking another (Field Doctor heals instead of harming). */
+    static boolean ally(GunPerk.Hit hit) {
+        return hit.shooter() instanceof net.minecraft.world.entity.player.Player
+                && hit.target() instanceof net.minecraft.world.entity.player.Player && hit.target() != hit.shooter();
+    }
+
     /** Where the round struck: the impact event's point when the gun mod posts one (Iron's does), else the round. */
     private static Vec3 impact(Entity round) {
         return IMPACTS.getOrDefault(round, round.position());
@@ -209,7 +242,9 @@ public final class GunPerks implements ItemFitter {
         GunPerk.Hit hit = new GunPerk.Hit(target, shooter, headshot(round, target), gutshot(round, target),
                 streak(shooter), chain(shooter, target));
         double m = damage(gun, hit);
-        if (m != 1.0) {
+        if (m == 0.0) {
+            e.setCanceled(true);   // Field Doctor: no harm at all, its heal comes on the hit below
+        } else if (m != 1.0) {
             e.setAmount((float) (e.getAmount() * m));
         }
         perks.forEach(p -> p.onHit().landed(hit));

@@ -18,7 +18,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * without it): a silver round seats, a second ammo perk does not, and the musket's rounds then hit a zombie half
  * again as hard and a cow no harder; taking the perk out puts it back to plain. Kill Clip's window opens on a kill
  * and shuts after {@link GunPerks#KILL_WINDOW} ticks. The third test reads the perks that weigh the hit itself (Riot,
- * Aqua, Gutshot Straight, Killing Tally, Target Lock) and the runs behind the last two, with no gun mod needed.
+ * Aqua, Gutshot Straight, Killing Tally, Target Lock, Fair Means, Field Doctor), the shot perks (Desperado, High
+ * Impact Reserves) and the runs behind them, with no gun mod needed.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -129,6 +130,33 @@ public final class GunPerksGameTest {
         }
         if (!near(x.apply(GunPerk.TARGET_LOCK, new GunPerk.Hit(cow, shooter, false, false, 0, 2)), 1.2)) {
             helper.fail("target lock: not x1.2 on the third hit in a row");
+            return;
+        }
+        if (!near(x.apply(GunPerk.FAIR_MEANS, new GunPerk.Hit(cow, shooter, false, false, 0, 1)), 1.3)
+                || !near(x.apply(GunPerk.FAIR_MEANS, new GunPerk.Hit(cow, shooter, false, false, 0, 2)), 1.0)) {
+            helper.fail("fair means: not x1.3 on the second hit in a row only");
+            return;
+        }
+        if (GunPerks.ally(plainCow) || !near(x.apply(GunPerk.FIELD_DOCTOR, plainCow), 1.0)) {
+            helper.fail("field doctor: a mob shooting a cow counted as a player healing a player");
+            return;
+        }
+        // shot perks: hold after a kill or on the last round, never at idle (so never baked into a build)
+        var GF = new Object() {
+            double stat(GunPerk p, com.cybersicilian.exile.rules.gunsmithing.GunForm.Shot shot,
+                        com.cybersicilian.exile.rules.gunsmithing.GunForm.Stat stat) {
+                var c = com.cybersicilian.exile.rules.gunsmithing.GunForm.changes(p.shot(), shot).get(stat);
+                return c == null ? 1.0 : c.multiply();
+            }
+        };
+        var idle = com.cybersicilian.exile.rules.gunsmithing.GunForm.Shot.IDLE;
+        var blooded = new com.cybersicilian.exile.rules.gunsmithing.GunForm.Shot(false, false, false, 1.0, 0, 0, 10, 1);
+        var fire = com.cybersicilian.exile.rules.gunsmithing.GunForm.Stat.FIRE_RATE;
+        var dmg = com.cybersicilian.exile.rules.gunsmithing.GunForm.Stat.DAMAGE;
+        if (!near(GF.stat(GunPerk.DESPERADO, blooded, fire), 1.3) || !near(GF.stat(GunPerk.DESPERADO, idle, fire), 1.0)
+                || !near(GF.stat(GunPerk.HIGH_IMPACT_RESERVES, blooded, dmg), 1.5)
+                || !near(GF.stat(GunPerk.HIGH_IMPACT_RESERVES, idle, dmg), 1.0)) {
+            helper.fail("shot perks: desperado or high impact reserves held at idle, or not after a kill / on the last round");
             return;
         }
         GunPerks.killed(shooter);

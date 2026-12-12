@@ -77,7 +77,7 @@ public final class IronsArms implements GunAdapter, ItemFitter {
             scale(shot, ShotComponents.RELOAD_SPEED_MULTIPLIER, 1 / s.reload());
             scale(shot, ShotComponents.CAMERA_RECOIL_MULTIPLIER, s.recoil());
         }
-        java.util.List<GunForm.Effect> effects = ShotMemory.effects(event.getEntity(), build);
+        java.util.List<GunForm.Effect> effects = ShotMemory.effects(event.getEntity(), shot.itemStack(), build);
         if (effects.isEmpty()) {
             return;
         }

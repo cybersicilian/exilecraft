@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.gunsmith;
 
+import com.cybersicilian.exile.rules.gunsmithing.GunForm;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.tags.EntityTypeTags;
@@ -15,8 +16,9 @@ import net.neoforged.neoforge.common.Tags;
  * One gun perk (#609, docs/warfare.md "Perks become vise modifiers"): Superb Warfare's perks, made ours and seated in
  * any gun at the gunsmith's vise, on Iron's Arms and Create: Gunsmithing guns alike ({@link GunPerks}). A perk is
  * data on the gun, not a modifier of either mod, so one effect path serves both: its rounds' damage is scaled where
- * they hit ({@link #damage}), a hit may leave an effect ({@link #onHit}), and a kill may do something for the shooter
- * ({@link #onKill}). One perk of each {@link Kind} per gun, as in Superb Warfare.
+ * they hit ({@link #damage}), a hit may leave an effect ({@link #onHit}), a kill may do something for the shooter
+ * ({@link #onKill}), and the shot itself may change as the gun's forms change it ({@link #shot}: fire rate, damage by
+ * the magazine). One perk of each {@link Kind} per gun, as in Superb Warfare.
  *
  * @param id     the item's path, also the perk's id on the gun
  * @param kind   which of the gun's three perk places it takes
@@ -24,14 +26,26 @@ import net.neoforged.neoforge.common.Tags;
  * @param damage how much harder a round of this gun hits this target (1 = unchanged)
  * @param onHit  what a landed round does besides its damage (nothing for most)
  * @param onKill what a kill with the gun does for the shooter (nothing for most)
+ * @param shot   conditional shot effects, joined to the gun's form effects per shot ({@code ShotMemory.effects}); never
+ *               {@link GunForm.When#ALWAYS}, so they are never baked into the build
  */
-public record GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit, OnKill onKill) {
+public record GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit, OnKill onKill, List<GunForm.Effect> shot) {
     /** Superb Warfare's three perk places: what the round is, what the gun does, how hard it hits. */
     public enum Kind { AMMO, FUNCTION, DAMAGE }
 
     /** A perk that only scales damage. */
     public GunPerk(String id, Kind kind, int act, Damage damage) {
         this(id, kind, act, damage, h -> { }, (s, g) -> { });
+    }
+
+    /** A perk that acts where its rounds land, and on kills, but leaves the shot alone. */
+    public GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit, OnKill onKill) {
+        this(id, kind, act, damage, onHit, onKill, List.of());
+    }
+
+    /** A perk that changes only the shot. */
+    private static GunPerk shotOnly(String id, Kind kind, int act, GunForm.Effect effect) {
+        return new GunPerk(id, kind, act, h -> 1.0, h -> { }, (s, g) -> { }, List.of(effect));
     }
 
     /**
@@ -129,9 +143,32 @@ public record GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit,
     public static final GunPerk SUBSISTENCE = new GunPerk("subsistence", Kind.FUNCTION, 3, h -> 1.0, h -> { },
             GunPerks::subsist);
 
+    /** Desperado: for five seconds after a kill, the gun fires a third faster (Iron's Arms; NTGL's rate is build-time). */
+    public static final GunPerk DESPERADO = shotOnly("desperado", Kind.FUNCTION, 5,
+            new GunForm.Effect(GunForm.When.BLOODED, GunForm.Stat.FIRE_RATE, GunForm.Op.MULTIPLY, 1.3));
+    /** High Impact Reserves: the magazine's last round hits half again as hard. */
+    public static final GunPerk HIGH_IMPACT_RESERVES = shotOnly("high_impact_reserves", Kind.DAMAGE, 3,
+            new GunForm.Effect(GunForm.When.LAST_ROUND, GunForm.Stat.DAMAGE, GunForm.Op.MULTIPLY, 1.5));
+    /** Fair Means: the second hit in a row on one target lands a third harder. */
+    public static final GunPerk FAIR_MEANS = new GunPerk("fair_means", Kind.DAMAGE, 3,
+            h -> h.chain() == 1 ? 1.3 : 1.0);
+    /** Fourth Time's the Charm: every fourth headshot in a row refills the gun in hand. */
+    public static final GunPerk FOURTH_TIMES_THE_CHARM = new GunPerk("fourth_times_the_charm", Kind.FUNCTION, 5,
+            h -> 1.0, GunPerks::charm, (s, g) -> { });
+    /** How much a Field Doctor round heals another player it strikes. */
+    static final float FIELD_DOCTOR_HEALTH = 3F;
+    /** Field Doctor: rounds do no harm to other players and heal them a heart and a half instead. */
+    public static final GunPerk FIELD_DOCTOR = new GunPerk("field_doctor", Kind.FUNCTION, 4,
+            h -> GunPerks.ally(h) ? 0.0 : 1.0,
+            h -> {
+                if (GunPerks.ally(h)) h.target().heal(FIELD_DOCTOR_HEALTH);
+            },
+            (s, g) -> { });
+
     /** Every perk, in the order their items are registered. */
     public static final List<GunPerk> ALL = List.of(SILVER_ROUND, JHP_ROUND, MONSTER_HUNTER, HEAD_SEEKER, KILL_CLIP,
-            RIOT_ROUND, AQUA_ROUND, VORPAL, GUTSHOT_STRAIGHT, KILLING_TALLY, TARGET_LOCK, HEAL_CLIP, SUBSISTENCE);
+            RIOT_ROUND, AQUA_ROUND, VORPAL, GUTSHOT_STRAIGHT, KILLING_TALLY, TARGET_LOCK, HEAL_CLIP, SUBSISTENCE,
+            DESPERADO, HIGH_IMPACT_RESERVES, FAIR_MEANS, FOURTH_TIMES_THE_CHARM, FIELD_DOCTOR);
 
     public static Optional<GunPerk> byId(String id) {
         return ALL.stream().filter(p -> p.id.equals(id)).findFirst();

@@ -2339,5 +2339,15 @@
   "item.exile_tinkers.heal_clip": "Heal Clip",
   "item.exile_tinkers.heal_clip.description": "Gun perk: a kill heals you two hearts and every other player within eight blocks one.",
   "item.exile_tinkers.subsistence": "Subsistence",
-  "item.exile_tinkers.subsistence.description": "Gun perk: a kill refills the gun in hand at once, at most once every ten seconds."
+  "item.exile_tinkers.subsistence.description": "Gun perk: a kill refills the gun in hand at once, at most once every ten seconds.",
+  "item.exile_tinkers.desperado": "Desperado",
+  "item.exile_tinkers.desperado.description": "Gun perk: for five seconds after a kill, the gun fires a third faster.",
+  "item.exile_tinkers.high_impact_reserves": "High Impact Reserves",
+  "item.exile_tinkers.high_impact_reserves.description": "Gun perk: the magazine's last round hits half again as hard.",
+  "item.exile_tinkers.fair_means": "Fair Means",
+  "item.exile_tinkers.fair_means.description": "Gun perk: the second hit in a row on one target lands a third harder.",
+  "item.exile_tinkers.fourth_times_the_charm": "Fourth Time's the Charm",
+  "item.exile_tinkers.fourth_times_the_charm.description": "Gun perk: every fourth headshot in a row refills the gun in hand.",
+  "item.exile_tinkers.field_doctor": "Field Doctor",
+  "item.exile_tinkers.field_doctor.description": "Gun perk: rounds do no harm to other players and heal them a heart and a half."
 }
