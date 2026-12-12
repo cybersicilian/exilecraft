@@ -1,0 +1,7 @@
+{
+  "_comment": "Wiring S4 (#2498): a cut redstone part another mod's recipe still asks for takes the ledger's replaced_by. Propulsion's redstone converter asked for Aeronautics' accumulator.",
+  "swaps": {
+    "simulated:redstone_accumulator": "exile_core:and_gate",
+    "simulated:redstone_inductor": "exile_core:and_gate"
+  }
+}

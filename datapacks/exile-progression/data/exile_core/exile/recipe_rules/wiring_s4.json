@@ -1,0 +1,16 @@
+{
+  "_note": "Wiring S4 (#2498): redstone parts whose job Exile Core's signal wiring now does are cut (ledger change cut, replaced_by): other buttons for the stone button, Quark's randomizer for the faulty gate lamp, Create's pulse parts and the redstone programmer for the timers, Aeronautics' accumulator and inductor for the logic gates. Vanilla's repeater, comparator and loose dust are #3427.",
+  "remove_outputs": [
+    "ascended_quark:zanite_button",
+    "quark:iron_button",
+    "quark:gold_button",
+    "quark:redstone_randomizer",
+    "create:pulse_repeater",
+    "create:pulse_extender",
+    "create:pulse_timer",
+    "create_connected:sequenced_pulse_generator",
+    "petrolpark:shared/redstone_programmer",
+    "simulated:redstone_accumulator",
+    "simulated:redstone_inductor"
+  ]
+}

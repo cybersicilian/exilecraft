@@ -550,7 +550,7 @@ ascended_quark,ascended_quark:slime_in_a_skyroot_bucket,Slime In A Skyroot Bucke
 ascended_quark,ascended_quark:slime_in_a_skyroot_bucket_excited,,item,5,Catch a swet or slime in a bucket,,,,keep,none,,as Quark's slime in a bucket: a small world touch
 ascended_quark,ascended_quark:trapped_skyroot_chest,Trapped Skyroot Chest,item,-,Cut,,,,cut,datapack,minecraft:trapped_chest,as Quark's variant trapped chests
 ascended_quark,ascended_quark:valkyrie_pickarang,Valkyrie Pickarang,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a thrown tool
-ascended_quark,ascended_quark:zanite_button,Zanite Button,item,5,Zanite and a wooden button,exile:workbench,engineering,30,hook,core-hook,wiring (#22),as Quark's iron and gold buttons. Tracked: #2498.
+ascended_quark,ascended_quark:zanite_button,Zanite Button,item,-,Not offered: see replaced_by,,,,cut,datapack,minecraft:stone_button,"One button per job: any button is a trigger on a signal wire (#3382). Tracked: #2498 S4 (Ian may overrule, DESIGN-CALLS § Wiring S4)."
 aether,structure:aether:large_aercloud,,structure,5,The Aether,,,,keep,none,,verb: terrain: a cloud bank in the Aether sky
 integrated_aether,integrated_aether:keepers_seal,Keeper's Seal,item,7,Nothing gives it,,,,hide,datapack,,"Registered but unused: the Keepers drop victory medals (spawners/meridian/keeper) and the mod hides the seal from JEI itself (purpose audit, #1135)"
 exile_compat,exile_compat:snuffed,,block,0,Not a block: the folder the snuffed twins live under (exile_compat:snuffed/*),,,,hide,none,,

@@ -13489,3 +13489,21 @@ points.
 - **No other system kept its own block ignite or melt numbers** (searched 2026-12-11; the crucible's melting table is
   item-to-fluid recipes, not block points). `tools/progression/check_block_heat.py` (CI) keeps it that way and checks
   the table's rows.
+
+## Wiring S4: the redstone hook rows (#2498, agent defaults, 2026-12-12; default, Ian may overrule)
+
+Each modded `hook` row of #2498 is settled against what signal wiring now does (wires #3382, timers and actuators
+#3388, gates and lamps #3408). Redstone stays the wires' hidden carrier, so a part that triggers or responds keeps its
+place; a part whose job an Exile part does is cut.
+- **Cut, one part per job:** Quark's iron and gold buttons and Ascended Quark's zanite button (any button is a
+  trigger: the stone button); Quark's redstone randomizer (the faulty gate lamp); Create's pulse repeater, extender
+  and timer, Create Connected's sequenced pulse generator and Petrolpark's redstone programmer (the timers);
+  Aeronautics' redstone accumulator and inductor (the logic gates; Propulsion's converter takes an AND gate).
+  `recipe_rules/wiring_s4.json`, swap `ingredient_swaps/wiring.json`.
+- **Kept, with a verb:** Quark's obsidian pressure plate (sense players), ender watcher (watch) and gravisand (drop);
+  Create's redstone contact (detect, one of Create's readers), powered latch (remember) and toggle latch (toggle),
+  since no Exile part holds state; Petrol's redstone transmission (shift); redstone dust (make: the wire and
+  electronics material).
+- **Split off as #3427:** vanilla's loose dust as wire, repeater and comparator (the design removes them; torches are
+  not named). They are ingredients in some forty recipes, loot and research files, so their cut needs swaps and a full
+  regen. The other way: keep the latches cut too and add an Exile memory gate.
