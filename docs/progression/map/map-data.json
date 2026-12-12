@@ -31246,13 +31246,13 @@
     "also": null
    },
    "10": {
-    "verb": "Build to a Reach's rule: in each Reach one rule changes how a base works (rotation only, free heat but costly cooling, salvage instead of ore, power carried by light along silvered mirrors).",
+    "verb": "Build to a Reach's rule (soft; off-rule machines run at a quarter rate, never refused): rotation only in the Stillwork, free heat with costly cooling in the Glassmelt, current only from sky strikes in the Strikefields, power only as light along mirrors in the Long Noon.",
     "materials": [
      "silver"
     ],
-    "gate": "Each Reach's tech gate",
+    "gate": "A stabilized rift (exile_frontier:rift_stabilizer, fed by an Enderic Laser)",
     "status": "designed",
-    "issue": "#1076",
+    "issue": "#2286",
     "also": null
    }
   },
@@ -31340,11 +31340,11 @@
     "also": null
    },
    "10": {
-    "verb": "Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key.",
+    "verb": "Explore the four lean Reaches in any order (2,048 blocks across, one biome each): the Stillwork, the Glassmelt, the Strikefields and the Long Noon, each with its keeper's hall, exotic, stranded Iteration resident and boss key.",
     "materials": [],
-    "gate": "Each Reach's tech gate (#461 to #464)",
-    "status": "designed",
-    "issue": "#1081",
+    "gate": "A stabilized rift (exile_frontier:rift_stabilizer)",
+    "status": "wired",
+    "issue": "#2286",
     "also": null
    }
   },
@@ -31584,13 +31584,13 @@
     ]
    },
    "10": {
-    "verb": "Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
+    "verb": "Take the Reaches' keeper halls (no mid-bosses, no citadel shields): the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir each guard a key for the Stellar Cannon; Tensium stores a strike for the next swing, Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
     "materials": [
      "tensium",
      "fulgurium",
      "nullium"
     ],
-    "gate": "each Reach's tech gate; then the four keys from the Stellar Cannon; Smithing 75",
+    "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
     "status": "designed",
     "issue": "#564",
     "also": null
@@ -31773,15 +31773,15 @@
     "also": null
    },
    "10": {
-    "verb": "Cast in a Reach's school: each Reach's tech makes one focus with one verb: a Tensium spring stores a cast for the next swing, Pyrrhium kiln glass casts with no fuel or reagent, Fulgurium chains each cast to one more target, a Prismium crystal splits a beam into three. The Hollow seal then gives the schools you never tuned.",
+    "verb": "Cast with a Reach's focus crystal (enchanting apparatus from each Reach's tech and exotic): Stillwork Tensium (evocation), Glassmelt Pyrrhium (fire), Strikefields Fulgurium (lightning), Long Noon Prismium (holy). The Hollow seal then gives the schools you never tuned.",
     "materials": [
      "tensium",
      "pyrrhium",
      "fulgurium",
      "prismium"
     ],
-    "gate": "each Reach's tech gate; Arcana and Engineering 75",
-    "status": "designed",
+    "gate": "The four Reaches; Arcana and Engineering 75",
+    "status": "wired",
     "issue": "#558",
     "also": [
      {
@@ -32135,11 +32135,11 @@
     ]
    },
    "10": {
-    "verb": "Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them.",
+    "verb": "Cross a stabilized rift: build a Rift Stabilizer round a fallen Reach rift and feed it laser charge to step into the Stillwork, Glassmelt, Strikefields or Long Noon, and use the landing lodestone to return.",
     "materials": [],
-    "gate": "The Great Flywheel opens the Gearward (Act 10)",
-    "status": "designed",
-    "issue": "#1081",
+    "gate": "A formed Rift Stabilizer (exile_frontier:rift_stabilizer) fed by an Enderic Laser",
+    "status": "built",
+    "issue": null,
     "also": null
    }
   },
@@ -32321,9 +32321,9 @@
     "materials": [
      "pyrrhium"
     ],
-    "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Kiln",
-    "status": "designed",
-    "issue": "#448",
+    "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Glassmelt",
+    "status": "built",
+    "issue": null,
     "also": null
    }
   },
@@ -32465,10 +32465,10 @@
     ]
    },
    "10": {
-    "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
+    "verb": "Rescue each Reach's stranded Iteration at its keeper's hall: the Horologist (Stillwork), Glassblower (Glassmelt), Lineman (Strikefields) and Lens-grinder (Long Noon) move into Wake Hall's lodge and repair their Reach's exotic gear.",
     "materials": [],
-    "gate": "Each Reach's citadel",
-    "status": "designed",
+    "gate": "Defeating each Reach's boss at its keeper's hall",
+    "status": "wired",
     "issue": "#1074",
     "also": null
    }
@@ -32723,13 +32723,13 @@
     ]
    },
    "10": {
-    "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
+    "verb": "Weather the two hazardous Reaches (hazards only where the rule itself is the hazard): radiant heat in the Glassmelt (Core's climate) and sky strikes in the Strikefields (drawn to the tallest conductor, answered by the Act 1 Grounding band). The Stillwork and Long Noon have no hazard.",
     "materials": [
      "copper"
     ],
-    "gate": "Each Reach's tech gate",
+    "gate": "Stabilized rifts into the Glassmelt and Strikefields",
     "status": "designed",
-    "issue": "#1076",
+    "issue": "#2286",
     "also": [
      {
       "verb": "Grow a creature from a genome: a formed cloning vat fed by a laser reads a netted critter or a gene swab wiped on livestock, and grows it again from biomass, a baby in the vat.",
@@ -33129,25 +33129,25 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25809,
+   "rows": 25860,
    "byChange": {
-    "keep": 12819,
+    "keep": 12857,
     "loot": 548,
-    "cut": 5545,
-    "hide": 2563,
-    "merge": 1229,
+    "cut": 5551,
+    "hide": 2568,
+    "merge": 1230,
     "retag": 52,
-    "recipe": 1719,
+    "recipe": 1728,
     "config": 100,
     "gate": 925,
-    "hook": 136,
+    "hook": 128,
     "worldgen": 173
    },
    "byActChange": {
     "1": {
-     "keep": 2520,
+     "keep": 2523,
      "merge": 236,
-     "recipe": 437,
+     "recipe": 438,
      "hook": 20,
      "hide": 461,
      "loot": 62,
@@ -33160,21 +33160,21 @@
     "2": {
      "loot": 71,
      "merge": 108,
-     "keep": 1269,
-     "hook": 16,
+     "keep": 1277,
+     "hook": 12,
      "worldgen": 21,
      "recipe": 127,
+     "cut": 6,
      "retag": 2,
      "config": 14,
      "gate": 67,
-     "hide": 75,
-     "cut": 5
+     "hide": 75
     },
     "4": {
      "loot": 140,
      "merge": 101,
+     "keep": 1065,
      "recipe": 203,
-     "keep": 1063,
      "worldgen": 17,
      "cut": 5,
      "hide": 105,
@@ -33185,49 +33185,50 @@
     },
     "5": {
      "loot": 86,
-     "keep": 813,
-     "hide": 178,
+     "keep": 818,
+     "hide": 181,
      "retag": 3,
      "recipe": 93,
      "config": 14,
-     "merge": 49,
+     "merge": 50,
      "gate": 78,
      "hook": 11,
-     "worldgen": 24
+     "worldgen": 24,
+     "cut": 1
     },
     "8": {
      "loot": 26,
-     "keep": 641,
+     "keep": 649,
      "recipe": 55,
      "gate": 162,
-     "hide": 157,
+     "hide": 158,
      "worldgen": 24,
-     "hook": 9,
+     "hook": 8,
      "config": 6,
-     "merge": 87,
+     "merge": 88,
      "cut": 10,
      "retag": 2
     },
     "cut": {
-     "cut": 5488
+     "cut": 5489
     },
     "0": {
      "hide": 1143,
-     "keep": 4037,
-     "merge": 476,
-     "hook": 6,
+     "keep": 4039,
+     "merge": 475,
      "loot": 53,
      "config": 31,
      "retag": 15,
-     "recipe": 420,
+     "hook": 3,
+     "recipe": 421,
      "cut": 19,
      "gate": 8,
      "worldgen": 28
     },
     "3": {
-     "keep": 1226,
+     "keep": 1232,
      "merge": 71,
-     "recipe": 171,
+     "recipe": 178,
      "gate": 116,
      "hide": 250,
      "loot": 43,
@@ -33238,27 +33239,27 @@
      "retag": 10
     },
     "6": {
-     "keep": 407,
+     "keep": 409,
      "retag": 1,
      "loot": 32,
      "recipe": 45,
      "gate": 26,
      "worldgen": 7,
      "hook": 5,
-     "hide": 14,
+     "hide": 16,
      "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 473,
+     "keep": 475,
      "loot": 35,
-     "hide": 138,
+     "hide": 137,
      "recipe": 97,
      "worldgen": 5,
      "hook": 4,
      "gate": 46,
      "config": 1,
-     "cut": 2,
+     "cut": 5,
      "merge": 75,
      "retag": 4
     },
@@ -33285,9 +33286,9 @@
    },
    "byFamilyAct": {
     "accessories": {
-     "1": 60,
-     "2": 42,
-     "4": 8,
+     "1": 63,
+     "2": 44,
+     "4": 9,
      "5": 3,
      "8": 4,
      "0": 8,
@@ -33301,9 +33302,9 @@
      "0": 2
     },
     "afflictions": {
-     "5": 57,
-     "2": 39,
-     "0": 20,
+     "5": 59,
+     "2": 40,
+     "0": 17,
      "3": 1,
      "1": 1
     },
@@ -33391,12 +33392,12 @@
      "7": 17
     },
     "decor": {
-     "0": 1110,
-     "1": 982,
-     "2": 32,
+     "0": 1111,
+     "1": 981,
+     "2": 31,
      "4": 258,
      "5": 13,
-     "3": 60,
+     "3": 63,
      "6": 1,
      "8": 17
     },
@@ -33455,7 +33456,7 @@
      "9": 1
     },
     "fishing": {
-     "0": 194,
+     "0": 195,
      "3": 11,
      "6": 3,
      "10": 38,
@@ -33464,8 +33465,7 @@
      "2": 155,
      "1": 18,
      "4": 5,
-     "7": 2,
-     "9": 1
+     "7": 2
     },
     "food": {
      "1": 461,
@@ -33492,14 +33492,14 @@
      "1": 217,
      "0": 324,
      "4": 128,
-     "8": 61,
-     "6": 38,
-     "5": 68,
+     "8": 63,
+     "6": 42,
+     "5": 74,
      "2": 79,
      "3": 85,
      "10": 16,
-     "7": 37,
-     "9": 43
+     "7": 41,
+     "9": 44
     },
     "goety": {
      "5": 254,
@@ -33511,8 +33511,8 @@
      "2": 1
     },
     "guns": {
-     "3": 12,
-     "2": 28,
+     "3": 14,
+     "2": 31,
      "4": 16,
      "5": 4,
      "0": 10,
@@ -33578,14 +33578,14 @@
      "7": 56,
      "8": 36,
      "1": 130,
-     "5": 45,
+     "5": 47,
      "2": 53,
      "4": 41,
      "6": 4
     },
     "nature": {
      "0": 597,
-     "4": 62,
+     "4": 63,
      "1": 166,
      "8": 222,
      "2": 57,
@@ -33601,7 +33601,7 @@
      "5": 4
     },
     "nuclear": {
-     "8": 55,
+     "8": 62,
      "0": 8,
      "4": 1
     },
@@ -33713,7 +33713,8 @@
      "2": 1
     },
     "wiring": {
-     "3": 10,
+     "3": 18,
+     "1": 2,
      "4": 2,
      "7": 1,
      "0": 1
