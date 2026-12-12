@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A raw rift (#2377; docs/progression/eldritch-end.md § The rift): a tear in the air that leads to one Reach, the one
  * whose tag {@code #exile_frontier:rifts/<reach>} holds the block. It has no body (nothing collides with it) and cannot
  * be broken. While open, each random tick it <b>spills</b> its matter onto the natural ground round it
- * ({@link #spill}), sounds the Draw, and an Act 10 rift lifts loose ground into the air ({@link RiftDrift}). It closes
+ * ({@link #spill}), sounds the Draw; the ground's drift round it is {@link BrokenWorldGravity}'s (#2379). It closes
  * when <b>sealed</b> (an item in {@code #exile_frontier:rift_seals} used on it, a stand-in for each act's own verb) or on
  * its own; either way its matter round it turns to inert <b>scar</b> ({@link #close}).
  *
@@ -40,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * see-through window and its edge are #1572's; the block's look is a stand-in until then.
  */
 public class RiftBlock extends Block {
-    /** A small rift of Acts 8 and 9: closes within minutes, can't be anchored, doesn't lift the ground. */
+    /** A small rift of Acts 8 and 9: closes within minutes and can't be anchored. */
     public static final BooleanProperty BRIEF = BooleanProperty.create("brief");
     /** One random tick in this many closes an unanchored Act 10 rift. */
     static final int CLOSE_CHANCE = 50;
@@ -88,7 +88,6 @@ public class RiftBlock extends Block {
             return;
         }
         spill(level, pos, random);
-        if (!brief) RiftDrift.lift(level, pos, random);
         level.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, 0.8f, 0.5f);   // the Draw, until music.md's
     }
 
