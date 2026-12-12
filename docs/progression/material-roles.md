@@ -95,7 +95,7 @@ have a row here.
 | Steeleaf (Twilight) | 4 | The gardener's metal: Harvest, reaps ripe crops and replants them (Tinkers' Harvest as its trait; no XP, no looting arrows) | gear | ok (C4 applied) |
 | Chromatic compound | 7 | The step into refined radiance and shadow steel | machine | ok |
 | Froststeel (Undergarden) | 4 | Shatter: half again the damage on a frozen target (Tinkers' Freezing sets the frost; froststeel breaks it) | gear | ok (#616) |
-| Utherium (Undergarden) | 4 | Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | ok (#616) |
+| Utherium (Undergarden) | 4 | Rotbane: more damage to the Undergarden's creatures (`#undergarden:rotspawn` and the rest, not its boss), forgotten metal's Homeground folded in (#2482); its block is the corrupting catalyst under a mana pool | gear | ok (#616; #2482 default) |
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617) | world | ok |
@@ -105,16 +105,16 @@ have a row here.
 | Manyullyn | 5 | Insatiable: each hit in a fight hits harder than the last | gear | ok (C1 applied) |
 | Hepatizon | 5 | Recurrent: a hit taken raises its protection for a while (armor); Momentum on tools (Tinkers' own) | gear | ok (C2 applied) |
 | Netherite | 5 | The upgrade on a thing you already have: only the Tinkers netherite modifier, never a head or armor | gear | ok (C7 applied) |
-| Queen's slime, cinderslime | 5 | Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime) | gear | ok (C3 applied) |
-| Ichor slime | 4 | Overslime its own way, Godspeed (Tinkers' own, on the slime stat), and arrowheads that Rebound and Bounce. Its crystal is the reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff. From the blood slime island on the Nether ceiling | gear | ok (C3 applied; checked against the NeoTinkers 3.12.1 jar, 2026-12-01) |
+| Queen's slime, cinderslime | 5 | Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime) | gear | cut (#2482 default, 2026-12-11: overslime regrowth is slimesteel's; the gear cap) |
+| Ichor slime | 4 | The reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff; its own head and Rebound arrowheads left the gear ladder (#2482 default). From the blood slime island on the Nether ceiling | gear | ok (#2482 default, 2026-12-11) |
 | Knightmetal (Twilight) | 5 | Valiant: more damage to armored targets; Stalwart armor (confirmed in Tinkers 3.12) | gear | ok |
-| Fiery (Twilight) | 5 | Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers | gear | ok (C5 applied) |
+| Fiery (Twilight) | 5 | Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers | gear | cut (#2482 default, 2026-12-11: Tinkers' Fiery modifier lights targets; the gear cap) |
 | Carminite (Twilight) | 6 | Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, redstone and a ghast tear, in the Dark Tower | machine, gear | ok (#1386) |
 | Zanite (Aether) | 5 | Cling: a zanite tool used on a block while falling bites in and stops the fall, a piton (exile_tinkers:zanite, #633). Was Plunge, which is the warhammer's Smash | gear | ok |
 | Ambrosium (Aether) | 5 | The light that burns in the Aether: ambrosium torches stay lit where every other flame is snuffed; fuels the Incubator (#634) | world | ok |
 | Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
 | Icestone (Aether) | 5 | Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634) | world | ok |
-| Forgotten metal (Undergarden) | 5 | Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did | gear | ok (#616) |
+| Forgotten metal (Undergarden) | 5 | Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did | gear | cut (#2482 default, 2026-12-11: folded into utherium's Rotbane, the one Undergarden bane) |
 | Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
 | Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
@@ -124,7 +124,7 @@ have a row here.
 | Heavyweight (Alex's Caves) | 3 | Wrecking: with a chain on a melee tool, a full hit shoves harder and a target slammed into a wall takes the impact. Lead holds you still, gravitite throws up; this makes the wall the weapon | gear | ok (#347) |
 | Abyssal amethyst (Aquamirae) | 4 | Abyssal Sight: a helmet that sees under water as by day. Not amethyst's tuning nor amethyst bronze's broadhead | gear | ok (#347) |
 | Corrodent teeth (Alex's Caves) | 6 | Burrowing: a bow's or crossbow's arrows bore up to five blocks (deepslate or softer) and drop nothing, so it opens holes, not mines | gear | ok (#347) |
-| Shadow silk (Alex's Caves) | 6 | Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape | gear | ok (#347) |
+| Shadow silk (Alex's Caves) | 6 | Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape | gear | cut (#2482 default, 2026-12-11: stealth is the echo shard's at Act 6; the gear cap) |
 | Resonarium (Deeper and Darker) | 6 | Sonic Ward: armour plating that takes a fifth off the Warden's sonic boom per piece (`#exile_tinkers:sonic`) | gear | ok (#347) |
 | Sculk bone (Deeper and Darker) | 6 | Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark | gear | ok (#347) |
 | Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
@@ -168,8 +168,8 @@ have a row here.
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |
 | Prometheum | 9 | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | machine | ok (C7 applied) |
-| Dragon bone (Ice and Fire) | 5 | Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead) | gear | ok (#2496) |
-| Dragon scale (Ice and Fire) | 5 | Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's | gear | ok (#2496) |
+| Dragon bone (Ice and Fire) | 8 | Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead) | gear | ok (#2496; opens at Act 8, #2482 default, 2026-12-11) |
+| Dragon scale (Ice and Fire) | 8 | Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's | gear | ok (#2496; opens at Act 8, #2482 default, 2026-12-11) |
 | Sea serpent scale (Ice and Fire) | 5 | Light plating for the deep: breathe underwater and swim fast (Tinkers' respiration and depth strider together). Bronze faces water by being struck by it; this one lives in it | gear | ok (#2496) |
 | Gravewax (Dread Lich) | 6 | Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`) | gear | designed (#2536) |
 | Dreadvelvet (Dread Queen) | 6 | Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`) | gear | designed (#2537) |

@@ -13369,3 +13369,38 @@ The health lane turned CI green again after the afternoon's landings, with these
    5 seconds after login round the player, each having spilled 12 times already; a ward still holds them off, and a
    player whose ground refuses 12 tries in a row lets one go.
 
+## The gear cap applied (#2482, 2026-12-11; clear cuts applied, defaults Ian may overrule)
+
+Ian's call 30 above: "up to 5 materials per act - 3 different "sidegrades" (at a maximum) and a progression of 3
+types of materials". Read as: each act's Fight cell (the gear ladder) has at most five gear materials, a climb of at
+most one material per type (head, plate, handle) and at most three sidegrades (same tier, another verb). Sockets,
+trims, ingredients, the netherite upgrade and folded names are parts, not counted. `check_ladder.py` enforces it
+(ladder rule 6; each Fight cell's `gear`), and `ladder.md` § Gear per act shows every act.
+
+**Acts that broke it:** Act 4 (9 gear materials: steel, scorchsteel, froststeel, utherium, manasteel, ironwood,
+steeleaf, ichor slime, abyssal amethyst), Act 5 (14: cobalt, manyullyn, hepatizon, knightmetal, zanite, forgotten
+metal, queen's slime, fiery, skyroot, cinderite and the three Ice and Fire materials, plus netherite), Act 6 (11:
+echo shard, gravitite, terrasteel, elementium, gravewax, dreadvelvet, shadow silk, sculk bone, resonarium, corrodent
+teeth, soul crystal). Acts 0-3 and 7-10 fit.
+
+**Clear (applied):** a material whose verb is not a blow moves to the pillar it belongs to, keeping its one role:
+steeleaf's Harvest to Settle 4, abyssal amethyst's sight to Explore 4, manasteel to Magic 4 only (it was already
+there), cinderite's Slagcutter to Make 5, zanite's Cling and sea serpent scale's swimming to Move 5, sculk bone's
+Echolocation and corrodent teeth's Burrowing to Explore 6, soul crystal's Soulbound to Survive 6.
+
+**Defaults (applied on the ladder and role table; in game by #3416):**
+1. **Forgotten metal folds into utherium.** Both banes hit the Undergarden's creatures (Homeground and Rotbane); one
+   Undergarden bane, utherium's at Act 4, which keeps its catalyst role too.
+2. **Queen's slime and cinderslime are cut.** Overslime that grows back is slimesteel's verb (Act 1); Overlord and
+   Overburn are the same verb in other numbers.
+3. **Ichor slime leaves the head roster** and stays the reagent of Tinkers' force modifiers (a part).
+4. **Fiery is cut as a material.** Tinkers' own Fiery modifier lights targets, and scorchsteel (Act 4) hits them.
+5. **Shadow silk is cut.** Stealth is the echo shard's at Act 6 (Hushed); Shrouded was its second half.
+6. **Dragon bone and dragon scale open at Act 8**, the Ender Dragon's act, where Dragonbane meets its namesake (Act 8
+   had two gear materials).
+7. **Terrasteel and elementium move to Magic 6** (Botania's mana metals beside manasteel), out of the Fight cell.
+
+Result: Act 4 steel (head) and ironwood (handle), sidegrades scorchsteel, froststeel, utherium; Act 5 cobalt (head),
+hepatizon (plate), skyroot (handle), sidegrades manyullyn, knightmetal; Act 6 gravitite (head), resonarium (plate),
+sidegrades echo shard, gravewax, dreadvelvet; Act 8 enderite (head), sidegrades ender slime, dragon bone, dragon
+scale. Overrule any one by name (for example "keep fiery, cut knightmetal").

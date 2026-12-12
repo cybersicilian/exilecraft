@@ -77,7 +77,23 @@
         "createrailwaysnavigator:navigator"
       ],
       "status": "built",
-      "notes": "The track and train casing take cobalt today, which C10f moves to steel (#404). The gyroscopic autopilot and the moa also open here."
+      "notes": "The track and train casing take cobalt today, which C10f moves to steel (#404). The gyroscopic autopilot and the moa also open here.",
+      "also": [
+        {
+          "verb": "Stop a fall and swim the deep: a zanite tool bites into a wall mid-fall like a piton (Cling), and sea serpent scale plating breathes underwater and swims fast.",
+          "materials": [
+            "zanite",
+            "sea serpent scale"
+          ],
+          "gate": "the Aether's zanite; an Ice and Fire sea serpent",
+          "by": [
+            "aether:materials",
+            "tconstruct:tools"
+          ],
+          "status": "built",
+          "notes": "Moved from Fight 5 by #2482's gear cap: both are ways to move."
+        }
+      ]
     },
     "6": {
       "verb": "Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps.",

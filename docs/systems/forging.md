@@ -21,7 +21,7 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 | # | Outcome | Status |
 | --- | --- | --- |
 | 1 | Forging at the anvil whole: heat, workpieces, folds, cast blanks, pressed parts, smithy tiers, hand plate/wire/screw (#2337 hand and crank rungs) | Built, not compiled. GameTest fixes in c6e0a848 wait on a re-run (#2920, Antigravity row). Machine shop rung waits on the multiblock call (#2337) |
-| 2 | Every material has one role; no metal is an act gate only (Rule 11) | Mostly landed (#1386). Agent leftovers in #1386 (tungsten recipe C14, locator eyes, flight lock, implants' crystals, laser receiver's platinum). **Ian's calls** in #1386: magnets (nickel or neodymium), magic charge (source gem or certus) |
+| 2 | Every material has one role; no metal is an act gate only (Rule 11); at most 5 gear materials per act (#2482) | Mostly landed (#1386). Gear cap enforced by `check_ladder.py` (ladder rule 6); over-cap acts 4-6 trimmed on the ladder, in game by #3416. Agent leftovers in #1386 (tungsten recipe C14, locator eyes, flight lock, implants' crystals, laser receiver's platinum). Ian ruled magnets nickel, charge certus (applying) |
 | 3 | Ores drawn as minerals and metal geodes placed | Built 2026-12-09, not booted. **Ian's build**: look in a client (#3128) |
 | 4 | Ore purity reaches the metal and shows as flaws on the anvil | Rule landed (`MeltFlaws`, #304). **Ian's call** where purity lives: component, bloom item, or melt only (#3040); anvil wiring follows (#304) |
 | 5 | Gems as data: 56 gem kinds (#1509), hook bonus types (#1511), finds (#1512, #3260), gem pockets in every home (#1513) | Built, not compiled. 28 pockets that waited on #1509's data joined 2026-12-11 (world update epoch 6). **Ian's build**: GemDataGameTest, GemBonusesGameTest, GemFindsGameTest, GemPocketGameTest (#1509, #1513, #3260) |
@@ -41,6 +41,8 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 
 ## Log
 
+- 2026-12-11: #2482's gear cap: rule in `check_ladder.py` and `ladder.md` § Gear per act; Acts 4-6 trimmed (clear
+  moves to their pillars; defaults in DESIGN-CALLS § The gear cap applied); in-game follow-through #3416.
 - 2026-12-11: system doc written (95c8e76e). Gem pockets: the last 28 joined, world update epoch 6 (d2804240, #1513).
   Lapidary wheel's rule, `LapGrid` + `LapGridTest` (eebdbbab, #683). #3260's kiln item needs no recipe (the kiln
   fires smelting recipes). Status after: about 55%.

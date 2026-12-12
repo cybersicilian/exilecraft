@@ -1062,9 +1062,9 @@
    "material": "Utherium (Undergarden)",
    "act": 4,
    "acts": "4",
-   "role": "Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool",
+   "role": "Rotbane: more damage to the Undergarden's creatures (`#undergarden:rotspawn` and the rest, not its boss), forgotten metal's Homeground folded in (#2482); its block is the corrupting catalyst under a mana pool",
    "where": "gear",
-   "status": "ok (#616)"
+   "status": "ok (#616; #2482 default)"
   },
   {
    "material": "Rogdorium (Undergarden)",
@@ -1144,15 +1144,15 @@
    "acts": "5",
    "role": "Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime)",
    "where": "gear",
-   "status": "ok (C3 applied)"
+   "status": "cut (#2482 default, 2026-12-11: overslime regrowth is slimesteel's; the gear cap)"
   },
   {
    "material": "Ichor slime",
    "act": 4,
    "acts": "4",
-   "role": "Overslime its own way, Godspeed (Tinkers' own, on the slime stat), and arrowheads that Rebound and Bounce. Its crystal is the reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff. From the blood slime island on the Nether ceiling",
+   "role": "The reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff; its own head and Rebound arrowheads left the gear ladder (#2482 default). From the blood slime island on the Nether ceiling",
    "where": "gear",
-   "status": "ok (C3 applied; checked against the NeoTinkers 3.12.1 jar, 2026-12-01)"
+   "status": "ok (#2482 default, 2026-12-11)"
   },
   {
    "material": "Knightmetal (Twilight)",
@@ -1168,7 +1168,7 @@
    "acts": "5",
    "role": "Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers",
    "where": "gear",
-   "status": "ok (C5 applied)"
+   "status": "cut (#2482 default, 2026-12-11: Tinkers' Fiery modifier lights targets; the gear cap)"
   },
   {
    "material": "Carminite (Twilight)",
@@ -1216,7 +1216,7 @@
    "acts": "5",
    "role": "Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did",
    "where": "gear",
-   "status": "ok (#616)"
+   "status": "cut (#2482 default, 2026-12-11: folded into utherium's Rotbane, the one Undergarden bane)"
   },
   {
    "material": "Skyroot, holystone (Aether)",
@@ -1296,7 +1296,7 @@
    "acts": "6",
    "role": "Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape",
    "where": "gear",
-   "status": "ok (#347)"
+   "status": "cut (#2482 default, 2026-12-11: stealth is the echo shard's at Act 6; the gear cap)"
   },
   {
    "material": "Resonarium (Deeper and Darker)",
@@ -1644,19 +1644,19 @@
   },
   {
    "material": "Dragon bone (Ice and Fire)",
-   "act": 5,
-   "acts": "5",
+   "act": 8,
+   "acts": "8",
    "role": "Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead)",
    "where": "gear",
-   "status": "ok (#2496)"
+   "status": "ok (#2496; opens at Act 8, #2482 default, 2026-12-11)"
   },
   {
    "material": "Dragon scale (Ice and Fire)",
-   "act": 5,
-   "acts": "5",
+   "act": 8,
+   "acts": "8",
    "role": "Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's",
    "where": "gear",
-   "status": "ok (#2496)"
+   "status": "ok (#2496; opens at Act 8, #2482 default, 2026-12-11)"
   },
   {
    "material": "Sea serpent scale (Ice and Fire)",
@@ -31484,7 +31484,21 @@
     "gate": "Foundry Keeper (Act 4)",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
+      "materials": [
+       "abyssal amethyst"
+      ],
+      "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "aquamirae:ice_maze"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 4 by #2482's gear cap: the helmet is a sense, not a blow."
+     }
+    ]
    },
    "5": {
     "verb": "Climb to the sky world: the Aether's floating islands, reached by a glowstone frame lit with water, where falling off is the hazard.",
@@ -31500,7 +31514,23 @@
     "gate": "The Warden (Act 6): its drop, the Heart of the Deep",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Sense and open the dark: a sculk bone helmet lights moving creatures within 16 blocks (Echolocation), and corrodent teeth make arrows bore through stone (Burrowing).",
+      "materials": [
+       "sculk bone",
+       "corrodent teeth"
+      ],
+      "gate": "the Otherside and the Forlorn Hollows; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "alexscaves:creatures",
+       "deeperdarker:otherside"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 6 by #2482's gear cap: a sense and a digging verb."
+     }
+    ]
    },
    "7": {
     "verb": "Enter a dungeon realm: the blood school's rituals open the Demon Realm's Antechamber and Endless Realm, and the Lost Castle in the Outlands heralds the End.",
@@ -31619,54 +31649,31 @@
     ]
    },
    "4": {
-    "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manasteel pays its wear from carried mana, ironwood roots you, steeleaf tends the garden.",
+    "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes the Undergarden's creatures, and an ironwood handle shares its durability with the other tools you carry.",
     "materials": [
      "steel",
      "scorchsteel",
      "froststeel",
      "utherium",
-     "manasteel",
      "ironwood",
-     "steeleaf",
      "obsidian",
      "ichor slime"
     ],
     "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
     "status": "built",
     "issue": null,
-    "also": [
-     {
-      "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
-      "materials": [
-       "abyssal amethyst"
-      ],
-      "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
-      "by": [
-       "exile_tinkers:modifiers",
-       "aquamirae:ice_maze"
-      ],
-      "status": "built"
-     }
-    ]
+    "also": null
    },
    "5": {
-    "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at home in the Undergarden, and cinderite, the Slag Regent's metal, cuts Foundry stone faster than any other head. Netherite is an upgrade, never a tier.",
+    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, and hepatizon plate hardens after each hit it takes. Netherite is an upgrade, never a tier.",
     "materials": [
      "cobalt",
      "manyullyn",
      "knightmetal",
      "hepatizon",
-     "zanite",
-     "forgotten metal",
      "netherite",
-     "queen's slime",
-     "fiery",
      "skyroot",
-     "nethersteel",
-     "cinderite",
-     "dragon bone",
-     "dragon scale",
-     "sea serpent scale"
+     "nethersteel"
     ],
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
@@ -31686,38 +31693,18 @@
     ]
    },
    "6": {
-    "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier.",
+    "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite heads throw a foe skyward, resonarium plating takes the Warden's sonic boom down a fifth per piece, and the Dread Lich's gravewax and the Dread Queen's dreadvelvet come from their fights.",
     "materials": [
      "echo shard",
      "gravitite",
-     "terrasteel",
-     "elementium",
+     "resonarium",
      "gravewax",
      "dreadvelvet"
     ],
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
-    "status": "built",
-    "issue": "#1073",
-    "also": [
-     {
-      "verb": "Fit out for the dark below: shadow silk armour shrouds you from mobs in the dark (Shrouded), a sculk bone helmet lights moving creatures before you strike (Echolocation), resonarium plating takes the Warden's sonic boom down a fifth per piece (Sonic Ward), corrodent teeth make arrows bore through stone (Burrowing), and a soul crystal keeps a Soulbound tool with you through death.",
-      "materials": [
-       "shadow silk",
-       "sculk bone",
-       "resonarium",
-       "corrodent teeth",
-       "soul crystal"
-      ],
-      "gate": "the Forlorn Hollows and the Otherside; the Tinker's worktable; Tailoring 38 for shadow silk",
-      "by": [
-       "exile_tinkers:modifiers",
-       "tconstruct:modifiers",
-       "alexscaves:creatures",
-       "deeperdarker:otherside"
-      ],
-      "status": "built"
-     }
-    ]
+    "status": "wired",
+    "issue": "#2536",
+    "also": null
    },
    "7": {
     "verb": "Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering.",
@@ -31750,6 +31737,20 @@
        "tconstruct:tools"
       ],
       "status": "built"
+     },
+     {
+      "verb": "Hunt the dragon: dragon bone heads strike dragons harder (Dragonbane, the Ender Dragon among them), and dragon scale plating turns fire and magic aside (Dragonhide).",
+      "materials": [
+       "dragon bone",
+       "dragon scale"
+      ],
+      "gate": "an Ice and Fire dragon's bones and scales, worked after the Ender Dragon",
+      "by": [
+       "tconstruct:tools"
+      ],
+      "status": "wired",
+      "issue": "#2496",
+      "notes": "Opened at Act 5 until #2482's cap moved them here (default, DESIGN-CALLS); the in-game gate is #2496."
      }
     ]
    },
@@ -31923,7 +31924,20 @@
     "gate": "the Warden (Sculk Tuning Bell); Channeling and Arcana 38",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Carry the elven metals: a full terrasteel swing sends the Terra Blade's beam (Terra Beam), and elementium raises the pixie chance (Pixie Kin); manasteel (Act 4) pays its wear from carried mana.",
+      "materials": [
+       "terrasteel"
+      ],
+      "gate": "Botania's elven gateway",
+      "by": [
+       "botania:elven"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 6 by #2482's gear cap (default, DESIGN-CALLS): Botania's metals are the mana line's gear. Terrasteel names the role row for all three."
+     }
+    ]
    },
    "7": {
     "verb": "Store Resonance in crystal: a Create spout fills certus with Liquid Resonance, and charged certus is legendary ink, the blood altar's fourth tier, the Sorcerer Blaze Burner's Source engine and the Resonance Coil's charge.",
@@ -32085,7 +32099,21 @@
     "gate": "Overworld bosses (Act 5): ancient debris in the reworked Nether; Smithing 30",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Cut the Foundry's slag: a cinderite head cuts Foundry stone faster than any other (Slagcutter), and the Slag Regent's Ember fires cobalt into more.",
+      "materials": [
+       "cinderite"
+      ],
+      "gate": "the Slag Regent",
+      "by": [
+       "exile_frontier:bosses",
+       "tconstruct:tools"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 5 by #2482's gear cap: a mining verb."
+     }
+    ]
    },
    "6": {
     "verb": "Prospect and excavate: a core sample finds a mineral vein underground, and the excavator's steel bucket wheel mines it until it runs dry.",
@@ -32276,7 +32304,22 @@
     "gate": "Overworld bosses (Act 5); Engineering 30",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Stop a fall and swim the deep: a zanite tool bites into a wall mid-fall like a piton (Cling), and sea serpent scale plating breathes underwater and swims fast.",
+      "materials": [
+       "zanite",
+       "sea serpent scale"
+      ],
+      "gate": "the Aether's zanite; an Ice and Fire sea serpent",
+      "by": [
+       "aether:materials",
+       "tconstruct:tools"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 5 by #2482's gear cap: both are ways to move."
+     }
+    ]
    },
    "6": {
     "verb": "Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps.",
@@ -32593,6 +32636,19 @@
       ],
       "status": "wired",
       "issue": "#2352"
+     },
+     {
+      "verb": "Tend the garden with steel leaves: a steeleaf tool reaps ripe crops and replants them (Harvest).",
+      "materials": [
+       "steeleaf"
+      ],
+      "gate": "the Twilight Forest's steeleaf",
+      "by": [
+       "twilightforest:materials",
+       "tconstruct:modifiers"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 4 by #2482's gear cap: Harvest is a farm verb."
      }
     ]
    },
@@ -32878,7 +32934,21 @@
     "gate": "The Warden; the Ancient City and the Otherside",
     "status": "built",
     "issue": "#1079",
-    "also": null
+    "also": [
+     {
+      "verb": "Keep your tools through death: a soul crystal makes a tool Soulbound.",
+      "materials": [
+       "soul crystal"
+      ],
+      "gate": "the Otherside's soul crystals",
+      "by": [
+       "tconstruct:modifiers",
+       "deeperdarker:otherside"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 6 by #2482's gear cap."
+     }
+    ]
    },
    "7": {
     "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",

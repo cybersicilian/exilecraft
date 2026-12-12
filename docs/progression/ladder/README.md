@@ -52,6 +52,10 @@ is checked: every cell is filled, every material is used for its role somewhere 
 - **also** (optional): a second track in the same pillar and act, such as alchemy beside spells in Magic. A list of
   entries with the same keys (`verb`, `materials`, `gate`, `by`, `status`, `issue`; `gate` optional), checked the same way.
   The cell's own verb stays the pillar's headline for the act.
+- **gear** (Fight cells only, required): every material the cell and its `also` entries name, sorted once into
+  `climb` (an object: at most one material per climbing type, `head`, `plate`, `handle`), `sidegrades` (a list: same
+  tier, another verb) and `parts` (an object: material to reason, for what goes on gear without being a gear
+  material; the reason starts `socket`, `trim`, `ingredient`, `upgrade`, `reagent`, `folded` or `not gear`).
 
 ## Rules the checker holds
 
@@ -62,5 +66,9 @@ is checked: every cell is filled, every material is used for its role somewhere 
 4. Every material in the role table that is not cut or merged appears in at least one cell, at or after its act: no
    material without a job on the ladder.
 5. `designed`, `wired` and `hole` cells name an issue.
+6. The gear cap (Ian, 2026-12-11, #2482: "up to 5 materials per act - 3 different sidegrades (at a maximum) and a
+   progression of 3 types of materials"): each Fight cell has at most five gear materials, a climb of at most one per
+   type (head, plate, handle) and at most three sidegrades. A material past the cap moves to the pillar its verb
+   belongs to, merges with the one it repeats, or is cut; it is never kept by renaming it a part.
 
-The report (`../ladder.md`) shows the grid by status, the materials per act, and each pillar's cells in full.
+The report (`../ladder.md`) shows the grid by status, the gear per act, the materials per act, and each pillar's cells in full.

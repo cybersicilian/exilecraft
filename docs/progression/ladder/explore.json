@@ -64,7 +64,22 @@
         "twilightforest:dimension",
         "undergarden:dimension"
       ],
-      "status": "built"
+      "status": "built",
+      "also": [
+        {
+          "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
+          "materials": [
+            "abyssal amethyst"
+          ],
+          "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
+          "by": [
+            "exile_tinkers:modifiers",
+            "aquamirae:ice_maze"
+          ],
+          "status": "built",
+          "notes": "Moved from Fight 4 by #2482's gear cap: the helmet is a sense, not a blow."
+        }
+      ]
     },
     "5": {
       "verb": "Climb to the sky world: the Aether's floating islands, reached by a glowstone frame lit with water, where falling off is the hazard.",
@@ -88,7 +103,24 @@
         "mr_dungeons_andtavernsancientcityoverhaul:ancient_city"
       ],
       "status": "built",
-      "notes": "Place: the Outwash Plain (Hardlands, #1663), docs/biomes.md, #2289."
+      "notes": "Place: the Outwash Plain (Hardlands, #1663), docs/biomes.md, #2289.",
+      "also": [
+        {
+          "verb": "Sense and open the dark: a sculk bone helmet lights moving creatures within 16 blocks (Echolocation), and corrodent teeth make arrows bore through stone (Burrowing).",
+          "materials": [
+            "sculk bone",
+            "corrodent teeth"
+          ],
+          "gate": "the Otherside and the Forlorn Hollows; the Tinker's worktable",
+          "by": [
+            "exile_tinkers:modifiers",
+            "alexscaves:creatures",
+            "deeperdarker:otherside"
+          ],
+          "status": "built",
+          "notes": "Moved from Fight 6 by #2482's gear cap: a sense and a digging verb."
+        }
+      ]
     },
     "7": {
       "verb": "Enter a dungeon realm: the blood school's rituals open the Demon Realm's Antechamber and Endless Realm, and the Lost Castle in the Outlands heralds the End.",

@@ -83,6 +83,19 @@
           ],
           "status": "wired",
           "issue": "#2352"
+        },
+        {
+          "verb": "Tend the garden with steel leaves: a steeleaf tool reaps ripe crops and replants them (Harvest).",
+          "materials": [
+            "steeleaf"
+          ],
+          "gate": "the Twilight Forest's steeleaf",
+          "by": [
+            "twilightforest:materials",
+            "tconstruct:modifiers"
+          ],
+          "status": "built",
+          "notes": "Moved from Fight 4 by #2482's gear cap: Harvest is a farm verb."
         }
       ]
     },
