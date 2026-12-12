@@ -1,0 +1,22 @@
+{
+  "_comment": "Life crystals (#3406): caves and karst underground biomes only; out of the Dissonance and open surface biomes.",
+  "replace": false,
+  "values": [
+    "#c:is_cave",
+    "#c:is_underground",
+    "minecraft:lush_caves",
+    "minecraft:dripstone_caves",
+    "minecraft:deep_dark",
+    { "id": "terralith:andesite_caves", "required": false },
+    { "id": "terralith:diorite_caves", "required": false },
+    { "id": "terralith:granite_caves", "required": false },
+    { "id": "terralith:tuff_caves", "required": false },
+    { "id": "terralith:frostfire_caves", "required": false },
+    { "id": "terralith:fungal_caves", "required": false },
+    { "id": "terralith:infested_caves", "required": false },
+    { "id": "terralith:mantle_caves", "required": false },
+    { "id": "terralith:thermal_caves", "required": false },
+    { "id": "terralith:underground_jungle", "required": false },
+    { "id": "exile_wilderness:sinkwater_karst", "required": false }
+  ]
+}

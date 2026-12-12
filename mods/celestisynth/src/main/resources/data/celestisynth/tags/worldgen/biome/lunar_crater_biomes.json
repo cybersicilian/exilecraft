@@ -1,0 +1,21 @@
+{
+  "_comment": "Lunar craters (#3406): open dry ground, deserts, badlands, savannas, steppes, and arid outlands; out of the Dissonance and wet forests.",
+  "replace": false,
+  "values": [
+    "#c:is_desert",
+    "#c:is_badlands",
+    "#c:is_savanna",
+    "#c:is_dry/overworld",
+    { "id": "exile_wilderness:loess_bluffs", "required": false },
+    { "id": "exile_wilderness:banded_scarps", "required": false },
+    { "id": "exile_wilderness:saltcrust_flats", "required": false },
+    { "id": "exile_wilderness:stormglass_erg", "required": false },
+    { "id": "exile_wilderness:tusk_steppe", "required": false },
+    { "id": "exile_wilderness:outwash_plain", "required": false },
+    { "id": "exile_wilderness:summit_scree", "required": false },
+    { "id": "exile_wilderness:obsidian_flows", "required": false },
+    { "id": "exile_wilderness:titans_rest", "required": false },
+    { "id": "exile_wilderness:stonewood_barrens", "required": false },
+    { "id": "exile_frontier:scintillant_sands", "required": false }
+  ]
+}

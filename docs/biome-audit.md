@@ -171,3 +171,18 @@ Terralith 2.6.2's copies over it) and the 121 overrides written into `datapacks/
 worldgen/biome/`; each is the original plus its air, features unchanged. **Gotcha:** they pin Terralith 2.6.2's biome
 files, so after a Terralith update re-extract and re-run the writer, or our copies hide Terralith's new features. Boot
 and re-score: #3403.
+
+## Everywhere modifiers gated to fitting biomes (#3406, 2026-12-12)
+
+None of the broad `#minecraft:is_overworld` modifiers below targets the whole overworld any longer, and none reaches `exile_frontier:dissonance`:
+
+| Modifier / structure tag | Biome tag | Biome kinds |
+|---|---|---|
+| `terramity:pink_fairy_spawns` | `#terramity:pink_fairy_biomes` | Flower forests, cherry/sakura groves, blooming plateaus/valleys, lavender groves, orchards, hay meads, Bloom Isle |
+| `terramity:green_fairy_spawns` | `#terramity:green_fairy_biomes` | Old-growth birch/pine/spruce forests, dark forests, lush valleys, forested highlands, Grove of Einhar, Hazel Coppice, Gall Oak Pasture, Redwood Grove |
+| `terramity:blue_fairy_spawns` | `#terramity:blue_fairy_biomes` | Lush caves, moonlit groves/valleys, amethyst rainforest, emerald peaks, Fogwood, Foxfire Hollows, Selenite Caves |
+| `terramity:has_structure/fairy_fountain_biomes` | `#terramity:fairy_biomes` | Union of the three fairy biome tags (flower, old-growth, and moonlit forests/caves) |
+| `terramity:cave_gnome_spawns` | `#terramity:gnome_biomes` | Hills, forests, and underground caves (`#minecraft:is_hill`, `#minecraft:is_forest`, `#c:is_cave`, `#c:is_underground`, plus Wilderness downs/woods/heathmoor) |
+| `celestisynth:lunar_crater` & `lunar_crater_ring` | `#celestisynth:lunar_crater_biomes` | Open dry ground: deserts, badlands, savannas, `#c:is_dry/overworld`, arid flats/scarps/ergs, Tusk Steppe, Outwash Plain, Summit Scree, Outlands flows/barrens, Scintillant Sands |
+| `exile_core:life_crystal` | `#exile_core:has_life_crystal` | Caves and karst underground (`#c:is_cave`, `#c:is_underground`, lush/dripstone/deep-dark/Terralith caves, Sinkwater Karst) |
+| `exile_core:mana_crystal` | `#exile_core:has_mana_crystal` | `#exile_core:has_life_crystal` plus amethyst canyons/rainforests and moonlit groves/valleys |

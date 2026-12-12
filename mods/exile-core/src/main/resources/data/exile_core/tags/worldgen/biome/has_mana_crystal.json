@@ -1,0 +1,11 @@
+{
+  "_comment": "Mana crystals (#3406): cave biomes and crystalline/amethyst/moonlit hollows; out of the Dissonance.",
+  "replace": false,
+  "values": [
+    "#exile_core:has_life_crystal",
+    { "id": "terralith:amethyst_canyon", "required": false },
+    { "id": "terralith:amethyst_rainforest", "required": false },
+    { "id": "terralith:moonlight_grove", "required": false },
+    { "id": "terralith:moonlight_valley", "required": false }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_comment": "All fairy biomes (#3406): flower and old forests, moonlit groves, and lush caves; out of the Dissonance.",
+  "replace": false,
+  "values": [
+    "#terramity:pink_fairy_biomes",
+    "#terramity:green_fairy_biomes",
+    "#terramity:blue_fairy_biomes"
+  ]
+}
