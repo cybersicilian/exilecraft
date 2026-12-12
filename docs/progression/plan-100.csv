@@ -473,7 +473,7 @@ System,"Invasions, raids and base defence",45,Claude lane,"DONE a6c21835 New mag
 System,"Power, factories, Create, wiring and research",48,Claude lane,"HBM slices 5-8: nukes, missiles, silos, lasers (#2527-#2530)",#2527
 System,Alchemy (cauldron brewing),74,Claude lane,Gilt oil: a gilt-coated kill drops extra coin (LivingDropsEvent reader),#2928
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386
-System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Tongs in the off hand; hot metal without them burns,#2851
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,DONE f717a382 Tongs in the off hand; hot metal without them burns,#2851
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Purity tracked on the melt only; #304 reads it,#304
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Lapidary wheel block, cut component and upgrade on the lap",#683
 System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,Cut Core's placeholder implants; mana implants as CelesTech implants,#2969
@@ -483,6 +483,6 @@ System,Art pipeline,35,Claude lane,"Shrink boss skins, glowmasks and cracks to 1
 System,"Worldgen, terrain, structures and settlements",52,Claude lane,Pave hub-to-hamlet links now (a hub end sets the kind),#2745
 System,"Storage (stockpiles, crates, holders, seed library)",72,Claude lane,Cellar courier refills kegs and barrels: items and the keg's fluid,#2739
 System,"Towns, townsfolk, economy and realms",45,Claude lane,"Ship realm diplomacy: trade pacts, tributaries, gifts and envoys",#1418
-System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,"Audit each act against at most 5 materials, 3 sidegrades, 3 climbing types",#2482
+System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,"DONE 0670ff60 Audit each act against at most 5 materials, 3 sidegrades, 3 climbing types",#2482
 Act,Act 9 Orbital Age,50,Claude lane,"Chiavellite: source, verb, Tinkers stats; Cast Lock key cast from it; Iron Harrier drops it",#3002
 Act,Act 9 Orbital Age,50,Claude lane,"Carbide drill head for Create's mechanical drill: item, recipe, #exile_core:drill/carbide",#3295
