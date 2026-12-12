@@ -8124,6 +8124,11 @@
    ],
    "feeds": [
     {
+     "to": "exile_frontier:starwake",
+     "via": "place",
+     "what": "overtakes natural and Dissonant overworld ground"
+    },
+    {
      "to": "minetorio:biters",
      "via": "place",
      "what": "nests from the Frontier ring, 3,000 blocks out"
@@ -27933,6 +27938,11 @@
      "what": "a Nether Star for the beacon"
     },
     {
+     "to": "exile_frontier:starwake",
+     "via": "gate",
+     "what": "the Ender Dragon's fall begins the Second Starfall"
+    },
+    {
      "to": "ae2:certus",
      "via": "drop",
      "what": "a Nether Star (the Wither) seeds the first budding certus"
@@ -29997,6 +30007,34 @@
    ]
   },
   {
+   "id": "exile_frontier:starwake",
+   "family": "exile",
+   "mod": "exile_frontier",
+   "modName": "Exile Frontier",
+   "name": "The Starwake",
+   "pillar": "explore",
+   "act": 8,
+   "role": "Act 8's alien counter-biome spreading from Second Starfall craters after the Dragon falls: overwrites the Dissonance on contact, spawns Starborn mobs and is steered by the Harmonizer (#2288).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:bosses",
+     "via": "gate",
+     "what": "the Ender Dragon's fall begins the Second Starfall",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_frontier:biomes",
+     "via": "place",
+     "what": "overtakes natural and Dissonant overworld ground",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "irons_spellbooks:portals",
    "family": "magic",
    "mod": "irons_spellbooks",
@@ -31473,7 +31511,7 @@
     "also": null
    },
    "8": {
-    "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter.",
+    "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, asteroid missions that bring back space matter, and the alien Starwake spreading from Second Starfall craters after the Dragon falls.",
     "materials": [],
     "gate": "The Ender Dragon (Act 8): Hardmode",
     "status": "built",
@@ -33285,14 +33323,14 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 528,
-   "links": 1813,
+   "subsystems": 529,
+   "links": 1815,
    "mods": 265
   },
   "ledger": {
-   "rows": 25860,
+   "rows": 25865,
    "byChange": {
-    "keep": 12857,
+    "keep": 12862,
     "loot": 548,
     "cut": 5551,
     "hide": 2568,
@@ -33359,7 +33397,7 @@
     },
     "8": {
      "loot": 26,
-     "keep": 649,
+     "keep": 654,
      "recipe": 55,
      "gate": 162,
      "hide": 158,
@@ -33581,7 +33619,7 @@
      "4": 5
     },
     "endgame": {
-     "8": 40,
+     "8": 45,
      "9": 53,
      "10": 36,
      "2": 4,
