@@ -62,7 +62,7 @@ create,create:train_trapdoor,,block,5,Construction 30; train casing (Act 5),exil
 create,create:industrial_iron_block,,block,1,Construction 5; iron (stonecut),exile:masonry_table,construction,5,keep,none,,
 create,create:weathered_iron_block,,block,1,"Construction 5; iron, washed",exile:masonry_table,construction,5,keep,none,,
 create,create:andesite_alloy,Andesite Alloy,item,0,Engineering 1; andesite with a copper or iron nugget,exile:workbench,engineering,1,recipe,datapack,,Crafting and mixing accept #c:nuggets/copper as well as iron (materials table)
-create,create:andesite_alloy_block,,block,0,Andesite alloy,exile:masonry_table,construction,1,keep,none,,
+create,create:andesite_alloy_block,,block,1,"Andesite alloy; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,construction,1,keep,none,,
 create,create:copper_nugget,,item,0,Copper ingot,exile:workbench,engineering,1,keep,none,,
 create,create:copper_sheet,,item,1,"Pressed (mechanical press, Act 1)",create:mechanical_press,engineering,5,keep,none,,
 create,create:iron_sheet,,item,1,Pressed; iron,create:mechanical_press,engineering,5,keep,none,,
@@ -70,14 +70,14 @@ create,create:golden_sheet,,item,2,Pressed; gold (Act 2),create:mechanical_press
 create,create:brass_sheet,,item,1,Pressed; brass,create:mechanical_press,engineering,5,keep,none,,
 create,create:brass_ingot,Brass Ingot,item,1,Heated mixing on a coal burner; 2 copper with 1 zinc,create:mechanical_mixer,engineering,5,recipe,datapack,,Cu2Zn 2:1 makes 3 (was 1:1 makes 2)
 create,create:brass_nugget,,item,1,Brass,exile:workbench,engineering,5,keep,none,,
-create,create:brass_block,,block,1,Brass,exile:masonry_table,construction,5,keep,none,,
+create,create:brass_block,,block,1,"Brass; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,construction,5,keep,none,,
 create,create:zinc_ingot,,item,1,Smelted zinc ore (Act 1),exile_core:blast_furnace,smithing,5,keep,none,,
 create,create:zinc_nugget,,item,1,Zinc,,,,keep,none,,
-create,create:zinc_block,,block,1,Zinc,exile:masonry_table,construction,5,keep,none,,
+create,create:zinc_block,,block,1,"Zinc; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,construction,5,keep,none,,
 create,create:zinc_ore,,block,1,Mining 5; placed by datapacks/exile-ores,,mining,5,keep,none,,Ore placement is world generation's (exile-ores); Mining XP in skill_xp/create.json
 create,create:deepslate_zinc_ore,,block,1,Mining 5; placed by datapacks/exile-ores,,mining,5,keep,none,,
 create,create:raw_zinc,,item,1,Mining zinc ore,,mining,5,keep,none,,
-create,create:raw_zinc_block,,block,1,Raw zinc,,,,keep,none,,
+create,create:raw_zinc_block,,block,1,"Raw zinc; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,none,,
 create,create:crushed_raw_copper,,item,1,Crushing wheels (Act 1) on copper ore,create:crushing_wheel,engineering,5,keep,none,,
 create,create:crushed_raw_iron,,item,1,Crushing wheels (Act 1) on iron ore,create:crushing_wheel,engineering,5,keep,none,,
 create,create:crushed_raw_zinc,,item,1,Crushing wheels (Act 1) on zinc ore,create:crushing_wheel,engineering,5,keep,none,,
@@ -105,7 +105,7 @@ create,create:sand_paper,,item,0,Paper and sand,exile:workbench,engineering,1,ke
 create,create:red_sand_paper,,item,1,Paper and red sand,exile:workbench,engineering,5,keep,none,,paced: material-acts
 create,create:pulp,,item,1,Mixing wood into pulp,create:mechanical_mixer,engineering,5,keep,none,,
 create,create:cardboard,,item,1,Pressed pulp,create:mechanical_press,engineering,5,keep,none,,
-create,create:cardboard_block,,block,1,Cardboard,exile:masonry_table,construction,5,keep,none,,
+create,create:cardboard_block,,block,1,"Cardboard; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,5,keep,none,,
 create,create:bound_cardboard_block,,block,1,Cardboard and string,exile:masonry_table,construction,5,keep,none,,
 create,create:cinder_flour,,item,4,"Crushed netherrack (the Nether, Act 4)",create:crushing_wheel,engineering,22,keep,none,,
 create,create:powdered_obsidian,,item,4,Crushed obsidian (Act 4),create:crushing_wheel,engineering,22,keep,none,,

@@ -165,7 +165,7 @@ alexscaves,alexscaves:*_pottery_sherd,Pottery sherds,block,4,"the Abyssal Chasm,
 alexscaves,alexscaves:*galena*,Galena palette,block,3,the Magnetic Caves (Act 3); pieces at the station,exile:masonry_table,construction,15,keep,none,,galena is iron-bearing stone (packed galena smelts to an iron nugget)
 alexscaves,alexscaves:*neodymium_node,Neodymium crystal nodes,block,3,the Magnetic Caves (Act 3),,,,keep,none,,broken for raw neodymium
 alexscaves,alexscaves:*neodymium_pillar,Neodymium crystal pillars,block,3,the Magnetic Caves (Act 3),,,,keep,none,,broken for raw neodymium
-alexscaves,alexscaves:block_of_*_neodymium,Neodymium blocks,block,3,the Magnetic Caves (Act 3),,,,keep,none,,storage blocks; scarlet surfaces hold boots (walking_on_magnets)
+alexscaves,alexscaves:block_of_*_neodymium,Neodymium blocks,block,3,"the Magnetic Caves (Act 3); Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,none,,storage blocks; scarlet surfaces hold boots (walking_on_magnets)
 alexscaves,alexscaves:*metal_*,"Scrap metal, rebar, scaffolding, barrels",block,3,the Magnetic Caves (Act 3); pieces at the station,exile:workbench,construction,15,keep,none,,metal swarf smelts to scrap metal
 alexscaves,alexscaves:rusty_*,Rusty metal set,block,3,the Magnetic Caves (Act 3); pieces at the station,exile:workbench,construction,15,keep,none,,ruin decor
 alexscaves,alexscaves:scrap_metal*,Scrap metal,block,3,the Magnetic Caves (Act 3),,,,keep,none,,smelted metal swarf
@@ -460,7 +460,7 @@ alexscaves,alexscaves:sea_staff*,,item,-,removed: all gear is Tinkers,,,,cut,dat
 alexscaves,alexscaves:magic_conch,Magic Conch,item,-,removed: all gear is Tinkers,,,,cut,datapack,Iron's Spells summoning (magic family),"Iron's Spells summoning (magic family); recipe off, out of every loot table"
 alexscaves,alexscaves:tooting_magic_conch,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 alexscaves,alexscaves:quarry_smasher,Magnetic Quarry Smasher,item,-,removed with the quarry,,,,cut,datapack,create:mechanical_drill (Create's drills and contraptions),recipe off
-alexscaves,alexscaves:block_of_pearl,Block of Pearl,block,4,nine pearls,,,,keep,none,,c:storage_blocks/pearl
+alexscaves,alexscaves:block_of_pearl,Block of Pearl,block,4,"nine pearls; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,,,keep,none,,c:storage_blocks/pearl
 alexscaves,alexscaves:mussel,Mussel,block,4,grows on surfaces in the chasm,,,,keep,none,,drops pearls; cooked: food row
 alexscaves,alexscaves:cooked_mussel,Cooked Mussel,item,4,cook a mussel,exile:kitchen,cooking,22,keep,none,,food row
 alexscaves,alexscaves:primordial_helmet,Primordial Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Primal (raw meat feeds more); recipe off, out of every loot table"

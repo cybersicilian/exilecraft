@@ -26,7 +26,7 @@ iceandfire,iceandfire:dragonscales,Dragon scales,item,5,Dropped by dragons as th
 iceandfire,iceandfire:dragon_stick,Dragon stick,item,5,Dragon bone and a stick,,,,keep,none,,
 iceandfire,iceandfire:dragonforge_*,Dragonforge,block,8,A multiblock built around a dragon's blood and a tamed dragon's breath; forges dragonsteel,,,,keep,none,,"The forge is the only place dragonsteel is made; one more place for a Tinkers alloy, with Rule 4 reason: it is a room you stand in, not a menu"
 iceandfire,iceandfire:dragonsteel_*_ingot,Dragonsteel ingots,item,8,"At the dragonforge from steel, dragon blood and an ingot of Act 8 alloy",,,,recipe,datapack,,"Base metal uses pack tags, never vanilla iron"
-iceandfire,iceandfire:dragonsteel_*_block,Dragonsteel blocks,block,8,Nine ingots,,,,keep,none,,
+iceandfire,iceandfire:dragonsteel_*_block,Dragonsteel blocks,block,8,"Nine ingots; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,,,keep,none,,
 iceandfire,iceandfire:dragonscale_*,Dragonscale blocks,block,5,"Scales, nine to the block",,,,keep,none,,Decor; every colour or none (consistency)
 iceandfire,iceandfire:nest,Dragon nest,block,5,Found in a cave; hatches an egg,,,,keep,none,,
 iceandfire,iceandfire:egginice,Egg in ice,block,5,Found frozen in ice caves,,,,keep,none,,
@@ -66,7 +66,7 @@ iceandfire,mob:iceandfire:hippocampus,Hippocampus,mob,2,Wild in warm oceans from
 iceandfire,iceandfire:hippocampus_*,Hippocampus drops,item,2,Dropped by hippocampi,,,,keep,none,,
 iceandfire,mob:iceandfire:sea_serpent,Sea Serpent,mob,5,Deep oceans from Act 5; grown as the dragons are; level band 360-450,,,,keep,config,,"Body verb: coils and drags a boat under. Seven colours, one mob"
 iceandfire,iceandfire:sea_serpent_*,Sea serpent drops,item,5,Dropped by sea serpents,,,,keep,none,,"Scales are the Tinkers material exile_tinkers:sea_serpent_scale (#2496, any colour): respiration and depth strider; armour plating"
-iceandfire,iceandfire:sea_serpent_scale_block*,Scale blocks,block,5,"Scales, nine to the block, every colour",,,,keep,none,,
+iceandfire,iceandfire:sea_serpent_scale_block*,Scale blocks,block,5,"Scales, nine to the block, every colour; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,,,keep,none,,
 iceandfire,mob:iceandfire:siren,Siren,mob,4,Siren islands in the ocean from Act 4; level band 280-360,,,,keep,none,,Verb: a song that pulls the boat in; earplugs answer
 iceandfire,iceandfire:siren_*,Siren items,item,4,Siren tear and flute,,,,keep,none,,
 iceandfire,iceandfire:siren_flute,Siren flute,item,8,"A dragon flute, shiny scales and a siren tear",,,,keep,none,,Split from iceandfire:siren_*: built on the Act 8 dragon flute (#1093)

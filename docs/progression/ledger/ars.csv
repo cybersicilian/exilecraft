@@ -111,7 +111,7 @@ ars_nouveau,ars_nouveau:glyph_fell,Glyph: Fell,item,-,Not offered: see replaced_
 ars_nouveau,ars_nouveau:glyph_craft,Glyph: Craft,item,-,Not offered: see replaced_by,,,,cut,datapack,exile:workbench and the crafting stations (#20),"a crafting grid anywhere skips the crafting stations (#20). Recipe off, glyph disabled in config/ars_nouveau/glyph_craft.toml; design call 2"
 ars_nouveau,ars_nouveau:glyph_infuse,Glyph: Infuse,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core flasks (#63),"applies brewed potions, which the pack doesn't make (Exile Core flasks, #63). Recipe off, glyph disabled in config/ars_nouveau/glyph_infuse.toml; design call 2"
 ars_nouveau,ars_nouveau:source_gem,Source Gem,item,3,"Resonium infused in Botania's mana pool (5,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,The first piece that holds charge (rule 2). Amethyst and lapis imbuement off
-ars_nouveau,ars_nouveau:source_gem_block,Source Gem Block,block,3,Four source gems,,,,keep,none,,The amethyst-block imbuement is off
+ars_nouveau,ars_nouveau:source_gem_block,Source Gem Block,block,3,"Four source gems; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,none,,The amethyst-block imbuement is off
 ars_nouveau,ars_nouveau:source_jar,Source Jar,block,3,"Glass, archwood slabs and a source gem",exile:workbench,arcana,15,recipe,datapack,,The Ars vessel (magic-roots Hold); filled through the bridge's fluid face (mechanic:source_in_jars)
 ars_nouveau,ars_nouveau:creative_source_jar,Creative Source Jar,block,0,Creative only,,,,hide,datapack,,
 ars_nouveau,ars_nouveau:bucket_of_source,Bucket of Source,item,3,A Source jar,,,,keep,core-hook,"Liquid Resonance (Resonance Bridge adapter 2, #382)","Source as a fluid; becomes Liquid Resonance; Landed 2026-11-29 (#384, Exile Core compat/ars/SourceJars)"
@@ -307,7 +307,7 @@ ars_nouveau,ars_nouveau:temporary_block,Temporary block,block,3,Made by a spell 
 ars_nouveau,ars_nouveau:temporary_light_block,Temporary light,block,3,Made by a spell (technical),,,,keep,none,,
 ars_nouveau,ars_nouveau:particle_block,Particle block,block,3,Made by a spell (technical),,,,keep,none,,
 ars_nouveau,ars_nouveau:sourceberry_bush,Sourceberry,item,0,Wild bushes (common_source_berry biome modifier),,farming,1,keep,none,,Food; also infused into magebloom seeds
-ars_nouveau,ars_nouveau:sourceberry_sack,Sourceberry Sack,block,0,Nine sourceberries,,,,keep,none,,
+ars_nouveau,ars_nouveau:sourceberry_sack,Sourceberry Sack,block,1,"Nine sourceberries; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,,,keep,none,,
 ars_nouveau,ars_nouveau:source_berry_roll,Sourceberry Roll,item,0,Wheat and a sourceberry,exile:kitchen,cooking,1,keep,none,,
 ars_nouveau,ars_nouveau:source_berry_pie,Sourceberry Pie,item,3,"Egg, sugar, magebloom, sourceberries",exile:kitchen,cooking,15,keep,none,,
 ars_nouveau,ars_nouveau:*_pod,Archwood fruit pods,block,0,Grow on archwood trees,,farming,1,keep,none,,Dye and ritual reagents

@@ -29,7 +29,7 @@ botania,biome:botania:add_mystical_flowers,Mystical flower patches,mechanic,0,fo
 botania,biome:botania:add_shimmering_mushrooms,Shimmering mushrooms underground,mechanic,0,found in caves,,,,keep,none,,
 botania,botania:*_mystical_flower,"Mystical flowers (16, short and tall)",block,0,found in the wild; floral fertilizer,,farming,1,keep,datapack,,
 botania,botania:*_mystical_petal,Mystical petals (16),item,0,a mystical flower broken by hand,,,,keep,datapack,,Petals also craft into vanilla dye
-botania,botania:*_petal_block,Petal blocks (16),block,0,nine petals,,construction,1,keep,datapack,,
+botania,botania:*_petal_block,Petal blocks (16),block,1,"nine petals; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,datapack,,
 botania,botania:*_buried_petal,Buried petals (technical),block,0,-,,,,hide,datapack,,"Placed by the garden, never an item in play"
 botania,botania:*_shimmering_mushroom,Shimmering mushrooms (16),block,0,caves; a mushroom and dye,,,,keep,datapack,,
 botania,botania:potted_*,Potted Botania flowers,block,3,the flower in a flower pot,,,,keep,none,,Follows its flower; cut flowers' pots never form
@@ -149,7 +149,7 @@ botania,botania:gaia_head,Gaia Head,block,8,Gaia Guardian drop,,,,keep,datapack,
 botania,botania:gaiahead,Gaia head (legacy id),block,8,-,,,,hide,datapack,,Name-only legacy id in the lang file
 botania,botania:gaia_wall_head,Gaia Head (wall),block,8,Gaia Guardian drop,,,,keep,none,,
 botania,botania:manastorm_charge,Manastorm Charge,block,8,"TNT, livingwood, gaia spirit",,,,keep,datapack,,A large mana explosion
-botania,botania:blaze_mesh,Blazing Mesh,block,4,nine blaze rods,,,,keep,datapack,,Pure Daisy makes obsidian from it; 24000-tick fuel in Botania's data map (fuel-table owner to confirm)
+botania,botania:blaze_mesh,Blazing Mesh,block,4,"nine blaze rods; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,datapack,,Pure Daisy makes obsidian from it; 24000-tick fuel in Botania's data map (fuel-table owner to confirm)
 botania,botania:dry_grass,Dry grass,block,3,dry pasture seeds on grass,,farming,15,keep,datapack,,
 botania,botania:golden_grass,Golden grass,block,3,golden pasture seeds on grass,,farming,15,keep,datapack,,
 botania,botania:vivid_grass,Vivid grass,block,3,vivid pasture seeds on grass,,farming,15,keep,datapack,,
@@ -204,18 +204,18 @@ botania,botania:mana_pearl,Mana Pearl,item,3,an ender pearl in a pool,botania:ma
 botania,botania:mana_quartz,Mana Quartz,item,4,Nether quartz in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:manasteel_ingot,Manasteel Ingot,item,4,steel (Act 4) in a mana pool,botania:mana_pool,arcana,22,recipe,datapack,,"Was iron; steel puts it at Act 4. Metal kept as a material (rule 5). Exile Tinkers material exile_tinkers:manasteel, trait Manaborne: wear paid from carried mana (#766)"
 botania,botania:manasteel_nugget,Manasteel Nugget,item,4,manasteel,,,,keep,datapack,,
-botania,botania:manasteel_block,Block of Manasteel,block,4,"a steel block in a pool, or nine ingots",botania:mana_pool,,,recipe,datapack,,
+botania,botania:manasteel_block,Block of Manasteel,block,4,"a steel block in a pool, or nine ingots; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,recipe,datapack,,
 botania,botania:mana_diamond,Mana Diamond,item,6,a diamond (Act 6) in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:mana_diamond_block,Block of Mana Diamond,block,6,a diamond block in a pool,botania:mana_pool,,,keep,datapack,,
+botania,botania:mana_diamond_block,Block of Mana Diamond,block,6,"a diamond block in a pool; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,,,keep,datapack,,
 botania,botania:terrasteel_ingot,Terrasteel Ingot,item,6,"manasteel, mana pearl, mana diamond on the apparatus (5000 Source)",ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,"Exile Tinkers material exile_tinkers:terrasteel, trait Terra Beam: a full swing sends the Terra Blade's beam (#766)"
 botania,botania:terrasteel_nugget,Terrasteel Nugget,item,6,terrasteel,,,,keep,datapack,,
-botania,botania:terrasteel_block,Block of Terrasteel,block,6,nine ingots,,,,keep,datapack,,
+botania,botania:terrasteel_block,Block of Terrasteel,block,6,"nine ingots; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,datapack,,
 botania,botania:elementium_ingot,Elementium Ingot,item,6,two manasteel and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,"Exile Tinkers material exile_tinkers:elementium, trait Pixie Kin: held, raises Botania's pixie chance (#766)"
 botania,botania:elementium_nugget,Elementium Nugget,item,6,elementium,,,,keep,datapack,,
-botania,botania:elementium_block,Block of Elementium,block,6,nine ingots,,,,keep,datapack,,
+botania,botania:elementium_block,Block of Elementium,block,6,"nine ingots; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,datapack,,
 botania,botania:pixie_dust,Pixie Dust,item,6,a mana pearl and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:dragonstone,Dragonstone,item,6,a mana diamond and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
-botania,botania:dragonstone_block,Block of Dragonstone,block,6,nine dragonstone,,,,keep,datapack,,
+botania,botania:dragonstone_block,Block of Dragonstone,block,6,"nine dragonstone; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,,,keep,datapack,,
 botania,botania:gaia_spirit,Gaia Spirit,item,8,Gaia Guardian drop,,,,keep,datapack,,
 botania,botania:gaia_ingot,Gaia Spirit Ingot,item,8,terrasteel and gaia spirits,,,,keep,datapack,,
 botania,botania:redstone_root,Redstone Root,item,1,redstone and a fern or grass,,,,keep,datapack,,

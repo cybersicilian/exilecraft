@@ -1,7 +1,7 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 ae2,ae2:*,,item,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,Default for AE2; rows below override
 ae2,ae2:*paint_ball,"Paint balls (plain and lumen, 16 colours each)",item,8,AE2 parts: certus and fluix (Act 8 growth) and processors from the Act 8 inscriber,exile:engineering_bench,engineering,55,keep,none,,Split from ae2:*: its materials open at Act 8 (#2512)
-ae2,ae2:quartz_block,Certus Quartz Block,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
+ae2,ae2:quartz_block,Certus Quartz Block,block,7,"Certus or fluix (Act 7) at the masonry table; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:quartz_slab,Certus Quartz Slab,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:quartz_stairs,Certus Quartz Stairs,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:quartz_wall,Certus Quartz Wall,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
@@ -11,7 +11,7 @@ ae2,ae2:quartz_pillar*,,block,7,Certus or fluix (Act 7) at the masonry table,exi
 ae2,ae2:cut_quartz_*,,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:smooth_quartz_*,,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:chiseled_quartz_*,,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
-ae2,ae2:fluix_block,Fluix Block,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
+ae2,ae2:fluix_block,Fluix Block,block,7,"Certus or fluix (Act 7) at the masonry table; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:fluix_slab,Fluix Slab,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:fluix_stairs,Fluix Stairs,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix
 ae2,ae2:fluix_wall,Fluix Wall,block,7,Certus or fluix (Act 7) at the masonry table,exile:masonry_table,construction,46,keep,none,,Decor family of certus and fluix

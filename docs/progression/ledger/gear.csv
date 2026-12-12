@@ -544,7 +544,7 @@ tconstruct,tconstruct:clear_armor_stand,Clear Armor Stand,item,1,"Wood, bone, ba
 tconstruct,tconstruct:necrotic_bone_armor_stand,Necrotic Bone Armor Stand,item,4,"Wood, bone, bamboo, glass",exile:workbench,construction,22,keep,,,Split from tconstruct:*armor_stand: its materials open at Act 4 (#2512)
 tconstruct,tconstruct:gold_bars,Gold Bars (Tinkers),block,2,One gold bars: Quark's (quark family's call); scorched table and casting retargeted,,,,merge,datapack,quark:gold_bars,wave 3 consolidation
 tconstruct,tconstruct:punji,Punji Sticks,block,1,Sugar cane,,,,keep,,,paced: material-acts-2
-tconstruct,tconstruct:piggy_backpack,Piggy Backpack,item,0,Saddle,,,,keep,,,
+tconstruct,tconstruct:piggy_backpack,Piggy Backpack,item,1,"Saddle; needs sky congealed slime (Mechanical Press, Act 1)",,,,keep,,,
 tconstruct,tconstruct:efln_ball,EFLN,item,1,Gunpowder and flint,,,,keep,,,
 tconstruct,tconstruct:glow*,Glow ball,item,1,Glowstone,,,,keep,,,
 tconstruct,tconstruct:*cake,Slime cakes,block,0,By slime type,exile:kitchen,cooking,1,keep,,,
