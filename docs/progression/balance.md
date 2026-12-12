@@ -302,7 +302,12 @@ weak spot, a limb you can break to stop one attack. It rewards skill over stats,
 already follow.
 
 **Apotheosis elites:** keep world tiers on the act, but tune each tier's elite chance and affix list so an elite's
-affix is one of that act's verbs (no Act 2 elite that teleports).
+affix is one of that act's verbs (no Act 2 elite that teleports). Since 2026-12-12 (Ian: "make sure mobs can have the
+Apotheosis modifiers") every elite and invader takes a verb from the variant table's `apothic` row (climb, frenzy,
+shard shot; a second verb in Dissonant and Hollow worlds), shown by the variant spark (Core `variant/ApothicVerbs`), and
+every bestiary monster, ours and other mods', may become an elite (Core's `apothic_elites/hardened.json` over
+`#exile_core:apothic_elite_hosts`, written by `tools/progression/apothic_hosts.py`). Affixed gear on any monster is
+Apotheosis's own augment (12%), dressed as Tinkers builds. #3373 keys the row by act.
 
 ## Multiplayer
 
