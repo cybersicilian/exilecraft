@@ -247,7 +247,7 @@ public final class OddJobsWaveThreePerks {
         if (ExileSkills.has(p, HORSE_THIEF)) {
             Entity mount = target.getVehicle() != null && target instanceof Enemy ? target.getVehicle()
                     : target.getFirstPassenger() instanceof Enemy ? target : null;
-            if (mount != null && mount.getFirstPassenger() instanceof Enemy rider) {
+            if (mount != null && mount.getFirstPassenger() instanceof LivingEntity rider && rider instanceof Enemy) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 rider.stopRiding();

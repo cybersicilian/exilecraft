@@ -359,7 +359,7 @@ public final class GunsmithingPerks {
 
     /** Applies Metal Rounds, Loads, Twin Barrel volley, Coated Rounds, and Resonant Rounds on ranged hit. */
     private static void onProjectileHit(LivingIncomingDamageEvent e) {
-        if (!e.getSource().isIndirect() || !(e.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (e.getSource().isDirect() || !(e.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         LivingEntity target = e.getEntity();
         ItemStack gun = p.getMainHandItem();
         if (!isFirearm(gun)) gun = p.getOffhandItem();

@@ -393,7 +393,7 @@ public final class FightWaveTwoPerks {
         long now = level.getGameTime();
 
         // Siegecraft Ranging Shot: follow-up indirect shot within 10s deals +25% corrected damage
-        if (e.getSource().isIndirect() && ExileSkills.has(attacker, RANGING_SHOT)) {
+        if (!e.getSource().isDirect() && ExileSkills.has(attacker, RANGING_SHOT)) {
             if (now <= RANGING_UNTIL.getOrDefault(attacker.getUUID(), 0L)) {
                 e.setAmount(e.getAmount() * 1.25F);
             }

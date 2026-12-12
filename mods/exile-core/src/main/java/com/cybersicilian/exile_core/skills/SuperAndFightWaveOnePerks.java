@@ -277,13 +277,13 @@ public final class SuperAndFightWaveOnePerks {
         ItemStack off = attacker.getOffhandItem();
 
         // Sentinel Iron Grip: two-handed weapon + shield
-        if (!e.getSource().isIndirect() && isHeavyWeapon(main) && off.getItem() instanceof ShieldItem
+        if (e.getSource().isDirect() && isHeavyWeapon(main) && off.getItem() instanceof ShieldItem
                 && ExileSkills.has(attacker, IRON_GRIP)) {
             dmg *= 1.15F;
         }
 
         // Gunnery Windage & Spin-Up
-        if (e.getSource().isIndirect()) {
+        if (!e.getSource().isDirect()) {
             if (ExileSkills.has(attacker, WINDAGE) && (attacker.level().isRaining() || attacker.getY() > 90)) {
                 dmg *= 1.15F;
             }
