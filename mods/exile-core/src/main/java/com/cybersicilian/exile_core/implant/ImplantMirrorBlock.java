@@ -30,10 +30,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A standing mirror (#2967): the take-off surface for implants, no menu. The player's reflection fills the glass
- * ({@link MirrorFace}); using the mirror on a part of it names what is fitted there and how strong it works at that
- * part's health, and sneak-using it on a part takes that part's last implant out into the player's inventory. Using it
- * anywhere but the glass names the whole body, as {@code /exile implant list} does.
+ * A standing mirror (#2967, #3389): the implant inspection and adapter take-off surface, no menu. The player's
+ * reflection fills the glass ({@link MirrorFace}); using the mirror on a part of it names what is fitted there (both
+ * CelesTech implants and Core adapter slots) and how strong it works at that part's health, and sneak-using it on a
+ * part takes that part's last adapter implant out into the player's inventory. Using it anywhere but the glass reads the
+ * whole body ({@link Cue#read}), matching {@code /exile implant list}.
  */
 public final class ImplantMirrorBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<ImplantMirrorBlock> CODEC = simpleCodec(ImplantMirrorBlock::new);
@@ -112,6 +113,6 @@ public final class ImplantMirrorBlock extends HorizontalDirectionalBlock {
         BodyHealth health = ExileBody.health(player);
         for (BodyPart part : BodyPart.values()) lines.addAll(ImplantCommand.entries(player, part, health, ImplantSettings.rules()));
         if (lines.isEmpty()) lines.add(Component.translatable("exile_core.implant.list.none"));
-        lines.forEach(player::sendSystemMessage);
+        Cue.read(player, lines);
     }
 }
