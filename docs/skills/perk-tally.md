@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**1124 of 1194 perks live (94%), 70 waiting.**
+**1158 of 1194 perks live (96%), 36 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -30,20 +30,12 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | gunsmithing | 15 | 15 | 15 |
 | make | smithing | 21 | 21 | 21 |
 | make | tailoring | 15 | 15 | 15 |
-| odd | photography | 0 | 5 | 5 |
-| odd | pottery | 0 | 5 | 5 |
-| odd | programming | 0 | 5 | 5 |
-| odd | property | 0 | 5 | 5 |
 | odd | teaching | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | preserving | 1 | 5 | 5 |
-| odd | salvage | 1 | 5 | 5 |
 | odd | skating | 1 | 5 | 5 |
 | odd | stargazing | 1 | 5 | 5 |
 | odd | tidying | 1 | 5 | 5 |
-| odd | riding | 2 | 5 | 5 |
-| odd | rummaging | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
 | odd | tax_evasion | 2 | 5 | 5 |
 | odd | trapfinding | 2 | 5 | 5 |
@@ -123,16 +115,24 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | percussive_maintenance | 5 | 5 | 5 |
 | odd | pest_control | 5 | 5 | 5 |
 | odd | petting | 5 | 5 | 5 |
+| odd | photography | 5 | 5 | 5 |
 | odd | pickpocketing | 5 | 5 | 5 |
 | odd | plundering | 5 | 5 | 5 |
+| odd | pottery | 5 | 5 | 5 |
 | odd | precision | 5 | 5 | 5 |
+| odd | preserving | 5 | 5 | 5 |
+| odd | programming | 5 | 5 | 5 |
+| odd | property | 5 | 5 | 5 |
 | odd | pyrotechnics | 5 | 5 | 5 |
 | odd | reading | 5 | 5 | 5 |
 | odd | recovery | 5 | 5 | 5 |
 | odd | resilience | 5 | 5 | 5 |
+| odd | riding | 5 | 5 | 5 |
 | odd | rotproof | 5 | 5 | 5 |
+| odd | rummaging | 5 | 5 | 5 |
 | odd | running_away | 5 | 5 | 5 |
 | odd | rustling | 5 | 5 | 5 |
+| odd | salvage | 5 | 5 | 5 |
 | odd | seed_spitting | 5 | 5 | 5 |
 | odd | self_awareness | 5 | 5 | 5 |
 | odd | shivering | 5 | 5 | 5 |

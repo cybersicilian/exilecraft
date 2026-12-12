@@ -85,6 +85,13 @@ public final class OddJobsWaveGameTest {
         h.assertTrue(OddJobsWaveEightPerks.isBrokenBottleShiv(OddJobsWaveEightPerks.makeBrokenBottleShiv()), "Broken bottle shiv marker sticks");
         h.assertTrue(OddJobsWaveEightPerks.isPanOrPot(new ItemStack(Items.BOWL)), "Bowl counts as an improvised pan/pot");
         h.assertTrue(OddJobsWaveEightPerks.isInstrument(new ItemStack(Items.GOAT_HORN)), "Goat horn counts as an instrument");
+        ItemStack pot = new ItemStack(Items.DECORATED_POT);
+        OddJobsWaveNinePerks.markKintsugi(pot);
+        h.assertTrue(OddJobsWaveNinePerks.isKintsugi(pot), "Kintsugi marker sticks on decorated pot");
+        ItemStack fish = new ItemStack(Items.COD);
+        OddJobsWaveNinePerks.markPreserved(fish, OddJobsWaveNinePerks.BRINED_KEY);
+        h.assertTrue(OddJobsWaveNinePerks.isPreserved(fish, OddJobsWaveNinePerks.BRINED_KEY), "Brined marker sticks on fish");
+        h.assertTrue(OddJobsWaveNinePerks.isRummageJunk(new ItemStack(Items.ROTTEN_FLESH)), "Rotten flesh counts as rummaging junk");
         h.succeed();
     }
 }
