@@ -82,4 +82,14 @@ class WaterCaptureTest {
         assertEquals(Math.round(dry * WaterCapture.SPRING_FROZEN), frozen, "under ice a quarter seeps and the roof takes snow");
         assertTrue(WaterCapture.springMbMinute(0.0, false, -20, false) > 0, "a frozen desert still gives a little");
     }
+
+    @Test
+    void aCairnInTheCloudDrinksItAllDay() {
+        assertTrue(WaterCapture.inCloud(false, 256), "the overworld's cloud starts at the layer's underside");
+        assertFalse(WaterCapture.inCloud(false, 255));
+        assertTrue(WaterCapture.inCloud(true, 296), "the Welkin's cloud runs up to the sea's top");
+        assertFalse(WaterCapture.inCloud(true, 297));
+        assertEquals(WaterCapture.CLOUD_MB_DAY, WaterCapture.cloudMb(24000), 1e-9);
+        assertTrue(WaterCapture.cloudMb(24000) > WaterCapture.DEW_MAX_MB, "the cloud gives more than the best dew");
+    }
 }

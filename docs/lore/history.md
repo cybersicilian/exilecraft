@@ -78,6 +78,7 @@ What the world shows from these years without the Chronicle saying it (each reve
 
 | When | What | Revealed |
 | --- | --- | --- |
+| Since the Fall | **The draw** (Ian, 2026-12-12, canon): the Welkin's islands float because their rock still holds the Resonance of the stars that fell, and the Hollow Star draws on it. Shown, never told: at night motes rise off the islands into the dark (`client/sky/TheDraw`) | Whenever a player stands above the clouds |
 | Years 1 to 60 | The Dissonance: the ground goes sour where the Hollow Star pulls hardest | Act 2 |
 | Years 1 to 60 | The order's three answers: heat that isn't Resonance (the Foundry, sunk and its furnaces cut down through the Undergarden to the Nether); silence (the deep city goes deaf and sets the Warden); a seal on the sky (the End, with the Dragon to keep it) | Acts 5, 6, 8 (story proposal, [#533](https://github.com/cybersicilian/exilecraft/issues/533)) |
 | Years 1 to 60 | The Hollowed: settlers who lived through the Starfall and the drought after it. Their creed says the stars were stolen and the Hollow Star is only taking them back. They keep Hearthwatch as **the Taking** | Acts 1 to 7 |
