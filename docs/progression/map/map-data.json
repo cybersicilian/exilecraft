@@ -33398,9 +33398,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25901,
+   "rows": 25904,
    "byChange": {
-    "keep": 12887,
+    "keep": 12893,
     "loot": 548,
     "cut": 5551,
     "hide": 2572,
@@ -33409,7 +33409,7 @@
     "recipe": 1736,
     "config": 100,
     "gate": 925,
-    "hook": 125,
+    "hook": 122,
     "worldgen": 175
    },
    "byActChange": {
@@ -33442,26 +33442,26 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1066,
+     "keep": 1070,
      "recipe": 211,
      "worldgen": 17,
      "cut": 5,
      "hide": 105,
      "gate": 122,
-     "hook": 13,
+     "hook": 11,
      "config": 14,
      "retag": 1
     },
     "5": {
      "loot": 86,
-     "keep": 818,
+     "keep": 820,
      "hide": 181,
      "retag": 3,
      "recipe": 93,
      "config": 14,
      "merge": 50,
      "gate": 78,
-     "hook": 11,
+     "hook": 10,
      "worldgen": 24,
      "cut": 1
     },
@@ -33941,8 +33941,8 @@
     "vehicles": {
      "3": 91,
      "0": 43,
-     "4": 78,
-     "5": 38,
+     "4": 80,
+     "5": 39,
      "8": 19,
      "1": 28,
      "2": 3,
