@@ -58,6 +58,18 @@ public enum LandmarkKind {
     /** Replaces the trail ruins: a settlers' village buried by ash, roofs and a tower top showing, finds in the fill. */
     ASH_BURIED_VILLAGE("ash_buried_village", LandmarkNames.Culture.SETTLER, List.of("Ash-Buried %s", "Buried Village of %s"),
             11, 8, 4, 0, SeaAndBuriedBuilders::ashBuriedVillage),
+    /** Replaces the mineshaft: an Artificer pit head over a timbered shaft, four railed galleries, a cave spider nest. */
+    OLD_WORKINGS("old_workings", LandmarkNames.Culture.ARTIFICER, List.of("%s Workings", "Old Workings of %s"), 19, 26, 7,
+            new Siting(0, 3, false), DeepBuilders::oldWorkings),
+    /** Replaces the ocean monument: an Artificer hall on the deep sea floor round a resonator column, elder guardians. */
+    DROWNED_RESONATOR("drowned_resonator", LandmarkNames.Culture.ARTIFICER, List.of("Drowned Resonator of %s", "%s Resonator"),
+            14, 6, 18, new Siting(96, 6, true), DeepBuilders::drownedResonator),
+    /**
+     * Replaces the ancient city: deepslate houses round the Warden's plaza in a cavern it carves, at its structure's
+     * floor_y; sensors and shriekers warn before anything wakes.
+     */
+    HUSHED_CITY("hushed_city", LandmarkNames.Culture.ARTIFICER, List.of("Hushed City of %s", "%s Under the Dark"), 22, 3, 16, 0,
+            DeepBuilders::hushedCity),
     /** A settlers' bell tower half-drowned in swamp shallows, its bell still hung (the Tolling Ring). */
     BELL_TOWER("bell_tower", LandmarkNames.Culture.SETTLER, List.of("%s Bell Tower", "Drowned Bell of %s", "Belfry at %s"),
             6, 14, 14, 6, BellTowerBuilder::build),
@@ -215,7 +227,7 @@ public enum LandmarkKind {
             case WAYSIDE_SHRINE -> EnumSet.of(Site.Kind.SHRINE);
             case SURVEY_POST -> EnumSet.of(Site.Kind.ROAD, Site.Kind.BRIDGE);
             case TUNING_TOWER -> EnumSet.of(Site.Kind.WATCHTOWER);
-            case WORKSHOP_RUIN -> EnumSet.of(Site.Kind.MINE);
+            case WORKSHOP_RUIN, OLD_WORKINGS -> EnumSet.of(Site.Kind.MINE);
             default -> EnumSet.noneOf(Site.Kind.class);
         };
     }

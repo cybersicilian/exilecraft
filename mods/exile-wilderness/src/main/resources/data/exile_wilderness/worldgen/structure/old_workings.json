@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "old_workings",
+  "biomes": "#minecraft:has_structure/mineshaft",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

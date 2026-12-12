@@ -1,0 +1,16 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): drowned_resonator; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:drowned_resonator",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 32,
+    "separation": 5,
+    "salt": 1701405837,
+    "globe": "minecraft:overworld"
+  }
+}

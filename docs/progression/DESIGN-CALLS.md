@@ -13135,6 +13135,12 @@ it says so; the earlier text stands only as history.
    buried star, three in the Frontier ring steered to its deserts and the Stormglass Erg; the Reliquary stays the small
    tomb. No guardian, per the verdict. To overrule: restore `pack/mods/yungs-better-desert-temples.pw.toml` and turn its
    structure set back on.
+4. **The Hushed City's shriekers still summon the Warden (2026-12-12; default, Ian may overrule).** The ancient city
+   is rebuilt as the `hushed_city` landmark; its plaza is left empty for the Warden's arena, which the bosses thread's
+   Sculk Tuning Bell calls (#2292). Until the bell lands, the city's shriekers keep vanilla's `can_summon`, so the
+   Warden is still met there; when the bell lands, #2292 sets them to warn only (darkness, no summons). The Drowned
+   Resonator keeps vanilla's monument contents too: no chests, gold blocks in its core, guardians and three elder
+   guardians. To overrule: `DeepBuilders` (exile-wilderness `world/landmark`).
 
 ## Implants are CelesTech's; mana rides on three of its families (#2969, #2990, 2026-12-11, agent defaults)
 

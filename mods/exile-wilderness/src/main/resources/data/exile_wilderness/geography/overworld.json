@@ -148,6 +148,18 @@
       "Ash-Buried {name}",
       "Buried Village {on} {region}"
     ],
+    "old_workings": [
+      "{name} Workings",
+      "Old Workings {on} {region}"
+    ],
+    "drowned_resonator": [
+      "Drowned Resonator {on} {region}",
+      "Resonator of {name}"
+    ],
+    "hushed_city": [
+      "Hushed City under {region}",
+      "Hushed City of {name}"
+    ],
     "adopted": [
       "{own}",
       "{label} {on} {region}",

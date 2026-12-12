@@ -1,5 +1,5 @@
 {
-  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement. star_tomb-inside builds one in place and looks down its first trap run and into the star chamber (the camera's height is read off the ground 24 blocks east, so it is near, not exact).",
+  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement. star_tomb-inside builds one in place and looks down its first trap run and into the star chamber ; old_workings-inside looks at the pit head and down a gallery from the shaft's foot; hushed_city-inside (built on the surface, its cavern carved round it) looks at the keeper's trapped door and the listening frame (the camera's height is read off the ground 24 blocks east, so it is near, not exact).",
   "render_distance": 16,
   "wait_ticks": 240,
   "setup": [
@@ -537,6 +537,130 @@
         {
           "commands": [
             "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-24 ~2 ~-9 facing ~-24 ~ ~-14"
+          ],
+          "wait_ticks": 60
+        }
+      ]
+    },
+    {
+      "name": "old_workings-0",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:old_workings 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~16 ~ ~16"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 12 135 14"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "drowned_resonator-0",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:drowned_resonator 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~16 ~ ~16"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 12 135 14"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hushed_city-0",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:hushed_city 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~16 ~ ~16"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 12 135 14"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "old_workings-inside",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4600 200 300"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "exile_wilderness build old_workings south"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-24 ~2 ~-6 facing ~-24 ~6 ~"
+          ],
+          "wait_ticks": 60
+        },
+        {
+          "commands": [
+            "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-24 ~-22 ~ facing ~-24 ~-22 ~10"
+          ],
+          "wait_ticks": 60
+        }
+      ]
+    },
+    {
+      "name": "hushed_city-inside",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4800 200 -300"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "exile_wilderness build hushed_city south"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-36 ~2 ~5 facing ~-36 ~1 ~9"
+          ],
+          "wait_ticks": 60
+        },
+        {
+          "commands": [
+            "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-24 ~3 ~ facing ~-24 ~3 ~-9"
           ],
           "wait_ticks": 60
         }

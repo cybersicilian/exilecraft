@@ -1,0 +1,16 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): hushed_city; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:hushed_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 34,
+    "separation": 11,
+    "salt": 1701405838,
+    "globe": "minecraft:overworld"
+  }
+}

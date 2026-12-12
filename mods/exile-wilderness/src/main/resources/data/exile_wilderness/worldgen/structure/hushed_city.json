@@ -1,0 +1,9 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "hushed_city",
+  "biomes": "#minecraft:has_structure/ancient_city",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "floor_y": -40
+}

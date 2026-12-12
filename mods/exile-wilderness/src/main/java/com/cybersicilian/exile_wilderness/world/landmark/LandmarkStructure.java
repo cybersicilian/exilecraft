@@ -24,7 +24,9 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * structure placed by vanilla's spread inside a band of distance from the Foundry, which is how the wayside
  * follows the rings. The search itself is {@link SiteSearch}: it reads a height only where it can change the pick.
  * A landmark with a "summit" ({@link SummitSite}) stands instead on the top of the mountain its chunk owns, and takes
- * the peak's name from the geography under it (the overworld's, for the Welkin).
+ * the peak's name from the geography under it (the overworld's, for the Welkin). A landmark with a "floor_y" is
+ * underground (the Hushed City): its origin stands at that height under the chunk's middle, its biome is read there,
+ * and its builder carves its own cavern, so neither water nor slope matters.
  */
 public final class LandmarkStructure extends Structure {
     public static final MapCodec<LandmarkStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -32,20 +34,24 @@ public final class LandmarkStructure extends Structure {
             Codec.STRING.fieldOf("landmark").forGetter(s -> s.kind),
             Codec.INT.optionalFieldOf("min_radius", 0).forGetter(s -> s.minRadius),
             Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius),
-            SummitSite.CODEC.optionalFieldOf("summit").forGetter(s -> s.summit)
+            SummitSite.CODEC.optionalFieldOf("summit").forGetter(s -> s.summit),
+            Codec.INT.optionalFieldOf("floor_y").forGetter(s -> s.floorY)
     ).apply(i, LandmarkStructure::new));
 
     final String kind;
     final int minRadius;
     final int maxRadius;
     final Optional<SummitSite> summit;
+    final Optional<Integer> floorY;
 
-    public LandmarkStructure(StructureSettings settings, String kind, int minRadius, int maxRadius, Optional<SummitSite> summit) {
+    public LandmarkStructure(StructureSettings settings, String kind, int minRadius, int maxRadius, Optional<SummitSite> summit,
+                             Optional<Integer> floorY) {
         super(settings);
         this.kind = kind;
         this.minRadius = minRadius;
         this.maxRadius = maxRadius;
         this.summit = summit;
+        this.floorY = floorY;
     }
 
     @Override
@@ -64,6 +70,13 @@ public final class LandmarkStructure extends Structure {
         RandomState noise = ctx.randomState();
         if (summit.isPresent()) {
             return onSummit(ctx, k, summit.get());
+        }
+        if (floorY.isPresent()) {
+            BlockPos origin = new BlockPos(chunk.getMiddleBlockX(), floorY.get(), chunk.getMiddleBlockZ());
+            long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
+            Geography g = k.announce ? Places.of(gen, noise, height) : null;
+            LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
+            return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
         }
         SiteSearch.Site site = SiteSearch.find(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ(), k.wetDepth, k.maxSlope, k.reach,
                 new SiteSearch.Ground() {

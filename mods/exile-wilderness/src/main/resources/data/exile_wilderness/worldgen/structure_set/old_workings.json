@@ -1,0 +1,16 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): old_workings; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:old_workings",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 20,
+    "separation": 6,
+    "salt": 1701405836,
+    "globe": "minecraft:overworld"
+  }
+}
