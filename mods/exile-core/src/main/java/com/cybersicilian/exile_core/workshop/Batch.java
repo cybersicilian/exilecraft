@@ -134,6 +134,8 @@ public final class Batch {
         // the table's tier (#2133): finer work wastes less, a chance of one more by the grade it gives this worker
         if (!out.isEmpty() && out.get(0).getMaxStackSize() > 1 && level.random.nextDouble() < StationLadder.extraChance(grade(level, table, p)))
             out.get(0).grow(1);
+        ForgeQuality made = grade(level, table, p);
+        for (ItemStack o : out) com.cybersicilian.exile_core.storage.StorageGrade.stamp(o, made);   // a store comes out at the table's grade (#3436)
         List<String> skills = r.skills().isEmpty() ? d.skills() : r.skills();
         double xp = r.xp() != null ? r.xp() : 4 + 2 * r.ingredients().size();
         for (String s : skills) {

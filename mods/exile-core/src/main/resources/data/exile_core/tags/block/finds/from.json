@@ -28,6 +28,8 @@
     "exile_core:bamboo_crate",
     "exile_core:crimson_crate",
     "exile_core:warped_crate",
-    "exile_core:ammo_crate"
+    "exile_core:ammo_crate",
+    "#exile_core:pack_chests",
+    "#exile_core:pack_barrels"
   ]
 }

@@ -38,14 +38,14 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
     @Override
     public boolean shouldRender(StorageBoxBlockEntity box, Vec3 camera) {
         Block block = box.getBlockState().getBlock();
-        return (block instanceof GearRackBlock || block instanceof AmmoStoreBlock)
+        return (block instanceof GearRackBlock || block instanceof AmmoStoreBlock || block instanceof com.cybersicilian.exile_core.storage.PackChestBlock || box.faced())
                 && BlockEntityRenderer.super.shouldRender(box, camera);
     }
 
     @Override
     public void render(StorageBoxBlockEntity box, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = box.getBlockState();
-        if (state.getBlock() instanceof AmmoStoreBlock) stores.render(box, partial, pose, buffers, light, overlay);
+        if (state.getBlock() instanceof AmmoStoreBlock || state.getBlock() instanceof com.cybersicilian.exile_core.storage.PackChestBlock || box.faced()) stores.render(box, partial, pose, buffers, light, overlay);
         if (!(state.getBlock() instanceof GearRackBlock rack)) return;
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);

@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/pack_chest_g2",
+  "textures": {
+    "side": "exile_core:block/mangrove_crate_side",
+    "top": "exile_core:block/mangrove_crate_top",
+    "fit": "minecraft:block/copper_block"
+  }
+}

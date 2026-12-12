@@ -162,7 +162,7 @@ public final class AlchemyPerks {
                 || !NicheActs.real(p) || !ExileSkills.has(p, CASK_AGEING)) return;
         Block block = e.getLevel().getBlockState(e.getPos()).getBlock();
         String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
-        if (block != Blocks.BARREL && !path.contains("cask") && !path.contains("keg")) return;
+        if (!block.defaultBlockState().is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) && !path.contains("cask") && !path.contains("keg")) return;
         ItemStack held = p.getMainHandItem();
         if (!(held.getItem() instanceof BrewItem bi) || bi.kind() == BrewKind.COATING) return;
         AlchemyComponents.Brew brew = BrewItem.brew(held);

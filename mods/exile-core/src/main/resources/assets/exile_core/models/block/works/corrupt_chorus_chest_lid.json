@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/pack_chest_lid",
+  "textures": {
+    "side": "exile_core:block/crate/corrupt_chorus_side",
+    "top": "exile_core:block/crate/corrupt_chorus_top"
+  }
+}

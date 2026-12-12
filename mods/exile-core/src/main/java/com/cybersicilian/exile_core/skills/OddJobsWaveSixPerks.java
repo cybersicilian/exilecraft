@@ -193,7 +193,7 @@ public final class OddJobsWaveSixPerks {
     /** Whether a block is a campfire, tent/bed, keg/barrel, or display frame. */
     public static boolean isFermentBlock(BlockState state) {
         String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return state.is(Blocks.BARREL) || path.contains("keg") || path.contains("cask") || path.contains("ferment");
+        return state.is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) || path.contains("keg") || path.contains("cask") || path.contains("ferment");
     }
 
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {

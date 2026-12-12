@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/pack_chest_item",
+  "textures": {
+    "side": "exile_core:block/dark_oak_crate_side",
+    "top": "exile_core:block/dark_oak_crate_top"
+  }
+}

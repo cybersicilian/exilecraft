@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/pack_chest_item",
+  "textures": {
+    "side": "exile_core:block/crate/tconstruct_skyroot_side",
+    "top": "exile_core:block/crate/tconstruct_skyroot_top"
+  }
+}

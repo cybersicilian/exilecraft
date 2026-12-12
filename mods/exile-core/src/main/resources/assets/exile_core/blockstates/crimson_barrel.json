@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "grade=0": {
+      "model": "exile_core:block/crimson_barrel_g0"
+    },
+    "grade=1": {
+      "model": "exile_core:block/crimson_barrel_g1"
+    },
+    "grade=2": {
+      "model": "exile_core:block/crimson_barrel_g2"
+    },
+    "grade=3": {
+      "model": "exile_core:block/crimson_barrel_g3"
+    },
+    "grade=4": {
+      "model": "exile_core:block/crimson_barrel_g4"
+    }
+  }
+}

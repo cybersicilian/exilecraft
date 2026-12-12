@@ -600,11 +600,8 @@
     },
     {
       "id": "minecraft:barrel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:barrier",
@@ -1837,11 +1834,8 @@
     },
     {
       "id": "minecraft:chest",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:chest_minecart",
@@ -9174,11 +9168,8 @@
     },
     {
       "id": "minecraft:trapped_chest",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:trial_key",
