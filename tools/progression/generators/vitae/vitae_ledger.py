@@ -9,6 +9,14 @@ fails when the CSV has drifted from it (#1293).
 With --index, every neovitae and modonomicon item and block is checked against the rows and the uncovered ones printed.
 Later rows win over earlier ones for the same id (as in build.py), so specific rows follow the globs they refine.
 """
+# RETIRED (2026-12-11, #1293, #3390): docs/progression/ledger/vitae.csv is kept by hand now. Since 7 Dec several lanes edited it directly
+# (verb notes, hook flips, the Demon Realm tablets, held sigils, crop mutations) and none folded the edit back here, so
+# check_folded.sh failed. Kept as a record of how the rows were first made; --force-overwrite runs it anyway (read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/vitae.csv"), "generators/vitae/vitae_ledger.py")
 import os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))

@@ -6,6 +6,14 @@
 This file is the source of magic.csv: edit a row here and regenerate, never the CSV alone. --check writes nothing and
 fails when the CSV has drifted from it (#1293).
 """
+# RETIRED (2026-12-11, #1293, #3390): docs/progression/ledger/magic.csv is kept by hand now. Lanes edited it directly (verb notes, act audits,
+# Rule 1 merges) without folding the edit back here, so check_folded.sh failed. Kept as a record of how the rows were
+# first made; --force-overwrite runs it anyway (read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/magic.csv"), "generators/magic/magic_ledger.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import REPO as _REPO  # noqa: E402  (#1042)

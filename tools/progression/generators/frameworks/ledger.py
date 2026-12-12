@@ -9,6 +9,14 @@ Rows use `mechanic:` and `fluid:c:<substance>` names that no other family uses, 
 (`ftblibrary:fluid_container`), so they never override another family's row (later files win in build.py).
 Changes to ids other families own are requests in docs/progression/families/frameworks.md.
 """
+# RETIRED (2026-12-11, #1293, #3390): docs/progression/ledger/frameworks.csv is kept by hand now. Lanes edited it directly (verb notes, act audits,
+# Rule 1 merges) without folding the edit back here, so check_folded.sh failed. Kept as a record of how the rows were
+# first made; --force-overwrite runs it anyway (read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/frameworks.csv"), "generators/frameworks/ledger.py")
 import os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))

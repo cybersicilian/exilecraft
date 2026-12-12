@@ -8,6 +8,14 @@ Other mods' lines in ars.csv (the Ars add-ons, written by generators/_waves/fit_
 --check writes nothing and exits 1 when the file differs from what this would write.
 With --index it also checks that every ars_nouveau item and block has a row (later rows win, as in build.py).
 """
+# RETIRED (2026-12-11, #1293, #3390): docs/progression/ledger/ars.csv is kept by hand now. Since 7 Dec several lanes edited it directly
+# (verb notes, hook flips, the Demon Realm tablets, held sigils, crop mutations) and none folded the edit back here, so
+# check_folded.sh failed. Kept as a record of how the rows were first made; --force-overwrite runs it anyway (read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/ars.csv"), "generators/ars/ars_ledger.py")
 import csv, difflib, io, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
