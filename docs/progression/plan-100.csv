@@ -470,7 +470,7 @@ System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Tempe
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"Seasonal giants, one per hemisphere's winter",#3381
 System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Delve puzzle gate before the hoard, answer found in the delve",#3158
 System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Iris mixin: keep the cached pipeline between linked worlds, with a pre-warm",#1611
-System,"Invasions, raids and base defence",45,Claude lane,"New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY",#1878
+System,"Invasions, raids and base defence",45,Claude lane,"DONE a6c21835 New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY (uncompiled; in-world check is a build)",#1878
 System,"Power, factories, Create, wiring and research",48,Claude lane,"HBM slices 5-8: nukes, missiles, silos, lasers (#2527-#2530)",#2527
 System,Alchemy (cauldron brewing),74,Claude lane,Gilt oil: a gilt-coated kill drops extra coin (LivingDropsEvent reader),#2928
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386

@@ -10,17 +10,17 @@ hamlets and steadings that Exile Commons runs, joined by paths and roads. Docs: 
 `mods/exile-wilderness/tools/`, audits in `tools/worldgen/` and `tools/structures/`. Loot in structures belongs to the
 loot rework (another thread); the Annal's history seats (#3197), townsfolk talk and the atlas have their own lanes.
 
-Status 2026-12-11: 52% at the start of this lane (plan-100), about 58% at its end. Nothing of the 12-01 to 12-11 biome batches has
+Status 2026-12-11: 52% at the start of this lane (plan-100), about 58% at its end; about 62% after the second session (traps, sea catch, cliff microbiomes). Nothing of the 12-01 to 12-11 biome batches has
 been booted or exported; compiled and seen in game is the last 20% and is Ian's build.
 
 ## 100% means
 
 | # | Outcome | Status |
 | --- | --- | --- |
-| 1 | The biome catalogue is built as data (#1648's children): the ten drafted (#1659), Wake and Settling (#1661), far rings (#1663), altitude bands (#1668), sea and coast (#1667), cave biomes by depth (#1669), sub-biomes (#1670), microbiomes second wave (#1671) | Land, altitude and sea and coast (#1667, this lane: nine biomes, verbs #3347-#3351) built as data, uncompiled; microbiomes second wave 9 of 18 (#1671: six rows on existing shapes, then the `arch` and `ring` shapes and a wet cone; the other nine need cliff-face or stream placement, a wild hive or a quicksand block); cave biomes #1669: the four Exile caves built (this lane; verbs #3383-#3385, Terralith's eleven placed #3386); sub-biomes #1670 built (six, blobs in `SubBiomes`, uncompiled) |
+| 1 | The biome catalogue is built as data (#1648's children): the ten drafted (#1659), Wake and Settling (#1661), far rings (#1663), altitude bands (#1668), sea and coast (#1667), cave biomes by depth (#1669), sub-biomes (#1670), microbiomes second wave (#1671) | Land, altitude and sea and coast (#1667, this lane: nine biomes) built as data, uncompiled; their own catch and habitats done (#3347); giant kelp, nodules and sargassum, glasswort, black sand wait on block art (#3348-#3351; the reuse of ChemLib's iodine, soda ash, manganese oxide and iron oxide is written on each); microbiomes second wave 13 of 18 (#1671: six rows on existing shapes, the `arch` and `ring` shapes and a wet cone, then the cliff-face `alcove` and `curtain` shapes for the sea cave, painted shelter, frozen waterfall and bird cliff; left: beaver dam and cut bank on streams, a wild hive, a quicksand block); cave biomes #1669: the four Exile caves built (this lane; verbs #3383-#3385, Terralith's eleven placed #3386); sub-biomes #1670 built (six, blobs in `SubBiomes`, uncompiled) |
 | 2 | Each new biome's endemic verb exists (#3266-#3275) | Antigravity landed #3266-#3271, #3273-#3275 on 12-11; sprites #3315 (art); #3272 waits on the gems (#1509) |
 | 3 | A fresh world-map export passes `tools/worldgen/biome_audit.py --check`: every new biome present, no ghosts | Ian's build: boot, `/exile_wilderness worldmap`, audit (#1661, #1663, #1648) |
-| 4 | Vanilla structures rebuilt as landmarks with our look, names and ring placement (#157) | Land kinds done; left: jungle temple, ocean-floor kinds, buried kinds, Nether/End after their reworks. Desert pyramid #1196 (retheme YUNG's), Sunken Foundry #1198 (Antigravity), traps #1878 (Ian's call) |
+| 4 | Vanilla structures rebuilt as landmarks with our look, names and ring placement (#157) | Land kinds done; left: jungle temple, ocean-floor kinds, buried kinds, Nether/End after their reworks. Desert pyramid #1196 (retheme YUNG's), Sunken Foundry #1198 (Antigravity); traps #1878 built (dart, warding eye, ram and hooked ram, spill trap, conjuring frame; all trap parts off DENY; uncompiled, a placed temple to watch fire is Ian's build; art #3391) |
 | 5 | Settlements stand on the town layouts and are joined by a tree of paths and roads, and worldgen.md describes it | Tree built (#2699); hubs pave their feeds now (Ian's ruling, #2745, `TownLinks.ends`, uncompiled); docs § Paths describe both; road speed stands untuned |
 | 6 | Every body of water belongs to the drainage plan, microbiome pools included | Built (#1580); boot check with `/exile_wilderness drainage here` waits on Ian's build |
 | 7 | Ian's open calls on the system are answered or deferred on the record | Answered 2026-12-11 (DESIGN-CALLS § Worldgen rulings): #2745 pave now (built), #1648 keep both going, #1878 traps built on pack systems (design next, on #1878); loot #2845 is the loot thread's |
@@ -30,6 +30,7 @@ been booted or exported; compiled and seen in game is the last 20% and is Ian's 
 
 - **Ian's build:** boot, export and audit (#1661, #1663, #1667), the drainage pool check (#1580), the seed 2027 tour
   (#3197), compiling the landform shapes and `TownLinks.ends`.
-- **Next agent work:** #1878's piston, dropper and crafter traps, the rest of #1671.
+- **Next agent work:** the rest of #1671 (beaver dam and cut bank on the drainage plan's streams; bee tree; quicksand flat), then #3348-#3351's blocks once drawn.
+- **Art:** trap models #3391; giant kelp, manganese nodule, sargassum, glasswort and black sand (#3348-#3351).
 - **Antigravity:** #1198, #3296, the endemics.
 - **Other threads:** structure loot (#2845), the Annal's seats (#3197), the Dissonance (its own thread).
