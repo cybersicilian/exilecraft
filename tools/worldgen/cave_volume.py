@@ -17,7 +17,7 @@ from biome_audit import VOID, grid
 TERRALITH = ("andesite_caves", "deep_caves", "diorite_caves", "frostfire_caves",
              "fungal_caves", "granite_caves", "infested_caves", "mantle_caves",
              "thermal_caves", "tuff_caves", "underground_jungle")
-DEFAULTS = tuple(f"exile_wilderness:{name}_caves" for name in ("rime", "selenite", "guano", "brine")) + tuple(f"terralith:cave/{name}" for name in TERRALITH)
+DEFAULTS = tuple(f"exile_wilderness:{name}_caves" for name in ("rime", "selenite", "guano", "brine", "larvikite", "marble")) + tuple(f"terralith:cave/{name}" for name in TERRALITH)
 
 
 def count_bands(export, requested):

@@ -157,7 +157,11 @@
   "starfleck": ["e4d6fa", "fdf9ff"],
   "end_stem": ["33283a", "4b3d52", "66576d", "83748a"],
   "carmine": ["380611", "5c0b1c", "841327", "a61f32", "c43a44"],
-  "wax": ["a49c9a", "cbc4c1", "e9e4e0", "faf8f5"]
+  "wax": ["a49c9a", "cbc4c1", "e9e4e0", "faf8f5"],
+  "larvikite": ["0f1422", "172033", "212d46", "2c3c5a", "394d70", "4a6188", "627ca6"],
+  "schiller": ["14344c", "1e5272", "2d789e", "4aa6cc", "7cd3ee", "c8f4ff"],
+  "marble": ["6e6a66", "8c8781", "aba59d", "c5bfb6", "dad5cc", "ebe7df", "f7f4ee"],
+  "marble_vein": ["5d6068", "787b84", "9497a0", "b0b3bb", "cccdd2"]
  },
  "elsewhere": [
     {"glob": "mods/exile-frontier/*/textures/block/discord_heart.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
@@ -658,6 +662,35 @@
    {"out": "block/veridium_shingles", "block": "veridium_shingles", "draw": "veridium_shingles", "compare": "block/tuff_bricks"},
    {"out": "block/chiseled_veridium", "block": "chiseled_veridium", "draw": "chiseled_veridium", "compare": "block/chiseled_stone_bricks"},
    {"out": "block/limestone_shingles", "block": "limestone_shingles", "draw": "limestone_shingles", "compare": "block/tuff_bricks"}
+  ]},
+  {"name": "larvikite", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "chipped": "larvikite", "_doc": "Larvikite ('Blue Pearl Granite') of the Larvikite Caverns: designs_caverns.py. Raw larvikite drops cobbled without Silk Touch; schiller_larvikite shimmers with labradorescent feldspar laths and breaks into larvikite_core (Silk Touch gives plain larvikite).", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/CavernStones.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_stone_tool"], "shapes": {"cobbled_larvikite": "cobbled_larvikite", "polished_larvikite": "polished_larvikite", "larvikite_bricks": "larvikite_brick", "larvikite_tiles": "larvikite_tile"}, "drops": {"larvikite": "cobbled_larvikite", "schiller_larvikite": {"item": "exile_wilderness:larvikite_core", "min": 1, "max": 2, "fortune": true}}, "silk": {"schiller_larvikite": "larvikite"}, "smelting": {"cobbled_larvikite": "larvikite", "larvikite_bricks": "cracked_larvikite_bricks"}, "mossy": {"mossy_larvikite_bricks": "larvikite_bricks"}, "crafting_2x2": {"polished_larvikite": "larvikite", "larvikite_bricks": "polished_larvikite", "larvikite_tiles": "larvikite_bricks"}, "stonecutting": {"larvikite": ["polished_larvikite", "larvikite_bricks", "larvikite_tiles", "larvikite_shingles", "larvikite_pillar", "chiseled_larvikite", "cut_larvikite"], "polished_larvikite": ["larvikite_bricks", "larvikite_tiles", "larvikite_shingles", "larvikite_pillar", "chiseled_larvikite"]}, "shape_cuts": true, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "larvikite", "stairs_of": "larvikite_brick", "chisel_variants": "chiseled_larvikite"}}, "members": [
+   {"out": "block/larvikite", "block": "larvikite", "draw": "larvikite", "compare": "block/deepslate", "role": "raw"},
+   {"out": "block/schiller_larvikite", "block": "schiller_larvikite", "draw": "schiller_larvikite", "compare": "block/deepslate_lapis_ore", "chipped": false},
+   {"out": "block/cobbled_larvikite", "block": "cobbled_larvikite", "draw": "cobbled_larvikite", "compare": "block/cobbled_deepslate", "role": "cobbled", "chipped": false},
+   {"out": "block/polished_larvikite", "block": "polished_larvikite", "draw": "polished_larvikite", "compare": "block/polished_deepslate", "role": "polished", "ctm": true},
+   {"out": "block/larvikite_bricks", "block": "larvikite_bricks", "draw": "larvikite_bricks", "compare": "block/deepslate_bricks", "role": "bricks"},
+   {"out": "block/cracked_larvikite_bricks", "block": "cracked_larvikite_bricks", "draw": "cracked_larvikite_bricks", "compare": "block/cracked_deepslate_bricks", "role": "cracked_bricks"},
+   {"out": "block/mossy_larvikite_bricks", "block": "mossy_larvikite_bricks", "draw": "mossy_larvikite_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
+   {"out": "block/larvikite_tiles", "block": "larvikite_tiles", "draw": "larvikite_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
+   {"out": "block/larvikite_shingles", "block": "larvikite_shingles", "draw": "larvikite_shingles", "compare": "block/deepslate_tiles", "role": "shingles"},
+   {"out": "block/larvikite_pillar", "block": "larvikite_pillar", "draw": "larvikite_pillar", "compare": "block/quartz_pillar", "role": "pillar", "kind": "pillar", "end": "block/larvikite_pillar_top"},
+   {"out": "block/larvikite_pillar_top", "draw": "larvikite_pillar_top", "compare": "block/quartz_pillar_top"},
+   {"out": "block/chiseled_larvikite", "block": "chiseled_larvikite", "draw": "chiseled_larvikite", "compare": "block/chiseled_deepslate", "role": "chiseled"},
+   {"out": "block/cut_larvikite", "block": "cut_larvikite", "draw": "cut_larvikite", "compare": "block/smooth_stone", "role": "create_cut"}
+  ]},
+  {"name": "marble", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "chipped": "marble", "_doc": "Classical veined white-and-gold marble of the Marble Galleries: designs_caverns.py. Raw marble drops cobbled without Silk Touch; unified with #c:marble and Goety's marble.", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/CavernStones.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_stone_tool"], "shapes": {"cobbled_marble": "cobbled_marble", "polished_marble": "polished_marble", "marble_bricks": "marble_brick", "marble_tiles": "marble_tile"}, "drops": {"marble": "cobbled_marble"}, "smelting": {"cobbled_marble": "marble", "marble_bricks": "cracked_marble_bricks"}, "mossy": {"mossy_marble_bricks": "marble_bricks"}, "crafting_2x2": {"polished_marble": "marble", "marble_bricks": "polished_marble", "marble_tiles": "marble_bricks"}, "stonecutting": {"marble": ["polished_marble", "marble_bricks", "marble_tiles", "marble_shingles", "marble_pillar", "chiseled_marble", "cut_marble"], "polished_marble": ["marble_bricks", "marble_tiles", "marble_shingles", "marble_pillar", "chiseled_marble"]}, "shape_cuts": true, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "marble", "stairs_of": "marble_brick", "chisel_variants": "chiseled_marble"}}, "members": [
+   {"out": "block/marble", "block": "marble", "draw": "marble", "compare": "block/calcite", "role": "raw"},
+   {"out": "block/cobbled_marble", "block": "cobbled_marble", "draw": "cobbled_marble", "compare": "block/cobblestone", "role": "cobbled", "chipped": false},
+   {"out": "block/polished_marble", "block": "polished_marble", "draw": "polished_marble", "compare": "block/quartz_block_side", "role": "polished", "ctm": true},
+   {"out": "block/marble_bricks", "block": "marble_bricks", "draw": "marble_bricks", "compare": "block/quartz_bricks", "role": "bricks"},
+   {"out": "block/cracked_marble_bricks", "block": "cracked_marble_bricks", "draw": "cracked_marble_bricks", "compare": "block/cracked_stone_bricks", "role": "cracked_bricks"},
+   {"out": "block/mossy_marble_bricks", "block": "mossy_marble_bricks", "draw": "mossy_marble_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
+   {"out": "block/marble_tiles", "block": "marble_tiles", "draw": "marble_tiles", "compare": "block/quartz_bricks", "role": "tiles"},
+   {"out": "block/marble_shingles", "block": "marble_shingles", "draw": "marble_shingles", "compare": "block/tuff_bricks", "role": "shingles"},
+   {"out": "block/marble_pillar", "block": "marble_pillar", "draw": "marble_pillar", "compare": "block/quartz_pillar", "role": "pillar", "kind": "pillar", "end": "block/marble_pillar_top"},
+   {"out": "block/marble_pillar_top", "draw": "marble_pillar_top", "compare": "block/quartz_pillar_top"},
+   {"out": "block/chiseled_marble", "block": "chiseled_marble", "draw": "chiseled_marble", "compare": "block/chiseled_quartz_block", "role": "chiseled"},
+   {"out": "block/cut_marble", "block": "cut_marble", "draw": "cut_marble", "compare": "block/smooth_stone", "role": "create_cut"}
   ]}
  ]
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exile_wilderness:marble"
+  },
+  "result": {
+    "id": "exile_wilderness:cut_marble",
+    "count": 1
+  }
+}

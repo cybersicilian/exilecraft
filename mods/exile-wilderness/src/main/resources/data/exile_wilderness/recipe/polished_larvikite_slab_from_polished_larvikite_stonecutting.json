@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exile_wilderness:polished_larvikite"
+  },
+  "result": {
+    "id": "exile_wilderness:polished_larvikite_slab",
+    "count": 2
+  }
+}

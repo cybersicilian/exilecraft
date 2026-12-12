@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    },
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:molten_bronze"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "exile_wilderness:hoplite_spearhead"
+  },
+  "result": {
+    "amount": 180,
+    "tag": "c:molten_bronze"
+  },
+  "temperature": 700,
+  "time": 82
+}

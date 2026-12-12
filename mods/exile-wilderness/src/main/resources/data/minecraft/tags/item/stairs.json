@@ -26,6 +26,14 @@
     "exile_wilderness:cobbled_veridium_stairs",
     "exile_wilderness:mossy_veridium_brick_stairs",
     "exile_wilderness:veridium_shingle_stairs",
-    "exile_wilderness:limestone_shingle_stairs"
+    "exile_wilderness:limestone_shingle_stairs",
+    "exile_wilderness:cobbled_larvikite_stairs",
+    "exile_wilderness:polished_larvikite_stairs",
+    "exile_wilderness:larvikite_brick_stairs",
+    "exile_wilderness:larvikite_tile_stairs",
+    "exile_wilderness:cobbled_marble_stairs",
+    "exile_wilderness:polished_marble_stairs",
+    "exile_wilderness:marble_brick_stairs",
+    "exile_wilderness:marble_tile_stairs"
   ]
 }

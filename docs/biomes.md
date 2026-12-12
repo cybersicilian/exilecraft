@@ -401,3 +401,19 @@ anemone keeps a clownfish (vanilla's tropical fish in that pattern) and takes an
 the block itself, to dress a tank. Tide pools (`TidePoolFeature`) lie on level beaches and stony shores: an urchin or an
 anemone, and a small fish to bucket home. Tidal Flats (#1667) owns clams. Data: `mods/exile-wilderness/tools/gen_reef.py`;
 tour `mods/exile-lens/tours/barrier-reef.json`.
+
+## Larvikite Caverns and Marble Galleries: the Terraria stone caves (built 2026-12-11)
+
+Ian (2026-12-11): optional underground sub-biomes inspired by Terraria's Granite and Marble caves, complete with full
+logical-completion stone families, bespoke 8-piece modelled furniture sets, built chambers, and all four iconic guardians
+— using Norway's real **Larvikite** ("Blue Pearl Granite", a midnight-blue plutonic granitoid whose ternary feldspar
+crystals flash electric cyan-blue *schiller*) so vanilla's pink granite keeps its own place. Nothing on the main
+progression spine requires finding either cave biome; instead, every stone, ruin and guardian offers helpful sidegrades,
+early salvage shortcuts and QoL utility. Placed by depth and surface climate in `TerraBlenderCompat`
+(`mods/exile-wilderness/tools/gen_cave_biomes.py`):
+
+| Cave biome | Placement | Stone & built chambers | 8-piece furniture set (`exile:masonry_table`, Act 2) | Guardians & optional helpful hooks |
+|---|---|---|---|---|
+| **Larvikite Caverns** (`exile_wilderness:larvikite_caves`) | Deep (`depth 0.55..1.0`) under cool inland uplands and mountains | Full 24-block **Larvikite** family (`CavernStones`, `designs_caverns.py`, Chipped group `larvikite`) + glowing `schiller_larvikite` veins; stepped Blue Pearl shrines and cantilevered ledges (`larvikite_shrine`, `CavernChamberFeature`) with iron-bound coffer finds (#3322: ready-made Home Score couches/chandeliers, cores, geode nodules, caving supplies) | `larvikite_chair`, connecting `larvikite_couch`, connecting `larvikite_table`, `larvikite_lamp`, `larvikite_chandelier`, `larvikite_sconce` (lit by `#exile_wilderness:larvikite_lights`: core, schiller block or amethyst), `larvikite_pedestal` (`KeepsState` item display), `larvikite_vase` | **Larvikite Elemental** (curls orbiting plates into an arrow-proof shell, pried open by a pickaxe) & **Larvikite Golem** (crosses forearms in a 120° frontal guard). Drops **Larvikite Core**: **slotless** Tinkers helmet QoL modifier **Schiller Sight** (`exile_tinkers:schiller_sight`, cave/delve dark-sight), Owl-Eye alchemy road, lamp crystal, plus geode nodules |
+| **Marble Galleries** (`exile_wilderness:marble_caves`) | Mid-to-deep (`depth 0.45..0.95`) under warm-temperate dry hills | Full 23-block **Marble** family (`CavernStones`, `designs_caverns.py`, Chipped group `marble`, unified with `#c:marble` and `#exile_core:chemistry/limestone` + pit-kiln quicklime calcining for glass, lye and sour soil); ruined Doric colonnades (`marble_gallery`, `CavernChamberFeature`) with sealed urn finds (#3322: Home Score klinai, bronze spearheads, quartz/pyrite specimens, honey/gold) | `marble_chair`, connecting `marble_kline`, connecting `marble_table`, `marble_brazier`, `marble_chandelier`, `marble_sconce`, `marble_plinth` (`KeepsState` item display), `marble_amphora` | **Hoplite** (hurls `ThrownJavelin`s at range, advances behind a round hoplon shield) & **Gorgon** (28-tick serpentine windup before her Petrifying Gaze freezes foes meeting her eyes and boosts fall/blunt shatter). Drops **Hoplite Spearhead** (180 mB molten bronze in early clay crucible or smeltery, Keen alchemy road, or **Phalanx Cast** `exile_tinkers:phalanx_cast`) & **Gorgon Eye** (Stoneskin alchemy road or defense-slot helmet/shield **Gorgon's Glare** `exile_tinkers:gorgons_glare`) |
+

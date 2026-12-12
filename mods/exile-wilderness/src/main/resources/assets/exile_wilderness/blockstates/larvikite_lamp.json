@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "exile_wilderness:block/larvikite_lamp"
+    },
+    "lit=false": {
+      "model": "exile_wilderness:block/larvikite_lamp_unlit"
+    }
+  }
+}

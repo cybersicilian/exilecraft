@@ -1,0 +1,19 @@
+{
+  "_comment": "Marble calcining (CaCO3 -> CaO): raw or cobbled marble burns to quicklime in a pit kiln, offering an optional underground lime road for glass batching, slaked lime/lye, and sweetening acid-rain-soured farmland when surface limestone or calcite is scarce.",
+  "entries": [
+    {
+      "input": "exile_wilderness:marble",
+      "result": "chemlib:calcium_oxide_dust",
+      "count": 1,
+      "ticks": 10000,
+      "energy": 1600
+    },
+    {
+      "input": "exile_wilderness:cobbled_marble",
+      "result": "chemlib:calcium_oxide_dust",
+      "count": 1,
+      "ticks": 10000,
+      "energy": 1600
+    }
+  ]
+}

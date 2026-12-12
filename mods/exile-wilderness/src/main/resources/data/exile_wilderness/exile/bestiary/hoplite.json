@@ -1,0 +1,55 @@
+{
+  "entity": "exile_wilderness:hoplite",
+  "kind": "monster",
+  "act": 2,
+  "level": 165,
+  "habitat": [
+    "exile_wilderness:marble_caves"
+  ],
+  "drops": "exile_wilderness:entities/hoplite",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_wilderness.bestiary.hoplite.lore",
+  "behaviour": "exile_wilderness.bestiary.hoplite.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

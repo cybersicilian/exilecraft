@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SMS",
+    " L ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "exile_wilderness:polished_marble_slab"
+    },
+    "M": {
+      "tag": "c:nuggets/gold"
+    },
+    "L": {
+      "item": "exile_wilderness:marble_pillar"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:marble_plinth",
+    "count": 1
+  }
+}

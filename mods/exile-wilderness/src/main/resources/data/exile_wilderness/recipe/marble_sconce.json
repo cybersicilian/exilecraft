@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "C ",
+    "PM"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:torch"
+    },
+    "P": {
+      "item": "exile_wilderness:polished_marble_slab"
+    },
+    "M": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:marble_sconce",
+    "count": 2
+  }
+}

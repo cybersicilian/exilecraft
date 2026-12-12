@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S S",
+    "PMP",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "exile_wilderness:polished_larvikite_slab"
+    },
+    "P": {
+      "item": "exile_wilderness:polished_larvikite"
+    },
+    "M": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_vase",
+    "count": 2
+  }
+}

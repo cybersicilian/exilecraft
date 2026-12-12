@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_wilderness:block/larvikite_chair"
+    },
+    "facing=east": {
+      "model": "exile_wilderness:block/larvikite_chair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_wilderness:block/larvikite_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_wilderness:block/larvikite_chair",
+      "y": 270
+    }
+  }
+}

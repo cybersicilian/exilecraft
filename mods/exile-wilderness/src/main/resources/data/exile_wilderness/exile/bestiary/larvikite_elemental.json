@@ -1,0 +1,56 @@
+{
+  "entity": "exile_wilderness:larvikite_elemental",
+  "kind": "monster",
+  "act": 2,
+  "level": 160,
+  "habitat": [
+    "exile_wilderness:larvikite_caves"
+  ],
+  "drops": "exile_wilderness:entities/larvikite_elemental",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing",
+    "fall"
+  ],
+  "lore": "exile_wilderness.bestiary.larvikite_elemental.lore",
+  "behaviour": "exile_wilderness.bestiary.larvikite_elemental.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

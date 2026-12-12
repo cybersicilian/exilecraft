@@ -1,0 +1,11 @@
+{
+  "_comment": "Optional early bronze salvage from Marble Galleries: Hoplite Spearheads melt directly in Exile Core's clay crucible (180 mB molten bronze = 2 ingots' worth), letting explorers cast bronze Tinkers heads in clay moulds before finding tin veins or building a full Smeltery.",
+  "entries": [
+    {
+      "input": "exile_wilderness:hoplite_spearhead",
+      "fluid": "tconstruct:molten_bronze",
+      "amount": 180,
+      "ticks": 500
+    }
+  ]
+}

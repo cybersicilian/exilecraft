@@ -1,0 +1,15 @@
+{
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "particle": "exile_wilderness:block/polished_larvikite",
+    "empty": "exile_wilderness:block/polished_larvikite_ctm/empty",
+    "horizontal": "exile_wilderness:block/polished_larvikite_ctm/horizontal",
+    "vertical": "exile_wilderness:block/polished_larvikite_ctm/vertical",
+    "center": "exile_wilderness:block/polished_larvikite_ctm/center"
+  },
+  "variants": {
+    "": {
+      "model": "exile_wilderness:block/polished_larvikite"
+    }
+  }
+}

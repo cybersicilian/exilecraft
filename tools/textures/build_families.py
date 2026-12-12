@@ -46,13 +46,14 @@ from designs_geode import DESIGNS as GEODE_DESIGNS  # noqa: E402
 from designs_ores import DESIGNS as ORE_DESIGNS  # noqa: E402
 from designs_petrified import DESIGNS as PETRIFIED_DESIGNS  # noqa: E402
 from designs_palette import DESIGNS as PALETTE_DESIGNS  # noqa: E402
+from designs_caverns import DESIGNS as CAVERN_DESIGNS  # noqa: E402
 from pixel_style import clumps  # noqa: E402
 import blockdata  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DESIGNS = {**DESIGNS, **FOUNDRY_DESIGNS, **WILD_DESIGNS, **HOLLOW_DESIGNS, **TOWN_DESIGNS, **REDWOOD_ITEMS, **PALM_DESIGNS,
            **FRUITWOOD_DESIGNS, **DYEPLANT_DESIGNS, **FOGWOOD_DESIGNS, **RING_DESIGNS, **GEODE_DESIGNS,
-           **PETRIFIED_DESIGNS, **ORE_DESIGNS, **PALETTE_DESIGNS}
+           **PETRIFIED_DESIGNS, **ORE_DESIGNS, **PALETTE_DESIGNS, **CAVERN_DESIGNS}
 DIRS = ("north", "south", "east", "west", "up", "down")
 
 
@@ -246,10 +247,10 @@ def main():
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if any output differs")
     args = ap.parse_args()
     spec = json.load(open(os.path.join(HERE, "families.json")))
-    jar, out = VanillaJar.find(args.jar), Out(args.check)
-    for fam in spec["families"]:
-        if args.family and fam["name"] not in args.family:
-            continue
+    fams = [f for f in spec["families"] if not args.family or f["name"] in args.family]
+    needs_jar = bool(args.sheet) or any("draw" not in m or "glow" in m for f in fams for m in f["members"])
+    jar, out = (VanillaJar.find(args.jar) if needs_jar else None), Out(args.check)
+    for fam in fams:
         rows = [] if args.sheet else None
         build_family(jar, fam, spec["ramps"], out, rows)
         if rows:

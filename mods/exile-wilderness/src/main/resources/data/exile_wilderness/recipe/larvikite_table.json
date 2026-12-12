@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "L L",
+    "L L"
+  ],
+  "key": {
+    "P": {
+      "item": "exile_wilderness:polished_larvikite"
+    },
+    "L": {
+      "item": "exile_wilderness:larvikite_pillar"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_table",
+    "count": 2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "SSS",
+    "L L"
+  ],
+  "key": {
+    "P": {
+      "item": "exile_wilderness:polished_larvikite"
+    },
+    "S": {
+      "item": "exile_wilderness:polished_larvikite_slab"
+    },
+    "L": {
+      "item": "exile_wilderness:larvikite_pillar"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_chair",
+    "count": 2
+  }
+}

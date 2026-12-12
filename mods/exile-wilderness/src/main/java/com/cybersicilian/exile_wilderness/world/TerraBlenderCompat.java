@@ -35,6 +35,8 @@ public final class TerraBlenderCompat {
     static final ResourceKey<Biome> SELENITE_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("selenite_caves"));
     static final ResourceKey<Biome> GUANO_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("guano_caves"));
     static final ResourceKey<Biome> BRINE_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("brine_caves"));
+    static final ResourceKey<Biome> LARVIKITE_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("larvikite_caves"));
+    static final ResourceKey<Biome> MARBLE_CAVES = ResourceKey.create(Registries.BIOME, ExileWilderness.id("marble_caves"));
 
     private TerraBlenderCompat() {
     }
@@ -70,6 +72,14 @@ public final class TerraBlenderCompat {
             cave(overlay, BRINE_CAVES, Climate.Parameter.span(-0.45F, 0.55F), Climate.Parameter.span(-1.0F, 1.0F),
                     Climate.Parameter.span(-0.455F, -0.11F), Climate.Parameter.span(0.25F, 0.55F));
             terralith(registry, overlay);
+            // Terraria-inspired stone sub-biomes: deep plutonic Larvikite Caverns under cool mountains/uplands, and
+            // mid-to-deep classical Marble Galleries under warm-temperate dry hills.
+            cave(overlay, LARVIKITE_CAVES, Climate.Parameter.span(-0.45F, 0.05F), Climate.Parameter.span(-1.0F, 0.2F),
+                    Climate.Parameter.span(0.03F, 1.0F), Climate.Parameter.span(-1.0F, -0.2225F),
+                    Climate.Parameter.span(0.55F, 1.0F));
+            cave(overlay, MARBLE_CAVES, Climate.Parameter.span(0.15F, 0.55F), Climate.Parameter.span(-0.5F, 0.3F),
+                    Climate.Parameter.span(-0.11F, 0.8F), Climate.Parameter.span(-0.375F, 0.45F),
+                    Climate.Parameter.span(0.45F, 0.95F));
             overlay.build().forEach(mapper);
             registry.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(biome -> biome.unwrapKey()
                     .ifPresent(key -> mapper.accept(Pair.of(PALETTE_POINT, key)))));

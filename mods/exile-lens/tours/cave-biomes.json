@@ -73,6 +73,38 @@
           ]
         }
       ]
+    },
+    {
+      "name": "larvikite-caves",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:larvikite_caves"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 2 90 0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "marble-caves",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:marble_caves"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 2 90 0"
+          ]
+        }
+      ]
     }
   ]
 }

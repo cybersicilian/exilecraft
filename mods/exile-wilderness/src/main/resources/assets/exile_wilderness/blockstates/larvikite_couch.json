@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,part=single": {
+      "model": "exile_wilderness:block/larvikite_couch"
+    },
+    "facing=east,part=single": {
+      "model": "exile_wilderness:block/larvikite_couch",
+      "y": 90
+    },
+    "facing=south,part=single": {
+      "model": "exile_wilderness:block/larvikite_couch",
+      "y": 180
+    },
+    "facing=west,part=single": {
+      "model": "exile_wilderness:block/larvikite_couch",
+      "y": 270
+    },
+    "facing=north,part=left": {
+      "model": "exile_wilderness:block/larvikite_couch_left"
+    },
+    "facing=east,part=left": {
+      "model": "exile_wilderness:block/larvikite_couch_left",
+      "y": 90
+    },
+    "facing=south,part=left": {
+      "model": "exile_wilderness:block/larvikite_couch_left",
+      "y": 180
+    },
+    "facing=west,part=left": {
+      "model": "exile_wilderness:block/larvikite_couch_left",
+      "y": 270
+    },
+    "facing=north,part=middle": {
+      "model": "exile_wilderness:block/larvikite_couch_middle"
+    },
+    "facing=east,part=middle": {
+      "model": "exile_wilderness:block/larvikite_couch_middle",
+      "y": 90
+    },
+    "facing=south,part=middle": {
+      "model": "exile_wilderness:block/larvikite_couch_middle",
+      "y": 180
+    },
+    "facing=west,part=middle": {
+      "model": "exile_wilderness:block/larvikite_couch_middle",
+      "y": 270
+    },
+    "facing=north,part=right": {
+      "model": "exile_wilderness:block/larvikite_couch_right"
+    },
+    "facing=east,part=right": {
+      "model": "exile_wilderness:block/larvikite_couch_right",
+      "y": 90
+    },
+    "facing=south,part=right": {
+      "model": "exile_wilderness:block/larvikite_couch_right",
+      "y": 180
+    },
+    "facing=west,part=right": {
+      "model": "exile_wilderness:block/larvikite_couch_right",
+      "y": 270
+    }
+  }
+}

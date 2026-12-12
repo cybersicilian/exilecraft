@@ -26,6 +26,14 @@
     "exile_wilderness:cobbled_veridium_slab",
     "exile_wilderness:mossy_veridium_brick_slab",
     "exile_wilderness:veridium_shingle_slab",
-    "exile_wilderness:limestone_shingle_slab"
+    "exile_wilderness:limestone_shingle_slab",
+    "exile_wilderness:cobbled_larvikite_slab",
+    "exile_wilderness:polished_larvikite_slab",
+    "exile_wilderness:larvikite_brick_slab",
+    "exile_wilderness:larvikite_tile_slab",
+    "exile_wilderness:cobbled_marble_slab",
+    "exile_wilderness:polished_marble_slab",
+    "exile_wilderness:marble_brick_slab",
+    "exile_wilderness:marble_tile_slab"
   ]
 }

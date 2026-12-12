@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " M ",
+    "SPS",
+    " C "
+  ],
+  "key": {
+    "M": {
+      "tag": "c:ingots/brass"
+    },
+    "S": {
+      "item": "exile_wilderness:polished_larvikite_slab"
+    },
+    "P": {
+      "item": "exile_wilderness:polished_larvikite"
+    },
+    "C": {
+      "tag": "exile_wilderness:larvikite_lights"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_chandelier",
+    "count": 1
+  }
+}

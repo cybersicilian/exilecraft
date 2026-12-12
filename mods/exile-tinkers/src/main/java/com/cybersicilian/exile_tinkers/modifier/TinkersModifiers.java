@@ -82,6 +82,10 @@ public final class TinkersModifiers {
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
     public static final ModifierId SHRINK_TIGHT = new ModifierId(ExileTinkers.id("shrink_tight"));
+    /** Larvikite Caverns & Marble Galleries trophy modifiers: underground dark-sight, petrifying ward, phalanx breach. */
+    public static final ModifierId SCHILLER_SIGHT = new ModifierId(ExileTinkers.id("schiller_sight"));
+    public static final ModifierId GORGONS_GLARE = new ModifierId(ExileTinkers.id("gorgons_glare"));
+    public static final ModifierId PHALANX_CAST = new ModifierId(ExileTinkers.id("phalanx_cast"));
     public static final List<ModifierId> RARITIES = List.of(
             new ModifierId(ExileTinkers.id("rarity_uncommon")),
             new ModifierId(ExileTinkers.id("rarity_rare")),
@@ -108,6 +112,9 @@ public final class TinkersModifiers {
         event.registerStatic(WRECKING, new WreckingModifier());
         event.registerStatic(BURROWING, new BurrowingModifier());
         event.registerStatic(ABYSSAL_SIGHT, new AbyssalSightModifier());
+        event.registerStatic(SCHILLER_SIGHT, new SchillerSightModifier());
+        event.registerStatic(GORGONS_GLARE, new GorgonsGlareModifier());
+        event.registerStatic(PHALANX_CAST, new PhalanxCastModifier());
         event.registerStatic(ECHOLOCATION, new EcholocationModifier());
         event.registerStatic(RITUAL_EDGE, new RitualEdgeModifier());
         event.registerStatic(TIDE_LUNGE, new TideLungeModifier());

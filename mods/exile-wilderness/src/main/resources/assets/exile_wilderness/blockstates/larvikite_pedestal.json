@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_wilderness:block/larvikite_pedestal"
+    },
+    "facing=east": {
+      "model": "exile_wilderness:block/larvikite_pedestal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_wilderness:block/larvikite_pedestal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_wilderness:block/larvikite_pedestal",
+      "y": 270
+    }
+  }
+}

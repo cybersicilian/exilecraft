@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_wilderness:block/larvikite_vase"
+    },
+    "facing=east": {
+      "model": "exile_wilderness:block/larvikite_vase",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_wilderness:block/larvikite_vase",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_wilderness:block/larvikite_vase",
+      "y": 270
+    }
+  }
+}

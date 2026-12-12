@@ -1,0 +1,13 @@
+{
+  "_note": "Rockhounding finds in the Larvikite Caverns and Marble Galleries (Exile Core rockhound/SpecimenTable): raw larvikite occasionally yields a geode nodule from its miarolitic cavities, and raw marble yields rock crystal (quartz_point).",
+  "exile_core:geode_nodule": {
+    "in": "#exile_wilderness:larvikite_host",
+    "chance": 0.025,
+    "xp": 30
+  },
+  "exile_core:quartz_point": {
+    "in": "#exile_wilderness:marble_host",
+    "chance": 0.025,
+    "xp": 25
+  }
+}

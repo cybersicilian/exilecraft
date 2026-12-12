@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_wilderness:block/marble_sconce"
+    },
+    "facing=east": {
+      "model": "exile_wilderness:block/marble_sconce",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_wilderness:block/marble_sconce",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_wilderness:block/marble_sconce",
+      "y": 270
+    }
+  }
+}

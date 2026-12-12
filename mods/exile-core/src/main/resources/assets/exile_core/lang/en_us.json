@@ -10317,5 +10317,8 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "Make the netherite spell book, the last and largest.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "A netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "exile_core.alchemy.ingredient.larvikite_core": "Larvikite Core",
+  "exile_core.alchemy.ingredient.gorgon_eye": "Gorgon Eye",
+  "exile_core.alchemy.ingredient.hoplite_spearhead": "Hoplite Spearhead"
 }

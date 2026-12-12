@@ -8767,6 +8767,128 @@
               "item": "exile_wilderness:cut_petrified_wood"
             }
           }
+        },
+        "larvikite": {
+          "members": {
+            "raw": {
+              "item": "exile_wilderness:larvikite"
+            },
+            "cobbled": {
+              "item": "exile_wilderness:cobbled_larvikite"
+            },
+            "polished": {
+              "item": "exile_wilderness:polished_larvikite"
+            },
+            "bricks": {
+              "item": "exile_wilderness:larvikite_bricks"
+            },
+            "cracked_bricks": {
+              "item": "exile_wilderness:cracked_larvikite_bricks"
+            },
+            "mossy_bricks": {
+              "item": "exile_wilderness:mossy_larvikite_bricks"
+            },
+            "tiles": {
+              "item": "exile_wilderness:larvikite_tiles"
+            },
+            "pillar": {
+              "item": "exile_wilderness:larvikite_pillar"
+            },
+            "shingles": {
+              "item": "exile_wilderness:larvikite_shingles"
+            },
+            "chiseled": {
+              "item": "exile_wilderness:chiseled_larvikite"
+            },
+            "stairs": {
+              "item": "exile_wilderness:larvikite_brick_stairs",
+              "tags": [
+                "minecraft:stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:larvikite_brick_slab",
+              "tags": [
+                "minecraft:slabs"
+              ]
+            },
+            "wall": {
+              "item": "exile_wilderness:larvikite_brick_wall",
+              "tags": [
+                "minecraft:walls"
+              ]
+            },
+            "chisel_variants": {
+              "item": "exile_wilderness:chiseled_larvikite",
+              "tags": [
+                "exile_wilderness:chipped/larvikite"
+              ]
+            },
+            "create_cut": {
+              "item": "exile_wilderness:cut_larvikite"
+            }
+          }
+        },
+        "marble": {
+          "members": {
+            "raw": {
+              "item": "exile_wilderness:marble"
+            },
+            "cobbled": {
+              "item": "exile_wilderness:cobbled_marble"
+            },
+            "polished": {
+              "item": "exile_wilderness:polished_marble"
+            },
+            "bricks": {
+              "item": "exile_wilderness:marble_bricks"
+            },
+            "cracked_bricks": {
+              "item": "exile_wilderness:cracked_marble_bricks"
+            },
+            "mossy_bricks": {
+              "item": "exile_wilderness:mossy_marble_bricks"
+            },
+            "tiles": {
+              "item": "exile_wilderness:marble_tiles"
+            },
+            "pillar": {
+              "item": "exile_wilderness:marble_pillar"
+            },
+            "shingles": {
+              "item": "exile_wilderness:marble_shingles"
+            },
+            "chiseled": {
+              "item": "exile_wilderness:chiseled_marble"
+            },
+            "stairs": {
+              "item": "exile_wilderness:marble_brick_stairs",
+              "tags": [
+                "minecraft:stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:marble_brick_slab",
+              "tags": [
+                "minecraft:slabs"
+              ]
+            },
+            "wall": {
+              "item": "exile_wilderness:marble_brick_wall",
+              "tags": [
+                "minecraft:walls"
+              ]
+            },
+            "chisel_variants": {
+              "item": "exile_wilderness:chiseled_marble",
+              "tags": [
+                "exile_wilderness:chipped/marble"
+              ]
+            },
+            "create_cut": {
+              "item": "exile_wilderness:cut_marble"
+            }
+          }
         }
       }
     },

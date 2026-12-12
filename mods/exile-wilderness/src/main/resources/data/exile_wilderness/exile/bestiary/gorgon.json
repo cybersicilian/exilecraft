@@ -1,0 +1,55 @@
+{
+  "entity": "exile_wilderness:gorgon",
+  "kind": "monster",
+  "act": 3,
+  "level": 225,
+  "habitat": [
+    "exile_wilderness:marble_caves"
+  ],
+  "drops": "exile_wilderness:entities/gorgon",
+  "weaknesses": [
+    "slashing"
+  ],
+  "resistances": [
+    "poison"
+  ],
+  "lore": "exile_wilderness.bestiary.gorgon.lore",
+  "behaviour": "exile_wilderness.bestiary.gorgon.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

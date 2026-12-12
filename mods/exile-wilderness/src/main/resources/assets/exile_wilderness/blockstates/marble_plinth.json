@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_wilderness:block/marble_plinth"
+    },
+    "facing=east": {
+      "model": "exile_wilderness:block/marble_plinth",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_wilderness:block/marble_plinth",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_wilderness:block/marble_plinth",
+      "y": 270
+    }
+  }
+}
