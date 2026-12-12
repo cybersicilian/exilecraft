@@ -22,25 +22,31 @@ Cannons) and turrets ride the same family from Act 3.
 | --- | --- | --- |
 | 1 | Built and landed: the act ladder's recipes and configs (gen_dp.py), carts like Eco (CartControls, Loads, HoldMenu, LoadPile), the wheelbarrow and town yards (TownVehicles), Paragliders' stamina wheel, updrafts and gusts, the jetpack's hover cap and `#exile_core:no_armor`, machine XP, the fuel table and goggle readout, the borehead's Mining (#30, #335, #544, #654, #912, #956, #970, #1858, #1860, #1861, #2246, #2502, #2607, #2608 closed) | Done in code |
 | 2 | Wired into the Ledger, one node per rung: paraglider and barrow/cart (Act 0), supply cart (1), On Wheels (3), digging machine, hot air and hover pack (4), running a line, handcar, fuel tank, smart propeller (5), under the wire (7), airship (8) | Done 2026-12-11 (2aae80a8, 47d7e9e3): the `landfall/barrow` and `foundry_keeper/excavator` nodes added, and `landfall/ride` no longer asks for the Act 3 Copper Horn in an Act 0 tab; the rest were already there. Uncompiled data |
-| 3 | Work heads for the industrial vehicles: skid steer and excavator bucket, dump-truck bed, garbage truck (Exile Core) | Antigravity lane, #3071 (epic #381; the garbage truck waits on #16's bins) |
-| 4 | Towns draw hand carts and supply carts from the yard, not only barrows | Antigravity lane, #1859 |
+| 3 | Work heads for the industrial vehicles: skid steer and excavator bucket, dump-truck bed, garbage truck (Exile Core) | Built uncompiled by Antigravity in 76ed06af (`exile_core:loader_bucket`, `excavator_bucket`, `dump_bed`, `VehicleWorkHeadsGameTest`); #3071 open for their compile and close. The garbage truck waits on #16's bins (epic #381) |
+| 4 | Towns draw hand carts and supply carts from the yard, not only barrows | Built uncompiled by Antigravity in 6eecf953; #1859 open for their check |
 | 5 | Sealed hulls and underwater travel: trial Create Deep Seas or cut it | Antigravity lane, #2367 |
 | 6 | Steam 'n' Rails' unofficial 1.21.1 port runs a train; CBC casts take Tinkers' molten metal; wires move no FE without a tensioner | Ian's build and play, #3219 |
 | 7 | One flying airship's tick cost measured with the one-substep Sable config before keeping airships | Ian's build, #381 (the measuring steps are in the issue's 2026-12-11 comment) |
 | 8 | Vehicle parts in every pack wood and metal (Steam 'n' Rails tracks for redwood, rubber, date palm, mango; Bells & Whistles parts in tin, zinc, bronze, steel and the act metals) | Art after Dec 15, #958 (the jetpack half landed 0a8ddbc7) |
-| 9 | Hooks that wait on other systems: cut Simulated's redstone accumulator and inductor when signal wiring lands; cut CBC's gas mask when the respirator modifier lands | #2498 (wiring), #935 (Tinkers respirator) |
-| 10 | Ian's calls settled: airships across the Welkin cloud deck; the EntityCulling vehicle tick whitelist | Settled 2026-12-11: ships fly through (#1607, built uncompiled: exile-compat `sable/ShipCrossing`; needs a client check); EntityCulling ids in, F3 check on #1397 |
+| 9 | Hooks that wait on other systems: cut Simulated's redstone accumulator and inductor when signal wiring lands; cut CBC's gas mask when the respirator modifier lands | Half done: the accumulator and inductor are `cut` rows (wiring S4, df386d19; #2498 closed). The gas mask waits on the Tinkers respirator modifier (#935, gear lane); meanwhile it is in `#exile_core:respirators`, so it also cuts smoke and mining dust (2026-12-12) |
+| 10 | Ian's calls settled: airships across the Welkin cloud deck; the EntityCulling vehicle tick whitelist | Done 2026-12-11: ships fly through (#1607, b0895ae9, uncompiled: exile-compat `sable/ShipCrossing`; every Sable call it makes checked against the 2.0.6 jar with javap on 2026-12-12; needs a client flight check). EntityCulling ships its defaults plus 40 vehicle ids in `tickCullingWhitelist` (6ff67d7e, #1397 closed) |
 | 11 | Docs current: this page, families/vehicles.md, the ledger | Done 2026-12-11 |
 
 ## Ian's calls (open)
 
 - **#1607 Welkin airships.** Ian 2026-12-11 chose (1): move the Sable sub-level whole so ships fly through. Built
   uncompiled (exile-compat `sable/ShipCrossing`, `PlotShift`, `ShipCrossingGameTest`); docs/welkin.md (Gotchas).
-- **#1397 EntityCulling whitelist.** Add the pack's vehicles to `tickCullingWhitelist` so off-screen vehicles keep
-  ticking on the client (the sweep leans yes). Not applied: the pack ships no `entityculling.json`, and writing one
-  from scratch without the jar's defaults could drop the mod's own whitelist; the entity ids need F3 in a client.
+- **#1397 EntityCulling whitelist.** Settled and applied: `pack/config/entityculling.json` ships the mod's defaults
+  plus 40 vehicle ids (6ff67d7e). An F3 look in a client can confirm the ids.
+- **#655 Paraglider at the loom.** Not a vehicles call: it waits on #1809 (whether the loom crafts at all), which
+  decides 169 `exile:loom` rows. The paraglider stays on the stump until then.
 
 ## Percent
+
+40% on 2026-12-12: the work heads (3) and yard carts (4) built by Antigravity, the wiring half of the
+hooks (9) and both calls applied (10). Left: compiles and client checks for 1, 3, 4 and 10; #3219 and #381 (Ian's
+build); #958 (art); the gas mask's cut (#935, gear lane); #2367 (Antigravity).
+
 
 30% before 2026-12-11 (plan-100.csv). 32% after the lane: the two missing Ledger rungs and this page. The agent work
 in this system is done; what is left is three Antigravity rows (outcomes 3-5), Ian's build and play (6, 7, and

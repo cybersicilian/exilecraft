@@ -439,14 +439,15 @@ System,"Towns, townsfolk, economy and realms",45,Other thread,"Townsfolk shops s
 System,"Towns, townsfolk, economy and realms",45,Claude lane,"DONE 98dfacaf Townsfolk age: elders, deaths of age, heirs",#1898
 System,"Towns, townsfolk, economy and realms",45,Claude lane,DONE add352de Deep Trader sells a canary cage,#3279
 System,"Towns, townsfolk, economy and realms",45,Your build,Ageing: seeded 300-day town test and client check,#3329
-System,Vehicles,30,Claude lane,"DONE b0895ae9 ships fly through the deck (sable/ShipCrossing, plot lifted above the Welkin's floor); uncompiled, client check on #1607",#1607
-System,Vehicles,30,Your call,"DONE Ian 2026-12-11: ""Default density; keep the cuts"" (Weather2 unchanged, Clumps cut, vehicles whitelisted)",#1397
+System,Vehicles,40,Claude lane,"DONE b0895ae9 ships fly through the deck (sable/ShipCrossing, plot lifted above the Welkin's floor); uncompiled, client check on #1607",#1607
+System,Vehicles,40,Claude lane,"DONE 2026-12-12 CBC gas mask counts as a respirator until its cut (#935, gear lane); ShipCrossing's Sable calls checked against the jar",#935
+System,Vehicles,40,Your call,"DONE Ian 2026-12-11: ""Default density; keep the cuts"" (Weather2 unchanged, Clumps cut, vehicles whitelisted)",#1397
 System,Vehicles,30,Antigravity,Write skid steer and excavator work heads and Act 4 recipes,#3071
 System,Vehicles,30,Antigravity,Townsfolk draw hand and supply carts from the town yard,#1859
 System,Vehicles,30,Antigravity,Trial Create Deep Seas or cut it,#2367
-System,Vehicles,30,Your build,Run a Steam 'n' Rails train on the pack server,#3219
-System,Vehicles,30,Your build,Measure one flying airship's tick cost before keeping it,#381
-System,Vehicles,30,Art (after Dec 15),Draw vehicle parts in each wood and metal,#958
+System,Vehicles,40,Your build,Run a Steam 'n' Rails train on the pack server,#3219
+System,Vehicles,40,Your build,Measure one flying airship's tick cost before keeping it,#381
+System,Vehicles,40,Art (after Dec 15),Draw vehicle parts in each wood and metal,#958
 System,"Worldgen, terrain, structures and settlements",52,Your call,Regenerate loot tables from structure_loot.py; settle Better Strongholds and Ice and Fire,#2845
 System,"Worldgen, terrain, structures and settlements",52,Your call,"DONE Ian 2026-12-11: ""Pave now at the recorded default speed""",#2745
 System,"Worldgen, terrain, structures and settlements",52,Your call,"DONE Ian 2026-12-11: ""Keep both going"" (neither epic deferred)",#1648

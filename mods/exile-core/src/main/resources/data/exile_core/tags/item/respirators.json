@@ -1,8 +1,9 @@
 {
-  "_comment": "Worn armour that cuts smoke and mining-dust exposure (exile/exposure). Create's diving helmets carry their own air (#80).",
+  "_comment": "Worn armour that cuts smoke and mining-dust exposure (exile/exposure). Create's diving helmets carry their own air (#80). Create Big Cannons' gas mask counts while it is in the pack; its cut waits on the Tinkers respirator modifier (#935).",
   "replace": false,
   "values": [
     { "id": "create:copper_diving_helmet", "required": false },
-    { "id": "create:netherite_diving_helmet", "required": false }
+    { "id": "create:netherite_diving_helmet", "required": false },
+    { "id": "createbigcannons:gas_mask", "required": false }
   ]
 }
