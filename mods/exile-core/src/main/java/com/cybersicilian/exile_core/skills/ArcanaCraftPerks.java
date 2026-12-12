@@ -86,7 +86,7 @@ public final class ArcanaCraftPerks {
     /** Scrolls: crafts a one-shot inscribed Arcane Scroll item. */
     public static ItemStack makeScroll() {
         ItemStack scroll = new ItemStack(Items.PAPER);
-        scroll.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.arcane_scroll"));
+        scroll.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.arcane_scroll"));
         CustomData.update(DataComponents.CUSTOM_DATA, scroll, tag -> tag.putBoolean(SCROLL_KEY, true));
         return scroll;
     }

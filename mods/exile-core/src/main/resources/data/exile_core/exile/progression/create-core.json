@@ -43,11 +43,11 @@
     },
     {
       "id": "create:andesite_alloy_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_press"
     },
     {
       "id": "create:andesite_bars",
@@ -411,7 +411,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_press"
     },
     {
       "id": "create:brass_casing",
@@ -615,7 +615,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_press"
     },
     {
       "id": "create:cardboard_boots",
@@ -4497,7 +4497,7 @@
     {
       "id": "create:powered_latch",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -4513,7 +4513,7 @@
     {
       "id": "create:powered_toggle_latch",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -4552,27 +4552,18 @@
     },
     {
       "id": "create:pulse_extender",
-      "act": 2,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:pulse_repeater",
-      "act": 2,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:pulse_timer",
-      "act": 3,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:purple_nixie_tube",
@@ -4731,7 +4722,8 @@
     {
       "id": "create:raw_zinc_block",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "create:red_nixie_tube",
@@ -4800,7 +4792,7 @@
     {
       "id": "create:redstone_contact",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -6280,7 +6272,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_press"
     },
     {
       "id": "create:zinc_ingot",
@@ -7089,11 +7081,8 @@
     },
     {
       "id": "create_connected:sequenced_pulse_generator",
-      "act": 2,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:shear_pin",
@@ -14294,6 +14283,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_commons:market_board",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_commons:market_stall",
       "act": 0,
       "change": "keep"
@@ -14342,6 +14336,16 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:bench_vise",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:drawing_bench",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:drive_pulley",
       "act": 3,
       "change": "recipe",
@@ -14356,6 +14360,11 @@
       "skill": "engineering",
       "level": 65,
       "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:shrine_altar",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "extendedwrenches:extended_wrench",
@@ -15327,11 +15336,8 @@
     },
     {
       "id": "petrolpark:shared/redstone_programmer",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "petrolpark:shared/rolling_pin",
@@ -15687,7 +15693,7 @@
     {
       "id": "petrolsparts:redstone_transmission",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 10,
       "station": "exile:workbench"

@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/pack_barrel_g1",
+  "textures": {
+    "side": "exile_core:block/crate/blossom_side",
+    "top": "exile_core:block/crate/blossom_top"
+  }
+}

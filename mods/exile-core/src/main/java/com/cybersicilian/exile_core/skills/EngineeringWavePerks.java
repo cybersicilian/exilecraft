@@ -87,7 +87,7 @@ public final class EngineeringWavePerks {
     /** Clockmaker: crafts a single-task wind-up Clockwork Automaton. */
     public static ItemStack makeAutomaton() {
         ItemStack bot = new ItemStack(Items.CLOCK);
-        bot.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.clockwork_automaton"));
+        bot.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.clockwork_automaton"));
         CustomData.update(DataComponents.CUSTOM_DATA, bot, tag -> tag.putBoolean(AUTOMATON_KEY, true));
         return bot;
     }
@@ -99,7 +99,7 @@ public final class EngineeringWavePerks {
     /** Blueprints: captures a machine room layout into a reusable Machine Blueprint. */
     public static ItemStack makeBlueprint(BlockPos origin, int machineCount) {
         ItemStack bp = new ItemStack(Items.PAPER);
-        bp.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.machine_blueprint"));
+        bp.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.machine_blueprint"));
         CustomData.update(DataComponents.CUSTOM_DATA, bp, tag -> {
             tag.putLong(BLUEPRINT_KEY, origin.asLong());
             tag.putInt("machines", machineCount);

@@ -81,7 +81,7 @@ public final class ConstructionCraftPerks {
     /** Master Builder: builds a bespoke masterwork furniture piece from carpentry parts. */
     public static ItemStack makeMasterwork() {
         ItemStack piece = new ItemStack(Items.BOOKSHELF);
-        piece.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.masterwork_furniture"));
+        piece.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.masterwork_furniture"));
         CustomData.update(DataComponents.CUSTOM_DATA, piece, tag -> tag.putBoolean(MASTERWORK_KEY, true));
         return piece;
     }
@@ -93,7 +93,7 @@ public final class ConstructionCraftPerks {
     /** One-Way Pane: silvers a glass pane so you see out while nobody sees in. */
     public static ItemStack makeOneWayPane(int count) {
         ItemStack pane = new ItemStack(Items.TINTED_GLASS, Math.max(1, count));
-        pane.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.one_way_pane"));
+        pane.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.one_way_pane"));
         CustomData.update(DataComponents.CUSTOM_DATA, pane, tag -> tag.putBoolean(ONE_WAY_KEY, true));
         return pane;
     }
@@ -133,12 +133,17 @@ public final class ConstructionCraftPerks {
         ItemStack held = p.getMainHandItem();
 
         // 1. Built-ins: sneak-use a chest/barrel into a bookshelf/plank wall to build a recessed built-in cupboard
-        if ((held.is(Items.CHEST) || held.is(Items.BARREL))
+        if ((held.is(net.neoforged.neoforge.common.Tags.Items.CHESTS_WOODEN) || held.is(net.neoforged.neoforge.common.Tags.Items.BARRELS_WOODEN))
                 && (state.is(Blocks.BOOKSHELF) || state.is(BlockTags.PLANKS)) && ExileSkills.has(p, BUILT_INS)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
+            // the cupboard is the store that went in (the pack's own chest or barrel, #3437)
+            BlockState cupboard = held.getItem() instanceof net.minecraft.world.item.BlockItem bi
+                    && bi.getBlock() instanceof com.cybersicilian.exile_core.storage.StorageBoxBlock
+                    ? bi.getBlock().defaultBlockState()
+                    : com.cybersicilian.exile_core.storage.StorageRegistry.BARRELS.get("oak").get().defaultBlockState();
             if (!p.getAbilities().instabuild) held.shrink(1);
-            level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+            level.setBlockAndUpdate(pos, cupboard);
             p.getPersistentData().putBoolean(BUILT_IN_KEY, true);
             level.playSound(null, pos, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.8F, 1.1F);
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 4.0, "built_ins");

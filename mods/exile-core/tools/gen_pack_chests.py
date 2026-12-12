@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""The pack's chest and barrel for every crate wood (#3437, docs/plans/graded-storage-and-hearths.md § 2).
+
+    python3 mods/exile-core/tools/gen_pack_chests.py
+
+Ian, 2026-12-12: "Chests should have a model". Every wood with an Exile Core crate gets `<wood>_chest` and
+`<wood>_barrel`. Both are drawn in the crate's own boards (the wood's `<wood>_crate` model names its side and top
+textures), so no new wood textures are made; their fittings show the grade (StorageGrade, #3436):
+
+    grade 0 Rough       cordage lashing           (exile_core:block/twine)
+    grade 1 Plain       wooden pegs and hoops     (the wood's own boards)
+    grade 2 Fine        copper corners and hoops  (minecraft:block/copper_block)
+    grade 3 Superior    iron bands                (minecraft:block/iron_block)
+    grade 4 Masterwork  brass fittings and hasp   (exile_core:block/works/brass)
+
+Writes, under mods/exile-core/src/main/resources: five chest body templates, the lid and item templates, five barrel
+templates; per wood the blockstates, body models (one per grade), the chest's lid (a moving part,
+models/block/works/<wood>_chest_lid.json, drawn by part/client CoreWorks), item models, loot tables, recipes (behind the
+crate recipe's own neoforge conditions), lang names, and the tags exile_core:pack_chests / pack_barrels (block and
+item), c:chests/wooden, c:barrels/wooden, minecraft:mineable/axe. Idempotent.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(os.path.dirname(HERE), "src/main/resources")
+A = os.path.join(RES, "assets/exile_core")
+D = os.path.join(RES, "data")
+NS = "exile_core"
+SKIP = {"ammo", "work", "find"}  # ammo_crate, work_crate and the find crate are not wood crates
+
+FIT = {0: "exile_core:block/twine", 1: None, 2: "minecraft:block/copper_block", 3: "minecraft:block/iron_block",
+       4: "exile_core:block/works/brass"}
+
+
+def write(path: str, data) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    text = json.dumps(data, indent=2) + "\n" if not isinstance(data, str) else data
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def uv(face: str, f, t):
+    x1, y1, z1 = f
+    x2, y2, z2 = t
+    if face in ("north", "south"):
+        return [x1, 16 - y2, x2, 16 - y1]
+    if face in ("east", "west"):
+        return [z1, 16 - y2, z2, 16 - y1]
+    return [x1, z1, x2, z2]
+
+
+def box(f, t, tex, faces=("north", "south", "east", "west", "up", "down"), uvtex=None):
+    return {"from": list(f), "to": list(t),
+            "faces": {fc: {"uv": uv(fc, f, t), "texture": tex} for fc in faces}}
+
+
+SIDES = ("north", "south", "east", "west")
+
+
+def ring(y1, y2, lo, hi, tex):
+    """A band round a box from lo to hi on x and z, standing a hair proud of it."""
+    return box((lo, y1, lo), (hi, y2, hi), tex, SIDES)
+
+
+def chest_body(grade: int) -> dict:
+    els = [box((1, 0, 1), (15, 10, 15), "#side", ("north", "south", "east", "west", "down")),
+           box((1, 9.99, 1), (15, 10, 15), "#top", ("up",))]
+    fit = "#fit"
+    if grade == 0:  # cordage lashed round twice
+        els += [ring(2, 3, 0.9, 15.1, fit), ring(7, 8, 0.9, 15.1, fit)]
+    elif grade == 1:  # pegged: four pegs in the front boards
+        for x in (2.5, 12.5):
+            for y in (2.5, 7.5):
+                els.append(box((x, y, 0.6), (x + 1, y + 1, 1), "#top", ("north", "east", "west", "up", "down")))
+    else:  # metal corners
+        for x, z in ((0.75, 0.75), (13.75, 0.75), (0.75, 13.75), (13.75, 13.75)):
+            els.append(box((x, 0, z), (x + 1.5, 10, z + 1.5), fit, SIDES + ("up",)))
+        if grade >= 3:  # banded
+            els.append(ring(4, 5, 0.9, 15.1, fit))
+        if grade == 4:  # a hasp on the front
+            els.append(box((6.5, 6, 0.5), (9.5, 10, 1), fit, ("north", "east", "west", "up", "down")))
+    return {"parent": "minecraft:block/block", "textures": {"particle": "#side"}, "elements": els}
+
+
+LID = [box((1, 10, 1), (15, 14, 15), "#side", ("north", "south", "east", "west", "down")),
+       box((1, 10, 1), (15, 14, 15), "#top", ("up",))]
+
+
+def barrel(grade: int) -> dict:
+    els = [box((2, 0, 2), (14, 16, 14), "#side", SIDES), box((2, 0, 2), (14, 16, 14), "#top", ("up", "down"))]
+    fit = "#fit" if FIT[grade] else "#top"
+    ys = [(2, 3), (13, 14)] + ([(7.5, 8.5)] if grade >= 3 else [])
+    els += [ring(a, b, 1.8, 14.2, fit) for a, b in ys]
+    if grade == 4:  # a brass bung plate
+        els.append(box((6.5, 6, 1.6), (9.5, 10, 2), fit, ("north", "east", "west", "up", "down")))
+    return {"parent": "minecraft:block/block", "textures": {"particle": "#side"}, "elements": els}
+
+
+def crate_woods() -> list[str]:
+    out = []
+    for name in sorted(os.listdir(os.path.join(A, "blockstates"))):
+        m = re.fullmatch(r"(.+)_crate\.json", name)
+        if m and m.group(1) not in SKIP:
+            out.append(m.group(1))
+    return out
+
+
+def main() -> None:
+    lang_path = os.path.join(A, "lang/en_us.json")
+    lang = json.load(open(lang_path))
+    for g in range(5):
+        write(os.path.join(A, f"models/block/pack_chest_g{g}.json"), chest_body(g))
+        write(os.path.join(A, f"models/block/pack_barrel_g{g}.json"), barrel(g))
+    write(os.path.join(A, "models/block/pack_chest_lid.json"),
+          {"parent": "minecraft:block/block", "textures": {"particle": "#side"}, "elements": LID})
+    item = chest_body(1)
+    item["elements"] = item["elements"] + LID
+    write(os.path.join(A, "models/block/pack_chest_item.json"), item)
+
+    woods = crate_woods()
+    tags = {"chest": [], "barrel": []}
+    new_lang = {}
+    for w in woods:
+        crate = json.load(open(os.path.join(A, f"models/block/{w}_crate.json")))
+        side, top = crate["textures"]["side"], crate["textures"]["top"]
+        recipe_path = os.path.join(D, NS, "recipe", f"{w}_crate.json")
+        crate_recipe = json.load(open(recipe_path)) if os.path.exists(recipe_path) else None
+        for kind in ("chest", "barrel"):
+            block = f"{w}_{kind}"
+            tags[kind].append(f"{NS}:{block}")
+            for g in range(5):
+                tex = {"side": side, "top": top}
+                if FIT[g]:
+                    tex["fit"] = FIT[g]
+                write(os.path.join(A, f"models/block/{block}_g{g}.json"),
+                      {"parent": f"{NS}:block/pack_{kind}_g{g}", "textures": tex})
+            if kind == "chest":
+                write(os.path.join(A, f"models/block/works/{block}_lid.json"),
+                      {"parent": f"{NS}:block/pack_chest_lid", "textures": {"side": side, "top": top}})
+                write(os.path.join(A, f"models/item/{block}.json"),
+                      {"parent": f"{NS}:block/pack_chest_item", "textures": {"side": side, "top": top}})
+                rot = {"north": 0, "east": 90, "south": 180, "west": 270}
+                variants = {f"facing={f},grade={g}": ({"model": f"{NS}:block/{block}_g{g}", "y": r} if r else
+                                                      {"model": f"{NS}:block/{block}_g{g}"})
+                            for f, r in rot.items() for g in range(5)}
+            else:
+                write(os.path.join(A, f"models/item/{block}.json"), {"parent": f"{NS}:block/{block}_g1"})
+                variants = {f"grade={g}": {"model": f"{NS}:block/{block}_g{g}"} for g in range(5)}
+            write(os.path.join(A, f"blockstates/{block}.json"), {"variants": variants})
+            write(os.path.join(D, NS, "loot_table/blocks", f"{block}.json"), {
+                "type": "minecraft:block",
+                "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{block}"}],
+                           "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+                "random_sequence": f"{NS}:blocks/{block}"})
+            if crate_recipe:
+                planks = crate_recipe["key"]["P"]
+                r = {}
+                if "neoforge:conditions" in crate_recipe:
+                    r["neoforge:conditions"] = crate_recipe["neoforge:conditions"]
+                pattern = ["PIP", "P P", "PPP"] if kind == "chest" else ["PIP", "P P", "PIP"]
+                r.update({"type": "minecraft:crafting_shaped", "category": "misc", "group": f"{NS}:{kind}",
+                          "pattern": pattern, "key": {"P": planks, "I": {"tag": "c:ingots/copper"}},
+                          "result": {"id": f"{NS}:{block}", "count": 1}})
+                write(os.path.join(D, NS, "recipe", f"{block}.json"), r)
+            crate_name = lang.get(f"block.{NS}.{w}_crate")
+            if crate_name:
+                new_lang[f"block.{NS}.{block}"] = re.sub(r"Crate$", kind.capitalize(), crate_name)
+
+    for kind, ids in tags.items():
+        for reg in ("block", "item"):
+            write(os.path.join(D, NS, f"tags/{reg}/pack_{kind}s.json"), {"replace": False, "values": ids})
+            write(os.path.join(D, "c", f"tags/{reg}/{kind}s/wooden.json"),
+                  {"replace": False, "values": [f"#{NS}:pack_{kind}s"]})
+            write(os.path.join(D, "c", f"tags/{reg}/{kind}s.json"),
+                  {"replace": False, "values": [f"#c:{kind}s/wooden"]})
+
+    axe_path = os.path.join(D, "minecraft/tags/block/mineable/axe.json")
+    axe = json.load(open(axe_path))
+    for ref in ("#exile_core:pack_chests", "#exile_core:pack_barrels"):
+        if ref not in axe["values"]:
+            axe["values"].append(ref)
+    write(axe_path, axe)
+
+    # lang: add the names after the crates', keeping the file's order and two-space layout
+    lang.update({k: v for k, v in new_lang.items()})
+    write(lang_path, json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
+    print(f"{len(woods)} woods: {len(woods) * 2} blocks")
+
+
+if __name__ == "__main__":
+    main()

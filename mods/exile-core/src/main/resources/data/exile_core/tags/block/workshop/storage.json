@@ -66,6 +66,8 @@
     {
       "id": "culturaldelights:beanstalk_cabinet",
       "required": false
-    }
+    },
+    "#exile_core:pack_chests",
+    "#exile_core:pack_barrels"
   ]
 }

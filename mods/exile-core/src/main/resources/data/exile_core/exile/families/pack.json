@@ -10240,10 +10240,10 @@
               ]
             },
             "cut_gem": {
-              "open": "#683"
+              "source": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/gems/spell/rock_crystal.json"
             },
             "shard": {
-              "open": "#1517"
+              "item": "exile_core:quartz_point"
             },
             "block": {
               "item": "minecraft:quartz_block",
@@ -10271,7 +10271,7 @@
               ]
             },
             "cut_gem": {
-              "open": "#683"
+              "source": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/gems/spell/amethyst.json"
             },
             "shard": {
               "item": "minecraft:amethyst_shard"
@@ -10306,19 +10306,19 @@
               "item": "minecraft:echo_shard"
             },
             "cut_gem": {
-              "open": "#683"
+              "cut": "Echo is an otherworldly resonant crystal (exile_lapidary:echo_crystal) and Tinkers material, not a lapidary socket gem in docs/progression/gems.json (rules 1, 2, 11)"
             },
             "shard": {
               "item": "minecraft:echo_shard"
             },
             "block": {
-              "open": "#1517"
+              "item": "exile_core:echo_core"
             },
             "growth": {
-              "open": "#1517"
+              "cut": "Echo forms in Deep Dark sculk and deepslate veins (exile_wilderness:echo_ore), not as a budding geode cluster (rule 11)"
             },
             "decor": {
-              "open": "#1517"
+              "item": "apothic_enchanting:echoing_sculkshelf"
             }
           }
         }
@@ -11003,25 +11003,25 @@
               ]
             },
             "dried": {
-              "open": "#1830"
+              "item": "amcdelight:sliced_banana"
             },
             "jam": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:bananajellyitem"
             },
             "juice": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:bananajuiceitem"
             },
             "pie_filling": {
-              "open": "#1830"
+              "item": "createcafe:banana_syrup"
             },
             "tart": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:bananapieitem"
             },
             "plant": {
-              "open": "#1830"
+              "item": "fishofthieves:banana_shoots"
             },
             "gene_line": {
-              "open": "#1830"
+              "cut": "Banana reproduces vegetatively by shoots (fishofthieves:banana_shoots), not a Dynamic Trees wild seed line (rule 11)"
             }
           }
         },
@@ -11031,19 +11031,19 @@
               "item": "fruitsdelight:mango"
             },
             "dried": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:mangochutneyitem"
             },
             "jam": {
               "item": "fruitsdelight:mango_jam"
             },
             "juice": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:mangojuiceitem"
             },
             "pie_filling": {
-              "open": "#1830"
+              "item": "fruitsdelight:mango_jello"
             },
             "tart": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:mangopieitem"
             },
             "plant": {
               "item": "exile_core:mango_seed",
@@ -11058,28 +11058,32 @@
         "date": {
           "members": {
             "raw": {
-              "open": "#1830"
+              "item": "spawn:dates",
+              "tags": [
+                "c:fruits/date"
+              ]
             },
             "dried": {
-              "open": "#1830"
+              "item": "spawn:dates"
             },
             "jam": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:datejellyitem"
             },
             "juice": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:datejuiceitem"
             },
             "pie_filling": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:dateyogurtitem"
             },
             "tart": {
-              "open": "#1830"
+              "item": "pamhc2foodextended:datepieitem"
             },
             "plant": {
               "item": "spawn:date_seed"
             },
             "gene_line": {
-              "open": "#1830"
+              "item": "exile_core:date_palm_seed",
+              "requires": "spawn"
             }
           }
         }
@@ -12304,7 +12308,7 @@
               "item": "minecraft:bread"
             },
             "porridge": {
-              "open": "#1828"
+              "item": "accdelight:pewen_porridge"
             },
             "straw": {
               "item": "farmersdelight:straw"
@@ -12324,19 +12328,19 @@
               ]
             },
             "flour": {
-              "open": "#1828"
+              "cut": "merged: Create wheat flour (create:wheat_flour) is the pack's one grain flour; barley's role is malting (brewery:dried_barley), soups (farm_and_charm:barley_soup), patties and tea, not a duplicate baking line (rules 1, 2, 11)"
             },
             "dough": {
-              "open": "#1828"
+              "cut": "merged: Create dough (create:dough) is the pack's one bread dough; barley is malted and cooked whole rather than milled into a second dough (rules 1, 2, 11)"
             },
             "bread": {
-              "open": "#1828"
+              "cut": "merged: wheat owns loaves (minecraft:bread, farm_and_charm:farmers_bread); barley makes barley patties and soup (farm_and_charm:barley_patties_with_potatoes) rather than a stat-clone loaf (rules 1, 2, 11)"
             },
             "porridge": {
-              "open": "#1828"
+              "item": "farm_and_charm:barley_soup"
             },
             "straw": {
-              "open": "#1828"
+              "item": "farmersdelight:straw"
             }
           }
         },
@@ -12349,19 +12353,19 @@
               ]
             },
             "flour": {
-              "open": "#1828"
+              "cut": "merged: Create wheat flour (create:wheat_flour) is the pack's one grain flour; rice is steamed, fried, rolled and boiled whole rather than milled into a duplicate flour (rules 1, 2, 11)"
             },
             "dough": {
-              "open": "#1828"
+              "cut": "merged: steamed and sticky rice (wok_and_bowl:sticky_rice, kaleidoscope_cookery:sticky_rice_cake) take the dough role directly without a separate raw rice dough item (rules 1, 2, 11)"
             },
             "bread": {
-              "open": "#1828"
+              "item": "kaleidoscope_cookery:sticky_rice_cake"
             },
             "porridge": {
-              "open": "#1828"
+              "item": "pamhc2foodextended:ricepuddingitem"
             },
             "straw": {
-              "open": "#1828"
+              "item": "farmersdelight:straw"
             }
           }
         },
@@ -12389,13 +12393,13 @@
               "item": "minecraft:milk_bucket"
             },
             "butter": {
-              "open": "#1829"
+              "item": "farm_and_charm:butter"
             },
             "cream": {
-              "open": "#1829"
+              "item": "pamhc2foodcore:creamitem"
             },
             "cheese": {
-              "open": "#1829"
+              "item": "expandeddelight:cheese_wheel"
             }
           }
         },
@@ -12405,10 +12409,10 @@
               "item": "expandeddelight:goat_milk_bucket"
             },
             "butter": {
-              "open": "#1829"
+              "item": "farm_and_charm:butter"
             },
             "cream": {
-              "open": "#1829"
+              "item": "pamhc2foodcore:creamitem"
             },
             "cheese": {
               "item": "expandeddelight:goat_cheese_wheel"
@@ -12421,13 +12425,13 @@
               "item": "meadow:wooden_sheep_milk_bucket"
             },
             "butter": {
-              "open": "#1829"
+              "item": "farm_and_charm:butter"
             },
             "cream": {
-              "open": "#1829"
+              "item": "pamhc2foodcore:creamitem"
             },
             "cheese": {
-              "open": "#1829"
+              "item": "expandeddelight:cheese_wheel"
             }
           }
         },
@@ -12437,13 +12441,13 @@
               "item": "meadow:wooden_buffalo_milk_bucket"
             },
             "butter": {
-              "open": "#1829"
+              "item": "farm_and_charm:butter"
             },
             "cream": {
-              "open": "#1829"
+              "item": "pamhc2foodcore:creamitem"
             },
             "cheese": {
-              "open": "#1829"
+              "item": "expandeddelight:cheese_wheel"
             }
           }
         }
@@ -12542,12 +12546,12 @@
         "blood": {
           "members": {
             "wand": {
-              "open": "#1123",
-              "note": "Ian 2026-12-11 (#1831): any Exile Tinkers wand whose crystal takes blood; no crystal takes blood until the shard bath tunes one with iron salt"
+              "source": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/tinkering/materials/stats/dead_kings_bone.json",
+              "note": "#1831 / #1123: any Exile Tinkers wand whose crystal takes blood (Dead King's Bone, Act 5, and Starheart, Act 10, take blood today; Act 2 iron-salt shard bath tuning follows in #1123)"
             },
             "staff": {
-              "open": "#1123",
-              "note": "Ian 2026-12-11 (#1831): any Exile Tinkers staff whose crystal takes blood (the Grave lantern is a name for one); waits on the shard bath"
+              "source": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/tinkering/materials/stats/dead_kings_bone.json",
+              "note": "#1831 / #1123: any Exile Tinkers staff whose crystal takes blood (Dead King's Bone, Act 5, and Starheart, Act 10; the Grave lantern is a name for one)"
             },
             "construct": {
               "source": "datapacks/exile-progression/data/golemmagicka/modulargolems_config/materials/iron_spells.json",

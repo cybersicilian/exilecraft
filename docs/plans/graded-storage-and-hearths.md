@@ -8,7 +8,7 @@ Ian, 2026-12-12, after the vanilla-block audit (thread "Check which vanilla bloc
   have, etc." His card: **small size steps plus a trait** per grade (not size alone, not traits alone).
 - "Chests should have a model, furnaces should be a multiblock, even basic ones, etc."
 
-Status: design, defaults chosen by the agent where Ian gave no word (marked *default*). Nothing here is built yet.
+Status: written 2026-12-12 (Ian: "compile it all"), defaults chosen by the agent where Ian gave no word (marked *default*). Code: `storage/StorageGrade`, `storage/PackChestBlock`, `storage/PackBarrelBlock`, `world/Hearths`, `mods/exile-core/tools/gen_pack_chests.py`.
 
 ## Where the audit left things
 
@@ -39,11 +39,12 @@ Each grade adds a **small size step and one trait**, cumulative:
 | Superior | base + 3 steps | **Faced** | The front shows what it holds most of (a display entity, `storage/ShownThings`), so a wall of them reads at a glance without opening. |
 | Masterwork | base + 4 steps | **Carried** | Breaks into its item with its contents inside, as the hide sack does: the only way to move a full chest. |
 
-A step is 1 slot for the small containers (basket, hide sack, crate) and 2 for the chest and barrel (*default*).
-Locks are not a trait: any container already takes a lock (#1431).
+A step is 1 slot for the small containers (basket, hide sack, crate) and 2 for stores of nine or more (chest,
+barrel, bound chest) (*default*). Locks are not a trait: any container already takes a lock (#1431).
 
-The base sizes keep "storage is a premium": basket 3, hide sack 4, crate 6, the pack chest 9, the barrel 9. A
-Masterwork crate is 10 and a Masterwork chest 17, still under a vanilla chest's 27. More room comes from stockpiles,
+A container's registered size is its **Plain** size, so every store made before this keeps its slots: basket 3, hide
+sack 4, crate 6, bound chest 9, pack chest 11, barrel 13; Rough is one step less. A Masterwork crate is 9 and a
+Masterwork chest 17, still under a vanilla chest's 27. More room comes from stockpiles,
 storehouses, drawers (Act 3) and cells (Act 7), as before.
 
 **Verbs, not numbers.** The size steps are numbers on purpose (Ian's card), so they stay small and capped; each grade
@@ -61,13 +62,18 @@ as items-only stores; structures already turn theirs into finds or fixtures.
 - **Chest** (`exile_core:<wood>_chest`, every wood, logical completion). Act 1, carpentry bench, Construction 5. Its
   own model, not the vanilla box: a plank chest whose fittings show its grade: cordage lashing (Rough), pegged lid
   (Plain), copper corners (Fine), iron bands (Superior), brass fittings and a carved lid (Masterwork). The lid opens
-  (a block-entity renderer, like the vanilla lid swing). Items only, 9 slots base.
+  as you come near (a moving part, like the ammo crate's lid). Items only, Rough 9 to Masterwork 17.
 - **Barrel** (`exile_core:<wood>_barrel`, every wood). Act 1, cooper's work at the carpentry bench. Its verb is
-  **bulk of one kind** (*default*): it holds a single kind of item, and each slot holds twice the item's stack. A
-  barrel of arrows, flour or nails, not a second chest. Hoops show the grade the same way.
+  **bulk of one kind** (*default*): it holds a single kind of item, and so a few more slots of it than a chest of its
+  grade (Rough 11 to Masterwork 19). A barrel of arrows, flour or nails, not a second chest. (A slot can't hold past
+  99 in 1.21, so "twice a stack per slot" was not possible.) Hoops show the grade the same way.
 - **Rigged chest** replaces the trapped chest: a tripwire hook sneak-used on any pack chest rigs it, and opening it
   sends the wire signal (the pack's Terraria-style wiring). One chest, one extra verb, no second block.
-- Other mods' chests follow: `ars_nouveau:archwood_chest` becomes the archwood wood of our chest; `framedblocks:framed_chest`
+- **In the world** nothing changes for loot: a chest a structure places is a find (#3322), the pack's chests too
+  (`#exile_core:finds/from`). Builders and town work that placed a vanilla barrel as a working store (a yard's barrel,
+  the built-in cupboard perk) place the pack's barrel, and perks that read a chest or barrel read `#c:chests/wooden`
+  and `#c:barrels/wooden`. Rooms count the pack's chests and barrels as storage and a hearth as a stove.
+- Other mods' chests follow (*not yet*): `ars_nouveau:archwood_chest` becomes the archwood wood of our chest; `framedblocks:framed_chest`
   stays a framed look of it; Tinkers' part/cast chests keep their one-kind jobs. Listed in the ledger rows.
 
 Art: block textures follow `tools/textures/README.md`; the item icons follow docs/sprite-style.md.
@@ -78,11 +84,10 @@ Ian: "even basic ones". The kiln hatch chamber and the bloomery shaft already ar
 
 | Block | Today | Becomes |
 | --- | --- | --- |
-| `exile_core:pit_kiln` (Act 0) | one block on the ground | **Dug pit kiln**: the same pieces, but it only lights set in a pit one block deep with earth or stone on all four sides below grade (a 3x3 dig). Nothing new to craft; the ground is the furnace. |
-| Kitchen ovens: `farm_and_charm:stove` and its eleven Candlelight looks, `culturaldelights:oven`, `farmersdelight:stove` | single blocks | **Hearth**: the stove or oven is the mouth of a small masonry chamber (1x1x1 to 3x3x2 inside, `#exile_core:kiln_walls`) with a flue rising at least two blocks to open air. Formed the way the built kiln forms (`KilnForm`, generator `tools/multiblocks/gen_kiln_bloomery.py`); unformed, it never lights. Structures stamp the hearth where they now place a stove. |
-| `smoker:smoking_station` | single block | **Smokehouse**: the station under a hood of two blocks of walls with a flue; the smoke must rise through the hood. |
+| `exile_core:pit_kiln` (Act 0) | already a formed pit | It lights only lined on every side but its top with sturdy, unburnable blocks (`PitKilnBlock.lined`, #2677), and dust puffs where the lining is missing. Nothing to change. |
+| Kitchen ovens and the smoking station: `farm_and_charm:stove` and its eleven Candlelight looks, `culturaldelights:oven`, `farmersdelight:stove`, `smoker:smoking_station` (`#exile_core:hearths`) | single blocks | **Hearth** (`world/Hearths`): the stove is the mouth, backed by a chimney breast of masonry (`#exile_core:hearth_masonry`: the kiln walls, dressed stone, walls): the block behind it and two more above. A stove against a brick or stone wall already has one. Unformed, using it does nothing but puff dust where the breast is missing; breaking a breast block puts out the stoves it served. Structures stamp a brick breast behind every stove and smoking station they place (`structure_rewrites/stations.json`). *Default*: a breast, not a closed chamber, so the tables beside a stove in the kitchen stamps keep their places. |
 | `twilightforest:cinder_furnace` | a furnace on the fuel table | Retired with `#exile_core:retired_furnaces` (an obvious leftover; done in this change). |
-| `lilis_pottery:kiln` | glazed decor pottery | Retired into the built kiln, which already fires glazes (*default*; closes the open call on it). |
+| `lilis_pottery:kiln` | glazed decor pottery | Retired with `#exile_core:retired_furnaces` into the built kiln, which already fires glazes (*default*). |
 
 Exempt: the **campfire** (a fire, not a furnace; Act 0 cooking and the crucible's heat) and the **crucible**, which
 already stands on a fire as a two-block stack. Powered machines (Oritech, Create, TFMG, IE, the Tinkers smeltery) are
@@ -96,6 +101,6 @@ benches, mason and loom tables, arcana and alchemy benches). Any new heat statio
 - #3436 graded storage: the grade component, `StorageBoxBlock` slots by grade, the four traits, ladder for containers.
 - #3437 the pack chest, barrel and rigged chest: blocks per wood, models, recipes, ledger rows, vanilla cuts and tag
   swaps.
-- #3438 furnace multiblocks: dug pit kiln, hearth, smokehouse; structure stamps; retire the leftovers.
+- #3438 furnace multiblocks: the hearth for stoves, ovens and the smoking station; structure stamps; retire the leftovers.
 
 Issues are linked from HANDOFF.md.

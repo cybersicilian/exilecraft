@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/pack_chest_lid",
+  "textures": {
+    "side": "exile_core:block/birch_crate_side",
+    "top": "exile_core:block/birch_crate_top"
+  }
+}
