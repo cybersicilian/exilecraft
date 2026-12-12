@@ -23,7 +23,7 @@ class ChainReadoutTest {
     @Test
     void breadMadeWithNoneEatenShowsSurplus() {
         CommodityRegistry goods = new CommodityRegistry();
-        goods.register(new Commodity("bread", 4, 0.0, false, Tier.HAMLET));
+        goods.add(new Commodity("bread", 4, 0.0, false, Tier.HAMLET));
         Map<String, Profession> jobs = Map.of(
                 "baker", new Profession("baker", RoomType.KITCHEN, "bread", 3.0, Map.of(), "cooking"));
 
@@ -45,7 +45,7 @@ class ChainReadoutTest {
     @Test
     void townLackingClothShowsOpenTrade() {
         CommodityRegistry goods = new CommodityRegistry();
-        goods.register(new Commodity("cloth", 8, 1.0, false, Tier.HAMLET));
+        goods.add(new Commodity("cloth", 8, 1.0, false, Tier.HAMLET));
         Map<String, Profession> jobs = Map.of(
                 "weaver", new Profession("weaver", RoomType.WORKSHOP, "cloth", 2.0, Map.of(), "tailoring"));
 
