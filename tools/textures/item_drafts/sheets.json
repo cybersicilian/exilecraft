@@ -1830,5 +1830,14 @@
     {"exile_tinkers:item/heal_clip": ["banana", "ash", "caterpillar_green", "sunwort"]},
     {"exile_tinkers:item/subsistence": ["sunwort", "beaten_gold", "bee_fuzz"]},
     {"exile_tinkers:item/tongs": ["ash", "deepslate"]}
+  ]},
+  "standins_11": {"grid": [5, 4], "cells": [
+    {"exile_tinkers:item/desperado": ["gold", "rat_tooth"]},
+    {"exile_tinkers:item/fair_means": ["ash"]},
+    {"exile_tinkers:item/field_doctor": ["linen", "sulfuric_acid"]},
+    {"exile_tinkers:item/firefly": ["honey", "starfish_skin", "gold"]},
+    {"exile_tinkers:item/fourth_times_the_charm": ["beaten_gold", "caterpillar_green"]},
+    {"exile_tinkers:item/high_impact_reserves": ["ash", "ant_shell"]},
+    {"exile_tinkers:item/magnificent_howl": ["raw_clay", "anorthosite", "parchment", "lizard_throat"]}
   ]}
 }
