@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/polonium"
+    },
+    {
+      "tag": "c:ingots/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:pobe_initiator",
+    "count": 1
+  }
+}

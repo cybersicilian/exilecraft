@@ -40,6 +40,8 @@ public final class HbmClient {
     /** The RBMK console's gauge and keypad draw their figures on their faces (#2525). */
     private static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(RbmkRegistry.DISPLAY_BE.get(), DisplayRenderer::new);
+        // the mushroom cloud draws itself as particles (#3400)
+        e.registerEntityRenderer(com.hbm.ntm.nuke.NukeRegistry.MUSHROOM_CLOUD.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
     private static void bucketTints(RegisterColorHandlersEvent.Item e) {

@@ -64,3 +64,10 @@ nuclearscience,nuclearscience:plutonium239,Plutonium-239,item,0,Not offered,,,,m
 nuclearscience,nuclearscience:geigercounter,Geiger Counter,item,0,Not offered,,,,merge,datapack,exile_core:geiger_counter,One Geiger counter: Exile Core's (#1033)
 electrodynamics,electrodynamics:*,Electrodynamics (library),item,0,Not offered,,,,hide,config,,"Required by Nuclear Science; a library only (Ian, 2026-12-08). Its machines, wires, ores and tools are cut by Create, Oritech, IE and TFMG; its worldgen is off (the globe's ore table)"
 voltaic,voltaic:*,Voltaic (library),item,0,Not offered,,,,hide,none,,API under Electrodynamics and Nuclear Science
+hbm,hbm:nuke_gun_type,Gun-Type Bomb,block,8,"Steel, lead and TNT",,engineering,55,keep,fork,,"verb: crater (#3400, slice 5b of #2527): load an HEU slug, turn the arming key, 30 s countdown with a siren heard within three radii and an outline glowing through walls; a 40-radius crater, fallout into the land. Alex's Caves' nuclear bomb merges into it. GameTest hbm NukeDeviceGameTest"
+hbm,hbm:nuke_implosion,Implosion Bomb,block,8,"Steel, lead and TNT",,engineering,55,keep,fork,,"verb: crater (#3400): a plutonium pit for its core, armed as the gun-type; the smaller core cuts the bigger crater (48)"
+hbm,hbm:heu_slug,HEU Slug,item,8,Four weapons-grade uranium round a steel ingot,,engineering,55,keep,fork,,verb: the gun-type bomb's core (#3400)
+hbm,hbm:pobe_initiator,Po-Be Initiator,item,8,Polonium and beryllium,,engineering,55,keep,fork,,verb: starts an implosion core (#3400); polonium from the RBMK outgasser
+hbm,hbm:plutonium_pit,Plutonium Pit,item,8,"Four plutonium round a Po-Be initiator, in four TNT shaped charges",,engineering,55,keep,fork,,verb: the implosion bomb's core (#3400)
+hbm,hbm:arming_key,Arming Key,item,8,"A steel ingot, an iron nugget and a tripwire hook",,engineering,55,keep,fork,,"verb: arm (#3400): the second of arming's two steps; sneak-turned during the countdown, it disarms"
+hbm,hbm:mushroom_cloud,Mushroom Cloud,mob,8,rises over a detonation,,,,keep,fork,,"verb: shows a strike (#3400): particles on a budget with a level of detail; past tracking range only the flash"

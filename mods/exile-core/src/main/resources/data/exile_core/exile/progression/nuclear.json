@@ -3604,6 +3604,13 @@
       "change": "hide"
     },
     {
+      "id": "hbm:arming_key",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
       "id": "hbm:depleted_uranium",
       "act": 8,
       "change": "keep",
@@ -3616,6 +3623,13 @@
       "act": 8,
       "change": "keep",
       "station": "create:crushing_wheel"
+    },
+    {
+      "id": "hbm:heu_slug",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
     },
     {
       "id": "hbm:hydrogen_fluoride_bucket",
@@ -3633,7 +3647,26 @@
       "level": 55
     },
     {
+      "id": "hbm:mushroom_cloud",
+      "act": 8,
+      "change": "keep"
+    },
+    {
       "id": "hbm:nuclear_waste",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:nuke_gun_type",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:nuke_implosion",
       "act": 8,
       "change": "keep",
       "skill": "engineering",
@@ -3655,6 +3688,20 @@
     },
     {
       "id": "hbm:plutonium_238",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:plutonium_pit",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
+      "id": "hbm:pobe_initiator",
       "act": 8,
       "change": "keep",
       "skill": "engineering",
