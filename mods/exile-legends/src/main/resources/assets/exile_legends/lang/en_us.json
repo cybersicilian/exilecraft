@@ -686,5 +686,8 @@
   "exile_legends.letter.realm.plot.from.taster_ill": "The Kitchen Steward",
   "exile_legends.letter.realm.claim.title": "A Parchment of Claim",
   "exile_legends.letter.realm.claim.from": "Your Chancellor",
-  "exile_legends.letter.realm.claim.body": "The deeds are sealed: your house now holds a claim upon %s. Turn the page to press it or bide your time."
+  "exile_legends.letter.realm.claim.body": "The deeds are sealed: your house now holds a claim upon %s. Turn the page to press it or bide your time.",
+  "entity.exile_legends.winter_giant": "Winter Giant",
+  "exile_legends.bestiary.winter_giant.lore": "A towering frost-bound giant stirred when winter settles hard across its hemisphere. Townsfolk hear its heavy tread across frozen fields long before the outer palisade splinters.",
+  "exile_legends.bestiary.winter_giant.behaviour": "Walks once per local winter in each hemisphere toward the largest settlement in range and smashes built walls along its stride."
 }

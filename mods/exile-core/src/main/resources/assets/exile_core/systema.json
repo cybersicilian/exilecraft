@@ -3336,6 +3336,12 @@
       "Saccharozoa",
       "Confectiformes",
       "Zingiberanthropidae"
+    ],
+    "Brumagigas": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Gigantidae"
     ]
   },
   "entities": {
@@ -4895,7 +4901,8 @@
     "wildernature:squirrel": "Sciurus vulgaris",
     "wildernature:swift_fox": "Vulpes velox",
     "wildernature:termite": "Macrotermes bellicosus",
-    "wildernature:turkey": "Meleagris gallopavo"
+    "wildernature:turkey": "Meleagris gallopavo",
+    "exile_legends:winter_giant": "Brumagigas glacialis"
   },
   "items": {
     "aether:aechor_petal": "Aechoria venenata",

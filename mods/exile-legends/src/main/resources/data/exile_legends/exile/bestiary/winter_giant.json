@@ -1,0 +1,55 @@
+{
+  "entity": "exile_legends:winter_giant",
+  "kind": "monster",
+  "act": 3,
+  "acts": [
+    3,
+    10
+  ],
+  "role": "tank",
+  "level": 24,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "exile_legends:entities/winter_giant",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_legends.bestiary.winter_giant.lore",
+  "behaviour": "exile_legends.bestiary.winter_giant.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 4,
+      "reveals": [
+        "drops",
+        "weaknesses",
+        "resistances"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "behaviour",
+        "lore"
+      ]
+    }
+  ]
+}

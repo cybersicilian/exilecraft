@@ -1,0 +1,27 @@
+{
+  "_comment": "Winter Giant (#3381; docs/inspiration/2026-12-06-mobs-for-scaling.md § P11 & § 3 row 9): once per local winter in each hemisphere (docs/seasons.md), heralded by WinterGiants against the biggest winter settlement in range from Act 3 onward.",
+  "name": "Winter Giant",
+  "unlock": "boss/splinter_matriarch",
+  "when": "day",
+  "min_tier": 0,
+  "chance": 0.0,
+  "cooldown_days": 14,
+  "leader": {
+    "entity": "exile_legends:winter_giant",
+    "name": "Winter Giant",
+    "health": 1.0,
+    "points": 20
+  },
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "minecraft:stray",
+          "count": 2,
+          "points": 1,
+          "role": "breacher"
+        }
+      ]
+    }
+  ]
+}
