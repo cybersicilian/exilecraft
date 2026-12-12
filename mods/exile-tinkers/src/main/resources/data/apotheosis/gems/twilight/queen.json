@@ -102,6 +102,18 @@
                 "flawless": 3.0,
                 "perfect": 4.0
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_stat.channeling.cast_speed",
+            "gem_class": "apotheosis:boots",
+            "operation": "add_value",
+            "values": {
+                "flawed": 0.075,
+                "normal": 0.0975,
+                "flawless": 0.12,
+                "perfect": 0.15
+            }
         }
     ]
 }

@@ -44,6 +44,20 @@
         "flawless": 3,
         "perfect": 3
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.resilience.harm",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.012,
+        "chipped": 0.021,
+        "flawed": 0.03,
+        "normal": 0.039,
+        "flawless": 0.048,
+        "perfect": 0.06
+      }
     }
   ]
 }

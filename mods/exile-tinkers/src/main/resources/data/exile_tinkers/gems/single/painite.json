@@ -25,6 +25,18 @@
         "flawless": 0.096,
         "perfect": 0.12
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_hook.stamina_on_hit",
+      "operation": "add_value",
+      "values": {
+        "flawed": 2,
+        "normal": 3,
+        "flawless": 4,
+        "perfect": 4
+      }
     }
   ]
 }

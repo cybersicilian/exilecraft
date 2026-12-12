@@ -38,6 +38,20 @@
         "flawless": 0.16,
         "perfect": 0.2
       }
+    },
+    {
+      "type": "exile_tinkers:resonant",
+      "gem_class": "apotheosis:helmet",
+      "attribute": "exile_core:skill_level.alchemy",
+      "operation": "add_value",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 2,
+        "normal": 3,
+        "flawless": 4,
+        "perfect": 4
+      }
     }
   ]
 }

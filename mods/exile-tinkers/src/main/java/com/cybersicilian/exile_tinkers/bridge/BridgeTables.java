@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import dev.shadowsoffire.apotheosis.Apoth;
@@ -12,7 +13,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -74,14 +77,46 @@ public final class BridgeTables extends SimpleJsonResourceReloadListener {
         ExileTinkers.LOGGER.info("Bridge tables: {} rarity rows, {} category rows", rarities.size(), categories.size());
     }
 
-    /** The Apotheosis loot category a Tinkers tool counts as, or null when it has no row (or is not a Tinkers tool). */
+    /** The Apotheosis loot category a Tinkers item, firearm, prefab, or artefact counts as, or null when unmapped. */
     @Nullable
     public static LootCategory category(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable)) {
+        if (stack.isEmpty()) {
             return null;
         }
-        ResourceLocation category = categories.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        return category == null ? null : Apoth.BuiltInRegs.LOOT_CATEGORY.get(category);
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        ResourceLocation mapped = categories.get(id);
+        if (mapped != null) {
+            return Apoth.BuiltInRegs.LOOT_CATEGORY.get(mapped);
+        }
+        if (Gunsmith.adapter(stack).isPresent()) {
+            return Apoth.BuiltInRegs.LOOT_CATEGORY.get(ResourceLocation.fromNamespaceAndPath("apotheosis", "bow"));
+        }
+        if (!(stack.getItem() instanceof IModifiable)) {
+            return null;
+        }
+        return Apoth.BuiltInRegs.LOOT_CATEGORY.get(ResourceLocation.fromNamespaceAndPath("apotheosis", fallbackCategory(id.getPath(), stack)));
+    }
+
+    private static String fallbackCategory(String path, ItemStack stack) {
+        if (stack.getItem() instanceof ArmorItem armor) {
+            return switch (armor.getType()) {
+                case HELMET -> "helmet";
+                case CHESTPLATE, BODY -> "chestplate";
+                case LEGGINGS -> "leggings";
+                case BOOTS -> "boots";
+            };
+        }
+        if (path.contains("shield") || path.contains("bulwark")) return "shield";
+        if (path.contains("spear") || path.contains("javelin") || path.contains("trident") || path.contains("harpoon")) return "trident";
+        if (path.contains("bow") || path.contains("crossbow") || path.contains("repeater") || path.contains("sling")) return "bow";
+        if (stack.is(ItemTags.PICKAXES) || stack.is(ItemTags.SHOVELS) || stack.is(ItemTags.HOES)
+                || path.contains("pick") || path.contains("mattock") || path.contains("excavator") || path.contains("sledge")
+                || path.equals("saw") || path.equals("file") || path.equals("chisel") || path.equals("wire_cutters")
+                || path.equals("screwdriver") || path.equals("soft_mallet") || path.equals("fishing_rod")
+                || path.equals("flint_and_brick")) {
+            return "breaker";
+        }
+        return "melee_weapon";
     }
 
     /** The modifier for an Apotheosis rarity, or null when the rarity has no row. */

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.resist.Resistances;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -53,11 +54,20 @@ public final class Affinities {
 
     /** The share of a harm or a dose that lands on this player by their affinity and their allies'. */
     public static double share(ServerPlayer p, Resist r) {
-        if (r.dosed() && rung(p, r, IMMUNE)) return 0;
-        double share = 1 - ExileSkills.bonus(p, OF.get(r).stat());
-        for (Player ally : p.level().players()) {
-            if (ally != p && ally.isAlive() && NicheActs.real(ally) && ally.distanceTo(p) <= SHELTER_RANGE
-                    && rung((ServerPlayer) ally, r, SHELTER)) return share * SHELTERED;
+        return share((LivingEntity) p, r);
+    }
+
+    /** The share of a harm or dose that lands on any living creature by its affinity stat and (for players) allies. */
+    public static double share(LivingEntity e, Resist r) {
+        if (e == null) return 1.0;
+        if (NicheActs.real(e) && r.dosed() && rung((ServerPlayer) e, r, IMMUNE)) return 0;
+        double share = Math.max(0.1, 1.0 - Math.min(0.9, ExileSkills.bonus(e, OF.get(r).stat())));
+        if (NicheActs.real(e)) {
+            ServerPlayer p = (ServerPlayer) e;
+            for (Player ally : p.level().players()) {
+                if (ally != p && ally.isAlive() && NicheActs.real(ally) && ally.distanceTo(p) <= SHELTER_RANGE
+                        && rung((ServerPlayer) ally, r, SHELTER)) return share * SHELTERED;
+            }
         }
         return share;
     }

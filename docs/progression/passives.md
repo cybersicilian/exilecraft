@@ -151,7 +151,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Construction | 1 | +2 | blocks more reach | own | attribute |
 | Cooking | 2 | +2 | quality grades on dishes | own | its system |
 | Cooking | 2 | 30% | less waste | own | its system |
-| Enchanting | 2 | 30% | less Resonance per enchantment | own | its system (waiting, #2421) |
+| Enchanting | 2 | 30% | less Resonance per enchantment | own | its system |
 | Enchanting | 2 | 30% | shelf power | own | its system (waiting, #2421) |
 | Engineering | 1 | 20% | speed of factory machines you build or open | own | its system |
 | Engineering | 1 | 30% | chance a craft at an engineering station returns one part | own | its system |
@@ -197,7 +197,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Allergies | 5 | 100% | shove your sneezes give anything in front of you | own | its system |
 | Antivenom | 4 | 45% | less poison harm | ward | its system |
 | Arson | 4 | 75% | less fire damage to you | damage | its system |
-| Arson | 4 | 30% | firebomb radius | own | its system (waiting, #2421) |
+| Arson | 4 | 30% | firebomb radius | own | its system |
 | Bartering | 4 | 50% | less distance piglins notice you from | unseen | noticed later |
 | Bartering | 4 | 60% | chance gold gear takes no wear | wear | no wear |
 | Bird feeding | 5 | 50% | chance a bird you feed drops a feather | own | its system |
@@ -205,7 +205,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Bomb squad | 4 | 30% | gunpowder from creepers and charges you snuff | own | its system |
 | Bounty hunting | 3 | 50% | less damage from named foes | damage | its system |
 | Bounty hunting | 3 | 30% | bounty coin | own | its system (waiting, #2421) |
-| Bravery | 4 | 70% | less shake and pale edge in a fight | own | its system |
+| Bravery | 4 | 70% | less shake, blur and muffle in a fight | own | its system |
 | Bravery | 4 | 45% | damage to foes with twice your health or more | edge | more damage |
 | Bribery | 4 | 30% | less coin a bribe needs | own | its system |
 | Bribery | 4 | 30% | chance a bribe is taken | own | its system |
@@ -299,6 +299,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Pickpocketing | 4 | 50% | less grudge when caught | own | its system |
 | Pickpocketing | 4 | 20% | lifted items sell for more | own | its system |
 | Plundering | 4 | 30% | plunder in a store | own | its system |
+| Plundering | 4 | 30% | less slow from a full plunder sack | own | its system |
 | Pottery | 3 | 30% | kiln speed | own | its system (waiting, #2421) |
 | Preserving | 3 | 30% | less spoilage on food you preserved | own | its system (waiting, #2421) |
 | Programming | 3 | 30% | fuel per item for your turtles | own | its system (waiting, #2421) |
@@ -315,7 +316,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Running away | 5 | 80% | less stamina spent while you're hurt and hunted | stamina | stamina |
 | Rustling | 5 | 30% | speed leading animals | own | its system (waiting, #2421) |
 | Salvage | 3 | 30% | parts from salvage | own | its system (waiting, #2421) |
-| Seed spitting | 5 | 50% | spit range | own | its system (waiting, #2421) |
+| Seed spitting | 5 | 50% | spit range | own | its system |
 | Shivering | 5 | 60% | less chill gained | ward | its system |
 | Skating | 5 | 30% | speed on ice | move | attribute |
 | Smuggling | 4 | 30% | less chance a toll post searches you | own | its system |

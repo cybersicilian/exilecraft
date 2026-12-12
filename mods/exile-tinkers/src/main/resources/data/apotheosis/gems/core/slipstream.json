@@ -67,6 +67,20 @@
                 "flawless": 0.06,
                 "perfect": 0.08
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.agility",
+            "gem_class": "apotheosis:leggings",
+            "operation": "add_value",
+            "values": {
+                "cracked": 1,
+                "chipped": 2,
+                "flawed": 2,
+                "normal": 3,
+                "flawless": 4,
+                "perfect": 4
+            }
         }
     ]
 }

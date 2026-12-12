@@ -36,6 +36,20 @@
         "flawless": -0.2,
         "perfect": -0.25
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_level.emberskin",
+      "operation": "add_value",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 3,
+        "normal": 4,
+        "flawless": 4,
+        "perfect": 5
+      }
     }
   ]
 }

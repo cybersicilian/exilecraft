@@ -59,8 +59,10 @@ public final class SkillLevels {
         for (String id : skillIds()) BY_SKILL.put(id, ATTRIBUTES.register(path(id), () -> new Levels(id)));
         ATTRIBUTES.register(modBus);
         modBus.addListener((EntityAttributeModificationEvent e) -> {
-            for (DeferredHolder<Attribute, Attribute> h : BY_SKILL.values()) {
-                if (!e.has(EntityType.PLAYER, h)) e.add(EntityType.PLAYER, h);
+            for (EntityType<? extends LivingEntity> type : e.getTypes()) {
+                for (DeferredHolder<Attribute, Attribute> h : BY_SKILL.values()) {
+                    if (!e.has(type, h)) e.add(type, h);
+                }
             }
         });
         ExileCore.LOGGER.info("Exile Core: {} skill level attributes", BY_SKILL.size());

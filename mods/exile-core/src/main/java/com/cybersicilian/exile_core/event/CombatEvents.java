@@ -98,6 +98,11 @@ public final class CombatEvents {
 
     /** The skill a hit trains: thrown Throwing, shot from a gun Gunnery, any other shot Archery, else the melee class. */
     public static Skill skillFor(DamageSource source, ServerPlayer attacker) {
+        return skillFor(source, (net.minecraft.world.entity.LivingEntity) attacker);
+    }
+
+    /** Entity-wide weapon/shot skill classification for any living attacker. */
+    public static Skill skillFor(DamageSource source, net.minecraft.world.entity.LivingEntity attacker) {
         Entity direct = source.getDirectEntity();
         if (direct instanceof Projectile shot) return shotSkill(shot, attacker);
         // NTGL's rounds are plain entities, not vanilla projectiles: the tag still says they are a gun's shot
@@ -112,6 +117,11 @@ public final class CombatEvents {
 
     /** The ranged skill behind a shot: thrown Throwing, a round or a gun in hand Gunnery, any other shot Archery. */
     public static Skill shotSkill(Projectile shot, ServerPlayer shooter) {
+        return shotSkill(shot, (net.minecraft.world.entity.LivingEntity) shooter);
+    }
+
+    /** Entity-wide ranged skill classification for any living shooter. */
+    public static Skill shotSkill(Projectile shot, net.minecraft.world.entity.LivingEntity shooter) {
         if (shot.getType().is(THROWN)) return Skill.THROWING;
         if (shot.getType().is(ROUNDS) || shooter.getMainHandItem().is(GUNS)) return Skill.GUNNERY;
         return Skill.ARCHERY;

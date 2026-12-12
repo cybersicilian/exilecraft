@@ -2,7 +2,9 @@ package com.cybersicilian.exile_tinkers.bridge;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
+import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
+import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.loot.RarityRegistry;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
@@ -70,6 +72,23 @@ public final class BridgeGameTest {
         helper.assertTrue(!ApothBridge.sync(stack) && SocketHelper.getSockets(stack) == 3,
                 "sockets Apotheosis gave on its own are kept");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void categoriesCoverToolsPrefabsAndArtefacts(GameTestHelper helper) {
+        assertCat(helper, ResourceLocation.fromNamespaceAndPath("tconstruct", "fishing_rod"), "breaker");
+        assertCat(helper, ExileTinkers.id("sling"), "bow");
+        assertCat(helper, ExileTinkers.id("saw"), "breaker");
+        assertCat(helper, ExileTinkers.id("wand"), "melee_weapon");
+        assertCat(helper, ExileTinkers.id("heavy_helmet"), "helmet");
+        assertCat(helper, ExileTinkers.id("beachcomber_maul"), "melee_weapon");
+        helper.succeed();
+    }
+
+    private static void assertCat(GameTestHelper helper, ResourceLocation itemId, String expected) {
+        LootCategory got = BridgeTables.category(new ItemStack(BuiltInRegistries.ITEM.get(itemId)));
+        LootCategory want = Apoth.BuiltInRegs.LOOT_CATEGORY.get(ResourceLocation.fromNamespaceAndPath("apotheosis", expected));
+        helper.assertTrue(got == want && got != null, itemId + " should resolve to apotheosis:" + expected + ", got " + got);
     }
 
     private static LootRarity rarity(GameTestHelper helper, String name) {

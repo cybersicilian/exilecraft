@@ -1,0 +1,47 @@
+{
+  "type": "apotheosis:attribute",
+  "attribute": "exile_core:skill_hook.wield_ease",
+  "categories": [
+    "apotheosis:melee_weapon",
+    "apotheosis:bow",
+    "apotheosis:trident",
+    "apotheosis:shield",
+    "exile_tinkers:accessory"
+  ],
+  "definition": {
+    "affix_type": "stat",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 8
+    }
+  },
+  "operation": "add_value",
+  "values": {
+    "apotheosis:common": {
+      "min": 1,
+      "max": 2,
+      "step": 1
+    },
+    "apotheosis:uncommon": {
+      "min": 2,
+      "max": 4,
+      "step": 1
+    },
+    "apotheosis:rare": {
+      "min": 4,
+      "max": 6,
+      "step": 1
+    },
+    "apotheosis:epic": {
+      "min": 6,
+      "max": 9,
+      "step": 1
+    },
+    "apotheosis:mythic": {
+      "min": 8,
+      "max": 12,
+      "step": 1
+    }
+  }
+}

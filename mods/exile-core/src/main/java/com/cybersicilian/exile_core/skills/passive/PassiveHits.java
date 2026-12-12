@@ -35,14 +35,21 @@ public final class PassiveHits {
         DamageSource src = e.getSource();
         LivingEntity attacker = src.getEntity() instanceof LivingEntity l ? l : null;
         float amount = e.getAmount();
-        if (attacker instanceof Player hitter && hitter != victim) {
-            if (NicheActs.real(hitter)) {
-                amount *= (float) (1 + Passives.own((ServerPlayer) hitter, Kind.DAMAGE, pv -> dealt(pv, src, victim), new Cue.Hit(src, victim)));
+        if (attacker != null && attacker != victim) {
+            if (attacker instanceof Player hitter) {
+                if (NicheActs.real(hitter)) {
+                    amount *= (float) (1 + Passives.own((ServerPlayer) hitter, Kind.DAMAGE, pv -> dealt(pv, src, victim), new Cue.Hit(src, victim)));
+                }
+                amount *= (float) (1 + Passives.aura(hitter, Kind.DAMAGE, pv -> dealt(pv, src, victim)));
+            } else {
+                amount *= (float) (1 + Passives.mobOwn(attacker, Kind.DAMAGE, pv -> dealt(pv, src, victim), new Cue.Hit(src, victim)));
             }
-            amount *= (float) (1 + Passives.aura(hitter, Kind.DAMAGE, pv -> dealt(pv, src, victim)));
         }
         if (NicheActs.real(victim)) {
             amount *= (float) Passives.less(Passives.own((ServerPlayer) victim, Kind.HARM,
+                    pv -> pv.scope() == Scope.SELF && taken(pv, src, attacker), new Cue.Hit(src, attacker)));
+        } else if (!(victim instanceof Player)) {
+            amount *= (float) Passives.less(Passives.mobOwn(victim, Kind.HARM,
                     pv -> pv.scope() == Scope.SELF && taken(pv, src, attacker), new Cue.Hit(src, attacker)));
         }
         if (victim instanceof Player) amount *= (float) Passives.less(Passives.aura(victim, Kind.HARM, pv -> taken(pv, src, attacker)));
@@ -55,8 +62,12 @@ public final class PassiveHits {
 
     @SubscribeEvent
     public static void onHeal(LivingHealEvent e) {
-        if (!NicheActs.real(e.getEntity()) || e.getAmount() <= 0) return;
-        e.setAmount((float) (e.getAmount() * (1 + Passives.own((ServerPlayer) e.getEntity(), Kind.HEAL, pv -> true, Cue.Hit.NONE))));
+        LivingEntity entity = e.getEntity();
+        if (entity.level().isClientSide() || e.getAmount() <= 0) return;
+        double bonus = NicheActs.real(entity)
+                ? Passives.own((ServerPlayer) entity, Kind.HEAL, pv -> true, Cue.Hit.NONE)
+                : !(entity instanceof Player) ? Passives.mobOwn(entity, Kind.HEAL, pv -> true, Cue.Hit.NONE) : 0.0;
+        if (bonus > 0) e.setAmount((float) (e.getAmount() * (1 + bonus)));
     }
 
     /** How far a mob notices you from: vanilla's visibility share, which a mob's targeting reads. */

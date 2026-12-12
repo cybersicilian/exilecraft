@@ -72,6 +72,20 @@
                 "flawless": 3.0,
                 "perfect": 4.0
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_stat.sentinel.armor_efficiency",
+            "gem_class": "apotheosis:helmet",
+            "operation": "add_value",
+            "values": {
+                "cracked": 0.02,
+                "chipped": 0.035,
+                "flawed": 0.05,
+                "normal": 0.065,
+                "flawless": 0.08,
+                "perfect": 0.1
+            }
         }
     ]
 }

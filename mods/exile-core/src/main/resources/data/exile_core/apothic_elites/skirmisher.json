@@ -1,0 +1,88 @@
+{
+  "type": "apotheosis:elite",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "basic_data": {
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:is_monster"
+      },
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_egg",
+            "spawner",
+            "trial_spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "weights": {
+      "haven": {
+        "weight": 80,
+        "quality": 0.5
+      },
+      "frontier": {
+        "weight": 70,
+        "quality": 0.5
+      },
+      "ascent": {
+        "weight": 50,
+        "quality": 0.5
+      }
+    }
+  },
+  "affix_data": {
+    "affix_chance": 0.25
+  },
+  "entities": "#exile_core:apothic_elite_hosts",
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_multiplied_base",
+        "value": {
+          "min": 0.25,
+          "max": 0.45
+        }
+      },
+      {
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "value": {
+          "min": 0.1,
+          "max": 0.2
+        }
+      },
+      {
+        "attribute": "exile_core:skill_level.warrior",
+        "operation": "add_value",
+        "value": {
+          "min": 6,
+          "max": 14
+        }
+      },
+      {
+        "attribute": "exile_core:skill_level.agility",
+        "operation": "add_value",
+        "value": {
+          "min": 6,
+          "max": 12
+        }
+      }
+    ],
+    "enchant_chance": 0.0,
+    "enchantment_levels": {
+      "primary": 0,
+      "secondary": 0
+    }
+  },
+  "success_chance": 0.025
+}

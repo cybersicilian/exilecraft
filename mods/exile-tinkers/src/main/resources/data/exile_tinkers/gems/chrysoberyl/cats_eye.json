@@ -32,6 +32,20 @@
         "flawless": 0,
         "perfect": 0
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.spelunking.movement_speed_dark",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.02,
+        "chipped": 0.035,
+        "flawed": 0.05,
+        "normal": 0.065,
+        "flawless": 0.08,
+        "perfect": 0.1
+      }
     }
   ]
 }

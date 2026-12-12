@@ -77,6 +77,20 @@
                 "flawless": -0.18,
                 "perfect": -0.22
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_stat.spellshock.arcane_harm",
+            "gem_class": "apotheosis:helmet",
+            "operation": "add_value",
+            "values": {
+                "cracked": 0.024,
+                "chipped": 0.042,
+                "flawed": 0.06,
+                "normal": 0.078,
+                "flawless": 0.096,
+                "perfect": 0.12
+            }
         }
     ]
 }

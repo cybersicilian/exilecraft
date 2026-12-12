@@ -1,7 +1,7 @@
 {
   "type": "apotheosis:affix_loot_entry",
   "stack": {
-    "id": "tconstruct:vein_hammer"
+    "id": "exile_tinkers:chakram"
   },
   "weights": {
     "ascent": {

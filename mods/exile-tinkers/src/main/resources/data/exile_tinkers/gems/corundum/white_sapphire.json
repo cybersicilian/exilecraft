@@ -32,6 +32,20 @@
         "flawless": 2,
         "perfect": 2
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.shivering.chill_gained",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.03,
+        "chipped": 0.0525,
+        "flawed": 0.075,
+        "normal": 0.0975,
+        "flawless": 0.12,
+        "perfect": 0.15
+      }
     }
   ]
 }

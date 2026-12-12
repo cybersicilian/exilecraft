@@ -494,7 +494,23 @@
       "required": false
     },
     {
+      "id": "exile_frontier:amp_eel",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:arc_stalker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:coilgnaw",
+      "required": false
+    },
+    {
       "id": "exile_frontier:gale_rider",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gear_raider",
       "required": false
     },
     {
@@ -502,11 +518,27 @@
       "required": false
     },
     {
+      "id": "exile_frontier:glint_hunter",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:kiln_stalker",
+      "required": false
+    },
+    {
       "id": "exile_frontier:mare_lurker",
       "required": false
     },
     {
+      "id": "exile_frontier:mirror_raider",
+      "required": false
+    },
+    {
       "id": "exile_frontier:moonram",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:pendulum_stalker",
       "required": false
     },
     {
@@ -522,11 +554,39 @@
       "required": false
     },
     {
+      "id": "exile_frontier:slag_raider",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sparkcur",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:spire_raider",
+      "required": false
+    },
+    {
       "id": "exile_frontier:splinterling",
       "required": false
     },
     {
+      "id": "exile_frontier:stormhound",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:surveyor",
+      "required": false
+    },
+    {
       "id": "exile_frontier:tidewraith",
+      "required": false
+    },
+    {
+      "id": "exile_legends:former_self",
+      "required": false
+    },
+    {
+      "id": "exile_legends:magpie",
       "required": false
     },
     {
@@ -551,6 +611,26 @@
     },
     {
       "id": "exile_scp:power_leech",
+      "required": false
+    },
+    {
+      "id": "exile_scp:stalker",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gorgon",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hoplite",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_elemental",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_golem",
       "required": false
     },
     {

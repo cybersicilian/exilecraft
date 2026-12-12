@@ -26,6 +26,18 @@
         "flawless": 0.28,
         "perfect": 0.35
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_hook.wield_ease",
+      "operation": "add_value",
+      "values": {
+        "flawed": 3,
+        "normal": 4,
+        "flawless": 4,
+        "perfect": 5
+      }
     }
   ]
 }

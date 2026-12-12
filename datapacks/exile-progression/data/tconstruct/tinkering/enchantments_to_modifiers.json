@@ -4,5 +4,6 @@
   "minecraft:looting": "tconstruct:luck",
   "minecraft:luck_of_the_sea": "tconstruct:luck",
   "apothic_enchanting:scavenger": "tconstruct:luck",
-  "apothic_enchanting:boon_of_the_earth": "tconstruct:luck"
+  "apothic_enchanting:boon_of_the_earth": "tconstruct:luck",
+  "apothic_enchanting:knowledge_of_the_ages": "tconstruct:luck"
 }
