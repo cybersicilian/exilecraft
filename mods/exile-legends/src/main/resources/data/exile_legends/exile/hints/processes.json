@@ -29,5 +29,11 @@
     "match": "exile_legends:rat_trap",
     "text": "exile_legends.hint.process.rat_trap",
     "tooltip": true
+  },
+  "haunt_lantern": {
+    "trigger": "look",
+    "match": "exile_legends:haunt_lantern",
+    "text": "exile_legends.hint.process.haunt_lantern",
+    "tooltip": true
   }
 }

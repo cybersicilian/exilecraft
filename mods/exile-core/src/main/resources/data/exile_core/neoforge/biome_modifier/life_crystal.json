@@ -1,6 +1,6 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_overworld",
+  "biomes": "#exile_core:has_life_crystal",
   "features": "exile_core:life_crystal",
   "step": "underground_decoration"
 }

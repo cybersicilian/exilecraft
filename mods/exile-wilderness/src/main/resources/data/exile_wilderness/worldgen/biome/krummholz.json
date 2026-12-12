@@ -9,6 +9,12 @@
     "water_fog_color": 329011,
     "grass_color": 7244378,
     "foliage_color": 5205573,
+    "particle": {
+      "options": {
+        "type": "minecraft:snowflake"
+      },
+      "probability": 0.005
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -62,7 +68,8 @@
     [
       "minecraft:glow_lichen",
       "exile_wilderness:krummholz_juniper",
-      "exile_wilderness:krummholz_grass"
+      "exile_wilderness:krummholz_grass",
+      "exile_wilderness:krummholz_erratic"
     ],
     [
       "minecraft:freeze_top_layer",

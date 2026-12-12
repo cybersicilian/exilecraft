@@ -44,6 +44,13 @@ public final class DelveData extends SavedData {
     public record Return(String dimension, double x, double y, double z, float yaw, int site) {
     }
 
+    /** A historical beast kept beside its lair delve (#1694): kind, name, raids, wronged houses, fallen heroes. */
+    public record LairBeast(int id, String kind, String name, int raids, List<String> wronged, int heroes) {
+        public LairBeast {
+            wronged = List.copyOf(wronged);
+        }
+    }
+
     private List<DelvePlanned> delves = List.of();
     private boolean planned;
     private final Map<Integer, Integer> index = new HashMap<>();
@@ -53,6 +60,10 @@ public final class DelveData extends SavedData {
     private final Map<UUID, Return> returns = new HashMap<>();
     /** The lower cell of each site's doorway arch on the surface, once raised. */
     private final Map<Integer, BlockPos> doors = new HashMap<>();
+    /** Historical beasts kept for lairs, keyed by BeastId.v() (#1694). */
+    private final Map<Integer, LairBeast> beasts = new HashMap<>();
+    /** BeastIds slain in play so they never respawn in their lair or raid again (#1694). */
+    private final Set<Integer> slainBeasts = new TreeSet<>();
     /** Layouts as laid this session, by site: not saved, as the same seed lays the same one again. */
     private final Map<Integer, DelveLayout> laid = new HashMap<>();
 
@@ -93,6 +104,24 @@ public final class DelveData extends SavedData {
         planned = true;
         reindex();
         setDirty();
+    }
+
+    /** Keeps historical beast metadata beside the planned delves (#1694). */
+    public void keepBeasts(java.util.Collection<LairBeast> found) {
+        for (LairBeast b : found) beasts.put(b.id(), b);
+        if (!found.isEmpty()) setDirty();
+    }
+
+    public Optional<LairBeast> beast(int beastId) {
+        return Optional.ofNullable(beasts.get(beastId));
+    }
+
+    public boolean isBeastSlain(int beastId) {
+        return slainBeasts.contains(beastId);
+    }
+
+    public void markBeastSlain(int beastId) {
+        if (slainBeasts.add(beastId)) setDirty();
     }
 
     boolean built(int site) {
@@ -192,6 +221,19 @@ public final class DelveData extends SavedData {
             back.add(t);
         });
         tag.put("returns", back);
+        ListTag beastList = new ListTag();
+        beasts.values().forEach(b -> {
+            CompoundTag t = new CompoundTag();
+            t.putInt("id", b.id());
+            t.putString("kind", b.kind());
+            t.putString("name", b.name());
+            t.putInt("raids", b.raids());
+            t.putString("wronged", String.join("|", b.wronged()));
+            t.putInt("heroes", b.heroes());
+            beastList.add(t);
+        });
+        tag.put("lair_beasts", beastList);
+        tag.putIntArray("slain_beasts", slainBeasts.stream().mapToInt(Integer::intValue).toArray());
         return tag;
     }
 
@@ -227,6 +269,15 @@ public final class DelveData extends SavedData {
             d.returns.put(c.getUUID("id"), new Return(c.getString("dim"), c.getDouble("x"), c.getDouble("y"),
                     c.getDouble("z"), c.getFloat("yaw"), c.getInt("site")));
         });
+        tag.getList("lair_beasts", Tag.TAG_COMPOUND).forEach(t -> {
+            CompoundTag c = (CompoundTag) t;
+            String rawWronged = c.getString("wronged");
+            List<String> wronged = rawWronged.isEmpty() ? List.of() : List.of(rawWronged.split("\\|"));
+            d.beasts.put(c.getInt("id"), new LairBeast(
+                    c.getInt("id"), c.getString("kind"), c.getString("name"),
+                    c.getInt("raids"), wronged, c.getInt("heroes")));
+        });
+        for (int id : tag.getIntArray("slain_beasts")) d.slainBeasts.add(id);
         return d;
     }
 }

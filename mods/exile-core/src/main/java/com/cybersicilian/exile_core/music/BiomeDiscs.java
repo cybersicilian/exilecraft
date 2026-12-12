@@ -111,7 +111,7 @@ public final class BiomeDiscs {
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (songAt(level, player.blockPosition()).isEmpty()) {
-                if (!level.isClientSide) player.displayClientMessage(Component.translatable("item.exile_core.wax_disc.silent"), true);
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp, com.cybersicilian.exile_core.cue.Why.PLACE);   // no song here
                 return InteractionResultHolder.fail(stack);
             }
             player.startUsingItem(hand);

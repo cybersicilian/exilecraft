@@ -1009,6 +1009,22 @@
           "say": "Live through the Long Toll"
         }
       ]
+    },
+    "the_hush": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:sculk_sensor",
+      "title": "The Hush",
+      "description": "After the Warden falls, blind Otherside listeners march on the loudest machine or bell in town. Quiet the works or lure them into a killing ground.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:the_hush",
+          "say": "Repel the Hush"
+        }
+      ]
     }
   }
 }

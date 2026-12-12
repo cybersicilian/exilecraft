@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/nuke_gun_type"
+    },
+    "facing=east": {
+      "model": "hbm:block/nuke_gun_type",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/nuke_gun_type",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/nuke_gun_type",
+      "y": 270
+    }
+  }
+}

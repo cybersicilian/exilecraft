@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.rockhound;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A crystal nest's gem (#1513): set by the pocket that places it, saved, and sent to clients so the nest can show it. */
+@KeepsState.Exempt("Worldgen only: a gem pocket places it with its gem; it has no item, and a pick gives the rough (#1513).")
 public class CrystalNestBlockEntity extends BlockEntity {
     private static final String FIND = "find";
     private @Nullable NestFind find;

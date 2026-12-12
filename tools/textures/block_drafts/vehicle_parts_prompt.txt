@@ -1,0 +1,13 @@
+Vehicle parts in pack woods and metals (#958): Steam 'n' Rails track ties for four pack woods, and Bells & Whistles door steps in four pack metals. Texture names provisional until #958's variants are registered.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 2 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 rail ties: three deep red-brown redwood sleepers under two steel rails
+2 rail ties: three pale tan rubberwood sleepers under two steel rails
+3 rail ties: three fibrous light brown date palm sleepers under two steel rails
+4 rail ties: three golden-brown mango wood sleepers under two steel rails
+5 door step: a pale silvery tin tread plate with a ribbed grip
+6 door step: a blue-grey zinc tread plate with a ribbed grip
+7 door step: a warm bronze tread plate with a ribbed grip
+8 door step: a dark steel tread plate with a ribbed grip

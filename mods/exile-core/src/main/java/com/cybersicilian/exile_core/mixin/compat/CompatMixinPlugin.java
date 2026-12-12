@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * {@code sodium} Sodium, {@code flywheel} Flywheel: paint's draw paths, #1554; {@code iris} Iris: the globe's sky in
  * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code quark} Quark: its Extract keeps out of locked rows; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
  * Trees' reading of it: local seasons, #1786; {@code jei} JEI: its start held off the join, #3009; {@code chiselsandbits}
- * Chisels & Bits: canonical reflection signatures, #3076; {@code accessories} Accessories: dyed model-drawn pieces, #3181; {@code draconicevolution} Draconic Evolution and {@code avaritia} Re:Avaritia: their machines by hand, design-calls-endgame-1211.md § 5). Without this, a missing target class is a
+ * Chisels & Bits: canonical reflection signatures, #3076; {@code accessories} Accessories: dyed model-drawn pieces, #3181; {@code draconicevolution} Draconic Evolution and {@code avaritia} Re:Avaritia: their machines by hand, design-calls-endgame-1211.md § 5; {@code punchy} Punchy!: its reload parses only mapped models, #3079). Without this, a missing target class is a
  * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
  * {@code require = 0} injectors that found nothing.
  */
@@ -63,6 +63,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ACCESSORIES = "com.cybersicilian.exile_core.mixin.compat.accessories.";
     private static final String DRACONIC = "com.cybersicilian.exile_core.mixin.compat.draconicevolution.";
     private static final String AVARITIA = "com.cybersicilian.exile_core.mixin.compat.avaritia.";
+    private static final String PUNCHY = "com.cybersicilian.exile_core.mixin.compat.punchy.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -109,6 +110,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(ACCESSORIES)) return loaded("accessories");
         if (mixinClassName.startsWith(DRACONIC)) return loaded("draconicevolution");
         if (mixinClassName.startsWith(AVARITIA)) return loaded("avaritia");
+        if (mixinClassName.startsWith(PUNCHY)) return loaded("punchy");
         return true;
     }
 

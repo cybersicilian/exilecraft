@@ -59,8 +59,7 @@ public final class OneDodge {
         Verdict v = Agility.allowed(p, Move.ROLL);
         if (v != Verdict.ALLOWED) {
             e.setCanceled(true);
-            p.displayClientMessage(Component.literal(v == Verdict.INJURED ? "Your legs are too hurt to roll."
-                    : "You can roll from Agility " + AgilityRules.unlockLevel(Move.ROLL, Agility.cfg()) + "."), true);
+            com.cybersicilian.exile_core.cue.Cue.no(p, com.cybersicilian.exile_core.cue.Why.UNSKILLED);   // legs too hurt, or Agility below the roll's level
         } else if (Stamina.get(p) <= 0.0F) {
             e.setCanceled(true);
             Stamina.spend(p, Stamina.ROLL_COST);   // empty: changes nothing, shudders the bar

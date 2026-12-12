@@ -31,6 +31,8 @@ public final class OrderLineAdapter extends SimpleJsonResourceReloadListener {
     /** Standing moved by a beat's {@code standing_gain} / {@code standing_loss} reward. */
     public static final int STANDING_STEP = 10;
     private static final String DONE_KEY = "exile_legends.order_beats_done";
+    /** Which ending a character chose at a beat with a choice, by the same id as {@link #DONE_KEY} (#3346). */
+    private static final String ENDS_KEY = "exile_legends.order_beat_endings";
 
     private volatile Map<String, OrderBeats> byFaction = Map.of();
 
@@ -110,7 +112,22 @@ public final class OrderLineAdapter extends SimpleJsonResourceReloadListener {
 
         done.putBoolean(doneId, true);
         player.getPersistentData().put(DONE_KEY, done);
+        if (endingKey != null && !endingKey.isEmpty()) {
+            CompoundTag ends = player.getPersistentData().getCompound(ENDS_KEY);
+            ends.putString(doneId, endingKey);
+            player.getPersistentData().put(ENDS_KEY, ends);
+        }
         return true;
+    }
+
+    /**
+     * The ending this character chose at {@code factionId}'s beat {@code beatKey} (the Vigil's band-V {@code shot}:
+     * {@code "charge"} or {@code "warn"}), if they completed it with one.
+     */
+    public static Optional<String> ending(ServerPlayer player, String factionId, String beatKey) {
+        String doneId = Characters.id(player) + "/" + factionId + ":" + beatKey;
+        CompoundTag ends = player.getPersistentData().getCompound(ENDS_KEY);
+        return ends.contains(doneId) ? Optional.of(ends.getString(doneId)) : Optional.empty();
     }
 
     /**

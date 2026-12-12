@@ -67,8 +67,13 @@
     "exile_frontier:shardglass_cluster",
     "exile_frontier:sour_shardglass",
     "exile_frontier:swell_vent",
+    "exile_frontier:sour_vein",
+    "exile_frontier:hive_crust",
     "exile_frontier:pyrrhium_ore",
     "exile_frontier:fulgurium_ore",
-    "exile_frontier:tensium_ore"
+    "exile_frontier:tensium_ore",
+    "exile_frontier:starwake_slate",
+    "exile_frontier:rift_matter",
+    "exile_frontier:rift_scar"
   ]
 }

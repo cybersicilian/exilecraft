@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nullscape"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "nullscape:void_barrens",
+  "features": "exile_wilderness:end/void_shattered_arch",
+  "step": "local_modifications"
+}

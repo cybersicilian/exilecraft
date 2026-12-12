@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "scree_cairn_shelter",
+  "biomes": "#exile_wilderness:has_structure/scree_cairn_shelter",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -49,12 +49,16 @@ public final class WireSignals {
                 break;
             }
         }
+        java.util.List<BlockPos> flipped = new java.util.ArrayList<>();
         for (long t : tiles) {
             BlockPos p = BlockPos.of(t);
             if (level.getBlockEntity(p) instanceof WireBundleBlockEntity be && be.isSignal() && be.has(c) && be.setLit(c, on)) {
                 level.updateNeighborsAt(p, be.getBlockState().getBlock());
+                flipped.add(p);
             }
         }
+        // actuated blocks beside the flipped tiles step aside or come back (#3388), after the whole network has flipped
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) for (BlockPos p : flipped) Actuators.around(sl, p);
     }
 
     /** Whether a trigger beside {@code be} is on, on a side where colour {@code c} takes signals in. */

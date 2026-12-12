@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_frontier:starwake_loam",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:starwake_crust",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:starwake_slate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:starwake_tendril",
+      "required": false
+    }
+  ]
+}

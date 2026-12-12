@@ -103,5 +103,39 @@ join. Laying, the wrench, the cutters, facades and the reveal work as for energy
 - `SignalWireGameTest`: a lever, a 20-tile run and an iron door; an off side ignores the lever; signal and energy
   wires never join. Uncompiled and not yet run (Ian's build).
 - Art: the signal wires borrow the energy wires' item icons and strands for now (#3387 tracks their own look).
-- Next slices: S2 actuators and timers (#3388), S3 logic gates and gate lamps, S4 the `hook` rows and removing dust,
-  repeaters, comparators and observers (#2498).
+- Next slices: S3 logic gates and gate lamps (#3408, below), S4 the `hook` rows and removing dust, repeaters, comparators and
+  observers (#2498).
+
+## Actuators and timers (#3388, slice 2 of #2498)
+
+- **Actuator** (`exile_core:actuator`, Act 3, 5 from an iron ingot and a red signal wire): used on any plain block
+  (no block entity, breakable, not a wire tile) it sets into that block; the level keeps the positions (`Actuators`,
+  saved data), so the block stays its own vanilla self while solid. While a signal tile beside it gives a lit signal
+  toward it, the block becomes `exile_core:actuated_block` (`ActuatedBlock`, holding the state in
+  `ActuatedBlockEntity`): no collision, no occlusion, drawn only for a player who reveals wires (`ActuatedRenderer`).
+  When the wire goes dark it turns back. Only signal wires work actuators, not loose redstone. `WireSignals.settle`
+  settles the actuated blocks beside every tile that flipped; the ghost's `neighborChanged` settles on a cut wire.
+  The wire cutters take an actuator out (and put a ghost back); breaking the block drops it.
+- **Timers** (`exile_core:timer_1s`, `timer_3s`, `timer_5s`, Act 3; the 1 s from a smooth stone slab, two redstone
+  and a red signal wire, then crafted round 1 s to 3 s to 5 s to 1 s): used by hand they switch on or off; while on they
+  give a half-second redstone pulse every period, which a signal wire beside them carries as any trigger.
+- `ActuatorGameTest`: a lever, a 4-tile run and an actuated andesite block that turns passable and back; a 1 s timer
+  pulsing a lamp at the far end of a wire. Uncompiled and not yet run (Ian's build). Art: the actuator borrows the iron
+  nugget, the timers the repeater top (#3387 tracks the wiring look).
+
+## Logic gates and gate lamps (#3408, slice 3 of #2498)
+
+- **Gates** (`exile_core:and_gate`, `or_gate`, `nand_gate`, `nor_gate`, `xor_gate`, `xnor_gate`, Act 4; the AND from a
+  smooth stone slab, redstone, a redstone torch and a red signal wire, then crafted round AND to OR to NAND to NOR to
+  XOR to XNOR to AND): a gate reads the lamps stacked straight up on it (up to 8) and, while its rule holds, is a
+  redstone source on every side, so a signal wire beside it carries its output as any trigger. XOR is "exactly one lit",
+  as in Terraria (`GateLogic`).
+- **Logic gate lamps** (`exile_core:logic_gate_lamp`, two from glass, redstone and a red signal wire): lit while a
+  signal tile beside it gives a lit signal toward it (`Actuators.litToward`: wires only, so the gate under it never
+  lights it back). This follows the wire's level, not Terraria's toggle on each pulse, because redstone is the carrier
+  and a lever holds a wire lit. A lamp tells the gate under its stack only when it flips.
+- **Faulty lamp** (`exile_core:faulty_logic_gate_lamp`, a lamp and gunpowder): never lit, not an input; in a stack it
+  makes the gate give out at random each time an input flips, the chance being its lit lamps over all its lamps.
+- `LogicGateGameTest`: an AND gate with two lamps on red and blue wires lights a redstone lamp down a green output wire
+  only while both levers are on; the six rules against Terraria's table. Uncompiled and not yet run (Ian's build). Art:
+  the gates borrow the comparator top, the lamps the redstone lamp and copper bulb (#3387).

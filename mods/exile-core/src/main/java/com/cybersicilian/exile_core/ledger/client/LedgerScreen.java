@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.bestiary.client.SpecimenPage;
 import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.ledger.HistoryPage;
+import com.cybersicilian.exile_core.ledger.LastPage;
 import com.cybersicilian.exile_core.ledger.RealmPage;
 import com.cybersicilian.exile_core.ledger.ResearchPage;
 import com.cybersicilian.exile_core.ledger.TonguesPage;
@@ -91,7 +92,7 @@ public final class LedgerScreen extends Screen {
 
     /** The pages in the order they turn, each in its chapter. */
     enum Spread {
-        DIARY(Chapter.DIARY), TREE(Chapter.DIARY),
+        DIARY(Chapter.DIARY), TREE(Chapter.DIARY), LAST_PAGE(Chapter.DIARY),
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF), REALM(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
@@ -355,6 +356,7 @@ public final class LedgerScreen extends Screen {
             case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.draw(spread, c);
             case TREE -> advancementsPage.draw(c, this::openTree);
+            case LAST_PAGE -> LastPageSpread.draw(c);
         }
         g.disableScissor();
         Hotspot under = under(overX, overY);
@@ -434,6 +436,7 @@ public final class LedgerScreen extends Screen {
             case RESEARCH -> ResearchPage.latest.any();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.shown(s);
+            case LAST_PAGE -> LastPage.latest.written();
             default -> true;
         };
     }

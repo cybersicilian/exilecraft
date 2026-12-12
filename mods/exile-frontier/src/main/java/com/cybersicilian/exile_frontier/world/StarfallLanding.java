@@ -87,6 +87,24 @@ public final class StarfallLanding {
         return false;
     }
 
+    /**
+     * Places a Starfall crater structure centered near {@code at}, if AE2's crater structure is loaded. Used by
+     * {@code /exile starwake crater} (#2288). Returns whether a structure was placed.
+     */
+    public static boolean placeAt(ServerLevel level, net.minecraft.core.BlockPos at) {
+        @Nullable Structure crater = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CRATER);
+        if (crater == null) return false;
+        ChunkPos chunk = new ChunkPos(at);
+        RandomSource random = level.getRandom();
+        for (int i = 0; i < TRIES; i++) {
+            StructureStart start = start(level, crater, chunk, random.nextLong());
+            if (!start.isValid()) continue;
+            place(level, start, false);
+            return true;
+        }
+        return false;
+    }
+
     /** The crater's start in {@code chunk}, from a seed of its own so it is a new crater, not a worldgen one. */
     private static StructureStart start(ServerLevel level, Structure crater, ChunkPos chunk, long seed) {
         ChunkGenerator generator = level.getChunkSource().getGenerator();
@@ -105,6 +123,10 @@ public final class StarfallLanding {
 
     /** As {@code PlaceCommand.placeStructure}: every chunk under its box, then the landing heard far off. */
     private static void place(ServerLevel level, StructureStart start) {
+        place(level, start, com.cybersicilian.exile_frontier.dissonance.SourSpread.sealBroken(level));
+    }
+
+    private static void place(ServerLevel level, StructureStart start, boolean seedStarwake) {
         BoundingBox box = start.getBoundingBox();
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         ChunkPos from = new ChunkPos(SectionPos.blockToSectionCoord(box.minX()), SectionPos.blockToSectionCoord(box.minZ()));
@@ -118,6 +140,11 @@ public final class StarfallLanding {
         double x = box.getCenter().getX() + 0.5;
         double z = box.getCenter().getZ() + 0.5;
         double y = level.getHeight(Heightmap.Types.WORLD_SURFACE, (int) x, (int) z);
+        if (seedStarwake) {
+            com.cybersicilian.exile_frontier.starwake.StarwakeCrater.seed(level,
+                    new net.minecraft.core.BlockPos((int) x, (int) y, (int) z),
+                    com.cybersicilian.exile_frontier.starwake.StarwakeCrater.DEFAULT_RADIUS);
+        }
         level.playSound(null, x, y, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.AMBIENT, 16.0F, 0.5F);
         level.playSound(null, x, y, z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.AMBIENT, 16.0F, 0.6F);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, x, y + 1.0, z, 3, 3.0, 1.0, 3.0, 0.0);

@@ -143,7 +143,11 @@
       "verb": "Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete.",
       "materials": [
         "uranium",
-        "lead"
+        "lead",
+        "depleted uranium",
+        "thorium",
+        "beryllium",
+        "zirconium"
       ],
       "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
       "by": [
@@ -167,7 +171,8 @@
         {
           "verb": "Carry power off the grid: the advanced battery is a lithium cell, light enough to ride in a vehicle, a jetpack or a backtank.",
           "materials": [
-            "lithium"
+            "lithium",
+            "draconium"
           ],
           "gate": "Act 8; spodumene crushed for lithium",
           "by": [

@@ -41,6 +41,7 @@ public final class LedgerClient {
             com.cybersicilian.exile_core.ledger.TonguesPage.latest = com.cybersicilian.exile_core.ledger.TonguesPage.read(p.data());
             com.cybersicilian.exile_core.ledger.RealmPage.latest = com.cybersicilian.exile_core.ledger.RealmPage.read(p.data().getCompound(com.cybersicilian.exile_core.ledger.RealmPage.KEY));
             com.cybersicilian.exile_core.ledger.ResearchPage.accept(com.cybersicilian.exile_core.ledger.ResearchPage.read(p.data().getCompound(com.cybersicilian.exile_core.ledger.ResearchPage.KEY)));
+            com.cybersicilian.exile_core.ledger.LastPage.latest = com.cybersicilian.exile_core.ledger.LastPage.read(p.data().getCompound(com.cybersicilian.exile_core.ledger.LastPage.KEY));
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
         BestiaryInit.openBook = LedgerClient::openBestiary;

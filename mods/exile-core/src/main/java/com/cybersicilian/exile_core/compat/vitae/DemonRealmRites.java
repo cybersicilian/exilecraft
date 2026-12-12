@@ -80,7 +80,7 @@ public final class DemonRealmRites {
             } else if (!clear(level, pillar(brazier))) {
                 refusal = Component.translatable("exile_core.ritual.demon_realm.blocked");
             }
-            if (refusal != null && player != null) player.displayClientMessage(refusal, true);
+            if (refusal != null && player instanceof net.minecraft.server.level.ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp, brazier, com.cybersicilian.exile_core.cue.Why.PLACE);
             return refusal == null;
         }
 

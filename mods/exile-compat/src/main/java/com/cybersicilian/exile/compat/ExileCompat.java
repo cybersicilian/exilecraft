@@ -26,6 +26,11 @@ public final class ExileCompat {
         if (CompatPatch.ACCESSORIES_PLAYER_SLOTS.active()) com.cybersicilian.exile.compat.accessories.PoolKinds.install();
         if (CompatPatch.NUMISMATICS.active()) com.cybersicilian.exile.compat.numismatics.TownSalepoints.install();  // #3283
         if (CompatPatch.SABLE_PLACED_ABOARD.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.sable.PlacedAboard::onPlace);  // #907
+        if (CompatPatch.SABLE_SHIP_CROSSING.active()) {   // #1607
+            com.cybersicilian.exile.compat.sable.ShipCrossing.install();
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.sable.ShipCrossingGameTest.class));
+        }
         if (CompatPatch.TRADING_POST.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.tradingpost.MarketHallPost::onPlace);
         if (CompatPatch.ELECTRICITY_LAZY_TEXTURES.active()) com.cybersicilian.exile.compat.electricity.CameraTextures.install(modBus);
         if (CompatPatch.MANIFOLD_POLLUTION.active()) com.cybersicilian.exile.compat.manifold.ManifoldAir.install();
@@ -55,6 +60,13 @@ public final class ExileCompat {
             com.cybersicilian.exile.compat.minetorio.RobotRepairs.install();
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile.compat.minetorio.RobotRepairsGameTest.class));
+        }
+        // MineTorio's robots use Create depots as their ends (#3399; mixin/minetorio DepotEnd*Mixin).
+        if (CompatPatch.MINETORIO_DEPOT_ENDS.active()) {
+            NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                    com.cybersicilian.exile.compat.minetorio.DepotEnds.clear());
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.minetorio.DepotEndsGameTest.class));
         }
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {  // its test names Commons types (#1129)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->

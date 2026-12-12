@@ -11,10 +11,7 @@ cd "$(dirname "$0")"
 IDX="${EXILE_INDEX:-}"
 if [ "${1:-}" = "--index" ]; then IDX="$2"; fi
 status=0
-for g in ars/ars_ledger.py botania/botania_ledger.py frameworks/ledger.py magic/magic_ledger.py quark/ledger.py \
-         vitae/vitae_ledger.py; do
-  python3 -I "$g" --check || status=1
-done
+# ars, botania, frameworks, magic, quark and vitae were retired on 11 Dec (#3390): their CSVs are hand-kept now.
 if [ -n "$IDX" ] && [ -d "$IDX" ]; then
   python3 -I twilight/gen_ledger.py --check --index "$IDX" || status=1
 else

@@ -1,11 +1,21 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.chemistry.Makeup;
+import com.cybersicilian.exile_core.chemistry.MakeupData;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.mine.DeepMine;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,30 +23,43 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Mining's hand perks: Stone Stairs (crouch-dig a step down), Clean Break (stone comes out cut), Tap Test (knock on
- * stone and listen) and Masonry's Hollow Knock (knock on a built stone wall for the rooms behind it). Pebble Drop is in
- * {@link ThrownStones}. Tunneler, Dust Mask and Stoneheart live in {@link SettlePerks}; Float and Cave Sense in
- * {@link MiningSense}; Vein Chaser and Blast Charges in {@link MiningVeins}; Dowsing in {@link Dowsing}; Shoring in
- * {@link Shoring} (all started from {@link #init}). The map perks and the rest wait in perk_status/deferred.json.
+ * stone and listen), Assayer (ore tooltips show grade), Lamp Hook (fit a lamp onto any helmet for hands-free cave
+ * light), and Masonry's Hollow Knock (knock on a built stone wall for the rooms behind it). Pebble Drop is in
+ * {@link ThrownStones}. Tunneler, Dust Mask and Stoneheart live in {@link SettlePerks}; Float, Cave Sense and Gas Nose
+ * in {@link MiningSense}; Vein Chaser, Blast Charges and Survey Stakes in {@link MiningVeins}; Dowsing in
+ * {@link Dowsing}; Shoring in {@link Shoring} (all started from {@link #init}).
  */
 public final class MiningPerks {
     public static final String STONE_STAIRS = "mining.stone_stairs", CLEAN_BREAK = "mining.clean_break", TAP_TEST = "mining.tap_test",
-            HOLLOW_KNOCK = "masonry.hollow_knock";
+            ASSAYER = "mining.assayer", LAMP_HOOK = "mining.lamp_hook", HOLLOW_KNOCK = "masonry.hollow_knock";
+    static final String HELMET_LAMP_KEY = "exile_helmet_lamp";
     /** How deep a knock carries into the rock. */
     static final int TAP_DEPTH = 6, TAP_EVERY = 10;
     /** What Clean Break turns rubble into, where the name alone doesn't say (see {@link #cut}). */
@@ -52,11 +75,79 @@ public final class MiningPerks {
         NeoForge.EVENT_BUS.addListener(MiningPerks::onBreak);
         NeoForge.EVENT_BUS.addListener(MiningPerks::onDrops);
         NeoForge.EVENT_BUS.addListener(MiningPerks::onKnock);
+        NeoForge.EVENT_BUS.addListener(MiningPerks::onLampHook);
+        NeoForge.EVENT_BUS.addListener(MiningPerks::onLampTick);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            NeoForge.EVENT_BUS.addListener(MiningPerks::onTooltip);
+        }
         MiningSense.init();
         MiningVeins.init();
         WayBack.init();
         Dowsing.init();
         Shoring.init();
+    }
+
+    /** Whether {@code helmet} has a lamp fitted on its hook ({@link #LAMP_HOOK}). */
+    public static boolean hasLamp(ItemStack helmet) {
+        return !helmet.isEmpty() && helmet.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(HELMET_LAMP_KEY);
+    }
+
+    /** Assayer ore grade label ("Rich", "Standard", or "Lean") from item makeup richness. */
+    public static String oreGrade(ItemStack stack) {
+        Makeup m = MakeupData.of(stack);
+        if (m.elements().size() >= 3 || m.parts().size() >= 2) return "Rich";
+        if (!m.elements().isEmpty()) return "Standard";
+        return "Lean";
+    }
+
+    /** Lamp Hook: right-click a lantern, torch, or Davy lamp onto a helmet in inventory to fit a headlamp. */
+    private static void onLampHook(ItemStackedOnOtherEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
+                || !NicheActs.real(p) || !e.getSlot().allowModification(p) || !ExileSkills.has(p, LAMP_HOOK)) return;
+        ItemStack helmet = e.getStackedOnItem();
+        ItemStack lamp = e.getCarriedItem();
+        if (!(helmet.getItem() instanceof ArmorItem a) || a.getType() != ArmorItem.Type.HELMET
+                || helmet.getCount() != 1 || !isLamp(lamp)) return;
+        e.setCanceled(true);
+        if (hasLamp(helmet)) {
+            Cue.no(p, Why.DONE);
+            return;
+        }
+        CustomData.update(DataComponents.CUSTOM_DATA, helmet, tag -> tag.putBoolean(HELMET_LAMP_KEY, true));
+        if (!p.getAbilities().instabuild) lamp.shrink(1);
+        e.getSlot().setChanged();
+        ExileXp.awardFirst(p, Skill.MINING, 4.0, "lamp_hook:" + BuiltInRegistries.ITEM.getKey(helmet.getItem()));
+        p.level().playSound(null, p.blockPosition(), SoundEvents.LANTERN_PLACE, SoundSource.PLAYERS, 0.7F, 1.2F);
+    }
+
+    static boolean isLamp(ItemStack stack) {
+        return !stack.isEmpty() && (stack.is(Items.LANTERN) || stack.is(Items.SOUL_LANTERN)
+                || stack.is(Items.TORCH) || stack.is(Items.SOUL_TORCH) || stack.is(DeepMine.DAVY_LAMP.get()));
+    }
+
+    /** Lamp Hook: wearing a lamp-fitted helmet in dark rock keeps gentle headlamp night vision active. */
+    private static void onLampTick(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !p.isAlive() || !NicheActs.real(p)) return;
+        ItemStack helmet = p.getItemBySlot(EquipmentSlot.HEAD);
+        if (!hasLamp(helmet)) return;
+        if (p.level().getMaxLocalRawBrightness(p.blockPosition()) < 8) {
+            p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
+        }
+    }
+
+    /** Client tooltips for Assayer (ore grade) and Lamp Hook (fitted helmet lamp). */
+    private static void onTooltip(ItemTooltipEvent e) {
+        ItemStack stack = e.getItemStack();
+        if (stack.isEmpty()) return;
+        if (hasLamp(stack)) {
+            e.getToolTip().add(Component.translatable("exile_core.mining.lamp_hook").withStyle(ChatFormatting.YELLOW));
+        }
+        if (FightSync.clientHas(ASSAYER) && (stack.is(Tags.Items.ORES) || stack.is(Tags.Items.RAW_MATERIALS))) {
+            Makeup m = MakeupData.of(stack);
+            String els = m.elements().isEmpty() ? "?" : String.join(", ", m.elements());
+            e.getToolTip().add(Component.translatable("exile_core.mining.assayer_grade", oreGrade(stack), els)
+                    .withStyle(ChatFormatting.GOLD));
+        }
     }
 
     private static boolean stone(BlockState s) { return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Tags.Blocks.STONES); }

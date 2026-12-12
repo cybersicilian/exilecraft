@@ -82,12 +82,14 @@ public final class Harmonizers {
     }
 
     /**
-     * Tunes the block at {@code at} back if it is sour ground, with a chime and a spray of notes over it. Returns
-     * whether it did. Any purifier of the Dissonance can call it (the Harmonizer now; a splashed wash later).
+     * Tunes the block at {@code at} back if it is sour or Starwake ground, with a chime and a spray of notes over it.
+     * Returns whether it did. Any purifier of the Dissonance or Starwake can call it (the Harmonizer now; a splashed
+     * wash for Dissonance).
      */
     public static boolean tune(ServerLevel level, BlockPos at) {
         BlockState sour = level.getBlockState(at);
-        if (!sour.is(FieldVerbs.DISSONANT_GROUND)) return false;
+        if (!sour.is(FieldVerbs.DISSONANT_GROUND)
+                && !sour.is(com.cybersicilian.exile_frontier.starwake.StarwakeGround.STARWAKE_GROUND)) return false;
         Block back = sour.getBlockHolder().getData(TUNES_TO);
         level.setBlock(at, (back != null ? back : Blocks.DIRT).defaultBlockState(), Block.UPDATE_ALL);
         level.sendParticles(ParticleTypes.NOTE, at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5, 3, 0.3, 0.1, 0.3, 0.6);

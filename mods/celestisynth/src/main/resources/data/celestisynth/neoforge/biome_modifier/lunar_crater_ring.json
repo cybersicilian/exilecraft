@@ -7,7 +7,7 @@
     }
   ],
   "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_overworld",
+  "biomes": "#celestisynth:lunar_crater_biomes",
   "features": "celestisynth:lunar_crater_ring",
   "step": "underground_structures"
 }

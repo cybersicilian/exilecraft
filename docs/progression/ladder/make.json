@@ -115,7 +115,22 @@
         "tconstruct:modifiers"
       ],
       "status": "built",
-      "notes": "Netherite's role per C7(a), as the gear family ships it."
+      "notes": "Netherite's role per C7(a), as the gear family ships it.",
+      "also": [
+        {
+          "verb": "Cut the Foundry's slag: a cinderite head cuts Foundry stone faster than any other (Slagcutter), and the Slag Regent's Ember fires cobalt into more.",
+          "materials": [
+            "cinderite"
+          ],
+          "gate": "the Slag Regent",
+          "by": [
+            "exile_frontier:bosses",
+            "tconstruct:tools"
+          ],
+          "status": "built",
+          "notes": "Moved from Fight 5 by #2482's gear cap: a mining verb."
+        }
+      ]
     },
     "6": {
       "verb": "Prospect and excavate: a core sample finds a mineral vein underground, and the excavator's steel bucket wheel mines it until it runs dry.",
@@ -181,8 +196,7 @@
           "materials": [],
           "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
           "by": [
-            "oritech:power",
-            "oritech:deep_drill"
+            "oritech:power"
           ],
           "status": "wired",
           "issue": "#2347"
@@ -218,7 +232,8 @@
         {
           "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
           "materials": [
-            "duratium"
+            "duratium",
+            "osmium"
           ],
           "gate": "Act 8",
           "by": [

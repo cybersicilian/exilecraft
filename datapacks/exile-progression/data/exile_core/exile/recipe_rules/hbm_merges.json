@@ -1,0 +1,6 @@
+{
+  "_note": "HBM port merges (docs/plans/hbm-port.md, Ian 2026-12-07): Alex's Caves' nuclear bomb merges into hbm:nuke_gun_type (#3400), so it loses its recipe; the ledger row in depths.csv says merge.",
+  "remove_outputs": [
+    "alexscaves:nuclear_bomb"
+  ]
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.prism;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A Choir mirror's turning: its home bearing (facing the Belfry's centre, set when the Belfry places it) and its queue
  * of clicks, each a 45° step that takes {@link #TURN_TICKS}. Two players working one mirror share the queue.
  */
+@KeepsState.Exempt("Arena work: a Belfry mirror's home bearing and click queue, set by the Belfry and never carried.")
 public class ChoirMirrorBlockEntity extends BlockEntity {
     static final int TURN_TICKS = 8;
     static final int MOST_QUEUED = 3;

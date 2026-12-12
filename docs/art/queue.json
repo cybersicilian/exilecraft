@@ -9,7 +9,7 @@
   "block-sheet": "tools/textures/block_drafts/draft.sh NAME (Codex image_gen, a sheet of faces), then block_fit.py / block_faces.py with faces.json.",
   "formed-model": "Cuboid model written as code (tools/multiblocks/*.py, works_models.py) on textures from a block sheet. Only the texture sheet spends quota.",
   "creature": "tools/textures/creature_drafts: concept sheet (Codex image_gen, 1-2 calls), then <name>_build.py writes geo, skin and clips from cuboids.",
-  "boss": "tools/textures/boss_drafts: concept sheet (1-3 calls), then <boss>_build.py. Art only: the fight code belongs to the bosses thread.",
+  "boss": "tools/textures/boss_drafts: concept sheet (1-3 calls), then <boss>_build.py. Every skin, glowmask and cracks layer ships at 1024x1024 at most (Ian, #2725: \"Shrink to 1024\"; bosses.py halves bigger sheets with sheet_cap.py), so pack a boss for 1024. Art only: the fight code belongs to the bosses thread.",
   "pixellab-inpaint": "PixelLab inpaint_image on a base per form (PixelLab credits, one call a part).",
   "scene": "Scene stills for the scene player (docs/score-and-scenes.md): Codex image_gen, one call a still.",
   "music": "Tracks per docs/music.md: Suno takes, cut with cut.py; PixelLab create_music drafts are references only."
@@ -58,11 +58,11 @@
    "issues": [
     2725
    ],
-   "title": "Boss skin size against the memory budget: Ian's call (a 1024 all, b 2048 skins + 1024 glow and cracks, c 2048 all, d try one boss first). Gate for wave 5",
+   "title": "Boss skin size: ruled by Ian 2026-12-11 on #2725, \"Shrink to 1024\": every boss skin, glowmask and cracks layer is 1024x1024",
    "pipeline": "check",
    "draws": 0,
-   "owner": "Ian's call",
-   "status": "waits on Ian"
+   "owner": "done",
+   "status": "ruled"
   },
   {
    "id": "standins-06",
@@ -77,11 +77,15 @@
    "title": "Sheet standins_06: nine research kits (#3255), two discs, five Reach dusts, rock flour, route slip, grave key, Focus lens (20 icons)",
    "pipeline": "item-sheet",
    "draws": 1,
-   "prompt": "tools/textures/item_drafts/standins_06_prompt.txt",
-   "cells": "tools/textures/item_drafts/standins_06_cells.json",
+   "cells": [
+    "tools/textures/item_drafts/standins_06_cells.json"
+   ],
    "owner": "art lane",
    "status": "prompt ready",
-   "after": "route_slip and grave_key need item models; focus_lens needs its item registered (#3344, magic lane) before the model points at it"
+   "after": "route_slip and grave_key need item models; focus_lens needs its item registered (#3344, magic lane) before the model points at it",
+   "prompts": [
+    "tools/textures/item_drafts/standins_06_prompt.txt"
+   ]
   },
   {
    "id": "standins-07",
@@ -93,11 +97,34 @@
    "title": "Sheet standins_07: four Reach keys, three boss cores, cask, lure, work order, prismium raw and ingot, starlit lens, seven biome endemics (20 icons)",
    "pipeline": "item-sheet",
    "draws": 1,
-   "prompt": "tools/textures/item_drafts/standins_07_prompt.txt",
-   "cells": "tools/textures/item_drafts/standins_07_cells.json",
+   "cells": [
+    "tools/textures/item_drafts/standins_07_cells.json"
+   ],
    "owner": "art lane",
    "status": "prompt ready",
-   "after": "#3298's cannon_frame block faces are in block-era-sheets' sibling entry reach-cannon-frame"
+   "after": "#3298's cannon_frame block faces are in block-era-sheets' sibling entry reach-cannon-frame",
+   "prompts": [
+    "tools/textures/item_drafts/standins_07_prompt.txt"
+   ]
+  },
+  {
+   "id": "standins-08-09",
+   "wave": 1,
+   "issues": [],
+   "title": "Sheets standins_08 (betrothal ring, actuator, echo glass, starforge plate) and standins_09 (five gun perk tokens, on their own sheet: the image generator refused a gun-parts sheet before)",
+   "pipeline": "item-sheet",
+   "draws": 2,
+   "prompts": [
+    "tools/textures/item_drafts/standins_08_prompt.txt",
+    "tools/textures/item_drafts/standins_09_prompt.txt"
+   ],
+   "cells": [
+    "tools/textures/item_drafts/standins_08_cells.json",
+    "tools/textures/item_drafts/standins_09_cells.json"
+   ],
+   "owner": "art lane",
+   "status": "prompt ready",
+   "after": "betrothal_ring needs an item model"
   },
   {
    "id": "room-card-glyphs",
@@ -106,11 +133,30 @@
    "match": [
     "room card"
    ],
-   "title": "The room card's ~27 glyphs and emblems (docs/systems/hud.md row 8, DESIGN-CALLS 'The room card's defaults' 3)",
+   "title": "Sheets room_glyphs_01/02 (31 fact glyphs) and room_emblems_01-05 (88 room-type emblems, textures/gui/room_emblem/<type>.png)",
    "pipeline": "item-sheet",
-   "draws": 2,
+   "draws": 7,
    "owner": "art lane",
-   "status": "prompt to write from room_icons.py's glyph list"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/item_drafts/room_glyphs_01_prompt.txt",
+    "tools/textures/item_drafts/room_glyphs_02_prompt.txt",
+    "tools/textures/item_drafts/room_emblems_01_prompt.txt",
+    "tools/textures/item_drafts/room_emblems_02_prompt.txt",
+    "tools/textures/item_drafts/room_emblems_03_prompt.txt",
+    "tools/textures/item_drafts/room_emblems_04_prompt.txt",
+    "tools/textures/item_drafts/room_emblems_05_prompt.txt"
+   ],
+   "cells": [
+    "tools/textures/item_drafts/room_glyphs_01_cells.json",
+    "tools/textures/item_drafts/room_glyphs_02_cells.json",
+    "tools/textures/item_drafts/room_emblems_01_cells.json",
+    "tools/textures/item_drafts/room_emblems_02_cells.json",
+    "tools/textures/item_drafts/room_emblems_03_cells.json",
+    "tools/textures/item_drafts/room_emblems_04_cells.json",
+    "tools/textures/item_drafts/room_emblems_05_cells.json"
+   ],
+   "after": "emblems are listed in item_drafts/room_emblems.py"
   },
   {
    "id": "perk-near-repeats",
@@ -118,11 +164,16 @@
    "issues": [
     2384
    ],
-   "title": "Redraw near-repeat and muddy 16 px perk icons (ear trumpet x5, whistle x7, bear trap x4 ...): rewrite the objects in whole_drafts/perks/objects.json, then repack",
+   "title": "Sheets perks_42/43: 44 perks rewritten to their own objects (#2384's groups of 3+ near-repeats, one kept per group, and the muddy fits: cards, dominoes, armadillo, kindling)",
    "pipeline": "perk-sheet",
-   "draws": 4,
+   "draws": 2,
    "owner": "art lane",
-   "status": "objects to rewrite (no quota), then draw"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/skills/icons/whole_drafts/perks/perks_42_prompt.txt",
+    "tools/skills/icons/whole_drafts/perks/perks_43_prompt.txt"
+   ],
+   "after": "perk_sheets.py pack also rewrote 25 older sheets' prompts to the new objects; their drawings are kept and superseded per perk by perks_42/43, so never redraw those sheets for this"
   },
   {
    "id": "trophy-materials",
@@ -130,11 +181,20 @@
    "issues": [
     3236
    ],
-   "title": "Draw the 31 trophy materials' part sprites instead of Tinkers recolours",
-   "pipeline": "tinkers-sheet",
-   "draws": 6,
+   "title": "Sheets trophies_01/02: the 31 trophy materials, each its own part sprite (tool/parts/<part>_exile_tinkers_<material>.png, Tinkers prefers it to the recolour)",
+   "pipeline": "item-sheet",
+   "draws": 2,
    "owner": "art lane",
-   "status": "prompt to write (31 materials x part shapes; list in tools/progression/trophies.py)"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/item_drafts/trophies_01_prompt.txt",
+    "tools/textures/item_drafts/trophies_02_prompt.txt"
+   ],
+   "cells": [
+    "tools/textures/item_drafts/trophies_01_cells.json",
+    "tools/textures/item_drafts/trophies_02_cells.json"
+   ],
+   "after": "shapes and colours from tools/progression/trophies.py; rerun its prompt script for a new trophy"
   },
   {
    "id": "blade-profiles",
@@ -142,11 +202,18 @@
    "issues": [
     2912
    ],
-   "title": "Blade and plate profiles (straight, curved, leaf, broad), their own part sprites",
-   "pipeline": "tinkers-sheet",
+   "title": "Forging profiles: four blade and four plate shapes, drawn grey for Tinkers' tint (sheet wave1_misc_01)",
+   "pipeline": "item-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/item_drafts/wave1_misc_01_prompt.txt"
+   ],
+   "cells": [
+    "tools/textures/item_drafts/wave1_misc_01_cells.json"
+   ],
+   "after": "texture names provisional (tool/parts/profile/*) until #2912's code picks a path"
   },
   {
    "id": "citrine-rough",
@@ -154,11 +221,12 @@
    "issues": [
     3260
    ],
-   "title": "Redraw rough citrine (exile_core:item/rough_citrine)",
+   "title": "Redraw rough citrine (on sheet wave1_misc_01)",
    "pipeline": "item-sheet",
-   "draws": 1,
+   "draws": 0,
    "owner": "art lane",
-   "status": "prompt to write; one icon, ride on the next sheet with room"
+   "status": "prompt ready",
+   "after": "drawn with wave1_misc_01"
   },
   {
    "id": "bloom-stages",
@@ -166,11 +234,18 @@
    "issues": [
     1781
    ],
-   "title": "Wildflowers' bud and seed-head stages (bloom is vanilla's)",
-   "pipeline": "block-sheet",
-   "draws": 2,
+   "title": "Bud and seed-head stages of the dye flowers: bloom_01 (ten small vanilla dye flowers), cornflower and lily of the valley on wave1_misc_01",
+   "pipeline": "item-sheet",
+   "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write from the climate lane's flower list"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/item_drafts/bloom_01_prompt.txt"
+   ],
+   "cells": [
+    "tools/textures/item_drafts/bloom_01_cells.json"
+   ],
+   "after": "names provisional (block/bloom/<flower>_bud|_seed) until #1781's model override lands"
   },
   {
    "id": "vehicle-parts",
@@ -178,11 +253,15 @@
    "issues": [
     958
    ],
-   "title": "Vehicle parts in each wood and metal: draw grey and tint, one drawing a part",
-   "pipeline": "item-sheet",
-   "draws": 2,
+   "title": "Vehicle parts: Steam 'n' Rails ties in four pack woods, Bells & Whistles door steps in four pack metals",
+   "pipeline": "block-sheet",
+   "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/block_drafts/vehicle_parts_prompt.txt"
+   ],
+   "after": "the variants must be registered first (#958); railways and bellsandwhistles textures go into Core's mod_look top pack"
   },
   {
    "id": "block-era-sheets",
@@ -194,7 +273,14 @@
    "pipeline": "block-sheet",
    "draws": 4,
    "owner": "art lane",
-   "status": "prompt to write from docs/multiblock-look-and-panels.md"
+   "status": "prompt ready (12 tiles an era, textures/formed/<era>/)",
+   "prompts": [
+    "tools/textures/block_drafts/era_hearth_prompt.txt",
+    "tools/textures/block_drafts/era_mill_prompt.txt",
+    "tools/textures/block_drafts/era_foundry_prompt.txt",
+    "tools/textures/block_drafts/era_star_prompt.txt"
+   ],
+   "after": "tools/multiblocks/look_check.py --check passes once every formed model draws from its era's sheet (today it lists the trip-hammer forge's vanilla textures and the windmill's missing act)"
   },
   {
    "id": "reach-cannon-frame",
@@ -207,7 +293,11 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/block_drafts/cannon_frame_prompt.txt"
+   ],
+   "after": "repoint blockstates/cannon_frame.json at the three faces"
   },
   {
    "id": "oritech-role-marks",
@@ -216,11 +306,14 @@
     2971,
     268
    ],
-   "title": "Oritech port: retexture (#268) and a mark on the model for each role",
+   "title": "Oritech port core role marks (#2971); the machines' retexture (#268) is GeckoLib UV skins, one per machine, not a face sheet",
    "pipeline": "block-sheet",
-   "draws": 1,
+   "draws": 3,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "#2971 prompt ready; #268 to plan per machine with tools/model-preview",
+   "prompts": [
+    "tools/textures/block_drafts/oritech_ports_prompt.txt"
+   ]
   },
   {
    "id": "electrolysis-cell",
@@ -232,7 +325,10 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "prompt ready (bronze body)",
+   "prompts": [
+    "tools/textures/block_drafts/electrolysis_cell_prompt.txt"
+   ]
   },
   {
    "id": "coal-burner",
@@ -244,7 +340,11 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/block_drafts/coal_burner_prompt.txt"
+   ],
+   "after": "confirm Create's blaze burner texture paths from its jar; block_faces.py writes them into Core's mod_look top pack"
   },
   {
    "id": "royal-chamber",
@@ -252,11 +352,45 @@
    "issues": [
     2656
    ],
-   "title": "Thrummother Royal Chamber block and knife art (vanilla stand-ins)",
+   "title": "Thrummother Royal Chamber: blocks and knife already drawn (3bb778a3); soft_wax's model repointed at its own texture (2026-12-11). Left: the smoke pot's censer model",
+   "pipeline": "formed-model",
+   "draws": 0,
+   "owner": "art lane",
+   "status": "faces done; censer model to build"
+  },
+  {
+   "id": "sea-blocks",
+   "wave": 2,
+   "issues": [
+    3348,
+    3349,
+    3350,
+    3351
+   ],
+   "title": "Giant kelp, manganese nodule, sargassum, glasswort and black sand",
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "prompt ready",
+   "prompts": [
+    "tools/textures/block_drafts/sea_blocks_prompt.txt"
+   ],
+   "after": "names provisional until the blocks are registered; plants bind with --cut"
+  },
+  {
+   "id": "wiring-look",
+   "wave": 2,
+   "issues": [
+    3387
+   ],
+   "title": "Signal wire icons (on wave1_misc_01); thinner strands for the signal tile",
+   "pipeline": "item-sheet",
+   "draws": 0,
+   "owner": "art lane",
+   "status": "icons prompt ready; strands are a WireBundleModel change (code)",
+   "prompts": [
+    "tools/textures/item_drafts/wave1_misc_01_prompt.txt"
+   ]
   },
   {
    "id": "end-restyle",
@@ -266,9 +400,13 @@
    ],
    "title": "The End restyled at Act 8 with the eldritch palette and shapes",
    "pipeline": "block-sheet",
-   "draws": 3,
+   "draws": 1,
    "owner": "art lane",
-   "status": "prompt to write"
+   "status": "prompt ready (8 tiles)",
+   "prompts": [
+    "tools/textures/block_drafts/end_eldritch_prompt.txt"
+   ],
+   "after": "names provisional; Nullscape config wiring is separate"
   },
   {
    "id": "formed-models",
@@ -309,6 +447,18 @@
    "draws": 0,
    "owner": "art lane",
    "status": "after block-era-sheets"
+  },
+  {
+   "id": "trap-models",
+   "wave": 3,
+   "issues": [
+    3391
+   ],
+   "title": "Structure trap models (dart, warding eye, ram, spill trap, conjuring frame)",
+   "pipeline": "formed-model",
+   "draws": 0,
+   "owner": "art lane",
+   "status": "cuboid models; textures from wave 2"
   },
   {
    "id": "scp-specimens",
@@ -410,7 +560,7 @@
    "pipeline": "boss",
    "draws": 1,
    "owner": "art lane",
-   "status": "after #2725"
+   "status": "ships at 1024x1024 at most: bosses.py halves any sheet over 1024 (tools/textures/sheet_cap.py, #2725); pack for 1024 so nothing is halved"
   },
   {
    "id": "boss-matriarch",
@@ -423,7 +573,7 @@
    "pipeline": "boss",
    "draws": 3,
    "owner": "art lane",
-   "status": "after #2725"
+   "status": "ships at 1024x1024 at most: bosses.py halves any sheet over 1024 (tools/textures/sheet_cap.py, #2725); pack for 1024 so nothing is halved"
   },
   {
    "id": "boss-thrummother",
@@ -435,7 +585,7 @@
    "pipeline": "boss",
    "draws": 3,
    "owner": "art lane",
-   "status": "after #2725"
+   "status": "ships at 1024x1024 at most: bosses.py halves any sheet over 1024 (tools/textures/sheet_cap.py, #2725); pack for 1024 so nothing is halved"
   },
   {
    "id": "boss-mossback",
@@ -448,7 +598,7 @@
    "pipeline": "boss",
    "draws": 2,
    "owner": "art lane",
-   "status": "after #2725; sounds are not image quota"
+   "status": "ships at 1024x1024 at most: bosses.py halves any sheet over 1024 (tools/textures/sheet_cap.py, #2725); pack for 1024 so nothing is halved"
   },
   {
    "id": "boss-lich",
@@ -460,7 +610,7 @@
    "pipeline": "boss",
    "draws": 2,
    "owner": "art lane",
-   "status": "after #2725"
+   "status": "ships at 1024x1024 at most: bosses.py halves any sheet over 1024 (tools/textures/sheet_cap.py, #2725); pack for 1024 so nothing is halved"
   },
   {
    "id": "boss-act9",
@@ -474,7 +624,7 @@
    "pipeline": "boss",
    "draws": 6,
    "owner": "art lane",
-   "status": "after #2725"
+   "status": "ships at 1024x1024 at most: bosses.py halves any sheet over 1024 (tools/textures/sheet_cap.py, #2725); pack for 1024 so nothing is halved"
   },
   {
    "id": "artifact-parts",
@@ -523,21 +673,10 @@
    "draws": 0,
    "owner": "Antigravity",
    "status": "not ours"
-  },
-  {
-   "id": "obol",
-   "wave": 9,
-   "issues": [
-    2071
-   ],
-   "title": "Charon's Obol sprite: #2071 is closed; the plan-100 row is stale",
-   "pipeline": "check",
-   "draws": 0,
-   "owner": "done",
-   "status": "drawn"
   }
  ],
  "ignore": {
-  "_doc": "Issues that docs/systems/*.md name on an art line but that are not art work, with why."
+  "_doc": "Issues that docs/systems/*.md name on an art line but that are not art work, with why.",
+  "2529": "silo and test range structure templates: building work, not drawing"
  }
 }

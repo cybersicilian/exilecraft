@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:thornlands",
+  "features": "exile_wilderness:twilight/thornlands_deadrock_spires",
+  "step": "local_modifications"
+}

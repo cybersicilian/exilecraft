@@ -39,6 +39,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class HusbandryPerks {
     public static final String GRAZING = "husbandry.rotational_grazing", POLLINATION = "husbandry.pollination_routes";
+    public static final String PEDIGREE = "husbandry.pedigree", CROSSBREED = "husbandry.crossbreed",
+            HARDY_LINE = "husbandry.hardy_line", WILD_BLOOD = "husbandry.wild_blood";
     static final int GRAZE_EVERY = 200, ROUTE_EVERY = 200, GRAZE_REACH = 24, HIVE_CHUNKS = 2, ROUTE = 8, FLIGHTS = 6,
             MAX_GRAZERS = 24, MAX_HIVES = 8;
     /** The chance a grazer manures the ground at its feet on one pass. */

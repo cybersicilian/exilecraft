@@ -652,7 +652,7 @@
       ]
     },
     "route_stabilizer": {
-      "pillar": "build",
+      "pillar": "move",
       "required": true,
       "icon": "minecraft:crying_obsidian",
       "title": "Stabilize a rift",
@@ -964,6 +964,22 @@
       ],
       "after": [
         "route_landing"
+      ]
+    },
+    "last_muster": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:totem_of_undying",
+      "title": "The Last Muster",
+      "description": "Before the Dark Realm opens, the Hollowed commit every role at once — breachers, climbers, sappers, fliers, casters and ravagers. Hold the town until the Hollow Star falls.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:last_muster",
+          "say": "Repel the Last Muster"
+        }
       ]
     }
   }

@@ -50,7 +50,8 @@ The ward is the one Act 9 already has: the **Magnum ward torch** (keeps natural 
 
 Act 10 rifts run on the world's clock while nobody plays (memory: time runs unattended): a server catches up on the
 rifts it missed when chunks load, with a cap so nobody comes home to a ruined base. The cap is a balance figure, not a
-design question.
+design question. Built (`reach/RiftCatchUp`, DESIGN-CALLS § The rift's life, 5): a returning player is owed one rift
+per 30 minutes away, at most 3, timed on the wall clock between logging out and in.
 
 ## What it touches
 

@@ -52,5 +52,11 @@
   },
   "hbm:rbmk_cooling_tower": {
     "build": 5
+  },
+  "hbm:silex": {
+    "build": 15
+  },
+  "hbm:icf": {
+    "build": 25
   }
 }

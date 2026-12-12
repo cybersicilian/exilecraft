@@ -9,6 +9,18 @@
     "water_fog_color": 329011,
     "grass_color": 9209682,
     "foliage_color": 8285764,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.706,
+          0.549,
+          0.784
+        ],
+        "scale": 0.4
+      },
+      "probability": 0.002
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,

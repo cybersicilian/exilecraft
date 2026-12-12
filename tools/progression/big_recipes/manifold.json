@@ -57,38 +57,6 @@
    },
    "category": "misc",
    "why": "A nickel case around silicon controllers, certus quartz to time each cycle and copper wire to feed it (5x4, Act 7)."
-  },
-  {
-   "item": "manifold:splitter",
-   "id": "manifold:splitter",
-   "new": true,
-   "pattern": [
-    "N N N",
-    "NNXNN",
-    "  N  "
-   ],
-   "key": {
-    "N": "#c:plates/nickel",
-    "X": "#c:silicon"
-   },
-   "category": "misc",
-   "why": "One nickel chute in, three out, a silicon gate turning items between them (5x3, Act 7)."
-  },
-  {
-   "item": "manifold:merger",
-   "id": "manifold:merger",
-   "new": true,
-   "pattern": [
-    "  N  ",
-    "NNXNN",
-    "N N N"
-   ],
-   "key": {
-    "N": "#c:plates/nickel",
-    "X": "#c:silicon"
-   },
-   "category": "misc",
-   "why": "The splitter's chutes the other way: three in, one out, a silicon gate taking turns (5x3, Act 7)."
   }
  ]
 }

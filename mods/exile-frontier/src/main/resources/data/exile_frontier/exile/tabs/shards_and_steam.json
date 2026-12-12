@@ -64,7 +64,9 @@
     "exile_frontier:shards_and_steam/route_raid",
     "exile_frontier:shards_and_steam/route_dissonance",
     "exile_frontier:shards_and_steam/route_hearts",
-    "exile_frontier:shards_and_steam/route_matriarch"
+    "exile_frontier:shards_and_steam/route_matriarch",
+    "exile_frontier:shards_and_steam/shard_brood",
+    "exile_frontier:shards_and_steam/backlash"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",

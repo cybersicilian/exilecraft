@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "the_sift:organic_desert",
+  "features": "exile_wilderness:sift/organic_desert_sculk_deposit",
+  "step": "local_modifications"
+}

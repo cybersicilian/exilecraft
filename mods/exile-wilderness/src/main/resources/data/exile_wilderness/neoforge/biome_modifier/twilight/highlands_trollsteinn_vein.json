@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:highlands",
+  "features": "exile_wilderness:twilight/highlands_trollsteinn_vein",
+  "step": "local_modifications"
+}

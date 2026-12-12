@@ -84,7 +84,7 @@ have a row here.
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Lapis | 3 | Ultramarine: the blue pigment of ink (rare ink, scribing); synthetic ultramarine from Act 7 (#1527). Glaze is cobalt's (C12) | magic | ok (C12 applied; its Luck modifier is re-cut in silver, C4 and #1083) |
-| Neodymium | 3 | Polarity: permanent magnets. The poles of every alternator and electric motor, and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles | machine, world | ok (#621) |
+| Neodymium | 3 | Polarity, Alex's Caves' own: its scarlet and azure magnets push and pull up to 27 metal blocks, maglev rails, the magnetic activator. Cut back (Ian, #1386): no pack machine takes it for its poles; generators and motors are nickel's (field coils of copper until Act 7) | machine, world | ok (#621; #1386 Ian 2026-12-11) |
 | Acids and lye | 1 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching): pairs with fiery, which lights them | gear | ok (C5 applied) |
@@ -95,7 +95,7 @@ have a row here.
 | Steeleaf (Twilight) | 4 | The gardener's metal: Harvest, reaps ripe crops and replants them (Tinkers' Harvest as its trait; no XP, no looting arrows) | gear | ok (C4 applied) |
 | Chromatic compound | 7 | The step into refined radiance and shadow steel | machine | ok |
 | Froststeel (Undergarden) | 4 | Shatter: half again the damage on a frozen target (Tinkers' Freezing sets the frost; froststeel breaks it) | gear | ok (#616) |
-| Utherium (Undergarden) | 4 | Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | ok (#616) |
+| Utherium (Undergarden) | 4 | Rotbane: more damage to the Undergarden's creatures (`#undergarden:rotspawn` and the rest, not its boss), forgotten metal's Homeground folded in (#2482); its block is the corrupting catalyst under a mana pool | gear | ok (#616; #2482 default) |
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617) | world | ok |
@@ -105,16 +105,16 @@ have a row here.
 | Manyullyn | 5 | Insatiable: each hit in a fight hits harder than the last | gear | ok (C1 applied) |
 | Hepatizon | 5 | Recurrent: a hit taken raises its protection for a while (armor); Momentum on tools (Tinkers' own) | gear | ok (C2 applied) |
 | Netherite | 5 | The upgrade on a thing you already have: only the Tinkers netherite modifier, never a head or armor | gear | ok (C7 applied) |
-| Queen's slime, cinderslime | 5 | Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime) | gear | ok (C3 applied) |
-| Ichor slime | 4 | Overslime its own way, Godspeed (Tinkers' own, on the slime stat), and arrowheads that Rebound and Bounce. Its crystal is the reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff. From the blood slime island on the Nether ceiling | gear | ok (C3 applied; checked against the NeoTinkers 3.12.1 jar, 2026-12-01) |
+| Queen's slime, cinderslime | 5 | Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime) | gear | cut (#2482 default, 2026-12-11: overslime regrowth is slimesteel's; the gear cap) |
+| Ichor slime | 4 | The reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff; its own head and Rebound arrowheads left the gear ladder (#2482 default). From the blood slime island on the Nether ceiling | gear | ok (#2482 default, 2026-12-11) |
 | Knightmetal (Twilight) | 5 | Valiant: more damage to armored targets; Stalwart armor (confirmed in Tinkers 3.12) | gear | ok |
-| Fiery (Twilight) | 5 | Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers | gear | ok (C5 applied) |
+| Fiery (Twilight) | 5 | Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers | gear | cut (#2482 default, 2026-12-11: Tinkers' Fiery modifier lights targets; the gear cap) |
 | Carminite (Twilight) | 6 | Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, redstone and a ghast tear, in the Dark Tower | machine, gear | ok (#1386) |
 | Zanite (Aether) | 5 | Cling: a zanite tool used on a block while falling bites in and stops the fall, a piton (exile_tinkers:zanite, #633). Was Plunge, which is the warhammer's Smash | gear | ok |
 | Ambrosium (Aether) | 5 | The light that burns in the Aether: ambrosium torches stay lit where every other flame is snuffed; fuels the Incubator (#634) | world | ok |
 | Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
 | Icestone (Aether) | 5 | Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634) | world | ok |
-| Forgotten metal (Undergarden) | 5 | Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did | gear | ok (#616) |
+| Forgotten metal (Undergarden) | 5 | Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did | gear | cut (#2482 default, 2026-12-11: folded into utherium's Rotbane, the one Undergarden bane) |
 | Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
 | Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
@@ -124,7 +124,7 @@ have a row here.
 | Heavyweight (Alex's Caves) | 3 | Wrecking: with a chain on a melee tool, a full hit shoves harder and a target slammed into a wall takes the impact. Lead holds you still, gravitite throws up; this makes the wall the weapon | gear | ok (#347) |
 | Abyssal amethyst (Aquamirae) | 4 | Abyssal Sight: a helmet that sees under water as by day. Not amethyst's tuning nor amethyst bronze's broadhead | gear | ok (#347) |
 | Corrodent teeth (Alex's Caves) | 6 | Burrowing: a bow's or crossbow's arrows bore up to five blocks (deepslate or softer) and drop nothing, so it opens holes, not mines | gear | ok (#347) |
-| Shadow silk (Alex's Caves) | 6 | Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape | gear | ok (#347) |
+| Shadow silk (Alex's Caves) | 6 | Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape | gear | cut (#2482 default, 2026-12-11: stealth is the echo shard's at Act 6; the gear cap) |
 | Resonarium (Deeper and Darker) | 6 | Sonic Ward: armour plating that takes a fifth off the Warden's sonic boom per piece (`#exile_tinkers:sonic`) | gear | ok (#347) |
 | Sculk bone (Deeper and Darker) | 6 | Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark | gear | ok (#347) |
 | Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
@@ -137,8 +137,8 @@ have a row here.
 | Alumina | 7 | The gem lab's feed: alum spun clean and calcined, grown into corundum, pressed into jade, fired into ultramarine (#1527). Not aluminium metal (Act 9) | machine | ok (Ian, 2026-12-01) |
 | Corundum, the other seven colours | 2 | Socket gems only, one verb each (padparadscha, yellow, green, indigo, violet, white and black star sapphire, [gems.md](gems.md)); the crystal blocks, panes and lamps are decor | gear, world | ok (Ian, 2026-12-01) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
-| Certus quartz | 7 | Stores Resonance charge | magic | ok |
-| Nickel | 7 | Magnetic coils, and through them every Oritech motor | machine | ok |
+| Certus quartz | 7 | Stores Resonance charge: the pack's one magic charge (Ian, #1386). Ars' source gem stays Ars' own | magic | ok (#1386 Ian 2026-12-11) |
+| Nickel | 7 | Magnets: permanent poles, magnetic coils and through them every Oritech motor and later machine (Ian, #1386). Before Act 7, generators and motors run on copper field coils | machine | ok (#1386 Ian 2026-12-11) |
 | Adamant | 7 | Hardbite: mines faster the more blast-resistant the block (obsidian, debris, deepslate); machine parts. The material lands with #934 | gear | ok (C7 applied) |
 | Energite | 7 | Power cores: Oritech's generators, flux gates, the solar array, the advanced battery's core | machine | ok (C6 applied) |
 | Fluix | 7 | ME and data only (machine frames, condensers); the gem-step catalyst | machine | ok (C6 applied) |
@@ -162,13 +162,14 @@ have a row here.
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
 | Overcharged crystal (Oritech) | 8 | The overcharge: more charge than a cell holds, in one crystal, spent whole to force a change (two make Prometheum at the atomic forge; one seeds a budding amethyst in the assembler; two crown the Ultimate addon). Collided from fluix and energite dust, or built from an advanced battery, amethyst and superconductor | machine | C18: 18 tier I implants and the Bedrock Extractor take it as Act 8's gate |
 | Lithium | 5-9 | The light cell, power that is carried or worn: the advanced battery, the vehicles' battery pack, the holotablet, the robots (C15) | machine | ok (C6, C15 applied) |
+| Oxygen | 6 | Washes ore: the gas-wash plant's drum scours raw ore with oxygen from the electrolysis cell for three of its metal (#2340). Not a fuel or an atmosphere here; breathing in space is the suits' | machine | default, Ian may overrule (#3390); designed (#2340) |
 | Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 (its molten fluid, kept at Act 9 since #1494, casts ingots only, not parts) | machine | ok |
 | Tungsten | 9 | Carbide: every bit that bites rock, drill and quarry alike. Drill carbide is its form (Superb Warfare's cemented carbide). No recipe takes it yet (C14) | machine | ok (C8, C14 applied) |
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |
 | Prometheum | 9 | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | machine | ok (C7 applied) |
-| Dragon bone (Ice and Fire) | 5 | Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead) | gear | ok (#2496) |
-| Dragon scale (Ice and Fire) | 5 | Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's | gear | ok (#2496) |
+| Dragon bone (Ice and Fire) | 8 | Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead) | gear | ok (#2496; opens at Act 8, #2482 default, 2026-12-11) |
+| Dragon scale (Ice and Fire) | 8 | Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's | gear | ok (#2496; opens at Act 8, #2482 default, 2026-12-11) |
 | Sea serpent scale (Ice and Fire) | 5 | Light plating for the deep: breathe underwater and swim fast (Tinkers' respiration and depth strider together). Bronze faces water by being struck by it; this one lives in it | gear | ok (#2496) |
 | Gravewax (Dread Lich) | 6 | Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`) | gear | designed (#2536) |
 | Dreadvelvet (Dread Queen) | 6 | Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`) | gear | designed (#2537) |
@@ -212,7 +213,7 @@ carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts
 | Gold | Gilding and inscription: enchanting, scribing, spell books, sigils | Electrical parts, catalysts, machine plate | 87 (2026-12-01); every spell book, the enchanting table, golem charm and Gaia pylon (C10b-d), Mystical Agriculture's altar and pedestal (C17); left fuse_32a and the transformer, and Create's steam engine, weighted ejector and stock ticker (C17) |
 | Electrum | Anything that moves Resonance | Ordinary electrical parts | 4: the resonance cell and theodolite, Iron's chronicle and portal frame. The eyes of air and sandstorm took silver, its electrical parts copper, lead or graphite (#1083) |
 | Rose gold | Luck charms | | 0 |
-| Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 37 (2026-12-01); left storage (C10e) and the End's eyes (C17). Whether the magnets are its or neodymium's is Ian's call (below) |
+| Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 37 (2026-12-01); left storage (C10e) and the End's eyes (C17). The magnets are its (Ian, #1386) |
 | Cobalt | Cobalt blue glaze (ceramics, stained glass) and light heat-proof parts (burners, braziers) | Inks (lapis's, C12), rails, tier gates | 20 (2026-12-01): the ritual brazier, kindled crucible, storm lens, the Ara Vitae's base, cinderite and the defender capsule; left rails, the wrought iron bar and spell books (C10c, C10f) and epic ink (C12); the Eye of Soul still takes it as Act 5's gate (C17) |
 | Platinum | Catalysts, and the inert metal a body tolerates: electrolyzers, condensers, the atomic forge, implants, neural visor | Tier gates; contacts that wear (graphite's, C13) | 19 (2026-12-01): catalysts and implants, the atomic forge and shrinker's catalysts. The laser receiver's electrodes, which were neither, went to osmium (C13, #1507). The plasma arc furnace's electrodes left for graphite (C13). The gates moved (#1083): big grids to steel and superconductors, flux gate to uranium, chip bank to iron, holotablet to lithium, belt Mk2 to rubber, bolted grist to chorus, obsidian path to bloodstone |
 | Osmium | Contacts and pivots that never wear: the Bedrock Extractor's drill pivot, the laser receiver's beam contacts | Contacts that wear (graphite's); catalysts (platinum's); bearings under load (steel's) | 2 (2026-12-09, #1507): the extractor's pivot (an ingot) and the receiver's contacts (four nuggets) |
@@ -387,8 +388,8 @@ swaps a material for the one whose role fits, and keeps the recipe's act by gati
     Create Crafts & Additions rewrites.
   - Applied: 16 A copper wire; 32 A a copper spool; 63 A copper wire with graphite contacts; 125-500 A copper spools,
     graphite and iron housing plates (brass left). The transformer's windings are copper. The capacitor's bronze plate
-    is paper (the dielectric); the connectors' bronze is brick (the insulator). The alternator and electric motor keep
-    the Act 3 gate in a scarlet and an azure neodymium magnet (the poles), with iron stator plates. Energy wire is
+    is paper (the dielectric); the connectors' bronze is brick (the insulator). The alternator and electric motor wind
+    their poles as copper field coils on an iron core (#1386: magnets are nickel's, from Act 7), with iron stator plates. Energy wire is
     copper in a lead sheath. Breakers keep their iron housings.
 - **b. Bronze as the Act 3 gate.**
   - Problem: bronze is in the item vault, the cannon carriage and mounts, the compacting drawers, the obsidian storage
@@ -559,7 +560,7 @@ as an Act 8 part beside its duratium.
   - (b) Leave both as tier parts and record implants as a ladder.
 - Recommend (a). Not applied: implants are also where duratium is the gate, which is one of Ian's calls below.
 
-**Ian's calls (asked 2026-12-01, #1386).** Four collisions are his to settle; nothing was changed for them.
+**Ian's calls (asked 2026-12-01, #1386).** Four collisions were his to settle. Answered 2026-12-11 for the first two: "Magnets: nickel; charge: certus" (applied: the role rows above; the alternator's and motor's poles are copper field coils, DESIGN-CALLS § #1386 applied).
 - **Nickel and neodymium, both magnets.** Nickel is an ingredient of 26 things we ship recipes for: Oritech's
   magnetic coil (and through it every motor), the AE2 charger and inscriber, CelesTech's magnetic rolling mill, nine
   tier I implants, the two extruders, Manifold's four parts, the pulverizer, the magnetic

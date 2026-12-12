@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "aether:skyroot_grove",
+  "features": "exile_wilderness:aether/grove_mossy_boulders",
+  "step": "local_modifications"
+}

@@ -1,0 +1,13 @@
+The End restyled at Act 8 (#2380, docs/progression/eldritch-end.md): the outside palette, bruised violet (drawn deep indigo-blue per the colour rule), bone white, oil-slick iridescence and a cold glowing cyan; never a recolour of End stone. Texture names provisional (exile_frontier:block/eldritch/*).
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 2 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 bone stone: chalky bone-white stone with faint ribbed growth lines
+2 bruised stone: deep indigo stone with darker blotches like bruises
+3 slick stone: black glassy stone with oil-slick sheens of teal, gold and indigo
+4 veined stone: indigo stone cut by thin cold glowing cyan veins
+5 bone bricks: bone-white bricks set slightly out of line
+6 hanging growth: pale bone tendrils hanging downward over indigo
+7 eye stone: indigo stone with one round cold cyan pupil-like glow
+8 repeat tile: the same small bone-white spiral repeated in a grid on indigo, too many times

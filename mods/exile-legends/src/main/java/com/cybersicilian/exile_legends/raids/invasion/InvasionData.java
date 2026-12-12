@@ -26,13 +26,21 @@ public final class InvasionData extends SavedData {
      * An invasion announced for the next night, from {@code angle}, with the {@code roles} its herald named (only those
      * march; empty for a herald saved before they were named, which names them when it begins).
      */
-    public record Herald(String id, UUID town, long day, double angle, List<RaidRole> roles) {
+    public record Herald(String id, UUID town, long day, double angle, List<RaidRole> roles, int siegeWar, int siegeTown) {
         public Herald {
             roles = List.copyOf(roles);
         }
 
+        public Herald(String id, UUID town, long day, double angle, List<RaidRole> roles) {
+            this(id, town, day, angle, roles, -1, -1);
+        }
+
         public Herald(String id, UUID town, long day, double angle) {
-            this(id, town, day, angle, List.of());
+            this(id, town, day, angle, List.of(), -1, -1);
+        }
+
+        public boolean isSiege() {
+            return siegeWar >= 0 && siegeTown >= 0;
         }
     }
 
@@ -88,6 +96,13 @@ public final class InvasionData extends SavedData {
         /** The standard-bearer, once named (#1909): killed, it drops the invasion's war banner. */
         @Nullable
         public UUID bearer;
+        /** Realm war and town ids when this invasion is an on-screen realm siege (#1910), or -1 otherwise. */
+        public int siegeWar = -1;
+        public int siegeTown = -1;
+
+        public boolean isSiege() {
+            return siegeWar >= 0 && siegeTown >= 0;
+        }
 
         public Active(UUID runId, String id, UUID town, String dimension, int x, int y, int z, long startDay,
                       double firstAngle) {
@@ -171,6 +186,8 @@ public final class InvasionData extends SavedData {
             h.putLong("day", herald.day());
             h.putDouble("angle", herald.angle());
             h.putString("roles", roles(herald.roles()));
+            if (herald.siegeWar() >= 0) h.putInt("siegeWar", herald.siegeWar());
+            if (herald.siegeTown() >= 0) h.putInt("siegeTown", herald.siegeTown());
             tag.put("herald", h);
         }
         if (active != null) {
@@ -212,6 +229,8 @@ public final class InvasionData extends SavedData {
             a.losses.forEach((cause, n) -> lost.putInt(cause.name(), n));
             c.put("losses", lost);
             if (a.bearer != null) c.putUUID("bearer", a.bearer);
+            if (a.siegeWar >= 0) c.putInt("siegeWar", a.siegeWar);
+            if (a.siegeTown >= 0) c.putInt("siegeTown", a.siegeTown);
             tag.put("active", c);
         }
         return tag;
@@ -239,7 +258,9 @@ public final class InvasionData extends SavedData {
         if (tag.contains("herald")) {
             CompoundTag h = tag.getCompound("herald");
             d.herald = new Herald(h.getString("id"), h.getUUID("town"), h.getLong("day"), h.getDouble("angle"),
-                    roles(h.getString("roles")));
+                    roles(h.getString("roles")),
+                    h.contains("siegeWar") ? h.getInt("siegeWar") : -1,
+                    h.contains("siegeTown") ? h.getInt("siegeTown") : -1);
         }
         if (tag.contains("active")) {
             CompoundTag c = tag.getCompound("active");
@@ -276,6 +297,8 @@ public final class InvasionData extends SavedData {
                     if (lost.contains(cause.name())) a.losses.put(cause, lost.getInt(cause.name()));
                 }
                 if (c.hasUUID("bearer")) a.bearer = c.getUUID("bearer");
+                a.siegeWar = c.contains("siegeWar") ? c.getInt("siegeWar") : -1;
+                a.siegeTown = c.contains("siegeTown") ? c.getInt("siegeTown") : -1;
                 d.active = a;
             }
         }

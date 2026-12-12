@@ -89,8 +89,8 @@ public final class RealmTrade {
         if (index == null || read != records.get()) {
             if (spec == null) spec = Prehistory.spec(server.overworld().getSeed(), made.get().survey(),
                     RealmPeoples.INSTANCE.peoples(), PeopleNames.peoples(), ages.get());
-            WorldView w = new WorldView(spec.lands(), towns.get().towns(), towns.get().ties(), List.of(), List.of(),
-                    List.of());
+            WorldView w = new WorldView(spec.lands(), towns.get().towns(), towns.get().ties(), List.of(),
+                    RealmOrders.allQueued(), List.of());
             index = new Index(records.get(), w, Geo.of(spec.lands()), spec.config());
             read = records.get();
         }
@@ -98,7 +98,7 @@ public final class RealmTrade {
     }
 
     /** The land a Commons town stands on, if it is in the overworld the history surveyed. */
-    static Optional<LandId> land(MinecraftServer server, UUID town) {
+    public static Optional<LandId> land(MinecraftServer server, UUID town) {
         LandId known = LANDS.get(town);
         if (known != null) return Optional.of(known);
         String overworld = Level.OVERWORLD.location().toString();

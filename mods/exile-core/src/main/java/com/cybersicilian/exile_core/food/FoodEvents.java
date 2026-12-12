@@ -92,7 +92,9 @@ public final class FoodEvents {
         data.calories().eat(food.calories());
         com.cybersicilian.exile_core.skills.SocialUnlocks.sharedPlate(player, food.calories());   // Social 45 (#2104)
         // tastes by species (#1791): a relished food counts for a little more in the stomach, a disliked one for less
-        Tastes.Taste taste = Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
+        Tastes.Taste taste = CookingPerks.seasoned(eaten)
+                ? Tastes.Taste.RELISH
+                : Palates.taste(player.getData(Characters.DATA).species(), eaten, food.tier());
         data.stomach().eat(food, Cuisine.mealQuality(stage, grade, taste, ExileFood.CFG));
         if (taste != Tastes.Taste.PLAIN && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // relished: a contented smack; can't stomach it: a sour gulp (the Meals page marks which, with the figure)
@@ -121,11 +123,17 @@ public final class FoodEvents {
             int cookLevel = stamp == null ? 0 : stamp.cookLevel();
             Cuisine.tableEffect(row.tableEffect(), food.tier(), cookLevel, now, ExileFood.CFG).ifPresent(effects::add);
         }
+        double bonusFactor = (CookingPerks.canned(eaten) ? 1.25 : 1.0) * (CookingPerks.inTavern(player) ? 1.25 : 1.0);
+        List<Cuisine.TableEffect> applied = new ArrayList<>(effects.size());
         for (Cuisine.TableEffect effect : effects) {
+            Cuisine.TableEffect scaled = bonusFactor > 1.0 ? CookingPerks.extendEffect(effect, now, bonusFactor) : effect;
+            applied.add(scaled);
             // eaten in a dining room the effect lasts half as long again (house/RoomUses, 2026-12-09)
-            state.addTableEffect(com.cybersicilian.exile_core.house.RoomUses.dine(player, effect, now));
+            state.addTableEffect(com.cybersicilian.exile_core.house.RoomUses.dine(player, scaled, now));
         }
-        if (!effects.isEmpty() && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+        CookingPerks.shareFeast(player, applied, now);
+        com.cybersicilian.exile_core.alchemy.AlchemyPerks.onEatInfused(player, eaten);
+        if (!applied.isEmpty() && player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // a good table: a contented glow off you; the effect and its time left live on the Ledger's Meals page
             Cue.burst(sl, player.position().add(0, 1.2, 0), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.5f, 0.9f,
                     net.minecraft.core.particles.ParticleTypes.WAX_ON, 5);

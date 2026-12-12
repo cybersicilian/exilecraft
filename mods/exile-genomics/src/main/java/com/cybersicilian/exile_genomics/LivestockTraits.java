@@ -65,6 +65,15 @@ public final class LivestockTraits {
         return climate(RoomClimate.Warmth.of(o.tempC()), RoomClimate.Wetness.of(o.humidity()), set, genome);
     }
 
+    /** As {@link #climate(ServerLevel, BlockPos, GeneSet, Genome)}, also honoring {@code husbandry.hardy_line} imprints. */
+    static double climate(ServerLevel level, net.minecraft.world.entity.Entity entity, GeneSet set, Genome genome) {
+        RoomClimate.Outdoor o = RoomClimates.outdoor(level, entity.blockPosition());
+        RoomClimate.Warmth w = RoomClimate.Warmth.of(o.tempC());
+        RoomClimate.Wetness m = RoomClimate.Wetness.of(o.humidity());
+        if (LivestockPerks.hardyInClimate(entity, w, m)) return 1.0;
+        return climate(w, m, set, genome);
+    }
+
     public static double climate(RoomClimate.Warmth warmth, RoomClimate.Wetness wetness, GeneSet set, Genome genome) {
         double f = 1;
         if ((warmth == RoomClimate.Warmth.COLD || warmth == RoomClimate.Warmth.FREEZING) && !set.has(genome, FROST_HARDY)) f *= EXPOSED;

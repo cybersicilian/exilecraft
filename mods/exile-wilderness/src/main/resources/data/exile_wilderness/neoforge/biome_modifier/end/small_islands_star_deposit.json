@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:small_end_islands",
+  "features": "exile_wilderness:end/small_islands_star_deposit",
+  "step": "local_modifications"
+}

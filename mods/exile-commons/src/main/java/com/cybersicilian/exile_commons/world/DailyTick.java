@@ -233,8 +233,11 @@ public final class DailyTick {
         }
         Migration.destination(place(from), places, rail).flatMap(p -> data.town(p.id()))
                 .ifPresent(to -> {
+                    from.settlement.person(id).ifPresent(p -> {
+                        TownTongues.ensurePerson(level, from, p);
+                        TownEvents.setsOut(from.settlement, p, to.settlement);
+                    });
                     entity.migrateTo(to.settlement.id);
-                    from.settlement.person(id).ifPresent(p -> TownEvents.setsOut(from.settlement, p, to.settlement));
                 });
     }
 

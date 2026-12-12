@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
  * NeoVitae's bound items name their owner as the character ({@link ChosenNameMixin}'s job for an interface). The
- * binding's name is only shown: NeoVitae matches an owner by account id, and {@link BindingNameMixin} keeps its
- * name refresh on the character's name so the two agree.
+ * binding's id is the character's too ({@code vitae.VitaeBindIdMixin}, #2841), and {@link BindingNameMixin} keeps
+ * its name refresh on the character's name so the two agree.
  */
 @Pseudo
 @Mixin(targets = "com.breakinblocks.neovitae.common.item.IBindable", remap = false)

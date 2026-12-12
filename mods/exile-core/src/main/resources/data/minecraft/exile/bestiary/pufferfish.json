@@ -5,7 +5,8 @@
   "habitat": [
     "minecraft:deep_lukewarm_ocean",
     "minecraft:lukewarm_ocean",
-    "minecraft:warm_ocean"
+    "minecraft:warm_ocean",
+    "exile_wilderness:sargasso"
   ],
   "drops": "minecraft:entities/pufferfish",
   "lore": "exile_core.bestiary.minecraft.pufferfish.lore",

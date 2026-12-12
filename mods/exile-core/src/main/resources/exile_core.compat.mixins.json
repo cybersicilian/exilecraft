@@ -118,6 +118,8 @@
     "oritech.OritechHumMixin",
     "irons.PortalFrameCrossingMixin",
     "irons.ScrollForgeActMixin",
+    "irons.KnownScrollKeptMixin",
+    "irons.LearnedSpellsAccess",
     "sereneseasons.SeasonHooksMixin",
     "sereneseasons.ModFertilityMixin",
     "sereneseasons.RandomUpdateHandlerMixin",
@@ -182,7 +184,8 @@
     "jei.StartEventObserverHoldMixin",
     "jei.farmersdelight.CuttingRegistrationMixin",
     "jei.farmersdelight.CuttingToolIngredientMixin",
-    "accessories.client.AccessoryDyeMixin"
+    "accessories.client.AccessoryDyeMixin",
+    "punchy.MappedModelBonesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

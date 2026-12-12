@@ -533,7 +533,7 @@ mysticalagradditions,mysticalagradditions:inferium_coal,Inferium Coal,item,-,Cut
 mysticalagradditions,mysticalagradditions:inferium_coal_block,Inferium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:inferium_paxel,Inferium Paxel,item,7,Three blocks of coarse grist on two sticks; Farming 46,,farming,46,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
 mysticalagradditions,mysticalagradditions:insanium_apple,Insanium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
-mysticalagradditions,mysticalagradditions:insanium_block,Insanium Block,item,10,Insanium grist,,farming,75,keep,none,,"paced: insanium; made from nine insanium essence (its combine recipe needs the cut master infusion crystal and is removed, weave_holes.json, #1368)"
+mysticalagradditions,mysticalagradditions:insanium_block,Insanium Block,item,10,"Insanium grist; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,farming,75,keep,none,,"paced: insanium; made from nine insanium essence (its combine recipe needs the cut master infusion crystal and is removed, weave_holes.json, #1368)"
 mysticalagradditions,mysticalagradditions:insanium_coal,Insanium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:insanium_coal_block,Insanium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:insanium_essence,Insanium Essence,item,10,Four pure grist around a Prometheum ingot (Act 10); Farming 75,,farming,75,recipe,datapack,,"Verb (rule 2): the boss seeds. Nether Star, Dragon Egg and Gaia Spirit seeds take it; paced: insanium"
@@ -600,22 +600,22 @@ mysticalagriculture,mechanic:mysticalagriculture:seed_crafting,Seeds in a crafti
 mysticalagriculture,mechanic:mysticalagriculture:essence_farmland,Grist farmland,mechanic,7,Use grist on farmland; a crop on its own grade's farmland drops a second seed more often,,farming,46,keep,none,,
 mysticalagriculture,mechanic:mysticalagriculture:harvest_xp,Farming XP for ripe resource crops,mechanic,7,"Exile Core skill_xp/mysticalagriculture.json: coarse grist 3, sifted grist 4, fine grist 5, bolted grist 7, pure grist 9",,farming,46,keep,core-hook,Exile Core SkillXpTable,"Ripe crops only (age 7); RightClickHarvest works (CropBlock); Built (skill_xp/mysticalagriculture.json, generated: SkillXpTable pays ripe crops only); flipped from hook (#2647)"
 mysticalagriculture,mysticalagriculture:inferium_essence,Coarse grist,item,7,Grows from coarse grist seeds; Farming 46,,farming,46,keep,none,,Verb (rule 2): infuse: the Infusion Altar presses resource seeds. Seeds of tier 1 take it
-mysticalagriculture,mysticalagriculture:inferium_block,Block of coarse grist,block,7,Nine grist,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:inferium_block,Block of coarse grist,block,7,"Nine grist; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:inferium_farmland,Coarse grist farmland,block,7,Grist on farmland,,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:prudentium_essence,Sifted grist,item,7,Four coarse grist and a certus quartz (Act 7); Farming 50,,farming,50,recipe,datapack,,Verb (rule 2): fertilise: star fertilizer ripens a crop at once. Seeds of tier 2 take it
-mysticalagriculture,mysticalagriculture:prudentium_block,Block of sifted grist,block,7,Nine grist,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:prudentium_block,Block of sifted grist,block,7,"Nine grist; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,farming,50,keep,none,,
 mysticalagriculture,mysticalagriculture:prudentium_farmland,Sifted grist farmland,block,7,Grist on farmland,,farming,50,keep,none,,
 mysticalagriculture,mysticalagriculture:tertium_essence,Fine grist,item,7,Four sifted grist and a fluix crystal (Act 7); Farming 54,,farming,54,recipe,datapack,,Verb (rule 2): quicken: the growth accelerator under the soil. Seeds of tier 3 take it
-mysticalagriculture,mysticalagriculture:tertium_block,Block of fine grist,block,7,Nine grist,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:tertium_block,Block of fine grist,block,7,"Nine grist; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,farming,54,keep,none,,
 mysticalagriculture,mysticalagriculture:tertium_farmland,Fine grist farmland,block,7,Grist on farmland,,farming,54,keep,none,,
 mysticalagriculture,mysticalagriculture:imperium_essence,Bolted grist,item,8,Four fine grist and popped chorus fruit (the End at Act 8; #1083); Farming 55,,farming,55,recipe,datapack,,Verb (rule 2): harvest: the harvester reaps and replants a field. Seeds of tier 4 take it
-mysticalagriculture,mysticalagriculture:imperium_block,Block of bolted grist,block,8,Nine grist,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:imperium_block,Block of bolted grist,block,8,"Nine grist; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,farming,55,keep,none,,
 mysticalagriculture,mysticalagriculture:imperium_farmland,Bolted grist farmland,block,8,Grist on farmland,,farming,55,keep,none,,
 mysticalagriculture,mysticalagriculture:supremium_essence,Pure grist,item,9,Four bolted grist and dragon's breath (Act 9); Farming 65,,farming,65,recipe,datapack,,"Verb (rule 2): the rarest seeds: diamond, emerald, netherite, platinum. Seeds of tier 5 take it; paced: pure-grist"
-mysticalagriculture,mysticalagriculture:supremium_block,Block of pure grist,block,9,Nine grist,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:supremium_block,Block of pure grist,block,9,"Nine grist; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:supremium_farmland,Pure grist farmland,block,9,Grist on farmland,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:prosperity_shard,Star grit,item,7,"Star grit (a Nether Star from the Wither, Act 7, crushed with certus quartz)",,farming,46,recipe,datapack,,
-mysticalagriculture,mysticalagriculture:prosperity_block,Block of star grit,block,7,Nine star grit,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:prosperity_block,Block of star grit,block,7,"Nine star grit; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:prosperity_seed_base,Seed blank,item,7,Star grit around wheat seeds,,farming,46,keep,none,,"verb: the centre of every resource seed's infusion at the Infusion Altar (recipes built in code, #1134)"
 mysticalagriculture,mysticalagriculture:inferium_seeds,Coarse grist seeds,item,7,Star grit and bone meal around wheat seeds,,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:infusion_altar,Infusion altar,block,7,"A Nether Star, gold and obsidian",,farming,46,recipe,datapack,,

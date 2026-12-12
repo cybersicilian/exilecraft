@@ -1,0 +1,7 @@
+{
+  "type": "exile_frontier:sour_chasm",
+  "biomes": "#exile_frontier:has_sour_chasm",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

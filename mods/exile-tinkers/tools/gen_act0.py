@@ -1,22 +1,45 @@
 """Act 0 data for Exile Tinkers (knapping patterns and stones, loose rocks, fallen sticks, grid recipes for
 handles and bindings, vanilla wooden and stone tools removed).
 
-Run from the repo root after editing: python3 mods/exile-tinkers/tools/gen_act0.py mods/exile-tinkers/src/main/resources
+Run from the repo root after editing: python3 mods/exile-tinkers/tools/gen_act0.py [mods/exile-tinkers/src/main/resources]
+Check committed files match:          python3 mods/exile-tinkers/tools/gen_act0.py --check
 """
-import json, os, sys
-R = sys.argv[1]  # mods/exile-tinkers/src/main/resources
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tools/model-preview'))
+import argparse, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_R = os.path.normpath(os.path.join(HERE, '../src/main/resources'))
+ap = argparse.ArgumentParser(description='Generate or verify Exile Tinkers Act 0 resources.')
+ap.add_argument('resources', nargs='?', default=DEFAULT_R, help='Path to mods/exile-tinkers/src/main/resources')
+ap.add_argument('--check', action='store_true', help='Verify committed files match generator output without writing')
+args = ap.parse_args()
+R = args.resources
+CHECK = args.check
+STALE = []
+CHECKED = 0
+sys.path.insert(0, os.path.join(HERE, '../../../tools/model-preview'))
 from coplanar import separate  # noqa: E402
 
 
 def w(path, obj):
+    global CHECKED
     if isinstance(obj.get('elements'), list):
         separate(obj['elements'], '/models/block/' in path)  # no z-fighting faces
     p = os.path.join(R, path)
+    rendered = json.dumps(obj, indent=2) + '\n'
+    CHECKED += 1
+    if CHECK:
+        if not os.path.exists(p):
+            STALE.append(('missing', path))
+        else:
+            with open(p) as f:
+                if f.read() != rendered:
+                    STALE.append(('stale', path))
+        return
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w') as f:
-        json.dump(obj, f, indent=2)
-        f.write('\n')
+        f.write(rendered)
+
+
 def read(path, default):
     """The file as it stands, for keys other generators layer on it; default when it is not there yet."""
     p = os.path.join(R, path)
@@ -368,3 +391,11 @@ w(GLM, {"replace": False, "entries": OWN_GLM + [e for e in read(GLM, {}).get("en
 
 for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
     w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})
+
+if CHECK:
+    for kind, path in STALE:
+        print(f"{kind}: {path}")
+    if STALE:
+        print(f"ERROR: {len(STALE)}/{CHECKED} Act 0 files differ from gen_act0.py (run python3 mods/exile-tinkers/tools/gen_act0.py)")
+        sys.exit(1)
+    print(f"OK: {CHECKED} Act 0 files match gen_act0.py")

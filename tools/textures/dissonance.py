@@ -19,6 +19,15 @@ The look pass (2026-12-11, "the dissonance is terribly bland"): what grows on th
   cluster; it wore amethyst's until now).
 - swell_vent_top / _top_drawing / _side: a sour stone collar round a ring of shardglass lips about a dark throat; drawing,
   the throat glows Resonance-white. The side is sour stone with lilac seams climbing to the lip.
+
+The chasm ramp (2026-12-12): lilac at the surface, blood ruby in the chasms and arteries, the biters' palette at
+their deepest ends (SourVeins.java).
+- sour_vein: blood-ruby stone (#6b0f1a to #a3192e) in clumps, shot through with dark branching veins, each with a
+  brighter lip above it: the chasm and artery lining.
+- vein_bulb: a swelling of ruby-to-rose membrane round a bright core (the emissive mask), dark veins running into it
+  from the edges; the arteries' light.
+- hive_crust: umber chitin plates over packed mud, each plate lit top-left, dried ochre resin on a few, pale bone
+  flecks in the seams: where the arteries open into the biters' burrows.
 """
 from __future__ import annotations
 
@@ -38,6 +47,12 @@ RAMPS: dict[str, list[str]] = dict(json.loads((Path(__file__).parent / "palette.
 # The sour ground's own ramps, darkest first: soil a soured mauve-brown, turf a grey-violet gone dull.
 RAMPS["sour_soil"] = ["1c1420", "2a1f2e", "3a2b3e", "4b3a50", "5e4a63", "735d78", "8a7390"]
 RAMPS["sour_turf"] = ["2a2236", "3b3049", "4f4361", "655878", "7c6f8e", "948aa6"]
+# The chasm ramp: blood ruby (the lining's #6b0f1a to #a3192e at its heart), the bulbs' ruby-to-rose flesh, and the
+# biters' umber chitin over packed mud.
+RAMPS["blood_ruby"] = ["1c0306", "33060c", "4d0a13", "6b0f1a", "861426", "a3192e", "bf3242"]
+RAMPS["vein_flesh"] = ["5a0c17", "7f1222", "a3192e", "c8344a", "e2667a", "f6a6b2", "fde3e7"]
+RAMPS["hive_umber"] = ["1d130b", "2e1f12", "433019", "5a4122", "71532c", "8a6838"]
+RAMPS["packed_mud"] = ["2a1f18", "3d2e23", "54402f", "6b523c"]
 N = ps.N
 ALL = np.ones((N, N), bool)
 
@@ -194,6 +209,53 @@ def swell_vent_side() -> ps.Canvas:
     return c
 
 
+def sour_vein() -> ps.Canvas:
+    c = ps.Canvas("blood_ruby")
+    c.set(ALL, ps.clumps(3361, [2, 3, 4, 5], [1, 4, 5, 1], grain=2))
+    veins = ps.crack(c, [(2, 0), (4, 3), (3, 6), (6, 9), (5, 12), (8, 15), (10, 16)], groove=0, lip_by=-1)
+    veins |= ps.crack(c, [(4, 3), (8, 4), (11, 2), (13, 0)], groove=0, lip_by=-1)
+    veins |= ps.crack(c, [(6, 9), (10, 8), (12, 10), (15, 9)], groove=1, lip_by=-1)
+    veins |= ps.crack(c, [(12, 10), (13, 13)], groove=1, lip_by=-1)
+    veins |= ps.crack(c, [(0, 9), (1, 11)], groove=1, lip_by=-1)
+    c.shift(np.roll(veins, -1, 0) & ~veins, +1, 0, 6)  # each vein's upper lip catches the light
+    return c
+
+
+def vein_bulb() -> tuple[ps.Canvas, np.ndarray]:
+    c = ps.Canvas("vein_flesh")
+    c.set(ALL, ps.clumps(3371, [1, 2, 3], [2, 5, 2], grain=1))
+    d = ps.rings(7.5, 7.5, 2.0)
+    c.set(d < 6.0, ps.clumps(3372, [2, 3], [2, 3], grain=1))
+    c.set(d < 4.2, 4)
+    c.set(d < 2.6, 5)
+    c.set(d < 1.2, 6)
+    c.shift((d >= 4.2) & (d < 6.0) & (np.mgrid[0:N, 0:N][0] > 9), -1, 1)  # the swelling's underside in shadow
+    veins = ps.path([(0, 2), (3, 4), (4, 6)]) | ps.path([(15, 1), (12, 3), (11, 5)])
+    veins |= ps.path([(1, 14), (3, 12), (5, 11)]) | ps.path([(14, 15), (12, 12), (11, 11)])
+    veins |= ps.path([(0, 8), (2, 8)]) | ps.path([(8, 0), (8, 2)]) | ps.path([(15, 8), (13, 9)])
+    c.set(veins, 1, "blood_ruby")
+    glow = d < 4.2
+    return c, glow
+
+
+def hive_crust() -> ps.Canvas:
+    c = ps.Canvas("hive_umber")
+    label, seams = ps.cells(3381, 6)
+    c.set(ALL, ps.clumps(3382, [2, 3, 4], [2, 5, 2], grain=1))
+    ps.per_unit(c, label, 3383, (-1, 0, 0, 1))
+    ps.bevel(c, label, top=+2, left=+1, bottom=-1, right=-1, lo=1, hi=5)
+    c.set(seams, ps.clumps(3384, [0, 1], [2, 3], grain=0), "packed_mud")
+    r = ps.rng(3385)
+    for u in r.choice(np.unique(label[label > 0]), 2, replace=False):  # dried resin pooled on a few plates
+        plate = (label == u) & (ps.clumps(int(3386 + u), [0, 1], [3, 1], grain=1) == 1)
+        c.set(plate, 3, "court_ochre")
+    flecks = np.zeros((N, N), bool)  # old bone pressed into the mud between the plates
+    for y, x in np.argwhere(seams)[r.choice(int(seams.sum()), 5, replace=False)]:
+        flecks[y, x] = True
+    c.set(flecks, 3, "bone")
+    return c
+
+
 def save(name: str, c: ps.Canvas, kind: str, glow: np.ndarray | None = None) -> None:
     img = c.render(RAMPS)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -220,8 +282,21 @@ def main() -> None:
         top, glow = swell_vent_top(drawing)
         save("swell_vent_top_drawing" if drawing else "swell_vent_top", top, "stone", glow)
     save("swell_vent_side", swell_vent_side(), "stone")
+    save_chasm()
     print("dissonance textures written to", OUT)
 
 
+def save_chasm() -> None:
+    """Only the chasm ramp: `python3 tools/textures/dissonance.py chasm` leaves the older sour textures alone."""
+    save("sour_vein", sour_vein(), "stone")
+    bulb, core = vein_bulb()
+    save("vein_bulb", bulb, "stone", core)
+    save("hive_crust", hive_crust(), "stone")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["chasm"]:
+        save_chasm()
+        print("chasm textures written to", OUT)
+    else:
+        main()

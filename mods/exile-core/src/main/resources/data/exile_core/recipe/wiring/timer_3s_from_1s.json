@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "exile_core:timer_1s"
+    }
+  ],
+  "result": {
+    "id": "exile_core:timer_3s",
+    "count": 1
+  }
+}

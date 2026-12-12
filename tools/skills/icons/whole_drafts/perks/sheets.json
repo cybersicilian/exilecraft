@@ -1557,5 +1557,81 @@
    null,
    null
   ]
+ },
+ "perks_42": {
+  "grid": [
+   6,
+   5
+  ],
+  "cells": [
+   "perk/agility/combat_roll",
+   "perk/archery/deadeye",
+   "perk/bounty_hunting/description",
+   "perk/bribery/no_hard_feelings",
+   "perk/caravaneering/fair_share",
+   "perk/channeling/next_card",
+   "perk/clumsiness/chain_of_events",
+   "perk/commanding/double_time",
+   "perk/commanding/not_today",
+   "perk/cursed/mirror_curse",
+   "perk/deep_breaths/smoke_sight",
+   "perk/exploration/calls_and_lures",
+   "perk/getting_ambushed/counter_ambush",
+   "perk/getting_lost/asking_for_directions",
+   "perk/gossip/snitch",
+   "perk/grave_robbing/witching_hour",
+   "perk/gunnery/crippling_shot",
+   "perk/helm/steady_deck",
+   "perk/highway_robbery/lie_in_wait",
+   "perk/history/oral_history",
+   "perk/insomnia/witching_hour",
+   "perk/linguistics/good_ear",
+   "perk/logging/limbing",
+   "perk/logging/domino",
+   "perk/logistics/just_in_time",
+   "perk/lying/lost_my_way",
+   "perk/magic/backlash",
+   "perk/napping/sleep_talk",
+   "perk/observation/appraiser",
+   "perk/programming/watchdog"
+  ]
+ },
+ "perks_43": {
+  "grid": [
+   6,
+   5
+  ],
+  "cells": [
+   "perk/rummaging/jackpot",
+   "perk/running_away/scream",
+   "perk/rustling/horse_thief",
+   "perk/sneaking/cling",
+   "perk/spellshock/return_to_sender",
+   "perk/spelunking/cave_ears",
+   "perk/standing_still/coiled",
+   "perk/summoning/rewind",
+   "perk/tailoring/saddler",
+   "perk/under_pressure/trench_legs",
+   "perk/vampire/lord_of_night",
+   "perk/warrior/mounted",
+   "perk/werewolf/hamstring",
+   "perk/werewolf/alphas_call",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  }
 }

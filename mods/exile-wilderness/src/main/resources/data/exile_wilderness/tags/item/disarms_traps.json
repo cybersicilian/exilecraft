@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "#c:tools/wrench", "required": false},
+    {"id": "create:wrench", "required": false}
+  ]
+}

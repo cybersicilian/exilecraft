@@ -4,7 +4,9 @@
   "act": 3,
   "level": 300,
   "habitat": [
-    "minecraft:mangrove_swamp"
+    "minecraft:mangrove_swamp",
+    "exile_wilderness:salt_marsh",
+    "exile_wilderness:tidal_flats"
   ],
   "drops": "alexsmobs:entities/mudskipper",
   "weaknesses": [

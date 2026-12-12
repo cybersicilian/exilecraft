@@ -104,6 +104,8 @@ public final class Settlement {
 
     /** Who lives here, by species, largest share first; newcomers fill it ({@code Folk.next}). Empty until given one. */
     public final List<com.cybersicilian.exile.rules.character.Folk.Share> folk = new ArrayList<>();
+    /** The town's regional home tongue id (docs/plans/town-npc-life.md, #2277); empty until picked from locale. */
+    public String homeTongue = "";
 
     public Settlement(UUID id, String name, long treasury) {
         this.id = id;

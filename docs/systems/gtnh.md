@@ -27,9 +27,9 @@ chemistry not written; the laws unconfirmed). After this lane: about 60%.
 | 1 | Parts batch: 105 machine recipes ask for parts; `gtnh.py --check` clean | Landed 2026-12-10 (d3c4dcec), not compiled. Boot check: **Ian's build** #3233 |
 | 2 | Tier parts on lines: electron tube, capacitor, precision mechanism lines (grid 1, line 2, better line 4) and the half-built items | Landed, not compiled. **Ian's build** #3233 (JEI screenshot of the tube line) |
 | 3 | Industrial chemistry: 16 lab recipes, byproducts feeding the next chain | Landed, not compiled. **Ian's build** #3233 |
-| 4 | Follow-on chemistry (#3234): naphtha cracking to ethylene to plastic, creosote-bound graphite, Ostwald nitric acid into CBC's nitro acidifiers | Written 2026-12-11 by this lane, ids checked against the jars (see Log). The registry-dump check waits on a boot (#3233) |
+| 4 | Follow-on chemistry (#3234): naphtha cracking to ethylene to plastic, creosote-bound graphite, Ostwald nitric acid into CBC's nitro acidifiers | Done 37dbe6c5 (#3234 closed), ids checked against the jars. Loading confirmed by the boot check, #3233 |
 | 5 | Every yield ladder rises (`yields_rise`): ores, tier parts, graphite | Graphite ladder added 2026-12-11 (press 0.25 a coke dust, creosote 0.5) |
-| 6 | The gate passes: `curve PROOF.curve` prints ALL PROOFS CHECK on the current graph | See Log for the latest run |
+| 6 | The gate passes: `curve PROOF.curve` prints ALL PROOFS CHECK on the current graph | Passes 2026-12-11 on the gtnh-scope graph (37dbe6c5). The whole-pack scope has 1221 problems to file: #3235 (Antigravity) |
 | 7 | Laws widened from the GTNH recipes to the whole pack | Antigravity's row, #3235 (curve_graph.py `--scope pack` landed in 970d6892) |
 | 8 | Ian confirms the three drafted laws in `LAWS.curve` | **Ian's call** (plan row, #3235): keep or strike inputs_ready, parts_by_machine, yields_rise |
 | 9 | Docs current: gtnh.md regenerated, design-calls-gtnh.md, curve-laws.md, this page | Current 2026-12-11 |
@@ -49,3 +49,8 @@ chemistry not written; the laws unconfirmed). After this lane: about 60%.
   `#createbigcannons:nitro_acidifiers`. Ids checked in the jars: `c:naphtha` = `oritech:still_naphtha` (Oritech's tag),
   `c:creosote` = `immersiveengineering:creosote` (IE's tag), ChemLib fluids are `<name>_fluid` (FluidRegistry, and the
   pack's `c:ethylene` tag), the graphite and nitric acid bucket ids from the mods' lang files.
+- 2026-12-11 (37dbe6c5): the widened checker's gtnh scope reported 7 failures (the capacitor line's sulphuric acid,
+  placed by the ledger at Act 7). They were false: the item drain pours the scrubber's Act 1 acid into that fluid.
+  `curve_graph.py` now also searches for a road for a need the ledger places later than its first use. Gate: ALL
+  PROOFS CHECK on `--scope gtnh` (0 problems). The default `--scope pack` finds 1221 problems; filing them is #3235's
+  work, so the committed graph stays gtnh-scoped.

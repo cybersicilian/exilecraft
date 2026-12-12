@@ -7,6 +7,12 @@
     "sky_color": 8365284,
     "water_color": 4159204,
     "water_fog_color": 329011,
+    "particle": {
+      "options": {
+        "type": "minecraft:snowflake"
+      },
+      "probability": 0.008
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -58,7 +64,8 @@
       "minecraft:spring_lava_frozen"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "exile_wilderness:scree_needles"
     ],
     [
       "minecraft:freeze_top_layer",

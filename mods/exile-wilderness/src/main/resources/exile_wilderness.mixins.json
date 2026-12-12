@@ -18,7 +18,8 @@
     "FallEndMixin",
     "CloudLineMixin",
     "RandomStateAccessor",
-    "ServerLevelLightningInvoker"
+    "ServerLevelLightningInvoker",
+    "TrapPistonHeadMixin"
   ],
   "client": [
     "FallMistMixin",

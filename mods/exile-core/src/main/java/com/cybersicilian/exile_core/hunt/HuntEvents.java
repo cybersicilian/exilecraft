@@ -51,20 +51,32 @@ final class HuntEvents {
     public void onDrops(BlockDropsEvent e) {
         Optional<ResourceLocation> species = HuntTrophies.species(e.getBlockEntity());
         if (species.isEmpty()) return;
+        int score = HuntTrophies.score(e.getBlockEntity());
         for (ItemEntity drop : e.getDrops()) {
             ItemStack stack = drop.getItem();
             if (stack.is(e.getState().getBlock().asItem()) && !stack.has(HuntTrophies.TROPHY.get())) {
                 stack.set(HuntTrophies.TROPHY.get(), species.get());
+                if (score > 0) stack.set(HuntTrophies.TROPHY_SCORE.get(), score);
                 return;
             }
         }
     }
 
-    /** Client only in practice: says what the trophy wards. */
+    /** Client only in practice: says what the trophy wards, and its score under {@code hunting.trophy_score}. */
     @SubscribeEvent
     public void onTooltip(ItemTooltipEvent e) {
-        HuntTrophies.species(e.getItemStack()).flatMap(BuiltInRegistries.ENTITY_TYPE::getOptional).ifPresent(type ->
-                e.getToolTip().add(Component.translatable("exile_core.hunt.tooltip", type.getDescription())
-                        .withStyle(ChatFormatting.GRAY)));
+        ItemStack stack = e.getItemStack();
+        HuntTrophies.species(stack).flatMap(BuiltInRegistries.ENTITY_TYPE::getOptional).ifPresent(type -> {
+            e.getToolTip().add(Component.translatable("exile_core.hunt.tooltip", type.getDescription())
+                    .withStyle(ChatFormatting.GRAY));
+            if (com.cybersicilian.exile_core.skills.FightSync.clientHas(
+                    com.cybersicilian.exile_core.skills.HuntingPerks.TROPHY_SCORE)) {
+                int score = HuntTrophies.score(stack);
+                if (score > 0) {
+                    e.getToolTip().add(Component.translatable("exile_core.hunt.trophy_score", score)
+                            .withStyle(ChatFormatting.GOLD));
+                }
+            }
+        });
     }
 }

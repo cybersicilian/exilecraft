@@ -1,0 +1,7 @@
+{
+  "_comment": "Items that grant potassium iodide uptake blocking when eaten (#2889, contamination/IodineGuard).",
+  "replace": false,
+  "values": [
+    {"id": "nuclearscience:iodinetablet", "required": false}
+  ]
+}

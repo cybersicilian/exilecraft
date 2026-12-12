@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:ender_dragon/root",
+  "parent": "exile_frontier:ender_dragon/route_gate",
   "display": {
     "icon": {
       "id": "minecraft:end_stone"
@@ -24,23 +24,11 @@
         ],
         "any": false
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/route_gate"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

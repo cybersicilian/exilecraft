@@ -1,0 +1,40 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "hedge",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "rocketnautics:lunar_aged_basalt"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:smooth_basalt"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "rocketnautics:lunar_shattered_regolith"
+      }
+    },
+    "inner_chance": 0.2
+  }
+}

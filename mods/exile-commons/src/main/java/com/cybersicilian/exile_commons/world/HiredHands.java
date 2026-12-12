@@ -135,8 +135,6 @@ public final class HiredHands extends SavedData {
         if (c == null) return;
         hands.setDirty();
         LedgerNotes.add(level.getServer(), c.employer(), "exile_commons.ledger.note.hand_died");
-        ServerPlayer boss = Characters.awake(level.getServer(), c.employer());
-        if (boss != null) boss.displayClientMessage(Component.translatable("exile_commons.hire.died", dead.getDisplayName()), true);
     }
 
     @Override

@@ -28,9 +28,9 @@ Act,Act 10 The Reaches and the Cannon,40,Other thread,Arc Tyrant boss build,#310
 Act,Act 10 The Reaches and the Cannon,40,Other thread,Prism Choir boss build,
 Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star: hitboxes, arena, phase 3 dark, gear, motes, sky; Landing approach (spine 'new' way)",#3200
 Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star boss and finale (model, animation, AI, arena, loot)",#2296
-Act,Act 11 The ending,15,Your call,"Pick the end goal: A Star Brought Home (recommended), B Homecoming, or C Afterlight; record in DESIGN-CALLS",#3226
+Act,Act 11 The ending,15,Your call,"DONE Ian 2026-12-11: A, the Star Brought Home. Pick the end goal: A Star Brought Home (recommended), B Homecoming, or C Afterlight; record in DESIGN-CALLS",#3226
 Act,Act 11 The ending,15,Other thread,After pick: drop unchosen options from tools/stages/extras.json and open one issue per ending piece,#3226
-Act,Act 11 The ending,15,Antigravity,Ledger last page with party names,
+Act,Act 11 The ending,15,Antigravity,Ledger last page with party names,#3417
 Act,Act 11 The ending,15,Antigravity,Starforge transfer (lift a trophy modifier between archetypes),#2987
 Act,Act 11 The ending,15,Antigravity,Research: each act's last research as a big batch (Space Elevator moment),#3258
 Act,Act 11 The ending,15,Your build,"World heal: rifts seal into scars, none reopen, carried stars set in the sky",#2296
@@ -69,7 +69,7 @@ Act,Act 7 Silicon Age,55,Claude lane,"Clean room as its own node, split from the
 Act,Act 7 Silicon Age,55,Art (after Dec 15),Latex works formed model art,#2727
 Act,Act 7 Silicon Age,55,Other thread,"Wither rework (model, animation, AI, arena, loot)",#2293
 Act,Act 7 Silicon Age,55,Other thread,Hundredcar burrowing train worm (Act 7 side boss),#3078
-Act,Act 8 Void Age,55,Your call,"Sealed Gate guardian: Ian picks (a) new boss, (b) keep Wither, (c) door lock; spine 'new' way waits on it",#2849
+Act,Act 8 Void Age,55,Your call,"DONE Ian 2026-12-11: keep the Wither. Sealed Gate guardian: Ian picks (a) new boss, (b) keep Wither, (c) door lock; spine 'new' way waits on it",#2849
 Act,Act 8 Void Age,55,Antigravity,"Starwake: alien counter-biome spreading from craters, beats the Dissonance, GameTest",#2288
 Act,Act 8 Void Age,55,Antigravity,Starborn mob variant trait,#2182
 Act,Act 8 Void Age,55,Antigravity,"Give Osmium, Draconium, Radon, Depleted uranium, Thorium, Beryllium, Zirconium a ladder job",
@@ -145,7 +145,7 @@ Boss,The Echoes (Afterlight),30,Other thread,"Rest of slice 2, then Dissonant th
 Boss,The Echoes (Afterlight),30,Other thread,Afterlight tier gating and Recurrence,#182
 Boss,The Echoes (Afterlight),30,Other thread,Finisher clips (Lane B),#3148
 Boss,The Echoes (Afterlight),30,Your build,Compile and play,#3091
-Boss,The Ender Dragon (Act 8),3,Your call,Sealed Gate guardian: who guards the End portal,#2849
+Boss,The Ender Dragon (Act 8),3,Your call,DONE Ian 2026-12-11: keep the Wither. Sealed Gate guardian: who guards the End portal,#2849
 Boss,The Ender Dragon (Act 8),3,Other thread,"Route spike, Seal harness model, Tether winch, Sky Breaks, Seal Shard loot starting the Second Starfall",#2295
 Boss,The Foundry Keeper (Act 4),55,Your call,Composed cold-hall music cue for the Keeper's Hall,#2857
 Boss,The Foundry Keeper (Act 4),55,Other thread,Self-collision in planted gait clips (127 pairs),#2961
@@ -207,7 +207,6 @@ Boss,Vohr Ym Terat (Act 9 side),50,Your call,"Placement: Act 9 side, main rung, 
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Dissonant encore, Hollow counter, GameTests, client check",#2069
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,Hand grip flips 120 degrees in bow and long_step; geo_hands fix and rebake,#3149
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Death and sweeps clip slightly; sounds, B23",#2161
-Boss,Vohr Ym Terat (Act 9 side),50,Art (after Dec 15),Obol sprite,#2071
 System,Act 0: primal crafting by hand,80,Your call,DONE fb6910846f Clay cooking pot is the FD pot's Act 0 form (Ian 12-11; uncompiled),#2910
 System,Act 0: primal crafting by hand,80,Your build,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail (Ian 2026-12-11: after the next build),#3337
 System,Act 0: primal crafting by hand,80,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
@@ -305,10 +304,10 @@ System,"Forging, Tinkers, materials, ores and gems",50,Your build,"Compile and t
 System,"Forging, Tinkers, materials, ores and gems",50,Your build,Look at ore geodes and the ore redraw in a client,#3128
 System,"Forging, Tinkers, materials, ores and gems",50,Art (after Dec 15),Draw rough and cut gem sprites (combat gems have none),#1508
 System,"Forging, Tinkers, materials, ores and gems",50,Art (after Dec 15),Draw the 31 trophy materials instead of recolours,#3236
-System,GTNH-style recipes and Curve laws,50,Your call,Ian owns LAWS.curve: confirm the three drafted laws,#3235
-System,GTNH-style recipes and Curve laws,50,Antigravity,"Cracking, creosote graphite, nitric acid into nitro shells",#3234
-System,GTNH-style recipes and Curve laws,50,Antigravity,Widen the Curve graph to the whole pack and run PROOF.curve,#3235
-System,GTNH-style recipes and Curve laws,50,Your build,"Boot-check the parts batch, assembly lines, lab chemistry and moulds",#3233
+System,GTNH-style recipes and Curve laws,60,Your call,Ian owns LAWS.curve: confirm the three drafted laws,#3235
+System,GTNH-style recipes and Curve laws,60,Claude lane,"DONE 37dbe6c5 Cracking, creosote graphite, nitric acid into nitro shells",#3234
+System,GTNH-style recipes and Curve laws,60,Antigravity,Widen the Curve graph to the whole pack and run PROOF.curve,#3235
+System,GTNH-style recipes and Curve laws,60,Your build,"Boot-check the parts batch, assembly lines, lab chemistry and moulds",#3233
 System,"HUD, inventory and panels",45,Your call,"DONE 80c2eaae defaults recorded; Settle the room panel (room, owner, purpose)",#2454
 System,"HUD, inventory and panels",45,Your call,DONE d6c136af two pool slots; Curios slots from the implant frame,#2968
 System,"HUD, inventory and panels",45,Antigravity,"HUD rows for second-wave instruments: fish finder, climate gauge, weather radio, lunar calendar",#2949
@@ -344,9 +343,9 @@ System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your b
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your build,"Play the pack's scenes: W1, V1, Ring reveal and fall, credits",#1257
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),"Draw Legends art: shade, coffin, headstone, boards, wanderer bodies",#2941
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),Draw the 357-part artifact library by inpainting (after 12-15),#3285
-System,Magic: the Resonant Art,48,Your call,Rule on Spellcraft named cards and scrolls,#3041
-System,Magic: the Resonant Art,48,Your call,"Finish holy and blood school foci, constructs and pages",#1831
-System,Magic: the Resonant Art,48,Claude lane,Ian ruled land (2026-12-06); Backlash 9cbb2829 and Scan a63252d9 landed uncompiled; seeps and taps left; Warp cut by default,#2507
+System,Magic: the Resonant Art,48,Your call,DONE 32e8af03 Ian 2026-12-11: a known spell's scroll spends no charges and isn't used up (no new items),#3041
+System,Magic: the Resonant Art,48,Your call,"DONE cb0d2662 Ian 2026-12-11: a school's wand/staff is any with its crystal, pages its spell cards (blood wand/staff on #1123, sentries #3398)",#1831
+System,Magic: the Resonant Art,48,Claude lane,"Backlash 9cbb2829, Scan a63252d9, seeps c8a4e801 (crater sky stone drains to a pump) landed uncompiled; left: hot Resonance machines as a Backlash cause, the lens's seep colour; Warp cut by default",#2507
 System,Magic: the Resonant Art,48,Your call,Rule on mana implants for Iron's attributes,#2990
 System,Magic: the Resonant Art,48,Antigravity,"Fix the 7 -PwithMagic GameTest failures (scribe's table XP, lantern face, basin brew)",#2922
 System,Magic: the Resonant Art,48,Antigravity,Gem staves: staff jewel plan picks a school's bolt; fill resonant_settings,#1515
@@ -379,7 +378,7 @@ System,Ponder (the pack's way of showing),55,Antigravity,Scenes for the skills n
 System,Ponder (the pack's way of showing),55,Antigravity,"Scenes for remaining how-to cards: storage, defence, town, frontier",#3239
 System,Ponder (the pack's way of showing),55,Antigravity,DONE 868c4653 Rerun gen_form_ponder and gen_room_ponder for 12-11 rooms and frames (74/74 rooms; checks in CI),
 System,Ponder (the pack's way of showing),55,Your build,"Boot-check the Ponder scenes: frames, rooms and six process cards",#3230
-System,"Power, factories, Create, wiring and research",48,Your call,"DONE Ian 2026-12-11: roles set by his 12-01 and 12-05 calls; MineTorio logistic chests cut for Create depots",#2369
+System,"Power, factories, Create, wiring and research",48,Your call,DONE Ian 2026-12-11: roles set by his 12-01 and 12-05 calls; MineTorio logistic chests cut for Create depots,#2369
 System,"Power, factories, Create, wiring and research",48,Your call,DONE Ian 2026-12-11: build HBM slices 5-8 (agents),#2527
 System,"Power, factories, Create, wiring and research",48,Antigravity,Fix the Manifold and other failing unit tests so buildMods runs without -x test,#3213
 System,"Power, factories, Create, wiring and research",48,Antigravity,"Research: kit sprites, Ledger research page, unload stop, big final batch (#3255-#3258)",#3256
@@ -392,7 +391,7 @@ System,Pressing (compressed goods as automation),55,Antigravity,"Ledger rows for
 System,Pressing (compressed goods as automation),55,Antigravity,"Rerun pressing.py for mods added since (Draconic, Avaritia, Terramity)",#3229
 System,Pressing (compressed goods as automation),55,Your build,Boot: press a block in a basin at each tier; grids gone in JEI,#3229
 System,"Progression machinery (acts, route, gates, advancements)",62,Your call,"DONE Ian 2026-12-11: ""up to 5 materials per act, 3 sidegrades at most, a progression of 3 material types""",#2482
-System,"Progression machinery (acts, route, gates, advancements)",62,Your call,Define when the pack is complete (end goal),#3226
+System,"Progression machinery (acts, route, gates, advancements)",62,Your call,"DONE Ian 2026-12-11: A, the Star Brought Home. Define when the pack is complete (end goal)",#3226
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,"Close the Act 1-9 open cells in #2291's order (check_ladder.py, pacing.py)",#2291
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Regenerate ledger outputs for the 12-08/09 mods on a full index,#3070
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Add real hint triggers for the remaining approximated nodes,#907
@@ -437,7 +436,7 @@ System,"Towns, townsfolk, economy and realms",45,Other thread,"Townsfolk shops s
 System,"Towns, townsfolk, economy and realms",45,Claude lane,"DONE 98dfacaf Townsfolk age: elders, deaths of age, heirs",#1898
 System,"Towns, townsfolk, economy and realms",45,Claude lane,DONE add352de Deep Trader sells a canary cage,#3279
 System,"Towns, townsfolk, economy and realms",45,Your build,Ageing: seeded 300-day town test and client check,#3329
-System,Vehicles,30,Your call,Rule on airships and the Welkin cloud deck,#1607
+System,Vehicles,30,Claude lane,"DONE b0895ae9 ships fly through the deck (sable/ShipCrossing, plot lifted above the Welkin's floor); uncompiled, client check on #1607",#1607
 System,Vehicles,30,Your call,"DONE Ian 2026-12-11: ""Default density; keep the cuts"" (Weather2 unchanged, Clumps cut, vehicles whitelisted)",#1397
 System,Vehicles,30,Antigravity,Write skid steer and excavator work heads and Act 4 recipes,#3071
 System,Vehicles,30,Antigravity,Townsfolk draw hand and supply carts from the town yard,#1859
@@ -470,11 +469,11 @@ System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Tempe
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"Seasonal giants, one per hemisphere's winter",#3381
 System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Delve puzzle gate before the hoard, answer found in the delve",#3158
 System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Iris mixin: keep the cached pipeline between linked worlds, with a pre-warm",#1611
-System,"Invasions, raids and base defence",45,Claude lane,"New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY",#1878
+System,"Invasions, raids and base defence",45,Claude lane,"DONE a6c21835 New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY (uncompiled; in-world check is a build)",#1878
 System,"Power, factories, Create, wiring and research",48,Claude lane,"HBM slices 5-8: nukes, missiles, silos, lasers (#2527-#2530)",#2527
 System,Alchemy (cauldron brewing),74,Claude lane,Gilt oil: a gilt-coated kill drops extra coin (LivingDropsEvent reader),#2928
-System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386
-System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Tongs in the off hand; hot metal without them burns,#2851
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"DONE 63efa973 Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,DONE f717a382 Tongs in the off hand; hot metal without them burns,#2851
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Purity tracked on the melt only; #304 reads it,#304
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Lapidary wheel block, cut component and upgrade on the lap",#683
 System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,Cut Core's placeholder implants; mana implants as CelesTech implants,#2969
@@ -484,6 +483,6 @@ System,Art pipeline,35,Claude lane,"Shrink boss skins, glowmasks and cracks to 1
 System,"Worldgen, terrain, structures and settlements",52,Claude lane,Pave hub-to-hamlet links now (a hub end sets the kind),#2745
 System,"Storage (stockpiles, crates, holders, seed library)",72,Claude lane,Cellar courier refills kegs and barrels: items and the keg's fluid,#2739
 System,"Towns, townsfolk, economy and realms",45,Claude lane,"Ship realm diplomacy: trade pacts, tributaries, gifts and envoys",#1418
-System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,"Audit each act against at most 5 materials, 3 sidegrades, 3 climbing types",#2482
+System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,"DONE 0670ff60 Audit each act against at most 5 materials, 3 sidegrades, 3 climbing types",#2482
 Act,Act 9 Orbital Age,50,Claude lane,"Chiavellite: source, verb, Tinkers stats; Cast Lock key cast from it; Iron Harrier drops it",#3002
 Act,Act 9 Orbital Age,50,Claude lane,"Carbide drill head for Create's mechanical drill: item, recipe, #exile_core:drill/carbide",#3295

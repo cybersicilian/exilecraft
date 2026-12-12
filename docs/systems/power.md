@@ -28,22 +28,35 @@ research), `mods/exile-compat/.../manifold` (Create belts and labs into the engi
 | # | Outcome (checkable) | Status |
 | --- | --- | --- |
 | 1 | The power ladder is built in code and data: Create kinetics, IE wire on the HV pylons, Electric Heater, drive pulley (Mk1), laser grid with mirror, switched mirror and receiver, beam pulley (Mk2), the Lumen (Mk3) | Landed, uncompiled. The Oritech fork is not built or shipped: #267 (Ian's build) |
-| 2 | One belt (#2369): Create's belt is the only item belt; lane belts, splitters and mergers cut; a Lumen goes with a Manifold line and runs unattended | Belt grades and the engine done; the Lumen goes with a line unattended with items, fluids and gases (ad66704f4b, abd773c1, #3178 and #3366 closed, uncompiled). Satiscraftory ports and MineTorio roboports at Create depots remain under #2369 |
-| 3 | One role per wire and pylon (#1399): CelesTech machines read Oritech's addons; the HV pylon arm takes IE's HV connector | CelesTech reads Oritech's addons as chips: a0c6e21bf8, uncompiled (#1399 open for the in-game check and the chip-row cut); the pylon arm as IE's frame is #3370 |
+| 2 | One belt (#2369): Create's belt is the only item belt; lane belts, splitters and mergers cut; a Lumen goes with a Manifold line and runs unattended | Belt grades and the engine done; the Lumen goes with a line unattended with items, fluids and gases (ad66704f4b, abd773c1, #3178 and #3366 closed, uncompiled). Satiscraftory and Manifold buildings meet Create's funnels, chutes and arms at their ports (Manifold `PortItemHandlers`, uncompiled). MineTorio's robots use Create depots and weighted ejectors as their ends (#3399, uncompiled: `minetorio/DepotEnd*` and two mixins in Exile Compat; an unfiltered depot provides, one with a filtered funnel taking from it requests; `DepotEndsGameTest`); a full robot flight is checked in Ian's build (#2369) |
+| 3 | One role per wire and pylon (#1399): CelesTech machines read Oritech's addons; the HV pylon arm takes IE's HV connector | CelesTech reads Oritech's addons as chips: a0c6e21bf8, uncompiled (#1399 open for the in-game check and the chip-row cut); the pylon arm is IE's frame: CA spools refused on it (#3370, uncompiled; the in-game coil check is under #1399) |
 | 4 | Research on the engine (#1145): lab, eight kits, 78 technologies, unlocks as world patterns, a Ledger research page | Landed uncompiled (b3631033, 9d1f7732, 5d9c400e). Open: #3257 unload stop and #3256 page (Antigravity), #3255 sprites (art), #3258 big batch (Ian's call) |
-| 5 | Wiring replaces redstone (#2498): each `hook` row built, cut or merged | Open, epic. Slice 1, the signal layer, landed uncompiled (#3382: signal wires in four colours, `WireSignals`, redstone as carrier, `SignalWireGameTest`); S2 actuators and timers #3388 (agents); signal wire art #3387. The switched mirror (#1346) is built and waits on its GameTest |
+| 5 | Wiring replaces redstone (#2498): each `hook` row built, cut or merged | Open, epic. Slice 1, the signal layer, landed uncompiled (#3382: signal wires in four colours, `WireSignals`, redstone as carrier, `SignalWireGameTest`); S2, actuators and timers, landed uncompiled (#3388: `Actuators`, `ActuatedBlock`, `TimerBlock`, `ActuatorGameTest`); S3, logic gates and gate lamps, landed uncompiled (#3408: six gates, lamp and faulty lamp, `LogicGateGameTest`); S4 the hook rows (#2498) remains; signal wire art #3387. The switched mirror (#1346) is built and waits on its GameTest |
 | 6 | The engine's tests pass so jars build with tests: `buildMods` without `-x test` | #3213 (Antigravity row) |
-| 7 | Nuclear: HBM slices 1-4 landed; slices 5-8 decided and built or cut; Nuclear Science wired as radiochemistry | Slices 1-4 landed. Ian ruled 2026-12-11 to build slices 5-8: #2527-#2530 (agents); #2889 (Antigravity row) |
+| 7 | Nuclear: HBM slices 1-4 landed; slices 5-8 decided and built or cut; Nuclear Science wired as radiochemistry | Slices 1-4 landed. Ian ruled 2026-12-11 to build slices 5-8. Slice 5a, the crater engine and `StrikeGuard`, landed uncompiled; 5b, the gun-type and implosion bombs with arming, countdown, siren and mushroom cloud, landed uncompiled (#3400); 5c's pack guard landed uncompiled (Exile Core `strike/`: claims stand as islands, a tenth of the fallout, `nukes.claims`, war lifts it, the strike record and the law; Commons towns and outposts, Frontier ziggurats); the port's downwind plume, crater biomes, resume cursor and benchmark GameTest landed too (#3401 closed); a port strike hatches Tremorzilla eggs in range (Exile Core `HbmEggs`, `HbmEggGameTest`); left #3412 (sky tint past render distance, run the benchmark); slice 6, the strategic missile, landed uncompiled (#2528: launch pad with assembly and table, designator, great-circle flight that loads only the impact, Superb Warfare heads and engine, nuclear and EMP warheads, ABM battery on the pack radar, `MissileGameTest`); slice 7's crashed bomb (defused by crouched shear cuts) and trinitite ground landed uncompiled, its two structures wait on the structures-from-models pipeline (#2529, needs art); slice 8 #2530 is an Antigravity row; #2889 (Antigravity row) |
 | 8 | Seen in game: Oritech fork in the pack, `ManifoldResearchGameTest`, `LaserGridGameTest`, Steam 'n' Rails and pantographs | Ian's build: #267, #1145, #1346, #3219 |
 | 9 | Art: formed models, Oritech retexture and role marks, coal burner look, kit sprites | Art after Dec 15: #3210, #268, #2971, #917, #3255 |
 | 10 | Docs current: this page, the design calls and plans above | This page 2026-12-11 |
 
 ## Status
 
-2026-12-11: about 48% before this lane, about 53% after. Uncompiled: the Lumen unattended (items, fluids, gases) and
-CelesTech reading Oritech's addons. Nothing of the laser grid or the Lumen has been seen in game. Agent work left:
-#3382 (wiring S1), #3370 (pylon arm as IE's frame), #2369 (MineTorio robots at Create depots, Satiscraftory ports),
-#2527-#2530 (HBM slices 5-8, Ian ruled build). The rest waits on Ian's build, art, or the Antigravity rows.
+2026-12-11, fourth pass: about 62% before, about 66% after. Landed uncompiled and pushed: MineTorio robots at Create
+depots (7c676143, #3399 closed: a depot is a provider, or a requester with a filtered brass funnel; two mixins); HBM
+slice 6, the strategic missile (0c7ea9d8, #2528 closed; #3413 opened for the designator's map mark); slice 7's crashed
+bomb and trinitite (c7cc9c2f, #2529 open for the silo and test range templates); wiring S3, logic gates (10d70d08,
+#3408 closed); Tremorzilla eggs hatched by a strike (#3412 open for the sky tint and the benchmark run). Nothing of
+this has been compiled or seen in game. Left: #3412 sky tint (agent), #2529 structures (art pipeline), #3413, slice
+8 #2530 (Antigravity), S4 hook rows #2498, art #3387, and everything waiting on Ian's build.
+
+Earlier, third pass:
+
+2026-12-11, third pass: about 58% before, about 62% after. Landed uncompiled and pushed: wiring S2, actuators and
+timers (309dd775, #3388 closed; S3 logic gates filed as #3408); HBM 5b, the two bombs (2d5edac9, #3400 closed); HBM 5c,
+Exile Core's strike guard (a8f9ca33) and the port's plume, crater biomes, resume and benchmark (9208417a, #3401
+closed; follow-ups #3412). Nothing of this has been compiled or seen in game. Agent work left: MineTorio robots at
+Create depots #3399 (mixins; read the decompiled `LogisticRobotEntity` first), wiring S3 #3408, HBM slices 6-8
+#2528-#2530, #3412. Art: signal wire, actuator and timer look #3387; the bombs and cores borrow vanilla textures. The
+rest waits on Ian's build, art, or the Antigravity rows.
 
 ## Ian's calls in this system
 

@@ -38,7 +38,7 @@ public final class GlyphPrices {
         if (player.isCreative()) return true;
         int r = price(recipe);
         if (r <= 0 || ResonancePool.spend(player, r)) return true;
-        player.sendSystemMessage(Component.translatable("exile_core.scribe.needs_resonance", r).withStyle(ChatFormatting.GOLD));
+        com.cybersicilian.exile_core.cue.Cue.no(player, com.cybersicilian.exile_core.cue.Why.EMPTY);   // short of the glyph's Resonance
         return false;
     }
 }

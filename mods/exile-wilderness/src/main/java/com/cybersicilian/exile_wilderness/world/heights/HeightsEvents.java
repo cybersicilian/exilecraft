@@ -118,7 +118,7 @@ public final class HeightsEvents {
         if (level.isClientSide) return;
         Player player = event.getEntity();
         if (!Heights.meltsNow(LocalSeasons.at(level, pos).season(), level.isDay(), level.canSeeSky(pos.above()))) {
-            player.displayClientMessage(Component.translatable("exile_wilderness.snowmelt.frozen"), true);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp, pos, com.cybersicilian.exile_core.cue.Why.TIME);   // frozen: melts by day in the warm season
             return;
         }
         ItemStack water = bucket ? new ItemStack(Items.WATER_BUCKET) : PotionContents.createItemStack(Items.POTION, Potions.WATER);

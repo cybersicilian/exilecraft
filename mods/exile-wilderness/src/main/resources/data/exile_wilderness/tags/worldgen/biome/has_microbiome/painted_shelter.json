@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "#c:is_badlands",
+      "required": false
+    },
+    {
+      "id": "#c:is_mountain_slope",
+      "required": false
+    },
+    {
+      "id": "#c:is_hill",
+      "required": false
+    },
+    {
+      "id": "#c:is_windswept",
+      "required": false
+    },
+    {
+      "id": "#c:is_savanna",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:banded_scarps",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:loess_bluffs",
+      "required": false
+    }
+  ]
+}

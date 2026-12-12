@@ -1,0 +1,65 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "boulders",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 3
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:granite"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:diorite"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:mossy_cobblestone"
+      }
+    },
+    "inner_chance": 0.06,
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:short_grass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:fern"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.3,
+    "specimens": {
+      "minecraft:granite": [
+        "exile_core:quartz_point",
+        "exile_core:beryl_crystal"
+      ]
+    },
+    "specimen_chance": 0.05
+  }
+}

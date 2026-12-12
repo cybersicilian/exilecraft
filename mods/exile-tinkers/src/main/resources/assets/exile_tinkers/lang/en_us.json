@@ -5,6 +5,8 @@
   "item.exile_tinkers.filled_ingot_mold": "Filled Ingot Mold",
   "item.exile_tinkers.filled_ingot_mold.of": "%s Ingot Mold",
   "item.exile_tinkers.warhammer": "Warhammer",
+  "item.exile_tinkers.tongs": "Tongs",
+  "item.exile_tinkers.tongs.description": "Hold them in the other hand to carry glowing metal; bare-handed, it burns.",
   "item.exile_tinkers.warhammer.description": "Heavy and blunt. A falling hit smashes: extra damage, no fall damage, knockback around the target.",
   "modifier.exile_tinkers.smash": "Smash",
   "modifier.exile_tinkers.smash.flavor": "Gravity does the work",

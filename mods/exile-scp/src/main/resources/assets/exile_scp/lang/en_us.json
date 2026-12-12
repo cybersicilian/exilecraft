@@ -34,5 +34,6 @@
   "bestiary.exile_scp.stalker.behaviour": "Follows its prey through the dark at a distance and never stays on lit ground. Light falling on it, or a long look, sends it away into the dark. It strikes only prey that stands in the dark with its back turned, once and hard, then hangs back. A torch kept lit around you keeps it off.",
   "block.exile_scp.glowbulb_plant": "Glowbulb Plant",
   "block.exile_scp.glowbulb": "Glowbulb",
-  "item.exile_scp.glowbulb": "Glowbulb"
+  "item.exile_scp.glowbulb": "Glowbulb",
+  "exile_scp.hint.process.glowbulb_plant": "When it hangs heavy with bulbs, use it with an empty hand to pick them, and it grows again. Plant a bulb on dirt or farmland to start a new plant."
 }

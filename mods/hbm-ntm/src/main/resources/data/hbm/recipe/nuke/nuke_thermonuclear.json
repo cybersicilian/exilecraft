@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "UDU",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "U": {
+      "item": "hbm:depleted_uranium"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "result": {
+    "id": "hbm:nuke_thermonuclear",
+    "count": 1
+  }
+}

@@ -225,13 +225,13 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
     public boolean stroke(Worker who, ItemStack tool) {
         if (!(level instanceof ServerLevel sl)) return false;
         ItemStack stone = items.getStackInSlot(BED);
-        Why lacks = stone.isEmpty() ? Why.EMPTY : product().isEmpty() ? Why.CHOOSE : !hasGrit() ? Why.MISSING
+        Why why = stone.isEmpty() ? Why.EMPTY : product().isEmpty() ? Why.CHOOSE : !hasGrit() ? Why.MISSING
                 : water < Stone.CUT_PARTS ? Why.EMPTY : !roomFor() ? Why.FULL : null;
-        if (lacks != null) {
-            ItemStack wanted = lacks == Why.MISSING ? new ItemStack(Items.SAND) : stone.isEmpty() ? new ItemStack(Items.STONE)
-                    : lacks == Why.EMPTY ? new ItemStack(Items.WATER_BUCKET) : ItemStack.EMPTY;
+        if (why != null) {
+            ItemStack wanted = why == Why.MISSING ? new ItemStack(Items.SAND) : stone.isEmpty() ? new ItemStack(Items.STONE)
+                    : why == Why.EMPTY ? new ItemStack(Items.WATER_BUCKET) : ItemStack.EMPTY;
             who.cue(p -> {
-                if (wanted.isEmpty()) Cue.no(p, worldPosition, lacks);
+                if (wanted.isEmpty()) Cue.no(p, worldPosition, why);
                 else Cue.want(p, worldPosition, wanted);
             });
             return false;

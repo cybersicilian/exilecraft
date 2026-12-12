@@ -24,7 +24,9 @@ Vigil hides among their clergy, so the Adherents' band-IV beat is finding that o
 Penitent (confession), Almoner (sanctuary), Confessor (absolve another), Keeper of the Lens (lead). Data:
 `legends/core_factions/adherents.json`, `legends/orders/adherents.json` (I the pilgrim, II a penance, III the lens,
 the Director's crisis, IV the confessor, V the return); names in their own voice (`naming/cultures/adherent.json`).
-The city, the basilica and the pardon's wiring stay with #2266; the rank powers with the other factions' (#3306).
+Wired (uncompiled): confession at any town's cleric (`factions/AdherentConfession`); sanctuary in a chapel, absolving
+another for the tithe, and the Lens's realm-wide pardon and Grand Aester sanctuary (`factions/AdherentPowers`, #3335).
+The city is a capital style; the Blender Basilica and delta siting stay with #2266.
 
 The procedural layer underneath, realms' houses, baronies and kingdoms ([realms.md](realms.md)), stays procedural.
 The Crown is the realm ledger's kingdom in the Settling ring, so its rulers and crisis come from that world's history.
@@ -171,4 +173,6 @@ world.
 The living Vigil (#2119, 2026-12-11): `factions/VigilMarks` keeps which townsfolk of which towns carry the mark (a
 town hides a cell by its own id, one in three); `factions/VigilHooks` sends the third-day letter naming a member,
 makes the character a Kneeler when they find that member, and shows the mark (a faint soul flame) to whoever sees it.
-Defaults in DESIGN-CALLS.md § The living Vigil in a live world.
+By night a cell meets at a cleric's work site, a chapel's first (`factions/VigilMeetings`, #3346), and tells a
+character of the Vigil who comes one secret; one who charged the Cannon gets the Archon's letter once it fires
+(`factions/ArchonOffer`). Defaults in DESIGN-CALLS.md § The living Vigil in a live world.

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "superbwarfare:wp_head",
+      "required": false
+    }
+  ]
+}

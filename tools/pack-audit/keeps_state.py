@@ -27,6 +27,11 @@ EXEMPT = {
     "MultiblockFillerBlockEntity": "Manifold: a multiblock's filler only points at its controller",
     "PowerPoleBlockEntity": "Satiscraftory: its cables are links to the poles around it, meaningless anywhere else",
     "ResourceNodeBlockEntity": "Satiscraftory: a node is a fixture of the spot; hidden and no longer generated (#1271)",
+    # HBM NTM's port has no Core dependency either.
+    "ColumnBlockEntity": "HBM NTM: an RBMK column is a piece of its formed reactor, as upstream "
+                         "has it",
+    "DisplayBlockEntity": "HBM NTM: a gauge or keypad only shows what it reads from the reactor; it keeps nothing",
+    "NukeDevice": "HBM NTM: an armed or loaded device is a bomb in place; its core drops when broken, the countdown does not travel",
     "EntityMarkerBlockEntity": "Monster Expansion: an unbreakable worldgen marker that becomes its monster; hidden",
 }
 CLASS = re.compile(r"^(?:@\S+\s+)*public\s+(abstract\s+)?(?:final\s+)?class\s+(\w+)\s+extends\s+(\w+)(?:<[^>]*>)?"

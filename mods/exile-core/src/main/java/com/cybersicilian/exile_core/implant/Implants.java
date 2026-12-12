@@ -131,8 +131,9 @@ public final class Implants {
         if (d.loadout.isEmpty() && d.applied.isEmpty()) return;
         ImplantConfig cfg = ImplantSettings.rules();
         Map<ResourceLocation, Wanted> wanted = new HashMap<>();
+        boolean hardened = CyberneticsPerks.isHardenedShielded(player);
         for (BodyPart part : BodyPart.values()) {
-            double strength = cfg.strength(healthFraction(body, part));
+            double strength = hardened ? 1.0 : cfg.strength(healthFraction(body, part));
             int slot = 0;
             for (String item : d.loadout.at(part)) {
                 ImplantSpec spec = ImplantTable.INSTANCE.spec(item);

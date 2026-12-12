@@ -35,6 +35,11 @@ public final class FamilyInit {
                 .server().map(s -> FamilyData.get(s).tree.spouse(person).filter(player::equals).isPresent()).orElse(false);
         // Before Legends' gift handler and the townsperson's own use: a ring is a question, not a gift.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, FamilyHooks::onInteract);
+        // A player's grown children follow and stay, by the Command Post's orders (#3357): sneak-use, empty hand.
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, ChildFollow::onInteract);
+        NeoForge.EVENT_BUS.addListener(ChildFollow::onJoin);
+        NeoForge.EVENT_BUS.addListener(ChildFollow::onServerTick);
+        NeoForge.EVENT_BUS.addListener(ChildFollow::onStopping);
         // Weddings and funerals as gatherings: who comes is seen there (#1902).
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_legends.folk.Occasions::onServerTick);
     }

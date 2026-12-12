@@ -27,3 +27,4 @@ __pycache__/
 # merge leftovers and javac argument dumps (#2470)
 *.orig
 javac.*.args
+tools/worldgen/biome_content/scan.json

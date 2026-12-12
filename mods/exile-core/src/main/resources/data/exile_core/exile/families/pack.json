@@ -12344,38 +12344,46 @@
         "holy": {
           "members": {
             "wand": {
-              "open": "#1831"
+              "source": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/tinkering/materials/stats/shardglass.json",
+              "note": "Ian 2026-12-11 (#1831): any Exile Tinkers wand whose crystal takes holy (Shardglass, Act 2); the Starmoss wand is a name for one"
             },
             "staff": {
-              "open": "#1831"
+              "source": "mods/exile-tinkers/src/main/resources/data/exile_tinkers/tinkering/materials/stats/shardglass.json",
+              "note": "Ian 2026-12-11 (#1831): any Exile Tinkers staff whose crystal takes holy (Shardglass, Act 2)"
             },
             "construct": {
-              "open": "#1831"
+              "source": "datapacks/exile-progression/data/golemmagicka/modulargolems_config/materials/iron_spells.json",
+              "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a holy book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#1831"
+              "open": "#3398"
             },
             "pages": {
-              "open": "#1831"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",
+              "note": "Ian 2026-12-11 (#1831): the pages are the holy school's spell cards, Iron's scrolls of holy spells laid as named cards; no new items"
             }
           }
         },
         "blood": {
           "members": {
             "wand": {
-              "open": "#1831"
+              "open": "#1123",
+              "note": "Ian 2026-12-11 (#1831): any Exile Tinkers wand whose crystal takes blood; no crystal takes blood until the shard bath tunes one with iron salt"
             },
             "staff": {
-              "open": "#1831"
+              "open": "#1123",
+              "note": "Ian 2026-12-11 (#1831): any Exile Tinkers staff whose crystal takes blood (the Grave lantern is a name for one); waits on the shard bath"
             },
             "construct": {
-              "open": "#1831"
+              "source": "datapacks/exile-progression/data/golemmagicka/modulargolems_config/materials/iron_spells.json",
+              "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a blood book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#1831"
+              "open": "#3398"
             },
             "pages": {
-              "open": "#1831"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",
+              "note": "Ian 2026-12-11 (#1831): the pages are the blood school's spell cards, Iron's scrolls of blood spells laid as named cards; no new items"
             }
           }
         }

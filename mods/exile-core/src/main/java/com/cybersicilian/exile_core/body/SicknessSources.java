@@ -206,6 +206,9 @@ public final class SicknessSources {
     public static void expose(ServerPlayer player, Source s, double amount) {
         for (Ward w : WARDS) if (w.sickness() == s.sickness() && w.holds().test(player)) return;
         if (s.protectedBy() != null && shield(player, s.protectedBy())) amount *= 1 - s.protection();
+        for (Damper d : DAMPERS) {
+            if (d.sickness() == s.sickness()) amount *= Math.max(0, Math.min(1, d.factor().applyAsDouble(player)));
+        }
         var resist = com.cybersicilian.exile.rules.resist.Resist.against(s.sickness());
         if (amount > 0 && resist.isPresent()) amount *= com.cybersicilian.exile_core.resist.Resistances.lands(player, resist.get());
         if (amount <= 0) return;
@@ -265,9 +268,18 @@ public final class SicknessSources {
 
     private static final List<Ward> WARDS = new CopyOnWriteArrayList<>();
 
+    private record Damper(Sickness sickness, ToDoubleFunction<ServerPlayer> factor) {}
+
+    private static final List<Damper> DAMPERS = new CopyOnWriteArrayList<>();
+
     /** While {@code holds}, exposure builds none of {@code sickness} (the clearbreath and earthing draughts, #718). */
     public static void ward(Sickness sickness, Predicate<ServerPlayer> holds) {
         WARDS.add(new Ward(sickness, holds));
+    }
+
+    /** Multiplies incoming {@code sickness} exposure gain by {@code factor} (0..1; e.g. potassium iodide, #2889). */
+    public static void damping(Sickness sickness, ToDoubleFunction<ServerPlayer> factor) {
+        DAMPERS.add(new Damper(sickness, factor));
     }
 
     /**

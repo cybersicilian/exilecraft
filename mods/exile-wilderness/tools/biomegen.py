@@ -88,16 +88,20 @@ def mob(t, weight, lo, hi):
 
 def write_biome(name, temperature, downfall, effects, features, creatures, water=None, precipitation=True,
                 monsters=None, carvers=None):
-    """One biome file: standard fog and sky unless `effects` names them, vanilla's carvers, bats and glow squid."""
+    """One biome file: standard fog and sky unless `effects` names them, vanilla's carvers, bats and glow squid; its
+    air (particle, ambient sound) from atmosphere.py's table and its set pieces from setpieces.py's."""
+    from atmosphere import apply as air
+    from setpieces import apply as set_pieces
     w(f"data/{NS}/worldgen/biome/{name}.json", {
         "has_precipitation": precipitation, "temperature": temperature, "downfall": downfall,
-        "effects": {"fog_color": effects.pop("fog", 12638463), "sky_color": effects.pop("sky", 7907327),
-                    "water_color": effects.pop("water", 4159204), "water_fog_color": effects.pop("water_fog", 329011),
-                    **effects,
-                    "mood_sound": {"block_search_extent": 8, "offset": 2.0, "sound": "minecraft:ambient.cave",
-                                   "tick_delay": 6000}},
+        "effects": air(name, {"fog_color": effects.pop("fog", 12638463), "sky_color": effects.pop("sky", 7907327),
+                              "water_color": effects.pop("water", 4159204),
+                              "water_fog_color": effects.pop("water_fog", 329011),
+                              **effects,
+                              "mood_sound": {"block_search_extent": 8, "offset": 2.0, "sound": "minecraft:ambient.cave",
+                                             "tick_delay": 6000}}),
         "carvers": {"air": carvers or ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]},
-        "features": features,
+        "features": set_pieces(name, features),
         "spawn_costs": {},
         "spawners": {"ambient": [mob("minecraft:bat", 10, 8, 8)], "axolotls": [], "misc": [],
                      "underground_water_creature": [mob("minecraft:glow_squid", 10, 4, 6)],

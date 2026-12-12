@@ -42,7 +42,7 @@ superbwarfare,superbwarfare:cell,Cell,item,3,"redstone, gold and iron",,engineer
 superbwarfare,superbwarfare:cemented_carbide_action,Cemented Carbide Action,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
 superbwarfare,superbwarfare:cemented_carbide_axe,Cemented Carbide Axe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_barrel,Cemented Carbide Barrel,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
-superbwarfare,superbwarfare:cemented_carbide_block,Cemented Carbide Block,block,9,nine ingots,superbwarfare:vehicle_assembling_table,smithing,,keep,none,,
+superbwarfare,superbwarfare:cemented_carbide_block,Cemented Carbide Block,block,9,"nine ingots; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,,keep,none,,
 superbwarfare,superbwarfare:cemented_carbide_hammer,Cemented Carbide Hammer,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_hoe,Cemented Carbide Hoe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_ingot,Cemented Carbide Ingot,item,9,"sintered: raw carbide powder fired under argon in the Sintering Furnace multiblock (#3294)",exile_core:sintering_furnace,engineering,,keep,none,,"tungsten carbide, the drill-bit metal; the towers' and tanks' armor metal"

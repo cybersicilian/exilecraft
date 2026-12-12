@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UPU",
+    "DTT",
+    "ULU"
+  ],
+  "key": {
+    "U": {
+      "item": "hbm:depleted_uranium"
+    },
+    "P": {
+      "item": "hbm:plutonium_pit"
+    },
+    "D": {
+      "tag": "hbm:deuterium"
+    },
+    "T": {
+      "item": "hbm:tritium_cell"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "result": {
+    "id": "hbm:thermonuclear_core",
+    "count": 1
+  }
+}

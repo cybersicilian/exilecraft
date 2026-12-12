@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.compat.benches;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.compat.ExileCompat;
 import earth.terrarium.handcrafted.common.blocks.BenchBlock;
 import earth.terrarium.handcrafted.common.blocks.base.properties.OptionalColorProperty;
@@ -18,6 +19,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+@KeepsState.Exempt("Cosmetic only: the cushion's colour on a bench, left to the benches mod's own drops (#3390).")
 public final class BenchCushion extends BlockEntity {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCompat.MOD_ID, "bench_cushion");
     public static final ModelProperty<OptionalColorProperty> COLOR = new ModelProperty<>();

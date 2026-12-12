@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "hot_spring_bathhouse",
+  "biomes": "#exile_wilderness:has_structure/hot_spring_bathhouse",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

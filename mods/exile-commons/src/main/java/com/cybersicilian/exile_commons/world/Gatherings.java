@@ -11,10 +11,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
 /**
- * Town gatherings (#1902): a wedding at the square, mourners at a grave. Whoever calls one (Legends' family and dead
- * glue) names the town, the spot, the hours and who comes; {@link FolkDay} walks them there and holds them close
- * while it lasts, in place of their day. Kept in memory only: a gathering lasts an hour or two of one day, and a
- * restart ends it.
+ * Town gatherings (#1902): a wedding at the square, mourners at a grave, a cell met by night (#3346). Whoever calls
+ * one (Legends' family and dead glue, the Vigil) names the town, the spot, the hours and who comes; {@link FolkDay}
+ * walks them there and holds them close while it lasts, in place of their day. Kept in memory only: a gathering lasts
+ * a few hours of one day, and a restart ends it.
  */
 public final class Gatherings {
     /** How far from the spot a crowd stands: inside eight blocks of it, with a block to spare. */
@@ -58,9 +58,13 @@ public final class Gatherings {
             return gameTime >= from && gameTime < until;
         }
 
-        /** Held now for someone at this part of their day: open, they are awake, and it is its hour. */
+        /**
+         * Held now for someone at this part of their day: open, and it is its hour. One with no hour is held while they
+         * are awake; one held at {@link DayPlan.Phase#SLEEP} (the Vigil's night meeting, #3346) keeps those it is for
+         * up and out of bed.
+         */
         public boolean held(long gameTime, DayPlan.Phase now) {
-            return open(gameTime) && now != DayPlan.Phase.SLEEP && (phase == null || phase == now);
+            return open(gameTime) && (phase == null ? now != DayPlan.Phase.SLEEP : phase == now);
         }
 
         /** How far from the spot this person stands. */

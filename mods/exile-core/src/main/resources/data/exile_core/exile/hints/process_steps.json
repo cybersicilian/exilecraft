@@ -80,7 +80,7 @@
   },
   "process_wiring": {
     "trigger": "look",
-    "match": "exile_core:wire_bundle|exile_core:breaker",
+    "match": "exile_core:wire_bundle|exile_core:breaker|exile_core:signal_bundle",
     "text": "exile_core.process.wiring.goal",
     "tooltip": true
   },

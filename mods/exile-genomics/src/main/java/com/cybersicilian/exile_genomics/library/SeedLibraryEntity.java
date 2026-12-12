@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_genomics.library;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.holder.HolderItem;
 import com.cybersicilian.exile_core.holder.HolderLines;
 import com.cybersicilian.exile_core.holder.HolderType;
@@ -23,6 +24,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * ({@link HolderLines.Line}: same item, same components, so a seed's genome and line name stay whole). Lines of one kind
  * sit together, in the order they first came in. It holds {@link #MAX_LINES} lines of up to {@link #MAX_PER_LINE} each.
  */
+@KeepsState.Exempt("Spills: broken, everything it holds comes out as seed packets (SeedLibraryBlock.onRemove).")
 public final class SeedLibraryEntity extends BlockEntity {
     public static final int MAX_LINES = 128;
     public static final int MAX_PER_LINE = 1024;

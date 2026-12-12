@@ -34,7 +34,7 @@ public final class CardRefill {
     }
 
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !DeckRuntime.found(e.getItemStack())) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !DeckRuntime.found(p, e.getItemStack())) return;
         IFluidHandler vessel = p.level().getCapability(Capabilities.FluidHandler.BLOCK, e.getPos(), e.getFace());
         if (vessel == null) return;
         e.setCanceled(true);

@@ -1,6 +1,13 @@
 package io.github.stainlessstasis.manifold.registry;
 
 import io.github.stainlessstasis.manifold.factory_component.consumer.ConsumerBlockEntity;
+import io.github.stainlessstasis.manifold.factory_component.PortItemHandlers;
+import io.github.stainlessstasis.manifold.factory_component.generator.GeneratorBlock;
+import io.github.stainlessstasis.manifold.factory_component.generator.GeneratorBlockEntity;
+import io.github.stainlessstasis.manifold.factory_component.machine.MachineBlock;
+import io.github.stainlessstasis.manifold.factory_component.machine.MachineBlockEntity;
+import io.github.stainlessstasis.manifold.factory_component.producer.ProducerBlock;
+import io.github.stainlessstasis.manifold.factory_component.producer.ProducerBlockEntity;
 import io.github.stainlessstasis.manifold.factory_component.consumer.LabBlock;
 import io.github.stainlessstasis.manifold.factory_component.container.ContainerBlock;
 import io.github.stainlessstasis.manifold.factory_component.container.ContainerBlockEntity;
@@ -30,6 +37,18 @@ public final class ManifoldCapabilities {
                         be instanceof ContainerBlockEntity container ? container.getItemHandler() : null, block);
                 event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, be, side) ->
                         be instanceof ContainerBlockEntity container ? container.getFluidHandler() : null, block);
+            } else if (block instanceof ProducerBlock) {
+                // Exilecraft fork (#2369): a producer's output port gives to Create's funnels, chutes and arms
+                event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) ->
+                        be instanceof ProducerBlockEntity producer ? PortItemHandlers.producer(producer::getFactoryComponent) : null, block);
+            } else if (block instanceof GeneratorBlock) {
+                // Exilecraft fork (#2369): a generator's fuel port takes from Create's funnels, chutes and arms
+                event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) ->
+                        be instanceof GeneratorBlockEntity generator ? PortItemHandlers.generator(generator::getFactoryComponent) : null, block);
+            } else if (block instanceof MachineBlock) {
+                // Exilecraft fork (#2369): a machine's assigned faces meet Create's funnels, chutes and arms
+                event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) ->
+                        be instanceof MachineBlockEntity machine ? PortItemHandlers.machine(machine::getFactoryComponent, side) : null, block);
             } else if (block instanceof LabBlock) {
                 event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) ->
                         be instanceof ConsumerBlockEntity lab ? lab.getLabItemHandler() : null, block);

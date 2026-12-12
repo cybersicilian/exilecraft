@@ -28,8 +28,10 @@ DENY = [
     'minecraft:jigsaw', 'minecraft:structure_void', 'minecraft:structure_block', 'minecraft:barrier',
     'minecraft:bedrock', 'minecraft:light', 'minecraft:spawner', 'minecraft:trial_spawner', 'minecraft:vault',
     'minecraft:reinforced_deepslate', 'minecraft:nether_portal', 'minecraft:end_portal*', 'minecraft:end_gateway',
-    # Temple traps' redstone parts stay working until traps of pack parts exist (Ian, 2026-12-02, #1870, #1878).
-    'minecraft:*piston*', 'minecraft:observer', 'minecraft:dispenser', 'minecraft:dropper', 'minecraft:crafter',
+    # Temple traps' redstone parts have traps of pack parts since 2026-12-11 (#1878): Exile Wilderness's
+    # structure_rewrites/traps.json swaps dispensers, observers, pistons, droppers and crafters, and loads after the
+    # ledger, so they are off this list. The piston head and moving piston stay: a ram trap carries vanilla's head.
+    'minecraft:piston_head', 'minecraft:moving_piston',
     'minecraft:*command_block', 'minecraft:infested_*', '*:*copycat*', '*:locked_*', '*:boss_doorway_*',
     '*:*indestructible*', '*:*spawner*',
 ]

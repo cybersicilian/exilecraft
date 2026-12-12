@@ -34,6 +34,11 @@ public enum CompatPatch {
      */
     SABLE_PLACED_ABOARD(Set.of(), Set.of(), Mods.SABLE, Mods.EXILE_CORE),
     /**
+     * Airships fly through the Welkin's cloud deck: a Sable sub-level that rises to y 293 moves whole into the Welkin
+     * with its crew, and back below 290 ({@code sable.ShipCrossing}, Ian 2026-12-11, #1607).
+     */
+    SABLE_SHIP_CROSSING(Set.of(), Set.of(), Mods.SABLE, "exile_wilderness"),
+    /**
      * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
      * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
      */
@@ -317,6 +322,15 @@ public enum CompatPatch {
     CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin", "BindableNameMixin", "BindingNameMixin",
             "TypedNameMixin", "OwnerNameMixin"), Set.of(), Mods.EXILE_CORE),
     /**
+     * NeoVitae's soul network and bindings are per character, not per account (Ian, 2026-12-11, #2841): every network
+     * lookup by an online account reads its character's, and an account's old network moves to the first character
+     * that asks ({@code vitae.VitaeNetworkMixin}); bindings and ritual owners name the character
+     * ({@code vitae.VitaeBindIdMixin}, {@code vitae.VitaeOwnerIdMixin}), and the Divination Sigil compares by it
+     * ({@code vitae.VitaeDivinationMixin}).
+     */
+    VITAE_PER_CHARACTER(Set.of("VitaeNetworkMixin", "VitaeBindIdMixin", "VitaeOwnerIdMixin", "VitaeDivinationMixin"),
+            Set.of(), Mods.NEOVITAE, Mods.EXILE_CORE),
+    /**
      * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
      * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
      */
@@ -350,6 +364,12 @@ public enum CompatPatch {
      * client, #2891).
      */
     MINETORIO_CIRCUIT_RELAYS(Set.of("CircuitRelaysMixin", "CircuitWireAnchorMixin"), Set.of(), Mods.MINETORIO, Mods.MANIFOLD),
+    /**
+     * MineTorio's logistic robots use Create depots and weighted ejectors as their ends, in place of its cut logistic
+     * chests (#2369, #3399): an unfiltered depot provides, a depot with a filtered funnel taking from it requests that
+     * item ({@code minetorio.DepotEnds}, {@code minetorio.DepotEndRoboportMixin}, {@code minetorio.DepotEndRobotMixin}).
+     */
+    MINETORIO_DEPOT_ENDS(Set.of("DepotEndRoboportMixin", "DepotEndRobotMixin"), Set.of(), Mods.MINETORIO, "create"),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */
@@ -476,6 +496,7 @@ public enum CompatPatch {
         public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
         public static final String BETTERF3 = "betterf3";
         public static final String GRAVESTONE = "gravestone";
+        public static final String NEOVITAE = "neovitae";
         public static final String MINETORIO = "minetorio";
         public static final String DUSTY_DECORATIONS = "dustydecorations";
         public static final String WEREWOLVES = "werewolves";

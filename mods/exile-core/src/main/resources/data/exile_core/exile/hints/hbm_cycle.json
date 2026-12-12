@@ -22,5 +22,17 @@
     "match": "hbm:rtg",
     "text": "hbm.hint.process.rtg",
     "tooltip": true
+  },
+  "silex": {
+    "trigger": "look",
+    "match": "hbm:silex",
+    "text": "hbm.hint.process.silex",
+    "tooltip": true
+  },
+  "icf": {
+    "trigger": "look",
+    "match": "hbm:icf",
+    "text": "hbm.hint.process.icf",
+    "tooltip": true
   }
 }

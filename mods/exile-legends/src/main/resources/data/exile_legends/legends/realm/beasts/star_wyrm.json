@@ -1,0 +1,13 @@
+{
+  "id": "star_wyrm",
+  "dens": ["CRATER", "VOLCANIC"],
+  "ruins": false,
+  "might": 140,
+  "reach": 3,
+  "wakePermille": 4,
+  "raidPermille": 80,
+  "epithet": "epithet.the_wyrmslayer",
+  "entity": "exile_frontier:sand_swimmer",
+  "fallback": "minecraft:ravager",
+  "crown": true
+}

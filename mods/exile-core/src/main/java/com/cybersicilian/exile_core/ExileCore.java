@@ -100,6 +100,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
         com.cybersicilian.exile_core.character.Characters.init(modBus, container);   // sleepers and character creation (docs/characters.md)
         com.cybersicilian.exile_core.company.Fellows.init(modBus, container);   // parties, houses, the rubber band (docs/companies.md)
+        com.cybersicilian.exile_core.strike.StrikeConfig.register(container);   // nukes.claims: claimed ground in a crater (#3401)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init(modBus);
         com.cybersicilian.exile_core.lockpick.Lockpick.init(modBus);   // locks and picks (#1431)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
@@ -202,6 +203,9 @@ public final class ExileCore {
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "one_name", "Exile: one name, one thing");
         // Ores drawn as their minerals (2026-12-09): one overlay per ore over every host rock (tools/textures/ore_models.py).
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "ore_look", "Exile: ores drawn as their minerals");
+        // Other mods' blocks in the pack's look (#917, #958): textures block_faces.py writes for Create, Steam 'n' Rails
+        // and Bells & Whistles, so they win over those mods' own whatever the load order.
+        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "mod_look", "Exile: other mods' blocks in the pack's look");
         com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
 
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
@@ -299,6 +303,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.FarmPerks.init();   // Farming: Shake the Tree, Tree Sense (#2421)
         com.cybersicilian.exile_core.skills.ForagePerks.init();     // Foraging: Poultice, Off the Land (#2421)
         com.cybersicilian.exile_core.skills.HusbandryPerks.init();  // Husbandry: Rotational Grazing, Pollination Routes (#2421)
+        com.cybersicilian.exile_core.skills.TradePerks.init();      // Trade: Sharp Eye fair-price tooltip (#1818)
+        com.cybersicilian.exile_core.skills.HuntingPerks.init();    // Hunting: Trophy Score inspection (#1818)
         com.cybersicilian.exile_core.skills.FightSync.init(modBus);   // client-side fight perks: Arc Shot, Quick Draw, Field of Fire (#2421)
         com.cybersicilian.exile_core.reading.ReadingPerks.init(modBus);   // Reading: Bookmark, Read Aloud, Squint, Fine Hand (#2421)
         com.cybersicilian.exile_core.skills.PerkHooks.init();   // make and odd-jobs perk verbs (#1819, #1821)

@@ -99,7 +99,6 @@ public final class StepLocks extends SimpleJsonResourceReloadListener {
         if (now - player.getPersistentData().getLong("exile_core:step_lock_cue") < CUE_INTERVAL_TICKS) return;
         player.getPersistentData().putLong("exile_core:step_lock_cue", now);
         Cue.no(player, Why.UNSKILLED);
-        player.displayClientMessage(Component.translatableWithFallback("exile_core.step_lock.first", "Do this first: %s", lock.step()), true);
     }
 
     @Override

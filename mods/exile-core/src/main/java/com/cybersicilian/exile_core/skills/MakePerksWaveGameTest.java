@@ -1,0 +1,100 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.alchemy.AlchemyCauldron;
+import com.cybersicilian.exile.rules.alchemy.AlchemyConfig;
+import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
+import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
+import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
+import com.cybersicilian.exile.rules.alchemy.AlchemyStep;
+import com.cybersicilian.exile.rules.alchemy.Vec3;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.alchemy.AlchemyPerks;
+import com.cybersicilian.exile_core.chemistry.ChemistryPerks;
+import com.cybersicilian.exile_core.food.CookingPerks;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Make perk verbs wired in #1819: Cooking, Smithing, Enchanting, Alchemy, and Chemistry helpers. */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class MakePerksWaveGameTest {
+    private MakePerksWaveGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void eternaSenseReadsBookshelfPower(GameTestHelper h) {
+        BlockPos table = new BlockPos(3, 2, 3);
+        h.setBlock(table, Blocks.ENCHANTING_TABLE);
+        h.assertTrue(EnchantingPerks.scanPower(h.getLevel(), h.absolutePos(table), false) == 0f,
+                "Bare enchanting table should read 0 shelf power");
+        h.setBlock(table.offset(2, 0, 0), Blocks.BOOKSHELF);
+        h.setBlock(table.offset(-2, 0, 0), Blocks.BOOKSHELF);
+        float power = EnchantingPerks.scanPower(h.getLevel(), h.absolutePos(table), false);
+        h.assertTrue(power >= 2.0f, "Two bookshelves should contribute at least 2.0 enchant power");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void smithingAndCookingMarkersRoundTrip(GameTestHelper h) {
+        ItemStack chest = new ItemStack(Items.IRON_CHESTPLATE);
+        h.assertFalse(SmithingMakePerks.layered(chest), "Fresh armour should not be layered");
+        CustomData.update(DataComponents.CUSTOM_DATA, chest, tag -> {
+            tag.putBoolean(SmithingMakePerks.LAYERED_KEY, true);
+            tag.putString(SmithingMakePerks.MAKER_NAME_KEY, "TestSmith");
+        });
+        h.assertTrue(SmithingMakePerks.layered(chest), "Layered flag should be read back");
+        h.assertTrue("TestSmith".equals(SmithingMakePerks.makerName(chest)), "Maker's Mark name should be read back");
+
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        h.assertFalse(SmithingMakePerks.forgeWelded(sword), "Fresh sword should not be forge-welded");
+        CustomData.update(DataComponents.CUSTOM_DATA, sword, tag -> tag.putBoolean(SmithingMakePerks.FORGE_WELDED_KEY, true));
+        h.assertTrue(SmithingMakePerks.forgeWelded(sword), "Forge-welded edge should read back");
+
+        ItemStack bread = new ItemStack(Items.BREAD);
+        h.assertFalse(CookingPerks.seasoned(bread), "Fresh bread should not be seasoned");
+        h.assertFalse(CookingPerks.canned(bread), "Fresh bread should not be canned");
+        h.assertFalse(CookingPerks.clamped(new ItemStack(Items.CARROT)), "Fresh carrot should not be clamped");
+        h.assertFalse(CookingPerks.isLiveCulture(new ItemStack(Items.GLASS_BOTTLE)), "Plain bottle should not be a live culture");
+        h.assertFalse(AlchemyPerks.isMotherLiquor(new ItemStack(Items.GLASS_BOTTLE)),
+                "Plain glass bottle should not be mother liquor");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void alchemyCounterStirEssencesAndChemistryGrades(GameTestHelper h) {
+        AlchemyMap map = new AlchemyMap("test", "water", 5, 10, 5, List.of(), List.of(), List.of());
+        AlchemyIngredient bendy = new AlchemyIngredient("bendy", List.of(new Vec3(2, 2, 0), new Vec3(-2, 2, 0)), null);
+
+        // Essences: straight-line displacement (0, 4, 0) with zero x-drift mid-stir
+        AlchemyCauldron essencePot = new AlchemyCauldron(map, AlchemyConfig.DEFAULTS, AlchemySkill.Brewer.of(65));
+        essencePot.addEssence(bendy);
+        essencePot.stir(2.0);
+        h.assertTrue(Math.abs(essencePot.marker().x()) < 1e-6 && Math.abs(essencePot.marker().y() - 2.0) < 1e-6,
+                "Essence should move straight along net displacement without side drift");
+
+        // Counter-stir: reverses a leg and round-trips through AlchemyStep encode/decode
+        AlchemyCauldron revPot = new AlchemyCauldron(map, AlchemyConfig.DEFAULTS, AlchemySkill.Brewer.of(25));
+        revPot.add(new AlchemyIngredient("east", List.of(new Vec3(3, 0, 0)), null), 1.0);
+        revPot.counterStir(2.0);
+        h.assertTrue(Math.abs(revPot.marker().x() + 2.0) < 1e-6, "Counter-stir should move marker west along reversed east leg");
+        List<AlchemyStep> roundTrip = AlchemyStep.decodeAll(AlchemyStep.encodeAll(revPot.steps()));
+        h.assertTrue(roundTrip.equals(revPot.steps()), "CounterStir steps should round-trip cleanly");
+
+        ItemStack essence = AlchemyPerks.makeEssence("sunwort");
+        h.assertTrue(AlchemyPerks.isEssence(essence) && "sunwort".equals(AlchemyPerks.essenceIngredient(essence)),
+                "Distilled essence bottle should preserve ingredient id");
+
+        ItemStack powder = new ItemStack(Items.GUNPOWDER);
+        h.assertTrue(ChemistryPerks.powderGrade(powder) >= 1, "Gunpowder should have at least grade 1 on flash test");
+        h.assertTrue(ChemistryPerks.assayGrade(new ItemStack(Items.IRON_INGOT)) == 0, "Unrefined ingot has assay grade 0");
+        h.succeed();
+    }
+}

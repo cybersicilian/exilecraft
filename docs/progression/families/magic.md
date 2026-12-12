@@ -71,7 +71,8 @@ left alone.
 - Iron's armor sets: Tinkers armor and modifiers. Iron's staves: Tinkers-built foci (graybeard staff = Gale staff,
   artificer's cane = Spark wand, ice staff = Frost needle, rod o' lightning = Stormwire rod, pyrium staff = Ember brazier,
   blood staff = Grave lantern, staff of the nines = Lodestone staff, hither-thither wand = Void staff); spellbooks cast
-  until foci exist. Iron's swords and crossbow: Tinkers weapons.
+  until foci exist. A focus name is a name for one, not an item: a school's wand or staff is any Tinkers wand or staff whose
+  crystal takes that school, and its pages are its spell cards (Ian, 2026-12-11, #1831). Iron's swords and crossbow: Tinkers weapons.
 - 11 loose spellbooks and the slot upgrade: the three-tome ladder. Arcane anvil, upgrade orbs, runes, number rings and
   talismans: Channeling's flat bonus and the Magic tab's verb accessories.
 - Mithril (ore, raw, ingot, scrap, weave), arcane ingot, arcane salvage: silver, electrum, platinum.

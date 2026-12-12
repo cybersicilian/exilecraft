@@ -1,0 +1,267 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.NicheActs;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
+import net.minecraft.world.level.block.AnvilBlock;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+/**
+ * Smithing's Make perks (#1819), following {@link ArmourPadding}'s inventory-work and anvil patterns:
+ * <ul>
+ *   <li><b>Field Rivets</b> ({@code smithing.field_rivets}): right-click any metal nugget onto damaged armour in
+ *       inventory to rivet-repair 25% of its durability in the field.</li>
+ *   <li><b>Layering</b> ({@code smithing.layering}): right-click chains onto an armour piece to layer mail beneath
+ *       it; each layered piece reduces incoming physical damage by 2.5% (up to 10% for a full suit).</li>
+ *   <li><b>Tempered Shell</b> ({@code smithing.tempered_shell}): while wearing armour, reduces armour-piercing damage
+ *       by 10% and cushions armour wear on heavy hits.</li>
+ *   <li><b>Maker's Mark</b> ({@code smithing.maker_s_mark}): sneak-use an anvil with a piece of gear in hand to sign
+ *       it with your maker's mark (shown on tooltip and cushions wear when carried by its maker).</li>
+ *   <li><b>Articulation</b> ({@code smithing.articulation}): fitted armour joints remove armour's parkour stamina
+ *       penalty ({@link com.cybersicilian.exile_core.agility.Agility#staminaCost}).</li>
+ *   <li><b>Forge Welding</b> ({@code smithing.forge_welding}): right-click a metal ingot onto a weapon or tool in
+ *       inventory to forge-weld an edge (+1 melee damage and 25% wear cushion).</li>
+ *   <li><b>Slag Glass</b> ({@code smithing.slag_glass}): right-click slag onto a lit furnace or campfire to vitrify it
+ *       into Tinted Glass (or Smooth Basalt when sneaking).</li>
+ * </ul>
+ */
+public final class SmithingMakePerks {
+    public static final String FIELD_RIVETS = "smithing.field_rivets", LAYERING = "smithing.layering",
+            TEMPERED_SHELL = "smithing.tempered_shell", MAKER_S_MARK = "smithing.maker_s_mark",
+            ARTICULATION = "smithing.articulation", FORGE_WELDING = "smithing.forge_welding",
+            SLAG_GLASS = "smithing.slag_glass";
+    public static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("c", "nuggets"));
+    public static final TagKey<Item> INGOTS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("c", "ingots"));
+    public static final TagKey<Item> SLAG = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("c", "slag"));
+    static final String LAYERED_KEY = "exile_layered", MAKER_NAME_KEY = "exile_maker_name", MAKER_UUID_KEY = "exile_maker_uuid",
+            FORGE_WELDED_KEY = "exile_forge_welded";
+
+    private SmithingMakePerks() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(SmithingMakePerks::onStacked);
+        NeoForge.EVENT_BUS.addListener(SmithingMakePerks::onBlockUse);
+        NeoForge.EVENT_BUS.addListener(SmithingMakePerks::onDamage);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            NeoForge.EVENT_BUS.addListener(SmithingMakePerks::onTooltip);
+        }
+    }
+
+    /** Whether {@code stack} carries layered mail under plate. */
+    public static boolean layered(ItemStack stack) {
+        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(LAYERED_KEY);
+    }
+
+    /** Whether {@code stack} carries a forge-welded edge ({@link #FORGE_WELDING}). */
+    public static boolean forgeWelded(ItemStack stack) {
+        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(FORGE_WELDED_KEY);
+    }
+
+    /** The maker's name stamped on {@code stack}, or empty if unmarked. */
+    public static String makerName(ItemStack stack) {
+        if (stack.isEmpty()) return "";
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(MAKER_NAME_KEY);
+    }
+
+    /** Field Rivets, Layering, and Forge Welding: right-click metal onto gear in inventory. */
+    private static void onStacked(ItemStackedOnOtherEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
+                || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
+        ItemStack target = e.getStackedOnItem();
+        ItemStack carried = e.getCarriedItem();
+        if (target.isEmpty() || target.getCount() != 1 || carried.isEmpty()) return;
+
+        // Forge Welding: metal ingot onto a damageable weapon/tool -> welded edge (+1 melee damage, wear cushion)
+        if (!(target.getItem() instanceof ArmorItem) && target.isDamageableItem()
+                && carried.is(INGOTS) && ExileSkills.has(p, FORGE_WELDING)) {
+            e.setCanceled(true);
+            if (forgeWelded(target)) {
+                Cue.no(p, Why.DONE);
+                return;
+            }
+            CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(FORGE_WELDED_KEY, true));
+            if (!p.getAbilities().instabuild) carried.shrink(1);
+            e.getSlot().setChanged();
+            ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "weld:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.7F, 1.15F);
+            return;
+        }
+
+        if (!(target.getItem() instanceof ArmorItem)) return;
+
+        // Field Rivets: metal nugget repairs 25% of damaged armour in the field
+        if (carried.is(NUGGETS) && ExileSkills.has(p, FIELD_RIVETS)) {
+            e.setCanceled(true);
+            if (!target.isDamaged()) {
+                Cue.no(p, Why.DONE);
+                return;
+            }
+            int repair = Math.max(1, target.getMaxDamage() / 4);
+            target.setDamageValue(Math.max(0, target.getDamageValue() - repair));
+            if (!p.getAbilities().instabuild) carried.shrink(1);
+            e.getSlot().setChanged();
+            ExileXp.awardFirst(p, Skill.SMITHING, 3.0, "rivets:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.5F, 1.5F);
+            return;
+        }
+
+        // Layering: chain layered beneath armour stacks physical protection
+        if (carried.is(Items.CHAIN) && ExileSkills.has(p, LAYERING)) {
+            e.setCanceled(true);
+            if (layered(target)) {
+                Cue.no(p, Why.DONE);
+                return;
+            }
+            CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(LAYERED_KEY, true));
+            if (!p.getAbilities().instabuild) carried.shrink(1);
+            e.getSlot().setChanged();
+            ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "layering:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.8F, 1.0F);
+        }
+    }
+
+    /** Maker's Mark (sneak-use anvil) and Slag Glass (use slag on a lit furnace or campfire). */
+    private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
+                || !NicheActs.real(p)) return;
+        ItemStack held = p.getMainHandItem();
+        if (held.isEmpty()) return;
+        BlockState state = e.getLevel().getBlockState(e.getPos());
+
+        // 1. Maker's Mark: sneak-use an anvil with damageable gear to stamp your mark
+        if (p.isSecondaryUseActive() && state.getBlock() instanceof AnvilBlock
+                && held.isDamageableItem() && ExileSkills.has(p, MAKER_S_MARK)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (!makerName(held).isEmpty()) {
+                Cue.no(p, e.getPos(), Why.DONE);
+                return;
+            }
+            String name = p.getGameProfile().getName();
+            String uuid = p.getUUID().toString();
+            CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> {
+                tag.putString(MAKER_NAME_KEY, name);
+                tag.putString(MAKER_UUID_KEY, uuid);
+            });
+            ExileXp.awardFirst(p, Skill.SMITHING, 6.0, "mark:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+            p.level().playSound(null, e.getPos(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.7F, 1.3F);
+            Cue.done(p.serverLevel(), e.getPos());
+            return;
+        }
+
+        // 2. Slag Glass: use slag on a lit furnace or campfire -> vitrify into Tinted Glass (or Smooth Basalt when sneaking)
+        if (isSlag(held) && isLitForge(state) && ExileSkills.has(p, SLAG_GLASS)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            ItemStack out = new ItemStack(p.isSecondaryUseActive() ? Items.SMOOTH_BASALT : Items.TINTED_GLASS);
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            if (!p.getInventory().add(out)) p.drop(out, false);
+            ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "slag_glass:" + BuiltInRegistries.ITEM.getKey(out.getItem()));
+            Cue.burst(p.serverLevel(), e.getPos().getCenter().add(0, 0.6, 0), SoundEvents.LAVA_EXTINGUISH,
+                    0.5f, 1.4f, ParticleTypes.FLAME, 6);
+        }
+    }
+
+    static boolean isSlag(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.is(SLAG)) return true;
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("slag");
+    }
+
+    static boolean isLitForge(BlockState state) {
+        if (state.getBlock() instanceof AbstractFurnaceBlock && state.hasProperty(AbstractFurnaceBlock.LIT)) {
+            return state.getValue(AbstractFurnaceBlock.LIT);
+        }
+        if (state.getBlock() instanceof CampfireBlock && state.hasProperty(CampfireBlock.LIT)) {
+            return state.getValue(CampfireBlock.LIT);
+        }
+        return false;
+    }
+
+    /** Layering, Tempered Shell, Maker's Mark defence, plus Forge Welding offensive edge bonus. */
+    private static void onDamage(LivingDamageEvent.Pre e) {
+        // Offensive: Forge Welding adds +1 melee damage and 25% wear cushion on hit
+        if (e.getSource().getEntity() instanceof ServerPlayer attacker && NicheActs.real(attacker)) {
+            ItemStack weapon = attacker.getMainHandItem();
+            if (forgeWelded(weapon) && e.getNewDamage() > 0) {
+                e.setNewDamage(e.getNewDamage() + 1.0F);
+                if (weapon.isDamaged() && attacker.getRandom().nextFloat() < 0.25F) {
+                    weapon.setDamageValue(Math.max(0, weapon.getDamageValue() - 1));
+                }
+            }
+        }
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        float dmg = e.getNewDamage();
+        if (dmg <= 0) return;
+        int layeredPieces = 0;
+        int wornPieces = 0;
+        for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack piece = p.getItemBySlot(slot);
+            if (piece.isEmpty()) continue;
+            wornPieces++;
+            if (layered(piece)) layeredPieces++;
+            // Maker's Mark & Tempered Shell cushion 1 point of wear back on worn pieces
+            if (piece.isDamaged() && (ExileSkills.has(p, TEMPERED_SHELL)
+                    || p.getUUID().toString().equals(piece.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                    .copyTag().getString(MAKER_UUID_KEY))) && p.getRandom().nextFloat() < 0.25F) {
+                piece.setDamageValue(Math.max(0, piece.getDamageValue() - 1));
+            }
+        }
+        if (layeredPieces > 0 && !e.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) {
+            dmg *= (1.0F - Math.min(0.10F, layeredPieces * 0.025F));
+        }
+        if (wornPieces > 0 && e.getSource().is(DamageTypeTags.BYPASSES_ARMOR) && ExileSkills.has(p, TEMPERED_SHELL)) {
+            dmg *= 0.90F;
+        }
+        if (dmg != e.getNewDamage()) e.setNewDamage(dmg);
+    }
+
+    private static void onTooltip(ItemTooltipEvent e) {
+        ItemStack stack = e.getItemStack();
+        if (layered(stack)) {
+            e.getToolTip().add(Component.translatable("exile_core.smithing.layered").withStyle(ChatFormatting.GRAY));
+        }
+        if (forgeWelded(stack)) {
+            e.getToolTip().add(Component.translatable("exile_core.smithing.forge_welded").withStyle(ChatFormatting.AQUA));
+        }
+        String maker = makerName(stack);
+        if (!maker.isEmpty()) {
+            e.getToolTip().add(Component.translatable("exile_core.smithing.makers_mark", maker).withStyle(ChatFormatting.GOLD));
+        }
+    }
+}

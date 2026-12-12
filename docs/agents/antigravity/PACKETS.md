@@ -37,6 +37,19 @@ Each issue is written to be acted on cold (what, why, where in the code, done wh
 A packet whose "done when" needs a compile, GameTest or boot is done to "landed, uncompiled" unless Ian has said
 builds are open. When he does, build through `tools/game-slot/build.py` as AGENTS.md says.
 
+## Next up: the biome audit (Ian, 12 Dec)
+
+Take these before the rest of Lane A. They are already labelled `antigravity`; comment your claim and fork as usual.
+Scoring and context are in `docs/biome-audit.md` and `tools/worldgen/biome_content` (rerun its check after each).
+
+1. #3406 limit the everywhere modifiers to the biomes they fit.
+2. #3402 a landmark of its own in each Wilderness biome.
+3. #3404 make the Aether's four biomes differ.
+4. #3405 things of their own for the End and Moon biomes.
+5. #3407 Twilight Forest, the Sift and the Prehistoric biomes.
+
+Not yours: the Dissonance work and #3403 (biome thread), #3393 (Welkin thread).
+
 ## Suggested order
 
 Start with Lane A (no build needed to be useful), then Lane B once Ian opens builds.

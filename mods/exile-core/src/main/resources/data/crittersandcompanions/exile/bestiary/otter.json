@@ -3,7 +3,8 @@
   "kind": "critter",
   "act": 0,
   "habitat": [
-    "#c:is_river"
+    "#c:is_river",
+    "exile_wilderness:kelp_forest"
   ],
   "lore": "exile_core.bestiary.crittersandcompanions.otter.lore",
   "behaviour": "exile_core.bestiary.crittersandcompanions.otter.behaviour"

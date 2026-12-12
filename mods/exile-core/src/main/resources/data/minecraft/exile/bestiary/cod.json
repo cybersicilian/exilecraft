@@ -8,7 +8,11 @@
     "minecraft:deep_lukewarm_ocean",
     "minecraft:deep_ocean",
     "minecraft:lukewarm_ocean",
-    "minecraft:ocean"
+    "minecraft:ocean",
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:shoals",
+    "exile_wilderness:trench",
+    "exile_wilderness:vent_field"
   ],
   "drops": "minecraft:entities/cod",
   "lore": "exile_core.bestiary.minecraft.cod.lore",

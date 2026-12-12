@@ -59,6 +59,13 @@ look for. The icon layer, mobs and plants, and the Ledger gating by scan are lef
 **Costs:** a placed feature, one tap block and block entity (a fluid source in the Resonance Bridge's terms), a lens
 overlay. Medium. Chunk-level, so no per-tick load beyond the tap.
 
+**Built (2026-12-11, uncompiled, agent default: the smallest version):** `spellcraft/Seeps`. The seep is the Starfall
+crater's own sky stone shell and the tap is any Create pump or pipe on it: a sky stone block inside a crater has a
+drain-only Liquid Resonance face; outside a crater it has none, so carried-off sky stone is no seep. Each crater gives
+at most 5 mB a tick and 1,000 mB a day, from whichever of its blocks, and refills each morning (the tally is saved
+with the level). No new block, feature or sprite. Not built: the brass tap block, the seep's flame colour for the lens,
+and tinting machines by the nearest seep. `SeepsGameTest`.
+
 ## 3. Backlash (Act 3 on, magic's residue)
 
 **Verb:** overreaching magic leaves a mark on the place.

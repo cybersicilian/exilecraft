@@ -1,0 +1,85 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.SoilNutrients;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.hunt.HuntTrophies;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Settle perk verbs wired in #1818: Trade Haggler branch, Hunting Trophy Hunter branch, and Farming Cover Crops. */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class SettlePerksWaveTwoGameTest {
+    private SettlePerksWaveTwoGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void tradeHagglerPerksQuoteAndDiscount(GameTestHelper h) {
+        ServerPlayer trader = FishingPerksGameTest.angler(h, "haggler",
+                TradePerks.HARD_BARGAIN, TradePerks.BARTER, TradePerks.FENCE, TradePerks.MASTER_TRADER);
+        ServerPlayer plain = FishingPerksGameTest.angler(h, "plain_buyer");
+
+        h.assertTrue(TradePerks.haggleBonus(trader) > 0, "Hard Bargain should grant extra haggle discount");
+        h.assertTrue(TradePerks.haggleBonus(plain) == 0, "Plain buyer should get no Hard Bargain discount");
+        h.assertTrue(TradePerks.barterCredit(trader, 100) == 115, "Barter should add 15% credit");
+        h.assertTrue(TradePerks.barterCredit(plain, 100) == 100, "Plain buyer should get unchanged barter credit");
+
+        ItemStack wornPick = new ItemStack(Items.IRON_PICKAXE);
+        wornPick.setDamageValue(50);
+        h.assertTrue(TradePerks.fallbackQuote(trader, wornPick).isPresent(), "Fence should quote damaged gear");
+        h.assertTrue(TradePerks.fallbackQuote(plain, wornPick).isEmpty(), "Plain buyer should not fence damaged gear");
+
+        ItemStack dirt = new ItemStack(Items.DIRT, 4);
+        h.assertTrue(TradePerks.fallbackQuote(trader, dirt).isPresent(), "Master Trader should quote any unmarked good");
+        h.assertTrue(TradePerks.fairPrice(trader, dirt) > 0, "Sharp Eye fairPrice should appraise stack value");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void huntingTrophyScoreAndCoverCrops(GameTestHelper h) {
+        Cow cow = h.spawn(EntityType.COW, new BlockPos(2, 2, 2));
+        ItemStack trophy = HuntTrophies.trophyFor(cow, 10);
+        h.assertTrue(HuntTrophies.score(trophy) > 0, "Dropped hunt trophy should carry a positive Trophy Score");
+
+        ServerPlayer farmer = FishingPerksGameTest.angler(h, "cover_farmer", FarmPerks.COVER_CROPS);
+        farmer.teleportTo(h.absolutePos(new BlockPos(2, 2, 2)).getX(), h.absolutePos(new BlockPos(2, 2, 2)).getY(),
+                h.absolutePos(new BlockPos(2, 2, 2)).getZ());
+        SoilNutrients baseGives = new SoilNutrients(0.04, 0.0, 0.0);
+        SoilNutrients boosted = FarmPerks.coverCropNitrogen(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)),
+                Blocks.WHEAT.defaultBlockState(), baseGives);
+        h.assertTrue(boosted.nitrogen() >= 0.08 - 1e-6, "Cover Crops should double legume nitrogen replenishment");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void miningForagingAndFarmingWaveTwoPerks(GameTestHelper h) {
+        ItemStack helmet = new ItemStack(Items.IRON_HELMET);
+        h.assertFalse(MiningPerks.hasLamp(helmet), "Fresh helmet has no lamp");
+        h.assertTrue(!MiningPerks.oreGrade(new ItemStack(Items.RAW_IRON)).isEmpty(), "Assayer produces a grade string");
+
+        ItemStack bark = ForagePerks.makeTanBark();
+        h.assertTrue(ForagePerks.isTanBark(bark), "Tan Bark bundle should be recognized as tanning bark");
+        h.assertTrue(ForagePerks.isWildFibre(new ItemStack(Items.SUGAR_CANE)), "Sugar cane counts as wild fibre");
+
+        BlockPos flower = new BlockPos(3, 2, 3);
+        h.setBlock(flower, Blocks.LILY_OF_THE_VALLEY);
+        BlockPos found = ForagePerks.findRarestHerb(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)));
+        h.assertTrue(h.absolutePos(flower).equals(found), "Rare Find should locate the lily of the valley");
+
+        h.assertFalse(FarmPerks.vaulted(new ItemStack(Items.WHEAT_SEEDS)), "Unvaulted seeds are not vaulted");
+        ServerPlayer smudgeFarmer = FishingPerksGameTest.angler(h, "smudge_farmer", FarmPerks.SMUDGE_POTS);
+        BlockPos pot = new BlockPos(2, 2, 2);
+        h.setBlock(pot, Blocks.CAMPFIRE);
+        h.assertTrue(FarmPerks.smudgePotNear(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 2))),
+                "Lit campfire within 8 blocks should shelter crops for Smudge Pots");
+        h.succeed();
+    }
+}

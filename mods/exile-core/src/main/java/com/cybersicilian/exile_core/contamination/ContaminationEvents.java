@@ -71,15 +71,19 @@ public final class ContaminationEvents {
         for (long chunk : data.chunks()) {
             LevelChunk c = level.getChunkSource().getChunkNow(ChunkPos.getX(chunk), ChunkPos.getZ(chunk));
             if (c == null) continue;
-            LandContamination.graze(level, chunk, data.level(chunk, now), WASH_TICKS + 40);
+            double levelNow = data.level(chunk, now);
+            LandContamination.graze(level, chunk, levelNow, WASH_TICKS + 40);
+            LandContamination.irradiate(level, c, levelNow);
             if (LandContamination.wet(level, c)) LandContamination.wash(level, chunk, WASH_TICKS / 20.0);
         }
     }
 
-    /** Eating something grown or butchered on hot land doses its load (#2767). */
+    /** Eating something grown or butchered on hot land doses its load (#2767); iodine tablets guard against dose (#2889). */
     @SubscribeEvent
     public void onEat(LivingEntityUseItemEvent.Finish e) {
-        if (e.getEntity() instanceof ServerPlayer p) LandContamination.eat(p, e.getItem());
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (e.getItem().is(IodineGuard.TABLETS)) IodineGuard.take(p);
+        LandContamination.eat(p, e.getItem());
     }
 
     /** What is crafted from loaded things carries their load (hot wheat into bread, scraped soil into coarse dirt). */

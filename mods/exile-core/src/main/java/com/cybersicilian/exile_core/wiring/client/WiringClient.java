@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -25,6 +26,8 @@ public final class WiringClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(WiringClient::wrap);
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerBlockEntityRenderer(Wiring.ACTUATED_BE.get(), ActuatedRenderer::new));   // #3388
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> e.register((state, level, pos, tint) -> {
             if (level == null || pos == null || !(level.getBlockEntity(pos) instanceof WireBundleBlockEntity be)) return -1;
             BlockState paint = be.look().facade();

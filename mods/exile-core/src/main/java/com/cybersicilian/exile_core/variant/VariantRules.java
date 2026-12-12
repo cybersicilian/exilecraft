@@ -28,10 +28,13 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The variant rules as data (#2182): each file under {@code data/<ns>/exile/mob_variants/} holds {@code "rules"}, each
  * {@code {"variant", "traits": [ids], "rolls"?, "blocks"?, "biomes"?, "flag"?, "night"?, "after"?: {"flag", "rolls"},
- * "band_up"?, "glow"?, "split_into"?, "sours_to"?, "drop"?}}. A rule holds at a spawn when the ground under it is one
+ * "band_up"?, "glow"?, "split_into"?, "sours_to"?, "drop"?, "apothic"?}}. A rule holds at a spawn when the ground under it is one
  * of its {@code blocks} or the spot is in one of its {@code biomes} (an id or {@code #tag}; neither: anywhere), its
  * world {@code flag} is set and, with {@code night}, it is night. The first rule that holds gives the mob its variant;
  * {@code after} rolls more traits once a later flag is set (the hardened Dissonance after the Seal).
+ *
+ * <p>An {@code apothic} rule never holds by place: it is the row Apotheosis's elites and invaders take their verbs
+ * from ({@link ApothicVerbs}), so an affixed mob fights differently, not only harder.
  *
  * <p>World flags live in other mods (Frontier's boss flags, Commons' kills): one installs {@link #flags}; without it no
  * flagged rule holds. Reading the ground and the biome at the spawn, a rule follows the Dissonance and the Starwake as
@@ -45,8 +48,9 @@ public final class VariantRules extends SimpleJsonResourceReloadListener {
     /** One rule. Strings are ids or {@code #tags}; empty for none. */
     public record Rule(String variant, List<Variants.Trait> traits, int rolls, String blocks, String biomes, String flag,
                        boolean night, String afterFlag, int afterRolls, int bandUp, boolean glow, String splitInto,
-                       String soursTo, String drop) {
+                       String soursTo, String drop, boolean apothic) {
         boolean holds(ServerLevel level, BlockPos pos) {
+            if (apothic) return false;
             if (!flag.isEmpty() && !flags.test(level.getServer(), flag)) return false;
             if (night && !LocalSky.isNightAt(level, pos)) return false;
             if (blocks.isEmpty() && biomes.isEmpty()) return true;
@@ -75,6 +79,11 @@ public final class VariantRules extends SimpleJsonResourceReloadListener {
     public Optional<Rule> at(ServerLevel level, BlockPos pos) {
         for (Rule r : rules) if (r.holds(level, pos)) return Optional.of(r);
         return Optional.empty();
+    }
+
+    /** The row Apotheosis's elites and invaders roll their verbs from ({@link ApothicVerbs}), if the data has one. */
+    public Optional<Rule> apothic() {
+        return rules.stream().filter(Rule::apothic).findFirst();
     }
 
     /** A rule by its variant, for commands and GameTests. */
@@ -118,6 +127,6 @@ public final class VariantRules extends SimpleJsonResourceReloadListener {
                 GsonHelper.getAsString(after, "flag", ""), GsonHelper.getAsInt(after, "rolls", 0),
                 GsonHelper.getAsInt(o, "band_up", 0), GsonHelper.getAsBoolean(o, "glow", false),
                 GsonHelper.getAsString(o, "split_into", ""), GsonHelper.getAsString(o, "sours_to", ""),
-                GsonHelper.getAsString(o, "drop", ""));
+                GsonHelper.getAsString(o, "drop", ""), GsonHelper.getAsBoolean(o, "apothic", false));
     }
 }

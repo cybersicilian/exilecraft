@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:dense_forest",
+  "features": "exile_wilderness:twilight/dense_forest_liveroot_vein",
+  "step": "local_modifications"
+}

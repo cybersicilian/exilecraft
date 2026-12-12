@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "the_sift:soulshale_caves",
+  "features": "exile_wilderness:sift/soulshale_caves_siftite_ore",
+  "step": "underground_decoration"
+}

@@ -54,6 +54,11 @@ public final class Forge {
     /** What strikes the piece: Tinkers' hammers, the warhammer, and at Act 0 a hammerstone. */
     public static final TagKey<Item> HAMMERS = TagKey.create(Registries.ITEM, ExileTinkers.id("forging/hammers"));
 
+    /** What holds hot metal safely in the other hand ({@link Tongs}, #2851): the tongs, and any added by data. */
+    public static final TagKey<Item> TONGS_TAG = TagKey.create(Registries.ITEM, ExileTinkers.id("forging/tongs"));
+    /** Smith's tongs: in the other hand, a glowing piece does not burn you (#2851). */
+    public static final DeferredItem<Item> TONGS = ITEMS.registerSimpleItem("tongs", new Item.Properties().stacksTo(1));
+
     /** A piece of metal lying on an anvil, being worked. Never an item. */
     public static final DeferredBlock<WorkpieceBlock> WORKPIECE = BLOCKS.registerBlock("workpiece",
             WorkpieceBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.3F)
@@ -90,6 +95,7 @@ public final class Forge {
         NeoForge.EVENT_BUS.addListener(Forge::addReloadListener);
         NeoForge.EVENT_BUS.register(ForgeEvents.class);
         NeoForge.EVENT_BUS.register(HammerHits.class);
+        NeoForge.EVENT_BUS.register(Tongs.class);   // glowing metal burns a bare hand (#2851)
         NeoForge.EVENT_BUS.register(HotMetal.class);   // hot metal dropped in a bath quenches (#300)
         NeoForge.EVENT_BUS.register(ForgedTools.class);
         PressedParts.register();   // Create's press makes known parts from hot blanks (#303)

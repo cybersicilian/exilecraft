@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "botania:wand_of_the_forest", "required": false},
+    {"id": "ars_nouveau:dominion_wand", "required": false},
+    {"id": "ars_nouveau:wand", "required": false}
+  ]
+}

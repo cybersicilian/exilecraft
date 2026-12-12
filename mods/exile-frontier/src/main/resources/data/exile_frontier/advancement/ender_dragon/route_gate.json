@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_8_gate_pending"
-    }
-  ],
-  "parent": "exile_frontier:ender_dragon/root",
+  "parent": "exile_frontier:ender_dragon/route_stronghold",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:end_portal_frame"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.route_gate"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:ender_dragon/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/route_stronghold"
+          "exile_frontier:ender_dragon/gate_open"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

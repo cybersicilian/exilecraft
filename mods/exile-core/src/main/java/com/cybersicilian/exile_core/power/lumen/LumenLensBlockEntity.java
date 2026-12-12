@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.lumen;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.belt.Lumen;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import java.util.ArrayList;
@@ -44,6 +45,7 @@ import org.jetbrains.annotations.Nullable;
  * at the far end, or drop (items) and are lost (fluids, gases) in the open. A signal beside it reverses the flow: things
  * then run back to the lens and out into what stands on its sides, and the far end's inventory or tank feeds it.
  */
+@KeepsState.Exempt("Working state: the traced path, the beam's phase and cargo in flight; a lens set down again traces its lumen afresh.")
 public class LumenLensBlockEntity extends BlockEntity {
     /** Ticks between re-traces of the cells (a block placed in the channel far from the lens). */
     private static final int RETRACE = 20;

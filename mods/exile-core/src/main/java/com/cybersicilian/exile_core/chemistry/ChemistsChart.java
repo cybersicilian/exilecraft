@@ -88,11 +88,17 @@ public final class ChemistsChart {
         ElementChartData.Entry entry = ElementChartData.flameOf(e.getItemStack());
         if (entry == null) return;
         e.cancelWithResult(ItemInteractionResult.sidedSuccess(level.isClientSide));
-        if (e.getPlayer() instanceof ServerPlayer sp && level instanceof ServerLevel sl) test(sp, sl, pos, entry);
+        if (e.getPlayer() instanceof ServerPlayer sp && level instanceof ServerLevel sl) test(sp, sl, pos, e.getItemStack(), entry);
     }
 
     /** Holds {@code entry}'s item to the hearth's flame; empty when the hearth is cold. */
     static Optional<ElementChart.Flame> test(ServerPlayer p, ServerLevel level, BlockPos hearth, ElementChartData.Entry entry) {
+        return test(p, level, hearth, ItemStack.EMPTY, entry);
+    }
+
+    /** Holds {@code stack} to the hearth's flame; with Nose for It, also reveals secondary elements in its makeup. */
+    static Optional<ElementChart.Flame> test(ServerPlayer p, ServerLevel level, BlockPos hearth, ItemStack stack,
+                                             ElementChartData.Entry entry) {
         if (!lit(level, hearth)) {
             Cue.no(p, hearth, Why.HEAT);
             Cue.mark(p, hearth.below());   // where a fire would go
@@ -106,6 +112,7 @@ public final class ChemistsChart {
         level.sendParticles(entry.flame(), x, y + 0.2, z, 14, 0.12, 0.2, 0.12, 0.02);
         level.playSound(null, hearth, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.3f, 1.6f);
         if (f.first()) for (Skill s : entry.skills()) ExileXp.award(p, s, ElementChartData.flameXp());
+        if (!stack.isEmpty()) ChemistryPerks.noseForIt(p, level, hearth, stack, entry);
         return shown;
     }
 

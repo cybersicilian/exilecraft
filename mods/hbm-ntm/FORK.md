@@ -92,6 +92,53 @@ being a square padded with blank columns (DESIGN-CALLS § "RBMK tall columns and
 | `rbmk/sim/RbmkSim.burn`, `Rod.breed` | `ItemRBMKRod.burn` | a breeder's tick: capture heat, no out-flux |
 | `recipe/rbmk/breeder_u238.json`, `breeder_th232.json` | | 4 steel and 2 depleted uranium, or 2 `#c:ingots/thorium` |
 
+### Slice 5a (2026-12-11, #2527): the crater engine
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `nuke/Crater` | `ExplosionNukeRayBatched` | rays on a Fibonacci sphere spend a resistance budget (6.5 per block of radius, so stone gives way to the radius) and stop at unbreakable blocks or shielded ground; blocks gathered by chunk, then removed chunk by chunk with no drops, block entities dropped first, no neighbour updates; a scorch ring to 1.5 radii (leaves and plants burn, logs char to basalt, sand glasses, soil to coarse dirt); fallout to three radii into `ContaminationSink` (FALLOUT), falling off with the square of distance |
+| `nuke/Craters` | none | one crater a dimension at a time, 5 ms a tick, the queue saved with the level (`hbm_craters`) and retraced after a restart |
+| `nuke/NukeKind` | `NukeBoy`, `NukeMan`, `NukeMike` radii | gun-type 40, implosion 48, thermonuclear 112 with a fifth of the fallout |
+| `api/StrikeGuard` | none | the claims seam: shields, fallout share, no-go (spawn's 256 blocks until the pack installs its own), the strike record |
+| `nuke/CraterGameTest` | | a radius-4 crater in stone, with one shielded block |
+
+### Slice 5b (2026-12-11, #3400): the devices
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `nuke/NukeBlock`, `nuke/NukeDevice` | `bomb/NukeBoy`, `NukeMan`, `TileEntityNukeBoy` | one block class for both devices; arming in two steps (the core, then the arming key), refused on forbidden ground; a 30 s countdown with a siren (the raid horn) heard within three radii and the device outlined through walls (a glowing block display); sneak-turning the key disarms; then `Craters.detonate` and a flash to players within 1,024 blocks |
+| `nuke/MushroomCloud` | `EntityNukeTorex` | no model: client particles on a budget of 48 a tick, falling with distance to none past eight radii; stem, cap and ground ring; not saved |
+| `nuke/NukeRegistry` | `ModBlocks`, `ModItems` | the devices, HEU slug, Po-Be initiator, plutonium pit, arming key, the cloud entity |
+| `nuke/NukeDeviceGameTest` | | arm, refuse on forbidden ground, count down, crater, cloud |
+
+Alex's Caves' nuclear bomb merges into the gun-type: `recipe_rules/hbm_merges.json` removes its recipe. Placeholder
+art: vanilla textures until the devices and cores are drawn. The sky tint past render distance is not built (#3401).
+
+### Slice 5c (2026-12-11, #3401): plume, crater biomes, resume, benchmark
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `nuke/Crater` PLUME | `EntityFalloutRain` | after the ring, a band three chunks wide runs downwind three radii past the crater, its fallout 40% of ground zero's at the root and falling off; the wind comes through `api/Wind` (Exile Core installs its weather's) |
+| `nuke/Crater` BIOMES, `worldgen/biome/crater*.json` | `BiomeGenCrater` | `hbm:crater` inside the radius and `hbm:crater_ring` to 1.5 radii, written once per chunk at the end as `/fillbiome` does and resent to clients |
+| `nuke/Craters` save | none | each crater saves its phase and cursor: past the carve it resumes there, before it retraces |
+| `nuke/CraterBenchmarkGameTest` | | radius 48 in stone, force-loaded: 18 TPS, done inside 60 s, heap growth under 256 MB (not required; never run yet, #3412) |
+
+The pack's guard (claims stand as islands, a tenth of the fallout, `nukes.claims`, war, the record and the law) is
+Exile Core's `strike/` with `compat/hbm/HbmStrikeGuard`. Left: the Tremorzilla egg, the sky tint and running the
+benchmark (#3412).
+
+### Slice 8 (2026-12-12, #2530): laser roads and Act 9
+
+| Here | Upstream reference | Change |
+| --- | --- | --- |
+| `laser/LaserBridge` | none | reflective hook onto Oritech's `rearth.oritech.api.laser.BeamSinks` (no compile dependency); both blocks join `#oritech:laser_powered` |
+| `laser/Silex` (`hbm:silex`) | `MachineSILEX`, `TileEntitySILEX` | Act 8 compact laser isotope separator fed by Oritech's Enderic Laser (NTM's FEL is cut); 1,000 mB UF6 + 16,000 FE beam light -> 350 mB next-grade UF6 + 1 depleted uranium tails; exposes no `EnergyStorage` so lasers route to `BeamSinks` |
+| `laser/Icf` (`hbm:icf`, `hbm:dt_pellet`) | `ICF*` | Act 9 laser-ignited D-T fusion chamber (fusion torus is cut); takes `hbm:dt_pellet` or piped `#c:deuterium` + `hbm:tritium_cell`, spends 100,000 FE beam light per shot, yields 320,000 FE pushed out to wires on non-null faces (`side == null` returns null so lasers hit `BeamSinks`) |
+| `nuke/NukeRegistry` `THERMONUCLEAR`, `THERMONUCLEAR_CORE` (`hbm:nuke_thermonuclear`, `hbm:thermonuclear_core`) | `bomb/NukeMike`, `NukeTsar` (merged) | Act 9 Project Plowshare excavation device on the slice 5 crater engine: 112-block radius, 0.2x fallout share; core takes `hbm:plutonium_pit`, `#hbm:deuterium`, `hbm:tritium_cell`, and `hbm:depleted_uranium` |
+| `laser/LaserSliceGameTest`, `nuke/NukeDeviceGameTest` | | SILEX two-step enrichment, ICF net FE output + direct D-T mode, thermonuclear radius/fallout/cratering |
+
+Placeholder art: vanilla block/item textures for SILEX, ICF, D-T pellet, thermonuclear device and core until drawn.
+
 ### Cut from upstream (plan § 2)
 
 Everything outside the 26 kept pieces, including NTM's own gas centrifuge (merged into a centrifuge the pack has),
@@ -111,6 +158,32 @@ notch faces), `textures/item/rbmk_fuel_*.png` and `textures/item/tritium_cell.pn
 
 Slice 4's blocks (#2526: PUREX, waste drum, RTG, pile channel side and its five tops) and the RBMK crane's own top
 and side (#3190) are drawn too, by `tools/textures/block_faces.py` (sheets `blocks_01`, `blocks_02`, 2026-12-10).
+
+### Slice 6 (2026-12-11, #2528): the strategic missile
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `missile/LaunchPad` (`hbm:launch_pad`) | `TileEntityLaunchPad`, `MachineMissileAssembly`, the launch table | one block: four slots (airframe, sustainer stage `#hbm:missile_engines` = Superb Warfare's missile engine, warhead, fuel `#hbm:missile_fuel` at 250 blocks each to 4,000), aimed with a designator, fired by a redstone edge for 50 kFE; refuses a target the guard forbids before spending anything |
+| `missile/Flight`, `missile/Flights` | `EntityMissileBaseNT` | the flight is figures saved with the level (`hbm_missiles`), not an entity: 4 blocks a tick along `api/FlightPath` (straight; Exile Core installs the globe's great circle), an arc to 320 over the higher end. Nothing is loaded on the way; at the mark a ticket (`hbm:missile`) holds the impact's cells, or a crater's reach until the crater queue is idle |
+| `missile/MissileEntity` | the missile models | drawn only near players (320 blocks), never saved, as the airframe item at 4x; hurting it shoots the flight down, so Superb Warfare's CIWS meets it (`superbwarfare:destroyable_projectile`) |
+| `missile/Warhead` | missile tiers 0-4 | not ported as tiers: `#hbm:warheads/he`, `cluster`, `incendiary`, `penetrator` are Superb Warfare's four heads; `gun_type` and `implosion` the slice 5 cores on the crater engine (`NukeDevice.strike`); `emp` the port's own |
+| `missile/Emp` | `ItemEMP`-style blackout | every extractable FE store within 48 blocks drained twice a second for two minutes; `Emp.stopped` for the pack's machines; in memory only |
+| `missile/Designator` | `ItemDesignator` | a 512-block beam marks a block; the mark is custom data (`hbm_target`) the Ledger's map can write |
+| `missile/AbmBattery` (`hbm:abm_battery`, `hbm:abm_interceptor`) | `EntityMissileAntiBallistic` | a battery, not a missile you fire: guards 256 blocks, meets a missile past its apex within 384 that is coming down on its ground; needs a block in `#hbm:abm_sensors` (Create Things and Misc's radar) within 3; 10 kFE and one interceptor a shot, 2 s reload |
+| `missile/MissileGameTest` | | refusals, a 2,000-block EMP strike on its mark, an ABM battery letting a passing missile go and shooting down an incoming one |
+
+NTM's CIWS (`TurretHoward`) is not ported (DESIGN-CALLS "Invasions system lane" 2). Placeholder art: vanilla textures.
+
+### Slice 7, first part (2026-12-11, #2529): what the found places hold
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `place/CrashedBomb` (`hbm:crashed_bomb`) | `BlockCrashedBomb`, `TileEntityCrashedBomb` | no GUI or defuser item: three wires cut with shears while crouched (a block-state counter); a standing cut or a pickaxe sets it off (a TNT-sized blast and a spill of 60 through `ContaminationSink`). Defused, it gives `hbm:gameplay/crashed_bomb` |
+| `place/Trinitite` (`hbm:trinitite`) | `ModBlocks.sellafield`-style hot ground, trinitite ore | a random-ticking glass that keeps its chunk at 20 contamination (worldgen places blocks without updates, so the tick seeds it) |
+| `place/PlaceGameTest` | | defuse, set off, trinitite's floor |
+
+The missile silo and the atomic test range themselves are not built yet: structure templates through
+`docs/structures-from-models.md` (#2529). Placeholder art: vanilla textures.
 
 ## Build and test
 

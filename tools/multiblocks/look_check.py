@@ -1,0 +1,100 @@
+"""Formed models wear their era's texture sheet (#2546, docs/multiblock-look-and-panels.md § The four eras).
+
+    python3 tools/multiblocks/look_check.py           # one line per model: its era and what it draws from
+    python3 tools/multiblocks/look_check.py --check   # exit 1 if any formed model breaks the rule
+
+A formed model (assets/exile_core/models/formed/*.json) may draw only from textures/formed/<era>/, the era of the
+multiblock that names it: Hearth for Acts 0-2, Mill 3-5, Foundry 6-7, Star 8-10, read from the multiblock's
+"act" (data/exile_core/exile/multiblocks/*.json, wherever the key sits). Two faults:
+- a vanilla or other mod's texture (minecraft:block/*, create:*, a recolour of them);
+- a texture of the pack's formed sheets, but another era's.
+A model no multiblock names, or whose multiblock has no act, is reported as having no era (also a fault: give the
+multiblock its act). Texture references to another key of the model ("#log") are followed, not judged.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RES = ROOT / "mods/exile-core/src/main/resources"
+MODELS = RES / "assets/exile_core/models/formed"
+MULTIBLOCKS = RES / "data/exile_core/exile/multiblocks"
+FORMED = "exile_core:formed/"
+ERAS = (("hearth", range(0, 3)), ("mill", range(3, 6)), ("foundry", range(6, 8)), ("star", range(8, 11)))
+MODEL_REF = re.compile(r'"exile_core:formed/([a-z0-9_/]+)"')
+
+
+def era_of(act: int) -> str | None:
+    return next((name for name, acts in ERAS if act in acts), None)
+
+
+def find_act(node: object) -> int | None:
+    """The first "act" anywhere in a multiblock's JSON."""
+    if isinstance(node, dict):
+        if isinstance(node.get("act"), int):
+            return node["act"]
+        children = list(node.values())
+    elif isinstance(node, list):
+        children = node
+    else:
+        return None
+    for child in children:
+        act = find_act(child)
+        if act is not None:
+            return act
+    return None
+
+
+def model_eras() -> dict[str, str | None]:
+    """Formed model name -> its era, from the multiblocks that name it."""
+    out: dict[str, str | None] = {}
+    for path in sorted(MULTIBLOCKS.glob("*.json")):
+        text = path.read_text()
+        names = MODEL_REF.findall(text)
+        if not names:
+            continue
+        act = find_act(json.loads(text))
+        for name in names:
+            out[name] = era_of(act) if act is not None else None
+    return out
+
+
+def faults(model: Path, era: str | None) -> list[str]:
+    textures: dict[str, str] = json.loads(model.read_text()).get("textures", {})
+    if era is None:
+        return ["no era: no multiblock with an act names this model"]
+    out = []
+    for key, tex in textures.items():
+        if tex.startswith("#"):
+            continue
+        if not tex.startswith(FORMED):
+            out.append(f"{key}: {tex} is not from the pack's formed sheets")
+        elif not tex.startswith(f"{FORMED}{era}/"):
+            out.append(f"{key}: {tex} is not from the {era} sheet")
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+    eras = model_eras()
+    bad = 0
+    for model in sorted(MODELS.glob("*.json")):
+        era = eras.get(model.stem)
+        found = faults(model, era)
+        bad += bool(found)
+        if found or not args.check:
+            print(f"{model.stem} ({era or 'no era'}): {'ok' if not found else ''}")
+            for f in found:
+                print(f"  {f}")
+    if args.check:
+        sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

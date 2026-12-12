@@ -1,0 +1,18 @@
+{
+  "_comment": "Cave gnomes (#3406): hills, woods, and underground caves; out of the Dissonance, seas, and open wastes.",
+  "replace": false,
+  "values": [
+    "#minecraft:is_hill",
+    "#minecraft:is_forest",
+    "#c:is_cave",
+    "#c:is_underground",
+    { "id": "exile_wilderness:chalk_downs", "required": false },
+    { "id": "exile_wilderness:hazel_coppice", "required": false },
+    { "id": "exile_wilderness:gall_oak_pasture", "required": false },
+    { "id": "exile_wilderness:pinewood_barrens", "required": false },
+    { "id": "exile_wilderness:fogwood", "required": false },
+    { "id": "exile_wilderness:redwood_grove", "required": false },
+    { "id": "exile_wilderness:cork_dehesa", "required": false },
+    { "id": "exile_wilderness:heathmoor", "required": false }
+  ]
+}

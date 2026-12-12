@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "exile_wilderness:orchard_vale",
-    "exile_wilderness:gall_oak_pasture"
+    "exile_wilderness:gall_oak_pasture",
+    "exile_wilderness:burnt_wood",
+    "exile_wilderness:windthrow",
+    "exile_wilderness:bluebell_wood"
   ]
 }

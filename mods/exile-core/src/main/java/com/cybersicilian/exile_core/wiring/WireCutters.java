@@ -27,6 +27,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * colour leaves the tile and its wire comes back to you whole; the last strand takes the tile with it. A facade over
  * the strands keeps them out of reach until a wrench takes it off. The cutters wear by one a strand. This was the
  * wrench's sneak-click; the wrench now only turns modes and lifts facades, so no tool has a sneak mode for strands.
+ * Used on a block with an actuator set in (#3388), they take the actuator back out.
  */
 final class WireCutters {
     static final TagKey<Item> CUTTERS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tools/wire_cutters"));
@@ -38,6 +39,20 @@ final class WireCutters {
         if (!held.is(CUTTERS)) return;
         Level level = e.getLevel();
         BlockPos pos = e.getPos();
+        if (level instanceof ServerLevel sl0 && !(level.getBlockEntity(pos) instanceof WireBundleBlockEntity)
+                && Actuators.get(sl0).remove(pos)) {
+            // the cutters take an actuator back out of its block (#3388)
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (level.getBlockEntity(pos) instanceof ActuatedBlockEntity ghost) level.setBlock(pos, ghost.held(), 3);
+            if (e.getEntity() instanceof ServerPlayer player) {
+                Worker who = Worker.of(player);
+                if (who.spends()) who.receive(new ItemStack(Wiring.ACTUATOR.get()));
+                who.use(held);
+            }
+            level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6f, 1.2f);
+            return;
+        }
         if (!(level.getBlockEntity(pos) instanceof WireBundleBlockEntity be)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));

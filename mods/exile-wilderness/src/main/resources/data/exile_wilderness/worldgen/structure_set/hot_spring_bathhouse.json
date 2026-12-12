@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:hot_spring_bathhouse",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 24,
+    "separation": 8,
+    "salt": 305507614,
+    "globe": "minecraft:overworld"
+  }
+}

@@ -90,8 +90,8 @@ public final class Observatory implements FormedBehaviour {
             Cue.glance(sp, at, Cue.Gauge.TIME, moon(m.level().getMoonPhase()), new ItemStack(Items.CLOCK));
             return ItemInteractionResult.CONSUME;
         }
-        Optional<Why> no = refusal(m);
-        if (no.isPresent()) Cue.no(sp, at, no.get());
+        Optional<Why> why = refusal(m);
+        if (why.isPresent()) Cue.no(sp, at, why.get());
         else Cue.glance(sp, at, Cue.Gauge.TIME, 1.0, new ItemStack(Items.SPYGLASS));
         return ItemInteractionResult.CONSUME;
     }

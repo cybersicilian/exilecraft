@@ -109,6 +109,13 @@ stays "fission fuel". Thorium, beryllium and zirconium each need a role row in
 [material-roles.md](../progression/material-roles.md) before their slice lands: thorium for breeding fuel, beryllium
 for neutron reflectors, zirconium for cladding, which is what stands between fuel and water.
 
+**Slice 6 as landed (2026-12-11, #2528; unbuilt).** The launch pad is also the assembly and the launch table (four
+slots: airframe, Superb Warfare's missile engine, warhead, fuel; a designator aims it, redstone fires it). The flight
+is saved figures, not a loaded entity: it flies the globe's great circle (Exile Core's `HbmFlightPath`) and loads only
+the impact's cells when it lands. Warheads: Superb Warfare's four heads, slice 5's two cores, the EMP. The ABM battery
+guards 256 blocks with the pack's radar as its eyes; Superb Warfare's CIWS shoots missiles it sees. Calls: DESIGN-CALLS
+§ "HBM slice 6".
+
 **Slice 4 as landed (2026-12-08, #2526; unbuilt).** PUREX is one block on the FE grid (spent rod and nitric acid in,
 uranium, plutonium, neptunium and waste out); waste drums want a pond (one water face per 4 units of decay heat) and
 spill when dry or broken; the pile is drilled-graphite channels in a lattice, breeding natural uranium beside a

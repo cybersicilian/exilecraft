@@ -98,7 +98,7 @@ public final class HoardPerks {
             ServerPlayer o = p.server.getPlayerList().getPlayer(id);
             if (o == null || o.level() != p.level()) continue;
             if (ExileSkills.has(o, JEALOUS)) {
-                o.sendSystemMessage(Component.translatableWithFallback("exile_core.hoarding.taken",
+                com.cybersicilian.exile_core.cue.Words.letter(o, "Your hoard", "A watchful neighbour", Component.translatableWithFallback("exile_core.hoarding.taken",
                         "%s took %s from your hoard at %s", p.getDisplayName(), ComponentUtils.formatList(taken, Component.literal(", ")),
                         w.pos().toShortString()));
             }

@@ -17,17 +17,11 @@
     },
     "S": {
       "item": "createaddition:copper_spool"
-    },
-    "N": {
-      "item": "alexscaves:scarlet_neodymium_ingot"
-    },
-    "Z": {
-      "item": "alexscaves:azure_neodymium_ingot"
     }
   },
   "pattern": [
     " GAG ",
-    " NSZ ",
+    " SRS ",
     "ISRSI",
     " ISI ",
     "  A  "
@@ -35,11 +29,5 @@
   "result": {
     "id": "createaddition:alternator",
     "count": 1
-  },
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "alexscaves"
-    }
-  ]
+  }
 }

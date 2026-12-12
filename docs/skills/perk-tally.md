@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**712 of 1194 perks live (59%), 482 waiting.**
+**796 of 1194 perks live (66%), 398 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -24,12 +24,12 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | gemcutting | 5 | 15 | 15 |
 | make | arcana | 8 | 21 | 21 |
 | make | construction | 8 | 21 | 21 |
-| make | smithing | 8 | 21 | 21 |
-| make | enchanting | 6 | 15 | 15 |
 | make | tailoring | 6 | 15 | 15 |
-| make | cooking | 7 | 15 | 15 |
-| make | chemistry | 5 | 9 | 9 |
-| make | alchemy | 10 | 15 | 15 |
+| make | enchanting | 8 | 15 | 15 |
+| make | smithing | 15 | 21 | 21 |
+| make | alchemy | 15 | 15 | 15 |
+| make | chemistry | 9 | 9 | 9 |
+| make | cooking | 15 | 15 | 15 |
 | odd | bushcraft | 0 | 5 | 5 |
 | odd | caravaneering | 0 | 5 | 5 |
 | odd | coaching | 0 | 5 | 5 |
@@ -47,10 +47,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | teaching | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | cybernetics | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
-| odd | eating | 1 | 5 | 5 |
 | odd | gardening | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
 | odd | gift_giving | 1 | 5 | 5 |
@@ -68,7 +66,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bribery | 2 | 5 | 5 |
 | odd | burglary | 2 | 5 | 5 |
 | odd | carousing | 2 | 5 | 5 |
-| odd | dyeing | 2 | 5 | 5 |
 | odd | hats | 2 | 5 | 5 |
 | odd | hoarding | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
@@ -81,49 +78,49 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | snowball_fights | 2 | 5 | 5 |
 | odd | tax_evasion | 2 | 5 | 5 |
 | odd | trapfinding | 2 | 5 | 5 |
-| odd | clumsiness | 3 | 5 | 5 |
-| odd | deep_breaths | 3 | 5 | 5 |
 | odd | gossip | 3 | 5 | 5 |
-| odd | helm | 3 | 5 | 5 |
 | odd | improvised_armour | 3 | 5 | 5 |
-| odd | jumping | 3 | 5 | 5 |
 | odd | petting | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
 | odd | pyrotechnics | 3 | 5 | 5 |
 | odd | rustling | 3 | 5 | 5 |
-| odd | spellshock | 3 | 5 | 5 |
 | odd | vandalism | 3 | 5 | 5 |
 | odd | waste_management | 3 | 5 | 5 |
-| odd | vampire | 11 | 15 | 15 |
-| odd | antivenom | 4 | 5 | 5 |
 | odd | arson | 4 | 5 | 5 |
 | odd | bomb_squad | 4 | 5 | 5 |
-| odd | corrosion | 4 | 5 | 5 |
-| odd | digging | 4 | 5 | 5 |
-| odd | emberskin | 4 | 5 | 5 |
 | odd | fasting | 4 | 5 | 5 |
 | odd | firemaking | 4 | 5 | 5 |
 | odd | getting_ambushed | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
-| odd | grounding | 4 | 5 | 5 |
 | odd | hugging | 4 | 5 | 5 |
 | odd | insomnia | 4 | 5 | 5 |
 | odd | last_legs | 4 | 5 | 5 |
 | odd | licking | 4 | 5 | 5 |
 | odd | spelunking | 4 | 5 | 5 |
-| odd | sprinting | 4 | 5 | 5 |
 | odd | swimming | 4 | 5 | 5 |
 | odd | afterglow | 5 | 5 | 5 |
 | odd | allergies | 5 | 5 | 5 |
+| odd | antivenom | 5 | 5 | 5 |
 | odd | bartering | 5 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
+| odd | clumsiness | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
+| odd | corrosion | 5 | 5 | 5 |
 | odd | cursed | 5 | 5 | 5 |
+| odd | cybernetics | 5 | 5 | 5 |
+| odd | deep_breaths | 5 | 5 | 5 |
+| odd | digging | 5 | 5 | 5 |
 | odd | dodging | 5 | 5 | 5 |
+| odd | dyeing | 5 | 5 | 5 |
+| odd | eating | 5 | 5 | 5 |
+| odd | emberskin | 5 | 5 | 5 |
 | odd | falling | 5 | 5 | 5 |
 | odd | fencing | 5 | 5 | 5 |
 | odd | gliding | 5 | 5 | 5 |
+| odd | grounding | 5 | 5 | 5 |
+| odd | helm | 5 | 5 | 5 |
 | odd | history | 5 | 5 | 5 |
+| odd | jumping | 5 | 5 | 5 |
 | odd | lich | 15 | 15 | 15 |
 | odd | linguistics | 5 | 5 | 5 |
 | odd | lockpicking | 5 | 5 | 5 |
@@ -146,19 +143,22 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | smuggling | 5 | 5 | 5 |
 | odd | sneaking | 5 | 5 | 5 |
 | odd | social | 5 | 5 | 5 |
+| odd | spellshock | 5 | 5 | 5 |
+| odd | sprinting | 5 | 5 | 5 |
 | odd | standing_still | 5 | 5 | 5 |
 | odd | storm_chasing | 5 | 5 | 5 |
 | odd | under_pressure | 5 | 5 | 5 |
+| odd | vampire | 15 | 15 | 15 |
 | odd | werewolf | 15 | 15 | 15 |
-| settle | trade | 3 | 15 | 15 |
-| settle | husbandry | 4 | 15 | 15 |
-| settle | foraging | 5 | 15 | 15 |
-| settle | agility | 6 | 15 | 15 |
-| settle | farming | 6 | 15 | 15 |
 | settle | logging | 9 | 21 | 21 |
+| settle | agility | 8 | 15 | 15 |
 | settle | exploration | 8 | 15 | 15 |
-| settle | hunting | 9 | 15 | 15 |
-| settle | mining | 15 | 21 | 21 |
+| settle | husbandry | 8 | 15 | 15 |
+| settle | trade | 8 | 15 | 15 |
+| settle | foraging | 9 | 15 | 15 |
+| settle | farming | 11 | 15 | 15 |
+| settle | hunting | 12 | 15 | 15 |
+| settle | mining | 19 | 21 | 21 |
 | settle | fishing | 14 | 14 | 14 |
 | super | artisan | 4 | 7 | 7 |
 | super | industrialist | 6 | 7 | 7 |

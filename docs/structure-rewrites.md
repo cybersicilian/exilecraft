@@ -189,6 +189,19 @@ python3 -I tools/structures/gen_ledger_swaps.py "$PWD" /tmp/blocks.json --report
 - The temple traps' pistons, dispensers, observers and droppers stay as working traps (Ian, 2026-12-02, #1870).
   Swapped for the ledger's Create parts they sat still with no rotation and the traps stopped firing, so he had
   them restored. Traps built from pack parts, so these can go: #1878.
+- Since 2026-12-11 (#1878; Ian: "create new magical, electrical, or mechanical traps using other systems"), two of
+  them have pack traps, swapped in by Exile Wilderness's `structure_rewrites/traps.json` with their facing, state and
+  load kept: dispensers become **dart traps** (mechanical; shoot or pour what they hold on a pulse; a wrench disarms
+  one) and observers **warding eyes** (magical; pulse when what they watch changes; Botania's or Ars Nouveau's wand
+  dispels one). Neither drops itself when broken. The pattern for pistons, droppers and crafters is in
+  `block/trap/Traps.java`. Both still wear the vanilla part's model until they are drawn (#3391).
+- The rest followed the same day (#1878): pistons become **ram traps** and sticky pistons **hooked ram traps**
+  (mechanical; shove out on a pulse, the hooked one pulls back; a wrench disarms one, out or in), droppers **spill
+  traps** (mechanical; tip one of their load out or into what they face) and crafters **conjuring frames** (magical;
+  conjure what their pattern makes; a wand dispels one). The spill trap and the frame keep vanilla's dropper and
+  crafter block entities (`Traps.addBlockEntityBlocks`); a ram carries vanilla's piston head, which
+  `mixin.TrapPistonHeadMixin` lets it hold. All the trap parts are off `DENY` but the piston head and moving piston;
+  `traps.json` loads after the ledger's swaps, so its swaps win.
 - This hook and the decor motifs' each keep a piece view and a wood lookup; one of each once #1864 lands: #1869.
 
 Issue: #1866.

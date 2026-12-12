@@ -1,0 +1,17 @@
+Formed-model texture sheet, star era (#2546, docs/multiblock-look-and-panels.md § eras): the faces formed multiblock models of this era draw from, never minecraft:block/* or a recolour. Star era, Acts 8-10: ceramic, gilt conduit, crystal and light; inlay, glowing seams, no visible fasteners.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 3 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 white ceramic panel with a thin gilt inlay border
+2 gilt conduit: a gold conduit running across white ceramic
+3 crystal inlay: a pale cyan crystal set flush in ceramic
+4 glowing seam: two ceramic panels meeting at a cold cyan glowing seam
+5 ceramic tile: smooth ivory ceramic tiles with fine joints
+6 light panel: a frosted crystal panel glowing soft white
+7 gilt corner: a gold corner piece inlaid in ceramic
+8 star port: a round crystal port ringed in gold
+9 dark ceramic: deep navy ceramic with a gold hairline
+10 crystal lattice: a lattice of pale crystal rods
+11 ceramic vent: ceramic with a row of glowing slots
+12 gold filigree: fine gold scrollwork inlaid in navy ceramic

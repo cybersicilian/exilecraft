@@ -1,0 +1,13 @@
+{
+  "id": "brood_mother",
+  "dens": ["CAVE"],
+  "ruins": false,
+  "might": 90,
+  "reach": 2,
+  "wakePermille": 8,
+  "raidPermille": 60,
+  "epithet": "epithet.the_broodbane",
+  "entity": "exile_frontier:splinter",
+  "fallback": "minecraft:spider",
+  "crown": true
+}

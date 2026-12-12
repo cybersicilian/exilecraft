@@ -66,7 +66,8 @@ public final class Leases {
         boolean ownBed = home != null && !home.lodging && l.dimension().equals(home.dimension) && home.bed != null
                 && home.bed.distManhattan(l.bed()) <= 1;   // the building became theirs since: their bed, their spawn
         if (ownBed || !unspawn(player, l)) return false;
-        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("exile_core.house.lease_lapsed"), false);
+        com.cybersicilian.exile_core.cue.Words.letter(player, "Your lease", "The landlord",
+                net.minecraft.network.chat.Component.translatable("exile_core.house.lease_lapsed"));
         return true;
     }
 

@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "einhars_moot_stone",
+  "biomes": "#exile_wilderness:has_structure/einhars_moot_stone",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

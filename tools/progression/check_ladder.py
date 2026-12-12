@@ -7,7 +7,7 @@
 Reads docs/progression/ladder/<pillar>.json (schema in docs/progression/ladder/README.md), the matrix
 (check_matrix.load_matrix) and the role table in docs/progression/material-roles.md. Exits 1 on any problem:
 a missing act, an unknown or later subsystem, a material that names no role row or two, a live material that no
-cell uses, a duplicate name in the role table, or an open cell with no issue. Also runs the ages check (ages.py:
+cell uses, a duplicate name in the role table, an open cell with no issue, or a Fight cell over the gear cap (GEAR_RULE). Also runs the ages check (ages.py:
 each age's core material and new process, written to docs/progression/ages.md). Needs no content index.
 """
 import glob, json, os, re, sys
@@ -25,6 +25,41 @@ ACTS = range(11)
 STATUS = {"built": "●", "wired": "◐", "designed": "○", "hole": "✗"}
 OPEN = {"wired", "designed", "hole"}
 RETIRED = re.compile(r"^(cut|resolved|merged)", re.I)
+
+# The gear cap (Ian, 2026-12-11, #2482): "up to 5 materials per act - 3 different sidegrades (at a maximum) and a
+# progression of 3 types of materials". Each Fight cell sorts every material it names (its own and its `also`
+# entries') into `gear`: `climb`, at most one per kind (the three climbing types), `sidegrades` (same tier, another
+# verb) and `parts`, materials that go on gear without being one, each with its reason.
+GEAR_PILLAR = "fight"
+CLIMB_KINDS = ("head", "plate", "handle")
+MAX_GEAR, MAX_SIDEGRADES = 5, 3
+PART_REASONS = ("socket", "trim", "ingredient", "upgrade", "reagent", "folded", "not gear")
+GEAR_RULE = (f"At most {MAX_GEAR} gear materials per act: a climb of at most one material per type "
+             f"({', '.join(CLIMB_KINDS)}) and at most {MAX_SIDEGRADES} sidegrades (same tier, another verb). Parts "
+             f"(a {', '.join(PART_REASONS)}) go on gear without being a gear material and are not counted. A material "
+             "past the cap moves to the pillar its verb belongs to, merges with the one it repeats, or is cut "
+             "(material-roles.md: every material has its own role).")
+
+
+def gear_problems(a, c):
+    """The gear cap for one Fight cell."""
+    g, where = c.get("gear"), f"{GEAR_PILLAR} {a}"
+    if not isinstance(g, dict):
+        return [f"{where}: no `gear` (climb, sidegrades, parts): {GEAR_RULE}"]
+    climb, side, parts = g.get("climb", {}), g.get("sidegrades", []), g.get("parts", {})
+    out = [f"{where}: climb type `{k}` is not one of {', '.join(CLIMB_KINDS)}" for k in climb if k not in CLIMB_KINDS]
+    out += [f"{where}: part `{m}` gives no reason starting {', '.join(PART_REASONS)}"
+            for m, why in parts.items() if not str(why).startswith(PART_REASONS)]
+    if len(side) > MAX_SIDEGRADES:
+        out.append(f"{where}: {len(side)} sidegrades ({', '.join(side)}), more than {MAX_SIDEGRADES} (#2482)")
+    if len(climb) + len(side) > MAX_GEAR:
+        out.append(f"{where}: {len(climb) + len(side)} gear materials, more than {MAX_GEAR} (#2482)")
+    sorted_ = list(climb.values()) + list(side) + list(parts)
+    named = c.get("materials", []) + [m for e in c.get("also", []) for m in e.get("materials", [])]
+    out += [f"{where}: `{m}` is sorted twice in `gear`" for m, n in Counter(sorted_).items() if n > 1]
+    out += [f"{where}: `{m}` is named but not sorted into climb, sidegrades or parts" for m in named if m not in sorted_]
+    out += [f"{where}: `gear` sorts `{m}`, which the cell does not name" for m in sorted_ if m not in named]
+    return out
 
 
 def aliases(name):
@@ -106,6 +141,10 @@ def check(ladder, rows, subs, mods):
                     if rows[hits[0]]["act"] > a:
                         problems.append(f"{w}: material `{m}` is Act {rows[hits[0]]['act']}, after this cell")
                     used[hits[0]].append((p, a))
+        if p == GEAR_PILLAR:
+            for a in ACTS:
+                if acts.get(str(a)):
+                    problems += gear_problems(a, acts[str(a)])
         for k in acts:
             if not k.isdigit() or int(k) not in ACTS:
                 problems.append(f"{p}: act `{k}` is not 0 to 10")
@@ -128,6 +167,16 @@ def render(ladder, rows, used, problems):
     for p in PILLARS:
         if p in ladder:
             L.append(f"| {PILLARS[p]} | " + " | ".join(STATUS.get(ladder[p]['acts'].get(str(a), {}).get('status'), '✗') for a in ACTS) + " |")
+    if GEAR_PILLAR in ladder:
+        L += ["", "## Gear per act", "", "Ian, 2026-12-11 (#2482): \"I'm thinking up to 5 materials per act - 3 different "
+              "\"sidegrades\" (at a maximum) and a progression of 3 types of materials\".", "", GEAR_RULE, "",
+              "| Act | Climb | Sidegrades | Count | Parts (not counted) |", "| --- | --- | --- | --- | --- |"]
+        for a in ACTS:
+            g = ladder[GEAR_PILLAR]["acts"].get(str(a), {}).get("gear", {})
+            climb, side = g.get("climb", {}), g.get("sidegrades", [])
+            cl = ", ".join(f"{climb[k]} ({k})" for k in CLIMB_KINDS if k in climb)
+            parts = "; ".join(f"{m} ({why})" for m, why in g.get("parts", {}).items())
+            L.append(f"| {a} | {cl} | {', '.join(side)} | {len(climb) + len(side)} | {parts} |")
     if problems:
         L += ["", "## Problems", ""] + [f"- {x}" for x in problems]
     L += ["", "## Materials by act", "", "Each live row of the role table and the cells that use it.", "",

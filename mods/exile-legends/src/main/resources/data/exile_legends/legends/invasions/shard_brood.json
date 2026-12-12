@@ -1,0 +1,92 @@
+{
+  "_comment": "The Shard Brood (invasion 2, Act 2, #2182 / #557; docs/invasions-and-defense.md row 2): shardlings and brood climbers out of the Dissonance after the Splinter Matriarch falls. Every invader carries the Dissonant variant rule (shard shot, split, souring bolt, climb) and scales vertical walls, testing barbed coping and overhanging lips along the town wall. Drops shardglass so surviving a night feeds the Harmonizer and Silver-age tools.",
+  "name": "The Shard Brood",
+  "requires": [
+    "exile_frontier"
+  ],
+  "unlock": "boss/splinter_matriarch",
+  "when": "night",
+  "target": "centre",
+  "variant": "dissonant",
+  "min_tier": 0,
+  "chance": 0.14,
+  "cooldown_days": 10,
+  "drop": {
+    "item": "exile_frontier:shardglass",
+    "count": 1
+  },
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 5,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:spider",
+          "count": 2,
+          "points": 2,
+          "role": "climber"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 6,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 3,
+          "points": 2,
+          "role": "climber"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 7,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 3,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:spider",
+          "count": 2,
+          "points": 2,
+          "role": "climber"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 9,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 4,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:zombie",
+          "count": 2,
+          "points": 2,
+          "role": "breacher"
+        }
+      ]
+    }
+  ]
+}

@@ -974,9 +974,9 @@
    "material": "Neodymium",
    "act": 3,
    "acts": "3",
-   "role": "Polarity: permanent magnets. The poles of every alternator and electric motor, and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles",
+   "role": "Polarity, Alex's Caves' own: its scarlet and azure magnets push and pull up to 27 metal blocks, maglev rails, the magnetic activator. Cut back (Ian, #1386): no pack machine takes it for its poles; generators and motors are nickel's (field coils of copper until Act 7)",
    "where": "machine, world",
-   "status": "ok (#621)"
+   "status": "ok (#621; #1386 Ian 2026-12-11)"
   },
   {
    "material": "Acids and lye",
@@ -1062,9 +1062,9 @@
    "material": "Utherium (Undergarden)",
    "act": 4,
    "acts": "4",
-   "role": "Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool",
+   "role": "Rotbane: more damage to the Undergarden's creatures (`#undergarden:rotspawn` and the rest, not its boss), forgotten metal's Homeground folded in (#2482); its block is the corrupting catalyst under a mana pool",
    "where": "gear",
-   "status": "ok (#616)"
+   "status": "ok (#616; #2482 default)"
   },
   {
    "material": "Rogdorium (Undergarden)",
@@ -1144,15 +1144,15 @@
    "acts": "5",
    "role": "Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime)",
    "where": "gear",
-   "status": "ok (C3 applied)"
+   "status": "cut (#2482 default, 2026-12-11: overslime regrowth is slimesteel's; the gear cap)"
   },
   {
    "material": "Ichor slime",
    "act": 4,
    "acts": "4",
-   "role": "Overslime its own way, Godspeed (Tinkers' own, on the slime stat), and arrowheads that Rebound and Bounce. Its crystal is the reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff. From the blood slime island on the Nether ceiling",
+   "role": "The reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff; its own head and Rebound arrowheads left the gear ladder (#2482 default). From the blood slime island on the Nether ceiling",
    "where": "gear",
-   "status": "ok (C3 applied; checked against the NeoTinkers 3.12.1 jar, 2026-12-01)"
+   "status": "ok (#2482 default, 2026-12-11)"
   },
   {
    "material": "Knightmetal (Twilight)",
@@ -1168,7 +1168,7 @@
    "acts": "5",
    "role": "Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers",
    "where": "gear",
-   "status": "ok (C5 applied)"
+   "status": "cut (#2482 default, 2026-12-11: Tinkers' Fiery modifier lights targets; the gear cap)"
   },
   {
    "material": "Carminite (Twilight)",
@@ -1216,7 +1216,7 @@
    "acts": "5",
    "role": "Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did",
    "where": "gear",
-   "status": "ok (#616)"
+   "status": "cut (#2482 default, 2026-12-11: folded into utherium's Rotbane, the one Undergarden bane)"
   },
   {
    "material": "Skyroot, holystone (Aether)",
@@ -1296,7 +1296,7 @@
    "acts": "6",
    "role": "Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape",
    "where": "gear",
-   "status": "ok (#347)"
+   "status": "cut (#2482 default, 2026-12-11: stealth is the echo shard's at Act 6; the gear cap)"
   },
   {
    "material": "Resonarium (Deeper and Darker)",
@@ -1398,17 +1398,17 @@
    "material": "Certus quartz",
    "act": 7,
    "acts": "7",
-   "role": "Stores Resonance charge",
+   "role": "Stores Resonance charge: the pack's one magic charge (Ian, #1386). Ars' source gem stays Ars' own",
    "where": "magic",
-   "status": "ok"
+   "status": "ok (#1386 Ian 2026-12-11)"
   },
   {
    "material": "Nickel",
    "act": 7,
    "acts": "7",
-   "role": "Magnetic coils, and through them every Oritech motor",
+   "role": "Magnets: permanent poles, magnetic coils and through them every Oritech motor and later machine (Ian, #1386). Before Act 7, generators and motors run on copper field coils",
    "where": "machine",
-   "status": "ok"
+   "status": "ok (#1386 Ian 2026-12-11)"
   },
   {
    "material": "Adamant",
@@ -1595,6 +1595,14 @@
    "status": "ok (C6, C15 applied)"
   },
   {
+   "material": "Oxygen",
+   "act": 6,
+   "acts": "6",
+   "role": "Washes ore: the gas-wash plant's drum scours raw ore with oxygen from the electrolysis cell for three of its metal (#2340). Not a fuel or an atmosphere here; breathing in space is the suits'",
+   "where": "machine",
+   "status": "default, Ian may overrule (#3390); designed (#2340)"
+  },
+  {
    "material": "Aluminium",
    "act": 9,
    "acts": "9",
@@ -1636,19 +1644,19 @@
   },
   {
    "material": "Dragon bone (Ice and Fire)",
-   "act": 5,
-   "acts": "5",
+   "act": 8,
+   "acts": "8",
    "role": "Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead)",
    "where": "gear",
-   "status": "ok (#2496)"
+   "status": "ok (#2496; opens at Act 8, #2482 default, 2026-12-11)"
   },
   {
    "material": "Dragon scale (Ice and Fire)",
-   "act": 5,
-   "acts": "5",
+   "act": 8,
+   "acts": "8",
    "role": "Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's",
    "where": "gear",
-   "status": "ok (#2496)"
+   "status": "ok (#2496; opens at Act 8, #2482 default, 2026-12-11)"
   },
   {
    "material": "Sea serpent scale (Ice and Fire)",
@@ -6406,6 +6414,16 @@
      "what": "Chemistry"
     },
     {
+     "to": "exile_core:gas_wash_plant",
+     "via": "gate",
+     "what": "Engineering 38"
+    },
+    {
+     "to": "exile_core:dissolving_plant",
+     "via": "gate",
+     "what": "Engineering 65"
+    },
+    {
      "to": "exile_commons:road_tamper",
      "via": "gate",
      "what": "Construction XP per tile tamped"
@@ -7309,6 +7327,16 @@
      "what": "its pieces are made on the crafting stump"
     },
     {
+     "to": "exile_core:gas_wash_plant",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
+     "to": "exile_core:dissolving_plant",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
      "to": "manifold:grid_interface",
      "via": "gate",
      "what": "the engineering bench"
@@ -8095,6 +8123,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_frontier:starwake",
+     "via": "place",
+     "what": "overtakes natural and Dissonant overworld ground"
+    },
     {
      "to": "minetorio:biters",
      "via": "place",
@@ -27682,6 +27715,34 @@
    ]
   },
   {
+   "id": "exile_core:gas_wash_plant",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Gas-wash plant",
+   "pillar": "make",
+   "act": 6,
+   "role": "Washes raw ore with gas (#2340): a formed plant's drum takes raw ore and oxygen and gives three of its metal; at its Act 7 grade, hydrochloric acid gives four. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 38",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "immersiveengineering:excavation",
    "family": "immersive-engineering",
    "mod": "immersiveengineering",
@@ -27875,6 +27936,11 @@
      "to": "botania:gaia",
      "via": "drop",
      "what": "a Nether Star for the beacon"
+    },
+    {
+     "to": "exile_frontier:starwake",
+     "via": "gate",
+     "what": "the Ender Dragon's fall begins the Second Starfall"
     },
     {
      "to": "ae2:certus",
@@ -29181,6 +29247,11 @@
      "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)"
     },
     {
+     "to": "exile_core:fusion_reactor",
+     "via": "power",
+     "what": "an Enderic Laser's charge on the laser port to light it"
+    },
+    {
      "to": "minetorio:capsules",
      "via": "material",
      "what": "plastic in the destroyer"
@@ -29343,6 +29414,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_core:daylight_breeder",
+     "via": "material",
+     "what": "lithium, from the advanced battery's road"
+    },
     {
      "to": "exile_frontier:reach_gates",
      "via": "gate",
@@ -29929,6 +30005,34 @@
      "what": "the stellar multiblocks are raised by the structure assembler from mission matter"
     }
    ]
+  },
+  {
+   "id": "exile_frontier:starwake",
+   "family": "exile",
+   "mod": "exile_frontier",
+   "modName": "Exile Frontier",
+   "name": "The Starwake",
+   "pillar": "explore",
+   "act": 8,
+   "role": "Act 8's alien counter-biome spreading from Second Starfall craters after the Dragon falls: overwrites the Dissonance on contact, spawns Starborn mobs and is steered by the Harmonizer (#2288).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:bosses",
+     "via": "gate",
+     "what": "the Ender Dragon's fall begins the Second Starfall",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_frontier:biomes",
+     "via": "place",
+     "what": "overtakes natural and Dissonant overworld ground",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "irons_spellbooks:portals",
@@ -30599,6 +30703,61 @@
    ]
   },
   {
+   "id": "exile_core:daylight_breeder",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Daylight breeder",
+   "pillar": "power",
+   "act": 9,
+   "role": "Breeds tritium from lithium while the local sun is up (#2342), so latitude and season set the fusion reactor's fuel rate. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:power",
+     "via": "material",
+     "what": "lithium, from the advanced battery's road",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_core:fusion_reactor",
+     "via": "material",
+     "what": "tritium"
+    }
+   ]
+  },
+  {
+   "id": "exile_core:dissolving_plant",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Dissolving plant",
+   "pillar": "make",
+   "act": 9,
+   "role": "Dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust (#2343): a formed acid tank, washer and crystallizer column. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 65",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "exile_core:factories",
    "family": "exile",
    "mod": "exile_core",
@@ -30627,6 +30786,34 @@
      "from": "create:logistics",
      "via": "carry",
      "what": "belts, funnels and pipes reach through the shell's ports",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "exile_core:fusion_reactor",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Fusion reactor",
+   "pillar": "power",
+   "act": 9,
+   "role": "Holds a plasma once a laser lights it and burns tritium for FE (#2342); the second Act 9 power road beside CelesTech's star power. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's charge on the laser port to light it",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:daylight_breeder",
+     "via": "material",
+     "what": "tritium",
      "known": true,
      "optional": false
     }
@@ -31246,13 +31433,13 @@
     "also": null
    },
    "10": {
-    "verb": "Build to a Reach's rule: in each Reach one rule changes how a base works (rotation only, free heat but costly cooling, salvage instead of ore, power carried by light along silvered mirrors).",
+    "verb": "Build to a Reach's rule (soft; off-rule machines run at a quarter rate, never refused): rotation only in the Stillwork, free heat with costly cooling in the Glassmelt, current only from sky strikes in the Strikefields, power only as light along mirrors in the Long Noon.",
     "materials": [
      "silver"
     ],
-    "gate": "Each Reach's tech gate",
+    "gate": "A stabilized rift (exile_frontier:rift_stabilizer, fed by an Enderic Laser)",
     "status": "designed",
-    "issue": "#1076",
+    "issue": "#2286",
     "also": null
    }
   },
@@ -31297,7 +31484,21 @@
     "gate": "Foundry Keeper (Act 4)",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
+      "materials": [
+       "abyssal amethyst"
+      ],
+      "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "aquamirae:ice_maze"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 4 by #2482's gear cap: the helmet is a sense, not a blow."
+     }
+    ]
    },
    "5": {
     "verb": "Climb to the sky world: the Aether's floating islands, reached by a glowstone frame lit with water, where falling off is the hazard.",
@@ -31313,7 +31514,23 @@
     "gate": "The Warden (Act 6): its drop, the Heart of the Deep",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Sense and open the dark: a sculk bone helmet lights moving creatures within 16 blocks (Echolocation), and corrodent teeth make arrows bore through stone (Burrowing).",
+      "materials": [
+       "sculk bone",
+       "corrodent teeth"
+      ],
+      "gate": "the Otherside and the Forlorn Hollows; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "alexscaves:creatures",
+       "deeperdarker:otherside"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 6 by #2482's gear cap: a sense and a digging verb."
+     }
+    ]
    },
    "7": {
     "verb": "Enter a dungeon realm: the blood school's rituals open the Demon Realm's Antechamber and Endless Realm, and the Lost Castle in the Outlands heralds the End.",
@@ -31324,7 +31541,7 @@
     "also": null
    },
    "8": {
-    "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter.",
+    "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, asteroid missions that bring back space matter, and the alien Starwake spreading from Second Starfall craters after the Dragon falls.",
     "materials": [],
     "gate": "The Ender Dragon (Act 8): Hardmode",
     "status": "built",
@@ -31340,11 +31557,11 @@
     "also": null
    },
    "10": {
-    "verb": "Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key.",
+    "verb": "Explore the four lean Reaches in any order (2,048 blocks across, one biome each): the Stillwork, the Glassmelt, the Strikefields and the Long Noon, each with its keeper's hall, exotic, stranded Iteration resident and boss key.",
     "materials": [],
-    "gate": "Each Reach's tech gate (#461 to #464)",
-    "status": "designed",
-    "issue": "#1081",
+    "gate": "A stabilized rift (exile_frontier:rift_stabilizer)",
+    "status": "wired",
+    "issue": "#2286",
     "also": null
    }
   },
@@ -31432,51 +31649,31 @@
     ]
    },
    "4": {
-    "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manasteel pays its wear from carried mana, ironwood roots you, steeleaf tends the garden.",
+    "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes the Undergarden's creatures, and an ironwood handle shares its durability with the other tools you carry.",
     "materials": [
      "steel",
      "scorchsteel",
      "froststeel",
      "utherium",
-     "manasteel",
      "ironwood",
-     "steeleaf",
      "obsidian",
      "ichor slime"
     ],
     "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
     "status": "built",
     "issue": null,
-    "also": [
-     {
-      "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
-      "materials": [
-       "abyssal amethyst"
-      ],
-      "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
-      "by": [
-       "exile_tinkers:modifiers",
-       "aquamirae:ice_maze"
-      ],
-      "status": "built"
-     }
-    ]
+    "also": null
    },
    "5": {
-    "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at home in the Undergarden, and cinderite, the Slag Regent's metal, cuts Foundry stone faster than any other head. Netherite is an upgrade, never a tier.",
+    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, and hepatizon plate hardens after each hit it takes. Netherite is an upgrade, never a tier.",
     "materials": [
      "cobalt",
      "manyullyn",
      "knightmetal",
      "hepatizon",
-     "zanite",
-     "forgotten metal",
      "netherite",
-     "queen's slime",
-     "fiery",
      "skyroot",
-     "nethersteel",
-     "cinderite"
+     "nethersteel"
     ],
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
@@ -31496,36 +31693,18 @@
     ]
    },
    "6": {
-    "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier.",
+    "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite heads throw a foe skyward, resonarium plating takes the Warden's sonic boom down a fifth per piece, and the Dread Lich's gravewax and the Dread Queen's dreadvelvet come from their fights.",
     "materials": [
      "echo shard",
      "gravitite",
-     "terrasteel",
-     "elementium"
+     "resonarium",
+     "gravewax",
+     "dreadvelvet"
     ],
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
-    "status": "built",
-    "issue": "#1073",
-    "also": [
-     {
-      "verb": "Fit out for the dark below: shadow silk armour shrouds you from mobs in the dark (Shrouded), a sculk bone helmet lights moving creatures before you strike (Echolocation), resonarium plating takes the Warden's sonic boom down a fifth per piece (Sonic Ward), corrodent teeth make arrows bore through stone (Burrowing), and a soul crystal keeps a Soulbound tool with you through death.",
-      "materials": [
-       "shadow silk",
-       "sculk bone",
-       "resonarium",
-       "corrodent teeth",
-       "soul crystal"
-      ],
-      "gate": "the Forlorn Hollows and the Otherside; the Tinker's worktable; Tailoring 38 for shadow silk",
-      "by": [
-       "exile_tinkers:modifiers",
-       "tconstruct:modifiers",
-       "alexscaves:creatures",
-       "deeperdarker:otherside"
-      ],
-      "status": "built"
-     }
-    ]
+    "status": "wired",
+    "issue": "#2536",
+    "also": null
    },
    "7": {
     "verb": "Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering.",
@@ -31558,6 +31737,20 @@
        "tconstruct:tools"
       ],
       "status": "built"
+     },
+     {
+      "verb": "Hunt the dragon: dragon bone heads strike dragons harder (Dragonbane, the Ender Dragon among them), and dragon scale plating turns fire and magic aside (Dragonhide).",
+      "materials": [
+       "dragon bone",
+       "dragon scale"
+      ],
+      "gate": "an Ice and Fire dragon's bones and scales, worked after the Ender Dragon",
+      "by": [
+       "tconstruct:tools"
+      ],
+      "status": "wired",
+      "issue": "#2496",
+      "notes": "Opened at Act 5 until #2482's cap moved them here (default, DESIGN-CALLS); the in-game gate is #2496."
      }
     ]
    },
@@ -31584,13 +31777,14 @@
     ]
    },
    "10": {
-    "verb": "Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
+    "verb": "Take the Reaches' keeper halls (no mid-bosses, no citadel shields): the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir each guard a key for the Stellar Cannon; Tensium stores a strike for the next swing, Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
     "materials": [
      "tensium",
      "fulgurium",
-     "nullium"
+     "nullium",
+     "infinity"
     ],
-    "gate": "each Reach's tech gate; then the four keys from the Stellar Cannon; Smithing 75",
+    "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
     "status": "designed",
     "issue": "#564",
     "also": null
@@ -31730,7 +31924,20 @@
     "gate": "the Warden (Sculk Tuning Bell); Channeling and Arcana 38",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Carry the elven metals: a full terrasteel swing sends the Terra Blade's beam (Terra Beam), and elementium raises the pixie chance (Pixie Kin); manasteel (Act 4) pays its wear from carried mana.",
+      "materials": [
+       "terrasteel"
+      ],
+      "gate": "Botania's elven gateway",
+      "by": [
+       "botania:elven"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 6 by #2482's gear cap (default, DESIGN-CALLS): Botania's metals are the mana line's gear. Terrasteel names the role row for all three."
+     }
+    ]
    },
    "7": {
     "verb": "Store Resonance in crystal: a Create spout fills certus with Liquid Resonance, and charged certus is legendary ink, the blood altar's fourth tier, the Sorcerer Blaze Burner's Source engine and the Resonance Coil's charge.",
@@ -31773,15 +31980,15 @@
     "also": null
    },
    "10": {
-    "verb": "Cast in a Reach's school: each Reach's tech makes one focus with one verb: a Tensium spring stores a cast for the next swing, Pyrrhium kiln glass casts with no fuel or reagent, Fulgurium chains each cast to one more target, a Prismium crystal splits a beam into three. The Hollow seal then gives the schools you never tuned.",
+    "verb": "Cast with a Reach's focus crystal (enchanting apparatus from each Reach's tech and exotic): Stillwork Tensium (evocation), Glassmelt Pyrrhium (fire), Strikefields Fulgurium (lightning), Long Noon Prismium (holy). The Hollow seal then gives the schools you never tuned.",
     "materials": [
      "tensium",
      "pyrrhium",
      "fulgurium",
      "prismium"
     ],
-    "gate": "each Reach's tech gate; Arcana and Engineering 75",
-    "status": "designed",
+    "gate": "The four Reaches; Arcana and Engineering 75",
+    "status": "wired",
     "issue": "#558",
     "also": [
      {
@@ -31892,7 +32099,21 @@
     "gate": "Overworld bosses (Act 5): ancient debris in the reworked Nether; Smithing 30",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Cut the Foundry's slag: a cinderite head cuts Foundry stone faster than any other (Slagcutter), and the Slag Regent's Ember fires cobalt into more.",
+      "materials": [
+       "cinderite"
+      ],
+      "gate": "the Slag Regent",
+      "by": [
+       "exile_frontier:bosses",
+       "tconstruct:tools"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 5 by #2482's gear cap: a mining verb."
+     }
+    ]
    },
    "6": {
     "verb": "Prospect and excavate: a core sample finds a mineral vein underground, and the excavator's steel bucket wheel mines it until it runs dry.",
@@ -31950,8 +32171,7 @@
       "materials": [],
       "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
       "by": [
-       "oritech:power",
-       "oritech:deep_drill"
+       "oritech:power"
       ],
       "status": "wired",
       "issue": "#2347"
@@ -31983,7 +32203,8 @@
      {
       "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
       "materials": [
-       "duratium"
+       "duratium",
+       "osmium"
       ],
       "gate": "Act 8",
       "by": [
@@ -32083,7 +32304,22 @@
     "gate": "Overworld bosses (Act 5); Engineering 30",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Stop a fall and swim the deep: a zanite tool bites into a wall mid-fall like a piton (Cling), and sea serpent scale plating breathes underwater and swims fast.",
+      "materials": [
+       "zanite",
+       "sea serpent scale"
+      ],
+      "gate": "the Aether's zanite; an Ice and Fire sea serpent",
+      "by": [
+       "aether:materials",
+       "tconstruct:tools"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 5 by #2482's gear cap: both are ways to move."
+     }
+    ]
    },
    "6": {
     "verb": "Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps.",
@@ -32135,11 +32371,11 @@
     ]
    },
    "10": {
-    "verb": "Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them.",
+    "verb": "Cross a stabilized rift: build a Rift Stabilizer round a fallen Reach rift and feed it laser charge to step into the Stillwork, Glassmelt, Strikefields or Long Noon, and use the landing lodestone to return.",
     "materials": [],
-    "gate": "The Great Flywheel opens the Gearward (Act 10)",
-    "status": "designed",
-    "issue": "#1081",
+    "gate": "A formed Rift Stabilizer (exile_frontier:rift_stabilizer) fed by an Enderic Laser",
+    "status": "built",
+    "issue": null,
     "also": null
    }
   },
@@ -32261,7 +32497,11 @@
     "verb": "Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete.",
     "materials": [
      "uranium",
-     "lead"
+     "lead",
+     "depleted uranium",
+     "thorium",
+     "beryllium",
+     "zirconium"
     ],
     "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
     "status": "built",
@@ -32280,7 +32520,8 @@
      {
       "verb": "Carry power off the grid: the advanced battery is a lithium cell, light enough to ride in a vehicle, a jetpack or a backtank.",
       "materials": [
-       "lithium"
+       "lithium",
+       "draconium"
       ],
       "gate": "Act 8; spodumene crushed for lithium",
       "by": [
@@ -32321,9 +32562,9 @@
     "materials": [
      "pyrrhium"
     ],
-    "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Kiln",
-    "status": "designed",
-    "issue": "#448",
+    "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Glassmelt",
+    "status": "built",
+    "issue": null,
     "also": null
    }
   },
@@ -32395,6 +32636,19 @@
       ],
       "status": "wired",
       "issue": "#2352"
+     },
+     {
+      "verb": "Tend the garden with steel leaves: a steeleaf tool reaps ripe crops and replants them (Harvest).",
+      "materials": [
+       "steeleaf"
+      ],
+      "gate": "the Twilight Forest's steeleaf",
+      "by": [
+       "twilightforest:materials",
+       "tconstruct:modifiers"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 4 by #2482's gear cap: Harvest is a farm verb."
      }
     ]
    },
@@ -32465,10 +32719,10 @@
     ]
    },
    "10": {
-    "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
+    "verb": "Rescue each Reach's stranded Iteration at its keeper's hall: the Horologist (Stillwork), Glassblower (Glassmelt), Lineman (Strikefields) and Lens-grinder (Long Noon) move into Wake Hall's lodge and repair their Reach's exotic gear.",
     "materials": [],
-    "gate": "Each Reach's citadel",
-    "status": "designed",
+    "gate": "Defeating each Reach's boss at its keeper's hall",
+    "status": "wired",
     "issue": "#1074",
     "also": null
    }
@@ -32680,7 +32934,21 @@
     "gate": "The Warden; the Ancient City and the Otherside",
     "status": "built",
     "issue": "#1079",
-    "also": null
+    "also": [
+     {
+      "verb": "Keep your tools through death: a soul crystal makes a tool Soulbound.",
+      "materials": [
+       "soul crystal"
+      ],
+      "gate": "the Otherside's soul crystals",
+      "by": [
+       "tconstruct:modifiers",
+       "deeperdarker:otherside"
+      ],
+      "status": "built",
+      "notes": "Moved from Fight 6 by #2482's gear cap."
+     }
+    ]
    },
    "7": {
     "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",
@@ -32693,7 +32961,8 @@
    "8": {
     "verb": "Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it.",
     "materials": [
-     "lead"
+     "lead",
+     "radon"
     ],
     "gate": "The Ender Dragon; uranium and the reactor",
     "status": "built",
@@ -32723,13 +32992,13 @@
     ]
    },
    "10": {
-    "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
+    "verb": "Weather the two hazardous Reaches (hazards only where the rule itself is the hazard): radiant heat in the Glassmelt (Core's climate) and sky strikes in the Strikefields (drawn to the tallest conductor, answered by the Act 1 Grounding band). The Stillwork and Long Noon have no hazard.",
     "materials": [
      "copper"
     ],
-    "gate": "Each Reach's tech gate",
+    "gate": "Stabilized rifts into the Glassmelt and Strikefields",
     "status": "designed",
-    "issue": "#1076",
+    "issue": "#2286",
     "also": [
      {
       "verb": "Grow a creature from a genome: a formed cloning vat fed by a laser reads a netted critter or a gene swab wiped on livestock, and grows it again from biomass, a baby in the vat.",
@@ -33124,35 +33393,35 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 524,
-   "links": 1806,
+   "subsystems": 529,
+   "links": 1815,
    "mods": 265
   },
   "ledger": {
-   "rows": 25809,
+   "rows": 25883,
    "byChange": {
-    "keep": 12819,
+    "keep": 12872,
     "loot": 548,
-    "cut": 5545,
-    "hide": 2563,
-    "merge": 1229,
+    "cut": 5551,
+    "hide": 2568,
+    "merge": 1230,
     "retag": 52,
-    "recipe": 1719,
+    "recipe": 1736,
     "config": 100,
     "gate": 925,
-    "hook": 136,
+    "hook": 128,
     "worldgen": 173
    },
    "byActChange": {
     "1": {
-     "keep": 2520,
+     "keep": 2582,
      "merge": 236,
-     "recipe": 437,
+     "recipe": 440,
      "hook": 20,
      "hide": 461,
      "loot": 62,
      "worldgen": 27,
-     "retag": 13,
+     "retag": 14,
      "gate": 74,
      "config": 4,
      "cut": 8
@@ -33160,21 +33429,21 @@
     "2": {
      "loot": 71,
      "merge": 108,
-     "keep": 1269,
-     "hook": 16,
+     "keep": 1276,
+     "hook": 12,
      "worldgen": 21,
      "recipe": 127,
+     "cut": 6,
      "retag": 2,
      "config": 14,
      "gate": 67,
-     "hide": 75,
-     "cut": 5
+     "hide": 75
     },
     "4": {
      "loot": 140,
      "merge": 101,
-     "recipe": 203,
-     "keep": 1063,
+     "keep": 1066,
+     "recipe": 211,
      "worldgen": 17,
      "cut": 5,
      "hide": 105,
@@ -33185,49 +33454,50 @@
     },
     "5": {
      "loot": 86,
-     "keep": 813,
-     "hide": 178,
+     "keep": 818,
+     "hide": 181,
      "retag": 3,
      "recipe": 93,
      "config": 14,
-     "merge": 49,
+     "merge": 50,
      "gate": 78,
      "hook": 11,
-     "worldgen": 24
+     "worldgen": 24,
+     "cut": 1
     },
     "8": {
      "loot": 26,
-     "keep": 641,
+     "keep": 663,
      "recipe": 55,
      "gate": 162,
-     "hide": 157,
+     "hide": 158,
      "worldgen": 24,
-     "hook": 9,
+     "hook": 8,
      "config": 6,
-     "merge": 87,
+     "merge": 88,
      "cut": 10,
      "retag": 2
     },
     "cut": {
-     "cut": 5488
+     "cut": 5489
     },
     "0": {
      "hide": 1143,
-     "keep": 4037,
-     "merge": 476,
-     "hook": 6,
+     "keep": 3981,
+     "merge": 475,
      "loot": 53,
      "config": 31,
-     "retag": 15,
-     "recipe": 420,
+     "retag": 14,
+     "hook": 3,
+     "recipe": 419,
      "cut": 19,
      "gate": 8,
      "worldgen": 28
     },
     "3": {
-     "keep": 1226,
+     "keep": 1232,
      "merge": 71,
-     "recipe": 171,
+     "recipe": 178,
      "gate": 116,
      "hide": 250,
      "loot": 43,
@@ -33238,27 +33508,27 @@
      "retag": 10
     },
     "6": {
-     "keep": 407,
+     "keep": 409,
      "retag": 1,
      "loot": 32,
      "recipe": 45,
      "gate": 26,
      "worldgen": 7,
      "hook": 5,
-     "hide": 14,
+     "hide": 16,
      "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 473,
+     "keep": 475,
      "loot": 35,
-     "hide": 138,
+     "hide": 137,
      "recipe": 97,
      "worldgen": 5,
      "hook": 4,
      "gate": 46,
      "config": 1,
-     "cut": 2,
+     "cut": 5,
      "merge": 75,
      "retag": 4
     },
@@ -33285,9 +33555,9 @@
    },
    "byFamilyAct": {
     "accessories": {
-     "1": 60,
-     "2": 42,
-     "4": 8,
+     "1": 63,
+     "2": 44,
+     "4": 9,
      "5": 3,
      "8": 4,
      "0": 8,
@@ -33301,9 +33571,9 @@
      "0": 2
     },
     "afflictions": {
-     "5": 57,
-     "2": 39,
-     "0": 20,
+     "5": 59,
+     "2": 40,
+     "0": 17,
      "3": 1,
      "1": 1
     },
@@ -33311,12 +33581,12 @@
      "3": 137,
      "5": 65,
      "8": 30,
-     "0": 64,
+     "0": 63,
      "4": 28,
      "7": 24,
      "6": 6,
      "2": 3,
-     "1": 2
+     "1": 3
     },
     "automata": {
      "3": 3,
@@ -33346,8 +33616,8 @@
      "3": 83,
      "8": 38,
      "7": 3,
-     "0": 26,
-     "1": 4,
+     "0": 25,
+     "1": 5,
      "6": 46,
      "4": 64,
      "9": 1
@@ -33369,8 +33639,8 @@
      "4": 7
     },
     "create-core": {
-     "0": 161,
-     "1": 320,
+     "0": 160,
+     "1": 321,
      "4": 109,
      "2": 108,
      "5": 32,
@@ -33391,12 +33661,12 @@
      "7": 17
     },
     "decor": {
-     "0": 1110,
-     "1": 982,
-     "2": 32,
+     "0": 1105,
+     "1": 987,
+     "2": 31,
      "4": 258,
      "5": 13,
-     "3": 60,
+     "3": 63,
      "6": 1,
      "8": 17
     },
@@ -33419,7 +33689,7 @@
      "4": 5
     },
     "endgame": {
-     "8": 40,
+     "8": 45,
      "9": 53,
      "10": 36,
      "2": 4,
@@ -33455,7 +33725,7 @@
      "9": 1
     },
     "fishing": {
-     "0": 194,
+     "0": 195,
      "3": 11,
      "6": 3,
      "10": 38,
@@ -33464,14 +33734,13 @@
      "2": 155,
      "1": 18,
      "4": 5,
-     "7": 2,
-     "9": 1
+     "7": 2
     },
     "food": {
-     "1": 461,
+     "1": 491,
      "3": 632,
      "4": 114,
-     "0": 772,
+     "0": 742,
      "8": 72,
      "2": 604,
      "6": 38,
@@ -33489,17 +33758,17 @@
      "5": 6
     },
     "gear": {
-     "1": 217,
+     "1": 218,
      "0": 324,
      "4": 128,
-     "8": 61,
-     "6": 38,
-     "5": 68,
+     "8": 63,
+     "6": 42,
+     "5": 74,
      "2": 79,
      "3": 85,
      "10": 16,
-     "7": 37,
-     "9": 43
+     "7": 41,
+     "9": 44
     },
     "goety": {
      "5": 254,
@@ -33511,8 +33780,8 @@
      "2": 1
     },
     "guns": {
-     "3": 12,
-     "2": 28,
+     "3": 14,
+     "2": 31,
      "4": 16,
      "5": 4,
      "0": 10,
@@ -33547,8 +33816,8 @@
      "10": 56
     },
     "letsdo": {
-     "0": 1506,
-     "1": 402,
+     "0": 1502,
+     "1": 406,
      "4": 10,
      "3": 70,
      "2": 131,
@@ -33578,14 +33847,14 @@
      "7": 56,
      "8": 36,
      "1": 130,
-     "5": 45,
+     "5": 47,
      "2": 53,
      "4": 41,
      "6": 4
     },
     "nature": {
      "0": 597,
-     "4": 62,
+     "4": 63,
      "1": 166,
      "8": 222,
      "2": 57,
@@ -33601,7 +33870,7 @@
      "5": 4
     },
     "nuclear": {
-     "8": 55,
+     "8": 71,
      "0": 8,
      "4": 1
     },
@@ -33613,8 +33882,8 @@
      "4": 2
     },
     "quark": {
-     "0": 200,
-     "1": 132,
+     "0": 188,
+     "1": 144,
      "8": 15,
      "4": 39,
      "3": 5,
@@ -33659,12 +33928,12 @@
      "0": 1
     },
     "vanilla": {
-     "0": 355,
-     "1": 242,
-     "4": 75,
+     "0": 349,
+     "1": 248,
+     "4": 76,
      "3": 40,
      "8": 28,
-     "2": 39,
+     "2": 38,
      "7": 7,
      "6": 21,
      "5": 23
@@ -33713,8 +33982,9 @@
      "2": 1
     },
     "wiring": {
-     "3": 10,
-     "4": 2,
+     "3": 18,
+     "1": 2,
+     "4": 10,
      "7": 1,
      "0": 1
     }

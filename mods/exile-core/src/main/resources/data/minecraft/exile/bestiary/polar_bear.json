@@ -6,7 +6,8 @@
     "minecraft:deep_frozen_ocean",
     "minecraft:frozen_ocean",
     "minecraft:ice_spikes",
-    "minecraft:snowy_plains"
+    "minecraft:snowy_plains",
+    "exile_wilderness:ice_shelf"
   ],
   "drops": "minecraft:entities/polar_bear",
   "resistances": [

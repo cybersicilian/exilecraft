@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:end_midlands",
+  "features": "exile_wilderness:end/midlands_chorus_mounds",
+  "step": "vegetal_decoration"
+}

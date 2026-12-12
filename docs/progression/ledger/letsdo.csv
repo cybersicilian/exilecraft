@@ -1051,7 +1051,7 @@ farm_and_charm,farm_and_charm:bacon_with_eggs,Bacon with Eggs,item,1,"Act 1 kitc
 farm_and_charm,farm_and_charm:baked_lamb_ham,Baked Lamb Ham,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:baked_lamb_ham_block,Baked Lamb Ham,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:barley,Barley,item,1,"Act 1 fields, Farming 5",,farming,5,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack; paced: material-acts"
-farm_and_charm,farm_and_charm:barley_ball,Barley Bale,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:barley_ball,Barley Bale,block,1,"Act 1 kitchen, Cooking 5; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:barley_crop,Barley Crop,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:barley_patties_with_potatoes,Barley Patty with Potatoes,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:barley_seeds,Barley Seeds,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
@@ -1081,7 +1081,7 @@ farm_and_charm,farm_and_charm:cooking_pan,Cooking Pan,block,-,Cut,,,,cut,datapac
 farm_and_charm,farm_and_charm:cooking_pot,Cooking Pot,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,One cooking pot (rule 1). Every pot and roaster recipe of the Let's Do set is now a Farmer's Delight cooking recipe
 farm_and_charm,farm_and_charm:cooking_saucepan,Cooking Saucepan,item,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,One cooking pot (rule 1). Every pot and roaster recipe of the Let's Do set is now a Farmer's Delight cooking recipe
 farm_and_charm,farm_and_charm:corn,Corn,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
-farm_and_charm,farm_and_charm:corn_bag,Bag of Corn,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
+farm_and_charm,farm_and_charm:corn_bag,Bag of Corn,block,1,"Act 0 fields, Farming 1; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:corn_crop,Corn Crop,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:corn_grits,Corn Grits,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 farm_and_charm,farm_and_charm:crafting_bowl,Crafting Bowl,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: mixing batters and doughs (cake, sweet and pie doughs); paced: material-acts"
@@ -1112,7 +1112,7 @@ farm_and_charm,farm_and_charm:kernels,Corn Kernels,item,0,"Act 0 fields, Farming
 farm_and_charm,farm_and_charm:lamb_ham,Lamb Ham,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:lamb_with_corn,Lamb with Corn,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:lettuce,Lettuce,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
-farm_and_charm,farm_and_charm:lettuce_bag,Bag of Lettuce,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
+farm_and_charm,farm_and_charm:lettuce_bag,Bag of Lettuce,block,1,"Act 0 fields, Farming 1; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:lettuce_crop,Lettuce Crop,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:lettuce_seeds,Lettuce Seeds,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:lettuce_tomato_block,Lettuce Tomato Block,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1123,7 +1123,7 @@ farm_and_charm,farm_and_charm:nettle_tea,Nettle Tea,block,1,"Act 1 kitchen, Cook
 farm_and_charm,farm_and_charm:nettle_tea_cup,Nettle Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"verb: a cup poured from the placed tea jug by using it, then drunk; paced: second-kitchen"
 farm_and_charm,farm_and_charm:oat,Oat,item,1,"Act 1 fields, Farming 5",,farming,5,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack; paced: material-acts"
 farm_and_charm,farm_and_charm:oat_bag,Oat Bag,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
-farm_and_charm,farm_and_charm:oat_ball,Oat Bale,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:oat_ball,Oat Bale,block,1,"Act 1 kitchen, Cooking 5; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:oat_crop,Oat Crop,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:oat_pancake,Oat Pancake,item,0,Merged into supplementaries:pancake,,,,merge,datapack,supplementaries:pancake,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:oat_pancake_block,Oat Pancake,block,0,Merged into supplementaries:pancake,,,,merge,datapack,supplementaries:pancake,Recipes off; recipes that took it take the pack's item
@@ -1164,7 +1164,7 @@ farm_and_charm,farm_and_charm:stable_floor,Stable Floor,block,1,"Act 1 farm, Far
 farm_and_charm,farm_and_charm:stove,Stove,block,1,"Act 1 kitchen: iron and bricks, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: baking. The oven of the set: Bakery's breads and cakes, Candlelight's roasts"
 farm_and_charm,farm_and_charm:straw_stable_floor,Straw Stable Floor,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:strawberry,Strawberry,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
-farm_and_charm,farm_and_charm:strawberry_bag,Bag of Strawberries,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
+farm_and_charm,farm_and_charm:strawberry_bag,Bag of Strawberries,block,1,"Act 0 fields, Farming 1; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:strawberry_crop,Strawberry Crop,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:strawberry_seeds,Strawberry Seeds,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:strawberry_tea,Strawberry Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
@@ -2189,7 +2189,7 @@ wildernature,wildernature:termite_spawn_egg,Termite Spawn Egg,item,0,Creative on
 wildernature,wildernature:thick_leather,Thick Leather,item,0,Merged into minecraft:leather,,,,merge,datapack,minecraft:leather,Recipes off; recipes that took it take the pack's item
 wildernature,wildernature:tracking_order,Tracking Order,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:truffle,Truffle,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:truffle_bag,Truffle Bag,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:truffle_bag,Truffle Bag,block,1,"Act 0 fields, Exploration 1; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,exploration,1,keep,none,,
 wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,"verb: fuel: a small furnace fuel (125 ticks, set in WilderNature's code) that termites gather into their mound"
 wok_and_bowl,wok_and_bowl:bamboo_steamer,Bamboo Steamer,item,-,Cut,,,,cut,datapack,kaleidoscope_cookery:steamer,"One steamer: its dumplings, buns and rice steam in Kaleidoscope's"
 wok_and_bowl,wok_and_bowl:beef_stir_fry,Beef Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2232,7 +2232,7 @@ wok_and_bowl,wok_and_bowl:simple_fried_rice,Simple Fried Rice,item,2,"Act 2 kitc
 wok_and_bowl,wok_and_bowl:steamed_rice,Steamed Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:steamed_sticky_rice,Steamed Sticky Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:sticky_rice,Sticky Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:sticky_rice_bag,Sticky Rice Bag,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:sticky_rice_bag,Sticky Rice Bag,block,2,"Act 2 kitchen, Cooking 10; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:sticky_rice_crop,Sticky Rice,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:stir_fried_noodles,Stir-Fried Noodles,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:sweet_bun,Sweet Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok

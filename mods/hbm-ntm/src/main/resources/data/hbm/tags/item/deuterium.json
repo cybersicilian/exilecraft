@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nuclearscience:celldeuterium",
+      "required": false
+    },
+    {
+      "id": "#c:buckets/deuterium",
+      "required": false
+    }
+  ]
+}

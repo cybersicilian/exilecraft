@@ -15,7 +15,18 @@ public final class Townsperson {
     public final String specialist;
     /** Their species (Exile Core's species ids, docs/characters.md § Home settlements); "" until their town gives them one. */
     public String species = "";
+    /** Their birth tongue id (#2277): kept when migrating so foreign-born folk keep their home tongue and dialect. */
+    public String birthTongue = "";
+    /** How well they speak common (0..1, -1 until drawn from their town's common share, #2277). */
+    public double commonFluency = -1.0;
     public String profession;
+
+    /** Whether this townsperson knows both their tongue and common well enough to act as an interpreter (#2277). */
+    public boolean bilingual() {
+        return !birthTongue.isEmpty() && commonFluency >= com.cybersicilian.exile.rules.names.TownTongue.BILINGUAL;
+    }
+    /** Serialised {@code TownVoice.Voice} profile (temperament, register, talkativeness, idioms; #2278); empty until drawn. */
+    public String voice = "";
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();
     public final Needs needs = new Needs();

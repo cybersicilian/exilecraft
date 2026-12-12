@@ -7,6 +7,18 @@
     "fog_color": 13816530,
     "water_color": 6388580,
     "water_fog_color": 329011,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.878,
+          0.902,
+          0.878
+        ],
+        "scale": 1.2
+      },
+      "probability": 0.003
+    },
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
@@ -28,7 +40,8 @@
     [
       "minecraft:patch_grass_plain",
       "minecraft:patch_sugar_cane_swamp",
-      "minecraft:patch_waterlily"
+      "minecraft:patch_waterlily",
+      "exile_wilderness:sky_fen_pool"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -233,6 +233,29 @@
             {"from": "create:processing", "via": "material", "what": "brass and Create's casing"},
             {"from": "createaddition:power", "via": "power", "what": "the drive pulley's wire (Act 3)"},
             {"from": "oritech:machines", "via": "power", "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)", "optional": true}
+          ]},
+        "gas_wash_plant": {"name": "Gas-wash plant", "pillar": "make", "act": 6,
+          "role": "Washes raw ore with gas (#2340): a formed plant's drum takes raw ore and oxygen and gives three of its metal; at its Act 7 grade, hydrochloric acid gives four. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+          "takes": [
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"}
+          ]},
+        "dissolving_plant": {"name": "Dissolving plant", "pillar": "make", "act": 9,
+          "role": "Dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust (#2343): a formed acid tank, washer and crystallizer column. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+          "takes": [
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}
+          ]},
+        "fusion_reactor": {"name": "Fusion reactor", "pillar": "power", "act": 9,
+          "role": "Holds a plasma once a laser lights it and burns tritium for FE (#2342); the second Act 9 power road beside CelesTech's star power. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+          "takes": [
+            {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's charge on the laser port to light it"},
+            {"from": "exile_core:daylight_breeder", "via": "material", "what": "tritium"}
+          ]},
+        "daylight_breeder": {"name": "Daylight breeder", "pillar": "power", "act": 9,
+          "role": "Breeds tritium from lithium while the local sun is up (#2342), so latitude and season set the fusion reactor's fuel rate. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+          "takes": [
+            {"from": "oritech:power", "via": "material", "what": "lithium, from the advanced battery's road"}
           ]}
       }
     },
@@ -294,6 +317,13 @@
           "role": "Story biomes placed into the overworld's biome map: the Verdigris Wilds' boulders are patina copper, the pack's source of verdigris.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the biome map it slots into"}
+          ]},
+        "starwake": {"name": "The Starwake", "pillar": "explore", "act": 8,
+          "role": "Act 8's alien counter-biome spreading from Second Starfall craters after the Dragon falls: overwrites the Dissonance on contact, spawns Starborn mobs and is steered by the Harmonizer (#2288).",
+          "leaf": "Spreads over the overworld from Second Starfall craters; steered by the Harmonizer and bellbronze/chime-lily wards.",
+          "takes": [
+            {"from": "minecraft:bosses", "via": "gate", "what": "the Ender Dragon's fall begins the Second Starfall"},
+            {"from": "exile_frontier:biomes", "via": "place", "what": "overtakes natural and Dissonant overworld ground"}
           ]},
         "residents": {"name": "Town folk", "pillar": "settle", "act": 1,
           "role": "Named folk who move into rooms you build and trade; rescued captives join them.",

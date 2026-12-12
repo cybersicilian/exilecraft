@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "bone_scavengers_blind",
+  "biomes": "#exile_wilderness:has_structure/bone_scavengers_blind",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

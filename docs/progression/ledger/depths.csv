@@ -165,7 +165,7 @@ alexscaves,alexscaves:*_pottery_sherd,Pottery sherds,block,4,"the Abyssal Chasm,
 alexscaves,alexscaves:*galena*,Galena palette,block,3,the Magnetic Caves (Act 3); pieces at the station,exile:masonry_table,construction,15,keep,none,,galena is iron-bearing stone (packed galena smelts to an iron nugget)
 alexscaves,alexscaves:*neodymium_node,Neodymium crystal nodes,block,3,the Magnetic Caves (Act 3),,,,keep,none,,broken for raw neodymium
 alexscaves,alexscaves:*neodymium_pillar,Neodymium crystal pillars,block,3,the Magnetic Caves (Act 3),,,,keep,none,,broken for raw neodymium
-alexscaves,alexscaves:block_of_*_neodymium,Neodymium blocks,block,3,the Magnetic Caves (Act 3),,,,keep,none,,storage blocks; scarlet surfaces hold boots (walking_on_magnets)
+alexscaves,alexscaves:block_of_*_neodymium,Neodymium blocks,block,3,"the Magnetic Caves (Act 3); Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,none,,storage blocks; scarlet surfaces hold boots (walking_on_magnets)
 alexscaves,alexscaves:*metal_*,"Scrap metal, rebar, scaffolding, barrels",block,3,the Magnetic Caves (Act 3); pieces at the station,exile:workbench,construction,15,keep,none,,metal swarf smelts to scrap metal
 alexscaves,alexscaves:rusty_*,Rusty metal set,block,3,the Magnetic Caves (Act 3); pieces at the station,exile:workbench,construction,15,keep,none,,ruin decor
 alexscaves,alexscaves:scrap_metal*,Scrap metal,block,3,the Magnetic Caves (Act 3),,,,keep,none,,smelted metal swarf
@@ -312,7 +312,7 @@ alexscaves,alexscaves:polymer_plate,Polymer Plate,item,-,removed: a second plast
 alexscaves,alexscaves:charred_remnant,Charred Remnant,item,8,Brainiacs,,,,keep,none,,"nuclear furnace component, siren"
 alexscaves,alexscaves:fissile_core,Fissile Core,item,8,Nucleepers,,,,keep,none,,the nuke and the remote detonator
 alexscaves,alexscaves:nuclear_furnace*,,item,8,"charred remnants, raw uranium and the pack's blast furnace",exile:engineering_bench,engineering,55,recipe,datapack,,eight make a smelter five times as fast (blasting recipes only) that burns uranium rods; waste must be drummed or it goes critical
-alexscaves,alexscaves:nuclear_bomb,Nuclear Bomb,block,8,"uranium block, fissile core, uranium rods, iron blocks",exile:engineering_bench,engineering,55,keep,none,,breaks no blocks (config); still kills and irradiates; hatches the Tremorzilla egg
+alexscaves,alexscaves:nuclear_bomb,Nuclear Bomb,block,8,"Not offered: merged into hbm:nuke_gun_type",,,,merge,datapack,hbm:nuke_gun_type,"Ian 2026-12-07 (hbm-port.md call 2, #3400): recipe removed by recipe_rules/hbm_merges.json; the Tremorzilla egg hatches from an HBM strike instead (#3401)"
 alexscaves,alexscaves:nuclear_siren,Nuclear Siren,block,8,"charred remnant, iron and raw uranium",exile:engineering_bench,engineering,55,keep,none,,
 alexscaves,alexscaves:remote_detonator*,,item,8,"a fissile core, plastic plates and redstone",exile:engineering_bench,engineering,55,recipe,datapack,,plastic plates in place of polymer
 alexscaves,alexscaves:music_disc_fusion,Music Disc,item,8,disc fragments,,,,keep,none,,
@@ -460,7 +460,7 @@ alexscaves,alexscaves:sea_staff*,,item,-,removed: all gear is Tinkers,,,,cut,dat
 alexscaves,alexscaves:magic_conch,Magic Conch,item,-,removed: all gear is Tinkers,,,,cut,datapack,Iron's Spells summoning (magic family),"Iron's Spells summoning (magic family); recipe off, out of every loot table"
 alexscaves,alexscaves:tooting_magic_conch,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 alexscaves,alexscaves:quarry_smasher,Magnetic Quarry Smasher,item,-,removed with the quarry,,,,cut,datapack,create:mechanical_drill (Create's drills and contraptions),recipe off
-alexscaves,alexscaves:block_of_pearl,Block of Pearl,block,4,nine pearls,,,,keep,none,,c:storage_blocks/pearl
+alexscaves,alexscaves:block_of_pearl,Block of Pearl,block,4,"nine pearls; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,,,keep,none,,c:storage_blocks/pearl
 alexscaves,alexscaves:mussel,Mussel,block,4,grows on surfaces in the chasm,,,,keep,none,,drops pearls; cooked: food row
 alexscaves,alexscaves:cooked_mussel,Cooked Mussel,item,4,cook a mussel,exile:kitchen,cooking,22,keep,none,,food row
 alexscaves,alexscaves:primordial_helmet,Primordial Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Primal (raw meat feeds more); recipe off, out of every loot table"

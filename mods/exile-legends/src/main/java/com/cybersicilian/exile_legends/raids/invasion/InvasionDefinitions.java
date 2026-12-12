@@ -46,6 +46,7 @@ public final class InvasionDefinitions extends SimpleJsonResourceReloadListener 
     }
 
     public Optional<InvasionDefinition> get(String id) {
-        return Optional.ofNullable(byId.get(id));
+        InvasionDefinition found = byId.get(id);
+        return found != null ? Optional.of(found) : com.cybersicilian.exile_legends.raids.siege.SiegeDefinitions.INSTANCE.get(id);
     }
 }

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.dissonance;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.variant.VariantRules;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -30,6 +31,9 @@ public final class Shardlings {
             () -> EntityType.Builder.<ShardlingEntity>of(ShardlingEntity::new, MobCategory.MONSTER)
                     .sized(0.7F, 0.45F).clientTrackingRange(8).build(ExileFrontier.MOD_ID + ":shardling"));
 
+    /** The variant-rule flag that holds in Dissonant and Hollow worlds ({@link Resonance#dissonant}). */
+    public static final String RESONANCE_DISSONANT = "resonance/dissonant";
+
     private Shardlings() {
     }
 
@@ -38,7 +42,9 @@ public final class Shardlings {
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(SHARDLING.get(), ShardlingEntity.attributes().build()));
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(SHARDLING.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE));
-        // The variant rules' world flags: the Frontier's boss flags and Commons' kills (the Seal: killed/minecraft:ender_dragon).
-        VariantRules.installFlags((server, flag) -> FoundryData.get(server).hasFlag(flag) || SettlementData.get(server).hasFlag(flag));
+        // The variant rules' world flags: the Frontier's boss flags and Commons' kills (the Seal: killed/minecraft:ender_dragon),
+        // and RESONANCE_DISSONANT while the world's Resonance mode is Dissonant or Hollow (Apotheosis elites' second verb).
+        VariantRules.installFlags((server, flag) -> (RESONANCE_DISSONANT.equals(flag) && Resonance.dissonant(server))
+                || FoundryData.get(server).hasFlag(flag) || SettlementData.get(server).hasFlag(flag));
     }
 }

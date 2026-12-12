@@ -43,7 +43,7 @@ public final class ErrandBoard {
             if (out.size() >= MOST) break;
             Errand x = f.errand();
             MutableComponent line = Component.translatable("exile_commons.errand.board_line", f.name(),
-                    TownErrands.stars(x.stars()), TownErrands.describe(player, x));
+                    TownErrands.stars(x.stars()), TownTongues.dressBoard(player, town, TownErrands.describe(player, x)));
             if (book.promised(who, x.ask().id())) {
                 line.append(" ").append(Component.translatable("exile_commons.errand.board_taken", f.name()));
             }

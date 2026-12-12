@@ -547,6 +547,55 @@ public final class ContaminationGameTest {
         return new BlockPos(pos.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) - 1, pos.getZ());
     }
 
+    @GameTest(template = "empty", batch = "contamination")
+    public static void iodineTabletCutsRadiationDoseGain(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Source land = ExposureTable.INSTANCE.sources(ExposureTable.Trigger.AREA).stream()
+                .filter(s -> s.where() != null && s.where().minContamination() > 0).findFirst().orElse(null);
+        helper.assertTrue(land != null, "a land-contamination area source in the data");
+        ServerPlayer player = FakePlayerFactory.get(level, STANDER);
+        try {
+            IodineGuard.clear(player);
+            double beforePlain = exposure(player);
+            SicknessSources.expose(player, land, 10.0);
+            double plainGain = exposure(player) - beforePlain;
+            helper.assertTrue(plainGain > 0, "unprotected radiation exposure gained nothing");
+
+            IodineGuard.take(player);
+            helper.assertTrue(IodineGuard.active(player), "iodine guard did not activate");
+            double beforeGuarded = exposure(player);
+            SicknessSources.expose(player, land, 10.0);
+            double guardedGain = exposure(player) - beforeGuarded;
+            close(helper, guardedGain, plainGain * IodineGuard.DOSE_FACTOR, "iodine-guarded radiation gain");
+        } finally {
+            IodineGuard.clear(player);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "contamination")
+    public static void heavyContaminationIrradiatesGrassSoilAndLogs(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos g = new BlockPos(1, 2, 1), d = new BlockPos(2, 2, 1), l = new BlockPos(3, 2, 1), s = new BlockPos(4, 2, 1);
+        helper.setBlock(g, Blocks.GRASS_BLOCK);
+        helper.setBlock(d, Blocks.DIRT);
+        helper.setBlock(l, Blocks.OAK_LOG);
+        helper.setBlock(s, Blocks.STONE);
+        helper.assertTrue(LandContamination.irradiateAt(level, helper.absolutePos(g), Blocks.MYCELIUM, Blocks.COARSE_DIRT, Blocks.BASALT) == 1,
+                "grass column should irradiate");
+        helper.assertTrue(LandContamination.irradiateAt(level, helper.absolutePos(d), Blocks.MYCELIUM, Blocks.COARSE_DIRT, Blocks.BASALT) == 1,
+                "dirt column should irradiate");
+        helper.assertTrue(LandContamination.irradiateAt(level, helper.absolutePos(l), Blocks.MYCELIUM, Blocks.COARSE_DIRT, Blocks.BASALT) == 1,
+                "log column should petrify");
+        helper.assertTrue(LandContamination.irradiateAt(level, helper.absolutePos(s), Blocks.MYCELIUM, Blocks.COARSE_DIRT, Blocks.BASALT) == 0,
+                "stone must stay untouched");
+        helper.assertBlockPresent(Blocks.MYCELIUM, g);
+        helper.assertBlockPresent(Blocks.COARSE_DIRT, d);
+        helper.assertBlockPresent(Blocks.BASALT, l);
+        helper.assertBlockPresent(Blocks.STONE, s);
+        helper.succeed();
+    }
+
     private static void close(GameTestHelper helper, double got, double want, String what) {
         helper.assertTrue(Math.abs(got - want) < 1e-6 * Math.max(1, Math.abs(want)), what + ": want " + want + ", got " + got);
     }

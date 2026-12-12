@@ -1,5 +1,5 @@
 {
-  "_comment": "Mob variants (#2182; docs/progression/terraria/enemies.md thin spots 1-2). First rule that holds wins. Dissonant: on Dissonance ground or in its biome (both tags empty until the Dissonance lands, #13), one trait, two after the Seal (the Ender Dragon's kill). Starborn after the Seal: every Starwake spawn, and night spawns anywhere; a band up and a glow. sours_to waits for the Dissonance's blocks; no drop, since Resonant motes were dropped (#533 call 2). Shards and bolts fly as exile_core:variant_shot.",
+  "_comment": "Mob variants (#2182; docs/progression/terraria/enemies.md thin spots 1-2). First rule that holds wins. Dissonant: on Dissonance ground (#exile_core:dissonant_ground) or in its biome (#exile_core:is_dissonance), one trait, two after the Seal (the Ender Dragon's kill); souring bolts turn stone/soil to exile_frontier:sour_soil. Starborn after the Seal: every Starwake spawn (#exile_core:starwake_ground / is_starwake), and night spawns anywhere; a band up and a glow; souring bolts wake ground to exile_frontier:starwake_loam. No drop, since Resonant motes were dropped (#533 call 2). Shards and bolts fly as exile_core:variant_shot. Apothic (Ian, 2026-12-12): never holds by place; Apotheosis's elites and invaders take their verbs from it (Core variant/ApothicVerbs), one verb, two in Dissonant and Hollow worlds (flag resonance/dissonant from Frontier). #3373 grows it by act.",
   "rules": [
     {
       "variant": "dissonant",
@@ -16,10 +16,12 @@
         "flag": "killed/minecraft:ender_dragon",
         "rolls": 2
       },
-      "split_into": "exile_frontier:shardling"
+      "split_into": "exile_frontier:shardling",
+      "sours_to": "exile_frontier:sour_soil"
     },
     {
       "variant": "starborn",
+      "blocks": "#exile_core:starwake_ground",
       "biomes": "#exile_core:is_starwake",
       "flag": "killed/minecraft:ender_dragon",
       "traits": [
@@ -29,7 +31,8 @@
         "frenzy"
       ],
       "band_up": 1,
-      "glow": true
+      "glow": true,
+      "sours_to": "exile_frontier:starwake_loam"
     },
     {
       "variant": "starborn",
@@ -43,6 +46,20 @@
       ],
       "band_up": 1,
       "glow": true
+    },
+    {
+      "variant": "apothic",
+      "apothic": true,
+      "traits": [
+        "climb",
+        "frenzy",
+        "shard_shot"
+      ],
+      "rolls": 1,
+      "after": {
+        "flag": "resonance/dissonant",
+        "rolls": 2
+      }
     }
   ]
 }

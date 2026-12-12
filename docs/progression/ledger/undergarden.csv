@@ -10,7 +10,7 @@ undergarden,undergarden:*tremblecrust*,Tremblecrust palette,block,4,deep Underga
 undergarden,undergarden:*dreadrock*,Dreadrock palette,block,4,dreadrock spires; pieces at the masonry table,exile:masonry_table,construction,28,keep,none,,decor
 undergarden,undergarden:*_ore,Undergarden ores,block,4,mined in the Undergarden,,mining,28,keep,none,,"Undergarden-only, so exile-ores stays the one Overworld ore table; coal, iron and gold ores drop vanilla's"
 undergarden,undergarden:*diamond_ore,Undergarden diamond ores,block,4,not generated: diamond is an Act 6 material,,,,worldgen,datapack,,placed_feature undergarden:diamond_ore places none
-undergarden,undergarden:forgotten_block,Block of Forgotten Metal,block,5,nine forgotten ingots,,,,keep,none,,storage
+undergarden,undergarden:forgotten_block,Block of Forgotten Metal,block,5,"nine forgotten ingots; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,none,,storage
 undergarden,undergarden:undergarden_portal,Undergarden Portal,block,4,the Descent (no portal is lit),,,,hide,datapack,,technical block
 undergarden,undergarden:carved_gloomgourd,Carved Gloomgourd,block,4,carve a gloomgourd,,,,keep,none,,"on a body of blocks it builds a Minion, a turret ally"
 undergarden,undergarden:ancient_chestplate,Ancient Chestplate,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
@@ -93,8 +93,8 @@ undergarden,undergarden:utheric_cluster,Utheric Cluster,item,4,nine utheric shar
 undergarden,undergarden:utherium_crystal,Utherium Crystal,item,4,a utheric cluster in a mana pool over a rogdorium block (Act 3 pool),,,,keep,none,,Exile Tinkers material exile_tinkers:utherium: Rotbane (#616); a utherium block is the corrupting catalyst
 undergarden,undergarden:regalium_crystal,Regalium Crystal,item,4,regalium ore,,,,keep,none,,"role: the Stoneborn's barter crystal, its one verb (#617): they sell discs, gloomgourd seeds, shard torches and blisterbombs for it and buy iron, gold, diamonds, utherium blocks and two discs with it; armour trims too. Not money: no market buys it, so pack metals never turn into coins through it"
 undergarden,undergarden:rogdorium,Rogdorium,item,4,rogdorium ore in dreadrock,,,,keep,none,,role: the purifying catalyst (a rogdorium block under a mana pool); Denizen totems
-undergarden,undergarden:rogdorium_block,Block of Rogdorium,block,4,nine rogdorium,,,,keep,none,,the purifying catalyst under a mana pool (was the infuser's fuel)
-undergarden,undergarden:utherium_block,Block of Utherium,block,4,nine utherium crystals,,,,keep,none,,the corrupting catalyst under a mana pool (was the infuser's utherium slot)
+undergarden,undergarden:rogdorium_block,Block of Rogdorium,block,4,"nine rogdorium; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,none,,the purifying catalyst under a mana pool (was the infuser's fuel)
+undergarden,undergarden:utherium_block,Block of Utherium,block,4,"nine utherium crystals; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,,,keep,none,,the corrupting catalyst under a mana pool (was the infuser's utherium slot)
 undergarden,undergarden:rogdorium_nugget,Rogdorium Nugget,item,4,rogdorium,,,,keep,none,,
 undergarden,undergarden:forgotten_nugget,Forgotten Nugget,item,5,the Forgotten and the Forgotten Guardian,,,,keep,none,,nine make a forgotten ingot
 undergarden,undergarden:forgotten_ingot,Forgotten Ingot,item,5,the Forgotten Guardian; nine forgotten nuggets,,,,keep,none,,"the Undergarden's core: Exile Tinkers material exile_tinkers:forgotten, Homeground (#616)"

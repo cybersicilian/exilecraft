@@ -1,0 +1,1 @@
+sea_blocks 5 exile_wilderness:block/black_sand exile_wilderness:block/manganese_nodule exile_wilderness:block/sargassum exile_wilderness:block/giant_kelp exile_wilderness:block/glasswort --cut exile_wilderness:block/manganese_nodule exile_wilderness:block/sargassum exile_wilderness:block/giant_kelp exile_wilderness:block/glasswort

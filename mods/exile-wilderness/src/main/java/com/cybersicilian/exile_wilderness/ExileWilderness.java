@@ -62,6 +62,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.block.cavern.CavernFurniture.register(modBus);
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
+        com.cybersicilian.exile_wilderness.block.trap.Traps.register(modBus); // structure traps of pack parts (#1878)
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.cavern.Gorgon::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.WildChorus::onPlayerTick); // birdsong at the local dawn (#1777)
@@ -165,6 +166,7 @@ public final class ExileWilderness {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(WildBlocks::addSignBlocks);
+        event.enqueueWork(com.cybersicilian.exile_wilderness.block.trap.Traps::addBlockEntityBlocks); // spill trap, conjuring frame (#1878)
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.WildOres::readHostedAsBase);   // #3129
         if (ModList.get().isLoaded("terrablender")) {

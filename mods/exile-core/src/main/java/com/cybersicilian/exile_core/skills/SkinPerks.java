@@ -51,7 +51,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * </ul>
  */
 public final class SkinPerks {
-    public static final String WASH_OFF = "corrosion.wash_off", HARD_HEAD = "resilience.hard_head", GLOW = "afterglow.glow",
+    public static final String WASH_OFF = "corrosion.wash_off", ETCH = "corrosion.etch",
+            HARD_HEAD = "resilience.hard_head", GLOW = "afterglow.glow",
             HEAR_IT_TICK = "afterglow.hear_it_tick";
     static final int GLOW_LEVEL = 11, DARK = 8, READ_TICKS = 20, BLOW_WINDOW = 1;
 
@@ -80,6 +81,7 @@ public final class SkinPerks {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, SkinPerks::onHarm);
         NeoForge.EVENT_BUS.addListener(SkinPerks::onEffect);
         NeoForge.EVENT_BUS.addListener(SkinPerks::onTick);
+        NeoForge.EVENT_BUS.addListener(SkinPerks::onEtch);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) douse(p);
         });
@@ -178,5 +180,28 @@ public final class SkinPerks {
         if (rate != null && p.getRandom().nextDouble() < rate / 20) {
             p.playNotifySound(SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.PLAYERS, 0.2F, 1.8F + p.getRandom().nextFloat() * 0.4F);
         }
+    }
+
+    /** Etch: use a vial/bucket of acid on an iron door or trapdoor to etch the lock open. */
+    private static void onEtch(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
+                || !NicheActs.real(p) || !isAcid(e.getItemStack()) || !ExileSkills.has(p, ETCH)) return;
+        BlockPos pos = e.getPos();
+        var state = p.level().getBlockState(pos);
+        if (!state.is(Blocks.IRON_DOOR) && !state.is(Blocks.IRON_TRAPDOOR)) return;
+        if (!state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN)) return;
+        boolean next = !state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN);
+        p.level().setBlock(pos, state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN, next), 3);
+        if (!p.isCreative()) e.getItemStack().shrink(1);
+        p.serverLevel().sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.25, 0.25, 0.25, 0.02);
+        p.level().playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1.4F);
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+    }
+
+    static boolean isAcid(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        return path.contains("acid") || path.equals("hydrogen_fluoride_bucket");
     }
 }

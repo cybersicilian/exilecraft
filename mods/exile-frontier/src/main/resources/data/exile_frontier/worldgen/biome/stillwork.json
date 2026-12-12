@@ -7,7 +7,19 @@
     "sky_color": 9075282,
     "water_color": 4159204,
     "water_fog_color": 329011,
-    "ambient_sound": "minecraft:ambient.basalt_deltas.loop"
+    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.788,
+          0.627,
+          0.333
+        ],
+        "scale": 0.6
+      },
+      "probability": 0.003
+    }
   },
   "carvers": {},
   "features": [

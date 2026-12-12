@@ -18,7 +18,19 @@
         "bettercombat:combat"
       ],
       "status": "built",
-      "notes": "Each wood species' density sets its handle trait. The sling and quarterstaff that give Act 0 Archery and Blunt are #542."
+      "notes": "Each wood species' density sets its handle trait. The sling and quarterstaff that give Act 0 Archery and Blunt are #542.",
+      "gear": {
+        "climb": {
+          "head": "stone",
+          "handle": "wood",
+          "plate": "hides and leather"
+        },
+        "sidegrades": [
+          "flint",
+          "cordage"
+        ],
+        "parts": {}
+      }
     },
     "1": {
       "verb": "Ring the foe: the Tolling Ring falls to a jump on the beat, and its bellbronze rings on every hit, striking the enemies beside your target (Tolling). The smeltery casts iron tools (the plain baseline), cheap, heavy cast-iron plate and slimesteel whose overslime grows back.",
@@ -37,7 +49,18 @@
         "tconstruct:modifiers"
       ],
       "status": "built",
-      "notes": "Also Act 1: the longbow, heavy tools, black-powder guns, Apotheosis affixes and gems. The Tolling hammer head trophy is #543."
+      "notes": "Also Act 1: the longbow, heavy tools, black-powder guns, Apotheosis affixes and gems. The Tolling hammer head trophy is #543.",
+      "gear": {
+        "climb": {
+          "head": "iron",
+          "plate": "cast iron"
+        },
+        "sidegrades": [
+          "bellbronze",
+          "slimesteel"
+        ],
+        "parts": {}
+      }
     },
     "2": {
       "verb": "Choose a head for the foe: silver banes the undead, a lead head's mass throws a foe back, rose gold brings luck on drops, an emerald adds its modifier, and a gold trim on any armour keeps piglins calm.",
@@ -71,7 +94,20 @@
           "issue": "#1517",
           "notes": "The roster and each gem's verb are in gems.md."
         }
-      ]
+      ],
+      "gear": {
+        "climb": {},
+        "sidegrades": [
+          "silver",
+          "lead",
+          "rose gold"
+        ],
+        "parts": {
+          "emerald": "socket: its modifier",
+          "gold": "trim: the piglin trim",
+          "corundum": "socket: Apotheosis gems"
+        }
+      }
     },
     "3": {
       "verb": "Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight.",
@@ -104,18 +140,30 @@
           ],
           "status": "built"
         }
-      ]
+      ],
+      "gear": {
+        "climb": {
+          "head": "bronze"
+        },
+        "sidegrades": [
+          "amethyst bronze",
+          "verdigris alloy",
+          "heavyweight"
+        ],
+        "parts": {
+          "amethyst": "ingredient: the broadhead's grit",
+          "verdigris": "ingredient: verdigris alloy's"
+        }
+      }
     },
     "4": {
-      "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manasteel pays its wear from carried mana, ironwood roots you, steeleaf tends the garden.",
+      "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes the Undergarden's creatures, and an ironwood handle shares its durability with the other tools you carry.",
       "materials": [
         "steel",
         "scorchsteel",
         "froststeel",
         "utherium",
-        "manasteel",
         "ironwood",
-        "steeleaf",
         "obsidian",
         "ichor slime"
       ],
@@ -129,37 +177,33 @@
         "tconstruct:slime_islands"
       ],
       "status": "built",
-      "notes": "Ironwood's and steeleaf's verbs are the material-roles settlement (#404). Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act. Ichor slime, from the blood slime island on the Nether ceiling, is Tinkers' own: Godspeed, and arrowheads that Rebound and Bounce (C3).",
-      "also": [
-        {
-          "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
-          "materials": [
-            "abyssal amethyst"
-          ],
-          "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
-          "by": [
-            "exile_tinkers:modifiers",
-            "aquamirae:ice_maze"
-          ],
-          "status": "built"
+      "notes": "Gear cap (#2482): steel and ironwood climb, three sidegrades. Moved to their own pillars: steeleaf's Harvest (Settle 4), abyssal amethyst's sight (Explore 4), manasteel (Magic 4). Ichor slime is the force modifiers' reagent only (default, DESIGN-CALLS). Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act.",
+      "gear": {
+        "climb": {
+          "head": "steel",
+          "handle": "ironwood"
+        },
+        "sidegrades": [
+          "scorchsteel",
+          "froststeel",
+          "utherium"
+        ],
+        "parts": {
+          "obsidian": "trim: the obsidian-faced shield's facing",
+          "ichor slime": "reagent: Tinkers' force modifiers"
         }
-      ]
+      }
     },
     "5": {
-      "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at home in the Undergarden, and cinderite, the Slag Regent's metal, cuts Foundry stone faster than any other head. Netherite is an upgrade, never a tier.",
+      "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, and hepatizon plate hardens after each hit it takes. Netherite is an upgrade, never a tier.",
       "materials": [
         "cobalt",
         "manyullyn",
         "knightmetal",
         "hepatizon",
-        "zanite",
-        "forgotten metal",
         "netherite",
-        "queen's slime",
-        "fiery",
         "skyroot",
-        "nethersteel",
-        "cinderite"
+        "nethersteel"
       ],
       "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
       "by": [
@@ -173,7 +217,7 @@
         "createbigcannons:artillery"
       ],
       "status": "built",
-      "notes": "Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404, Tinkers' own traits). Fiery sets alight, queen's slime and cinderslime regrow overslime, skyroot gives the lightest handles, nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543.",
+      "notes": "Gear cap (#2482): cobalt, hepatizon and skyroot climb, two sidegrades. Moved to their own pillars: cinderite's Slagcutter (Make 5), zanite's Cling and sea serpent scale's swimming (Move 5). Defaults (DESIGN-CALLS): forgotten metal folds into utherium, queen's slime and fiery are cut, dragon bone and scale open at Act 8. Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404). Nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543.",
       "also": [
         {
           "verb": "Keep the proof: pyrium, found only in the Echo of Tyros's citadel vault and his drops, is cast into his statue and the disc \"Flame Still Burns\". It makes no gear.",
@@ -186,46 +230,56 @@
           ],
           "status": "built"
         }
-      ]
+      ],
+      "gear": {
+        "climb": {
+          "head": "cobalt",
+          "plate": "hepatizon",
+          "handle": "skyroot"
+        },
+        "sidegrades": [
+          "manyullyn",
+          "knightmetal"
+        ],
+        "parts": {
+          "netherite": "upgrade: the Tinkers netherite modifier, never a head or armour (C7)",
+          "nethersteel": "not gear: cannon barrels",
+          "pyrium": "not gear: the Echo of Tyros's proof"
+        }
+      }
     },
     "6": {
-      "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier.",
+      "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite heads throw a foe skyward, resonarium plating takes the Warden's sonic boom down a fifth per piece, and the Dread Lich's gravewax and the Dread Queen's dreadvelvet come from their fights.",
       "materials": [
         "echo shard",
         "gravitite",
-        "terrasteel",
-        "elementium"
+        "resonarium",
+        "gravewax",
+        "dreadvelvet"
       ],
       "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
       "by": [
         "minecraft:bosses",
-        "botania:elven",
         "aether:materials",
-        "tconstruct:modifiers"
+        "tconstruct:modifiers",
+        "exile_tinkers:modifiers",
+        "deeperdarker:otherside"
       ],
-      "status": "built",
-      "issue": "#1073",
-      "notes": "Built beside it: gravitite's Uplift, terrasteel's Terra Beam and elementium's Pixie Kin (#633, #766). The Warden's rework is #562; the Sculk tine trophy #543.",
-      "also": [
-        {
-          "verb": "Fit out for the dark below: shadow silk armour shrouds you from mobs in the dark (Shrouded), a sculk bone helmet lights moving creatures before you strike (Echolocation), resonarium plating takes the Warden's sonic boom down a fifth per piece (Sonic Ward), corrodent teeth make arrows bore through stone (Burrowing), and a soul crystal keeps a Soulbound tool with you through death.",
-          "materials": [
-            "shadow silk",
-            "sculk bone",
-            "resonarium",
-            "corrodent teeth",
-            "soul crystal"
-          ],
-          "gate": "the Forlorn Hollows and the Otherside; the Tinker's worktable; Tailoring 38 for shadow silk",
-          "by": [
-            "exile_tinkers:modifiers",
-            "tconstruct:modifiers",
-            "alexscaves:creatures",
-            "deeperdarker:otherside"
-          ],
-          "status": "built"
-        }
-      ]
+      "status": "wired",
+      "issue": "#2536",
+      "notes": "Gear cap (#2482): gravitite and resonarium climb, three sidegrades. Moved to their own pillars: terrasteel and elementium (Magic 6, default), sculk bone's Echolocation and corrodent teeth's Burrowing (Explore 6), soul crystal's Soulbound (Survive 6). Shadow silk is cut (default). The Warden's rework is #562; the Sculk tine trophy #543. Gravewax and dreadvelvet are #2536 and #2537.",
+      "gear": {
+        "climb": {
+          "head": "gravitite",
+          "plate": "resonarium"
+        },
+        "sidegrades": [
+          "echo shard",
+          "gravewax",
+          "dreadvelvet"
+        ],
+        "parts": {}
+      }
     },
     "7": {
       "verb": "Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering.",
@@ -242,7 +296,18 @@
       ],
       "status": "built",
       "issue": "#934",
-      "notes": "Adamant is a Tinkers material with Hardbite (7e1af84c); starsteel is one with Resonant (#934, 6 Dec 2026): 720 mB of molten steel cast over a Nether Star in a basin makes eight ingots, and a full swing spends 10 mana for a half-damage echo as magic, through armour (exile_tinkers ResonantModifier, ResonantGameTest). Withering from the skull is #928 (the modifier exists). The Stone warden construct and Storm coil sentry are #629 and #543; wireless resupply #543."
+      "notes": "Adamant is a Tinkers material with Hardbite (7e1af84c); starsteel is one with Resonant (#934, 6 Dec 2026): 720 mB of molten steel cast over a Nether Star in a basin makes eight ingots, and a full swing spends 10 mana for a half-damage echo as magic, through armour (exile_tinkers ResonantModifier, ResonantGameTest). Withering from the skull is #928 (the modifier exists). The Stone warden construct and Storm coil sentry are #629 and #543; wireless resupply #543.",
+      "gear": {
+        "climb": {
+          "head": "starsteel"
+        },
+        "sidegrades": [
+          "adamant"
+        ],
+        "parts": {
+          "diamond": "ingredient: adamant's"
+        }
+      }
     },
     "8": {
       "verb": "Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights.",
@@ -270,8 +335,33 @@
             "tconstruct:tools"
           ],
           "status": "built"
+        },
+        {
+          "verb": "Hunt the dragon: dragon bone heads strike dragons harder (Dragonbane, the Ender Dragon among them), and dragon scale plating turns fire and magic aside (Dragonhide).",
+          "materials": [
+            "dragon bone",
+            "dragon scale"
+          ],
+          "gate": "an Ice and Fire dragon's bones and scales, worked after the Ender Dragon",
+          "by": [
+            "tconstruct:tools"
+          ],
+          "status": "wired",
+          "issue": "#2496",
+          "notes": "Opened at Act 5 until #2482's cap moved them here (default, DESIGN-CALLS); the in-game gate is #2496."
         }
-      ]
+      ],
+      "gear": {
+        "climb": {
+          "head": "enderite"
+        },
+        "sidegrades": [
+          "ender slime",
+          "dragon bone",
+          "dragon scale"
+        ],
+        "parts": {}
+      }
     },
     "9": {
       "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms.",
@@ -298,14 +388,27 @@
           "notes": "Act 9's own boss by Ian's card, 2026-12-05 (docs/bosses/ages.md, docs/bosses/26-selenarch.md)."
         }
       ],
-      "notes": "The new trio replaced the Loom, Walker and Abbot on 2026-12-03 (Ian's cards; plans docs/bosses/13-15). The metals as Tinkers materials are #934 (C8 folds drill carbide into tungsten and gunmetal into nethersteel); the trophies (Sapper's jaw, Wrecking ball, Harrier's talon) #543. CelesTech's combat drones are Summoning's Act 9 tool."
+      "notes": "The new trio replaced the Loom, Walker and Abbot on 2026-12-03 (Ian's cards; plans docs/bosses/13-15). The metals as Tinkers materials are #934 (C8 folds drill carbide into tungsten and gunmetal into nethersteel); the trophies (Sapper's jaw, Wrecking ball, Harrier's talon) #543. CelesTech's combat drones are Summoning's Act 9 tool.",
+      "gear": {
+        "climb": {
+          "head": "drill carbide"
+        },
+        "sidegrades": [
+          "Moonhorn"
+        ],
+        "parts": {
+          "engine bronze": "folded: into tungsten (C8)",
+          "gunmetal": "folded: into nethersteel (C8)"
+        }
+      }
     },
     "10": {
       "verb": "Take the Reaches' keeper halls (no mid-bosses, no citadel shields): the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir each guard a key for the Stellar Cannon; Tensium stores a strike for the next swing, Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
       "materials": [
         "tensium",
         "fulgurium",
-        "nullium"
+        "nullium",
+        "infinity"
       ],
       "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
       "by": [
@@ -314,7 +417,18 @@
       ],
       "status": "designed",
       "issue": "#564",
-      "notes": "The Hollow Star, the Echoes and the Archon are #565; the Reach trophies (Escapement plate, Wyrm core, Tyrant's coil, Choir prism) #543. Mid-bosses (Governor, Annealer, Capacitor, Occultor) and citadel shields cut under #2286."
+      "notes": "The Hollow Star, the Echoes and the Archon are #565; the Reach trophies (Escapement plate, Wyrm core, Tyrant's coil, Choir prism) #543. Mid-bosses (Governor, Annealer, Capacitor, Occultor) and citadel shields cut under #2286.",
+      "gear": {
+        "climb": {
+          "head": "nullium"
+        },
+        "sidegrades": [
+          "tensium",
+          "fulgurium",
+          "infinity"
+        ],
+        "parts": {}
+      }
     }
   }
 }

@@ -20,28 +20,16 @@
     },
     "I": {
       "tag": "c:plates/iron"
-    },
-    "N": {
-      "item": "alexscaves:scarlet_neodymium_ingot"
-    },
-    "Z": {
-      "item": "alexscaves:azure_neodymium_ingot"
     }
   },
   "pattern": [
     " GAG ",
-    " NSZ ",
+    " SRS ",
     "ISRSI",
     " ICI "
   ],
   "result": {
     "id": "createaddition:electric_motor",
     "count": 1
-  },
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "alexscaves"
-    }
-  ]
+  }
 }

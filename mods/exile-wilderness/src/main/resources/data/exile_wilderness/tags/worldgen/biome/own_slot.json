@@ -44,6 +44,12 @@
     "exile_wilderness:grove_of_einhar",
     "exile_wilderness:krummholz",
     "exile_wilderness:alpine_tundra",
-    "exile_wilderness:summit_scree"
+    "exile_wilderness:summit_scree",
+    "exile_wilderness:burnt_wood",
+    "exile_wilderness:windthrow",
+    "exile_wilderness:bluebell_wood",
+    "exile_wilderness:sphagnum_hollow",
+    "exile_wilderness:wildflower_sward",
+    "exile_wilderness:berry_heath"
   ]
 }

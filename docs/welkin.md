@@ -304,20 +304,23 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - **Climb** a piercing mountain. ParCool helps; the last stretch is steep.
 - **Fly**: a jetpack, an elytra, a paraglider on a strong updraft. Crossing keeps your speed.
 - **Build** a tower to 293 and go on from the packed-snow pad.
-- **Airships dock, they don't cross**: see Gotchas (#1607).
+- **Airships** fly through with their crew (#1607): see Gotchas.
 
 ## Gotchas
 
 - Crossing is still a dimension change: sounds and music stop, and with a shader pack on Iris rebuilds its pipeline, a
   freeze of a few seconds (#1611). Not yet seen in a client (#1609).
-- **Ships and contraptions stay below the deck, by decision (#1607, 2026-12-10).** A Sable sub-level is not an
-  entity: it lives in a plot of the level it was assembled in, and nothing in `SkyCrossing` (which moves entities)
-  can carry it. Create has no cross-dimension contraption move, and tagged entity types
-  (`exile_wilderness:below_the_clouds`) never cross. Moving a plot whole between levels would mean re-homing every
-  block, block entity and passenger on Sable's side; we do not own that, so we do not fork it. A ship rising into
-  the deck stays in the overworld (build limit 320); players who leave it cross alone. The road for a base is
-  **docking**: bring the ship to a mountain's cloud line, then climb, glide or jet up from its deck, and build the
-  Welkin base from a packed-snow pad. Revisit only if Sable ships a level-to-level sub-level move.
+- **Ships fly through the deck (Ian's call, #1607, 2026-12-11; built uncompiled, exile-compat `sable/ShipCrossing`).**
+  A Sable sub-level is not an entity, so `SkyCrossing` can't carry it. A ship whose pose rises to 293 in the overworld
+  moves whole into the Welkin, and one that sinks below 290 there comes back, at the same x, y and z, keeping its speed
+  and the players aboard. The move is Sable's own `/sable clone`: plot saved, a sub-level allocated in the far level,
+  the plot loaded into it, the old one removed. **The height:** a ship's blocks are stored in its plot at the height
+  it was assembled, and the Welkin holds nothing under its floor (272). Sable saves a plot's sections by index, not
+  height, so loaded into the Welkin they land 336 higher (the two floors' difference), above 272; block entities and
+  the rotation point move by the same amount (`PlotShift`), so the ship stays where it is in the world. Scheduled block
+  ticks are dropped. A ship whose Welkin plot reaches past the overworld's top section (built above y 655 there) stays
+  up. Players aboard near the deck carry the scoreboard tag `exile_wilderness.aboard`, and `SkyCrossing` leaves them to
+  the ship. GameTests: `ShipCrossingGameTest`. Not yet seen in a client.
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
 - Blocks placed in the band both worlds hold (272 to 320) are not mirrored; only the crossing pad carries anything

@@ -73,6 +73,8 @@ public enum RoomType {
     BELL_TOWER, SCRIPTORIUM(STUDY), PRESS_HOUSE(FARMHOUSE),
     // Ian's pick from the rest (2026-12-11, #3217); the bathhouse already here reads a hamam or onsen too
     MESS_HALL(DINING_ROOM), FISHERS_HUT(FARMHOUSE),
+    /** A room of mounted trophies (Hunting's Hunting Lodge perk, #1818). Counts as a museum for a town. */
+    HUNTING_LODGE(MUSEUM),
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

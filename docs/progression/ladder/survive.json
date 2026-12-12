@@ -111,7 +111,22 @@
       ],
       "status": "built",
       "issue": "#1079",
-      "notes": "Ian, 2026-12-06: sculk muffling and its ear-cups cut (hazards only where they earn their place); the cell is the Otherside's own hazards, as Deeper and Darker ships them."
+      "notes": "Ian, 2026-12-06: sculk muffling and its ear-cups cut (hazards only where they earn their place); the cell is the Otherside's own hazards, as Deeper and Darker ships them.",
+      "also": [
+        {
+          "verb": "Keep your tools through death: a soul crystal makes a tool Soulbound.",
+          "materials": [
+            "soul crystal"
+          ],
+          "gate": "the Otherside's soul crystals",
+          "by": [
+            "tconstruct:modifiers",
+            "deeperdarker:otherside"
+          ],
+          "status": "built",
+          "notes": "Moved from Fight 6 by #2482's gear cap."
+        }
+      ]
     },
     "7": {
       "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",
@@ -126,7 +141,8 @@
     "8": {
       "verb": "Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it.",
       "materials": [
-        "lead"
+        "lead",
+        "radon"
       ],
       "gate": "The Ender Dragon; uranium and the reactor",
       "by": [

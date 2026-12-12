@@ -66,6 +66,9 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.dissonance.Harmonizers.register(modBus); // tunes sour ground back (#3005)
         com.cybersicilian.exile_frontier.dissonance.SourGround.register(modBus); // the sour ground and its spread (#3003)
         com.cybersicilian.exile_frontier.dissonance.SourWilds.register(modBus); // spires, glassed trees, rifts, swell vents, tuning posts
+        com.cybersicilian.exile_frontier.dissonance.SourVeins.register(modBus); // the chasms' blood-ruby lining and the hive crust below
+        com.cybersicilian.exile_frontier.dissonance.SourChasms.register(modBus); // the deep chasms and their arteries (structure)
+        com.cybersicilian.exile_frontier.starwake.StarwakeGround.register(modBus); // Act 8's alien counter-biome (#2288)
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
@@ -83,6 +86,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.reach.GlassmeltGameTest.class); // Glassmelt Reach (#3301)
             e.register(com.cybersicilian.exile_frontier.reach.StillworkGameTest.class); // Stillwork Reach (#3302)
             e.register(com.cybersicilian.exile_frontier.reach.BrokenWorldGameTest.class); // Act 10 broken world (#2379)
+            e.register(com.cybersicilian.exile_frontier.starwake.StarwakeSpreadGameTest.class); // Act 8 Starwake overwrite (#2288)
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);

@@ -1,0 +1,95 @@
+{
+  "_comment": "The Hush (invasion 7, Act 6, #557; docs/invasions-and-defense.md row 7): after the Warden falls, blind Otherside listeners march on the loudest block in town (a running Create machine, a bell, a fight; target: loudest). Deeper and Darker's shattered, sculk centipedes and snappers, led on the last wave by The Listener (a Stalker). Answers: quiet machines with dampers, or draw the pack into a killing ground by ringing an alarm bell or loosing a Trapper's lure arrow.",
+  "name": "The Hush",
+  "requires": [
+    "deeperdarker"
+  ],
+  "unlock": "killed/minecraft:warden",
+  "when": "night",
+  "target": "loudest",
+  "min_tier": 0,
+  "chance": 0.14,
+  "cooldown_days": 10,
+  "leader": {
+    "entity": "deeperdarker:stalker",
+    "name": "The Listener",
+    "health": 2,
+    "points": 12
+  },
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "deeperdarker:shattered",
+          "count": 4,
+          "points": 2
+        },
+        {
+          "entity": "deeperdarker:sculk_snapper",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "deeperdarker:shattered",
+          "count": 5,
+          "points": 2
+        },
+        {
+          "entity": "deeperdarker:sculk_centipede",
+          "count": 2,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "deeperdarker:sculk_snapper",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "deeperdarker:shattered",
+          "count": 6,
+          "points": 2
+        },
+        {
+          "entity": "deeperdarker:sculk_centipede",
+          "count": 3,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "deeperdarker:shattered",
+          "count": 2,
+          "points": 3,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "deeperdarker:shattered",
+          "count": 6,
+          "points": 2
+        },
+        {
+          "entity": "deeperdarker:sculk_centipede",
+          "count": 3,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "deeperdarker:shattered",
+          "count": 3,
+          "points": 3,
+          "role": "breacher"
+        }
+      ]
+    }
+  ]
+}

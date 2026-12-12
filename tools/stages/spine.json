@@ -2166,7 +2166,7 @@
     "title": "Pass the Sealed Gate",
     "ways": [
      {
-      "new": "Sealed Gate guardian (#2849)"
+      "ref": "ender_dragon/gate_open"
      }
     ]
    },

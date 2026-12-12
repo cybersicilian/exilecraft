@@ -1,0 +1,18 @@
+{
+  "_comment": "Green fairies (#3406): old-growth and deep woods, oak pastures, coppices, and redwood groves; out of the Dissonance.",
+  "replace": false,
+  "values": [
+    "minecraft:old_growth_birch_forest",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    { "id": "terralith:lush_valley", "required": false },
+    { "id": "terralith:forested_highlands", "required": false },
+    { "id": "terralith:birch_taiga", "required": false },
+    { "id": "exile_wilderness:grove_of_einhar", "required": false },
+    { "id": "exile_wilderness:hazel_coppice", "required": false },
+    { "id": "exile_wilderness:gall_oak_pasture", "required": false },
+    { "id": "exile_wilderness:redwood_grove", "required": false }
+  ]
+}

@@ -68,7 +68,6 @@ public final class RiftStabilizer implements FormedBehaviour {
         Optional<Reach> reach = rift(m, level);
         if (reach.isEmpty()) {
             Cue.no(sp, hit.getBlockPos(), Why.MISSING);
-            sp.displayClientMessage(Component.translatable("exile_frontier.rift_stabilizer.no_rift"), true);
             return ItemInteractionResult.CONSUME;
         }
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CROSS_FE)) {

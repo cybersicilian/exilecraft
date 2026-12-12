@@ -7,7 +7,9 @@
     "minecraft:cold_ocean",
     "minecraft:deep_cold_ocean",
     "minecraft:deep_frozen_ocean",
-    "minecraft:frozen_ocean"
+    "minecraft:frozen_ocean",
+    "exile_wilderness:shoals",
+    "exile_wilderness:ice_shelf"
   ],
   "drops": "minecraft:entities/salmon",
   "lore": "exile_core.bestiary.minecraft.salmon.lore",

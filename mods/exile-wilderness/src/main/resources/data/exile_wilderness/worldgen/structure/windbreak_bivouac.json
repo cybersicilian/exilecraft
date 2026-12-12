@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "windbreak_bivouac",
+  "biomes": "#exile_wilderness:has_structure/windbreak_bivouac",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

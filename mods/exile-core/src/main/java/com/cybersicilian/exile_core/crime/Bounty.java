@@ -71,8 +71,6 @@ public final class Bounty {
         if (level.getServer().getPlayerList().getPlayer(foe.getPersistentData().getUUID(HUNTER)) instanceof ServerPlayer p
                 && CrimeActs.level(p, "bounty_hunting") >= TRAIL) {
             Cue.mark(p, camp);
-            p.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                    foe.getName().getString() + " fled toward " + camp.getX() + ", " + camp.getZ() + "."), true);
         }
     }
 }

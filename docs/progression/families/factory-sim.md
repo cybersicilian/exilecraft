@@ -281,8 +281,10 @@ checked with `ModList`), so the pack runs the same without it.
   (MineTorio's biter voice, low). Client only, from the entities the client already tracks (`raids/Dread`,
   `raids/client/DreadClient`); nests' guards count too, so a hive is felt before it is seen.
 - **Nests creep.** Exile Core's pollution step finds MineTorio's biter spawners in the block entity pass it already
-  makes and, per nest and 30 s step, blights 3 random columns within 10 blocks (leaves wither by the withering table,
-  grass and moss to coarse dirt, plants to dead bushes), and about once in 20 minutes founds a new spawner 20 blocks
+  makes and, per nest and 30 s step, blights 3 random columns within 10 blocks (leaves wither by the withering table;
+  biters come from the Dissonance, so the spawner row's own `blights` sour the ground to Exile Frontier's sour turf,
+  soil and stone as `sours_to.json` does and clear the plants on it, and without Frontier the global rows turn grass
+  and moss to coarse dirt; DESIGN-CALLS 2026-12-12), and about once in 20 minutes founds a new spawner 20 blocks
   toward the strongest polluter within 8 chunks, bending up to 30 degrees off the line. It halts 48 blocks short of
   the polluter (nests besiege a factory, never found inside it), and never within 3000 of spawn, 32 of a player,
   8 of a nest, or past 6 nests within 48 blocks. The `nests` and `blights` rows of

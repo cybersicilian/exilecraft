@@ -1,0 +1,56 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.EatingPerks;
+import com.cybersicilian.exile_core.implant.CyberneticsPerks;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Odd-jobs perk verbs wired in #1821: Vampire, Digging, Dyeing, Eating, Clumsiness, and Cybernetics. */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class OddJobsWaveGameTest {
+    private OddJobsWaveGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void colourfastAndCamouflageMatchRules(GameTestHelper h) {
+        ItemStack tunic = new ItemStack(Items.LEATHER_CHESTPLATE);
+        h.assertFalse(DyePerks.isColourfast(tunic), "Fresh tunic should not be colourfast");
+        DyePerks.stampColourfast(tunic, 0x3B7A28);
+        h.assertTrue(DyePerks.isColourfast(tunic), "Stamped tunic should read as colourfast");
+        h.assertTrue(DyePerks.matchesBiome(0x3B7A28, 0.7f), "Forest green should match temperate biome");
+        h.assertTrue(DyePerks.matchesBiome(0xE8F0FF, 0.0f), "Pale ice should match cold biome");
+        h.assertTrue(DyePerks.matchesBiome(0xD8A850, 2.0f), "Sand gold should match hot biome");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void eatingLeftoversAndCyberneticsHelpers(GameTestHelper h) {
+        ItemStack stew = new ItemStack(Items.MUSHROOM_STEW);
+        h.assertFalse(EatingPerks.isLeftover(stew), "Fresh stew should not be a leftover");
+        CustomData.update(DataComponents.CUSTOM_DATA, stew, tag -> tag.putBoolean(EatingPerks.LEFTOVER_KEY, true));
+        h.assertTrue(EatingPerks.isLeftover(stew), "Marked stew should read as leftover");
+        h.assertFalse(CyberneticsPerks.isTerminal(Blocks.STONE.defaultBlockState()),
+                "Stone should not count as a terminal");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void affinityAndHelmHelpers(GameTestHelper h) {
+        h.assertFalse(SkinPerks.isAcid(new ItemStack(Items.WATER_BUCKET)), "Water bucket must not count as acid");
+        var boat = new net.minecraft.world.entity.vehicle.Boat(h.getLevel(), 0, 0, 0);
+        boat.setYRot(90F);
+        boat.setDeltaMovement(0, 0, 0.5);
+        HelmPerks.carveIce(boat);
+        h.assertTrue(boat.getDeltaMovement().x < -0.45 && Math.abs(boat.getDeltaMovement().z) < 0.05,
+                "Ice Run should align boat velocity along facing vector");
+        h.succeed();
+    }
+}

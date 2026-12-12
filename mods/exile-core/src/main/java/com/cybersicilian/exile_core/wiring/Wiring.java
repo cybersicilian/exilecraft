@@ -74,6 +74,42 @@ public final class Wiring {
     public static final Supplier<BlockEntityType<WireBundleBlockEntity>> SIGNAL_BUNDLE_BE = BLOCK_ENTITIES.register("signal_bundle",
             () -> BlockEntityType.Builder.of(WireBundleBlockEntity::signalTile, SIGNAL_BUNDLE.get()).build(null));
 
+    /**
+     * An actuated block stepped aside (#3388, wiring S2): passable and see-through while its wire is lit
+     * ({@link Actuators}). No item; the actuator sets blocks up for it.
+     */
+    public static final DeferredBlock<ActuatedBlock> ACTUATED = BLOCKS.registerBlock("actuated_block", ActuatedBlock::new,
+            BlockBehaviour.Properties.of().strength(0.5f).noOcclusion().noCollission().noLootTable()
+                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false));
+    public static final Supplier<BlockEntityType<ActuatedBlockEntity>> ACTUATED_BE = BLOCK_ENTITIES.register("actuated_block",
+            () -> BlockEntityType.Builder.of(ActuatedBlockEntity::new, ACTUATED.get()).build(null));
+    public static final DeferredItem<ActuatorItem> ACTUATOR = ITEMS.register("actuator", () -> new ActuatorItem(new Item.Properties()));
+
+    /** Terraria's timers (#3388): a half-second pulse every 1, 3 or 5 seconds while switched on. */
+    public static final DeferredBlock<TimerBlock> TIMER_1S = timer("timer_1s", 20);
+    public static final DeferredBlock<TimerBlock> TIMER_3S = timer("timer_3s", 60);
+    public static final DeferredBlock<TimerBlock> TIMER_5S = timer("timer_5s", 100);
+    public static final DeferredItem<BlockItem> TIMER_1S_ITEM = ITEMS.registerSimpleBlockItem(TIMER_1S);
+    public static final DeferredItem<BlockItem> TIMER_3S_ITEM = ITEMS.registerSimpleBlockItem(TIMER_3S);
+    public static final DeferredItem<BlockItem> TIMER_5S_ITEM = ITEMS.registerSimpleBlockItem(TIMER_5S);
+
+    /** Terraria's logic gates and their lamps (#3408): lamps stacked on a gate are its inputs. */
+    public static final Map<GateLogic, DeferredBlock<LogicGateBlock>> GATES = new EnumMap<>(GateLogic.class);
+    public static final Map<GateLogic, DeferredItem<BlockItem>> GATE_ITEMS = new EnumMap<>(GateLogic.class);
+    public static final DeferredBlock<GateLampBlock> GATE_LAMP = lamp("logic_gate_lamp", false);
+    public static final DeferredBlock<GateLampBlock> FAULTY_GATE_LAMP = lamp("faulty_logic_gate_lamp", true);
+    public static final DeferredItem<BlockItem> GATE_LAMP_ITEM = ITEMS.registerSimpleBlockItem(GATE_LAMP);
+    public static final DeferredItem<BlockItem> FAULTY_GATE_LAMP_ITEM = ITEMS.registerSimpleBlockItem(FAULTY_GATE_LAMP);
+
+    static {
+        for (GateLogic g : GateLogic.values()) {
+            DeferredBlock<LogicGateBlock> b = BLOCKS.registerBlock(g.path(), p -> new LogicGateBlock(p, g),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5f).sound(SoundType.STONE));
+            GATES.put(g, b);
+            GATE_ITEMS.put(g, ITEMS.registerSimpleBlockItem(b));
+        }
+    }
+
     /** The breaker on an FE line (#1117): trips on a steady overload until a player throws it back. */
     public static final DeferredBlock<BreakerBlock> BREAKER = BLOCKS.registerBlock("breaker", BreakerBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6f).sound(SoundType.METAL)
@@ -109,6 +145,16 @@ public final class Wiring {
 
     private Wiring() {}
 
+    private static DeferredBlock<GateLampBlock> lamp(String path, boolean faulty) {
+        return BLOCKS.registerBlock(path, p -> new GateLampBlock(p, faulty), BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                .strength(0.3f).sound(SoundType.GLASS).lightLevel(s -> s.getValue(GateLampBlock.LIT) ? 10 : 0));
+    }
+
+    private static DeferredBlock<TimerBlock> timer(String path, int period) {
+        return BLOCKS.registerBlock(path, p -> new TimerBlock(p, period), BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                .strength(0.5f).sound(SoundType.STONE).noOcclusion());
+    }
+
     public static Item wire(WireColour c) { return WIRES.get(c).get(); }
 
     /** Colour {@code c}'s signal wire ({@code signal}) or energy wire. */
@@ -133,6 +179,7 @@ public final class Wiring {
         modBus.addListener(Wiring::creativeTabs);
         NeoForge.EVENT_BUS.addListener(WireWrench::onUse);
         NeoForge.EVENT_BUS.addListener(WireCutters::onUse);   // strands come out with the wire cutters (#2690)
+        NeoForge.EVENT_BUS.addListener(Actuators::onBreak);   // an actuated block drops its actuator (#3388)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.wiring.client.WiringClient.init(modBus);
     }
 
@@ -142,6 +189,13 @@ public final class Wiring {
             SIGNAL_WIRES.values().forEach(e::accept);
             FACADES.values().forEach(e::accept);
             e.accept(BREAKER_ITEM);
+            e.accept(ACTUATOR);
+            e.accept(TIMER_1S_ITEM);
+            e.accept(TIMER_3S_ITEM);
+            e.accept(TIMER_5S_ITEM);
+            GATE_ITEMS.values().forEach(e::accept);
+            e.accept(GATE_LAMP_ITEM);
+            e.accept(FAULTY_GATE_LAMP_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             e.accept(BINDER_COMPOSITE);
             e.accept(BINDER);

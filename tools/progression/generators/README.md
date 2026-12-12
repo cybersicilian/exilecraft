@@ -22,15 +22,12 @@ alone; `--check` writes nothing and fails when the CSV has drifted. `check_folde
 
 | generator | ledger |
 |---|---|
-| `ars/ars_ledger.py` | `ars.csv`'s Ars Nouveau rows (the add-ons' rows are `_waves/fit_wave3_mods_a.py`'s and keep their bytes) |
-| `botania/botania_ledger.py` | `botania.csv` |
-| `frameworks/ledger.py` | `frameworks.csv` |
-| `magic/magic_ledger.py` | `magic.csv` |
-| `quark/ledger.py` | `quark.csv` |
 | `twilight/gen_ledger.py` | `twilight.csv` (needs the content index for TF's names: `--index DIR`) |
-| `vitae/vitae_ledger.py` | `vitae.csv` |
 
 ## Retired: the output is kept by hand (#1293)
+
+On 11 Dec the six family ledgers that were still folded (ars, botania, frameworks, magic, quark, vitae) joined them:
+every one had been hand-edited since 7 Dec without the edit being folded back, so `check_folded.sh` failed in CI (#3390).
 
 On 30 Nov every family script was run on a scratch checkout against the sweep's content index. These no longer reproduce
 what is committed (or no longer run as written), so a run would undo later edits: the ledgers, the data pack files and
@@ -47,10 +44,10 @@ nature.csv), `gear/gen_ledger.py` (60+/338-), `ars/ars_gen.py` (rewrote 21 Ars d
 |---|---|
 | `_waves/` | `fit_wave3_mods_a.py`, `fit_wave3_mods_b.py`, `fit_wave_1129d.py`, `fit_wave_1129f.py`, `fit_wave_1130_propulsion.py` |
 | `aether/` | `gen_aether.py` |
-| `ars/` | `ars_gen.py` |
+| `ars/` | `ars_gen.py`, `ars_ledger.py` (retired 11 Dec: the CSV was hand-edited since, #3390) |
 | `automata/` | `gen_modulargolems.py` |
 | `bosses/` | `gen_ledger.py` (retired 29 Nov; `--force`), `fit_dungeons_and_taverns.py`, `gen_loot.py`, `gen_recipes.py`, `legendary_monsters.py` |
-| `botania/` | `botania_gen.py` |
+| `botania/` | `botania_gen.py`, `botania_ledger.py` (retired 11 Dec, #3390) |
 | `brewing/` | `brewing_gen.py` |
 | `computers/` | `computers_gen.py` |
 | `create-core/` | `gen_core.py`, `gen_dp.py`, `gen_ledger.py`, `gen_ledger2.py`, `wave2.py`, `wave3.py`, `wave3b.py` |
@@ -58,25 +55,26 @@ nature.csv), `gear/gen_ledger.py` (60+/338-), `ars/ars_gen.py` (rewrote 21 Ars d
 | `decor/` | `gen_decor.py`, `gen_looks.py`, `gen_macaws.py`, `gen_roofing_stone.py` |
 | `depths/` | `gen_depths.py` |
 | `fauna/` | `gen.py`, `gen_fauna.py`, `spawns.py` |
+| `frameworks/` | `ledger.py` (retired 11 Dec, #3390) |
 | `food/` | `build_food.py`, `build_food_delights.py`, `fit_fruits_delight.py`, `fit_goetydelight.py`, `fit_kitchen_mods.py`, `fit_rusticdelight.py`, `fit_ube_miners_incubation.py`, `gen_culturaldelights.py`, `ledger_culturaldelights.py` |
 | `gear/` | `gen_ledger.py`, `gen_gear.py`, `wave2_ledger.py`, `wave3_ledger.py`, `wave3b.py`, `wave2_datapack.py`, `wave3_datapack.py` |
 | `goety/` | `gen_goety.py` |
 | `guns/` | `guns_gen.py` |
 | `late-tech/` | `gen.py` |
 | `letsdo/` | `gen_letsdo.py` |
-| `magic/` | `magic_gen.py`, `spellcraft_words.py` |
+| `magic/` | `magic_gen.py`, `spellcraft_words.py`, `magic_ledger.py` (retired 11 Dec, #3390) |
 | `materials/` | `gen.py`, `tags.py` |
 | `minetorio/` | `gen_minetorio.py` |
 | `nature/` | `nature_ledger.py`, `mystical_agriculture.py`, `nature_datapack.py` |
 | `nether/` | `gen_nether.py` |
 | `pastimes/` | `gen_small_families.py`, `ledger_small_families.py` |
-| `quark/` | `core.py`, `datapack.py` |
+| `quark/` | `core.py`, `datapack.py`, `ledger.py` (retired 11 Dec, #3390) |
 | `storage/` | `gen.py` |
 | `twilight/` | `gen_loot.py`, `gen_recipes.py` |
 | `undergarden/` | `gen_undergarden.py` |
 | `vanilla/` | `vanilla_ledger.py`, `act0_thinning.py`, `furnace_cut.py`, `redstone_electric.py`, `vanilla_loot.py`, `vanilla_recipes.py` |
 | `vehicles/` | `gen_dp.py` |
-| `vitae/` | `vitae_gen.py` |
+| `vitae/` | `vitae_gen.py`, `vitae_ledger.py` (retired 11 Dec, #3390) |
 | `warfare/` | `warfare_gen.py` |
 | `weathering/` | `gen_weave.py` |
 

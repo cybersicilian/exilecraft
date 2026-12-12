@@ -29,7 +29,10 @@ public record AlchemyRecipeCard(String mapId, List<AlchemyStep> steps, BrewKind 
     /** Ingredient ids and how many of each the card uses, in the order first added. */
     public Map<String, Integer> ingredients() {
         Map<String, Integer> out = new LinkedHashMap<>();
-        for (AlchemyStep s : steps) if (s instanceof AlchemyStep.Add a) out.merge(a.ingredient(), 1, Integer::sum);
+        for (AlchemyStep s : steps) {
+            if (s instanceof AlchemyStep.Add a) out.merge(a.ingredient(), 1, Integer::sum);
+            else if (s instanceof AlchemyStep.AddEssence ae) out.merge(ae.ingredient(), 1, Integer::sum);
+        }
         return out;
     }
 

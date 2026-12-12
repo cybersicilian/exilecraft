@@ -45,7 +45,8 @@ public final class HazardPerks {
     public static final String OVERLOAD = "grounding.overload", ARC = "grounding.arc",
             SPLASH_BACK = "corrosion.splash_back", PITTED = "corrosion.pitted",
             FORGED = "emberskin.forged", TRAILBLAZER = "emberskin.trailblazer",
-            VENOMOUS = "antivenom.venomous", WASH_IT_OFF = "afterglow.wash_it_off", HOT_TOUCH = "afterglow.hot_touch";
+            VENOMOUS = "antivenom.venomous", MILKING = "antivenom.milking",
+            WASH_IT_OFF = "afterglow.wash_it_off", HOT_TOUCH = "afterglow.hot_touch";
     static final double ARC_RANGE = 6, SPLASH_RANGE = 2, TRAIL_RANGE = 4;
     static final float SHARE = 0.5F;
     static final int PITTED_TICKS = 200, ARMOUR_BITE = 4, TRAIL_FIRE = 3, FORGED_FIRE = 4, HOT_PASS_SHARE = 10;
@@ -60,6 +61,7 @@ public final class HazardPerks {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, HazardPerks::onTaken);
         NeoForge.EVENT_BUS.addListener(HazardPerks::onHit);
         NeoForge.EVENT_BUS.addListener(HazardPerks::onTick);
+        NeoForge.EVENT_BUS.addListener(HazardPerks::onKill);
     }
 
     private static CompoundTag tag(ServerPlayer p) {
@@ -169,5 +171,24 @@ public final class HazardPerks {
             double dose = body.exposure(Sickness.RADIATION_SICKNESS);
             if (dose > 0) body.ease(Sickness.RADIATION_SICKNESS, dose, 0);
         }
+    }
+
+    /** Milking: killing a venomous beast drops a vial of its venom. */
+    private static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, MILKING)) return;
+        LivingEntity prey = e.getEntity();
+        if (!venomous(prey)) return;
+        ItemStack venom = net.minecraft.world.item.alchemy.PotionContents.createItemStack(
+                net.minecraft.world.item.Items.POTION, net.minecraft.world.item.alchemy.Potions.POISON);
+        prey.spawnAtLocation(venom);
+    }
+
+    static boolean venomous(LivingEntity e) {
+        if (e instanceof net.minecraft.world.entity.monster.Spider || e instanceof net.minecraft.world.entity.animal.Bee
+                || e instanceof net.minecraft.world.entity.animal.Pufferfish) return true;
+        String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
+        return path.contains("spider") || path.contains("viper") || path.contains("snake") || path.contains("scorpion")
+                || path.contains("venom") || path.contains("wasp") || path.contains("hornet") || path.contains("basilisk")
+                || path.contains("cockatrice");
     }
 }

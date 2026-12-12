@@ -60,7 +60,5 @@ public final class PreservePerks {
         food.set(ExileFood.STAMP.get(), new FoodStamp(today - goodFrom, s.grade(), s.cookLevel(), s.freshDays(), s.rotDays(), s.rots()));
         blade.hurtAndBreak(1, p, EquipmentSlot.OFFHAND);
         p.level().playSound(null, p.blockPosition(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.6f, 1.3f);
-        p.displayClientMessage(Component.translatableWithFallback("exile_core.preserving.cut_away",
-                "You trim the turned part away; the rest keeps."), true);
     }
 }

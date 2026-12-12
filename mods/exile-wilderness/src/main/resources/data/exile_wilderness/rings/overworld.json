@@ -80,6 +80,15 @@
     "sea_share": 0.35,
     "continents": ["tectonic:noise/raw_continents", "minecraft:overworld/continents"]
   },
+  "sub_biomes": [
+    {"_comment": "Sub-biomes (#1670, docs/biome-expansion.md 3f; world/rings/SubBiomes): blobs of size blocks across in squares of twice that, one blob in a square at chance, taking the columns of their parents the rings named. First row wins; each is own_slot and palette-only."},
+    {"biome": "exile_wilderness:berry_heath", "inside": ["minecraft:snowy_taiga", "minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga"], "size": 96, "chance": 0.3},
+    {"biome": "exile_wilderness:sphagnum_hollow", "inside": ["#minecraft:is_taiga"], "size": 64, "chance": 0.25},
+    {"biome": "exile_wilderness:bluebell_wood", "inside": ["exile_wilderness:hazel_coppice", "minecraft:forest", "minecraft:birch_forest", "minecraft:dark_forest"], "size": 96, "chance": 0.25},
+    {"biome": "exile_wilderness:burnt_wood", "inside": ["#minecraft:is_forest", "#minecraft:is_taiga"], "size": 96, "chance": 0.1},
+    {"biome": "exile_wilderness:windthrow", "inside": ["#minecraft:is_forest"], "size": 80, "chance": 0.15},
+    {"biome": "exile_wilderness:wildflower_sward", "inside": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow", "exile_wilderness:chalk_downs"], "size": 112, "chance": 0.2}
+  ],
   "altitude_bands": {
     "_comment": "Altitude bands (#1668, docs/biome-expansion.md 3d; world/rings/AltitudeBands): above a treeline at y 130 in cold country and y 170 in mild (by the column's biome's base temperature, 0.0 to 0.8, straight between), a land or mountain column takes the highest band it reaches: the Krummholz at the treeline, the Alpine Tundra 12 blocks over it, the Summit Scree 40 over. Oceans, rivers, beaches and caves pass. Peaks keep their names: they are places, not biomes.",
     "treeline": {"cold": 130, "mild": 170},

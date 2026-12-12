@@ -92,15 +92,10 @@ public final class ImplantMirrorBlock extends HorizontalDirectionalBlock {
     private static void show(ServerPlayer player, BodyPart part) {
         List<Component> lines = ImplantCommand.entries(player, part, ExileBody.health(player), ImplantSettings.rules());
         if (lines.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_core.implant.nothing_there", ExileBody.name(part)), true);
+            Cue.read(player, List.of(Component.translatable("exile_core.implant.nothing_there", ExileBody.name(part))));
             return;
         }
-        MutableComponent all = Component.empty();
-        for (int i = 0; i < lines.size(); i++) {
-            if (i > 0) all.append(" · ");
-            all.append(lines.get(i));
-        }
-        player.displayClientMessage(all, true);
+        Cue.read(player, lines);
     }
 
     private static void takeOut(ServerPlayer player, BlockPos pos, BodyPart part) {
@@ -110,7 +105,6 @@ public final class ImplantMirrorBlock extends HorizontalDirectionalBlock {
             return;
         }
         Cue.done(player.serverLevel(), pos);
-        player.displayClientMessage(Component.translatable("exile_core.implant.removed", back.getHoverName(), ExileBody.name(part)), true);
     }
 
     private static void body(ServerPlayer player) {

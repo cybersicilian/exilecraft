@@ -1,0 +1,39 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:sphagnum_hollow",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 3673,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:moss_block"
+            },
+            {
+              "Name": "minecraft:mud"
+            },
+            {
+              "Name": "minecraft:moss_block"
+            },
+            {
+              "Name": "minecraft:podzol"
+            },
+            {
+              "Name": "minecraft:moss_block"
+            }
+          ]
+        },
+        "depth": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+Sea and coast blocks (#3348-#3351): black sand, manganese nodule, sargassum, giant kelp, glasswort. Texture names provisional (exile_wilderness:block/*) until the blocks are registered; the plants and the weed mat keep magenta as clear texels.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 1 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 black sand: fine glittering black volcanic sand with a few dark grey grains
+2 manganese nodule: a round lumpy black-brown nodule with concentric dull bands, on magenta
+3 sargassum: a floating mat of golden-brown branching weed with small round air bladders, gaps magenta
+4 giant kelp: one tall olive-brown kelp stalk with broad wavy blades and a round float, on magenta
+5 glasswort: short jointed succulent green stems turning red at the tips, on magenta

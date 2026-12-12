@@ -10098,8 +10098,8 @@ defaults (keep, verb named):
 
 ## Other mods' names: shown as the character, typed as either (#1799)
 
-- **What a mod only shows, names the character.** NeoVitae's bindings (the binding is still matched by account id,
-  so its name follows whichever character holds it), Botania's relic line, Jade's owner line and Monster Expansion's
+- **What a mod only shows, names the character.** NeoVitae's bindings (keyed by the character since #2841's call,
+  2026-12-11), Botania's relic line, Jade's owner line and Monster Expansion's
   party and quest chat now read the chosen name. Jade falls back to the account's last known name for an owner who is
   offline: the server only knows online accounts' characters.
 - **What a mod compares by a name a player types, matches either name.** A Supplementaries present, a Create Mobile
@@ -12702,6 +12702,16 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   delta siting waits on the worldgen's delta marks (#2266). **Gilding is smooth sandstone, real gold only on the
   altars**: a city gilt in gold blocks would hand out hundreds of ingots at act 2. The Basilica is the planner's
   domed building until the Blender model can be placed as a template. Loot tables are act 2 (`adherent_*`).
+- **The later powers, wired** (#3335, Legends `factions/AdherentPowers`, `AdherentConfession`).
+  **Sanctuary** (Almoner): wanted in a town and standing in a room whose type is a shrine's (chapel, prayer hall,
+  ossuary, shrine), the town's watch looks away (`Watch.lookAway`, as the Back Room does), renewed each second, so
+  no arrest there; the heat stays, and stepping out ends it within two seconds. **Absolve** (Confessor): with no
+  crime of their own, the tithe at a cleric pardons the nearest other character wanted in that town within 6 blocks
+  of the cleric, once a day per town for each Confessor. There is no jailed townsperson in the law system to pardon,
+  so absolving is for characters only until one exists. **Keeper of the Lens**: a pardon they win, their own or
+  absolved, reaches every town under one of the same courts (the realm), and inside Grand Aester the whole city is
+  sanctuary to them; nothing turns a character away at a capital's gate yet, so "the gate never turns them away" is
+  that the watch never takes them there.
 
 ## Wave 9 perk verbs (2026-12-11, #1837, agent defaults)
 
@@ -12791,6 +12801,18 @@ Defaults under README rule 10; Ian can overrule any.
   town outright instead.
 - **The mark is a faint soul flame** over each member within 24 blocks, sent only to a player who sees the Vigil's mark
   (`CoreFactionHooks.seesMark`). Nobody else sees anything.
+- **The cell meets by night** (#3346). When night falls on a cell's town with a player in it, its members are called
+  to a town gathering held at the sleeping hours (`VigilMeetings`, Commons `Gatherings` at `DayPlan.Phase.SLEEP`, a
+  new use the Commons owners' `Gatherings.held` now allows and `FolkDay` wakes them for). They stand within 3 blocks of
+  the place until dawn. The place is a cleric's work site, one inside a chapel, prayer hall or shrine room first (the
+  docs' "the Watch's chapels"), else the square. A character of any Vigil rank who comes within 8 blocks is told one
+  secret by the nearest member, once per meeting (`RealmRumours.story`, which puts figure and site secrets first for
+  a Kneeler); with nothing new, the member says so.
+- **The Archon's offer is a letter** (#3346). The order line now keeps which ending a character chose
+  (`OrderLineAdapter.ending`). One who took the Vigil's band-V `charge` ending gets one letter "from the twelfth chair"
+  once the Cannon has fired (`StellarCannonFiredEvent`, or the `cannon_fired` flag for one who charged later or was
+  away): the Vigil rang for an ending and got none; what they wanted he can still give; come to the Wake Hall. What
+  he offers there, and the scene, stay with the bosses thread (docs/lore/history.md, the twelfth pod).
 
 ## Exile: SCP's stalker (2026-12-11, #1058, agent defaults)
 
@@ -12938,7 +12960,9 @@ Defaults under README rule 10; Ian can overrule any.
 ## Optimization mods: Clumps cut, vehicles keep ticking off screen (#1397, 2026-12-11, agent defaults)
 
 From the 1 Dec FPS pass (#1333); the issue and its 9 Dec triage leaned one way on these two, so the perf lane applied
-them. Weather2's storm density (#1397 part 1) changes what players see and stays Ian's.
+them. Weather2's storm density (#1397 part 1) changes what players see, so it was Ian's. **Ian, 2026-12-11:**
+"Default density; keep the cuts": Weather2 keeps its current particle and cloud settings (`Particle.toml`,
+`Misc.toml` unchanged), and the two cuts below stand.
 
 1. **Clumps is cut.** It merges experience orbs, and in this pack no orb ever exists: `VanillaXpRemoval` cancels every
    orb as it joins the level (what it carried goes to a nearby Experience Lantern). Clumps was a jar on both sides that
@@ -13028,6 +13052,13 @@ it says so; the earlier text stands only as history.
 12. **#2969, implants:** "CelesTech". CelesTech owns implants (option a): Core's placeholder optic lens, regulator and
     servo are cut, and the mana implants (#2990) are made as CelesTech implants, not in core.json.
 13. **#2841, NeoVitae soul network:** "Per character". LP and bound items key by `Characters.id`, with a save migration.
+    Applied 2026-12-11 (Exile Compat `vitae.*` mixins, patch `VITAE_PER_CHARACTER`): every network lookup by an
+    online account reads the character it plays; the first time a character's network is asked for and it has none,
+    the account's old network becomes theirs (the migration: the first character played after the update keeps the
+    LP). New bindings, teleposer foci, demon lanterns and ritual-stone owners name the character's id, so a bound item
+    or a running ritual draws on its own character's network, played or not. Kept as they are: a binding made before
+    (names the account, so it draws on whichever character that account plays), and a sanguine crafter's owner (its
+    chunk loading matches the account on log-in).
 
 **Houses, towns and the world**
 14. **#1751, rooms:** "Yes, keep them": the Home page, the grade values (Bare 0 to Splendid 20) and the 20-copper
@@ -13125,6 +13156,276 @@ Ian's call in #2969 was "CelesTech". These are defaults under README rule 10, an
    server `AnimationPlayer` (BedrockRig) both interpolate plain keyframes linearly, so poses are unchanged within
    those tolerances. Applied to the 56 files `bosses.py` writes (43.5 MB to 20.2 MB). Run it on a dense bake only:
    thinning a thinned file again can drift past the tolerance.
+
+## The end goal and the Sealed Gate (2026-12-11, #3226, #2849, Ian)
+
+- **End goal: A, the Star Brought Home** (Ian, dashboard, 2026-12-11 21:37). The pack is complete when the Hollow Star
+  falls: the Cannon's rift shuts, every rift seals to a scar and none opens again, the sky mends with the carried stars,
+  the Draw goes silent, the Ledger writes its last page with the party's names, and the ending scene and credits play.
+  Afterlight and the Recurrence stay optional. B (Homecoming) and C (Afterlight as the end) are dropped. The ending's
+  pieces (world heal, last page, credits) belong to the Hollow Star thread.
+- **Sealed Gate: keep the Wither** (Ian, same time; #2849 option b). No gate-guardian boss: the Wither's death
+  (`killed/minecraft:wither`) is the lock on every Sealed Gate, as `SealedGateLock` already does while
+  `#exile_frontier:sealed_gate_guardians` is empty, and the tag stays empty. On the core route Act 8's step "Pass the
+  Sealed Gate" is the node `exile_frontier:ender_dragon/gate_open`: an eye set in a frame inside the gate, after the
+  Wither has fallen. The Wither rework itself stays with the bosses thread.
+## Biome audit: air and set pieces (2026-12-11)
+
+Ian asked to audit every biome for content after the Dissonance pass. Calls made (docs/biome-audit.md):
+
+- Every Wilderness biome gets its own air (particles) from one table, `mods/exile-wilderness/tools/atmosphere.py`. Sound beds stay with AmbientSounds by biome tag, so biomes don't double them.
+- Bland biomes get set pieces made from the landform shapes we already have, not new blocks or code (`setpieces.py`). Lean, and they regenerate with the ring tools.
+- What needs new content (Act 10 Reaches #3392, Welkin flora #3393, sea finds #3394, Verdigris verb #3395) is left to its own issue rather than filled with decoration.
+
+## A scroll of a spell you know spends no charges (#3041, Ian 2026-12-11)
+
+Ian: "A scroll of a spell you know stops using up charges (no new items)". No crystal chip and no separate written card:
+an Iron's scroll is the named card. When its holder has the spell on their own Iron's learned list (unravelling at the
+Arcana bench puts it there), the scroll spends no charge laid on a wand (`CardSource.found(holder, card)`,
+`IronsCards.knows`) and is not used up when read by hand (`mixin/compat/irons/KnownScrollKeptMixin` on Iron's
+`Scroll.removeScrollAfterCast`). "Known" reads the learned list itself, not Iron's `isSpellLearned`, which is true for
+every spell that needs no learning. A scroll of a spell you don't know burns and has charges as before.
+
+## A school's wand, staff and pages (#1831, Ian 2026-12-11)
+
+Ian: "Any wand with that school's crystal; the pages are the school's spell cards (no new items)".
+- **Wand and staff:** the "holy wand", the Starmoss wand, the Grave lantern and the like are names, not items: any Exile
+  Tinkers wand or staff whose focus crystal takes that school. Shardglass (Act 2) takes holy today. No crystal takes
+  blood until the shard bath tunes one with iron salt (#1123), so blood's wand and staff stay open there.
+- **Pages:** the school's spell cards, Iron's scrolls of its spells laid as named cards (`compat/irons/IronsCards`).
+  Iron's per-school `scroll_<school>` models and the Blood Staff stay hidden or cut.
+- **Construct (agent default, by the same rule):** any Golem Magicka construct casting from that school's book or
+  scroll (Act 5, mana from its parts, automata call 6). **Sentry:** any sentry holding the school's cards, which waits
+  on sentries that play a deck (#3398).
+Family manifest `magic_school` filled to match; magic ledger's Blood Staff row and the generator name the rule.
+
+## Realm history beast roster: side bosses and den beasts, never unique ladder rungs (#1694, 2026-12-11, agent default)
+
+Main-ladder rung bosses (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent, Gale Orrery,
+Warden, Wither, Ender Dragon, Act 9 trio, Selenarch, Reach four, Hollow Star, Kaplan, Echoes, Archon) are one-of-a-kind
+set-piece encounters that pre-history must never kill off or duplicate in random caves. The realm history beast roster
+(`mods/exile-legends/src/main/resources/data/exile_legends/legends/realm/beasts/*.json`) therefore holds only side
+bosses with dens (`mire_ooze` -> Ooze Regent, `swarm_queen` -> Thrummother, `gleam_consort` -> Gleam Consort) and
+crowned regional den beasts (`brood_mother` -> crowned Splinter, `dread_stalker` -> crowned Slag Raider, `star_wyrm` ->
+crowned Sand Swimmer), each with a vanilla entity fallback. Living historical beasts spawn named at their lair delve
+(`DelveBeasts`) and raid player-near towns on-screen after the Wake (`RealmBeastRaids`); slain beasts stay dead.
+
+## Airships fly through the cloud deck (#1607, Ian 2026-12-11)
+
+Ian: "Move the Sable sub-level so ships fly through". Overrules the 2026-12-10 default (ships dock below the deck).
+A ship (a Sable sub-level) that rises to y 293 in the overworld moves whole into the Welkin with its crew and speed,
+and back below 290, by Sable's own clone steps (plot save, allocate in the far level, plot load, remove the old one).
+**The height:** a ship's blocks are stored in its plot at the height it was assembled, and the Welkin holds nothing
+under its floor (`min_y` 272), so as it crosses up its plot moves up by whole 16-block sections until its lowest block
+is at 272 or above (its rotation point with it, so it stays where it is in the world), and back down when it returns.
+Not built yet (uncompiled build, #1607 stays open with the spec); docs/welkin.md Gotchas records the plan.
+
+## Full biome audit: every biome scored (2026-12-12)
+
+Ian asked to audit every biome for structural, decorative and functional use (docs/biome-audit.md). Calls made: a biome counts as done when it has at least one structure, one feature or air, and one ore, plant or creature *of its own* (in few biomes of its dimension), measured by `tools/worldgen/biome_content`. Variety comes from two set pieces of different landform shapes plus one landmark per biome. Other mods' biomes (Terralith, vanilla) get theirs through generated overrides in datapacks/exile-world that only append (#3403). Broad everywhere modifiers are narrowed to fitting biomes (#3406).
+
+## Biters come from the Dissonance (2026-12-12)
+
+Ian: "it is from the dissonance the biters should originate" and "biter hives etc. should originate as such from
+there". MineTorio's biters and their nests are the Dissonance's (Exile Frontier's Act 2 corruption) brood, not a
+separate plague:
+- **Nests sour the land.** A nest row in Exile Core's pollution table may carry its own `blights`, which win over the
+  table's global ones (`PollutionTable.Nest`, `NestBlight.blight`). The biter spawner's row in
+  `exile_core/exile/pollution/minetorio.json` mirrors Frontier's `sours_to.json`: grass, podzol, mycelium and moss to
+  sour turf, dirt and the other soils to sour soil, stone and its kin to sour stone; the plants on it go (sour ground
+  holds no dead bush). Leaves still wither as before. So the Dissonance spreads from every nest, and every nest that
+  creeps toward a polluter carries it there. Data only: Core never depends on Frontier, and without it the rows drop
+  and the ground takes the old coarse-dirt blight.
+- **Lairs stand on sour turf.** An escaped biter leader's lair (`raid_forces/biters.json`) is laid on
+  `exile_frontier:sour_turf`; `RaidLairs` skips a ground block that isn't registered and keeps the spawner.
+- **Hives come up from below.** The deep Dissonance chasms' arteries end in brood chambers holding biter spawners
+  (Exile Frontier's chasm work, landed separately), so the hives have a source under the sour ground.
+
+## The Dissonance's deep chasms and arteries (2026-12-12)
+
+Ian: "deepen the Dissonance's chasms dramatically to be more like Terraria's chasms, and give way into a crimson like artery system that connects thus to the biter tunnels", and "the color scheme for the dissonance should go amethyst to blood ruby to whatever we're theming for Minetorio's biters". A mechanic of the same kind, in our own palette and blocks:
+
+- **Sour chasms** (`exile_frontier:sour_chasm`, a structure so it can run across chunks; `ChasmShape`, `SourChasmPiece`): a crooked slot 56 to 88 blocks deep, narrowing and drifting sideways as it goes down, about one per 12 chunks of Dissonance. The shallow sour rifts stay as surface cracks.
+- **Arteries:** two or three round tunnels from each chasm floor, 70 to 120 blocks out and down, swelling and pinching like vessels, each ending in a brood chamber.
+- **Colour ramp by depth:** sour stone and shardglass (amethyst) in the upper third, Sour Vein (blood ruby) lit by Vein Bulbs to the floor and along the arteries, Hive Crust with packed mud and bone (the biters' umber) in the chambers. The Vein Bulb's ruby glow is a new kind of glow beside Resonance's blue-white and heat's ember (tools/textures/README.md), allowed for the Dissonance's blood-ruby band only.
+- **Brood chambers:** a nest of MineTorio biter spawners past the Wake ring (acts are soft gates: the chasm's chambers are the first place a player can meet biters, deep down and by choice; nest creep still keeps 3,000 from spawn); from the Outlands (Act 7, Ian's burrow card) a burrow mouth in the chamber floor too, so the arteries join the biter tunnels into the hive. Inside the Wake the chambers are sealed.
+- Water and lava never pour in: a hollow block beside a fluid is lined instead of cut; chasms don't start under water.
+
+### Airships through the deck: built (#1607, 2026-12-11)
+
+Built uncompiled in exile-compat `sable/ShipCrossing` (with `PlotShift` and `ShipCrossingGameTest`). The ship's blocks
+rise above the Welkin's floor because Sable saves plot sections by index: loaded into the Welkin they land 336 higher.
+Agent defaults: scheduled block ticks on a crossing ship are dropped; a ship built above y 655 in the Welkin can't come
+down and stays up; players aboard near the deck carry the scoreboard tag `exile_wilderness.aboard` so `SkyCrossing`
+leaves them to the ship.
+
+### Resonance seeps: the crater's sky stone is the seep, a pump the tap (#2507, 2026-12-11, agent default)
+
+thaumaturgy.md § 2 asked for a seep worldgen feature and a brass tap block. The smallest version needs neither:
+inside a Starfall crater, AE2's sky stone shell has a drain-only Liquid Resonance face, so any Create pump or pipe
+on it is the tap. The cap is per crater (5 mB a tick, 1,000 mB a day, refills each morning), so more pipes don't
+give more. Sky stone outside a crater gives nothing. Options not taken: a new seep block placed by a feature, and a
+brass tap block; either can come later if play wants a visible spigot (it would need a sprite).
+
+## CI defaults: the pattern provider's ring and the ladder's missing cells (2026-12-11, #3390; default, Ian may overrule)
+
+The health lane settled the last two red CI steps with agent defaults rather than leave them for a design pass.
+Each is marked "default, Ian may overrule"; change any of them by editing the file named.
+
+- **ae2:pattern_provider is ring 6** (`tools/progression/big_recipes/ae2.json`): the ledger puts it at Act 8, and
+  every Act 8 big-grid item is ring 6 at the grand assembly table, so its 5x3 became 6x3 (`aabbaa` / `ac Lda` /
+  `aaaaaa`: two crafting grids instead of one, one more iron each row). The other way, moving it to Act 7, would
+  pull the Act 8 recursion signature's keystone earlier.
+- **Matrix rows** (`docs/progression/matrix/exile.json`, exile_core): `gas_wash_plant` (make, Act 6, #2340),
+  `dissolving_plant` (make, Act 9, #2343), `fusion_reactor` and `daylight_breeder` (power, Act 9, #2342), at the
+  acts their ladder cells already gave them.
+- **Oxygen** gets a role-table row (`material-roles.md`, Act 6): it washes ore in the gas-wash plant.
+- **Make 7's Deep Bore** no longer lists `oritech:deep_drill` as a deliverer: the cell only compares the bore with it,
+  and the drill opens at Act 8.
+- **Materials given ladder cells** (each for its role-table role):
+  - power 8 (split the atom): depleted uranium, thorium, beryllium, zirconium; power 8's off-grid charge entry: draconium;
+  - make 8's bedrock node entry: osmium (the drill string's pivot);
+  - fight 5: dragon bone, dragon scale, sea serpent scale; fight 6: gravewax, dreadvelvet; fight 10: infinity;
+  - survive 8 (radiation): radon. The weakest fit: radon's role is light from decay, and it sits beside lead
+    shielding because both belong to the radiation age. A lighting cell of its own would be better if one is wanted.
+
+## Robots at Create depots (#3399, agent default, 2026-12-11)
+
+- **A filtered depot is one with a filtered funnel taking from it.** The ledger's rule for MineTorio's cut chests (#2369)
+  reads "a filtered depot requests and an unfiltered one provides", and #3399 planned the weighted ejector's filter
+  slot as the filtered depot. Create 6 (the pinned jar) gives neither the depot nor the ejector a filter: the ejector has
+  only its stack-size scroll. So a depot or ejector with a **filtered brass funnel beside it, facing away and
+  extracting**, requests one stack of that funnel's item; robots top it up and the funnel carries it on to the line.
+  Every other depot or ejector in a roboport's 25-block area **provides** what sits on it. A funnel holding a list or
+  attribute filter names no one item, so its depot stays off the network. No storage role: robots with leftover cargo
+  find no storage end and bring it home.
+- Robots stack their deliveries onto a requesting depot up to one stack (Create's own handler would refuse a second
+  delivery). Exile Compat `minetorio/DepotEnd*`, two mixins; uncompiled until Ian's build.
+
+## HBM slice 6: the strategic missile (#2528, agent defaults, 2026-12-11)
+
+1. **One block for assembly, launch table and pad.** Upstream's missile assembly and launch table fold into the
+   launch pad (fewer blocks, fewer clicks): its slots are the assembly, a designator used on it is the table.
+2. **Fuel is gunpowder by default** (`#hbm:missile_fuel`, 250 blocks each, 16 for the 4,000-block cap); the pack may
+   add its rocket fuels to the tag. The sustainer stage is Superb Warfare's missile engine, as the plan says.
+3. **The flight is not a loaded entity.** It is figures saved with the level; a missile is drawn only near players and
+   only the impact's cells are loaded (a crater's reach until the crater is done). Plan: "the flight chunk-loads only
+   the cell it is in"; this loads less.
+4. **EMP drains, it does not switch off.** Every FE store in 48 blocks that gives energy up is drained twice a second for
+   two minutes, so generators, batteries and wires go dead and machines starve; `Emp.stopped` lets the pack stop its
+   own machines outright. In memory only: a restart ends a blackout.
+5. **The ABM battery shoots what comes down on its ground**, past the top of its arc, within 384 blocks; a missile
+   passing over to somewhere else is let go. Radar within 3 blocks, 10 kFE and one interceptor a shot.
+6. **The great circle is the overworld's** (Exile Core `HbmFlightPath`, the azimuthal-equidistant globe round the
+   Foundry); other dimensions fly straight.
+
+## HBM slice 7: the crashed bomb and trinitite (#2529, agent defaults, 2026-12-11)
+
+1. **Defusing is a verb, not a roll:** three wires cut with shears while crouched. A standing cut, or a pickaxe before
+   the last wire, sets it off (a TNT-sized blast and a spill of old contamination). No defuser item and no GUI.
+2. **The parts** are iron, TNT and an arming key (`hbm:gameplay/crashed_bomb`, a loot table the pack's drop rules can
+   override); the core is long spent, so no HEU or plutonium comes out.
+3. **The test range is hot from trinitite**, its ground: each block keeps its chunk at 20 contamination (a crater's
+   ground zero takes 400), so a Geiger counter reads the range before players make fallout.
+4. The Bomb Squad perk has no hook yet (its `deferred.json` row); a defusal could award its XP through a port seam
+   later.
+
+## Wiring S3: logic gates (#3408, agent defaults, 2026-12-11)
+
+1. **A gate lamp follows its wire's level**, not Terraria's toggle on each pulse: redstone carries the signal and a
+   lever holds a wire lit, so "lit while its wire is lit" is what a player reads. A timer's pulses still give pulses.
+2. **XOR means exactly one lit** (Terraria's rule), XNOR its opposite; a gate with no lamps gives nothing; a stack is
+   read up to 8 lamps.
+3. **The faulty lamp** re-rolls the gate's output each time an input lamp flips, with chance lit/all.
+4. Recipes follow the timers: one AND gate recipe (slab, redstone, a redstone torch, a red signal wire), the rest
+   crafted round in a ring; lamps two from glass, redstone and a red signal wire; the faulty one adds gunpowder. Act 4,
+   Engineering 20.
+
+## CI defaults, second sweep: the Starwake's mechanism and the other worlds' world update (2026-12-11, #3390; default, Ian may overrule)
+
+The health lane turned CI green again after the afternoon's landings, with these agent defaults:
+
+- **The Starwake's five ledger rows are `core-hook`** (`docs/progression/ledger/endgame.csv`): `mod-code` is not a
+  ledger mechanism, and our own mods' mechanic rows are all `core-hook` (57c05844).
+- **The other worlds' new set pieces and deposits join world update epoch 7**
+  (`mods/exile-wilderness/.../exile/world_updates/other_worlds_2026_12_11.json`): 86 placed features from #3404,
+  #3405 and #3407 in the Aether, the End, the Moon, the Twilight Forest and the Sift. Every one, ores included,
+  replays only where players spent at most five minutes (`max_inhabited_ticks` 6000), since most are set pieces that
+  could land in a base. The other way, leaving them to unused land only, would keep old worlds' explored regions
+  without them.
+- **CI installs NumPy beside Pillow** (`.github/workflows/checks.yml`): `tools/gui/ledger_sprites.py` and
+  `recipe_sprites.py` import it, so their `--check` step could not pass without it.
+
+## The rift's life: spill, seal, scar, drift, Acts 8 and 9 (#2377, #2379, 2026-12-11, agent defaults)
+
+1. **The seal is an echo shard used on the rift**, a stand-in for "the act's own verb": the item tag
+   `#exile_frontier:rift_seals` holds `minecraft:echo_shard`, so each act's verb can replace it by data. Sealing
+   consumes one.
+2. **Spill only onto natural ground** (`#exile_frontier:rift_spillable`: dirt, overworld stone, sand, gravel, end
+   stone, snow, clay), within 5 blocks, four tries each random tick, so a base's built blocks never turn. Matter does
+   not spread by itself; only an open rift spills. On close every matter block within 5 turns to inert scar. Both
+   mine like stone and drop themselves; stand-in textures (purpur, tuff) until #1572's look.
+3. **Act 8 and 9 rifts are brief** (a `brief` blockstate): Act 8, the End's outer islands (past 1,000 blocks) once the
+   Dragon has fallen, 1 in 60 a minute; Act 9, the overworld at night with the Dragon down and the Selenarch standing,
+   1 in 90 a minute. They close on 1 in 6 random ticks (minutes), can't be anchored and don't lift the ground.
+4. **The drift and the overworld's Draw are Antigravity's** `BrokenWorldGravity` (0fcfc71f, #2379); the space lane's
+   own `RiftDrift` was removed (b38b5a01) so nothing is lifted twice. `RiftBlock` sounds the Draw only in the End.
+5. **The catch-up (`reach/RiftCatchUp`)**: a player coming back to an Act 10 world is owed the rifts that would
+   have opened round them while away (1 in 30 a minute, the eruption rate), **at most 3**, counted on the wall clock
+   between logging out and in (a single-player world's own clock stops while nobody plays). They open one every
+   5 seconds after login round the player, each having spilled 12 times already; a ward still holds them off, and a
+   player whose ground refuses 12 tries in a row lets one go.
+
+## The gear cap applied (#2482, 2026-12-11; clear cuts applied, defaults Ian may overrule)
+
+Ian's call 30 above: "up to 5 materials per act - 3 different "sidegrades" (at a maximum) and a progression of 3
+types of materials". Read as: each act's Fight cell (the gear ladder) has at most five gear materials, a climb of at
+most one material per type (head, plate, handle) and at most three sidegrades (same tier, another verb). Sockets,
+trims, ingredients, the netherite upgrade and folded names are parts, not counted. `check_ladder.py` enforces it
+(ladder rule 6; each Fight cell's `gear`), and `ladder.md` § Gear per act shows every act.
+
+**Acts that broke it:** Act 4 (9 gear materials: steel, scorchsteel, froststeel, utherium, manasteel, ironwood,
+steeleaf, ichor slime, abyssal amethyst), Act 5 (14: cobalt, manyullyn, hepatizon, knightmetal, zanite, forgotten
+metal, queen's slime, fiery, skyroot, cinderite and the three Ice and Fire materials, plus netherite), Act 6 (11:
+echo shard, gravitite, terrasteel, elementium, gravewax, dreadvelvet, shadow silk, sculk bone, resonarium, corrodent
+teeth, soul crystal). Acts 0-3 and 7-10 fit.
+
+**Clear (applied):** a material whose verb is not a blow moves to the pillar it belongs to, keeping its one role:
+steeleaf's Harvest to Settle 4, abyssal amethyst's sight to Explore 4, manasteel to Magic 4 only (it was already
+there), cinderite's Slagcutter to Make 5, zanite's Cling and sea serpent scale's swimming to Move 5, sculk bone's
+Echolocation and corrodent teeth's Burrowing to Explore 6, soul crystal's Soulbound to Survive 6.
+
+**Defaults (applied on the ladder and role table; in game by #3416):**
+1. **Forgotten metal folds into utherium.** Both banes hit the Undergarden's creatures (Homeground and Rotbane); one
+   Undergarden bane, utherium's at Act 4, which keeps its catalyst role too.
+2. **Queen's slime and cinderslime are cut.** Overslime that grows back is slimesteel's verb (Act 1); Overlord and
+   Overburn are the same verb in other numbers.
+3. **Ichor slime leaves the head roster** and stays the reagent of Tinkers' force modifiers (a part).
+4. **Fiery is cut as a material.** Tinkers' own Fiery modifier lights targets, and scorchsteel (Act 4) hits them.
+5. **Shadow silk is cut.** Stealth is the echo shard's at Act 6 (Hushed); Shrouded was its second half.
+6. **Dragon bone and dragon scale open at Act 8**, the Ender Dragon's act, where Dragonbane meets its namesake (Act 8
+   had two gear materials).
+7. **Terrasteel and elementium move to Magic 6** (Botania's mana metals beside manasteel), out of the Fight cell.
+
+Result: Act 4 steel (head) and ironwood (handle), sidegrades scorchsteel, froststeel, utherium; Act 5 cobalt (head),
+hepatizon (plate), skyroot (handle), sidegrades manyullyn, knightmetal; Act 6 gravitite (head), resonarium (plate),
+sidegrades echo shard, gravewax, dreadvelvet; Act 8 enderite (head), sidegrades ender slime, dragon bone, dragon
+scale. Overrule any one by name (for example "keep fiery, cut knightmetal").
+
+## #1386 applied: magnets are nickel's, the magic charge is certus (2026-12-11; one agent default, Ian may overrule)
+
+Ian's call 27 above: "Magnets: nickel; charge: certus".
+- **Certus is the magic charge** (role row). The Ars source gem was already only in Ars' and its add-ons' recipes, so
+  no recipe moves.
+- **Nickel owns magnets**: permanent poles, coils and every motor from Oritech on (role row). Neodymium is cut back to
+  Alex's Caves' own polarity (its block magnets, maglev rails, the magnetic activator); no pack machine takes it.
+- **Default: the Act 3 alternator and electric motor wind their poles as copper field coils** (two copper spools on an
+  iron rod, in place of the scarlet and azure neodymium ingots), so they stay at Act 3. Nickel is Act 7 (Mining 46,
+  Oritech's gate), and moving its ore to Act 3 would undo that gate. A wound field is how real generators work
+  without permanent magnets. The other way: open nickel ore at Act 3 and use nickel poles.
+- Left for #1386's other agent items: the locator eyes and Iron's Artifice's mechanical components still take
+  scarlet neodymium as an Act 3 gate.
+
 
 ## Larvikite Caverns and Marble Galleries (#3411, #1669, Ian + agent defaults 2026-12-11)
 

@@ -1,0 +1,77 @@
+{
+  "type": "apotheosis:elite",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "basic_data": {
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:is_monster"
+      },
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_egg",
+            "spawner",
+            "trial_spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "weights": {
+      "haven": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "frontier": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "ascent": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "summit": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "pinnacle": {
+        "weight": 100,
+        "quality": 0.0
+      }
+    }
+  },
+  "affix_data": {
+    "affix_chance": 0.25
+  },
+  "entities": "#exile_core:apothic_elite_hosts",
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_multiplied_base",
+        "value": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      },
+      {
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "add_value",
+        "value": 0.3
+      }
+    ],
+    "enchant_chance": 0.0,
+    "enchantment_levels": {
+      "primary": 0,
+      "secondary": 0
+    }
+  },
+  "success_chance": 0.02
+}

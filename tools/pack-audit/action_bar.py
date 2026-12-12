@@ -44,6 +44,24 @@ ALLOWED = {
     "mods/exile-core/src/main/java/com/cybersicilian/exile_core/trial/FightLog.java":
         "Boss trials are an operator tool (/exile trial, docs/bosses/trials.md): the chat line a recording tester asked "
         "for, with a link to the fight file it wrote; nothing a player meets in play (#518)",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/trial/TrialNet.java":
+        "Boss trials are an operator tool (/exile trial, docs/bosses/trials.md): a boss call's answer as the screen closes; nothing a player meets in play (#518)",
+    "mods/exile-legends/src/main/java/com/cybersicilian/exile_legends/family/FamilyHooks.java":
+        "the ring offer between two players stays in chat until it has a diegetic form (#3397)",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/skills/StarPerks.java":
+        "the Lunar Calendar perk's daily date stays in chat until it has a diegetic form (#3397)",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/skills/AffinityPerks.java":
+        "Read It's spell name waits for a diegetic form (#3397)",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/skills/SongPerks.java":
+        "Musicianship's note name waits for a diegetic form (#3397)",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/world/capture/CaptureBlock.java":
+        "the site survey's rate line waits for a Cue.glance (#3397)",
+    "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/boss/cannon/CannonChargers.java":
+        "the cannon's lines (bosses thread) wait for their cues (#3397)",
+    "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/boss/cannon/CannonFrameBlock.java":
+        "calls CannonChargers.tell (#3397)",
+    "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/boss/cannon/CannonShot.java":
+        "calls CannonChargers.tell (#3397)",
 }
 
 
