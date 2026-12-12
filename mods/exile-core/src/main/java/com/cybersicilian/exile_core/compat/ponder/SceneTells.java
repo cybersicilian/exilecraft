@@ -22,7 +22,8 @@ import net.minecraft.world.item.ItemStack;
  *
  * <p>Which mark a beat shows, first match wins: the beat's own {@code "tell"} ({@code "add"}, ..., or {@code "none"});
  * the process card's {@code lit} map (the step a block says is next, read backwards); else a guess from the beat: a
- * left click with a tool is WORK, a right click with an item on a block an earlier beat stood up is ADD.
+ * left click with a tool is WORK, a right click with an item on a block an earlier beat stood up is ADD, and an
+ * empty-handed beat at such a block that reads as a tell is WAIT.
  */
 final class SceneTells {
     private SceneTells() {}
@@ -37,7 +38,7 @@ final class SceneTells {
         Map<Integer, Verb> out = new HashMap<>();
         for (int n = 1; n <= scene.beats().size(); n++) {
             ProcessScene.Beat b = scene.beats().get(n - 1);
-            Verb v = b.tell() != null ? named(b.tell()) : keyed.containsKey(n) ? fromKey(keyed.get(n)) : guess(b, n, claims);
+            Verb v = b.tell() != null ? named(b.tell()) : keyed.containsKey(n) ? fromKey(keyed.get(n)) : guess(scene, b, n, claims);
             if (v != null) out.put(n, v);
         }
         return out;
@@ -73,10 +74,11 @@ final class SceneTells {
     }
 
     @Nullable
-    private static Verb guess(ProcessScene.Beat b, int n, Map<BlockPos, Integer> claims) {
-        if (b.item() == null) return null;
-        if (b.left()) return Verb.WORK;
+    private static Verb guess(ProcessScene scene, ProcessScene.Beat b, int n, Map<BlockPos, Integer> claims) {
         Integer stood = claims.get(b.focus());
-        return stood != null && stood < n ? Verb.ADD : null;
+        boolean standing = stood != null && stood < n;
+        if (b.item() == null) return standing && b.say() != null && scene.tells(b.focus()) ? Verb.WAIT : null;
+        if (b.left()) return Verb.WORK;
+        return standing ? Verb.ADD : null;
     }
 }

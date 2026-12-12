@@ -102,3 +102,6 @@ implements `hints/ScenePose`: each beat hands it the scene's held item and it ta
 so it never stands empty. Each beat also shows the station's floating verb mark (ADD, FUEL, WORK, TAKE, WAIT, with
 what goes in) beside the block (`compat/ponder/SceneTells`): a beat's own `"tell"` (or `"none"`), else the process's
 `lit` steps, else a left click with a tool is WORK and a right click on a block already standing is ADD.
+On the block's other side the scene shows its dial and, under it, its sneak-look slip (`compat/ponder/SceneReadings`):
+a beat's own `"dial": {"gauge": "heat", "share": 0.6}` and `"slip": [{"icon": "<item>", "value": "<figure>"}]`, else
+what the posed block itself reads as a `Tell`, else a WAIT beat turns a progress dial and a FUEL beat fills a fuel dial.
