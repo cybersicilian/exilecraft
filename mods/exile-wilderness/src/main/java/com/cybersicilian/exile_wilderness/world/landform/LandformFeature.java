@@ -55,6 +55,16 @@ public class LandformFeature extends Feature<LandformConfig> {
             case HEDGE -> hedge(s);
             case ARCH -> RockShapes.arch(s);
             case RING -> ring(s);
+            case ALCOVE -> {
+                if (!CliffShapes.alcove(s)) {
+                    return false;
+                }
+            }
+            case CURTAIN -> {
+                if (!CliffShapes.curtain(s)) {
+                    return false;
+                }
+            }
             case FLOWSTONE -> throw new IllegalStateException("placed in its cave, not at the chunk's centre");
         }
         if (s.c.thaw()) {

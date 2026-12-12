@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/painted_shelter",
+  "features": "exile_wilderness:painted_shelter",
+  "step": "local_modifications"
+}

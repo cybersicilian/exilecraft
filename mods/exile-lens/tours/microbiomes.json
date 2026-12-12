@@ -610,6 +610,98 @@
           ]
         }
       ]
+    },
+    {
+      "name": "sea-cave",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 5960 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 5960 100 1800 run place feature exile_wilderness:sea_cave"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 5984 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "painted-shelter",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 6120 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 6120 100 1800 run place feature exile_wilderness:painted_shelter"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 6144 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "frozen-waterfall",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 6280 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 6280 100 1800 run place feature exile_wilderness:frozen_waterfall"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 6304 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bird-cliff",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 6440 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 6440 100 1800 run place feature exile_wilderness:bird_cliff"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 6464 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
     }
   ]
 }

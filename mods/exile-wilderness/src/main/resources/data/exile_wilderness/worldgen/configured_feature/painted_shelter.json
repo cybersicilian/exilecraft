@@ -1,0 +1,47 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "alcove",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 5
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 6,
+      "max_inclusive": 12
+    },
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:coarse_dirt"
+      }
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:red_terracotta"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:yellow_terracotta"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:white_terracotta"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.3,
+    "site": "painted_shelter"
+  }
+}

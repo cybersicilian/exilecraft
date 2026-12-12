@@ -286,10 +286,11 @@ blueberry and sweet berry bushes for bilberry and lingonberry, moss over mud for
 **Nine built (#1671, 2026-12-11, uncompiled):** pingo, hoodoos, mud pots, tufa towers, whale fall and the driftwood
 strand on the shapes that existed; the natural arch and the fairy ring on two new shapes (`arch` in `RockShapes`,
 `ring` in `LandformFeature`); the sea stack, a cone allowed into ten blocks of water (`WET` in `gen_microbiomes.py`).
-Nine of the wave's eighteen (biomes.md § Microbiomes). Not this wave, each for a reason: the sea cave, bird cliff and painted shelter need
-a cliff-face placement; the beaver dam and cut bank belong on the drainage plan's streams; the bee tree needs a wild
-hive with bees; the frozen waterfall a cliff face; the quicksand flat a quicksand block, and its caches are the loot
-thread's.
+Then four on cliff faces (2026-12-11, uncompiled): the sea cave and painted shelter on the `alcove` shape, the frozen
+waterfall and bird cliff on the `curtain` shape (`CliffShapes`: the steepest face near the chunk's centre, nothing
+without one). Thirteen of the wave's eighteen (biomes.md § Microbiomes); the lava tube skylight was the first wave's.
+Still to come, each for a reason: the beaver dam and cut bank belong on the drainage plan's streams; the bee tree needs
+a wild hive with bees; the quicksand flat a quicksand block, and its caches are the loot thread's.
 
 The landform feature has 12 microbiomes. This wave brings it to 30. Each is a row on the existing feature, named and
 toured like the first wave (biomes.md § Microbiomes). Two new shapes are needed: an arch and a column.

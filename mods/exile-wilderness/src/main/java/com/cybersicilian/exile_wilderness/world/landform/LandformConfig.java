@@ -97,6 +97,21 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
          */
         RING,
         /**
+         * Cut into the steepest cliff face near its chunk's centre that falls at least {@code height} (#1671): a hollow
+         * {@code radius} deep at the face's foot, floored with {@code body}, {@code inner} now and then in its walls,
+         * {@code fluid} below sea level, {@code dressing} on its floor (a sea cave, a painted shelter). Nothing without
+         * such a face ({@link CliffShapes#alcove}).
+         */
+        ALCOVE,
+        /**
+         * Hung down the steepest cliff face near its chunk's centre that falls at least {@code height} (#1671), across
+         * {@code radius} to either side: a sheet of {@code body} with {@code inner} heaped at its foot (a frozen
+         * waterfall), or with {@code rim}, ledges of {@code body} every {@code rim} blocks up with {@code dressing} on
+         * them and {@code inner} in the face between (a bird cliff). Nothing without such a face
+         * ({@link CliffShapes#curtain}).
+         */
+        CURTAIN,
+        /**
          * In a cave whose ceiling is {@code host}: curtains and columns of {@code body}, and pools on {@code inner} with
          * cave pearls. Placed where it lands, not at its chunk's centre.
          */

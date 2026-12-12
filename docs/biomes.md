@@ -311,10 +311,15 @@ counts as a place the Lens can tour.
 | **Natural arch** (#1671) | Badlands, deserts, beaches, Banded Scarps; Settling outward | A sandstone span between two legs, open beneath (the arch shape) | A landmark to name, climb and look out from | Named geography (#1038) |
 | **Fairy ring** (#1671) | Old forests, dark forests, meadows, Hazel Coppice; every ring | A circle of mushrooms on darker ground (the ring shape) | Mushrooms for the kitchen and the still | Foraging, alchemy |
 | **Sea stack** (#1671) | Shallow sea and beaches, every ring | A lone pillar of rock standing in up to ten blocks of water (a cone) | A lookout at sea; seabird eggs wait on a nesting bird | Food |
+| **Sea cave** (#1671) | Stony shores, beaches, Black Sand Coast; every ring | A hollow the sea cut into a cliff's foot, water below sea level (the alcove shape) | Wreck goods washed in (the loot thread's) | Archaeology, loot |
+| **Painted shelter** (#1671) | Badlands, slopes, hills, windswept and savanna cliffs, Banded Scarps, Loess Bluffs; every ring | A shallow overhang in a cliff, ochre (terracotta) on its walls (the alcove shape) | Old paintings: a Chronicle line | Lore |
+| **Frozen waterfall** (#1671) | Frozen and jagged peaks, snowy slopes and snowy land, the Ice Shelf; Hardlands outward | Packed and blue ice hung down a cliff, heaped at its foot (the curtain shape) | Clear ice to cut | Ice, building |
+| **Bird cliff** (#1671) | Stony shores, Black Sand Coast; every ring (with Alex's Caves) | Nesting ledges down a sea cliff, guano on them and splashed on the face (the curtain shape, with ledges) | Guano for saltpetre | Saltpetre, food |
 
 **Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
 (`world/landform/`), shapes (cone, bowl, shaft, boulders, log, vents; since #1783 terraces, column and flowstone, in
-`RockShapes`) configured in data. The table in
+`RockShapes`; since #1671 arch and ring, and the cliff-face alcove and curtain in `CliffShapes`, which find the
+steepest face near the chunk's centre and place nothing without one) configured in data. The table in
 `mods/exile-wilderness/tools/gen_microbiomes.py` writes each one's configured and placed features, a biome tag
 `exile_wilderness:has_microbiome/<name>` (biome kinds by `c:` tag, plus our own biomes by id), a biome modifier, and
 the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring hold is the placement filter
