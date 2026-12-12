@@ -60,8 +60,15 @@ public final class TailoringPerks {
     public static final String UPHOLSTERY = "tailoring.upholstery",
             RESONANT_WEAVE = "tailoring.resonant_weave",
             TANNING_PITS = "tailoring.tanning_pits",
-            TOOLING = "tailoring.tooling";
-    static final String TOOLED_KEY = "exile_tooled", TAN_GRADE_KEY = "exile_tan_grade";
+            TOOLING = "tailoring.tooling",
+            PATTERNS = "tailoring.patterns",
+            TAPESTRY = "tailoring.tapestry",
+            SADDLER = "tailoring.saddler",
+            HIDEBOUND = "tailoring.hidebound",
+            TENTS = "tailoring.tents";
+    static final String TOOLED_KEY = "exile_tooled", TAN_GRADE_KEY = "exile_tan_grade",
+            PATTERNED_KEY = "exile_patterned_cloth", SADDLER_KEY = "exile_saddler_fit",
+            HIDEBOUND_KEY = "exile_hidebound_trait";
 
     private TailoringPerks() {}
 
@@ -77,6 +84,49 @@ public final class TailoringPerks {
     /** Whether {@code stack} carries stamped leather tooling ({@link #TOOLING}). */
     public static boolean isTooled(ItemStack stack) {
         return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(TOOLED_KEY);
+    }
+
+    /** Whether {@code stack} is Patterned Cloth woven at a loom ({@link #PATTERNS}). */
+    public static boolean isPatterned(ItemStack stack) {
+        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(PATTERNED_KEY);
+    }
+
+    /** Whether {@code stack} is a Saddler-fitted harness or saddle ({@link #SADDLER}). */
+    public static boolean isFittedSaddle(ItemStack stack) {
+        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(SADDLER_KEY);
+    }
+
+    /** Returns the Hidebound beast trait bound into {@code stack} ("swift", "feather", "ember", "shadow", or empty). */
+    public static String hideboundTrait(ItemStack stack) {
+        if (stack.isEmpty()) return "";
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(HIDEBOUND_KEY);
+    }
+
+    /** Extra room decor variety category granted by {@link #TAPESTRY}. */
+    public static int tapestryBonus(ServerPlayer p) {
+        return NicheActs.real(p) && ExileSkills.has(p, TAPESTRY) ? 1 : 0;
+    }
+
+    /** Tents ({@link #TENTS}): true when {@code pos} stands beneath a pitched wool/carpet tent canopy (2-4 blocks up). */
+    public static boolean isUnderTent(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        int wool = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int dy = 2; dy <= 4; dy++) {
+                    BlockState s = level.getBlockState(pos.offset(dx, dy, dz));
+                    if (s.is(net.minecraft.tags.BlockTags.WOOL) || s.is(net.minecraft.tags.BlockTags.WOOL_CARPETS)) {
+                        wool++;
+                        break;
+                    }
+                }
+            }
+        }
+        return wool >= 5;
+    }
+
+    /** Home-multiplier room credit for resting under a pitched tent ({@link #TENTS}). */
+    public static boolean tentRoomBonus(ServerPlayer p, net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        return NicheActs.real(p) && ExileSkills.has(p, TENTS) && isUnderTent(level, pos);
     }
 
     /** Tanning grade stamped on leather from {@link #TANNING_PITS} (0 if ordinary leather). */
@@ -127,7 +177,38 @@ public final class TailoringPerks {
             }
         }
 
-        // 2. Tanning Pits: soak raw hide in a water cauldron with bark in off-hand -> Graded Leather
+        // 2. Patterns & Saddler on a Loom while sneaking
+        if (p.isSecondaryUseActive() && state.is(Blocks.LOOM)) {
+            if ((held.is(ItemTags.WOOL) || held.is(ItemTags.WOOL_CARPETS)) && p.getOffhandItem().getItem() instanceof net.minecraft.world.item.DyeItem
+                    && !isPatterned(held) && ExileSkills.has(p, PATTERNS)) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> tag.putBoolean(PATTERNED_KEY, true));
+                if (!p.getAbilities().instabuild) p.getOffhandItem().shrink(1);
+                p.level().playSound(null, pos, SoundEvents.UI_LOOM_TAKE_RESULT, SoundSource.BLOCKS, 0.8F, 1.15F);
+                Cue.done(p.serverLevel(), pos);
+                ExileXp.awardFirst(p, Skill.TAILORING, 4.0, "patterns:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+                return;
+            }
+            if (held.is(Items.LEATHER) && held.getCount() >= 3 && p.getOffhandItem().is(Items.IRON_INGOT)
+                    && ExileSkills.has(p, SADDLER)) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                if (!p.getAbilities().instabuild) {
+                    held.shrink(3);
+                    p.getOffhandItem().shrink(1);
+                }
+                ItemStack saddle = new ItemStack(Items.SADDLE);
+                CustomData.update(DataComponents.CUSTOM_DATA, saddle, tag -> tag.putBoolean(SADDLER_KEY, true));
+                if (!p.getInventory().add(saddle)) p.drop(saddle, false);
+                p.level().playSound(null, pos, SoundEvents.HORSE_SADDLE, SoundSource.BLOCKS, 0.8F, 1.0F);
+                Cue.done(p.serverLevel(), pos);
+                ExileXp.awardFirst(p, Skill.TAILORING, 5.0, "saddler:loom");
+                return;
+            }
+        }
+
+        // 3. Tanning Pits: soak raw hide in a water cauldron with bark in off-hand -> Graded Leather
         if (ForagePerks.isRawHide(held) && ForagePerks.isTanBark(p.getOffhandItem()) && ExileSkills.has(p, TANNING_PITS)) {
             boolean water = false;
             if (state.is(Blocks.WATER_CAULDRON)) {
@@ -154,7 +235,7 @@ public final class TailoringPerks {
         }
     }
 
-    /** Inventory handwork for Resonant Weave (brew onto armour) and Tooling (shears/knife onto leather). */
+    /** Inventory handwork for Resonant Weave (brew onto armour), Tooling (shears/knife), and Hidebound (beast drop onto tooled leather). */
     private static void onStacked(ItemStackedOnOtherEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
@@ -180,7 +261,22 @@ public final class TailoringPerks {
             return;
         }
 
-        // 2. Tooling: shears or knife onto leather or leather armour -> stamps decorative tooling
+        // 2. Hidebound: beast trophy/drop onto tooled leather armour -> binds beast trait
+        if (isTooled(target) && target.getCount() == 1 && hideboundTrait(target).isEmpty()
+                && ExileSkills.has(p, HIDEBOUND)) {
+            String trait = beastTraitOf(carried);
+            if (!trait.isEmpty()) {
+                e.setCanceled(true);
+                CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putString(HIDEBOUND_KEY, trait));
+                if (!p.getAbilities().instabuild) carried.shrink(1);
+                e.getSlot().setChanged();
+                ExileXp.awardFirst(p, Skill.TAILORING, 5.0, "hidebound:" + trait);
+                p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 0.8F, 1.15F);
+                return;
+            }
+        }
+
+        // 3. Tooling: shears or knife onto leather or leather armour -> stamps decorative tooling
         if ((carried.is(Items.SHEARS) || carried.is(HuntingPerks.KNIVES))
                 && (target.is(Items.LEATHER) || BuiltInRegistries.ITEM.getKey(target.getItem()).getPath().contains("leather"))
                 && ExileSkills.has(p, TOOLING)) {
@@ -198,6 +294,14 @@ public final class TailoringPerks {
             ExileXp.awardFirst(p, Skill.TAILORING, 4.0, "tooling:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
             p.level().playSound(null, p.blockPosition(), SoundEvents.UI_LOOM_TAKE_RESULT, SoundSource.PLAYERS, 0.7F, 1.2F);
         }
+    }
+
+    static String beastTraitOf(ItemStack drop) {
+        if (drop.is(Items.RABBIT_HIDE) || drop.is(Items.RABBIT_FOOT)) return "swift";
+        if (drop.is(Items.FEATHER)) return "feather";
+        if (drop.is(Items.BLAZE_POWDER) || drop.is(Items.MAGMA_CREAM)) return "ember";
+        if (drop.is(Items.INK_SAC) || drop.is(Items.PHANTOM_MEMBRANE)) return "shadow";
+        return "";
     }
 
     /** Resonant Weave triggers woven brew on combat hit (10s cooldown); Tooling cushions leather armour wear. */

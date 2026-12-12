@@ -61,7 +61,10 @@ public final class SmithingMakePerks {
     public static final String FIELD_RIVETS = "smithing.field_rivets", LAYERING = "smithing.layering",
             TEMPERED_SHELL = "smithing.tempered_shell", MAKER_S_MARK = "smithing.maker_s_mark",
             ARTICULATION = "smithing.articulation", FORGE_WELDING = "smithing.forge_welding",
-            SLAG_GLASS = "smithing.slag_glass";
+            SLAG_GLASS = "smithing.slag_glass", SPARK_TEST = "smithing.spark_test",
+            RINGMAKER = "smithing.ringmaker", REMELT = "smithing.remelt",
+            LOST_WAX = "smithing.lost_wax_casting", ALLOY_LORE = "smithing.alloy_lore",
+            BELL_FOUNDING = "smithing.bell_founding";
     public static final TagKey<Item> NUGGETS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("c", "nuggets"));
     public static final TagKey<Item> INGOTS = TagKey.create(Registries.ITEM,
@@ -69,7 +72,39 @@ public final class SmithingMakePerks {
     public static final TagKey<Item> SLAG = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("c", "slag"));
     static final String LAYERED_KEY = "exile_layered", MAKER_NAME_KEY = "exile_maker_name", MAKER_UUID_KEY = "exile_maker_uuid",
-            FORGE_WELDED_KEY = "exile_forge_welded";
+            FORGE_WELDED_KEY = "exile_forge_welded", LOST_WAX_KEY = "exile_lost_wax";
+
+    /** Alloy Lore ({@link #ALLOY_LORE}): grants +25% wider tolerance on alloy ratio blends. */
+    public static double alloyToleranceBonus(ServerPlayer p) {
+        return NicheActs.real(p) && ExileSkills.has(p, ALLOY_LORE) ? 0.25 : 0.0;
+    }
+
+    /** Whether {@code stack} was poured via Lost-Wax Casting ({@link #LOST_WAX}). */
+    public static boolean isLostWax(ItemStack stack) {
+        return !stack.isEmpty() && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(LOST_WAX_KEY);
+    }
+
+    /** Spark Test ({@link #SPARK_TEST}): classifies a metal scrap by its grindstone spark signature. */
+    public static String sparkClass(ItemStack stack) {
+        if (stack.isEmpty()) return "";
+        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        if (path.contains("steel") || path.contains("netherite") || path.contains("carbide") || path.contains("titanium")) return "high_carbon";
+        if (path.contains("gold") || path.contains("silver") || path.contains("platinum") || path.contains("electrum")) return "precious";
+        if (path.contains("brass") || path.contains("bronze") || path.contains("manyullyn") || path.contains("alloy")) return "alloy";
+        if (stack.is(INGOTS) || stack.is(NUGGETS) || path.contains("iron") || path.contains("copper") || path.contains("tin") || path.contains("zinc")) return "base";
+        return "";
+    }
+
+    /** Remelt ({@link #REMELT}): determines the recovered ingot stack when remelting a flawed/damaged metal tool or armour piece. */
+    static ItemStack remeltYield(ItemStack gear) {
+        if (gear.isEmpty() || !gear.isDamageableItem()) return ItemStack.EMPTY;
+        String path = BuiltInRegistries.ITEM.getKey(gear.getItem()).getPath();
+        if (path.contains("iron") || path.contains("chainmail")) return new ItemStack(Items.IRON_INGOT, 2);
+        if (path.contains("golden") || path.contains("gold")) return new ItemStack(Items.GOLD_INGOT, 2);
+        if (path.contains("copper")) return new ItemStack(Items.COPPER_INGOT, 2);
+        if (path.contains("netherite")) return new ItemStack(Items.NETHERITE_SCRAP, 1);
+        return ItemStack.EMPTY;
+    }
 
     private SmithingMakePerks() {}
 
@@ -194,6 +229,92 @@ public final class SmithingMakePerks {
             ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "slag_glass:" + BuiltInRegistries.ITEM.getKey(out.getItem()));
             Cue.burst(p.serverLevel(), e.getPos().getCenter().add(0, 0.6, 0), SoundEvents.LAVA_EXTINGUISH,
                     0.5f, 1.4f, ParticleTypes.FLAME, 6);
+            return;
+        }
+
+        if (!p.isSecondaryUseActive()) return;
+
+        // 3. Spark Test: sneak-grind metal on a Grindstone to read its spark signature
+        if (state.is(net.minecraft.world.level.block.Blocks.GRINDSTONE) && ExileSkills.has(p, SPARK_TEST)) {
+            String sig = sparkClass(held);
+            if (!sig.isEmpty()) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                float fill = switch (sig) {
+                    case "high_carbon" -> 1.0F;
+                    case "precious" -> 0.8F;
+                    case "alloy" -> 0.6F;
+                    default -> 0.35F;
+                };
+                Cue.glance(p, e.getPos(), Cue.Gauge.PROGRESS, fill, held.copyWithCount(1));
+                p.serverLevel().sendParticles("high_carbon".equals(sig) ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.CRIT,
+                        e.getPos().getX() + 0.5, e.getPos().getY() + 0.8, e.getPos().getZ() + 0.5, 10, 0.2, 0.2, 0.2, 0.08);
+                p.level().playSound(null, e.getPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.8F, 1.2F);
+                ExileXp.awardFirst(p, Skill.SMITHING, 3.0, "spark_test:" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+                return;
+            }
+        }
+
+        // 4. Ringmaker: sneak-use 4 metal nuggets on an Anvil with shears in off-hand -> knit 2 Chains
+        if (state.getBlock() instanceof AnvilBlock && held.is(NUGGETS) && held.getCount() >= 4
+                && p.getOffhandItem().is(Items.SHEARS) && ExileSkills.has(p, RINGMAKER)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (!p.getAbilities().instabuild) held.shrink(4);
+            ItemStack mail = new ItemStack(Items.CHAIN, 2);
+            if (!p.getInventory().add(mail)) p.drop(mail, false);
+            p.level().playSound(null, e.getPos(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.7F, 1.35F);
+            Cue.done(p.serverLevel(), e.getPos());
+            ExileXp.awardFirst(p, Skill.SMITHING, 4.0, "ringmaker");
+            return;
+        }
+
+        // 5. Remelt: sneak-use a damaged metal tool or armour piece on a lit furnace -> recover ingots with no loss
+        if (isLitForge(state) && held.isDamaged() && ExileSkills.has(p, REMELT)) {
+            ItemStack recovered = remeltYield(held);
+            if (!recovered.isEmpty()) {
+                e.setCanceled(true);
+                e.setCancellationResult(InteractionResult.SUCCESS);
+                if (!p.getAbilities().instabuild) held.shrink(1);
+                if (!p.getInventory().add(recovered)) p.drop(recovered, false);
+                Cue.burst(p.serverLevel(), e.getPos().getCenter().add(0, 0.5, 0), SoundEvents.LAVA_EXTINGUISH,
+                        0.6F, 1.1F, ParticleTypes.FLAME, 8);
+                ExileXp.awardFirst(p, Skill.SMITHING, 4.0, "remelt:" + BuiltInRegistries.ITEM.getKey(recovered.getItem()));
+                return;
+            }
+        }
+
+        // 6. Lost-Wax Casting: sneak-use Honeycomb with metal ingot in off-hand on lit forge -> cast precision gear/filigree
+        if (isLitForge(state) && held.is(Items.HONEYCOMB) && p.getOffhandItem().is(INGOTS)
+                && ExileSkills.has(p, LOST_WAX)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            ItemStack cast = p.getOffhandItem().copyWithCount(1);
+            CustomData.update(DataComponents.CUSTOM_DATA, cast, tag -> tag.putBoolean(LOST_WAX_KEY, true));
+            if (!p.getAbilities().instabuild) {
+                held.shrink(1);
+                p.getOffhandItem().shrink(1);
+            }
+            if (!p.getInventory().add(cast)) p.drop(cast, false);
+            Cue.burst(p.serverLevel(), e.getPos().getCenter().add(0, 0.5, 0), SoundEvents.LAVA_POP,
+                    0.7F, 1.2F, ParticleTypes.FLAME, 6);
+            Cue.done(p.serverLevel(), e.getPos());
+            ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "lost_wax:" + BuiltInRegistries.ITEM.getKey(cast.getItem()));
+            return;
+        }
+
+        // 7. Bell Founding: sneak-use a Gold Block on a lit Blast Furnace or Anvil -> cast a full Bell
+        if ((state.is(net.minecraft.world.level.block.Blocks.BLAST_FURNACE) && isLitForge(state)
+                || state.getBlock() instanceof AnvilBlock)
+                && held.is(Items.GOLD_BLOCK) && ExileSkills.has(p, BELL_FOUNDING)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            ItemStack bell = new ItemStack(Items.BELL);
+            if (!p.getInventory().add(bell)) p.drop(bell, false);
+            p.level().playSound(null, e.getPos(), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 1.0F, 1.0F);
+            Cue.done(p.serverLevel(), e.getPos());
+            ExileXp.awardFirst(p, Skill.SMITHING, 6.0, "bell_founding");
         }
     }
 

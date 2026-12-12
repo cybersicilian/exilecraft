@@ -101,6 +101,14 @@ public final class MakePerksWaveGameTest {
         h.assertTrue(TailoringPerks.woolColour(new ItemStack(Items.RED_WOOL)) != null, "Red wool resolves dye colour for Upholstery");
         h.assertFalse(GemcuttingPerks.isCleaved(new ItemStack(Items.DIAMOND)), "Fresh diamond is not cleaved");
         h.assertTrue(GemcuttingPerks.isFurniture(Blocks.BOOKSHELF.defaultBlockState()), "Bookshelf counts as inlayable furniture");
+
+        // Make Wave 4: Enchanting, Tailoring, Smithing completion helpers
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        h.assertTrue("edge".equals(EnchantingPerks.cycleBridgeTrait(sword)), "First Bridgework cycle should select edge");
+        h.assertTrue("ward".equals(EnchantingPerks.cycleBridgeTrait(sword)), "Second Bridgework cycle should select ward");
+        h.assertTrue("swift".equals(TailoringPerks.beastTraitOf(new ItemStack(Items.RABBIT_HIDE))), "Rabbit hide maps to swift beast trait");
+        h.assertTrue("precious".equals(SmithingMakePerks.sparkClass(new ItemStack(Items.GOLD_INGOT))), "Gold ingot sparks as precious");
+        h.assertTrue(SmithingMakePerks.remeltYield(new ItemStack(Items.IRON_PICKAXE)).is(Items.IRON_INGOT), "Iron pickaxe remelts to iron ingots");
         h.succeed();
     }
 }

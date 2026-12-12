@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**851 of 1194 perks live (71%), 343 waiting.**
+**865 of 1194 perks live (72%), 329 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -24,12 +24,12 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | arcana | 8 | 21 | 21 |
 | make | construction | 8 | 21 | 21 |
 | make | gemcutting | 9 | 15 | 15 |
-| make | tailoring | 10 | 15 | 15 |
-| make | smithing | 15 | 21 | 21 |
-| make | enchanting | 12 | 15 | 15 |
 | make | alchemy | 15 | 15 | 15 |
 | make | chemistry | 9 | 9 | 9 |
 | make | cooking | 15 | 15 | 15 |
+| make | enchanting | 15 | 15 | 15 |
+| make | smithing | 21 | 21 | 21 |
+| make | tailoring | 15 | 15 | 15 |
 | odd | bushcraft | 0 | 5 | 5 |
 | odd | caravaneering | 0 | 5 | 5 |
 | odd | coaching | 0 | 5 | 5 |

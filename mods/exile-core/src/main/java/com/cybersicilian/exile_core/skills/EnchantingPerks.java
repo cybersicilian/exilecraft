@@ -67,9 +67,13 @@ public final class EnchantingPerks {
     public static final String LIFT = "enchanting.lift", BREAK_CURSE = "enchanting.break_curse", REROLL = "enchanting.reroll";
     public static final String ETERNA_SENSE = "enchanting.eterna_sense", RUNESMITH = "enchanting.runesmith",
             TURN_CURSE = "enchanting.turn_curse", CURSE_FORGE = "enchanting.curse_forge",
-            MIRROR_SHELF = "enchanting.mirror_shelf", INDEX = "enchanting.index";
+            MIRROR_SHELF = "enchanting.mirror_shelf", INDEX = "enchanting.index",
+            BRIDGEWORK = "enchanting.bridgework", CATALOGUE = "enchanting.catalogue",
+            GRAND_LIBRARY = "enchanting.grand_library";
     /** Custom-data flags for once-per-item table verbs. */
-    static final String REROLLED = "exile_rerolled", RUNEFUSED = "exile_runefused", CURSE_FORGED = "exile_curse_forged";
+    static final String REROLLED = "exile_rerolled", RUNEFUSED = "exile_runefused", CURSE_FORGED = "exile_curse_forged",
+            BRIDGE_TRAIT = "exile_bridge_trait", CATALOGUE_KEY = "exile_enchant_catalogue";
+    private static final List<String> BRIDGE_MODES = List.of("edge", "ward", "reach", "haste");
 
     private EnchantingPerks() {}
 
@@ -78,12 +82,73 @@ public final class EnchantingPerks {
         NeoForge.EVENT_BUS.addListener(EnchantingPerks::onTurnCurse);
     }
 
-    /** Turn Curse: striking a foe with a cursed weapon turns the curse onto the target. */
+    /** Records every enchantment on {@code stack} into the player's Enchanting Catalogue ({@link #CATALOGUE}). */
+    public static int recordCatalogue(ServerPlayer p, ItemStack stack) {
+        if (stack.isEmpty() || !ExileSkills.has(p, CATALOGUE)) return 0;
+        ItemEnchantments enchs = EnchantmentHelper.getEnchantmentsForCrafting(stack);
+        if (enchs.isEmpty()) return 0;
+        String seen = p.getPersistentData().getString(CATALOGUE_KEY);
+        java.util.LinkedHashSet<String> ids = new java.util.LinkedHashSet<>();
+        if (!seen.isEmpty()) for (String s : seen.split(",")) if (!s.isEmpty()) ids.add(s);
+        int added = 0;
+        for (Holder<Enchantment> h : enchs.keySet()) {
+            String key = h.unwrapKey().map(k -> k.location().toString()).orElse("");
+            if (!key.isEmpty() && ids.add(key)) added++;
+        }
+        if (added > 0) {
+            p.getPersistentData().putString(CATALOGUE_KEY, String.join(",", ids));
+            ExileXp.awardFirst(p, Skill.ENCHANTING, 3.0, "catalogue:" + ids.size());
+        }
+        return added;
+    }
+
+    /** All enchantment ids seen by {@code p} in their Enchanting Catalogue ({@link #CATALOGUE}). */
+    public static List<String> seenEnchantments(ServerPlayer p) {
+        String raw = p.getPersistentData().getString(CATALOGUE_KEY);
+        if (raw.isEmpty()) return List.of();
+        return List.of(raw.split(","));
+    }
+
+    /** Returns the Bridgework modifier trait bound onto {@code stack} ("edge", "ward", "reach", "haste", or empty). */
+    public static String bridgeTrait(ItemStack stack) {
+        if (stack.isEmpty()) return "";
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(BRIDGE_TRAIT);
+    }
+
+    /** Cycles the Bridgework modifier trait on an enchanted item ({@link #BRIDGEWORK}). */
+    static String cycleBridgeTrait(ItemStack stack) {
+        String cur = bridgeTrait(stack);
+        int idx = BRIDGE_MODES.indexOf(cur);
+        String next = BRIDGE_MODES.get((idx + 1) % BRIDGE_MODES.size());
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(BRIDGE_TRAIT, next));
+        return next;
+    }
+
+    /**
+     * Grand Library ({@link #GRAND_LIBRARY}): true when the enchanting table has regular bookshelves, at least one
+     * chiseled bookshelf, a lectern within 4 blocks, and at least 15 total enchant power.
+     */
+    public static boolean isGrandLibrary(ServerLevel level, BlockPos table) {
+        boolean hasShelf = false, hasChiseled = false, hasLectern = false;
+        for (BlockPos probe : BlockPos.betweenClosed(table.offset(-4, -1, -4), table.offset(4, 2, 4))) {
+            BlockState s = level.getBlockState(probe);
+            if (s.is(Blocks.BOOKSHELF)) hasShelf = true;
+            else if (s.is(Blocks.CHISELED_BOOKSHELF)) hasChiseled = true;
+            else if (s.is(Blocks.LECTERN)) hasLectern = true;
+        }
+        return hasShelf && hasChiseled && hasLectern && scanPower(level, table, true) >= 15.0F;
+    }
+
+    /** Turn Curse: striking a foe with a cursed weapon turns the curse onto the target; Bridgework edge bonus. */
     private static void onTurnCurse(LivingIncomingDamageEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p
-                || !NicheActs.real(p) || !ExileSkills.has(p, TURN_CURSE)) return;
+                || !NicheActs.real(p)) return;
         ItemStack weapon = p.getMainHandItem();
-        if (weapon.isEmpty() || !EnchantmentHelper.hasTag(weapon, EnchantmentTags.CURSE)) return;
+        if (weapon.isEmpty()) return;
+        if ("edge".equals(bridgeTrait(weapon)) && ExileSkills.has(p, BRIDGEWORK)) {
+            e.setAmount(e.getAmount() + 1.0F);
+        }
+        if (!EnchantmentHelper.hasTag(weapon, EnchantmentTags.CURSE) || !ExileSkills.has(p, TURN_CURSE)) return;
         LivingEntity target = e.getEntity();
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
         target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
@@ -109,6 +174,10 @@ public final class EnchantingPerks {
         if (!(clicked.getBlock() instanceof EnchantingTableBlock)) return;
         ItemStack held = p.getMainHandItem(), source = p.getOffhandItem();
 
+        // Catalogue: passively record any enchantments seen on main or off hand at the table
+        recordCatalogue(p, held);
+        recordCatalogue(p, source);
+
         // Eterna Sense: bare-hand sneak-use on table reads surrounding shelf enchanting power
         if (held.isEmpty()) {
             if (!ExileSkills.has(p, ETERNA_SENSE)) return;
@@ -119,7 +188,15 @@ public final class EnchantingPerks {
         }
 
         boolean done;
-        if (held.isEnchanted() && isCurseReagent(source) && ExileSkills.has(p, CURSE_FORGE)) {
+        if (held.isEnchanted() && source.is(Items.AMETHYST_SHARD) && ExileSkills.has(p, BRIDGEWORK)) {
+            cycleBridgeTrait(held);
+            if (!p.getAbilities().instabuild) source.shrink(1);
+            ExileXp.awardFirst(p, Skill.ENCHANTING, 4.0, "bridgework:" + bridgeTrait(held));
+            done = true;
+        } else if (!held.isEnchanted() && held.isEnchantable() && source.is(Items.LAPIS_LAZULI) && source.getCount() >= 3
+                && ExileSkills.has(p, GRAND_LIBRARY) && isGrandLibrary(p.serverLevel(), at)) {
+            done = inscribeFromCatalogue(p, held, source);
+        } else if (held.isEnchanted() && isCurseReagent(source) && ExileSkills.has(p, CURSE_FORGE)) {
             done = curseForge(p, held, source);
         } else if (source.isEnchanted() || source.is(Items.ENCHANTED_BOOK)) {
             if (held.isEnchanted() && ExileSkills.has(p, RUNESMITH) && !isRunefused(held)) {
@@ -142,6 +219,23 @@ public final class EnchantingPerks {
         } else {
             Cue.no(p, at, Why.MISSING);
         }
+    }
+
+    /** Grand Library: inscribes the first compatible enchantment from the player's Catalogue for 3 Lapis. */
+    private static boolean inscribeFromCatalogue(ServerPlayer p, ItemStack target, ItemStack lapis) {
+        var reg = p.serverLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        for (String idStr : seenEnchantments(p)) {
+            net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(idStr);
+            if (rl == null) continue;
+            var key = net.minecraft.resources.ResourceKey.create(Registries.ENCHANTMENT, rl);
+            Holder<Enchantment> h = reg.get(key).orElse(null);
+            if (h == null || h.is(EnchantmentTags.CURSE) || !h.value().canEnchant(target)) continue;
+            EnchantmentHelper.updateEnchantments(target, m -> m.set(h, 1));
+            if (!p.getAbilities().instabuild) lapis.shrink(3);
+            ExileXp.awardFirst(p, Skill.ENCHANTING, 6.0, "grand_library:" + idStr);
+            return true;
+        }
+        return false;
     }
 
     static boolean isCurseReagent(ItemStack s) {
