@@ -119,6 +119,9 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
     Desperado, High Impact Reserves, Fair Means, Fourth Time's the Charm and Field Doctor; then Firefly (a headshot
     sets the target alight 3 s) and Magnificent Howl (a kill gives the shooter and players within 8 blocks Strength I
     for 5 s). Both are default readings, Ian may overrule (docs/progression/DESIGN-CALLS.md).
+    Last, Brain Storm (rounds x1.25 for 3 s after a headshot), the bayonet pair Cast No Shadows (a blow with the gun
+    in hand on a target not facing you x1.5) and One-Two Punch (a blow makes rounds x1.3 for 3 s), and the machine
+    pair Turbocharger (gatling only, NTGL rate / 1.25) and Powerful Cooler (blazegun only, reload x0.6): 25 in all.
   - Shot perks (`GunPerk.shot`: Desperado's fire rate after a kill, High Impact Reserves' last round) are
     `GunForm.Effect`s joined to the forms' and hats' in `ShotMemory.effects(shooter, gun, build)`, so both gun mods'
     per-shot paths read them. None holds at idle, so none is baked into a build. NTGL reads fire rate at build time,
@@ -147,9 +150,10 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
     already holds per-shooter timing for the forms. They are read back in the damage event, or at per-shot for rate
     and reload.
   - Refills use `GunAdapter.refill`, which the Bandolier already uses.
-- **Not perks:** Turbocharger and Powerful Cooler touch only CGS's gatling and blazegun, so they are NTGL config
-  overrides written at seat time. Cast No Shadows and One-Two Punch need the bayonet's melee hit, which is
-  `LivingIncomingDamageEvent` with the gun in the main hand and no round. Both are left for the perks that need them.
+- **Bayonet and machine perks:** a blow whose direct entity is the attacker, with a perked gun in the main hand, is
+  weighed only by the perks in `GunPerk.MELEE`. Turbocharger and Powerful Cooler seat only on their gun
+  (`GunPerk.ONLY_ON`); seating or taking out any perk calls `GunAdapter.perksChanged`, and NTGL rewrites the gun's
+  override from its build (or base config) with their rate and reload.
 
 ## Config (`pack/config/superbwarfare-server.toml`)
 

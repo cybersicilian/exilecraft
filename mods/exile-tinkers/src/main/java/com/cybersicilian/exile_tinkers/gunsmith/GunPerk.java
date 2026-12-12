@@ -52,9 +52,16 @@ public record GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit,
      * One round landing: who it hit, who fired it (null when no living shooter), whether it struck the head (the
      * impact point at or above the target's eyes less a quarter block) or the gut (between 30% and 70% of the
      * target's height), how many kills the shooter has in their open kill window (0 when shut), and how many hits in
-     * a row the shooter has already landed on this same target (0 on the first).
+     * a row the shooter has already landed on this same target (0 on the first); {@code melee} is a bayonet blow with
+     * the gun in hand rather than a round (only the bayonet perks weigh those).
      */
-    public record Hit(LivingEntity target, LivingEntity shooter, boolean headshot, boolean gutshot, int streak, int chain) {
+    public record Hit(LivingEntity target, LivingEntity shooter, boolean headshot, boolean gutshot, int streak, int chain,
+                      boolean melee) {
+        /** A round's hit (not the bayonet). */
+        public Hit(LivingEntity target, LivingEntity shooter, boolean headshot, boolean gutshot, int streak, int chain) {
+            this(target, shooter, headshot, gutshot, streak, chain, false);
+        }
+
         /** A hit with no gut-shot test, no chain, and a kill window that is open (one kill) or shut. */
         public Hit(LivingEntity target, LivingEntity shooter, boolean headshot, boolean afterKill) {
             this(target, shooter, headshot, false, afterKill ? 1 : 0, 0);
@@ -183,10 +190,31 @@ public record GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit,
                 }
             });
 
+    /** Brain Storm: for three seconds after a headshot, every round hits a quarter harder. */
+    public static final GunPerk BRAIN_STORM = new GunPerk("brain_storm", Kind.FUNCTION, 5,
+            h -> !h.melee() && GunPerks.brainStormed(h.shooter()) ? 1.25 : 1.0, GunPerks::brainStorm, (s, g) -> { });
+    /** Cast No Shadows: a bayonet blow on a target that is not facing you lands half again as hard. */
+    public static final GunPerk CAST_NO_SHADOWS = new GunPerk("cast_no_shadows", Kind.DAMAGE, 4,
+            h -> h.melee() && GunPerks.unseen(h) ? 1.5 : 1.0);
+    /** One-Two Punch: a bayonet blow makes the gun's rounds hit a third harder for three seconds. */
+    public static final GunPerk ONE_TWO_PUNCH = new GunPerk("one_two_punch", Kind.FUNCTION, 4,
+            h -> !h.melee() && GunPerks.punched(h.shooter()) ? 1.3 : 1.0, GunPerks::punch, (s, g) -> { });
+    /** Turbocharger: Create: Gunsmithing's gatling fires a quarter faster (its NTGL rate, rewritten when seated). */
+    public static final GunPerk TURBOCHARGER = new GunPerk("turbocharger", Kind.FUNCTION, 4, h -> 1.0);
+    /** Powerful Cooler: Create: Gunsmithing's blazegun reloads its fuel in 60% of the time (rewritten when seated). */
+    public static final GunPerk POWERFUL_COOLER = new GunPerk("powerful_cooler", Kind.FUNCTION, 4, h -> 1.0);
+
     /** Every perk, in the order their items are registered. */
     public static final List<GunPerk> ALL = List.of(SILVER_ROUND, JHP_ROUND, MONSTER_HUNTER, HEAD_SEEKER, KILL_CLIP,
             RIOT_ROUND, AQUA_ROUND, VORPAL, GUTSHOT_STRAIGHT, KILLING_TALLY, TARGET_LOCK, HEAL_CLIP, SUBSISTENCE,
-            DESPERADO, HIGH_IMPACT_RESERVES, FAIR_MEANS, FOURTH_TIMES_THE_CHARM, FIELD_DOCTOR, FIREFLY, MAGNIFICENT_HOWL);
+            DESPERADO, HIGH_IMPACT_RESERVES, FAIR_MEANS, FOURTH_TIMES_THE_CHARM, FIELD_DOCTOR, FIREFLY, MAGNIFICENT_HOWL,
+            BRAIN_STORM, CAST_NO_SHADOWS, ONE_TWO_PUNCH, TURBOCHARGER, POWERFUL_COOLER);
+
+    /** The perks a blow with the gun in hand (the bayonet) is weighed by; every other perk weighs rounds only. */
+    public static final List<GunPerk> MELEE = List.of(CAST_NO_SHADOWS, ONE_TWO_PUNCH);
+    /** Perks that seat only on one gun (item id), because they change that gun's own machinery. */
+    public static final java.util.Map<GunPerk, String> ONLY_ON = java.util.Map.of(
+            TURBOCHARGER, "cgs:gatling", POWERFUL_COOLER, "cgs:blazegun");
 
     public static Optional<GunPerk> byId(String id) {
         return ALL.stream().filter(p -> p.id.equals(id)).findFirst();

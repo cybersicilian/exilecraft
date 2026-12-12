@@ -1,6 +1,6 @@
 # System: combat and weapons (guns, Tinkers, explosives, accessories, implants)
 
-Owner lane: s-combat (2026-12-11; continued 2026-12-12: about 72% -> 76%). Plan rows: `docs/progression/plan-100.csv`, Kind=System, this Item (52% when the
+Owner lane: s-combat (2026-12-11; continued 2026-12-12: about 72% -> 78%). Plan rows: `docs/progression/plan-100.csv`, Kind=System, this Item (52% when the
 push began).
 
 ## What it is
@@ -35,7 +35,7 @@ Antigravity), Tinkers materials, forging and gems (forging lane), skills' perk t
 | --- | --- | --- |
 | 1 | Every archetype has a weapon form or trophy part every third act; class tool types, trophy parts and class accessories built (#542, #2488, #543, #2985) | Built (issues closed), not compiled or seen. Class accessories' 16 px sprites owed (**Art**, after Dec 15) |
 | 2 | Guns: bench assembly from Tinkers parts, houses, forms, relics, form sprites (#727, #728) | Built, not seen. **Ian's build**: build a gun at the vise, fire each ammo kind and a turret in a client (#2489) |
-| 3 | Superb Warfare perks as vise modifiers (#609) | Pattern and design landed (44faaaf8, docs/warfare.md § How perks are built); 20 perks built (65c6904a, 1136ad02, 8f58a846, then Firefly and Magnificent Howl), uncompiled; a perk can scale a hit, act on a hit or a kill, or change the shot. Agent work left: Brain Storm, the bayonet links (Cast No Shadows, One-Two Punch), Turbocharger and Powerful Cooler as NTGL config; **Art**: 20 perk sprites (vanilla placeholders now) |
+| 3 | Superb Warfare perks as vise modifiers (#609) | All 25 kept perks built (44faaaf8, 65c6904a, 1136ad02, 8f58a846, 15fcb619 and the last slice), uncompiled; #609 closed. **Art**: 25 perk sprites queued (docs/art/queue.json `gun-perks`, after Dec 15). **Ian's build**: seat and fire them (#2489) |
 | 4 | Ammo slots, ammo stores, charge cells, turrets, fire control, turret cards (#460, #1173, #1924) | Built, not seen. **Ian's build** (#2489) |
 | 5 | Explosives: thirteen charges, casings, black powder, Fuse Lore, Mines, GameTests (#1956, #1957) | Built, not compiled. Left for later: Fuse Sight, Snip, Hot Potato, wired trigger, Defuse/Breaching/Undermine (need raiders' charges) |
 | 6 | Accessories: one pool, kind slots, worn shield, affixes, combinations | Built. Boot log shows Curios "slot type not registered" errors for `curio` and the cut per-kind slots with the Accessories compat layer on (#3317): **Ian's client look** that the pool shows and takes a ring |
@@ -82,3 +82,5 @@ The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
   (Iron's `ComposeShotEvent` and NTGL's `perShot` both read it). Desperado, High Impact Reserves, Fair Means, Fourth
   Time's the Charm, Field Doctor. The GameTest covers Fair Means, Field Doctor's ally test and both shot perks.
 - 2026-12-12: Firefly and Magnificent Howl (onHit and onKill), default readings recorded in DESIGN-CALLS.md.
+- 2026-12-12: #609's last five: Brain Storm, Cast No Shadows, One-Two Punch (the bayonet path), Turbocharger and Powerful
+  Cooler (`GunAdapter.perksChanged`, NTGL rewrite). Sprites queued as `gun-perks`. #609 closed.

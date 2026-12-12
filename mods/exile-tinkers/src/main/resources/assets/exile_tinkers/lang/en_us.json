@@ -2353,5 +2353,15 @@
   "item.exile_tinkers.firefly": "Firefly",
   "item.exile_tinkers.firefly.description": "Gun perk: a headshot sets the target alight for three seconds.",
   "item.exile_tinkers.magnificent_howl": "Magnificent Howl",
-  "item.exile_tinkers.magnificent_howl.description": "Gun perk: a kill gives you and every player within eight blocks Strength for five seconds."
+  "item.exile_tinkers.magnificent_howl.description": "Gun perk: a kill gives you and every player within eight blocks Strength for five seconds.",
+  "item.exile_tinkers.brain_storm": "Brain Storm",
+  "item.exile_tinkers.brain_storm.description": "Gun perk: for three seconds after a headshot, every round hits a quarter harder.",
+  "item.exile_tinkers.cast_no_shadows": "Cast No Shadows",
+  "item.exile_tinkers.cast_no_shadows.description": "Gun perk: a bayonet blow on a target not facing you lands half again as hard.",
+  "item.exile_tinkers.one_two_punch": "One-Two Punch",
+  "item.exile_tinkers.one_two_punch.description": "Gun perk: a bayonet blow makes the gun's rounds hit a third harder for three seconds.",
+  "item.exile_tinkers.turbocharger": "Turbocharger",
+  "item.exile_tinkers.turbocharger.description": "Gun perk, gatling only: fires a quarter faster.",
+  "item.exile_tinkers.powerful_cooler": "Powerful Cooler",
+  "item.exile_tinkers.powerful_cooler.description": "Gun perk, blazegun only: reloads its fuel in 60% of the time."
 }

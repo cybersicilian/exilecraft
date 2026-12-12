@@ -117,7 +117,9 @@ public final class GunPerks implements ItemFitter {
     /** How much harder a round from {@code gun} lands for this hit: every seated perk's multiplier, together. */
     public static double damage(ItemStack gun, GunPerk.Hit hit) {
         double m = 1.0;
-        for (GunPerk p : on(gun)) m *= p.damage().against(hit);
+        for (GunPerk p : on(gun)) {
+            if (!hit.melee() || GunPerk.MELEE.contains(p)) m *= p.damage().against(hit);
+        }
         return m;
     }
 
@@ -170,6 +172,50 @@ public final class GunPerks implements ItemFitter {
         if (Gunsmith.adapter(held).map(a -> a.refill(shooter, held)).orElse(false)) {
             SUBSISTED.put(shooter.getUUID(), now + SUBSISTENCE_REST);
         }
+    }
+
+    /** How long Brain Storm's and One-Two Punch's windows stay open, in ticks. */
+    static final int WINDOW_TICKS = 60;
+    /** Per shooter: when Brain Storm's window (after a headshot) shuts. */
+    private static final Map<UUID, Long> BRAIN = new ConcurrentHashMap<>();
+    /** Per shooter: when One-Two Punch's window (after a bayonet blow) shuts. */
+    private static final Map<UUID, Long> PUNCH = new ConcurrentHashMap<>();
+
+    private static boolean open(Map<UUID, Long> windows, LivingEntity who) {
+        Long until = who == null ? null : windows.get(who.getUUID());
+        return until != null && who.level().getGameTime() < until;
+    }
+
+    private static void opens(Map<UUID, Long> windows, LivingEntity who) {
+        if (who != null) windows.put(who.getUUID(), who.level().getGameTime() + WINDOW_TICKS);
+    }
+
+    /** Brain Storm's hit: a headshot opens the window. */
+    static void brainStorm(GunPerk.Hit hit) {
+        if (hit.headshot() && !hit.melee()) opens(BRAIN, hit.shooter());
+    }
+
+    static boolean brainStormed(LivingEntity shooter) {
+        return open(BRAIN, shooter);
+    }
+
+    /** One-Two Punch's hit: a bayonet blow opens the window. */
+    static void punch(GunPerk.Hit hit) {
+        if (hit.melee()) opens(PUNCH, hit.shooter());
+    }
+
+    static boolean punched(LivingEntity shooter) {
+        return open(PUNCH, shooter);
+    }
+
+    /** Cast No Shadows: the target is not facing the attacker (the attacker is outside its forward half). */
+    static boolean unseen(GunPerk.Hit hit) {
+        if (hit.shooter() == null) {
+            return false;
+        }
+        Vec3 look = hit.target().getViewVector(1F);
+        Vec3 to = hit.shooter().position().subtract(hit.target().position()).normalize();
+        return look.dot(to) < 0;
     }
 
     /** Per shooter: headshots in a row (Fourth Time's the Charm). */
@@ -232,6 +278,10 @@ public final class GunPerks implements ItemFitter {
         if (round == null || e.getEntity().level().isClientSide) {
             return;
         }
+        if (round == e.getSource().getEntity() && round instanceof LivingEntity wielder) {
+            bayonet(e, wielder);
+            return;
+        }
         ItemStack gun = Gunsmith.firedFrom(round);
         List<GunPerk> perks = on(gun);
         if (perks.isEmpty()) {
@@ -251,6 +301,21 @@ public final class GunPerks implements ItemFitter {
         if (shooter != null) {
             struck(shooter, target);
         }
+    }
+
+    /** A blow with a perked gun in the main hand: the bayonet perks weigh it and act on it. */
+    private static void bayonet(LivingIncomingDamageEvent e, LivingEntity wielder) {
+        ItemStack gun = wielder.getMainHandItem();
+        List<GunPerk> perks = on(gun);
+        if (perks.isEmpty() || Gunsmith.adapter(gun).isEmpty()) {
+            return;
+        }
+        GunPerk.Hit hit = new GunPerk.Hit(e.getEntity(), wielder, false, false, streak(wielder), 0, true);
+        double m = damage(gun, hit);
+        if (m != 1.0) {
+            e.setAmount((float) (e.getAmount() * m));
+        }
+        perks.stream().filter(GunPerk.MELEE::contains).forEach(p -> p.onHit().landed(hit));
     }
 
     /** A kill by a round from a perked gun: the shooter's kill window opens or grows, and each perk's kill acts. */
@@ -285,6 +350,10 @@ public final class GunPerks implements ItemFitter {
         if (!(fitting.getItem() instanceof PerkItem item) || !handles(held)) {
             return false;
         }
+        String only = GunPerk.ONLY_ON.get(item.perk());
+        if (only != null && !only.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).toString())) {
+            return false;
+        }
         return on(held).stream().noneMatch(p -> p.kind() == item.perk().kind());
     }
 
@@ -296,6 +365,7 @@ public final class GunPerks implements ItemFitter {
         List<String> ids = ids(held);
         ids.add(((PerkItem) fitting.getItem()).perk().id());
         ids(held, ids);
+        changed(held, smith);
         return true;
     }
 
@@ -307,6 +377,7 @@ public final class GunPerks implements ItemFitter {
         }
         String last = ids.removeLast();
         ids(held, ids);
+        changed(held, smith);
         Optional<Item> item = ITEMS.getEntries().stream().map(h -> (Item) h.get())
                 .filter(i -> i instanceof PerkItem p && p.perk().id().equals(last)).findFirst();
         return item.map(ItemStack::new).orElse(ItemStack.EMPTY);
@@ -315,6 +386,13 @@ public final class GunPerks implements ItemFitter {
     @Override
     public com.cybersicilian.exile.rules.Skill skill() {
         return com.cybersicilian.exile.rules.Skill.GUNSMITHING;
+    }
+
+    /** Tells the gun's adapter its perks changed (no smith, as in a GameTest: nothing to rewrite with). */
+    private static void changed(ItemStack gun, ServerPlayer smith) {
+        if (smith != null) {
+            Gunsmith.adapter(gun).ifPresent(a -> a.perksChanged(gun, smith.registryAccess()));
+        }
     }
 
     private static List<String> ids(ItemStack gun) {

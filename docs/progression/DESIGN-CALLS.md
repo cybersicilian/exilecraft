@@ -13561,3 +13561,8 @@ docs/warfare.md's table:
   magazine size).
 - **Fair Means:** the second hit in a row on one target lands x1.3 (the table's "by second hit").
 - **Field Doctor:** a round striking another player does no harm and heals them 3.
+- **Brain Storm:** for 3 s after a headshot, rounds hit x1.25.
+- **Cast No Shadows:** a bayonet blow (the gun in hand) on a target not facing you lands x1.5.
+- **One-Two Punch:** a bayonet blow makes the gun's rounds hit x1.3 for 3 s.
+- **Turbocharger / Powerful Cooler:** gatling fires a quarter faster; blazegun reloads in 60% of the time (each seats
+  on its gun only).

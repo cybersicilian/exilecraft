@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * again as hard and a cow no harder; taking the perk out puts it back to plain. Kill Clip's window opens on a kill
  * and shuts after {@link GunPerks#KILL_WINDOW} ticks. The third test reads the perks that weigh the hit itself (Riot,
  * Aqua, Gutshot Straight, Killing Tally, Target Lock, Fair Means, Field Doctor), the shot perks (Desperado, High
- * Impact Reserves) and the runs behind them, with no gun mod needed.
+ * Impact Reserves), the Brain Storm and One-Two Punch windows and the runs behind them, with no gun mod needed.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -157,6 +157,18 @@ public final class GunPerksGameTest {
                 || !near(GF.stat(GunPerk.HIGH_IMPACT_RESERVES, blooded, dmg), 1.5)
                 || !near(GF.stat(GunPerk.HIGH_IMPACT_RESERVES, idle, dmg), 1.0)) {
             helper.fail("shot perks: desperado or high impact reserves held at idle, or not after a kill / on the last round");
+            return;
+        }
+        // windows: a headshot opens Brain Storm, a bayonet blow opens One-Two Punch; neither weighs the other kind of hit
+        if (GunPerks.brainStormed(shooter) || GunPerks.punched(shooter)) {
+            helper.fail("brain storm or one-two punch open before any hit");
+            return;
+        }
+        GunPerks.brainStorm(new GunPerk.Hit(cow, shooter, true, false, 0, 0));
+        GunPerks.punch(new GunPerk.Hit(cow, shooter, false, false, 0, 0, true));
+        if (!near(x.apply(GunPerk.BRAIN_STORM, plainCow), 1.25) || !near(x.apply(GunPerk.ONE_TWO_PUNCH, plainCow), 1.3)
+                || !near(x.apply(GunPerk.CAST_NO_SHADOWS, plainCow), 1.0)) {
+            helper.fail("brain storm / one-two punch windows not open after their hits, or cast no shadows weighed a round");
             return;
         }
         GunPerks.killed(shooter);

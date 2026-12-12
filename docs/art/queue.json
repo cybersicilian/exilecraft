@@ -264,6 +264,23 @@
    "after": "the variants must be registered first (#958); railways and bellsandwhistles textures go into Core's mod_look top pack"
   },
   {
+   "id": "gun-perks",
+   "wave": 1,
+   "issues": [
+    609
+   ],
+   "title": "Sheets gun_perks_01-02: the 25 gun perk items (#609), on vanilla stand-ins now",
+   "pipeline": "item-sheet",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "queued: draw after Dec 15",
+   "after": "cells files to write when drawn; point each model in mods/exile-tinkers/.../models/item/<perk>.json at its texture",
+   "prompts": [
+    "tools/textures/item_drafts/gun_perks_01_prompt.txt",
+    "tools/textures/item_drafts/gun_perks_02_prompt.txt"
+   ]
+  },
+  {
    "id": "block-era-sheets",
    "wave": 2,
    "issues": [

@@ -144,6 +144,46 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         return true;
     }
 
+    /** Turbocharger's rate multiplier on the gatling, and Powerful Cooler's reload multiplier on the blazegun (#609). */
+    static final double TURBOCHARGER_RATE = 1.25;
+    static final double POWERFUL_COOLER_RELOAD = 0.6;
+
+    /** Perks changed: rebuild the override from the gun's build (or the base config) so the machine perks apply once. */
+    @Override
+    public void perksChanged(ItemStack gun, HolderLookup.Provider registries) {
+        GunBuild build = gun.get(Gunsmith.GUN_BUILD.get());
+        if (build != null) {
+            built(gun, build, registries);
+            return;
+        }
+        CompoundTag base = ((WeaponItem) gun.getItem()).getConfig().serializeNBT(registries);
+        CompoundTag weapon = NtglComponents.getWeaponTag(gun);
+        CompoundTag override = weapon.getCompound("Gun");
+        CompoundTag g = new CompoundTag();
+        machinePerks(gun, base.getCompound("General"), g);
+        if (g.isEmpty()) {
+            override.remove("General");
+        } else {
+            override.put("General", g);
+        }
+        if (override.isEmpty()) weapon.remove("Gun");
+        else weapon.put("Gun", override);
+        gun.set(NtglComponents.WEAPON_COMPONENT.get(), weapon);
+    }
+
+    /** Turbocharger and Powerful Cooler, written over {@code g} (the override's General) from the base General. */
+    private static void machinePerks(ItemStack gun, CompoundTag general, CompoundTag g) {
+        List<com.cybersicilian.exile_tinkers.gunsmith.GunPerk> perks = com.cybersicilian.exile_tinkers.gunsmith.GunPerks.on(gun);
+        if (perks.contains(com.cybersicilian.exile_tinkers.gunsmith.GunPerk.TURBOCHARGER) && general.contains("Rate")) {
+            int rate = g.contains("Rate") ? g.getInt("Rate") : general.getInt("Rate");
+            g.putInt("Rate", Math.max(1, (int) Math.round(rate / TURBOCHARGER_RATE)));
+        }
+        if (perks.contains(com.cybersicilian.exile_tinkers.gunsmith.GunPerk.POWERFUL_COOLER) && general.contains("ReloadTime")) {
+            int reload = g.contains("ReloadTime") ? g.getInt("ReloadTime") : general.getInt("ReloadTime");
+            g.putInt("ReloadTime", Math.max(1, (int) Math.round(reload * POWERFUL_COOLER_RELOAD)));
+        }
+    }
+
     @Override
     public void built(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
         // NTGL takes its numbers once, here: only the forms' always-on multipliers reach it (docs/gun-forms.md)
@@ -161,6 +201,7 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         if (general.contains("Spread")) {
             g.putFloat("Spread", (float) (general.getFloat("Spread") * scale.spread()));
         }
+        machinePerks(gun, general, g);
         override.put("General", g);
         CompoundTag ammo = base.getCompound("AmmoData").copy();
         for (String key : ammo.getAllKeys()) {

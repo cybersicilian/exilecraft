@@ -35,4 +35,11 @@ public interface GunAdapter {
     default ItemStack firedFrom(net.minecraft.world.entity.Entity round) {
         return ItemStack.EMPTY;
     }
+
+    /**
+     * The gun's perks were just seated or taken out ({@link GunPerks}). A mod that reads its numbers once from the
+     * stack rewrites them here for the perks that change the gun itself (Turbocharger, Powerful Cooler on NTGL).
+     */
+    default void perksChanged(ItemStack gun, HolderLookup.Provider registries) {
+    }
 }
