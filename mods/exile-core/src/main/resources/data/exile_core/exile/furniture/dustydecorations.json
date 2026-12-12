@@ -21,7 +21,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:big_nautilus_lantern": {
     "category": "lamp",
@@ -381,7 +381,7 @@
     "category": "decor",
     "value": 1,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:peony_wicker_basket": {
     "category": "decor",
@@ -423,7 +423,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:rose_bush_wicker_basket": {
     "category": "decor",

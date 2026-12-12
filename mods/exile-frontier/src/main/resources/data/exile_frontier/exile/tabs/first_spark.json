@@ -39,6 +39,7 @@
     "exile_frontier:first_spark/lantern",
     "exile_frontier:first_spark/printer",
     "exile_frontier:first_spark/shrine",
+    "exile_frontier:first_spark/undermining",
     "exile_frontier:first_spark/route_core",
     "exile_frontier:first_spark/route_spark",
     "exile_frontier:first_spark/route_bronze",
@@ -62,8 +63,7 @@
     "exile_frontier:first_spark/route_upgrade",
     "exile_frontier:first_spark/route_monument",
     "exile_frontier:first_spark/route_shrine",
-    "exile_frontier:first_spark/route_mossback",
-    "exile_frontier:first_spark/undermining"
+    "exile_frontier:first_spark/route_mossback"
   ],
   "required": [
     "exile_frontier:first_spark/overhead",

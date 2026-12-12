@@ -8,7 +8,7 @@
   "parent": "exile_frontier:first_spark/route_computer",
   "display": {
     "icon": {
-      "id": "minecraft:comparator"
+      "id": "exile_core:and_gate"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_logic"

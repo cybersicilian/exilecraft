@@ -732,6 +732,25 @@
         }
       ]
     },
+    "undermining": {
+      "pillar": "fight",
+      "after": [
+        "mossback"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:creeper_head",
+      "title": "The Undermining",
+      "description": "Since the Mossback Engine fell, creepers that learned to dig come up under the towns at the wall's lowest point. Three blocks of foundation stop them; a listening drum hears them coming. Hold the town to the end.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:undermining",
+          "say": "Repel the Undermining"
+        }
+      ]
+    },
     "route_core": {
       "pillar": "fight",
       "required": true,
@@ -927,7 +946,7 @@
     "route_logic": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:comparator",
+      "icon": "exile_core:and_gate",
       "title": "Logic: breakers and gates",
       "frame": "task",
       "description": "Core step 12 of 24. Any one way does it: Logic (Engineering), On a breaker (Engineering).",
@@ -1146,25 +1165,6 @@
       "after": [
         "route_shrine",
         "route_monument"
-      ]
-    },
-    "undermining": {
-      "pillar": "fight",
-      "after": [
-        "mossback"
-      ],
-      "frame": "challenge",
-      "required": false,
-      "icon": "minecraft:creeper_head",
-      "title": "The Undermining",
-      "description": "Since the Mossback Engine fell, creepers that learned to dig come up under the towns at the wall's lowest point. Three blocks of foundation stop them; a listening drum hears them coming. Hold the town to the end.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:event_survived",
-          "match": "exile_legends:undermining",
-          "say": "Repel the Undermining"
-        }
       ]
     }
   }

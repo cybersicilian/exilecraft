@@ -46,6 +46,7 @@ ALSO = ("minecraft:sweet_berry_bush", "autumnity:foul_berry_bush", "autumnity:ta
 
 # Wild food plants of places with no seasons: Serene Seasons only turns the Overworld's year.
 ASEASONAL = {
+    "exile_scp:glowbulb_plant": "The Quiet (dimensional anomaly, #1059)",
     "garnished:sepia_fungus_colony": "the Nether",
     "minersdelight:wild_cave_carrots": "caves, below Serene Seasons' underground fertility level",
 }

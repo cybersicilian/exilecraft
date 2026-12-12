@@ -621,7 +621,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "mcwholidays:half_cobweb": {
     "category": "decor",
@@ -1065,7 +1065,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "mcwholidays:silver_ornament": {
     "category": "decor",
@@ -1089,7 +1089,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "mcwholidays:skeleton_balloon": {
     "category": "decor",
