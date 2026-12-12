@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**1023 of 1194 perks live (85%), 171 waiting.**
+**1056 of 1194 perks live (88%), 138 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -30,11 +30,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | gunsmithing | 15 | 15 | 15 |
 | make | smithing | 21 | 21 | 21 |
 | make | tailoring | 15 | 15 | 15 |
-| odd | bushcraft | 0 | 5 | 5 |
-| odd | caravaneering | 0 | 5 | 5 |
-| odd | coaching | 0 | 5 | 5 |
-| odd | curating | 0 | 5 | 5 |
-| odd | fermentation | 0 | 5 | 5 |
 | odd | forgery | 0 | 5 | 5 |
 | odd | freeloading | 0 | 5 | 5 |
 | odd | highway_robbery | 0 | 5 | 5 |
@@ -47,8 +42,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | teaching | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | disguise | 1 | 5 | 5 |
-| odd | doing_time | 1 | 5 | 5 |
 | odd | gardening | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
 | odd | gift_giving | 1 | 5 | 5 |
@@ -82,21 +75,28 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bravery | 5 | 5 | 5 |
 | odd | bribery | 5 | 5 | 5 |
 | odd | burglary | 5 | 5 | 5 |
+| odd | bushcraft | 5 | 5 | 5 |
+| odd | caravaneering | 5 | 5 | 5 |
 | odd | carousing | 5 | 5 | 5 |
 | odd | clumsiness | 5 | 5 | 5 |
+| odd | coaching | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
 | odd | corrosion | 5 | 5 | 5 |
+| odd | curating | 5 | 5 | 5 |
 | odd | cursed | 5 | 5 | 5 |
 | odd | cybernetics | 5 | 5 | 5 |
 | odd | deep_breaths | 5 | 5 | 5 |
 | odd | digging | 5 | 5 | 5 |
+| odd | disguise | 5 | 5 | 5 |
 | odd | dodging | 5 | 5 | 5 |
+| odd | doing_time | 5 | 5 | 5 |
 | odd | dyeing | 5 | 5 | 5 |
 | odd | eating | 5 | 5 | 5 |
 | odd | emberskin | 5 | 5 | 5 |
 | odd | falling | 5 | 5 | 5 |
 | odd | fasting | 5 | 5 | 5 |
 | odd | fencing | 5 | 5 | 5 |
+| odd | fermentation | 5 | 5 | 5 |
 | odd | firemaking | 5 | 5 | 5 |
 | odd | getting_ambushed | 5 | 5 | 5 |
 | odd | gliding | 5 | 5 | 5 |

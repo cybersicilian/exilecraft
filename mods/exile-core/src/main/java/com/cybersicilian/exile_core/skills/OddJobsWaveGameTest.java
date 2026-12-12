@@ -65,6 +65,14 @@ public final class OddJobsWaveGameTest {
         h.assertTrue(OddJobsWaveFivePerks.isTavernMug(OddJobsWaveFivePerks.makeTavernMug()), "On the House mug should carry marker");
         h.assertTrue(OddJobsWaveFivePerks.isWorthlessDecoy(new ItemStack(Items.COBBLESTONE)), "Cobblestone counts as a Burglary Swap decoy");
         h.assertTrue(OddJobsWaveFivePerks.isDrink(new ItemStack(Items.HONEY_BOTTLE)), "Honey bottle counts as a drink for Carousing");
+        ItemStack specimen = new ItemStack(Items.PAPER);
+        OddJobsWaveSixPerks.stampProvenance(specimen, "Maren", 12L);
+        OddJobsWaveSixPerks.markPinned(specimen);
+        h.assertTrue(OddJobsWaveSixPerks.hasProvenance(specimen) && OddJobsWaveSixPerks.isPinned(specimen), "Curating provenance and pin markers stick");
+        ItemStack cake = new ItemStack(Items.CAKE);
+        OddJobsWaveSixPerks.bakeFileInCake(cake);
+        h.assertTrue(OddJobsWaveSixPerks.hasFileInCake(cake), "File in a Cake marker sticks");
+        h.assertTrue(OddJobsWaveSixPerks.isDisguiseHead(new ItemStack(Items.ZOMBIE_HEAD)), "Zombie head counts as a disguise head");
         h.succeed();
     }
 }
