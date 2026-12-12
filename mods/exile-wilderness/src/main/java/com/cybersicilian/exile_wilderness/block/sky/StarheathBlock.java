@@ -71,7 +71,7 @@ public class StarheathBlock extends Block {
         if (pos.getY() < MIN_Y) return false;
         BlockState under = level.getBlockState(pos.below());
         boolean ground = under.is(BlockTags.DIRT) || under.is(BlockTags.BASE_STONE_OVERWORLD) || under.is(Blocks.SNOW_BLOCK)
-                || under.is(Blocks.PACKED_SNOW) || under.is(Blocks.CALCITE);
+                || under.is(Blocks.CALCITE);
         return ground && under.isFaceSturdy(level, pos.below(), Direction.UP);
     }
 

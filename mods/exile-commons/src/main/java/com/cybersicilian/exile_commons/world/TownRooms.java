@@ -237,8 +237,8 @@ public final class TownRooms {
         town.settlement.freeBeds = Math.max(0, beds - idle);
         town.placedRooms = List.copyOf(placed);
         if (!placed.isEmpty() && !town.lastDay.containsKey("cried:first_room")) {
-            placed.stream().map(SettlementData.Town.PlacedRoom::type)
-                    .filter(type -> type != com.cybersicilian.exile_commons.room.RoomType.UNKNOWN)
+            placed.stream().map(room -> com.cybersicilian.exile_commons.room.RoomType.byId(room.type()))
+                    .filter(type -> type != null && type != com.cybersicilian.exile_commons.room.RoomType.UNKNOWN)
                     .findFirst()
                     .ifPresent(type -> TownCrier.firstRoom(level, town, type));
         }

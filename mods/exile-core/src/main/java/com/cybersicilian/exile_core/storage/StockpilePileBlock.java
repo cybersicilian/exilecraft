@@ -54,7 +54,7 @@ public final class StockpilePileBlock extends BaseEntityBlock {
                     && !player.getAbilities().instabuild
                     && level.getBlockEntity(pos) instanceof StockpilePileBlockEntity lastPile && lastPile.count() == 1) {
                 ItemStack last = new ItemStack(lastPile.item());
-                com.cybersicilian.exile_core.api.ExileServices.crime().lifted(
+                com.cybersicilian.exile_core.api.ExileServices.crimes().lifted(
                         (net.minecraft.server.level.ServerLevel) level, pos, sp, last);
                 lastPile.take(1);
                 if (!player.getInventory().add(last)) Block.popResource(level, pos, last);
@@ -64,7 +64,7 @@ public final class StockpilePileBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             ItemStack one = new ItemStack(pile.item());
             if (player instanceof net.minecraft.server.level.ServerPlayer sp && !player.getAbilities().instabuild) {
-                com.cybersicilian.exile_core.api.ExileServices.crime().lifted(
+                com.cybersicilian.exile_core.api.ExileServices.crimes().lifted(
                         (net.minecraft.server.level.ServerLevel) level, pos, sp, one);
             }
             pile.take(1);

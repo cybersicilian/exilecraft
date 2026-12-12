@@ -88,7 +88,7 @@ public final class PartyScaling extends SimpleJsonResourceReloadListener {
         if (entity.level().isClientSide() || !(event.getSource().getEntity() instanceof Player)) return;
         if (entity.getType().is(SCALED) && !entity.getType().is(SCALES_ITSELF)) {
             int players = playersNear(entity);
-            scale(entity, table.bossFactor(players));
+            scale(entity, table().bossFactor(players));
         } else if (entity instanceof Mob mob && isElite(mob)) {
             scaleElite(mob, (ServerLevel) entity.level());
         }
@@ -102,11 +102,11 @@ public final class PartyScaling extends SimpleJsonResourceReloadListener {
         AttributeInstance hp = mob.getAttribute(Attributes.MAX_HEALTH);
         if (hp != null) hp.removeModifier(PartyMobs.MODIFIER);
         int players = playersNear(mob);
-        scale(mob, table.eliteFactor(players));
+        scale(mob, table().eliteFactor(players));
     }
 
     private static int playersNear(LivingEntity entity) {
-        double r = table.rangeBlocks();
+        double r = table().rangeBlocks();
         return entity.level().getEntitiesOfClass(Player.class, entity.getBoundingBox().inflate(r),
                 p -> p.isAlive() && !p.isSpectator()).size();
     }

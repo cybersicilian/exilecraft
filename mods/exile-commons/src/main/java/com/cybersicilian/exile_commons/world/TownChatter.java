@@ -132,10 +132,16 @@ public final class TownChatter {
                 || player.getPersistentData().getCompound("exile_niche").getBoolean("blood_moon_survived");
     }
 
+    /** The kind of room this person works in, or null when they have none. */
+    private static RoomType workroom(SettlementData.Town town, Townsperson p) {
+        SettlementData.Town.PlacedRoom room = town.workrooms.get(p.id);
+        return room == null ? null : RoomType.byId(room.type());
+    }
+
     private static boolean isMiller(SettlementData.Town town, Townsperson p) {
         if ("miller".equals(p.profession)) return true;
         if (p.specialist != null && p.specialist.endsWith(":miller")) return true;
-        if (town.workrooms.get(p.id) == RoomType.GRISTMILL) return true;
+        if (workroom(town, p) == RoomType.GRISTMILL) return true;
         return "farmer".equals(p.profession) && town.settlement.features.contains("mill");
     }
 
@@ -144,7 +150,7 @@ public final class TownChatter {
         if (p.specialist != null && (p.specialist.endsWith(":beekeeper")
                 || "exile_frontier:herbalist".equals(p.specialist)
                 || "exile_frontier:verdant".equals(p.specialist))) return true;
-        return town.workrooms.get(p.id) == RoomType.APIARY;
+        return workroom(town, p) == RoomType.APIARY;
     }
 
     private static boolean isSmith(SettlementData.Town town, Townsperson p) {
@@ -152,7 +158,7 @@ public final class TownChatter {
                 || "armorer".equals(p.profession) || "weaponsmith".equals(p.profession)) return true;
         if (p.specialist != null && ("exile_frontier:tinker_smith".equals(p.specialist)
                 || p.specialist.endsWith(":smith") || p.specialist.endsWith("_smith"))) return true;
-        RoomType room = town.workrooms.get(p.id);
+        RoomType room = workroom(town, p);
         return room == RoomType.SMITHY || room == RoomType.SMELTERY;
     }
 
