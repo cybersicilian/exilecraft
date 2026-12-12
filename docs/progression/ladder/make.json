@@ -181,8 +181,7 @@
           "materials": [],
           "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
           "by": [
-            "oritech:power",
-            "oritech:deep_drill"
+            "oritech:power"
           ],
           "status": "wired",
           "issue": "#2347"
@@ -218,7 +217,8 @@
         {
           "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
           "materials": [
-            "duratium"
+            "duratium",
+            "osmium"
           ],
           "gate": "Act 8",
           "by": [

@@ -13237,3 +13237,25 @@ inside a Starfall crater, AE2's sky stone shell has a drain-only Liquid Resonanc
 on it is the tap. The cap is per crater (5 mB a tick, 1,000 mB a day, refills each morning), so more pipes don't
 give more. Sky stone outside a crater gives nothing. Options not taken: a new seep block placed by a feature, and a
 brass tap block; either can come later if play wants a visible spigot (it would need a sprite).
+
+## CI defaults: the pattern provider's ring and the ladder's missing cells (2026-12-11, #3390; default, Ian may overrule)
+
+The health lane settled the last two red CI steps with agent defaults rather than leave them for a design pass.
+Each is marked "default, Ian may overrule"; change any of them by editing the file named.
+
+- **ae2:pattern_provider is ring 6** (`tools/progression/big_recipes/ae2.json`): the ledger puts it at Act 8, and
+  every Act 8 big-grid item is ring 6 at the grand assembly table, so its 5x3 became 6x3 (`aabbaa` / `ac Lda` /
+  `aaaaaa`: two crafting grids instead of one, one more iron each row). The other way, moving it to Act 7, would
+  pull the Act 8 recursion signature's keystone earlier.
+- **Matrix rows** (`docs/progression/matrix/exile.json`, exile_core): `gas_wash_plant` (make, Act 6, #2340),
+  `dissolving_plant` (make, Act 9, #2343), `fusion_reactor` and `daylight_breeder` (power, Act 9, #2342), at the
+  acts their ladder cells already gave them.
+- **Oxygen** gets a role-table row (`material-roles.md`, Act 6): it washes ore in the gas-wash plant.
+- **Make 7's Deep Bore** no longer lists `oritech:deep_drill` as a deliverer: the cell only compares the bore with it,
+  and the drill opens at Act 8.
+- **Materials given ladder cells** (each for its role-table role):
+  - power 8 (split the atom): depleted uranium, thorium, beryllium, zirconium; power 8's off-grid charge entry: draconium;
+  - make 8's bedrock node entry: osmium (the drill string's pivot);
+  - fight 5: dragon bone, dragon scale, sea serpent scale; fight 6: gravewax, dreadvelvet; fight 10: infinity;
+  - survive 8 (radiation): radon. The weakest fit: radon's role is light from decay, and it sits beside lead
+    shielding because both belong to the radiation age. A lighting cell of its own would be better if one is wanted.

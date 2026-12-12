@@ -19,9 +19,9 @@
     }
   },
   "pattern": [
-    "aabaa",
-    "c L d",
-    "aaaaa"
+    "aabbaa",
+    "ac Lda",
+    "aaaaaa"
   ],
   "result": {
     "count": 1,

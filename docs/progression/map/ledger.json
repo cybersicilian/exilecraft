@@ -22824,7 +22824,7 @@
 ["storage","mechanic:trashslot","TrashSlot","mechanic",0,"The inventory screen","keep","","","",""],
 ["storage","ae2:drive","Drive","item",7,"AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber","keep","engineering","46","exile:engineering_bench",""],
 ["storage","ae2:io_port","Io port","item",7,"AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber","keep","engineering","46","exile:engineering_bench",""],
-["storage","ae2:pattern_provider","Pattern provider","item",8,"AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber; keystone of the Act 8 recursion signature","keep","engineering","55","exile:engineering_bench",""],
+["storage","ae2:pattern_provider","Pattern provider","item",8,"AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber; keystone of the Act 8 recursion signature","keep","engineering","55","exile:grand_assembly_table",""],
 ["storage","ae2:cable_pattern_provider","Pattern provider (cable part)","item",8,"A pattern provider turned into a cable part (Act 8)","keep","engineering","55","exile:engineering_bench",""],
 ["storage","extendedae:crystal_assembler","Crystal assembler","",8,"Extended machine frame needs platinum (Act 8)","keep","engineering","55","exile:grand_assembly_table",""],
 ["storage","exile_core:factory_controller","Factory Controller","block",9,"Iron, brass, an iron door and Prometheum (its non-locality role), at the engineering bench","keep","engineering","65","exile:engineering_bench",""],

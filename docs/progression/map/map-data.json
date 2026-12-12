@@ -1595,6 +1595,14 @@
    "status": "ok (C6, C15 applied)"
   },
   {
+   "material": "Oxygen",
+   "act": 6,
+   "acts": "6",
+   "role": "Washes ore: the gas-wash plant's drum scours raw ore with oxygen from the electrolysis cell for three of its metal (#2340). Not a fuel or an atmosphere here; breathing in space is the suits'",
+   "where": "machine",
+   "status": "default, Ian may overrule (#3390); designed (#2340)"
+  },
+  {
    "material": "Aluminium",
    "act": 9,
    "acts": "9",
@@ -6406,6 +6414,16 @@
      "what": "Chemistry"
     },
     {
+     "to": "exile_core:gas_wash_plant",
+     "via": "gate",
+     "what": "Engineering 38"
+    },
+    {
+     "to": "exile_core:dissolving_plant",
+     "via": "gate",
+     "what": "Engineering 65"
+    },
+    {
      "to": "exile_commons:road_tamper",
      "via": "gate",
      "what": "Construction XP per tile tamped"
@@ -7307,6 +7325,16 @@
      "to": "exile_core:chemistry",
      "via": "gate",
      "what": "its pieces are made on the crafting stump"
+    },
+    {
+     "to": "exile_core:gas_wash_plant",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
+     "to": "exile_core:dissolving_plant",
+     "via": "gate",
+     "what": "the engineering bench"
     },
     {
      "to": "manifold:grid_interface",
@@ -27682,6 +27710,34 @@
    ]
   },
   {
+   "id": "exile_core:gas_wash_plant",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Gas-wash plant",
+   "pillar": "make",
+   "act": 6,
+   "role": "Washes raw ore with gas (#2340): a formed plant's drum takes raw ore and oxygen and gives three of its metal; at its Act 7 grade, hydrochloric acid gives four. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 38",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "immersiveengineering:excavation",
    "family": "immersive-engineering",
    "mod": "immersiveengineering",
@@ -29181,6 +29237,11 @@
      "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)"
     },
     {
+     "to": "exile_core:fusion_reactor",
+     "via": "power",
+     "what": "an Enderic Laser's charge on the laser port to light it"
+    },
+    {
      "to": "minetorio:capsules",
      "via": "material",
      "what": "plastic in the destroyer"
@@ -29343,6 +29404,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_core:daylight_breeder",
+     "via": "material",
+     "what": "lithium, from the advanced battery's road"
+    },
     {
      "to": "exile_frontier:reach_gates",
      "via": "gate",
@@ -30599,6 +30665,61 @@
    ]
   },
   {
+   "id": "exile_core:daylight_breeder",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Daylight breeder",
+   "pillar": "power",
+   "act": 9,
+   "role": "Breeds tritium from lithium while the local sun is up (#2342), so latitude and season set the fusion reactor's fuel rate. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:power",
+     "via": "material",
+     "what": "lithium, from the advanced battery's road",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_core:fusion_reactor",
+     "via": "material",
+     "what": "tritium"
+    }
+   ]
+  },
+  {
+   "id": "exile_core:dissolving_plant",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Dissolving plant",
+   "pillar": "make",
+   "act": 9,
+   "role": "Dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust (#2343): a formed acid tank, washer and crystallizer column. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 65",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "exile_core:factories",
    "family": "exile",
    "mod": "exile_core",
@@ -30627,6 +30748,34 @@
      "from": "create:logistics",
      "via": "carry",
      "what": "belts, funnels and pipes reach through the shell's ports",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "exile_core:fusion_reactor",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Fusion reactor",
+   "pillar": "power",
+   "act": 9,
+   "role": "Holds a plasma once a laser lights it and burns tritium for FE (#2342); the second Act 9 power road beside CelesTech's star power. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's charge on the laser port to light it",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:daylight_breeder",
+     "via": "material",
+     "what": "tritium",
      "known": true,
      "optional": false
     }
@@ -31476,7 +31625,10 @@
      "fiery",
      "skyroot",
      "nethersteel",
-     "cinderite"
+     "cinderite",
+     "dragon bone",
+     "dragon scale",
+     "sea serpent scale"
     ],
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
@@ -31501,7 +31653,9 @@
      "echo shard",
      "gravitite",
      "terrasteel",
-     "elementium"
+     "elementium",
+     "gravewax",
+     "dreadvelvet"
     ],
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
     "status": "built",
@@ -31588,7 +31742,8 @@
     "materials": [
      "tensium",
      "fulgurium",
-     "nullium"
+     "nullium",
+     "infinity"
     ],
     "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
     "status": "designed",
@@ -31950,8 +32105,7 @@
       "materials": [],
       "gate": "A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port",
       "by": [
-       "oritech:power",
-       "oritech:deep_drill"
+       "oritech:power"
       ],
       "status": "wired",
       "issue": "#2347"
@@ -31983,7 +32137,8 @@
      {
       "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
       "materials": [
-       "duratium"
+       "duratium",
+       "osmium"
       ],
       "gate": "Act 8",
       "by": [
@@ -32261,7 +32416,11 @@
     "verb": "Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete.",
     "materials": [
      "uranium",
-     "lead"
+     "lead",
+     "depleted uranium",
+     "thorium",
+     "beryllium",
+     "zirconium"
     ],
     "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
     "status": "built",
@@ -32280,7 +32439,8 @@
      {
       "verb": "Carry power off the grid: the advanced battery is a lithium cell, light enough to ride in a vehicle, a jetpack or a backtank.",
       "materials": [
-       "lithium"
+       "lithium",
+       "draconium"
       ],
       "gate": "Act 8; spodumene crushed for lithium",
       "by": [
@@ -32693,7 +32853,8 @@
    "8": {
     "verb": "Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it.",
     "materials": [
-     "lead"
+     "lead",
+     "radon"
     ],
     "gate": "The Ender Dragon; uranium and the reactor",
     "status": "built",
@@ -33124,8 +33285,8 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 524,
-   "links": 1806,
+   "subsystems": 528,
+   "links": 1813,
    "mods": 265
   },
   "ledger": {

@@ -126,7 +126,8 @@
     "8": {
       "verb": "Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it.",
       "materials": [
-        "lead"
+        "lead",
+        "radon"
       ],
       "gate": "The Ender Dragon; uranium and the reactor",
       "by": [

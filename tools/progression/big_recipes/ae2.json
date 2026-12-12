@@ -94,9 +94,9 @@
    "item": "ae2:pattern_provider",
    "id": "ae2:network/blocks/pattern_providers_interface",
    "pattern": [
-    "aabaa",
-    "c L d",
-    "aaaaa"
+    "aabbaa",
+    "ac Lda",
+    "aaaaaa"
    ],
    "key": {
     "a": "#c:ingots/iron",
@@ -105,7 +105,7 @@
     "L": "ae2:logic_processor",
     "d": "ae2:formation_core"
    },
-   "why": "A logic processor reads the patterns between the two cores (5x3)."
+   "why": "A logic processor reads the patterns between the two cores, under two crafting grids (6x3, ring 6 at Act 8; default, Ian may overrule)."
   },
   {
    "item": "ae2:io_port",

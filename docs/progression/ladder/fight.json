@@ -159,7 +159,10 @@
         "fiery",
         "skyroot",
         "nethersteel",
-        "cinderite"
+        "cinderite",
+        "dragon bone",
+        "dragon scale",
+        "sea serpent scale"
       ],
       "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
       "by": [
@@ -194,7 +197,9 @@
         "echo shard",
         "gravitite",
         "terrasteel",
-        "elementium"
+        "elementium",
+        "gravewax",
+        "dreadvelvet"
       ],
       "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
       "by": [
@@ -305,7 +310,8 @@
       "materials": [
         "tensium",
         "fulgurium",
-        "nullium"
+        "nullium",
+        "infinity"
       ],
       "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
       "by": [
