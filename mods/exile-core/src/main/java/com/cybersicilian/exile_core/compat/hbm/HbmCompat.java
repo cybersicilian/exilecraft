@@ -27,5 +27,6 @@ public final class HbmCompat {
         HbmReactorUpgrades.install();
         HbmReactorCrew.install();
         HbmRodDose.install();
+        HbmStrikeGuard.install();   // claims stand in a crater (#3401)
     }
 }
