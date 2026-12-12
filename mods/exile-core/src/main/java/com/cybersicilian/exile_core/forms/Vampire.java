@@ -57,12 +57,24 @@ public final class Vampire {
     /** Registers a listener invoked whenever a vampire feeds, via Exile Core or Vampirism (#3310). */
     public static void onFed(java.util.function.Consumer<ServerPlayer> listener) { FED.add(listener); }
 
-    /** Whether the sun reaches this player: daytime, clear, an open sky above their head, nothing on it. */
-    static boolean inSun(ServerPlayer p) {
+    /** Whether open daytime sky reaches this player's eyes, regardless of headgear. */
+    public static boolean underSun(ServerPlayer p) {
         Level level = p.level();
         if (!LocalSky.dayAt(level, p.blockPosition()) || level.isRaining() || p.isInWaterRainOrBubble()) return false;
-        if (!p.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) return false;
         return level.canSeeSky(BlockPos.containing(p.getX(), p.getEyeY(), p.getZ()));
+    }
+
+    /** Shroud: wearing a hat or hood with {@code vampire.shroud} keeps open sun from burning you. */
+    public static boolean shrouded(ServerPlayer p) {
+        return Forms.has(p, FORM) && !p.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
+                && ExileSkills.has(p, com.cybersicilian.exile_core.skills.VampirePerks.SHROUD);
+    }
+
+    /** Whether the sun reaches this player to burn them: daytime, clear, open sky, not shrouded. */
+    static boolean inSun(ServerPlayer p) {
+        if (!underSun(p)) return false;
+        if (shrouded(p)) return false;
+        return p.getItemBySlot(EquipmentSlot.HEAD).isEmpty();
     }
 
     /** Whether the sun is burning this vampire now, where anyone near can see it (Legends' prejudice, #3058). */
@@ -84,6 +96,7 @@ public final class Vampire {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.tickCount % 20 != 0) return;
         if (Forms.bridged(FORM) || !Forms.has(p, FORM) || p.isCreative() || p.isSpectator()) return;
         if (inSun(p)) p.igniteForSeconds(SUN_FIRE_SECONDS);
+        else if (underSun(p) && shrouded(p)) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, THIRST_HOLD_TICKS, 0, true, false));
         if (thirsty(p)) {
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, THIRST_HOLD_TICKS, 0, true, true));
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, THIRST_HOLD_TICKS, 0, true, true));

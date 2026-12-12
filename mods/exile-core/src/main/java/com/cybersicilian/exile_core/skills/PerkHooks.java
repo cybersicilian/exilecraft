@@ -19,5 +19,7 @@ public final class PerkHooks {
         AffinityPerks.init();   // Grounding: Rubber Soles; Spellshock: Read It; Under Pressure: Equalise (#1837)
         SmithingMakePerks.init(); // Smithing: Field Rivets, Layering, Tempered Shell, Maker's Mark (#1819)
         com.cybersicilian.exile_core.alchemy.AlchemyPerks.init(); // Alchemy: Infusion (#1819)
+        com.cybersicilian.exile_core.food.EatingPerks.init(); // Eating: Sniff, Leftovers, Spread, Eating Contest (#1821)
+        com.cybersicilian.exile_core.implant.CyberneticsPerks.init(); // Cybernetics: Phantom Feel, Interface, Hardened, Uplink (#1821)
     }
 }
