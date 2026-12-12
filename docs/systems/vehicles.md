@@ -29,14 +29,13 @@ Cannons) and turrets ride the same family from Act 3.
 | 7 | One flying airship's tick cost measured with the one-substep Sable config before keeping airships | Ian's build, #381 (the measuring steps are in the issue's 2026-12-11 comment) |
 | 8 | Vehicle parts in every pack wood and metal (Steam 'n' Rails tracks for redwood, rubber, date palm, mango; Bells & Whistles parts in tin, zinc, bronze, steel and the act metals) | Art after Dec 15, #958 (the jetpack half landed 0a8ddbc7) |
 | 9 | Hooks that wait on other systems: cut Simulated's redstone accumulator and inductor when signal wiring lands; cut CBC's gas mask when the respirator modifier lands | #2498 (wiring), #935 (Tinkers respirator) |
-| 10 | Ian's calls settled: airships across the Welkin cloud deck; the EntityCulling vehicle tick whitelist | Waits on Ian, #1607, #1397 |
+| 10 | Ian's calls settled: airships across the Welkin cloud deck; the EntityCulling vehicle tick whitelist | Settled 2026-12-11: ships fly through (#1607, build open: move the sub-level and lift its plot above the Welkin's floor); EntityCulling ids in, F3 check on #1397 |
 | 11 | Docs current: this page, families/vehicles.md, the ledger | Done 2026-12-11 |
 
 ## Ian's calls (open)
 
-- **#1607 Welkin airships.** A Sable ship that rises to y 280 stays in the overworld; its crew crosses alone.
-  (1) move the sub-level whole (needs Sable's API to re-home a sub-level); (2) Create's contraption move (it has no
-  cross-dimension move); (3) ships stay below and docking at a mountain's cloud line is the road.
+- **#1607 Welkin airships.** Ian 2026-12-11 chose (1): move the Sable sub-level whole so ships fly through. Not built:
+  the build spec is in docs/welkin.md (Gotchas) and on the issue.
 - **#1397 EntityCulling whitelist.** Add the pack's vehicles to `tickCullingWhitelist` so off-screen vehicles keep
   ticking on the client (the sweep leans yes). Not applied: the pack ships no `entityculling.json`, and writing one
   from scratch without the jar's defaults could drop the mod's own whitelist; the entity ids need F3 in a client.

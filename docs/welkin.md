@@ -304,20 +304,23 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - **Climb** a piercing mountain. ParCool helps; the last stretch is steep.
 - **Fly**: a jetpack, an elytra, a paraglider on a strong updraft. Crossing keeps your speed.
 - **Build** a tower to 293 and go on from the packed-snow pad.
-- **Airships dock, they don't cross**: see Gotchas (#1607).
+- **Airships** will fly through (Ian, 2026-12-11, #1607, not built yet): see Gotchas. Until then they dock.
 
 ## Gotchas
 
 - Crossing is still a dimension change: sounds and music stop, and with a shader pack on Iris rebuilds its pipeline, a
   freeze of a few seconds (#1611). Not yet seen in a client (#1609).
-- **Ships and contraptions stay below the deck, by decision (#1607, 2026-12-10).** A Sable sub-level is not an
-  entity: it lives in a plot of the level it was assembled in, and nothing in `SkyCrossing` (which moves entities)
-  can carry it. Create has no cross-dimension contraption move, and tagged entity types
-  (`exile_wilderness:below_the_clouds`) never cross. Moving a plot whole between levels would mean re-homing every
-  block, block entity and passenger on Sable's side; we do not own that, so we do not fork it. A ship rising into
-  the deck stays in the overworld (build limit 320); players who leave it cross alone. The road for a base is
-  **docking**: bring the ship to a mountain's cloud line, then climb, glide or jet up from its deck, and build the
-  Welkin base from a packed-snow pad. Revisit only if Sable ships a level-to-level sub-level move.
+- **Ships fly through: Ian's call, not built yet (#1607, 2026-12-11).** Ian overruled the 2026-12-10 "dock, don't
+  cross" default: "Move the Sable sub-level so ships fly through". A Sable sub-level is not an entity, so
+  `SkyCrossing` can't carry it; the move is a Sable step of its own, built from Sable 2.0.6's public pieces as its own
+  `/sable clone` does: `ServerLevelPlot.save()`, `ServerSubLevelContainer.allocateNewSubLevel(pose)` in the far level,
+  `getPlot().load(tag)`, `updateLastPose()`, the old one removed with `removeSubLevel(plot - origin, REMOVED)`, its
+  speed kept through `RigidBodyHandle`, and the players it carries (`SableCompanion.getTrackingOrVehicleSubLevel`)
+  moved with it and held back from crossing alone. **The height is the catch:** a ship's blocks live in its plot at the
+  height it was assembled, and the Welkin holds nothing under its floor (`min_y` 272), so a ship built below 272 must
+  have its plot moved up by whole sections (and its rotation point with it) as it crosses, and back down if it falls
+  below 290 into the overworld. Until that lands a ship rising into the deck stays in the overworld (build limit 320)
+  and players who leave it cross alone; dock at a mountain's cloud line and go up from there.
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
 - Blocks placed in the band both worlds hold (272 to 320) are not mirrored; only the crossing pad carries anything

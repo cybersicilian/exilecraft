@@ -13180,3 +13180,13 @@ bosses with dens (`mire_ooze` -> Ooze Regent, `swarm_queen` -> Thrummother, `gle
 crowned regional den beasts (`brood_mother` -> crowned Splinter, `dread_stalker` -> crowned Slag Raider, `star_wyrm` ->
 crowned Sand Swimmer), each with a vanilla entity fallback. Living historical beasts spawn named at their lair delve
 (`DelveBeasts`) and raid player-near towns on-screen after the Wake (`RealmBeastRaids`); slain beasts stay dead.
+
+## Airships fly through the cloud deck (#1607, Ian 2026-12-11)
+
+Ian: "Move the Sable sub-level so ships fly through". Overrules the 2026-12-10 default (ships dock below the deck).
+A ship (a Sable sub-level) that rises to y 293 in the overworld moves whole into the Welkin with its crew and speed,
+and back below 290, by Sable's own clone steps (plot save, allocate in the far level, plot load, remove the old one).
+**The height:** a ship's blocks are stored in its plot at the height it was assembled, and the Welkin holds nothing
+under its floor (`min_y` 272), so as it crosses up its plot moves up by whole 16-block sections until its lowest block
+is at 272 or above (its rotation point with it, so it stays where it is in the world), and back down when it returns.
+Not built yet (uncompiled build, #1607 stays open with the spec); docs/welkin.md Gotchas records the plan.
