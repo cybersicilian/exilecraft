@@ -74,10 +74,12 @@ public final class AtlasLedgerPage implements LedgerPages.Page {
         plate = p;
         float ppb = ZOOMS[zoom];
         GuiGraphics g = c.g();
+        com.cybersicilian.exile_wilderness.geo.FantasyPlate.SeatMark hovered = null;
         g.enableScissor(p[0], p[1], p[2], p[3]);
         try {
             drawSheets(g, p, sheets, ppb);
             FantasyGlyphs.draw(g, p, sheets, dim(), cx, cz, ppb);
+            hovered = FantasyOverlays.draw(g, p, dim(), cx, cz, ppb, c.mouseX(), c.mouseY());
             AtlasNames.draw(g, mc.level, p, sheets, cx, cz, ppb);
             drawYou(g, p, player, ppb);
         } finally {
@@ -87,6 +89,9 @@ public final class AtlasLedgerPage implements LedgerPages.Page {
         g.renderOutline(p[0] + 2, p[1] + 2, p[2] - p[0] - 4, p[3] - p[1] - 4, BRASS);
         AtlasFurniture.rose(g, c.font(), p[0] + 16, p[1] + 26);
         AtlasFurniture.scaleBar(g, c.font(), p, ppb);
+        if (hovered != null && in(c.mouseX(), c.mouseY())) {
+            g.renderTooltip(c.font(), Component.literal(hovered.name()), c.mouseX(), c.mouseY());
+        }
     }
 
     @Override

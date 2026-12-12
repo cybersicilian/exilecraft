@@ -151,6 +151,7 @@ public final class ExileWilderness {
         modBus.addListener(Places::enqueueImc);
         modBus.addListener(Discoveries::onImc);
         modBus.addListener(PlaceSync::register);
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.atlas.FantasyOverlaySync::register); // fantasy atlas overlays (#3207)
         modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer::register); // the atlas's region entries (#1452)
         modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns::onImc);
         PlaceMaps.TYPES.register(modBus);

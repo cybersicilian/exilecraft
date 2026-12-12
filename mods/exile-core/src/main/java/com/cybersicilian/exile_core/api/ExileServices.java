@@ -28,6 +28,7 @@ public final class ExileServices {
     private static volatile SimService sim = SimService.NONE;
     private static volatile LandSurveyor lands = LandSurveyor.NONE;
     private static volatile RealmSites realmSites = RealmSites.NONE;
+    private static volatile AtlasRoads atlasRoads = AtlasRoads.NONE;
     private static volatile Function<String, SurfaceMetric> surfaces = d -> SurfaceMetric.FLAT;
     private static volatile java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> rings = (l, p) -> null;
 
@@ -185,6 +186,14 @@ public final class ExileServices {
     /** Exile Legends calls this before each start's spawn is prepared, and with null when the server stops. */
     public static void installRealmSites(RealmSites s) {
         realmSites = s == null ? RealmSites.NONE : s;
+    }
+
+    /** Overworld roads and live towns for the in-game fantasy atlas (#3207); {@link AtlasRoads#NONE} until Commons installs them. */
+    public static AtlasRoads atlasRoads() { return atlasRoads; }
+
+    /** Exile Commons calls this once at construction; null turns it back to {@link AtlasRoads#NONE}. */
+    public static void installAtlasRoads(AtlasRoads r) {
+        atlasRoads = r == null ? AtlasRoads.NONE : r;
     }
 
     /**

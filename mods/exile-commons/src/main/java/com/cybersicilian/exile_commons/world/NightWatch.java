@@ -42,6 +42,66 @@ public final class NightWatch {
         // Core asks whether a town stands near a place (Bushcraft's wild camp, #3015): a town's ground is a circle round its centre
         ExileServices.installTownsNear((level, at, blocks) ->
                 SettlementData.get(level.getServer()).nearest(level, at, SettlementData.TOWN_RADIUS + blocks).isPresent());
+        // The in-game fantasy atlas reads overworld roads and live towns without depending on Commons (#3207).
+        ExileServices.installAtlasRoads(NightWatch::atlasOverlay);
+    }
+
+    private static com.cybersicilian.exile_core.api.AtlasRoads.Snapshot atlasOverlay(
+            net.minecraft.server.MinecraftServer server, int x0, int z0, int x1, int z1) {
+        SettlementData data = SettlementData.get(server);
+        String overworld = net.minecraft.world.level.Level.OVERWORLD.location().toString();
+        java.util.List<com.cybersicilian.exile_core.api.AtlasRoads.Town> towns = new java.util.ArrayList<>();
+        for (SettlementData.Town t : data.towns()) {
+            if (!overworld.equals(t.dimension)) continue;
+            int tx = t.center.getX(), tz = t.center.getZ();
+            if (tx < x0 || tx > x1 || tz < z0 || tz > z1) continue;
+            towns.add(new com.cybersicilian.exile_core.api.AtlasRoads.Town(
+                    tx, tz, t.settlement.people.size(), t.settlement.name == null ? "" : t.settlement.name));
+        }
+        java.util.List<com.cybersicilian.exile_core.api.AtlasRoads.Line> roads = new java.util.ArrayList<>();
+        for (com.cybersicilian.exile_commons.town.Transport.Link link : data.links()) {
+            var a = data.town(link.a);
+            var b = data.town(link.b);
+            if (a.isEmpty() || b.isEmpty()) continue;
+            if (!overworld.equals(a.get().dimension) || !overworld.equals(b.get().dimension)) continue;
+            boolean dotted = link.sea || link.built == com.cybersicilian.exile_commons.town.Transport.Kind.TRAIL;
+            int[] xz;
+            if (link.route != null && link.route.size() >= 2) {
+                int n = link.route.size();
+                int step = Math.max(1, (n - 1) / 48);
+                int count = (n - 1) / step + 1;
+                boolean tail = ((n - 1) % step) != 0;
+                xz = new int[(count + (tail ? 1 : 0)) * 2];
+                int k = 0;
+                int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+                for (int i = 0; i < n; i += step) {
+                    int px = link.route.x(i), pz = link.route.z(i);
+                    xz[k++] = px;
+                    xz[k++] = pz;
+                    if (px < minX) minX = px;
+                    if (px > maxX) maxX = px;
+                    if (pz < minZ) minZ = pz;
+                    if (pz > maxZ) maxZ = pz;
+                }
+                if (tail) {
+                    int px = link.route.x(n - 1), pz = link.route.z(n - 1);
+                    xz[k++] = px;
+                    xz[k++] = pz;
+                    if (px < minX) minX = px;
+                    if (px > maxX) maxX = px;
+                    if (pz < minZ) minZ = pz;
+                    if (pz > maxZ) maxZ = pz;
+                }
+                if (maxX < x0 || minX > x1 || maxZ < z0 || minZ > z1) continue;
+            } else {
+                int ax = a.get().center.getX(), az = a.get().center.getZ();
+                int bx = b.get().center.getX(), bz = b.get().center.getZ();
+                if (Math.max(ax, bx) < x0 || Math.min(ax, bx) > x1 || Math.max(az, bz) < z0 || Math.min(az, bz) > z1) continue;
+                xz = new int[] {ax, az, bx, bz};
+            }
+            roads.add(new com.cybersicilian.exile_core.api.AtlasRoads.Line(xz, dotted));
+        }
+        return new com.cybersicilian.exile_core.api.AtlasRoads.Snapshot(roads, towns);
     }
 
     private static void onTick(PlayerTickEvent.Post e) {

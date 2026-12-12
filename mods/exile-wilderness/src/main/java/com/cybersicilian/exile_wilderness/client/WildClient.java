@@ -35,6 +35,7 @@ public final class WildClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             PlaceSync.clear();
             FantasySheets.clear();
+            FantasyOverlays.clear();
             com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport.clear();
         });
     }
