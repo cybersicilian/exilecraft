@@ -10334,5 +10334,7 @@
   "item.exile_core.tavern_mug": "Tavern Mug",
   "item.exile_core.arcane_scroll": "Arcane Scroll",
   "item.exile_core.masterwork_furniture": "Masterwork Furniture",
-  "item.exile_core.one_way_pane": "One-Way Pane"
+  "item.exile_core.one_way_pane": "One-Way Pane",
+  "item.exile_core.clockwork_automaton": "Clockwork Automaton",
+  "item.exile_core.machine_blueprint": "Machine Blueprint"
 }

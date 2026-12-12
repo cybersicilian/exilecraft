@@ -31,5 +31,6 @@ public final class PerkHooks {
         ExplorationPerks.init();      // Exploration: Contour, Naturalist, Blaze Trail, Map Sense, Echo Runner, Atlas Keeper, Worldwalker (#1818)
         ArcanaCraftPerks.init();      // Arcana: all 13 remaining Scribe, Attuner, and Crystalwright perks (#1819)
         ConstructionCraftPerks.init(); // Construction: all 13 remaining Carpenter, Mason, and Glazier perks (#1819)
+        EngineeringWavePerks.init();  // Engineering: all 14 remaining Mechanic, Electrician, and Architect perks (#1819)
     }
 }
