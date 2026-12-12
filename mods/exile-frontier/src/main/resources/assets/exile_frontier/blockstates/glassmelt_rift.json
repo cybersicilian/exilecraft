@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "brief=false": {
+      "model": "exile_frontier:block/rift"
+    },
+    "brief=true": {
       "model": "exile_frontier:block/rift"
     }
   }
