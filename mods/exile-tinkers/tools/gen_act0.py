@@ -215,7 +215,7 @@ w(f"data/{NS}/recipe/act0/fletching.json", {"type": "minecraft:crafting_shapeles
 # Exile Wilderness's woods as Tinkers wood: logs leave their own planks, as vanilla logs do. Every wood of the mod
 # that has planks, so the family's tinkers_handle member is whole (#88): redwood and the fruitwoods (#2521).
 WILD_WOODS = ["redwood", "mango", "pear", "peach", "hawthorn", "lychee", "mangosteen", "durian", "bayberry", "fig",
-              "olive", "pawpaw", "guava", "starfruit"]
+              "olive", "pawpaw", "guava", "starfruit", "windspar"]
 for wood in WILD_WOODS:
     w(f"data/{NS}/recipe/act0/materials/wood_{wood}_logs.json", {
       "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],

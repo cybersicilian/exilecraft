@@ -35,5 +35,11 @@
     "match": "exile_wilderness:warding_eye",
     "text": "exile_wilderness.hint.process.warding_eye",
     "tooltip": true
+  },
+  "starheath": {
+    "trigger": "look",
+    "match": "exile_wilderness:starheath",
+    "text": "exile_wilderness.hint.process.starheath",
+    "tooltip": true
   }
 }

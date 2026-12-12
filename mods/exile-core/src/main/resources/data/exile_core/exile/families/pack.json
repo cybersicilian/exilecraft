@@ -7943,13 +7943,10 @@
               ]
             },
             "dynamic_tree": {
-              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/wild_windspar.json"
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/windspar.json"
             },
             "crafting_stump": {
-              "item": "exile_core:windspar_crafting_stump",
-              "tags": [
-                "exile_core:crafting_stumps"
-              ]
+              "open": "#3393"
             },
             "crate": {
               "item": "exile_core:windspar_crate"

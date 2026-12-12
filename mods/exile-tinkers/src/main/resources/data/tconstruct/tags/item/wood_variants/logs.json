@@ -56,6 +56,10 @@
     {
       "id": "#exile_wilderness:starfruit_logs",
       "required": false
+    },
+    {
+      "id": "#exile_wilderness:windspar_logs",
+      "required": false
     }
   ]
 }

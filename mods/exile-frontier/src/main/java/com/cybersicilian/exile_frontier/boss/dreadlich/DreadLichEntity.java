@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.dreadlich;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossArena;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
@@ -18,6 +19,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -375,9 +377,10 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         if (++unmadeThisPhase >= HOLLOW_COUNTER_AT && !registerRead && Resonance.hollow(level.getServer())) {
             registerRead = true; // the Hollow counter: he reads, and the lids stop binding him this phase
             level.playSound(null, getX(), getY(), getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 3.0F, 0.4F);
-            for (net.minecraft.world.entity.player.Player p : players(PRESENT)) {
-                p.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                        "exile_frontier.boss.dread_lich.register_read"), true);
+            for (Player p : players(PRESENT)) {
+                if (p instanceof ServerPlayer sp) {
+                    Cue.overheard(sp, this, Component.translatable("exile_frontier.boss.dread_lich.register_read"));
+                }
             }
         }
     }

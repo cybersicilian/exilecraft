@@ -93,12 +93,15 @@ def build() -> dict[str, str]:
     manifest = json.load(open(MANIFEST))
     variants = manifest["families"]["wood"]["variants"]
     members = {k: v for k, v in variants[TEMPLATE]["members"].items() if k not in NOT_FAMILY}
+    stumps_tag = json.load(open(os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/tags/item/crafting_stumps.json")))["values"]
     for wood in WOODS:
         if wood != TEMPLATE:
             m = json.loads(swap(json.dumps(members), wood))
             src = m.get("dynamic_tree", {}).get("source")
             if src and not os.path.exists(os.path.join(ROOT, src)):   # a wood with only its wild stock's species (hawthorn)
                 m["dynamic_tree"]["source"] = src.replace("/species/", "/species/wild_")
+            if f"exile_core:{wood}_crafting_stump" not in stumps_tag:
+                m["crafting_stump"] = {"open": "#3393"}
             variants[wood] = {"required": list(m), "members": m}
     out[os.path.relpath(MANIFEST, RES)] = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     return out
