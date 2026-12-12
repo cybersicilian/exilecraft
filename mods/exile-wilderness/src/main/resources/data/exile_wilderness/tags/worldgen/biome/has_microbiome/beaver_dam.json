@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "#c:is_forest",
+      "required": false
+    },
+    {
+      "id": "#c:is_taiga",
+      "required": false
+    },
+    {
+      "id": "#c:is_swamp",
+      "required": false
+    },
+    {
+      "id": "#c:is_old_growth",
+      "required": false
+    },
+    {
+      "id": "minecraft:meadow",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:sedgemere",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hazel_coppice",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:lichen_woodland",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "cut_bank",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 6,
+      "max_inclusive": 10
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:dirt"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:coarse_dirt"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:gravel"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:clay"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:sand"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:gravel"
+          }
+        }
+      ]
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:hanging_roots"
+      }
+    },
+    "dressing_chance": 0.5,
+    "inner_chance": 0.03,
+    "site": "cut_bank",
+    "one_in": 3
+  }
+}

@@ -22,13 +22,15 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
  * player finding it learns its name ({@link LandformSite}; voices.json names each kind); without it, it stays unnamed;
  * {@code host} the rock a cave's ceiling must be (flowstone); {@code anchored} builds a cone or bowl round the column its
  * placement chose (the drainage plan's spring or lake, #1580), moved toward its chunk's centre only as far as its
- * footprint must to stay in the 3x3 chunks a feature may write, where without it the shape stands at its chunk's centre.
+ * footprint must to stay in the 3x3 chunks a feature may write, where without it the shape stands at its chunk's centre;
+ * {@code one_in} is how many of the drainage plan's eligible sites carry one, for the stream works the drainage pass
+ * builds itself ({@link StreamWorks}: a beaver dam, a cut bank), which have no placed feature.
  */
 public record LandformConfig(Shape shape, IntProvider radius, IntProvider height, IntProvider rim,
                              BlockStateProvider body, BlockStateProvider inner, Optional<BlockState> fluid,
                              Optional<BlockStateProvider> dressing, float dressingChance, float innerChance,
                              boolean thaw, LandformFinds finds, Optional<String> site,
-                             Optional<TagKey<Block>> host, boolean anchored) implements FeatureConfiguration {
+                             Optional<TagKey<Block>> host, boolean anchored, int oneIn) implements FeatureConfiguration {
     /**
      * Largest radius: a feature may write only in the 3x3 chunks round its own (23 blocks from the centre), and the
      * outline wobbles up to 18% out.
@@ -50,7 +52,8 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
             LandformFinds.CODEC.forGetter(LandformConfig::finds),
             Codec.STRING.optionalFieldOf("site").forGetter(LandformConfig::site),
             TagKey.hashedCodec(Registries.BLOCK).optionalFieldOf("host").forGetter(LandformConfig::host),
-            Codec.BOOL.optionalFieldOf("anchored", false).forGetter(LandformConfig::anchored)
+            Codec.BOOL.optionalFieldOf("anchored", false).forGetter(LandformConfig::anchored),
+            Codec.intRange(1, 100000).optionalFieldOf("one_in", 1).forGetter(LandformConfig::oneIn)
     ).apply(i, LandformConfig::new));
 
     /** The shapes the microbiomes share (docs/biomes.md, "Microbiomes"). */
@@ -111,6 +114,27 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
          * ({@link CliffShapes#curtain}).
          */
         CURTAIN,
+        /**
+         * A beaver dam (#1671), built by the drainage pass on a straight run of a stream ({@link StreamWorks#dam}): a
+         * wall of {@code body} across the water, {@code height} above it, the stream ponded behind it up to
+         * {@code radius} upstream with {@code inner} mudding any bank too low to hold the pond, a lodge of {@code body}
+         * in the pond, and {@code dressing} (gnawed stumps) on the banks.
+         */
+        DAM,
+        /**
+         * A cut bank (#1671), built by the drainage pass on the outside of a stream's hard bend
+         * ({@link StreamWorks#cutBank}): the outer bank stood up sheer to {@code height} over the water across
+         * {@code radius} either way, in level bands of {@code body}, undercut at the waterline with {@code dressing}
+         * (roots) hanging in the notch and burrows in its face ({@code inner_chance}); a point bar of {@code inner} on
+         * the inside of the bend.
+         */
+        CUT_BANK,
+        /**
+         * A standing dead trunk (#1671, a bee tree): {@code body} {@code height} tall with a few stubs of branch,
+         * {@code inner} set into it two thirds up (a bee nest holds {@code rim} bees and some honey), {@code dressing}
+         * round its foot out to {@code radius}.
+         */
+        SNAG,
         /**
          * In a cave whose ceiling is {@code host}: curtains and columns of {@code body}, and pools on {@code inner} with
          * cave pearls. Placed where it lands, not at its chunk's centre.

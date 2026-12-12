@@ -4,6 +4,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.LavaChannel;
 import com.cybersicilian.exile_wilderness.geo.drainage.Reach;
 import com.cybersicilian.exile_wilderness.geo.drainage.SpillPlan;
+import com.cybersicilian.exile_wilderness.world.landform.StreamWorks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -46,6 +47,8 @@ public final class DrainageFeature extends Feature<NoneFeatureConfiguration> {
         if (lava != null) {
             carved += LavaCarve.chunk(ctx.level(), chunk, lava, cols, planned.config(), planned.lava().plan().config());
         }
+        // The stream works (#1671: beaver dams, cut banks) last, on the water just carved, so nothing carves over them.
+        carved += StreamWorks.chunk(ctx.level(), chunk, planned.channel(), planned.courses());
         return carved > 0;
     }
 }

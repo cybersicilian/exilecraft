@@ -1,6 +1,6 @@
 {
   "epoch": 7,
-  "note": "The worldgen that landed on 2026-12-11 (#3390): ore geodes and ore samples, the microbiomes, wild gardens, brine and guano cave floors, life/mana/stamina crystals, wayside carts, birt dwellings, the waxen hollows and Celestisynth's crater rings, bird cliffs, sea caves, painted shelters, frozen waterfalls and the foreign-biome features. Geodes only replace stone, so they replay anywhere; everything else could land in a base, so only where players spent at most five minutes.",
+  "note": "The worldgen that landed on 2026-12-11 (#3390): ore geodes and ore samples, the microbiomes, wild gardens, brine and guano cave floors, life/mana/stamina crystals, wayside carts, birt dwellings, the waxen hollows and Celestisynth's crater rings, bird cliffs, sea caves, painted shelters, frozen waterfalls the foreign-biome features, bee trees and quicksand flats (beaver dams and cut banks are built by the drainage pass, so new land only). Geodes only replace stone, so they replay anywhere; everything else could land in a base, so only where players spent at most five minutes.",
   "dimensions": [
     "minecraft:overworld"
   ],
@@ -304,6 +304,14 @@
     },
     {
       "feature": "exile_wilderness:sea_cave",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:bee_tree",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:quicksand_flat",
       "max_inhabited_ticks": 6000
     }
   ]

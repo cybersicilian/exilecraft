@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bloomingnature"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/quicksand_flat",
+  "features": "exile_wilderness:quicksand_flat",
+  "step": "local_modifications"
+}

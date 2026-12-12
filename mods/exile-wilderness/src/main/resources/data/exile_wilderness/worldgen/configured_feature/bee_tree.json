@@ -1,0 +1,75 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "snag",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 7,
+      "max_inclusive": 11
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:oak_log"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:birch_log"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:bee_nest"
+      }
+    },
+    "rim": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:dandelion"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:poppy"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:cornflower"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:oxeye_daisy"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.35,
+    "site": "bee_tree"
+  }
+}

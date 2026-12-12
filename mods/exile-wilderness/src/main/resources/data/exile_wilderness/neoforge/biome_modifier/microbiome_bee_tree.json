@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/bee_tree",
+  "features": "exile_wilderness:bee_tree",
+  "step": "vegetal_decoration"
+}

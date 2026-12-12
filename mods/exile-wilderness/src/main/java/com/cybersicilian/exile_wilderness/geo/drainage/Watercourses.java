@@ -393,6 +393,62 @@ public final class Watercourses {
         return out;
     }
 
+    /** A bend turns at least this much between a cell's inflow and outflow (cosine: about 50 degrees). */
+    public static final double BEND = 0.64;
+    /** A straight run turns at most this much (cosine: about 18 degrees). */
+    public static final double STRAIGHT = 0.95;
+
+    /**
+     * The nodes of a box's stream cells, mid-course (water flows in from upstream and on to a stream below), that run
+     * straight ({@code bends} false: a beaver's reach) or bend hard ({@code bends} true: a cut bank on the outer side),
+     * from the plan alone (#1671). Rivers are left out: their water is too wide for either. Each is {x, z, cell}.
+     */
+    public List<int[]> reaches(int x0, int z0, int w, int h, boolean bends) {
+        List<int[]> out = new ArrayList<>();
+        double margin = grid.cell() * (1 + plan.config().jitter()) + 1;
+        int i0 = Math.max(0, grid.cellOf((int) Math.floor(x0 - margin)));
+        int i1 = Math.min(grid.size() - 1, grid.cellOf((int) Math.ceil(x0 + w + margin)));
+        int j0 = Math.max(0, grid.cellOf((int) Math.floor(z0 - margin)));
+        int j1 = Math.min(grid.size() - 1, grid.cellOf((int) Math.ceil(z0 + h + margin)));
+        for (int j = j0; j <= j1; j++) {
+            for (int i = i0; i <= i1; i++) {
+                int c = grid.index(i, j);
+                double[][] ways = ways(c);
+                if (ways == null) {
+                    continue;
+                }
+                double cos = ways[0][0] * ways[1][0] + ways[0][1] * ways[1][1];
+                if (bends ? cos > BEND : cos < STRAIGHT) {
+                    continue;
+                }
+                double[] node = channel.node(c);
+                int x = (int) Math.floor(node[0]);
+                int z = (int) Math.floor(node[1]);
+                if (x >= x0 && x < x0 + w && z >= z0 && z < z0 + h) {
+                    out.add(new int[] {x, z, c});
+                }
+            }
+        }
+        return out;
+    }
+
+    /**
+     * A mid-course stream cell's way in (from its main upstream cell's node to its own) and way out (to its parent's),
+     * each a unit {x, z}; null at a source, a mouth, a lake, or on a river.
+     */
+    public double[][] ways(int cell) {
+        if (cell < 0 || course[cell] == NONE || upstream[cell] == NONE || courseRef(course[cell]).kind() != Kind.STREAM) {
+            return null;
+        }
+        int p = plan.parent(cell);
+        if (p < 0 || !stream(plan, p)) {
+            return null;
+        }
+        double[] in = channel.toward(upstream[cell], cell);
+        double[] out = channel.toward(cell, p);
+        return in[0] == 0 && in[1] == 0 || out[0] == 0 && out[1] == 0 ? null : new double[][] {in, out};
+    }
+
     /** Each named lake's middle cell (its cell nearest the mean of its cells) and how many cells it covers, by id. */
     private volatile java.util.Map<Integer, int[]> middles;
 

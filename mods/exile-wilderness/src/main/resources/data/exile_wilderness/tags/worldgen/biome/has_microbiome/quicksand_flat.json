@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:is_desert",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:stormglass_erg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:saltcrust_flats",
+      "required": false
+    }
+  ]
+}

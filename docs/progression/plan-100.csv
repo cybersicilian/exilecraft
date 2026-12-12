@@ -482,7 +482,7 @@ System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",5
 System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,"NeoVitae soul network per character (Characters.id, save migration)",#2841
 System,Atlas and maps,58,Claude lane,"Recommended levels without a theodolite: Ledger places, dimension band, entry badge",#2843
 System,Art pipeline,35,Claude lane,"Shrink boss skins, glowmasks and cracks to 1024",#2725
-System,"Worldgen, terrain, structures and settlements",52,Claude lane,Pave hub-to-hamlet links now (a hub end sets the kind),#2745
+System,"Worldgen, terrain, structures and settlements",52,Claude lane,"DONE e4fb0a3c Pave hub-to-hamlet links now (a hub end sets the kind; uncompiled, road speed untuned)",#2745
 System,"Storage (stockpiles, crates, holders, seed library)",72,Claude lane,Cellar courier refills kegs and barrels: items and the keg's fluid,#2739
 System,"Towns, townsfolk, economy and realms",45,Claude lane,"Ship realm diplomacy: trade pacts, tributaries, gifts and envoys",#1418
 System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,"DONE 0670ff60 Audit each act against at most 5 materials, 3 sidegrades, 3 climbing types",#2482

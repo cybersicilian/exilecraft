@@ -65,6 +65,10 @@ public class LandformFeature extends Feature<LandformConfig> {
                     return false;
                 }
             }
+            case SNAG -> TreeShapes.snag(s);
+            case DAM, CUT_BANK -> {
+                return false; // built by the drainage pass on the plan's streams (StreamWorks), never placed
+            }
             case FLOWSTONE -> throw new IllegalStateException("placed in its cave, not at the chunk's centre");
         }
         if (s.c.thaw()) {

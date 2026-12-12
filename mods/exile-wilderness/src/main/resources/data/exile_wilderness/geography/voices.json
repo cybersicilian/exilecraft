@@ -73,7 +73,11 @@
         "sea_cave": ["%s Hole", "%s Cove Cave", "%s Zawn"],
         "painted_shelter": ["%s Shelter", "%s Painted Rock", "%s Hand Cave"],
         "frozen_waterfall": ["%s Icefall", "%s Frozen Force", "%s Glassfall"],
-        "bird_cliff": ["%s Noup", "%s Bird Rock", "%s Gull Cliff"]
+        "bird_cliff": ["%s Noup", "%s Bird Rock", "%s Gull Cliff"],
+        "beaver_dam": ["%s Dam", "%s Beaver Pond", "%s Stank"],
+        "cut_bank": ["%s Scar", "%s Bluff", "%s Cutbank"],
+        "bee_tree": ["%s Bee Tree", "%s Honey Oak", "%s Bykes"],
+        "quicksand_flat": ["%s Quicks", "%s Sinking Sand", "%s Swallow"]
       }
     },
     "starwatch": {

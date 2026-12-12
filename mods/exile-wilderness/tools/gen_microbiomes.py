@@ -116,8 +116,8 @@ MICRO = {
                  "terralith:ashen_savanna", "#c:is_badlands"],
                 "a dark crude-oil seep (Oritech crude oil) by the Obsidian Flows and Outlands volcanic edges"),
     # The second wave (#1671, docs/biome-expansion.md 3g): the rows the existing shapes can make, then the arch, ring
-    # and wet cone, then the cliff faces. Still #1671's: the beaver dam and cut bank (on the drainage plan's streams),
-    # the bee tree (a wild hive with bees) and the quicksand flat (a quicksand block; its caches are the loot thread's).
+    # and wet cone, then the cliff faces, then the stream works, the bee tree and the quicksand flat (its caches are the
+    # loot thread's).
     "pingo": ("cone", (6, 9), (6, 10), 0, mix(coarse_dirt=3, dirt=2, gravel=1), one("minecraft:packed_ice"), None,
               one("minecraft:snow"), 0.5, 0, False, 120, "hardlands", "local_modifications",
               ["#c:is_snowy_plains", f"{NS}:polygon_tundra", f"{NS}:lichen_woodland", f"{NS}:outwash_plain"],
@@ -175,11 +175,34 @@ MICRO = {
                    one("alexscaves:guano_layer"), 0.5, 0.15, False, 40, None, "local_modifications",
                    ["minecraft:stony_shore", "#c:is_stony_shores", f"{NS}:black_sand_coast"],
                    "a sea cliff of nesting ledges white with guano, for saltpetre"),
+    # The last of the second wave (#1671). The beaver dam and the cut bank stand on the drainage plan's own streams and
+    # are built by the drainage pass (StreamWorks, after the carve), one in `rarity` of the straight runs or hard bends;
+    # their rows write the configured feature (blocks, `one_in`) and the biome tag, and no placed feature.
+    "beaver_dam": ("dam", (8, 12), (1, 2), 0, mix(mangrove_roots=3, mud=2, stripped_spruce_log=1),
+                   mix(mud=2, packed_mud=1), None, mix(stripped_birch_log=2, stripped_oak_log=1), 0.5, 0, False, 5,
+                   None, None, ["#c:is_forest", "#c:is_taiga", "#c:is_swamp", "#c:is_old_growth", "minecraft:meadow",
+                                f"{NS}:sedgemere", f"{NS}:hazel_coppice", f"{NS}:lichen_woodland"],
+                   "a stream ponded behind a beavers' dam: still water, a lodge, and gnawed wood on the banks"),
+    "cut_bank": ("cut_bank", (6, 10), (4, 7), 0, mix(dirt=3, coarse_dirt=2, gravel=1, clay=1),
+                 mix(sand=2, gravel=1), None, one("minecraft:hanging_roots"), 0.5, 0.03, False, 3, None, None,
+                 ["#minecraft:is_overworld"],
+                 "a sheer earth bank on a stream's bend, its layers bare: clay and gravel to dig, burrows in its face"),
+    "bee_tree": ("snag", (3, 4), (7, 11), (2, 3), mix(oak_log=3, birch_log=1), one("minecraft:bee_nest"), None,
+                 mix(dandelion=2, poppy=1, cornflower=1, oxeye_daisy=1), 0.35, 0, False, 70, None, "vegetal_decoration",
+                 ["minecraft:flower_forest", "minecraft:meadow", "minecraft:birch_forest", "#c:is_plains",
+                  "#c:is_forest", f"{NS}:hazel_coppice"],
+                 "a dead tree with a wild hive in it: honey, comb and a swarm to take home for the apiary"),
+    "quicksand_flat": ("vents", (6, 10), 1, 0, mix(sand=5, smooth_sandstone=1), one("bloomingnature:quicksand"), None,
+                       None, 0, 0.3, False, 90, "frontier", "local_modifications",
+                       ["#c:is_desert", f"{NS}:stormglass_erg", f"{NS}:saltcrust_flats"],
+                       "a sand flat hiding quicksand: a hazard to read the ground for"),
 }
+# Built by the drainage pass on the plan's streams (StreamWorks), not placed: shape -> which reaches it takes.
+STREAM = {"beaver_dam", "cut_bank"}
 # Microbiomes that stand in water up to this deep (the rest only on dry ground).
 WET = {"sea_stack": 10, "sea_cave": 4}
 # Microbiomes whose fluid or block comes from an optional mod: guard their features and biome modifiers with mod_loaded.
-MODS = {"tar_pit": "oritech", "bird_cliff": "alexscaves"}
+MODS = {"tar_pit": "oritech", "bird_cliff": "alexscaves", "quicksand_flat": "bloomingnature"}
 # Pools placed from the drainage plan (#1580, #1582; Ian's rule that every water joins the Boundary Seas), not by chance:
 # exile_wilderness:plan_water gives each headwater's spring a few blocks up the slope from where its stream rises (a
 # spring head at every named stream's source; in cold country past the Settling a warm pool on it, one source in the
@@ -247,8 +270,13 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
         config["site"] = name
     if name in PLAN:
         config["anchored"] = True
+    if name in STREAM:
+        config["one_in"] = rarity
     cond = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": MODS[name]}]} if name in MODS else {}
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {**cond, "type": f"{NS}:landform", "config": config})
+    if name in STREAM:
+        w(f"data/{NS}/tags/worldgen/biome/has_microbiome/{name}.json", {"values": [tag_value(b) for b in biomes]})
+        continue
     placement = [{"type": "minecraft:rarity_filter", "chance": rarity}] if rarity else []
     if name in CAVE:
         _, lo, hi, tries = CAVE[name]
@@ -309,6 +337,8 @@ w(f"data/{NS}/loot_table/blocks/fumarole.json", {
 stops = []
 for i, name in enumerate(MICRO):
     x, z = 1800 + 160 * i, 1800
+    if name in STREAM:  # built on the plan's streams, not placeable at a fixed spot (#3428)
+        continue
     if name in CAVE:  # a limestone chamber hollowed 60 blocks up, the feature placed in it, looked at from inside
         stops.append({"name": name.replace("_", "-"), "phases": [
             {"commands": [f"tp @s {x} 200 {z}"], "wait_ticks": 200},

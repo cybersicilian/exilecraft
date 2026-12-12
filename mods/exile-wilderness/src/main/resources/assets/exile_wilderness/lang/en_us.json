@@ -941,5 +941,9 @@
   "block.exile_wilderness.windspar_wall_hanging_sign": "Windspar Wall Hanging Sign",
   "item.exile_wilderness.windspar_boat": "Windspar Boat",
   "item.exile_wilderness.windspar_chest_boat": "Windspar Boat with Chest",
-  "block.exile_wilderness.windspar_leaves": "Windspar Needles"
+  "block.exile_wilderness.windspar_leaves": "Windspar Needles",
+  "exile_wilderness.site.beaver_dam": "Beaver dam",
+  "exile_wilderness.site.cut_bank": "Cut bank",
+  "exile_wilderness.site.bee_tree": "Bee tree",
+  "exile_wilderness.site.quicksand_flat": "Quicksand flat"
 }

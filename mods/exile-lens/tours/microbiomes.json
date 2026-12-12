@@ -702,6 +702,52 @@
           ]
         }
       ]
+    },
+    {
+      "name": "bee-tree",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 6920 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 6920 100 1800 run place feature exile_wilderness:bee_tree"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 6944 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quicksand-flat",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 7080 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 7080 100 1800 run place feature exile_wilderness:quicksand_flat"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 7104 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
     }
   ]
 }
