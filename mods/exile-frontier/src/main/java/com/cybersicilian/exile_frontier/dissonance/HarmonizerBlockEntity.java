@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.dissonance;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.hints.ExileHints;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * at most once in {@link #TRIGGER_GAP} ticks each: the Harmonizer keeps no owner, so whoever stands by sees it work
  * (Act 2's The Harmonizer, #907).
  */
+@KeepsState.Exempt("Working state: the sweep's place and its run time; a Harmonizer set down again starts a fresh round.")
 public class HarmonizerBlockEntity extends BlockEntity {
     /** Ticks between passes. */
     static final int PERIOD = 10;

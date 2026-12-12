@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.vitals;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.stamina.Stamina;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link Crystals#AURA_RADIUS} blocks takes a little of its pool back (Life knits limbs, Stamina refills, Mana
  * refills). One crystal of a kind counts per player, however many stand near.
  */
+@KeepsState.Exempt("Keeps nothing: it only gives its aura to players near it.")
 public class CrystalAura extends BlockEntity {
     public CrystalAura(BlockPos pos, BlockState state) { super(Crystals.AURA.get(), pos, state); }
 
