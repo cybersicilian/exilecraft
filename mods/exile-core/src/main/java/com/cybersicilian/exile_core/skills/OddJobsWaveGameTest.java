@@ -58,6 +58,9 @@ public final class OddJobsWaveGameTest {
         h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 1, "Third Fuse Timing cycle should wrap back to 1");
         h.assertTrue(OddJobsWaveThreePerks.isSmashable(Blocks.OAK_FENCE.defaultBlockState()), "Fences should smash in Demolition Derby");
         h.assertTrue(OddJobsWaveThreePerks.DROP_BESTIARY.containsKey(Items.ROTTEN_FLESH), "Rotten flesh maps to Bestiary entry");
+        h.assertTrue(OddJobsWaveFourPerks.isTownJunk(new ItemStack(Items.ROTTEN_FLESH)), "Rotten flesh counts as town junk for Landlord");
+        h.assertTrue(OddJobsWaveFourPerks.isHat(new ItemStack(Items.LEATHER_HELMET)), "Leather helmet counts as a hat for Hats Off");
+        h.assertFalse(OddJobsWaveFourPerks.isHat(new ItemStack(Items.STICK)), "Stick must not count as a hat");
         h.succeed();
     }
 }

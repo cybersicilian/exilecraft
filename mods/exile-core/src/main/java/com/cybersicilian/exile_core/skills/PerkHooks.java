@@ -25,5 +25,6 @@ public final class PerkHooks {
         com.cybersicilian.exile_core.food.EatingPerks.init(); // Eating: Sniff, Leftovers, Spread, Eating Contest (#1821)
         com.cybersicilian.exile_core.implant.CyberneticsPerks.init(); // Cybernetics: Phantom Feel, Interface, Hardened, Uplink (#1821)
         OddJobsWaveThreePerks.init(); // Firemaking, Spelunking, Hugging, Licking, Getting Ambushed, Improvised Armour, Rustling, Pyrotechnics, Vandalism (#1821)
+        OddJobsWaveFourPerks.init();  // Bomb Squad, Fasting, Grave Robbing, Insomnia, Gossip, Petting, Plundering, Waste Management, Hats (#1821)
     }
 }
