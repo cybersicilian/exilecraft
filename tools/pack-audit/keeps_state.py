@@ -31,6 +31,7 @@ EXEMPT = {
     "ColumnBlockEntity": "HBM NTM: an RBMK column is a piece of its formed reactor, as upstream "
                          "has it",
     "DisplayBlockEntity": "HBM NTM: a gauge or keypad only shows what it reads from the reactor; it keeps nothing",
+    "NukeDevice": "HBM NTM: an armed or loaded device is a bomb in place; its core drops when broken, the countdown does not travel",
     "EntityMarkerBlockEntity": "Monster Expansion: an unbreakable worldgen marker that becomes its monster; hidden",
 }
 CLASS = re.compile(r"^(?:@\S+\s+)*public\s+(abstract\s+)?(?:final\s+)?class\s+(\w+)\s+extends\s+(\w+)(?:<[^>]*>)?"

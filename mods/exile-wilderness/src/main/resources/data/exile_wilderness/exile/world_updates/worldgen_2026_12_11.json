@@ -1,6 +1,6 @@
 {
   "epoch": 7,
-  "note": "The worldgen that landed on 2026-12-11 (#3390): ore geodes and ore samples, the microbiomes, wild gardens, brine and guano cave floors, life/mana/stamina crystals, wayside carts, birt dwellings, the waxen hollows and Celestisynth's crater rings. Geodes only replace stone, so they replay anywhere; everything else could land in a base, so only where players spent at most five minutes.",
+  "note": "The worldgen that landed on 2026-12-11 (#3390): ore geodes and ore samples, the microbiomes, wild gardens, brine and guano cave floors, life/mana/stamina crystals, wayside carts, birt dwellings, the waxen hollows and Celestisynth's crater rings, bird cliffs, sea caves, painted shelters, frozen waterfalls and the foreign-biome features. Geodes only replace stone, so they replay anywhere; everything else could land in a base, so only where players spent at most five minutes.",
   "dimensions": [
     "minecraft:overworld"
   ],
@@ -156,6 +156,154 @@
     },
     {
       "feature": "exile_wilderness:wild_garden/windy_rich",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:bird_cliff",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/andesite_flowstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/caldera_fumaroles",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/caldera_hot_pool",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/cliffs_arch",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/cliffs_boulders",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/cliffs_columns",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/crater_scoria",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/diorite_flowstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/frozen_needles",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/frozen_scree",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/frozen_seracs",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/granite_flowstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/gravel_lag_boulders",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/gravel_pan",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/gravel_ventifacts",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/jagged_moulin",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/jagged_needles",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/jagged_scree",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/jagged_window",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/peaks_cinder_cone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/peaks_fumaroles",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/peaks_lava_bombs",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/scarlet_deadfall",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/scarlet_tors",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/slopes_deadfall",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/slopes_erratic",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/slopes_tors",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/tuff_flowstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/valley_deadfall",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/valley_fairy_ring",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/valley_pond",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/yellowstone_geyser",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:foreign/yellowstone_sinter",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:frozen_waterfall",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:painted_shelter",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sea_cave",
       "max_inhabited_ticks": 6000
     }
   ]

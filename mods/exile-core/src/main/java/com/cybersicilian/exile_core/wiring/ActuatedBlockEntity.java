@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** An actuated block stepped aside (#3388): it keeps the block it stands in for, to put back when its wire goes dark. */
+@KeepsState.Exempt("Wiring's stand-in: it holds the block it stepped aside for and puts it back when the wire goes dark; it has no item.")
 public final class ActuatedBlockEntity extends BlockEntity {
     private BlockState held = Blocks.STONE.defaultBlockState();
 
