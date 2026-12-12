@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "the_sift:corrupted_sift",
+  "features": "exile_wilderness:sift/corrupted_sift_shale_arch",
+  "step": "local_modifications"
+}

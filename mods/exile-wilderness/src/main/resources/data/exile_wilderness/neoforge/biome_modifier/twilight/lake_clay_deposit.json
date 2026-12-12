@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:lake",
+  "features": "exile_wilderness:twilight/lake_clay_deposit",
+  "step": "local_modifications"
+}

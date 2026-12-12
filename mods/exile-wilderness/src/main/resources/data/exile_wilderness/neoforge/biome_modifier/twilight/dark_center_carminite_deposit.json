@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:dark_forest_center",
+  "features": "exile_wilderness:twilight/dark_center_carminite_deposit",
+  "step": "local_modifications"
+}

@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:forest",
+  "features": "exile_wilderness:twilight/forest_mazestone_deposit",
+  "step": "local_modifications"
+}

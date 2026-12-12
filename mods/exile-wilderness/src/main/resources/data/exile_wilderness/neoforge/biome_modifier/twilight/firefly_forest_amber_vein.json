@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:firefly_forest",
+  "features": "exile_wilderness:twilight/firefly_forest_amber_vein",
+  "step": "local_modifications"
+}

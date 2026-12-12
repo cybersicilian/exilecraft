@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "the_sift:ichor_snowy_peaks",
+  "features": "exile_wilderness:sift/ichor_peaks_ichor_vein",
+  "step": "local_modifications"
+}

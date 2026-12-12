@@ -1,0 +1,51 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "bowl",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 5
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "the_sift:dry_healthy_sculk"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "the_sift:siftslate"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "the_sift:royal_sculk"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "the_sift:siftslate_siftite_ore"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.26
+  }
+}
