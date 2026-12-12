@@ -13229,3 +13229,11 @@ rise above the Welkin's floor because Sable saves plot sections by index: loaded
 Agent defaults: scheduled block ticks on a crossing ship are dropped; a ship built above y 655 in the Welkin can't come
 down and stays up; players aboard near the deck carry the scoreboard tag `exile_wilderness.aboard` so `SkyCrossing`
 leaves them to the ship.
+
+### Resonance seeps: the crater's sky stone is the seep, a pump the tap (#2507, 2026-12-11, agent default)
+
+thaumaturgy.md § 2 asked for a seep worldgen feature and a brass tap block. The smallest version needs neither:
+inside a Starfall crater, AE2's sky stone shell has a drain-only Liquid Resonance face, so any Create pump or pipe
+on it is the tap. The cap is per crater (5 mB a tick, 1,000 mB a day, refills each morning), so more pipes don't
+give more. Sky stone outside a crater gives nothing. Options not taken: a new seep block placed by a feature, and a
+brass tap block; either can come later if play wants a visible spigot (it would need a sprite).
