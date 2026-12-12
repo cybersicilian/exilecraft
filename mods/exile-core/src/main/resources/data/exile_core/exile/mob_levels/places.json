@@ -80,6 +80,7 @@
     {"structure": "exile_wilderness:sheepfold", "act": 0},
     {"structure": "exile_wilderness:signal_beacon", "act": 2},
     {"structure": "exile_wilderness:sky_lake", "act": 4},
+    {"structure": "exile_wilderness:starwatch_dome", "act": 2},
     {"structure": "exile_wilderness:storm_watch", "act": 5},
     {"structure": "exile_wilderness:summit_cairn", "act": 2},
     {"structure": "exile_wilderness:survey_post", "act": 1},

@@ -89,6 +89,9 @@ public enum LandmarkKind {
     /** A lost expedition's last camp, only up in the thin air: tents, a dead fire, snow, and the pack they left. */
     LOST_EXPEDITION("lost_expedition", LandmarkNames.Culture.SETTLER, List.of("Last Camp on %s"), 7, 8, 4, 0,
             SummitFinds::lostExpedition),
+    /** A Starwatch dome: the Starwatch's high observatory, ruined, its telescope still aimed north, and its chart log. */
+    STARWATCH_DOME("starwatch_dome", LandmarkNames.Culture.STARWATCH, List.of("%s Dome", "Starwatch on %s"), 5, 9, 9, 0,
+            SummitFinds::starwatchDome),
 
     // One verb-grounded landmark per Exile Wilderness land biome (#3402; docs/biome-audit.md).
     FLINT_KNAPPERS_PIT("flint_knappers_pit", LandmarkNames.Culture.SETTLER, List.of("%s Flint Pit"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::flintKnappersPit),

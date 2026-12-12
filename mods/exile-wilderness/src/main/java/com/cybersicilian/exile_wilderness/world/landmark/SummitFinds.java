@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
  * The summits' other landmarks (docs/welkin.md, "Summits"), beside the cairn and the storm-watch: a signal beacon,
- * an eagles' eyrie, a trig station and a lost expedition's last camp. Each stands on a great peak's top and takes the
+ * an eagles' eyrie, a trig station, a lost expedition's last camp and a Starwatch dome. Each stands on a great peak's top and takes the
  * peak's name. Local frame: y 0 is the first free block over the summit, the front faces south.
  */
 final class SummitFinds {
@@ -172,6 +172,71 @@ final class SummitFinds {
         }
         int py = p.groundY(1, 3) - base;
         p.loot(1, py, 3, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), EXPEDITION, rnd);
+    }
+
+    /**
+     * A Starwatch dome (#3393): the Starwatch's high observatory, ruined. A paved floor, the north half of its wall
+     * standing and the south half broken to stubs, two copper ribs of the dome still arched over it and a third fallen
+     * across the paving, the telescope on its mount still aimed at the northern sky, and on a lectern the keeper's chart
+     * log, a Starwatch chart page. Up here the sky is never shut. Verb: observe.
+     */
+    static void starwatchDome(LandmarkPiece piece, Placer p, RandomSource rnd) {
+        int r = 4;
+        // The floor: stone bricks, cracked and mossy here and there, on its own footing.
+        for (int x = -r; x <= r; x++) {
+            for (int z = -r; z <= r; z++) {
+                if (x * x + z * z > r * r + 1) {
+                    continue;
+                }
+                p.footing(x, 0, z, Blocks.STONE_BRICKS.defaultBlockState(), 8);
+                int roll = rnd.nextInt(6);
+                p.set(x, 0, z, (roll == 0 ? Blocks.CRACKED_STONE_BRICKS : roll == 1 ? Blocks.MOSSY_STONE_BRICKS : Blocks.STONE_BRICKS)
+                        .defaultBlockState());
+            }
+        }
+        // The wall: two high on the north half, broken to stubs on the south.
+        for (int a = 0; a < 32; a++) {
+            double t = a * Math.PI * 2 / 32;
+            int x = (int) Math.round(Math.cos(t) * r), z = (int) Math.round(Math.sin(t) * r);
+            int high = z < 0 ? 2 : rnd.nextInt(3) == 0 ? 1 : 0;
+            for (int y = 1; y <= high; y++) {
+                p.set(x, y, z, (rnd.nextInt(5) == 0 ? Blocks.CRACKED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState());
+            }
+        }
+        // Two ribs of the dome still arched over the north half, west and east; the third lies fallen to the south.
+        BlockState rib = Blocks.WEATHERED_CUT_COPPER.defaultBlockState();
+        for (int side : new int[] {-1, 1}) {
+            for (int i = 0; i <= 8; i++) {
+                double t = i * Math.PI / 16;   // a quarter circle from the wall top to the crown
+                int x = side * (int) Math.round(Math.cos(t) * r * 0.6), z = -(int) Math.round(Math.cos(t) * r * 0.8);
+                p.set(x, 3 + (int) Math.round(Math.sin(t) * 4), z, rib);
+            }
+        }
+        for (int z = 1; z <= r - 1; z++) {
+            p.set(z % 2 == 0 ? 1 : 2, 1, z, Blocks.OXIDIZED_CUT_COPPER_SLAB.defaultBlockState());
+        }
+        // The telescope: a copper tube on a stone mount, still aimed north and up.
+        p.set(0, 1, 0, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+        p.set(0, 2, 0, Blocks.STONE_BRICK_WALL.defaultBlockState());
+        BlockState tube = Blocks.WAXED_COPPER_BLOCK.defaultBlockState();
+        for (int t = -1; t <= 4; t++) {
+            p.set(0, 3 + t, -t, t == 4 ? Blocks.TINTED_GLASS.defaultBlockState() : tube);
+        }
+        p.set(0, 3, 1, Blocks.LIGHTNING_ROD.defaultBlockState());   // the eyepiece
+        // Snow drifted against the standing wall.
+        for (int i = 0; i < 10; i++) {
+            int x = rnd.nextInt(2 * r - 1) - (r - 1);
+            int z = -rnd.nextInt(r);
+            if (p.get(x, 1, z).isAir()) {
+                p.set(x, 1, z, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 1 + rnd.nextInt(2)));
+            }
+        }
+        int height = piece.origin().getY() - 1;
+        p.sign(2, 1, -3, Blocks.SPRUCE_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, p.turn(Direction.SOUTH)),
+                SignLines.of(piece.name(), String.format(Locale.ROOT, "Height %,d", height)));
+        LandmarkPages.Book log = LandmarkPages.starwatchChart(piece.story(), String.format(Locale.ROOT, "%,d", height),
+                new java.util.SplittableRandom(rnd.nextLong()));
+        Ruin.lectern(p, -2, 1, 1, Direction.SOUTH, Charting.mark(LandmarkLore.item(log), piece, 3));
     }
 
     private static Block pick(Block[] blocks, RandomSource rnd) {

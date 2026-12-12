@@ -24,6 +24,10 @@
     {
       "structure": "exile_wilderness:trig_station",
       "weight": 2
+    },
+    {
+      "structure": "exile_wilderness:starwatch_dome",
+      "weight": 2
     }
   ],
   "placement": {

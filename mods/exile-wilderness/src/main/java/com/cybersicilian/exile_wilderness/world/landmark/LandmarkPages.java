@@ -259,6 +259,30 @@ final class LandmarkPages {
                         + "brass then every machine below is the same, and if it is not the brass then", "");
     }
 
+    /**
+     * The Starwatch dome's chart log (#3393): a keeper's nights above the clouds, where the sky is never shut. Its
+     * pages chart the fall: the stars that stood over the crater line, the one that did not fall, and which way it
+     * draws. A Starwatch chart page, the kind the Starwatch's sealed tomb asks for.
+     */
+    static Book starwatchChart(Story s, String height, SplittableRandom rnd) {
+        String toward = s.toward();
+        String role = "keeper of the high dome";
+        List<String> nights = List.of(
+                "No cloud above us, ever. Below, the weather rolls like a sea and none of it reaches the glass.",
+                "Charted again: seven stars over the crater line, the Bellwright's handle bent toward the " + toward + ".",
+                "The one that did not fall stands lower over the cloud sea every winter.",
+                "On the islands the motes rise after dark. They go up toward it, every one, as straight as plumb lines.",
+                "The starheath opened at dusk. We mix its bloom into the chart ink: it shows the faint stars the lamp hides.",
+                "We weighed a stone from an island's underside. It weighed less at midnight than at noon.");
+        return book("Chart Log of " + s.name(), s.author(role), List.of(
+                        s.name() + ", height " + height + ".\n\nA dome " + s.raised("the Starwatch")
+                                + ", above the clouds, where the sky is never shut." + s.fell(),
+                        "The chart, as it stood on the night of the fall: seven stars over the crater line, the Wandering "
+                                + "Light among them, and one beside it that stayed."),
+                draw(nights, 3, rnd), s, "We are leaving the chart pinned under the glass. Whoever reads it: the stars that "
+                        + "fell are in the ground, and the one that stayed is drawing them back.\n\n" + s.signed(role), toward);
+    }
+
     /** The trig log of a summit station: its height read off the map, and who kept it. */
     static Book trigLog(Story s, String height) {
         return new Book("Trig Log, " + s.name(), s.author("surveyor"), List.of(

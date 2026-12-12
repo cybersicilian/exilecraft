@@ -102,7 +102,7 @@ above the clouds. Change the numbers in the data file, not the code.
   (`CloudLine`, applied to the overworld only by `mixin/CloudLineMixin`; #1888).
 - **Major floating islands**, **summits** (both below) and **life**: goats, snow leopards and bald eagles on the
   peaks, pegasi, eagles, sunbirds, hummingbirds and crows on the islands, and a Skrythe on every wyvern roost
-  ([sky-life.md](sky-life.md)). No
+  ([sky-life.md](sky-life.md)). Starheath and the windspar grow on the peaks (§ Living above the clouds). No
   ores of its own. **Thin air** above 600 and **thunderheads** over the cloud sea (both below).
 - **Border.** 1:1 with the overworld, as the Aether: a disc of 10,019, the sphere map's south pole
   (`rings/dimensions.json`). The Boundary Seas' wrap is the overworld's alone.
@@ -223,6 +223,12 @@ Aelor"). Walking onto the top records it like any landmark: the arrival bell, th
 - **Last camp** (summits at 600 and up, in the thin air). Verb: *recover*. A lost expedition's camp: a standing tent, a
   fallen one, a dead fire, a bedroll, drifted snow, and the pack they left (`lost_expedition`).
 
+- **Starwatch dome** (2026-12-12, #3393). Verb: *observe*. The Starwatch's high observatory, ruined: a paved floor,
+  the north half of its wall standing and the south broken to stubs, two copper ribs of the dome still arched over it
+  and a third fallen, the telescope on its mount aimed at the northern sky, and on a lectern the keeper's **chart log**
+  (`LandmarkPages.starwatchChart`), a Starwatch chart page: the stars over the crater line on the night of the fall,
+  and the one that stayed.
+
 One kind is drawn per summit by weight (storm-watch 6, last camp 3, the rest 2 each); when its summit test fails (the
 storm-watch's breadth, the last camp's height) the next is drawn from the rest, so a narrow summit never loses its
 landmark.
@@ -235,6 +241,26 @@ real block within 12 of it. Data: `worldgen/structure/summit_cairn.json`, `storm
 `eyrie.json`, `trig_station.json` and `lost_expedition.json` (`"summit"`:
 `min_height`, `prominence`, `min_breadth`), `worldgen/structure_set/welkin_summits.json` (every chunk a candidate; the
 check is cheap, one height read, where the broad ground is low).
+
+## Living above the clouds (the first wave, 2026-12-12)
+
+The first wave of the Welkin proposal (#3393; "Expanding the Welkin: a proposal"), built with its recommended options (calls dashboard, 2026-12-12):
+the windspar is rigging wood, and the draw is canon. Each piece is small and plugs into a system the pack has.
+
+- **Cloud water.** Inside the cloud layer (the overworld from the underside at 256 up, the Welkin up to the sea's top at
+  296) a **dew cairn** under open sky drinks the cloud itself: 1,000 mB a day, all day, not a dawn's dew
+  (`WaterCapture.inCloud`, `cloudMb`; Core `capture/Catch.inCloud`). Snowflakes off its stones are the rime. No rain
+  falls above the clouds and falls stop after 48 blocks, so this is how a base on a flank just over the cloud lives.
+- **Storm-struck summits.** A thunderhead's bolt that comes down on sand fuses it: the struck block turns to Immersive
+  Weathering's fulgurite and a block or two under it to vitrified sand (`WelkinSky.fuse`). Snow and rock take no mark,
+  so lay sand where storms strike: round a storm-watch's rod. The bolt still lights and breaks nothing.
+- **The draw** (canon, `docs/lore/history.md`). The islands float because their rock still holds the Resonance of the
+  stars that fell, and the Hollow Star draws on it. Nothing says so: at night faint motes rise off the islands into the
+  dark (`client/sky/TheDraw`, over `#exile_wilderness:sky_isles`). The Starwatch dome's log notices it.
+- **Starheath and the windspar**, the peaks' own plant and tree: [sky-life.md](sky-life.md).
+- **The star chart is drawn above the clouds**: it comes off a station only at night in the Welkin
+  (`exile/sky_workings/above_the_clouds.json`, the rule's `above_clouds`); elsewhere the station refuses it with the
+  place mark. Its ink is glow ink or starheath (`#exile_core:chart_ink`).
 
 ## Thin air
 
@@ -371,7 +397,7 @@ Thin air and storms: `exile/exposure/thin_air.json` (Wilderness data; Core's `Ar
 Summits: `world/landmark/` (`SummitSearch`, `SummitSite`, `SummitBuilders`, `SummitFinds`, `SignLines`; `LandmarkStructure`'s
 `summit` field), `world/places/Places.under` (the overworld's geography under the Welkin). Data:
 `worldgen/structure/summit_cairn.json`, `storm_watch.json`, `worldgen/structure_set/welkin_summits.json`,
-`loot_table/chests/summit_register.json`, `eyrie_hoard.json`, `lost_expedition.json`, `geography/overworld.json` (`landmark_titles`, `{summit}`); spawns in
+`starwatch_dome.json`, `loot_table/chests/summit_register.json`, `eyrie_hoard.json`, `lost_expedition.json`, `geography/overworld.json` (`landmark_titles`, `{summit}`); spawns in
 `worldgen/biome/welkin.json` (goats) and `neoforge/biome_modifier/welkin_*.json`, `sky_isle_pegasus.json`. Unit test:
 `SummitSearchTest`.
 
