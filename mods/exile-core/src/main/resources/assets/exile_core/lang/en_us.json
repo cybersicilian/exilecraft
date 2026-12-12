@@ -939,6 +939,7 @@
   "block.exile_core.pawpaw_crate": "Pawpaw Crate",
   "block.exile_core.guava_crate": "Guava Crate",
   "block.exile_core.starfruit_crate": "Star Fruit Crate",
+  "block.exile_core.windspar_crate": "Windspar Crate",
   "block.exile_core.aether_skyroot_crate": "Skyroot Crate (The Aether)",
   "block.exile_core.pewen_crate": "Pewen Crate",
   "block.exile_core.thornwood_crate": "Thornwood Crate",
@@ -1016,6 +1017,7 @@
   "block.exile_core.pawpaw_crafting_stump": "Pawpaw Crafting Stump",
   "block.exile_core.guava_crafting_stump": "Guava Crafting Stump",
   "block.exile_core.starfruit_crafting_stump": "Star Fruit Crafting Stump",
+  "block.exile_core.windspar_crafting_stump": "Windspar Crafting Stump",
   "block.exile_core.aether_skyroot_crafting_stump": "Skyroot Crafting Stump (The Aether)",
   "block.exile_core.pewen_crafting_stump": "Pewen Crafting Stump",
   "block.exile_core.thornwood_crafting_stump": "Thornwood Crafting Stump",
@@ -7853,6 +7855,7 @@
   "block.exile_core.pawpaw_specimen_case": "Pawpaw Specimen Case",
   "block.exile_core.guava_specimen_case": "Guava Specimen Case",
   "block.exile_core.starfruit_specimen_case": "Star Fruit Specimen Case",
+  "block.exile_core.windspar_specimen_case": "Windspar Specimen Case",
   "block.exile_core.aether_skyroot_specimen_case": "Skyroot Specimen Case",
   "block.exile_core.pewen_specimen_case": "Pewen Specimen Case",
   "block.exile_core.thornwood_specimen_case": "Thornwood Specimen Case",
@@ -10603,5 +10606,8 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "Make the netherite spell book, the last and largest.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "A netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "block.exile_core.verdigris_alloy_block": "Block of Verdigris Alloy",
+  "item.exile_core.verdigris_alloy_nugget": "Verdigris Alloy Nugget",
+  "block.exile_core.starsteel_block": "Block of Starsteel"
 }

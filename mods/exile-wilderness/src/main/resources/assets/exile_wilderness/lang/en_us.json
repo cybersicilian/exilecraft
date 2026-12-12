@@ -960,5 +960,7 @@
   "landmark.exile_wilderness.old_workings": "Old Workings",
   "landmark.exile_wilderness.drowned_resonator": "Drowned Resonator",
   "landmark.exile_wilderness.hushed_city": "Hushed City",
-  "landmark.exile_wilderness.gilded_hold": "Gilded Hold"
+  "landmark.exile_wilderness.gilded_hold": "Gilded Hold",
+  "block.exile_wilderness.enderite_block": "Block of Enderite",
+  "item.exile_wilderness.enderite_nugget": "Enderite Nugget"
 }

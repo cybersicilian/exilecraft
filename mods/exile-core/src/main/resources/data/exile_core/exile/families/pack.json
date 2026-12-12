@@ -7946,7 +7946,10 @@
               "source": "mods/exile-core/src/main/resources/trees/exile_core/species/windspar.json"
             },
             "crafting_stump": {
-              "open": "#3393"
+              "item": "exile_core:windspar_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
             },
             "crate": {
               "item": "exile_core:windspar_crate"

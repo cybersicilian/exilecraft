@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:nuggets/bellbronze",
+      "required": false
+    },
+    {
       "id": "#c:nuggets/bronze",
       "required": false
     },
@@ -10,11 +14,35 @@
       "required": false
     },
     {
+      "id": "#c:nuggets/cinderite",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/enderite",
+      "required": false
+    },
+    {
       "id": "#c:nuggets/nethersteel",
       "required": false
     },
     {
       "id": "#c:nuggets/osmium",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/prismium",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/prometheum",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/scorchsteel",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/starsteel",
       "required": false
     },
     {
@@ -27,6 +55,10 @@
     },
     {
       "id": "#c:nuggets/tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/verdigris_alloy",
       "required": false
     },
     {

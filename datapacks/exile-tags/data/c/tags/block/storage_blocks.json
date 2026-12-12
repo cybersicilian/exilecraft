@@ -10,11 +10,19 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/bellbronze",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/biomass",
       "required": false
     },
     {
       "id": "#c:storage_blocks/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/cinderite",
       "required": false
     },
     {
@@ -27,6 +35,10 @@
     },
     {
       "id": "#c:storage_blocks/duratium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/enderite",
       "required": false
     },
     {
@@ -70,11 +82,27 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/prismium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/prometheum",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/quartz",
       "required": false
     },
     {
+      "id": "#c:storage_blocks/scorchsteel",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/silicon",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/starsteel",
       "required": false
     },
     {
@@ -91,6 +119,10 @@
     },
     {
       "id": "#c:storage_blocks/uranium_dust",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/verdigris_alloy",
       "required": false
     },
     {

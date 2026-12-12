@@ -165,6 +165,7 @@
     "oritech:uranium_crystal",
     "oritech:endstone_platinum_ore",
     "oritech:laser_mirror",
-    "oritech:laser_receiver"
+    "oritech:laser_receiver",
+    "oritech:prometheum_block"
   ]
 }

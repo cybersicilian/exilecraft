@@ -3519,5 +3519,13 @@
   "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither",
   "exile_frontier.adv.wither.smog_night": "Smog Night",
   "exile_frontier.adv.wither.smog_night.desc": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
-  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night"
+  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night",
+  "block.exile_frontier.bellbronze_block": "Block of Bellbronze",
+  "item.exile_frontier.bellbronze_nugget": "Bellbronze Nugget",
+  "block.exile_frontier.scorchsteel_block": "Block of Scorchsteel",
+  "item.exile_frontier.scorchsteel_nugget": "Scorchsteel Nugget",
+  "block.exile_frontier.cinderite_block": "Block of Cinderite",
+  "item.exile_frontier.cinderite_nugget": "Cinderite Nugget",
+  "block.exile_frontier.prismium_block": "Block of Prismium",
+  "item.exile_frontier.prismium_nugget": "Prismium Nugget"
 }

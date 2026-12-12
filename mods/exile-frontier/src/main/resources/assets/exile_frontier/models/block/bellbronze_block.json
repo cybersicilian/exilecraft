@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "exile_frontier:block/bellbronze_block"
+  }
+}

@@ -12,6 +12,7 @@
     "exile_core:olive_crate",
     "exile_core:pawpaw_crate",
     "exile_core:guava_crate",
-    "exile_core:starfruit_crate"
+    "exile_core:starfruit_crate",
+    "exile_core:windspar_crate"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/prismium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/prismium"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_prismium"
+  },
+  "temperature": 1450,
+  "time": 26
+}

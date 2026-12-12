@@ -43,6 +43,9 @@ public final class WildOres {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).strength(4.5f, 9f)));
     public static final DeferredItem<Item> RAW_ENDERITE = WildBlocks.ITEMS.registerSimpleItem("raw_enderite", new Item.Properties());
     public static final DeferredItem<Item> ENDERITE_INGOT = WildBlocks.ITEMS.registerSimpleItem("enderite_ingot", new Item.Properties());
+    public static final DeferredItem<Item> ENDERITE_NUGGET = WildBlocks.ITEMS.registerSimpleItem("enderite_nugget", new Item.Properties());
+    public static final DeferredBlock<Block> ENDERITE_BLOCK = WildBlocks.BLOCKS.register("enderite_block",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK)));
     public static final DeferredBlock<RubberLogBlock> RUBBER_LOG = WildBlocks.BLOCKS.register("rubber_log",
             () -> new RubberLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LOG)));
     public static final DeferredItem<Item> LATEX = WildBlocks.ITEMS.registerSimpleItem("latex",
@@ -85,6 +88,7 @@ public final class WildOres {
         WildBlocks.ITEMS.registerSimpleBlockItem(CASSITERITE_ORE);
         WildBlocks.ITEMS.registerSimpleBlockItem(ECHO_ORE);
         WildBlocks.ITEMS.registerSimpleBlockItem(ENDERITE_ORE);
+        WildBlocks.ITEMS.registerSimpleBlockItem(ENDERITE_BLOCK);
         WildBlocks.ITEMS.registerSimpleBlockItem(FUMAROLE);
         WildBlocks.ITEMS.registerSimpleBlockItem(RUBBER_LOG);
     }

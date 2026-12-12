@@ -441,6 +441,8 @@ public class BlockContent implements ArchitecturyBlockRegistryContainer {
     @ItemContent.ItemGroupTarget(ItemContent.Groups.decorative)
     public static final Block DURATIUM_BLOCK = new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK));
     @ItemContent.ItemGroupTarget(ItemContent.Groups.decorative)
+    public static final Block PROMETHEUM_BLOCK = new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK));
+    @ItemContent.ItemGroupTarget(ItemContent.Groups.decorative)
     @Compostable(1.0f)
     public static final Block BIOMASS_BLOCK = new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.MOSS));
     @ItemContent.ItemGroupTarget(ItemContent.Groups.decorative)

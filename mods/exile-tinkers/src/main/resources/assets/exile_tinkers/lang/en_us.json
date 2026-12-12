@@ -2751,5 +2751,14 @@
   "affix.exile_tinkers:skill_hook/wield_ease": "Balanced",
   "affix.exile_tinkers:skill_hook/wield_ease.suffix": "of Light Heft",
   "affix.exile_tinkers:skill_hook/reach_ease": "Deft",
-  "affix.exile_tinkers:skill_hook/reach_ease.suffix": "of Sure Craft"
+  "affix.exile_tinkers:skill_hook/reach_ease.suffix": "of Sure Craft",
+  "fluid.exile_tinkers.molten_verdigris_alloy": "Molten Verdigris Alloy",
+  "fluid.exile_tinkers.flowing_molten_verdigris_alloy": "Flowing Molten Verdigris Alloy",
+  "block.exile_tinkers.molten_verdigris_alloy_fluid": "Molten Verdigris Alloy",
+  "item.exile_tinkers.molten_verdigris_alloy_bucket": "Molten Verdigris Alloy Bucket",
+  "fluid.exile_tinkers.molten_prismium": "Molten Prismium",
+  "fluid.exile_tinkers.flowing_molten_prismium": "Flowing Molten Prismium",
+  "block.exile_tinkers.molten_prismium_fluid": "Molten Prismium",
+  "item.exile_tinkers.molten_prismium_bucket": "Molten Prismium Bucket",
+  "item.exile_tinkers.starsteel_nugget": "Starsteel Nugget"
 }

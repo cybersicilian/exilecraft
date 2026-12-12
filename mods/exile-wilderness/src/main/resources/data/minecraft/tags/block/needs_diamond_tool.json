@@ -2,6 +2,7 @@
   "values": [
     "exile_wilderness:echo_ore",
     "exile_wilderness:enderite_ore",
-    "exile_wilderness:core_seam"
+    "exile_wilderness:core_seam",
+    "exile_wilderness:enderite_block"
   ]
 }

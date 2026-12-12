@@ -95,6 +95,7 @@ public class ItemContent implements ArchitecturyRegistryContainer<Item> {
     public static final Item ENERGITE_INGOT = new Item(new Item.Properties());
     public static final Item ENERGITE_DUST = new Item(new Item.Properties());
     public static final Item PROMETHEUM_INGOT = new Item(new Item.Properties().rarity(Rarity.EPIC));
+    public static final Item PROMETHEUM_NUGGET = new Item(new Item.Properties().rarity(Rarity.EPIC));
     public static final Item STEEL_INGOT = new Item(new Item.Properties());
     public static final Item STEEL_DUST = new Item(new Item.Properties());
     //endregion
