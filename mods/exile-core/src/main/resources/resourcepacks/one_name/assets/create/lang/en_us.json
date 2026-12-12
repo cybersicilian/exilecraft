@@ -1,3 +1,5 @@
 {
-  "block.create.copper_door": "Copper Sliding Door"
+  "block.create.copper_door": "Copper Sliding Door",
+  "block.create.blaze_burner": "Coal Burner",
+  "block.create.lit_blaze_burner": "Lit Coal Burner"
 }

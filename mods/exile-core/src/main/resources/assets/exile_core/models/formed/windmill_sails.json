@@ -3,10 +3,10 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "minecraft:block/stripped_spruce_log",
-    "log": "minecraft:block/stripped_spruce_log",
-    "frame": "create:block/sail/frame",
-    "canvas": "create:block/sail/canvas_white"
+    "particle": "exile_core:formed/hearth/timber_frame",
+    "log": "exile_core:formed/hearth/plank_deck",
+    "frame": "exile_core:formed/hearth/timber_frame",
+    "canvas": "exile_core:formed/hearth/rawhide_panel"
   },
   "elements": [
     {

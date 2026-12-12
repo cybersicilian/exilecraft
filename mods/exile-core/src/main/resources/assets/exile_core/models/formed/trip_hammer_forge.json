@@ -3,17 +3,17 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "minecraft:block/bricks",
-    "bricks": "minecraft:block/bricks",
-    "embers": "minecraft:block/magma",
-    "fire": "minecraft:block/fire_0",
-    "planks": "minecraft:block/dark_oak_planks",
-    "leather": "minecraft:block/brown_wool",
-    "iron": "minecraft:block/iron_block",
-    "log": "minecraft:block/dark_oak_log",
-    "log_top": "minecraft:block/dark_oak_log_top",
-    "shaft": "minecraft:block/polished_andesite",
-    "shaft_end": "minecraft:block/andesite"
+    "particle": "exile_core:formed/foundry/cast_iron_panel",
+    "bricks": "exile_core:formed/foundry/cast_iron_panel",
+    "embers": "exile_core:formed/foundry/furnace_port",
+    "fire": "exile_core:formed/foundry/furnace_port",
+    "planks": "exile_core:formed/foundry/chequer_plate",
+    "leather": "exile_core:formed/foundry/rust_weld",
+    "iron": "exile_core:formed/foundry/steel_plate",
+    "log": "exile_core:formed/foundry/pipe_run",
+    "log_top": "exile_core:formed/foundry/bolted_flange",
+    "shaft": "exile_core:formed/foundry/pipe_run",
+    "shaft_end": "exile_core:formed/foundry/bolted_flange"
   },
   "elements": [
     {

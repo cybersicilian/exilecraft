@@ -1,5 +1,6 @@
 {
   "_comment": "The windmill (docs/windmills.md, #2700): a tower mill, Act 0's wind. A tower of walls (W) three by three and five high, a door at its foot (D, kept: a real door), the plate above it (P), a timber cap (C, controller K at its back) with a ridge (R), and the windshaft (B, kept): Create's windmill bearing facing out of the cap's front. The bearing turns only as a formed mill's windshaft (power/wind/WindShafts, mixin/compat/create/WindshaftSpeedMixin), at the speed the mill sets; the sails are the mill's own model, drawn on the windshaft and turning with it. The inside is free for the gearing: rotation leaves the bearing's back into the cap and goes down the tower. The sails need open sky and a clear disc 4.5 blocks round the windshaft in front of it. Front to the south. Each key's first matcher is an exact block id, so a GameTest can build it from the file. Formed with any hammer.",
+  "act": 0,
   "controller": "K",
   "layers": [
     ["WWW", "W W", "WDW"],

@@ -3,12 +3,12 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "minecraft:block/dark_oak_log",
-    "log": "minecraft:block/dark_oak_log",
-    "log_top": "minecraft:block/dark_oak_log_top",
-    "iron": "minecraft:block/iron_block",
-    "head": "minecraft:block/anvil",
-    "head_top": "minecraft:block/anvil_top"
+    "particle": "exile_core:formed/foundry/pipe_run",
+    "log": "exile_core:formed/foundry/pipe_run",
+    "log_top": "exile_core:formed/foundry/bolted_flange",
+    "iron": "exile_core:formed/foundry/steel_plate",
+    "head": "exile_core:formed/foundry/steel_hatch",
+    "head_top": "exile_core:formed/foundry/chequer_plate"
   },
   "elements": [
     {
