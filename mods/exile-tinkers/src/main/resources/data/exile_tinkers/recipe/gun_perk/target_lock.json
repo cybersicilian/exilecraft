@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:compass"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SIS",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_tinkers:target_lock"
+  }
+}

@@ -91,12 +91,28 @@ public final class GunPerks implements ItemFitter {
         return out;
     }
 
-    /** How long a kill opens the kill window (Kill Clip), in ticks. */
+    /** How long a kill opens the kill window (Kill Clip, Killing Tally), in ticks; each kill in it renews it. */
     static final int KILL_WINDOW = 100;
+    /** How long a run of hits on one target holds between hits (Target Lock), in ticks. */
+    static final int CHAIN_WINDOW = 40;
+    /** How long Subsistence rests after a refill, in ticks. */
+    static final int SUBSISTENCE_REST = 200;
     /** Where each round last struck an entity (a projectile impact event), for the headshot test; weak, so rounds go. */
     private static final Map<Entity, Vec3> IMPACTS = java.util.Collections.synchronizedMap(new WeakHashMap<>());
-    /** Per shooter: the game time their kill window shuts. */
-    private static final Map<UUID, Long> KILLS = new ConcurrentHashMap<>();
+    /** Per shooter: kills in the open window, and the game time it shuts. */
+    private static final Map<UUID, Run> KILLS = new ConcurrentHashMap<>();
+    /** Per shooter: the target of their current run of hits, how many landed, and when it lapses. */
+    private static final Map<UUID, Chain> CHAINS = new ConcurrentHashMap<>();
+    /** Per shooter: the game time Subsistence may refill again. */
+    private static final Map<UUID, Long> SUBSISTED = new ConcurrentHashMap<>();
+
+    /** A count that lapses at {@code until} (game time). */
+    private record Run(int count, long until) {
+    }
+
+    /** A run of hits on one target. */
+    private record Chain(UUID target, int count, long until) {
+    }
 
     /** How much harder a round from {@code gun} lands for this hit: every seated perk's multiplier, together. */
     public static double damage(ItemStack gun, GunPerk.Hit hit) {
@@ -112,25 +128,64 @@ public final class GunPerks implements ItemFitter {
 
     /** Whether {@code shooter}'s kill window is open now. */
     static boolean afterKill(LivingEntity shooter) {
+        return streak(shooter) > 0;
+    }
+
+    /** How many kills {@code shooter} has in their open kill window (0 when shut or no shooter). */
+    static int streak(LivingEntity shooter) {
         if (shooter == null) {
-            return false;
+            return 0;
         }
-        Long until = KILLS.get(shooter.getUUID());
-        return until != null && shooter.level().getGameTime() < until;
+        Run run = KILLS.get(shooter.getUUID());
+        return run != null && shooter.level().getGameTime() < run.until() ? run.count() : 0;
     }
 
-    /** {@code shooter} has just killed with a round: opens their kill window. */
+    /** {@code shooter} has just killed with a perked gun: opens or renews their kill window, one more kill in it. */
     static void killed(LivingEntity shooter) {
-        KILLS.put(shooter.getUUID(), shooter.level().getGameTime() + KILL_WINDOW);
+        KILLS.put(shooter.getUUID(), new Run(streak(shooter) + 1, shooter.level().getGameTime() + KILL_WINDOW));
     }
 
-    /**
-     * A headshot: the round struck at or above the target's eyes less a quarter block. The impact point comes from the
-     * projectile impact event when the gun mod posts one (Iron's does); else the round's own position is used.
-     */
+    /** How many hits in a row {@code shooter} has already landed on {@code target} (0 when the run is new). */
+    static int chain(LivingEntity shooter, LivingEntity target) {
+        if (shooter == null) {
+            return 0;
+        }
+        Chain c = CHAINS.get(shooter.getUUID());
+        return c != null && c.target().equals(target.getUUID()) && shooter.level().getGameTime() < c.until() ? c.count() : 0;
+    }
+
+    /** {@code shooter} has just hit {@code target}: the run on it grows, or a new one starts. */
+    static void struck(LivingEntity shooter, LivingEntity target) {
+        CHAINS.put(shooter.getUUID(), new Chain(target.getUUID(), chain(shooter, target) + 1,
+                shooter.level().getGameTime() + CHAIN_WINDOW));
+    }
+
+    /** Subsistence's kill: refills the gun in hand, then rests. */
+    static void subsist(LivingEntity shooter, ItemStack held) {
+        long now = shooter.level().getGameTime();
+        Long ready = SUBSISTED.get(shooter.getUUID());
+        if (ready != null && now < ready) {
+            return;
+        }
+        if (Gunsmith.adapter(held).map(a -> a.refill(shooter, held)).orElse(false)) {
+            SUBSISTED.put(shooter.getUUID(), now + SUBSISTENCE_REST);
+        }
+    }
+
+    /** Where the round struck: the impact event's point when the gun mod posts one (Iron's does), else the round. */
+    private static Vec3 impact(Entity round) {
+        return IMPACTS.getOrDefault(round, round.position());
+    }
+
+    /** A headshot: the round struck at or above the target's eyes less a quarter block. */
     static boolean headshot(Entity round, LivingEntity target) {
-        Vec3 at = IMPACTS.getOrDefault(round, round.position());
-        return at.y >= target.getEyeY() - 0.25;
+        return impact(round).y >= target.getEyeY() - 0.25;
+    }
+
+    /** A gut shot: the round struck between 30% and 70% of the target's height. */
+    static boolean gutshot(Entity round, LivingEntity target) {
+        double f = (impact(round).y - target.getY()) / Math.max(target.getBbHeight(), 1e-3);
+        return f >= 0.3 && f <= 0.7;
     }
 
     static void onImpact(ProjectileImpactEvent e) {
@@ -145,24 +200,38 @@ public final class GunPerks implements ItemFitter {
             return;
         }
         ItemStack gun = Gunsmith.firedFrom(round);
-        if (!gun.isEmpty()) {
-            LivingEntity shooter = e.getSource().getEntity() instanceof LivingEntity l ? l : null;
-            double m = damage(gun, new GunPerk.Hit(e.getEntity(), shooter, headshot(round, e.getEntity()), afterKill(shooter)));
-            if (m != 1.0) {
-                e.setAmount((float) (e.getAmount() * m));
-            }
+        List<GunPerk> perks = on(gun);
+        if (perks.isEmpty()) {
+            return;
+        }
+        LivingEntity target = e.getEntity();
+        LivingEntity shooter = e.getSource().getEntity() instanceof LivingEntity l ? l : null;
+        GunPerk.Hit hit = new GunPerk.Hit(target, shooter, headshot(round, target), gutshot(round, target),
+                streak(shooter), chain(shooter, target));
+        double m = damage(gun, hit);
+        if (m != 1.0) {
+            e.setAmount((float) (e.getAmount() * m));
+        }
+        perks.forEach(p -> p.onHit().landed(hit));
+        if (shooter != null) {
+            struck(shooter, target);
         }
     }
 
-    /** A kill by a round from a gun with Kill Clip opens the shooter's kill window (later on-kill perks hook here too). */
+    /** A kill by a round from a perked gun: the shooter's kill window opens or grows, and each perk's kill acts. */
     static void onDeath(LivingDeathEvent e) {
         Entity round = e.getSource().getDirectEntity();
         if (round == null || e.getEntity().level().isClientSide || !(e.getSource().getEntity() instanceof LivingEntity shooter)) {
             return;
         }
-        if (on(Gunsmith.firedFrom(round)).contains(GunPerk.KILL_CLIP)) {
-            killed(shooter);
+        List<GunPerk> perks = on(Gunsmith.firedFrom(round));
+        if (perks.isEmpty()) {
+            return;
         }
+        killed(shooter);
+        CHAINS.remove(shooter.getUUID());
+        ItemStack held = shooter.getMainHandItem();
+        perks.forEach(p -> p.onKill().killed(shooter, held));
     }
 
     static void onTooltip(ItemTooltipEvent e) {

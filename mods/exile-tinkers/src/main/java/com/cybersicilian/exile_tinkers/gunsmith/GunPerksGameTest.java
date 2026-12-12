@@ -17,7 +17,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Gun perks (#609) on a real Iron's Arms musket, headless with {@code ORG_GRADLE_PROJECT_withGuns=true} (skipped
  * without it): a silver round seats, a second ammo perk does not, and the musket's rounds then hit a zombie half
  * again as hard and a cow no harder; taking the perk out puts it back to plain. Kill Clip's window opens on a kill
- * and shuts after {@link GunPerks#KILL_WINDOW} ticks.
+ * and shuts after {@link GunPerks#KILL_WINDOW} ticks. The third test reads the perks that weigh the hit itself (Riot,
+ * Aqua, Gutshot Straight, Killing Tally, Target Lock) and the runs behind the last two, with no gun mod needed.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -91,5 +92,53 @@ public final class GunPerksGameTest {
                 helper.succeed();
             }
         });
+    }
+
+    private static boolean near(double a, double b) {
+        return Math.abs(a - b) < 1e-9;
+    }
+
+    /** The hit-weighing perks against real mobs, and the kill and hit runs that feed Killing Tally and Target Lock. */
+    @GameTest(template = "empty")
+    public static void perksWeighTheHit(GameTestHelper helper) {
+        LivingEntity pillager = helper.spawnWithNoFreeWill(EntityType.PILLAGER, 1, 2, 1);
+        LivingEntity cod = helper.spawnWithNoFreeWill(EntityType.COD, 3, 2, 1);
+        LivingEntity cow = helper.spawnWithNoFreeWill(EntityType.COW, 5, 2, 1);
+        // a mob of its own, not the shared fake player, so the kill clip test's window is not touched
+        LivingEntity shooter = helper.spawnWithNoFreeWill(EntityType.SKELETON, 7, 2, 1);
+        java.util.function.BiFunction<GunPerk, GunPerk.Hit, Double> x = (p, h) -> p.damage().against(h);
+        GunPerk.Hit plainCow = new GunPerk.Hit(cow, shooter, false, false, 0, 0);
+        if (!near(x.apply(GunPerk.RIOT_ROUND, new GunPerk.Hit(pillager, shooter, false, false)), 1.3)
+                || !near(x.apply(GunPerk.RIOT_ROUND, plainCow), 1.0)) {
+            helper.fail("riot round: not x1.3 on a pillager and x1 on a cow");
+            return;
+        }
+        if (!near(x.apply(GunPerk.AQUA_ROUND, new GunPerk.Hit(cod, shooter, false, false)), 1.5)) {
+            helper.fail("aqua round: not x1.5 on a cod");
+            return;
+        }
+        if (!near(x.apply(GunPerk.GUTSHOT_STRAIGHT, new GunPerk.Hit(cow, shooter, false, true, 0, 0)), 1.2)
+                || !near(x.apply(GunPerk.GUTSHOT_STRAIGHT, plainCow), 1.0)) {
+            helper.fail("gutshot straight: not x1.2 on a gut shot only");
+            return;
+        }
+        if (!near(x.apply(GunPerk.KILLING_TALLY, new GunPerk.Hit(cow, shooter, false, false, 3, 0)), 1.3)
+                || !near(x.apply(GunPerk.KILLING_TALLY, new GunPerk.Hit(cow, shooter, false, false, 9, 0)), 1.5)) {
+            helper.fail("killing tally: not a tenth a kill capped at five");
+            return;
+        }
+        if (!near(x.apply(GunPerk.TARGET_LOCK, new GunPerk.Hit(cow, shooter, false, false, 0, 2)), 1.2)) {
+            helper.fail("target lock: not x1.2 on the third hit in a row");
+            return;
+        }
+        GunPerks.killed(shooter);
+        GunPerks.killed(shooter);
+        GunPerks.struck(shooter, cow);
+        GunPerks.struck(shooter, cow);
+        if (GunPerks.streak(shooter) != 2 || GunPerks.chain(shooter, cow) != 2 || GunPerks.chain(shooter, cod) != 0) {
+            helper.fail("runs: streak " + GunPerks.streak(shooter) + ", chain on cow " + GunPerks.chain(shooter, cow));
+            return;
+        }
+        helper.succeed();
     }
 }

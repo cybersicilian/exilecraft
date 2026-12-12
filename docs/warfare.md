@@ -114,7 +114,12 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
   - The round is the damage source's direct entity. `Gunsmith.firedFrom(round)` asks each adapter for the gun it came
     from: Iron's `Bullet.getProfile().itemStack()`, or NTGL's `ProjectileEntity.getWeapon()`.
   - Then each perk on that gun multiplies the hit by `GunPerk.damage`.
-  - Built so far: Silver Round, JHP Round, Monster Hunter, Head Seeker (headshot), Kill Clip (on-kill).
+  - Built so far: Silver Round, JHP Round, Monster Hunter, Head Seeker (headshot), Kill Clip (on-kill); then Riot
+    Round, Aqua Round, Vorpal, Gutshot Straight, Killing Tally, Target Lock, Heal Clip and Subsistence.
+  - A perk may also act on a landed round (`GunPerk.onHit`: Riot's slowness and weakness) or on a kill
+    (`GunPerk.onKill`: Heal Clip's heal, Subsistence's refill through `GunAdapter.refill` on the gun in hand).
+  - The hit carries the shooter's runs: kills in the open kill window (renewed by each kill with any perked gun) and
+    hits in a row on one target (2 s between hits), read by Killing Tally and Target Lock.
 - **Create: Gunsmithing side.** Nothing per mod is needed beyond `firedFrom`, so NTGL's config override and attachments
   are left alone.
   - Perks that change the gun rather than the hit (fire rate, reload, magazine) go through the same per-shot path the

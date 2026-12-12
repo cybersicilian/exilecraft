@@ -2323,5 +2323,21 @@
   "modifier.exile_tinkers.artifact_recall.description": "Read aloud in a ruin, it names what the ruin was.",
   "modifier.exile_tinkers.artifact_rally": "Heirloom Rally",
   "modifier.exile_tinkers.artifact_rally.flavor": "Rally",
-  "modifier.exile_tinkers.artifact_rally.description": "Sounded, it calls its house's people to the one who plays it."
+  "modifier.exile_tinkers.artifact_rally.description": "Sounded, it calls its house's people to the one who plays it.",
+  "item.exile_tinkers.riot_round": "Riot Round",
+  "item.exile_tinkers.riot_round.description": "Gun perk: a third more against illagers, and every hit slows and weakens for three seconds.",
+  "item.exile_tinkers.aqua_round": "Aqua Round",
+  "item.exile_tinkers.aqua_round.description": "Gun perk: half again against water creatures, a fifth more against anything else standing in water.",
+  "item.exile_tinkers.vorpal": "Vorpal",
+  "item.exile_tinkers.vorpal.description": "Gun perk: half again against bosses.",
+  "item.exile_tinkers.gutshot_straight": "Gutshot Straight",
+  "item.exile_tinkers.gutshot_straight.description": "Gun perk: a fifth more on a gut shot.",
+  "item.exile_tinkers.killing_tally": "Killing Tally",
+  "item.exile_tinkers.killing_tally.description": "Gun perk: a tenth more for each kill in the last five seconds, up to five.",
+  "item.exile_tinkers.target_lock": "Target Lock",
+  "item.exile_tinkers.target_lock.description": "Gun perk: a tenth more for each hit in a row on the same target, up to four.",
+  "item.exile_tinkers.heal_clip": "Heal Clip",
+  "item.exile_tinkers.heal_clip.description": "Gun perk: a kill heals you two hearts and every other player within eight blocks one.",
+  "item.exile_tinkers.subsistence": "Subsistence",
+  "item.exile_tinkers.subsistence.description": "Gun perk: a kill refills the gun in hand at once, at most once every ten seconds."
 }

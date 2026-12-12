@@ -3,35 +3,71 @@ package com.cybersicilian.exile_tinkers.gunsmith;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.Tags;
 
 /**
  * One gun perk (#609, docs/warfare.md "Perks become vise modifiers"): Superb Warfare's perks, made ours and seated in
  * any gun at the gunsmith's vise, on Iron's Arms and Create: Gunsmithing guns alike ({@link GunPerks}). A perk is
  * data on the gun, not a modifier of either mod, so one effect path serves both: its rounds' damage is scaled where
- * they hit ({@link #damage}). One perk of each {@link Kind} per gun, as in Superb Warfare.
+ * they hit ({@link #damage}), a hit may leave an effect ({@link #onHit}), and a kill may do something for the shooter
+ * ({@link #onKill}). One perk of each {@link Kind} per gun, as in Superb Warfare.
  *
  * @param id     the item's path, also the perk's id on the gun
  * @param kind   which of the gun's three perk places it takes
  * @param act    its act (ledger row in guns.csv; the recipe is the gate)
  * @param damage how much harder a round of this gun hits this target (1 = unchanged)
+ * @param onHit  what a landed round does besides its damage (nothing for most)
+ * @param onKill what a kill with the gun does for the shooter (nothing for most)
  */
-public record GunPerk(String id, Kind kind, int act, Damage damage) {
+public record GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit, OnKill onKill) {
     /** Superb Warfare's three perk places: what the round is, what the gun does, how hard it hits. */
     public enum Kind { AMMO, FUNCTION, DAMAGE }
 
+    /** A perk that only scales damage. */
+    public GunPerk(String id, Kind kind, int act, Damage damage) {
+        this(id, kind, act, damage, h -> { }, (s, g) -> { });
+    }
+
     /**
      * One round landing: who it hit, who fired it (null when no living shooter), whether it struck the head (the
-     * impact point at or above the target's eyes less a quarter block) and whether the shooter's kill window is open.
+     * impact point at or above the target's eyes less a quarter block) or the gut (between 30% and 70% of the
+     * target's height), how many kills the shooter has in their open kill window (0 when shut), and how many hits in
+     * a row the shooter has already landed on this same target (0 on the first).
      */
-    public record Hit(LivingEntity target, LivingEntity shooter, boolean headshot, boolean afterKill) {
+    public record Hit(LivingEntity target, LivingEntity shooter, boolean headshot, boolean gutshot, int streak, int chain) {
+        /** A hit with no gut-shot test, no chain, and a kill window that is open (one kill) or shut. */
+        public Hit(LivingEntity target, LivingEntity shooter, boolean headshot, boolean afterKill) {
+            this(target, shooter, headshot, false, afterKill ? 1 : 0, 0);
+        }
+
+        /** Whether the shooter's kill window is open. */
+        public boolean afterKill() {
+            return streak > 0;
+        }
     }
 
     /** A round's damage multiplier for one hit. */
     @FunctionalInterface
     public interface Damage {
         double against(Hit hit);
+    }
+
+    /** What a landed round does besides its damage. */
+    @FunctionalInterface
+    public interface OnHit {
+        void landed(Hit hit);
+    }
+
+    /** What a kill with the gun does for the shooter; {@code held} is the shooter's main-hand stack (maybe not a gun). */
+    @FunctionalInterface
+    public interface OnKill {
+        void killed(LivingEntity shooter, ItemStack held);
     }
 
     /** Silver Round: undead take half again as much. */
@@ -51,8 +87,51 @@ public record GunPerk(String id, Kind kind, int act, Damage damage) {
     public static final GunPerk KILL_CLIP = new GunPerk("kill_clip", Kind.DAMAGE, 3,
             h -> h.afterKill() ? 1.25 : 1.0);
 
+    /** How long a Riot Round's slowness and weakness last, in ticks. */
+    static final int RIOT_TICKS = 60;
+    /** Riot Round: a third more against illagers (the Hollowed), and every hit slows and weakens for three seconds. */
+    public static final GunPerk RIOT_ROUND = new GunPerk("riot_round", Kind.AMMO, 1,
+            h -> h.target().getType().is(EntityTypeTags.ILLAGER) ? 1.3 : 1.0,
+            h -> {
+                h.target().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, RIOT_TICKS, 0), h.shooter());
+                h.target().addEffect(new MobEffectInstance(MobEffects.WEAKNESS, RIOT_TICKS, 0), h.shooter());
+            },
+            (s, g) -> { });
+    /** Aqua Round: half again against water creatures, a fifth more against anything else standing in water. */
+    public static final GunPerk AQUA_ROUND = new GunPerk("aqua_round", Kind.AMMO, 3,
+            h -> h.target().getType().is(EntityTypeTags.AQUATIC) ? 1.5 : h.target().isInWater() ? 1.2 : 1.0);
+    /** Vorpal: half again against bosses ({@code #c:bosses}). */
+    public static final GunPerk VORPAL = new GunPerk("vorpal", Kind.DAMAGE, 5,
+            h -> h.target().getType().is(Tags.EntityTypes.BOSSES) ? 1.5 : 1.0);
+    /** Gutshot Straight: a fifth more on a gut shot. */
+    public static final GunPerk GUTSHOT_STRAIGHT = new GunPerk("gutshot_straight", Kind.FUNCTION, 4,
+            h -> h.gutshot() ? 1.2 : 1.0);
+    /** Killing Tally: a tenth more for each kill in the open kill window, up to five. */
+    public static final GunPerk KILLING_TALLY = new GunPerk("killing_tally", Kind.DAMAGE, 4,
+            h -> 1.0 + 0.1 * Math.min(h.streak(), 5));
+    /** Target Lock: a tenth more for each earlier hit in a row on the same target, up to four. */
+    public static final GunPerk TARGET_LOCK = new GunPerk("target_lock", Kind.DAMAGE, 4,
+            h -> 1.0 + 0.1 * Math.min(h.chain(), 4));
+
+    /** How much a Heal Clip kill heals the shooter, and players near them by half that. */
+    static final float HEAL_CLIP_HEALTH = 4F;
+    /** How near (blocks) an ally must be for Heal Clip's share. */
+    static final double HEAL_CLIP_RANGE = 8;
+    /** Heal Clip: a kill heals the shooter two hearts and every other player within eight blocks one. */
+    public static final GunPerk HEAL_CLIP = new GunPerk("heal_clip", Kind.FUNCTION, 4, h -> 1.0, h -> { },
+            (s, g) -> {
+                s.heal(HEAL_CLIP_HEALTH);
+                for (Player p : s.level().getEntitiesOfClass(Player.class, s.getBoundingBox().inflate(HEAL_CLIP_RANGE))) {
+                    if (p != s) p.heal(HEAL_CLIP_HEALTH / 2);
+                }
+            });
+    /** Subsistence: a kill refills the gun in hand at once, at most once every {@link GunPerks#SUBSISTENCE_REST} ticks. */
+    public static final GunPerk SUBSISTENCE = new GunPerk("subsistence", Kind.FUNCTION, 3, h -> 1.0, h -> { },
+            GunPerks::subsist);
+
     /** Every perk, in the order their items are registered. */
-    public static final List<GunPerk> ALL = List.of(SILVER_ROUND, JHP_ROUND, MONSTER_HUNTER, HEAD_SEEKER, KILL_CLIP);
+    public static final List<GunPerk> ALL = List.of(SILVER_ROUND, JHP_ROUND, MONSTER_HUNTER, HEAD_SEEKER, KILL_CLIP,
+            RIOT_ROUND, AQUA_ROUND, VORPAL, GUTSHOT_STRAIGHT, KILLING_TALLY, TARGET_LOCK, HEAL_CLIP, SUBSISTENCE);
 
     public static Optional<GunPerk> byId(String id) {
         return ALL.stream().filter(p -> p.id.equals(id)).findFirst();
