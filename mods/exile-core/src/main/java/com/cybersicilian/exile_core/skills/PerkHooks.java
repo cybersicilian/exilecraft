@@ -32,5 +32,6 @@ public final class PerkHooks {
         ArcanaCraftPerks.init();      // Arcana: all 13 remaining Scribe, Attuner, and Crystalwright perks (#1819)
         ConstructionCraftPerks.init(); // Construction: all 13 remaining Carpenter, Mason, and Glazier perks (#1819)
         EngineeringWavePerks.init();  // Engineering: all 14 remaining Mechanic, Electrician, and Architect perks (#1819)
+        SuperAndFightWaveOnePerks.init(); // Super (100% live) + Archery, Throwing, Warding, Gunnery, Sentinel, Channeling (#2421)
     }
 }

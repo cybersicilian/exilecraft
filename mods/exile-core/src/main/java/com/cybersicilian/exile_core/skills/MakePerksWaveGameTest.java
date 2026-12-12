@@ -137,6 +137,13 @@ public final class MakePerksWaveGameTest {
         h.assertTrue(EngineeringWavePerks.isBlueprint(EngineeringWavePerks.makeBlueprint(net.minecraft.core.BlockPos.ZERO, 4)), "Machine Blueprint carries marker");
         h.assertTrue(EngineeringWavePerks.isConduit(Blocks.HOPPER.defaultBlockState()), "Hopper counts as an engineering conduit");
         h.assertTrue(EngineeringWavePerks.isMachine(Blocks.CRAFTER.defaultBlockState()), "Crafter counts as an engineering machine");
+
+        // Super & Fight Wave 1 helpers
+        ItemStack pot = new ItemStack(Items.POTION);
+        h.assertTrue(SuperAndFightWaveOnePerks.readFinePrint(pot) && SuperAndFightWaveOnePerks.isFinePrintRead(pot),
+                "Magic Fine Print stamps brew as read");
+        h.assertTrue(SuperAndFightWaveOnePerks.isFocusTool(new ItemStack(Items.BLAZE_ROD)), "Blaze rod counts as focus tool");
+        h.assertTrue(SuperAndFightWaveOnePerks.isHeavyWeapon(new ItemStack(Items.IRON_AXE)), "Iron axe counts for Iron Grip");
         h.succeed();
     }
 }
