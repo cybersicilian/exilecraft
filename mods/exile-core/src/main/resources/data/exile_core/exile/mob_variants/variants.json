@@ -20,6 +20,7 @@
     },
     {
       "variant": "starborn",
+      "blocks": "#exile_core:starwake_ground",
       "biomes": "#exile_core:is_starwake",
       "flag": "killed/minecraft:ender_dragon",
       "traits": [
@@ -29,7 +30,8 @@
         "frenzy"
       ],
       "band_up": 1,
-      "glow": true
+      "glow": true,
+      "sours_to": "exile_frontier:starwake_loam"
     },
     {
       "variant": "starborn",

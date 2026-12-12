@@ -111,13 +111,20 @@ public final class ShopValues {
         }
         boolean market = marketUnit > 0;
         if (rest > 0) {
+            boolean bought = false;
             for (Buyer b : BUYERS) {
                 Optional<Quote> q = b.quote(player, stack.copyWithCount(rest));
                 if (q.isPresent()) {
                     paid += q.get().copper();
                     market |= q.get().market();
+                    bought = true;
                     break;
                 }
+            }
+            if (!bought) {
+                Optional<Quote> fallback = com.cybersicilian.exile_core.skills.TradePerks.fallbackQuote(
+                        player, stack.copyWithCount(rest));
+                if (fallback.isPresent()) paid += fallback.get().copper();
             }
         }
         return paid > 0 || market ? Optional.of(new Quote(paid, market)) : Optional.empty();
@@ -171,6 +178,15 @@ public final class ShopValues {
             long got = b.sell(player, stack);
             if (got > 0) Purse.add(player, got);
             paid += got;
+        }
+        if (!stack.isEmpty()) {
+            Optional<Quote> fallback = com.cybersicilian.exile_core.skills.TradePerks.fallbackQuote(player, stack);
+            if (fallback.isPresent() && fallback.get().copper() > 0) {
+                long got = fallback.get().copper();
+                Purse.add(player, got);
+                stack.setCount(0);
+                paid += got;
+            }
         }
         return paid;
     }

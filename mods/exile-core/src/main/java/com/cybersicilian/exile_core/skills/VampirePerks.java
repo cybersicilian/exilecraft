@@ -3,8 +3,11 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.forms.Forms;
 import com.cybersicilian.exile_core.forms.Vampire;
+import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import java.util.Optional;
 import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +24,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The vampire's perks (#2421), for a player in the vampire form ({@link Vampire}):
+ * The vampire's perks (#2421, #1821), for a player in the vampire form ({@link Vampire}):
  * <ul>
  *   <li><b>Mesmerize</b>: a creature you look straight at within 8 blocks stops, forgets its mark and stares back.</li>
  *   <li><b>Hemorrhage</b>: a creature you've fed from bleeds when you strike it (Monster Expansion's bleeding where it
@@ -37,6 +40,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       6 blocks, through a lash of blood.</li>
  *   <li><b>Blood Ward</b>: the same, with no creature in your eye: two hearts of your own blood become a four-heart
  *       shield for thirty seconds, once every ten.</li>
+ *   <li><b>Blood Sense</b>: wounded creatures with blood within 16 blocks show private crimson wound pulses scaled to
+ *       how badly they are hurt.</li>
+ *   <li><b>Wall Crawl</b>: at night, pressing against a wall clings (crouched) or climbs upward cleanly.</li>
+ *   <li><b>Shroud</b>: under a hat or hood, open daytime sun only weakens you instead of burning you (both native and
+ *       Vampirism-bridged).</li>
+ *   <li><b>Master of the House</b>: feeding a thrall inside or near your claimed home posts it as a standing guard
+ *       that defends the house while you are away.</li>
  * </ul>
  * Bosses are never mesmerized, enthralled or hidden from.
  */
@@ -44,8 +54,10 @@ public final class VampirePerks {
     public static final String MESMERIZE = "vampire.mesmerize", HEMORRHAGE = "vampire.hemorrhage",
             SANGUINE_TIDE = "vampire.sanguine_tide", LORD_OF_NIGHT = "vampire.lord_of_night",
             ENTHRALL = "vampire.enthrall", BLOOD_BOND = "vampire.blood_bond", COMMAND = "vampire.command",
-            CRIMSON_LASH = "vampire.crimson_lash", BLOOD_WARD = "vampire.blood_ward";
-    static final double LASH = 6, LASH_DOT = 0.97;
+            CRIMSON_LASH = "vampire.crimson_lash", BLOOD_WARD = "vampire.blood_ward",
+            BLOOD_SENSE = "vampire.blood_sense", WALL_CRAWL = "vampire.wall_crawl",
+            SHROUD = "vampire.shroud", MASTER_OF_THE_HOUSE = "vampire.master_of_the_house";
+    static final double LASH = 6, LASH_DOT = 0.97, BLOOD_REACH = 16, HOME_GUARD_REACH = 16;
     static final int WARD_TICKS = 600, WARD_EVERY = 200, WARD_LEVEL = 1;
     static final float WARD_COST = 4F;
     static final long DAY = 24000L;
@@ -84,9 +96,26 @@ public final class VampirePerks {
         }
     }
 
-    /** Mesmerize, once a second. */
+    /** Wall Crawl every tick at night; Mesmerize, Blood Sense, and Shroud once a second. */
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !vampire(p) || !ExileSkills.has(p, MESMERIZE)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !vampire(p)) return;
+        if (p.horizontalCollision && !p.isInWater() && !p.onClimbable()
+                && LocalSky.isNightAt(p.level(), p.blockPosition()) && ExileSkills.has(p, WALL_CRAWL)) {
+            Vec3 v = p.getDeltaMovement();
+            double vy = p.isShiftKeyDown() ? 0.0 : 0.22;
+            if (v.y < vy) {
+                p.setDeltaMovement(v.x, vy, v.z);
+                p.hurtMarked = true;
+            }
+            p.resetFallDistance();
+        }
+        if (p.tickCount % 20 != 0) return;
+        if (Vampire.shrouded(p) && Vampire.underSun(p)) {
+            if (p.isOnFire()) p.clearFire();
+            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 40, 0, true, false));
+        }
+        if (ExileSkills.has(p, BLOOD_SENSE)) senseBlood(p);
+        if (!ExileSkills.has(p, MESMERIZE)) return;
         Vec3 eye = p.getEyePosition();
         Vec3 look = p.getLookAngle();
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(GAZE), m -> m.isAlive() && !m.getType().is(Tags.EntityTypes.BOSSES))) {
@@ -96,6 +125,21 @@ public final class VampirePerks {
             m.getNavigation().stop();
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STARE, 9), p);
             m.getLookControl().setLookAt(p, 30F, 30F);
+        }
+    }
+
+    /** Blood Sense: private crimson wound pulses over every hurt creature with blood within 16 blocks. */
+    static void senseBlood(ServerPlayer p) {
+        for (LivingEntity o : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(BLOOD_REACH),
+                o -> o != p && Vampire.drinkable(o) && o.getHealth() < o.getMaxHealth())) {
+            float missing = 1.0f - (o.getHealth() / Math.max(1.0f, o.getMaxHealth()));
+            int pips = Math.max(1, Math.min(5, Math.round(missing * 5.0f)));
+            p.serverLevel().sendParticles(p, ParticleTypes.DAMAGE_INDICATOR, true, o.getX(), o.getY(0.75), o.getZ(),
+                    pips, 0.25, 0.25, 0.25, 0);
+            if (missing >= 0.5f) {
+                p.serverLevel().sendParticles(p, ParticleTypes.CRIMSON_SPORE, true, o.getX(), o.getY(0.5), o.getZ(),
+                        2, 0.2, 0.3, 0.2, 0);
+            }
         }
     }
 
@@ -120,15 +164,30 @@ public final class VampirePerks {
         e.setCanceled(true);
     }
 
-    /** Enthrall and Blood Bond, after a feed. */
+    /** Enthrall, Blood Bond, and Master of the House, after a feed. */
     private static void thrall(ServerPlayer p, LivingEntity target) {
         if (!(target instanceof Mob m) || !m.isAlive() || m.getType().is(Tags.EntityTypes.BOSSES) || !NicheActs.real(p)) return;
         long now = p.level().getGameTime(), dawn = now + DAY - Math.floorMod(p.level().getDayTime(), DAY);
         if (Servants.servantOf(m, p)) {
             if (Servants.THRALL.equals(Servants.kind(m)) && ExileSkills.has(p, BLOOD_BOND)) Servants.extend(m, dawn + DAY);
+            postAtHome(p, m);
         } else if (!Servants.isServant(m) && ExileSkills.has(p, ENTHRALL) && Servants.bind(m, p, Servants.THRALL, dawn)) {
             p.serverLevel().sendParticles(ParticleTypes.HEART, m.getX(), m.getY(1.1), m.getZ(), 3, 0.3, 0.2, 0.3, 0);
+            postAtHome(p, m);
         }
+    }
+
+    /** Master of the House: a thrall bound or fed inside/near your claimed home stays posted to guard it while you're away. */
+    public static boolean postAtHome(ServerPlayer p, Mob m) {
+        if (!ExileSkills.has(p, MASTER_OF_THE_HOUSE) || !Servants.servantOf(m, p)) return false;
+        Optional<BlockPos> bed = Houses.homeBed(p, p.level().dimension());
+        boolean atHome = Houses.inHome(p, m.blockPosition())
+                || (bed.isPresent() && m.blockPosition().closerThan(bed.get(), HOME_GUARD_REACH));
+        if (!atHome) return false;
+        BlockPos post = m.blockPosition().immutable();
+        if (!Servants.guard(m, p, post)) return false;
+        p.serverLevel().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, m.getX(), m.getY(1.0), m.getZ(), 6, 0.3, 0.3, 0.3, 0.02);
+        return true;
     }
 
     /** Crimson Lash or Blood Ward, from the empty-handed crouch-use relay ({@code StrikeVerbs}). */

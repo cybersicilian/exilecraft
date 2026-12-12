@@ -79,8 +79,21 @@ public final class FoodClient {
             event.getToolTip().add(Component.translatable(signature.named() ? "exile_core.food.signature" : "exile_core.food.master_chef",
                     effects, (int) signature.minutes()).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
+        if (com.cybersicilian.exile_core.food.EatingPerks.isLeftover(event.getItemStack())) {
+            event.getToolTip().add(Component.translatable("exile_core.food.leftover").withStyle(ChatFormatting.GRAY));
+        }
         if (stamp == null || mc.level == null) return;
-        event.getToolTip().add(stageWords(stamp.stage(FoodStacks.today(mc.level))));
+        long today = FoodStacks.today(mc.level);
+        Spoilage.Stage stage = stamp.stage(today);
+        event.getToolTip().add(stageWords(stage));
+        if (com.cybersicilian.exile_core.skills.FightSync.clientHas(com.cybersicilian.exile_core.food.EatingPerks.SNIFF)) {
+            if (stage == Spoilage.Stage.SPOILING || stage == Spoilage.Stage.ROTTEN) {
+                event.getToolTip().add(Component.translatable("exile_core.food.sniff.turned").withStyle(ChatFormatting.DARK_RED));
+            } else if (stamp.rots()) {
+                int daysLeft = Math.max(0, (int) Math.ceil(stamp.rotDays() - (today - stamp.batchDay())));
+                event.getToolTip().add(Component.translatable("exile_core.food.sniff.fresh", daysLeft).withStyle(ChatFormatting.GREEN));
+            }
+        }
         boolean nitre = event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.NITRE.get());
         if (event.getItemStack().has(ExileFood.CURED.get())) {
             event.getToolTip().add(Component.translatable(nitre ? "exile_core.food.cured_nitre" : "exile_core.food.cured").withStyle(ChatFormatting.GRAY));

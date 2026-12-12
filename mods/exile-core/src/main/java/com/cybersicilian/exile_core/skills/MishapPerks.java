@@ -19,13 +19,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TripWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
@@ -34,7 +40,7 @@ import net.neoforged.neoforge.event.level.ExplosionKnockbackEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Perks for when things go wrong (#2421), each on one event:
+ * Perks for when things go wrong (#2421, #1821), each on one event:
  * <ul>
  *   <li><b>Falling's Soft Target</b>: land on a creature and it takes the fall's damage instead of you.</li>
  *   <li><b>Falling's Spring Heels</b>: land on a bed, hay bale, wool or slime and bounce {@link #SPRING} of the way
@@ -50,13 +56,18 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Falling's Comet</b>: a fall of {@link #COMET_FALL} blocks or more with both hands empty hurts you nothing and
  *       throws the creatures around the landing clear.</li>
  *   <li><b>Cursed's Thirteen</b>: every thirteenth blow a creature lands on you, it takes instead.</li>
+ *   <li><b>Clumsiness's Fumble</b> ({@code clumsiness.fumble}): a tool you toss/fumble flies straight at the creature
+ *       in front of you, dealing impact damage and knockback.</li>
+ *   <li><b>Clumsiness's Chain of Events</b> ({@code clumsiness.chain_of_events}): taking mishap damage sets off TNT,
+ *       pressure plates, tripwires, and shockwaves in a 10-block line ahead of you.</li>
  * </ul>
  */
 public final class MishapPerks {
     public static final String SOFT_TARGET = "falling.soft_target", SPRING_HEELS = "falling.spring_heels",
             HIT_THE_DECK = "bomb_squad.hit_the_deck", BAD_LUCK_CHARM = "cursed.bad_luck_charm",
             BACK_TO_THE_WALL = "getting_ambushed.back_to_the_wall", COUNTER_AMBUSH = "getting_ambushed.counter_ambush",
-            JUMPY = "getting_ambushed.jumpy", COMET = "falling.comet", THIRTEEN = "cursed.thirteen";
+            JUMPY = "getting_ambushed.jumpy", COMET = "falling.comet", THIRTEEN = "cursed.thirteen",
+            CLUMSY_FUMBLE = "clumsiness.fumble", CHAIN_OF_EVENTS = "clumsiness.chain_of_events";
     /** Falls shorter than this many blocks hurt nobody, so they pass nothing on and bounce no one. */
     static final float SAFE_FALL = 3.0F;
     /** Spring Heels: the share of the fall's height the bounce gives back. */
@@ -76,7 +87,9 @@ public final class MishapPerks {
     static final int JUMPY_EVERY = 40;
     /** Comet: the fall it takes, and how far and hard the landing throws creatures, and what it does to them. */
     static final float COMET_FALL = 30.0F, COMET_PUSH = 1.5F, COMET_HURT = 6.0F;
-    static final double COMET_REACH = 4;
+    static final double COMET_REACH = 4, FUMBLE_REACH = 10;
+    static final float FUMBLE_DAMAGE = 5.0F, CHAIN_DAMAGE = 4.0F;
+    static final int CHAIN_STEPS = 10, CHAIN_EVERY = 60;
     /** Thirteen: the count of creature blows, in the player's saved data. */
     static final String BLOWS = "exile_cursed_blows";
     private static final Map<ServerPlayer, Long> ambushed = new WeakHashMap<>();
@@ -90,6 +103,7 @@ public final class MishapPerks {
         NeoForge.EVENT_BUS.addListener(MishapPerks::onHurt);
         NeoForge.EVENT_BUS.addListener(MishapPerks::onCrit);
         NeoForge.EVENT_BUS.addListener(MishapPerks::onTick);
+        NeoForge.EVENT_BUS.addListener(MishapPerks::onToss);
     }
 
     private static void onFall(LivingFallEvent e) {
@@ -205,14 +219,88 @@ public final class MishapPerks {
         return p.level().getBlockState(at).isCollisionShapeFullBlock(p.level(), at);
     }
 
-    /** Bad Luck Charm: once a melee blow has landed, the striker may lose its weapon. */
+    /** Bad Luck Charm and Clumsiness's Chain of Events. */
     private static void onHurt(LivingDamageEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0 || !NicheActs.real(p)) return;
+        if (isMishap(e.getSource(), p) && ExileSkills.has(p, CHAIN_OF_EVENTS)
+                && NicheActs.rationed(p, "chain_of_events", CHAIN_EVERY)) {
+            chainOfEvents(p);
+        }
         if (!(e.getSource().getDirectEntity() instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES)) return;
         ItemStack weapon = m.getMainHandItem();
         if (weapon.isEmpty() || p.getRandom().nextDouble() >= FUMBLE || !ExileSkills.has(p, BAD_LUCK_CHARM)) return;
         m.spawnAtLocation(weapon.copy());
         m.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         p.level().playSound(null, m.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.HOSTILE, 0.7F, 1.4F);
+    }
+
+    /** Clumsiness's Fumble: a tool or weapon you toss flies straight at whatever stands in front of you. */
+    private static void onToss(ItemTossEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, CLUMSY_FUMBLE)) return;
+        ItemEntity dropped = e.getEntity();
+        ItemStack stack = dropped.getItem();
+        if (stack.isEmpty() || !stack.isDamageableItem()) return;
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        LivingEntity mark = null;
+        double bestDist = Double.MAX_VALUE;
+        for (LivingEntity le : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(FUMBLE_REACH),
+                le -> le != p && le.isAlive() && p.hasLineOfSight(le))) {
+            Vec3 to = le.getBoundingBox().getCenter().subtract(eye);
+            double dist = to.length();
+            if (dist > 0.1 && dist <= FUMBLE_REACH && look.dot(to.normalize()) >= 0.85 && dist < bestDist) {
+                bestDist = dist;
+                mark = le;
+            }
+        }
+        if (mark == null) return;
+        Vec3 dir = mark.getBoundingBox().getCenter().subtract(eye).normalize();
+        dropped.setDeltaMovement(dir.scale(1.15));
+        dropped.setPickUpDelay(20);
+        mark.hurt(p.damageSources().thrown(dropped, p), FUMBLE_DAMAGE);
+        mark.knockback(0.55, -dir.x, -dir.z);
+        p.level().playSound(null, mark.blockPosition(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 0.8F, 1.3F);
+    }
+
+    /** Whether a hurt counts as a personal mishap (self-damage, fall, fire, blast, or hazard). */
+    static boolean isMishap(DamageSource src, ServerPlayer p) {
+        return src.getEntity() == p || src.is(DamageTypeTags.IS_FALL) || src.is(DamageTypeTags.IS_FIRE)
+                || src.is(DamageTypeTags.IS_EXPLOSION) || src.is(DamageTypeTags.IS_LIGHTNING) || src.getEntity() == null;
+    }
+
+    /** Chain of Events: sets off TNT, traps, and a cascading shockwave along a 10-block line ahead of {@code p}. */
+    static int chainOfEvents(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        Vec3 look = Vec3.directionFromRotation(0, p.getYRot()).normalize();
+        int triggered = 0;
+        for (int step = 1; step <= CHAIN_STEPS; step++) {
+            Vec3 at = p.position().add(look.scale(step));
+            BlockPos pos = BlockPos.containing(at.x, p.getY(), at.z);
+            for (BlockPos probe : new BlockPos[] { pos, pos.above(), pos.below() }) {
+                BlockState s = level.getBlockState(probe);
+                if (s.is(Blocks.TNT)) {
+                    level.removeBlock(probe, false);
+                    PrimedTnt bomb = new PrimedTnt(level, probe.getX() + 0.5, probe.getY(), probe.getZ() + 0.5, p);
+                    bomb.setFuse(20);
+                    level.addFreshEntity(bomb);
+                    triggered++;
+                } else if (s.is(BlockTags.PRESSURE_PLATES) || s.getBlock() instanceof TripWireBlock
+                        || s.hasProperty(BlockStateProperties.TRIGGERED)) {
+                    level.scheduleTick(probe, s.getBlock(), 1);
+                    level.updateNeighborsAt(probe, s.getBlock());
+                    triggered++;
+                }
+            }
+            for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(1.2),
+                    m -> m instanceof Enemy && m.isAlive())) {
+                m.hurt(p.damageSources().playerAttack(p), CHAIN_DAMAGE);
+                m.knockback(0.5, -look.x, -look.z);
+                triggered++;
+            }
+            level.sendParticles(ParticleTypes.CRIT, at.x, p.getY() + 0.6, at.z, 2, 0.15, 0.15, 0.15, 0.05);
+        }
+        if (triggered > 0) {
+            level.playSound(null, p.blockPosition(), SoundEvents.TNT_PRIMED, SoundSource.PLAYERS, 0.7F, 1.3F);
+        }
+        return triggered;
     }
 }

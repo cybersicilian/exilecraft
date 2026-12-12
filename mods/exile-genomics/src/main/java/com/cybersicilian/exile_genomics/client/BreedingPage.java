@@ -141,7 +141,10 @@ public final class BreedingPage implements LedgerPages.Page {
         int y = c.top() + 18;
         if (first == null || second == null) {
             y = c.wrap(Component.translatable("exile_genomics.breeding.pick"), x, y, FADED) + 6;
-            crosses(c, kind.mutations().stream().filter(m -> m.visible(seen)).toList(), seen, y);
+            boolean sense = hasPerk(c.view(), Skill.FARMING, com.cybersicilian.exile_core.skills.FarmPerks.MUTATION_SENSE);
+            crosses(c, kind.mutations().stream()
+                    .filter(m -> m.visible(seen) || (sense && (seen.contains(m.parentA()) || seen.contains(m.parentB()))))
+                    .toList(), seen, y);
             return;
         }
         if (!first.species().equals(second.species())) {
@@ -277,6 +280,15 @@ public final class BreedingPage implements LedgerPages.Page {
     private static int farming(LedgerView view) {
         LedgerView.SkillPage page = view == null ? null : view.skill(Skill.FARMING);
         return page == null ? 0 : page.level();
+    }
+
+    private static boolean hasPerk(LedgerView view, Skill skill, String perkId) {
+        LedgerView.SkillPage page = view == null ? null : view.skill(skill);
+        if (page == null) return false;
+        for (LedgerView.PerkLine p : page.perks()) {
+            if (p.taken() && perkId.equals(p.id())) return true;
+        }
+        return false;
     }
 
     /** Everything the player carries, a holder's lines one by one (a seed packet's seeds). */

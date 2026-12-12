@@ -68,14 +68,17 @@ public final class BreedersLoupe extends Item {
         return InteractionResultHolder.sidedSuccess(loupe, level.isClientSide);
     }
 
-    /** Used on a farm animal, the loupe reads its genome as it reads a crop's (#316, {@link LivestockGenetics}). */
+    /** Used on a farm animal, the loupe reads its genome and any pedigree card (#316, #1818). */
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!LivestockGenetics.bred(target)) return InteractionResult.PASS;
         if (player instanceof ServerPlayer p && target.level() instanceof ServerLevel level)
             LivestockGenetics.set(level.registryAccess()).ifPresent(set ->
-                    LivestockGenetics.genome(level, target).ifPresent(genome ->   // an animal reads by Husbandry, not Farming
-                            tell(p, target.getName(), GenomeText.lines(set, genome, ExileSkills.level(p, Skill.HUSBANDRY)))));
+                    LivestockGenetics.genome(level, target).ifPresent(genome -> {   // an animal reads by Husbandry, not Farming
+                        List<Component> lines = new ArrayList<>(GenomeText.lines(set, genome, ExileSkills.level(p, Skill.HUSBANDRY)));
+                        lines.addAll(LivestockPerks.pedigreeLines(target));
+                        tell(p, target.getName(), lines);
+                    }));
         return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 

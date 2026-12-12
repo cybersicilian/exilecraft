@@ -2399,5 +2399,41 @@
         "amount": 0.5
       }
     ]
+  },
+  "hunting_lodge": {
+    "act": 1,
+    "group": "home",
+    "bonus": 5.0,
+    "requires": [
+      {
+        "need": "trophy_3",
+        "furniture": {
+          "trophy": 3
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "trophy": 3.0,
+        "weapon_rack": 1.5,
+        "seat": 0.5,
+        "lamp": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "hunter",
+        "verb": "Dress The Trophy",
+        "does": "yield",
+        "good": "pelt",
+        "amount": 0.25
+      }
+    ]
   }
 }

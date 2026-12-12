@@ -24,7 +24,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * sky bound it, and a room open on the sky counts only when built ({@link Buildings#built}).
  */
 public final class RoomUses {
-    public static final String DINING_ROOM = "dining_room", LIBRARY = "library", BATHROOM = "bathroom", STABLE = "stable";
+    public static final String DINING_ROOM = "dining_room", LIBRARY = "library", BATHROOM = "bathroom",
+            STABLE = "stable", HUNTING_LODGE = "hunting_lodge";
     /** How much longer a table effect lasts eaten in a dining room. */
     public static final double DINING_EFFECT = 1.5;
     /** Reading XP for a book first read in a library, times the usual. */

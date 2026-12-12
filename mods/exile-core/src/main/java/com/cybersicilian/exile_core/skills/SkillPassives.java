@@ -146,7 +146,7 @@ public final class SkillPassives {
     @SubscribeEvent
     public void onTradeOpen(PlayerContainerEvent.Open e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getContainer() instanceof MerchantMenu)) return;
-        double off = ExileSkills.bonus(p, "trade.prices");
+        double off = ExileSkills.bonus(p, "trade.prices") + TradePerks.haggleBonus(p);
         if (off <= 0) return;
         for (Villager v : p.serverLevel().getEntitiesOfClass(Villager.class, p.getBoundingBox().inflate(TRADE_REACH),
                 v -> v.getTradingPlayer() == p)) {
