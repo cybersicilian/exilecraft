@@ -33392,11 +33392,11 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25922,
+   "rows": 25929,
    "byChange": {
-    "keep": 12920,
-    "loot": 548,
-    "cut": 5565,
+    "keep": 12926,
+    "loot": 533,
+    "cut": 5571,
     "hide": 2572,
     "merge": 1230,
     "retag": 52,
@@ -33404,7 +33404,7 @@
     "config": 100,
     "gate": 925,
     "hook": 97,
-    "worldgen": 176
+    "worldgen": 186
    },
    "byActChange": {
     "1": {
@@ -33413,19 +33413,19 @@
      "recipe": 440,
      "hook": 9,
      "hide": 461,
-     "loot": 62,
-     "worldgen": 27,
+     "loot": 55,
+     "worldgen": 33,
      "retag": 14,
      "gate": 74,
      "config": 4,
      "cut": 8
     },
     "2": {
-     "loot": 71,
+     "loot": 70,
      "merge": 108,
      "keep": 1289,
      "hook": 7,
-     "worldgen": 24,
+     "worldgen": 25,
      "recipe": 127,
      "cut": 6,
      "retag": 2,
@@ -33436,7 +33436,7 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1076,
+     "keep": 1078,
      "recipe": 211,
      "worldgen": 17,
      "cut": 5,
@@ -33447,15 +33447,15 @@
      "retag": 1
     },
     "5": {
-     "loot": 86,
-     "keep": 821,
+     "loot": 84,
+     "keep": 822,
      "hide": 181,
      "retag": 3,
      "recipe": 93,
      "config": 14,
      "merge": 50,
      "gate": 78,
-     "worldgen": 24,
+     "worldgen": 25,
      "cut": 1,
      "hook": 9
     },
@@ -33473,7 +33473,7 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5503
+     "cut": 5508
     },
     "0": {
      "hide": 1147,
@@ -33489,25 +33489,26 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1240,
+     "keep": 1242,
      "merge": 71,
      "recipe": 179,
      "gate": 116,
      "hide": 250,
-     "loot": 43,
-     "worldgen": 20,
+     "loot": 39,
+     "worldgen": 22,
      "hook": 15,
      "cut": 3,
      "config": 10,
      "retag": 10
     },
     "6": {
-     "keep": 409,
+     "keep": 410,
      "retag": 1,
-     "loot": 32,
+     "loot": 31,
      "recipe": 45,
      "gate": 26,
      "worldgen": 7,
+     "cut": 1,
      "hook": 5,
      "hide": 16,
      "merge": 2,
@@ -33594,10 +33595,10 @@
      "8": 4
     },
     "bosses": {
-     "5": 114,
+     "5": 112,
      "0": 113,
-     "3": 100,
-     "1": 107,
+     "3": 98,
+     "1": 106,
      "6": 14,
      "4": 51,
      "8": 36,
@@ -33775,12 +33776,13 @@
      "2": 1
     },
     "guns": {
-     "3": 16,
+     "3": 18,
      "2": 31,
-     "4": 20,
-     "5": 5,
+     "4": 22,
+     "5": 7,
      "0": 10,
-     "1": 11
+     "1": 11,
+     "6": 1
     },
     "hunt": {
      "2": 36,
