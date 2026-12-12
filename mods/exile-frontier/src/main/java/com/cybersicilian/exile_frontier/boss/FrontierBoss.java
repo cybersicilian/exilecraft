@@ -87,6 +87,7 @@ public abstract class FrontierBoss extends Monster {
     private int revealIn = -1;
     private int revealing;
     private boolean revealed;
+    private String lastScore;
     private final Set<UUID> scored = new HashSet<>();
     /** Blows wound up and not yet landed (see {@link #windup}). */
     private final List<Windup> windups = new ArrayList<>();
@@ -383,7 +384,24 @@ public abstract class FrontierBoss extends Monster {
 
     /** The boss's theme in {@code docs/music.md} ("B07"), or null when another system plays its music. */
     protected @Nullable String musicTrack() {
-        return null;
+        return switch (BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
+            case "tolling_ring" -> "B01";
+            case "ooze_regent" -> "B02";
+            case "thrummother" -> "B04";
+            case "mossback_engine" -> "B05";
+            case "gleam_consort" -> "B12";
+            case "sapper_leviathan" -> "B13";
+            case "crane_foreman" -> "B14";
+            case "iron_harrier" -> "B15";
+            case "escapement" -> "B16";
+            case "crucible_wyrm" -> "B17";
+            case "arc_tyrant" -> "B18";
+            case "prism_choir" -> "B19";
+            case "hollow_star" -> "B20";
+            case "remembered_fall", "broken_chord", "first_voice" -> "B21";
+            case "archon" -> "B22";
+            default -> null;
+        };
     }
 
     /** The reveal scene's id: {@code exile_frontier:<boss>_reveal}. */
@@ -527,9 +545,17 @@ public abstract class FrontierBoss extends Monster {
     private void score(boolean on) {
         String track = musicTrack();
         if (track == null || !(level() instanceof ServerLevel level)) return;
+        // Start with the complete reveal. The Keeper has its own continuous Foundry recording.
+        if (phase() > 1 && !track.equals("B06")) {
+            track += ".phase" + Math.min(phase(), (track.equals("B20") || track.equals("B24")) ? 4 : 3);
+        }
+        boolean changed = !track.equals(lastScore);
+        lastScore = track;
         String key = musicKey();
         for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < PRESENT * PRESENT)) {
-            if (on && scored.add(p.getUUID())) ExileMusic.push(p, MusicLayer.BOSS, key, ExileMusic.track(track));
+            if (on && (scored.add(p.getUUID()) || changed)) {
+                ExileMusic.push(p, MusicLayer.BOSS, key, ExileMusic.track(track));
+            }
         }
         scored.removeIf(id -> {
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);

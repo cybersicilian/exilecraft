@@ -7,7 +7,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 
 /**
- * One looping music track that fades in when it starts and fades out when told, then stops itself; the director's
+ * One music track that fades in when it starts and fades out when told, then stops itself; the director's
  * duck ({@link #duck}) scales whatever its fade has reached. Its pitch eases toward {@link MusicDetune}'s (#2379).
  */
 final class FadingMusic extends AbstractTickableSoundInstance {
@@ -15,9 +15,9 @@ final class FadingMusic extends AbstractTickableSoundInstance {
     private float step;
     private float duck = 1f;
 
-    FadingMusic(ResourceLocation track, int fadeIn) {
+    FadingMusic(ResourceLocation track, int fadeIn, boolean repeat) {
         super(SoundEvent.createVariableRangeEvent(track), SoundSource.MUSIC, SoundInstance.createUnseededRandom());
-        looping = true;
+        looping = repeat;
         delay = 0;
         relative = true;
         attenuation = Attenuation.NONE;
@@ -34,7 +34,7 @@ final class FadingMusic extends AbstractTickableSoundInstance {
 
     /** Fades out over {@code ticks} (0 stops it now). */
     void fadeOut(int ticks) {
-        if (ticks <= 0) {
+        if (ticks <= 0 || gain <= 0f) {
             stop();
         } else {
             step = -gain / ticks;

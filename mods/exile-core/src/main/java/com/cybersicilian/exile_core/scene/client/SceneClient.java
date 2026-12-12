@@ -131,7 +131,8 @@ public final class SceneClient {
      */
     public static boolean scored() {
         Playing p = now;
-        return p != null && p.spec().cues().stream().anyMatch(c -> c instanceof SceneSpec.Sound s && s.music());
+        return p != null && p.spec().cues().stream().anyMatch(c -> c instanceof SceneSpec.Sound s && s.music()
+                && Minecraft.getInstance().getSoundManager().getSoundEvent(s.sound()) != null);
     }
 
     /**
@@ -141,6 +142,15 @@ public final class SceneClient {
     public static boolean sounding(ResourceLocation track) {
         SoundInstance m = music;
         return m != null && m.getLocation().equals(track) && Minecraft.getInstance().getSoundManager().isActive(m);
+    }
+
+    public static boolean musicPlaying() {
+        return music != null && Minecraft.getInstance().getSoundManager().isActive(music);
+    }
+
+    public static void stopMusic() {
+        if (music != null) Minecraft.getInstance().getSoundManager().stop(music);
+        music = null;
     }
 
     static void tick() {
@@ -168,6 +178,7 @@ public final class SceneClient {
         sneakHeld = p.spec().skippable() && mc.options.keyShift.isDown() ? sneakHeld + 1 : 0;
         if (mc.player == null || !mc.player.isAlive() || mc.level != p.level() || t >= p.length()
                 || sneakHeld >= SKIP_HOLD) {
+            if (t < p.length() && scored()) stopMusic();
             now = null;
             card = null;
             sneakHeld = 0;
@@ -222,6 +233,8 @@ public final class SceneClient {
         KillCamClient.stop();
         Scenes.Anchor a = play.anchor();
         int length = play.shortForm() && spec.seenLength() > 0 ? Math.min(spec.seenLength(), spec.length()) : spec.length();
+        spec = AmbientScenes.arrange(play.id(), spec, length, mc.getSoundManager());
+        if (music != null) stopMusic();
         now = new Playing(play.id(), spec, new Frame(new V3(a.x(), a.y(), a.z()), a.yaw()), a.entity(), clock, length,
                 mc.level, new HashSet<>());
         card = null;

@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -54,6 +55,14 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = ExileCore.MODID)
 public final class GroundMusic extends SimpleJsonResourceReloadListener {
     public static final GroundMusic INSTANCE = new GroundMusic();
+    private static final ResourceLocation SETTLING = ExileMusic.track("O05");
+    private static Predicate<ServerLevel> completedToll = level -> true;
+
+    /** Frontier owns the Ring's world flag. Until its fall only the Settling bed may carry this motif. */
+    public static void setCompletedToll(Predicate<ServerLevel> check) {
+        completedToll = check;
+    }
+
     /** The director's key for the ground track: one per player, replaced as they move. */
     static final String KEY = "exile_core:ground";
     /** The special track that means the biome's own disc track. */
@@ -162,6 +171,9 @@ public final class GroundMusic extends SimpleJsonResourceReloadListener {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p.isSpectator()) continue;
             ResourceLocation want = trackAt(p.serverLevel(), p.blockPosition()).orElse(null);
+            if (SETTLING.equals(want) && !completedToll.test(p.serverLevel())) {
+                want = ExileMusic.track("a03.loop");
+            }
             ResourceLocation had = HEARD.get(p.getUUID());
             if (want == null ? had == null : want.equals(had)) continue;
             if (want == null) {

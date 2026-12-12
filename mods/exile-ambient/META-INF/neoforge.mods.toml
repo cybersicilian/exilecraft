@@ -1,0 +1,24 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="exile_ambient"
+version="1.0.0"
+displayName="exile/ambient"
+displayTest="IGNORE_ALL_VERSION"
+description="Optional client soundtrack, scene cues and Foley for Exilecraft."
+
+[[dependencies.exile_ambient]]
+modId="exile_core"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.exile_ambient]]
+modId="exile_frontier"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"

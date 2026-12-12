@@ -7,7 +7,11 @@ import com.cybersicilian.exile_core.scene.client.SceneClient;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.Music;
+import net.minecraft.sounds.SoundEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -25,7 +29,7 @@ import net.neoforged.neoforge.client.event.SelectMusicEvent;
  * <p>What must be heard over the score ducks it ({@link ExileMusic#duck}): the deepest hold counts, the music dips
  * quickly and comes back slowly, and a fading track ducks with the rest.
  *
- * <p>#1256 so far: layers, hand-overs and ducking. Gaps, beds and sections from cue sheets follow.
+ * <p>With exile/ambient, ground pieces play once and the local bed fills the pause before the next.
  */
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)
 public final class MusicDirector {
@@ -40,6 +44,7 @@ public final class MusicDirector {
     private static ExileMusic.Wanted now;
     private static final List<FadingMusic> leaving = new ArrayList<>();
     private static int breath;
+    private static boolean scene;
     private static int retry;
     private static float ducked;
 
@@ -48,28 +53,51 @@ public final class MusicDirector {
     @SubscribeEvent
     static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
+        if (mc.isPaused()) return;
         if (mc.level == null) {
             stopAll();
             return;
         }
         SoundManager sounds = mc.getSoundManager();
-        leaving.removeIf(FadingMusic::isStopped);
+        leaving.removeIf(m -> m.isStopped() || !sounds.isActive(m));
         duck();
         if (retry > 0) {
             retry--;
         }
+        var sting = ExileMusic.takeSting();
+        boolean enabled = mc.player != null;
+        boolean ambient = enabled && AmbientScore.INSTALLED;
         ExileMusic.Wanted want = SceneClient.scored() ? null : ExileMusic.clientWanted();
+        if (!enabled) want = null;
         if (want != null && !silent(want) && sounds.getSoundEvent(want.track()) == null) {
-            want = null; // no sound for it yet: leave vanilla's music be
+            want = ExileMusic.clientWanted(t -> sounds.getSoundEvent(t) != null);
         }
-        if (want != null && SceneClient.sounding(want.track())) {
-            want = null; // a scene's cue of this very track plays on: let it finish, then loop it from the top
+        boolean scored = SceneClient.scored();
+        boolean boss = want != null && want.layer() == MusicLayer.BOSS;
+        if (!scored && boss && SceneClient.musicPlaying()) SceneClient.stopMusic();
+        boolean cue = scored || SceneClient.musicPlaying();
+        if (breath > 0) breath--;
+        if (!enabled) breath = 0;
+        else if (scene && !cue) breath = BREATH;
+        scene = cue;
+        boolean ended = playing != null && retry == 0 && !sounds.isActive(playing);
+        if (cue) {
+            want = null;
+        } else if (ambient && !boss && sting != null && sounds.getSoundEvent(sting) != null) {
+            want = new ExileMusic.Wanted(MusicLayer.SCENE, sting);
+        } else if (ambient && !boss && now != null && now.layer() == MusicLayer.SCENE && !ended) {
+            want = now;
+        } else if (ambient) {
+            if (now != null && now.layer().breath && (want == null || !want.layer().breath)) {
+                breath = now.layer() == MusicLayer.SCENE ? 60 * 20 : BREATH;
+            }
+            want = AmbientScore.route(mc, want, now, ended, breath);
         }
         int asked = ExileMusic.takeClientFade();
         if (want != null && now != null && want.track().equals(now.track())) {
             now = want; // the same track, perhaps on another layer now: keep it going
             if (!silent(want) && !sounds.isActive(playing) && retry == 0) {
-                playing = start(sounds, want, 0);
+                playing = start(sounds, want, 0, false);
                 retry = RETRY;
             }
             return;
@@ -79,20 +107,17 @@ public final class MusicDirector {
                 playing.fadeOut(outgoing(want, asked));
                 leaving.add(playing);
             }
-            if (want == null && now.layer().breath) {
+            if (enabled && !ambient && want == null && now.layer().breath) {
                 breath = BREATH;
             }
             playing = null;
             now = null;
         }
         if (want == null) {
-            if (breath > 0) {
-                breath--;
-            }
             return;
         }
         mc.getMusicManager().stopPlaying();
-        playing = silent(want) ? null : start(sounds, want, want.layer().fadeIn);
+        playing = silent(want) ? null : start(sounds, want, want.layer().fadeIn, true);
         now = want;
     }
 
@@ -114,6 +139,7 @@ public final class MusicDirector {
 
     /** How fast the track now playing goes when {@code want} replaces it (null: nothing does). */
     private static int outgoing(ExileMusic.Wanted want, int asked) {
+        if (asked == 0) return 0;
         if (SceneClient.scored()) {
             return MusicLayer.SCENE.cutIn;
         }
@@ -123,8 +149,19 @@ public final class MusicDirector {
         return asked >= 0 ? asked : now.layer().fadeOut;
     }
 
-    private static FadingMusic start(SoundManager sounds, ExileMusic.Wanted want, int fadeIn) {
-        FadingMusic m = new FadingMusic(want.track(), fadeIn);
+    private static FadingMusic start(SoundManager sounds, ExileMusic.Wanted want, int fadeIn, boolean opening) {
+        boolean once = AmbientScore.INSTALLED && (want.layer() == MusicLayer.GROUND || want.layer() == MusicLayer.SCENE);
+        var track = want.track();
+        if (AmbientScore.INSTALLED && want.layer() == MusicLayer.BOSS && AmbientScore.sectioned(track)) {
+            var intro = track.withSuffix(".intro");
+            var loop = track.withSuffix(".phase1");
+            if (sounds.getSoundEvent(intro) != null && sounds.getSoundEvent(loop) != null) {
+                track = opening ? intro : loop;
+                once = opening;
+            }
+        }
+        FadingMusic m = new FadingMusic(track, fadeIn, !once);
+        retry = RETRY;
         m.duck((float) Math.pow(10, -ducked / 20));
         sounds.play(m);
         return m;
@@ -132,7 +169,12 @@ public final class MusicDirector {
 
     @SubscribeEvent
     static void select(SelectMusicEvent e) {
-        if (now != null || breath > 0) { // a held silence keeps vanilla's music off too
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof TitleScreen && AmbientScore.INSTALLED
+                && mc.getSoundManager().getSoundEvent(ExileMusic.track("F01")) != null) {
+            var title = SoundEvent.createVariableRangeEvent(ExileMusic.track("F01"));
+            e.setMusic(new Music(Holder.direct(title), 0, 0, true));
+        } else if (now != null || breath > 0 || SceneClient.scored()) { // a held silence keeps vanilla's music off too
             e.setMusic(null);
         }
     }
@@ -140,6 +182,7 @@ public final class MusicDirector {
     @SubscribeEvent
     static void leave(ClientPlayerNetworkEvent.LoggingOut e) {
         ExileMusic.clientClear();
+        SceneClient.stopMusic();
         stopAll();
     }
 
@@ -153,5 +196,8 @@ public final class MusicDirector {
         now = null;
         breath = 0;
         ducked = 0f;
+        scene = false;
+        retry = 0;
+        AmbientScore.reset();
     }
 }

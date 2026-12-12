@@ -12,6 +12,8 @@ import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.geo.Terrain;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.world.landform.LandformSite;
+import com.cybersicilian.exile_core.music.MusicSource;
+import com.cybersicilian.exile_core.music.MusicLayer;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -65,11 +67,27 @@ public final class PlaceDiscovery {
 
     private static final Map<UUID, Here> HERE = new ConcurrentHashMap<>();
 
+    private static final MusicSource LANDMARK = new MusicSource(MusicLayer.PLACE, "exile_wilderness:landmark");
+
+    private static String landmark(ServerPlayer player) {
+        String key = LandmarkDiscovery.keyHere(player);
+        String kind = key == null ? "" : player.getPersistentData().getCompound(LandmarkDiscovery.KEY)
+                .getCompound(key).getString("kind");
+        LANDMARK.update(player, player.isSpectator() ? null : switch (kind) {
+            case "tuning_tower" -> "S01";
+            case "workshop_ruin" -> "S02";
+            case "hollowed_watch" -> "T03";
+            default -> null;
+        });
+        return key;
+    }
+
     private PlaceDiscovery() {
     }
 
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         HERE.remove(event.getEntity().getUUID());
+        LANDMARK.forget(event.getEntity().getUUID());
     }
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -81,7 +99,7 @@ public final class PlaceDiscovery {
         if (g == null) {
             // Out of the overworld: no regions, waters or lands, but its villages and landmarks, and their marks (#2760).
             village(player, null, player.blockPosition());
-            String innerKey = LandmarkDiscovery.keyHere(player);
+            String innerKey = landmark(player);
             String inner = LandmarkDiscovery.nameHere(player, innerKey);
             String by = innerKey == null ? null : Discoveries.firstBy(player.server, innerKey);
             PlaceSync.Building building = building(player);
@@ -168,7 +186,7 @@ public final class PlaceDiscovery {
                     Component.translatable("exile_wilderness.site." + site.kind()));
         }
         village(player, g, pos);
-        String innerKey = LandmarkDiscovery.keyHere(player);
+        String innerKey = landmark(player);
         String inner = LandmarkDiscovery.nameHere(player, innerKey);
         if (inner == null && siteKey != null) { // a building stands nearer in than the land it is built on
             innerKey = siteKey;

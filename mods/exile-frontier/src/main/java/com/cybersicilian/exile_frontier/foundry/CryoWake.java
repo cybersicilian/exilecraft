@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.HandOverPlace;
 import com.cybersicilian.exile_core.character.SleeperWokeEvent;
 import com.cybersicilian.exile_core.character.Sleepers;
+import com.cybersicilian.exile_core.music.ExileMusic;
 import com.cybersicilian.exile_core.scene.Scenes;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -136,6 +137,8 @@ public final class CryoWake {
                     be.facing().toYRot()), List.of(player), null);
             // The hall's old Caretaker limps over to meet them, and greets them as the scene hands over.
             CaretakerEntity.attend(overworld, at, be.facing(), player);
+        } else {
+            ExileMusic.sting(player, ExileMusic.track("F03"));
         }
     }
 

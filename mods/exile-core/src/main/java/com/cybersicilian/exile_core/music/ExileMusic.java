@@ -9,6 +9,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -67,6 +68,7 @@ public final class ExileMusic {
     public record Wanted(MusicLayer layer, ResourceLocation track) {}
 
     private static final Map<MusicLayer, LinkedHashMap<String, ResourceLocation>> CLIENT = new EnumMap<>(MusicLayer.class);
+    private static ResourceLocation sting;
     private static int clientFade = -1;
     private static final Map<String, Duck> DUCKS = new HashMap<>();
 
@@ -81,6 +83,18 @@ public final class ExileMusic {
     /** The sound event of a track in {@code docs/music.md}'s list, by its id ({@code "S03"}). */
     public static ResourceLocation track(String id) {
         return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "music." + id.toLowerCase(java.util.Locale.ROOT));
+    }
+
+    /** One-shot music uses the existing cue channel. Older directors receive a balanced push/pop. */
+    public static void sting(ServerPlayer player, ResourceLocation sound) {
+        push(player, MusicLayer.SCENE, "exile_core:sting", sound);
+        pop(player, MusicLayer.SCENE, "exile_core:sting");
+    }
+
+    public static ResourceLocation takeSting() {
+        ResourceLocation next = sting;
+        sting = null;
+        return next;
     }
 
     /** Plays {@code track} on the player's {@code layer} under {@code key}, replacing what that key held. */
@@ -116,6 +130,10 @@ public final class ExileMusic {
     // ---- the client's copy, read by the director each tick (plain data: no client classes here) ----------------
 
     static void received(Push msg) {
+        if (msg.layer() == MusicLayer.SCENE && msg.key().equals("exile_core:sting")) {
+            msg.track().ifPresent(t -> sting = t);
+            return;
+        }
         LinkedHashMap<String, ResourceLocation> keys = CLIENT.computeIfAbsent(msg.layer(), l -> new LinkedHashMap<>());
         keys.remove(msg.key()); // a push moves to the end: the latest wins
         msg.track().ifPresent(t -> keys.put(msg.key(), t));
@@ -126,10 +144,17 @@ public final class ExileMusic {
 
     /** The top layer's latest track, or null when no layer holds one. */
     public static Wanted clientWanted() {
+        return clientWanted(t -> true);
+    }
+
+    /** Ignore unavailable optional cues without hiding another key on this layer or a lower layer. */
+    public static Wanted clientWanted(Predicate<ResourceLocation> available) {
         for (MusicLayer layer : MusicLayer.values()) {
             LinkedHashMap<String, ResourceLocation> keys = CLIENT.get(layer);
             if (keys != null && !keys.isEmpty()) {
-                return new Wanted(layer, keys.lastEntry().getValue());
+                for (ResourceLocation track : keys.reversed().values()) {
+                    if (track.equals(SILENCE) || available.test(track)) return new Wanted(layer, track);
+                }
             }
         }
         return null;
@@ -171,6 +196,7 @@ public final class ExileMusic {
     /** Forgets every pushed track and duck (leaving a world). */
     public static void clientClear() {
         CLIENT.clear();
+        sting = null;
         DUCKS.clear();
         clientFade = -1;
     }
