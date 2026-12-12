@@ -1,6 +1,9 @@
 """Binds a generated sheet to the textures it redraws: adds it to item_drafts/sheets.json with each sprite's ramps.
 
-    python3 tools/textures/item_drafts_bind.py <sheet> <columns> <cells.json> [--skip ns:item/name ...]
+    python3 tools/textures/item_drafts_bind.py <sheet> <columns> <cells.json> [--rows N] [--skip ns:item/name ...]
+
+Pass --rows when the prompt asked for more rows than the cells fill (a "5 columns by 4 rows" sheet of 11 icons):
+without it the grid is cut into only as many rows as the cells need, and every row after the first is misread.
 
 cells.json lists [texture, current file] in reading order (the file empty or absent for a new sprite, which takes the
 ramps nearest its draft). A sprite keeps the palette ramps its current texture is drawn
@@ -89,9 +92,11 @@ def main() -> None:
     ap.add_argument("columns", type=int)
     ap.add_argument("cells", type=Path)
     ap.add_argument("--skip", nargs="*", default=[])
+    ap.add_argument("--rows", type=int, help="rows the sheet was drawn in, when it has empty cells at its end "
+                                             "(a 5x4 prompt with 11 icons); default: just enough for the cells")
     args = ap.parse_args()
     wanted = json.loads(args.cells.read_text())
-    grid = [args.columns, -(-len(wanted) // args.columns)]
+    grid = [args.columns, args.rows or -(-len(wanted) // args.columns)]
     bound = []
     for (name, file), part in zip(wanted, cells(keyed(DRAFTS / f"{args.sheet}_raw.png"), *grid)):
         bound.append({})

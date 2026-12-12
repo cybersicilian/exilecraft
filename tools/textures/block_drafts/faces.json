@@ -712,5 +712,835 @@
    },
    {}
   ]
+ },
+ "vehicle_parts": {
+  "grid": [
+   5,
+   2
+  ],
+  "cells": [
+   {
+    "railways:block/track/redwood_ties": {
+     "ramps": [
+      "scorchsteel",
+      "silver"
+     ]
+    }
+   },
+   {
+    "railways:block/track/rubber_ties": {
+     "ramps": [
+      "sandstone",
+      "silver",
+      "lizard_beard",
+      "deepslate"
+     ]
+    }
+   },
+   {
+    "railways:block/track/date_palm_ties": {
+     "ramps": [
+      "wood",
+      "silver"
+     ]
+    }
+   },
+   {
+    "railways:block/track/mango_ties": {
+     "ramps": [
+      "gold",
+      "iron"
+     ]
+    }
+   },
+   {
+    "bellsandwhistles:block/tin_door_step": {
+     "ramps": [
+      "silver",
+      "steam",
+      "deepslate"
+     ]
+    }
+   },
+   {
+    "bellsandwhistles:block/zinc_door_step": {
+     "ramps": [
+      "pallor",
+      "silicon"
+     ]
+    }
+   },
+   {
+    "bellsandwhistles:block/bronze_door_step": {
+     "ramps": [
+      "bronze"
+     ]
+    }
+   },
+   {
+    "bellsandwhistles:block/steel_door_step": {
+     "ramps": [
+      "ash",
+      "deepslate",
+      "steam"
+     ]
+    }
+   }
+  ]
+ },
+ "era_hearth": {
+  "grid": [
+   5,
+   3
+  ],
+  "cells": [
+   {
+    "exile_core:formed/hearth/timber_frame": {
+     "ramps": [
+      "bellbronze",
+      "lizard_brown_marks"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/wattle_and_daub_panel": {
+     "ramps": [
+      "hedgehog_dark_tips",
+      "bellbronze"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/fired_brick_wall": {
+     "ramps": [
+      "force_kiln"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/rope_lashing": {
+     "ramps": [
+      "bellbronze",
+      "spice",
+      "lizard_brown_marks"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/rawhide_panel": {
+     "ramps": [
+      "copper",
+      "bellbronze",
+      "spice"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/sooty_brick": {
+     "ramps": [
+      "force_kiln",
+      "spice"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/plank_deck": {
+     "ramps": [
+      "bellbronze"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/clay_hatch": {
+     "ramps": [
+      "copper",
+      "fired_clay"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/thatch": {
+     "ramps": [
+      "topaz",
+      "bellbronze"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/pegged_corner": {
+     "ramps": [
+      "bellbronze",
+      "lizard_brown_marks",
+      "garnet"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/stone_footing": {
+     "ramps": [
+      "slag",
+      "spice",
+      "rat_belly",
+      "collier_leather"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/hearth/ember_grate": {
+     "ramps": [
+      "scorchsteel",
+      "deepslate",
+      "starfish_skin",
+      "cinderbloom"
+     ]
+    }
+   }
+  ]
+ },
+ "era_mill": {
+  "grid": [
+   5,
+   3
+  ],
+  "cells": [
+   {
+    "exile_core:formed/mill/oak_frame_with_iron_strap": {
+     "ramps": [
+      "bronze",
+      "ash"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/riveted_copper_panel": {
+     "ramps": [
+      "fired_clay",
+      "ash"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/brass_fitting": {
+     "ramps": [
+      "court_ochre",
+      "deepslate",
+      "electrum",
+      "lizard_gecko_coat"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/banded_hoop": {
+     "ramps": [
+      "bronze",
+      "ash",
+      "bellbronze"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/painted_plank": {
+     "ramps": [
+      "cinderbloom",
+      "bronze",
+      "firefly_shield"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/iron_strap_grid": {
+     "ramps": [
+      "hedgehog_dark_fur",
+      "ash",
+      "bronze"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/copper_pipe": {
+     "ramps": [
+      "fired_clay",
+      "electrum",
+      "ash"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/gear_window": {
+     "ramps": [
+      "cassiterite",
+      "deepslate",
+      "electrum",
+      "sandstone"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/brass_gauge": {
+     "ramps": [
+      "electrum",
+      "tallow",
+      "deepslate"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/iron_hatch": {
+     "ramps": [
+      "ash",
+      "electrum",
+      "deepslate"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/oak_floor": {
+     "ramps": [
+      "bronze"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/mill/copper_corner": {
+     "ramps": [
+      "spice",
+      "bronze"
+     ]
+    }
+   }
+  ]
+ },
+ "era_foundry": {
+  "grid": [
+   5,
+   3
+  ],
+  "cells": [
+   {
+    "exile_core:formed/foundry/steel_plate": {
+     "ramps": [
+      "silver",
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/cast_iron_panel": {
+     "ramps": [
+      "iron",
+      "glimmer",
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/hazard_stripe": {
+     "ramps": [
+      "caterpillar_yellow",
+      "banana"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/bolted_flange": {
+     "ramps": [
+      "silver",
+      "soot_rag",
+      "ergot"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/glass_gauge": {
+     "ramps": [
+      "silver",
+      "starfish_skin",
+      "soot_rag",
+      "pallor"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/pressure_dial": {
+     "ramps": [
+      "anorthosite",
+      "utherium",
+      "iron",
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/pipe_run": {
+     "ramps": [
+      "iron",
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/steel_grille": {
+     "ramps": [
+      "silver",
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/steel_hatch": {
+     "ramps": [
+      "silver",
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/chequer_plate": {
+     "ramps": [
+      "silver"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/rust_weld": {
+     "ramps": [
+      "soot_rag",
+      "lizard_brown_marks",
+      "ash"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/foundry/furnace_port": {
+     "ramps": [
+      "scorchsteel",
+      "starfish_skin",
+      "mole_fur"
+     ]
+    }
+   }
+  ]
+ },
+ "era_star": {
+  "grid": [
+   5,
+   3
+  ],
+  "cells": [
+   {
+    "exile_core:formed/star/white_ceramic_panel": {
+     "ramps": [
+      "beeswax",
+      "bone_white",
+      "sunwort"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/gilt_conduit": {
+     "ramps": [
+      "beeswax",
+      "bone_white",
+      "sunwort"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/crystal_inlay": {
+     "ramps": [
+      "bone_white",
+      "soul_glow"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/glowing_seam": {
+     "ramps": [
+      "bone_white",
+      "soul_glow"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/ceramic_tile": {
+     "ramps": [
+      "bone_white"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/light_panel": {
+     "ramps": [
+      "sky_slime",
+      "hoard_light"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/gilt_corner": {
+     "ramps": [
+      "starglass",
+      "bone_white",
+      "sunwort",
+      "firefly_lantern"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/star_port": {
+     "ramps": [
+      "starglass",
+      "soul_glow",
+      "bone_white",
+      "sunwort"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/dark_ceramic": {
+     "ramps": [
+      "sunwort",
+      "ultramarine"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/crystal_lattice": {
+     "ramps": [
+      "soul_glow",
+      "adamant"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/ceramic_vent": {
+     "ramps": [
+      "bone_white",
+      "sky_slime",
+      "bone"
+     ]
+    }
+   },
+   {
+    "exile_core:formed/star/gold_filigree": {
+     "ramps": [
+      "sunwort",
+      "flint"
+     ]
+    }
+   }
+  ]
+ },
+ "cannon_frame": {
+  "grid": [
+   5,
+   1
+  ],
+  "cells": [
+   {
+    "exile_frontier:block/cannon_frame_side": {
+     "ramps": [
+      "ash",
+      "starfish_skin",
+      "ultramarine",
+      "ruby_lens"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/cannon_frame_top": {
+     "ramps": [
+      "ash"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/cannon_frame_top_lens": {
+     "ramps": [
+      "anorthosite",
+      "gold",
+      "sunwort",
+      "force_prism"
+     ]
+    }
+   }
+  ]
+ },
+ "oritech_ports": {
+  "grid": [
+   5,
+   2
+  ],
+  "cells": [
+   {
+    "oritech:block/port_mark_item_in": {
+     "ramps": [
+      "court_ochre",
+      "soot_rag",
+      "banana"
+     ]
+    }
+   },
+   {
+    "oritech:block/port_mark_item_out": {
+     "ramps": [
+      "court_ochre",
+      "soot_rag",
+      "banana"
+     ]
+    }
+   },
+   {
+    "oritech:block/port_mark_fluid_in": {
+     "ramps": [
+      "grave_flame",
+      "fired_clay",
+      "soot_rag",
+      "manasteel"
+     ]
+    }
+   },
+   {
+    "oritech:block/port_mark_fluid_out": {
+     "ramps": [
+      "scorchsteel",
+      "starfish_skin",
+      "soot_rag",
+      "copper"
+     ]
+    }
+   },
+   {
+    "oritech:block/port_mark_energy_in": {
+     "ramps": [
+      "court_ochre",
+      "soot_rag",
+      "ant_shell",
+      "lizard_gecko_coat"
+     ]
+    }
+   },
+   {
+    "oritech:block/port_mark_energy_out": {
+     "ramps": [
+      "court_ochre",
+      "soot_rag",
+      "lizard_gecko_coat",
+      "brass"
+     ]
+    }
+   }
+  ]
+ },
+ "electrolysis_cell": {
+  "grid": [
+   5,
+   1
+  ],
+  "cells": [
+   {
+    "exile_core:block/electrolysis_cell_side": {
+     "ramps": [
+      "hide_glue",
+      "adamant",
+      "topaz"
+     ]
+    }
+   },
+   {
+    "exile_core:block/electrolysis_cell_top": {
+     "ramps": [
+      "topaz",
+      "tiger_fur",
+      "honey"
+     ]
+    }
+   },
+   {
+    "exile_core:block/electrolysis_cell_rod": {
+     "ramps": [
+      "topaz",
+      "deepslate",
+      "tiger_fur",
+      "honey"
+     ]
+    }
+   }
+  ]
+ },
+ "coal_burner": {
+  "grid": [
+   5,
+   1
+  ],
+  "cells": [
+   {
+    "create:block/blaze_burner/block": {
+     "ramps": [
+      "scorchsteel",
+      "andesite",
+      "ant_shell",
+      "starfish_skin"
+     ]
+    }
+   },
+   {
+    "create:block/blaze_burner/block_top": {
+     "ramps": [
+      "ash",
+      "ant_shell"
+     ]
+    }
+   },
+   {
+    "create:block/blaze_burner/coal_glow": {
+     "ramps": [
+      "ant_shell",
+      "butterfly_body",
+      "starfish_skin"
+     ]
+    }
+   },
+   {
+    "create:block/blaze_burner/coal_hot": {
+     "ramps": [
+      "cinderbloom",
+      "sunwort",
+      "ant_shell",
+      "starfish_skin"
+     ]
+    }
+   }
+  ]
+ },
+ "sea_blocks": {
+  "grid": [
+   5,
+   1
+  ],
+  "cells": [
+   {
+    "exile_wilderness:block/black_sand": {
+     "ramps": [
+      "rusted_iron"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/manganese_nodule": {
+     "ramps": [
+      "rat_fur",
+      "cassiterite"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/sargassum": {
+     "ramps": [
+      "gold",
+      "utherium"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/giant_kelp": {
+     "ramps": [
+      "diesel",
+      "bee_fuzz"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/glasswort": {
+     "ramps": [
+      "sunwort",
+      "ant_shell",
+      "diesel"
+     ],
+     "cut": true
+    }
+   }
+  ]
+ },
+ "end_eldritch": {
+  "grid": [
+   5,
+   2
+  ],
+  "cells": [
+   {
+    "exile_frontier:block/eldritch/bone_stone": {
+     "ramps": [
+      "linen",
+      "moonhorn"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/eldritch/bruised_stone": {
+     "ramps": [
+      "sapphire",
+      "ultramarine"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/eldritch/slick_stone": {
+     "ramps": [
+      "pyrite",
+      "soul_glow",
+      "diesel"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/eldritch/cyan_vein": {
+     "ramps": [
+      "mana_crystal",
+      "soul_glow"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/eldritch/bone_bricks": {
+     "ramps": [
+      "linen",
+      "heavy_oil",
+      "nickel"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/eldritch/hanging_root": {
+     "ramps": [
+      "moonhorn",
+      "prism_deep",
+      "ultramarine",
+      "nickel"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/eldritch/eye_stone": {
+     "ramps": [
+      "sapphire",
+      "sky_slime"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/eldritch/repeat_tile": {
+     "ramps": [
+      "moonhorn",
+      "prism_glass",
+      "cobalt",
+      "nickel"
+     ]
+    }
+   }
+  ]
  }
 }
