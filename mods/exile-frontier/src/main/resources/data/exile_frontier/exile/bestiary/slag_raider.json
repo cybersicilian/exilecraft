@@ -2,6 +2,11 @@
   "entity": "exile_frontier:slag_raider",
   "kind": "monster",
   "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "role": "bruiser",
   "level": 54,
   "habitat": [
     "exile_frontier:glassmelt"

@@ -1,0 +1,47 @@
+{
+  "entity": "exile_frontier:coilgnaw",
+  "kind": "monster",
+  "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "role": "bruiser",
+  "level": 56,
+  "habitat": [
+    "exile_frontier:strikefields"
+  ],
+  "drops": "exile_frontier:entities/coilgnaw",
+  "lore": "exile_frontier.bestiary.coilgnaw.lore",
+  "behaviour": "exile_frontier.bestiary.coilgnaw.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 4,
+      "reveals": [
+        "drops",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

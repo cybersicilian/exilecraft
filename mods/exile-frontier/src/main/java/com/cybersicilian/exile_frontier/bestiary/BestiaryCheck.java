@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.bestiary;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.reach.ReachFauna;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
@@ -36,7 +37,12 @@ public final class BestiaryCheck implements ResourceManagerReloadListener {
             com.cybersicilian.exile_frontier.moon.MoonFauna.MARE_LURKER,
             com.cybersicilian.exile_frontier.galerider.GaleRiders.GALE_RIDER,
             com.cybersicilian.exile_frontier.sandswimmer.SandSwimmers.SAND_SWIMMER,
-            com.cybersicilian.exile_frontier.dissonance.Shardlings.SHARDLING);
+            com.cybersicilian.exile_frontier.dissonance.Shardlings.SHARDLING,
+            ReachFauna.COIL_GRAZER, ReachFauna.ARC_STALKER, ReachFauna.SPIRE_RAIDER,
+            ReachFauna.SPARKCUR, ReachFauna.STORMHOUND, ReachFauna.COILGNAW,
+            ReachFauna.PRISM_GRAZER, ReachFauna.GLINT_HUNTER, ReachFauna.MIRROR_RAIDER,
+            ReachFauna.SLAGSHELL, ReachFauna.KILN_STALKER, ReachFauna.SLAG_RAIDER,
+            ReachFauna.BRASS_DRONE, ReachFauna.PENDULUM_STALKER, ReachFauna.GEAR_RAIDER);
 
     @Override
     public void onResourceManagerReload(ResourceManager manager) {

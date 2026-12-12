@@ -1,7 +1,12 @@
 {
   "entity": "exile_frontier:spire_raider",
-  "kind": "creature",
+  "kind": "monster",
   "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "role": "common",
   "level": 56,
   "habitat": [
     "exile_frontier:strikefields"
