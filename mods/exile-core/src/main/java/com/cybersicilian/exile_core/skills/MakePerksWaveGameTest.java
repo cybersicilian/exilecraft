@@ -144,6 +144,12 @@ public final class MakePerksWaveGameTest {
                 "Magic Fine Print stamps brew as read");
         h.assertTrue(SuperAndFightWaveOnePerks.isFocusTool(new ItemStack(Items.BLAZE_ROD)), "Blaze rod counts as focus tool");
         h.assertTrue(SuperAndFightWaveOnePerks.isHeavyWeapon(new ItemStack(Items.IRON_AXE)), "Iron axe counts for Iron Grip");
+
+        // Fight Wave 2 helpers (100% of Fight live)
+        h.assertTrue(FightWaveTwoPerks.isInstrument(new ItemStack(Items.GOAT_HORN)), "Goat horn counts as an instrument");
+        h.assertTrue(FightWaveTwoPerks.isCannonOrSentry(Blocks.DISPENSER.defaultBlockState()), "Dispenser counts as sentry/cannon");
+        h.assertTrue("scout".equals(FightWaveTwoPerks.chassisRoleFor(new ItemStack(Items.SPYGLASS))), "Spyglass fits scout chassis");
+        h.assertTrue("brawler".equals(FightWaveTwoPerks.chassisRoleFor(new ItemStack(Items.IRON_AXE))), "Axe fits brawler chassis");
         h.succeed();
     }
 }
