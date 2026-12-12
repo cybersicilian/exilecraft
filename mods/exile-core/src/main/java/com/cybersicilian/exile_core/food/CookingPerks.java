@@ -302,7 +302,7 @@ public final class CookingPerks {
                 && ExileSkills.has(p, LIVE_CULTURES)) {
             e.setCanceled(true);
             ItemStack culture = new ItemStack(PotteryRegistry.STORAGE_JAR_ITEM.get());
-            culture.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.live_culture"));
+            culture.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.live_culture"));
             CustomData.update(DataComponents.CUSTOM_DATA, culture, tag -> tag.putBoolean(CULTURE_KEY, true));
             if (!p.getAbilities().instabuild) carried.shrink(1);
             if (!p.getInventory().add(culture)) p.drop(culture, false);

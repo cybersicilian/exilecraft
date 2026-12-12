@@ -2498,6 +2498,10 @@
       "required": false
     },
     {
+      "id": "alexscaves:nuclear_bomb",
+      "required": false
+    },
+    {
       "id": "alexscaves:ortholance",
       "required": false
     },
@@ -5107,6 +5111,10 @@
     },
     {
       "id": "ascended_quark:valkyrie_pickarang",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:zanite_button",
       "required": false
     },
     {
@@ -11034,6 +11042,126 @@
       "required": false
     },
     {
+      "id": "celestisynth:aquaflora",
+      "required": false
+    },
+    {
+      "id": "celestisynth:breezebreaker",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_crafting_table",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_debugger",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_netherite_ingot",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_spell_book",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_tier",
+      "required": false
+    },
+    {
+      "id": "celestisynth:crescentia",
+      "required": false
+    },
+    {
+      "id": "celestisynth:frostbound",
+      "required": false
+    },
+    {
+      "id": "celestisynth:keres",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_armor_bonus",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_boots",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_chestplate",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_helmet",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_leggings",
+      "required": false
+    },
+    {
+      "id": "celestisynth:no_more_celestial_workbench",
+      "required": false
+    },
+    {
+      "id": "celestisynth:passive_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:poltergeist",
+      "required": false
+    },
+    {
+      "id": "celestisynth:rainfall_serenity",
+      "required": false
+    },
+    {
+      "id": "celestisynth:scroll_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:shift_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:skill_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_armor_bonus",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_boots",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_chestplate",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_helmet",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_leggings",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solaris",
+      "required": false
+    },
+    {
+      "id": "celestisynth:starlit_factory",
+      "required": false
+    },
+    {
+      "id": "celestisynth:traverser_spawn_egg",
+      "required": false
+    },
+    {
       "id": "cgs:auto_fire",
       "required": false
     },
@@ -15918,6 +16046,18 @@
       "required": false
     },
     {
+      "id": "create:pulse_extender",
+      "required": false
+    },
+    {
+      "id": "create:pulse_repeater",
+      "required": false
+    },
+    {
+      "id": "create:pulse_timer",
+      "required": false
+    },
+    {
       "id": "create:railway_encased_cogwheel",
       "required": false
     },
@@ -16335,6 +16475,10 @@
     },
     {
       "id": "create_connected:red_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:sequenced_pulse_generator",
       "required": false
     },
     {
@@ -27566,6 +27710,10 @@
       "required": false
     },
     {
+      "id": "exile_core:cork_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:crystal_crabapple_branch",
       "required": false
     },
@@ -27623,6 +27771,14 @@
     },
     {
       "id": "exile_core:fir_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:formed_master",
+      "required": false
+    },
+    {
+      "id": "exile_core:formed_part",
       "required": false
     },
     {
@@ -27862,6 +28018,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_cork_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_crystal_crabapple_branch",
       "required": false
     },
@@ -28078,11 +28238,23 @@
       "required": false
     },
     {
+      "id": "exile_frontier:anu_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:ascent_gate",
       "required": false
     },
     {
+      "id": "exile_frontier:boss_omen",
+      "required": false
+    },
+    {
       "id": "exile_frontier:cast_lock",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:crane_foreman_spawn_egg",
       "required": false
     },
     {
@@ -28091,6 +28263,14 @@
     },
     {
       "id": "exile_frontier:descent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:dread_lich_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:dread_queen_spawn_egg",
       "required": false
     },
     {
@@ -28114,7 +28294,27 @@
       "required": false
     },
     {
+      "id": "exile_frontier:iron_harrier_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:keeper_seal",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:looted_corpse",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mossback_engine_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ooze_regent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:prism_shard",
       "required": false
     },
     {
@@ -28127,6 +28327,10 @@
     },
     {
       "id": "exile_frontier:resonance_panel",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sapper_leviathan_spawn_egg",
       "required": false
     },
     {
@@ -28146,6 +28350,14 @@
       "required": false
     },
     {
+      "id": "exile_frontier:splinter_matriarch_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:thrummother_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:tolling_ring_spawn_egg",
       "required": false
     },
@@ -28154,11 +28366,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:vohr_ym_terat_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:ziggurat_seal",
       "required": false
     },
     {
       "id": "exile_frontier:ziggurat_ward",
+      "required": false
+    },
+    {
+      "id": "exile_legends:betrothal_ring",
       "required": false
     },
     {
@@ -28187,6 +28407,10 @@
     },
     {
       "id": "exile_scp:power_leech_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:stalker_spawn_egg",
       "required": false
     },
     {
@@ -28227,6 +28451,26 @@
     },
     {
       "id": "exile_wilderness:glowworm_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gorgon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hoplite_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_elemental_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:stream_lava",
       "required": false
     },
     {
@@ -30118,6 +30362,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:jade",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:mammoth_spawn_egg",
       "required": false
     },
@@ -30135,6 +30383,10 @@
     },
     {
       "id": "fossilslegacy:mosasaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:nautilus_shell",
       "required": false
     },
     {
@@ -34427,6 +34679,10 @@
     },
     {
       "id": "iceandfire:tide_trident",
+      "required": false
+    },
+    {
+      "id": "iceandfire:tide_trident_inventory",
       "required": false
     },
     {
@@ -43046,6 +43302,10 @@
       "required": false
     },
     {
+      "id": "minecraft:comparator",
+      "required": false
+    },
+    {
       "id": "minecraft:copper_bulb",
       "required": false
     },
@@ -43518,7 +43778,15 @@
       "required": false
     },
     {
+      "id": "minecraft:redstone_wire",
+      "required": false
+    },
+    {
       "id": "minecraft:reinforced_deepslate",
+      "required": false
+    },
+    {
+      "id": "minecraft:repeater",
       "required": false
     },
     {
@@ -54446,6 +54714,10 @@
       "required": false
     },
     {
+      "id": "petrolpark:shared/redstone_programmer",
+      "required": false
+    },
+    {
       "id": "petrolpark:shared/rolling_pin",
       "required": false
     },
@@ -54798,6 +55070,10 @@
       "required": false
     },
     {
+      "id": "quark:gold_button",
+      "required": false
+    },
+    {
       "id": "quark:granite_pillar",
       "required": false
     },
@@ -54819,6 +55095,10 @@
     },
     {
       "id": "quark:hammer",
+      "required": false
+    },
+    {
+      "id": "quark:iron_button",
       "required": false
     },
     {
@@ -55143,6 +55423,10 @@
     },
     {
       "id": "quark:red_framed_glass_pane",
+      "required": false
+    },
+    {
+      "id": "quark:redstone_randomizer",
       "required": false
     },
     {
@@ -58127,6 +58411,14 @@
     },
     {
       "id": "simulated:creative_physics_staff/sigma",
+      "required": false
+    },
+    {
+      "id": "simulated:redstone_accumulator",
+      "required": false
+    },
+    {
+      "id": "simulated:redstone_inductor",
       "required": false
     },
     {
@@ -62186,6 +62478,10 @@
       "required": false
     },
     {
+      "id": "terramity:cave_gnome_spawn_egg",
+      "required": false
+    },
+    {
       "id": "terramity:chiseled_dungeon_block",
       "required": false
     },
@@ -62262,6 +62558,10 @@
       "required": false
     },
     {
+      "id": "terramity:gob_spawn_egg",
+      "required": false
+    },
+    {
       "id": "terramity:grate",
       "required": false
     },
@@ -62274,6 +62574,10 @@
       "required": false
     },
     {
+      "id": "terramity:royal_gnome_spawn_egg",
+      "required": false
+    },
+    {
       "id": "terramity:stone_tile_slab",
       "required": false
     },
@@ -62283,6 +62587,10 @@
     },
     {
       "id": "terramity:stone_tiles",
+      "required": false
+    },
+    {
+      "id": "terramity:trial_guardian_spawn_egg",
       "required": false
     },
     {
@@ -68134,6 +68442,22 @@
       "required": false
     },
     {
+      "id": "vampirism:heart_seeker_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_seeker_model",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_seeker_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_seeker_ultimate",
+      "required": false
+    },
+    {
       "id": "vampirism:heart_striker_enhanced",
       "required": false
     },
@@ -68195,6 +68519,70 @@
     },
     {
       "id": "vampirism:hunter_axe_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs_ultimate",
       "required": false
     },
     {

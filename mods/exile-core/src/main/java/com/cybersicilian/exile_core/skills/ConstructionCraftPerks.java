@@ -81,7 +81,7 @@ public final class ConstructionCraftPerks {
     /** Master Builder: builds a bespoke masterwork furniture piece from carpentry parts. */
     public static ItemStack makeMasterwork() {
         ItemStack piece = new ItemStack(Items.BOOKSHELF);
-        piece.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.masterwork_furniture"));
+        piece.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.masterwork_furniture"));
         CustomData.update(DataComponents.CUSTOM_DATA, piece, tag -> tag.putBoolean(MASTERWORK_KEY, true));
         return piece;
     }
@@ -93,7 +93,7 @@ public final class ConstructionCraftPerks {
     /** One-Way Pane: silvers a glass pane so you see out while nobody sees in. */
     public static ItemStack makeOneWayPane(int count) {
         ItemStack pane = new ItemStack(Items.TINTED_GLASS, Math.max(1, count));
-        pane.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.one_way_pane"));
+        pane.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.one_way_pane"));
         CustomData.update(DataComponents.CUSTOM_DATA, pane, tag -> tag.putBoolean(ONE_WAY_KEY, true));
         return pane;
     }

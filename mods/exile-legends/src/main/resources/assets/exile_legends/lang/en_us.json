@@ -38,7 +38,7 @@
   "exile_legends.recruit.leaves_standing": "Your town is no friend of ours now. We go home.",
   "exile_legends.recruit.leaves_unpaid": "Three days unfed. We go home.",
   "exile_legends.recruit.unpaid": "Nothing in your stores for us today. %s more and we go.",
-  "item.exile_legends.grave_key": "Grave Key",
+  "exile_legends.item_name.grave_key": "Grave Key",
   "item.exile_legends.chronicle": "The Chronicle",
   "item.exile_legends.chronicle.empty": "The pages are blank. Nothing has happened yet that anyone thought to write down.",
   "item.exile_legends.carving_chisel": "Carving Chisel",

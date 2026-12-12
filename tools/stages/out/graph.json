@@ -12205,7 +12205,7 @@
    "description": "Break the heart of a petrified trunk in the Stonewood Barrens with a pick: one in seven holds rough opal.",
    "pillar": "",
    "criteria": [
-    "Rough opal"
+    "Rough Opal"
    ],
    "parent": "exile_core:gemcutting/jet",
    "after": [
