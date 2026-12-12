@@ -86,6 +86,9 @@ final class IeExcavatorPanel extends BlockEntityHost<MultiblockBlockEntityMaster
         if (Math.floorMod(level.getGameTime() + be.getBlockPos().asLong(), MachinePlates.REFRESH_TICKS) == 0) host.get().refreshPlate();
         boolean held = be.hasData(BlockEntityHost.DATA) && !MachineSettings.running(host.get());
         if (held) host.get().still();
+        else if (host.get().state.isActive() && Math.floorMod(level.getGameTime() + be.getBlockPos().asLong(), 200) == 0) {
+            com.cybersicilian.exile_core.world.Provocations.onDeepDrill(level, be.getBlockPos());
+        }
         return held;
     }
 

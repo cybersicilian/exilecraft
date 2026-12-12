@@ -1,5 +1,6 @@
 {
   "complicated_bees:honey_bread": {"calories": 650, "carbs": 22, "protein": 4, "fat": 1, "vitamins": 1, "tier": "cooked", "group": "bread"},
   "complicated_bees:honey_porkchop": {"calories": 600, "carbs": 8, "protein": 11, "fat": 10, "vitamins": 1, "tier": "cooked", "group": "cooked"},
-  "complicated_bees:ambrosia": {"calories": 400, "carbs": 20, "protein": 2, "fat": 0, "vitamins": 10, "tier": "raw", "group": "never"}
+  "complicated_bees:ambrosia": {"calories": 400, "carbs": 20, "protein": 2, "fat": 0, "vitamins": 10, "tier": "raw", "group": "never"},
+  "complicated_bees:royal_jelly": {"calories": 350, "carbs": 16, "protein": 3, "fat": 1, "vitamins": 8, "tier": "raw", "group": "never"}
 }
