@@ -5686,6 +5686,222 @@
       "required": false
     },
     {
+      "id": "avaritia_integration:alloy_infinity",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:alloy_neutron",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blood_orb_of_armok",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:creative_compound",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_bolt",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_capacitor",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_dense_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_double_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_dust",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_gear",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_long_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_nugget",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_screw",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_wire",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:efficiency_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:energy_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_bolt",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_capacitor",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_control_circuit",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_dense_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_double_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_dust",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_energy_tablet",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_gear",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_grinding_ball",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_long_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_screw",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_wire",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_bolt",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_capacitor",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_control_circuit",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_dense_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_double_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_dust",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_energy_tablet",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_gear",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_grinding_ball",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_long_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_screw",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_wire",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:processing_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:speed_addon_crystal_matrix",
+      "required": false
+    },
+    {
       "id": "bakery:apple_jam",
       "required": false
     },
@@ -11594,14 +11810,6 @@
       "required": false
     },
     {
-      "id": "chemlib:bismuth_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:bismuth_ingot",
-      "required": false
-    },
-    {
       "id": "chemlib:bismuth_metal_block",
       "required": false
     },
@@ -11619,10 +11827,6 @@
     },
     {
       "id": "chemlib:boron",
-      "required": false
-    },
-    {
-      "id": "chemlib:boron_dust",
       "required": false
     },
     {
@@ -12226,10 +12430,6 @@
       "required": false
     },
     {
-      "id": "chemlib:ethylene_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:europium",
       "required": false
     },
@@ -12443,10 +12643,6 @@
     },
     {
       "id": "chemlib:hydrochloric_acid",
-      "required": false
-    },
-    {
-      "id": "chemlib:hydrochloric_acid_bucket",
       "required": false
     },
     {
@@ -12691,10 +12887,6 @@
     },
     {
       "id": "chemlib:lithium_hydroxide_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:lithium_metal_block",
       "required": false
     },
     {
@@ -12994,10 +13186,6 @@
       "required": false
     },
     {
-      "id": "chemlib:nickel_chloride_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:nickel_nitrate",
       "required": false
     },
@@ -13059,10 +13247,6 @@
     },
     {
       "id": "chemlib:nitrate_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:nitric_acid_bucket",
       "required": false
     },
     {
@@ -13179,10 +13363,6 @@
     },
     {
       "id": "chemlib:polonium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:polonium_ingot",
       "required": false
     },
     {
@@ -13359,14 +13539,6 @@
     },
     {
       "id": "chemlib:radium",
-      "required": false
-    },
-    {
-      "id": "chemlib:radium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:radium_ingot",
       "required": false
     },
     {
@@ -13686,10 +13858,6 @@
       "required": false
     },
     {
-      "id": "chemlib:sodium_sulfate_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:starch",
       "required": false
     },
@@ -13891,10 +14059,6 @@
     },
     {
       "id": "chemlib:thorium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:thorium_ingot",
       "required": false
     },
     {
@@ -14123,10 +14287,6 @@
     },
     {
       "id": "chemlib:zinc_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:zinc_oxide_dust",
       "required": false
     },
     {
@@ -16727,6 +16887,14 @@
     },
     {
       "id": "create_sa:zinc_handle",
+      "required": false
+    },
+    {
+      "id": "create_submarine:burning_wood",
+      "required": false
+    },
+    {
+      "id": "create_submarine:phycological_membrane",
       "required": false
     },
     {

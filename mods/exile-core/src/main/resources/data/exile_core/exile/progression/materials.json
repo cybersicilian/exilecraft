@@ -1247,13 +1247,13 @@
     },
     {
       "id": "chemlib:bismuth_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "keep"
     },
     {
       "id": "chemlib:bismuth_ingot",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "keep"
     },
     {
       "id": "chemlib:bismuth_metal_block",
@@ -1282,8 +1282,8 @@
     },
     {
       "id": "chemlib:boron_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "keep"
     },
     {
       "id": "chemlib:bromine",
@@ -2093,7 +2093,7 @@
     {
       "id": "chemlib:ethylene_bucket",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chemlib:europium",
@@ -2372,8 +2372,8 @@
     },
     {
       "id": "chemlib:hydrochloric_acid_bucket",
-      "act": 7,
-      "change": "hide"
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "chemlib:hydrogen",
@@ -2770,8 +2770,8 @@
     },
     {
       "id": "chemlib:lithium_metal_block",
-      "act": 3,
-      "change": "hide"
+      "act": 5,
+      "change": "keep"
     },
     {
       "id": "chemlib:lithium_nitrate",
@@ -3169,8 +3169,8 @@
     },
     {
       "id": "chemlib:nickel_chloride_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "keep"
     },
     {
       "id": "chemlib:nickel_dust",
@@ -3295,8 +3295,8 @@
     },
     {
       "id": "chemlib:nitric_acid_bucket",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "chemlib:nitric_oxide",
@@ -3510,8 +3510,8 @@
     },
     {
       "id": "chemlib:polonium_ingot",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "chemlib:polonium_metal_block",
@@ -3759,13 +3759,13 @@
     },
     {
       "id": "chemlib:radium_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "chemlib:radium_ingot",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "chemlib:radium_metal_block",
@@ -4213,8 +4213,8 @@
     },
     {
       "id": "chemlib:sodium_sulfate_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "chemlib:starch",
@@ -4490,8 +4490,8 @@
     },
     {
       "id": "chemlib:thorium_ingot",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "chemlib:thorium_metal_block",
@@ -4879,8 +4879,8 @@
     },
     {
       "id": "chemlib:zinc_oxide_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "chemlib:zinc_plate",
