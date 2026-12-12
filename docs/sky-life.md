@@ -57,6 +57,22 @@ Code: Exile Wilderness `block/sky/` (`SkyBlocks`, `SkyCropBlock`, `StarmossBlock
 `alchemy/KeystoneHerbBlock.Herb.STORMBLOOM`, moment `KeystoneBloom.Moment.STORM_ALOFT` (`KeystoneBloomTest`). Recipes:
 `data/exile_wilderness/recipe/sky/`. Alchemy: `exile/alchemy_ingredients/roster.json` (`starmoss`, `stormbloom`).
 
+## The peaks' own plant and tree (#3393, 2026-12-12)
+
+The summits (the Welkin's own biome, "Above the Clouds") had nothing that grew only there. Two now do, and both grow
+on Gale Isles too.
+
+| Plant | Where | Verb | Its job |
+|---|---|---|---|
+| **Starheath** | A low cushion on snow, stone or turf, holding only at y 320 and up; wild on the peaks and Gale Isles | gather by night | Shut by day; under the stars in the Welkin it opens and glints. Used open it gives a **starheath flower** and shuts till the next night. The flower is chart ink (`#exile_core:chart_ink`, the star chart) and an alchemy ingredient (roster `starheath`) |
+| **Windspar** | A stunted Dynamic Trees conifer (`exile_core:windspar`) in thin stands on the summit flanks and Gale Isles; no other tree grows up there | rig | The rigging wood (calls dashboard, 2026-12-12): light, springy timber. Four planks round a stripped log make two Aeronautics wooden propellers (`recipe/sky/windspar_propeller`). A whole wood family (`WoodSet`, `tools/wood/gen_woods.py`) and its needles |
+
+Code: `block/sky/StarheathBlock` (`OPEN`, `MIN_Y`), `SkyBlocks.STARHEATH`, `STARHEATH_FLOWER`; worldgen
+`configured_feature/starheath`, `placed_feature/starheath{,_isle}` in `welkin.json` and `gale_isle.json`;
+`WildBlocks.WINDSPAR`, `WINDSPAR_LEAVES`, `WildBoats.WINDSPAR`; Exile Core `trees/exile_core/{families,species,leaves_properties}/windspar.json`
+and its `world_gen/default.json` entry. Art: starheath in `tools/textures/sky_crops.py`; the flower's icon and every
+windspar texture are **placeholders** (`tools/textures/windspar_placeholders.py`, the redwood's art recoloured).
+
 ## Rim updrafts
 
 Air rises off every island's windward rim: the end of its long axis that faces its heading. A few open columns

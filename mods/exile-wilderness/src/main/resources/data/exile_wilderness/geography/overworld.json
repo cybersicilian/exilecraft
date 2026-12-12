@@ -87,6 +87,10 @@
     "lost_expedition": [
       "Last Camp on {summit}"
     ],
+    "starwatch_dome": [
+      "{summit} Dome",
+      "Starwatch on {summit}"
+    ],
     "observatory": [
       "Observatory {on} {region}",
       "{peak} Observatory",

@@ -3138,6 +3138,7 @@
   "exile_core.ledger.place_kind.signal_beacon": "Beacon",
   "exile_core.ledger.place_kind.eyrie": "Eyrie",
   "exile_core.ledger.place_kind.trig_station": "Trig station",
+  "exile_core.ledger.place_kind.starwatch_dome": "Starwatch dome",
   "exile_core.ledger.place_kind.lost_expedition": "Last camp",
   "exile_core.ledger.tab.fishing": "Fish",
   "exile_core.ledger.tab.brews": "Brews",

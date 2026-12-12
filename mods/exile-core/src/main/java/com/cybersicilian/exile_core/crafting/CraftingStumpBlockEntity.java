@@ -412,6 +412,12 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         return !(level instanceof net.minecraft.server.level.ServerLevel sl) || SkyWorkings.INSTANCE.allows(sl, worldPosition, h.id());
     }
 
+    /** Why a sky working is refused: the wrong place for one that comes off only above the clouds, else the hour. */
+    Why skyWhy(RecipeHolder<CraftingRecipe> h) {
+        SkyWorkings.Rule r = SkyWorkings.INSTANCE.rule(h.id());
+        return r != null && r.aboveClouds() && level != null && level.dimension() != SkyWorkings.WELKIN ? Why.PLACE : Why.TIME;
+    }
+
     @Nullable
     Layout layout() {
         int top = size, left = size, bottom = -1, right = -1;
@@ -465,7 +471,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 return;
             }
             if (!underItsSky(first.holder())) {   // a night or moon working, by day (#2904): no stroke is wasted
-                Cue.no(player, worldPosition, Why.TIME);
+                Cue.no(player, worldPosition, skyWhy(first.holder()));
                 return;
             }
             if (!TrayWork.stroke(player, this, first.fit())) return;
@@ -489,7 +495,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 break;
             }
             if (!underItsSky(h)) {   // the observatory's night and moon workings (#2904)
-                if (made == 0) Cue.no(player, worldPosition, Why.TIME);
+                if (made == 0) Cue.no(player, worldPosition, skyWhy(h));
                 break;
             }
             last = h.id();

@@ -1,0 +1,8 @@
+{
+  "_note": "Workings that come off only above the clouds, at night, where the whole sky stands open over the cloud sea (#3393, docs/welkin.md). Default (the Welkin's first wave, 2026-12-12): the star chart is drawn up there, where the Starwatch charted the Hollow Star.",
+  "recipes": [
+    "exile_core:survey/star_chart"
+  ],
+  "night": true,
+  "above_clouds": true
+}
