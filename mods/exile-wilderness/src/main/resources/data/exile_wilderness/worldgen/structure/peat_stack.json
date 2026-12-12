@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "peat_stack",
+  "biomes": "#exile_wilderness:has_structure/peat_stack",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

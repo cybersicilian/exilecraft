@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "herders_corral",
+  "biomes": "#exile_wilderness:has_structure/herders_corral",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

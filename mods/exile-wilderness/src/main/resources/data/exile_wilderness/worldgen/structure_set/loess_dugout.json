@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:loess_dugout",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 24,
+    "separation": 8,
+    "salt": 601248089,
+    "globe": "minecraft:overworld"
+  }
+}

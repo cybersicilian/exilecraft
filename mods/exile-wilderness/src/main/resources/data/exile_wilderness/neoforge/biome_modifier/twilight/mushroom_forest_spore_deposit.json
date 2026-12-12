@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:mushroom_forest",
+  "features": "exile_wilderness:twilight/mushroom_forest_spore_deposit",
+  "step": "local_modifications"
+}

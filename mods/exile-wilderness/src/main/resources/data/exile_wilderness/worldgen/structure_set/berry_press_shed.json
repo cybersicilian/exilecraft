@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:berry_press_shed",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 498343034,
+    "globe": "minecraft:overworld"
+  }
+}

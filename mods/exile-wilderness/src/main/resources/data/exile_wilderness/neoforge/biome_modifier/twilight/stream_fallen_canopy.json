@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:stream",
+  "features": "exile_wilderness:twilight/stream_fallen_canopy",
+  "step": "vegetal_decoration"
+}

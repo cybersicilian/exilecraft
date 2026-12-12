@@ -1,0 +1,49 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "ring",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 5
+    },
+    "height": 1,
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether:aether_grass_block"
+      }
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether:quicksoil"
+      }
+    },
+    "inner_chance": 0.25,
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:white_flower"
+          }
+        },
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:purple_flower"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "aether:berry_bush"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.75
+  }
+}

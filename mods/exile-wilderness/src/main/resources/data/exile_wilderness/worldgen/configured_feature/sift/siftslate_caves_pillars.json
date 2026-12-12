@@ -1,0 +1,40 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "flowstone",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "the_sift:siftslate"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "the_sift:sonorous_deepslate"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "the_sift:cobbled_siftslate"
+      }
+    },
+    "inner_chance": 0.15
+  }
+}

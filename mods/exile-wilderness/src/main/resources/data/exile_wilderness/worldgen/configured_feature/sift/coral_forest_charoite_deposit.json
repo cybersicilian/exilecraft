@@ -1,0 +1,40 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "boulders",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "the_sift:coral_soil"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "the_sift:siftslate"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "the_sift:siftslate_charoite_ore"
+      }
+    },
+    "inner_chance": 0.24
+  }
+}

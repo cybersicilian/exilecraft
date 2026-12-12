@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:flint_knappers_pit",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 1653766646,
+    "globe": "minecraft:overworld"
+  }
+}

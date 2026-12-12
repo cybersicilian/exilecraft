@@ -1,0 +1,36 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "ring",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 5,
+      "max_inclusive": 8
+    },
+    "height": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "rocketnautics:lunar_shattered_regolith"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "rocketnautics:lunar_loose_regolith"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "rocketnautics:lunar_fragmented_rock"
+      }
+    },
+    "inner_chance": 0.25
+  }
+}

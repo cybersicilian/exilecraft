@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:final_plateau",
+  "features": "exile_wilderness:twilight/final_plateau_monoliths",
+  "step": "local_modifications"
+}

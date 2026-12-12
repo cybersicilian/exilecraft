@@ -1,0 +1,16 @@
+{
+  "_comment": "Blue fairies (#3406): moonlit groves, mist woods, lush caves, and glowing hollows; out of the Dissonance.",
+  "replace": false,
+  "values": [
+    "minecraft:lush_caves",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    { "id": "terralith:moonlight_grove", "required": false },
+    { "id": "terralith:moonlight_valley", "required": false },
+    { "id": "terralith:emerald_peaks", "required": false },
+    { "id": "terralith:amethyst_rainforest", "required": false },
+    { "id": "exile_wilderness:fogwood", "required": false },
+    { "id": "exile_wilderness:foxfire_hollows", "required": false },
+    { "id": "exile_wilderness:selenite_caves", "required": false }
+  ]
+}

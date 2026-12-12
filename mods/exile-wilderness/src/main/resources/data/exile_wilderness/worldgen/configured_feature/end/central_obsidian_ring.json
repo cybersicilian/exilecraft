@@ -1,0 +1,36 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "ring",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 6
+    },
+    "height": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:obsidian"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:crying_obsidian"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:end_stone_bricks"
+      }
+    },
+    "inner_chance": 0.3
+  }
+}

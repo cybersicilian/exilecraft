@@ -1,0 +1,51 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "boulders",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 4,
+          "data": {
+            "Name": "rocketnautics:lunar_fragmented_rock"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "rocketnautics:lunar_regolith"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "rocketnautics:deepslate_titanium_ore"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "rocketnautics:raw_titanium_block"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.24
+  }
+}

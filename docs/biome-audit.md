@@ -171,3 +171,44 @@ Terralith 2.6.2's copies over it) and the 121 overrides written into `datapacks/
 worldgen/biome/`; each is the original plus its air, features unchanged. **Gotcha:** they pin Terralith 2.6.2's biome
 files, so after a Terralith update re-extract and re-run the writer, or our copies hide Terralith's new features. Boot
 and re-score: #3403.
+
+## Everywhere modifiers gated to fitting biomes (#3406, 2026-12-12)
+
+None of the broad `#minecraft:is_overworld` modifiers below targets the whole overworld any longer, and none reaches `exile_frontier:dissonance`:
+
+| Modifier / structure tag | Biome tag | Biome kinds |
+|---|---|---|
+| `terramity:pink_fairy_spawns` | `#terramity:pink_fairy_biomes` | Flower forests, cherry/sakura groves, blooming plateaus/valleys, lavender groves, orchards, hay meads, Bloom Isle |
+| `terramity:green_fairy_spawns` | `#terramity:green_fairy_biomes` | Old-growth birch/pine/spruce forests, dark forests, lush valleys, forested highlands, Grove of Einhar, Hazel Coppice, Gall Oak Pasture, Redwood Grove |
+| `terramity:blue_fairy_spawns` | `#terramity:blue_fairy_biomes` | Lush caves, moonlit groves/valleys, amethyst rainforest, emerald peaks, Fogwood, Foxfire Hollows, Selenite Caves |
+| `terramity:has_structure/fairy_fountain_biomes` | `#terramity:fairy_biomes` | Union of the three fairy biome tags (flower, old-growth, and moonlit forests/caves) |
+| `terramity:cave_gnome_spawns` | `#terramity:gnome_biomes` | Hills, forests, and underground caves (`#minecraft:is_hill`, `#minecraft:is_forest`, `#c:is_cave`, `#c:is_underground`, plus Wilderness downs/woods/heathmoor) |
+| `celestisynth:lunar_crater` & `lunar_crater_ring` | `#celestisynth:lunar_crater_biomes` | Open dry ground: deserts, badlands, savannas, `#c:is_dry/overworld`, arid flats/scarps/ergs, Tusk Steppe, Outwash Plain, Summit Scree, Outlands flows/barrens, Scintillant Sands |
+| `exile_core:life_crystal` | `#exile_core:has_life_crystal` | Caves and karst underground (`#c:is_cave`, `#c:is_underground`, lush/dripstone/deep-dark/Terralith caves, Sinkwater Karst) |
+| `exile_core:mana_crystal` | `#exile_core:has_mana_crystal` | `#exile_core:has_life_crystal` plus amethyst canyons/rainforests and moonlit groves/valleys |
+
+## Wilderness biome landmarks (#3402, 2026-12-12)
+
+Every Exile Wilderness land biome that scored `S=0` in `docs/biome-audit-all.md` (all 32) now has one verb-grounded landmark of its own in `LandmarkKind` / `BiomeLandmarks.java`, generated with its own structure, `globe_spread` structure set, single-biome `#exile_wilderness:has_structure/<id>` tag, and Find loot table by `mods/exile-wilderness/tools/gen_biome_landmarks.py` (every loot container passes through `Placer.loot` -> take-only Find). Not compiled or booted; re-score with `tools/worldgen/biome_content` after the next server build.
+
+## Aether's four biomes differentiated (#3404, 2026-12-12)
+
+`mods/exile-wilderness/tools/gen_aether_biomes.py` writes 12 `exile_wilderness:landform` features and `mod_loaded: aether` biome modifiers under `exile_wilderness:aether/` (keeping the Welkin thread #3393's biomes untouched):
+
+- **`aether:skyroot_meadow`**: `meadow_quicksoil_drift`, `meadow_flower_ring`, and `meadow_ambrosium_deposit` (D≥1, F≥1).
+- **`aether:skyroot_grove`**: `grove_fallen_skyroot`, `grove_mossy_boulders`, and `grove_icestone_vein` (D≥1, F≥1).
+- **`aether:skyroot_woodland`**: `woodland_berry_thicket`, `woodland_golden_windfall`, and `woodland_zanite_deposit` (D≥1, F≥1).
+- **`aether:skyroot_forest`**: `forest_holystone_arch`, `forest_cloud_pillars`, and `forest_gravitite_ore` (D≥1, F≥1).
+
+## End and Moon biomes given set pieces and Act 8/9 resources (#3405, 2026-12-12)
+
+`mods/exile-wilderness/tools/gen_end_moon_biomes.py` writes 35 `exile_wilderness:landform` features and `mod_loaded`-guarded biome modifiers (105 JSONs) under `exile_wilderness:{end,moon}/` so every End (all 8) and Moon (all 7) biome scores at least `D≥1` and `F≥1`:
+
+- **End (`exile_wilderness:end/`):** `the_end` (obsidian ring, end cairns, crystal vein), `end_barrens` (ventifacts, fracture bowl, enderite vein), `end_midlands` (purpur arch, chorus mounds, enderite ore), `small_end_islands` (shatter arch, star deposit), `end_highlands` (enderite deposit), `nullscape:void_barrens` (drifting debris, shattered arch, obsidian vein), `nullscape:crystal_peaks` (crystal spires, harvestable amethyst geode).
+- **Moon (`exile_wilderness:moon/`, `mod_loaded: rocketnautics`):** `lunar_maria` (impact glass bowl, basalt ridges, titanium deposit), `lunar_highlands` (old lander wreckage, anorthosite vein), `lunar_megaregolith` (ejecta ring, boulder field, titanium ore), `lunar_aged_chasm` (terraces, arches, titanium vein), `lunar_basalt_chasm` (cooled vents, basalt columns, iron/titanium deposit), `lunar_aged_spikes` (talus boulders, quartz/titanium vein), `lunar_basalt_spikes` (glass cones, titanium vein).
+
+## Twilight Forest, The Sift, and Prehistoric biomes (#3407, 2026-12-12)
+
+- **Prehistoric (`fossilslegacy`, 10 biomes): unreachable in play — dropped from the audit.** Per `docs/plans/fossils-intake.md`, Fossils Legacy is integrated strictly as an overworld paleontology/revival chain (Banded Scarps fossil beds, badlands dig sites, Tusk Steppe permafrost) plus Anu's Nether Weighing Hall; no Prehistoric dimension travel exists on the progression ladder and revived animals have no wild spawns. Excluded via `UNREACHABLE_NS = {'fossilslegacy'}` in `tools/worldgen/biome_content/analyse.py`.
+- **Twilight Forest (`exile_wilderness:twilight/`, `mod_loaded: twilightforest`):** `mods/exile-wilderness/tools/gen_tf_sift_biomes.py` adds 24 `exile_wilderness:landform` features/modifiers covering every `D=0` biome (`lake`, `stream`, `thornlands`, `final_plateau`, `glacier`, `underground`) and every `F=0` biome (all 13, via liveroot/carminite/trollsteinn/mazestone/deadrock/amber deposits), plus `TWILIGHT_AIR` rows for all 15 airless TF biomes (ready for `--from DIR` once the TF jar is unpacked on the build host).
+- **The Sift (`exile_wilderness:sift/`, `mod_loaded: the_sift`):** `gen_tf_sift_biomes.py` adds 14 `exile_wilderness:landform` features/modifiers covering both `D=0` biomes (`siftslate_caves`, `corrupted_sift`) and all 10 `F=0` biomes (siftite, charoite, ichor, royal sculk, coal, and diamond veins/deposits). Every Sift biome now scores `D≥1` and `F≥1`.

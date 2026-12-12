@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:oak_savannah",
+  "features": "exile_wilderness:twilight/oak_savannah_ironwood_deposit",
+  "step": "local_modifications"
+}

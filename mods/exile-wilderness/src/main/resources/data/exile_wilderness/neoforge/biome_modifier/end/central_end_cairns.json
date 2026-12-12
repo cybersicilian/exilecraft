@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:the_end",
+  "features": "exile_wilderness:end/central_end_cairns",
+  "step": "vegetal_decoration"
+}

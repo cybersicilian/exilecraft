@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "the_sift:overgrown_clearing",
+  "features": "exile_wilderness:sift/overgrown_clearing_coal_vein",
+  "step": "local_modifications"
+}

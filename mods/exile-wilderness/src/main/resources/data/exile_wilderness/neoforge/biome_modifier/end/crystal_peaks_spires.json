@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nullscape"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "nullscape:crystal_peaks",
+  "features": "exile_wilderness:end/crystal_peaks_spires",
+  "step": "local_modifications"
+}

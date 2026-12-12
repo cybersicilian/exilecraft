@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "hurdle_makers_yard",
+  "biomes": "#exile_wilderness:has_structure/hurdle_makers_yard",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

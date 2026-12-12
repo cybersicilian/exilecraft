@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "the_sift:sift_wastes",
+  "features": "exile_wilderness:sift/sift_wastes_soulshale_ore",
+  "step": "local_modifications"
+}
