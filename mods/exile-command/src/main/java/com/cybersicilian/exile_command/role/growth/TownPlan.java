@@ -58,6 +58,14 @@ public final class TownPlan {
         default int roof(int x, int z) {
             return Integer.MAX_VALUE;
         }
+
+        /**
+         * How far out from a footprint the ground must also be dry ({@link #dry}): {@link #SHORE} on the surface, none in
+         * a cavern, whose walls read as wet and must not push its buildings off them.
+         */
+        default int shore() {
+            return SHORE;
+        }
     }
 
     /** Level, dry ground whose first open block is at {@code y} everywhere: a cavern's floor, or a test's field. */
@@ -436,9 +444,10 @@ public final class TownPlan {
 
     /**
      * The level a footprint is built at from {@link #SAMPLES} x {@link #SAMPLES} samples of the ground: their median,
-     * or empty when they rise and fall more than {@link Sites#MAX_LEVEL} or any stands in water.
+     * or empty when they rise and fall more than {@link Sites#MAX_LEVEL} or the footprint is not {@link #dry}.
      */
     static Optional<Integer> level(Sites.Rect r, Ground ground) {
+        if (!dry(r, ground, 2)) return Optional.empty();
         int[] heights = new int[SAMPLES * SAMPLES];
         int n = 0, lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
         for (int i = 0; i < SAMPLES; i++) {
@@ -455,6 +464,37 @@ public final class TownPlan {
         }
         Arrays.sort(heights, 0, n);
         return Optional.of(heights[n / 2]);
+    }
+
+    /** How far from water a building's walls stand at least: a bank's edge, never over the river (Ian, 2026-12-12). */
+    static final int SHORE = 2;
+
+    /**
+     * Whether a footprint stands clear of water: no wet column on a grid every {@code step} blocks over it (its far edges
+     * always read), nor on the ring {@link Ground#shore} blocks out from it. Three by three samples let a house straddle a river
+     * whose banks the samples happened to land on (Ian, 2026-12-12: "Why is it in the middle of the river").
+     */
+    static boolean dry(Sites.Rect r, Ground ground, int step) {
+        for (int x = r.x0(); x < r.x1(); x = next(x, step, r.x1())) {
+            for (int z = r.z0(); z < r.z1(); z = next(z, step, r.z1())) {
+                if (ground.wet(x, z)) return false;
+            }
+        }
+        int shore = ground.shore();
+        if (shore <= 0) return true;
+        int x0 = r.x0() - shore, z0 = r.z0() - shore, x1 = r.x1() - 1 + shore, z1 = r.z1() - 1 + shore;
+        for (int x = x0; x <= x1; x++) {
+            if (ground.wet(x, z0) || ground.wet(x, z1)) return false;
+        }
+        for (int z = z0 + 1; z < z1; z++) {
+            if (ground.wet(x0, z) || ground.wet(x1, z)) return false;
+        }
+        return true;
+    }
+
+    /** The next sample after {@code at}, landing on the last column ({@code end - 1}) before passing it. */
+    private static int next(int at, int step, int end) {
+        return at == end - 1 ? end : Math.min(at + step, end - 1);
     }
 
     static <T> void shuffle(List<T> list, SplittableRandom rng) {

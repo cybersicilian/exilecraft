@@ -26,7 +26,7 @@ public final class ReeveInit {
 
     public static final DeferredBlock<NoticeBoardBlock> NOTICE_BOARD = BLOCKS.registerBlock("notice_board",
             NoticeBoardBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F)
-                    .sound(SoundType.WOOD).ignitedByLava());
+                    .sound(SoundType.WOOD).ignitedByLava().noOcclusion());
     public static final DeferredItem<BlockItem> NOTICE_BOARD_ITEM = ITEMS.registerSimpleBlockItem(NOTICE_BOARD);
 
     private ReeveInit() {}

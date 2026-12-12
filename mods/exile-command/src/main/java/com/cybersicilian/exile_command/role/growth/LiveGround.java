@@ -91,6 +91,11 @@ public final class LiveGround {
             }
 
             @Override
+            public int shore() {
+                return 0; // its walls read as wet: buildings may stand against them
+            }
+
+            @Override
             public int surface(int x, int z) {
                 if (!inside(x, z)) return floor;
                 int y = open(level, x, z, floor);

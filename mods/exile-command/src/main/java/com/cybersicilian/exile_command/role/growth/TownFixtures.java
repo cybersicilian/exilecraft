@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
  * The two things every town has by its hall, whatever its culture (Ian 2026-12-11: "shouldn't settlements have
@@ -49,7 +51,7 @@ final class TownFixtures {
             if (board.isPresent()) {
                 Optional<BlockPos> at = spot(level, t, town, ground, 1, BOARD_NEAR, BOARD_FAR);
                 if (at.isPresent()) {
-                    BlockState s = board.get().defaultBlockState();
+                    BlockState s = facingHall(board.get().defaultBlockState(), at.get(), town.hall());
                     if (s.canSurvive(level, at.get())) {
                         level.setBlock(at.get(), s, Block.UPDATE_ALL);
                         t.board = at.get();
@@ -75,6 +77,15 @@ final class TownFixtures {
             }
         }
         return changed;
+    }
+
+    /** The board's notes turned to the hall, so folk coming out of it read them (a board without a facing as it is). */
+    static BlockState facingHall(BlockState s, BlockPos at, BlockPos hall) {
+        if (!s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return s;
+        int dx = hall.getX() - at.getX(), dz = hall.getZ() - at.getZ();
+        Direction d = Math.abs(dx) >= Math.abs(dz) ? (dx >= 0 ? Direction.EAST : Direction.WEST)
+                : (dz >= 0 ? Direction.SOUTH : Direction.NORTH);
+        return s.setValue(BlockStateProperties.HORIZONTAL_FACING, d);
     }
 
     /** The ground the town's fixtures take, as rects for {@link Sites#cut}. */
@@ -114,8 +125,9 @@ final class TownFixtures {
         return Optional.empty();
     }
 
-    /** The open level of a square of ground when every column of it is loaded, dry and level, with air over it. */
+    /** The open level of a square of ground when every column of it is loaded, dry (and off the shore) and level, with air over it. */
     private static Optional<Integer> flat(ServerLevel level, TownPlan.Ground ground, int x0, int z0, int across) {
+        if (!TownPlan.dry(new Sites.Rect(x0, z0, x0 + across, z0 + across), ground, 1)) return Optional.empty();
         int y = Integer.MIN_VALUE;
         for (int x = x0; x < x0 + across; x++) {
             for (int z = z0; z < z0 + across; z++) {
