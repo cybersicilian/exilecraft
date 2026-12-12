@@ -1,0 +1,102 @@
+{
+  "_comment": "The Backlash (invasion 16, Act 2-3, #2182 / #1172; docs/invasions-and-defense.md row 16): while a Harmonizer stands near the town pushing the Dissonance back, shardlings and Dissonant breachers march straight on the machine. Target is exile_frontier:harmonizer (30 blows breaks the defence). Answers: walls with barbed coping, turrets, and wards round the Harmonizer.",
+  "name": "The Backlash",
+  "requires": [
+    "exile_frontier"
+  ],
+  "unlock": "boss/splinter_matriarch",
+  "when": "night",
+  "target": "block",
+  "block": {
+    "id": "exile_frontier:harmonizer",
+    "health": 30
+  },
+  "variant": "dissonant",
+  "min_tier": 0,
+  "chance": 0.18,
+  "cooldown_days": 8,
+  "drop": {
+    "item": "exile_frontier:shardglass",
+    "count": 1
+  },
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 5,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:zombie",
+          "count": 2,
+          "points": 2,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 6,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 3,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:zombie",
+          "count": 2,
+          "points": 2,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 8,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 3,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:zombie",
+          "count": 3,
+          "points": 2,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "exile_frontier:shardling",
+          "count": 10,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:cave_spider",
+          "count": 4,
+          "points": 2,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:vindicator",
+          "count": 2,
+          "points": 3,
+          "role": "breacher"
+        }
+      ]
+    }
+  ]
+}
