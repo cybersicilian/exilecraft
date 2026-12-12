@@ -1,0 +1,51 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "column",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 5,
+      "max_inclusive": 9
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:holystone"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "aether:mossy_holystone"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:cold_aercloud"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "aether:blue_aercloud"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.45
+  }
+}

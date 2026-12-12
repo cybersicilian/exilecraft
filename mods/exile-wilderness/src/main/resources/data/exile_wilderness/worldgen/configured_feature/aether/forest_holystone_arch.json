@@ -1,0 +1,58 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "arch",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 5,
+      "max_inclusive": 9
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:holystone"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "aether:mossy_holystone"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether:mossy_holystone"
+      }
+    },
+    "inner_chance": 0.15,
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "aether:skyroot_leaves"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "aether:crystal_leaves"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.3
+  }
+}

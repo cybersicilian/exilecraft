@@ -190,3 +190,12 @@ None of the broad `#minecraft:is_overworld` modifiers below targets the whole ov
 ## Wilderness biome landmarks (#3402, 2026-12-12)
 
 Every Exile Wilderness land biome that scored `S=0` in `docs/biome-audit-all.md` (all 32) now has one verb-grounded landmark of its own in `LandmarkKind` / `BiomeLandmarks.java`, generated with its own structure, `globe_spread` structure set, single-biome `#exile_wilderness:has_structure/<id>` tag, and Find loot table by `mods/exile-wilderness/tools/gen_biome_landmarks.py` (every loot container passes through `Placer.loot` -> take-only Find). Not compiled or booted; re-score with `tools/worldgen/biome_content` after the next server build.
+
+## Aether's four biomes differentiated (#3404, 2026-12-12)
+
+`mods/exile-wilderness/tools/gen_aether_biomes.py` writes 12 `exile_wilderness:landform` features and `mod_loaded: aether` biome modifiers under `exile_wilderness:aether/` (keeping the Welkin thread #3393's biomes untouched):
+
+- **`aether:skyroot_meadow`**: `meadow_quicksoil_drift`, `meadow_flower_ring`, and `meadow_ambrosium_deposit` (D≥1, F≥1).
+- **`aether:skyroot_grove`**: `grove_fallen_skyroot`, `grove_mossy_boulders`, and `grove_icestone_vein` (D≥1, F≥1).
+- **`aether:skyroot_woodland`**: `woodland_berry_thicket`, `woodland_golden_windfall`, and `woodland_zanite_deposit` (D≥1, F≥1).
+- **`aether:skyroot_forest`**: `forest_holystone_arch`, `forest_cloud_pillars`, and `forest_gravitite_ore` (D≥1, F≥1).

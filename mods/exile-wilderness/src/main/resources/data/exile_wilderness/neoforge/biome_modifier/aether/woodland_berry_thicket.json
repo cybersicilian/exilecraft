@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "aether:skyroot_woodland",
+  "features": "exile_wilderness:aether/woodland_berry_thicket",
+  "step": "vegetal_decoration"
+}

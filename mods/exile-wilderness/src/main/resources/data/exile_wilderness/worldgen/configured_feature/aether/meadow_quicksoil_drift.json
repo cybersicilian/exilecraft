@@ -1,0 +1,53 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "bowl",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "height": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:quicksoil"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "aether:aether_grass_block"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether:quicksoil"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:white_flower"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "aether:purple_flower"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.35
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "hedge",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 5
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:skyroot_leaves"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "aether:berry_bush"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether:aether_dirt"
+      }
+    },
+    "inner_chance": 0.25,
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "aether:berry_bush"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "aether:white_flower"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.4
+  }
+}
