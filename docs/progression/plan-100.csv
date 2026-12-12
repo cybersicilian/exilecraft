@@ -344,8 +344,8 @@ System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your b
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your build,"Play the pack's scenes: W1, V1, Ring reveal and fall, credits",#1257
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),"Draw Legends art: shade, coffin, headstone, boards, wanderer bodies",#2941
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),Draw the 357-part artifact library by inpainting (after 12-15),#3285
-System,Magic: the Resonant Art,48,Your call,Rule on Spellcraft named cards and scrolls,#3041
-System,Magic: the Resonant Art,48,Your call,"Finish holy and blood school foci, constructs and pages",#1831
+System,Magic: the Resonant Art,48,Your call,DONE 32e8af03 Ian 2026-12-11: a known spell's scroll spends no charges and isn't used up (no new items),#3041
+System,Magic: the Resonant Art,48,Your call,"DONE cb0d2662 Ian 2026-12-11: a school's wand/staff is any with its crystal, pages its spell cards (blood wand/staff on #1123, sentries #3398)",#1831
 System,Magic: the Resonant Art,48,Claude lane,Ian ruled land (2026-12-06); Backlash 9cbb2829 and Scan a63252d9 landed uncompiled; seeps and taps left; Warp cut by default,#2507
 System,Magic: the Resonant Art,48,Your call,Rule on mana implants for Iron's attributes,#2990
 System,Magic: the Resonant Art,48,Antigravity,"Fix the 7 -PwithMagic GameTest failures (scribe's table XP, lantern face, basin brew)",#2922
@@ -437,7 +437,7 @@ System,"Towns, townsfolk, economy and realms",45,Other thread,"Townsfolk shops s
 System,"Towns, townsfolk, economy and realms",45,Claude lane,"DONE 98dfacaf Townsfolk age: elders, deaths of age, heirs",#1898
 System,"Towns, townsfolk, economy and realms",45,Claude lane,DONE add352de Deep Trader sells a canary cage,#3279
 System,"Towns, townsfolk, economy and realms",45,Your build,Ageing: seeded 300-day town test and client check,#3329
-System,Vehicles,30,Your call,Rule on airships and the Welkin cloud deck,#1607
+System,Vehicles,30,Claude lane,"Ian 2026-12-11: ships fly through (move the Sable sub-level); build open, spec on #1607 (c21566d5)",#1607
 System,Vehicles,30,Your call,"DONE Ian 2026-12-11: ""Default density; keep the cuts"" (Weather2 unchanged, Clumps cut, vehicles whitelisted)",#1397
 System,Vehicles,30,Antigravity,Write skid steer and excavator work heads and Act 4 recipes,#3071
 System,Vehicles,30,Antigravity,Townsfolk draw hand and supply carts from the town yard,#1859
