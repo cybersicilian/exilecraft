@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:jagged_peaks",
+  "features": "exile_wilderness:foreign/jagged_needles",
+  "step": "local_modifications"
+}

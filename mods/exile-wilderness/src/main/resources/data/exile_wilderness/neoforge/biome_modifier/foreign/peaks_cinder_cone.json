@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "terralith:volcanic_peaks",
+  "features": "exile_wilderness:foreign/peaks_cinder_cone",
+  "step": "local_modifications"
+}

@@ -1,0 +1,63 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "bowl",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:clay"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:mud"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:clay"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:mud"
+          }
+        }
+      ]
+    },
+    "fluid": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "exile_wilderness:rush"
+      }
+    },
+    "dressing_chance": 0.5
+  }
+}

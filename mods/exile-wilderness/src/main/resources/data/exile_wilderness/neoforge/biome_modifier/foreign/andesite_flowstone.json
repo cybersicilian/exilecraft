@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "terralith:cave/andesite_caves",
+  "features": "exile_wilderness:foreign/andesite_flowstone",
+  "step": "underground_decoration"
+}
