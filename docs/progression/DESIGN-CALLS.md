@@ -13326,3 +13326,21 @@ The health lane turned CI green again after the afternoon's landings, with these
   without them.
 - **CI installs NumPy beside Pillow** (`.github/workflows/checks.yml`): `tools/gui/ledger_sprites.py` and
   `recipe_sprites.py` import it, so their `--check` step could not pass without it.
+
+## The rift's life: spill, seal, scar, drift, Acts 8 and 9 (#2377, #2379, 2026-12-11, agent defaults)
+
+1. **The seal is an echo shard used on the rift**, a stand-in for "the act's own verb": the item tag
+   `#exile_frontier:rift_seals` holds `minecraft:echo_shard`, so each act's verb can replace it by data. Sealing
+   consumes one.
+2. **Spill only onto natural ground** (`#exile_frontier:rift_spillable`: dirt, overworld stone, sand, gravel, end
+   stone, snow, clay), within 5 blocks, four tries each random tick, so a base's built blocks never turn. Matter does
+   not spread by itself; only an open rift spills. On close every matter block within 5 turns to inert scar. Both
+   mine like stone and drop themselves; stand-in textures (purpur, tuff) until #1572's look.
+3. **Act 8 and 9 rifts are brief** (a `brief` blockstate): Act 8, the End's outer islands (past 1,000 blocks) once the
+   Dragon has fallen, 1 in 60 a minute; Act 9, the overworld at night with the Dragon down and the Selenarch standing,
+   1 in 90 a minute. They close on 1 in 6 random ticks (minutes), can't be anchored and don't lift the ground.
+4. **The drift (Act 10 rifts only)**: a random tick may lift one loose surface block (`#exile_frontier:rift_drifts`:
+   sand, gravel, dirt) within 6 blocks as a weightless falling block, rising 3 blocks and hanging, at most 6 a rift;
+   it falls home the tick its rift is gone. Drawn as vanilla's falling block until the look pass.
+5. **No catch-up yet** for rifts missed while nobody played; the cap stays open on #2377.
+

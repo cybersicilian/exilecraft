@@ -1,4 +1,6 @@
 {
+  "block.exile_frontier.rift_matter": "Rift Matter",
+  "block.exile_frontier.rift_scar": "Rift Scar",
   "death.exile_frontier.finisher.gleam_consort": "%1$s was digested by %2$s",
   "death.exile_frontier.finisher.escapement": "%1$s was stopped by %2$s",
   "death.exile_frontier.finisher.crucible_wyrm": "%1$s was fired by %2$s",
