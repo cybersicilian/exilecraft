@@ -8,6 +8,8 @@
     "minecraft:farmland",
     "minecraft:dirt_path",
     "minecraft:clay",
-    "minecraft:soul_soil"
+    "minecraft:soul_soil",
+    {"id": "nuclearscience:irradiatedblockgrass", "required": false},
+    {"id": "nuclearscience:irradiatedblocksoil", "required": false}
   ]
 }

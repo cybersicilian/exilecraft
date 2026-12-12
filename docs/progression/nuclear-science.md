@@ -72,10 +72,11 @@ potassium iodide made at the Chemist's lab, iodine dust (kelp ash) and potash in
 
 ## Open ([#2889](https://github.com/cybersicilian/exilecraft/issues/2889))
 
-- Decontamination foam: Nuclear Science gives it no bucket item, so the lab cannot make it; it needs a fluid road
-  (Create's heated mixer, or a bucket) and its reagents (ammonia, potassium chloride) are hidden ChemLib compounds today.
-- The iodine tablet's dose hook in Exile Core (eaten, it cuts the dose taken in `SicknessSources` for a while).
-- Contamination lays irradiated grass, soil and petrified wood past a threshold (code); check nothing of Nuclear
-  Science's own radiation survives `radiationSystemEnabled = false`.
-- Boot check: an FE cable from an Oritech generator feeds each bridged machine, and it runs.
-- Re-run `tools/progression/build.py` so the ledger rows reach `ledger_cuts.json` and the recipe-viewer hide tag.
+- Landed uncompiled (2026-12-12):
+  - Decontamination foam fluid route (`datapacks/exile-progression/data/exile_core/recipe/radiochemistry/decontamination_foam.json`): Create heated mixer turns 500 mB water, potash (`chemlib:potassium_carbonate_dust`), `#c:dusts/sulfur`, and a slime ball into 1,000 mB `nuclearscience:decontaminationfoam`.
+  - Iodine tablet uptake guard (`contamination/IodineGuard`, `#exile_core:iodine_tablets`, `SicknessSources.damping`): eating `nuclearscience:iodinetablet` cuts incoming radiation sickness exposure gain to 35% for 10 minutes (12,000 ticks).
+  - Land contamination ground irradiation (`LandContamination.irradiate`): loaded chunks at contamination >= 10 turn surface grass, soils, and tree logs into Nuclear Science's irradiated grass, soil, and petrified wood; `irradiatedblockgrass`/`soil` join `#exile_core:contamination/topsoil` and `falloutscrubber` joins `#exile_core:contamination/washers`.
+- Remaining (needs build/boot/fresh index):
+  - Compile and run `ContaminationGameTest` (`iodineTabletCutsRadiationDoseGain`, `heavyContaminationIrradiatesGrassSoilAndLogs`).
+  - Boot check: an FE cable from an Oritech generator feeds each bridged machine, and check nothing of Nuclear Science's own radiation survives `radiationSystemEnabled = false`.
+  - Re-run `tools/progression/build.py --index DIR --write` after the next `index_pack.sh` so the ledger rows reach `ledger_cuts.json` and the recipe-viewer hide tag.

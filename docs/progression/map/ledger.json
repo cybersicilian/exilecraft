@@ -21874,7 +21874,7 @@
 ["nuclear","nuclearscience:thorianitedust","Thorianite Dust","item",8,"Chemistry 60; raw thorium leached in sulfuric acid","keep","chemistry","60","",""],
 ["nuclear","nuclearscience:iodinesolution","Iodine Solution","fluid",0,"Not offered","cut","","","","nuclearscience:iodinetablet"],
 ["nuclear","nuclearscience:iodinetablet","Iodine Tablet","item",4,"Chemistry 40; iodine dust (kelp ash) and potash in the tub over a fire","keep","chemistry","40","exile_core:chemists_bench",""],
-["nuclear","nuclearscience:decontaminationfoam","Decontamination Foam","fluid",8,"Chemistry 55; the Chemist's lab and FE power (Act 8)","keep","chemistry","55","exile_core:retort",""],
+["nuclear","nuclearscience:decontaminationfoam","Decontamination Foam","fluid",8,"Chemistry 55; heated Create Mixer (water, potash, sulfur, slime ball)","keep","chemistry","55","create:mechanical_mixer",""],
 ["nuclear","nuclearscience:falloutscrubber","Fallout Scrubber","block",8,"Chemistry 60; FE power","keep","chemistry","60","",""],
 ["nuclear","nuclearscience:irradiatedblockgrass","Irradiated Grass","block",8,"Laid by land contamination","keep","","","",""],
 ["nuclear","nuclearscience:irradiatedblocksoil","Irradiated Soil","block",8,"Laid by land contamination","keep","","","",""],
