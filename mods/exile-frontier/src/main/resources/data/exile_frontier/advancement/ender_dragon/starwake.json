@@ -1,0 +1,32 @@
+{
+  "parent": "exile_frontier:ender_dragon/dragon_falls",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:starwake_crust"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.starwake"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.starwake.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_frontier:starwake_loam|exile_frontier:starwake_crust|exile_frontier:starwake_slate|exile_frontier:starwake_tendril",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

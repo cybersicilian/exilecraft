@@ -108,5 +108,7 @@
   "hbm.nuke.wrong_core": "That core is for the other device.",
   "hbm.nuke.forbidden": "The key won't turn: no crater may fall this close to the world spawn or a Wake Hall.",
   "hbm.nuke.armed": "Armed: 30 seconds. Sneak and turn the key back to disarm.",
-  "hbm.nuke.disarmed": "Disarmed."
+  "hbm.nuke.disarmed": "Disarmed.",
+  "biome.hbm.crater": "Crater",
+  "biome.hbm.crater_ring": "Scorched Ring"
 }

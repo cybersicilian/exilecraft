@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public final class SourSpread {
     /** The Act 8 Seal-broken flag (same flag read by {@link Shardlings} and variant rules). */
-    static final String SEAL_FLAG = "killed/minecraft:ender_dragon";
+    public static final String SEAL_FLAG = "killed/minecraft:ender_dragon";
     /** Spread multiplier once the Seal breaks (problems.json dissonance-front, #3296). */
     static final int SEAL_MULT = 3;
 
@@ -69,7 +69,7 @@ public final class SourSpread {
     }
 
     /** Whether the block shows a face to air or to something that is not a full solid block (a plant, a path). */
-    static boolean exposed(ServerLevel level, BlockPos at) {
+    public static boolean exposed(ServerLevel level, BlockPos at) {
         BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos();
         for (Direction d : Direction.values()) {
             BlockState s = level.getBlockState(n.setWithOffset(at, d));

@@ -19,8 +19,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The crater queue (docs/plans/hbm-port.md § 2.2, "Performance limits"; #2527): one crater in progress per dimension,
  * a second detonation waits its turn, and the work runs on the server thread inside {@link #BUDGET_NANOS} a tick. The
- * queue is saved with the level, so a restart picks a crater up again (it is retraced from the start; what is already
- * gone is air and costs nothing).
+ * queue is saved with the level with each crater's phase and cursor, so a restart picks a crater up where it was past
+ * the carve, and retraces it from the start before that (what is already gone is air and costs nothing; #3401).
  */
 public final class Craters {
     /** Server-thread time a tick the crater may take (5 ms). */
@@ -69,9 +69,12 @@ public final class Craters {
         ArrayDeque<Crater> q = queue(level);   // the first tick loads what a restart left
         if (q.isEmpty()) return;
         Crater head = q.peek();
+        Crater.Phase was = head.phase();
         if (head.work(level, System.nanoTime() + BUDGET_NANOS)) {
             q.poll();
             Saved.of(level).setDirty();
+        } else if (head.phase() != was || head.phase().ordinal() > Crater.Phase.CARVE.ordinal()) {
+            Saved.of(level).setDirty();   // the resume cursor moved (#3401)
         }
     }
 
@@ -92,7 +95,12 @@ public final class Craters {
             for (Tag t : tag.getList("craters", Tag.TAG_COMPOUND)) {
                 CompoundTag c = (CompoundTag) t;
                 UUID owner = c.hasUUID("owner") ? c.getUUID("owner") : null;
-                q.add(new Crater(BlockPos.of(c.getLong("centre")), NukeKind.byId(c.getString("kind")), owner, c.getInt("radius")));
+                Crater.Phase at = Crater.Phase.RAYS;
+                try {
+                    if (c.contains("phase")) at = Crater.Phase.valueOf(c.getString("phase"));
+                } catch (IllegalArgumentException old) { /* an unknown phase retraces */ }
+                q.add(new Crater(BlockPos.of(c.getLong("centre")), NukeKind.byId(c.getString("kind")), owner, c.getInt("radius"),
+                        at, c.getInt("cursor")));
             }
             return new Saved(level);
         }
@@ -108,6 +116,8 @@ public final class Craters {
                     e.putString("kind", c.kind.id());
                     e.putInt("radius", c.radius);
                     if (c.owner != null) e.putUUID("owner", c.owner);
+                    e.putString("phase", c.phase().name());
+                    e.putInt("cursor", c.cursor());
                     list.add(e);
                 }
             }

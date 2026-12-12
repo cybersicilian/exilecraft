@@ -29,14 +29,48 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  */
 public final class FarmPerks {
     public static final String SHAKE = "farming.shake_the_tree", BACKCROSS = "farming.backcross",
-            HAND_POLLINATION = "farming.hand_pollination", TREE_SENSE = "farming.tree_sense", SEED_SAVING = "farming.seed_saving";
-    static final int CROWN = 5, CROWN_UP = 12, SHAKE_EVERY = 20;
+            HAND_POLLINATION = "farming.hand_pollination", TREE_SENSE = "farming.tree_sense",
+            SEED_SAVING = "farming.seed_saving", COVER_CROPS = "farming.cover_crops",
+            MUTATION_SENSE = "farming.mutation_sense";
+    static final int CROWN = 5, CROWN_UP = 12, SHAKE_EVERY = 20, COVER_REACH = 32;
+    /** Nitrogen restored per growth step for a cover crop tended by a holder of {@link #COVER_CROPS}. */
+    static final double COVER_NITROGEN_FLOOR = 0.05;
 
     private FarmPerks() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(FarmPerks::onStrike);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onTouch);
+    }
+
+    /**
+     * Cover Crops (#1818): when a nitrogen-fixing legume or clover crop grows near a farmer holding
+     * {@link #COVER_CROPS}, it puts back double its usual nitrogen (or at least {@value #COVER_NITROGEN_FLOOR}).
+     */
+    public static com.cybersicilian.exile.rules.SoilNutrients coverCropNitrogen(
+            ServerLevel level, BlockPos pos, BlockState state, com.cybersicilian.exile.rules.SoilNutrients gives) {
+        boolean legume = gives.nitrogen() > 0 || isCoverCrop(state);
+        if (!legume) return gives;
+        double r2 = (double) COVER_REACH * COVER_REACH;
+        boolean tended = false;
+        for (ServerPlayer p : level.players()) {
+            if (NicheActs.real(p) && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= r2
+                    && ExileSkills.has(p, COVER_CROPS)) {
+                tended = true;
+                break;
+            }
+        }
+        if (!tended) return gives;
+        double boosted = Math.min(1.0, Math.max(gives.nitrogen() * 2.0, COVER_NITROGEN_FLOOR));
+        return new com.cybersicilian.exile.rules.SoilNutrients(boosted, gives.phosphorus(), gives.potassium());
+    }
+
+    /** Recognizes clover, bean, pea, soy, lentil, alfalfa and peanut cover crops by block registry path. */
+    static boolean isCoverCrop(BlockState state) {
+        String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+        return path.contains("clover") || path.contains("bean") || path.contains("pea")
+                || path.contains("soy") || path.contains("lentil") || path.contains("alfalfa")
+                || path.contains("peanut");
     }
 
     /** Tree Sense: a bare-handed touch on a trunk reads its crown's ripest fruit. */

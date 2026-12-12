@@ -103,7 +103,7 @@
       "notes": "Place: the Obsidian Flows (Outlands, #1663), docs/biomes.md, #2289."
     },
     "8": {
-      "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter.",
+      "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, asteroid missions that bring back space matter, and the alien Starwake spreading from Second Starfall craters after the Dragon falls.",
       "materials": [],
       "gate": "The Ender Dragon (Act 8): Hardmode",
       "by": [
@@ -111,10 +111,11 @@
         "betterendisland:end_island",
         "nullscape:outer_end",
         "mes:end_structures",
-        "celestech:space"
+        "celestech:space",
+        "exile_frontier:starwake"
       ],
       "status": "built",
-      "notes": "Place: Titan's Rest (Outlands, #1663), docs/biomes.md, #2289."
+      "notes": "Place: Titan's Rest (Outlands, #1663), docs/biomes.md, #2289. Counter-biome: the Starwake (#2288) spreads from Second Starfall craters, beats the Dissonance on contact and is steered by the Harmonizer."
     },
     "9": {
       "verb": "Land on the Moon: orbit and the Moon's seven biomes, reached by rocket.",

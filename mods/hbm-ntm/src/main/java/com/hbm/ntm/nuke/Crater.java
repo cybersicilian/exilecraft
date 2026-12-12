@@ -1,6 +1,19 @@
 package com.hbm.ntm.nuke;
 
 import com.hbm.ntm.api.ContaminationSink;
+import com.hbm.ntm.HbmNtm;
+import com.hbm.ntm.api.Wind;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.Vec3;
 import com.hbm.ntm.api.StrikeGuard;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
@@ -31,7 +44,15 @@ final class Crater {
     /** Contamination units at ground zero before falloff. */
     static final double FALLOUT_AT_ZERO = 400;
 
-    enum Phase { RAYS, CARVE, SCORCH, FALLOUT, DONE }
+    enum Phase { RAYS, CARVE, SCORCH, FALLOUT, PLUME, BIOMES, DONE }
+
+    /** The crater biomes written over the crater (inside the radius) and the scorched ring (to 1.5 radii). */
+    static final ResourceKey<Biome> INNER = ResourceKey.create(Registries.BIOME, HbmNtm.id("crater")),
+            RING = ResourceKey.create(Registries.BIOME, HbmNtm.id("crater_ring"));
+    /** How far downwind the plume runs, in radii past the crater. */
+    static final double PLUME_RADII = 3;
+    /** The plume's fallout at its root, as a share of ground zero's. */
+    static final double PLUME_SHARE = 0.4;
 
     final BlockPos centre;
     final NukeKind kind;
@@ -45,6 +66,8 @@ final class Crater {
     private final LongOpenHashSet queued = new LongOpenHashSet();
     private int scorchX, scorchZ;
     private int falloutX, falloutZ;
+    private int plumeStep;
+    private int biomeX;
 
     Crater(BlockPos centre, NukeKind kind, @Nullable UUID owner, int radius) {
         this.centre = centre.immutable();
@@ -56,6 +79,35 @@ final class Crater {
         this.scorchX = this.scorchZ = -reach;
         int fall = chunks(radius * 3);
         this.falloutX = this.falloutZ = -fall;
+        this.biomeX = -chunks(radius * 1.5);
+    }
+
+    /**
+     * A crater picked up after a restart (#3401): past the carve it resumes at its saved phase and cursor; in the rays
+     * or the carve it retraces from the start, which is deterministic and costs nothing where the blocks are gone.
+     */
+    Crater(BlockPos centre, NukeKind kind, @Nullable UUID owner, int radius, Phase at, int cursor) {
+        this(centre, kind, owner, radius);
+        if (at.ordinal() <= Phase.CARVE.ordinal()) return;
+        phase = at;
+        switch (at) {
+            case SCORCH -> scorchX = cursor;
+            case FALLOUT -> falloutX = cursor;
+            case PLUME -> plumeStep = cursor;
+            case BIOMES -> biomeX = cursor;
+            default -> { }
+        }
+    }
+
+    /** The saved cursor of the phase it is in (see the resuming constructor). */
+    int cursor() {
+        return switch (phase) {
+            case SCORCH -> scorchX;
+            case FALLOUT -> falloutX;
+            case PLUME -> plumeStep;
+            case BIOMES -> biomeX;
+            default -> 0;
+        };
     }
 
     Phase phase() { return phase; }
@@ -69,7 +121,9 @@ final class Crater {
                 case RAYS -> { if (!castSome(level, deadline)) phase = Phase.CARVE; }
                 case CARVE -> { if (!carveChunk(level)) phase = Phase.SCORCH; }
                 case SCORCH -> { if (!scorchRow(level)) phase = Phase.FALLOUT; }
-                case FALLOUT -> { if (!falloutRow(level)) phase = Phase.DONE; }
+                case FALLOUT -> { if (!falloutRow(level)) phase = Phase.PLUME; }
+                case PLUME -> { if (!plumeStep(level)) phase = Phase.BIOMES; }
+                case BIOMES -> { if (!biomeRow(level)) phase = Phase.DONE; }
                 default -> { }
             }
         }
@@ -171,6 +225,58 @@ final class Crater {
             if (amount > 0) sink.contaminate(level, at, ContaminationSink.Kind.FALLOUT, amount);
         }
         falloutX++;
+        return true;
+    }
+
+    /**
+     * One step of the downwind plume (#3401): from the crater's edge out {@link #PLUME_RADII} radii along the wind, a
+     * band three chunks wide takes fallout falling off with distance. Still air leaves no plume.
+     */
+    private boolean plumeStep(ServerLevel level) {
+        Vec3 w = Wind.get().at(level, centre);
+        double len = Math.sqrt(w.x * w.x + w.z * w.z);
+        int steps = chunks(radius * PLUME_RADII);
+        if (len < 1e-4 || plumeStep >= steps) return false;
+        double ux = w.x / len, uz = w.z / len;
+        double along = radius + plumeStep * 16.0 + 8, span = radius * PLUME_RADII;
+        double fall = 1 - (along - radius) / span;
+        ContaminationSink sink = ContaminationSink.get();
+        StrikeGuard guard = StrikeGuard.get();
+        for (int side = -1; side <= 1; side++) {
+            BlockPos at = BlockPos.containing(centre.getX() + ux * along - uz * side * 16, centre.getY(), centre.getZ() + uz * along + ux * side * 16);
+            double amount = FALLOUT_AT_ZERO * kind.fallout * PLUME_SHARE * fall * fall * guard.falloutShare(level, at, owner);
+            if (amount > 0) sink.contaminate(level, at, ContaminationSink.Kind.FALLOUT, amount);
+        }
+        plumeStep++;
+        return true;
+    }
+
+    /**
+     * One row of chunks of the crater biomes (#3401): {@link #INNER} inside the radius, {@link #RING} out to 1.5 radii,
+     * written once per chunk at the end, as {@code /fillbiome} does, and sent to the clients that have the chunk.
+     * Shielded ground keeps its biome only where a whole chunk is claimed; a claim inside a chunk shares it.
+     */
+    private boolean biomeRow(ServerLevel level) {
+        int reach = chunks(radius * 1.5);
+        if (biomeX > reach) return false;
+        Registry<Biome> biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
+        Optional<Holder.Reference<Biome>> inner = biomes.getHolder(INNER), ring = biomes.getHolder(RING);
+        if (inner.isEmpty() || ring.isEmpty()) return false;
+        double r2 = (double) radius * radius, o2 = r2 * 2.25;
+        int cx = centre.getX() >> 4, cz = centre.getZ() >> 4;
+        List<ChunkAccess> touched = new ArrayList<>();
+        for (int dz = -reach; dz <= reach; dz++) {
+            LevelChunk chunk = level.getChunkSource().getChunkNow(cx + biomeX, cz + dz);
+            if (chunk == null) continue;
+            chunk.fillBiomesFromNoise((qx, qy, qz, sampler) -> {
+                double dx = (qx << 2) + 2 - centre.getX(), dzz = (qz << 2) + 2 - centre.getZ(), d2 = dx * dx + dzz * dzz;
+                return d2 < r2 ? inner.get() : d2 < o2 ? ring.get() : chunk.getNoiseBiome(qx, qy, qz);
+            }, level.getChunkSource().randomState().sampler());
+            chunk.setUnsaved(true);
+            touched.add(chunk);
+        }
+        if (!touched.isEmpty()) level.getChunkSource().chunkMap.resendBiomesForChunks(touched);
+        biomeX++;
         return true;
     }
 }

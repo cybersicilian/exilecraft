@@ -15,27 +15,35 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.BrushItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Digging's perks (#2421):
+ * Digging's perks (#2421, #1821):
  * <ul>
  *   <li><b>Backfill</b>: the last 64 blocks you dug with a shovel are remembered; hit the floor of one of those holes
  *       with a shovel and every remembered hole within 4 blocks that still stands open fills back as it was.</li>
  *   <li><b>Sinkhole</b>: crouch three times within a second and a half, and the two shovel-soft blocks (dirt, sand,
  *       gravel and the like) under the foe you look at, within 12 blocks, give way; once every five seconds.</li>
+ *   <li><b>Steady Brush</b>: a brush never breaks a find — breaking a suspicious block while holding a brush
+ *       delivers its buried item intact, and the brush never snaps mid-brush.</li>
  * </ul>
  */
 public final class DigPerks {
-    public static final String BACKFILL = "digging.backfill", SINKHOLE = "digging.sinkhole";
+    public static final String BACKFILL = "digging.backfill", SINKHOLE = "digging.sinkhole",
+            STEADY_BRUSH = "digging.steady_brush";
     static final int REMEMBER = 64, STAMPS = 3, STAMP_WINDOW = 30, SINK_EVERY = 100;
     static final double FILL_REACH = 4, SINK_REACH = 12;
 
@@ -52,10 +60,33 @@ public final class DigPerks {
         NeoForge.EVENT_BUS.addListener(DigPerks::onBreak);
         NeoForge.EVENT_BUS.addListener(DigPerks::onHit);
         NeoForge.EVENT_BUS.addListener(DigPerks::onTick);
+        NeoForge.EVENT_BUS.addListener(DigPerks::onBrushTick);
+    }
+
+    /** Steady Brush: keep a brush from snapping on its last point of wear while brushing. */
+    private static void onBrushTick(LivingEntityUseItemEvent.Tick e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getItem().getItem() instanceof BrushItem)
+                || !ExileSkills.has(p, STEADY_BRUSH) || !NicheActs.real(p)) return;
+        ItemStack brush = e.getItem();
+        if (brush.isDamageableItem() && brush.getDamageValue() >= brush.getMaxDamage() - 1) {
+            brush.setDamageValue(Math.max(0, brush.getMaxDamage() - 2));
+        }
     }
 
     private static void onBreak(BlockEvent.BreakEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !(p.getMainHandItem().getItem() instanceof ShovelItem)
+        if (!(e.getPlayer() instanceof ServerPlayer p)) return;
+        if (e.getLevel() instanceof ServerLevel sl && sl.getBlockEntity(e.getPos()) instanceof BrushableBlockEntity brushable
+                && (p.getMainHandItem().getItem() instanceof BrushItem || p.getOffhandItem().getItem() instanceof BrushItem)
+                && ExileSkills.has(p, STEADY_BRUSH) && NicheActs.real(p)) {
+            brushable.unpackLootTable(p);
+            ItemStack find = brushable.getItem().copy();
+            if (!find.isEmpty()) {
+                Block.popResource(sl, e.getPos(), find);
+                sl.playSound(null, e.getPos(), SoundEvents.BRUSH_SAND_COMPLETED, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+            return;
+        }
+        if (!(p.getMainHandItem().getItem() instanceof ShovelItem)
                 || !e.getState().is(BlockTags.MINEABLE_WITH_SHOVEL) || !ExileSkills.has(p, BACKFILL)) return;
         Deque<Dug> dug = DUG.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
         dug.addFirst(new Dug(p.level().dimension(), e.getPos().immutable(), e.getState()));

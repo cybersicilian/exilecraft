@@ -87,5 +87,10 @@
   "exile_genomics.allele.coat.plain": "Plain",
   "exile_genomics.allele.coat.dappled": "Dappled",
   "exile_genomics.allele.coat.dark": "Dark",
-  "exile_genomics.hint.process.seed_library": "Use a seed or a seed packet on it to file it, or sneak-use it with an empty hand to file every seed you carry. Use it with an empty hand to raise its board and take a packet of any line. Broken, it gives everything back as packets."
+  "exile_genomics.hint.process.seed_library": "Use a seed or a seed packet on it to file it, or sneak-use it with an empty hand to file every seed you carry. Use it with an empty hand to raise its board and take a packet of any line. Broken, it gives everything back as packets.",
+  "exile_genomics.pedigree.header": "Pedigree (Generation %s)",
+  "exile_genomics.pedigree.parents": "Dam: %s · Sire: %s",
+  "exile_genomics.pedigree.grandparents": "Grandparents: %s",
+  "exile_genomics.pedigree.great_grandparents": "Great-Grandparents: %s",
+  "exile_genomics.pedigree.wild_blood": "Wild Blood: infused wild trait"
 }

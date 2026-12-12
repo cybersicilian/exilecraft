@@ -1,8 +1,12 @@
 {
-  "_comment": "What sour ground turns back into when a Harmonizer tunes it (#3005, #3003). Ground in #exile_core:dissonant_ground with no entry tunes back to dirt.",
+  "_comment": "What sour and Starwake ground turns back into when a Harmonizer tunes it (#3005, #3003, #2288). Ground in #exile_core:dissonant_ground or #exile_core:starwake_ground with no entry tunes back to dirt.",
   "values": {
     "exile_frontier:sour_soil": "minecraft:dirt",
     "exile_frontier:sour_turf": "minecraft:grass_block",
-    "exile_frontier:sour_stone": "minecraft:stone"
+    "exile_frontier:sour_stone": "minecraft:stone",
+    "exile_frontier:starwake_loam": "minecraft:dirt",
+    "exile_frontier:starwake_crust": "minecraft:grass_block",
+    "exile_frontier:starwake_slate": "minecraft:stone",
+    "exile_frontier:starwake_tendril": "minecraft:air"
   }
 }

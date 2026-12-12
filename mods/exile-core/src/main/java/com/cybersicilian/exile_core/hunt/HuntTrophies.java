@@ -58,6 +58,10 @@ public final class HuntTrophies {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> TROPHY =
             COMPONENTS.registerComponentType("trophy",
                     b -> b.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
+    /** The scored quality of a hunt trophy (#1818, {@code hunting.trophy_score}); kept on the item and block entity. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TROPHY_SCORE =
+            COMPONENTS.registerComponentType("trophy_score",
+                    b -> b.persistent(Codec.INT).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
 
     private static final Codec<HuntTally> TALLY_CODEC =
             Codec.unboundedMap(Codec.STRING, Codec.INT).xmap(HuntTally::of, HuntTally::counts);
@@ -105,6 +109,19 @@ public final class HuntTrophies {
         return be == null ? Optional.empty() : Optional.ofNullable(be.components().get(TROPHY.get()));
     }
 
+    /** The recorded trophy score on an item stack, or 0 when unscored. */
+    public static int score(ItemStack stack) {
+        Integer v = stack.get(TROPHY_SCORE.get());
+        return v == null ? 0 : v;
+    }
+
+    /** The recorded trophy score on a mounted block entity, or 0 when unscored. */
+    public static int score(@Nullable BlockEntity be) {
+        if (be == null) return 0;
+        Integer v = be.components().get(TROPHY_SCORE.get());
+        return v == null ? 0 : v;
+    }
+
     /** Whether a trophy in this block keeps its species from spawning in town (most do; see {@link #NO_WARD}). */
     public static boolean wards(BlockState state) {
         return !state.is(NO_WARD);
@@ -132,11 +149,17 @@ public final class HuntTrophies {
         return be == null || !(TrophyStands.held(be).getItem() instanceof BlockItem b) || wards(b.getBlock().defaultBlockState());
     }
 
-    /** The trophy for a killed creature, stamped with its species. */
+    /** The trophy for a killed creature, stamped with its species and computed score. */
     public static ItemStack trophyFor(LivingEntity victim) {
+        return trophyFor(victim, 0);
+    }
+
+    /** The trophy for a killed creature at a given species kill count, stamped with species and score. */
+    public static ItemStack trophyFor(LivingEntity victim, int kills) {
         ItemStack stack = head(victim);
         if (stack.isEmpty()) stack = HuntBanners.banner(victim.registryAccess(), victim.getType());
         stack.set(TROPHY.get(), BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()));
+        stack.set(TROPHY_SCORE.get(), com.cybersicilian.exile_core.skills.HuntingPerks.trophyScore(victim, kills));
         return stack;
     }
 
@@ -147,20 +170,22 @@ public final class HuntTrophies {
     }
 
     /**
-     * Counts a player's kill. On every 50th kill of the species its trophy drops at the body, for the killer alone to
-     * pick up, and a cue shows the trophy. Returns the dropped trophy, or null when this kill earned none.
+     * Counts a player's kill. On every 50th kill of the species (or earlier when dressed with a knife under
+     * {@code hunting.mount}), its scored trophy drops at the body, for the killer alone to pick up, and a cue shows
+     * the trophy. Returns the dropped trophy, or null when this kill earned none.
      */
     @Nullable
     public static ItemEntity recordKill(ServerPlayer player, LivingEntity victim) {
         HuntTally tally = player.getData(KILLS);
         String species = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
-        if (!tally.addAndEarns(species)) return null;
-        ItemEntity drop = victim.spawnAtLocation(trophyFor(victim));
+        int kills = tally.add(species);
+        if (!HuntTally.earnsTrophy(kills) && !com.cybersicilian.exile_core.skills.HuntingPerks.mounts(player, kills)) {
+            return null;
+        }
+        ItemEntity drop = victim.spawnAtLocation(trophyFor(victim, kills));
         if (drop != null) {
             drop.setTarget(player.getUUID());
             drop.setExtendedLifetime();
-        }
-        if (drop != null) {
             Cue.show(player, victim.blockPosition(), drop.getItem());
             Cue.done(player.serverLevel(), victim.blockPosition());
         }

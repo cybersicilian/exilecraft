@@ -33,19 +33,20 @@ research), `mods/exile-compat/.../manifold` (Create belts and labs into the engi
 | 4 | Research on the engine (#1145): lab, eight kits, 78 technologies, unlocks as world patterns, a Ledger research page | Landed uncompiled (b3631033, 9d1f7732, 5d9c400e). Open: #3257 unload stop and #3256 page (Antigravity), #3255 sprites (art), #3258 big batch (Ian's call) |
 | 5 | Wiring replaces redstone (#2498): each `hook` row built, cut or merged | Open, epic. Slice 1, the signal layer, landed uncompiled (#3382: signal wires in four colours, `WireSignals`, redstone as carrier, `SignalWireGameTest`); S2, actuators and timers, landed uncompiled (#3388: `Actuators`, `ActuatedBlock`, `TimerBlock`, `ActuatorGameTest`); S3 logic gates #3408 and S4 the hook rows (#2498) remain; signal wire art #3387. The switched mirror (#1346) is built and waits on its GameTest |
 | 6 | The engine's tests pass so jars build with tests: `buildMods` without `-x test` | #3213 (Antigravity row) |
-| 7 | Nuclear: HBM slices 1-4 landed; slices 5-8 decided and built or cut; Nuclear Science wired as radiochemistry | Slices 1-4 landed. Ian ruled 2026-12-11 to build slices 5-8. Slice 5a, the crater engine and `StrikeGuard`, landed uncompiled; 5b, the gun-type and implosion bombs with arming, countdown, siren and mushroom cloud, landed uncompiled (#3400); 5c's pack guard landed uncompiled (Exile Core `strike/`: claims stand as islands, a tenth of the fallout, `nukes.claims`, war lifts it, the strike record and the law; Commons towns and outposts, Frontier ziggurats); the port's plume, crater biomes, resume cursor and benchmark remain on #3401; slices 6-8 #2528-#2530 (agents); #2889 (Antigravity row) |
+| 7 | Nuclear: HBM slices 1-4 landed; slices 5-8 decided and built or cut; Nuclear Science wired as radiochemistry | Slices 1-4 landed. Ian ruled 2026-12-11 to build slices 5-8. Slice 5a, the crater engine and `StrikeGuard`, landed uncompiled; 5b, the gun-type and implosion bombs with arming, countdown, siren and mushroom cloud, landed uncompiled (#3400); 5c's pack guard landed uncompiled (Exile Core `strike/`: claims stand as islands, a tenth of the fallout, `nukes.claims`, war lifts it, the strike record and the law; Commons towns and outposts, Frontier ziggurats); the port's downwind plume, crater biomes, resume cursor and benchmark GameTest landed too (#3401 closed); left #3412 (Tremorzilla egg, sky tint, run the benchmark); slices 6-8 #2528-#2530 (agents); #2889 (Antigravity row) |
 | 8 | Seen in game: Oritech fork in the pack, `ManifoldResearchGameTest`, `LaserGridGameTest`, Steam 'n' Rails and pantographs | Ian's build: #267, #1145, #1346, #3219 |
 | 9 | Art: formed models, Oritech retexture and role marks, coal burner look, kit sprites | Art after Dec 15: #3210, #268, #2971, #917, #3255 |
 | 10 | Docs current: this page, the design calls and plans above | This page 2026-12-11 |
 
 ## Status
 
-2026-12-11, second pass: about 53% before, about 58% after. Landed uncompiled and pushed: wiring S1, signal wires
-(8490fbda, #3382 closed); the pylon arm as IE's frame (97678372, #3370 closed); factory ports meet Create's funnels,
-chutes and arms (64d82081, #2369); HBM slice 5a, the crater engine (b21f1c14, #2527). Nothing of this has been compiled
-or seen in game. Agent work left: wiring S2 #3388, MineTorio robots at Create depots #3399, HBM 5b devices #3400 and 5c
-guard, plume and benchmark #3401, slices 6-8 #2528-#2530. Art: signal wire look #3387. The rest waits on Ian's build,
-art, or the Antigravity rows.
+2026-12-11, third pass: about 58% before, about 62% after. Landed uncompiled and pushed: wiring S2, actuators and
+timers (309dd775, #3388 closed; S3 logic gates filed as #3408); HBM 5b, the two bombs (2d5edac9, #3400 closed); HBM 5c,
+Exile Core's strike guard (a8f9ca33) and the port's plume, crater biomes, resume and benchmark (9208417a, #3401
+closed; follow-ups #3412). Nothing of this has been compiled or seen in game. Agent work left: MineTorio robots at
+Create depots #3399 (mixins; read the decompiled `LogisticRobotEntity` first), wiring S3 #3408, HBM slices 6-8
+#2528-#2530, #3412. Art: signal wire, actuator and timer look #3387; the bombs and cores borrow vanilla textures. The
+rest waits on Ian's build, art, or the Antigravity rows.
 
 ## Ian's calls in this system
 
