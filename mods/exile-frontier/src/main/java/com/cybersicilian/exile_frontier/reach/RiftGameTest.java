@@ -42,6 +42,16 @@ public final class RiftGameTest {
         helper.succeed();
     }
 
+    /** The catch-up (#2377): nothing for no time away, the expected count for a short absence, never past the cap. */
+    @GameTest(template = "empty", batch = "rift")
+    public static void riftCatchUpIsCapped(GameTestHelper helper) {
+        RandomSource random = RandomSource.create(2377L);
+        helper.assertTrue(RiftCatchUp.owed(0, random) == 0, "a player never away is owed rifts");
+        helper.assertTrue(RiftCatchUp.owed(RiftEruptions.CHANCE_IN * 2L, random) == 2, "two chances' time isn't two rifts");
+        helper.assertTrue(RiftCatchUp.owed(60L * 24 * 30, random) == RiftCatchUp.MOST, "a month away passes the cap");
+        helper.succeed();
+    }
+
     private static int count(ServerLevel level, BlockPos rift, net.minecraft.world.level.block.Block block) {
         int r = RiftBlock.SPILL, n = 0;
         for (BlockPos p : BlockPos.betweenClosed(rift.offset(-r, -1, -r), rift.offset(r, -1, r))) {

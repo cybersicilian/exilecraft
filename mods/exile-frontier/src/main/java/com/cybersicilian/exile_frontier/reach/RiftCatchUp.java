@@ -19,16 +19,21 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * back to an Act 10 world, the rifts that would have opened round them while they were away (one chance in
  * {@link RiftEruptions#CHANCE_IN} a real minute) open now, at most {@link #MOST}, so nobody comes home to a ruined base.
  * Each has stood a while, so it has spilled {@link #SPILLS} times already. They open one every {@link #EVERY} ticks after
- * login, once the ground round the player has loaded. The time away is the wall clock between logging out and in.
+ * login, once the ground round the player has loaded; a player whose ground keeps refusing them (a ward, a built-up
+ * base) lets one go after {@link #MISSES} tries in a row. The time away is the wall clock between logging out and in,
+ * since a single-player world's own clock stops while nobody plays.
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID)
 public final class RiftCatchUp {
-    static final String LEFT = "exile_frontier.rift_left", OWED = "exile_frontier.rifts_owed";
+    static final String LEFT = "exile_frontier.rift_left", OWED = "exile_frontier.rifts_owed",
+            MISSED = "exile_frontier.rift_misses";
     /** The most rifts one return can open. */
     static final int MOST = 3;
     /** Spill passes a caught-up rift has already made. */
     static final int SPILLS = 12;
     static final int EVERY = 100;
+    /** Spots in a row that won't take a rift (warded, built on, unloaded) before one owed rift is let go. */
+    static final int MISSES = 12;
     static final long MINUTE_MS = 60_000L;
 
     private RiftCatchUp() {}
@@ -66,8 +71,15 @@ public final class RiftCatchUp {
         ServerLevel level = player.serverLevel();
         if (owed <= 0 || level.dimension() != Level.OVERWORLD) return;
         BlockPos at = RiftEruptions.open(level, player, level.getRandom(), false);
-        if (at == null) return;   // that spot wouldn't take one; try again next time
-        for (int i = 0; i < SPILLS; i++) RiftBlock.spill(level, at, level.getRandom());
+        if (at == null) {         // that spot wouldn't take one; try again, and after enough tries let it go
+            int misses = data.getInt(MISSED) + 1;
+            if (misses < MISSES) {
+                data.putInt(MISSED, misses);
+                return;
+            }
+        }
+        data.remove(MISSED);
+        if (at != null) for (int i = 0; i < SPILLS; i++) RiftBlock.spill(level, at, level.getRandom());
         if (owed > 1) data.putInt(OWED, owed - 1);
         else data.remove(OWED);
     }
