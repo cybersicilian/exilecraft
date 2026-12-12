@@ -11,7 +11,7 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 
 ## Still owed (issues)
 
-- #3392 The four Act 10 Reaches (Glassmelt, Long Noon, Stillwork, Strikefields) have ore and mobs only: each needs its set pieces.
+- #3392 The four Act 10 Reaches (Glassmelt, Long Noon, Stillwork, Strikefields): set pieces, Strikefields features/fulgurium ore, and four Lens tours added (`mods/exile-frontier/tools/gen_reach_setpieces.py`), pending Lens boot check.
 - #3393 The Welkin and Sky Isle need flora of their own.
 - #3394 Sargasso and Trench need a reason to go there.
 - #3395 Verdigris Wilds needs a native creature or its shrine's verb.
@@ -24,10 +24,10 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 | `exile_frontier:dissonance` | Settling (Act 2) | strong | some | strong | Rebuilt 2026-12-11 (#3358): glassed trees, spires, rifts, swell vents, tuning posts, ringing ground, own sound. |
 | `exile_frontier:scintillant_sands` | Frontier | strong | some | strong | Keep: violet dunes, glimmer crystals, eternal twilight, the ziggurat. |
 | `exile_frontier:verdigris_wilds` | Frontier | strong | thin | some | Keep the look (moss floor, azalea groves, verdigris boulders). Owed: a native creature or the Mossback shrine's verb (#3395). |
-| `exile_frontier:glassmelt` | Act 10 Reach | thin | strong | some | Bland: ore and mobs only, no features. Needs its glass crust, magma vents and heat set pieces (#3392). Air added (ash, nether additions). |
-| `exile_frontier:long_noon` | Act 10 Reach | thin | strong | some | Bland: ore and mobs only. Needs the mirror fields and prism spires (#3392). Air added (light motes). |
-| `exile_frontier:stillwork` | Act 10 Reach | thin | strong | some | Bland: ore and mobs only. Needs the stopped clockwork set pieces (#3392). Air added (brass motes). |
-| `exile_frontier:strikefields` | Act 10 Reach | thin | strong | some | Bland: no features at all. Needs coil spires and strike-glass (#3392). Air added (sparks). |
+| `exile_frontier:glassmelt` | Act 10 Reach | strong | strong | some | Set pieces (#3392): magma vents, tinted-glass slag bowls, crucible arches, plus ash air and Lens tour (`reach-glassmelt`). Pending Lens boot check. |
+| `exile_frontier:long_noon` | Act 10 Reach | strong | strong | some | Set pieces (#3392): calcite-quartz prism spires, terraced mirror fields, sun arches, plus light motes and Lens tour (`reach-long-noon`). Pending Lens boot check. |
+| `exile_frontier:stillwork` | Act 10 Reach | strong | strong | some | Set pieces (#3392): cogwheel clockwork rings, pendulum arches, brass-and-copper columns, plus brass motes and Lens tour (`reach-stillwork`). Pending Lens boot check. |
+| `exile_frontier:strikefields` | Act 10 Reach | strong | strong | some | Features enabled + `fulgurium_ore` + coil spires, strike-glass boulders, arc craters (#3392), plus sparks and Lens tour (`reach-strikefields`). Pending Lens boot check. |
 | `exile_wilderness:grove_of_einhar` | Wake (spawn) | some | some | strong | Keep: the first hour's gathering place; stools, apple oaks. |
 | `exile_wilderness:sedgemere` | Wake | some | some | strong | Keep. Rush beds and pools; seed-fluff added. |
 | `exile_wilderness:chalk_downs` | Wake | strong | thin | strong | Keep: chalk scars and flint. Chalk dust added. |

@@ -15,7 +15,24 @@
     }
   },
   "carvers": {},
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "exile_frontier:fulgurium_ore"
+    ],
+    [],
+    [],
+    [
+      "exile_frontier:strikefields_coil_spire",
+      "exile_frontier:strikefields_strike_glass",
+      "exile_frontier:strikefields_arc_crater"
+    ]
+  ],
   "spawners": {
     "creature": [
       {
