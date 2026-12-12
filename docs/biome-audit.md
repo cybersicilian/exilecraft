@@ -199,3 +199,10 @@ Every Exile Wilderness land biome that scored `S=0` in `docs/biome-audit-all.md`
 - **`aether:skyroot_grove`**: `grove_fallen_skyroot`, `grove_mossy_boulders`, and `grove_icestone_vein` (D≥1, F≥1).
 - **`aether:skyroot_woodland`**: `woodland_berry_thicket`, `woodland_golden_windfall`, and `woodland_zanite_deposit` (D≥1, F≥1).
 - **`aether:skyroot_forest`**: `forest_holystone_arch`, `forest_cloud_pillars`, and `forest_gravitite_ore` (D≥1, F≥1).
+
+## End and Moon biomes given set pieces and Act 8/9 resources (#3405, 2026-12-12)
+
+`mods/exile-wilderness/tools/gen_end_moon_biomes.py` writes 35 `exile_wilderness:landform` features and `mod_loaded`-guarded biome modifiers (105 JSONs) under `exile_wilderness:{end,moon}/` so every End (all 8) and Moon (all 7) biome scores at least `D≥1` and `F≥1`:
+
+- **End (`exile_wilderness:end/`):** `the_end` (obsidian ring, end cairns, crystal vein), `end_barrens` (ventifacts, fracture bowl, enderite vein), `end_midlands` (purpur arch, chorus mounds, enderite ore), `small_end_islands` (shatter arch, star deposit), `end_highlands` (enderite deposit), `nullscape:void_barrens` (drifting debris, shattered arch, obsidian vein), `nullscape:crystal_peaks` (crystal spires, harvestable amethyst geode).
+- **Moon (`exile_wilderness:moon/`, `mod_loaded: rocketnautics`):** `lunar_maria` (impact glass bowl, basalt ridges, titanium deposit), `lunar_highlands` (old lander wreckage, anorthosite vein), `lunar_megaregolith` (ejecta ring, boulder field, titanium ore), `lunar_aged_chasm` (terraces, arches, titanium vein), `lunar_basalt_chasm` (cooled vents, basalt columns, iron/titanium deposit), `lunar_aged_spikes` (talus boulders, quartz/titanium vein), `lunar_basalt_spikes` (glass cones, titanium vein).

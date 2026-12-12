@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:end_barrens",
+  "features": "exile_wilderness:end/barrens_ventifacts",
+  "step": "local_modifications"
+}

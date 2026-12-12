@@ -1,0 +1,46 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "boulders",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:blackstone"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:obsidian"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:end_stone_bricks"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:crying_obsidian"
+      }
+    },
+    "inner_chance": 0.18
+  }
+}

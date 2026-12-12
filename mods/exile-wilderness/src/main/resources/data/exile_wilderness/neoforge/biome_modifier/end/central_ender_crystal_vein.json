@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:the_end",
+  "features": "exile_wilderness:end/central_ender_crystal_vein",
+  "step": "local_modifications"
+}
