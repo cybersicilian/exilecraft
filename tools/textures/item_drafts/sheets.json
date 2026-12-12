@@ -1819,5 +1819,16 @@
     {"exile_core:gui/room_emblem/press_house": ["bellbronze", "ash"]},
     {"exile_core:gui/room_emblem/mess_hall": ["ash", "marble"]},
     {"exile_core:gui/room_emblem/fishers_hut": ["tallow", "rope"]}
+  ]},
+  "standins_10": {"grid": [5, 4], "cells": [
+    {"exile_tinkers:item/riot_round": ["sunwort", "deepslate", "bee_fuzz"]},
+    {"exile_tinkers:item/aqua_round": ["banana", "platinum", "sunwort", "bee_fuzz"]},
+    {"exile_tinkers:item/vorpal": ["ash", "ruby_lens"]},
+    {"exile_tinkers:item/gutshot_straight": ["sunwort", "bee_fuzz", "beaten_gold"]},
+    {"exile_tinkers:item/killing_tally": ["parchment", "horn"]},
+    {"exile_tinkers:item/target_lock": ["bee_fuzz", "starfish_red", "sunwort"]},
+    {"exile_tinkers:item/heal_clip": ["banana", "ash", "caterpillar_green", "sunwort"]},
+    {"exile_tinkers:item/subsistence": ["sunwort", "beaten_gold", "bee_fuzz"]},
+    {"exile_tinkers:item/tongs": ["ash", "deepslate"]}
   ]}
 }
