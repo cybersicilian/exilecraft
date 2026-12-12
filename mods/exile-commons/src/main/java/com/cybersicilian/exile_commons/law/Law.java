@@ -62,6 +62,12 @@ public final class Law {
         public Optional<Component> ownerName(ServerLevel level, UUID owner) {
             return Ownership.name(level, owner);
         }
+
+        @Override
+        public void lifted(ServerLevel level, BlockPos pos, net.minecraft.server.level.ServerPlayer by,
+                           ItemStack stack) {
+            Theft.liftedFromBlock(level, pos, by, stack);
+        }
     };
 
     private Law() {}

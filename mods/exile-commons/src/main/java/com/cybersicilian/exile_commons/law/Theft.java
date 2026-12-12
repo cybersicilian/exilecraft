@@ -74,6 +74,7 @@ final class Theft {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, Theft::onUse);
         NeoForge.EVENT_BUS.addListener(Theft::onOpen);
         NeoForge.EVENT_BUS.addListener(Theft::onClose);
+        NeoForge.EVENT_BUS.addListener(Theft::onBlockDrops);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             OPENINGS.remove(e.getEntity().getUUID());
             SESSIONS.remove(e.getEntity().getUUID());
@@ -82,6 +83,48 @@ final class Theft {
             OPENINGS.clear();
             SESSIONS.clear();
         });
+    }
+
+    /** Handles plain single blocks broken out of an unowned town stockpile yard (piles handle themselves via CrimeAccess). */
+    private static void onBlockDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || !(e.getBreaker() instanceof ServerPlayer p)
+                || !NicheActs.real(p) || p.isCreative() || e.getDrops().isEmpty()) return;
+        if (e.getState().hasBlockEntity()) return;
+        BlockPos pos = e.getPos();
+        if (!ExileServices.stockpiles().isUnownedStockpile(level, pos)) return;
+        Optional<UUID> owner = Ownership.ownerOf(level, pos).filter(o -> !Characters.is(p, o) && !p.getUUID().equals(o));
+        if (owner.isEmpty()) return;
+        String name = Ownership.name(level, owner.get()).map(Component::getString).orElse("");
+        long value = 0;
+        for (net.minecraft.world.entity.item.ItemEntity drop : e.getDrops()) {
+            ItemStack stack = drop.getItem();
+            if (stack.isEmpty()) continue;
+            ItemStack clean = stack.copy();
+            clean.remove(LiftedMark.TYPE.get());
+            value += ShopValues.appraise(p, clean);
+            if (!stack.has(LiftedMark.TYPE.get())) stack.set(LiftedMark.TYPE.get(), new LiftedMark(owner.get(), name));
+        }
+        boolean inside = Ownership.inRoom(level, pos);
+        Set<UUID> witnesses = seen(level, p, inside);
+        Witnesses.report(level, pos, Crime.of(CrimeKind.THEFT, Characters.id(p), owner.get(), value), List.copyOf(witnesses));
+    }
+
+    /**
+     * Reports theft and stamps {@link LiftedMark} directly onto {@code stack} when {@code p} takes a block from a town
+     * yard or another's stockpile (#3338). Taking from your own stockpile or unowned ground does nothing.
+     */
+    static void liftedFromBlock(ServerLevel level, BlockPos pos, ServerPlayer p, ItemStack stack) {
+        if (!NicheActs.real(p) || p.isCreative() || stack.isEmpty()) return;
+        Optional<UUID> owner = Ownership.ownerOf(level, pos).filter(o -> !Characters.is(p, o) && !p.getUUID().equals(o));
+        if (owner.isEmpty()) return;
+        ItemStack clean = stack.copy();
+        clean.remove(LiftedMark.TYPE.get());
+        long value = ShopValues.appraise(p, clean);
+        String name = Ownership.name(level, owner.get()).map(Component::getString).orElse("");
+        if (!stack.has(LiftedMark.TYPE.get())) stack.set(LiftedMark.TYPE.get(), new LiftedMark(owner.get(), name));
+        boolean inside = Ownership.inRoom(level, pos);
+        Set<UUID> witnesses = seen(level, p, inside);
+        Witnesses.report(level, pos, Crime.of(CrimeKind.THEFT, Characters.id(p), owner.get(), value), List.copyOf(witnesses));
     }
 
     /** After the locks have had their say: a use that went through notes where. */

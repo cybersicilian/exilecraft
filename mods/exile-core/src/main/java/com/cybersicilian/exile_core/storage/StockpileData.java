@@ -31,6 +31,8 @@ public final class StockpileData extends SavedData {
     private final Map<Long, Integer> caps = new HashMap<>();
     /** Stockpiles a multiblock owns (a storehouse), keyed by its controller: how many of one block a cell holds. */
     private final Map<Long, Integer> fixedPerCell = new HashMap<>();
+    /** Player UUID that roped a stockpile, if any; null for town yards and storehouses. */
+    private final Map<Long, java.util.UUID> owners = new HashMap<>();
 
     public static StockpileData get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
@@ -75,6 +77,19 @@ public final class StockpileData extends SavedData {
 
     /** Whether a multiblock (not posts and rope) owns this stockpile; its footprint is saved as it is. */
     public boolean isFixed(Stockpiles.Area a) { return fixedPerCell.containsKey(key(a)); }
+
+    /** Assigns or clears the player owner of {@code area}. */
+    public void setOwner(Stockpiles.Area area, @Nullable java.util.UUID owner) {
+        if (owner == null) owners.remove(key(area));
+        else owners.put(key(area), owner);
+        setDirty();
+    }
+
+    /** Player UUID owning {@code area}, or null when unowned (e.g. a town's roped yard). */
+    @Nullable
+    public java.util.UUID owner(Stockpiles.Area area) {
+        return owners.get(key(area));
+    }
 
     /**
      * Registers (or re-registers) the stockpile a formed multiblock makes of its floor. {@code controller} stands in for
@@ -132,6 +147,7 @@ public final class StockpileData extends SavedData {
         byStake.remove(block(a.stakeB()).asLong());
         caps.remove(key(a));
         fixedPerCell.remove(key(a));
+        owners.remove(key(a));
         setDirty();
         return a;
     }
@@ -183,6 +199,8 @@ public final class StockpileData extends SavedData {
                 t.putIntArray("fp", new int[] {a.minX(), a.minZ(), a.maxX(), a.maxZ(), a.y()});
                 t.putInt("per", perCell(a));
             }
+            java.util.UUID owner = owner(a);
+            if (owner != null) t.putUUID("owner", owner);
             list.add(t);
         }
         tag.put("stockpiles", list);
@@ -202,11 +220,13 @@ public final class StockpileData extends SavedData {
                 d.addFixed(controller, fp[0], fp[1], fp[2], fp[3], fp[4], t.contains("cap") ? t.getInt("cap") : h, t.getInt("per"));
                 Stockpiles.Area saved = d.byStake(controller);
                 if (saved != null && h != saved.height()) d.replace(saved, saved.withHeight(h));
+                if (saved != null && t.hasUUID("owner")) d.setOwner(saved, t.getUUID("owner"));
                 continue;
             }
             // Stockpiles marked before stakes went outside keep their old form (stakes in the footprint).
-            d.add(t.getBoolean("outside") ? Stockpiles.Area.inside(sa, sb, h) : Stockpiles.Area.between(sa, sb, h),
-                    t.contains("cap") ? t.getInt("cap") : h);
+            Stockpiles.Area area = t.getBoolean("outside") ? Stockpiles.Area.inside(sa, sb, h) : Stockpiles.Area.between(sa, sb, h);
+            d.add(area, t.contains("cap") ? t.getInt("cap") : h);
+            if (t.hasUUID("owner")) d.setOwner(area, t.getUUID("owner"));
         }
         d.setDirty(false);
         return d;

@@ -28,6 +28,13 @@ public interface CrimeAccess {
         return Optional.empty();
     }
 
+    /**
+     * Called when {@code by} takes {@code stack} from a stockpiled block at {@code pos}; stamps ownership and reports
+     * theft if the stockpile belongs to someone else in a town.
+     */
+    default void lifted(ServerLevel level, BlockPos pos, net.minecraft.server.level.ServerPlayer by,
+                        net.minecraft.world.item.ItemStack stack) {}
+
     /** Until the law is installed: nothing is owned and reports go nowhere. */
     CrimeAccess NONE = new CrimeAccess() {
         public void report(ServerLevel level, BlockPos pos, Crime crime, List<UUID> witnesses) {}

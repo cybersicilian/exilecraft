@@ -50,6 +50,19 @@ public interface StockpileAccess {
         return locate(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), filter);
     }
 
+    /** True when {@code pos} lies inside a roped/fixed stockpile with no player owner (e.g. a town's yard). */
+    default boolean isUnownedStockpile(Level level, BlockPos pos) {
+        return false;
+    }
+
+    /** Player character UUID that owns the stockpile containing {@code pos}, if player-roped. */
+    default Optional<java.util.UUID> stockpileOwner(Level level, BlockPos pos) {
+        return Optional.empty();
+    }
+
+    /** Assigns or clears the player owner of the stockpile containing {@code pos}. */
+    default void setStockpileOwner(Level level, BlockPos pos, @javax.annotation.Nullable java.util.UUID owner) {}
+
     /** Until stockpiles ship: nothing stored, nothing moves. */
     StockpileAccess NONE = new StockpileAccess() {
         public Map<ResourceLocation, Long> contents(Level l, BlockPos a, BlockPos b) { return Map.of(); }
