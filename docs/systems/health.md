@@ -52,7 +52,13 @@ fixed step can go red again with new content; rerun the step and fix the new lin
 | gen.py --check (advancements) | 12 nodes without sources; Commons lang order | Fixed (91ba1edf, 8ca30bdf, dea55da0) |
 | check_ladder.py | 19 problems: subsystems missing from the matrix, materials with no ladder cell | Fixed by default (7c97abd3): four matrix rows, an oxygen role row, 13 materials given cells; Ian may overrule |
 
-The sprite-generator step fails locally only where Python lacks Pillow; CI installs it.
+Second sweep (2026-12-11, evening, 3c75a742): four steps red again on main 7de2c7ca. 86 new placed features in the
+Aether, End, Moon, Twilight Forest and Sift had no world update (now in epoch 7, `other_worlds_2026_12_11.json`); the
+Starwake's rows used `mod-code`; advancement lang, cuts.md, map/ledger.json and the stages datapack were stale; and the
+sprite step imports NumPy, which CI never installed (now installed). Defaults in DESIGN-CALLS, "CI defaults, second
+sweep". Every step, Act 0's included, passes on the merge 542248b0.
+
+The sprite-generator step fails locally only where Python lacks Pillow and NumPy; CI installs both.
 
 ## Only a build can confirm
 
