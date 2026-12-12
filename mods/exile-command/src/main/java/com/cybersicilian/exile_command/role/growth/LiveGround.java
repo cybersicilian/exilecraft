@@ -25,8 +25,12 @@ public final class LiveGround {
 
     /** The town's ground: its chamber's floor for a cavern town, else the heightmap. */
     static TownPlan.Ground of(ServerLevel level, CommonsTowns.View town) {
-        OptionalInt floor = floor(TownBuilds.get(level).existing(town.id()).orElse(null), town.hall());
-        return floor.isPresent() ? cavern(level, floor.getAsInt()) : surface(level, town.hall().getY());
+        TownBuilds.Town t = TownBuilds.get(level).existing(town.id()).orElse(null);
+        OptionalInt floor = floor(t, town.hall());
+        if (floor.isEmpty()) return surface(level, town.hall().getY());
+        net.minecraft.world.level.levelgen.structure.BoundingBox bounds =
+                t != null && t.walls != null && t.walls.hall().isEmpty() ? t.walls.chamber() : null;
+        return cavern(level, floor.getAsInt(), bounds);
     }
 
     /**
@@ -72,15 +76,30 @@ public final class LiveGround {
 
     /** A cavern's floor near {@code floor} (its first open block), read block by block. */
     static TownPlan.Ground cavern(ServerLevel level, int floor) {
+        return cavern(level, floor, null);
+    }
+
+    /**
+     * A cavern's floor near {@code floor}; when {@code bounds} is given (the chamber's box for a non-hub cavern town),
+     * columns outside it read as unbuildable walls ({@code wet == true}) so buildings cannot spill past the chamber.
+     */
+    static TownPlan.Ground cavern(ServerLevel level, int floor,
+                                  @javax.annotation.Nullable net.minecraft.world.level.levelgen.structure.BoundingBox bounds) {
         return new TownPlan.Ground() {
+            private boolean inside(int x, int z) {
+                return bounds == null || (x >= bounds.minX() && x <= bounds.maxX() && z >= bounds.minZ() && z <= bounds.maxZ());
+            }
+
             @Override
             public int surface(int x, int z) {
+                if (!inside(x, z)) return floor;
                 int y = open(level, x, z, floor);
                 return y == Integer.MIN_VALUE ? floor : y;
             }
 
             @Override
             public boolean wet(int x, int z) {
+                if (!inside(x, z)) return true;
                 int y = open(level, x, z, floor);
                 return y == Integer.MIN_VALUE || !level.getFluidState(new BlockPos(x, y, z)).isEmpty()
                         || !level.getFluidState(new BlockPos(x, y - 1, z)).isEmpty();
@@ -88,6 +107,7 @@ public final class LiveGround {
 
             @Override
             public int roof(int x, int z) {
+                if (!inside(x, z)) return floor;
                 int y = open(level, x, z, floor);
                 return y == Integer.MIN_VALUE ? floor : LiveGround.roof(level, x, z, y);
             }

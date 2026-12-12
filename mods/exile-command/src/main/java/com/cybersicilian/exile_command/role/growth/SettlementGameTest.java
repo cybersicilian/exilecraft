@@ -200,7 +200,7 @@ public final class SettlementGameTest {
      * #2808: a generated street is worn into the ground as a dirt path before anyone paves it: grass under it turns to
      * a path and the plant on it is trodden away; sand under it stays sand, and grass beside it stays grass.
      */
-    @GameTest(template = "field", timeoutTicks = 20)
+    @GameTest(template = "field", timeoutTicks = 20, skyAccess = true)
     public static void aGeneratedStreetIsWornToAPath(GameTestHelper h) {
         for (int x = 0; x <= 4; x++) {
             for (int z = 0; z <= 10; z++) {
