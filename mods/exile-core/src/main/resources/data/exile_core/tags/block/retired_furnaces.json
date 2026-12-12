@@ -10,6 +10,10 @@
     {
       "id": "quark:blackstone_furnace",
       "required": false
+    },
+    {
+      "id": "twilightforest:cinder_furnace",
+      "required": false
     }
   ]
 }

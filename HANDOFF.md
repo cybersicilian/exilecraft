@@ -153,6 +153,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3436](https://github.com/cybersicilian/exilecraft/issues/3436), [#3437](https://github.com/cybersicilian/exilecraft/issues/3437), [#3438](https://github.com/cybersicilian/exilecraft/issues/3438) — Graded storage (bench grade adds slots plus one trait), the pack's own modelled chest and barrel replacing the vanilla ones, and every furnace a multiblock (dug pit kiln, hearth, smokehouse): design in [docs/plans/graded-storage-and-hearths.md](docs/plans/graded-storage-and-hearths.md) (Ian, 2026-12-12); not yet coded.
 - [#3434](https://github.com/cybersicilian/exilecraft/issues/3434) — Rebuilt masonry bridges (Abridged stone, tuff, sandstone: arches, cutwaters, parapets, lanterns; `tools/structures/bridges.py`): see them in game (written as data, unbooted).
 - [#3426](https://github.com/cybersicilian/exilecraft/issues/3426) — The Welkin's first wave (#3393): compile, windspar crates and stumps (needs the Mac content index), windspar and starheath art, play-check in a client (written unbuilt).
 - [#3411](https://github.com/cybersicilian/exilecraft/issues/3411) — Larvikite Caverns and Marble Galleries (47 stone family blocks, 16-piece 3D furniture sets, shrines & Doric galleries, 4 guardians, 3 Tinkers modifiers): compile, run `CavernBiomesGameTest`, check `cave_volume.py`, and inspect in a dev client (written unbuilt; refs #1669).
