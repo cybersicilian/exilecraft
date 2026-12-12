@@ -1,0 +1,25 @@
+{
+  "_comment": "Hand-made (#157, #3431): the bastion remnant is rebuilt as Exile Wilderness's gilded_hold (its own set), so this set lists the fortress alone; Incendium's placement, kept as it ships. The fortress stays until its rebuild, which waits on the Wither altar (#2293).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "incendium"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "minecraft:fortress",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 30084232,
+    "exclusion_zone": {
+      "other_set": "incendium:greater_structures",
+      "chunk_count": 8
+    },
+    "spacing": 16,
+    "separation": 8
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157, #3431): gilded_hold, in place of the bastion remnant, which datapacks/exile-world's minecraft:nether_complexes no longer lists; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:gilded_hold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 27,
+    "separation": 6,
+    "salt": 1701405839
+  }
+}

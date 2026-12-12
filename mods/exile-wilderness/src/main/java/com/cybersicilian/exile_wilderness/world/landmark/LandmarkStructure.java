@@ -10,6 +10,8 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -26,7 +28,9 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * A landmark with a "summit" ({@link SummitSite}) stands instead on the top of the mountain its chunk owns, and takes
  * the peak's name from the geography under it (the overworld's, for the Welkin). A landmark with a "floor_y" is
  * underground (the Hushed City): its origin stands at that height under the chunk's middle, its biome is read there,
- * and its builder carves its own cavern, so neither water nor slope matters.
+ * and its builder carves its own cavern, so neither water nor slope matters. A landmark with a "floor_scan" stands under
+ * a roof (the Nether): the chunk's middle column is read down from that height to the first solid, dry floor with
+ * open air over it as high as the kind reaches up (or 8), above the lava sea; none, and it gives up.
  */
 public final class LandmarkStructure extends Structure {
     public static final MapCodec<LandmarkStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -35,7 +39,8 @@ public final class LandmarkStructure extends Structure {
             Codec.INT.optionalFieldOf("min_radius", 0).forGetter(s -> s.minRadius),
             Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius),
             SummitSite.CODEC.optionalFieldOf("summit").forGetter(s -> s.summit),
-            Codec.INT.optionalFieldOf("floor_y").forGetter(s -> s.floorY)
+            Codec.INT.optionalFieldOf("floor_y").forGetter(s -> s.floorY),
+            Codec.INT.optionalFieldOf("floor_scan").forGetter(s -> s.floorScan)
     ).apply(i, LandmarkStructure::new));
 
     final String kind;
@@ -43,15 +48,17 @@ public final class LandmarkStructure extends Structure {
     final int maxRadius;
     final Optional<SummitSite> summit;
     final Optional<Integer> floorY;
+    final Optional<Integer> floorScan;
 
     public LandmarkStructure(StructureSettings settings, String kind, int minRadius, int maxRadius, Optional<SummitSite> summit,
-                             Optional<Integer> floorY) {
+                             Optional<Integer> floorY, Optional<Integer> floorScan) {
         super(settings);
         this.kind = kind;
         this.minRadius = minRadius;
         this.maxRadius = maxRadius;
         this.summit = summit;
         this.floorY = floorY;
+        this.floorScan = floorScan;
     }
 
     @Override
@@ -71,8 +78,15 @@ public final class LandmarkStructure extends Structure {
         if (summit.isPresent()) {
             return onSummit(ctx, k, summit.get());
         }
-        if (floorY.isPresent()) {
-            BlockPos origin = new BlockPos(chunk.getMiddleBlockX(), floorY.get(), chunk.getMiddleBlockZ());
+        // A floor scan that finds no floor maps to empty, and the start gives up.
+        Optional<Integer> under = floorY.isPresent() ? floorY
+                : floorScan.map(top -> underRoof(gen.getBaseColumn(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ(), height, noise),
+                        top, gen.getSeaLevel(), Math.max(8, Math.min(k.above, 24))));
+        if (floorScan.isPresent() && under.isEmpty()) {
+            return Optional.empty();
+        }
+        if (under.isPresent()) {
+            BlockPos origin = new BlockPos(chunk.getMiddleBlockX(), under.get(), chunk.getMiddleBlockZ());
             long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
             Geography g = k.announce ? Places.of(gen, noise, height) : null;
             LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
@@ -99,6 +113,26 @@ public final class LandmarkStructure extends Structure {
         Geography g = k.announce ? Places.of(ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor()) : null;
         LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
         return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
+    }
+
+    /**
+     * The height to stand on under a roof: reading down from top, the first solid, dry block above the sea (the Nether's
+     * lava sea) with clear air over it; null when there is none. Returns the air block over the floor.
+     */
+    static Integer underRoof(NoiseColumn column, int top, int sea, int clear) {
+        int air = 0;
+        for (int y = top; y > sea; y--) {
+            BlockState s = column.getBlock(y);
+            if (s.isAir()) {
+                air++;
+            } else {
+                if (air >= clear && s.getFluidState().isEmpty()) {
+                    return y + 1;
+                }
+                air = 0;
+            }
+        }
+        return null;
     }
 
     /** On the summit the chunk owns, titled with the peak's name ({summit} in its kind's sited titles). */

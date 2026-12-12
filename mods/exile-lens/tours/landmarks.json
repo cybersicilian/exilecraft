@@ -1,5 +1,5 @@
 {
-  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement. star_tomb-inside builds one in place and looks down its first trap run and into the star chamber ; old_workings-inside looks at the pit head and down a gallery from the shaft's foot; hushed_city-inside (built on the surface, its cavern carved round it) looks at the keeper's trapped door and the listening frame (the camera's height is read off the ground 24 blocks east, so it is near, not exact).",
+  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement. star_tomb-inside builds one in place and looks down its first trap run and into the star chamber ; old_workings-inside looks at the pit head and down a gallery from the shaft's foot; hushed_city-inside (built on the surface, its cavern carved round it) looks at the keeper's trapped door and the listening frame (the camera's height is read off the ground 24 blocks east, so it is near, not exact). gilded_hold-0 goes to the Nether first; its camera height (80) is near the hold's floor, not exact (it stands on the floor under the roof).",
   "render_distance": 16,
   "wait_ticks": 240,
   "setup": [
@@ -661,6 +661,29 @@
         {
           "commands": [
             "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-24 ~3 ~ facing ~-24 ~3 ~-9"
+          ],
+          "wait_ticks": 60
+        }
+      ]
+    },
+    {
+      "name": "gilded_hold-0",
+      "phases": [
+        {
+          "commands": [
+            "execute in minecraft:the_nether run tp @s 0 100 0"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:gilded_hold 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~20 80 ~20 facing ~ 70 ~"
           ],
           "wait_ticks": 60
         }

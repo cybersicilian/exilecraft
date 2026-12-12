@@ -1,0 +1,9 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "gilded_hold",
+  "biomes": "#minecraft:has_structure/bastion_remnant",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "floor_scan": 100
+}

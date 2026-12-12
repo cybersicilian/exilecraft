@@ -70,6 +70,9 @@ public enum LandmarkKind {
      */
     HUSHED_CITY("hushed_city", LandmarkNames.Culture.ARTIFICER, List.of("Hushed City of %s", "%s Under the Dark"), 22, 3, 16, 0,
             DeepBuilders::hushedCity),
+    /** Replaces the bastion remnant: a Hollowed hold of gilded blackstone, piglins and brutes, its hoard behind a dart run. */
+    GILDED_HOLD("gilded_hold", LandmarkNames.Culture.HOLLOWED, List.of("Gilded Hold of %s", "%s Bulwark"), 13, 12, 10, 0,
+            NetherBuilders::gildedHold),
     /** A settlers' bell tower half-drowned in swamp shallows, its bell still hung (the Tolling Ring). */
     BELL_TOWER("bell_tower", LandmarkNames.Culture.SETTLER, List.of("%s Bell Tower", "Drowned Bell of %s", "Belfry at %s"),
             6, 14, 14, 6, BellTowerBuilder::build),
