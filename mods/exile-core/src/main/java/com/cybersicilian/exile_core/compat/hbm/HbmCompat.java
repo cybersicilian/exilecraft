@@ -28,5 +28,6 @@ public final class HbmCompat {
         HbmReactorCrew.install();
         HbmRodDose.install();
         HbmStrikeGuard.install();   // claims stand in a crater (#3401)
+        HbmWind.install();   // a crater's fallout plume runs downwind (#3401)
     }
 }

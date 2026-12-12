@@ -114,7 +114,18 @@ being a square padded with blank columns (DESIGN-CALLS § "RBMK tall columns and
 Alex's Caves' nuclear bomb merges into the gun-type: `recipe_rules/hbm_merges.json` removes its recipe. Placeholder
 art: vanilla textures until the devices and cores are drawn. The sky tint past render distance is not built (#3401).
 
-Not yet: the pack's guard, plume, crater biomes and benchmark (#3401).
+### Slice 5c (2026-12-11, #3401): plume, crater biomes, resume, benchmark
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `nuke/Crater` PLUME | `EntityFalloutRain` | after the ring, a band three chunks wide runs downwind three radii past the crater, its fallout 40% of ground zero's at the root and falling off; the wind comes through `api/Wind` (Exile Core installs its weather's) |
+| `nuke/Crater` BIOMES, `worldgen/biome/crater*.json` | `BiomeGenCrater` | `hbm:crater` inside the radius and `hbm:crater_ring` to 1.5 radii, written once per chunk at the end as `/fillbiome` does and resent to clients |
+| `nuke/Craters` save | none | each crater saves its phase and cursor: past the carve it resumes there, before it retraces |
+| `nuke/CraterBenchmarkGameTest` | | radius 48 in stone, force-loaded: 18 TPS, done inside 60 s, heap growth under 256 MB (not required; never run yet, #3412) |
+
+The pack's guard (claims stand as islands, a tenth of the fallout, `nukes.claims`, war, the record and the law) is
+Exile Core's `strike/` with `compat/hbm/HbmStrikeGuard`. Left: the Tremorzilla egg, the sky tint and running the
+benchmark (#3412).
 
 ### Cut from upstream (plan § 2)
 
