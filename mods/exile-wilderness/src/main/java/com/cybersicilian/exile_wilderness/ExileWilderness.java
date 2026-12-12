@@ -163,6 +163,7 @@ public final class ExileWilderness {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(WildBlocks::addSignBlocks);
+        event.enqueueWork(com.cybersicilian.exile_wilderness.block.trap.Traps::addBlockEntityBlocks); // spill trap, conjuring frame (#1878)
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.WildOres::readHostedAsBase);   // #3129
         if (ModList.get().isLoaded("terrablender")) {

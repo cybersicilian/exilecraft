@@ -1,7 +1,11 @@
 {
-  "_comment": "Structure traps of the pack's own (#1878; Ian, 2026-12-11): a temple's dispensers become dart traps and its observers warding eyes, keeping facing, state and load, so arrow corridors, flooding rooms and observer clocks still fire. Exile Wilderness's block/trap/Traps.java. Pistons, droppers and crafters stay vanilla until their traps exist (tools/structures/gen_ledger_swaps.py DENY).",
+  "_comment": "Structure traps of the pack's own (#1878; Ian, 2026-12-11): a temple's dispensers become dart traps, its observers warding eyes, its pistons and sticky pistons ram traps and hooked ram traps, its droppers spill traps and its crafters conjuring frames, keeping facing, state and load, so arrow corridors, flooding rooms, observer clocks, piston doors and crushers still fire. Exile Wilderness's block/trap/Traps.java. Piston heads and moving pistons stay vanilla: a ram carries vanilla's head (mixin.TrapPistonHeadMixin). This file loads after exile_core's ledger.json, so its swaps win.",
   "swaps": {
     "minecraft:dispenser": "exile_wilderness:dart_trap",
-    "minecraft:observer": "exile_wilderness:warding_eye"
+    "minecraft:observer": "exile_wilderness:warding_eye",
+    "minecraft:piston": "exile_wilderness:ram_trap",
+    "minecraft:sticky_piston": "exile_wilderness:hooked_ram_trap",
+    "minecraft:dropper": "exile_wilderness:spill_trap",
+    "minecraft:crafter": "exile_wilderness:conjuring_frame"
   }
 }

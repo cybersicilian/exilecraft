@@ -822,5 +822,9 @@
   "biome.exile_wilderness.bluebell_wood": "Bluebell Wood",
   "biome.exile_wilderness.sphagnum_hollow": "Sphagnum Hollow",
   "biome.exile_wilderness.wildflower_sward": "Wildflower Sward",
-  "biome.exile_wilderness.berry_heath": "Berry Heath"
+  "biome.exile_wilderness.berry_heath": "Berry Heath",
+  "block.exile_wilderness.ram_trap": "Ram Trap",
+  "block.exile_wilderness.hooked_ram_trap": "Hooked Ram Trap",
+  "block.exile_wilderness.spill_trap": "Spill Trap",
+  "block.exile_wilderness.conjuring_frame": "Conjuring Frame"
 }

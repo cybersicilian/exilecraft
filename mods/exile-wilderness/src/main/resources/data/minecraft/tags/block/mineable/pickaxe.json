@@ -146,6 +146,10 @@
     "exile_wilderness:limestone_shingle_slab",
     "exile_wilderness:limestone_shingle_wall",
     "exile_wilderness:dart_trap",
-    "exile_wilderness:warding_eye"
+    "exile_wilderness:warding_eye",
+    "exile_wilderness:ram_trap",
+    "exile_wilderness:hooked_ram_trap",
+    "exile_wilderness:spill_trap",
+    "exile_wilderness:conjuring_frame"
   ]
 }
