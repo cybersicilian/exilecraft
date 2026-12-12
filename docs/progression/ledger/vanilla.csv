@@ -484,7 +484,7 @@ minecraft,minecraft:armadillo_scute,Armadillo Scute,item,1,"Brushed off a grown 
 minecraft,minecraft:goat_horn,Goat Horn,item,3,Goats on the peaks,,,,keep,none,,Goety's soul brazier takes one for an echo shard (#1666)
 minecraft,minecraft:breeze_rod,Breeze Rod,item,3,Breezes in trial chambers,,,,keep,none,,
 minecraft,minecraft:wind_charge,Wind Charge,item,3,Breeze rods,exile:alchemy_bench,alchemy,15,keep,none,,
-minecraft,minecraft:heavy_core,Heavy Core,block,5,Ominous vaults (Act 5),,,,keep,none,,Exile Tinkers' hammer (mace) head material: the gear family's call
+minecraft,minecraft:heavy_core,Heavy Core,block,5,Ominous vaults (Act 5),,,,keep,none,,"verb: Tinkers modifier ingredient for Denting (exile_tinkers:denting) and heavy hammer weight (#3361)"
 minecraft,minecraft:trial_key,Trial Key,item,3,Trial spawners,,,,keep,none,,
 minecraft,minecraft:ominous_trial_key,Ominous Trial Key,item,5,Ominous trial spawners,,,,keep,none,,
 minecraft,minecraft:echo_shard,Echo Shard,item,5,"Ancient cities (Act 6); Goety's soul brazier from Act 5: amethyst, a goat horn and grave dust (250 souls)",,,,recipe,datapack,,the brazier took a sculk sensor (Act 6); a goat horn carries the echo instead (#1666)

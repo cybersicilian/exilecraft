@@ -98,12 +98,12 @@ ING = {
     "crater_beetle_shell": (["exile_core:crater_beetle_shell"], [(1, -1.5)], None, "Crater beetle shell"),
     "armadillo_scute": (["minecraft:armadillo_scute"], [(0.5, -0.5), (0, -1)], None, "Armadillo scute"),
     # others named by the roster
-    "honey": (["minecraft:honey_bottle", "minecraft:honeycomb"], [(0, 1.5)], None, "Honey"),
+    "honey": (["minecraft:honey_bottle", "minecraft:honeycomb", "exile_frontier:propolis"], [(0, 1.5)], None, "Honey"),
     "goat_horn": (["minecraft:goat_horn"], [(-1, -1)], None, "Goat horn"),
     "reed": (["bloomingnature:reed"], [(-1, 0.5)], None, "Reed"),
     "bramble_berries": (["pamhc2crops:blackberryitem"], [(1, 1.5)], None, "Bramble berries"),
     "earthworm": (["fishofthieves:earthworms"], [(0.5, -0.5)], None, "Earthworm"),  # dug after rain (#2188)
-    "raw_meat": (["naturalist:venison", "naturalist:bushmeat", "naturalist:mammoth_meat", "alexsmobs:kangaroo_meat", "alexsmobs:moose_ribs", "minecraft:beef", "minecraft:porkchop", "minecraft:mutton"], [(1, -1)], None, "Raw meat"),
+    "raw_meat": (["naturalist:venison", "naturalist:bushmeat", "naturalist:mammoth_meat", "alexsmobs:kangaroo_meat", "alexsmobs:moose_ribs", "minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "iceandfire:hydra_heart"], [(1, -1)], None, "Raw meat"),
     "goat_milk": (["expandeddelight:goat_milk_bottle", "meadow:wooden_goat_milk_bucket", "expandeddelight:goat_milk_bucket"], [(0, 1)], None, "Goat milk"),
     "magnetite_dust": (["chemlib:iron_oxide_dust"], [(1, 0.5)], None, "Magnetite dust"),  # black iron oxide (#1127)
     "four_leaf_clover": (["minecraft:torchflower"], [(0, 2), (1, 0)], None, "Torchflower"),

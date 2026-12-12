@@ -6,6 +6,10 @@
     {
       "id": "#c:wax",
       "required": false
+    },
+    {
+      "id": "exile_frontier:propolis",
+      "required": false
     }
   ]
 }

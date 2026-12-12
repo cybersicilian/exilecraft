@@ -50,7 +50,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:nethersteel_ingot",
+          "name": "chemlib:tungsten_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -79,7 +79,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:nethersteel_ingot",
+          "name": "chemlib:tungsten_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",

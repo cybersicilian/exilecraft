@@ -237,6 +237,9 @@ def report(only: list[str] | None = None) -> tuple[list[str], list[str]]:
                 problems.append(f"{where}: an act's found Artefacts drop from it (artefacts.json), so its artefact slot can't be none")
             table = "entities/" + LOOT_FILE.get(boss, boss)
             drops = loot_items(table)
+            vault_drops = loot_items("vaults/" + LOOT_FILE.get(boss, boss))
+            if vault_drops is not None:
+                drops = vault_drops if drops is None else drops | vault_drops
             # what loot modifiers add to the boss's own table counts as its drop (a trophy part, #2984)
             ns, path = entity.split(":", 1)
             checked = IN_LOOT if drops is not None else ("trophy",)   # another mod's own table: only what we add

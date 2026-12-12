@@ -24,5 +24,30 @@
     "first_xp": 400,
     "xp": 40,
     "smoke": 1
+  },
+  "exile_frontier:lab/prismium_from_dust": {
+    "result": {
+      "item": "exile_frontier:prismium_ingot",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:dusts/prismium",
+        "count": 4
+      },
+      {
+        "tag": "c:dusts/pyrrhium"
+      }
+    ],
+    "needs": [
+      "hearth",
+      "@heat/starfire"
+    ],
+    "ring": 3,
+    "seconds": 90,
+    "calories": 45,
+    "first_xp": 200,
+    "xp": 30,
+    "smoke": 1
   }
 }

@@ -668,7 +668,8 @@
     "honey": {
       "items": [
         "minecraft:honey_bottle",
-        "minecraft:honeycomb"
+        "minecraft:honeycomb",
+        "exile_frontier:propolis"
       ],
       "path": [
         [
@@ -730,7 +731,8 @@
         "alexsmobs:moose_ribs",
         "minecraft:beef",
         "minecraft:porkchop",
-        "minecraft:mutton"
+        "minecraft:mutton",
+        "iceandfire:hydra_heart"
       ],
       "path": [
         [
