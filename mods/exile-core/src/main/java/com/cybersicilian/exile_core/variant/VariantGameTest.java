@@ -183,4 +183,33 @@ public final class VariantGameTest {
             });
         });
     }
+
+    /** Act-keyed affix table gates tricks by act, syncs the overhead icon, and drives shielding/hushed/burning (#3373). */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void actKeyedAffixTableOpensAndIconsWork(GameTestHelper helper) {
+        Arena.whenLoaded(helper, LO, HI, () -> {
+            VariantRules.Rule apothic = rule("apothic");
+            helper.assertTrue(apothic.traitsForAct(1).contains(Variants.Trait.BURNING), "Act 1 opens burning");
+            helper.assertFalse(apothic.traitsForAct(1).contains(Variants.Trait.CHARGED), "Act 1 excludes charged");
+            helper.assertTrue(apothic.traitsForAct(3).contains(Variants.Trait.CHARGED), "Act 3 opens charged");
+            helper.assertTrue(apothic.traitsForAct(5).contains(Variants.Trait.SHIELDING), "Act 5 opens shielding");
+            helper.assertTrue(apothic.traitsForAct(6).contains(Variants.Trait.HUSHED), "Act 6 opens hushed");
+            helper.assertTrue(apothic.traitsForAct(8).contains(Variants.Trait.FRENZY), "Act 8 opens frenzy");
+
+            Zombie shielder = still(helper, new BlockPos(1, 2, 1));
+            Zombie packmate = still(helper, new BlockPos(3, 2, 1));
+            MobTraits.apply(shielder, apothic, List.of(Variants.Trait.SHIELDING));
+            MobTraits.apply(packmate, apothic, List.of(Variants.Trait.HUSHED));
+            helper.assertTrue(MobTraits.iconTrait(shielder).equals(Optional.of(Variants.Trait.SHIELDING)),
+                    "synced overhead icon reflects primary affix");
+            helper.assertTrue(packmate.isSilent(), "hushed mobs are silent");
+            helper.succeedWhen(() -> {
+                if (!packmate.hasEffect(MobEffects.DAMAGE_RESISTANCE)) {
+                    throw new GameTestAssertException("shielding has not warded its packmate yet");
+                }
+                shielder.discard();
+                packmate.discard();
+            });
+        });
+    }
 }

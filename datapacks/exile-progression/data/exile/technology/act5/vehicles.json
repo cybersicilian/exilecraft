@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 5 vehicles (#1145): its 8 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 5 vehicles (#1145): its 9 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act4/vehicles"
   ],
@@ -11,7 +11,7 @@
       "item": "exile_core:gearwork_kit"
     }
   ],
-  "count": 52,
+  "count": 53,
   "time": 25,
   "unlocks": [
     "aeronautics:gyroscopic_propeller_bearing",
@@ -20,6 +20,7 @@
     "createpropulsion:liquid_vector_thruster",
     "createpropulsion:oxidizer_bucket",
     "createpropulsion:thruster",
+    "exile_core:dump_bed",
     "railways:handcar",
     "simulated:gimbal_sensor"
   ],

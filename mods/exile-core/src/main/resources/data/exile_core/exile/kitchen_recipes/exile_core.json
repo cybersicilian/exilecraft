@@ -1,3 +1,3 @@
 {
-  "exile_core:space_ration": {"count": 2, "ingredients": [{"tag": "c:foods/cooked_meat", "count": 2}, {"tag": "c:foods/bread", "count": 1}, {"tag": "c:plates/plastic", "count": 1}], "needs": ["cold", "prep", "storage"], "ring": 6, "seconds": 30, "calories": 120}
+  "exile_core:space_ration": {"count": 2, "ingredients": [{"tag": "c:foods/cooked_meat", "count": 2}, {"tag": "c:foods/bread", "count": 1}, {"tag": "c:plates/plastic", "count": 1}], "needs": ["cold", "prep", "storage"], "ring": 6, "seconds": 30, "calories": 120, "pattern": "exile_core:space_ration"}
 }

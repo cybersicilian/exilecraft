@@ -70,6 +70,8 @@ final class IeSampleDrillPanel extends BlockEntityHost<SampleDrillBlockEntity> {
         if (held && be.isRunning) {
             be.isRunning = false;   // the bit stops turning; IE sets it again when it runs
             host.synced();
+        } else if (!held && be.isRunning && Math.floorMod(level.getGameTime() + be.getBlockPos().asLong(), 200) == 0) {
+            com.cybersicilian.exile_core.world.Provocations.onDeepDrill(level, be.getBlockPos());
         }
         return held;
     }

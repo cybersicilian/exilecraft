@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 guns (#1145): its 19 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 guns (#1145): its 22 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -9,9 +9,12 @@
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 25,
+  "count": 26,
   "time": 10,
   "unlocks": [
+    "exile_tinkers:jhp_round",
+    "exile_tinkers:monster_hunter",
+    "exile_tinkers:silver_round",
     "irons_artifice:antigravity_powder_modifier",
     "irons_artifice:bayonet_attachment_modifier",
     "irons_artifice:blackpowder_charge_modifier",

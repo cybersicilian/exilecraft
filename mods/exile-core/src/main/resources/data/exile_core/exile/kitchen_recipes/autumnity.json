@@ -1,6 +1,6 @@
 {
   "autumnity:syrup_bottle": {"ingredients": [{"item": "autumnity:sap_bottle", "count": 1}], "needs": ["pot", "fire"], "seconds": 10, "calories": 15},
-  "autumnity:pumpkin_bread": {"ingredients": [{"item": "autumnity:syrup_bottle", "count": 1}, {"tag": "c:pumpkins/normal", "count": 1}, {"item": "minecraft:wheat", "count": 2}], "needs": ["oven"], "seconds": 8, "calories": 20},
-  "autumnity:foul_soup": {"ingredients": [{"item": "minecraft:bowl", "count": 1}, {"item": "autumnity:foul_berries", "count": 2}, {"item": "minecraft:spider_eye", "count": 1}], "needs": ["pot", "fire"], "seconds": 10, "calories": 25},
-  "autumnity:cooked_turkey": {"ingredients": [{"item": "hybrid_birds:turkey", "count": 2}, {"item": "autumnity:syrup_bottle", "count": 1}], "needs": ["oven", "prep"], "ring": 4, "seconds": 20, "calories": 60}
+  "autumnity:pumpkin_bread": {"ingredients": [{"item": "autumnity:syrup_bottle", "count": 1}, {"tag": "c:pumpkins/normal", "count": 1}, {"item": "minecraft:wheat", "count": 2}], "needs": ["oven"], "seconds": 8, "calories": 20, "pattern": "autumnity:pumpkin_bread"},
+  "autumnity:foul_soup": {"ingredients": [{"item": "minecraft:bowl", "count": 1}, {"item": "autumnity:foul_berries", "count": 2}, {"item": "minecraft:spider_eye", "count": 1}], "needs": ["pot", "fire"], "seconds": 10, "calories": 25, "pattern": "autumnity:foul_soup"},
+  "autumnity:cooked_turkey": {"ingredients": [{"item": "hybrid_birds:turkey", "count": 2}, {"item": "autumnity:syrup_bottle", "count": 1}], "needs": ["oven", "prep"], "ring": 4, "seconds": 20, "calories": 60, "pattern": "autumnity:cooked_turkey"}
 }

@@ -9,6 +9,8 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
+import com.cybersicilian.exile_core.variant.MobTraits;
+import com.cybersicilian.exile_core.variant.Variants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EntityTypeTags;
@@ -94,7 +96,14 @@ public enum BodyTrait {
     FALL(Items.HAY_BLOCK, e -> e.getType().is(EntityTypeTags.FALL_DAMAGE_IMMUNE) && !flies(e)),
     TEMPT(Items.CARROT_ON_A_STICK, e -> has(e, TemptGoal.class)),
     YOUNG(Items.EGG, e -> has(e, FollowParentGoal.class)),
-    PANIC(Items.LEATHER_BOOTS, e -> has(e, PanicGoal.class));
+    PANIC(Items.LEATHER_BOOTS, e -> has(e, PanicGoal.class)),
+    SHARD_SHOT(Items.AMETHYST_SHARD, e -> MobTraits.traits(e).contains(Variants.Trait.SHARD_SHOT)),
+    SOURING_BOLT(Items.ECHO_SHARD, e -> MobTraits.traits(e).contains(Variants.Trait.SOURING_BOLT)),
+    BURNING(Items.BLAZE_POWDER, e -> MobTraits.traits(e).contains(Variants.Trait.BURNING)),
+    CHARGED(Items.LIGHTNING_ROD, e -> MobTraits.traits(e).contains(Variants.Trait.CHARGED)),
+    SHIELDING(Items.SHIELD, e -> MobTraits.traits(e).contains(Variants.Trait.SHIELDING)),
+    HUSHED(Items.SCULK_SENSOR, e -> MobTraits.traits(e).contains(Variants.Trait.HUSHED)),
+    FRENZY(Items.NETHER_STAR, e -> MobTraits.traits(e).contains(Variants.Trait.FRENZY));
 
     private final ItemLike icon;
     private final Predicate<LivingEntity> read;

@@ -34,9 +34,13 @@
     "min_items": 3,
     "small": "workshop",
     "exclude": ["manifold:lab"],
+    "kitchen_unlocks": {
+      "1": ["autumnity:cooked_turkey", "autumnity:foul_soup", "autumnity:pumpkin_bread", "minecraft:cake", "minecraft:cookie", "minecraft:pumpkin_pie"],
+      "9": ["exile_core:space_ration"]
+    },
     "count": {"per_act": 10, "items_per_unit": 4, "max": 400},
     "time_per_act": 5,
-    "why": "One technology per act and family: what the act's machines may make without each recipe first learned by hand. A unit costs the act's kit and the kit before it (Factorio-style: old lines keep running); Act 5 has no kit and pays in foundry kits. Each technology needs the same family's previous one. A family with fewer than min_items items in an act joins that act's 'workshop' technology; the lab itself is never an unlock."
+    "why": "One technology per act and family: what the act's machines may make without each recipe first learned by hand. A unit costs the act's kit and the kit before it (Factorio-style: old lines keep running); Act 5 has no kit and pays in foundry kits. Each technology needs the same family's previous one. A family with fewer than min_items items in an act joins that act's 'workshop' technology; the lab itself is never an unlock. Tiered Cook's Table dishes from kitchen_unlocks join the act's food (or small/workshop) technology (#3326)."
   },
   "capstones": [
     {"act": 1, "name": "brass_works", "count": 200,

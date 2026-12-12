@@ -37,6 +37,14 @@ public final class ExileAttachments {
     public static final Supplier<AttachmentType<Long2LongOpenHashMap>> GIANT_TREES =
             TYPES.register("giant_trees", ExileAttachments::longMap);
 
+    /** Synced primary affix trait id for rendering an affixed mob's overhead icon (#3373). */
+    public static final Supplier<AttachmentType<String>> VARIANT_AFFIX = TYPES.register("variant_affix",
+            () -> AttachmentType.builder(() -> "")
+                    .serialize(Codec.STRING, s -> !s.isEmpty())
+                    .sync((holder, to) -> com.cybersicilian.exile_core.net.ToClient.canSync(to),
+                            net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
+                    .build());
+
     /** A chunk's map of block position to a long, saved as flat pairs and only when it holds an entry. */
     public static AttachmentType<Long2LongOpenHashMap> longMap() {
         Codec<Long2LongOpenHashMap> codec = Codec.LONG_STREAM.xmap(s -> {

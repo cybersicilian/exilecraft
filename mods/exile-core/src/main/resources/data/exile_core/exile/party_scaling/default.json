@@ -1,0 +1,7 @@
+{
+  "_comment": "Multiplayer health scaling for elites and bosses by characters in range (#3379; docs/inspiration/2026-12-06-mobs-for-scaling.md § P14 and § 3 row 7). Entries correspond to 1, 2, 3, and 4 characters in range.",
+  "range_blocks": 48.0,
+  "max_players": 4,
+  "elite_factors": [1.0, 1.45, 1.9, 2.35],
+  "boss_factors": [1.0, 1.75, 2.5, 3.25]
+}

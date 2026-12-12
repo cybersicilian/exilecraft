@@ -120,6 +120,18 @@ public final class Patterns {
         if (data.world.add(recipe.toString())) data.setDirty();
     }
 
+    /**
+     * Whether {@code character} (null: world research only) knows an optional pattern {@code pattern}. Returns true when
+     * {@code pattern} is null, or when the world or character knows it (#3326).
+     */
+    public static boolean knowsDish(@Nullable MinecraftServer server, @Nullable UUID character, @Nullable ResourceLocation pattern) {
+        if (pattern == null || server == null) return true;
+        if (rule(pattern).crafts() <= 0) return true;
+        Data data = Data.get(server);
+        String id = pattern.toString();
+        return data.world.contains(id) || (character != null && !Util.NIL_UUID.equals(character) && data.known(character).contains(id));
+    }
+
     /** Hand crafts {@code p} still needs for {@code recipe}'s pattern at their skill now; 0 once known. */
     public static int left(ServerPlayer p, ResourceLocation recipe, @Nullable Skill trains) {
         MinecraftServer server = p.getServer();

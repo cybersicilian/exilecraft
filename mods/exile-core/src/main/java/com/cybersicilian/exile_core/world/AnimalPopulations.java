@@ -104,6 +104,7 @@ public final class AnimalPopulations {
         if (!isTracked(e.getEntity())) return;
         ResourceLocation species = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType());
         recordKill(level, e.getEntity().blockPosition(), species);
+        Provocations.onHunt(level, e.getEntity().blockPosition(), e.getSource().getEntity());
     }
 
     private static void onTick(ServerTickEvent.Post e) {

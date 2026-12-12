@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 3 decor (#1145): its 19 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 3 decor (#1145): its 22 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act2/decor"
   ],
@@ -11,7 +11,7 @@
       "item": "exile_core:shardglass_kit"
     }
   ],
-  "count": 35,
+  "count": 36,
   "time": 15,
   "unlocks": [
     "bits_n_bobs:headlamp",
@@ -32,7 +32,10 @@
     "mcwholidays:yellow_candy_cane_block",
     "mcwholidays:yellow_candy_cane_slab",
     "mcwholidays:yellow_candy_cane_slim",
-    "mcwholidays:yellow_candy_cane_stairs"
+    "mcwholidays:yellow_candy_cane_stairs",
+    "terramity:battery",
+    "terramity:moondrill_cannon",
+    "terramity:moonstone_rock"
   ],
   "order": 306
 }

@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 4 wiring (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/wiring"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 43,
+  "time": 20,
+  "unlocks": [
+    "exile_core:and_gate",
+    "exile_core:faulty_logic_gate_lamp",
+    "exile_core:hardened_conduit_facade",
+    "exile_core:logic_gate_lamp",
+    "exile_core:nand_gate",
+    "exile_core:nor_gate",
+    "exile_core:or_gate",
+    "exile_core:transparent_hardened_conduit_facade",
+    "exile_core:xnor_gate",
+    "exile_core:xor_gate"
+  ],
+  "order": 426
+}

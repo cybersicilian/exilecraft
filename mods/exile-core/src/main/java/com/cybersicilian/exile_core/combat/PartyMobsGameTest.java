@@ -61,4 +61,36 @@ public final class PartyMobsGameTest {
             throw e;
         }
     }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void elitesScaleByPartyTableFromOneToFourPlayers(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        List<ServerPlayer> party = new ArrayList<>();
+        try {
+            for (int i = 0; i < 4; i++) {
+                ServerPlayer p = MockPlayers.join(helper, "elite_party_" + i);
+                p.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+                party.add(p);
+            }
+            for (int i = 1; i < 4; i++) party.get(i).setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+            Zombie solo = EntityType.ZOMBIE.create(helper.getLevel());
+            helper.assertTrue(solo != null, "solo zombie creates");
+            solo.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0F, 0F);
+            solo.getPersistentData().putString("apoth.miniboss", "test:elite");
+            helper.getLevel().addFreshEntity(solo);
+            double base = solo.getMaxHealth();
+            helper.assertTrue(Math.abs(base - solo.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH)) < 0.01,
+                    "one player gives 1.0x elite factor");
+
+            for (int i = 1; i < 4; i++) party.get(i).setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            PartyScaling.scaleElite(solo, helper.getLevel());
+            double want = base * PartyScaling.table().eliteFactor(4);
+            helper.assertTrue(Math.abs(solo.getMaxHealth() - want) < 0.01,
+                    "four players scale elite health to " + want + ", got " + solo.getMaxHealth());
+            solo.discard();
+            helper.succeed();
+        } finally {
+            party.forEach(MockPlayers::leave);
+        }
+    }
 }

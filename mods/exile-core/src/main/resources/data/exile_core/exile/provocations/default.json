@@ -1,0 +1,36 @@
+{
+  "_comment": "Regional provocations (#3375; docs/inspiration/2026-12-06-mobs-for-scaling.md § P4 and § 3 row 3). Three rows keyed by action: felling, over_hunting, deep_drilling. Each warns at warn_at (canopy creak, spoor/prowl, ground tremor) before spawning at spawn_at.",
+  "rows": [
+    {
+      "id": "felling",
+      "min_act": 1,
+      "warn_at": 48,
+      "spawn_at": 64,
+      "cooldown_ticks": 12000,
+      "warning_cue": "creak",
+      "entities": ["exile_wilderness:larvikite_golem", "minecraft:iron_golem"],
+      "count": 1
+    },
+    {
+      "id": "over_hunting",
+      "min_act": 1,
+      "warn_at": 10,
+      "spawn_at": 14,
+      "cooldown_ticks": 12000,
+      "warning_cue": "prowl",
+      "entities": ["exile_frontier:stormhound", "minecraft:ravager"],
+      "count": 1
+    },
+    {
+      "id": "deep_drilling",
+      "min_act": 6,
+      "warn_at": 8,
+      "spawn_at": 12,
+      "cooldown_ticks": 12000,
+      "warning_cue": "tremor",
+      "entities": ["minetorio:medium_biter", "minetorio:small_biter", "minecraft:silverfish"],
+      "count": 3,
+      "drop": "complicated_bees:royal_jelly"
+    }
+  ]
+}

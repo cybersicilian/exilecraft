@@ -20,11 +20,15 @@ public final class CombatInit {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(PartyMobsGameTest.class));
         NeoForge.EVENT_BUS.register(new Wielding());
         HealthCeiling.lift();
+        NeoForge.EVENT_BUS.addListener(PartyScaling::onJoin);
         NeoForge.EVENT_BUS.addListener(PartyScaling::onIncomingDamage);
         PartyMobs.init();
         BossShares.init(modBus);
         ClassAccessories.init(modBus);
         ParryWindow.init(modBus);
-        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(WieldTable.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(WieldTable.INSTANCE);
+            e.addListener(PartyScaling.INSTANCE);
+        });
     }
 }

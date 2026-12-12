@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 1 food (#1145): its 18 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 food (#1145): its 19 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -9,18 +9,19 @@
   "count": 15,
   "time": 5,
   "unlocks": [
+    "autumnity:cooked_turkey",
+    "autumnity:foul_soup",
+    "autumnity:pumpkin_bread",
     "barbequesdelight:grill",
-    "crabbersdelight:nautilus_shell_block",
-    "crabbersdelight:scute_block",
-    "crabbersdelight:sea_pickle_crate",
     "crabbersdelight:seashells",
-    "culturaldelights:bean_bag",
     "culturaldelights:magic_beans",
     "farmersdelight:cooking_pot",
     "farmersdelight:skillet",
     "farmersdelight:stove",
-    "incubation:turtle_egg_crate",
     "incubation:twig_nest",
+    "minecraft:cake",
+    "minecraft:cookie",
+    "minecraft:pumpkin_pie",
     "minersdelight:sticky_basket",
     "trailandtales_delight:big_wooden_spoon",
     "trailandtales_delight:ice_bucket",

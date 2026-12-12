@@ -67,7 +67,8 @@ public final class ApothicVerbs {
             return;
         }
         List<Variants.Trait> have = new ArrayList<>(MobTraits.traits(mob));
-        List<Variants.Trait> pool = rule.traits().stream().filter(t -> !have.contains(t)).toList();
+        int act = MobTraits.actOf(mob);
+        List<Variants.Trait> pool = rule.traitsForAct(act).stream().filter(t -> !have.contains(t)).toList();
         have.addAll(Variants.roll(pool, 1, RNG));
         MobTraits.retrait(mob, have);
     }

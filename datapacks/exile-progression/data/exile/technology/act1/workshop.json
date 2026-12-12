@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 1 workshop (#1145): its 11 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 workshop (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -12,6 +12,7 @@
     "botania:tiny_potato",
     "create_integrated_farming:roost",
     "exile_core:cauldron",
+    "exile_core:red_signal_wire",
     "immersive_weathering:plate_iron",
     "irons_artifice:bullet",
     "irons_artifice:simple_mechanical_components",

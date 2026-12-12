@@ -1,12 +1,12 @@
 {
-  "_comment": "Act 1 decor (#1145): its 145 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 decor (#1145): its 144 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 47,
+  "count": 46,
   "time": 5,
   "unlocks": [
     "chipped:glassblower",
