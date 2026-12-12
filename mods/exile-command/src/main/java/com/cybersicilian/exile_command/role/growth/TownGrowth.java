@@ -145,10 +145,22 @@ public final class TownGrowth {
      */
     static VillageGrowth.Needs needs(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town) {
         VillageGrowth.Needs n = Specialty.needs(t, town.needs());
-        if (!CommonsTowns.storesFull(town.id())) return n;
+        boolean full = CommonsTowns.storesFull(town.id()), bath = wantsBaths(t);
+        if (!full && !bath) return n;
         java.util.Set<String> trades = new java.util.HashSet<>(n.shortTrades());
-        trades.add(Blueprint.STOREHOUSE);
+        if (full) trades.add(Blueprint.STOREHOUSE);
+        if (bath) trades.add(Blueprint.BATHHOUSE);
         return new VillageGrowth.Needs(n.bedroomsShort(), java.util.Set.copyOf(trades));
+    }
+
+    /** Buildings a town stands before it wants baths: past a hamlet (#3340). */
+    static final int BATHS_FROM = 8;
+
+    /** A town of {@link #BATHS_FROM} buildings or more with no bathhouse among them. */
+    static boolean wantsBaths(TownBuilds.Town t) {
+        if (t.sites.size() < BATHS_FROM) return false;
+        for (TownBuilds.Site s : t.sites.values()) if (Blueprint.BATHHOUSES.contains(s.blueprint.getPath())) return false;
+        return true;
     }
 
     /** One growth choice for a town; true when it started something or its memory changed. */

@@ -123,5 +123,25 @@ Tested in `PeopleStylesTest`.
   bazaar, the pack's storehouse stamp) as a trade it is short of (`TownGrowth.needs`), so storage itself drives what
   a town builds next.
 
-Left in #3340: plans for styles with no storehouse of their own, and the mess hall, bathhouse and fisher's hut as
-buildings towns raise (Japanese bath, Seljuk hamam, the fisheries exist; check them against the room rules in a look).
+Every style has a storehouse in that list, so none needs a new plan for it.
+
+## Mess halls and baths (#3340, second half)
+
+Checked with the room tools (`tools/structures/room_census.py`, `room_fit.py`; Python twins of the game's room
+judging, so a look in game is still owed):
+
+| Building | Reads as | How |
+|---|---|---|
+| Japanese `bath` | Bathhouse | as it was (#3217 fit) |
+| Seljuk `hamambath` | Bathhouse, both chambers | as it was (#3217 fit) |
+| Norman `largefort` | Mess Hall in a corner tower's base | fitted: roasting hearth, pot, two tables, four benches, two chairs (`room_fits/norman.json`) |
+| Seljuk `hamlettownhall` | Mess Hall in the long hall | fitted: hearth, pot, two tables, six chairs (`room_fits/seljuk.json`) |
+| Seljuk `hamlettownhall_a_inn` | Mess Hall (north) and the innkeeper's Bedroom (south) | a door and wall in the arch split the hall when the inn comes, so its bed doesn't spoil the mess |
+
+Both mess halls stand in centre buildings, so a town that has one has it from its founding. Baths are grown: a town
+of eight buildings or more with no bathhouse weighs its style's bathhouse (`Blueprint.BATHHOUSES`, trade
+`bathhouse`) as a trade it is short of (`TownGrowth.wantsBaths`), in town and away alike.
+
+Not done: **fisher's huts**. Every fishery's one room is its fisher's bunk (Seljuk `fishery`, Byzantine `fishfarm`,
+Inuit `lake_a_fisherman`), and a Fisher's Hut refuses a bed, so a hut needs a new room authored and looked at, not a
+fit; the Japanese fishery reads as a Tackle Room already. Kept on #3340.
