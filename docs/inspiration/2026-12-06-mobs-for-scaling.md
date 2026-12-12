@@ -70,7 +70,7 @@ Nothing here is a new system unless it says so. Sizes as in the triage (S, M, L)
 | # | What | Act | Size | Owner | What done looks like |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **One affix table** (P1, with P12's essence as its chase) | 1+ | M | Core | Dissonant and Starborn are rows of one table keyed by act and place; affixed mobs show an icon; each affix has a page in the bestiary's traits |
-| 2 | **"Tiers add a verb" as a family rule** (P2) | all | S | docs | README rule text and one family drafted to it (the climbing predator line, Acts 1-6) |
+| 2 | **"Tiers add a verb" as a family rule** (P2) | all | S | docs | README rule 2 text, built-family audit (0 number-only forms), and `wall_skink` climbing predator line (Acts 1-6) landed in `docs/progression/README.md` & `balance/roster.json` (#3374) |
 | 3 | **Provocation spawns** (P4) | 1+, 6 | M | Core | One region counter rule with three data rows: felling, over-hunting, deep drilling; each telegraphed |
 | 4 | **Nemesis killers and player ghosts** (P9) | 1+ | M | Legends | A killer mob is named, ranked and keeps the item; the Ledger lists it; a GameTest kills a player and checks the promotion |
 | 5 | **Electric-draining sea mob** | 3 | S | Frontier | One mob whose pulse drains FE nearby; bronze parts resist; a bestiary page |
