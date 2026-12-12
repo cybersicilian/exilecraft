@@ -1,0 +1,358 @@
+{
+  "seeds": {
+    "environment": [
+      "forest"
+    ],
+    "livelihood": [
+      "farming"
+    ],
+    "values": [
+      "kin",
+      "silence"
+    ],
+    "faith": [
+      "ancestors"
+    ],
+    "hierarchy": [
+      "flat"
+    ]
+  },
+  "options": {},
+  "classes": [
+    {
+      "name": "ruler",
+      "rank": 2,
+      "domains": [
+        "rule",
+        "war"
+      ]
+    },
+    {
+      "name": "priest",
+      "rank": 2,
+      "domains": [
+        "faith"
+      ]
+    },
+    {
+      "name": "artisan",
+      "rank": 1,
+      "domains": [
+        "craft",
+        "trade"
+      ]
+    },
+    {
+      "name": "commoner",
+      "rank": 1,
+      "domains": [
+        "work",
+        "kin"
+      ]
+    },
+    {
+      "name": "outcast",
+      "rank": 0,
+      "domains": [
+        "low"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "name": "plain",
+      "when": "above",
+      "pronouns": {},
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "familiar",
+      "when": "any",
+      "pronouns": {
+        "you": "nayyrio",
+        "your": "vaeriov"
+      },
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    }
+  ],
+  "pairs": [],
+  "address": [
+    {
+      "kind": "address",
+      "native": "Yaemeth",
+      "literal": "lord",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.ruler",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Lelvio",
+      "literal": "seer",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.priest",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Yaeyal",
+      "literal": "master",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.artisan",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Ethol",
+      "literal": "friend",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.commoner",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Alae",
+      "literal": "wretch",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.outcast",
+      "generated": true
+    }
+  ],
+  "sayings": [
+    {
+      "kind": "idiom",
+      "native": "Ve liollan vorear sola laele.",
+      "literal": "He mends the plough before the wolf.",
+      "meaning": "fix a small fault before it grows",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "a stitch in time saves nine"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Iol thio thone tholrar.",
+      "literal": "The owl does not sit with the mother.",
+      "meaning": "keep to your station",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "know your place"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Thioyae thio renae yonal.",
+      "literal": "The slow ox reaches the grave.",
+      "meaning": "patience gets there in the end",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "slow and steady wins the race"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Yethaer eya rylnae rea.",
+      "literal": "The tall oak falls first.",
+      "meaning": "the proud are brought down first",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "pride comes before a fall"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Aelen thema du thio ve thone un raenra.",
+      "literal": "He fed two oxen with one bread.",
+      "meaning": "to solve two problems with one act",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "kill two birds with one stone",
+        "killed two birds with one stone"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Aerae laeno riore relael.",
+      "literal": "Many a grain makes a home.",
+      "meaning": "small amounts add up",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "every little helps",
+        "many a mickle makes a muckle"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Thema saelioth thio ve.",
+      "literal": "He feeds a dead ox.",
+      "meaning": "to waste effort on a lost cause",
+      "classes": [
+        "commoner"
+      ],
+      "english": [
+        "flogging a dead horse",
+        "beating a dead horse"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Riore yeathae aethol yeamen.",
+      "literal": "Many hands lift the hearth.",
+      "meaning": "work shared is easier",
+      "classes": [
+        "commoner"
+      ],
+      "english": [
+        "many hands make light work"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Nevath raenra vanya miory.",
+      "literal": "The greedy deer loses the bread.",
+      "meaning": "wanting too much loses everything",
+      "classes": [
+        "outcast"
+      ],
+      "english": [
+        "grasp all, lose all"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Aelen sathar neavan miory.",
+      "literal": "The deer left the wood.",
+      "meaning": "a secret is out",
+      "classes": [
+        "outcast"
+      ],
+      "english": [
+        "the cat is out of the bag",
+        "let the cat out of the bag"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "oath",
+      "native": "Ran vaen yan.",
+      "literal": "The elder sees my word.",
+      "meaning": "I swear it",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "I swear",
+        "I swear it"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "curse",
+      "native": "Iolear en laele.",
+      "literal": "The wolf will take you.",
+      "meaning": "a curse on you",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "damn you",
+        "curse you"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "insult",
+      "native": "Thio se neavan en.",
+      "literal": "You are a ox of the wood.",
+      "meaning": "you are worthless",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "euphemism",
+      "native": "Veve ve solae yonal.",
+      "literal": "He sleeps under the grave.",
+      "meaning": "he died",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "he died",
+        "he passed away"
+      ],
+      "key": "",
+      "generated": true
+    }
+  ]
+}

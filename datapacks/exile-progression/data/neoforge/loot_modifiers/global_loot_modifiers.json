@@ -95,6 +95,8 @@
     "exile_core:boss_dyes/fallen_sky",
     "exile_core:boss_dyes/chordbreak",
     "exile_core:boss_dyes/first_light",
-    "exile_core:boss_dyes/afterlight"
+    "exile_core:boss_dyes/afterlight",
+    "exile_frontier:moon_surveyor_salvage",
+    "exile_frontier:moon_selenarch_space_disc"
   ]
 }

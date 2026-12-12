@@ -29,7 +29,8 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
  */
 public final class GritPerks {
     public static final String HAYMAKER = "improvised_weapons.haymaker", WITCHING_HOUR = "insomnia.witching_hour",
-            BITE_THE_BULLET = "last_legs.bite_the_bullet", DEATH_GRIP = "last_legs.death_grip";
+            BITE_THE_BULLET = "last_legs.bite_the_bullet", DEATH_GRIP = "last_legs.death_grip",
+            GRIT_TEETH = "last_legs.grit_teeth";
     /** Haymaker: the swing's charge it takes. */
     static final float CHARGED = 0.9F;
     /** Witching Hour: three in the morning in day ticks (0 is six o'clock), and how long it lasts. */
@@ -44,6 +45,17 @@ public final class GritPerks {
         NeoForge.EVENT_BUS.addListener(GritPerks::onCrit);
         NeoForge.EVENT_BUS.addListener(GritPerks::onEffect);
         NeoForge.EVENT_BUS.addListener(GritPerks::onMount);
+        NeoForge.EVENT_BUS.addListener(GritPerks::onUseTick);
+    }
+
+    /** Grit Teeth: below half health, eating and drinking go quickly without bogging down your stride. */
+    private static void onUseTick(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Tick e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !under(p, HALF) || !NicheActs.real(p)) return;
+        net.minecraft.world.item.UseAnim anim = e.getItem().getUseAnimation();
+        if ((anim != net.minecraft.world.item.UseAnim.EAT && anim != net.minecraft.world.item.UseAnim.DRINK)
+                || !ExileSkills.has(p, GRIT_TEETH)) return;
+        if (e.getDuration() > 2 && (e.getDuration() & 1) == 0) e.setDuration(e.getDuration() - 1);
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.MOVEMENT_SPEED, 12, 1, true, false, false));
     }
 
     private static boolean under(ServerPlayer p, float share) {

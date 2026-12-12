@@ -74,7 +74,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class Arson {
     public static final String STRIKE_ANYWHERE = "arson.strike_anywhere", BACKDRAFT = "arson.backdraft",
-            BURN_IT_DOWN = "arson.burn_it_down", FIRE_DAMAGE = "arson.fire_damage";
+            BURN_IT_DOWN = "arson.burn_it_down", FIRE_DAMAGE = "arson.fire_damage", NOT_ME = "arson.not_me";
+    private static final Map<UUID, Long> LAST_REPORT_TICK = new java.util.HashMap<>();
     public static final int SLOW_BURN = 20, SMOKE_THEM_OUT = 70, PYROMANIAC = 99;
     static final int SMOULDER_TICKS = 600, SITE_TICKS = 6000, HEAL_EVERY = 40, MAX_SITES = 8, ARSON_GAP = 200;
     static final double WITNESS_RADIUS = 16, SMOKE_REACH = 8, CAMP_REACH = 32, HEAL_REACH = 4, BACKDRAFT_REACH = 3;
@@ -152,8 +153,16 @@ public final class Arson {
         if (!arsonAt(p, level, pos)) return false;
         boolean camp = CrimeActs.inCamp(level, pos);
         Optional<UUID> owner = camp ? Optional.empty() : ExileServices.crimes().ownerOf(level, pos);
-        owner.ifPresent(o -> ExileServices.crimes().report(level, pos, Crime.of(CrimeKind.ARSON, Characters.id(p), o, 0),
-                ExileServices.sight().witnesses(level, p, WITNESS_RADIUS).stream().map(LivingEntity::getUUID).toList()));
+        long now = level.getGameTime();
+        Long last = LAST_REPORT_TICK.get(p.getUUID());
+        boolean suppressSpread = ExileSkills.has(p, NOT_ME) && last != null && now - last < SMOULDER_TICKS;
+        if (!suppressSpread) {
+            owner.ifPresent(o -> {
+                LAST_REPORT_TICK.put(p.getUUID(), now);
+                ExileServices.crimes().report(level, pos, Crime.of(CrimeKind.ARSON, Characters.id(p), o, 0),
+                        ExileServices.sight().witnesses(level, p, WITNESS_RADIUS).stream().map(LivingEntity::getUUID).toList());
+            });
+        }
         if (NicheActs.rationed(p, "arson", ARSON_GAP)) {
             NicheActs.credit(p, CrimeActs.ARSON, BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()), 0);
             if (camp && ExileSkills.has(p, BURN_IT_DOWN)) burnItDown(level, pos);

@@ -31,9 +31,14 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * </ul>
  */
 public final class WaterPerks {
-    public static final String UNDERTOW = "swimming.undertow", POP = "under_pressure.pop_the_cork", TREMOR = "under_pressure.tremor";
+    public static final String UNDERTOW = "swimming.undertow", WATER_FIGHT = "swimming.water_fight",
+            POP = "under_pressure.pop_the_cork", TREMOR = "under_pressure.tremor";
     static final int UNDER = 60, POP_EVERY = 200;
     static final double POP_REACH = 4, POP_RISE = 0.3, TREMOR_RANGE = 32, BIG = 2;
+    private static final net.minecraft.resources.ResourceLocation WATER_SWING_MOD =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "water_fight_swing");
+    private static final net.minecraft.resources.ResourceLocation WATER_MINE_MOD =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "water_fight_mine");
 
     /** Undertow: who is held under, and until what game time. */
     private static final Map<LivingEntity, Long> HELD = new WeakHashMap<>();
@@ -81,6 +86,29 @@ public final class WaterPerks {
         last[1] = wet ? 1 : 0;
         if (popped && ExileSkills.has(p, POP) && NicheActs.rationed(p, "pop_the_cork", POP_EVERY)) pop(p);
         if (wet && p.tickCount % 40 == 0 && ExileSkills.has(p, TREMOR)) tremor(p);
+        syncWaterFight(p, wet && ExileSkills.has(p, WATER_FIGHT));
+    }
+
+    /** Water Fight: removes water drag on weapon swings and underwater breaks while submerged. */
+    static void syncWaterFight(ServerPlayer p, boolean active) {
+        var atk = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
+        if (atk != null) {
+            if (active && !atk.hasModifier(WATER_SWING_MOD)) {
+                atk.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        WATER_SWING_MOD, 0.35, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            } else if (!active && atk.hasModifier(WATER_SWING_MOD)) {
+                atk.removeModifier(WATER_SWING_MOD);
+            }
+        }
+        var sub = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SUBMERGED_MINING_SPEED);
+        if (sub != null) {
+            if (active && !sub.hasModifier(WATER_MINE_MOD)) {
+                sub.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        WATER_MINE_MOD, 0.8, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+            } else if (!active && sub.hasModifier(WATER_MINE_MOD)) {
+                sub.removeModifier(WATER_MINE_MOD);
+            }
+        }
     }
 
     private static void pop(ServerPlayer p) {

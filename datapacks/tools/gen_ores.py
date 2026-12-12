@@ -51,14 +51,32 @@ def hosted_targets(stone):
 
 # Ores kept to some biomes; every other ore goes in the whole Overworld.
 ORE_BIOMES = {"emerald": "#c:is_mountain"}
+# Space-tech ores that also vein underground in the Moon's crust (#943): they share one configured feature each
+# (one ore block per feature) by matching a combined Overworld + lunar-rock replaceable tag.
+MOON_ORES = {
+    "titanium": (9, -64, 128, 12, "rocketnautics"),
+    "spodumene": (9, -64, 96, 8, "celestech"),
+    "nickel": (9, -64, 96, 8, "oritech"),
+}
+MOON_BIOMES = [
+    "rocketnautics:lunar_highlands",
+    "rocketnautics:lunar_maria",
+    "rocketnautics:lunar_megaregolith",
+    "rocketnautics:lunar_aged_chasm",
+    "rocketnautics:lunar_aged_spikes",
+    "rocketnautics:lunar_basalt_chasm",
+    "rocketnautics:lunar_basalt_spikes",
+]
 
 feats = []
 for name, act, stone, deep, lo, hi, size, count, air, cond in ORES:
     targets = hosted_targets(stone) if stone else []
+    stone_tag = "exile_ores:lunar_stone_ore_replaceables" if name in MOON_ORES else "minecraft:stone_ore_replaceables"
+    deep_tag = "exile_ores:lunar_deepslate_ore_replaceables" if name in MOON_ORES else "minecraft:deepslate_ore_replaceables"
     if stone:
-        targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"}, "state": {"Name": stone}})
+        targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": stone_tag}, "state": {"Name": stone}})
     if deep:
-        targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"}, "state": {"Name": deep}})
+        targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": deep_tag}, "state": {"Name": deep}})
     cf = {"type": "minecraft:ore", "config": {"size": size, "discard_chance_on_air_exposure": air, "targets": targets}}
     pf = {"feature": f"exile_ores:{name}", "placement": [
         {"type": "minecraft:count", "count": count},
@@ -73,6 +91,64 @@ for name, act, stone, deep, lo, hi, size, count, air, cond in ORES:
     w(f"exile_ores/worldgen/configured_feature/{name}.json", cf)
     w(f"exile_ores/worldgen/placed_feature/{name}.json", pf)
     feats.append((name, cond))
+
+# Act 9 Moon underground ores (#943): all 7 Rocketnautics lunar biomes receive rich titanium, lithium (spodumene),
+# and nickel veins reusing the configured features above through the combined lunar-rock replaceable tags.
+w("exile_ores/tags/worldgen/biome/is_moon.json", {
+    "replace": False,
+    "values": [{"id": b, "required": False} for b in MOON_BIOMES],
+})
+w("exile_ores/tags/block/lunar_stone_ore_replaceables.json", {
+    "replace": False,
+    "values": [
+        "#minecraft:stone_ore_replaceables",
+        {"id": "rocketnautics:lunar_rock", "required": False},
+        {"id": "rocketnautics:lunar_fragmented_rock", "required": False},
+        {"id": "rocketnautics:lunar_regolith", "required": False},
+    ],
+})
+w("exile_ores/tags/block/lunar_deepslate_ore_replaceables.json", {
+    "replace": False,
+    "values": [
+        "#minecraft:deepslate_ore_replaceables",
+        {"id": "rocketnautics:lunar_aged_basalt", "required": False},
+    ],
+})
+moon_ore_rows = []
+ore_by_name = {n: (s_, d, sz) for n, _a, s_, d, _lo, _hi, sz, _ct, _air, _c in ORES}
+for name, (m_act, m_lo, m_hi, m_count, m_mod) in MOON_ORES.items():
+    s_, d, sz = ore_by_name[name]
+    mods = list(dict.fromkeys(["rocketnautics", m_mod]))
+    mc = [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+    w(f"exile_ores/worldgen/placed_feature/lunar_{name}.json", {
+        "neoforge:conditions": mc,
+        "feature": f"exile_ores:{name}",
+        "placement": [
+            {"type": "minecraft:count", "count": m_count},
+            {"type": "minecraft:in_square"},
+            {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+                "min_inclusive": {"absolute": m_lo}, "max_inclusive": {"absolute": m_hi}}},
+            {"type": "minecraft:biome"},
+        ],
+    })
+    w(f"exile_ores/neoforge/biome_modifier/add_lunar_{name}.json", {
+        "neoforge:conditions": mc,
+        "type": "neoforge:add_features",
+        "biomes": "#exile_ores:is_moon",
+        "features": f"exile_ores:lunar_{name}",
+        "step": "underground_ores",
+    })
+    moon_ore_rows.append({
+        "name": f"lunar_{name}",
+        "act": m_act,
+        "blocks": [b for b in (s_, d) if b],
+        "dimension": "rocketnautics:moon",
+        "min_y": m_lo,
+        "max_y": m_hi,
+        "size": sz,
+        "count": m_count,
+        "requires_mods": mods,
+    })
 
 # Stone blobs: rock types other mods add but whose own generation is off (Quark's world gen is disabled, Create places
 # no limestone). name, act, block, min, max, size, count, biomes, condition_mod. One biome modifier each, so a stone
@@ -445,4 +521,5 @@ w("exile_ores/ore_table.json", {"_comment": "Generated by datapacks/tools/gen_or
              for n, a, b, lo, hi, sz, ct, bi, c in STONES],
   "deposits": deposits,
   "geodes": geodes,
+  "moon_ores": moon_ore_rows,
   "removed_vanilla_features": [f"minecraft:{v}" for v in VANILLA + VANILLA_NETHER]})

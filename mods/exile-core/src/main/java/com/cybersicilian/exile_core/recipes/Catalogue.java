@@ -3,10 +3,10 @@ package com.cybersicilian.exile_core.recipes;
 import com.cybersicilian.exile.rules.recipes.Query;
 import com.cybersicilian.exile.rules.text.Search;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -15,8 +15,9 @@ import net.neoforged.fml.ModList;
 
 /** Every thing the character has met, in the order of the creative tabs, and the search over them. */
 public final class Catalogue {
-    /** How long one frame may spend reading words for a search: the rest is found over the next frames. */
-    private static final long SLICE_NS = 4_000_000;
+    /** How long one frame may spend reading words for a search, or building the cold catalogue (#3074). */
+    private static final long SLICE_NS = 4_000_000, BUILD_SLICE_NS = 3_000_000;
+    private static final int CHECK_STEP = 64;
 
     /** A thing and the words it is found by, each read once, when a search first needs them. */
     public static final class Entry implements Query.Words {
@@ -56,31 +57,98 @@ public final class Catalogue {
     /** The words any thing is found by, met or not: a stack in an open container ({@code ledger/client/SlotDimmer}). */
     public static Entry words(Thing thing) { return new Entry(thing); }
 
-    private static List<Entry> everything, all;
+    private static RecipeBook.Library from;
+    private static List<Thing> rawItems, rawEffects;
+    private static int rawItemCursor, rawEffectCursor, knownCursor, generation;
+    private static List<Entry> everything, all = new ArrayList<>(), allView = Collections.unmodifiableList(all);
+    private static boolean everythingReady, allReady;
 
     private Catalogue() {}
 
     /** What is there, or what of it has been met, changed. */
     static void reload() {
-        if (RecipeBook.library() != from) everything = null;
-        all = null;
+        if (RecipeBook.library() != from) {
+            everything = null;
+            rawItems = null;
+            rawEffects = null;
+            rawItemCursor = 0;
+            rawEffectCursor = 0;
+            everythingReady = false;
+        }
+        all = new ArrayList<>();
+        allView = Collections.unmodifiableList(all);
+        knownCursor = 0;
+        allReady = false;
+        generation++;
     }
-
-    private static RecipeBook.Library from;
 
     public static String modName(String ns) {
         return ModList.get().getModContainerById(ns).map(c -> c.getModInfo().getDisplayName()).orElse(ns);
     }
 
-    /** The same list until it changes. */
+    /** Increments whenever the catalogue resets on reload or newly discovered items (#3074). */
+    public static int generation() { return generation; }
+
+    /** True once every visible and discovered entry has been materialized for the current generation. */
+    public static boolean ready() { return allReady; }
+
+    /**
+     * The known catalogue entries, materialized incrementally within {@value #BUILD_SLICE_NS} ns per frame on cold
+     * opens or reloads (#3074). Returns the same growing unmodifiable view until {@link #reload()} runs.
+     */
     public static List<Entry> all() {
+        if (!allReady) step(Util.getNanos() + BUILD_SLICE_NS);
+        return allView;
+    }
+
+    /** Advances cold catalogue materialization up to {@code until} nanoseconds. */
+    private static void step(long until) {
         if (everything == null) {
             from = RecipeBook.library();
-            everything = Stream.concat((from != null ? from.everything() : items()).stream(), EffectThing.all()).filter(t -> !RecipeBook.hidden(t)).map(Entry::new).toList();
-            all = null;
+            rawItems = from != null ? from.everything() : items();
+            rawEffects = EffectThing.all().toList();
+            rawItemCursor = 0;
+            rawEffectCursor = 0;
+            everything = new ArrayList<>(rawItems.size() + rawEffects.size());
+            everythingReady = false;
+            knownCursor = 0;
+            all.clear();
+            allReady = false;
         }
-        if (all == null) all = everything.stream().filter(e -> Known.knows(e.thing)).toList();
-        return all;
+        if (!everythingReady) {
+            int checked = 0;
+            while (rawItemCursor < rawItems.size()) {
+                Thing t = rawItems.get(rawItemCursor++);
+                if (!RecipeBook.hidden(t)) everything.add(new Entry(t));
+                if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) {
+                    advanceKnown(until);
+                    return;
+                }
+            }
+            while (rawEffectCursor < rawEffects.size()) {
+                Thing t = rawEffects.get(rawEffectCursor++);
+                if (!RecipeBook.hidden(t)) everything.add(new Entry(t));
+                if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) {
+                    advanceKnown(until);
+                    return;
+                }
+            }
+            everythingReady = true;
+            // Release raw staging lists so retained heap only holds the final Entry list.
+            rawItems = null;
+            rawEffects = null;
+        }
+        advanceKnown(until);
+        if (everythingReady && knownCursor >= everything.size()) allReady = true;
+    }
+
+    private static void advanceKnown(long until) {
+        int checked = 0;
+        while (knownCursor < everything.size()) {
+            Entry e = everything.get(knownCursor++);
+            if (Known.knows(e.thing)) all.add(e);
+            if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) return;
+        }
     }
 
     /** With no library to say: each item as it is made. */
@@ -91,12 +159,13 @@ public final class Catalogue {
     /**
      * A search under way: finds more each time it is asked, until it has read every entry. One cursor reads each entry
      * once, through the filters first (cheap, and they spare reading the words of an entry they drop) and then the
-     * words, all inside the frame's slice (#3083).
+     * words, all inside the frame's slice (#3083, #3074). Handles {@code in} growing across frames without restarting.
      */
     public static final class Sift {
         private final List<Entry> in, found = new ArrayList<>();
         private final Query query;
         private final Predicate<? super Entry> keep;
+        private final int gen;
         private int read;
 
         public Sift(List<Entry> in, Query query) { this(in, query, null); }
@@ -106,11 +175,12 @@ public final class Catalogue {
             this.in = in;
             this.query = query;
             this.keep = keep;
+            this.gen = generation;
         }
 
-        public boolean over(List<Entry> list) { return in == list; }
+        public boolean over(List<Entry> list) { return in == list && gen == generation; }
 
-        /** What has been found so far; the same list, growing. */
+        /** What has been found so far; the same list, growing as {@code in} and the scan advance. */
         public List<Entry> found() {
             if (query.empty() && keep == null) return in;
             for (long until = Util.getNanos() + SLICE_NS; read < in.size() && Util.getNanos() < until; read++) {
@@ -119,5 +189,7 @@ public final class Catalogue {
             }
             return found;
         }
+
+        public boolean done() { return read >= in.size() && (in != allView || allReady); }
     }
 }

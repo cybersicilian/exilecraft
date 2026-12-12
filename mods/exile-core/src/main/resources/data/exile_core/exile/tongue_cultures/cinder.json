@@ -1,0 +1,378 @@
+{
+  "seeds": {
+    "environment": [
+      "underground"
+    ],
+    "livelihood": [
+      "smithing"
+    ],
+    "values": [
+      "strength",
+      "honour"
+    ],
+    "faith": [
+      "ancestors"
+    ],
+    "hierarchy": [
+      "caste"
+    ]
+  },
+  "options": {},
+  "classes": [
+    {
+      "name": "ruler",
+      "rank": 4,
+      "domains": [
+        "rule",
+        "war"
+      ]
+    },
+    {
+      "name": "priest",
+      "rank": 3,
+      "domains": [
+        "faith"
+      ]
+    },
+    {
+      "name": "artisan",
+      "rank": 2,
+      "domains": [
+        "craft",
+        "trade"
+      ]
+    },
+    {
+      "name": "commoner",
+      "rank": 1,
+      "domains": [
+        "work",
+        "kin"
+      ]
+    },
+    {
+      "name": "outcast",
+      "rank": 0,
+      "domains": [
+        "low"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "name": "exalted",
+      "when": "above 2",
+      "pronouns": {
+        "you": "nanaz",
+        "your": "hroubug"
+      },
+      "words": {},
+      "verb": "-nog",
+      "honorific": "",
+      "humble": "-naz",
+      "particle": "+zor",
+      "vocative": true,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "deferent",
+      "when": "above",
+      "pronouns": {
+        "you": "buhog",
+        "your": "gabroz"
+      },
+      "words": {},
+      "verb": "-brog",
+      "honorific": "",
+      "humble": "",
+      "particle": "+hos",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "plain",
+      "when": "equal",
+      "pronouns": {},
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "familiar",
+      "when": "below",
+      "pronouns": {
+        "you": "gounon",
+        "your": "hahror"
+      },
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    }
+  ],
+  "pairs": [],
+  "address": [
+    {
+      "kind": "address",
+      "native": "Hragrink",
+      "literal": "lord",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.ruler",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Zasnurg",
+      "literal": "seer",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.priest",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Hrabrurk",
+      "literal": "master",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.artisan",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Bobrunk",
+      "literal": "friend",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.commoner",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Gugroug",
+      "literal": "wretch",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.outcast",
+      "generated": true
+    }
+  ],
+  "sayings": [
+    {
+      "kind": "idiom",
+      "native": "Bozz snanknag grabrourk snoghug grusnam.",
+      "literal": "He mends the sword before the dark.",
+      "meaning": "fix a small fault before it grows",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "a stitch in time saves nine"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Rosna snogosh gohrirk bozz snogosh narg.",
+      "literal": "Nobody keeps the bread and eats the bread.",
+      "meaning": "you cannot have it both ways",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "you can't have your cake and eat it",
+        "you cannot have your cake and eat it"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Rugrug bozo snogosh gogi.",
+      "literal": "The greedy mole loses the bread.",
+      "meaning": "wanting too much loses everything",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "grasp all, lose all"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Naru ginkbag gri.",
+      "literal": "Every fire ends.",
+      "meaning": "hard times end",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "this too shall pass"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Snuhronk snamgrarg gozzrazz.",
+      "literal": "The bull left the grave.",
+      "meaning": "a secret is out",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "the cat is out of the bag",
+        "let the cat out of the bag"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Unank bozz narg snogosh hrihrarggash bom.",
+      "literal": "The wise man does not eat the bread of tomorrow.",
+      "meaning": "do not count on what you do not have yet",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "don't count your chickens before they hatch",
+        "do not count your chickens before they hatch"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Bozz hougoush snuhronk boshsnazz.",
+      "literal": "He feeds a dead bull.",
+      "meaning": "to waste effort on a lost cause",
+      "classes": [
+        "commoner",
+        "outcast"
+      ],
+      "english": [
+        "flogging a dead horse",
+        "beating a dead horse"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Snagrirg gruzu hrunkbonk grunink.",
+      "literal": "Many a spark makes a tunnel.",
+      "meaning": "small amounts add up",
+      "classes": [
+        "commoner"
+      ],
+      "english": [
+        "every little helps",
+        "many a mickle makes a muckle"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Gushgozz hrobrazz bosnink honkrorg.",
+      "literal": "The tall moss falls first.",
+      "meaning": "the proud are brought down first",
+      "classes": [
+        "outcast"
+      ],
+      "english": [
+        "pride comes before a fall"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "oath",
+      "native": "Snohrink gron bosh rirg.",
+      "literal": "The father sees my word.",
+      "meaning": "I swear it",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "I swear",
+        "I swear it"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "curse",
+      "native": "Ginkbag grogork bonk.",
+      "literal": "The fire will take you.",
+      "meaning": "a curse on you",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "damn you",
+        "curse you"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "insult",
+      "native": "Bonk snuhronk snamgrarg bom.",
+      "literal": "You are a bull of the grave.",
+      "meaning": "you are worthless",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "euphemism",
+      "native": "Bozz narag snamgrarg raggrank.",
+      "literal": "He sleeps under the grave.",
+      "meaning": "he died",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "he died",
+        "he passed away"
+      ],
+      "key": "",
+      "generated": true
+    }
+  ]
+}

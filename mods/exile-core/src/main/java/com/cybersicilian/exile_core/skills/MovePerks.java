@@ -41,12 +41,15 @@ public final class MovePerks {
             LEDGE_VAULT = "jumping.ledge_vault", WALL_KICK = "jumping.wall_kick",
             BARGE = "sprinting.barge", DUST = "sprinting.kick_up_dust", CORNER = "sprinting.corner",
             LEDGE_CATCH = "agility.ledge_catch", WINDRUNNER = "agility.windrunner",
+            ROPE_CLIMB = "agility.rope_climb", CHIMNEY = "agility.chimney", SHIMMY = "agility.shimmy",
+            MOUNTAINEER = "agility.mountaineer", AGILITY_WALL_KICK = "agility.wall_kick",
+            AIR_TURN = "agility.air_turn", GHOST_STEP = "agility.ghost_step",
             DISTRACTION = "running_away.distraction", TRAIL_COLD = "getting_lost.trail_gone_cold";
     /** A drop this long or more onto a creature counts as landing on it. */
     static final float DROP = 1.5F;
     /** How far the perks reach for the creatures that chase you. */
     static final double CHASERS = 24;
-    static final String BARGED = "exile_barged", KICK_AT = "exile_wall_kick_at";
+    static final String BARGED = "exile_barged", KICK_AT = "exile_wall_kick_at", GHOST_AT = "exile_ghost_step_at";
 
     private record Gait(boolean sprinting, boolean wet, float yaw) {}
 
@@ -101,12 +104,103 @@ public final class MovePerks {
             chasers(p).stream().filter(m -> !m.getType().is(Tags.EntityTypes.BOSSES)).forEach(m -> m.setTarget(null));
         }
         if (now.sprinting() && ExileSkills.has(p, BARGE)) barge(p);
+        if (now.sprinting() && ExileSkills.has(p, GHOST_STEP)) ghostStep(p);
         if (now.sprinting() && p.onGround() && ExileSkills.has(p, CORNER)) corner(p, was.yaw(), now.yaw());
+        if (ExileSkills.has(p, ROPE_CLIMB) && tryRopeClimb(p)) return;
         if (!p.onGround() && !p.isInWater()) {
+            if (ExileSkills.has(p, AIR_TURN)) corner(p, was.yaw(), now.yaw());
+            if (ExileSkills.has(p, CHIMNEY) && tryChimney(p)) return;
+            if (ExileSkills.has(p, SHIMMY) && tryShimmy(p)) return;
+            if (ExileSkills.has(p, MOUNTAINEER) && tryMountaineer(p)) return;
             if (ExileSkills.has(p, LEDGE_VAULT) && tryLedgeVault(p)) return;
             if (ExileSkills.has(p, LEDGE_CATCH) && tryLedgeCatch(p)) return;
+            if (ExileSkills.has(p, AGILITY_WALL_KICK) && tryAgilityWallKick(p)) return;
             if (ExileSkills.has(p, WALL_KICK)) tryWallKick(p);
         }
+    }
+
+    /** Rope Climb: pressing into chains or ropes climbs them smoothly. */
+    static boolean tryRopeClimb(ServerPlayer p) {
+        net.minecraft.core.BlockPos at = p.blockPosition();
+        if (!isRopeOrChain(p.level().getBlockState(at)) && !isRopeOrChain(p.level().getBlockState(at.above()))) return false;
+        if (!p.horizontalCollision && p.getDeltaMovement().y < 0.05) return false;
+        p.setDeltaMovement(p.getDeltaMovement().x, 0.24, p.getDeltaMovement().z);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        return true;
+    }
+
+    static boolean isRopeOrChain(net.minecraft.world.level.block.state.BlockState s) {
+        if (s.is(net.minecraft.world.level.block.Blocks.CHAIN)) return true;
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("rope");
+    }
+
+    /** Chimney: pressing between two opposing solid walls (N+S or E+W) climbs upward cleanly. */
+    static boolean tryChimney(ServerPlayer p) {
+        if (!p.horizontalCollision) return false;
+        net.minecraft.core.BlockPos at = p.blockPosition();
+        boolean ns = p.level().getBlockState(at.north()).blocksMotion() && p.level().getBlockState(at.south()).blocksMotion();
+        boolean ew = p.level().getBlockState(at.east()).blocksMotion() && p.level().getBlockState(at.west()).blocksMotion();
+        if (!ns && !ew) return false;
+        p.setDeltaMovement(p.getDeltaMovement().x * 0.6, 0.24, p.getDeltaMovement().z * 0.6);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        return true;
+    }
+
+    /** Shimmy: crouching while hanging beside a solid ledge edge suspends fall for lateral traversal. */
+    static boolean tryShimmy(ServerPlayer p) {
+        if (!p.isCrouching()) return false;
+        net.minecraft.core.BlockPos at = p.blockPosition();
+        net.minecraft.core.BlockPos edge = at.relative(p.getDirection()).above();
+        if (!p.level().getBlockState(edge).blocksMotion() || p.level().getBlockState(edge.above()).blocksMotion()) return false;
+        Vec3 vel = p.getDeltaMovement();
+        p.setDeltaMovement(vel.x, Math.max(vel.y, 0.02), vel.z);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        return true;
+    }
+
+    /** Mountaineer: moving into natural stone while sneaking climbs natural cliff faces. */
+    static boolean tryMountaineer(ServerPlayer p) {
+        if (!p.horizontalCollision || !p.isCrouching()) return false;
+        net.minecraft.core.BlockPos face = p.blockPosition().relative(p.getDirection());
+        net.minecraft.world.level.block.state.BlockState s = p.level().getBlockState(face);
+        if (!s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
+                && !s.is(net.minecraft.tags.BlockTags.TERRACOTTA)
+                && !s.is(net.minecraft.world.level.block.Blocks.SANDSTONE)) return false;
+        p.setDeltaMovement(p.getDeltaMovement().x * 0.5, 0.22, p.getDeltaMovement().z * 0.5);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        return true;
+    }
+
+    /** Agility Wall Kick: kicking off a wall toward a nearby foe lunges and staggers it. */
+    static boolean tryAgilityWallKick(ServerPlayer p) {
+        if (!tryWallKick(p)) return false;
+        for (LivingEntity foe : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5.0),
+                le -> le != p && le instanceof Enemy && le.isAlive())) {
+            Vec3 away = foe.position().subtract(p.position()).normalize();
+            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
+            foe.knockback(0.9, -away.x, -away.z);
+            break;
+        }
+        return true;
+    }
+
+    /** Ghost Step: dashing into an enemy passes right through them on a brief spectral burst. */
+    private static void ghostStep(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        if (now - p.getPersistentData().getLong(GHOST_AT) < 60) return;
+        List<LivingEntity> foes = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(0.6),
+                le -> le != p && le instanceof Enemy && le.isAlive());
+        if (foes.isEmpty()) return;
+        p.getPersistentData().putLong(GHOST_AT, now);
+        Vec3 forward = p.getLookAngle().multiply(1, 0, 1).normalize();
+        p.setDeltaMovement(forward.x * 0.85, 0.12, forward.z * 0.85);
+        p.hurtMarked = true;
+        p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20, 0, true, false, false));
+        p.serverLevel().sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 0.8, p.getZ(), 6, 0.2, 0.3, 0.2, 0.02);
     }
 
     /** Corner: sharp turns while sprinting redirect horizontal momentum along the new heading without losing speed. */

@@ -124,7 +124,8 @@ public final class RecipeBook {
     private static final List<Function<ItemStack, List<Thing>>> LISTS = new ArrayList<>();
     private static Library library;
     private static Written written;
-    private static int edition, told;
+    private static Writer pendingWriter;
+    private static int writerCursor, edition, told;
 
     private RecipeBook() {}
 
@@ -149,24 +150,45 @@ public final class RecipeBook {
     /** The tables changed: the pages are written again when next looked at. */
     public static void reload() {
         written = null;
+        pendingWriter = null;
+        writerCursor = 0;
         edition++;
         Catalogue.reload();
         MakeNow.reload();
     }
 
-    private static Written written() {
-        if (written == null) {
-            Writer w = new Writer();
-            for (Consumer<Writer> add : WRITERS) {
-                try {
-                    add.accept(w);
-                } catch (RuntimeException e) {
-                    ExileCore.LOGGER.error("The Ledger could not write some recipe pages", e);
-                }
-            }
-            w.finish();
-            written = new Written(w);
+    /** True once all pack recipe writers have run and indexed for the current edition (#3074). */
+    public static boolean isWarmed() { return written != null; }
+
+    /**
+     * Runs pending pack recipe writers one at a time until {@code until} nanoseconds elapse (#3074).
+     * Returns true once {@link #written()} is ready without blocking.
+     */
+    public static boolean warmStep(long until) {
+        if (written != null) return true;
+        if (pendingWriter == null) {
+            pendingWriter = new Writer();
+            writerCursor = 0;
         }
+        while (writerCursor < WRITERS.size()) {
+            Consumer<Writer> add = WRITERS.get(writerCursor++);
+            try {
+                add.accept(pendingWriter);
+            } catch (RuntimeException e) {
+                ExileCore.LOGGER.error("The Ledger could not write some recipe pages", e);
+            }
+            if (writerCursor < WRITERS.size() && net.minecraft.Util.getNanos() >= until) return false;
+        }
+        pendingWriter.finish();
+        written = new Written(pendingWriter);
+        pendingWriter = null;
+        writerCursor = 0;
+        more();
+        return true;
+    }
+
+    private static Written written() {
+        if (written == null) warmStep(Long.MAX_VALUE);
         return written;
     }
 
@@ -175,6 +197,15 @@ public final class RecipeBook {
 
     /** Counts every time there was more to tell. */
     public static int told() { return told; }
+
+    /** The active recipe sources in canonical order (pack pages, extra sources, then external library) (#3074). */
+    public static List<Source> sourceList() {
+        List<Source> out = new ArrayList<>(SOURCES.size() + 2);
+        out.add(written());
+        out.addAll(SOURCES);
+        if (library != null) out.add(library);
+        return out;
+    }
 
     private static Stream<Source> sources() {
         return Stream.concat(Stream.concat(Stream.of(written()), SOURCES.stream()), library == null ? Stream.empty() : Stream.of(library));

@@ -7,27 +7,62 @@ import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.house.ChunkStamps;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import com.cybersicilian.exile_core.world.RoomSummaries;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
  * Rebuilds the room ledger from doors in loaded town ground, and the tier features standing on it ({@link TownFeatures});
  * public for the growth lane's GameTests (#2450). Each bedroom goes to whoever sleeps in it (docs/houses.md § Whose room).
+ *
+ * <p>The structural block/door/room survey is cached per town against {@link ChunkStamps} (#3419): while no chunk in
+ * the town box has changed and the town's radius is unchanged, {@link #refresh} skips the block/flood-fill scan and
+ * runs only the cheap housing and workroom assignment.
  */
 public final class TownRooms {
     private TownRooms() {}
 
     /** How often the ledger is rebuilt, in ticks ({@code DailyTick}). */
     public static final int EVERY_TICKS = 1200;
+
+    private record SurveyCache(ResourceKey<Level> dimension, int radius, int minCx, int minCz, int maxCx, int maxCz,
+                               long stamp, Set<String> features, @javax.annotation.Nullable BlockPos petBed,
+                               Map<RoomType, Integer> counts, List<SettlementData.Town.PlacedRoom> placed,
+                               @javax.annotation.Nullable BlockPos tavern, List<Bedroom> bedrooms) {
+        boolean valid(ServerLevel level, int townRadius, int minCx, int minCz, int maxCx, int maxCz) {
+            return dimension == level.dimension() && radius == townRadius
+                    && this.minCx == minCx && this.minCz == minCz && this.maxCx == maxCx && this.maxCz == maxCz
+                    && ChunkStamps.unchangedBox(level, minCx, minCz, maxCx, maxCz, stamp);
+        }
+    }
+
+    private static final Map<String, SurveyCache> SURVEY_CACHE = new HashMap<>();
+    private static long cacheHits, cacheMisses, lastScanNanos;
+
+    public static void clearCache() {
+        SURVEY_CACHE.clear();
+        cacheHits = 0;
+        cacheMisses = 0;
+        lastScanNanos = 0;
+    }
+
+    public static long cacheHits() { return cacheHits; }
+    public static long cacheMisses() { return cacheMisses; }
+    public static long lastScanNanos() { return lastScanNanos; }
 
     /** Whether every chunk of the town's ground is loaded, so a rebuild sees all of it; until then it keeps the old count. */
     public static boolean loaded(ServerLevel level, SettlementData.Town town) {
@@ -49,74 +84,102 @@ public final class TownRooms {
         // Never replace a complete ledger with an incomplete view of an unloaded town.
         if (!loaded(level, town)) return;
 
-        List<BlockPos> doors = new ArrayList<>();
-        Set<String> features = new HashSet<>();   // tier features standing on town ground (#29)
-        BlockPos petBed = null;   // the first pet bed found, where a stray comes to (#1181)
-        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-        for (int cx = minX >> 4; cx <= maxX >> 4; cx++) {
-            for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) {
-                var chunk = level.getChunk(cx, cz);
-                for (int sy = level.getSectionIndex(minY); sy <= level.getSectionIndex(maxY); sy++) {
-                    var section = chunk.getSection(sy);
-                    if (section.hasOnlyAir() || !section.maybeHas(s -> s.getBlock() instanceof DoorBlock || TownFeatures.of(s) != null)) continue;
-                    int y0 = level.getSectionYFromSectionIndex(sy) << 4;
-                    for (int x = Math.max(minX, cx << 4); x <= Math.min(maxX, (cx << 4) + 15); x++)
-                        for (int z = Math.max(minZ, cz << 4); z <= Math.min(maxZ, (cz << 4) + 15); z++)
-                            for (int y = Math.max(minY, y0); y <= Math.min(maxY, y0 + 15); y++) {
-                                var state = chunk.getBlockState(at.set(x, y, z));
-                                if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
-                                        && town.contains(level, at)) doors.add(at.immutable());
-                                String feature = TownFeatures.of(state);
-                                if (feature != null && town.contains(level, at) && TownFeatures.sited(level, at, feature)) {
-                                    features.add(feature);
-                                    if (feature.equals(com.cybersicilian.exile_commons.town.Strays.BED) && petBed == null) petBed = at.immutable();
+        int minCx = minX >> 4, maxCx = maxX >> 4;
+        int minCz = minZ >> 4, maxCz = maxZ >> 4;
+        int townRadius = town.radius();
+        String cacheKey = town.dimension + "@" + town.center.asLong();
+        SurveyCache cached = SURVEY_CACHE.get(cacheKey);
+        Set<String> features;
+        BlockPos petBed;
+        Map<RoomType, Integer> counts;
+        List<SettlementData.Town.PlacedRoom> placed;
+        BlockPos tavern;
+        List<Bedroom> bedrooms;
+
+        if (cached != null && cached.valid(level, townRadius, minCx, minCz, maxCx, maxCz)) {
+            cacheHits++;
+            features = cached.features;
+            petBed = cached.petBed;
+            counts = cached.counts;
+            placed = new ArrayList<>(cached.placed);
+            tavern = cached.tavern;
+            bedrooms = cached.bedrooms;
+        } else {
+            cacheMisses++;
+            long t0 = System.nanoTime();
+            long stamp = ChunkStamps.version(level);
+            List<BlockPos> doors = new ArrayList<>();
+            features = new HashSet<>();   // tier features standing on town ground (#29)
+            petBed = null;   // the first pet bed found, where a stray comes to (#1181)
+            BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+            for (int cx = minCx; cx <= maxCx; cx++) {
+                for (int cz = minCz; cz <= maxCz; cz++) {
+                    var chunk = level.getChunk(cx, cz);
+                    for (int sy = level.getSectionIndex(minY); sy <= level.getSectionIndex(maxY); sy++) {
+                        var section = chunk.getSection(sy);
+                        if (section.hasOnlyAir() || !section.maybeHas(s -> s.getBlock() instanceof DoorBlock || TownFeatures.of(s) != null)) continue;
+                        int y0 = level.getSectionYFromSectionIndex(sy) << 4;
+                        for (int x = Math.max(minX, cx << 4); x <= Math.min(maxX, (cx << 4) + 15); x++)
+                            for (int z = Math.max(minZ, cz << 4); z <= Math.min(maxZ, (cz << 4) + 15); z++)
+                                for (int y = Math.max(minY, y0); y <= Math.min(maxY, y0 + 15); y++) {
+                                    var state = chunk.getBlockState(at.set(x, y, z));
+                                    if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
+                                            && town.contains(level, at)) doors.add(at.immutable());
+                                    String feature = TownFeatures.of(state);
+                                    if (feature != null && town.contains(level, at) && TownFeatures.sited(level, at, feature)) {
+                                        features.add(feature);
+                                        if (feature.equals(com.cybersicilian.exile_commons.town.Strays.BED) && petBed == null) petBed = at.immutable();
+                                    }
                                 }
-                            }
+                    }
                 }
             }
+            doors.sort(Comparator.comparingLong(BlockPos::asLong));
+            counts = new EnumMap<>(RoomType.class);
+            bedrooms = new ArrayList<>();   // in the order spare homes are handed out
+            tavern = null;
+            Set<Pos> visited = new HashSet<>();
+            LevelBlockGrid grid = new LevelBlockGrid(level);
+            placed = new ArrayList<>();
+            int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+            for (BlockPos door : doors) for (int[] side : sides) {
+                Pos seed = new Pos(door.getX() + side[0], door.getY(), door.getZ() + side[1]);
+                if (visited.contains(seed) || grid.kind(seed.x(), seed.y(), seed.z()) != com.cybersicilian.exile.rules.BlockGrid.Kind.OPEN) continue;
+                RoomScan.Room first = RoomScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
+                visited.addAll(first.interior());
+                if (!first.enclosed()) continue;
+                HouseScan.House house = HouseScan.fromFirst(grid, first, RoomScan.DEFAULT_MAX_VOLUME);
+                List<HomeScore.HouseRoom> scores = new ArrayList<>();
+                List<RoomScan.Room> kept = new ArrayList<>();
+                List<Integer> placedAt = new ArrayList<>();
+                for (RoomScan.Room room : house.rooms()) {
+                    visited.addAll(room.interior());
+                    if (room.interior().stream().noneMatch(p -> town.contains(level, new BlockPos(p.x(), p.y(), p.z())))) continue;
+                    if (!HomeScore.problems(room).isEmpty()) continue;
+                    var typed = ExileServices.roomTyper().type(RoomSummaries.of(level, room), 0,
+                            town.dimension, HouseScan.bounds(room));
+                    RoomType type = typed == null ? RoomType.UNKNOWN : RoomType.byId(typed.type());
+                    if (type == null) type = RoomType.UNKNOWN;
+                    // A specialised room counts as its parent too: a smithy is a workshop to the town's smith (2026-12-09).
+                    for (RoomType t = type; t != null; t = t.parent()) counts.merge(t, 1, Integer::sum);
+                    placed.add(box(type.id(), room));
+                    if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
+                    scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0),
+                            HomeScore.bedroomProblems(room).isEmpty()));
+                    kept.add(room);
+                    placedAt.add(placed.size() - 1);
+                }
+                for (int j = 0; j < scores.size(); j++) {
+                    if (scores.get(j).bed()) bedrooms.add(new Bedroom(placedAt.get(j), kept.get(j).interior(), ownValue(scores, j),
+                            bedsIn(level, kept.get(j))));
+                }
+            }
+            lastScanNanos = System.nanoTime() - t0;
+            SURVEY_CACHE.put(cacheKey, new SurveyCache(level.dimension(), townRadius, minCx, minCz, maxCx, maxCz,
+                    stamp, Set.copyOf(features), petBed, Map.copyOf(counts), List.copyOf(placed), tavern, List.copyOf(bedrooms)));
         }
         TownFeatures.report(town.settlement.features, features);
         town.petBed = petBed;
-        doors.sort(Comparator.comparingLong(BlockPos::asLong));
-        var counts = new java.util.EnumMap<RoomType, Integer>(RoomType.class);
-        List<Bedroom> bedrooms = new ArrayList<>();   // in the order spare homes are handed out
-        BlockPos tavern = null;
-        Set<Pos> visited = new HashSet<>();
-        LevelBlockGrid grid = new LevelBlockGrid(level);
-        List<SettlementData.Town.PlacedRoom> placed = new ArrayList<>();
-        int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-        for (BlockPos door : doors) for (int[] side : sides) {
-            Pos seed = new Pos(door.getX() + side[0], door.getY(), door.getZ() + side[1]);
-            if (visited.contains(seed) || grid.kind(seed.x(), seed.y(), seed.z()) != com.cybersicilian.exile.rules.BlockGrid.Kind.OPEN) continue;
-            RoomScan.Room first = RoomScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
-            visited.addAll(first.interior());
-            if (!first.enclosed()) continue;
-            HouseScan.House house = HouseScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
-            List<HomeScore.HouseRoom> scores = new ArrayList<>();
-            List<RoomScan.Room> kept = new ArrayList<>();
-            List<Integer> placedAt = new ArrayList<>();
-            for (RoomScan.Room room : house.rooms()) {
-                visited.addAll(room.interior());
-                if (room.interior().stream().noneMatch(p -> town.contains(level, new BlockPos(p.x(), p.y(), p.z())))) continue;
-                if (!HomeScore.problems(room).isEmpty()) continue;
-                var typed = ExileServices.roomTyper().type(RoomSummaries.of(level, room), 0,
-                        town.dimension, HouseScan.bounds(room));
-                RoomType type = typed == null ? RoomType.UNKNOWN : RoomType.byId(typed.type());
-                if (type == null) type = RoomType.UNKNOWN;
-                // A specialised room counts as its parent too: a smithy is a workshop to the town's smith (2026-12-09).
-                for (RoomType t = type; t != null; t = t.parent()) counts.merge(t, 1, Integer::sum);
-                placed.add(box(type.id(), room));
-                if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
-                scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0),
-                        HomeScore.bedroomProblems(room).isEmpty()));
-                kept.add(room);
-                placedAt.add(placed.size() - 1);
-            }
-            for (int j = 0; j < scores.size(); j++) {
-                if (scores.get(j).bed()) bedrooms.add(new Bedroom(placedAt.get(j), kept.get(j).interior(), ownValue(scores, j),
-                        bedsIn(level, kept.get(j))));
-            }
-        }
         town.tavern = tavern;
         town.settlement.rooms.clear();
         town.settlement.rooms.putAll(counts);

@@ -60,7 +60,9 @@ public final class TreeFellPerks {
         if (working || !ExileSkills.has(p, DOMINO)) return;
         ServerLevel level = p.serverLevel();
         int reach = Math.max(MIN_REACH, Math.min(MAX_REACH, trunk(level, cut)));
-        BlockPos base = nextTree(level, cut, p.getDirection(), reach);
+        Direction notched = LoggingPerks.notchDirection(cut);
+        Direction fall = notched != null ? notched : p.getDirection();
+        BlockPos base = nextTree(level, cut, fall, reach);
         if (base == null) return;
         later(level, () -> {
             if (p.isRemoved() || !level.getBlockState(base).is(BRANCHES)) return;

@@ -14,23 +14,42 @@ import static com.cybersicilian.exile.rules.artifact.Part.PLATE;
 import static com.cybersicilian.exile.rules.artifact.Part.SETTING;
 
 import com.cybersicilian.exile.rules.artifact.ArtifactForm.Family;
+import com.cybersicilian.exile.rules.judge.Json;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * A starter material table for artifacts, from docs/progression/material-roles.md. Each row's role is a verb the
- * finished item itself performs: the material's gear role where its signature is a gear verb, else its ingredient role
- * (gold gilds and takes inscription; copper carries power, so it grounds lightning). A material whose only role is
- * outside gear (bone's cupel, lapis's ultramarine, quartz's oscillator) is not an artifact material. Each row words
- * its role for the form families it makes sense on, and leaves out the rest (#1425). The runtime may pass its own
- * table (from the pack's materials data); this one covers every part at Act 0 but the optional gem, so every form can
- * be made in every act.
+ * The material table artifacts are built from (docs/progression/material-roles.md, #1425, #3288). Each row's role is a
+ * verb the finished item itself performs: the material's gear role where its signature is a gear verb, else its
+ * ingredient role (gold gilds and takes inscription; copper carries power, so it grounds lightning).
+ *
+ * <p>The canonical table lives in pack data ({@code data/exile_legends/legends/artifacts/materials.json}); at runtime
+ * {@code ArtifactMaterialReload} loads all datapack files under {@code legends/artifacts} and installs the merged table
+ * via {@link #install(List)}. In pure-Java tests and build-time tools ({@code ArtSpriteTest}), {@link #all()} reads
+ * the checked-in pack data file directly when present, falling back to {@link #STARTER} if neither is available.
  */
 public final class ArtifactMaterials {
     private ArtifactMaterials() {}
 
+    /** Checked-in pack data relative paths (from repo root, or from {@code libs/exile-rules}). */
+    private static final List<Path> PACK_DATA_PATHS = List.of(
+            Path.of("mods/exile-legends/src/main/resources/data/exile_legends/legends/artifacts/materials.json"),
+            Path.of("../../mods/exile-legends/src/main/resources/data/exile_legends/legends/artifacts/materials.json"));
+
+    /**
+     * Bootstrap fallback table covering every part at Act 0 (except optional gem) through Act 5, used only when no
+     * datapack table has been installed and the checked-in pack data file is not beside the working directory.
+     */
     public static final List<ArtifactMaterial> STARTER = List.of(
             m("oak", "Oak", 0, "a handle whose density sets its grip", "dense_grip",
                     Map.of(ARMS, "a handle whose density sets its grip",
@@ -90,14 +109,158 @@ public final class ArtifactMaterials {
             m("manyullyn", "Manyullyn", 5, "each blow in a fight harder than the last", "insatiable",
                     Map.of(ARMS, "each blow in a fight harder than the last"), HEAD));
 
+    private static volatile List<ArtifactMaterial> installed;
+    private static volatile List<ArtifactMaterial> defaultLoaded;
+
     /**
-     * The traits this table's materials carry, one each (rule 11): the ones the runtime adapter implements as
-     * {@code artifact_} plus the id, per form family. A table the runtime passes brings its own. A form whose main
-     * material has no wording for its family carries {@code artifact_} plus its own verb id instead.
+     * The active artifact material table: the runtime datapack table installed via {@link #install(List)}, else the
+     * pack's checked-in {@code legends/artifacts/materials.json}, else {@link #STARTER}.
      */
-    public static final Set<String> TRAITS = Set.of("dense_grip", "knapped_edge", "blunt_head", "never_slows",
-            "binding", "grounded", "tolling", "spell_focus", "heavy", "bane_undead", "gilded", "luck", "tuned",
-            "weatherproof", "tempered", "scorching", "blastproof", "valiant", "swift_head", "insatiable");
+    public static List<ArtifactMaterial> all() {
+        List<ArtifactMaterial> live = installed;
+        if (live != null && !live.isEmpty()) return live;
+        List<ArtifactMaterial> cached = defaultLoaded;
+        if (cached != null) return cached;
+        List<ArtifactMaterial> loaded = loadPackDefault();
+        defaultLoaded = loaded;
+        return loaded;
+    }
+
+    /** Installs the active table loaded from datapacks (called by {@code ArtifactMaterialReload}). */
+    public static void install(List<ArtifactMaterial> table) {
+        if (table == null || table.isEmpty()) {
+            installed = null;
+            return;
+        }
+        installed = List.copyOf(table);
+    }
+
+    /** Clears any runtime-installed table (for tests). */
+    public static void reset() {
+        installed = null;
+        defaultLoaded = null;
+    }
+
+    /** The trait ids carried by every material in {@code table}, one each (rule 11). */
+    public static Set<String> traits(List<ArtifactMaterial> table) {
+        Set<String> out = new LinkedHashSet<>();
+        for (ArtifactMaterial m : table) out.add(m.trait());
+        return Set.copyOf(out);
+    }
+
+    /** The trait ids carried by the default pack table (derived from data, not hand-copied). */
+    public static final Set<String> TRAITS = traits(all());
+
+    /** Parses a JSON material table ({@code {"materials": [...]}} or a top-level JSON array of material entries). */
+    public static List<ArtifactMaterial> parse(String json) {
+        Object root = Json.parse(json);
+        List<?> rawList;
+        if (root instanceof Map<?, ?> map && map.get("materials") instanceof List<?> list) {
+            rawList = list;
+        } else if (root instanceof List<?> list) {
+            rawList = list;
+        } else {
+            throw new IllegalArgumentException("Expected {\"materials\": [...]} or JSON array");
+        }
+        List<ArtifactMaterial> out = new ArrayList<>(rawList.size());
+        for (Object item : rawList) {
+            out.add(readOne(item));
+        }
+        return List.copyOf(out);
+    }
+
+    /** Loads a JSON material table from {@code file}. */
+    public static List<ArtifactMaterial> load(Path file) throws IOException {
+        return parse(Files.readString(file));
+    }
+
+    /**
+     * Merges multiple tables in order: later rows with the same material {@code id} replace earlier rows in place, and
+     * new ids append in encounter order.
+     */
+    public static List<ArtifactMaterial> merge(List<List<ArtifactMaterial>> tables) {
+        Map<String, ArtifactMaterial> byId = new LinkedHashMap<>();
+        for (List<ArtifactMaterial> t : tables) {
+            for (ArtifactMaterial m : t) byId.put(m.id(), m);
+        }
+        return List.copyOf(byId.values());
+    }
+
+    private static List<ArtifactMaterial> loadPackDefault() {
+        for (Path p : PACK_DATA_PATHS) {
+            if (Files.isRegularFile(p)) {
+                try {
+                    List<ArtifactMaterial> parsed = load(p);
+                    if (!parsed.isEmpty()) return parsed;
+                } catch (IOException | RuntimeException ignored) {
+                    // Fall through to STARTER if unreadable
+                }
+            }
+        }
+        return STARTER;
+    }
+
+    private static ArtifactMaterial readOne(Object raw) {
+        if (!(raw instanceof Map<?, ?> map)) throw new IllegalArgumentException("Material entry must be a JSON object");
+        String id = reqString(map, "id");
+        String word = reqString(map, "word");
+        int act = reqInt(map, "act", id);
+        String role = reqString(map, "role");
+        String trait = reqString(map, "trait");
+        Map<Family, String> uses = readUses(map.get("uses"), id);
+        Set<Part> parts = readParts(map.get("parts"), id);
+        return new ArtifactMaterial(id, word, act, role, trait, uses, parts);
+    }
+
+    private static Map<Family, String> readUses(Object raw, String id) {
+        if (!(raw instanceof Map<?, ?> map)) {
+            throw new IllegalArgumentException("Material " + id + " missing uses object");
+        }
+        Map<Family, String> out = new EnumMap<>(Family.class);
+        Object allUse = map.get("all");
+        if (allUse instanceof String s && !s.isBlank()) {
+            for (Family f : Family.values()) out.put(f, s);
+        }
+        for (Map.Entry<?, ?> e : map.entrySet()) {
+            String key = String.valueOf(e.getKey()).toLowerCase(Locale.ROOT);
+            if ("all".equals(key)) continue;
+            if (!(e.getValue() instanceof String s) || s.isBlank()) {
+                throw new IllegalArgumentException("Material " + id + " use for " + key + " must be a non-empty string");
+            }
+            out.put(Family.valueOf(key.toUpperCase(Locale.ROOT)), s);
+        }
+        return out;
+    }
+
+    private static Set<Part> readParts(Object raw, String id) {
+        if (!(raw instanceof List<?> list) || list.isEmpty()) {
+            throw new IllegalArgumentException("Material " + id + " missing non-empty parts list");
+        }
+        Set<Part> out = EnumSet.noneOf(Part.class);
+        for (Object item : list) {
+            if (!(item instanceof String s) || s.isBlank()) {
+                throw new IllegalArgumentException("Material " + id + " has invalid part entry");
+            }
+            out.add(Part.valueOf(s.toUpperCase(Locale.ROOT)));
+        }
+        return out;
+    }
+
+    private static String reqString(Map<?, ?> map, String key) {
+        Object v = map.get(key);
+        if (!(v instanceof String s) || s.isBlank()) {
+            throw new IllegalArgumentException("Missing string field '" + key + "'");
+        }
+        return s;
+    }
+
+    private static int reqInt(Map<?, ?> map, String key, String id) {
+        Object v = map.get(key);
+        if (!(v instanceof Number n)) {
+            throw new IllegalArgumentException("Material " + id + " missing integer field '" + key + "'");
+        }
+        return n.intValue();
+    }
 
     private static ArtifactMaterial m(String id, String word, int act, String role, String trait,
                                       Map<Family, String> uses, Part... parts) {

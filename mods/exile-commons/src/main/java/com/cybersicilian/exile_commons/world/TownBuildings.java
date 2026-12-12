@@ -27,6 +27,8 @@ public final class TownBuildings {
     public static void init() {
         Buildings.landlord(TownBuildings::owner);
         StrikeClaims.init();   // towns and outpost deeds stand in a nuke's crater (#3401)
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> TownRooms.clearCache());
         // The town a spot lies in, by its real name, for places no geography names (Undergarden towns, #2760).
         com.cybersicilian.exile_core.world.Towns.register((level, pos) -> SettlementData.get(level.getServer())
                 .townAt(level, pos).map(t -> new com.cybersicilian.exile_core.world.Towns.Town(t.settlement.name, t.center)));

@@ -47,8 +47,10 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * while for everyone in the building, and never loads a chunk. It asks the rules what a room is, never the judge.
  */
 public final class Buildings {
-    /** How long a building's scan is kept, how long an answer is, and how long a place in no building is, in ticks. */
-    private static final int HOUSE_TICKS = 1200, ANSWER_TICKS = 100, NOWHERE_TICKS = 100;
+    /** How long a building's scan is kept while its chunks stay clean, how long an answer is, and how long a place in no building is, in ticks. */
+    private static final int HOUSE_TICKS = 12000, ANSWER_TICKS = 100, NOWHERE_TICKS = 100;
+    /** Maximum cached buildings per dimension to bound memory in huge hubs. */
+    private static final int MAX_CACHED_HOUSES = 256;
     /** How far a player moves before a place in no building is asked about again. */
     private static final int NOWHERE_REACH = 3;
     /** How far walls and a ceiling may stand from the player. */
@@ -71,15 +73,17 @@ public final class Buildings {
         Optional<Component> of(ServerLevel level, Set<Pos> interior, String kind);
     }
 
-    private record House(long key, Set<Pos> interior, List<Pos> doors, String kind, long until) {
+    private record House(long key, Set<Pos> interior, List<Pos> doors, String kind, long[] chunks, long stamp, long until) {
         boolean holds(BlockPos p) { return interior.contains(pos(p)) || interior.contains(pos(p.above())); }
+        boolean valid(ServerLevel level, long now) { return now < until && ChunkStamps.unchanged(level, chunks, stamp); }
     }
 
     /** What a player was last told, and until when it stands. */
-    private record Answer(ResourceKey<Level> dimension, BlockPos at, House house, Optional<Building> building, long until) {
+    private record Answer(ResourceKey<Level> dimension, BlockPos at, House house, Optional<Building> building, long stamp, long until) {
         boolean stands(ServerLevel level, BlockPos p, long now) {
-            return dimension == level.dimension() && now < until
-                    && (house != null ? house.holds(p) : at.distSqr(p) <= NOWHERE_REACH * NOWHERE_REACH);
+            if (dimension != level.dimension() || now >= until) return false;
+            return house != null ? house.holds(p) && house.valid(level, now)
+                    : at.distSqr(p) <= NOWHERE_REACH * NOWHERE_REACH && ChunkStamps.unchangedChunk(level, at, stamp);
         }
     }
 
@@ -87,16 +91,23 @@ public final class Buildings {
     private static final List<Landlord> LANDLORDS = new CopyOnWriteArrayList<>();
     private static final Map<ResourceKey<Level>, List<House>> HOUSES = new HashMap<>();
     private static final Map<UUID, Answer> LAST = new HashMap<>();
+    private static long cacheHits, cacheMisses;
 
     private Buildings() {}
 
     public static void init() {
+        ChunkStamps.init();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> LAST.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             HOUSES.clear();
             LAST.clear();
+            cacheHits = 0;
+            cacheMisses = 0;
         });
     }
+
+    public static long cacheHits() { return cacheHits; }
+    public static long cacheMisses() { return cacheMisses; }
 
     /** Call during setup. */
     public static void known(Known k) { KNOWN.add(k); }
@@ -126,19 +137,27 @@ public final class Buildings {
             }
         }
         LoadedBlockGrid grid = new LoadedBlockGrid(level);
-        if (last != null && last.house != null && last.dimension == level.dimension()
+        if (last != null && last.house != null && last.dimension == level.dimension() && last.house.valid(level, now)
                 && grid.kind(feet.getX(), feet.getY(), feet.getZ()) == BlockGrid.Kind.DOOR) return last.building;   // in its doorway
+        long stamp = ChunkStamps.version(level);
         House house = house(p, level, grid, feet, now);
         Optional<Building> b = house == null ? Optional.empty() : Optional.of(describe(p, level, house));
-        LAST.put(p.getUUID(), new Answer(level.dimension(), feet, house, b,
+        LAST.put(p.getUUID(), new Answer(level.dimension(), feet, house, b, house == null ? stamp : house.stamp,
                 now + (house == null ? NOWHERE_TICKS : ANSWER_TICKS)));
         return b;
     }
 
     private static House house(ServerPlayer p, ServerLevel level, LoadedBlockGrid grid, BlockPos feet, long now) {
         List<House> kept = HOUSES.computeIfAbsent(level.dimension(), d -> new ArrayList<>());
-        kept.removeIf(h -> h.until <= now);
-        for (House h : kept) if (h.holds(feet)) return h;
+        kept.removeIf(h -> !h.valid(level, now));
+        for (House h : kept) {
+            if (h.holds(feet)) {
+                cacheHits++;
+                return h;
+            }
+        }
+        cacheMisses++;
+        long stamp = ChunkStamps.version(level);
         Pos seed = pos(feet);
         if (!open(grid, seed)) seed = seed.offset(0, 1, 0);   // standing on a slab or a carpet
         if (!open(grid, seed) || !BuildingRules.closedIn(grid, seed, REACH, roofed(level))) return null;
@@ -155,7 +174,9 @@ public final class Buildings {
             doors.addAll(room.doors());
         }
         long key = interior.stream().mapToLong(c -> new BlockPos(c.x(), c.y(), c.z()).asLong()).min().orElse(0);
-        House h = new House(key == 0 ? 1 : key, interior, List.copyOf(doors), BuildingRules.kind(types), now + HOUSE_TICKS);
+        House h = new House(key == 0 ? 1 : key, interior, List.copyOf(doors), BuildingRules.kind(types),
+                ChunkStamps.chunksOf(interior), stamp, now + HOUSE_TICKS);
+        if (kept.size() >= MAX_CACHED_HOUSES) kept.remove(0);
         kept.add(h);
         return h;
     }

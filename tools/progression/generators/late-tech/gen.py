@@ -854,12 +854,12 @@ for p in ("titanium_alloy", "titanium_alloy_nugget", "titanium_alloy_block", "ti
     row(R, f"{R}:{p}", 9, "Create mixer, heated: 3 titanium with netherite scrap", "keep", name_of(COS, f"{R}:{p}"), "item",
         station="create:mechanical_mixer", skill="engineering", level=65, mechanism="none",
         notes="Rocket hull alloy, Act 9 space metal. Needs a Tinkers row from the gear family (materials rule 4) or stays parts-only.")
-row(R, "rocketnautics:music_disc_space", 9, "Not yet placed", "hook", "Music disc (space)", "item", mechanism="datapack",
-    replaced_by="Act 9 Moon loot (world generation)", notes="Has no source; belongs in Moon structure loot.")
+row(R, "rocketnautics:music_disc_space", 9, "Dropped by the Selenarch (guaranteed) and the Surveyor (25%) on the Moon (exile-progression loot modifiers)", "keep", "Music Disc (Space)", "item", mechanism="datapack",
+    notes="Act 9 Moon loot settled via Surveyor salvage and Selenarch boss drops (#943).")
 for it, nm, kind, ch, rb, notes in [
     ("dimension:rocketnautics:space", "Orbit", "dimension", "keep", "", "Reached by flying a Cosmonautics rocket up; dimensional_sable carries the ship. Id unverified."),
-    ("dimension:rocketnautics:moon", "The Moon", "dimension", "hook", "Act 9 ores and structures from world generation",
-     "Seven lunar biomes but no ores, structures or loot: world generation must add the Act 9 space metals and the second-wave hangars' Moon pieces. Id unverified."),
+    ("dimension:rocketnautics:moon", "The Moon", "dimension", "keep", "",
+     "Act 9 Moon settled (#943): 7 lunar biomes with exile-wilderness landforms & surface titanium (#3405), underground titanium/spodumene/nickel veins (exile-ores), Moon fauna (dustskipper, shardskipper, moonram, ringhorn, airleech, tidewraith, mare_lurker), The Surveyor chase (#1164), and The Selenarch at the Starwatch Observatory Shelf (#2290)."),
     ("mechanic:rocketnautics:rockets", "Crewed rockets", "mechanic", "gate", "", "Thrusters, separators and RCS on an Aeronautics ship; rocket fuel and oxidizer are fluids in Create tanks."),
     ("mechanic:rocketnautics:vacuum", "Breathing in vacuum", "mechanic", "hook", "celestech hermetic seal implant", "One way to breathe in space (design call)."),
     ("config:worldgen/rocketnautics:titanium_ore", "Overworld titanium ore", "config", "cut", "exile_ores:titanium", "Cosmonautics' Overworld titanium feature is off: exile-ores places its ore (#937)."),

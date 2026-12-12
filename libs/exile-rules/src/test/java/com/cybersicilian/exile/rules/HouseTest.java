@@ -106,4 +106,16 @@ class HouseTest {
         RoomSummary s = new RoomSummary(60, Map.of("stove", 1), Map.of("kitchen", 2, "any", 5), Map.of(), Set.of(), 8, 0, 1, 0);
         assertEquals("kitchen", RoomTyper.HINTS.type(s, 0, "minecraft:overworld", null).type());
     }
+
+    @Test
+    void fromFirstMatchesScan() {
+        BlockGrid grid = twoRooms();
+        Pos start = new Pos(2, 1, 2);
+        HouseScan.House full = HouseScan.scan(grid, start, RoomScan.DEFAULT_MAX_VOLUME);
+        RoomScan.Room first = RoomScan.scan(grid, start, RoomScan.DEFAULT_MAX_VOLUME);
+        HouseScan.House reused = HouseScan.fromFirst(grid, first, RoomScan.DEFAULT_MAX_VOLUME);
+        assertEquals(full.rooms().size(), reused.rooms().size());
+        assertEquals(full.interior(), reused.interior());
+        assertEquals(full.frontDoors(), reused.frontDoors());
+    }
 }

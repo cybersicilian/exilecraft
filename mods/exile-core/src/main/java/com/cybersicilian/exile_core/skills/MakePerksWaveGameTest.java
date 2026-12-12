@@ -95,6 +95,61 @@ public final class MakePerksWaveGameTest {
         ItemStack powder = new ItemStack(Items.GUNPOWDER);
         h.assertTrue(ChemistryPerks.powderGrade(powder) >= 1, "Gunpowder should have at least grade 1 on flash test");
         h.assertTrue(ChemistryPerks.assayGrade(new ItemStack(Items.IRON_INGOT)) == 0, "Unrefined ingot has assay grade 0");
+
+        ItemStack graded = TailoringPerks.makeGradedLeather(2);
+        h.assertTrue(TailoringPerks.tanGrade(graded) == 2, "Tanning Pits graded leather should read back grade 2");
+        h.assertTrue(TailoringPerks.woolColour(new ItemStack(Items.RED_WOOL)) != null, "Red wool resolves dye colour for Upholstery");
+        h.assertFalse(GemcuttingPerks.isCleaved(new ItemStack(Items.DIAMOND)), "Fresh diamond is not cleaved");
+        h.assertTrue(GemcuttingPerks.isFurniture(Blocks.BOOKSHELF.defaultBlockState()), "Bookshelf counts as inlayable furniture");
+
+        // Make Wave 4: Enchanting, Tailoring, Smithing completion helpers
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        h.assertTrue("edge".equals(EnchantingPerks.cycleBridgeTrait(sword)), "First Bridgework cycle should select edge");
+        h.assertTrue("ward".equals(EnchantingPerks.cycleBridgeTrait(sword)), "Second Bridgework cycle should select ward");
+        h.assertTrue("swift".equals(TailoringPerks.beastTraitOf(new ItemStack(Items.RABBIT_HIDE))), "Rabbit hide maps to swift beast trait");
+        h.assertTrue("precious".equals(SmithingMakePerks.sparkClass(new ItemStack(Items.GOLD_INGOT))), "Gold ingot sparks as precious");
+        h.assertTrue(SmithingMakePerks.remeltYield(new ItemStack(Items.IRON_PICKAXE)).is(Items.IRON_INGOT), "Iron pickaxe remelts to iron ingots");
+
+        // Make Wave 5: Gemcutting & Gunsmithing completion helpers
+        ItemStack gem = new ItemStack(Items.DIAMOND);
+        h.assertTrue("vitality".equals(GemcuttingPerks.cycleFacet(gem)), "First Facet Choice cycle selects vitality");
+        h.assertTrue("swiftness".equals(GemcuttingPerks.cycleFacet(gem)), "Second Facet Choice cycle selects swiftness");
+        ItemStack hc = GunsmithingPerks.makeHandCannon();
+        h.assertTrue(GunsmithingPerks.isHandCannon(hc) && GunsmithingPerks.isFirearm(hc), "Hand Cannon registers as a firearm");
+        h.assertTrue("tight".equals(GunsmithingPerks.toggleChoke(hc)), "First Choke Bore toggle sets tight");
+        h.assertTrue("wide".equals(GunsmithingPerks.toggleChoke(hc)), "Second Choke Bore toggle sets wide");
+        h.assertTrue("light".equals(GunsmithingPerks.cycleLoad(hc)), "First Loads cycle sets light");
+        h.assertTrue("heavy".equals(GunsmithingPerks.cycleLoad(hc)), "Second Loads cycle sets heavy");
+        h.assertTrue("gold".equals(GunsmithingPerks.metalTraitOf(new ItemStack(Items.GOLD_INGOT))), "Gold ingot resolves gold metal round trait");
+
+        // Make Wave 6: Arcana & Construction completion helpers
+        ItemStack crystal = new ItemStack(Items.AMETHYST_SHARD);
+        h.assertTrue("bolt".equals(ArcanaCraftPerks.cycleFocusShape(crystal)), "First Focus Cutting cycle selects bolt");
+        h.assertTrue("cone".equals(ArcanaCraftPerks.cycleFocusShape(crystal)), "Second Focus Cutting cycle selects cone");
+        h.assertTrue(ArcanaCraftPerks.isScroll(ArcanaCraftPerks.makeScroll()), "Arcane Scroll carries scroll marker");
+        h.assertTrue(ArcanaCraftPerks.flawGrade(Blocks.AMETHYST_CLUSTER.defaultBlockState()) == 4, "Cluster reads flaw grade 4");
+        h.assertTrue(ConstructionCraftPerks.isMasterwork(ConstructionCraftPerks.makeMasterwork()), "Masterwork furniture carries marker");
+        h.assertTrue(ConstructionCraftPerks.isOneWayPane(ConstructionCraftPerks.makeOneWayPane(2)), "One-Way Pane carries marker");
+        h.assertTrue(ConstructionCraftPerks.mouldingFor(Blocks.OAK_PLANKS.defaultBlockState()) == Blocks.OAK_STAIRS, "Oak planks carve oak stairs moulding");
+
+        // Make Wave 7: Engineering completion helpers (100% of Make live)
+        h.assertTrue(EngineeringWavePerks.isAutomaton(EngineeringWavePerks.makeAutomaton()), "Clockwork Automaton carries marker");
+        h.assertTrue(EngineeringWavePerks.isBlueprint(EngineeringWavePerks.makeBlueprint(net.minecraft.core.BlockPos.ZERO, 4)), "Machine Blueprint carries marker");
+        h.assertTrue(EngineeringWavePerks.isConduit(Blocks.HOPPER.defaultBlockState()), "Hopper counts as an engineering conduit");
+        h.assertTrue(EngineeringWavePerks.isMachine(Blocks.CRAFTER.defaultBlockState()), "Crafter counts as an engineering machine");
+
+        // Super & Fight Wave 1 helpers
+        ItemStack pot = new ItemStack(Items.POTION);
+        h.assertTrue(SuperAndFightWaveOnePerks.readFinePrint(pot) && SuperAndFightWaveOnePerks.isFinePrintRead(pot),
+                "Magic Fine Print stamps brew as read");
+        h.assertTrue(SuperAndFightWaveOnePerks.isFocusTool(new ItemStack(Items.BLAZE_ROD)), "Blaze rod counts as focus tool");
+        h.assertTrue(SuperAndFightWaveOnePerks.isHeavyWeapon(new ItemStack(Items.IRON_AXE)), "Iron axe counts for Iron Grip");
+
+        // Fight Wave 2 helpers (100% of Fight live)
+        h.assertTrue(FightWaveTwoPerks.isInstrument(new ItemStack(Items.GOAT_HORN)), "Goat horn counts as an instrument");
+        h.assertTrue(FightWaveTwoPerks.isCannonOrSentry(Blocks.DISPENSER.defaultBlockState()), "Dispenser counts as sentry/cannon");
+        h.assertTrue("scout".equals(FightWaveTwoPerks.chassisRoleFor(new ItemStack(Items.SPYGLASS))), "Spyglass fits scout chassis");
+        h.assertTrue("brawler".equals(FightWaveTwoPerks.chassisRoleFor(new ItemStack(Items.IRON_AXE))), "Axe fits brawler chassis");
         h.succeed();
     }
 }

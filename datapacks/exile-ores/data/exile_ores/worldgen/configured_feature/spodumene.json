@@ -13,7 +13,7 @@
       {
         "target": {
           "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:stone_ore_replaceables"
+          "tag": "exile_ores:lunar_stone_ore_replaceables"
         },
         "state": {
           "Name": "celestech:spodumene_ore"
@@ -22,7 +22,7 @@
       {
         "target": {
           "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:deepslate_ore_replaceables"
+          "tag": "exile_ores:lunar_deepslate_ore_replaceables"
         },
         "state": {
           "Name": "celestech:deepslate_spodumene_ore"

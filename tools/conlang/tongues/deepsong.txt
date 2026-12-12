@@ -14,3 +14,9 @@
 # sounds: {"onsets": {"l": 3, "m": 2, "n": 2, "v": 2, "w": 2, "lh": 2, "bl": 1, "gl": 2, "ph": 1, "th": 1, "h": 2}, "nuclei": {"oo": 3, "u": 4, "o": 3, "a": 2, "oa": 1, "ua": 1}, "codas": {"l": 3, "m": 2, "n": 2, "lm": 1, "ng": 1, "th": 1, "lg": 1}, "onset_chance": 0.85, "coda_chance": 0.3, "final_coda_chance": 0.45}
 [nouns]
 word = loon
+[culture]
+environment = underground
+livelihood = mining
+values = silence, learning
+faith = stars
+hierarchy = caste

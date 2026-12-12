@@ -1,0 +1,391 @@
+{
+  "seeds": {
+    "environment": [
+      "underground"
+    ],
+    "livelihood": [
+      "mining"
+    ],
+    "values": [
+      "silence",
+      "learning"
+    ],
+    "faith": [
+      "stars"
+    ],
+    "hierarchy": [
+      "caste"
+    ]
+  },
+  "options": {},
+  "classes": [
+    {
+      "name": "ruler",
+      "rank": 4,
+      "domains": [
+        "rule",
+        "war"
+      ]
+    },
+    {
+      "name": "priest",
+      "rank": 3,
+      "domains": [
+        "faith"
+      ]
+    },
+    {
+      "name": "artisan",
+      "rank": 2,
+      "domains": [
+        "craft",
+        "trade"
+      ]
+    },
+    {
+      "name": "commoner",
+      "rank": 1,
+      "domains": [
+        "work",
+        "kin"
+      ]
+    },
+    {
+      "name": "outcast",
+      "rank": 0,
+      "domains": [
+        "low"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "name": "exalted",
+      "when": "above 2",
+      "pronouns": {
+        "you": "thooththub",
+        "your": "vothoal"
+      },
+      "words": {},
+      "verb": "-thoal",
+      "honorific": "",
+      "humble": "-hoop",
+      "particle": "+on",
+      "vocative": true,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "deferent",
+      "when": "above",
+      "pronouns": {
+        "you": "luhun",
+        "your": "glolon"
+      },
+      "words": {},
+      "verb": "-lum",
+      "honorific": "",
+      "humble": "",
+      "particle": "+glat",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "plain",
+      "when": "equal",
+      "pronouns": {},
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "familiar",
+      "when": "below",
+      "pronouns": {
+        "you": "voaphot",
+        "your": "voolual"
+      },
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    }
+  ],
+  "pairs": [],
+  "address": [
+    {
+      "kind": "address",
+      "native": "Vulglhoa",
+      "literal": "lord",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.ruler",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Lhoolu",
+      "literal": "seer",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.priest",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Vuhol",
+      "literal": "master",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.artisan",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Phoaholm",
+      "literal": "friend",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.commoner",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Blunmoo",
+      "literal": "wretch",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.outcast",
+      "generated": true
+    }
+  ],
+  "sayings": [
+    {
+      "kind": "idiom",
+      "native": "Thoolo phoang thalal amwul blo noa.",
+      "literal": "He stands at the edge of the dark.",
+      "meaning": "to be in great danger",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "on a knife's edge",
+        "on thin ice"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Phoang vo lhun gluan wo.",
+      "literal": "The elder knows a man by his pen.",
+      "meaning": "what you do counts more than what you say",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "actions speak louder than words"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Wuvoo uluanu hoa.",
+      "literal": "Every collapse ends.",
+      "meaning": "hard times end",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "this too shall pass"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Glun glu huagloong wuamwoo.",
+      "literal": "The owl does not sit with the star.",
+      "meaning": "keep to your station",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "know your place"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Du lhulhoo glantho loo phoang un lhomon wuamwoo.",
+      "literal": "He fed two moles with one bread.",
+      "meaning": "to solve two problems with one act",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "kill two birds with one stone",
+        "killed two birds with one stone"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Uvoo blamon movu muaphuth.",
+      "literal": "Many a stone makes a night.",
+      "meaning": "small amounts add up",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "every little helps",
+        "many a mickle makes a muckle"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Movu ohuan glolo ooth.",
+      "literal": "Many hands lift the ore.",
+      "meaning": "work shared is easier",
+      "classes": [
+        "commoner"
+      ],
+      "english": [
+        "many hands make light work"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Lu lhomon voabluaglu blo noongmoo phoang.",
+      "literal": "The wise man does not eat the bread of tomorrow.",
+      "meaning": "do not count on what you do not have yet",
+      "classes": [
+        "commoner"
+      ],
+      "english": [
+        "don't count your chickens before they hatch",
+        "do not count your chickens before they hatch"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Aglua lhulhoo glantho phoang.",
+      "literal": "He feeds a dead mole.",
+      "meaning": "to waste effort on a lost cause",
+      "classes": [
+        "outcast"
+      ],
+      "english": [
+        "flogging a dead horse",
+        "beating a dead horse"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Lhomon obluth vuaglam lhulhoo.",
+      "literal": "The greedy mole loses the bread.",
+      "meaning": "wanting too much loses everything",
+      "classes": [
+        "outcast"
+      ],
+      "english": [
+        "grasp all, lose all"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "oath",
+      "native": "Loon phoam loo vuphung.",
+      "literal": "The teacher sees my word.",
+      "meaning": "I swear it",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "I swear",
+        "I swear it"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "curse",
+      "native": "Woglo phoalg amwul.",
+      "literal": "The dark will take you.",
+      "meaning": "a curse on you",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "damn you",
+        "curse you"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "insult",
+      "native": "Lhulhoo uvoo phoang phoalg.",
+      "literal": "You are a mole of the night.",
+      "meaning": "you are worthless",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "euphemism",
+      "native": "Oothvul phoang oohu thulu.",
+      "literal": "He sleeps under the night.",
+      "meaning": "he died",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "he died",
+        "he passed away"
+      ],
+      "key": "",
+      "generated": true
+    }
+  ]
+}

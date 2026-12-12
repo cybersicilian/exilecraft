@@ -134,14 +134,23 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         }
     }
 
+    /** Distance past which garment overlays and small 3D shapes are skipped (#1880). */
+    private static final double FAR = 32;
+
     /** Whether someone is near enough that their overlays are drawn thick. */
     boolean near(T entity) {
         return entityRenderDispatcher.distanceToSqr(entity) < NEAR * NEAR;
     }
 
+    /** Whether someone is far enough that 3D garment/shape layers are skipped in favour of the baked body texture (#1880). */
+    boolean far(T entity) {
+        return entityRenderDispatcher.distanceToSqr(entity) >= FAR * FAR;
+    }
+
     @Override
     public ResourceLocation getTextureLocation(T entity) {
-        return LookBaker.texture(dressed(entity).layers(), FALLBACK);
+        ResourceLocation tex = LookBaker.textureBudgeted(dressed(entity).layers(), FALLBACK);
+        return tex != null ? tex : FALLBACK;
     }
 
     Wearer wearer(T entity) {

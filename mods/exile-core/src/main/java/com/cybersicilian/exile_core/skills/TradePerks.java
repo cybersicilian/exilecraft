@@ -45,20 +45,166 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 public final class TradePerks {
     public static final String BELOVED = "trade.beloved", PERSUADE = "trade.persuade", WARM_GREETING = "trade.warm_greeting";
     public static final String SHARP_EYE = "trade.sharp_eye", BARTER = "trade.barter", HARD_BARGAIN = "trade.hard_bargain",
-            FENCE = "trade.fence", MASTER_TRADER = "trade.master_trader";
+            FENCE = "trade.fence", MASTER_TRADER = "trade.master_trader",
+            PATRON = "trade.patron", MEDIATOR = "trade.mediator", LEDGER_KEEPING = "trade.ledger_keeping",
+            CARAVANS = "trade.caravans", INVESTOR = "trade.investor",
+            GUILD_TIES = "trade.guild_ties", GUILD_FOUNDER = "trade.guild_founder";
     static final long DAY = 24000;
     /** Extra discount from Hard Bargain's second haggle pass. */
     public static final double HARD_BARGAIN_OFF = 0.10;
     /** Credit bonus (%) when Barter covers a purchase with goods on the counter. */
     public static final int BARTER_BONUS_PCT = 15;
-    private static final String PERSUADED = "exile_persuaded";
+    private static final String PERSUADED = "exile_persuaded", PRICES_KEY = "exile_seen_prices",
+            INVEST_KEY = "exile_shop_investments", DIVIDEND_DAY_KEY = "exile_dividend_day",
+            MEDIATED_DAY_KEY = "exile_mediated_day", GUILDS_KEY = "exile_founded_guilds";
 
     private TradePerks() {}
 
-    /** Registers client-side Sharp Eye fair-price tooltip. */
+    /** Registers Trade perk listeners and client-side Sharp Eye fair-price tooltip. */
     public static void init() {
+        NeoForge.EVENT_BUS.addListener(TradePerks::onEntityUse);
+        NeoForge.EVENT_BUS.addListener(TradePerks::onBlockUse);
+        NeoForge.EVENT_BUS.addListener(TradePerks::onTick);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener(TradePerks::onTooltip);
+        }
+    }
+
+    /** Patron: true when townsfolk this player has helped bring requests to them first. */
+    public static boolean isPatron(ServerPlayer p) {
+        return NicheActs.real(p) && ExileSkills.has(p, PATRON);
+    }
+
+    /** Guild Ties: extra merchants attracted to each town led by {@code p} (+1 with Guild Ties). */
+    public static int extraMerchants(ServerPlayer p) {
+        return NicheActs.real(p) && ExileSkills.has(p, GUILD_TIES) ? 1 : 0;
+    }
+
+    /** Ledger Keeping: records a seen market price for {@code itemId} in the player's persistent ledger. */
+    public static void recordPrice(ServerPlayer p, String itemId, long copper) {
+        if (!NicheActs.real(p) || !ExileSkills.has(p, LEDGER_KEEPING) || copper <= 0) return;
+        CompoundTag seen = p.getPersistentData().getCompound(PRICES_KEY);
+        seen.putLong(itemId, copper);
+        p.getPersistentData().put(PRICES_KEY, seen);
+    }
+
+    public static int seenPricesCount(ServerPlayer p) {
+        return p.getPersistentData().getCompound(PRICES_KEY).size();
+    }
+
+    /** Mediator, Caravans, Investor, Patron, and Ledger Keeping entity interactions. */
+    private static void onEntityUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
+                || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        net.minecraft.server.level.ServerLevel level = p.serverLevel();
+        net.minecraft.world.entity.Entity target = e.getTarget();
+        ItemStack held = p.getMainHandItem();
+
+        // Ledger Keeping + Patron: record merchant offers when talking to a villager
+        if (target instanceof net.minecraft.world.entity.npc.AbstractVillager v) {
+            if (ExileSkills.has(p, LEDGER_KEEPING)) {
+                for (var offer : v.getOffers()) {
+                    ItemStack out = offer.getResult();
+                    if (!out.isEmpty()) {
+                        recordPrice(p, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(out.getItem()).toString(),
+                                Math.max(1L, offer.getBaseCostA().getCount()));
+                    }
+                }
+            }
+            if (ExileSkills.has(p, PATRON) && !p.isSecondaryUseActive()) {
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                        net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE, 400, 0, true, false, false));
+            }
+        }
+
+        if (!p.isSecondaryUseActive()) return;
+
+        // 1. Mediator: bare-handed crouch on a villager with another villager nearby settles a dispute for standing
+        if (target instanceof net.minecraft.world.entity.npc.AbstractVillager v && held.isEmpty() && ExileSkills.has(p, MEDIATOR)) {
+            long others = level.getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class,
+                    v.getBoundingBox().inflate(8.0), o -> o != v && o.isAlive()).size();
+            long day = level.getDayTime() / DAY;
+            if (others >= 1 && p.getPersistentData().getLong(MEDIATED_DAY_KEY) < day + 1L) {
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                p.getPersistentData().putLong(MEDIATED_DAY_KEY, day + 1L);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                        net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE, 2400, 0, true, false, true));
+                com.cybersicilian.exile_core.cue.Cue.burst(level, v.position().add(0, 1.5, 0),
+                        net.minecraft.sounds.SoundEvents.VILLAGER_CELEBRATE, 0.8F, 1.1F,
+                        net.minecraft.core.particles.ParticleTypes.HEART, 6);
+                com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 5.0, "mediate:" + day);
+                return;
+            }
+        }
+
+        // 2. Investor: sneak-use gold ingot/coin on a villager to invest coin for daily sales dividends
+        if (target instanceof net.minecraft.world.entity.npc.AbstractVillager v
+                && (held.is(net.neoforged.neoforge.common.Tags.Items.INGOTS_GOLD) || Purse.value(held) > 0)
+                && ExileSkills.has(p, INVESTOR)) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            CompoundTag inv = p.getPersistentData().getCompound(INVEST_KEY);
+            String k = v.getStringUUID();
+            inv.putInt(k, inv.getInt(k) + 1);
+            p.getPersistentData().put(INVEST_KEY, inv);
+            com.cybersicilian.exile_core.cue.Cue.done(level, v.blockPosition());
+            com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 5.0, "invest:" + k);
+            return;
+        }
+
+        // 3. Caravans: sneak-use lead or chest on a pack animal (donkey, mule, llama) to charter a caravan route
+        if (target instanceof net.minecraft.world.entity.animal.horse.AbstractChestedHorse carrier
+                && (held.is(net.minecraft.world.item.Items.LEAD) || held.is(net.minecraft.world.item.Items.CHEST))
+                && ExileSkills.has(p, CARAVANS)) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            carrier.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 6000, 1, true, false, true));
+            carrier.getPersistentData().putBoolean("exile_caravan_carrier", true);
+            com.cybersicilian.exile_core.cue.Cue.burst(level, carrier.position().add(0, 1.0, 0),
+                    net.minecraft.sounds.SoundEvents.HORSE_SADDLE, 0.8F, 1.1F,
+                    net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, 6);
+            com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 5.0,
+                    "caravan:" + carrier.getStringUUID());
+        }
+    }
+
+    /** Guild Founder: sneak-use a banner on a bell or lectern to charter a specialty town guild. */
+    private static void onBlockUse(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
+                || !(e.getEntity() instanceof ServerPlayer p) || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
+        ItemStack held = p.getMainHandItem();
+        if (!held.is(net.minecraft.tags.ItemTags.BANNERS) || !ExileSkills.has(p, GUILD_FOUNDER)) return;
+        net.minecraft.server.level.ServerLevel level = p.serverLevel();
+        net.minecraft.core.BlockPos pos = e.getPos();
+        net.minecraft.world.level.block.state.BlockState s = level.getBlockState(pos);
+        if (!s.is(net.minecraft.world.level.block.Blocks.BELL) && !s.is(net.minecraft.world.level.block.Blocks.LECTERN)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        CompoundTag guilds = p.getPersistentData().getCompound(GUILDS_KEY);
+        guilds.putString(pos.getX() + "," + pos.getY() + "," + pos.getZ(),
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).getPath());
+        p.getPersistentData().put(GUILDS_KEY, guilds);
+        com.cybersicilian.exile_core.cue.Cue.done(level, pos);
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.BLOCKS, 0.9F, 1.1F);
+        com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.TRADE, 8.0, "guild:" + pos.asLong());
+    }
+
+    /** Investor daily dividend payout and Guild Ties standing pulse. */
+    private static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 200 != 47 || !p.isAlive() || !NicheActs.real(p)) return;
+        if (ExileSkills.has(p, INVESTOR)) {
+            int shares = p.getPersistentData().getCompound(INVEST_KEY).size();
+            long day = p.serverLevel().getDayTime() / DAY;
+            if (shares > 0 && p.getPersistentData().getLong(DIVIDEND_DAY_KEY) < day + 1L) {
+                p.getPersistentData().putLong(DIVIDEND_DAY_KEY, day + 1L);
+                ItemStack dividend = new ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET, Math.min(16, shares * 2));
+                if (!p.getInventory().add(dividend)) p.drop(dividend, false);
+                p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,
+                        net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.3F);
+            }
         }
     }
 
