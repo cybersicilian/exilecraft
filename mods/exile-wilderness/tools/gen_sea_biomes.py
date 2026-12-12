@@ -114,8 +114,8 @@ BEACH = ["minecraft:is_beach", "c:is_beach"]
 
 # ---- Sea -------------------------------------------------------------------------------------------------------
 sea("kelp_forest", "Kelp Forest", "cold_ocean", 0.5, 0.5, {"water": 0x2E6B5A, "water_fog": 0x0B2A22},
-    # Kelp grown thick to the surface over a rocky floor: giant kelp's stand-in (#3348), its ash the iodine (#3348).
-    add={VEGETAL: [underwater("kelp_forest_kelp", "kelp", 80), underwater("kelp_forest_grass", "seagrass_tall", 8)],
+    # Kelp grown thick to the surface over a rocky floor: giant kelp columns (#3348), its dried fronds yielding iodine (#3348).
+    add={VEGETAL: [underwater("kelp_forest_kelp", "exile_wilderness:kelp_forest_kelp", 80), underwater("kelp_forest_grass", "seagrass_tall", 8)],
          LOCAL: [disk("kelp_forest_rock", mix(gravel=3, cobblestone=1, mossy_cobblestone=1), (2, 4), 3)]},
     water=[mob("minecraft:cod", 20, 3, 6)],
     mods={"alexsmobs": [mob("alexsmobs:seal", 3, 1, 3)], "crittersandcompanions": [mob("crittersandcompanions:otter", 3, 1, 2)]},

@@ -180,7 +180,7 @@ biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese no
 
 | Biome | Where | The one thing it gives | Plugs into | New blocks |
 |---|---|---|---|---|
-| **Kelp Forest** | Cold and temperate shallows | Giant kelp to the surface; its ash gives iodine | Chemistry (chemistry-early.md), fishing | Giant kelp |
+| **Kelp Forest** | Cold and temperate shallows | Giant kelp columns rising toward the surface; dried to kelp for iodine (`#3348`) | Chemistry (`exile_core:lab/iodine`), fishing | Giant kelp (`exile_wilderness:giant_kelp`) |
 | **Shoals** | Temperate open sea | Sand banks a boat can run aground on; spawning grounds | The richest fish table at sea (#351) | None |
 | **Ice Shelf** | Frozen sea | Sea ice to walk on, with holes through it | Ice fishing in deep winter | None |
 | **Trench** | Deep sea | Deeper than deep ocean, floored with manganese nodules | Chemistry (manganese), abyssal fish | Manganese nodule |

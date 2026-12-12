@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "exile_wilderness:blocks/giant_kelp",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_wilderness:giant_kelp"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

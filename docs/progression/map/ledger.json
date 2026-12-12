@@ -21863,6 +21863,7 @@
 ["nature","exile_wilderness:windspar_leaves","Windspar Needles","block",3,"The windspar's crown","keep","","","",""],
 ["nature","exile_wilderness:black_sand","Black Sand","block",0,"Black Sand Coast beach ground (gen_sea_biomes.py)","keep","","","",""],
 ["nature","exile_wilderness:glasswort","Glasswort","block",0,"Salt Marsh coastal ground (gen_sea_biomes.py)","keep","","","",""],
+["nature","exile_wilderness:giant_kelp","Giant Kelp","block",0,"Kelp Forest ocean floor columns (gen_sea_biomes.py)","keep","","","",""],
 ["nether","eternalnether:*","Eternal Nether blocks and items (anything not listed)","block",4,"The Nether (Act 4: the Foundry Keeper's portal)","keep","","","",""],
 ["nether","eternalnether:*_spawn_egg","Spawn eggs","item",4,"Creative only","hide","","","",""],
 ["nether","eternalnether:cobbled_blackstone","Cobbled Blackstone (Eternal Nether)","block",4,"None: mined blackstone gives Stoneworks' cobbled form","merge","","","","stoneworks:cobbled_blackstone"],

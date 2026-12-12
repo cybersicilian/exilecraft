@@ -60,6 +60,9 @@
     },
     "exile_wilderness:glasswort": {
       "chance": 0.5
+    },
+    "exile_wilderness:giant_kelp": {
+      "chance": 0.3
     }
   }
 }

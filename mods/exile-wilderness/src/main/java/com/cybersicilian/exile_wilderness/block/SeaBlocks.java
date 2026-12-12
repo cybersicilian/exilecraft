@@ -2,15 +2,26 @@ package com.cybersicilian.exile_wilderness.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
@@ -41,9 +52,18 @@ public final class SeaBlocks {
                     .instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.DESTROY)));
 
+    /**
+     * Kelp Forest (#3348): tall waterlogged columns rising off rocky shoals; dried in furnace, smoker or campfire into
+     * dried kelp for the Chemist's iodine leach ({@code exile_core:lab/iodine}).
+     */
+    public static final DeferredBlock<GiantKelpBlock> GIANT_KELP = WildBlocks.BLOCKS.register("giant_kelp",
+            () -> new GiantKelpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WATER).noCollission()
+                    .instabreak().sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY)));
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(BLACK_SAND);
         WildBlocks.ITEMS.registerSimpleBlockItem(GLASSWORT);
+        WildBlocks.ITEMS.registerSimpleBlockItem(GIANT_KELP);
     }
 
     /** Loads this class, so its blocks and items join WildBlocks' registers before they are registered. */
@@ -77,6 +97,59 @@ public final class SeaBlocks {
         protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             Vec3 offset = state.getOffset(level, pos);
             return SHAPE.move(offset.x, offset.y, offset.z);
+        }
+    }
+
+    public static final class GiantKelpBlock extends Block implements SimpleWaterloggedBlock {
+        public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+        private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
+
+        public GiantKelpBlock(Properties properties) {
+            super(properties);
+            registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, Boolean.FALSE));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            builder.add(WATERLOGGED);
+        }
+
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext context) {
+            FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
+            return defaultBlockState().setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
+        }
+
+        @Override
+        protected FluidState getFluidState(BlockState state) {
+            return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        }
+
+        @Override
+        protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+            if (!state.getValue(WATERLOGGED)) {
+                return false;
+            }
+            BlockPos belowPos = pos.below();
+            BlockState below = level.getBlockState(belowPos);
+            return below.is(this) || below.isFaceSturdy(level, belowPos, Direction.UP);
+        }
+
+        @Override
+        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+            if (state.getValue(WATERLOGGED)) {
+                level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            }
+            if (!canSurvive(state, level, pos)) {
+                return state.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+            }
+            return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return SHAPE;
         }
     }
 }
