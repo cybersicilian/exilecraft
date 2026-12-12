@@ -648,7 +648,7 @@ apotheosis,mechanic:apotheosis:smithing_socketing,Socketing at the smithing tabl
 apotheosis,structure:apotheosis:tower_*,Tome towers,structure,2,Overworld; loot rewritten to the Frontier band,,,,loot,datapack,,
 apotheosis,structure:apotheosis:boss_dungeon*,Boss dungeons,structure,1,Overworld underground; loot rewritten,,,,loot,datapack,,
 apotheosis,structure:apotheosis:rogue_spawner*,Rogue spawners,structure,0,Overworld caves; spawners can't be harvested,,,,loot,datapack,,
-apotheosis,mob:apotheosis:invaders,Apothic invaders and elites,boss,1,Spawn by world tier (act band),,,,keep,,,
+apotheosis,mob:apotheosis:invaders,Apothic invaders and elites,boss,1,Spawn by world tier (act band),,,,keep,core-hook,,"verb: every elite and invader fights with a verb from the variant table's apothic row (climb, frenzy, shard shot; two in Dissonant and Hollow worlds; Exile Core variant/ApothicVerbs); every bestiary monster may be an elite (exile_core:apothic_elites/hardened over #exile_core:apothic_elite_hosts, tools/progression/apothic_hosts.py). #3373 grows the row by act."
 apotheosis,mob:apotheosis:treasure_goblin,Treasure goblin,mob,1,World tier loot,,,,keep,,,
 apotheosis,config:apotheosis,Apotheosis config,config,0,World tiers set by act only,,,,config,config,,
 apothic_enchanting,apothic_enchanting:*,Apothic Enchanting (default),item,3,Enchanting opens with Resonium (Act 3),exile:arcana_bench,arcana,15,keep,,,

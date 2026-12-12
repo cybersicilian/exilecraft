@@ -46,6 +46,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/progression/site_loot.py --index "$IDX" --check || status=1   # our own places' loot (tools/progression/site_loot/)
   python3 -I tools/decor/check_decor_palettes.py || status=1   # no palette places a cut block (#1748)
   python3 tools/progression/coin_worth.py --check || status=1   # coins by worth, never by act
+  python3 tools/progression/apothic_hosts.py --check || status=1   # every bestiary monster may be an Apotheosis elite
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --index "$IDX" --check || status=1
   python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --index "$IDX" --check || status=1
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
@@ -63,6 +64,7 @@ python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay:
 python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
 python3 tools/progression/site_loot.py --index "$IDX"
+python3 tools/progression/apothic_hosts.py   # Apotheosis elite hosts from the mob roles
 python3 tools/progression/scrub_gear_loot.py --run "$RUN" --index "$IDX"
 python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --index "$IDX"   # loot with no purpose goes (purpose_flags.json)
 python3 tools/progression/fixup_datapack.py

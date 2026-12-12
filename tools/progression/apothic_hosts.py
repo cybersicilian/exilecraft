@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""The mobs Apotheosis may make elites of, beyond its own vanilla list (Ian, 2026-12-12: "make sure mobs can have the
+Apotheosis modifiers").
+
+Apotheosis 8 names its elites' hosts by entity type, and its own elites name only vanilla mobs, so the pack's own
+mobs (Exile Frontier, Exile SCP, Legends' wanderer, MineTorio's biters) and the other mods' monsters could never be
+elites. Exile Core's elite data/exile_core/apothic_elites/hardened.json names the entity tag this writes:
+
+    mods/exile-core/src/main/resources/data/exile_core/tags/entity_type/apothic_elite_hosts.json
+
+Hosts are every creature with a role in docs/progression/balance/mob_roles.json (the bestiary's hostile non-bosses)
+except vanilla's (Apotheosis's own elites cover them), the swarm role (fodder, not elites) and SKIP below. Entries are
+optional, so a mod that leaves the pack drops out quietly. An elite also takes a verb from the variant table's
+apothic row (Core variant/ApothicVerbs).
+
+    python3 tools/progression/apothic_hosts.py [--check]
+
+--check writes nothing and exits 1 when the tag is stale.
+"""
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROLES = ROOT / "docs/progression/balance/mob_roles.json"
+OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/tags/entity_type/apothic_elite_hosts.json"
+# Boss parts and summons that carry a role for budgets but are never met on their own.
+SKIP = {"exile_frontier:orrery_planet", "exile_frontier:tolling_bell", "exile_frontier:shardling"}
+GONE = {"ars_nouveau"}  # removed from the pack (pack/ROSTER.md)
+
+
+def hosts():
+    roles = json.loads(ROLES.read_text())["roles"]
+    out = []
+    for mob, row in sorted(roles.items()):
+        role = row if isinstance(row, str) else row.get("role")
+        ns = mob.split(":")[0]
+        if ns == "minecraft" or ns in GONE or mob in SKIP or role == "swarm":
+            continue
+        out.append({"id": mob, "required": False})
+    return out
+
+
+def main():
+    text = json.dumps({"replace": False, "values": hosts()}, indent=2) + "\n"
+    if "--check" in sys.argv:
+        if not OUT.exists() or OUT.read_text() != text:
+            print(f"{OUT.relative_to(ROOT)} is stale: run tools/progression/apothic_hosts.py")
+            return 1
+        return 0
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(text)
+    print(f"wrote {len(json.loads(text)['values'])} hosts to {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

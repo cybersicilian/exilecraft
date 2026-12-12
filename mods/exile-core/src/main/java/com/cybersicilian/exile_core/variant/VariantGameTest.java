@@ -42,7 +42,8 @@ public final class VariantGameTest {
     /** A rule like {@code base} with {@code splitInto} and {@code soursTo} given, for verbs whose targets live elsewhere. */
     private static VariantRules.Rule with(VariantRules.Rule base, String splitInto, String soursTo) {
         return new VariantRules.Rule(base.variant(), base.traits(), base.rolls(), base.blocks(), base.biomes(), base.flag(),
-                base.night(), base.afterFlag(), base.afterRolls(), base.bandUp(), base.glow(), splitInto, soursTo, base.drop());
+                base.night(), base.afterFlag(), base.afterRolls(), base.bandUp(), base.glow(), splitInto, soursTo, base.drop(),
+                base.apothic());
     }
 
     private static Zombie still(GameTestHelper helper, BlockPos at) {
@@ -74,6 +75,43 @@ public final class VariantGameTest {
                     z.discard();
                 }
             }
+            helper.succeed();
+        });
+    }
+
+    /**
+     * An Apotheosis elite or invader takes a verb (ApothicVerbs): the {@code apothic} row loads, never holds by place, and
+     * an elite-marked mob joining the level carries one of its traits; a Dissonant elite keeps its variant and gains one.
+     */
+    @GameTest(template = "empty")
+    public static void apothicElitesTakeAVerb(GameTestHelper helper) {
+        Arena.whenLoaded(helper, LO, HI, () -> {
+            Optional<VariantRules.Rule> row = VariantRules.INSTANCE.apothic();
+            if (row.isEmpty()) throw new GameTestAssertException("the apothic row should load from data");
+            VariantRules.Rule r = row.get();
+            if (r.traits().isEmpty() || r.holds(helper.getLevel(), helper.absolutePos(new BlockPos(1, 2, 1)))) {
+                helper.fail("the apothic row has verbs and never holds by place");
+            }
+            // Marked as Apotheosis marks an elite at spawn, then added, so it joins the level as one does.
+            Zombie elite = EntityType.ZOMBIE.create(helper.getLevel());
+            if (elite == null) throw new GameTestAssertException("no zombie");
+            elite.moveTo(helper.absolutePos(new BlockPos(1, 2, 1)), 0F, 0F);
+            elite.setNoAi(true);
+            elite.getPersistentData().putString(ApothicVerbs.ELITE, "apotheosis:overworld/undead_knight");
+            helper.getLevel().addFreshEntity(elite);
+            if (!MobTraits.variant(elite).equals(Optional.of(r.variant())) || MobTraits.traits(elite).isEmpty()
+                    || !r.traits().containsAll(MobTraits.traits(elite)) || !elite.getPersistentData().getBoolean(ApothicVerbs.DONE)) {
+                helper.fail("an elite joining the level should carry a verb of the apothic row, got " + MobTraits.traits(elite));
+            }
+            Zombie dissonant = still(helper, new BlockPos(3, 2, 1));
+            MobTraits.apply(dissonant, rule("dissonant"), List.of(Variants.Trait.SHARD_SHOT));
+            ApothicVerbs.grant(dissonant, r, helper.getLevel());
+            List<Variants.Trait> got = MobTraits.traits(dissonant);
+            if (!MobTraits.variant(dissonant).equals(Optional.of("dissonant")) || got.size() != 2 || !got.contains(Variants.Trait.SHARD_SHOT)) {
+                helper.fail("a Dissonant elite keeps its variant and gains one verb, got " + got);
+            }
+            elite.discard();
+            dissonant.discard();
             helper.succeed();
         });
     }
