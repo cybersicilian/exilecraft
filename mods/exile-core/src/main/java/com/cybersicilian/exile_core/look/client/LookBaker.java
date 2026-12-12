@@ -75,12 +75,14 @@ public final class LookBaker {
     private static final Map<Layers, Job> PENDING = new HashMap<>();
     /** Jobs that may wait at once for the background preparer (a page of cells); urgent ones are not counted. */
     private static final int MOST_PENDING = 16;
+    /** Synchronous render-thread bakes and GL uploads allowed per frame before queuing off-thread (#1880). */
+    private static final int MAX_BAKES_PER_FRAME = 4, MAX_UPLOADS_PER_FRAME = 8;
     /** One thread for a page of cells, one for the figure in front, so the figure never queues behind the page. */
     private static final ExecutorService PREPARER = preparer("Exile look preparer"), URGENT = preparer("Exile look preparer (figure)");
     /** Bumped by every {@link #clear}: what a job began under, so one from before a reload never lands. */
     private static volatile int generation;
     private static long ticks;
-    private static int serial;
+    private static int serial, bakesThisFrame;
 
     private LookBaker() {}
 
@@ -107,6 +109,31 @@ public final class LookBaker {
      */
     public static ResourceLocation texture(Layers look, @Nullable ResourceLocation fallback) {
         return baked(look, fallback).id;
+    }
+
+    /**
+     * Budgeted variant of {@link #texture} for town crowds (#1880): returns cached textures immediately, allows at most
+     * {@value #MAX_BAKES_PER_FRAME} synchronous bakes per frame, and queues further cold looks via {@link #prepare}
+     * while returning {@code fallback} (which may be null for optional garment layers) until ready.
+     */
+    public static @Nullable ResourceLocation textureBudgeted(Layers look, @Nullable ResourceLocation fallback) {
+        Baked existing = BAKED.get(look);
+        if (existing != null) {
+            existing.lastUsed = ticks;
+            return existing.id;
+        }
+        if (bakesThisFrame < MAX_BAKES_PER_FRAME) {
+            bakesThisFrame++;
+            return baked(look, fallback).id;
+        }
+        if (prepare(look, fallback, false)) {
+            Baked landed = BAKED.get(look);
+            if (landed != null) {
+                landed.lastUsed = ticks;
+                return landed.id;
+            }
+        }
+        return fallback;
     }
 
     /**
@@ -213,14 +240,17 @@ public final class LookBaker {
         BAKED.put(look, publish(canvas, job.fallback()));
     }
 
-    /** Lands every finished job, so a painting nobody asks for again still becomes a texture or is freed. */
+    /** Resets the per-frame synchronous bake budget and lands up to {@value #MAX_UPLOADS_PER_FRAME} finished jobs (#1880). */
     private static void drain() {
+        bakesThisFrame = 0;
         if (PENDING.isEmpty()) return;
-        for (Iterator<Map.Entry<Layers, Job>> it = PENDING.entrySet().iterator(); it.hasNext(); ) {
+        int uploaded = 0;
+        for (Iterator<Map.Entry<Layers, Job>> it = PENDING.entrySet().iterator(); it.hasNext() && uploaded < MAX_UPLOADS_PER_FRAME; ) {
             Map.Entry<Layers, Job> e = it.next();
             if (!e.getValue().canvas().isDone()) continue;
             it.remove();
             land(e.getKey(), e.getValue());
+            uploaded++;
         }
     }
 

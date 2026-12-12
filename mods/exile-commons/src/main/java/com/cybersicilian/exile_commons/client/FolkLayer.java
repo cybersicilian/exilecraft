@@ -67,32 +67,38 @@ final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
     }
 
     private void draw(PoseStack pose, MultiBufferSource buffers, int light, T e, float limbSwingAmount, float age) {
+        if (renderer.far(e)) return;
         PlayerModel<T> model = getParentModel();
         FolkRenderer.Dressed d = renderer.dressed(e);
+        boolean near = renderer.near(e);
         boolean slim = renderer.wearer(e).slender(), hatted = d.look().crowned();
         float walk = Math.min(limbSwingAmount, 1);
         int overlay = LivingEntityRenderer.getOverlayCoords(e, 0);
-        if (renderer.near(e)) {
+        if (near) {
             VertexConsumer out = buffers.getBuffer(renderer.wornType(e, renderer.getTextureLocation(e)));
-            for (Layers.Layer l : d.layers().over()) overlays(l.texture(), slim).draw(pose, out, model, age, walk, false, light, overlay);
+            for (Layers.Layer l : d.layers().over()) overlays(l.texture(), slim).draw(pose, out, model, age, walk, false, light, overlay, true);
         }
         for (LookKit.Worn w : d.shapes()) {
-            Shapes.mesh(w.shape(), slim, LookKit.around(w, d.worn())).ifPresent(mesh -> mesh.draw(pose, out(buffers, e, w.layers()), model, age, walk,
-                    hatted && w.slot().equals(HAIR), light, overlay));
+            VertexConsumer out = out(buffers, e, w.layers());
+            if (out == null) continue;
+            Shapes.mesh(w.shape(), slim, LookKit.around(w, d.worn())).ifPresent(mesh -> mesh.draw(pose, out, model, age, walk,
+                    hatted && w.slot().equals(HAIR), light, overlay, near));
         }
         boolean legless = Legless.of(d.shapes());
         for (Looks.Garb g : d.look().wears()) {
             WornMesh.Fit fit = FITS.computeIfAbsent(g.place(), place -> WornMesh.Fit.valueOf(place.toUpperCase(Locale.ROOT)));
             if (legless && Legless.bare(fit)) continue;   // no trousers or shoes on a tail
             Layers look = g.layers(slim);
+            VertexConsumer out = out(buffers, e, look);
+            if (out == null) continue;
             Shapes.garment(g.shape(), fit, look, slim, LookKit.around(LookKit.garment(g.shape()), d.shapes()))
-                    .ifPresent(mesh -> mesh.draw(pose, out(buffers, e, look), model, age, walk, false, light, overlay));
+                    .ifPresent(mesh -> mesh.draw(pose, out, model, age, walk, false, light, overlay, near));
         }
     }
 
     private VertexConsumer out(MultiBufferSource buffers, T e, Layers look) {
-        ResourceLocation texture = LookBaker.texture(look, null);
-        return buffers.getBuffer(renderer.wornType(e, texture));
+        ResourceLocation texture = LookBaker.textureBudgeted(look, null);
+        return texture == null ? null : buffers.getBuffer(renderer.wornType(e, texture));
     }
 
     private static WornMesh overlays(String texture, boolean slim) {

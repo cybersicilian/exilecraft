@@ -109,9 +109,14 @@ public final class WornMesh {
 
     /**
      * A face: its corners in blocks and its texture corners in 0..1, both divided once when the mesh is built rather than
-     * per vertex per frame (FPS pass, #1880). Built from texels and texture pixels.
+     * per vertex per frame (FPS pass, #1880). Built from texels and texture pixels. {@code wall} marks the rim quads
+     * {@link #thick} builds round overlay edges, which callers skip past 16 blocks.
      */
-    private record Quad(float[] at, float[] uv, float nx, float ny, float nz) {
+    private record Quad(float[] at, float[] uv, float nx, float ny, float nz, boolean wall) {
+        Quad(float[] at, float[] uv, float nx, float ny, float nz) {
+            this(at, uv, nx, ny, nz, false);
+        }
+
         Quad {
             float[] a = new float[at.length], t = new float[uv.length];
             for (int i = 0; i < at.length; i++) a[i] = at[i] / 16;
@@ -129,11 +134,31 @@ public final class WornMesh {
         Part(Bone bone, List<Quad> quads) { this(bone, new Vector3f(), 0, STILL, false, new Vector3f(), quads); }
 
         boolean moves() { return sway != 0 || !Float.isNaN(stride); }
+
+        boolean staticOnBone() { return !moves() && !crown && root.lengthSquared() == 0; }
     }
 
     private final List<Part> parts = new ArrayList<>();
 
     private WornMesh() {}
+
+    /** Merges static, non-crown parts that share a bone so each bone transforms once per draw (#1880). */
+    private WornMesh compact() {
+        if (parts.size() < 2) return this;
+        Map<Bone, List<Quad>> merged = new java.util.EnumMap<>(Bone.class);
+        List<Part> kept = new ArrayList<>(parts.size());
+        for (Part p : parts) {
+            if (p.staticOnBone()) {
+                merged.computeIfAbsent(p.bone, b -> new ArrayList<>()).addAll(p.quads);
+            } else {
+                kept.add(p);
+            }
+        }
+        parts.clear();
+        merged.forEach((b, quads) -> parts.add(new Part(b, quads)));
+        parts.addAll(kept);
+        return this;
+    }
 
     /** Boxes alone. */
     public static WornMesh cubes(List<Cube> cubes) { return cubes(cubes, List.of()); }
@@ -145,7 +170,7 @@ public final class WornMesh {
     public static WornMesh cubes(List<Cube> cubes, List<Cube> around) {
         WornMesh m = new WornMesh();
         for (Cube c : cubes) m.add(c, around);
-        return m;
+        return m.compact();
     }
 
     /** A garment: its shell and overlay as {@code image} paints them, and its boxes. */
@@ -163,7 +188,7 @@ public final class WornMesh {
             if (fit.over.contains(b)) thick(Box.overlay(b, slim), off, THICK, image, quads);
             if (!quads.isEmpty()) m.parts.add(new Part(b, quads));
         }
-        return m;
+        return m.compact();
     }
 
     /** A skin's overlays (hat, jacket, sleeves, trouser legs) standing off the body. */
@@ -184,7 +209,13 @@ public final class WornMesh {
      */
     public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
                      int light, int overlay) {
-        draw(pose, out, model, age, walk, hatted, light, overlay, 0xFFFFFFFF, 1);
+        draw(pose, out, model, age, walk, hatted, light, overlay, 0xFFFFFFFF, 1, true);
+    }
+
+    /** The same, skipping {@link #thick} wall quads when {@code walls} is false (distance LOD past 16 blocks, #1880). */
+    public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
+                     int light, int overlay, boolean walls) {
+        draw(pose, out, model, age, walk, hatted, light, overlay, 0xFFFFFFFF, 1, walls);
     }
 
     /**
@@ -193,6 +224,11 @@ public final class WornMesh {
      */
     public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
                      int light, int overlay, int colour, float grow) {
+        draw(pose, out, model, age, walk, hatted, light, overlay, colour, grow, true);
+    }
+
+    public void draw(PoseStack pose, VertexConsumer out, HumanoidModel<?> model, float age, float walk, boolean hatted,
+                     int light, int overlay, int colour, float grow, boolean walls) {
         for (Part p : parts) {
             ModelPart bone = p.bone.of(model);
             if (!bone.visible || hatted && p.crown) continue;
@@ -209,7 +245,7 @@ public final class WornMesh {
                 pose.scale(grow, grow, grow);
                 pose.translate(-p.root.x / 16, -p.root.y / 16, -p.root.z / 16);
             }
-            emit(pose, out, p, light, overlay, colour);
+            emit(pose, out, p, light, overlay, colour, walls);
             pose.popPose();
         }
     }
@@ -219,15 +255,16 @@ public final class WornMesh {
      * head drawn with no body under it (a grave's skull, #2840).
      */
     public void drawBone(PoseStack pose, VertexConsumer out, Bone bone, int light, int overlay) {
-        for (Part p : parts) if (p.bone == bone) emit(pose, out, p, light, overlay, 0xFFFFFFFF);
+        for (Part p : parts) if (p.bone == bone) emit(pose, out, p, light, overlay, 0xFFFFFFFF, true);
     }
 
-    private static void emit(PoseStack pose, VertexConsumer out, Part p, int light, int overlay, int colour) {
+    private static void emit(PoseStack pose, VertexConsumer out, Part p, int light, int overlay, int colour, boolean walls) {
         // as vanilla's ModelPart.Cube.compile: the normal once a face, each corner through one scratch vector, and the
         // whole vertex in one call, which the buffer writes on its fast path
         PoseStack.Pose at = pose.last();
         Matrix4f m = at.pose();
         for (Quad q : p.quads) {
+            if (!walls && q.wall) continue;
             Vector3f n = at.transformNormal(q.nx, q.ny, q.nz, NORMAL);
             float nx = n.x, ny = n.y, nz = n.z;
             for (int i = 0; i < 4; i++) {
@@ -459,7 +496,7 @@ public final class WornMesh {
                 uv[i * 2] = e.u;
                 uv[i * 2 + 1] = e.v;
             }
-            out.add(new Quad(at, uv, n.x, n.y, n.z));
+            out.add(new Quad(at, uv, n.x, n.y, n.z, true));
         }
     }
 
