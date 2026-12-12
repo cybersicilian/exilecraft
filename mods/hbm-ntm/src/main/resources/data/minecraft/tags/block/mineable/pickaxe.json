@@ -16,6 +16,11 @@
     "hbm:purex",
     "hbm:waste_drum",
     "hbm:rtg",
-    "hbm:pile_channel"
+    "hbm:pile_channel",
+    "hbm:nuke_gun_type",
+    "hbm:nuke_implosion",
+    "hbm:nuke_thermonuclear",
+    "hbm:silex",
+    "hbm:icf"
   ]
 }

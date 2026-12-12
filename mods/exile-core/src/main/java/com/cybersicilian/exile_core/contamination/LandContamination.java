@@ -215,6 +215,64 @@ public final class LandContamination {
         return n;
     }
 
+    /** Chunk contamination level above which grass, dirt and logs turn into Nuclear Science's irradiated forms (#2889). */
+    public static final double IRRADIATE_THRESHOLD = 10.0;
+    private static final ResourceLocation IRR_GRASS = ResourceLocation.fromNamespaceAndPath("nuclearscience", "irradiatedblockgrass");
+    private static final ResourceLocation IRR_SOIL = ResourceLocation.fromNamespaceAndPath("nuclearscience", "irradiatedblocksoil");
+    private static final ResourceLocation IRR_WOOD = ResourceLocation.fromNamespaceAndPath("nuclearscience", "irradiatedblockpetrifiedwood");
+
+    /**
+     * Turns a handful of surface grass, dirt and tree logs in {@code chunk} into Nuclear Science's irradiated ground
+     * blocks when {@code contamination} is at or above {@link #IRRADIATE_THRESHOLD} (#2889). No-op when Nuclear Science
+     * is absent. Returns how many blocks changed.
+     */
+    static int irradiate(ServerLevel level, LevelChunk chunk, double contamination) {
+        if (contamination < IRRADIATE_THRESHOLD) return 0;
+        var reg = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
+        Block grass = reg.getOptional(IRR_GRASS).filter(b -> b != net.minecraft.world.level.block.Blocks.AIR).orElse(null);
+        Block soil = reg.getOptional(IRR_SOIL).filter(b -> b != net.minecraft.world.level.block.Blocks.AIR).orElse(null);
+        Block wood = reg.getOptional(IRR_WOOD).filter(b -> b != net.minecraft.world.level.block.Blocks.AIR).orElse(null);
+        if (grass == null && soil == null && wood == null) return 0;
+        ChunkPos cp = chunk.getPos();
+        int samples = contamination >= 100.0 ? 8 : 4;
+        int changed = 0;
+        for (int i = 0; i < samples; i++) {
+            int x = cp.getMinBlockX() + level.getRandom().nextInt(16);
+            int z = cp.getMinBlockZ() + level.getRandom().nextInt(16);
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+            if (y < level.getMinBuildHeight()) continue;
+            changed += irradiateAt(level, new BlockPos(x, y, z), grass, soil, wood);
+        }
+        return changed;
+    }
+
+    /** Applies the irradiated-ground substitution to one surface column (and logs above it); returns blocks changed. */
+    static int irradiateAt(ServerLevel level, BlockPos surface, Block irrGrass, Block irrSoil, Block irrWood) {
+        int changed = 0;
+        BlockState st = level.getBlockState(surface);
+        if (irrGrass != null && st.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK)) {
+            level.setBlock(surface, irrGrass.defaultBlockState(), Block.UPDATE_CLIENTS);
+            changed++;
+        } else if (irrSoil != null && (st.is(net.minecraft.world.level.block.Blocks.DIRT)
+                || st.is(net.minecraft.world.level.block.Blocks.COARSE_DIRT)
+                || st.is(net.minecraft.world.level.block.Blocks.PODZOL)
+                || st.is(net.minecraft.world.level.block.Blocks.MYCELIUM)
+                || st.is(net.minecraft.world.level.block.Blocks.ROOTED_DIRT))) {
+            level.setBlock(surface, irrSoil.defaultBlockState(), Block.UPDATE_CLIENTS);
+            changed++;
+        }
+        if (irrWood != null) {
+            for (int dy = 0; dy <= 5; dy++) {
+                BlockPos at = surface.above(dy);
+                if (level.getBlockState(at).is(net.minecraft.tags.BlockTags.LOGS)) {
+                    level.setBlock(at, irrWood.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    changed++;
+                }
+            }
+        }
+        return changed;
+    }
+
     private static TagKey<Block> tag(String path) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path));
     }

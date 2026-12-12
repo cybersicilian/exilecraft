@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "CAC",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "A": {
+      "tag": "c:gems/amethyst"
+    }
+  },
+  "result": {
+    "id": "hbm:silex",
+    "count": 1
+  }
+}

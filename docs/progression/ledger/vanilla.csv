@@ -142,7 +142,7 @@ minecraft,minecraft:chorus_plant,Chorus Plant,block,8,"The End (Act 8, Hardmode)
 minecraft,minecraft:chorus_fruit,Chorus Fruit,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
 minecraft,minecraft:popped_chorus_fruit,Popped Chorus Fruit,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
 minecraft,minecraft:end_rod,End Rod,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
-minecraft,minecraft:copper_block,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490); Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:copper_block,Copper block family,block,1,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490); Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:cut_copper*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490); Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:chiseled_copper,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490); Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:copper_grate,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490); Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
@@ -196,7 +196,7 @@ minecraft,minecraft:tall_seagrass,Tall Seagrass,block,0,Overworld surface (Act 0
 minecraft,minecraft:kelp,Kelp,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:kelp_plant,Kelp Plant,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:dried_kelp,Dried Kelp,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
-minecraft,minecraft:dried_kelp_block,Dried Kelp Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:dried_kelp_block,Dried Kelp Block,block,1,"Overworld surface (Act 0); crops grow by climate and soil (#21); Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,farming,1,keep,none,,
 minecraft,minecraft:sugar_cane,Sugar Cane,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,"verb: a reed (#c:reeds): paper and thatch; the marsh reeds stand in for it (#1135)"
 minecraft,minecraft:pumpkin,Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:carved_pumpkin,Carved Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
@@ -210,7 +210,7 @@ minecraft,minecraft:carrots,Carrots,block,0,Overworld surface (Act 0); crops gro
 minecraft,minecraft:potatoes,Potatoes,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:beetroots,Beetroots,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:beetroot_seeds,Beetroot Seeds,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
-minecraft,minecraft:hay_block,Hay Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:hay_block,Hay Block,block,1,"Overworld surface (Act 0); crops grow by climate and soil (#21); Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,farming,1,keep,none,,
 minecraft,minecraft:brown_mushroom,Brown Mushroom,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:red_mushroom,Red Mushroom,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:brown_mushroom_block,Brown Mushroom Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
@@ -238,7 +238,7 @@ minecraft,minecraft:cactus,Cactus,block,0,Overworld surface (Act 0); crops grow 
 minecraft,minecraft:frosted_ice,Frosted Ice,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:powder_snow,Powder Snow,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:cobweb,Cobweb,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
-minecraft,minecraft:bone_block,Bone Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:bone_block,Bone Block,block,1,"Overworld surface (Act 0); crops grow by climate and soil (#21); Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,farming,1,keep,none,,
 minecraft,minecraft:podzol,Podzol,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
 minecraft,minecraft:rooted_dirt,Rooted Dirt,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
 minecraft,minecraft:hanging_roots,Hanging Roots,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
@@ -277,35 +277,35 @@ minecraft,minecraft:verdant_froglight,Verdant Froglight,block,1,"A cold frog (va
 minecraft,minecraft:coal_ore,Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_coal_ore,Deepslate Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:coal,Coal,item,0,Coal ore (Act 0),,smithing,1,keep,none,,
-minecraft,minecraft:coal_block,Coal Block,item,0,Coal ore (Act 0),,smithing,1,keep,none,,
+minecraft,minecraft:coal_block,Coal Block,item,1,"Coal ore (Act 0); Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,smithing,1,keep,none,,
 minecraft,minecraft:copper_ore,Copper Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_copper_ore,Deepslate Copper Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:raw_copper,Raw Copper,item,0,"Copper ore (Act 0); melted in a crucible in the pit kiln and cast, or smelted in a blast furnace",exile_core:pit_kiln,smithing,1,keep,none,,
-minecraft,minecraft:raw_copper_block,Raw Copper Block,item,0,"Copper ore (Act 0); melted in a crucible in the pit kiln and cast, or smelted in a blast furnace",exile_core:pit_kiln,smithing,1,keep,none,,
+minecraft,minecraft:raw_copper_block,Raw Copper Block,item,1,"Copper ore (Act 0); melted in a crucible in the pit kiln and cast, or smelted in a blast furnace; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,1,keep,none,,
 minecraft,minecraft:copper_ingot,Copper Ingot,item,0,"Copper ore (Act 0); melted in a crucible in the pit kiln and cast, or smelted in a blast furnace",exile_core:pit_kiln,smithing,1,keep,none,,
 minecraft,minecraft:iron_ore,Iron Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_iron_ore,Deepslate Iron Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:raw_iron,Raw Iron,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
-minecraft,minecraft:raw_iron_block,Raw Iron Block,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
+minecraft,minecraft:raw_iron_block,Raw Iron Block,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52); Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,5,keep,none,,
 minecraft,minecraft:iron_ingot,Iron Ingot,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
 minecraft,minecraft:iron_nugget,Iron Nugget,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
-minecraft,minecraft:iron_block,Iron Block,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
+minecraft,minecraft:iron_block,Iron Block,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52); Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,5,keep,none,,
 minecraft,minecraft:redstone_ore,Redstone Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_redstone_ore,Deepslate Redstone Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:gold_ore,Gold Ore,block,2,Placed only by datapacks/exile-ores (its Act 2 row); mined with an Act 2 Tinkers tool,,mining,10,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_gold_ore,Deepslate Gold Ore,block,2,Placed only by datapacks/exile-ores (its Act 2 row); mined with an Act 2 Tinkers tool,,mining,10,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:raw_gold,Raw Gold,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
-minecraft,minecraft:raw_gold_block,Raw Gold Block,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
+minecraft,minecraft:raw_gold_block,Raw Gold Block,item,2,"Gold ore (Act 2); smelted in a blast furnace; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,10,keep,none,,
 minecraft,minecraft:gold_ingot,Gold Ingot,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
 minecraft,minecraft:gold_nugget,Gold Nugget,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
-minecraft,minecraft:gold_block,Gold Block,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
+minecraft,minecraft:gold_block,Gold Block,item,2,"Gold ore (Act 2); smelted in a blast furnace; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,10,keep,none,,
 minecraft,minecraft:lapis_ore,Lapis Ore,block,3,Placed only by datapacks/exile-ores (its Act 3 row); mined with an Act 3 Tinkers tool,,mining,15,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_lapis_ore,Deepslate Lapis Ore,block,3,Placed only by datapacks/exile-ores (its Act 3 row); mined with an Act 3 Tinkers tool,,mining,15,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:lapis_lazuli,Lapis Lazuli,item,3,Lapis ore (Act 3),,smithing,15,keep,none,,
-minecraft,minecraft:lapis_block,Lapis Block,item,3,Lapis ore (Act 3),,smithing,15,keep,none,,
+minecraft,minecraft:lapis_block,Lapis Block,item,3,"Lapis ore (Act 3); Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,smithing,15,keep,none,,
 minecraft,minecraft:deepslate_diamond_ore,Deepslate Diamond Ore,block,6,Placed only by datapacks/exile-ores (its Act 6 row); mined with an Act 6 Tinkers tool,,mining,38,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:diamond,Diamond,item,6,Diamond ore (Act 6),,smithing,38,keep,none,,
-minecraft,minecraft:diamond_block,Diamond Block,item,6,Diamond ore (Act 6),,smithing,38,keep,none,,
+minecraft,minecraft:diamond_block,Diamond Block,item,6,"Diamond ore (Act 6); Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,smithing,38,keep,none,,
 minecraft,minecraft:charcoal,Charcoal,item,0,Wood burnt in a charcoal pit (fuel table: Fire),,,,keep,none,,
 minecraft,minecraft:diamond_ore,Diamond Ore,block,6,Not placed: exile-ores puts diamonds in deepslate only,,mining,38,worldgen,datapack,,
 minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4): exile-ores row nether_gold (#41),,mining,22,keep,none,,
@@ -313,14 +313,14 @@ minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 
 minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5): exile-ores row ancient_debris; an Act 5 Tinkers pick,,mining,30,keep,none,,
 minecraft,minecraft:netherite_scrap,Netherite Scrap,item,5,Ancient debris smelted (Blazing heat),exile_core:blast_furnace,smithing,30,keep,none,,
 minecraft,minecraft:netherite_ingot,Netherite Ingot,item,5,Four scrap and four gold: the one alloy recipe (Tinkers alloying is its faster tier),exile:forge,smithing,30,keep,none,,
-minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile:forge,smithing,30,keep,none,,
+minecraft,minecraft:netherite_block,Block of Netherite,block,5,"Nine ingots; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,smithing,30,keep,none,,
 minecraft,minecraft:amethyst_*,Amethyst,block,2,Amethyst geodes (Act 2),,mining,10,keep,none,,
 minecraft,minecraft:*_amethyst_bud,Amethyst bud,block,2,Grows on budding amethyst,,mining,10,keep,none,,
 minecraft,minecraft:budding_amethyst,Budding Amethyst,block,2,Geodes only; can't be moved,,mining,10,keep,none,,
 minecraft,minecraft:amethyst_cluster,Amethyst Cluster,block,0,"Geodes under every ring; the shard's source from Act 0, for the tuning fork (#470, #1321)",,mining,1,keep,none,,
 minecraft,minecraft:amethyst_shard,Amethyst Shard,item,0,"Three roads from Act 0 (#1321): clusters in geodes under every ring, one in every cold camp's pack, or bought from the Peddler; the Cracked Tuning Fork's resonator",,mining,1,keep,none,,
 minecraft,minecraft:emerald,Emerald,item,2,"Mountain emerald ore (Act 2): a gem, never money",,mining,10,keep,none,,"Roles (material-roles.md): the Tinkers emerald modifier and emerald reinforcement, the emerald block for building, and a gem for the gem systems (Gemcutting #548, rockhounding #315). No trade, shop or merchant takes or gives it (rule 8, #640)"
-minecraft,minecraft:emerald_block,Block of Emerald,block,2,Nine emeralds; a building block with its Chipped looks,,smithing,10,keep,none,,Emerald's building role
+minecraft,minecraft:emerald_block,Block of Emerald,block,4,"Nine emeralds; a building block with its Chipped looks; Mechanical Press + Basin + Blaze Cake (superheated, Act 4)",create:mechanical_press,smithing,10,keep,none,,Emerald's building role
 minecraft,minecraft:emerald_ore,Emerald Ore,block,2,"Single crystals in mountain stone (exile-ores, #c:is_mountain)",,mining,10,worldgen,datapack,,datapacks/tools/gen_ores.py
 minecraft,minecraft:deepslate_emerald_ore,Deepslate Emerald Ore,block,2,Mountain roots below y 0 (exile-ores),,mining,10,worldgen,datapack,,datapacks/tools/gen_ores.py
 minecraft,minecraft:redstone,Redstone Dust,item,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:workbench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships; Tracked: #2498.
@@ -330,7 +330,7 @@ minecraft,minecraft:comparator,Redstone Comparator,block,4,Redstone ore (Act 4);
 minecraft,minecraft:observer,Observer,block,-,Cut: Create does this job,,,,cut,datapack,create:content_observer,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes. The smart observer's recipe takes redstone dust for the observer. A world-placed one breaks into nothing (scrub_purposeless_loot.py, 2026-12-01)"
 minecraft,minecraft:redstone_torch,Redstone Torch,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:workbench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships; Tracked: #2498.
 minecraft,minecraft:redstone_wall_torch,Redstone Wall Torch,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:workbench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships; Tracked: #2498.
-minecraft,minecraft:redstone_block,Block of Redstone,block,1,Nine dust; a spent cell can't be uncrafted (minecraft:redstone recipe off),exile:forge,smithing,5,keep,core-hook,exile_core power cells (power/),"verb: holds charge: a decaying cell: charge 15 to 0 is its signal, lost with a half-life on random ticks; mined cells keep their charge (loot copy_state); mildly radioactive (Hunger and Weakness within 2 blocks). Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes; #127"
+minecraft,minecraft:redstone_block,Block of Redstone,block,1,"Nine dust; a spent cell can't be uncrafted (minecraft:redstone recipe off); Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,smithing,5,keep,core-hook,exile_core power cells (power/),"verb: holds charge: a decaying cell: charge 15 to 0 is its signal, lost with a half-life on random ticks; mined cells keep their charge (loot copy_state); mildly radioactive (Hunger and Weakness within 2 blocks). Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes; #127"
 minecraft,minecraft:redstone_lamp,Redstone Lamp,block,-,Cut: Advanced Electricity's lamps run on FE,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes. Recipes that took a lamp take glowstone. A world-placed one breaks into nothing (scrub_purposeless_loot.py, 2026-12-01)"
 minecraft,minecraft:lever,Lever,block,0,"Trigger (wiring, #22)",exile:workbench,engineering,1,keep,none,,
 minecraft,minecraft:light_weighted_pressure_plate,Light Weighted Pressure Plate,block,2,Gold (Act 2); a trigger,exile:forge,engineering,10,keep,none,,
@@ -416,7 +416,7 @@ minecraft,minecraft:bee_nest,Bee Nest,block,0,"Wild, in birch and flower forests
 minecraft,minecraft:honeycomb,Honeycomb,item,0,Sheared from hives,,farming,1,keep,none,,"Waxes as #c:wax with beeswax, tallow and wicked wax; hives, apiaries and honeycomb blocks stay honeycomb (#1631)"
 minecraft,minecraft:honeycomb_block,Honeycomb Block,block,0,Four honeycomb,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbench,construction,1,keep,none,,
-minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
+minecraft,minecraft:slime_block,Slime Block,block,1,"Slime balls; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,5,keep,none,,
 minecraft,minecraft:sponge,Sponge,block,3,Elder guardians (ocean monuments),,,,keep,none,,
 minecraft,minecraft:wet_sponge,Wet Sponge,block,3,Ocean monuments,,,,keep,none,,
 minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:engineering_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes); ring 5 recipe (#700)

@@ -84,7 +84,7 @@ quark,quark:polished_*,Polished stones,block,0,The stone at the masonry table,ex
 quark,quark:chiseled_*,Chiseled bricks,block,0,The bricks at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:*_pillar,Pillars,block,0,The stone at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:mud_*,Mud lattice and pillar,block,1,Mud bricks at the masonry table,exile:masonry_table,construction,5,keep,none,,raised: its materials open at Act 1 (#2512)
-quark,quark:sturdy_stone,Sturdy stone,block,0,Cobblestone at the masonry table,exile:masonry_table,construction,1,keep,none,,Blast-resistant cobble
+quark,quark:sturdy_stone,Sturdy stone,block,1,"Cobblestone at the masonry table; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,none,,Blast-resistant cobble
 quark,quark:midori_*,Midori blocks,block,0,Moss paste at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:moss_paste,Moss paste,item,0,Moss at the workbench,exile:workbench,,,keep,none,,
 quark,quark:thatch*,Thatch,block,0,Wheat at the workbench,exile:workbench,construction,1,keep,none,,Survivor roofs (worldgen look). Mowzie's thatch_block is a second thatch: bosses family
@@ -146,18 +146,18 @@ quark,quark:raw_iron_bricks*,Raw iron bricks,block,1,Raw iron blocks at the maso
 quark,quark:raw_gold_bricks*,Raw gold bricks,block,2,Raw gold blocks at the masonry table,exile:masonry_table,construction,10,keep,none,,
 quark,quark:cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper,exile:masonry_table,construction,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
 quark,quark:*cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper (weathering and waxed siblings),exile:masonry_table,construction,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
-quark,quark:*_crate,Crop crates,block,0,Nine of the crop at the workbench,exile:workbench,construction,1,keep,none,,Compressed Blocks: crops stored as placeable blocks in stockpiles. Food family asked whether crates age like their crop (#84)
-quark,quark:golden_*_crate,Golden crop crates,block,2,Golden apples or carrots (gold),exile:workbench,construction,10,keep,none,,
-quark,quark:*_sack,Crop sacks,block,1,Nine of the item at the workbench,exile:workbench,construction,5,keep,none,,raised: its materials open at Act 1 (#2512)
-quark,quark:nether_wart_sack,Nether wart sack,block,4,Nether wart,exile:workbench,construction,22,keep,none,,
-quark,quark:gunpowder_sack,Gunpowder sack,block,0,Gunpowder,exile:workbench,construction,1,keep,none,,
-quark,quark:charcoal_block,Block of charcoal,block,0,Nine charcoal,exile:workbench,construction,1,retag,none,,#c:storage_blocks/charcoal; fuel 16000 ticks like the coal block (Quark default kept); fuel table owner to confirm
-quark,quark:sugar_cane_block,Sugar cane block,block,0,Sugar cane,exile:workbench,construction,1,keep,none,,
-quark,quark:cactus_block,Cactus block,block,0,Cactus,exile:workbench,construction,1,keep,none,,
-quark,quark:chorus_fruit_block,Chorus fruit block,block,8,Chorus fruit,exile:workbench,construction,55,keep,none,,
-quark,quark:stick_block,Stick block,block,0,Sticks,exile:workbench,construction,1,keep,none,,Fuel 900 ticks
-quark,quark:bonded_leather,Bonded leather,block,0,Leather,exile:loom,tailoring,1,keep,none,,
-quark,quark:bonded_rabbit_hide,Bonded rabbit hide,block,0,Rabbit hide,exile:loom,tailoring,1,keep,none,,
+quark,quark:*_crate,Crop crates,block,1,"Nine of the crop at the workbench; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,none,,Compressed Blocks: crops stored as placeable blocks in stockpiles. Food family asked whether crates age like their crop (#84)
+quark,quark:golden_*_crate,Golden crop crates,block,2,"Golden apples or carrots (gold); Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,10,keep,none,,
+quark,quark:*_sack,Crop sacks,block,1,"Nine of the item at the workbench; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,5,keep,none,,raised: its materials open at Act 1 (#2512)
+quark,quark:nether_wart_sack,Nether wart sack,block,4,"Nether wart; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,22,keep,none,,
+quark,quark:gunpowder_sack,Gunpowder sack,block,1,"Gunpowder; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,construction,1,keep,none,,
+quark,quark:charcoal_block,Block of charcoal,block,1,"Nine charcoal; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,retag,none,,#c:storage_blocks/charcoal; fuel 16000 ticks like the coal block (Quark default kept); fuel table owner to confirm
+quark,quark:sugar_cane_block,Sugar cane block,block,1,"Sugar cane; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,none,,
+quark,quark:cactus_block,Cactus block,block,1,"Cactus; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,none,,
+quark,quark:chorus_fruit_block,Chorus fruit block,block,8,"Chorus fruit; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,55,keep,none,,
+quark,quark:stick_block,Stick block,block,1,"Sticks; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,none,,Fuel 900 ticks
+quark,quark:bonded_leather,Bonded leather,block,1,"Leather; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,tailoring,1,keep,none,,
+quark,quark:bonded_rabbit_hide,Bonded rabbit hide,block,1,"Rabbit hide; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,tailoring,1,keep,none,,
 quark,quark:*_crystal_lamp,Crystal lamps,block,4,"Amethyst, glowstone and redstone at the workbench",exile:workbench,construction,22,keep,none,,Rainbow Lamps made from amethyst (Use Corundum false). Glowstone puts it at Act 4
 quark,quark:stone_lamp,Quark stone lamp,block,-,Cut: one lamp family,,,,cut,config,supplementaries:stone_lamp,Celebratory Lamps off
 quark,quark:stone_brick_lamp,Quark stone brick lamp,block,-,Cut: one lamp family,,,,cut,config,supplementaries:stone_lamp,
@@ -355,8 +355,8 @@ supplementaries,supplementaries:daub*,Daub and frames,block,0,Clay and straw,exi
 supplementaries,supplementaries:timber_*,Timber frames,block,0,Sticks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 supplementaries,supplementaries:fine_wood*,Fine wood,block,0,Logs and honeycomb,exile:carpentry_bench,construction,1,keep,none,,
 supplementaries,supplementaries:wicker_fence,Wicker fence,block,0,Sticks and sugar cane,exile:carpentry_bench,construction,1,keep,none,,
-supplementaries,supplementaries:feather_block,Feather block,block,0,Feathers,exile:loom,tailoring,1,keep,none,,
-supplementaries,supplementaries:flint_block,Flint block,block,0,Flint,exile:masonry_table,construction,1,keep,none,,
+supplementaries,supplementaries:feather_block,Feather block,block,1,"Feathers; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,tailoring,1,keep,none,,
+supplementaries,supplementaries:flint_block,Flint block,block,1,"Flint; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,none,,
 supplementaries,supplementaries:gravel_bricks,Gravel bricks,block,0,Gravel,exile:masonry_table,construction,1,keep,none,,
 supplementaries,supplementaries:suspicious_gravel_bricks,Suspicious gravel bricks,block,0,Gravel bricks hiding an item,,,,keep,none,,
 supplementaries,supplementaries:raked_gravel,Raked gravel,block,0,Gravel raked with a hoe,,,,keep,none,,
@@ -388,7 +388,7 @@ supplementaries,recipe:supplementaries:speaker_block,Speaker block recipe,recipe
 supplementaries,recipe:supplementaries:blast_armor_trim_*,Blast trim recipes,recipe,-,Removed with the cut trim template,,,,cut,datapack,tconstruct armor,
 supplementaries,supplementaries:candy,Candy,item,0,"Sugar, honey and paper",exile:kitchen,cooking,1,keep,none,,Food row in foods/supplementaries.json
 supplementaries,supplementaries:pancake,Pancake,block,0,"Wheat, milk, egg and sugar",exile:kitchen,cooking,1,keep,none,,Food row in foods/supplementaries.json
-supplementaries,supplementaries:sugar_cube,Sugar cube,block,0,Sugar,exile:kitchen,cooking,1,keep,none,,Horse treat
+supplementaries,supplementaries:sugar_cube,Sugar cube,block,1,"Sugar; Mechanical Press + Basin + water (wet, Act 1)",create:mechanical_press,cooking,1,keep,none,,Horse treat
 supplementaries,supplementaries:lumisene,Lumisene,fluid,1,Glow berries in a bucket,,,,keep,none,,A flammable fluid; the bottle is cut
 supplementaries,supplementaries:lumisene_bucket,Lumisene bucket,item,1,Glow berries in a bucket,,,,keep,none,,
 supplementaries,supplementaries:lumisene_bottle,Lumisene bottle,item,-,Cut,,,,cut,config,alchemy flasks and draughts (#63),

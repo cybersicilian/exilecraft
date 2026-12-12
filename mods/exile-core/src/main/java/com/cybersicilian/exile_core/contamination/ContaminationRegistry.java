@@ -31,6 +31,7 @@ public final class ContaminationRegistry {
     public static void init(IEventBus modBus) {
         COMPONENTS.register(modBus);
         HotHarvest.LOOT_MODIFIERS.register(modBus);
+        IodineGuard.init();
         GrazeDose.TYPES.register(modBus);
         NeoForge.EVENT_BUS.register(new ContaminationEvents());
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ContaminationGameTest.class));

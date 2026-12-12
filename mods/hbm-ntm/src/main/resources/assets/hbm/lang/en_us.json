@@ -139,5 +139,12 @@
   "block.hbm.crashed_bomb": "Crashed Bomb",
   "block.hbm.trinitite": "Trinitite",
   "hbm.crashed_bomb.cut": "Wire cut (%s of %s). Keep low and steady.",
-  "hbm.crashed_bomb.defused": "Defused. It comes apart for parts."
+  "hbm.crashed_bomb.defused": "Defused. It comes apart for parts.",
+  "block.hbm.silex": "SILEX Laser Separator",
+  "block.hbm.icf": "Inertial Confinement Fusion Chamber",
+  "block.hbm.nuke_thermonuclear": "Thermonuclear Excavation Device",
+  "item.hbm.dt_pellet": "D-T Fusion Pellet",
+  "item.hbm.thermonuclear_core": "Thermonuclear Core",
+  "hbm.hint.process.silex": "SILEX: 1. Pipe natural or reactor-grade UF6 in (or use a sealed bucket). 2. Aim an Enderic Laser at it (16,000 FE per pass). 3. Pipe the next grade of UF6 out; empty hand or hopper takes the depleted uranium tails.",
+  "hbm.hint.process.icf": "ICF: 1. Load D-T pellets (or tritium cells with piped deuterium gas). 2. Aim Enderic Lasers at it (100,000 FE per ignition shot). 3. Each shot yields 320,000 FE pushed out to wires on every face."
 }

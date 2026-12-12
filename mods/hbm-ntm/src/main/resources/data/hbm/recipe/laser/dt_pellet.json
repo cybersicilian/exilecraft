@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "DT ",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "D": {
+      "tag": "hbm:deuterium"
+    },
+    "T": {
+      "item": "hbm:tritium_cell"
+    }
+  },
+  "result": {
+    "id": "hbm:dt_pellet",
+    "count": 4
+  }
+}

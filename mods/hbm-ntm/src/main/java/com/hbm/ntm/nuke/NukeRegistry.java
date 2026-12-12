@@ -40,6 +40,7 @@ public final class NukeRegistry {
 
     public static final DeferredBlock<NukeBlock> GUN_TYPE = device("nuke_gun_type", NukeKind.GUN_TYPE);
     public static final DeferredBlock<NukeBlock> IMPLOSION = device("nuke_implosion", NukeKind.IMPLOSION);
+    public static final DeferredBlock<NukeBlock> THERMONUCLEAR = device("nuke_thermonuclear", NukeKind.THERMONUCLEAR);
 
     /** The gun-type's core: weapons-grade uranium in two parts, fired together down a barrel. */
     public static final DeferredItem<Item> HEU_SLUG = item(ITEMS.registerSimpleItem("heu_slug", new Item.Properties().stacksTo(1)));
@@ -47,12 +48,14 @@ public final class NukeRegistry {
     public static final DeferredItem<Item> POBE_INITIATOR = item(ITEMS.registerSimpleItem("pobe_initiator", new Item.Properties().stacksTo(16)));
     /** The implosion bomb's core: a plutonium pit round its initiator, wrapped in shaped charges. */
     public static final DeferredItem<Item> PLUTONIUM_PIT = item(ITEMS.registerSimpleItem("plutonium_pit", new Item.Properties().stacksTo(1)));
+    /** The thermonuclear device's staged core: a fission primary beside deuterium-tritium fuel (slice 8, #2530). */
+    public static final DeferredItem<Item> THERMONUCLEAR_CORE = item(ITEMS.registerSimpleItem("thermonuclear_core", new Item.Properties().stacksTo(1)));
     /** The second of arming's two steps; turned back, it disarms a device still counting down. */
     public static final DeferredItem<Item> ARMING_KEY = item(ITEMS.registerSimpleItem("arming_key", new Item.Properties().stacksTo(1)));
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NukeDevice>> DEVICE_BE = BLOCK_ENTITIES.register("nuke_device",
-            () -> BlockEntityType.Builder.of(NukeDevice::new, GUN_TYPE.get(), IMPLOSION.get()).build(null));
+            () -> BlockEntityType.Builder.of(NukeDevice::new, GUN_TYPE.get(), IMPLOSION.get(), THERMONUCLEAR.get()).build(null));
 
     public static final DeferredHolder<EntityType<?>, EntityType<MushroomCloud>> MUSHROOM_CLOUD = ENTITIES.register("mushroom_cloud",
             () -> EntityType.Builder.<MushroomCloud>of(MushroomCloud::new, MobCategory.MISC).sized(1f, 1f)
@@ -76,7 +79,7 @@ public final class NukeRegistry {
         return switch (kind) {
             case GUN_TYPE -> HEU_SLUG.get();
             case IMPLOSION -> PLUTONIUM_PIT.get();
-            case THERMONUCLEAR -> throw new IllegalArgumentException("the thermonuclear device is slice 8 (#2530)");
+            case THERMONUCLEAR -> THERMONUCLEAR_CORE.get();
         };
     }
 

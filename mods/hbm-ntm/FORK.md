@@ -127,6 +127,18 @@ The pack's guard (claims stand as islands, a tenth of the fallout, `nukes.claims
 Exile Core's `strike/` with `compat/hbm/HbmStrikeGuard`. Left: the Tremorzilla egg, the sky tint and running the
 benchmark (#3412).
 
+### Slice 8 (2026-12-12, #2530): laser roads and Act 9
+
+| Here | Upstream reference | Change |
+| --- | --- | --- |
+| `laser/LaserBridge` | none | reflective hook onto Oritech's `rearth.oritech.api.laser.BeamSinks` (no compile dependency); both blocks join `#oritech:laser_powered` |
+| `laser/Silex` (`hbm:silex`) | `MachineSILEX`, `TileEntitySILEX` | Act 8 compact laser isotope separator fed by Oritech's Enderic Laser (NTM's FEL is cut); 1,000 mB UF6 + 16,000 FE beam light -> 350 mB next-grade UF6 + 1 depleted uranium tails; exposes no `EnergyStorage` so lasers route to `BeamSinks` |
+| `laser/Icf` (`hbm:icf`, `hbm:dt_pellet`) | `ICF*` | Act 9 laser-ignited D-T fusion chamber (fusion torus is cut); takes `hbm:dt_pellet` or piped `#c:deuterium` + `hbm:tritium_cell`, spends 100,000 FE beam light per shot, yields 320,000 FE pushed out to wires on non-null faces (`side == null` returns null so lasers hit `BeamSinks`) |
+| `nuke/NukeRegistry` `THERMONUCLEAR`, `THERMONUCLEAR_CORE` (`hbm:nuke_thermonuclear`, `hbm:thermonuclear_core`) | `bomb/NukeMike`, `NukeTsar` (merged) | Act 9 Project Plowshare excavation device on the slice 5 crater engine: 112-block radius, 0.2x fallout share; core takes `hbm:plutonium_pit`, `#hbm:deuterium`, `hbm:tritium_cell`, and `hbm:depleted_uranium` |
+| `laser/LaserSliceGameTest`, `nuke/NukeDeviceGameTest` | | SILEX two-step enrichment, ICF net FE output + direct D-T mode, thermonuclear radius/fallout/cratering |
+
+Placeholder art: vanilla block/item textures for SILEX, ICF, D-T pellet, thermonuclear device and core until drawn.
+
 ### Cut from upstream (plan § 2)
 
 Everything outside the 26 kept pieces, including NTM's own gas centrifuge (merged into a centrifuge the pack has),
