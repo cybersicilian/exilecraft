@@ -1,0 +1,357 @@
+{
+  "epoch": 7,
+  "note": "The other worlds' set pieces and deposits that landed on 2026-12-11 (#3404, #3405, #3407): the Aether's four biomes, every End and Moon biome, and the Twilight Forest's and the Sift's biomes. Set pieces could land in a base, so every one replays only where players spent at most five minutes.",
+  "dimensions": [
+    "aether:the_aether",
+    "minecraft:the_end",
+    "rocketnautics:moon",
+    "the_sift:the_sift",
+    "twilightforest:twilight_forest"
+  ],
+  "replay": [
+    {
+      "feature": "exile_wilderness:aether/forest_cloud_pillars",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/forest_gravitite_ore",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/forest_holystone_arch",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/grove_fallen_skyroot",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/grove_icestone_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/grove_mossy_boulders",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/meadow_ambrosium_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/meadow_flower_ring",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/meadow_quicksoil_drift",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/woodland_berry_thicket",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/woodland_golden_windfall",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:aether/woodland_zanite_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/barrens_enderite_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/barrens_fracture_bowl",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/barrens_ventifacts",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/central_end_cairns",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/central_ender_crystal_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/central_obsidian_ring",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/crystal_peaks_amethyst_geode",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/crystal_peaks_spires",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/highlands_enderite_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/midlands_chorus_mounds",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/midlands_enderite_ore",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/midlands_purpur_arch",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/small_islands_shatter_arch",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/small_islands_star_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/void_drifting_debris",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/void_obsidian_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:end/void_shattered_arch",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/aged_chasm_arches",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/aged_chasm_terraces",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/aged_chasm_titanium_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/aged_spikes_quartz_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/aged_spikes_talus",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/basalt_chasm_columns",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/basalt_chasm_iron_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/basalt_chasm_vents",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/basalt_spikes_glass_cones",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/basalt_spikes_titanium_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/highlands_anorthosite_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/highlands_old_lander",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/maria_basalt_ridges",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/maria_impact_glass",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/maria_titanium_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/megaregolith_boulder_field",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/megaregolith_ejecta_ring",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:moon/megaregolith_titanium_ore",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/coral_forest_charoite_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/coral_meadow_siftite_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/corrupted_sift_dark_vents",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/corrupted_sift_shale_arch",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/ichor_peaks_ichor_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/organic_desert_sculk_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/overgrown_caves_charoite_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/overgrown_clearing_coal_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/overgrown_forest_diamond_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/sift_wastes_soulshale_ore",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/siftslate_caves_flowstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/siftslate_caves_pillars",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/siftslate_caves_siftite_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:sift/soulshale_caves_siftite_ore",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/clearing_amber_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/dark_center_carminite_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/dense_forest_liveroot_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/dense_mushroom_mycelial_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/final_plateau_cairns",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/final_plateau_carminite_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/final_plateau_monoliths",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/firefly_forest_amber_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/forest_mazestone_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/glacier_aurora_seracs",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/glacier_ice_arches",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/highlands_trollsteinn_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/lake_clay_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/mere_cobble_shoals",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/mere_mossy_drift",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/mushroom_forest_spore_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/oak_savannah_ironwood_deposit",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/stream_fallen_canopy",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/stream_gravel_bars",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/stream_liveroot_vein",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/thornlands_bramble_arch",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/thornlands_deadrock_ore",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/thornlands_deadrock_spires",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/underground_moss_pillars",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:twilight/underground_root_flowstone",
+      "max_inhabited_ticks": 6000
+    }
+  ]
+}

@@ -18,8 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Pillow for the sprite generators' --check modes
-        run: python3 -m pip install --quiet pillow
+      - name: Pillow and NumPy for the sprite generators' --check modes
+        run: python3 -m pip install --quiet pillow numpy
       - name: No action-bar or title text in our mods (#518)
         run: python3 tools/pack-audit/action_bar.py
       - name: No duplicate keys in our lang files (#536)

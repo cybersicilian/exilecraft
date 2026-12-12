@@ -2001,6 +2001,52 @@
    ]
   },
   {
+   "id": "exile_frontier:above_the_sky/starwatch_wakes",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "starwatch_wakes",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Starwatch Wakes",
+   "description": "If the Surveyor's report reaches the observatory's dish, the Starwatch sends its drones and a hangar crew for your base on the Moon. Hold the base until the last of them falls.",
+   "pillar": "fight",
+   "criteria": [
+    "Hold against the Starwatch"
+   ],
+   "parent": "exile_frontier:above_the_sky/moon",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/starwatch_wakes",
+   "commands": [
+    "# The Starwatch Wakes (exile_frontier:above_the_sky/starwatch_wakes), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/moon",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Starwatch Wakes\"}]"
+   ]
+  },
+  {
    "id": "exile_core:alchemy/cauldron",
    "tab": "alchemy",
    "tabTitle": "Alchemy",
@@ -4137,6 +4183,34 @@
    ]
   },
   {
+   "id": "exile_core:critters/critter_jar",
+   "tab": "critters",
+   "tabTitle": "Critters",
+   "node": "critter_jar",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A jar of critters",
+   "description": "Carry two netted critters or bottled butterflies of one kind and they fold into a critter jar. They live in the glass; set the jar on a shelf for a small terrarium.",
+   "pillar": "",
+   "criteria": [
+    "A critter jar"
+   ],
+   "parent": "exile_core:critters/jar",
+   "after": [],
+   "stage": "/function exile_stage:critters/critter_jar",
+   "commands": [
+    "# A jar of critters (exile_core:critters/critter_jar), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:critters/jar",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A jar of critters\"}]"
+   ]
+  },
+  {
    "id": "exile_core:critters/terrarium",
    "tab": "critters",
    "tabTitle": "Critters",
@@ -5975,6 +6049,51 @@
    ]
   },
   {
+   "id": "exile_frontier:ender_dragon/starwake",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "starwake",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Starwake",
+   "description": "With the Seal broken, fresh Second Starfall craters bleed alien matter across the land. It overtakes the Dissonance where they meet; a Harmonizer or bellbronze edging holds it back.",
+   "pillar": "explore",
+   "criteria": [
+    "Gather Starwake matter"
+   ],
+   "parent": "exile_frontier:ender_dragon/dragon_falls",
+   "after": [],
+   "stage": "/function exile_stage:ender_dragon/starwake",
+   "commands": [
+    "# The Starwake (exile_frontier:ender_dragon/starwake), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/dragon_falls",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Starwake\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:ender_dragon/condenser",
    "tab": "ender_dragon",
    "tabTitle": "The Ender Dragon",
@@ -7096,6 +7215,63 @@
     "gamemode survival @s",
     "exile trial skill all 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Sown\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/packet",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "packet",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A seed packet",
+   "description": "Carry two stacks of one kind of seed and they fold into a seed packet by themselves. Every line keeps its genes; sneak-use it in the air to pick the line you plant.",
+   "pillar": "",
+   "criteria": [
+    "A seed packet"
+   ],
+   "parent": "exile_core:fields/sow",
+   "after": [],
+   "stage": "/function exile_stage:fields/packet",
+   "commands": [
+    "# A seed packet (exile_core:fields/packet), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:fields/sow",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A seed packet\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/seed_library",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "seed_library",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The seed library",
+   "description": "Make a seed library (3 wooden slabs, 4 planks, 2 paper) and sneak-use it with an empty hand to file every seed you carry. Use it to raise its board and take a packet of any line.",
+   "pillar": "",
+   "criteria": [
+    "Place a seed library"
+   ],
+   "parent": "exile_core:fields/packet",
+   "after": [],
+   "stage": "/function exile_stage:fields/seed_library",
+   "commands": [
+    "# The seed library (exile_core:fields/seed_library), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:fields/packet",
+    "exile trial skill all 1",
+    "give @s exile_genomics:seed_packet 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The seed library\"}]"
    ]
   },
   {
@@ -8952,6 +9128,42 @@
    ]
   },
   {
+   "id": "exile_frontier:first_spark/undermining",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "undermining",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Undermining",
+   "description": "Since the Mossback Engine fell, creepers that learned to dig come up under the towns at the wall's lowest point. Three blocks of foundation stop them; a listening drum hears them coming. Hold the town to the end.",
+   "pillar": "fight",
+   "criteria": [
+    "Repel the Undermining"
+   ],
+   "parent": "exile_frontier:first_spark/root",
+   "after": [
+    "exile_frontier:first_spark/mossback"
+   ],
+   "stage": "/function exile_stage:first_spark/undermining",
+   "commands": [
+    "# The Undermining (exile_frontier:first_spark/undermining), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "advancement grant @s until exile_frontier:first_spark/mossback",
+    "exile trial skill all 15",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Undermining\"}]"
+   ]
+  },
+  {
    "id": "exile_core:fishing/rod",
    "tab": "fishing",
    "tabTitle": "Fishing",
@@ -8976,6 +9188,34 @@
     "gamemode survival @s",
     "exile trial skill all 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A bite\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fishing/creel",
+   "tab": "fishing",
+   "tabTitle": "Fishing",
+   "node": "creel",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The creel",
+   "description": "Carry two stacks of one kind of fish and they fold into a creel that keeps each fish whole, length and all. Eat from it; it hangs at your hip.",
+   "pillar": "",
+   "criteria": [
+    "A creel"
+   ],
+   "parent": "exile_core:fishing/rod",
+   "after": [],
+   "stage": "/function exile_stage:fishing/creel",
+   "commands": [
+    "# The creel (exile_core:fishing/creel), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:fishing/rod",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The creel\"}]"
    ]
   },
   {
@@ -11328,6 +11568,114 @@
     "advancement grant @s until exile_frontier:foundry_keeper/sealed_door",
     "exile trial skill all 22",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Keeper Wakes\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/gleaning",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "gleaning",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Gleaning",
+   "description": "With the Keeper dead, endermen come at the new moon to lift stacks from a town's stores and walk them out. One carrying can't teleport. Keep the stores in bound chests and catch the rest before the edge.",
+   "pillar": "fight",
+   "criteria": [
+    "Repel the Gleaning"
+   ],
+   "parent": "exile_frontier:foundry_keeper/keeper",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/gleaning",
+   "commands": [
+    "# The Gleaning (exile_frontier:foundry_keeper/gleaning), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/keeper",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Gleaning\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/drowned_muster",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "drowned_muster",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Drowned Muster",
+   "description": "On a new-moon night the Deep Ones come up out of the sea at a town by the water. A sea wall and an iron portcullis across the water gate hold them. Drive them back into the sea.",
+   "pillar": "fight",
+   "criteria": [
+    "Repel the Drowned Muster"
+   ],
+   "parent": "exile_frontier:foundry_keeper/keeper",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/drowned_muster",
+   "commands": [
+    "# The Drowned Muster (exile_frontier:foundry_keeper/drowned_muster), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/keeper",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Drowned Muster\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/wreckers",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "wreckers",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Wreckers",
+   "description": "The drowned crews of the barges the Settlers lost come ashore at a coastal town. A sea wall, a harbour boom and guns on the open beach answer them. Hold the shore.",
+   "pillar": "fight",
+   "criteria": [
+    "Repel the Wreckers"
+   ],
+   "parent": "exile_frontier:foundry_keeper/keeper",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/wreckers",
+   "commands": [
+    "# The Wreckers (exile_frontier:foundry_keeper/wreckers), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/keeper",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Wreckers\"}]"
    ]
   },
   {
@@ -20987,6 +21335,44 @@
    ]
   },
   {
+   "id": "exile_frontier:slag_regent/cinder_host",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "cinder_host",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Cinder Host",
+   "description": "The Nether answers the Regent's fall: blazes set roofs alight, piglin brutes break the gates, and the Wildfire leads the last wave. Stone roofs, water and menders hold the town.",
+   "pillar": "fight",
+   "criteria": [
+    "Repel the Cinder Host"
+   ],
+   "parent": "exile_frontier:slag_regent/regent",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/cinder_host",
+   "commands": [
+    "# The Cinder Host (exile_frontier:slag_regent/cinder_host), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/regent",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Cinder Host\"}]"
+   ]
+  },
+  {
    "id": "exile_core:smithing/cast",
    "tab": "smithing",
    "tabTitle": "Smithing",
@@ -24802,6 +25188,46 @@
    ]
   },
   {
+   "id": "exile_frontier:warden/long_toll",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "long_toll",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Long Toll",
+   "description": "Ring a toll loud enough at a town at night and what the Hollow Star sends still answers, in waves that climb while the toll lasts. Live through the night you called.",
+   "pillar": "fight",
+   "criteria": [
+    "Live through the Long Toll"
+   ],
+   "parent": "exile_frontier:warden/root",
+   "after": [],
+   "stage": "/function exile_stage:warden/long_toll",
+   "commands": [
+    "# The Long Toll (exile_frontier:warden/long_toll), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Long Toll\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:wither/heart_of_the_deep",
    "tab": "wither",
    "tabTitle": "The Wither",
@@ -26326,6 +26752,49 @@
     "exile trial skill all 46",
     "give @s ae2:silicon 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Clean Room\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/smog_night",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "smog_night",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "Smog Night",
+   "description": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
+   "pillar": "fight",
+   "criteria": [
+    "Survive Smog Night"
+   ],
+   "parent": "exile_frontier:wither/wither_falls",
+   "after": [],
+   "stage": "/function exile_stage:wither/smog_night",
+   "commands": [
+    "# Smog Night (exile_frontier:wither/smog_night), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/wither_falls",
+    "exile trial skill all 46",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Smog Night\"}]"
    ]
   }
  ],

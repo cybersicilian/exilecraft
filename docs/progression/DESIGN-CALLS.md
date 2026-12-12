@@ -13311,3 +13311,18 @@ Each is marked "default, Ian may overrule"; change any of them by editing the fi
 4. Recipes follow the timers: one AND gate recipe (slab, redstone, a redstone torch, a red signal wire), the rest
    crafted round in a ring; lamps two from glass, redstone and a red signal wire; the faulty one adds gunpowder. Act 4,
    Engineering 20.
+
+## CI defaults, second sweep: the Starwake's mechanism and the other worlds' world update (2026-12-11, #3390; default, Ian may overrule)
+
+The health lane turned CI green again after the afternoon's landings, with these agent defaults:
+
+- **The Starwake's five ledger rows are `core-hook`** (`docs/progression/ledger/endgame.csv`): `mod-code` is not a
+  ledger mechanism, and our own mods' mechanic rows are all `core-hook` (57c05844).
+- **The other worlds' new set pieces and deposits join world update epoch 7**
+  (`mods/exile-wilderness/.../exile/world_updates/other_worlds_2026_12_11.json`): 86 placed features from #3404,
+  #3405 and #3407 in the Aether, the End, the Moon, the Twilight Forest and the Sift. Every one, ores included,
+  replays only where players spent at most five minutes (`max_inhabited_ticks` 6000), since most are set pieces that
+  could land in a base. The other way, leaving them to unused land only, would keep old worlds' explored regions
+  without them.
+- **CI installs NumPy beside Pillow** (`.github/workflows/checks.yml`): `tools/gui/ledger_sprites.py` and
+  `recipe_sprites.py` import it, so their `--check` step could not pass without it.
