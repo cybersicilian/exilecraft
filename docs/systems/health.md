@@ -68,6 +68,13 @@ how-to cards; `WorkHeadBlock`'s five bare `Cue.no` calls and `CraftingStumpBlock
 `wood/windspar` family gaps (`crafting_stump` open on `#3393`); and `progression/build.py --write` refreshed map outputs.
 All 36 `.github/workflows/checks.yml` steps and 22 `tools/skald` Bun tests pass locally (Java changes uncompiled).
 
+Fourth sweep (2026-12-12, on main fffdacad): five steps red, all stale generated files, regenerated from main's own
+sources: six stage functions and the stage graph (`tools/stages/build.py`), `cuts.md`, the
+progression map, `skills.json` and `skill_programming.nbt` (Ponder). Two sources fixed where #3427 hand-edited the
+outputs: the decider combinator's big-grid spec names the threshold switch, the Logic node's icon the AND gate. Every `checks.yml` step passes on the result. The Hollow Star advancement and TFMG magnet
+failures seen locally came from a working copy behind main (a staged `hollow_star.json` without `reach_hazards`, a
+staged `ledger_cuts.json` still cutting `tfmg:magnet`); both pass on main.
+
 The sprite-generator step fails locally only where Python lacks Pillow and NumPy; CI installs both.
 
 ## Only a build can confirm

@@ -161,7 +161,7 @@
     },
     "logic": {
       "parent": "breaker",
-      "icon": "minecraft:comparator",
+      "icon": "exile_core:and_gate",
       "title": "Logic",
       "description": "At Engineering 30 you wire logic gates.",
       "criteria": [

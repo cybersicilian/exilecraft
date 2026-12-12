@@ -852,7 +852,7 @@
     "skill_programming": {
       "family": "skills", "title": "Programming", "components": ["minecraft:redstone"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "minecraft:comparator", "at": [2, 1, 2]}, {"id": "minecraft:redstone_lamp", "at": [2, 1, 1]}], "item": "minecraft:redstone", "focus": [2, 1, 2], "say": "Programming grows with running programs you wrote."},
+        {"show": [{"id": "create:stockpile_switch", "at": [2, 1, 2]}, {"id": "minecraft:redstone_lamp", "at": [2, 1, 1]}], "item": "minecraft:redstone", "focus": [2, 1, 2], "say": "Programming grows with running programs you wrote."},
         {"focus": [2, 1, 2], "say": "At level 20: Plain Error: when your program fails, the computer tells you the line and what went wrong, in plain words."}
       ]
     },

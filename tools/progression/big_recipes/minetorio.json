@@ -30,13 +30,13 @@
    ],
    "key": {
     "Q": "#c:gems/quartz",
-    "C": "minecraft:comparator",
+    "C": "create:stockpile_switch",
     "W": "#c:wires/copper",
     "T": "create:electron_tube",
     "I": "#c:plates/iron"
    },
    "category": "redstone",
-   "why": "The arithmetic combinator's body with two comparators where it compares (4x3)."
+   "why": "The arithmetic combinator's body with two of Create's threshold switches where it compares (4x3; vanilla's comparator is cut, #3427)."
   },
   {
    "item": "minetorio:defender_capsule",
