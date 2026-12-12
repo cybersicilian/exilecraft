@@ -1289,7 +1289,7 @@
   "impl": "LivingIncomingDamageEvent on junk armour: stun small attackers."
  },
  "improvised_armour.dented": {
-  "impl": "Item damage: clamp durability at one for junk armour."
+  "impl": "LivingDamageEvent.Post / LivingIncomingDamageEvent on junk armour: store a dent charge when hit and release it on the next melee strike."
  },
  "improvised_armour.full_bucket": {
   "impl": "Player tick when on fire with a water bucket on the head: extinguish."
@@ -1298,7 +1298,7 @@
   "impl": "Mob target check: ignore a sneaking player with a barrel worn."
  },
  "improvised_armour.spare_parts": {
-  "impl": "Item break event on junk armour: drop material items."
+  "impl": "LivingDamageEvent.Post on junk armour: shake loose salvage matching the worn junk."
  },
  "improvised_weapons.broken_bottle": {
   "impl": "Bottle hit event: swap the stack for a short-lived dagger item."
@@ -2507,7 +2507,7 @@
   "impl": "Feed handler loops through living entities within radius, applying the feed to each."
  },
  "vampire.shroud": {
-  "impl": "In the sun-burn tick, replace burn damage with weakness when a head item with a hat or hood tag is worn."
+  "impl": "In the sun-burn tick, replace burn damage with weakness when bare-headed under open sun."
  },
  "vampire.wall_crawl": {
   "impl": "Player tick at night: when horizontally colliding with a wall, allow climbing (like ladders) via movement hook."

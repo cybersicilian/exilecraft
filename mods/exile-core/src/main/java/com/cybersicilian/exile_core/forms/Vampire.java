@@ -64,13 +64,13 @@ public final class Vampire {
         return level.canSeeSky(BlockPos.containing(p.getX(), p.getEyeY(), p.getZ()));
     }
 
-    /** Shroud: wearing a hat or hood with {@code vampire.shroud} keeps open sun from burning you. */
+    /** Shroud: bare-headed with {@code vampire.shroud}, open sun only weakens you instead of burning you. */
     public static boolean shrouded(ServerPlayer p) {
-        return Forms.has(p, FORM) && !p.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
+        return Forms.has(p, FORM) && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
                 && ExileSkills.has(p, com.cybersicilian.exile_core.skills.VampirePerks.SHROUD);
     }
 
-    /** Whether the sun reaches this player to burn them: daytime, clear, open sky, not shrouded. */
+    /** Whether the sun reaches this player to burn them: daytime, clear, open sky, bare-headed and not shrouded. */
     static boolean inSun(ServerPlayer p) {
         if (!underSun(p)) return false;
         if (shrouded(p)) return false;

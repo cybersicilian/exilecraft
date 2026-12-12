@@ -29,7 +29,7 @@ talk (#3290), the Atlas drawing module (#3207, Antigravity).
 | 5 | Cold Ledger catalogue and recipe lookup off the client thread | Antigravity's row (#3074) |
 | 6 | Ledger outputs regenerated for the 12-08/09 mods on a full index | Antigravity's row (#3070) |
 | 7 | Near-repeat and muddy 16 px perk icons redrawn | Art, after Dec 15 (#2384) |
-| 8 | Design calls for perks whose base rule makes them moot are settled | Ian: Jumping's Ledge Vault and Wall Kick duplicate Agility's Vault and Kick Off (#3334); `improvised_armour.dented`/`spare_parts` (junk armour can't take damage), `vampire.shroud` (any headgear already stops the sun) |
+| 8 | Design calls for perks whose base rule makes them moot are settled | #3371 settled (uncompiled): `improvised_armour.spare_parts` shakes salvage loose on hits to junk armour, `improvised_armour.dented` stores hits on junk armour to slam into your next melee strike, and `vampire.shroud` weakens instead of burning even bare-headed; Jumping's Ledge Vault & Wall Kick wait in #3334 |
 | 9 | Docs current: perk-tally.md, this file | Kept current by this lane |
 
 The last 20% of every coded outcome is Ian's build: compiled and seen in a game. All code in this lane is uncompiled.

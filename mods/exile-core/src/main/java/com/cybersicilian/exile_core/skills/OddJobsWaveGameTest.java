@@ -99,4 +99,19 @@ public final class OddJobsWaveGameTest {
         h.assertTrue(OddJobsWaveTenPerks.isIceOrSnow(Blocks.ICE.defaultBlockState()), "Ice counts as skateable ground");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void reaimedImprovisedArmourHelpers(GameTestHelper h) {
+        h.assertTrue(OddJobsWaveThreePerks.dentDamage(0F) == 0F, "Zero hit stores no dent");
+        h.assertTrue(OddJobsWaveThreePerks.dentDamage(2F) == 2F, "Small hit stores minimum dent");
+        h.assertTrue(OddJobsWaveThreePerks.dentDamage(8F) == 4F, "Mid hit stores half damage");
+        h.assertTrue(OddJobsWaveThreePerks.dentDamage(20F) == 6F, "Heavy hit caps dent bonus");
+        h.assertTrue(OddJobsWaveThreePerks.salvageFor(new ItemStack(Items.BARREL)).is(Items.OAK_PLANKS),
+                "Barrel salvage drops planks");
+        h.assertTrue(OddJobsWaveThreePerks.salvageFor(new ItemStack(Items.FLOWER_POT)).is(Items.BRICK),
+                "Flower pot salvage drops brick");
+        h.assertTrue(OddJobsWaveThreePerks.salvageFor(new ItemStack(Items.BUCKET)).is(Items.IRON_NUGGET),
+                "Bucket salvage drops iron nugget");
+        h.succeed();
+    }
 }

@@ -29,7 +29,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -44,7 +43,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerDestroyItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -64,8 +63,8 @@ import org.joml.Vector3f;
  *   <li><b>Getting Ambushed — Check Corners</b> ({@code getting_ambushed.check_corners}): crouching beside a wall
  *       briefly highlights hostiles lurking out of sight within 10 blocks.</li>
  *   <li><b>Improvised Armour — Dented &amp; Spare Parts</b> ({@code improvised_armour.dented},
- *       {@code improvised_armour.spare_parts}): worn armour dents loudly instead of shattering; broken armour drops
- *       usable salvage.</li>
+ *       {@code improvised_armour.spare_parts}): taking a hit in junk armour dents it to charge your next melee blow,
+ *       and shakes loose salvage parts.</li>
  *   <li><b>Rustling — Horse Thief &amp; Long Rope</b> ({@code rustling.horse_thief}, {@code rustling.long_rope}):
  *       yank a hostile rider off their mount and ride away; sneak-leash up to 5 nearby animals at once.</li>
  *   <li><b>Pyrotechnics — Fuse Timing &amp; Crowd Pleaser</b> ({@code pyrotechnics.fuse_timing},
@@ -109,6 +108,7 @@ public final class OddJobsWaveThreePerks {
             Map.entry(Items.LEATHER, ResourceLocation.withDefaultNamespace("cow")),
             Map.entry(Items.FEATHER, ResourceLocation.withDefaultNamespace("chicken")),
             Map.entry(Items.RABBIT_FOOT, ResourceLocation.withDefaultNamespace("rabbit")));
+    private static final String DENT_CHARGE = "exile_junk_dent";
 
     private OddJobsWaveThreePerks() {}
 
@@ -120,7 +120,7 @@ public final class OddJobsWaveThreePerks {
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onFall);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onTick);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onDamagePost);
-        NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onDestroyItem);
+        NeoForge.EVENT_BUS.addListener(OddJobsWaveThreePerks::onIncoming);
     }
 
     /** Firebreak: extinguishing a fire snuffs flames within 3 blocks and pops charcoal from charred timber. */
@@ -336,27 +336,62 @@ public final class OddJobsWaveThreePerks {
         return state.is(BlockTags.FENCES) || state.is(BlockTags.FENCE_GATES) || state.is(Tags.Blocks.GLASS_PANES);
     }
 
-    /** Dented: worn armour stops at 2 durability left instead of breaking, with a loud metallic clang. */
+    /**
+     * Dented &amp; Spare Parts: taking a real attacker's hit while wearing junk armour stores the blow as a dent for
+     * your next melee strike (Dented) and can shake loose useful salvage from the worn junk (Spare Parts).
+     */
     private static void onDamagePost(LivingDamageEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, DENTED)) return;
-        for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-            ItemStack piece = p.getItemBySlot(slot);
-            if (!piece.isEmpty() && piece.isDamageableItem() && piece.getMaxDamage() > 4
-                    && piece.getMaxDamage() - piece.getDamageValue() <= 2) {
-                piece.setDamageValue(piece.getMaxDamage() - 3);
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getNewDamage() <= 0
+                || !NicheActs.wears(p, NicheActs.JUNK)) return;
+        if (!(e.getSource().getEntity() instanceof LivingEntity attacker) || attacker == p) return;
+        if (ExileSkills.has(p, DENTED)) {
+            float dent = dentDamage(e.getNewDamage());
+            if (dent > 0F) {
+                float stored = Math.max(p.getPersistentData().getFloat(DENT_CHARGE), dent);
+                p.getPersistentData().putFloat(DENT_CHARGE, stored);
                 p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.45F, 1.7F);
+            }
+        }
+        if (ExileSkills.has(p, SPARE_PARTS) && p.getRandom().nextInt(3) == 0) {
+            ItemStack drop = firstWornSalvage(p);
+            if (!drop.isEmpty()) {
+                Block.popResource(p.serverLevel(), p.blockPosition(), drop);
+                p.level().playSound(null, p.blockPosition(), SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.PLAYERS, 0.4F, 1.5F);
             }
         }
     }
 
-    /** Spare Parts: armour that breaks yields useful salvage (iron nuggets or leather). */
-    private static void onDestroyItem(PlayerDestroyItemEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (!(e.getOriginal().getItem() instanceof ArmorItem) || !ExileSkills.has(p, SPARE_PARTS)) return;
-        ItemStack salvage = BuiltInRegistries.ITEM.getKey(e.getOriginal().getItem()).getPath().contains("leather")
-                ? new ItemStack(Items.LEATHER, 2)
-                : new ItemStack(Items.IRON_NUGGET, 3);
-        if (!p.getInventory().add(salvage)) p.drop(salvage, false);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.PLAYERS, 0.5F, 1.4F);
+    /** Dented: your next melee strike while wearing junk armour discharges the stored dent into the target. */
+    private static void onIncoming(LivingIncomingDamageEvent e) {
+        if (e.isCanceled() || !(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p
+                || !NicheActs.real(p) || !NicheActs.wears(p, NicheActs.JUNK) || !ExileSkills.has(p, DENTED)) return;
+        float dent = p.getPersistentData().getFloat(DENT_CHARGE);
+        if (dent <= 0F) return;
+        p.getPersistentData().remove(DENT_CHARGE);
+        e.setAmount(e.getAmount() + dent);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.55F, 1.35F);
+        p.serverLevel().sendParticles(ParticleTypes.CRIT, e.getEntity().getX(), e.getEntity().getEyeY(),
+                e.getEntity().getZ(), 8, 0.3, 0.3, 0.3, 0.15);
+    }
+
+    static float dentDamage(float incoming) {
+        return incoming <= 0F ? 0F : Math.min(6F, Math.max(2F, incoming * 0.5F));
+    }
+
+    static ItemStack salvageFor(ItemStack worn) {
+        if (worn.isEmpty()) return ItemStack.EMPTY;
+        if (worn.is(Items.BARREL)) return new ItemStack(Items.OAK_PLANKS);
+        if (worn.is(Items.FLOWER_POT)) return new ItemStack(Items.BRICK);
+        if (worn.is(Items.CARVED_PUMPKIN)) return new ItemStack(Items.PUMPKIN_SEEDS);
+        return new ItemStack(Items.IRON_NUGGET);
+    }
+
+    private static ItemStack firstWornSalvage(ServerPlayer p) {
+        for (EquipmentSlot slot : new EquipmentSlot[] {
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack piece = p.getItemBySlot(slot);
+            if (piece.is(NicheActs.JUNK)) return salvageFor(piece);
+        }
+        return ItemStack.EMPTY;
     }
 }

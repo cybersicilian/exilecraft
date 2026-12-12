@@ -70,18 +70,18 @@
         {
           "id": "spare_parts",
           "name": "Spare Parts",
-          "text": "junk armour that breaks drops something useful: iron, planks",
+          "text": "hits on junk armour shake loose iron, brick, or planks",
           "level": 65,
           "needs": "junk armour",
-          "how": "Works by itself: junk armour that breaks drops iron or planks."
+          "how": "Works by itself: blows on your junk armour shake loose planks, brick, seeds or iron nuggets."
         },
         {
           "id": "dented",
           "name": "Dented",
-          "text": "junk armour never breaks; it just dents louder",
+          "text": "a blow dented into junk armour charges your next strike",
           "level": 90,
           "needs": "junk armour",
-          "how": "Works by itself: junk armour never breaks, it just dents louder."
+          "how": "Works by itself: taking a blow in junk armour stores the dent and your next melee hit bangs it back out."
         }
       ]
     }

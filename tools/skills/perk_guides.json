@@ -2384,7 +2384,7 @@
  },
  "improvised_armour.dented": {
   "needs": "junk armour",
-  "how": "Works by itself: junk armour never breaks, it just dents louder."
+  "how": "Works by itself: taking a blow in junk armour stores the dent and your next melee hit bangs it back out."
  },
  "improvised_armour.full_bucket": {
   "needs": "a water bucket worn on your head",
@@ -2396,7 +2396,7 @@
  },
  "improvised_armour.spare_parts": {
   "needs": "junk armour",
-  "how": "Works by itself: junk armour that breaks drops iron or planks."
+  "how": "Works by itself: blows on your junk armour shake loose planks, brick, seeds or iron nuggets."
  },
  "improvised_weapons.broken_bottle": {
   "needs": "a glass bottle",
@@ -4537,8 +4537,8 @@
   ]
  },
  "vampire.shroud": {
-  "needs": "a hat or hood",
-  "how": "Works by itself: wearing a hat or hood, the sun only weakens you instead of burning you."
+  "needs": "",
+  "how": "Works by itself: even without headgear, open sun only weakens you instead of burning you."
  },
  "vampire.wall_crawl": {
   "needs": "",
