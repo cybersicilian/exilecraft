@@ -1,0 +1,22 @@
+{
+  "_comment": "The star tomb (#1196): the Frontier's deep desert tomb, in place of YUNG's retired desert temples. Three in the Frontier ring, steered toward its deserts and the Stormglass Erg.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:star_tomb",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "stands": "star_tomb",
+    "salt": 1701405830,
+    "inner_radius": 3000,
+    "outer_radius": 5400,
+    "count": 3,
+    "guaranteed_within": 10000,
+    "min_spacing": 3500,
+    "spacing_growth": 0.2,
+    "steer_radius": 320,
+    "preferred_biomes": "#exile_wilderness:star_tomb_ground"
+  }
+}

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
 import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
+import com.cybersicilian.exile_wilderness.world.landform.StreamWorks;
 import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -28,8 +29,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 /**
  * /exile_wilderness drainage: the plan's counts; "here" for the cell you stand on (its catchment, its water and how
  * far it runs to the sea, its name, and the water laid below you); "nearest lake|stream|tunnel|sealed" for the
- * closest such water; "nearest <kind> tp" takes you there (above and behind it, facing it, or inside a tunnel looking
- * downstream), "nearest <kind> above" right over it, looking straight down.
+ * closest such water, or the nearest stream work ("beaver_dam", "cut_bank", #3428); "nearest <kind> tp" takes you
+ * there (above and behind it, facing it, or inside a tunnel looking downstream), "nearest <kind> above" right over it,
+ * looking straight down.
  */
 final class DrainageCommands {
     private static final int SEARCH = 96;
@@ -49,7 +51,7 @@ final class DrainageCommands {
                         .then(Commands.literal("here").executes(DrainageCommands::here))
                         .then(Commands.literal("nearest").then(Commands.argument("kind", StringArgumentType.word())
                                 .suggests((c, b) -> {
-                                    for (String s : new String[] {"lake", "stream", "river", "fall", "tunnel", "sealed"}) {
+                                    for (String s : new String[] {"lake", "stream", "river", "fall", "tunnel", "sealed", "beaver_dam", "cut_bank"}) {
                                         b.suggest(s);
                                     }
                                     return b.buildFuture();
@@ -163,7 +165,9 @@ final class DrainageCommands {
         DrainagePlan plan = ch.plan();
         DrainageGrid g = plan.grid();
         DrainageConfig c = p.config();
+        ServerLevel world = ctx.getSource().getLevel();
         IntPredicate test = switch (kind) {
+            case "beaver_dam", "cut_bank" -> k -> StreamWorks.stands(world, ch, p.courses(), kind, k);
             case "lake" -> k -> plan.lake(k) != DrainagePlan.DRY && plan.level(k) == plan.lake(k) && !g.water(k);
             case "stream" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && !c.tunnels(plan.catchment(k), g.top(k) - plan.level(k));
             case "river" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && plan.catchment(k) >= c.riverArea()
@@ -175,7 +179,7 @@ final class DrainageCommands {
             default -> null;
         };
         if (test == null) {
-            ctx.getSource().sendFailure(Component.literal("Kinds: lake, stream, river, fall, tunnel, sealed."));
+            ctx.getSource().sendFailure(Component.literal("Kinds: lake, stream, river, fall, tunnel, sealed, beaver_dam, cut_bank."));
             return 0;
         }
         Vec3 at = ctx.getSource().getPosition();

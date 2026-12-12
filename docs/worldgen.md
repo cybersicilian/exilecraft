@@ -440,6 +440,7 @@ structure's content stays where the ledger put it.
 | Ruined portals (7) | **Failed Gate**: an Artificer ring of Foundry obsidian that took the note and failed | Artificer | Wake to Settling (1) | Ruined-portal chest; the report says the way below opens only at the Foundry | Built |
 | Pillager outpost | **Hollowed Watch**: a blackened tower with tents and an empty cage | Hollowed | Settling to Frontier (1 to 2) | Pillagers; outpost chest; the creed of the Hollow Star | Built |
 | Desert pyramid | **Reliquary**: an Artificer tomb half drowned in sand | Artificer | Frontier (3) | Brushable sand, a sealed vault, four chests, the plate | Built |
+| Desert pyramid, deep (#1196) | **Star Tomb**: a pyramid over a winding stair of the pack's traps (darts, a warding eye, an iron-trapdoor pit, fire darts) down to a buried star muffled in wool | Artificer | Frontier (3), steered to deserts and the Stormglass Erg | Traps with tells, four chests; the star-chart puzzle and the chamber's accessory are #3429 | Built, uncompiled |
 | Igloo | **Trapper's Lodge**: a sunk log cabin with a cold cellar | Settler | Hardlands (5) | Igloo chest in the cellar; the trapper's journal | Built |
 | Jungle temple | Overgrown Reliquary | Artificer | Frontier (3) | Traps and puzzles | Planned |
 | Woodland mansion | **Hollowed Hall**: a dark-oak manor with a shuttered gallery | Hollowed | Settling to Frontier (2) | Evokers and vindicators; mansion chests; the creed of the Hollow Star | Built |

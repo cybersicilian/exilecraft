@@ -50,19 +50,67 @@ public final class StreamWorks {
                 + kind(level, chunk, channel, courses, reg, "cut_bank", LandformConfig.Shape.CUT_BANK);
     }
 
+    /** A work's configured feature, or null when its data is missing or of another shape. */
+    private static LandformConfig config(Registry<ConfiguredFeature<?, ?>> reg, String name, LandformConfig.Shape shape) {
+        ConfiguredFeature<?, ?> cf = reg.get(ExileWilderness.id(name));
+        return cf != null && cf.config() instanceof LandformConfig c && c.shape() == shape ? c : null;
+    }
+
+    private static LandformConfig.Shape shapeOf(String name) {
+        return switch (name) {
+            case "beaver_dam" -> LandformConfig.Shape.DAM;
+            case "cut_bank" -> LandformConfig.Shape.CUT_BANK;
+            default -> null;
+        };
+    }
+
+    /** The seed of one site's choices; it carries the work when its unit falls under one in {@code one_in}. */
+    private static long seedOf(WorldGenLevel level, String name, int cell) {
+        return Seeded.hash(level.getSeed(), cell, name.hashCode(), 0x57E4);
+    }
+
+    private static TagKey<Biome> suits(String name) {
+        return TagKey.create(Registries.BIOME, ExileWilderness.id("has_microbiome/" + name));
+    }
+
+    /**
+     * Whether a stream cell carries a work ({@code beaver_dam} or {@code cut_bank}): the run it needs, its one in
+     * {@code one_in}, and its biome; the same answer the drainage pass builds by, for a command that finds one (#3428).
+     * Whether the dam or bank then found room is the pass's (a cut bank needs land behind it).
+     */
+    public static boolean stands(WorldGenLevel level, Channel channel, Watercourses courses, String name, int cell) {
+        LandformConfig.Shape shape = shapeOf(name);
+        LandformConfig c = shape == null ? null
+                : config(level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE), name, shape);
+        double[][] ways = c == null ? null : courses.ways(cell);
+        if (ways == null) {
+            return false;
+        }
+        double cos = ways[0][0] * ways[1][0] + ways[0][1] * ways[1][1];
+        if (shape == LandformConfig.Shape.CUT_BANK ? cos > Watercourses.BEND : cos < Watercourses.STRAIGHT) {
+            return false;
+        }
+        if (Seeded.unit(seedOf(level, name, cell)) * c.oneIn() >= 1) {
+            return false;
+        }
+        double[] node = channel.node(cell);
+        return biome(level, (int) Math.floor(node[0]), channel.plan().level(cell), (int) Math.floor(node[1]))
+                .is(suits(name));
+    }
+
     /** One work's sites round the chunk, kept by chance and biome, each built in this chunk's columns. */
     private static int kind(WorldGenLevel level, ChunkPos chunk, Channel channel, Watercourses courses,
                             Registry<ConfiguredFeature<?, ?>> reg, String name, LandformConfig.Shape shape) {
-        ConfiguredFeature<?, ?> cf = reg.get(ExileWilderness.id(name));
-        if (cf == null || !(cf.config() instanceof LandformConfig c) || c.shape() != shape) {
+        LandformConfig c = config(reg, name, shape);
+        if (c == null) {
             return 0;
         }
-        TagKey<Biome> suits = TagKey.create(Registries.BIOME, ExileWilderness.id("has_microbiome/" + name));
+        TagKey<Biome> suits = suits(name);
         List<int[]> sites = courses.reaches(chunk.getMinBlockX() - REACH, chunk.getMinBlockZ() - REACH, 16 + 2 * REACH,
                 16 + 2 * REACH, shape == LandformConfig.Shape.CUT_BANK);
         int built = 0;
         for (int[] site : sites) {
-            long h = Seeded.hash(level.getSeed(), site[2], name.hashCode(), 0x57E4);
+            long h = seedOf(level, name, site[2]);
             if (Seeded.unit(h) * c.oneIn() >= 1) {
                 continue;
             }

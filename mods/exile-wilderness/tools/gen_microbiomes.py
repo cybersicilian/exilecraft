@@ -337,7 +337,11 @@ w(f"data/{NS}/loot_table/blocks/fumarole.json", {
 stops = []
 for i, name in enumerate(MICRO):
     x, z = 1800 + 160 * i, 1800
-    if name in STREAM:  # built on the plan's streams, not placeable at a fixed spot (#3428)
+    if name in STREAM:  # built on the plan's streams, not placeable: go to the nearest one the drainage pass built (#3428)
+        stops.append({"name": name.replace("_", "-"), "phases": [
+            {"commands": [f"tp @s {x} 200 {z}"], "wait_ticks": 200},
+            {"commands": [f"exile_wilderness drainage nearest {name} tp"], "wait_ticks": 200},
+            {"commands": ["tp @s ~-12 ~8 ~-12 facing ~ ~-2 ~"]}]})
         continue
     if name in CAVE:  # a limestone chamber hollowed 60 blocks up, the feature placed in it, looked at from inside
         stops.append({"name": name.replace("_", "-"), "phases": [

@@ -1,5 +1,5 @@
 {
-  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement.",
+  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement. star_tomb-inside builds one in place and looks down its first trap run and into the star chamber (the camera's height is read off the ground 24 blocks east, so it is near, not exact).",
   "render_distance": 16,
   "wait_ticks": 240,
   "setup": [
@@ -321,6 +321,85 @@
           "commands": [
             "@ground 10 225 14"
           ]
+        }
+      ]
+    },
+    {
+      "name": "star_tomb-0",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:star_tomb 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~16 ~ ~16"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 12 135 16"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "star_tomb-1",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:star_tomb 1"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~-16 ~ ~16"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 12 225 16"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "star_tomb-inside",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4200 200 300"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "exile_wilderness build star_tomb south"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-23 ~1 ~-10 facing ~-14 ~-2 ~-10"
+          ],
+          "wait_ticks": 60
+        },
+        {
+          "commands": [
+            "tp @s 4204 200 304"
+          ],
+          "wait_ticks": 10
+        },
+        {
+          "commands": [
+            "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-28 ~-22 ~ facing ~-24 ~-25 ~-4"
+          ],
+          "wait_ticks": 60
         }
       ]
     },

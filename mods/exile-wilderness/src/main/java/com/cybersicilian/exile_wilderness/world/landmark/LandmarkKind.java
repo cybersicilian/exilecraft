@@ -37,6 +37,12 @@ public enum LandmarkKind {
     /** Replaces the desert pyramid: an Artificer reliquary half drowned in sand, its vault sealed with a trap. */
     RELIQUARY("reliquary", LandmarkNames.Culture.ARTIFICER, List.of("Reliquary of %s", "Sand Reliquary at %s", "%s Tomb"),
             13, 16, 14, 0, ReliquaryBuilder::build),
+    /**
+     * The deep desert tomb (#1196, in place of YUNG's retired desert temples): a pyramid over a winding stair of traps
+     * down to a buried star, muffled in wool, and the order's chests.
+     */
+    STAR_TOMB("star_tomb", LandmarkNames.Culture.ARTIFICER, List.of("Star Tomb of %s", "%s Pyramid", "Buried Star of %s"),
+            16, 32, 17, 0, StarTombBuilder::build),
     /** A settlers' bell tower half-drowned in swamp shallows, its bell still hung (the Tolling Ring). */
     BELL_TOWER("bell_tower", LandmarkNames.Culture.SETTLER, List.of("%s Bell Tower", "Drowned Bell of %s", "Belfry at %s"),
             6, 14, 14, 6, BellTowerBuilder::build),
@@ -187,7 +193,7 @@ public enum LandmarkKind {
             case SEALED_GATE -> EnumSet.of(Site.Kind.VAULT);
             case HOLLOWED_WATCH -> EnumSet.of(Site.Kind.WATCHTOWER, Site.Kind.CAMP);
             case HOLLOWED_HALL -> EnumSet.of(Site.Kind.SEAT, Site.Kind.HAMLET);
-            case RELIQUARY -> EnumSet.of(Site.Kind.TOMB);
+            case RELIQUARY, STAR_TOMB -> EnumSet.of(Site.Kind.TOMB);
             case BELL_TOWER -> EnumSet.of(Site.Kind.HAMLET);
             case TRAPPER_LODGE, COLD_CAMP -> EnumSet.of(Site.Kind.CAMP);
             case WAYSIDE_SHRINE -> EnumSet.of(Site.Kind.SHRINE);

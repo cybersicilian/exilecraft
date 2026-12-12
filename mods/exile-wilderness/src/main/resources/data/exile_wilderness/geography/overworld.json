@@ -123,6 +123,11 @@
       "Reliquary of {name}",
       "Reliquary under {peak}"
     ],
+    "star_tomb": [
+      "Star Tomb {on} {region}",
+      "Pyramid of {name}",
+      "Buried Star under {peak}"
+    ],
     "adopted": [
       "{own}",
       "{label} {on} {region}",

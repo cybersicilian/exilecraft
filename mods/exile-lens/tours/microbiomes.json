@@ -704,6 +704,50 @@
       ]
     },
     {
+      "name": "beaver-dam",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 6600 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "exile_wilderness drainage nearest beaver_dam tp"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "tp @s ~-12 ~8 ~-12 facing ~ ~-2 ~"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cut-bank",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 6760 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "exile_wilderness drainage nearest cut_bank tp"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "tp @s ~-12 ~8 ~-12 facing ~ ~-2 ~"
+          ]
+        }
+      ]
+    },
+    {
       "name": "bee-tree",
       "phases": [
         {

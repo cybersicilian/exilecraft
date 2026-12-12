@@ -13128,6 +13128,13 @@ it says so; the earlier text stands only as history.
    (keeping vanilla redstone parts inside structures): each trap is a pack trap that fires from a pack system (the
    Resonant Art, the pack's power, Create's kinetics), so the vanilla parts can be swapped out. Which trap fires from
    which system is the next step on #1878.
+3. **The trap-filled pyramid (#1196): our own landmark, not YUNG's (2026-12-12; default, Ian may overrule).** Ian's
+   2026-11-30 verdict was to retheme YUNG's Better Desert Temples, but its jar left the roster on 2026-12-09 (4cc6d01f,
+   #158) with the other rebuilt vanilla kinds. Rather than bring a retired jar back, the pyramid is built as Exile
+   Wilderness's `star_tomb` landmark (`StarTombBuilder`): a winding stair of the pack's own traps (#1878) down to the
+   buried star, three in the Frontier ring steered to its deserts and the Stormglass Erg; the Reliquary stays the small
+   tomb. No guardian, per the verdict. To overrule: restore `pack/mods/yungs-better-desert-temples.pw.toml` and turn its
+   structure set back on.
 
 ## Implants are CelesTech's; mana rides on three of its families (#2969, #2990, 2026-12-11, agent defaults)
 
