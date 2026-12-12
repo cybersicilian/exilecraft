@@ -82,7 +82,12 @@ public final class AlchemyCauldron {
                     AlchemyIngredient ing = ingredients.apply(a.ingredient());
                     if (ing != null) c.add(ing, a.grind());
                 }
+                case AlchemyStep.AddEssence ae -> {
+                    AlchemyIngredient ing = ingredients.apply(ae.ingredient());
+                    if (ing != null) c.addEssence(ing);
+                }
                 case AlchemyStep.Stir st -> c.stir(st.distance());
+                case AlchemyStep.CounterStir cs -> c.counterStir(cs.distance());
                 case AlchemyStep.Ladle l -> c.ladle();
                 case AlchemyStep.Salt sa -> c.salt(sa.salt(), sa.degrees());
                 case AlchemyStep.Heat h -> c.heat();
@@ -140,6 +145,21 @@ public final class AlchemyCauldron {
         return true;
     }
 
+    /**
+     * Adds a distilled essence ({@code alchemy.essences}, #1819): queues a single straight leg equal to the
+     * ingredient's net displacement with zero side drift. Returns false on a spoiled brew.
+     */
+    public boolean addEssence(AlchemyIngredient ing) {
+        if (sludge) return false;
+        Vec3 at = pending.isEmpty() ? marker : pending.peekLast();
+        Vec3 net = ing.end();
+        if (net.length() > EPS) pending.addLast(at.plus(net));
+        if (ing.element() != null) elements.add(ing.element());
+        held.add(ing.id());
+        steps.add(new AlchemyStep.AddEssence(ing.id()));
+        return true;
+    }
+
     /** One stroke of the paddle, at the brewer's stir step. */
     public StirOutcome stir() { return stir(brewer.stirStep(cfg)); }
 
@@ -157,6 +177,37 @@ public final class AlchemyCauldron {
             Vec3 to = whole ? target : marker.lerp(target, left / d);
             left = whole ? left - d : 0;
             StirOutcome moved = moveTo(to);
+            if (moved != StirOutcome.MOVED) return moved;
+            if (whole) pending.removeFirst();
+        }
+        return StirOutcome.MOVED;
+    }
+
+    /** One reverse stroke of the paddle ({@code alchemy.counter_stir}, #1819), at the brewer's stir step. */
+    public StirOutcome counterStir() { return counterStir(brewer.stirStep(cfg)); }
+
+    /** Moves the marker {@code distance} map units along the negated queued path legs without distorting remaining legs. */
+    public StirOutcome counterStir(double distance) {
+        if (sludge) return StirOutcome.SLUDGE;
+        if (pending.isEmpty() || distance <= 0) return StirOutcome.NO_PATH;
+        steps.add(new AlchemyStep.CounterStir(distance));
+        double left = distance;
+        while (left > EPS && !pending.isEmpty()) {
+            Vec3 vertex = pending.peekFirst();
+            Vec3 mirrored = marker.plus(marker.minus(vertex));
+            Vec3 target = mirrored.atDepth(map.clampDepth(mirrored.z()));
+            double d = marker.distance(target);
+            if (d <= EPS) {
+                pending.removeFirst();
+                continue;
+            }
+            boolean whole = d <= left + EPS;
+            Vec3 to = whole ? target : marker.lerp(target, left / d);
+            left = whole ? left - d : 0;
+            Vec3 before = marker;
+            StirOutcome moved = moveTo(to);
+            if (moved == StirOutcome.SLUDGE) return moved;
+            shiftPending(marker.minus(before).scale(2.0));
             if (moved != StirOutcome.MOVED) return moved;
             if (whole) pending.removeFirst();
         }

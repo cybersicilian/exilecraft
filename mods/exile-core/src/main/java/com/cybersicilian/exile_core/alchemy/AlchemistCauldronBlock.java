@@ -194,8 +194,10 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         if (Steeping.steep(sp, be, stack, pos)) return ItemInteractionResult.SUCCESS;   // an item recipe (#3060)
 
         if (stack.is(AlchemyRegistry.PADDLE.get())) {
-            msg = be.stir(sp);
-            level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.3f, 1.6f);
+            boolean reverse = player.isShiftKeyDown()
+                    && com.cybersicilian.exile_core.skills.ExileSkills.has(sp, AlchemyPerks.COUNTER_STIR);
+            msg = reverse ? be.counterStir(sp) : be.stir(sp);
+            level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.3f, reverse ? 1.15f : 1.6f);
         } else if (stack.is(AlchemyRegistry.LADLE.get())) {
             msg = be.ladle(sp);
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.6f, 1f);
@@ -212,6 +214,16 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
                     player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
                 }
                 msg = Component.translatable("exile_core.alchemy.card_repeated");
+            }
+        } else if (AlchemyPerks.isEssence(stack)) {
+            AlchemyTables.Ingredient ing = AlchemyTables.ingredientEntry(AlchemyPerks.essenceIngredient(stack));
+            if (ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            msg = be.addEssence(sp, ing);
+            if (msg == null) {
+                if (!player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp)) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
+                }
+                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.8f);
             }
         } else if (stack.is(Items.PAPER)) {
             ItemStack card = be.writeCard();

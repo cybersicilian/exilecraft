@@ -17,8 +17,9 @@ public final class PerkHooks {
         GiftPerks.init();       // Gift Giving: Token
         DyePerks.init();        // Dyeing: Dip; Tailoring: Dye Vats
         AffinityPerks.init();   // Grounding: Rubber Soles; Spellshock: Read It; Under Pressure: Equalise (#1837)
-        SmithingMakePerks.init(); // Smithing: Field Rivets, Layering, Tempered Shell, Maker's Mark (#1819)
-        com.cybersicilian.exile_core.alchemy.AlchemyPerks.init(); // Alchemy: Infusion (#1819)
+        SmithingMakePerks.init(); // Smithing: Field Rivets, Layering, Tempered Shell, Maker's Mark, Forge Welding, Slag Glass (#1819)
+        com.cybersicilian.exile_core.alchemy.AlchemyPerks.init(); // Alchemy: Infusion, Cask Ageing, Essences (#1819)
+        com.cybersicilian.exile_core.chemistry.ChemistryPerks.init(); // Chemistry: Streak Reader, Nose for It, Assay Grade, Flash Test (#1819)
         com.cybersicilian.exile_core.food.EatingPerks.init(); // Eating: Sniff, Leftovers, Spread, Eating Contest (#1821)
         com.cybersicilian.exile_core.implant.CyberneticsPerks.init(); // Cybernetics: Phantom Feel, Interface, Hardened, Uplink (#1821)
     }
