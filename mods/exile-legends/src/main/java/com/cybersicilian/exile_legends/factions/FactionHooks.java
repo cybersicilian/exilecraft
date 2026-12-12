@@ -70,6 +70,8 @@ public final class FactionHooks {
         CoreFactionHooks.register(game);   // #2112: core factions, standing per character, the Hollowed oath
         AdherentConfession.register(game);   // #2266: a Penitent confesses to a cleric and is pardoned
         VigilHooks.register(game);   // #2119: the Vigil's letter, its first member found, marks shown to the Vigil
+        VigilMeetings.register(game);   // #3346: a cell meets by night; a Vigil character there is told a secret
+        ArchonOffer.register(game);   // #3346: the Archon's letter to one who charged the Cannon
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */

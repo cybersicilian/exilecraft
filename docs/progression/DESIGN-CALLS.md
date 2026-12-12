@@ -12791,6 +12791,18 @@ Defaults under README rule 10; Ian can overrule any.
   town outright instead.
 - **The mark is a faint soul flame** over each member within 24 blocks, sent only to a player who sees the Vigil's mark
   (`CoreFactionHooks.seesMark`). Nobody else sees anything.
+- **The cell meets by night** (#3346). When night falls on a cell's town with a player in it, its members are called
+  to a town gathering held at the sleeping hours (`VigilMeetings`, Commons `Gatherings` at `DayPlan.Phase.SLEEP`, a
+  new use the Commons owners' `Gatherings.held` now allows and `FolkDay` wakes them for). They stand within 3 blocks of
+  the place until dawn. The place is a cleric's work site, one inside a chapel, prayer hall or shrine room first (the
+  docs' "the Watch's chapels"), else the square. A character of any Vigil rank who comes within 8 blocks is told one
+  secret by the nearest member, once per meeting (`RealmRumours.story`, which puts figure and site secrets first for
+  a Kneeler); with nothing new, the member says so.
+- **The Archon's offer is a letter** (#3346). The order line now keeps which ending a character chose
+  (`OrderLineAdapter.ending`). One who took the Vigil's band-V `charge` ending gets one letter "from the twelfth chair"
+  once the Cannon has fired (`StellarCannonFiredEvent`, or the `cannon_fired` flag for one who charged later or was
+  away): the Vigil rang for an ending and got none; what they wanted he can still give; come to the Wake Hall. What
+  he offers there, and the scene, stay with the bosses thread (docs/lore/history.md, the twelfth pod).
 
 ## Exile: SCP's stalker (2026-12-11, #1058, agent defaults)
 

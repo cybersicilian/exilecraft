@@ -106,6 +106,7 @@ final class FolkDay {
 
     /** At a gathering (#1902): stand by its spot, tools put away, and walk there outright from across town. */
     private void gather(Gatherings.Gathering g) {
+        if (person.isSleeping()) wake(); // a night gathering (#3346) gets them out of bed
         marketRoam = 0;
         BlockPos at = g.at();
         person.restrictTo(at, g.roam(person.getUUID()));
