@@ -61,6 +61,8 @@
     "ironsspellbooks.CurioEquippedCacheMixin",
     "minetorio.NoStartingPatchesMixin",
     "minetorio.CircuitRelaysMixin",
+    "minetorio.DepotEndRoboportMixin",
+    "minetorio.DepotEndRobotMixin",
     "minetorio.NoBodyMixin",
     "dustydecorations.TextureRollMixin",
     "gravestone.DeathLikenessMixin",

@@ -355,6 +355,12 @@ public enum CompatPatch {
      * client, #2891).
      */
     MINETORIO_CIRCUIT_RELAYS(Set.of("CircuitRelaysMixin", "CircuitWireAnchorMixin"), Set.of(), Mods.MINETORIO, Mods.MANIFOLD),
+    /**
+     * MineTorio's logistic robots use Create depots and weighted ejectors as their ends, in place of its cut logistic
+     * chests (#2369, #3399): an unfiltered depot provides, a depot with a filtered funnel taking from it requests that
+     * item ({@code minetorio.DepotEnds}, {@code minetorio.DepotEndRoboportMixin}, {@code minetorio.DepotEndRobotMixin}).
+     */
+    MINETORIO_DEPOT_ENDS(Set.of("DepotEndRoboportMixin", "DepotEndRobotMixin"), Set.of(), Mods.MINETORIO, "create"),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */

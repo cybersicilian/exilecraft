@@ -61,6 +61,13 @@ public final class ExileCompat {
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile.compat.minetorio.RobotRepairsGameTest.class));
         }
+        // MineTorio's robots use Create depots as their ends (#3399; mixin/minetorio DepotEnd*Mixin).
+        if (CompatPatch.MINETORIO_DEPOT_ENDS.active()) {
+            NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                    com.cybersicilian.exile.compat.minetorio.DepotEnds.clear());
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.minetorio.DepotEndsGameTest.class));
+        }
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {  // its test names Commons types (#1129)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile.compat.tradingpost.TradingPostGameTest.class));

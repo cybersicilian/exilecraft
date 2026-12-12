@@ -13259,3 +13259,16 @@ Each is marked "default, Ian may overrule"; change any of them by editing the fi
   - fight 5: dragon bone, dragon scale, sea serpent scale; fight 6: gravewax, dreadvelvet; fight 10: infinity;
   - survive 8 (radiation): radon. The weakest fit: radon's role is light from decay, and it sits beside lead
     shielding because both belong to the radiation age. A lighting cell of its own would be better if one is wanted.
+
+## Robots at Create depots (#3399, agent default, 2026-12-11)
+
+- **A filtered depot is one with a filtered funnel taking from it.** The ledger's rule for MineTorio's cut chests (#2369)
+  reads "a filtered depot requests and an unfiltered one provides", and #3399 planned the weighted ejector's filter
+  slot as the filtered depot. Create 6 (the pinned jar) gives neither the depot nor the ejector a filter: the ejector has
+  only its stack-size scroll. So a depot or ejector with a **filtered brass funnel beside it, facing away and
+  extracting**, requests one stack of that funnel's item; robots top it up and the funnel carries it on to the line.
+  Every other depot or ejector in a roboport's 25-block area **provides** what sits on it. A funnel holding a list or
+  attribute filter names no one item, so its depot stays off the network. No storage role: robots with leftover cargo
+  find no storage end and bring it home.
+- Robots stack their deliveries onto a requesting depot up to one stack (Create's own handler would refuse a second
+  delivery). Exile Compat `minetorio/DepotEnd*`, two mixins; uncompiled until Ian's build.
