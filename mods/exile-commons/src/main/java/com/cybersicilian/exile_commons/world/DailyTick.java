@@ -105,6 +105,21 @@ public final class DailyTick {
                 spawnPending(l, data, town);
                 report.migrant().ifPresent(id -> migrate(l, data, town, id));
                 dress(l, town);
+                if (!town.lastDay.containsKey("cried:specialist")) {
+                    town.settlement.people.stream().filter(Townsperson::isSpecialist).findFirst().ifPresent(p -> {
+                        ResourceLocation id = ResourceLocation.tryParse(p.specialist);
+                        ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
+                        Component who = def != null ? Component.translatable(def.name())
+                                : Component.translatable("entity.exile_frontier.resident");
+                        TownCrier.specialist(l, town, who);
+                    });
+                }
+                if (town.settlement.features.contains("train_station") && !town.lastDay.containsKey("cried:station")) {
+                    TownCrier.station(l, town);
+                }
+                if (data.hasFlag("starfall/second") || data.hasFlag("killed/minecraft:ender_dragon")) {
+                    TownCrier.secondStarfall(l, town);
+                }
             });
             if (report.tierChanged()) {
                 ExileCommons.LOG.info("{} is now a {}", town.settlement.name, report.tier());
@@ -112,7 +127,7 @@ public final class DailyTick {
             }
             ensureTownClaim(server, data, town, day);
         }
-        data.stepLinks();
+        data.stepLinks(server);
         RoadWorks.tend(server, data);
         upkeep(server, data);
         economyDay(server, data, day);

@@ -46,6 +46,11 @@ final class TownTalk {
             say(player, e, held.get().line());
             return;
         }
+        Optional<Component> scripted = TownChatter.scriptGreeting(player.serverLevel(), e, player);
+        if (scripted.isPresent()) {
+            say(player, e, scripted.get());
+            return;
+        }
         Optional<Component> kind = TaggedTalk.greeting(player, e);   // their word for your kind (dialogue tags)
         if (kind.isPresent()) {
             say(player, e, kind.get());

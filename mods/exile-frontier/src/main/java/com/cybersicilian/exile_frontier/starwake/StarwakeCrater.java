@@ -166,6 +166,7 @@ public final class StarwakeCrater {
 
     /** Drops a Second Starfall crater in reach of {@code near} (structure if AE2 is loaded, else direct alien crater). */
     private static void bringDown(ServerLevel overworld, Vec3 near) {
+        com.cybersicilian.exile_commons.world.SettlementData.get(overworld.getServer()).setFlag("starfall/second");
         if (StarfallLanding.fall(overworld, near)) return;
         RandomSource random = overworld.getRandom();
         double angle = random.nextDouble() * Mth.TWO_PI;

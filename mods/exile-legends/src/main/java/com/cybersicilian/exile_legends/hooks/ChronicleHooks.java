@@ -120,4 +120,37 @@ public final class ChronicleHooks {
         ChronicleData.record(level, "first_wake", at,
                 Map.of("who", Characters.name(player), "where", PlaceNames.of(level, at)), List.of(id), true);
     }
+
+    @SubscribeEvent
+    public static void earned(net.neoforged.neoforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if ("exile_core:smithing/starsteel".equals(event.getAdvancement().id().toString())) {
+            com.cybersicilian.exile_commons.world.SettlementData.get(player.server).setFlag("realm/star_alloy");
+        }
+    }
+
+    @SubscribeEvent
+    public static void craftedStarAlloy(PlayerEvent.ItemCraftedEvent event) {
+        checkStarAlloy(event.getEntity(), event.getCrafting());
+    }
+
+    @SubscribeEvent
+    public static void smeltedStarAlloy(PlayerEvent.ItemSmeltedEvent event) {
+        checkStarAlloy(event.getEntity(), event.getSmelting());
+    }
+
+    @SubscribeEvent
+    public static void pickedStarAlloy(net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Post event) {
+        checkStarAlloy(event.getPlayer(), event.getOriginalStack());
+    }
+
+    private static void checkStarAlloy(Player player, net.minecraft.world.item.ItemStack stack) {
+        if (!(player instanceof ServerPlayer sp) || stack.isEmpty()) return;
+        TagKey<net.minecraft.world.item.Item> starsteelTag = TagKey.create(Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath("c", "ingots/starsteel"));
+        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        if (stack.is(starsteelTag) || "exile_tinkers:starsteel_ingot".equals(id)) {
+            com.cybersicilian.exile_commons.world.SettlementData.get(sp.server).setFlag("realm/star_alloy");
+        }
+    }
 }

@@ -320,7 +320,12 @@ public final class SettlementData extends SavedData {
 
     /** The daily link step (open, plan, build), from {@link DailyTick}. */
     void stepLinks() {
-        TownLinks.step(this, links);
+        stepLinks(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer());
+    }
+
+    /** The daily link step (open, plan, build) with explicit server context. */
+    void stepLinks(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server) {
+        TownLinks.step(server, this, links);
         setDirty();
     }
 

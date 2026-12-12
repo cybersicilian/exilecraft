@@ -6,6 +6,6 @@ Opener: the Tithe Court. Closer: the Nether Star, which opens the eyes of ender.
 | --- | --- | --- | --- | --- |
 | Before | Caretaker | `next.wither` | where | wired |
 | It falls | Caretaker | "Past the eyes' gate the dragon lies coiled round a portal. It will not stay down. Harpoon it and haul it out of the sky, together." | Act 8: where, the verb, that it takes a group | wired (`next.ender_dragon`) |
+| First star alloy smelted in the realm | Townspeople (News), once | "They say someone has cast star-iron. The forges will want it." | starsteel is loose in the realm | wired (`TalkActions.news`, #3320) |
 
-Script ([#3320](https://github.com/cybersicilian/exilecraft/issues/3320)): a brand's Tithe Post (`10-wither.md`) speaks no line; the town's News reports the first star
-alloy smelted anywhere in the realm ("They say someone has cast star-iron. The forges will want it.").
+A brand's Tithe Post (`10-wither.md`) speaks no line.

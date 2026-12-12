@@ -7,6 +7,4 @@ Opener: the eyes of ender. Closer: the Dragon falls, which starts the Second Sta
 | Before | Caretaker | `next.ender_dragon` | where, the verb | wired |
 | Endermen, sighted | an enderman (Between-speech) | "You looked." | why it turned | wired (bark) |
 | It falls | Caretaker | "Above the sky three engines of war still stand. Their hearts make a cannon's frame." | Act 9: the engines and what their cores build | wired (`next.engines`) |
-
-Script ([#3320](https://github.com/cybersicilian/exilecraft/issues/3320)): the Second Starfall, in every town, the day after: the nearest townsperson, once,
-"Did you see them come down? New craters, out past the roads. The sky's broken open again." (craters are new places).
+| Second Starfall, the day after | nearest townsperson in every town, once | "Did you see them come down? New craters, out past the roads. The sky's broken open again." | craters are new places | wired (`TownCrier.secondStarfall`, #3320) |

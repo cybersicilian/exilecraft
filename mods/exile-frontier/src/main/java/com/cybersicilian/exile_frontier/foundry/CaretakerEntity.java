@@ -113,9 +113,12 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
         if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp && tickCount >= answersAt) {
             answersAt = tickCount + SLOW;
             getLookControl().setLookAt(player);
+            boolean shouldMarkResonium = !hasSeenResonium(sp) && holdingResonium(sp);
             if (!Dialogues.open(sp, this, TALK, this)) {
                 puff();
                 playAmbientSound(); // no tree loaded: it only creaks
+            } else if (shouldMarkResonium) {
+                markSeenResonium(sp);
             }
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
@@ -131,17 +134,50 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
     /**
      * {@code returned}: this character has died and woken again; {@code many}: it has, often; {@code flag:<name>}: the
      * world flag is set (a boss's fall, {@code flag:boss/tolling_ring}; wake/BossLadder), so its "what is left" line
-     * points at the next rung still standing.
+     * points at the next rung still standing; {@code resonium}: holding Resonium for the first time.
      */
     @Override
     public boolean fact(ServerPlayer player, String name) {
         if (name.startsWith("flag:")) return FoundryData.get(player.getServer()).hasFlag(name.substring("flag:".length()));
+        if ("resonium".equals(name)) return !hasSeenResonium(player) && holdingResonium(player);
         int iteration = iteration(player);
         return switch (name) {
             case "returned" -> iteration > 1;
             case "many" -> iteration >= MANY;
             default -> false;
         };
+    }
+
+    private static boolean holdingResonium(ServerPlayer player) {
+        if (isResonium(player.getMainHandItem()) || isResonium(player.getOffhandItem())) return true;
+        for (net.minecraft.world.item.ItemStack s : player.getInventory().items) {
+            if (isResonium(s)) return true;
+        }
+        return false;
+    }
+
+    private static boolean isResonium(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        net.minecraft.tags.TagKey<net.minecraft.world.item.Item> dust = net.minecraft.tags.TagKey.create(
+                net.minecraft.core.registries.Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "dusts/resonium"));
+        if (stack.is(dust)) return true;
+        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        return "exile_core:resonium_dust".equals(id);
+    }
+
+    private static boolean hasSeenResonium(ServerPlayer player) {
+        net.minecraft.nbt.CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        return kept.getCompound("exile_frontier:caretaker_resonium")
+                .getBoolean(com.cybersicilian.exile_core.character.Characters.id(player).toString());
+    }
+
+    private static void markSeenResonium(ServerPlayer player) {
+        net.minecraft.nbt.CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        net.minecraft.nbt.CompoundTag seen = kept.getCompound("exile_frontier:caretaker_resonium");
+        seen.putBoolean(com.cybersicilian.exile_core.character.Characters.id(player).toString(), true);
+        kept.put("exile_frontier:caretaker_resonium", seen);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
 
     @Override

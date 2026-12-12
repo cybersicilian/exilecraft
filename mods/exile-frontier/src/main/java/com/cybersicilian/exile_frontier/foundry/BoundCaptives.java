@@ -75,6 +75,8 @@ public final class BoundCaptives {
             level.playSound(null, keeperPos, SoundEvents.ANVIL_LAND, captive.getSoundSource(), 3.0F, 0.5F);
             level.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.foundry_keeper.awakens"), false);
+            com.cybersicilian.exile_core.cue.Cue.say(captive,
+                    Component.translatable("exile_frontier.captive.archivist.wake"));
             // the foundry_keeper/keeper_call node (#3228)
             if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
                 com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:keeper_called", "archivist");

@@ -14,10 +14,5 @@ Opener: waking in the pod. Closer: copper sings (the Cracked Tuning Fork), which
 | A stranger's tongue | townsperson of another people, unnoticed | one of their people's mutters, in their tongue | true advice about that people (what sickens them, what they need) | wired (tongue `mutters`) |
 | First roof | no speaker | the home score counts the room (Ledger) | | no line: a roof isn't a conversation |
 | Copper sings | the tuner's log (a book in the Cant) at a tuning tower | the fork and the clear sky | how to call the Ring | wired (landmark book, #1725) |
-
-Script ([#3320](https://github.com/cybersicilian/exilecraft/issues/3320)):
-
-| Moment | Who | Line | Carries |
-| --- | --- | --- | --- |
-| First Blood Moon survived, back in town | the nearest townsperson, once | "You were out in that? The red nights bring more of them, and stronger. Next time, be under a roof." | blood moons are a recurring danger; shelter |
-| Turning (first water wheel) | a town's miller, first visit after | "A wheel of your own? Bring me grain; a millstone grinds it faster than my arms." | the millstone's job |
+| First Blood Moon survived, back in town | the nearest townsperson, once | "You were out in that? The red nights bring more of them, and stronger. Next time, be under a roof." | blood moons are a recurring danger; shelter | wired (`TownChatter.witnessEvents`, #3320) |
+| Turning (first water wheel) | a town's miller, first visit after | "A wheel of your own? Bring me grain; a millstone grinds it faster than my arms." | the millstone's job | wired (`TownChatter.scriptGreeting`, #3320) |

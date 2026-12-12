@@ -91,6 +91,12 @@ public final class TownLinks {
 
     /** The daily step: open new links, drop those whose towns are gone, plan and build the rest. */
     static void step(SettlementData data, Map<String, Transport.Link> links) {
+        step(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer(), data, links);
+    }
+
+    /** The daily step with explicit server context for announcing finished links. */
+    static void step(@javax.annotation.Nullable net.minecraft.server.MinecraftServer server,
+            SettlementData data, Map<String, Transport.Link> links) {
         List<TownTrade.Shipment> hauled = new ArrayList<>();
         List<SettlementData.Town> towns = new ArrayList<>();
         data.towns().forEach(towns::add);
@@ -125,7 +131,9 @@ public final class TownLinks {
                 // (docs/economy.md § What runs where).
                 boolean database = Settlement.SIMULATED.test(a.settlement) && Settlement.SIMULATED.test(b.settlement);
                 if (database) continue;
+                com.cybersicilian.exile_commons.town.Transport.Kind was = link.built;
                 Transport.day(link, ends, builders(from), from.settlement.market);
+                if (link.built != was) TownCrier.linkBuilt(server, a, b, link.built);
                 // the realms' law on the roads (docs/realms.md R3): free, tolled or shut each way; free with no history
                 hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
             }

@@ -62,9 +62,10 @@ Said by the townsperson nearest the hall, to whoever is in earshot, on the day t
 | Grows to a town | "%s is a town! The hall keeps more of the land awake. A city wants thirty of us, a train station and a powered workshop." |
 | Grows to a city | "%s is a city. The hall keeps the most land awake it can, and every outpost keeps the land round it too." |
 | Shrinks | one line per tier, naming what it lost and what it would take back |
-
-Script ([#3320](https://github.com/cybersicilian/exilecraft/issues/3320)): a town's first specialist arrival, its first room judged, a link built (road, dock, rail, station);
-each through the same crier, each naming what the new thing lets the player do.
+| First specialist | "%1$s just moved into %2$s. A specialist knows trades the rest of us can't teach — check their stall or ask them for lessons." |
+| First room judged | "Our first %1$s is roofed and judged in %2$s. Folk with a room of their own settle in and work to full craft." |
+| Link built | road / dock / rail / train announcements per endpoint (`exile_commons.milestone.link.*`), each naming what travel or freight opens |
+| First train station | "%s has its first train station. Link it to another station and haul whole cargoes by rail." |
 
 ### Speaking foes (wired)
 

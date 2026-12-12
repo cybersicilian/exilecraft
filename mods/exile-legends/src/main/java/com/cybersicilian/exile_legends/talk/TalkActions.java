@@ -205,6 +205,12 @@ public final class TalkActions {
     /** Word of the nearest other town in this dimension, by how its people feel. */
     private static void news(Ctx c) {
         if (tale(c)) return;
+        SettlementData data = SettlementData.get(c.server());
+        if (data.hasFlag("realm/star_alloy") && !seenNews(c.player(), "star_alloy")) {
+            markNewsSeen(c.player(), "star_alloy");
+            c.say("news.star_alloy");
+            return;
+        }
         long teller = c.target().getUUID().getLeastSignificantBits();
         BlockPos at = c.found().town().center;
         // The world turn's news, pinned once heard (#1423); else the world's old stories (#1658): what folk say of
@@ -279,5 +285,25 @@ public final class TalkActions {
         c.person().feel(me, Relationship.Event.PARTED);
         c.folk().remember(new Memory("heartbreak", -15, c.day(), 20, me, Characters.name(c.player())), c.day());
         c.say("part_ways.done");
+    }
+
+    private static boolean seenNews(ServerPlayer player, String key) {
+        net.minecraft.nbt.CompoundTag kept = player.getPersistentData()
+                .getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        return kept.getCompound("exile_legends_news")
+                .getCompound(Characters.id(player).toString())
+                .getBoolean(key);
+    }
+
+    private static void markNewsSeen(ServerPlayer player, String key) {
+        net.minecraft.nbt.CompoundTag kept = player.getPersistentData()
+                .getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        net.minecraft.nbt.CompoundTag all = kept.getCompound("exile_legends_news");
+        String who = Characters.id(player).toString();
+        net.minecraft.nbt.CompoundTag mine = all.getCompound(who);
+        mine.putBoolean(key, true);
+        all.put(who, mine);
+        kept.put("exile_legends_news", all);
+        player.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, kept);
     }
 }
