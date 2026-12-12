@@ -29,6 +29,7 @@ your own crafting ring, the accessory pool (3 growing to 6), back, ammo, shield 
 | 7 | Render costs from the FPS review cut (HUD, bench) | Antigravity lane, #1880 |
 | 8 | Drawn art: the room card's ~27 glyphs and emblems | Next sprite batch (DESIGN-CALLS "The room card's defaults" 3) |
 | 9 | Compiled and seen in play: the room card in five room kinds, the frame's pool slots (fit a frame: pool shows 5 open) | Waits on Ian's build and play check (#2454, #2968's comment) |
+| 11 | Bare action-bar text gone: the six #3397 features (rings, Lunar Calendar, Read It, Musicianship, capture survey, cannon) speak through the Cue kit; action_bar.py guards them | Landed 27ef0727, call recorded 427a0a37 (2026-12-12), uncompiled |
 | 10 | Docs current: this page, accessories.md, implants.md | Done 2026-12-11 |
 
 ## Percent
