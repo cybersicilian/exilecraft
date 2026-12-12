@@ -1,0 +1,57 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "column",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 9
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:basalt"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:smooth_basalt"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:cobbled_deepslate"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:magma_block"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:gilded_blackstone"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.35
+  }
+}

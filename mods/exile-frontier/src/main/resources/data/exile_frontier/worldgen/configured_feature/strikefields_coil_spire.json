@@ -1,0 +1,53 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "column",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 6,
+      "max_inclusive": 12
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:copper_block"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:cut_copper"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:oxidized_copper"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:weathered_copper"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:lightning_rod"
+      }
+    },
+    "dressing_chance": 0.4,
+    "inner_chance": 0.35
+  }
+}

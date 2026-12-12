@@ -1,0 +1,51 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "terraces",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:smooth_quartz"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:calcite"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:white_stained_glass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:glass"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.7
+  }
+}

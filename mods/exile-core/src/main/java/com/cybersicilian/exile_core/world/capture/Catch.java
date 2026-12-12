@@ -4,6 +4,9 @@ import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.WaterCapture;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.Level;
@@ -14,6 +17,9 @@ import net.minecraft.world.level.Level;
  */
 public final class Catch {
     static final int WET_REACH = 8;
+    /** The Welkin, the cloud layer's upper side (Exile Wilderness; named here so Core needs no compile dependency). */
+    static final ResourceKey<Level> WELKIN =
+            ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("exile_wilderness", "welkin"));
     private Catch() {}
 
     /** The biome's downfall at {@code pos}, 0..1. */
@@ -40,6 +46,16 @@ public final class Catch {
         return WaterCapture.rechargeMb(downfall(level, pos), wetNeighbour(level, pos));
     }
 
+    /**
+     * Whether a cairn at {@code pos} stands in the cloud layer under open sky (#3393): then it drinks the cloud all day
+     * ({@link WaterCapture#CLOUD_MB_DAY}) instead of waiting for dawn.
+     */
+    public static boolean inCloud(Level level, BlockPos pos) {
+        boolean welkin = level.dimension() == WELKIN;
+        if (!welkin && level.dimension() != Level.OVERWORLD) return false;
+        return WaterCapture.inCloud(welkin, pos.getY()) && level.canSeeSky(pos.above());
+    }
+
     /** The night's dew at {@code pos}, mB. */
     public static int dew(Level level, BlockPos pos) {
         double h = downfall(level, pos);
@@ -50,7 +66,7 @@ public final class Catch {
     public static int rate(CaptureKind kind, Level level, BlockPos pos) {
         return switch (kind) {
             case CISTERN -> (int) Math.round(WaterCapture.rainMb(catchBlocks(level, pos), downfall(level, pos), WaterCapture.MINUTE_TICKS));
-            case DEW_CAIRN -> dew(level, pos);
+            case DEW_CAIRN -> inCloud(level, pos) ? WaterCapture.CLOUD_MB_DAY : dew(level, pos);
             case WELL -> recharge(level, pos);
         };
     }

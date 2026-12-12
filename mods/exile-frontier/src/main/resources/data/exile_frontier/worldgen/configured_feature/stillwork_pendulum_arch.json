@@ -1,0 +1,47 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "arch",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 6,
+      "max_inclusive": 10
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:deepslate_bricks"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:waxed_weathered_cut_copper"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:copper_block"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:chain"
+      }
+    },
+    "dressing_chance": 0.25,
+    "inner_chance": 0.25
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:sargasso_drift_wreck",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 18,
+    "separation": 6,
+    "salt": 1766942405,
+    "globe": "minecraft:overworld"
+  }
+}

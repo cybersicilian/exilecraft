@@ -93,6 +93,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     private final BossArena arena = new BossArena(LEASH);
     private final AnuScales scales = new AnuScales(this);
     private final AnuAttacks attacks = new AnuAttacks(this);
+    private final AnuAdds adds = new AnuAdds(this);
     private int empty;
     private int grounded;
     private boolean swapQueued;
@@ -139,6 +140,16 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     }
 
     // ---- what his parts ask ----
+
+    AnuAdds adds() {
+        return adds;
+    }
+
+    /** The hall's centre: the arena's, or where he stands before one is set. */
+    Vec3 hallCentre() {
+        BlockPos c = arena.centre();
+        return c.equals(BlockPos.ZERO) ? position() : Vec3.atBottomCenterOf(c);
+    }
 
     AnuScales scales() {
         return scales;
@@ -253,6 +264,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     /** The heart can be struck only while it lies spilled; in its pan it is out of reach. */
     @Override
     public boolean hurtPart(MonsterPartEntity<?> part, DamageSource source, float amount) {
+        if (AnuAdds.ours(source.getEntity())) return false; // his own adds' blows count for nothing
         if (part instanceof BossPartEntity<?> box && box.bone().equals(AnuRig.HEART) && !scales.spilled()) return false;
         partHit = part.position();
         try {
@@ -265,6 +277,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (level().isClientSide) return super.hurt(source, amount);
+        if (AnuAdds.ours(source.getEntity())) return false;
         if (scales.stunned()) amount *= AnuScales.STUNNED;
         if (weighingWindow > 0) amount *= WEIGHING_HIT;
         float before = getHealth();
@@ -282,6 +295,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level) || revealing()) return;
         scales.tick(level);
         attacks.tickHazards(level);
+        adds.tick(level);
         if (grounded > 0) grounded--;
         if (weighingWindow > 0) weighingWindow--;
         if (scales.weighing()) assessors(level);
@@ -385,6 +399,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         if (arena.centre().equals(BlockPos.ZERO)) return false;
         empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
         if (empty < RESET) return false;
+        if (level() instanceof ServerLevel level) adds.clear(level);
         scales.reset();
         discard();
         return true;
@@ -427,6 +442,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
+            adds.clear(server);
             server.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());

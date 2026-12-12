@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.resist.Resist;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.resist.Resistances;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,7 +36,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li><b>Grounding's Rubber Soles</b>: for two seconds after a shock lands, nothing can slow you.</li>
  *   <li><b>Grounding's Jump Start</b>: touch an FE machine bare-handed after a shock to surge 12,000 FE into it.</li>
- *   <li><b>Spellshock's Read It</b>: a spell that hits you is named over the hotbar, with its caster.</li>
+ *   <li><b>Spellshock's Read It</b>: a spell that hits you is named over its caster.</li>
  *   <li><b>Spellshock's Hold the Thought</b>: an incoming spell hit does not knock you back or break an active cast.</li>
  *   <li><b>Spellshock's Return to Sender</b>: a spell projectile grazing past you turns back on its caster.</li>
  *   <li><b>Deep Breaths' Smoke Sight</b>: clears smoke blindness and grants brief night vision in smoky clouds.</li>
@@ -77,7 +78,11 @@ public final class AffinityPerks {
         if (r == Resist.LIGHTNING) p.getPersistentData().putLong(SHOCKED, p.level().getGameTime());
         if (r == Resist.ARCANE) {
             p.getPersistentData().putLong(ARCANE_AT, p.level().getGameTime());
-            if (ExileSkills.has(p, READ_IT)) p.displayClientMessage(spellName(e.getSource()), true);
+            if (ExileSkills.has(p, READ_IT)) {
+                Entity mark = e.getSource().getEntity() != null ? e.getSource().getEntity()
+                        : e.getSource().getDirectEntity() != null ? e.getSource().getDirectEntity() : p;
+                Cue.overheard(p, mark, spellName(e.getSource()));
+            }
         }
     }
 

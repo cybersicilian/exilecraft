@@ -93,6 +93,14 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     /** Dissonant: the grave whose lid opened itself this dissolve, which he settles on; or -1. */
     private int borrowed = -1;
     private boolean secondDissolveDone;
+    /**
+     * The Hollow counter (#3201; Ian's call, taken provisionally as the reading that counters the group): Unmade twice
+     * in one phase in a Hollow world, he reads from the register, and for the rest of that phase a shut lid no longer
+     * binds him; he re-forms whole however the lids lie. Shown with a page turn and a line, never silent.
+     */
+    private int unmadeThisPhase;
+    private boolean registerRead;
+    static final int HOLLOW_COUNTER_AT = 2;
     /** The Roll Call running: ticks into it, or -1. */
     private int rollCall = -1;
     private boolean rollCallDone;
@@ -266,6 +274,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void phaseBeat(int from, int to) {
         if (!(level() instanceof ServerLevel level)) return;
+        unmadeThisPhase = 0;
+        registerRead = false;
         level.sendParticles(DreadLichRig.fx(DreadLichRig.P_FIRE), getX(), getY() + 3.0, getZ(), 30, 0.6, 0.8, 0.6, 0.04);
         BossImpact.shake(level, position(), 24.0, 0.4F, 16);
         switch (to) {
@@ -349,7 +359,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         boolean allShut = !lit.isEmpty();
         for (int g : lit) allShut &= !graves.open(g);
         lit.clear();
-        if (allShut) unmake(level);
+        if (allShut && !registerRead) unmake(level);
         else {
             act(Act.REFORM);
             heal(getMaxHealth() * REFORM_HEAL);
@@ -362,6 +372,14 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         unmade = DreadLichRig.UNMADE_TICKS;
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_DEATH, SoundSource.HOSTILE, 3.0F, 0.5F);
         BossImpact.shake(level, position(), 20.0, 0.5F, 14);
+        if (++unmadeThisPhase >= HOLLOW_COUNTER_AT && !registerRead && Resonance.hollow(level.getServer())) {
+            registerRead = true; // the Hollow counter: he reads, and the lids stop binding him this phase
+            level.playSound(null, getX(), getY(), getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 3.0F, 0.4F);
+            for (net.minecraft.world.entity.player.Player p : players(PRESENT)) {
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        "exile_frontier.boss.dread_lich.register_read"), true);
+            }
+        }
     }
 
     // ---- the Roll Call ----
@@ -494,6 +512,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         tag.putBoolean("LichRollCalled", rollCallDone);
         tag.putBoolean("LichSecondDissolve", secondDissolveDone);
         tag.putInt("LichLastShut", lastShut);
+        tag.putInt("LichUnmadeThisPhase", unmadeThisPhase);
+        tag.putBoolean("LichRegisterRead", registerRead);
     }
 
     @Override
@@ -504,6 +524,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         rollCallDone = tag.getBoolean("LichRollCalled");
         secondDissolveDone = tag.getBoolean("LichSecondDissolve");
         lastShut = tag.contains("LichLastShut") ? tag.getInt("LichLastShut") : -1;
+        unmadeThisPhase = tag.getInt("LichUnmadeThisPhase");
+        registerRead = tag.getBoolean("LichRegisterRead");
     }
 
     // ---- GameTests ----

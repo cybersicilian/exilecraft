@@ -224,6 +224,12 @@ for name in S:
     stops.append({"name": f"{slug}-wide", "phases": [{"commands": [f"@biome {i(name)}"], "wait_ticks": 240},
                                                     {"commands": ["@ground 30 30 25"]}]})
     stops.append({"name": f"{slug}-low", "phases": [{"commands": ["@ground 3 200 -15"]}]})
+    if name == "trench":
+        stops.append({"name": "trench-dive", "phases": [{"commands": ["@structure exile_wilderness:trench_whale_cache 64"], "wait_ticks": 240},
+                                                        {"commands": ["@ground -28 35 25"]}]})
+    elif name == "sargasso":
+        stops.append({"name": "sargasso-dive", "phases": [{"commands": ["@structure exile_wilderness:sargasso_drift_wreck 64"], "wait_ticks": 240},
+                                                          {"commands": ["@ground -12 35 20"]}]})
 TOUR.write_text(json.dumps({
     "_comment": "The sea and coast biomes (#1667, docs/biome-expansion.md 3c): fly to the nearest of each, a wide shot "
                 "and a low one. Palette-only, so each shows only where the sea's slot sharing put it on its like "
@@ -232,4 +238,6 @@ TOUR.write_text(json.dumps({
     "setup": ["gamemode spectator", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false",
               "gamerule doMobSpawning false", "time set 6000", "weather clear"],
     "stops": stops}, indent=2) + "\n")
+import gen_sea_finds
+gen_sea_finds.main()
 print(f"wrote {len(S)} sea and coast biomes")

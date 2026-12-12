@@ -197,4 +197,55 @@ def stripped_cork_oak_bark(seed=32690):
     return c, None
 
 
-DESIGNS = {f.__name__: f for f in (peat, gorse, pine_resin_drip, reindeer_lichen, cork_oak_bark, stripped_cork_oak_bark)}
+def opalised_bone(seed=3272):
+    """Sun-bleached fluted bone pillar of Titan's Rest (#3272): weathered ivory flutes over deep dark-potch fissures
+    holding iridescent black-opal seams."""
+    r = rng(seed)
+    c = Canvas("tallow", 3)
+    c.set(ALL, streaks(seed, 0, [2, 3, 4, 5], [1, 4, 5, 2], run=(2, 7)))
+    fiss = np.zeros((N, N), bool)
+    for x in (2, 6, 10, 14):
+        for y in range(N):
+            fiss[y, x % N] = True
+            if y in (4, 8, 12) and r.random() < 0.5:
+                x += int(r.choice((-1, 1)))
+                fiss[y, x % N] = True
+    c.set(fiss, clumps(seed + 1, [0, 1], [3, 2]), "deepslate")
+    vein = fiss & (clumps(seed + 2, [0, 1], [3, 1], grain=2) == 1)
+    c.set(vein, clumps(seed + 3, [1, 2, 3], [2, 3, 2]), "opal")
+    c.set(vein & ~np.roll(vein, 1, 0), 4, "opal")
+    c.shift(np.roll(fiss, 1, 1) & ~fiss, 1, 2, 5)
+    c.shift(np.roll(fiss, -1, 1) & ~fiss, -1, 1)
+    cross = path([(0, 6), (5, 6), (6, 7), (15, 7)])
+    c.set(cross, 0, "tallow")
+    c.shift(np.roll(cross, -1, 0) & ~cross & (c.mat == "tallow"), 1, 2, 5)
+    return c, None
+
+
+def opalised_bone_top(seed=3273):
+    """Cross-section of an opalised giant bone (#3272): ivory cortical rings surrounding a dark potch marrow core
+    lit with iridescent opal glints."""
+    from pixel_style import rings
+    c = Canvas("tallow", 3)
+    d = rings(7.5, 7.5, p=3)
+    outer = (d >= 3.2) & (d <= 6.8)
+    rim = (d > 6.8)
+    marrow = (d < 3.2)
+    c.set(ALL, clumps(seed, [2, 3, 4], [2, 4, 2]))
+    c.set(rim, clumps(seed + 1, [0, 1, 2], [2, 4, 2]))
+    k = np.floor(d * 2.0).astype(int)
+    c.set(outer & (k % 2 == 0), 4)
+    c.set(outer & (k % 2 == 1), 2)
+    c.set(outer & (clumps(seed + 2, [0, 1], [5, 1]) == 1), 5)
+    c.set(marrow, clumps(seed + 3, [0, 1, 2], [3, 3, 1]), "deepslate")
+    seam = marrow & (clumps(seed + 4, [0, 1], [2, 2], grain=1) == 1)
+    c.set(seam, clumps(seed + 5, [1, 2, 3], [2, 3, 2]), "opal")
+    c.idx[6, 7] = 4
+    c.mat[6, 7] = "opal"
+    c.idx[8, 9] = 4
+    c.mat[8, 9] = "opal"
+    return c, None
+
+
+DESIGNS = {f.__name__: f for f in (peat, gorse, pine_resin_drip, reindeer_lichen, cork_oak_bark,
+                                   stripped_cork_oak_bark, opalised_bone, opalised_bone_top)}

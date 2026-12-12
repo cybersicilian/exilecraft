@@ -118,6 +118,9 @@ dissolve: they reopen one lid each dissolve by themselves and the group must shu
 
 **Hollow counter:** if he is Unmade twice in one phase he reads from the register instead and the lids shut on their own,
 once, for the rest of the phase. The change is shown, never silent.
+*Built provisionally (#3201, Ian's call pending; reversible):* read as the counter to a group that farms Unmakes. At
+his second Unmaking in one phase in a Hollow world he reads from the register (a page turn and a line on every
+screen), and for the rest of that phase shut lids no longer bind him: he re-forms whole however they lie.
 
 ## The memorable moment
 

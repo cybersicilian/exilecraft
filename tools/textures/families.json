@@ -342,7 +342,9 @@
    {"out": "block/pine_resin_drip", "draw": "pine_resin_drip", "compare": "block/spruce_log", "pbr": "none"},
    {"out": "block/reindeer_lichen", "draw": "reindeer_lichen", "compare": "block/moss_block", "pbr": "none"},
    {"out": "block/cork_oak_bark", "draw": "cork_oak_bark", "compare": "block/oak_log"},
-   {"out": "block/stripped_cork_oak_bark", "draw": "stripped_cork_oak_bark", "compare": "block/stripped_oak_log"}
+   {"out": "block/stripped_cork_oak_bark", "draw": "stripped_cork_oak_bark", "compare": "block/stripped_oak_log"},
+   {"out": "block/opalised_bone", "draw": "opalised_bone", "compare": "block/bone_block_side", "pbr": "stone"},
+   {"out": "block/opalised_bone_top", "draw": "opalised_bone_top", "compare": "block/bone_block_top", "pbr": "stone"}
   ]},
   {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},

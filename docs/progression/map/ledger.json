@@ -20450,6 +20450,7 @@
 ["nature","exile_wilderness:polished_chalk*","Polished chalk family","block",0,"Chalk","keep","construction","1","exile:masonry_table",""],
 ["nature","exile_wilderness:petrified_log","Petrified Log","block",7,"Stonewood Barrens (worldgen: standing and fallen trunks)","keep","","","",""],
 ["nature","exile_wilderness:petrified_heart","Petrified Heart","block",7,"Stonewood Barrens (worldgen only: one in each standing trunk, a few in fallen ones)","keep","","","",""],
+["nature","exile_wilderness:opalised_bone","Opalised Bone","block",8,"Titan's Rest (worldgen only: seams inside the giants' femurs and ribs)","keep","","","",""],
 ["nature","exile_wilderness:*petrified_wood*","Petrified wood family (cobbled, polished, bricks, cracked, mossy, tiles, shingles, pillar, chiseled, cut; stairs, slab and wall of four)","block",7,"Petrified log","keep","construction","46","exile:masonry_table",""],
 ["nature","exile_wilderness:coppice_stool","Coppice Stool","block",0,"Hazel Coppice (worldgen); an axe keeps it","keep","","","",""],
 ["nature","exile_wilderness:withy","Withy","item",0,"Coppice stools","keep","","","",""],

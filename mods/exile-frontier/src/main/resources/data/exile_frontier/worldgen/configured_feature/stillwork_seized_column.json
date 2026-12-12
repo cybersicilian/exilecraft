@@ -1,0 +1,64 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "column",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 5,
+      "max_inclusive": 10
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:waxed_weathered_copper"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:polished_deepslate"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:copper_block"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "create:brass_block"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:deepslate_tiles"
+          }
+        }
+      ]
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "create:copper_casing"
+      }
+    },
+    "dressing_chance": 0.2,
+    "inner_chance": 0.3
+  }
+}

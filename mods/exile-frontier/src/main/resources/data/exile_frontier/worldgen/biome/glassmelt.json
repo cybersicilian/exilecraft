@@ -29,6 +29,13 @@
     [],
     [
       "exile_frontier:pyrrhium_ore"
+    ],
+    [],
+    [],
+    [
+      "exile_frontier:glassmelt_magma_vent",
+      "exile_frontier:glassmelt_slag_bowl",
+      "exile_frontier:glassmelt_crucible_arch"
     ]
   ],
   "spawners": {

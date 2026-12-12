@@ -48,21 +48,34 @@ final class ImplantCommand {
         BodyHealth body = ExileBody.health(p);
         c.getSource().sendSuccess(() -> Component.translatable("exile_core.implant.list.header",
                 cfg.slots(d.loadout.frame()), Component.translatable(d.loadout.frame() ? "exile_core.implant.list.frame" : "exile_core.implant.list.no_frame")), false);
+        boolean any = false;
         for (BodyPart part : BodyPart.values()) {
-            for (Component line : entries(p, part, body, cfg)) c.getSource().sendSuccess(() -> line, false);
+            for (Component line : entries(p, part, body, cfg)) {
+                any = true;
+                c.getSource().sendSuccess(() -> line, false);
+            }
         }
-        if (d.loadout.isEmpty()) c.getSource().sendSuccess(() -> Component.translatable("exile_core.implant.list.none"), false);
+        if (!any) c.getSource().sendSuccess(() -> Component.translatable("exile_core.implant.list.none"), false);
         return 1;
     }
 
-    /** One line per implant in {@code part}: its slot, name and strength at the part's health. Empty when it has none. */
+    /**
+     * One line per implant in {@code part}: Core/adapter slots first, then CelesTech implants whose zone sits in
+     * {@code part} (#3389), each with its slot number, name and strength at the part's health. Empty when it has none.
+     */
     static List<Component> entries(ServerPlayer p, BodyPart part, BodyHealth body, ImplantConfig cfg) {
         List<String> items = Implants.data(p).loadout.at(part);
         int pct = (int) Math.round(cfg.strength(Implants.healthFraction(body, part)) * 100);
-        List<Component> out = new ArrayList<>(items.size());
-        for (int i = 0; i < items.size(); i++) {
-            Component name = BuiltInRegistries.ITEM.get(ResourceLocation.parse(items.get(i))).getDescription();
-            out.add(Component.translatable("exile_core.implant.list.entry", ExileBody.name(part), i + 1, name, pct));
+        List<CelestechImplants.Entry> celestech = CelestechImplants.installedIn(p, part);
+        List<Component> out = new ArrayList<>(items.size() + celestech.size());
+        int slot = 1;
+        for (String item : items) {
+            Component name = BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)).getDescription();
+            out.add(Component.translatable("exile_core.implant.list.entry", ExileBody.name(part), slot++, name, pct));
+        }
+        for (CelestechImplants.Entry e : celestech) {
+            int cePct = (int) Math.round(CelestechImplants.strength(body, e.zone()) * 100);
+            out.add(Component.translatable("exile_core.implant.list.entry", ExileBody.name(part), slot++, e.name(), cePct));
         }
         return out;
     }

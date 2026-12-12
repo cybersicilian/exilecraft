@@ -21,10 +21,10 @@
     "inner": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:calcite"
+        "Name": "exile_wilderness:opalised_bone"
       }
     },
-    "inner_chance": 0.1,
+    "inner_chance": 0.12,
     "site": "titan_bones"
   }
 }

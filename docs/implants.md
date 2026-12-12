@@ -66,14 +66,16 @@ They keep CelesTech's own recipes at its implant table (Acts 8-10) and its art.
 
 ## Player interface
 
-Use the item to fit it; use the frame to fit it (consumed, once). Take-off is the **implant mirror** (`exile_core:implant_mirror`,
-#2967), a standing mirror whose glass faces whoever places it: your reflection fills the glass the way the player model
-fills its skin (head the top quarter; arms, torso, arms across the middle three eighths; legs below; your right side
-on your right, `rules/implant/MirrorFace`). Use the glass on a part to read what is fitted there and its strength (action
-bar); sneak-use it, empty-handed, to take that part's last implant out into your inventory. Use the back or sides to
-list the whole body in chat. Nothing fitted there: the empty knock (`Why.EMPTY`). Recipe: sticks, a silver ingot (silver:
-mirrors and wards) and a glass pane; placeholder look (spruce and an iron plate) until #2071. The mirror lists Core's
-slots only: CelesTech's implants are read and taken off at CelesTech's own table.
+Use a non-CelesTech adapter implant item or the frame to fit it (the frame is consumed once: two more accessory-pool
+slots per `#2968`, plus an extra per-part adapter slot). The **implant mirror** (`exile_core:implant_mirror`,
+#2967) is a standing mirror whose glass faces whoever places it: your reflection fills the glass the way the player
+model fills its skin (head the top quarter; arms, torso, arms across the middle three eighths; legs below; your right
+side on your right, `rules/implant/MirrorFace`). Use the glass on a part to read what is fitted there — both
+CelesTech's implants mapped to that part and any Core adapter slot (`CelestechImplants.installedIn`) — and how well it
+works at that part's health (`Cue.read`). Sneak-use it, empty-handed, to take out a non-CelesTech adapter implant into
+your inventory; CelesTech's own implants are fitted and removed at CelesTech's implant table in a clean room. Use the
+back or sides to read the whole body (`Cue.read`). Nothing fitted there: the empty knock (`Why.EMPTY`). Recipe: sticks,
+a silver ingot (silver: mirrors and wards) and a glass pane; placeholder look (spruce and an iron plate) until #2071.
 
 Typed, the same two acts: `/exile implant list`, `/exile implant remove <part> [slot]` (slots count from 1; omitted =
 the last); both share `ImplantCommand.entries` and `takeOut` with the mirror. Messages are `exile_core.implant.*` lang

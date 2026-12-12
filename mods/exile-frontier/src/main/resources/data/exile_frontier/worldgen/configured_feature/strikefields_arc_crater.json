@@ -1,0 +1,55 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "bowl",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "height": 1,
+    "rim": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:tuff"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:oxidized_copper"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:black_stained_glass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:cyan_stained_glass"
+          }
+        }
+      ]
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:lightning_rod"
+      }
+    },
+    "dressing_chance": 0.2,
+    "inner_chance": 0.45
+  }
+}

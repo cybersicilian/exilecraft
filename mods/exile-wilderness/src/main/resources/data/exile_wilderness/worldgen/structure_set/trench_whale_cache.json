@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:trench_whale_cache",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 18,
+    "separation": 6,
+    "salt": 1710092463,
+    "globe": "minecraft:overworld"
+  }
+}

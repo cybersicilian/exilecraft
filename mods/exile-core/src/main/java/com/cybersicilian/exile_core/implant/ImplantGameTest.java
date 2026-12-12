@@ -100,6 +100,20 @@ public final class ImplantGameTest {
             helper.fail("Removing a servo did not drop its modifier");
             return;
         }
+        if (ImplantCommand.entries(p, BodyPart.RIGHT_ARM, ExileBody.health(p), ImplantSettings.rules()).size() != 2) {
+            helper.fail("Entries for RIGHT_ARM should list both installed servos");
+            return;
+        }
+        if (!CelestechImplants.inPart("CORTEZA", BodyPart.HEAD)
+                || !CelestechImplants.inPart("TORSO", BodyPart.TORSO)
+                || !CelestechImplants.inPart("BRAZOS", BodyPart.LEFT_ARM)
+                || !CelestechImplants.inPart("BRAZOS", BodyPart.RIGHT_ARM)
+                || !CelestechImplants.inPart("PIERNAS", BodyPart.LEFT_LEG)
+                || !CelestechImplants.inPart("ESQUELETO", BodyPart.TORSO)
+                || CelestechImplants.inPart("CORTEZA", BodyPart.TORSO)) {
+            helper.fail("CelesTech zone mapping to Core body parts broke");
+            return;
+        }
         Implants.remove(p, BodyPart.RIGHT_ARM, 0);
         if (grip(p) != 0 || !Implants.data(p).loadout().isEmpty()) {
             helper.fail("Modifiers remain after both servos were removed");
