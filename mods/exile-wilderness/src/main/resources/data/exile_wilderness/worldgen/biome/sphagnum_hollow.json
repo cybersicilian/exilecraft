@@ -9,6 +9,12 @@
     "water_fog_color": 329011,
     "grass_color": 6195790,
     "foliage_color": 5143108,
+    "particle": {
+      "options": {
+        "type": "minecraft:spore_blossom_air"
+      },
+      "probability": 0.0015
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,

@@ -53,6 +53,14 @@ AIR: dict[str, dict] = {
     "hedgerow_country": dust(0xFFF6F0, 0.5, 0.0015),    # hawthorn petals
     "hay_meads": dust(0xE9D58A, 0.5, 0.004),            # chaff and pollen over the tall grass
     "gall_oak_pasture": dust(0xE8E0A0, 0.4, 0.001),
+    "grove_of_einhar": dust(0xF0E6B0, 0.4, 0.0015),     # motes under the oak standards
+    # Sub-biomes laid inside their parents (ring_sub.py, #1670).
+    "bluebell_wood": dust(0x7F8FE0, 0.4, 0.0015),       # bluebell pollen in the shade
+    "wildflower_sward": dust(0xF2E6A0, 0.4, 0.002),
+    "berry_heath": dust(0xB48CC8, 0.4, 0.0015),
+    "burnt_wood": plain("white_ash", 0.006),            # ash still lifting off the burn
+    "windthrow": dust(0xC8B48C, 0.5, 0.0015),           # sawdust-dry splinters on the wind
+    "sphagnum_hollow": plain("spore_blossom_air", 0.0015),
     # The Settling.
     "blackmoss_fen": dust(0xFAFAF2, 0.6, 0.002),        # bog cotton
     "heathmoor": dust(0xB48CC8, 0.4, 0.002),            # heather pollen on the wind

@@ -7,6 +7,18 @@
     "sky_color": 7907327,
     "water_color": 4159204,
     "water_fog_color": 329011,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.784,
+          0.706,
+          0.549
+        ],
+        "scale": 0.5
+      },
+      "probability": 0.0015
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,

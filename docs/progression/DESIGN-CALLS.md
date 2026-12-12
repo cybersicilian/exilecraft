@@ -13180,3 +13180,7 @@ bosses with dens (`mire_ooze` -> Ooze Regent, `swarm_queen` -> Thrummother, `gle
 crowned regional den beasts (`brood_mother` -> crowned Splinter, `dread_stalker` -> crowned Slag Raider, `star_wyrm` ->
 crowned Sand Swimmer), each with a vanilla entity fallback. Living historical beasts spawn named at their lair delve
 (`DelveBeasts`) and raid player-near towns on-screen after the Wake (`RealmBeastRaids`); slain beasts stay dead.
+
+## Full biome audit: every biome scored (2026-12-12)
+
+Ian asked to audit every biome for structural, decorative and functional use (docs/biome-audit.md). Calls made: a biome counts as done when it has at least one structure, one feature or air, and one ore, plant or creature *of its own* (in few biomes of its dimension), measured by `tools/worldgen/biome_content`. Variety comes from two set pieces of different landform shapes plus one landmark per biome. Other mods' biomes (Terralith, vanilla) get theirs through generated overrides in datapacks/exile-world that only append (#3403). Broad everywhere modifiers are narrowed to fitting biomes (#3406).

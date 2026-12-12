@@ -87,3 +87,69 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 | `exile_wilderness:sky_fen` | The Welkin | thin | some | some | Was bland. Now moss-rimmed pools on the islands. |
 | `exile_scp:the_quiet` | Exile SCP | some | some | some | Not audited in depth: its own lane. |
 | `terramity:scorched_caves` | Terramity port | strong | some | some | Keep: igneostone and deltas. |
+
+# Full audit: every biome in the game (2026-12-12)
+
+Ian: "Audit all biomes in the game for content, including structural use, decorative use and functional use, and
+identify areas for improvement thereafter to add diversity of set pieces, and other components". The first pass above
+covered our own 66; this one covers all **348** biomes in the pack (vanilla, Terralith, BloomingNature, Spawn,
+Autumnity, Twilight Forest, the Undergarden, the Aether, Incendium, Nullscape, Deeper Darker, Alex's Caves, the Sift,
+Fossils Legacy, rocketnautics and the rest), read from a booted pack's jars and data packs plus this checkout's own
+biome files. Every biome's scores and what it has of its own are in [biome-audit-all.md](biome-audit-all.md); the
+tools are in `tools/worldgen/biome_content/` (re-run after content lands).
+
+- **Structural (S):** structures of its own, ones that start in at most twelve biomes of its dimension.
+- **Decorative (D):** features found in at most eight biomes of its dimension, plus particles or land sound.
+- **Functional (F):** ores and mobs of its own, by the same measure.
+
+"Of its own" is the point: a feature every forest has makes no forest worth finding. The measure can't see systems
+that read biomes without worldgen (Tide's catch tables, foraging, AmbientSounds), so F undercounts a little.
+
+## How many biomes are thin, by dimension
+
+| Dimension | Biomes | S thin | D thin | F thin | With air |
+|---|---|---|---|---|---|
+| Overworld (land, coast, sea) | 217 | 71 | 10 | 89 | 54 |
+| Twilight Forest | 22 | 5 | 6 | 13 | 7 |
+| Undergarden | 20 | 7 | 1 | 5 | 20 |
+| Overworld caves | 14 | 5 | 0 | 4 | 12 |
+| Nether | 13 | 0 | 1 | 0 | 13 |
+| The Sift | 11 | 4 | 2 | 10 | 11 |
+| Prehistoric (Fossils Legacy) | 10 | 10 | 2 | 2 | 0 |
+| End | 8 | 1 | 4 | 7 | 2 |
+| Moon | 7 | 5 | 4 | 5 | 0 |
+| Welkin | 5 | 2 | 1 | 2 | 5 |
+| Aether | 4 | 3 | 4 | 4 | 0 |
+| Otherside | 4 | 3 | 1 | 1 | 3 |
+| Act 10 Reaches | 4 | 4 | 2 | 0 | 4 |
+| Utility and single-biome worlds | 9 | 8 | 5 | 5 | 2 |
+
+The Nether (Incendium and its structure mods) is the model: every biome has structures, features and ores of its own.
+
+## What the audit found
+
+1. **Our own biomes have no structures of their own.** 36 Wilderness biomes score S=0: structure mods target
+   vanilla tags, so ours only get the broad ones. Each needs a landmark built on its verb (#3402).
+2. **Terralith and vanilla carry the overworld's bulk with no air and few things of their own.** 86 of Terralith's 95
+   and 40 of vanilla's 45 have no particles; 53 Terralith biomes have no ore, plant or mob of their own, and its
+   showpiece landforms (volcanic peaks, caldera, yellowstone, granite cliffs) have nothing on them (#3403).
+3. **The Aether's four biomes are one biome** at four tree densities (#3404).
+4. **The End and the Moon are thin** on decoration and give nothing of their own (#3405).
+5. **Everywhere modifiers flatten the map:** fairies, gnomes, lunar craters and life crystals are added to every
+   overworld biome, the Dissonance included (#3406).
+6. **Twilight Forest, the Sift, the Prehistoric biomes:** air and one thing each, or mark unreachable (#3407).
+7. Already open: Act 10 Reaches (#3392), the Welkin (#3393, its own thread), Sargasso and Trench (#3394), Verdigris
+   Wilds (#3395), boot and Lens tour of the first pass (#3396).
+
+## How to add variety: set pieces and other components
+
+- **Two set pieces and a landmark per biome.** A set piece is a data-only feature from the landform shapes we already
+  have (cone, bowl, shaft, boulders, log, vents, terraces, column, hedge, arch, ring, flowstone); a landmark is a
+  small structure through the landmark system. Pick the two set pieces from different shapes so no biome reads as one
+  repeated shape. `setpieces.py` is the table for ours; #3403 makes one for Terralith and vanilla.
+- **One component of its own per biome**, the functional half: a plant to forage, a stone or ore, a creature, a
+  catch. Each ties to a system we already have (rule: verbs, not numbers), as the thirteen in docs/biomes.md do.
+- **Air everywhere:** particles from one table per mod (`atmosphere.py` for ours, now 54 biomes including the six
+  sub-biomes and the Grove of Einhar).
+- **Gate the broad things** so a biome's absence of something is also part of its character (#3406).
+- **Re-score after each wave** with `tools/worldgen/biome_content`; a biome is done when S, D and F are all at least 1.
