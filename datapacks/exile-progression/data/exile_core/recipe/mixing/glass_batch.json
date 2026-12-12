@@ -1,5 +1,5 @@
 {
-  "_comment": "Glass chemistry (#984): the glass batch: sand fluxed with potash and stiffened with quicklime melts to more glass than sand alone in a kiln.",
+  "_comment": "Glass chemistry (#984, #3350): the glass batch: sand fluxed with potash or soda ash and stiffened with quicklime melts to more glass than sand alone in a kiln.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -21,9 +21,14 @@
     {
       "item": "minecraft:sand"
     },
-    {
-      "item": "chemlib:potassium_carbonate_dust"
-    },
+    [
+      {
+        "item": "chemlib:potassium_carbonate_dust"
+      },
+      {
+        "item": "chemlib:sodium_carbonate_dust"
+      }
+    ],
     {
       "item": "chemlib:calcium_oxide_dust"
     }

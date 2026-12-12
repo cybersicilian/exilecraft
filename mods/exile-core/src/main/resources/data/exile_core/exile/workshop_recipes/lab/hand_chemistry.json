@@ -24,6 +24,31 @@
     },
     "xp": 3
   },
+  "exile_core:lab/soda_ash": {
+    "_note": "Soda ash (sodium carbonate) leached from burned glasswort (#3350): a second flux for the glass batch beside potash (#984).",
+    "result": {
+      "item": "chemlib:sodium_carbonate_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "exile_wilderness:glasswort",
+        "count": 4
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 15,
+    "first_xp": 30,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 3
+  },
   "exile_core:lab/saltpeter": {
     "_note": "The nitre bed (#1651): rotted night soil's nitrates leached in the tub's water, potash added so potassium nitrate crystallises as the liquor dries over the fire. The pack's one saltpeter is ChemLib's (#c:dusts/saltpeter); Create's crushing of dirt (TFMG) is the Act 1 road.",
     "result": {

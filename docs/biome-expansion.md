@@ -186,7 +186,7 @@ biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese no
 | **Trench** | Deep sea | Deeper than deep ocean, floored with manganese nodules | Chemistry (manganese), abyssal fish | Manganese nodule |
 | **Vent Field** | Deep warm sea | Black smokers on the sea floor | Sulphides (sulphur, copper, zinc), vent critters | None (the fumarole vent, under water) |
 | **Sargasso** | Warm, still sea | Floating weed mats over deep water, eel nurseries | Fishing (eels), compost | Sargassum |
-| **Salt Marsh** | Temperate low coast | Creeks and glasswort; burned glasswort gives soda ash | Glass flux (chemistry), salt (#169) | Glasswort |
+| **Salt Marsh** | Temperate low coast | Creeks and glasswort; leached/burned glasswort gives soda ash | Glass flux (chemistry), salt (#169) | Glasswort (#3350, uncompiled) |
 | **Tidal Flats** | Temperate coast | Mud bared at low water, clams beneath | Clam digging (food), bait | None |
 | **Black Sand Coast** | Volcanic and cold coasts | Black sand panned/washed for iron sand | A second road to iron (rule 13), bloomery | Black sand (#3351, uncompiled) |
 

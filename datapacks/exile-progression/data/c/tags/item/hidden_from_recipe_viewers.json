@@ -13642,10 +13642,6 @@
       "required": false
     },
     {
-      "id": "chemlib:sodium_carbonate_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:sodium_chloride",
       "required": false
     },

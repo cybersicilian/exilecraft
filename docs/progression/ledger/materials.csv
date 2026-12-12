@@ -178,6 +178,8 @@ chemlib,chemlib:carbon_monoxide,,item,1,no recipe makes it in this pack,,,,hide,
 chemlib,chemlib:carbon_monoxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:potassium_carbonate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_carbonate_dust,,item,0,Leaching tub: wood ash in water over a fire (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Potash (#1120); soil K, glass flux, lye"
+chemlib,chemlib:sodium_carbonate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sodium_carbonate_dust,,item,0,Leaching tub: glasswort burned/leached in water over a fire (Chemist's lab; #3350),exile_core:leaching_tub,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Soda ash (#3350); flux for the glass batch alongside potash (#984)"
 chemlib,chemlib:potassium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_hydroxide_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_hydroxide_dust,,item,0,Leaching tub: potash and slaked lime in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,Lye (#1120); soap; canonical form (Almost Unified)
 chemlib,chemlib:potassium_nitrate,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_nitrate_dust,Chemist's Chart entry (#34) shows it by formula

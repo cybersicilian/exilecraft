@@ -2620,8 +2620,8 @@ false,
 false
 ],
 "chemlib:sodium_carbonate_dust": [
-false,
-false
+true,
+true
 ],
 "chemlib:sodium_chloride": [
 false,

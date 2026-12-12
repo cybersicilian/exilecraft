@@ -165,8 +165,8 @@ sea("sargasso", "Sargasso", "lukewarm_ocean", 0.8, 0.5, {"water": 0x3C8A6E, "wat
 # ---- Coast -----------------------------------------------------------------------------------------------------
 sea("salt_marsh", "Salt Marsh", "beach", 0.7, 0.8,
     {"grass_color": 0x8E9A55, "foliage_color": 0x7E8C48, "water": 0x4A6B5A, "water_fog": 0x12241C},
-    # Mud and cordgrass cut by creeks; glasswort, burned for soda ash, is #3350 (short grass stands in).
-    add={VEGETAL: [surface_patch("salt_marsh_grass", mix(short_grass=4, tall_grass=1, exile_wilderness__rush=1), 32, 4)],
+    # Mud and cordgrass cut by creeks, with glasswort for soda ash (#3350).
+    add={VEGETAL: [surface_patch("salt_marsh_grass", mix(exile_wilderness__glasswort=3, short_grass=2, tall_grass=1, exile_wilderness__rush=1), 32, 4)],
          TOP: [ground("salt_marsh_ground", "salt_marsh",
                       [layer(patches(1667, "mud", "grass_block", "mud", "coarse_dirt", "sand"), 1), layer("mud", (1, 2))])]},
     creatures=[mob("minecraft:frog", 4, 1, 3)],
