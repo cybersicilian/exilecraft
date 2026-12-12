@@ -31,8 +31,11 @@ public final class FarmPerks {
     public static final String SHAKE = "farming.shake_the_tree", BACKCROSS = "farming.backcross",
             HAND_POLLINATION = "farming.hand_pollination", TREE_SENSE = "farming.tree_sense",
             SEED_SAVING = "farming.seed_saving", COVER_CROPS = "farming.cover_crops",
-            MUTATION_SENSE = "farming.mutation_sense";
-    static final int CROWN = 5, CROWN_UP = 12, SHAKE_EVERY = 20, COVER_REACH = 32;
+            MUTATION_SENSE = "farming.mutation_sense", HOT_COMPOST = "farming.hot_compost",
+            SMUDGE_POTS = "farming.smudge_pots", SEED_VAULT = "farming.seed_vault";
+    static final String VAULTED_KEY = "exile_seed_vaulted";
+    static final int CROWN = 5, CROWN_UP = 12, SHAKE_EVERY = 20, COVER_REACH = 32,
+            COMPOST_RIM = 3, SMUDGE_REACH = 8;
     /** Nitrogen restored per growth step for a cover crop tended by a holder of {@link #COVER_CROPS}. */
     static final double COVER_NITROGEN_FLOOR = 0.05;
 
@@ -41,6 +44,103 @@ public final class FarmPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(FarmPerks::onStrike);
         NeoForge.EVENT_BUS.addListener(FarmPerks::onTouch);
+        NeoForge.EVENT_BUS.addListener(FarmPerks::onVaultSeeds);
+    }
+
+    /** Whether {@code seeds} were sealed in a Seed Vault ({@link #SEED_VAULT}) so they never spoil. */
+    public static boolean vaulted(net.minecraft.world.item.ItemStack seeds) {
+        return !seeds.isEmpty() && seeds.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.EMPTY).contains(VAULTED_KEY);
+    }
+
+    /**
+     * Hot Compost ({@code farming.hot_compost}, #1818): an active filled composter (level >= 4) within
+     * {@value #COMPOST_RIM} blocks of a formed greenhouse warms the house when tended by a Hot Compost farmer.
+     */
+    public static boolean hotCompostNear(ServerLevel level, net.minecraft.world.level.levelgen.structure.BoundingBox beds) {
+        if (!hasOnlineFarmer(level, HOT_COMPOST)) return false;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int x = beds.minX() - COMPOST_RIM; x <= beds.maxX() + COMPOST_RIM; x++) {
+            for (int y = beds.minY() - 1; y <= beds.maxY() + 1; y++) {
+                for (int z = beds.minZ() - COMPOST_RIM; z <= beds.maxZ() + COMPOST_RIM; z++) {
+                    m.set(x, y, z);
+                    if (!level.isLoaded(m)) continue;
+                    BlockState s = level.getBlockState(m);
+                    if (s.is(net.minecraft.world.level.block.Blocks.COMPOSTER)
+                            && s.getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL) >= 4) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Smudge Pots ({@code farming.smudge_pots}, #1818): a lit campfire or heated cauldron within
+     * {@value #SMUDGE_REACH} blocks shelters crops and fruit trees out of season when tended by a Smudge Pots farmer.
+     */
+    public static boolean smudgePotNear(ServerLevel level, BlockPos pos) {
+        if (!hasOnlineFarmer(level, SMUDGE_POTS)) return false;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -SMUDGE_REACH; dx <= SMUDGE_REACH; dx++) {
+            for (int dy = -2; dy <= 2; dy++) {
+                for (int dz = -SMUDGE_REACH; dz <= SMUDGE_REACH; dz++) {
+                    m.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
+                    if (!level.isLoaded(m)) continue;
+                    BlockState s = level.getBlockState(m);
+                    if (s.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock
+                            && s.hasProperty(net.minecraft.world.level.block.CampfireBlock.LIT)
+                            && s.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) {
+                        return true;
+                    }
+                    if (s.getBlock() instanceof com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock
+                            && com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock.heated(level, m)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasOnlineFarmer(ServerLevel level, String perk) {
+        for (ServerPlayer p : level.players()) {
+            if (NicheActs.real(p) && ExileSkills.has(p, perk)) return true;
+        }
+        return false;
+    }
+
+    /** Seed Vault: sneak-use seeds on a barrel or chest to seal them against spoilage and keep their line. */
+    private static void onVaultSeeds(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
+                || !p.isSecondaryUseActive() || !NicheActs.real(p) || !ExileSkills.has(p, SEED_VAULT)) return;
+        net.minecraft.world.item.ItemStack held = p.getMainHandItem();
+        if (!isSeed(held)) return;
+        Block b = e.getLevel().getBlockState(e.getPos()).getBlock();
+        if (b != net.minecraft.world.level.block.Blocks.BARREL && b != net.minecraft.world.level.block.Blocks.CHEST) return;
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        if (vaulted(held)) {
+            Cue.no(p, e.getPos(), Why.DONE);
+            return;
+        }
+        long today = com.cybersicilian.exile_core.food.FoodStacks.today(p.level());
+        held.set(com.cybersicilian.exile_core.food.ExileFood.STAMP.get(),
+                new com.cybersicilian.exile_core.food.FoodStamp(today, 0, 0, 999f, 999f, false));
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                held, tag -> tag.putBoolean(VAULTED_KEY, true));
+        com.cybersicilian.exile_core.data.ExileXp.awardFirst(p, com.cybersicilian.exile.rules.Skill.FARMING, 4.0,
+                "seed_vault:" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()));
+        Cue.done(p.serverLevel(), e.getPos());
+        p.level().playSound(null, e.getPos(), SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.7F, 1.2F);
+    }
+
+    static boolean isSeed(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.is(net.neoforged.neoforge.common.Tags.Items.SEEDS)) return true;
+        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        return path.endsWith("_seeds") || path.endsWith("_seed");
     }
 
     /**

@@ -1,0 +1,44 @@
+{
+  "_comment": "Shardling bands from the Dissonance (#557 / #2182; docs/invasions-and-defense.md): a town near #exile_core:is_dissonance draws nightly shardling and brood climber detachments from Act 2 onward.",
+  "name": "Shard Brood",
+  "requires": [
+    "exile_frontier"
+  ],
+  "min_pollution": 0,
+  "target": "centre",
+  "biomes": [
+    "#exile_core:is_dissonance"
+  ],
+  "leader": [
+    {
+      "entity": "exile_frontier:shardling",
+      "act": 2
+    }
+  ],
+  "roles": {
+    "melee": [
+      {
+        "entity": "exile_frontier:shardling",
+        "act": 2
+      },
+      {
+        "entity": "minecraft:cave_spider",
+        "act": 2
+      }
+    ],
+    "climber": [
+      {
+        "entity": "exile_frontier:shardling",
+        "act": 2
+      },
+      {
+        "entity": "minecraft:spider",
+        "act": 2
+      },
+      {
+        "entity": "minecraft:cave_spider",
+        "act": 2
+      }
+    ]
+  }
+}

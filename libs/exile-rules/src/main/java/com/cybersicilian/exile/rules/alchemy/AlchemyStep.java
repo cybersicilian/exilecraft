@@ -16,8 +16,18 @@ public sealed interface AlchemyStep {
         public String encode() { return "add:" + ingredient + ":" + num(grind); }
     }
 
+    /** Distilled essence (#1819, alchemy.essences): moves straight along the ingredient's net vector without side drift. */
+    record AddEssence(String ingredient) implements AlchemyStep {
+        public String encode() { return "essence:" + ingredient; }
+    }
+
     record Stir(double distance) implements AlchemyStep {
         public String encode() { return "stir:" + num(distance); }
+    }
+
+    /** Counter-stir (#1819, alchemy.counter_stir): stirs along the queued path's reversed legs. */
+    record CounterStir(double distance) implements AlchemyStep {
+        public String encode() { return "counter_stir:" + num(distance); }
     }
 
     record Ladle() implements AlchemyStep {
@@ -42,6 +52,8 @@ public sealed interface AlchemyStep {
         if (t.equals("ladle")) return new Ladle();
         if (t.equals("heat")) return new Heat();
         if (t.startsWith("stir:")) return new Stir(Double.parseDouble(t.substring(5)));
+        if (t.startsWith("counter_stir:")) return new CounterStir(Double.parseDouble(t.substring(13)));
+        if (t.startsWith("essence:")) return new AddEssence(t.substring(8));
         if (t.startsWith("add:") || t.startsWith("salt:")) {
             int first = t.indexOf(':');
             int last = t.lastIndexOf(':');

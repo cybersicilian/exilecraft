@@ -184,11 +184,38 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         return null;
     }
 
+    /** Adds a distilled essence ({@code alchemy.essences}, #1819): straight-line displacement with no side drift. */
+    public Component addEssence(ServerPlayer player, AlchemyTables.Ingredient ing) {
+        Component b = blocked();
+        if (b != null) return b;
+        AlchemyCauldron c = steer(player);
+        if (c == null) return Component.translatable("exile_core.alchemy.no_base");
+        c.addEssence(ing.rules());
+        if (ing.rules().element() != null) AlchemyEffects.data(player).elements().add(ing.rules().element());
+        changed();
+        return null;
+    }
+
     public Component stir(ServerPlayer player) {
         Component b = blocked();
         if (b != null) return b;
         AlchemyCauldron c = steer(player);
         AlchemyCauldron.StirOutcome out = c.stir();
+        changed();
+        return switch (out) {
+            case NO_PATH -> Component.translatable("exile_core.alchemy.no_path");
+            case AT_EDGE -> Component.translatable("exile_core.alchemy.at_edge");
+            case SLUDGE -> Component.translatable("exile_core.alchemy.curdled");
+            case MOVED -> null;
+        };
+    }
+
+    /** Reverse-stirs along the queued path ({@code alchemy.counter_stir}, #1819). */
+    public Component counterStir(ServerPlayer player) {
+        Component b = blocked();
+        if (b != null) return b;
+        AlchemyCauldron c = steer(player);
+        AlchemyCauldron.StirOutcome out = c.counterStir();
         changed();
         return switch (out) {
             case NO_PATH -> Component.translatable("exile_core.alchemy.no_path");

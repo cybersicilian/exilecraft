@@ -1,0 +1,149 @@
+{
+  "_comment": "The Last Muster (invasion 13, Act 10-11, #557; docs/invasions-and-defense.md row 13): after the Selenarch falls on the road to the Dark Realm, the Hollowed commit every role at once — breachers, climbers, sappers, fliers, casters and ravagers. Returns until the Hollow Star falls, when the creed breaks and every Hollowed invasion ends for good.",
+  "name": "The Last Muster",
+  "unlock": "boss/selenarch",
+  "ends": "boss/hollow_star",
+  "when": "night",
+  "target": "centre",
+  "variant": "starborn",
+  "min_tier": 0,
+  "chance": 0.16,
+  "cooldown_days": 8,
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "minecraft:pillager",
+          "count": 5,
+          "points": 2
+        },
+        {
+          "entity": "minecraft:vindicator",
+          "count": 4,
+          "points": 2,
+          "role": "breacher"
+        },
+        {
+          "entity": "minecraft:spider",
+          "count": 3,
+          "points": 2,
+          "role": "climber"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "minecraft:vindicator",
+          "count": 4,
+          "points": 2,
+          "role": "breacher"
+        },
+        {
+          "entity": "minecraft:creeper",
+          "count": 3,
+          "points": 3,
+          "role": "sapper"
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 3,
+          "points": 3,
+          "role": "flier"
+        },
+        {
+          "entity": "irons_artifice:illificer",
+          "count": 2,
+          "points": 3
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "irons_spellbooks:magehunter_vindicator",
+          "count": 4,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "minecraft:creeper",
+          "count": 3,
+          "points": 3,
+          "role": "sapper"
+        },
+        {
+          "entity": "minecraft:evoker",
+          "count": 2,
+          "points": 5
+        },
+        {
+          "entity": "minecraft:ravager",
+          "count": 1,
+          "points": 8,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "irons_spellbooks:magehunter_vindicator",
+          "count": 4,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 4,
+          "points": 3,
+          "role": "flier"
+        },
+        {
+          "entity": "irons_spellbooks:archevoker",
+          "count": 2,
+          "points": 6
+        },
+        {
+          "entity": "minecraft:ravager",
+          "count": 2,
+          "points": 8,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "minecraft:vindicator",
+          "count": 5,
+          "points": 2,
+          "role": "breacher"
+        },
+        {
+          "entity": "minecraft:creeper",
+          "count": 4,
+          "points": 3,
+          "role": "sapper"
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 4,
+          "points": 3,
+          "role": "flier"
+        },
+        {
+          "entity": "irons_spellbooks:archevoker",
+          "count": 2,
+          "points": 6
+        },
+        {
+          "entity": "minecraft:ravager",
+          "count": 3,
+          "points": 8,
+          "role": "breacher"
+        }
+      ]
+    }
+  ]
+}

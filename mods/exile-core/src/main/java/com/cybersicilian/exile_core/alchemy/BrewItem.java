@@ -124,6 +124,7 @@ public class BrewItem extends Item {
         if (!level.isClientSide()) {
             AlchemyEffects.apply(entity, brew, false);
             if (brew.stats().shared()) AlchemyEffects.share(entity, brew);
+            AlchemyPerks.applyCaskSide(entity, stack);
         }
         level.playSound(null, entity.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.0f);
         if (kind == BrewKind.FLASK) {
@@ -223,6 +224,10 @@ public class BrewItem extends Item {
         }
         for (String f : brew.finishes()) {
             lines.add(Component.translatable("exile_core.alchemy.finish." + f).withStyle(ChatFormatting.DARK_AQUA));
+        }
+        String caskSide = AlchemyPerks.caskSide(stack);
+        if (!caskSide.isEmpty()) {
+            lines.add(Component.translatable("exile_core.alchemy.cask_side." + caskSide).withStyle(ChatFormatting.GOLD));
         }
     }
 

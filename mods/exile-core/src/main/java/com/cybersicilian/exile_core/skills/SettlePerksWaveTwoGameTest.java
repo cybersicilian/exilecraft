@@ -58,4 +58,28 @@ public final class SettlePerksWaveTwoGameTest {
         h.assertTrue(boosted.nitrogen() >= 0.08 - 1e-6, "Cover Crops should double legume nitrogen replenishment");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void miningForagingAndFarmingWaveTwoPerks(GameTestHelper h) {
+        ItemStack helmet = new ItemStack(Items.IRON_HELMET);
+        h.assertFalse(MiningPerks.hasLamp(helmet), "Fresh helmet has no lamp");
+        h.assertTrue(!MiningPerks.oreGrade(new ItemStack(Items.RAW_IRON)).isEmpty(), "Assayer produces a grade string");
+
+        ItemStack bark = ForagePerks.makeTanBark();
+        h.assertTrue(ForagePerks.isTanBark(bark), "Tan Bark bundle should be recognized as tanning bark");
+        h.assertTrue(ForagePerks.isWildFibre(new ItemStack(Items.SUGAR_CANE)), "Sugar cane counts as wild fibre");
+
+        BlockPos flower = new BlockPos(3, 2, 3);
+        h.setBlock(flower, Blocks.LILY_OF_THE_VALLEY);
+        BlockPos found = ForagePerks.findRarestHerb(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)));
+        h.assertTrue(h.absolutePos(flower).equals(found), "Rare Find should locate the lily of the valley");
+
+        h.assertFalse(FarmPerks.vaulted(new ItemStack(Items.WHEAT_SEEDS)), "Unvaulted seeds are not vaulted");
+        ServerPlayer smudgeFarmer = FishingPerksGameTest.angler(h, "smudge_farmer", FarmPerks.SMUDGE_POTS);
+        BlockPos pot = new BlockPos(2, 2, 2);
+        h.setBlock(pot, Blocks.CAMPFIRE);
+        h.assertTrue(FarmPerks.smudgePotNear(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 2))),
+                "Lit campfire within 8 blocks should shelter crops for Smudge Pots");
+        h.succeed();
+    }
 }

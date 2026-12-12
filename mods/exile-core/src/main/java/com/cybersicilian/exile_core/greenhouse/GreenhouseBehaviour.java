@@ -144,7 +144,8 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
 
     /** The climate a house holds at {@code pos} now. */
     static RoomClimate.Reading held(ServerLevel level, GreenhouseIndex.House h, BlockPos pos) {
-        boolean lit = level.getGameTime() < h.burnsUntil();
+        boolean lit = level.getGameTime() < h.burnsUntil()
+                || com.cybersicilian.exile_core.skills.FarmPerks.hotCompostNear(level, h.beds());
         return Greenhouse.hold(RoomClimates.outdoor(level, pos), lit, ventOpen(level, h), RoomClimates.sunNow(level, pos));
     }
 

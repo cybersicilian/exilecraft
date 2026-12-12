@@ -38,7 +38,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * perk_status/deferred.json.
  */
 public final class HelmPerks {
-    public static final String STEADY_DECK = "helm.steady_deck", MAN_OVERBOARD = "helm.man_overboard", DARK_RUNNING = "helm.dark_running";
+    public static final String STEADY_DECK = "helm.steady_deck", MAN_OVERBOARD = "helm.man_overboard",
+            DARK_RUNNING = "helm.dark_running", ICE_RUN = "helm.ice_run", HARD_ABOUT = "helm.hard_about";
     static final int EVERY = 10;
     static final double DARK_SIGHT = 32, HAUL = 0.6;
 
@@ -59,9 +60,20 @@ public final class HelmPerks {
         return path.contains("boat") || path.contains("ship");
     }
 
-    /** Steady Deck: nausea and any seasickness come off while aboard. */
+    /** Steady Deck (nausea/seasickness), Ice Run (sharp boat carving on ice), Hard About (pivot on the spot). */
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % EVERY != 0 || !aboard(p) || !ExileSkills.has(p, STEADY_DECK)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !aboard(p)) return;
+        Entity vessel = p.getVehicle();
+        if (vessel != null && vessel.getControllingPassenger() == p && NicheActs.real(p)) {
+            if (vessel instanceof Boat boat && p.level().getBlockState(boat.blockPosition().below()).is(net.minecraft.tags.BlockTags.ICE)
+                    && ExileSkills.has(p, ICE_RUN)) {
+                carveIce(boat);
+            }
+            if (p.isShiftKeyDown() && vessel.getDeltaMovement().horizontalDistance() < 0.15 && ExileSkills.has(p, HARD_ABOUT)) {
+                hardAbout(vessel, p);
+            }
+        }
+        if (p.tickCount % EVERY != 0 || !ExileSkills.has(p, STEADY_DECK)) return;
         List<MobEffectInstance> off = new ArrayList<>();
         for (MobEffectInstance fx : p.getActiveEffects()) {
             if (fx.is(MobEffects.CONFUSION) || fx.getEffect().unwrapKey().map(k -> k.location().getPath().contains("seasick")).orElse(false)) {
@@ -69,6 +81,27 @@ public final class HelmPerks {
             }
         }
         for (MobEffectInstance fx : off) p.removeEffect(fx.getEffect());
+    }
+
+    /** Ice Run: aligns boat horizontal drift along its forward heading so it turns sharply on ice. */
+    static void carveIce(Boat boat) {
+        Vec3 vel = boat.getDeltaMovement();
+        double speed = Math.hypot(vel.x, vel.z);
+        if (speed < 0.05) return;
+        float rad = boat.getYRot() * ((float) Math.PI / 180F);
+        double fx = -Math.sin(rad), fz = Math.cos(rad);
+        boat.setDeltaMovement(fx * speed, vel.y, fz * speed);
+        boat.hurtMarked = true;
+    }
+
+    /** Hard About: pivots a stationary boat/ship smoothly toward the helmsman's look yaw without drifting. */
+    static void hardAbout(Entity vessel, ServerPlayer helm) {
+        float diff = net.minecraft.util.Mth.wrapDegrees(helm.getYRot() - vessel.getYRot());
+        if (Math.abs(diff) < 2F) return;
+        float step = net.minecraft.util.Mth.clamp(diff, -12F, 12F);
+        vessel.setYRot(vessel.getYRot() + step);
+        vessel.setDeltaMovement(0, vessel.getDeltaMovement().y, 0);
+        vessel.hurtMarked = true;
     }
 
     /** Man Overboard: a lead thrown from aboard to a player in the water. */

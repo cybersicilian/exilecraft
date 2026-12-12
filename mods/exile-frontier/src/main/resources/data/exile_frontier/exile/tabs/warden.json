@@ -60,7 +60,8 @@
     "exile_frontier:warden/route_warden",
     "exile_frontier:warden/route_far_zones",
     "exile_frontier:warden/route_delver",
-    "exile_frontier:warden/long_toll"
+    "exile_frontier:warden/long_toll",
+    "exile_frontier:warden/the_hush"
   ],
   "required": [
     "exile_frontier:warden/excavator",

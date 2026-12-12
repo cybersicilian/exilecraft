@@ -37,16 +37,18 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * </ul>
  */
 public final class MovePerks {
-    public static final String POUNCE = "jumping.pounce", BOUNCE = "jumping.bounce", BARGE = "sprinting.barge",
-            DUST = "sprinting.kick_up_dust", DISTRACTION = "running_away.distraction",
-            TRAIL_COLD = "getting_lost.trail_gone_cold";
+    public static final String POUNCE = "jumping.pounce", BOUNCE = "jumping.bounce",
+            LEDGE_VAULT = "jumping.ledge_vault", WALL_KICK = "jumping.wall_kick",
+            BARGE = "sprinting.barge", DUST = "sprinting.kick_up_dust", CORNER = "sprinting.corner",
+            LEDGE_CATCH = "agility.ledge_catch", WINDRUNNER = "agility.windrunner",
+            DISTRACTION = "running_away.distraction", TRAIL_COLD = "getting_lost.trail_gone_cold";
     /** A drop this long or more onto a creature counts as landing on it. */
     static final float DROP = 1.5F;
     /** How far the perks reach for the creatures that chase you. */
     static final double CHASERS = 24;
-    static final String BARGED = "exile_barged";
+    static final String BARGED = "exile_barged", KICK_AT = "exile_wall_kick_at";
 
-    private record Gait(boolean sprinting, boolean wet) {}
+    private record Gait(boolean sprinting, boolean wet, float yaw) {}
 
     private static final Map<UUID, Gait> GAIT = new ConcurrentHashMap<>();
 
@@ -85,8 +87,8 @@ public final class MovePerks {
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        Gait was = GAIT.getOrDefault(p.getUUID(), new Gait(false, false));
-        Gait now = new Gait(p.isSprinting(), p.isInWater());
+        Gait was = GAIT.getOrDefault(p.getUUID(), new Gait(false, false, p.getYRot()));
+        Gait now = new Gait(p.isSprinting(), p.isInWater(), p.getYRot());
         GAIT.put(p.getUUID(), now);
         if (now.sprinting() && !was.sprinting() && ExileSkills.has(p, DUST)) {
             Vec3 facing = p.getLookAngle().multiply(1, 0, 1);
@@ -99,6 +101,74 @@ public final class MovePerks {
             chasers(p).stream().filter(m -> !m.getType().is(Tags.EntityTypes.BOSSES)).forEach(m -> m.setTarget(null));
         }
         if (now.sprinting() && ExileSkills.has(p, BARGE)) barge(p);
+        if (now.sprinting() && p.onGround() && ExileSkills.has(p, CORNER)) corner(p, was.yaw(), now.yaw());
+        if (!p.onGround() && !p.isInWater()) {
+            if (ExileSkills.has(p, LEDGE_VAULT) && tryLedgeVault(p)) return;
+            if (ExileSkills.has(p, LEDGE_CATCH) && tryLedgeCatch(p)) return;
+            if (ExileSkills.has(p, WALL_KICK)) tryWallKick(p);
+        }
+    }
+
+    /** Corner: sharp turns while sprinting redirect horizontal momentum along the new heading without losing speed. */
+    static boolean corner(ServerPlayer p, float prevYaw, float curYaw) {
+        float diff = Math.abs(net.minecraft.util.Mth.wrapDegrees(curYaw - prevYaw));
+        if (diff < 25F) return false;
+        Vec3 vel = p.getDeltaMovement();
+        double speed = Math.hypot(vel.x, vel.z);
+        if (speed < 0.12) return false;
+        Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
+        if (dir.lengthSqr() < 1e-4) return false;
+        Vec3 norm = dir.normalize();
+        p.setDeltaMovement(norm.x * speed, vel.y, norm.z * speed);
+        p.hurtMarked = true;
+        return true;
+    }
+
+    /** Ledge Vault: jump into a 1-block ledge with open headroom and pull cleanly onto it. */
+    static boolean tryLedgeVault(ServerPlayer p) {
+        Vec3 vel = p.getDeltaMovement();
+        if (!p.horizontalCollision || vel.y < -0.15) return false;
+        net.minecraft.core.Direction facing = p.getDirection();
+        net.minecraft.core.BlockPos ledge = p.blockPosition().relative(facing);
+        if (!p.level().getBlockState(ledge).blocksMotion()) return false;
+        if (p.level().getBlockState(ledge.above()).blocksMotion() || p.level().getBlockState(ledge.above(2)).blocksMotion()) return false;
+        p.setDeltaMovement(facing.getStepX() * 0.28, 0.48, facing.getStepZ() * 0.28);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        p.level().playSound(null, p.blockPosition(), SoundEvents.WOOL_STEP, SoundSource.PLAYERS, 0.6F, 1.2F);
+        return true;
+    }
+
+    /** Ledge Catch: falling past an open ledge grabs it and arrests the fall. */
+    static boolean tryLedgeCatch(ServerPlayer p) {
+        Vec3 vel = p.getDeltaMovement();
+        if (vel.y >= -0.25 || p.fallDistance < 2.0F) return false;
+        net.minecraft.core.Direction facing = p.getDirection();
+        net.minecraft.core.BlockPos ledge = p.blockPosition().relative(facing);
+        if (!p.level().getBlockState(ledge).blocksMotion()) return false;
+        if (p.level().getBlockState(ledge.above()).blocksMotion() || p.level().getBlockState(ledge.above(2)).blocksMotion()) return false;
+        p.setDeltaMovement(facing.getStepX() * 0.15, 0.36, facing.getStepZ() * 0.15);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        p.level().playSound(null, p.blockPosition(), SoundEvents.LADDER_STEP, SoundSource.PLAYERS, 0.7F, 0.9F);
+        return true;
+    }
+
+    /** Wall Kick: while airborne against a tall wall, crouch-kick cleanly away and upward (10-tick cooldown). */
+    static boolean tryWallKick(ServerPlayer p) {
+        if (!p.horizontalCollision || !p.isCrouching()) return false;
+        long now = p.level().getGameTime();
+        if (now - p.getPersistentData().getLong(KICK_AT) < 10) return false;
+        net.minecraft.core.Direction facing = p.getDirection();
+        net.minecraft.core.BlockPos wall = p.blockPosition().relative(facing);
+        if (!p.level().getBlockState(wall).blocksMotion() || !p.level().getBlockState(wall.above()).blocksMotion()) return false;
+        p.getPersistentData().putLong(KICK_AT, now);
+        p.setDeltaMovement(-facing.getStepX() * 0.42, 0.52, -facing.getStepZ() * 0.42);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        p.serverLevel().sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.3, p.getZ(), 4, 0.15, 0.15, 0.15, 0.02);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 0.5F, 1.3F);
+        return true;
     }
 
     private static void barge(ServerPlayer p) {

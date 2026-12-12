@@ -481,6 +481,23 @@
         }
       ]
     },
+    "starfall_muster": {
+      "pillar": "fight",
+      "parent": "dragon_falls",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:crossbow",
+      "title": "The Starfall Muster",
+      "description": "With the Seal broken, the Hollowed return under the Starborn banner with siege casters and heavy beasts. Hold the town until the night breaks.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:starfall_muster",
+          "say": "Repel the Starfall Muster"
+        }
+      ]
+    },
     "starwake": {
       "pillar": "explore",
       "parent": "dragon_falls",

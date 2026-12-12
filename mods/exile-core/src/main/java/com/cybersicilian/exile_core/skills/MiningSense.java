@@ -48,12 +48,12 @@ import org.joml.Vector3f;
  * </ul>
  */
 public final class MiningSense {
-    public static final String FLOAT = "mining.float", CAVE_SENSE = "mining.cave_sense";
+    public static final String FLOAT = "mining.float", CAVE_SENSE = "mining.cave_sense", GAS_NOSE = "mining.gas_nose";
     static final TagKey<Item> LOOSE_ROCKS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("exile_tinkers", "loose_rocks"));
     /** Float: the most ores shown, and the least time between two readings. */
     static final int FLOAT_SHOWN = 8, FLOAT_EVERY = 20;
     /** Cave Sense: reach, the lattice step it samples, the nearest pocket counted, pockets pinged, their spacing, rays cast. */
-    static final int REACH = 16, STEP = 3, NEAREST = 3, MOST = 4, APART = 6, RAYS = 48, EVERY = 60;
+    static final int REACH = 16, STEP = 3, NEAREST = 3, MOST = 4, APART = 6, RAYS = 48, EVERY = 60, GAS_EVERY = 40;
     private static final DustParticleOptions ECHO = new DustParticleOptions(new Vector3f(0.55F, 0.75F, 0.95F), 1.2F);
     private static final Map<Player, Long> LAST_FLOAT = new WeakHashMap<>();
 
@@ -106,9 +106,42 @@ public final class MiningSense {
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % EVERY != 50 % EVERY || !p.isAlive() || !NicheActs.real(p)
-                || !ExileSkills.has(p, CAVE_SENSE)) return;
-        caveSense(p);
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || !NicheActs.real(p)) return;
+        if (p.tickCount % EVERY == 50 % EVERY && ExileSkills.has(p, CAVE_SENSE)) {
+            caveSense(p);
+        }
+        if (p.tickCount % GAS_EVERY == 15 && ExileSkills.has(p, GAS_NOSE)) {
+            gasNose(p);
+        }
+    }
+
+    /**
+     * Gas Nose ({@code mining.gas_nose}, #1818): sniffs DeepMine firedamp and blackdamp pockets in this and adjacent
+     * underground sections, warning diegetically with a hiss, warning smoke, and heat gauge before a flame lights it.
+     */
+    static boolean gasNose(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        BlockPos at = p.blockPosition();
+        if (level.canSeeSky(at)) return false;
+        com.cybersicilian.exile_core.mine.GasPockets gas = com.cybersicilian.exile_core.mine.GasPockets.get(level);
+        double worst = 0;
+        BlockPos source = null;
+        for (BlockPos probe : new BlockPos[] {at, at.offset(16, 0, 0), at.offset(-16, 0, 0),
+                at.offset(0, 0, 16), at.offset(0, 0, -16)}) {
+            com.cybersicilian.exile.rules.world.MineAir.Pocket pocket = gas.at(level, probe);
+            double danger = Math.max(pocket.methane(), pocket.blackdamp());
+            if (danger > worst) {
+                worst = danger;
+                source = probe;
+            }
+        }
+        if (worst <= 0.1 || source == null) return false;
+        Vec3 dir = Vec3.atCenterOf(source).subtract(p.getEyePosition());
+        Vec3 show = dir.lengthSqr() > 1.0 ? p.getEyePosition().add(dir.normalize().scale(2.5)) : p.getEyePosition().add(0, 0.3, 0);
+        level.sendParticles(p, net.minecraft.core.particles.ParticleTypes.SNEEZE, true, show.x, show.y, show.z, 5, 0.25, 0.15, 0.25, 0.01);
+        p.playNotifySound(SoundEvents.PUFFERFISH_BLOW_OUT, SoundSource.PLAYERS, 0.5F, 1.5F);
+        Cue.glance(p, at, Cue.Gauge.HEAT, Math.min(1.0, worst));
+        return true;
     }
 
     /** Cave Sense: hidden pockets ping from where they lie; the rock face between you and each glints. */
