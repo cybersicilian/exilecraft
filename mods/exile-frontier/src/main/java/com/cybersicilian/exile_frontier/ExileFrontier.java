@@ -88,6 +88,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.reach.BrokenWorldGameTest.class); // Act 10 broken world (#2379)
             e.register(com.cybersicilian.exile_frontier.starwake.StarwakeSpreadGameTest.class); // Act 8 Starwake overwrite (#2288)
             e.register(com.cybersicilian.exile_frontier.boss.RecurrenceRewardGameTest.class); // Recurrence Infinity Ingot drop (#3246)
+            e.register(com.cybersicilian.exile_frontier.world.RoadEliteGameTest.class); // Via Romana night road elites (#3378)
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
@@ -104,6 +105,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.SealedGateLock.class); // End frames wait for the gate's guardian (#1543)
         NeoForge.EVENT_BUS.register(CutDrops.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.VerdigrisScrape.class); // scrape verdigris off the Wilds' patina boulders (#3395)
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.RoadElitePatrols.class); // night elites on Via Romana (#3378)
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.RegentCourt.class); // the Regent's Forge on the Nether's axis (#1594)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);

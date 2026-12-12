@@ -3513,5 +3513,6 @@
   "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither",
   "exile_frontier.adv.wither.smog_night": "Smog Night",
   "exile_frontier.adv.wither.smog_night.desc": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
-  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night"
+  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night",
+  "exile_frontier.road_elite.name": "Hollowed Outrider"
 }
