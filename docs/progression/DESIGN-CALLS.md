@@ -13351,9 +13351,8 @@ The health lane turned CI green again after the afternoon's landings, with these
 3. **Act 8 and 9 rifts are brief** (a `brief` blockstate): Act 8, the End's outer islands (past 1,000 blocks) once the
    Dragon has fallen, 1 in 60 a minute; Act 9, the overworld at night with the Dragon down and the Selenarch standing,
    1 in 90 a minute. They close on 1 in 6 random ticks (minutes), can't be anchored and don't lift the ground.
-4. **The drift (Act 10 rifts only)**: a random tick may lift one loose surface block (`#exile_frontier:rift_drifts`:
-   sand, gravel, dirt) within 6 blocks as a weightless falling block, rising 3 blocks and hanging, at most 6 a rift;
-   it falls home the tick its rift is gone. Drawn as vanilla's falling block until the look pass.
+4. **The drift and the overworld's Draw are Antigravity's** `BrokenWorldGravity` (0fcfc71f, #2379); the space lane's
+   own `RiftDrift` was removed (b38b5a01) so nothing is lifted twice. `RiftBlock` sounds the Draw only in the End.
 5. **The catch-up (`reach/RiftCatchUp`)**: a player coming back to an Act 10 world is owed the rifts that would
    have opened round them while away (1 in 30 a minute, the eruption rate), **at most 3**, counted on the wall clock
    between logging out and in (a single-player world's own clock stops while nobody plays). They open one every

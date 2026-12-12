@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A raw rift (#2377; docs/progression/eldritch-end.md § The rift): a tear in the air that leads to one Reach, the one
  * whose tag {@code #exile_frontier:rifts/<reach>} holds the block. It has no body (nothing collides with it) and cannot
  * be broken. While open, each random tick it <b>spills</b> its matter onto the natural ground round it
- * ({@link #spill}), sounds the Draw; the ground's drift round it is {@link BrokenWorldGravity}'s (#2379). It closes
+ * ({@link #spill}), sounds the Draw (in the End; the overworld's is {@link BrokenWorldGravity}'s); the ground's drift round it is {@link BrokenWorldGravity}'s (#2379). It closes
  * when <b>sealed</b> (an item in {@code #exile_frontier:rift_seals} used on it, a stand-in for each act's own verb) or on
  * its own; either way its matter round it turns to inert <b>scar</b> ({@link #close}).
  *
@@ -88,7 +88,9 @@ public class RiftBlock extends Block {
             return;
         }
         spill(level, pos, random);
-        level.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, 0.8f, 0.5f);   // the Draw, until music.md's
+        if (level.dimension() != Level.OVERWORLD) {   // the overworld's Draw is BrokenWorldGravity's
+            level.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, 0.8f, 0.5f);   // the Draw, until music.md's
+        }
     }
 
     @Override
