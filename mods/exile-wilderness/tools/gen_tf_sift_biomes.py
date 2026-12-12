@@ -219,7 +219,7 @@ def build_files() -> dict[pathlib.Path, dict]:
         ("highlands_trollsteinn_vein", 9, f"{tf}:highlands", LOCAL, dict(
             shape="boulders", radius=(2, 4), height=(1, 3),
             body=mix(twilightforest__trollsteinn=3, mossy_cobblestone=2),
-            inner=one("twilightforest:trollsteinn_light"), inner_chance=0.25,
+            inner={"type": "minecraft:simple_state_provider", "state": {"Name": "twilightforest:trollsteinn", "Properties": {f: "false" for f in ("north", "south", "east", "west", "up", "down")}}}, inner_chance=0.25,
         )),
         ("oak_savannah_ironwood_deposit", 10, f"{tf}:oak_savannah", LOCAL, dict(
             shape="boulders", radius=(2, 3), height=(1, 2),

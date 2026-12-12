@@ -47,13 +47,13 @@
         {
           "weight": 1,
           "data": {
-            "Name": "rocketnautics:gyroscope"
+            "Name": "rocketnautics:titanium_casing"
           }
         },
         {
           "weight": 1,
           "data": {
-            "Name": "minecraft:raw_titanium_block"
+            "Name": "rocketnautics:raw_titanium_block"
           }
         }
       ]
