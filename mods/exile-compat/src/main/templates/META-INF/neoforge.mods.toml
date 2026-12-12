@@ -36,6 +36,15 @@ config="${mod_id}.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
+# After Hearth & Timber, so its timber frames' textures (assets/hearth_and_timber/textures/block/timber_*) come
+# filled with plaster: its own frames are see-through cages, and a town's half-timbered walls must read solid.
+[[dependencies.${mod_id}]]
+    modId="hearth_and_timber"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Manifold's pollution goes into Exile Core's air (manifold.ManifoldAir) when both are present.
 [[dependencies.${mod_id}]]
     modId="manifold"

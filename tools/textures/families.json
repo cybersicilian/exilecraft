@@ -164,6 +164,7 @@
   "marble_vein": ["5d6068", "787b84", "9497a0", "b0b3bb", "cccdd2"]
  },
  "elsewhere": [
+  {"glob": "mods/exile-compat/*/assets/hearth_and_timber/textures/block/timber_*.png", "by": "tools/textures/filled_timber.py (Hearth & Timber frames filled with its white plaster)"},
     {"glob": "mods/exile-frontier/*/textures/block/discord_heart.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-core/*/textures/block/lumen_lens_*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-legends/*/textures/block/disco_ball.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
@@ -401,6 +402,10 @@
   ]},
   {"name": "alarm_bell", "namespace": "exile_command", "root": "mods/exile-command/src/main/resources", "pbr": "metal", "_doc": "The alarm bell's cast iron (#1922; designs_town.py); its oak arm and brass crown reuse the Command Post's sheets.", "members": [
    {"out": "block/alarm_bell_iron", "draw": "alarm_bell_iron", "compare": "block/anvil"}
+  ]},
+  {"name": "notice_board", "namespace": "exile_legends", "root": "mods/exile-legends/src/main/resources", "pbr": "wood", "_doc": "The town's Notice Board (designs_town.py, Ian 2026-12-12): a cork face of pinned notes in an oak frame, oak boards behind; posts and cap are vanilla spruce.", "members": [
+   {"out": "block/notice_board_face", "draw": "notice_board_face", "compare": "block/oak_planks"},
+   {"out": "block/notice_board_back", "draw": "notice_board_back", "compare": "block/oak_planks"}
   ]},
   {"name": "prep_table", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "wood", "_doc": "The kitchen's Prep Table, a butcher's block (#709; designs_town.py). Its model is the crafting stump's shape: up and down sample the top at 1-15, the sides rows 4-15.", "members": [
    {"out": "block/prep_table_top", "draw": "butcher_block_top", "compare": "block/stripped_oak_log_top"},

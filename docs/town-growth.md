@@ -145,3 +145,12 @@ of eight buildings or more with no bathhouse weighs its style's bathhouse (`Blue
 Not done: **fisher's huts**. Every fishery's one room is its fisher's bunk (Seljuk `fishery`, Byzantine `fishfarm`,
 Inuit `lake_a_fisherman`), and a Fisher's Hut refuses a bed, so a hut needs a new room authored and looked at, not a
 fit; the Japanese fishery reads as a Tackle Room already. Kept on #3340.
+
+## Looks and ground (Ian, 2026-12-12)
+
+Ian, of a Norman town: "This house is ugly", "The notice board doesn't look like a notice board", "Why is it in the middle of the river".
+
+- **Half-timber walls.** The converted plans' timber frames (Hearth & Timber's `timber_frame` and kin, 71 structure files) are see-through cages in that mod, so a house's far wall showed through its near one as stacked bare planks. Exile Compat ships the frame textures filled with Hearth & Timber's white plaster (`tools/textures/filled_timber.py`), the daub-and-timber wall the plans meant.
+- **No torches in the eaves.** `tools/command/eave_torches.py` takes off every wall torch outside a house, three or more blocks up, beside or under a roof's stair or slab (460 torches in 107 stages). Towers, wells, forts and gates keep their lights. Re-running `tools/millenaire/convert.py` brings them back: run `eave_torches.py` after it (`--check` fails while any are left).
+- **The Notice Board** is a cork board of pinned notes (parchment, copper and brass pins, the reeve's red seal) in an oak frame between two spruce posts under a little cap. It faces the way it was placed; a town stands its board facing its hall (`TownFixtures.facingHall`). Textures: `designs_town.py` (`notice_board_face`, `notice_board_back`).
+- **Off the water.** A footprint must be dry on every column and on a ring `TownPlan.SHORE` (2) blocks out from it: generation (`TownPlan.dry`, every other column over the footprint, since each sample is a noise read) and growth and fixtures (`Sites.level`, `TownFixtures.flat`, every column). Three by three samples had let a house straddle a river whose banks they landed on. Caverns skip the ring (`Ground.shore()` 0), since their walls read as wet.
