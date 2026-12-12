@@ -4,9 +4,9 @@ import com.cybersicilian.exile.rules.character.Folk;
 import com.cybersicilian.exile_commons.town.PlaceNamer;
 import com.cybersicilian.exile_core.character.CharacterTable;
 import com.cybersicilian.exile_core.character.Homes;
+import com.cybersicilian.exile_core.world.gen.ListedPlacement;
 import com.cybersicilian.exile_core.world.gen.QuickSite;
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
-import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -54,14 +54,8 @@ import net.minecraft.world.level.saveddata.SavedData;
  */
 public final class VillageHomes {
     private static final String KEY = "village:";
-    /** Where the charting looks from: the hall, then rings around it, in blocks. */
-    private static final int[] RINGS = {0, 1000, 2000};
-    /** How far from the hall villages are charted from their placement, in blocks (the rings reach about as far). */
+    /** How far from the hall villages and capitals are charted, in blocks. */
     private static final int RADIUS = 3000;
-    /** Probes on each ring past the hall. */
-    private static final int PROBES = 8;
-    /** How far each probe looks, in placement cells (a village cell is about 540 blocks). */
-    private static final int REACH = 3;
     private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_commons:villages", 40, 5, "Charting the villages near the hall");
 
     /** A charted village: where its start stands, the name its place gives, and its folk. */
@@ -148,22 +142,8 @@ public final class VillageHomes {
         if (sets.isEmpty()) return List.of();
         BlockPos hall = level.getSharedSpawnPos();
         Map<Long, BlockPos> starts = new LinkedHashMap<>();
-        List<HolderSet<Structure>> located = new ArrayList<>();
         for (HolderSet<Structure> set : sets) {
-            if (!placed(level, set, hall, starts)) located.add(set);
-        }
-        // Placements that can't be walked cell by cell (a landmark's own) are found the way a locate finds them.
-        for (int ring : located.isEmpty() ? new int[0] : RINGS) {
-            int probes = ring == 0 ? 1 : PROBES;
-            for (int i = 0; i < probes; i++) {
-                double a = 2 * Math.PI * i / probes;
-                BlockPos probe = hall.offset((int) Math.round(Math.sin(a) * ring), 0, (int) Math.round(-Math.cos(a) * ring));
-                for (HolderSet<Structure> set : located) {
-                    Pair<BlockPos, Holder<Structure>> hit = level.getChunkSource().getGenerator()
-                            .findNearestMapStructure(level, set, probe, REACH, false);
-                    if (hit != null) starts.putIfAbsent(new ChunkPos(hit.getFirst()).toLong(), hit.getFirst());
-                }
-            }
+            placed(level, set, hall, starts);
         }
         long seed = level.getSeed();
         List<String> taken = new ArrayList<>();
@@ -180,51 +160,62 @@ public final class VillageHomes {
     }
 
     /**
-     * The starts of {@code set}'s random-spread placements within {@link #RADIUS} of the hall, from the placement alone:
-     * each cell's start chunk where the placement puts one (frequency and exclusion zones included), kept when one of the
+     * The starts of {@code set}'s placements within {@link #RADIUS} of the hall, from the placement alone: each random
+     * spread cell's start chunk where the placement puts one (frequency and exclusion zones included), and a listed
+     * placement's own spots ({@link ListedPlacement}, a landmark's guaranteed copies). A start is kept when one of the
      * set's structures may stand there by its biome at the ground, not on water, and by its own {@link QuickSite} word.
-     * It does not plan the structure (a planned town reads hundreds of noise columns per start: 163 s for one world's
-     * chart, 2026-12-11), so a charted village can still be one the generator gives up on; a town founded near it adopts
-     * it ({@link #adopt}). False when a placement isn't a random spread, for the locate to find.
+     * Nothing is planned: a locate plans every candidate start in full (a planned town or a capital's survey reads
+     * hundreds of noise columns), which took 163 s of a new world's prep on 2026-12-11 and over 20 minutes on a busy
+     * machine. So a charted village can still be one the generator gives up on; a town founded near it adopts it
+     * ({@link #adopt}). Other placement kinds are left out.
      */
-    private static boolean placed(ServerLevel level, HolderSet<Structure> set, BlockPos hall, Map<Long, BlockPos> starts) {
+    private static void placed(ServerLevel level, HolderSet<Structure> set, BlockPos hall, Map<Long, BlockPos> starts) {
         ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
-        Map<RandomSpreadStructurePlacement, List<Holder<Structure>>> byPlacement = new LinkedHashMap<>();
-        for (Holder<Structure> s : set) {
-            for (StructurePlacement p : state.getPlacementsForStructure(s)) {
-                if (!(p instanceof RandomSpreadStructurePlacement spread)) return false;
-                byPlacement.computeIfAbsent(spread, k -> new ArrayList<>()).add(s);
-            }
-        }
-        ChunkGenerator gen = level.getChunkSource().getGenerator();
-        RandomState noise = level.getChunkSource().randomState();
         int hx = SectionPos.blockToSectionCoord(hall.getX()), hz = SectionPos.blockToSectionCoord(hall.getZ());
         int reach = SectionPos.blockToSectionCoord(RADIUS);
-        for (Map.Entry<RandomSpreadStructurePlacement, List<Holder<Structure>>> e : byPlacement.entrySet()) {
-            RandomSpreadStructurePlacement p = e.getKey();
-            int spacing = Math.max(1, p.spacing());
-            for (int rx = Math.floorDiv(hx - reach, spacing); rx <= Math.floorDiv(hx + reach, spacing); rx++) {
-                for (int rz = Math.floorDiv(hz - reach, spacing); rz <= Math.floorDiv(hz + reach, spacing); rz++) {
-                    ChunkPos c = p.getPotentialStructureChunk(state.getLevelSeed(), rx * spacing, rz * spacing);
-                    long dx = c.x - hx, dz = c.z - hz;
-                    if (dx * dx + dz * dz > (long) reach * reach || starts.containsKey(c.toLong())) continue;
-                    if (!p.isStructureChunk(state, c.x, c.z)) continue;
-                    int x = c.getMiddleBlockX(), z = c.getMiddleBlockZ();
-                    int y = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, noise);
-                    Holder<Biome> biome = gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y),
-                            QuartPos.fromBlock(z), noise.sampler());
-                    if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) continue;
-                    for (Holder<Structure> s : e.getValue()) {
-                        Structure st = s.value();
-                        if (!st.biomes().contains(biome)) continue;
-                        if (st instanceof QuickSite q && !q.mayStand(x, z)) continue;
-                        starts.put(c.toLong(), new BlockPos(x, y, z));
-                        break;
-                    }
-                }
+        Map<StructurePlacement, List<Holder<Structure>>> byPlacement = new LinkedHashMap<>();
+        for (Holder<Structure> s : set) {
+            for (StructurePlacement p : state.getPlacementsForStructure(s)) {
+                byPlacement.computeIfAbsent(p, k -> new ArrayList<>()).add(s);
             }
         }
-        return true;
+        for (Map.Entry<StructurePlacement, List<Holder<Structure>>> e : byPlacement.entrySet()) {
+            List<ChunkPos> cells = new ArrayList<>();
+            if (e.getKey() instanceof RandomSpreadStructurePlacement p) {
+                int spacing = Math.max(1, p.spacing());
+                for (int rx = Math.floorDiv(hx - reach, spacing); rx <= Math.floorDiv(hx + reach, spacing); rx++) {
+                    for (int rz = Math.floorDiv(hz - reach, spacing); rz <= Math.floorDiv(hz + reach, spacing); rz++) {
+                        ChunkPos c = p.getPotentialStructureChunk(state.getLevelSeed(), rx * spacing, rz * spacing);
+                        if (p.isStructureChunk(state, c.x, c.z)) cells.add(c);
+                    }
+                }
+            } else if (e.getKey() instanceof ListedPlacement listed) {
+                cells.addAll(listed.listed(state));
+            }
+            for (ChunkPos c : cells) {
+                long dx = c.x - hx, dz = c.z - hz;
+                if (dx * dx + dz * dz > (long) reach * reach || starts.containsKey(c.toLong())) continue;
+                standing(level, c, e.getValue()).ifPresent(at -> starts.put(c.toLong(), at));
+            }
+        }
+    }
+
+    /** Where in chunk {@code c} one of these structures may stand, by the cheap tests alone. */
+    private static Optional<BlockPos> standing(ServerLevel level, ChunkPos c, List<Holder<Structure>> structures) {
+        ChunkGenerator gen = level.getChunkSource().getGenerator();
+        RandomState noise = level.getChunkSource().randomState();
+        int x = c.getMiddleBlockX(), z = c.getMiddleBlockZ();
+        int y = gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, noise);
+        Holder<Biome> biome = gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y),
+                QuartPos.fromBlock(z), noise.sampler());
+        if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) return Optional.empty();
+        for (Holder<Structure> s : structures) {
+            Structure st = s.value();
+            if (!st.biomes().contains(biome)) continue;
+            if (st instanceof QuickSite q && !q.mayStand(x, z)) continue;
+            return Optional.of(new BlockPos(x, y, z));
+        }
+        return Optional.empty();
     }
 
     static final class Data extends SavedData {

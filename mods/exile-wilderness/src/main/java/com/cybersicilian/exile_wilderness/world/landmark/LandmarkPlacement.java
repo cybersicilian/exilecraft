@@ -56,7 +56,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * saved state. /locate, explorer maps and eyes of ender find these through LandmarkLocate (a mixin on vanilla's
  * search, which only knows rings and random spread); /exile_wilderness landmarks lists the positions.
  */
-public final class LandmarkPlacement extends StructurePlacement {
+public final class LandmarkPlacement extends StructurePlacement implements com.cybersicilian.exile_core.world.gen.ListedPlacement {
     /** This placement's own fields, as one map codec: vanilla's placement codec already takes five, and DFU's
      * products can't add ten more in one step. */
     record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
@@ -258,6 +258,12 @@ public final class LandmarkPlacement extends StructurePlacement {
     /** The guaranteed copies' chunks (the copies inside guaranteed_within), for LandmarkLocate. */
     public List<ChunkPos> guaranteed(ChunkGeneratorStructureState state) {
         return innerPositions(state);
+    }
+
+    /** The guaranteed spots, the starts a chart can count on. */
+    @Override
+    public List<ChunkPos> listed(ChunkGeneratorStructureState state) {
+        return guaranteed(state);
     }
 
     private double spacing(int k) {
