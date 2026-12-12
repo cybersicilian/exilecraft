@@ -1246,6 +1246,7 @@
   "exile_frontier.bestiary.pendulum_stalker.behaviour": "Pursues intruders at a steady stride with heavy cleaving swings; drops raw tensium and tensium dust.",
   "exile_frontier.bestiary.gear_raider.lore": "A scavenging windup marksman drawn to any shaft line raised across the Stillwork's copper plain.",
   "exile_frontier.bestiary.gear_raider.behaviour": "Harasses rotational bases from mid-range; drops tensium dust and tensium nuggets.",
+  "exile_frontier.road_elite.name": "Hollowed Outrider",
   "exile_frontier.adv.above_the_sky.root": "Above the Sky",
   "exile_frontier.adv.above_the_sky.root.desc": "Cross to the outer End islands, build a crewed rocket, reach orbit and the Moon, and kill the three war engines.",
   "exile_frontier.adv.above_the_sky.dragons_breath": "The dragon's breath",
@@ -3513,6 +3514,5 @@
   "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither",
   "exile_frontier.adv.wither.smog_night": "Smog Night",
   "exile_frontier.adv.wither.smog_night.desc": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
-  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night",
-  "exile_frontier.road_elite.name": "Hollowed Outrider"
+  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night"
 }
