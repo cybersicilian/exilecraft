@@ -166,8 +166,11 @@ public final class Hauler extends Work {
     /** How long each kind of a mixed load shows in hand before the next (#2827), in ticks. */
     static final int SHOW_EACH = 30;
 
-    private static boolean inTown(ServerLevel level, BlockPos p) {
-        return !ModList.get().isLoaded("exile_commons") || CommonsRoles.inTown(level, p);
+    private boolean inTown(ServerLevel level, BlockPos p) {
+        if (!ModList.get().isLoaded("exile_commons")) return true;
+        Optional<BlockPos> own = CommonsRoles.townCenter(level, mob.blockPosition());
+        Optional<BlockPos> there = CommonsRoles.townCenter(level, p);
+        return own.isPresent() ? own.equals(there) : there.isPresent();
     }
 
     @Override

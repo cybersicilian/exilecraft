@@ -54,7 +54,7 @@ public final class PegGameTest {
         Roles.set(hand, RoleKind.DISTRICT);
     }
 
-    @GameTest(template = "field", timeoutTicks = 2400)
+    @GameTest(template = "field", timeoutTicks = 2400, skyAccess = true)
     public static void aFieldPeggedToBeetrootSowsOnlyBeetroot(GameTestHelper h) {
         BarrelBlockEntity box = district(h, "Beetby", DistrictKind.FIELD, "minecraft:beetroot_seeds");
         box.setItem(0, new ItemStack(Items.IRON_HOE));
@@ -66,7 +66,7 @@ public final class PegGameTest {
         });
     }
 
-    @GameTest(template = "field", timeoutTicks = 1200)
+    @GameTest(template = "field", timeoutTicks = 1200, skyAccess = true)
     public static void aWoodlotPeggedToSpruceReplantsAnOakStumpWithSpruce(GameTestHelper h) {
         BarrelBlockEntity box = district(h, "Sprucewick", DistrictKind.WOODLOT, "minecraft:spruce_sapling");
         box.setItem(0, new ItemStack(Items.IRON_AXE));

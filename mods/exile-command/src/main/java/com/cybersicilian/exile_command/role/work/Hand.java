@@ -118,6 +118,7 @@ public final class Hand extends Work {
                 && g.districtKind().map(DistrictHand.CRAFTS::containsKey).orElse(true);
         long now = level.getGameTime();
         for (WorkGoal g : GoalPick.order(WorkGoals.all(), eligible, situation(level))) {
+            if (g.leisure() && idle != Task.IDLE) return false;
             Work w = worker(g);
             active = w;
             if (w.find()) {

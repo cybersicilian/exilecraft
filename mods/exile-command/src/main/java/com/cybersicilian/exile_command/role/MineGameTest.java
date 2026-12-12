@@ -60,7 +60,7 @@ public final class MineGameTest {
         return miner;
     }
 
-    @GameTest(template = "field", timeoutTicks = 8000)
+    @GameTest(template = "field", timeoutTicks = 8000, skyAccess = true)
     public static void aMinerDigsAPitWithItsRampAndSealsTheWater(GameTestHelper h) {
         mine(h, "Deepdale");
         h.setBlock(PICK, Blocks.BARREL);
@@ -82,7 +82,7 @@ public final class MineGameTest {
         });
     }
 
-    @GameTest(template = "field", timeoutTicks = 200)
+    @GameTest(template = "field", timeoutTicks = 200, skyAccess = true)
     public static void aMinerWithNoPickWaitsAndSaysSo(GameTestHelper h) {
         TownspersonEntity miner = mine(h, "Pickless");
         h.succeedWhen(() -> {
