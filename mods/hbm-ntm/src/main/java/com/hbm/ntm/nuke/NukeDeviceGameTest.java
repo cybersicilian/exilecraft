@@ -64,4 +64,30 @@ public final class NukeDeviceGameTest {
                 })
                 .thenSucceed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void aThermonuclearDeviceHasExcavationStatsAndCraters(GameTestHelper h) {
+        h.assertTrue(NukeKind.THERMONUCLEAR.radius == 112, "thermonuclear radius is not 112");
+        h.assertTrue(Math.abs(NukeKind.THERMONUCLEAR.fallout - 0.2) < 1e-6, "thermonuclear fallout share is not 0.2");
+        h.assertTrue(NukeRegistry.core(NukeKind.THERMONUCLEAR) == NukeRegistry.THERMONUCLEAR_CORE.get(),
+                "thermonuclear device does not take THERMONUCLEAR_CORE");
+        ServerLevel level = h.getLevel();
+        for (int x = 1; x <= 11; x++) for (int y = 1; y <= 5; y++) for (int z = 1; z <= 11; z++) h.setBlock(x, y, z, Blocks.STONE);
+        h.setBlock(BOMB, NukeRegistry.THERMONUCLEAR.get());
+        NukeDevice d = (NukeDevice) h.getBlockEntity(BOMB);
+        d.radius = 3;
+        StrikeGuard.install(guard(false));
+        d.load(level);
+        h.assertTrue(d.arm(level, null), "loaded thermonuclear device would not arm");
+        d.countdown = 20;
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertBlockPresent(Blocks.AIR, BOMB))
+                .thenWaitUntil(() -> h.assertFalse(Craters.busy(level), "the crater is still working"))
+                .thenExecute(() -> {
+                    StrikeGuard.install(null);
+                    h.assertBlockPresent(Blocks.AIR, BOMB.below(2));
+                    level.getEntitiesOfClass(MushroomCloud.class, new AABB(h.absolutePos(BOMB)).inflate(4)).forEach(MushroomCloud::discard);
+                })
+                .thenSucceed();
+    }
 }

@@ -99,7 +99,8 @@ public final class NukeBlock extends BaseEntityBlock {
             tell(player, "loaded");
             return ItemInteractionResult.CONSUME;
         }
-        if (stack.is(NukeRegistry.HEU_SLUG.get()) || stack.is(NukeRegistry.PLUTONIUM_PIT.get())) {
+        if (stack.is(NukeRegistry.HEU_SLUG.get()) || stack.is(NukeRegistry.PLUTONIUM_PIT.get())
+                || stack.is(NukeRegistry.THERMONUCLEAR_CORE.get())) {
             tell(player, "wrong_core");
             return ItemInteractionResult.CONSUME;
         }
