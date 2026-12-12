@@ -19,6 +19,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   <li><b>Sunmelon</b>: a crop only above the cloud sea, in the Welkin (Act 4). Slices to eat; dried, the climbers'
  *   ration, which keeps. Verb: bask.</li>
  *   <li><b>Starmoss</b>: hangs under floating rock; the alchemy scheme's starmoss. Verb: scrape.</li>
+ *   <li><b>Starheath</b>: a cushion on the summits above the cloud sea, open only at night. Verb: gather by night.</li>
  *   <li><b>Updraft</b>: rising air off an island's windward rim, which lifts a paraglider. Verb: ride.</li>
  * </ul>
  * Stormbloom, the sky's keystone herb, is Exile Core's ({@code alchemy.KeystoneHerbBlock}), with the other seven.
@@ -47,12 +48,21 @@ public final class SkyBlocks {
             () -> new StarmossBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noCollission()
                     .instabreak().sound(SoundType.MOSS_CARPET).lightLevel(s -> 2).pushReaction(PushReaction.DESTROY)));
 
+    /** The summits' night-opening cushion (#3393): grows only in the Welkin above the cloud sea. Verb: gather by night. */
+    public static final DeferredBlock<StarheathBlock> STARHEATH = WildBlocks.BLOCKS.register("starheath",
+            () -> new StarheathBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks()
+                    .instabreak().sound(SoundType.MOSS_CARPET).lightLevel(s -> s.getValue(StarheathBlock.OPEN) ? 4 : 0)
+                    .pushReaction(PushReaction.DESTROY).noOcclusion()));
+    /** An opened starheath flower: the Starwatch's chart ink, and an alchemy ingredient. */
+    public static final DeferredItem<Item> STARHEATH_FLOWER = WildBlocks.ITEMS.registerSimpleItem("starheath_flower");
+
     public static final DeferredBlock<UpdraftBlock> UPDRAFT = WildBlocks.BLOCKS.register("updraft",
             () -> new UpdraftBlock(BlockBehaviour.Properties.of().noCollission().noLootTable().replaceable()
                     .pushReaction(PushReaction.DESTROY).noOcclusion()));
 
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(STARMOSS);
+        WildBlocks.ITEMS.registerSimpleBlockItem(STARHEATH);
     }
 
     private static BlockBehaviour.Properties crop(MapColor colour) {

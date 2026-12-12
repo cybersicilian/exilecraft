@@ -1,0 +1,6 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "primitive_leaves": "exile_wilderness:windspar_leaves",
+  "cell_kit": "dynamictrees:conifer",
+  "smother": 2
+}

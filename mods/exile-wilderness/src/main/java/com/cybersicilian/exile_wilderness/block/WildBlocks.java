@@ -55,6 +55,13 @@ public final class WildBlocks {
     public static final WoodSet GUAVA = wood("guava", "jungle", MapColor.TERRACOTTA_ORANGE, MapColor.TERRACOTTA_PINK, () -> WildBoats.GUAVA.getValue());
     public static final WoodSet STARFRUIT = wood("starfruit", "jungle", MapColor.COLOR_BROWN, MapColor.TERRACOTTA_YELLOW, () -> WildBoats.STARFRUIT.getValue());
 
+    // The Welkin's own tree (#3393; Ian, 2026-12-12: the rigging wood). A wind-flagged conifer above the cloud sea, low
+    // and bent leeward; its light, springy timber goes into airship rigging. Spruce's members, pale and silvered.
+    public static final WoodSet WINDSPAR = wood("windspar", "spruce", MapColor.COLOR_LIGHT_GRAY, MapColor.SAND, () -> WildBoats.WINDSPAR.getValue());
+    /** The windspar's needles: Dynamic Trees grows the tree, these are its primitive leaves. */
+    public static final DeferredBlock<LeavesBlock> WINDSPAR_LEAVES = block("windspar_leaves",
+            () -> new LeavesBlock(copy(Blocks.SPRUCE_LEAVES)));
+
     public static final DeferredBlock<LeavesBlock> REDWOOD_LEAVES = block("redwood_leaves",
             () -> new LeavesBlock(copy(Blocks.SPRUCE_LEAVES)));
     public static final DeferredBlock<RedwoodSaplingBlock> REDWOOD_SAPLING = block("redwood_sapling",

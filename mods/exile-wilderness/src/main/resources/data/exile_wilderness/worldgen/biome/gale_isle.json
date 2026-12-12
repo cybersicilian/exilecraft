@@ -40,7 +40,8 @@
     [
       "minecraft:patch_grass_plain",
       "exile_wilderness:gale_calcite",
-      "exile_wilderness:gale_isle_stormbloom"
+      "exile_wilderness:gale_isle_stormbloom",
+      "exile_wilderness:starheath_isle"
     ],
     [
       "minecraft:freeze_top_layer"

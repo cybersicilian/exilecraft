@@ -221,6 +221,7 @@
   {"glob": "mods/exile-wilderness/*/textures/block/*olive_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of fig's wood art"},
   {"glob": "mods/exile-wilderness/*/textures/block/*pawpaw_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of durian's wood art"},
   {"glob": "mods/exile-wilderness/*/textures/block/*guava_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of mango's wood art"},
+  {"glob": "mods/exile-wilderness/*/textures/*/*windspar*.png", "by": "PLACEHOLDER (#3393) by tools/textures/windspar_placeholders.py until the windspar's own art is drawn: the redwood's art recoloured"},
   {"glob": "mods/exile-wilderness/*/textures/block/*starfruit_*.png", "by": "PLACEHOLDER (#2521) by tools/textures/orchard_placeholders.py until #2770 draws the real art: copies of lychee's wood art"}
  ],
  "families": [

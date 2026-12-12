@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:windspar_planks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_wilderness:windspar_pressure_plate"
+  }
+}

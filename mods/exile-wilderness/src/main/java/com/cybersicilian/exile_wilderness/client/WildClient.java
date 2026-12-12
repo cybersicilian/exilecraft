@@ -23,6 +23,8 @@ import net.neoforged.neoforge.common.NeoForge;
 @EventBusSubscriber(modid = ExileWilderness.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WildClient {
     static final int NEEDLES = 0x4F7A45;
+    /** The windspar's needles: blue-grey, frosted by the high wind (#3393). */
+    static final int WIND_NEEDLES = 0x6E8A86;
 
     private WildClient() {
     }
@@ -106,10 +108,12 @@ public final class WildClient {
     @SubscribeEvent
     static void blockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> NEEDLES, WildBlocks.REDWOOD_LEAVES.get());
+        event.register((state, level, pos, tint) -> WIND_NEEDLES, WildBlocks.WINDSPAR_LEAVES.get());
     }
 
     @SubscribeEvent
     static void itemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tint) -> NEEDLES, WildBlocks.REDWOOD_LEAVES.get());
+        event.register((stack, tint) -> WIND_NEEDLES, WildBlocks.WINDSPAR_LEAVES.get());
     }
 }

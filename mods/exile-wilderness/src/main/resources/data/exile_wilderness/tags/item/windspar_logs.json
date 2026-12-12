@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:windspar_log",
+    "exile_wilderness:stripped_windspar_log",
+    "exile_wilderness:windspar_wood",
+    "exile_wilderness:stripped_windspar_wood"
+  ]
+}

@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "exile_wilderness:redwood_leaves",
+    "exile_wilderness:windspar_leaves",
     {
       "id": "exile_wilderness:apricot_leaves",
       "required": false

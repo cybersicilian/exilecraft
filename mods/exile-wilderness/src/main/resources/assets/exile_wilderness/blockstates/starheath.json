@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "exile_wilderness:block/starheath"
+    },
+    "open=true": {
+      "model": "exile_wilderness:block/starheath_open"
+    }
+  }
+}
