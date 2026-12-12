@@ -481,8 +481,8 @@ System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"DONE 63efa97
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,DONE f717a382 Tongs in the off hand; hot metal without them burns,#2851
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Purity tracked on the melt only; #304 reads it,#304
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Lapidary wheel block, cut component and upgrade on the lap",#683
-System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,Cut Core's placeholder implants; mana implants as CelesTech implants,#2969
-System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,"NeoVitae soul network per character (Characters.id, save migration)",#2841
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,"DONE 995bff53: Cut Core's placeholder implants; mana implants as CelesTech implants",#2969
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,"DONE 61a7d1f8: NeoVitae soul network per character (Characters.id, save migration)",#2841
 System,Atlas and maps,58,Claude lane,"Recommended levels without a theodolite: Ledger places, dimension band, entry badge",#2843
 System,Art pipeline,35,Claude lane,"Shrink boss skins, glowmasks and cracks to 1024",#2725
 System,"Worldgen, terrain, structures and settlements",52,Claude lane,"DONE e4fb0a3c Pave hub-to-hamlet links now (a hub end sets the kind; uncompiled, road speed untuned)",#2745
@@ -491,3 +491,4 @@ System,"Towns, townsfolk, economy and realms",45,Claude lane,"Ship realm diploma
 System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,"DONE 0670ff60 Audit each act against at most 5 materials, 3 sidegrades, 3 climbing types",#2482
 Act,Act 9 Orbital Age,50,Claude lane,"Chiavellite: source, verb, Tinkers stats; Cast Lock key cast from it; Iron Harrier drops it",#3002
 Act,Act 9 Orbital Age,50,Claude lane,"Carbide drill head for Create's mechanical drill: item, recipe, #exile_core:drill/carbide",#3295
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,"Gun perks left: Brain Storm, Firefly, Magnificent Howl, bayonet links, Turbocharger and Powerful Cooler (18 of ~25 built, uncompiled)",#609
