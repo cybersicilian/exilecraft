@@ -481,5 +481,183 @@
     }
    }
   ]
+ },
+ "hamlettownhall": {
+  "want": {
+   "north end of the long hall [2,1,15,5,3,19]": "mess_hall"
+  },
+  "why": "The hamlet hall's long room is where the hamlet eats (#3340, Mess Hall from #3217): a roasting hearth and a pot on the north wall under the windows, a table of two with three chairs a side. The south end stays bare for the inn (hamlettownhall_a_inn), which walls it off.",
+  "edits": [
+   {
+    "file": "a_2",
+    "pos": [
+     4,
+     1,
+     15
+    ],
+    "block": "exile_core:roasting_hearth",
+    "props": {
+     "facing": "south"
+    }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     3,
+     1,
+     15
+    ],
+    "block": "exile_core:clay_cauldron"
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     3,
+     1,
+     17
+    ],
+    "block": "handcrafted:oak_table"
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     3,
+     1,
+     18
+    ],
+    "block": "handcrafted:oak_table"
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     2,
+     1,
+     17
+    ],
+    "block": "handcrafted:oak_chair",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     2,
+     1,
+     18
+    ],
+    "block": "handcrafted:oak_chair",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     4,
+     1,
+     17
+    ],
+    "block": "handcrafted:oak_chair",
+    "props": {
+     "facing": "west"
+    }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     4,
+     1,
+     18
+    ],
+    "block": "handcrafted:oak_chair",
+    "props": {
+     "facing": "west"
+    }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     3,
+     1,
+     16
+    ],
+    "block": "handcrafted:oak_chair",
+    "props": {
+     "facing": "south"
+    }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     3,
+     1,
+     19
+    ],
+    "block": "handcrafted:oak_chair",
+    "props": {
+     "facing": "north"
+    }
+   }
+  ]
+ },
+ "hamlettownhall_a_inn": {
+  "want": {
+   "north end of the long hall [2,1,15,5,3,19]": "mess_hall",
+   "innkeeper's end [2,1,21,5,3,25]": "bedroom"
+  },
+  "why": "The inn puts its keeper's bed in the south end of the hall, which would make the hamlet's mess hall a bedroom; a door and a wall in the arch make the two ends two rooms (multi-floor and split halls are separate rooms, #3340).",
+  "edits": [
+   {
+    "file": "a_0",
+    "pos": [
+     3,
+     1,
+     20
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "half": "lower",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false"
+    }
+   },
+   {
+    "file": "a_0",
+    "pos": [
+     3,
+     2,
+     20
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "half": "upper",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false"
+    }
+   },
+   {
+    "file": "a_0",
+    "pos": [
+     4,
+     1,
+     20
+    ],
+    "block": "minecraft:mud_bricks"
+   },
+   {
+    "file": "a_0",
+    "pos": [
+     4,
+     2,
+     20
+    ],
+    "block": "minecraft:mud_bricks"
+   }
+  ]
  }
 }

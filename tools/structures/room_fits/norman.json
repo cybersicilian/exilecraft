@@ -64,5 +64,21 @@
       {"file": "a_5", "pos": [14, 1, 7], "block": "brewinandchewin:keg", "props": {"facing": "south", "vertical": "false"}},
       {"file": "a_5", "pos": [15, 1, 7], "block": "minecraft:barrel", "props": {"facing": "south", "open": "false"}}
     ]
+  },
+  "largefort": {
+    "want": {"south-west tower base [2,1,26,8,5,32]": "mess_hall"},
+    "why": "The large fort's garrison eats in the base of a corner tower (#3340, Mess Hall from #3217): a roasting hearth and a pot by the back wall, a long spruce table of two with benches down its sides and a chair at each end. The chests and the ladder stay, and the walk from the door to the hearth and the ladder stays open.",
+    "edits": [
+      {"file": "a_6", "pos": [6, 1, 32], "block": "exile_core:roasting_hearth", "props": {"facing": "north"}},
+      {"file": "a_6", "pos": [4, 1, 31], "block": "exile_core:clay_cauldron"},
+      {"file": "a_6", "pos": [5, 1, 29], "block": "handcrafted:spruce_table"},
+      {"file": "a_6", "pos": [5, 1, 30], "block": "handcrafted:spruce_table"},
+      {"file": "a_6", "pos": [4, 1, 29], "block": "handcrafted:spruce_bench", "props": {"facing": "east"}},
+      {"file": "a_6", "pos": [4, 1, 30], "block": "handcrafted:spruce_bench", "props": {"facing": "east"}},
+      {"file": "a_6", "pos": [6, 1, 29], "block": "handcrafted:spruce_bench", "props": {"facing": "west"}},
+      {"file": "a_6", "pos": [6, 1, 30], "block": "handcrafted:spruce_bench", "props": {"facing": "west"}},
+      {"file": "a_6", "pos": [5, 1, 28], "block": "handcrafted:spruce_chair", "props": {"facing": "south"}},
+      {"file": "a_6", "pos": [5, 1, 31], "block": "handcrafted:spruce_chair", "props": {"facing": "north"}}
+    ]
   }
 }

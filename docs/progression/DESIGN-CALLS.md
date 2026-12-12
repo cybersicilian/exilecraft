@@ -13440,3 +13440,20 @@ Ian asked for underground sub-biomes inspired by Terraria's Granite and Marble c
    - **Larvikite Elemental** curls its four orbiting plates into an arrow-proof shell (`SHELL_TICKS = 70`) until a pickaxe strike cracks it open (`CRACKED_TICKS = 80`), and **Larvikite Golem** crosses its forearms in a 120-degree frontal guard cone (`GUARD_TICKS = 75`). Their `larvikite_core` fits **slotless** `exile_tinkers:schiller_sight` on Tinkers helmets (flicker-free dark-sight in any sky-less dark cave or delve without taxing upgrade slots) and walks northeast toward **Owl-Eye** on the Alchemy map.
    - **Hoplite** hurls bronze-tipped javelins at 4.8-18 blocks and advances behind a hoplon shield; `hoplite_spearhead` also walks east toward **Keen** on the Alchemy map and fits `exile_tinkers:phalanx_cast` (shield-breaching + armour-piercing strikes on Tinkers melee and ranged weapons).
    - **Gorgon** telegraphs a 28-tick serpentine hiss and glint before firing Petrifying Gaze (`GAZE_RANGE = 14.0`, `GAZE_DOT = 0.78` viewer look-cone + LOS, `PETRIFY_TICKS = 55`, 1.65x physical/fall shatter bonus while petrified). Her `gorgon_eye` walks south toward **Stoneskin** on the Alchemy map and fits **defense-slot** `exile_tinkers:gorgons_glare` on Tinkers helmets and Aegis-style shields.
+
+## Six action-bar messages become cues (#3397, Ian 2026-12-12)
+
+Ian's call on #3397: "Convert all six to cues". The six features that still spoke in bare chat or action-bar text use
+the Cue kit (landed 27ef0727), and their allow-list entries in `tools/pack-audit/action_bar.py` are gone, so the check
+guards them:
+
+1. Family rings (`FamilyHooks`): refused, offered, asked and wed are `Cue.no`, `Cue.overheard` and `Cue.say`.
+2. Lunar Calendar (`StarPerks`): a dusk chime, and the next seven nights' moons as a live Ledger Diary note.
+3. Read It (`AffinityPerks`): the spell's name is `Cue.overheard` over its caster.
+4. Musicianship (`SongPerks`): a note particle tuned to the pitch, with its name overheard.
+5. Capture survey (`CaptureBlock`): `Cue.glance` with a FILL gauge at the spot's rate share when placed; a bare hand
+   glances the WATER gauge.
+6. The cannon (`CannonChargers`, `CannonFrameBlock`, `CannonShot`): refusals `Cue.no`/`Cue.want`, successes
+   `Cue.done`/`Cue.took`.
+
+Uncompiled; seen in play waits on Ian's build.
