@@ -40,6 +40,11 @@ import org.jetbrains.annotations.Nullable;
 public final class SkyCrossing {
     public static final TagKey<EntityType<?>> BELOW_THE_CLOUDS =
             TagKey.create(Registries.ENTITY_TYPE, ExileWilderness.id("below_the_clouds"));
+    /**
+     * A scoreboard tag on a player aboard a ship near the deck: the ship carries them through (exile-compat's
+     * {@code sable/ShipCrossing}, #1607), so they don't cross alone.
+     */
+    public static final String ABOARD = "exile_wilderness.aboard";
     /** The block a crossing pad is made of: the deck's own, worth nothing. */
     static final BlockState PAD = Blocks.SNOW_BLOCK.defaultBlockState();
     /** Holds the far side's chunks round a player near the deck; lapses soon after they leave it. */
@@ -116,7 +121,8 @@ public final class SkyCrossing {
     }
 
     private static void check(Entity entity) {
-        if (!(entity.level() instanceof ServerLevel level) || entity.isPassenger() || entity.isRemoved()) {
+        if (!(entity.level() instanceof ServerLevel level) || entity.isPassenger() || entity.isRemoved()
+                || entity.getTags().contains(ABOARD)) {
             return;
         }
         ResourceKey<Level> to = destination(level.dimension(), entity.getY());

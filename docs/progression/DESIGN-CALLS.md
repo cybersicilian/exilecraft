@@ -13221,3 +13221,11 @@ Ian: "deepen the Dissonance's chasms dramatically to be more like Terraria's cha
 - **Colour ramp by depth:** sour stone and shardglass (amethyst) in the upper third, Sour Vein (blood ruby) lit by Vein Bulbs to the floor and along the arteries, Hive Crust with packed mud and bone (the biters' umber) in the chambers. The Vein Bulb's ruby glow is a new kind of glow beside Resonance's blue-white and heat's ember (tools/textures/README.md), allowed for the Dissonance's blood-ruby band only.
 - **Brood chambers:** a nest of MineTorio biter spawners past the Wake ring (acts are soft gates: the chasm's chambers are the first place a player can meet biters, deep down and by choice; nest creep still keeps 3,000 from spawn); from the Outlands (Act 7, Ian's burrow card) a burrow mouth in the chamber floor too, so the arteries join the biter tunnels into the hive. Inside the Wake the chambers are sealed.
 - Water and lava never pour in: a hollow block beside a fluid is lined instead of cut; chasms don't start under water.
+
+### Airships through the deck: built (#1607, 2026-12-11)
+
+Built uncompiled in exile-compat `sable/ShipCrossing` (with `PlotShift` and `ShipCrossingGameTest`). The ship's blocks
+rise above the Welkin's floor because Sable saves plot sections by index: loaded into the Welkin they land 336 higher.
+Agent defaults: scheduled block ticks on a crossing ship are dropped; a ship built above y 655 in the Welkin can't come
+down and stays up; players aboard near the deck carry the scoreboard tag `exile_wilderness.aboard` so `SkyCrossing`
+leaves them to the ship.
