@@ -13411,3 +13411,17 @@ Result: Act 4 steel (head) and ironwood (handle), sidegrades scorchsteel, frosts
 hepatizon (plate), skyroot (handle), sidegrades manyullyn, knightmetal; Act 6 gravitite (head), resonarium (plate),
 sidegrades echo shard, gravewax, dreadvelvet; Act 8 enderite (head), sidegrades ender slime, dragon bone, dragon
 scale. Overrule any one by name (for example "keep fiery, cut knightmetal").
+
+## #1386 applied: magnets are nickel's, the magic charge is certus (2026-12-11; one agent default, Ian may overrule)
+
+Ian's call 27 above: "Magnets: nickel; charge: certus".
+- **Certus is the magic charge** (role row). The Ars source gem was already only in Ars' and its add-ons' recipes, so
+  no recipe moves.
+- **Nickel owns magnets**: permanent poles, coils and every motor from Oritech on (role row). Neodymium is cut back to
+  Alex's Caves' own polarity (its block magnets, maglev rails, the magnetic activator); no pack machine takes it.
+- **Default: the Act 3 alternator and electric motor wind their poles as copper field coils** (two copper spools on an
+  iron rod, in place of the scarlet and azure neodymium ingots), so they stay at Act 3. Nickel is Act 7 (Mining 46,
+  Oritech's gate), and moving its ore to Act 3 would undo that gate. A wound field is how real generators work
+  without permanent magnets. The other way: open nickel ore at Act 3 and use nickel poles.
+- Left for #1386's other agent items: the locator eyes and Iron's Artifice's mechanical components still take
+  scarlet neodymium as an Act 3 gate.

@@ -974,9 +974,9 @@
    "material": "Neodymium",
    "act": 3,
    "acts": "3",
-   "role": "Polarity: permanent magnets. The poles of every alternator and electric motor, and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles",
+   "role": "Polarity, Alex's Caves' own: its scarlet and azure magnets push and pull up to 27 metal blocks, maglev rails, the magnetic activator. Cut back (Ian, #1386): no pack machine takes it for its poles; generators and motors are nickel's (field coils of copper until Act 7)",
    "where": "machine, world",
-   "status": "ok (#621)"
+   "status": "ok (#621; #1386 Ian 2026-12-11)"
   },
   {
    "material": "Acids and lye",
@@ -1398,17 +1398,17 @@
    "material": "Certus quartz",
    "act": 7,
    "acts": "7",
-   "role": "Stores Resonance charge",
+   "role": "Stores Resonance charge: the pack's one magic charge (Ian, #1386). Ars' source gem stays Ars' own",
    "where": "magic",
-   "status": "ok"
+   "status": "ok (#1386 Ian 2026-12-11)"
   },
   {
    "material": "Nickel",
    "act": 7,
    "acts": "7",
-   "role": "Magnetic coils, and through them every Oritech motor",
+   "role": "Magnets: permanent poles, magnetic coils and through them every Oritech motor and later machine (Ian, #1386). Before Act 7, generators and motors run on copper field coils",
    "where": "machine",
-   "status": "ok"
+   "status": "ok (#1386 Ian 2026-12-11)"
   },
   {
    "material": "Adamant",
