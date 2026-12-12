@@ -182,10 +182,10 @@ sea("tidal_flats", "Tidal Flats", "beach", 0.6, 0.6, {"water": 0x5A7A6E, "water_
     tags=BEACH, tide=["tide:has_coastal_fish", "tide:can_catch_starfish"])
 
 sea("black_sand_coast", "Black Sand Coast", "snowy_beach", 0.05, 0.4, {"water": 0x3D57D6, "water_fog": 0x050533},
-    # Volcanic shore of dark gravel, basalt and tuff; black sand to pan for iron sand is #3351.
+    # Volcanic shore of black sand, basalt and tuff; panned/washed for iron sand (#3351).
     add={TOP: [ground("black_sand_ground", "black_sand_coast",
-                      [layer(patches(1669, "gravel", "tuff", "smooth_basalt", "gravel", "basalt"), 1),
-                       layer("gravel", (2, 3))])]},
+                      [layer(patches(1669, "exile_wilderness:black_sand", "tuff", "smooth_basalt", "exile_wilderness:black_sand", "basalt"), 1),
+                       layer("exile_wilderness:black_sand", (2, 3))])]},
     creatures=[],
     mods={"alexsmobs": [mob("alexsmobs:seal", 3, 1, 3)]},
     tags=BEACH + ["c:is_snowy", "c:is_cold/overworld"], tide=["tide:is_cold"])

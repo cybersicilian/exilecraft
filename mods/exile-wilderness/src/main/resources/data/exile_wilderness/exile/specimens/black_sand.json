@@ -1,0 +1,10 @@
+{
+  "_note": "Black Sand Coast (#1667, #3351): digging or panning black sand in the Black Sand Coast finds iron sand (chemlib:iron_oxide_dust), smeltable in the bloomery as a second road to iron.",
+  "chemlib:iron_oxide_dust": {
+    "in": "#exile_wilderness:black_sand",
+    "biome": "exile_wilderness:black_sand_coast",
+    "dig": "shovel_dig",
+    "chance": 0.35,
+    "xp": 15
+  }
+}

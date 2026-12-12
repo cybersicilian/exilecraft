@@ -188,7 +188,7 @@ biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese no
 | **Sargasso** | Warm, still sea | Floating weed mats over deep water, eel nurseries | Fishing (eels), compost | Sargassum |
 | **Salt Marsh** | Temperate low coast | Creeks and glasswort; burned glasswort gives soda ash | Glass flux (chemistry), salt (#169) | Glasswort |
 | **Tidal Flats** | Temperate coast | Mud bared at low water, clams beneath | Clam digging (food), bait | None |
-| **Black Sand Coast** | Volcanic and cold coasts | Black sand panned for iron sand | A second road to iron (rule 13), bloomery | Black sand |
+| **Black Sand Coast** | Volcanic and cold coasts | Black sand panned/washed for iron sand | A second road to iron (rule 13), bloomery | Black sand (#3351, uncompiled) |
 
 ### 3d. Altitude bands (#1668)
 

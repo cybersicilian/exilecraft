@@ -16,7 +16,7 @@
           "scale": 0.035,
           "states": [
             {
-              "Name": "minecraft:gravel"
+              "Name": "exile_wilderness:black_sand"
             },
             {
               "Name": "minecraft:tuff"
@@ -25,7 +25,7 @@
               "Name": "minecraft:smooth_basalt"
             },
             {
-              "Name": "minecraft:gravel"
+              "Name": "exile_wilderness:black_sand"
             },
             {
               "Name": "minecraft:basalt"
@@ -38,7 +38,7 @@
         "state": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "minecraft:gravel"
+            "Name": "exile_wilderness:black_sand"
           }
         },
         "depth": {

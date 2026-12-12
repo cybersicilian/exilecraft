@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:black_sand"
+    },
+    {
+      "item": "exile_wilderness:black_sand"
+    },
+    {
+      "item": "exile_wilderness:black_sand"
+    },
+    {
+      "item": "exile_wilderness:black_sand"
+    }
+  ],
+  "result": {
+    "id": "chemlib:iron_oxide_dust",
+    "count": 1
+  }
+}
