@@ -110,4 +110,39 @@ public final class GemFindsGameTest {
             helper.assertTrue(out.is(Specimens.ROUGH_CITRINE.get()), "the furnace has made " + out + ", not citrine rough");
         });
     }
+
+    @GameTest(template = "empty")
+    public static void outwashPebblesAndTitansRestBlackOpalRollTheirGems(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("exile_wilderness")
+                || !net.neoforged.fml.ModList.get().isLoaded("exile_tinkers")) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        ServerPlayer player = MockPlayers.join(helper, "gem_finds_3272");
+        BiFunction<ServerLevel, BlockPos, String> rings = ExileServices.ringLookup();
+        try {
+            record Check(String id, String gem) {}
+            for (Check c : List.of(
+                    new Check("exile_core:gem/alexandrite_pebble", "exile_tinkers:chrysoberyl/alexandrite"),
+                    new Check("exile_core:gem/kunzite_pebble", "exile_tinkers:single/kunzite"),
+                    new Check("exile_core:gem/black_opal", "exile_tinkers:opal/black_opal"))) {
+                SpecimenTable.Row row = SpecimenTable.row(net.minecraft.resources.ResourceLocation.parse(c.id())).orElse(null);
+                if (row == null) { helper.fail("missing specimen row " + c.id()); return; }
+                Optional<Block> host = BuiltInRegistries.BLOCK.getTag(row.in()).flatMap(t -> t.stream().findFirst()).map(Holder::value);
+                Optional<Holder<Biome>> biome = biome(level, at, row);
+                if (host.isEmpty() || biome.isEmpty()) { helper.fail("missing host/biome for " + c.id()); return; }
+                if (!row.fits(host.get().defaultBlockState(), at, biome.get())) { helper.fail(c.id() + " refused its host/biome"); return; }
+                ExileServices.installRings((l, p) -> row.ring());
+                ItemStack find = SpecimenModifier.find(player, level, at, row, level.getRandom());
+                String err = wrong(row, find);
+                if (err != null || !c.gem().equals(row.gem())) { helper.fail(c.id() + ": " + err); return; }
+            }
+            helper.succeed();
+        } finally {
+            ExileServices.installRings(rings);
+            MockPlayers.leave(player);
+        }
+    }
 }

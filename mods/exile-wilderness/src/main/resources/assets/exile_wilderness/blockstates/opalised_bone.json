@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "exile_wilderness:block/opalised_bone"
+    },
+    "axis=z": {
+      "model": "exile_wilderness:block/opalised_bone",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "exile_wilderness:block/opalised_bone",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "arch",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 6,
+      "max_inclusive": 9
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:smooth_quartz"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:calcite"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:sea_lantern"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:white_stained_glass"
+      }
+    },
+    "dressing_chance": 0.25,
+    "inner_chance": 0.2
+  }
+}

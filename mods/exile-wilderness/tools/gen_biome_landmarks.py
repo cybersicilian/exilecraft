@@ -110,6 +110,12 @@ LANDMARKS = [
     ("reed_cutters_jetty", "sedgemere", 22, 8, [
         ("minecraft:sugar_cane", 8, 3, 8), ("minecraft:clay_ball", 6, 3, 7), ("minecraft:string", 5, 2, 5), ("minecraft:dried_kelp", 5, 2, 6),
     ]),
+    ("sargasso_drift_wreck", "sargasso", 18, 6, [
+        ("minecraft:nautilus_shell", 5, 1, 2), ("minecraft:prismarine_shard", 8, 2, 6), ("minecraft:raw_copper", 6, 2, 5), ("minecraft:dried_kelp", 7, 3, 8), ("minecraft:heart_of_the_sea", 1, 1, 1),
+    ]),
+    ("trench_whale_cache", "trench", 18, 6, [
+        ("minecraft:bone_block", 7, 2, 5), ("minecraft:prismarine_crystals", 8, 2, 6), ("minecraft:amethyst_shard", 6, 2, 5), ("minecraft:nautilus_shell", 4, 1, 2), ("minecraft:heart_of_the_sea", 2, 1, 1),
+    ]),
 ]
 
 

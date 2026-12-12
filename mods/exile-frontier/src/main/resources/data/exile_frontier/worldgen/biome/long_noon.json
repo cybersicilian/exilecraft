@@ -24,6 +24,13 @@
     [],
     [
       "exile_frontier:prismium_ore"
+    ],
+    [],
+    [],
+    [
+      "exile_frontier:long_noon_prism_spire",
+      "exile_frontier:long_noon_mirror_field",
+      "exile_frontier:long_noon_sun_arch"
     ]
   ],
   "spawners": {

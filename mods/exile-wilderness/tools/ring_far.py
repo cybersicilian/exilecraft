@@ -11,7 +11,7 @@ trees/exile_core/world_gen/default.json). What is still to come has its own issu
 #3270, rock flour #3271, black opal and the other pebbles #3272, the tar pits #3273, termite clay #3274 and tepui
 endemics #3275. Until then each biome's ground stands in (docs/biomes.md "The far rings' nine: as built").
 """
-from biomegen import mob
+from biomegen import i, mob
 from ringtable import LOCAL, TOP, VEGETAL, WATER, biome, column, flowers, ground, landform, layer, mix, one, patches, scatter
 
 LAVA = {"Name": "minecraft:lava", "Properties": {"level": "0"}}
@@ -148,10 +148,11 @@ biome("titans_rest", "Titan's Rest", "outlands", "terralith:arid_highlands", "de
       drop=["desert_well", "flower_default", "patch_grass_badlands", "patch_sugar_cane_desert", "patch_pumpkin",
             "patch_cactus_desert"],
       # A white pan (calcite and diorite crust over sand) strewn with the bones of giants: fallen femurs and standing
-      # ribs of bone block, and buried skeletons (vanilla fossils). Black opal in the bone waits on its gem (#3272).
+      # ribs of bone block, with worldgen-only opalised bone inside holding rough black opal (#3272).
       add={LOCAL: [landform("titan_femur", 3, site="titan_bones", shape="log", radius=(5, 9), height=(2, 3),
-                            body=one("bone_block"), inner=one("calcite"), inner_chance=0.1)],
-           VEGETAL: [column("titan_rib", [((4, 9), "minecraft:bone_block")], (0, 1))],
+                            body=one("bone_block"), inner=one(i("opalised_bone")), inner_chance=0.12)],
+           VEGETAL: [column("titan_rib", [((1, 3), "minecraft:bone_block"), (1, i("opalised_bone")),
+                                          ((2, 5), "minecraft:bone_block")], (0, 1))],
            TOP: [ground("titans_ground", "titans_rest",
                         [layer(patches(1681, "calcite", "diorite", "calcite", "sand", "calcite"), 1), layer("sand", 2),
                          layer("sandstone", 3)], clear=True)]},

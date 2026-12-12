@@ -31,6 +31,13 @@
     [],
     [
       "exile_frontier:tensium_ore"
+    ],
+    [],
+    [],
+    [
+      "exile_frontier:stillwork_clockwork_ring",
+      "exile_frontier:stillwork_pendulum_arch",
+      "exile_frontier:stillwork_seized_column"
     ]
   ],
   "spawners": {

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.cannon;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.Optional;
@@ -7,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -85,7 +86,7 @@ public final class CannonChargers {
         CannonData data = CannonData.get(level.getServer());
         if (held.is(CannonRegistry.STAR_MATTER)) {
             if (!data.wake(cradle)) {
-                tell(player, "awake");
+                Cue.no(player, cradle, Why.DONE);
                 return InteractionResult.SUCCESS;
             }
             held.consume(1, player);
@@ -93,7 +94,7 @@ public final class CannonChargers {
             level.playSound(null, cradle, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.4F);
             level.sendParticles(ParticleTypes.END_ROD, cradle.getX() + 0.5, cradle.getY() + 1.2, cradle.getZ() + 0.5,
                     40, 0.6, 0.6, 0.6, 0.05);
-            tell(player, "woke");
+            Cue.done(level, cradle);
             ExileHints.fire(player, HINT, "wake");
             return InteractionResult.SUCCESS;
         }
@@ -101,11 +102,11 @@ public final class CannonChargers {
         if (key.isPresent()) {
             CannonData.Charger c = data.charger(cradle);
             if (!c.awake()) {
-                tell(player, "asleep");
+                Cue.want(player, cradle, Cue.of(CannonRegistry.STAR_MATTER));
                 return InteractionResult.SUCCESS;
             }
             if (!data.load(cradle, key.get())) {
-                tell(player, "full");
+                Cue.no(player, cradle, Why.FULL);
                 return InteractionResult.SUCCESS;
             }
             held.consume(1, player);
@@ -113,10 +114,10 @@ public final class CannonChargers {
             level.playSound(null, cradle, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0F, 0.8F);
             ExileHints.fire(player, HINT, key.get().word());
             if (CannonData.keys(data.loadedNear(cradle, REACH)).size() == CannonKey.values().length) {
-                tell(player, "charged");
+                Cue.done(level, cradle);
                 ExileHints.fire(player, HINT, "charged");
             } else {
-                tell(player, "loaded");
+                Cue.took(level, cradle);
             }
             return InteractionResult.SUCCESS;
         }
@@ -151,9 +152,5 @@ public final class CannonChargers {
         } else if (!on && level.getBlockState(at).is(Blocks.END_ROD)) {
             level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
         }
-    }
-
-    static void tell(ServerPlayer player, String what) {
-        player.displayClientMessage(Component.translatable(ExileFrontier.MOD_ID + ".cannon." + what), true);
     }
 }

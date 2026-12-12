@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -22,8 +23,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * Musicianship's perks (#1821):
  * <ul>
- *   <li><b>Perfect Pitch</b>: striking or tuning a note block names its note (F♯3 to F♯5) over the hotbar; sneak-use
- *       one with an empty hand to tune it down a step by ear.</li>
+ *   <li><b>Perfect Pitch</b>: striking or tuning a note block spawns a tuned note particle and names its note
+ *       (F♯3 to F♯5); sneak-use one with an empty hand to tune it down a step by ear.</li>
  *   <li><b>Campfire Song</b>: strike up a song ({@link #songStarted}, from {@code NicheMods.songStarted}) within
  *       {@link #FIRE_REACH} blocks of a lit campfire with another player within {@link #CIRCLE}: everyone in the
  *       circle is warmed through (frost gone) and cheered (a short regeneration). Once a {@link #SONG_GAP}.</li>
@@ -60,9 +61,9 @@ public final class SongPerks {
             p.level().blockEvent(e.getPos(), Blocks.NOTE_BLOCK, 0, 0);
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            say(p, down);
+            say(p, e.getPos(), down);
         } else if (p.getMainHandItem().isEmpty()) {
-            say(p, (note + 1) % 25);   // vanilla tunes it up one as this click goes through
+            say(p, e.getPos(), (note + 1) % 25);   // vanilla tunes it up one as this click goes through
         }
     }
 
@@ -70,11 +71,13 @@ public final class SongPerks {
         if (e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         BlockState state = p.level().getBlockState(e.getPos());
-        if (state.is(Blocks.NOTE_BLOCK) && ExileSkills.has(p, PERFECT_PITCH)) say(p, state.getValue(NoteBlock.NOTE));
+        if (state.is(Blocks.NOTE_BLOCK) && ExileSkills.has(p, PERFECT_PITCH)) say(p, e.getPos(), state.getValue(NoteBlock.NOTE));
     }
 
-    private static void say(ServerPlayer p, int note) {
-        p.displayClientMessage(Component.translatableWithFallback("exile_core.musicianship.note", "♪ %s", noteName(note)), true);
+    private static void say(ServerPlayer p, BlockPos pos, int note) {
+        p.serverLevel().sendParticles(ParticleTypes.NOTE, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5,
+                0, note / 24.0, 0, 0, 1);
+        Cue.overheard(p, p, Component.translatableWithFallback("exile_core.musicianship.note", "♪ %s", noteName(note)));
     }
 
     /** A song was struck up: a Campfire Song by a lit fire warms and cheers the circle. */

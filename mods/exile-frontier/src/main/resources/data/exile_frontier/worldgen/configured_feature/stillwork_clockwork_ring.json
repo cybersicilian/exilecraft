@@ -1,0 +1,60 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "ring",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 6
+    },
+    "height": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:copper_block"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:waxed_cut_copper"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:waxed_oxidized_copper"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "create:cogwheel"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:polished_deepslate"
+          }
+        }
+      ]
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "create:large_cogwheel"
+      }
+    },
+    "dressing_chance": 0.2,
+    "inner_chance": 0.45
+  }
+}

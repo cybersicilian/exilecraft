@@ -35,4 +35,20 @@ public final class BiomeLandmarksGameTest {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void diveLandmarksBuildWithoutError(GameTestHelper helper) {
+        List<LandmarkKind> dives = List.of(
+                LandmarkKind.SARGASSO_DRIFT_WRECK,
+                LandmarkKind.TRENCH_WHALE_CACHE
+        );
+        ServerLevel level = helper.getLevel();
+        BlockPos base = helper.absolutePos(new BlockPos(2, 4, 2));
+        for (int i = 0; i < dives.size(); i++) {
+            LandmarkKind kind = dives.get(i);
+            helper.assertTrue(LandmarkKind.byId(kind.id()) == kind, "LandmarkKind.byId lookup failed for " + kind.id());
+            LandmarkCommands.buildAt(level, kind, base.offset(i * 14, 0, 0), Direction.SOUTH, 0x3394L + i);
+        }
+        helper.succeed();
+    }
 }

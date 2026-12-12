@@ -8,32 +8,43 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 
 /**
- * CelesTech's implants on Core's body (#939). CelesTech keeps its surgery (the implant table, the chair, its zones and
- * body energy); Core sets how strongly each implant works. Every attribute an implant writes is scaled by the health of
- * the body part its zone sits in ({@link com.cybersicilian.exile.rules.implant.ImplantConfig#strength}, the same rule as Core's own implants): cortex and
- * nerves the head, the torso the torso, arms and hands both arms, legs both legs, skeleton and skin the whole body.
- * The learning implant boosts skill XP ({@link ExileXp#boost}) instead of vanilla XP. CelesTech is named by string, so
- * Exile Core needs no CelesTech on its compile path; with its API changed, the bridge logs once and stays off.
+ * CelesTech's implants on Core's body (#939, #3389). CelesTech keeps its surgery (the implant table, the chair, its
+ * zones and body energy); Core sets how strongly each implant works and exposes installed implants to the mirror and
+ * {@code /exile implant list}. Every attribute an implant writes is scaled by the health of the body part its zone sits
+ * in ({@link com.cybersicilian.exile.rules.implant.ImplantConfig#strength}, the same rule as Core's own implants):
+ * cortex and nerves the head, the torso the torso, arms and hands both arms, legs both legs, skeleton and skin the
+ * whole body. The learning implant boosts skill XP ({@link ExileXp#boost}) instead of vanilla XP. CelesTech is named
+ * by string, so Exile Core needs no CelesTech on its compile path; with its API changed, the bridge logs once and stays off.
  */
 public final class CelestechImplants {
     private static final String PKG = "com.crist.celestech.implantes.";
     /** CelesTech's modifier ids: {@code celestech:implante/<family>/<attribute path>}. */
     private static final String PREFIX = "implante/";
 
+    /** One installed CelesTech implant surfaced for the mirror and {@code /exile implant list} (#3389). */
+    public record Entry(String familyId, int tier, String zone, Component name) {}
+
     private static volatile boolean ready;
-    private static MethodHandle apply, data, installed, familia, active, param, params, spend;
+    private static MethodHandle apply, data, installed, familia, active, param, params, spend, installedTier, upgradeTier;
     private static Object learning;
     private static final Map<String, String> ZONE = new HashMap<>();
+    private static final Map<String, Object> FAMILIES = new HashMap<>();
     /** The last strengths written per player, so CelesTech rewrites its modifiers only when a part's health moved. */
     private static final Map<UUID, Long> LAST = new ConcurrentHashMap<>();
 
@@ -45,24 +56,39 @@ public final class CelestechImplants {
             MethodHandles.Lookup l = MethodHandles.publicLookup();
             Class<?> util = Class.forName(PKG + "UtilImplantes"), family = Class.forName(PKG + "FamiliaImplante");
             Class<?> upgrade = Class.forName(PKG + "Mejora"), datos = Class.forName(PKG + "DatosImplantes");
+            Class<?> instCls = Class.forName(PKG + "DatosImplantes$Instalado");
             apply = l.findStatic(Class.forName(PKG + "EfectosImplantes"), "aplicar", MethodType.methodType(void.class, Player.class));
             data = l.findStatic(util, "datos", MethodType.methodType(datos, Player.class));
             installed = l.findVirtual(datos, "todoInstalado", MethodType.methodType(List.class));
-            familia = l.findVirtual(Class.forName(PKG + "DatosImplantes$Instalado"), "familia", MethodType.methodType(String.class));
+            familia = l.findVirtual(instCls, "familia", MethodType.methodType(String.class));
             active = l.findStatic(util, "activa", MethodType.methodType(upgrade, Player.class, family));
             param = l.findVirtual(upgrade, "param", MethodType.methodType(double.class, String.class));
             params = l.findVirtual(upgrade, "params", MethodType.methodType(Map.class));
             spend = l.findStatic(Class.forName(PKG + "EnergiaCuerpo"), "gastar", MethodType.methodType(boolean.class, Player.class, double.class));
             MethodHandle id = l.findVirtual(family, "id", MethodType.methodType(String.class));
             MethodHandle zone = l.findVirtual(family, "zona", MethodType.methodType(Class.forName(PKG + "ZonaCuerpo")));
-            for (Object f : family.getEnumConstants()) ZONE.put((String) id.invoke(f), ((Enum<?>) zone.invoke(f)).name());
+            for (Object f : family.getEnumConstants()) {
+                String fid = (String) id.invoke(f);
+                ZONE.put(fid, ((Enum<?>) zone.invoke(f)).name());
+                FAMILIES.put(fid, f);
+            }
             learning = family.getField("APRENDIZAJE").get(null);
+            installedTier = optionalInt(l, instCls, "nivel", "grado", "tier", "level");
+            upgradeTier = optionalInt(l, upgrade, "nivel", "grado", "tier", "level");
         } catch (Throwable e) {
             ExileCore.LOGGER.error("CelesTech implants stay off Core's body: its implant API changed ({})", e.toString());
             return;
         }
         ready = true;
         ExileXp.boost(CelestechImplants::learningBoost);
+    }
+
+    private static MethodHandle optionalInt(MethodHandles.Lookup l, Class<?> owner, String... names) {
+        for (String n : names) {
+            try { return l.findVirtual(owner, n, MethodType.methodType(int.class)); }
+            catch (ReflectiveOperationException ignored) {}
+        }
+        return null;
     }
 
     /** Whether the bridge found CelesTech's implant API. */
@@ -109,6 +135,54 @@ public final class CelestechImplants {
             if ("CORTEZA".equals(zone) || "NERVIOSO".equals(zone)) return true;
         }
         return false;
+    }
+
+    /** CelesTech implants installed on {@code player} whose zone sits in {@code part} (#3389). */
+    public static List<Entry> installedIn(Player player, BodyPart part) {
+        List<?> all = installed(player);
+        if (all.isEmpty()) return List.of();
+        List<Entry> out = new ArrayList<>();
+        for (Object i : all) {
+            String fid = familyOf(i);
+            String zone = ZONE.getOrDefault(fid, "");
+            if (!inPart(zone, part)) continue;
+            int tier = tierOf(player, i, fid);
+            out.add(new Entry(fid, tier, zone, displayName(fid, tier)));
+        }
+        return out;
+    }
+
+    /** Whether a CelesTech {@code zone} maps to {@code part} for the mirror and list readout. */
+    static boolean inPart(String zone, BodyPart part) {
+        return switch (zone) {
+            case "CORTEZA", "NERVIOSO" -> part == BodyPart.HEAD;
+            case "TORSO" -> part == BodyPart.TORSO;
+            case "BRAZOS", "MANOS" -> part == BodyPart.LEFT_ARM || part == BodyPart.RIGHT_ARM;
+            case "PIERNAS" -> part == BodyPart.LEFT_LEG || part == BodyPart.RIGHT_LEG;
+            default -> !zone.isEmpty() && part == BodyPart.TORSO;
+        };
+    }
+
+    private static int tierOf(Player player, Object installedImplant, String fid) {
+        try {
+            if (installedTier != null) return Math.max(1, (int) installedTier.invoke(installedImplant));
+            Object fam = FAMILIES.get(fid);
+            if (upgradeTier != null && fam != null) {
+                Object upg = active.invoke(player, fam);
+                if (upg != null) return Math.max(1, (int) upgradeTier.invoke(upg));
+            }
+        } catch (Throwable ignored) {}
+        return 1;
+    }
+
+    private static Component displayName(String fid, int tier) {
+        Optional<Item> item = BuiltInRegistries.ITEM.getOptional(
+                ResourceLocation.fromNamespaceAndPath("celestech", "implante_" + fid + "_" + Math.max(1, tier)));
+        if (item.isEmpty() && tier != 1) {
+            item = BuiltInRegistries.ITEM.getOptional(
+                    ResourceLocation.fromNamespaceAndPath("celestech", "implante_" + fid + "_1"));
+        }
+        return item.map(Item::getDescription).orElseGet(() -> Component.literal(fid.replace('_', ' ')));
     }
 
     private static List<?> installed(Player player) {

@@ -116,6 +116,22 @@
       ]
     },
     {
+      "name": "trench-dive",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:trench_whale_cache 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground -28 35 25"
+          ]
+        }
+      ]
+    },
+    {
       "name": "vent-field-wide",
       "phases": [
         {
@@ -163,6 +179,22 @@
         {
           "commands": [
             "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sargasso-dive",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:sargasso_drift_wreck 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground -12 35 20"
           ]
         }
       ]

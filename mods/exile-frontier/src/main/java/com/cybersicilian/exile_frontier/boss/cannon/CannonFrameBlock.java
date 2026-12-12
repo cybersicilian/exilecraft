@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.cannon;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,10 +50,10 @@ public class CannonFrameBlock extends Block {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level instanceof ServerLevel server && placer instanceof ServerPlayer player) {
             if (CannonChargers.inCannon(server, pos)) {
-                CannonChargers.tell(player, "seated");
+                Cue.done(server, pos);
                 ExileHints.fire(player, CannonChargers.HINT, SEATED);
             } else {
-                CannonChargers.tell(player, "missing.crown");
+                Cue.no(player, pos, Why.PLACE);
             }
         }
     }
@@ -69,7 +71,7 @@ public class CannonFrameBlock extends Block {
             level.setBlockAndUpdate(pos, state.setValue(LENS, true));
             stack.consume(1, player);
             server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5F, 0.7F);
-            CannonChargers.tell(sp, "lens");
+            Cue.done(server, pos);
             ExileHints.fire(sp, CannonChargers.HINT, "lens");
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
