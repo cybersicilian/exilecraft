@@ -3,7 +3,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "quark:ancient_bookshelf": {
     "category": "shelf",
@@ -21,7 +21,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "quark:birch_bookshelf": {
     "category": "shelf",
@@ -75,7 +75,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "quark:crimson_bookshelf": {
     "category": "shelf",
@@ -93,7 +93,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "quark:duskbound_lantern": {
     "category": "lamp",
@@ -111,7 +111,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "quark:gray_stool": {
     "category": "seat",
@@ -141,7 +141,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "quark:light_blue_stool": {
     "category": "seat",
@@ -171,7 +171,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "quark:orange_crystal_lamp": {
     "category": "lamp",
@@ -189,13 +189,13 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "quark:paper_lantern_sakura": {
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "quark:pink_stool": {
     "category": "seat",
@@ -435,7 +435,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "botania:tiny_potato": {
     "category": "trophy",

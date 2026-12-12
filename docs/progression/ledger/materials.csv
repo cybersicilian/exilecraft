@@ -53,8 +53,8 @@ chemlib,chemlib:silicon,,item,7,one item: ae2:silicon,,,,merge,config,ae2:silico
 chemlib,chemlib:silicon_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:phosphorus,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:phosphorus_dust,,item,2,"Retort: bone ash, sand and charcoal on a fire (Chemist's lab)",exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Phosphorus (#1120); fertilizer, matches"
-chemlib,chemlib:sulfur,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:sulfur_dust,,item,1,made from sulfur (Act 1); roasting pyrite on the roasting hearth (Chemist's lab) (Act 1),,,,keep,none,,canonical form (Almost Unified); paced: material-acts-2
+chemlib,chemlib:sulfur,,item,0,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sulfur_dust,,item,0,Fumaroles (exile_wilderness:fumarole) and early roasting (Act 0/1); canonical form (Almost Unified),,,,keep,none,,canonical form (Almost Unified); paced: material-acts-2
 chemlib,chemlib:chlorine,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:chlorine_bucket,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:potassium,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -226,7 +226,7 @@ chemlib,chemlib:ammonia,,item,7,no recipe makes it in this pack,,,,hide,datapack
 chemlib,chemlib:ammonia_bucket,,item,8,Haber: nitrogen and hydrogen over iron oxide at the lab,exile_core:lab,,,keep,none,exile_core Chemist's Chart entry (#34),"Ostwald's feed (exile_core:lab/haber, industrial_chemistry.json)"
 chemlib,chemlib:ethylene,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:ethylene_bucket,,item,7,"Steam-cracked ethane/naphtha in the heated mixer (exile_core:gtnh/mixing/cracking_ethylene)",create:mechanical_mixer,,,keep,datapack,,polymerization feed for plastic
-chemlib,chemlib:zinc_oxide_dust,Zinc Oxide Dust,item,2,"Blende roasted on the Chemist's lab hearth (exile_core:lab/roast_zinc)",exile_core:lab,chemistry,10,keep,none,,reduced with charcoal in a retort to zinc (exile_core:lab/zinc_retort)
+chemlib,chemlib:zinc_oxide_dust,Zinc Oxide Dust,item,1,"Blende roasted on the Chemist's lab hearth (exile_core:lab/roast_zinc)",exile_core:lab,chemistry,5,keep,none,,reduced with charcoal in a retort to zinc (exile_core:lab/zinc_retort)
 chemlib,chemlib:sodium_sulfate_dust,Sodium Sulfate Dust,item,3,"Byproduct of hydrochloric acid at the Chemist's lab (exile_core:lab/hydrochloric_acid)",exile_core:lab,chemistry,15,keep,none,,glass fining and kraft pulping
 chemlib,chemlib:nickel_chloride_dust,Nickel Chloride Dust,item,7,"Pentlandite leached with hydrochloric acid at the Chemist's lab (exile_core:lab/nickel_chloride)",exile_core:lab,chemistry,46,keep,none,,electrolyzed to pure nickel and chlorine (exile_core:lab/electrolyze_nickel)
 chemlib,chemlib:nitric_acid_bucket,Nitric Acid Bucket,item,8,"Ostwald process: ammonia burned over platinum at the Chemist's lab (exile_core:lab/nitric_acid)",exile_core:lab,chemistry,55,keep,none,,nitration feed for nitro shells (industrial_chemistry.json)

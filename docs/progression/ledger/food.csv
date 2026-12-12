@@ -414,7 +414,7 @@ farmersdelight,farmersdelight:beef_patty,Beef Patty,item,0,One ingredient over f
 farmersdelight,farmersdelight:smoked_ham,Smoked Ham,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 800 kcal, tier campfire"
 farmersdelight,farmersdelight:melon_popsicle,Melon Popsicle,item,1,One ingredient over fire or smoke,minecraft:campfire,cooking,5,keep,none,,"Food row: 80 kcal, tier campfire; paced: material-acts"
 farmersdelight,farmersdelight:tomato_sauce,Tomato Sauce,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"
-farmersdelight,farmersdelight:bone_broth,Bone Broth,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
+farmersdelight,farmersdelight:bone_broth,Bone Broth,item,0,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
 farmersdelight,farmersdelight:cooked_rice,Cooked Rice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
 farmersdelight,farmersdelight:apple_cider,Apple Cider,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
 farmersdelight,farmersdelight:melon_juice,Melon Juice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"
@@ -1441,7 +1441,7 @@ minersdelight,minersdelight:baked_squid,Baked Squid,item,-,Cut,,,,cut,datapack,m
 minersdelight,minersdelight:bat_soup_cup,Bat Soup Cup,item,1,Merged into minersdelight:bat_soup,,,,merge,datapack,minersdelight:bat_soup,recipes off; recipes that took it take the pack's item (#598)
 minersdelight,minersdelight:beef_stew_cup,Beef Stew Cup,item,1,Merged into farmersdelight:beef_stew,,,,merge,datapack,farmersdelight:beef_stew,recipes off; recipes that took it take the pack's item (#598)
 minersdelight,minersdelight:beetroot_soup_cup,Beetroot Soup Cup,item,1,Merged into minecraft:beetroot_soup,,,,merge,datapack,minecraft:beetroot_soup,recipes off; recipes that took it take the pack's item (#598)
-minersdelight,minersdelight:bone_broth_cup,Bone Broth Cup,item,1,Merged into farmersdelight:bone_broth,,,,merge,datapack,farmersdelight:bone_broth,recipes off; recipes that took it take the pack's item (#598)
+minersdelight,minersdelight:bone_broth_cup,Bone Broth Cup,item,0,Merged into farmersdelight:bone_broth,,,,merge,datapack,farmersdelight:bone_broth,recipes off; recipes that took it take the pack's item (#598)
 minersdelight,minersdelight:bowl_of_stuffed_squid,Bowl of Stuffed Squid,item,1,Merged into oceansdelight:cooked_stuffed_squid,,,,merge,datapack,oceansdelight:cooked_stuffed_squid,recipes off; recipes that took it take the pack's item (#598)
 minersdelight,minersdelight:cave_carrot,Cave Carrot,item,0,Wild patches; planted on farmland,,farming,1,keep,none,,climate band #21; herbarium row (tools/bestiary/flora.csv) #598
 minersdelight,minersdelight:cave_carrot_crate,Cave Carrot Crate,item,1,"Nine of its crop at the workbench; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,,,keep,none,,storage block of its crop
@@ -2300,7 +2300,7 @@ displaydelight,displaydelight:bnc_plated_ham_and_cheese_sandwich,Plated Ham And 
 displaydelight,displaydelight:bnc_scarlet_pierogi,Scarlet Pierogi Block,block,4,A Scarlet Pierogi set on a food plate,,cooking,1,keep,none,,verb: serve: shows brewinandchewin:scarlet_pierogi on a plate on a table; act of the dish
 displaydelight,displaydelight:bnc_small_plated_quiche_slice,Small Plated Quiche Slice Block,block,1,A Quiche Slice set on a food plate,,cooking,1,keep,none,,verb: serve: shows brewinandchewin:quiche_slice on a plate on a table; act of the dish
 displaydelight,displaydelight:bnc_vegetable_omelet,Vegetable Omelet Block,block,1,A Vegetable Omelet set on a food plate,,cooking,1,keep,none,,verb: serve: shows brewinandchewin:vegetable_omelet on a plate on a table; act of the dish
-displaydelight,displaydelight:bone_broth,Bone Broth Block,block,1,A Bone Broth set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:bone_broth on a plate on a table; act of the dish
+displaydelight,displaydelight:bone_broth,Bone Broth Block,block,0,A Bone Broth set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:bone_broth on a plate on a table; act of the dish
 displaydelight,displaydelight:cabbage_rolls,Cabbage Rolls Block,item,1,A Cabbage Rolls set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:cabbage_rolls on a plate on a table; act of the dish
 displaydelight,displaydelight:chicken_soup,Chicken Soup Block,block,2,A Chicken Soup set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:chicken_soup on a plate on a table; act of the dish
 displaydelight,displaydelight:cooked_rice,Cooked Rice Block,block,1,A Cooked Rice set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:cooked_rice on a plate on a table; act of the dish

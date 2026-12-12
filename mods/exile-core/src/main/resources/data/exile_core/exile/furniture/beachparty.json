@@ -93,7 +93,7 @@
     "category": "bar",
     "value": 3,
     "room": "tavern",
-    "act": 0
+    "act": 1
   },
   "beachparty:mini_fridge": {
     "category": "food_storage",

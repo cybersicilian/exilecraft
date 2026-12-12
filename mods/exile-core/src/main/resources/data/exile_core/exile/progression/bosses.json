@@ -57,7 +57,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:bellbronze_block",
+      "act": 1,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_frontier:bellbronze_ingot",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:bellbronze_nugget",
       "act": 1,
       "change": "keep"
     },
@@ -92,7 +103,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:cinderite_block",
+      "act": 5,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_frontier:cinderite_ingot",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:cinderite_nugget",
       "act": 5,
       "change": "keep"
     },
@@ -458,10 +480,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:prismium_block",
+      "act": 10,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_frontier:prismium_ingot",
       "act": 10,
       "change": "keep",
       "skill": "chemistry"
+    },
+    {
+      "id": "exile_frontier:prismium_nugget",
+      "act": 10,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:prismium_ore",
@@ -516,7 +549,18 @@
       "change": "loot"
     },
     {
+      "id": "exile_frontier:scorchsteel_block",
+      "act": 4,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_frontier:scorchsteel_ingot",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:scorchsteel_nugget",
       "act": 4,
       "change": "keep"
     },

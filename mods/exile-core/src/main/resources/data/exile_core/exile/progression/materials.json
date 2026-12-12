@@ -4328,7 +4328,7 @@
     },
     {
       "id": "chemlib:sulfur",
-      "act": 1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4344,7 +4344,7 @@
     },
     {
       "id": "chemlib:sulfur_dust",
-      "act": 1,
+      "act": 0,
       "change": "keep"
     },
     {
@@ -4879,7 +4879,7 @@
     },
     {
       "id": "chemlib:zinc_oxide_dust",
-      "act": 2,
+      "act": 1,
       "change": "keep"
     },
     {
