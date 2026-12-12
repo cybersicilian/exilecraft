@@ -17,7 +17,7 @@ Act,Act 10 The Reaches and the Cannon,40,Antigravity,Alloy Reach exotics at Star
 Act,Act 10 The Reaches and the Cannon,40,Antigravity,Alchemy far-element reagents on own dusts per Reach,#3225
 Act,Act 10 The Reaches and the Cannon,40,Antigravity,Random Starfall nights from Act 1,#3276
 Act,Act 10 The Reaches and the Cannon,40,Antigravity,"Reach ladder cells 10 (Build, Survive, Explore, Move, Fight, Settle) still designed; re-write to spec",#3303
-Act,Act 10 The Reaches and the Cannon,40,Antigravity,Act 10 frozen note in ages.md is stale; refresh after redraft,
+Act,Act 10 The Reaches and the Cannon,40,Antigravity,DONE Act 10 frozen note in ages.md refreshed after redraft,#3420
 Act,Act 10 The Reaches and the Cannon,40,Your build,"Compile and look at the stabilizer, four Reaches, Cannon, coil ring; fix boot errors",#2378
 Act,Act 10 The Reaches and the Cannon,40,Your build,"Pyrrhium coils: ring of eight furnace shell, Blazing and Starfire; close after play",#448
 Act,Act 10 The Reaches and the Cannon,40,Your build,"Broken world: sky breaks, gravity wrong, music detunes",#2379
@@ -56,15 +56,15 @@ Act,Act 5 Alloy Age,60,Your build,"Join towns by rail (Settle cell 5 wired): cod
 Act,Act 5 Alloy Age,60,Your build,Play Act 5 end to end,
 Act,Act 5 Alloy Age,60,Other thread,"Anu, Exhumed Pharaoh side boss",#2533
 Act,Act 6 Echo Age,60,Antigravity,Defence damper from hush husks,#2982
-Act,Act 6 Echo Age,60,Antigravity,Give Gravewax and Dreadvelvet a ladder job,
-Act,Act 6 Echo Age,60,Antigravity,Gas wash plant is not in the matrix; oxygen names no role row (ladder check),
+Act,Act 6 Echo Age,60,Antigravity,DONE 7c97abd33 Give Gravewax and Dreadvelvet a ladder job,#3390
+Act,Act 6 Echo Age,60,Antigravity,DONE 7c97abd33 Gas wash plant in matrix and oxygen role row (0 ladder problems),#3390
 Act,Act 6 Echo Age,60,Your build,"Compile and play Act 6; pacing report shows 48 rows per level, thin",#2291
 Act,Act 6 Echo Age,60,Other thread,"Warden rework (model, animation, AI, arena, loot); Sculk Tuning Bell step is a spine 'new' way",#2292
 Act,Act 6 Echo Age,60,Other thread,Sculk Tuning Bell as a node and a built item,#2292
 Act,Act 7 Silicon Age,55,Your call,Oritech deep drill opens at Act 8 after cell 7 also 2; move or re-gate (ladder check),
 Act,Act 7 Silicon Age,55,Other thread,Tithe Court is a spine 'new' way: build the structure and node,#2293
 Act,Act 7 Silicon Age,55,Antigravity,Tar pits by the Obsidian Flows for Act 7 oil,#3273
-Act,Act 7 Silicon Age,55,Antigravity,Dissolving plant for make 9 is not in the matrix (ladder check),
+Act,Act 7 Silicon Age,55,Antigravity,DONE 7c97abd33 Dissolving plant for make 9 in matrix (0 ladder problems),#3390
 Act,Act 7 Silicon Age,55,Claude lane,"Clean room as its own node, split from the processor (core step 14)",#3228
 Act,Act 7 Silicon Age,55,Art (after Dec 15),Latex works formed model art,#2727
 Act,Act 7 Silicon Age,55,Other thread,"Wither rework (model, animation, AI, arena, loot)",#2293
@@ -72,7 +72,7 @@ Act,Act 7 Silicon Age,55,Other thread,Hundredcar burrowing train worm (Act 7 sid
 Act,Act 8 Void Age,55,Your call,"DONE Ian 2026-12-11: keep the Wither. Sealed Gate guardian: Ian picks (a) new boss, (b) keep Wither, (c) door lock; spine 'new' way waits on it",#2849
 Act,Act 8 Void Age,55,Antigravity,"Starwake: alien counter-biome spreading from craters, beats the Dissonance, GameTest",#2288
 Act,Act 8 Void Age,55,Antigravity,Starborn mob variant trait,#2182
-Act,Act 8 Void Age,55,Antigravity,"Give Osmium, Draconium, Radon, Depleted uranium, Thorium, Beryllium, Zirconium a ladder job",
+Act,Act 8 Void Age,55,Antigravity,"DONE 7c97abd33 Give Osmium, Draconium, Radon, Depleted uranium, Thorium, Beryllium, Zirconium a ladder job",#3390
 Act,Act 8 Void Age,55,Antigravity,"HBM laser roads and Act 9 slice (SILEX, ICF, thermonuclear excavation)",#2530
 Act,Act 8 Void Age,55,Your build,"Rift: open, spill, seal, scar from Act 8 to 10; finish and compile",#2377
 Act,Act 8 Void Age,55,Art (after Dec 15),The End restyled with eldritch palette and shapes,#2380
@@ -82,7 +82,7 @@ Act,Act 9 Orbital Age,50,Your call,"DONE Ian 2026-12-11: ""Chiavellite"" for bot
 Act,Act 9 Orbital Age,50,Antigravity,Sintering furnace multiblock so carbide comes only from it; set ages.json act 9 built,#3294
 Act,Act 9 Orbital Age,50,Antigravity,DONE Ian 2026-12-11: folded into #3299 (Moon half done),#2654
 Act,Act 9 Orbital Age,50,Antigravity,Magic cell 9: three CelesTech implants grow the bar,#558
-Act,Act 9 Orbital Age,50,Antigravity,Fusion reactor and daylight breeder not in the matrix (ladder check),
+Act,Act 9 Orbital Age,50,Antigravity,DONE 7c97abd33 Fusion reactor and daylight breeder in matrix (0 ladder problems),#3390
 Act,Act 9 Orbital Age,50,Antigravity,Moondrill Cannon and battery (moonstone source),#3263
 Act,Act 9 Orbital Age,50,Claude lane,"Moon home and Air Lure as nodes (core steps 16, 24)",#3228
 Act,Act 9 Orbital Age,50,Your build,"The Moon's Act 9 content umbrella (ores, biomes, fauna); close when seen",#943
@@ -210,7 +210,7 @@ Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Death and sweeps clip slightly;
 System,Act 0: primal crafting by hand,80,Your call,DONE fb6910846f Clay cooking pot is the FD pot's Act 0 form (Ian 12-11; uncompiled),#2910
 System,Act 0: primal crafting by hand,80,Your build,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail (Ian 2026-12-11: after the next build),#3337
 System,Act 0: primal crafting by hand,80,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
-System,Act 0: primal crafting by hand,80,Antigravity,Add a CI check that gen_act0.py output matches committed Act 0 data,
+System,Act 0: primal crafting by hand,80,Antigravity,DONE Add a CI check that gen_act0.py output matches committed Act 0 data,#3414
 System,Act 0: primal crafting by hand,80,Your build,Playtest black powder by ratio as the Act 0-1 pyrotechnics bridge,#986
 System,Alchemy (cauldron brewing),74,Your call,"DONE Ian 2026-12-11: ""Mint coin from kills"" (the one exception to coins can't be made)",#2928
 System,Alchemy (cauldron brewing),74,Antigravity,Fix the heated-basin brew GameTest that fails with -PwithMagic,#2922
