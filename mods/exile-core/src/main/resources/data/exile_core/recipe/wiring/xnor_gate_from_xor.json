@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "exile_core:xor_gate"
+    }
+  ],
+  "result": {
+    "id": "exile_core:xnor_gate",
+    "count": 1
+  }
+}

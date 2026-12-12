@@ -25872,5 +25872,13 @@
 ["wiring","exile_core:breaker","Breaker","block",7,"Engineering 46; steel and plastic plates, copper wire and a lever","recipe","engineering","46","exile:engineering_bench",""],
 ["wiring","mechanic:painting","Facade painting","mechanic",3,"a facade and any block at the bench","recipe","engineering","15","exile:workbench",""],
 ["wiring","mechanic:wire_reveal","Seeing wires behind facades","mechanic",0,"hold a wrench (#c:tools/wrench) or wear goggles (the wiring lens, #408)","keep","","","",""],
-["wiring","enderio:*","Ender IO","item",null,"none","cut","","","","exile_core:red_wire, exile_core:conduit_facade (Exile Core wiring)"]
+["wiring","enderio:*","Ender IO","item",null,"none","cut","","","","exile_core:red_wire, exile_core:conduit_facade (Exile Core wiring)"],
+["wiring","exile_core:and_gate","AND Gate","block",4,"Engineering 20; a smooth stone slab, redstone, a redstone torch and a red signal wire; or an XNOR Gate","recipe","engineering","20","exile:workbench",""],
+["wiring","exile_core:or_gate","OR Gate","block",4,"Engineering 20; crafted from an AND Gate","recipe","engineering","20","exile:workbench",""],
+["wiring","exile_core:nand_gate","NAND Gate","block",4,"Engineering 20; crafted from an OR Gate","recipe","engineering","20","exile:workbench",""],
+["wiring","exile_core:nor_gate","NOR Gate","block",4,"Engineering 20; crafted from an NAND Gate","recipe","engineering","20","exile:workbench",""],
+["wiring","exile_core:xor_gate","XOR Gate","block",4,"Engineering 20; crafted from an NOR Gate","recipe","engineering","20","exile:workbench",""],
+["wiring","exile_core:xnor_gate","XNOR Gate","block",4,"Engineering 20; crafted from an XOR Gate","recipe","engineering","20","exile:workbench",""],
+["wiring","exile_core:logic_gate_lamp","Logic Gate Lamp","block",4,"Engineering 20; glass, redstone and a red signal wire (makes two)","recipe","engineering","20","exile:workbench",""],
+["wiring","exile_core:faulty_logic_gate_lamp","Faulty Logic Gate Lamp","block",4,"Engineering 20; a logic gate lamp and gunpowder","recipe","engineering","20","exile:workbench",""]
 ]

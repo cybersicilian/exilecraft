@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "tag": "c:glass_blocks/colorless"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "item": "exile_core:red_signal_wire"
+    }
+  ],
+  "result": {
+    "id": "exile_core:logic_gate_lamp",
+    "count": 2
+  }
+}

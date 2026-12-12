@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/faulty_logic_gate_lamp"
+    },
+    "lit=true": {
+      "model": "exile_core:block/faulty_logic_gate_lamp_on"
+    }
+  }
+}

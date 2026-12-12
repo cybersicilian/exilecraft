@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "exile_core:block/or_gate"
+    },
+    "powered=true": {
+      "model": "exile_core:block/or_gate_on"
+    }
+  }
+}

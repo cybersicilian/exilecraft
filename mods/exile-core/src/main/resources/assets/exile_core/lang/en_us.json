@@ -10289,5 +10289,13 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "Make the netherite spell book, the last and largest.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "A netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "block.exile_core.and_gate": "AND Gate",
+  "block.exile_core.or_gate": "OR Gate",
+  "block.exile_core.nand_gate": "NAND Gate",
+  "block.exile_core.nor_gate": "NOR Gate",
+  "block.exile_core.xor_gate": "XOR Gate",
+  "block.exile_core.xnor_gate": "XNOR Gate",
+  "block.exile_core.logic_gate_lamp": "Logic Gate Lamp",
+  "block.exile_core.faulty_logic_gate_lamp": "Faulty Logic Gate Lamp"
 }

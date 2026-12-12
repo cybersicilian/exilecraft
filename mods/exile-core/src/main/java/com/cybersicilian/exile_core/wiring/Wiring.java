@@ -93,6 +93,23 @@ public final class Wiring {
     public static final DeferredItem<BlockItem> TIMER_3S_ITEM = ITEMS.registerSimpleBlockItem(TIMER_3S);
     public static final DeferredItem<BlockItem> TIMER_5S_ITEM = ITEMS.registerSimpleBlockItem(TIMER_5S);
 
+    /** Terraria's logic gates and their lamps (#3408): lamps stacked on a gate are its inputs. */
+    public static final Map<GateLogic, DeferredBlock<LogicGateBlock>> GATES = new EnumMap<>(GateLogic.class);
+    public static final Map<GateLogic, DeferredItem<BlockItem>> GATE_ITEMS = new EnumMap<>(GateLogic.class);
+    public static final DeferredBlock<GateLampBlock> GATE_LAMP = lamp("logic_gate_lamp", false);
+    public static final DeferredBlock<GateLampBlock> FAULTY_GATE_LAMP = lamp("faulty_logic_gate_lamp", true);
+    public static final DeferredItem<BlockItem> GATE_LAMP_ITEM = ITEMS.registerSimpleBlockItem(GATE_LAMP);
+    public static final DeferredItem<BlockItem> FAULTY_GATE_LAMP_ITEM = ITEMS.registerSimpleBlockItem(FAULTY_GATE_LAMP);
+
+    static {
+        for (GateLogic g : GateLogic.values()) {
+            DeferredBlock<LogicGateBlock> b = BLOCKS.registerBlock(g.path(), p -> new LogicGateBlock(p, g),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5f).sound(SoundType.STONE));
+            GATES.put(g, b);
+            GATE_ITEMS.put(g, ITEMS.registerSimpleBlockItem(b));
+        }
+    }
+
     /** The breaker on an FE line (#1117): trips on a steady overload until a player throws it back. */
     public static final DeferredBlock<BreakerBlock> BREAKER = BLOCKS.registerBlock("breaker", BreakerBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6f).sound(SoundType.METAL)
@@ -127,6 +144,11 @@ public final class Wiring {
             SERIALIZERS.register("paint_facade", () -> new SimpleCraftingRecipeSerializer<>(FacadePaintRecipe::new));
 
     private Wiring() {}
+
+    private static DeferredBlock<GateLampBlock> lamp(String path, boolean faulty) {
+        return BLOCKS.registerBlock(path, p -> new GateLampBlock(p, faulty), BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                .strength(0.3f).sound(SoundType.GLASS).lightLevel(s -> s.getValue(GateLampBlock.LIT) ? 10 : 0));
+    }
 
     private static DeferredBlock<TimerBlock> timer(String path, int period) {
         return BLOCKS.registerBlock(path, p -> new TimerBlock(p, period), BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
@@ -171,6 +193,9 @@ public final class Wiring {
             e.accept(TIMER_1S_ITEM);
             e.accept(TIMER_3S_ITEM);
             e.accept(TIMER_5S_ITEM);
+            GATE_ITEMS.values().forEach(e::accept);
+            e.accept(GATE_LAMP_ITEM);
+            e.accept(FAULTY_GATE_LAMP_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             e.accept(BINDER_COMPOSITE);
             e.accept(BINDER);

@@ -13300,3 +13300,14 @@ Each is marked "default, Ian may overrule"; change any of them by editing the fi
    ground zero takes 400), so a Geiger counter reads the range before players make fallout.
 4. The Bomb Squad perk has no hook yet (its `deferred.json` row); a defusal could award its XP through a port seam
    later.
+
+## Wiring S3: logic gates (#3408, agent defaults, 2026-12-11)
+
+1. **A gate lamp follows its wire's level**, not Terraria's toggle on each pulse: redstone carries the signal and a
+   lever holds a wire lit, so "lit while its wire is lit" is what a player reads. A timer's pulses still give pulses.
+2. **XOR means exactly one lit** (Terraria's rule), XNOR its opposite; a gate with no lamps gives nothing; a stack is
+   read up to 8 lamps.
+3. **The faulty lamp** re-rolls the gate's output each time an input lamp flips, with chance lit/all.
+4. Recipes follow the timers: one AND gate recipe (slab, redstone, a redstone torch, a red signal wire), the rest
+   crafted round in a ring; lamps two from glass, redstone and a red signal wire; the faulty one adds gunpowder. Act 4,
+   Engineering 20.

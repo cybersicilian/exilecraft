@@ -103,7 +103,7 @@ join. Laying, the wrench, the cutters, facades and the reveal work as for energy
 - `SignalWireGameTest`: a lever, a 20-tile run and an iron door; an off side ignores the lever; signal and energy
   wires never join. Uncompiled and not yet run (Ian's build).
 - Art: the signal wires borrow the energy wires' item icons and strands for now (#3387 tracks their own look).
-- Next slices: S3 logic gates and gate lamps (#3408), S4 the `hook` rows and removing dust, repeaters, comparators and
+- Next slices: S3 logic gates and gate lamps (#3408, below), S4 the `hook` rows and removing dust, repeaters, comparators and
   observers (#2498).
 
 ## Actuators and timers (#3388, slice 2 of #2498)
@@ -122,3 +122,20 @@ join. Laying, the wrench, the cutters, facades and the reveal work as for energy
 - `ActuatorGameTest`: a lever, a 4-tile run and an actuated andesite block that turns passable and back; a 1 s timer
   pulsing a lamp at the far end of a wire. Uncompiled and not yet run (Ian's build). Art: the actuator borrows the iron
   nugget, the timers the repeater top (#3387 tracks the wiring look).
+
+## Logic gates and gate lamps (#3408, slice 3 of #2498)
+
+- **Gates** (`exile_core:and_gate`, `or_gate`, `nand_gate`, `nor_gate`, `xor_gate`, `xnor_gate`, Act 4; the AND from a
+  smooth stone slab, redstone, a redstone torch and a red signal wire, then crafted round AND to OR to NAND to NOR to
+  XOR to XNOR to AND): a gate reads the lamps stacked straight up on it (up to 8) and, while its rule holds, is a
+  redstone source on every side, so a signal wire beside it carries its output as any trigger. XOR is "exactly one lit",
+  as in Terraria (`GateLogic`).
+- **Logic gate lamps** (`exile_core:logic_gate_lamp`, two from glass, redstone and a red signal wire): lit while a
+  signal tile beside it gives a lit signal toward it (`Actuators.litToward`: wires only, so the gate under it never
+  lights it back). This follows the wire's level, not Terraria's toggle on each pulse, because redstone is the carrier
+  and a lever holds a wire lit. A lamp tells the gate under its stack only when it flips.
+- **Faulty lamp** (`exile_core:faulty_logic_gate_lamp`, a lamp and gunpowder): never lit, not an input; in a stack it
+  makes the gate give out at random each time an input flips, the chance being its lit lamps over all its lamps.
+- `LogicGateGameTest`: an AND gate with two lamps on red and blue wires lights a redstone lamp down a green output wire
+  only while both levers are on; the six rules against Terraria's table. Uncompiled and not yet run (Ian's build). Art:
+  the gates borrow the comparator top, the lamps the redstone lamp and copper bulb (#3387).

@@ -15,6 +15,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:and_gate",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:blue_signal_wire",
       "act": 3,
       "change": "recipe",
@@ -59,6 +67,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:faulty_logic_gate_lamp",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:green_signal_wire",
       "act": 3,
       "change": "recipe",
@@ -80,6 +96,38 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:logic_gate_lamp",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:nand_gate",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:nor_gate",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:or_gate",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
       "station": "exile:workbench"
     },
     {
@@ -147,6 +195,22 @@
       "id": "exile_core:wire_bundle",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:xnor_gate",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:xor_gate",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:yellow_signal_wire",
