@@ -1,0 +1,11 @@
+Oritech machine core port marks (#2971): one face mark for each port role, original, in the pack's brass and iron look. Texture names provisional (oritech:block/port_mark_<role>) until the core's model picks them up.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 2 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 item input: a dark iron plate with a square brass hatch and an arrow-shaped notch pointing in (no letters)
+2 item output: the same iron plate with the hatch and notch pointing out
+3 fluid input: a dark iron plate with a round copper pipe mouth and a blue ring
+4 fluid output: the same plate with the copper pipe mouth and an orange ring
+5 energy input: a dark iron plate with a brass terminal post and a red insulator
+6 energy output: the same plate with the brass terminal post and a black insulator

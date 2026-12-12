@@ -1,0 +1,1 @@
+end_eldritch 5 exile_frontier:block/eldritch/bone_stone exile_frontier:block/eldritch/bruised_stone exile_frontier:block/eldritch/slick_stone exile_frontier:block/eldritch/cyan_vein exile_frontier:block/eldritch/bone_bricks exile_frontier:block/eldritch/hanging_root exile_frontier:block/eldritch/eye_stone exile_frontier:block/eldritch/repeat_tile

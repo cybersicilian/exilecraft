@@ -1,0 +1,1 @@
+cannon_frame 5 exile_frontier:block/cannon_frame_side exile_frontier:block/cannon_frame_top exile_frontier:block/cannon_frame_top_lens

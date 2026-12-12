@@ -1,0 +1,17 @@
+Formed-model texture sheet, foundry era (#2546, docs/multiblock-look-and-panels.md § eras): the faces formed multiblock models of this era draw from, never minecraft:block/* or a recolour. Foundry era, Acts 6-7: steel plate, cast iron, glass gauges, pipe runs; bolted flanges, hazard paint, pressure dials.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 3 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 steel plate: grey steel plate with bolts at the corners
+2 cast iron panel: dark ribbed cast iron
+3 hazard stripe: yellow and black diagonal hazard paint on steel
+4 bolted flange: a thick steel pipe flange with six bolts
+5 glass gauge: a vertical glass sight tube in a steel frame showing orange liquid
+6 pressure dial: a round steel pressure dial with a red zone
+7 pipe run: two parallel steel pipes on brackets
+8 steel grille: a steel vent grille with dark slots
+9 steel hatch: a heavy steel access door with a wheel lock
+10 chequer plate: steel floor plate with raised diamond tread
+11 rust weld: steel plates joined by a dark weld seam
+12 furnace port: a cast iron port glowing orange inside
