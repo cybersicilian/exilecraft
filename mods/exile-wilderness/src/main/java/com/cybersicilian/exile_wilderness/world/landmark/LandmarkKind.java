@@ -43,6 +43,21 @@ public enum LandmarkKind {
      */
     STAR_TOMB("star_tomb", LandmarkNames.Culture.ARTIFICER, List.of("Star Tomb of %s", "%s Pyramid", "Buried Star of %s"),
             16, 32, 17, 0, StarTombBuilder::build),
+    /** Replaces the jungle temple: an Artificer tomb the jungle took, a dart passage and a lever puzzle over its vault. */
+    OVERGROWN_RELIQUARY("overgrown_reliquary", LandmarkNames.Culture.ARTIFICER,
+            List.of("Overgrown Reliquary of %s", "%s Temple", "Green Tomb of %s"), 8, 10, 12, 0, OvergrownReliquaryBuilder::build),
+    /** Replaces the shipwreck: a settlers' barge gone down at the coast, its supply, map and strongbox chests. */
+    FOUNDERED_BARGE("foundered_barge", LandmarkNames.Culture.SETTLER, List.of("The %s Barge", "Wreck of the %s"), 8, 3, 5,
+            new Siting(48, 4, true), SeaAndBuriedBuilders::founderedBarge),
+    /** Replaces the ocean ruins: broken Artificer houses on the sea floor, silted finds, the drowned. */
+    DROWNED_QUARTER("drowned_quarter", LandmarkNames.Culture.ARTIFICER, List.of("Drowned Quarter of %s", "%s Under the Sea"),
+            10, 4, 4, new Siting(48, 4, true), SeaAndBuriedBuilders::drownedQuarter),
+    /** Replaces the buried treasure: a strongroom under a beach, a cairn and lantern over it. A find, not announced. */
+    SMUGGLERS_CACHE("smugglers_cache", LandmarkNames.Culture.SETTLER, List.of("%s Cache"), 3, 9, 3,
+            new Siting(2, 2, false), SeaAndBuriedBuilders::smugglersCache),
+    /** Replaces the trail ruins: a settlers' village buried by ash, roofs and a tower top showing, finds in the fill. */
+    ASH_BURIED_VILLAGE("ash_buried_village", LandmarkNames.Culture.SETTLER, List.of("Ash-Buried %s", "Buried Village of %s"),
+            11, 8, 4, 0, SeaAndBuriedBuilders::ashBuriedVillage),
     /** A settlers' bell tower half-drowned in swamp shallows, its bell still hung (the Tolling Ring). */
     BELL_TOWER("bell_tower", LandmarkNames.Culture.SETTLER, List.of("%s Bell Tower", "Drowned Bell of %s", "Belfry at %s"),
             6, 14, 14, 6, BellTowerBuilder::build),
@@ -193,7 +208,8 @@ public enum LandmarkKind {
             case SEALED_GATE -> EnumSet.of(Site.Kind.VAULT);
             case HOLLOWED_WATCH -> EnumSet.of(Site.Kind.WATCHTOWER, Site.Kind.CAMP);
             case HOLLOWED_HALL -> EnumSet.of(Site.Kind.SEAT, Site.Kind.HAMLET);
-            case RELIQUARY, STAR_TOMB -> EnumSet.of(Site.Kind.TOMB);
+            case RELIQUARY, STAR_TOMB, OVERGROWN_RELIQUARY -> EnumSet.of(Site.Kind.TOMB);
+            case ASH_BURIED_VILLAGE -> EnumSet.of(Site.Kind.HAMLET);
             case BELL_TOWER -> EnumSet.of(Site.Kind.HAMLET);
             case TRAPPER_LODGE, COLD_CAMP -> EnumSet.of(Site.Kind.CAMP);
             case WAYSIDE_SHRINE -> EnumSet.of(Site.Kind.SHRINE);

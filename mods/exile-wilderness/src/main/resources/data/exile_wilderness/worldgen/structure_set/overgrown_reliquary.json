@@ -1,0 +1,22 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): overgrown_reliquary; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:overgrown_reliquary",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "stands": "overgrown_reliquary",
+    "salt": 1701405831,
+    "inner_radius": 3000,
+    "outer_radius": 5400,
+    "count": 3,
+    "guaranteed_within": 10000,
+    "min_spacing": 3500,
+    "spacing_growth": 0.2,
+    "steer_radius": 320,
+    "preferred_biomes": "#minecraft:has_structure/jungle_temple"
+  }
+}

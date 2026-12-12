@@ -1,0 +1,35 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (switched off): rebuilt as an Exile Wilderness landmark (#157; docs/worldgen.md, \"Vanilla structures, rebuilt\"). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterjungletemples"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "betterjungletemples:jungle_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 996971851,
+    "spacing": 24,
+    "separation": 8,
+    "frequency": 0.0
+  },
+  "_original": {
+    "source": "jar:YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+    "placement": {
+      "type": "betterjungletemples:jungle_temple",
+      "salt": 996971851,
+      "spacing": 24,
+      "separation": 8,
+      "enhanced_exclusion_zone": {
+        "other_set": "#betterjungletemples:jungle_temple_avoid",
+        "chunk_count": 4
+      }
+    }
+  }
+}

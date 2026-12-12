@@ -130,7 +130,11 @@ STRAY = "its houses hold vanilla villagers, each of whom would found a stray Com
 DELVED = "its fight (waves, a key each, a vault) is the delves' rising, folded in (Ian, 2026-12-10; docs/emergent-dungeons.md)"
 LOVERS = ("a real-world legend's names on a plain spruce sign, and a lone grave the wayside's cold camps already make "
           "in our own look (Ian, 2026-12-11; docs/worldgen.md, \"Other mods' structures\")")
+REBUILT = "rebuilt as an Exile Wilderness landmark (#157; docs/worldgen.md, \"Vanilla structures, rebuilt\")"
 SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED,
+                "minecraft:jungle_temples": REBUILT, "betterjungletemples:jungle_temples": REBUILT,
+                "minecraft:shipwrecks": REBUILT, "minecraft:ocean_ruins": REBUILT,
+                "minecraft:buried_treasures": REBUILT, "minecraft:trail_ruins": REBUILT,
                 "additionalstructures:villager_structures": STRAY, "explorify:dark_forest_settlements": STRAY,
                 "minecraft:trial_chambers": DELVED, "butterflies:liangshanbo_grave": LOVERS}
 SPREAD_FIELDS = {"type", "salt", "spacing", "separation", "spread_type", "config", "min_distance_from_world_origin",

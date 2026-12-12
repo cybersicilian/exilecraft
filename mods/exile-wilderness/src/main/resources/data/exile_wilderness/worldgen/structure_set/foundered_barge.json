@@ -1,0 +1,16 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): foundered_barge; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:foundered_barge",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 34,
+    "separation": 8,
+    "salt": 1701405833,
+    "globe": "minecraft:overworld"
+  }
+}

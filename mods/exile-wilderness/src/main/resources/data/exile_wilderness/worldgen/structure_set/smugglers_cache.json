@@ -1,0 +1,16 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): smugglers_cache; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:smugglers_cache",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 14,
+    "separation": 4,
+    "salt": 1701405835,
+    "globe": "minecraft:overworld"
+  }
+}

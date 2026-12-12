@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 4,928.5 attempts on the ball at spacing 1: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (switched off): rebuilt as an Exile Wilderness landmark (#157; docs/worldgen.md, \"Vanilla structures, rebuilt\"). Rerun the script to change it; don't edit by hand.",
   "structures": [
     {
       "structure": "minecraft:buried_treasure",
@@ -7,18 +7,11 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "minecraft:random_spread",
     "salt": 0,
     "spacing": 1,
     "separation": 0,
-    "frequency_reduction_method": "legacy_type_2",
-    "frequency": 0.01,
-    "locate_offset": [
-      9,
-      0,
-      9
-    ],
-    "globe": "minecraft:overworld"
+    "frequency": 0.0
   },
   "_original": {
     "source": "jar:1.21.1.jar",

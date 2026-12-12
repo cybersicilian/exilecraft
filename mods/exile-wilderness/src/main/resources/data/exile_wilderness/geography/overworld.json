@@ -128,6 +128,26 @@
       "Pyramid of {name}",
       "Buried Star under {peak}"
     ],
+    "overgrown_reliquary": [
+      "Overgrown Reliquary {on} {region}",
+      "Green Tomb of {name}",
+      "Temple under {peak}"
+    ],
+    "foundered_barge": [
+      "Wreck of the {name}",
+      "{name} Barge {on} {region}"
+    ],
+    "drowned_quarter": [
+      "Drowned Quarter {on} {region}",
+      "Drowned Quarter of {name}"
+    ],
+    "smugglers_cache": [
+      "{name} Cache"
+    ],
+    "ash_buried_village": [
+      "Ash-Buried {name}",
+      "Buried Village {on} {region}"
+    ],
     "adopted": [
       "{own}",
       "{label} {on} {region}",

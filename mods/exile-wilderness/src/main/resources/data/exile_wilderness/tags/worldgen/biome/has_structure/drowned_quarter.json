@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:has_structure/ocean_ruin_cold",
+      "required": false
+    },
+    {
+      "id": "#minecraft:has_structure/ocean_ruin_warm",
+      "required": false
+    }
+  ]
+}

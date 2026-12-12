@@ -1,0 +1,16 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): drowned_quarter; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:drowned_quarter",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 28,
+    "separation": 8,
+    "salt": 1701405834,
+    "globe": "minecraft:overworld"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157): ash_buried_village; docs/worldgen.md, 'Vanilla structures, rebuilt'.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:ash_buried_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "stands": "ash_buried_village",
+    "salt": 1701405832,
+    "inner_radius": 3000,
+    "outer_radius": 5400,
+    "count": 4,
+    "guaranteed_within": 10000,
+    "min_spacing": 2500,
+    "spacing_growth": 0.2,
+    "steer_radius": 320,
+    "preferred_biomes": "#minecraft:has_structure/trail_ruins"
+  }
+}
