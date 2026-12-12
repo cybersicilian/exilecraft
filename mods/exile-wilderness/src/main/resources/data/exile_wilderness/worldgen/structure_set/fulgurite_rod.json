@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:fulgurite_rod",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 26,
+    "separation": 9,
+    "salt": 655057802,
+    "globe": "minecraft:overworld"
+  }
+}

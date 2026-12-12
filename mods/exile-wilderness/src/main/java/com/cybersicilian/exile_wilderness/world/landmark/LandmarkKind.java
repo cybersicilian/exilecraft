@@ -88,7 +88,41 @@ public enum LandmarkKind {
     TRIG_STATION("trig_station", LandmarkNames.Culture.ARTIFICER, List.of("%s Trig"), 3, 9, 5, 0, SummitFinds::trigStation),
     /** A lost expedition's last camp, only up in the thin air: tents, a dead fire, snow, and the pack they left. */
     LOST_EXPEDITION("lost_expedition", LandmarkNames.Culture.SETTLER, List.of("Last Camp on %s"), 7, 8, 4, 0,
-            SummitFinds::lostExpedition);
+            SummitFinds::lostExpedition),
+
+    // One verb-grounded landmark per Exile Wilderness land biome (#3402; docs/biome-audit.md).
+    FLINT_KNAPPERS_PIT("flint_knappers_pit", LandmarkNames.Culture.SETTLER, List.of("%s Flint Pit"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::flintKnappersPit),
+    LOESS_DUGOUT("loess_dugout", LandmarkNames.Culture.SETTLER, List.of("%s Dugout"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::loessDugout),
+    MAMMOTH_SHELTER("mammoth_shelter", LandmarkNames.Culture.SETTLER, List.of("%s Bone Shelter"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::mammothShelter),
+    SALT_BOILER_SHED("salt_boiler_shed", LandmarkNames.Culture.SETTLER, List.of("%s Salt Pans"), 6, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::saltBoilerShed),
+    CHARCOAL_HEARTH("charcoal_hearth", LandmarkNames.Culture.SETTLER, List.of("%s Charcoal Clamp"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::charcoalHearth),
+    ALPINE_BOTHY("alpine_bothy", LandmarkNames.Culture.SETTLER, List.of("%s Bothy"), 5, 5, 5, Siting.WAYSIDE_HIGH, BiomeLandmarks::alpineBothy),
+    BLUEBELL_ARBOUR("bluebell_arbour", LandmarkNames.Culture.SETTLER, List.of("%s Arbour"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::bluebellArbour),
+    INKMAKERS_BENCH("inkmakers_bench", LandmarkNames.Culture.SETTLER, List.of("%s Inkmaker's Bench"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::inkmakersBench),
+    HEDGERS_STILE("hedgers_stile", LandmarkNames.Culture.SETTLER, List.of("%s Stile"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::hedgersStile),
+    RESIN_TAPPERS_CAMP("resin_tappers_camp", LandmarkNames.Culture.SETTLER, List.of("%s Resin Camp"), 5, 4, 6, Siting.WAYSIDE_FLAT, BiomeLandmarks::resinTappersCamp),
+    PEAT_STACK("peat_stack", LandmarkNames.Culture.SETTLER, List.of("%s Peat Stack"), 5, 4, 5, new Siting(1, 2, false), BiomeLandmarks::peatStack),
+    SCREE_CAIRN_SHELTER("scree_cairn_shelter", LandmarkNames.Culture.SETTLER, List.of("%s Scree Refuge"), 4, 5, 5, Siting.WAYSIDE_HIGH, BiomeLandmarks::screeCairnShelter),
+    HERBALISTS_DRYING_FRAME("herbalists_drying_frame", LandmarkNames.Culture.SETTLER, List.of("%s Drying Frame"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::herbalistsDryingFrame),
+    LOGGERS_SAWPIT("loggers_sawpit", LandmarkNames.Culture.SETTLER, List.of("%s Sawpit"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::loggersSawpit),
+    BERRY_PRESS_SHED("berry_press_shed", LandmarkNames.Culture.SETTLER, List.of("%s Berry Press"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::berryPressShed),
+    EINHARS_MOOT_STONE("einhars_moot_stone", LandmarkNames.Culture.SETTLER, List.of("%s Moot Stone"), 5, 4, 6, Siting.WAYSIDE_FLAT, BiomeLandmarks::einharsMootStone),
+    HAY_RICK("hay_rick", LandmarkNames.Culture.SETTLER, List.of("%s Hay Rick"), 5, 4, 6, Siting.WAYSIDE_FLAT, BiomeLandmarks::hayRick),
+    WINDBREAK_BIVOUAC("windbreak_bivouac", LandmarkNames.Culture.SETTLER, List.of("%s Bivouac"), 4, 4, 5, Siting.WAYSIDE_HIGH, BiomeLandmarks::windbreakBivouac),
+    HERDERS_CORRAL("herders_corral", LandmarkNames.Culture.SETTLER, List.of("%s Corral"), 6, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::herdersCorral),
+    SLUICE_ROCKER("sluice_rocker", LandmarkNames.Culture.SETTLER, List.of("%s Sluice"), 5, 4, 5, new Siting(1, 2, false), BiomeLandmarks::sluiceRocker),
+    PERMAFROST_CACHE("permafrost_cache", LandmarkNames.Culture.SETTLER, List.of("%s Meat Cache"), 4, 4, 7, Siting.WAYSIDE_FLAT, BiomeLandmarks::permafrostCache),
+    STUMP_HALL("stump_hall", LandmarkNames.Culture.SETTLER, List.of("%s Stump Refuge"), 5, 4, 6, Siting.WAYSIDE_FLAT, BiomeLandmarks::stumpHall),
+    HOT_SPRING_BATHHOUSE("hot_spring_bathhouse", LandmarkNames.Culture.SETTLER, List.of("%s Bath"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::hotSpringBathhouse),
+    FULGURITE_ROD("fulgurite_rod", LandmarkNames.Culture.ARTIFICER, List.of("%s Lightning Post"), 4, 4, 7, Siting.WAYSIDE_FLAT, BiomeLandmarks::fulguriteRod),
+    BONE_SCAVENGERS_BLIND("bone_scavengers_blind", LandmarkNames.Culture.SETTLER, List.of("%s Bone Blind"), 5, 4, 7, Siting.WAYSIDE_FLAT, BiomeLandmarks::boneScavengersBlind),
+    COCHINEAL_ARBOUR("cochineal_arbour", LandmarkNames.Culture.SETTLER, List.of("%s Dye Shade"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::cochinealArbour),
+    FOG_LANTERN_POST("fog_lantern_post", LandmarkNames.Culture.SETTLER, List.of("%s Waypost"), 4, 4, 7, Siting.WAYSIDE_FLAT, BiomeLandmarks::fogLanternPost),
+    GORSE_KILN("gorse_kiln", LandmarkNames.Culture.SETTLER, List.of("%s Field Kiln"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::gorseKiln),
+    HURDLE_MAKERS_YARD("hurdle_makers_yard", LandmarkNames.Culture.SETTLER, List.of("%s Hurdle Yard"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::hurdleMakersYard),
+    BASALT_ASSAY_CAMP("basalt_assay_camp", LandmarkNames.Culture.ARTIFICER, List.of("%s Assay Post"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::basaltAssayCamp),
+    CIDER_PRESS("cider_press", LandmarkNames.Culture.SETTLER, List.of("%s Cider Press"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::ciderPress),
+    REED_CUTTERS_JETTY("reed_cutters_jetty", LandmarkNames.Culture.SETTLER, List.of("%s Jetty"), 5, 5, 5, new Siting(2, 2, false), BiomeLandmarks::reedCuttersJetty);
 
     /**
      * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:

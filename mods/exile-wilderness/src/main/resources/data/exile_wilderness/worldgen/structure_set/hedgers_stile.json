@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:hedgers_stile",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 1323093571,
+    "globe": "minecraft:overworld"
+  }
+}

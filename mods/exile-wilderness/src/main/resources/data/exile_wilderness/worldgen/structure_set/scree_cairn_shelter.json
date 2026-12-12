@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:scree_cairn_shelter",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 24,
+    "separation": 8,
+    "salt": 1222834154,
+    "globe": "minecraft:overworld"
+  }
+}

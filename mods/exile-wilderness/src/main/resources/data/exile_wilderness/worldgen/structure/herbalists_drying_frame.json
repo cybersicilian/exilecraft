@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "herbalists_drying_frame",
+  "biomes": "#exile_wilderness:has_structure/herbalists_drying_frame",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

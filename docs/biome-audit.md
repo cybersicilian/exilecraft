@@ -186,3 +186,7 @@ None of the broad `#minecraft:is_overworld` modifiers below targets the whole ov
 | `celestisynth:lunar_crater` & `lunar_crater_ring` | `#celestisynth:lunar_crater_biomes` | Open dry ground: deserts, badlands, savannas, `#c:is_dry/overworld`, arid flats/scarps/ergs, Tusk Steppe, Outwash Plain, Summit Scree, Outlands flows/barrens, Scintillant Sands |
 | `exile_core:life_crystal` | `#exile_core:has_life_crystal` | Caves and karst underground (`#c:is_cave`, `#c:is_underground`, lush/dripstone/deep-dark/Terralith caves, Sinkwater Karst) |
 | `exile_core:mana_crystal` | `#exile_core:has_mana_crystal` | `#exile_core:has_life_crystal` plus amethyst canyons/rainforests and moonlit groves/valleys |
+
+## Wilderness biome landmarks (#3402, 2026-12-12)
+
+Every Exile Wilderness land biome that scored `S=0` in `docs/biome-audit-all.md` (all 32) now has one verb-grounded landmark of its own in `LandmarkKind` / `BiomeLandmarks.java`, generated with its own structure, `globe_spread` structure set, single-biome `#exile_wilderness:has_structure/<id>` tag, and Find loot table by `mods/exile-wilderness/tools/gen_biome_landmarks.py` (every loot container passes through `Placer.loot` -> take-only Find). Not compiled or booted; re-score with `tools/worldgen/biome_content` after the next server build.
