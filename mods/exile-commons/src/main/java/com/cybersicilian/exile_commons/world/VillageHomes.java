@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile.rules.character.Folk;
-import com.cybersicilian.exile_commons.town.PlaceNamer;
 import com.cybersicilian.exile_core.character.CharacterTable;
 import com.cybersicilian.exile_core.character.Homes;
 import com.cybersicilian.exile_core.world.gen.ListedPlacement;
@@ -47,7 +46,8 @@ import net.minecraft.world.level.saveddata.SavedData;
  * prepared, the villages and faction capitals within a few thousand blocks of the hall are charted from the world's
  * structure placement ({@link #placed}: each placement cell's start, kept by the structure's biome and its
  * {@link QuickSite} word, without planning it or building its chunks). Each gets the name its place gives
- * ({@link PlaceNamer}, the name the town takes when founded) and a Settler-led mix of folk. They are offered as homes
+ * (a town-name pick, which the town founded there takes) and a Settler-led mix of folk. Only the nearest
+ * {@link #MOST} within {@link #RADIUS} are kept. They are offered as homes
  * while no town stands on them; when villagers found a town on one, the town takes the charted name and folk
  * ({@link #adopt}), so a character whose home it is arrives among the people the sheet promised. Kept in the
  * overworld's data, charted once per world.
@@ -55,7 +55,9 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class VillageHomes {
     private static final String KEY = "village:";
     /** How far from the hall villages and capitals are charted, in blocks. */
-    private static final int RADIUS = 3000;
+    private static final int RADIUS = 2000;
+    /** The most villages charted: the nearest to the hall. */
+    private static final int MOST = 32;
     private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_commons:villages", 40, 5, "Charting the villages near the hall");
 
     /** A charted village: where its start stands, the name its place gives, and its folk. */
@@ -149,9 +151,21 @@ public final class VillageHomes {
         List<String> taken = new ArrayList<>();
         SettlementData.get(level.getServer()).towns().forEach(t -> taken.add(t.settlement.name));
         List<Site> out = new ArrayList<>();
-        for (Map.Entry<Long, BlockPos> e : starts.entrySet()) {
+        // The nearest few only: a world offers three homes a species, and every site is a name and a save entry.
+        List<Map.Entry<Long, BlockPos>> nearest = starts.entrySet().stream()
+                .sorted(java.util.Comparator.comparingDouble((Map.Entry<Long, BlockPos> e) -> {
+                    ChunkPos c = new ChunkPos(e.getKey());
+                    return Math.hypot(c.getMiddleBlockX() - hall.getX(), c.getMiddleBlockZ() - hall.getZ());
+                }))
+                .limit(MOST)
+                .toList();
+        for (Map.Entry<Long, BlockPos> e : nearest) {
             BlockPos at = new ChunkPos(e.getKey()).getMiddleBlockPosition(level.getSeaLevel());
-            String name = PlaceNamer.name(level, at, taken);
+            // Not PlaceNamer: the place namer finds a village's middle by its structure pieces, which builds the chunks'
+            // structure starts around it. For 337 sites that filled the heap on 11 Dec 2026 and froze the creation
+            // screen. The name is only the world's town-name pick; the town founded here adopts it (adopt).
+            String name = com.cybersicilian.exile_commons.town.TownNames.pick(
+                    com.cybersicilian.exile_core.naming.PeopleNames.peoples(), seed ^ at.asLong(), taken);
             taken.add(name);
             List<Folk.Share> folk = Folk.mix(Folk.seed(seed, e.getKey()), TownFolk.CULTURE, CharacterTable.species().values());
             out.add(new Site(at.getX(), at.getZ(), name, folk));
