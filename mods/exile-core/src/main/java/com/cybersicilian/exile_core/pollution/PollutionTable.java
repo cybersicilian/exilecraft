@@ -57,8 +57,11 @@ import net.neoforged.fml.ModList;
  * <p>Nests (biters played for horror): {@code "nests": { "minetorio:biter_spawner": { "blight_radius": 10, ... } }}
  * names block entities that blight the ground round them and creep toward the strongest polluter ({@link Nest});
  * {@code "blights": { "minecraft:grass_block": "minecraft:coarse_dirt", "#minecraft:small_flowers":
- * "minecraft:dead_bush" }} is what the blight turns a block into (leaves wither by the {@code withers} rows). Rows
- * naming unregistered blocks are dropped.
+ * "minecraft:dead_bush" }} is what the blight turns a block into (leaves wither by the {@code withers} rows). A nest
+ * row may carry its own {@code "blights"} in the same form, which win over the global ones for that nest's blight (the
+ * biter spawner's turn the ground to the Dissonance's sour ground: biters come from the Dissonance, DESIGN-CALLS
+ * 2026-12-12); a block it doesn't name falls back to the global rows. Rows naming unregistered blocks are dropped, so
+ * a nest row naming another mod's blocks (Exile Frontier's) blights by the global rows alone when that mod is absent.
  */
 public final class PollutionTable extends SimpleJsonResourceReloadListener {
     public static final PollutionTable INSTANCE = new PollutionTable();
@@ -88,15 +91,52 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
      * strongest polluter within {@code reachChunks} chunks ({@code NestCreep}), halting {@code stopShort} blocks from
      * it, never within {@code minSpawnDistance} of the level's spawn, {@code playerClearance} of a player, 8 blocks of
      * another nest, or where {@code maxNearby} nests already stand within 48 blocks. {@code creepMinutes} 0: no creep.
+     * {@code blights} is the row's own blight table, checked before the global one (empty: the global rows alone).
      */
     public record Nest(int blightRadius, int blightColumns, double creepMinutes, int creepStep, int stopShort,
-                       int reachChunks, int minSpawnDistance, int playerClearance, int maxNearby) {
+                       int reachChunks, int minSpawnDistance, int playerClearance, int maxNearby, Blights blights) {
         static Nest parse(JsonObject o) {
             return new Nest(GsonHelper.getAsInt(o, "blight_radius", 10), GsonHelper.getAsInt(o, "blight_columns", 3),
                     GsonHelper.getAsDouble(o, "creep_minutes", 20), GsonHelper.getAsInt(o, "creep_step", 20),
                     GsonHelper.getAsInt(o, "stop_short", 48), GsonHelper.getAsInt(o, "reach_chunks", 8),
                     GsonHelper.getAsInt(o, "min_spawn_distance", 0), GsonHelper.getAsInt(o, "player_clearance", 32),
-                    GsonHelper.getAsInt(o, "max_nearby", 6));
+                    GsonHelper.getAsInt(o, "max_nearby", 6),
+                    o.has("blights") ? Blights.parse(GsonHelper.getAsJsonObject(o, "blights")) : Blights.NONE);
+        }
+
+        /** What this nest's own blight rows turn a block into (default state), or null to use the global rows. */
+        @Nullable
+        public BlockState blighted(BlockState state) { return blights.get(state); }
+    }
+
+    /**
+     * A blight table: block id or {@code #tag} to the block it turns into. A block id wins over a tag; rows naming an
+     * unregistered block (on either side) are dropped, so another mod's ids are safe when that mod is absent.
+     */
+    public record Blights(Map<Block, BlockState> blocks, List<Map.Entry<TagKey<Block>, BlockState>> tags) {
+        public static final Blights NONE = new Blights(Map.of(), List.of());
+
+        static Blights parse(JsonObject o) {
+            Map<Block, BlockState> blocks = new HashMap<>();
+            Map<TagKey<Block>, BlockState> tags = new LinkedHashMap<>();
+            for (Map.Entry<String, JsonElement> e : o.entrySet()) {
+                var to = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getValue().getAsString()));
+                if (to.isEmpty()) continue;
+                if (e.getKey().startsWith("#")) {
+                    tags.put(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))), to.get().defaultBlockState());
+                } else {
+                    BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getKey()))
+                            .ifPresent(b -> blocks.put(b, to.get().defaultBlockState()));
+                }
+            }
+            return new Blights(Map.copyOf(blocks), List.copyOf(new ArrayList<>(tags.entrySet())));
+        }
+
+        @Nullable
+        BlockState get(BlockState state) {
+            BlockState to = blocks.get(state.getBlock());
+            if (to == null) for (Map.Entry<TagKey<Block>, BlockState> t : tags) if (state.is(t.getKey())) return t.getValue();
+            return to;
         }
     }
 
