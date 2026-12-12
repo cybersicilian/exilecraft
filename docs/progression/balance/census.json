@@ -68,8 +68,10 @@
         "bruiser"
       ],
       "native": 4,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 1,
+      "planned_roles": [
+        "common"
+      ],
       "sources": {
         "minecraft": 7,
         "creeperoverhaul": 4,
@@ -94,8 +96,10 @@
       },
       "missing_roles": [],
       "native": 7,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 1,
+      "planned_roles": [
+        "common"
+      ],
       "sources": {
         "minecraft": 4,
         "butterflies": 3,
@@ -120,8 +124,10 @@
       },
       "missing_roles": [],
       "native": 5,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 1,
+      "planned_roles": [
+        "skirmisher"
+      ],
       "sources": {
         "alexsmobs": 11,
         "creeperoverhaul": 7,
@@ -145,8 +151,10 @@
       },
       "missing_roles": [],
       "native": 0,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 1,
+      "planned_roles": [
+        "skirmisher"
+      ],
       "sources": {
         "twilightforest": 13,
         "minecraft": 8,
@@ -171,8 +179,10 @@
       },
       "missing_roles": [],
       "native": 2,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 1,
+      "planned_roles": [
+        "bruiser"
+      ],
       "sources": {
         "goety": 32,
         "twilightforest": 10,
@@ -197,8 +207,10 @@
       },
       "missing_roles": [],
       "native": 0,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 1,
+      "planned_roles": [
+        "bruiser"
+      ],
       "sources": {
         "twilightforest": 11,
         "deeperdarker": 10,

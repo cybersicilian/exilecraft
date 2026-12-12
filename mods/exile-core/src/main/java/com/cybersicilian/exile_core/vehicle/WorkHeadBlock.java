@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.vehicle;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
@@ -105,7 +106,7 @@ public final class WorkHeadBlock extends HorizontalDirectionalBlock implements E
                     if (!player.getAbilities().instabuild) stack.shrink(accepted);
                     server.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.6f, 0.9f);
                 } else if (player instanceof ServerPlayer sp) {
-                    Cue.no(sp, pos);
+                    Cue.no(sp, pos, Why.FULL);
                 }
                 if (player instanceof ServerPlayer sp) {
                     Cue.glance(sp, pos, Cue.Gauge.FILL, be.loadShare(), be.sampleHeld(new ItemStack(this)));
@@ -129,7 +130,7 @@ public final class WorkHeadBlock extends HorizontalDirectionalBlock implements E
                     if (tipped > 0) {
                         Cue.done(server, pos);
                     } else if (sp != null) {
-                        Cue.no(sp, pos);
+                        Cue.no(sp, pos, Why.EMPTY);
                     }
                 }
                 if (sp != null) {
@@ -141,7 +142,7 @@ public final class WorkHeadBlock extends HorizontalDirectionalBlock implements E
                     if (moved > 0) {
                         Cue.done(server, pos);
                     } else if (sp != null) {
-                        Cue.no(sp, pos);
+                        Cue.no(sp, pos, be.loadCount() == 0 ? Why.EMPTY : Why.FULL);
                     }
                     if (sp != null) {
                         Cue.glance(sp, pos, Cue.Gauge.FILL, be.loadShare(), be.sampleHeld(new ItemStack(this)));
@@ -149,13 +150,13 @@ public final class WorkHeadBlock extends HorizontalDirectionalBlock implements E
                 } else {
                     if (be.fuel() < kind.fuelPerStroke) {
                         if (sp != null) {
-                            Cue.no(sp, pos);
+                            Cue.no(sp, pos, Why.EMPTY);
                             Cue.glance(sp, pos, Cue.Gauge.FUEL, be.fuelShare(), new ItemStack(this));
                         }
                     } else {
                         int taken = be.workStroke(server, state.getValue(FACING), sp);
                         if (taken == 0 && sp != null) {
-                            Cue.no(sp, pos);
+                            Cue.no(sp, pos, Why.EMPTY);
                         }
                         if (sp != null) {
                             Cue.glance(sp, pos, Cue.Gauge.FILL, be.loadShare(), be.sampleHeld(new ItemStack(this)));

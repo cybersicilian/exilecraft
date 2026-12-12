@@ -471,7 +471,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 return;
             }
             if (!underItsSky(first.holder())) {   // a night or moon working, by day (#2904): no stroke is wasted
-                Cue.no(player, worldPosition, skyWhy(first.holder()));
+                Cue.no(player, worldPosition, skyWhy(first.holder()) == Why.PLACE ? Why.PLACE : Why.TIME);
                 return;
             }
             if (!TrayWork.stroke(player, this, first.fit())) return;
@@ -495,7 +495,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 break;
             }
             if (!underItsSky(h)) {   // the observatory's night and moon workings (#2904)
-                if (made == 0) Cue.no(player, worldPosition, skyWhy(h));
+                if (made == 0) Cue.no(player, worldPosition, skyWhy(h) == Why.PLACE ? Why.PLACE : Why.TIME);
                 break;
             }
             last = h.id();

@@ -76,7 +76,7 @@ public final class AdherentPowers {
                     now = shelter(level, player, town.get(), city ? Optional.empty() : RoomsAt.typeAt(level, pos), city);
                 }
             }
-            if (now && !was) Cue.overheard(player, player, Component.translatable(KEY + "sanctuary"));   // heard by them alone
+            if (now && !was) Cue.overheard(player, player, Component.translatable(KEY + "sanctuary"));
             if (now) SHELTERED.add(player.getUUID());
             else SHELTERED.remove(player.getUUID());
         }

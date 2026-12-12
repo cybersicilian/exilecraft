@@ -14,12 +14,12 @@ A mob counts in every act it spans. Few pages carry a span yet ("acts": [first, 
 | Act | Met here | Short | Spanning | Ours | Planned | Bosses | Roles missing | Biggest sources |
 |---|---|---|---|---|---|---|---|---|
 | 0 | 13 | 27 | 0 | 0 | 0 | 0 | swarm | minecraft 7, creeperoverhaul 2, butterflies 1, camping 1, endermanoverhaul 1 |
-| 1 | 35 | 5 | 0 | 4 | 0 | 2 | bruiser | minecraft 7, creeperoverhaul 4, alexsmobs 3, enderzoology 3, species 3 |
-| 2 | 38 | 2 | 0 | 7 | 0 | 5 | not recorded yet | minecraft 4, butterflies 3, creeperoverhaul 3, endermanoverhaul 3, irons_spellbooks 3 |
-| 3 | 76 | 0 | 0 | 5 | 0 | 8 | not recorded yet | alexsmobs 11, creeperoverhaul 7, naturalist 6, endermanoverhaul 5, aquamirae 4 |
-| 4 | 49 | 0 | 0 | 0 | 0 | 10 |  | twilightforest 13, minecraft 8, undergarden 8, eternalnether 5, alexscaves 4 |
-| 5 | 89 | 0 | 0 | 2 | 0 | 24 | not recorded yet | goety 32, twilightforest 10, aether 7, alexsmobs 6, endermanoverhaul 6 |
-| 6 | 38 | 2 | 0 | 0 | 0 | 16 | not recorded yet | twilightforest 11, deeperdarker 10, iceandfire 5, alexscaves 4, the_sift 3 |
+| 1 | 35 | 5 | 0 | 4 | 1 | 2 | bruiser | minecraft 7, creeperoverhaul 4, alexsmobs 3, enderzoology 3, species 3 |
+| 2 | 38 | 2 | 0 | 7 | 1 | 5 | not recorded yet | minecraft 4, butterflies 3, creeperoverhaul 3, endermanoverhaul 3, irons_spellbooks 3 |
+| 3 | 76 | 0 | 0 | 5 | 1 | 8 | not recorded yet | alexsmobs 11, creeperoverhaul 7, naturalist 6, endermanoverhaul 5, aquamirae 4 |
+| 4 | 49 | 0 | 0 | 0 | 1 | 10 |  | twilightforest 13, minecraft 8, undergarden 8, eternalnether 5, alexscaves 4 |
+| 5 | 89 | 0 | 0 | 2 | 1 | 24 | not recorded yet | goety 32, twilightforest 10, aether 7, alexsmobs 6, endermanoverhaul 6 |
+| 6 | 38 | 2 | 0 | 0 | 1 | 16 | not recorded yet | twilightforest 11, deeperdarker 10, iceandfire 5, alexscaves 4, the_sift 3 |
 | 7 | 24 | 16 | 0 | 0 | 0 | 9 |  | neovitae 11, minetorio 4, twilightforest 3, goety 2, legendary_monsters 2 |
 | 8 | 19 | 21 | 1 | 1 | 0 | 10 |  | legendary_monsters 5, goety 4, alexscaves 3, alexsmobs 2, endermanoverhaul 2 |
 | 9 | 8 | 32 | 7 | 7 | 0 | 3 | not recorded yet | exile_frontier 7, draconicevolution 1 |

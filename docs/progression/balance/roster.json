@@ -1,4 +1,42 @@
 {
-  "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb; a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. Built and dropped from here: the regolith skippers, Moon rams, vacuum drifters and the Mare Lurker (exile_frontier.moon, #2654); Arc hounds (sparkcur, stormhound) and Coilgnaw (exile_frontier.reach, #3299).",
-  "families": []
+  "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb (#3374); a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. Built and dropped from here: the regolith skippers, Moon rams, vacuum drifters and the Mare Lurker (exile_frontier.moon, #2654); Arc hounds (sparkcur, stormhound) and Coilgnaw (exile_frontier.reach, #3299).",
+  "families": [
+    {
+      "id": "wall_skink",
+      "name": "Wall skinks",
+      "place": "cliff faces, canyon walls and deep caverns (Acts 1-6; P2 climbing predator line, #3374)",
+      "habitat": ["minecraft:windswept_hills", "minecraft:badlands", "minecraft:dripstone_caves"],
+      "genus": {"genus": "Scansordracus", "kingdom": "Animalia", "class": "Reptilia", "order": "Squamata", "family": "Scansordraconidae"},
+      "account": "Broad-toed rock lizards whose feet hold sheer stone as easily as flat ground. Naturalists distinguish the three forms at a distance by throat and flank markings rather than size, though the dark cavern form is generally noticed somewhat closer than a scholar prefers.",
+      "forms": [
+        {
+          "id": "wall_skink",
+          "name": "Wall Skink",
+          "taxon": "Scansordracus viridis",
+          "acts": [1, 2],
+          "role": "common",
+          "verb": "Climb: scales vertical stone walls and overhangs so high ground is not safety.",
+          "behaviour": "Slate-green with pale toe pads. Hunts along cliff ledges and cavern walls, dropping onto targets below."
+        },
+        {
+          "id": "canyon_leaper",
+          "name": "Canyon Leaper",
+          "taxon": "Scansordracus saltator",
+          "acts": [3, 4],
+          "role": "skirmisher",
+          "verb": "Leap: braces visibly against vertical rock and springs across gaps onto distant perched targets.",
+          "behaviour": "Ochre-banded flanks and heavy hind legs. Climbs like a skink, then coils before crossing ledges in one bound."
+        },
+        {
+          "id": "gloom_skink",
+          "name": "Gloom Skink",
+          "taxon": "Scansordracus tenax",
+          "acts": [5, 6],
+          "role": "bruiser",
+          "verb": "Tongue snare: anchors upside down on rock walls or ceilings and yanks targets out of cover.",
+          "behaviour": "Ash-black hide with a glowing violet throat pouch. Clings above deep passages and whips its tongue out before reeling quarry in."
+        }
+      ]
+    }
+  ]
 }

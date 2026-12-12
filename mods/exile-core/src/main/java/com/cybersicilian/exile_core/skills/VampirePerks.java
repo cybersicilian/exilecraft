@@ -43,7 +43,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Blood Sense</b>: wounded creatures with blood within 16 blocks show private crimson wound pulses scaled to
  *       how badly they are hurt.</li>
  *   <li><b>Wall Crawl</b>: at night, pressing against a wall clings (crouched) or climbs upward cleanly.</li>
- *   <li><b>Shroud</b>: under a hat or hood, open daytime sun only weakens you instead of burning you (both native and
+ *   <li><b>Shroud</b>: even bare-headed, open daytime sun only weakens you instead of burning you (both native and
  *       Vampirism-bridged).</li>
  *   <li><b>Master of the House</b>: feeding a thrall inside or near your claimed home posts it as a standing guard
  *       that defends the house while you are away.</li>

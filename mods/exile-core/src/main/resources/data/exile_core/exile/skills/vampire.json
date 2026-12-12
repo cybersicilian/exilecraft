@@ -160,10 +160,10 @@
         {
           "id": "shroud",
           "name": "Shroud",
-          "text": "under a hat or hood the sun only weakens you",
+          "text": "even bare-headed, open sun only weakens you instead of burning",
           "level": 40,
-          "needs": "a hat or hood",
-          "how": "Works by itself: wearing a hat or hood, the sun only weakens you instead of burning you."
+          "needs": "",
+          "how": "Works by itself: even without headgear, open sun only weakens you instead of burning you."
         },
         {
           "id": "fade",

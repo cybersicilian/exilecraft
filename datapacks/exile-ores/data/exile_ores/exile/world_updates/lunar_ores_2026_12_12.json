@@ -1,0 +1,10 @@
+{
+  "epoch": 8,
+  "note": "Moon underground ores added in #943 (lunar nickel, spodumene, and titanium).",
+  "dimensions": ["rocketnautics:moon"],
+  "replay": [
+    "exile_ores:lunar_nickel",
+    "exile_ores:lunar_spodumene",
+    "exile_ores:lunar_titanium"
+  ]
+}

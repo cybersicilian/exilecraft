@@ -488,6 +488,7 @@
   "exile_wilderness.hint.process.wild_mushroom": "When caps are up, use it to pick 1 to 2. The threads put up caps again after rain in season.",
   "exile_wilderness.hint.process.dart_trap": "It fires its darts, arrows or water on a redstone pulse. Use a wrench on it to let the spring down: it never fires again, and what it holds can still be taken out.",
   "exile_wilderness.hint.process.warding_eye": "It gives a pulse when what it watches changes. Use a magic wand on it to dispel it: it closes and gives no signal again.",
+  "exile_wilderness.hint.process.starheath": "Opens under the stars above the cloud sea (y 320 and up in the Welkin). Use it with an empty hand while open to gather a Starheath Flower; the cushion shuts until the next clear night.",
   "block.exile_wilderness.cloudcotton": "Cloudcotton",
   "item.exile_wilderness.cloudcotton_seeds": "Cloudcotton Seeds",
   "item.exile_wilderness.cloudcotton_boll": "Cloudcotton Boll",
