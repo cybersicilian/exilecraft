@@ -72,6 +72,8 @@ jobs:
         run: python3 tools/progression/check_gems.py --check
       - name: No mob spawns only by a retired biome (#2184)
         run: python3 tools/progression/check_retired_spawns.py
+      - name: One shared block heat table, no stray ignite or melt points (#3227)
+        run: python3 tools/progression/check_block_heat.py
       - name: Every dye colour comes from plants and animals, and dyes.md is current (dye roster, #1532)
         run: python3 tools/progression/check_dyes.py --check
       - name: Every Chemist's Chart compound has a source and two consumer systems, or an open issue (chemistry weave, #975)

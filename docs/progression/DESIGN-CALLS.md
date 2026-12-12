@@ -13474,4 +13474,18 @@ The biome audit found the Verdigris Wilds rich to look at but with no verb of it
 - **No native creature.** Native mobs are capped at one per world-evil (Ian, 2026-12-04); a Wilds creature stays his
   call and is not added.
 
+## One shared materials table for block heat (#3227, Ian 2026-12-12)
 
+Ian's call: "Exile Core owns one shared materials table". Fire and melting read one table of block ignite and melt
+points.
+- **The table:** `mods/exile-core/src/main/resources/data/exile_core/exile/block_heat/materials.json`, keyed by block
+  id or `#tag` under `"blocks"` (first key a block answers to wins), each with `ignite_c` and/or `melt_c` in degrees C
+  or `"never": true`, plus `"sources"` (fire 600, lava 1000, hearth 260). Data packs add files under
+  `data/<ns>/exile/block_heat/`; a later file's keys are tried first. Reader: `exile_core/heat/BlockHeat.java`
+  (typed `Point` and `Sources` records, a per-block cache cleared on reload and tag updates, a reload generation).
+- **Legends reads it.** Exile Legends' old `legends/heat/materials.json` moved into it row for row (numbers unchanged)
+  and is gone; `HeatEvents` looks blocks up in Core and rebuilds its `HeatTable` when Core's generation moves. Its
+  rules (`HeatRules`, the budget, hearth side walls, warm-room thaw) are unchanged.
+- **No other system kept its own block ignite or melt numbers** (searched 2026-12-11; the crucible's melting table is
+  item-to-fluid recipes, not block points). `tools/progression/check_block_heat.py` (CI) keeps it that way and checks
+  the table's rows.

@@ -1,0 +1,23 @@
+{
+  "_comment": "The shared materials table for block heat (Ian 2026-12-12, #3227: Exile Core owns one table; fire and melting both read it). Keys under 'blocks' are a block id or #block tag, in order: the first key a block answers to wins, so put narrow tags before broad ones. Each value has ignite_c and/or melt_c in degrees C, or 'never': true (heat never touches it). 'sources' are the heat a loose flame, a lava flow and a lit hearth (campfire or furnace, side walls only) give. Files under data/<ns>/exile/block_heat/ merge in id order; a later file's keys are tried first and a later file's sources win. Read by heat/BlockHeat.java; Exile Legends' heat hook (heat/HeatEvents.java) is the consumer. Checked by tools/progression/check_block_heat.py.",
+  "sources": { "fire": 600, "lava": 1000, "hearth": 260 },
+  "blocks": {
+    "#exile_frontier:foundry_stone": { "never": true },
+    "#minecraft:logs": { "ignite_c": 300 },
+    "#minecraft:planks": { "ignite_c": 300 },
+    "#minecraft:wooden_slabs": { "ignite_c": 300 },
+    "#minecraft:wooden_stairs": { "ignite_c": 300 },
+    "#minecraft:wool": { "ignite_c": 570 },
+    "#minecraft:wool_carpets": { "ignite_c": 570 },
+    "minecraft:hay_block": { "ignite_c": 250 },
+    "#minecraft:base_stone_overworld": { "melt_c": 1200 },
+    "#minecraft:ice": { "melt_c": 0 },
+    "#minecraft:snow": { "melt_c": 0 },
+    "#c:storage_blocks/tin": { "melt_c": 232 },
+    "#c:storage_blocks/lead": { "melt_c": 327 },
+    "#c:storage_blocks/zinc": { "melt_c": 420 },
+    "#c:storage_blocks/gold": { "melt_c": 1064 },
+    "#c:storage_blocks/copper": { "melt_c": 1085 },
+    "#c:storage_blocks/iron": { "melt_c": 1538 }
+  }
+}

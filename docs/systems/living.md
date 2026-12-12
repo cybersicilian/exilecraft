@@ -28,7 +28,7 @@ towns lane, `folk/` ageing files).
 | 5 | Lore text says only what happened: the Founding Record from the ledger, memorial stones, artifact histories, placed books, townsfolk pasts (#3277, #3278, #1721, epic #1634) | Antigravity's rows |
 | 6 | Heirloom artifacts render their assembled sprite and carry stats (#3286, #3287, #3288) | Antigravity's rows; the parts library is art (#3285, after Dec 15) |
 | 7 | Family life follow-ups (#682): player-to-player marriage, children who follow | #682 closed: ledger rows and spouse drift were done; player-to-player marriage (#3356) written: both offer a ring within a minute, no births (DESIGN-CALLS.md), uncompiled; children who follow (#3357) written: a parent sneak-uses a grown child with an empty hand to cycle follow, stay and free, as Exile Command's MOVE and HOLD orders stamped with the parent (`ChildOrders`, `ChildFollow`, test `ChildOrdersTest`), no cost (kin aren't hired, so #2516's day hire doesn't apply); uncompiled |
-| 8 | Heat reactions read shared material data (#3227) | Open. #52 closed without block heat points, so Legends' `heat/materials.json` is the table today; #3227 needs whichever lane owns shared material data to add ignite/melt points first. Not started |
+| 8 | Heat reactions read shared material data (#3227) | Done: Ian's call (2026-12-12) put one block heat table in Exile Core (`exile/block_heat/materials.json`, read by `heat/BlockHeat.java`); Legends' table moved into it row for row and `HeatEvents` reads Core, rebuilding on reload; CI `check_block_heat.py`. Uncompiled; seen in play with #2489 |
 | 9 | Art: shade, coffin, headstone, boards, wanderer bodies (#2941); the artifact parts library (#3285) | Art, after Dec 15 |
 | 10 | Docs current: the Legends README, lore-generation.md, this file | Kept current by this lane |
 
@@ -42,6 +42,5 @@ reworked, players can wed; nothing compiled or seen); about 57% after the second
 #1257's play-through, #3356's two-client check), Antigravity (#3277, #3278, #1721, #3286-#3288), the Annal / sim-core
 thread (#2324, #2325 ports; #1562 realm history; #1716 and #3135, whose Java story wiring waits on the Rust port,
 #2433 and #2439), art after Dec 15 (#2941, #3285, #3355). #2138 (Grove lore from the Record) waits on #3277.
-#3227 waits on a decision of who owns shared block material data (ignite and melt points): no such contract exists
-since #52 closed, and defining one is a cross-system call, not this lane's; Legends' own `heat/materials.json` stays
-the live table until then.
+#3227 done (Ian's call 2026-12-12: Exile Core owns one shared block heat table; Legends reads it; uncompiled, play check
+with #2489): about 59%.

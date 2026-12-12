@@ -1,32 +1,20 @@
 package com.cybersicilian.exile_legends.heat;
 
 import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.heat.BlockHeat;
 import com.cybersicilian.exile_core.world.RoomClimates;
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.BaseFireBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -49,41 +37,41 @@ public final class HeatEvents {
     private HeatEvents() {}
 
     private static volatile HeatTable table = HeatTable.EMPTY;
-    private static final Map<Block, HeatTable.Material> CACHE = new ConcurrentHashMap<>();
-    private static final HeatTable.Material NONE = new HeatTable.Material("", HeatTable.NEVER, HeatTable.NEVER);
+    private static volatile int tableGeneration = -1;
     /**
-     * The block-to-material lookup. The stub reads materials.json; the materials-as-data work (#52) replaces it with
-     * the one material table by calling {@link #install}.
+     * The block-to-material lookup: Exile Core's shared materials table ({@link BlockHeat}, Ian 2026-12-12, #3227).
+     * {@link #install} can still swap in another.
      */
-    private static volatile Function<BlockState, HeatTable.Material> lookup = HeatEvents::fromStubTable;
+    private static volatile Function<BlockState, HeatTable.Material> lookup = HeatEvents::fromCore;
 
     private static long budgetTick = Long.MIN_VALUE;
     private static int budgetUsed;
 
-    /** Replaces the stub table's lookup (for #52). Return null for blocks heat does not touch. */
+    /** Replaces the lookup (null restores Core's table). Return null for blocks heat does not touch. */
     public static void install(Function<BlockState, HeatTable.Material> materials) {
-        lookup = materials == null ? HeatEvents::fromStubTable : materials;
+        lookup = materials == null ? HeatEvents::fromCore : materials;
     }
 
-    public static HeatTable table() { return table; }
-
-    static void clearCache() { CACHE.clear(); }
-
-    private static HeatTable.Material fromStubTable(BlockState state) {
-        HeatTable.Material m = CACHE.computeIfAbsent(state.getBlock(), b -> {
-            HeatTable.Material found = table.first(match -> matches(state, match));
-            return found == null ? NONE : found;
-        });
-        return m == NONE ? null : m;
-    }
-
-    private static boolean matches(BlockState state, String match) {
-        if (match.startsWith("#")) {
-            ResourceLocation tag = ResourceLocation.tryParse(match.substring(1));
-            return tag != null && state.is(TagKey.create(Registries.BLOCK, tag));
+    /** Core's table as this rule's {@link HeatTable}, rebuilt when Core reloads (its generation moves). */
+    public static HeatTable table() {
+        int g = BlockHeat.generation();
+        if (g != tableGeneration) {
+            List<HeatTable.Material> rows = new ArrayList<>();
+            for (BlockHeat.Point p : BlockHeat.rows()) rows.add(material(p));
+            BlockHeat.Sources src = BlockHeat.sources();
+            table = new HeatTable(rows, src.fireC(), src.lavaC(), src.hearthC());
+            tableGeneration = g;
         }
-        ResourceLocation id = ResourceLocation.tryParse(match);
-        return id != null && BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(id);
+        return table;
+    }
+
+    private static HeatTable.Material material(BlockHeat.Point p) {
+        return new HeatTable.Material(p.match(), p.igniteC(), p.meltC());
+    }
+
+    private static HeatTable.Material fromCore(BlockState state) {
+        BlockHeat.Point p = BlockHeat.of(state);
+        return p == null ? null : material(p);
     }
 
     static void neighborNotify(BlockEvent.NeighborNotifyEvent event) {
@@ -99,7 +87,7 @@ public final class HeatEvents {
         }
         if (budgetUsed++ >= BUDGET) return;
         BlockPos at = event.getPos();
-        HeatTable t = table;
+        HeatTable t = table();
         Boolean warmRoom = null;
         for (Direction d : Direction.values()) {
             // a hearth heats its side walls: the hay under a signal fire and the flue over a stove stay as they are
@@ -202,40 +190,5 @@ public final class HeatEvents {
         boolean ice = s.is(BlockTags.ICE);
         level.setBlockAndUpdate(pos, ice && !level.dimensionType().ultraWarm() ? Blocks.WATER.defaultBlockState()
                 : Blocks.AIR.defaultBlockState());
-    }
-
-    /** Loads data/&lt;ns&gt;/legends/heat/*.json: {"sources": {"fire": C, "lava": C, "hearth": C}, "materials": [rows]}. */
-    static final class Loader extends SimpleJsonResourceReloadListener {
-        Loader() { super(new Gson(), "legends/heat"); }
-
-        @Override
-        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-            List<HeatTable.Material> rows = new ArrayList<>();
-            double fire = HeatTable.DEFAULT_FIRE_C, lava = HeatTable.DEFAULT_LAVA_C, hearth = HeatTable.DEFAULT_HEARTH_C;
-            for (JsonElement json : files.values()) {
-                if (!json.isJsonObject()) continue;
-                JsonObject o = json.getAsJsonObject();
-                if (o.has("sources")) {
-                    JsonObject src = o.getAsJsonObject("sources");
-                    if (src.has("fire")) fire = src.get("fire").getAsDouble();
-                    if (src.has("lava")) lava = src.get("lava").getAsDouble();
-                    if (src.has("hearth")) hearth = src.get("hearth").getAsDouble();
-                }
-                if (!o.has("materials")) continue;
-                for (JsonElement e : o.getAsJsonArray("materials")) {
-                    JsonObject row = e.getAsJsonObject();
-                    String match = row.get("match").getAsString();
-                    if (row.has("never") && row.get("never").getAsBoolean()) {
-                        rows.add(HeatTable.Material.never(match));
-                    } else {
-                        rows.add(new HeatTable.Material(match,
-                                row.has("ignite_c") ? row.get("ignite_c").getAsDouble() : HeatTable.NEVER,
-                                row.has("melt_c") ? row.get("melt_c").getAsDouble() : HeatTable.NEVER));
-                    }
-                }
-            }
-            table = new HeatTable(rows, fire, lava, hearth);
-            CACHE.clear();
-        }
     }
 }

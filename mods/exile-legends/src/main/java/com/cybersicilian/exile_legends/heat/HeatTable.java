@@ -4,10 +4,10 @@ import java.util.List;
 import java.util.function.Predicate;
 
 /**
- * The material table for heat (data/exile_legends/legends/heat/materials.json, which a data pack can replace): rows
- * of a block id or {@code #tag}, each with an ignition and a melting point in degrees C ({@link Double#NaN} = never).
- * The first row that matches a block wins. No Minecraft types. Materials as data (#52) closed without block heat
- * points, so this file is the table; a later one only has to hand {@code HeatEvents.install} a lookup.
+ * The heat rule's view of Exile Core's shared materials table ({@code exile_core.heat.BlockHeat},
+ * data/exile_core/exile/block_heat/*.json, Ian 2026-12-12, #3227): rows of a block id or {@code #tag}, each with an
+ * ignition and a melting point in degrees C ({@link Double#NaN} = never), and the sources' heat. The first row that
+ * matches a block wins. No Minecraft types; {@code HeatEvents.table()} builds it from Core's rows.
  */
 public final class HeatTable {
     public static final double NEVER = Double.NaN;

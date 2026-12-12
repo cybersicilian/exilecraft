@@ -343,6 +343,7 @@ System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your b
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your build,"Play the pack's scenes: W1, V1, Ring reveal and fall, credits",#1257
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),"Draw Legends art: shade, coffin, headstone, boards, wanderer bodies",#2941
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Art (after Dec 15),Draw the 357-part artifact library by inpainting (after 12-15),#3285
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Claude,"DONE (Ian 2026-12-12, uncompiled): Heat reactions read Exile Core's one shared block heat table",#3227
 System,Magic: the Resonant Art,48,Your call,DONE 32e8af03 Ian 2026-12-11: a known spell's scroll spends no charges and isn't used up (no new items),#3041
 System,Magic: the Resonant Art,48,Your call,"DONE cb0d2662 Ian 2026-12-11: a school's wand/staff is any with its crystal, pages its spell cards (blood wand/staff on #1123, sentries #3398)",#1831
 System,Magic: the Resonant Art,48,Claude lane,"Backlash 9cbb2829, Scan a63252d9, seeps c8a4e801 (crater sky stone drains to a pump) landed uncompiled; left: hot Resonance machines as a Backlash cause, the lens's seep colour; Warp cut by default",#2507

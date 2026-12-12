@@ -9,7 +9,7 @@ public final class HeatConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
     static final ModConfigSpec.BooleanValue ENABLED = BUILDER
             .comment("Heat that reads the material table: fire and lava ignite, melt and thaw blocks by their",
-                    "ignition and melting points (data/exile_legends/legends/heat/materials.json). false turns it all off.")
+                    "ignition and melting points (Exile Core's shared table, data/exile_core/exile/block_heat/*.json). false turns it all off.")
             .define("enabled", true);
     static final ModConfigSpec SPEC = BUILDER.build();
 

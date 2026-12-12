@@ -379,7 +379,9 @@ public final class ExileCore {
             e.addListener(SkillTable.FEATS);
             e.addListener(com.cybersicilian.exile_core.world.decor.DecorPalettes.INSTANCE);   // structure decor (#602)
             e.addListener(com.cybersicilian.exile_core.naming.PeopleNames.INSTANCE);   // every people's names (docs/naming.md)
+            e.addListener(com.cybersicilian.exile_core.heat.BlockHeat.INSTANCE);   // block ignite and melt points (#3227)
         });
+        game.addListener((net.neoforged.neoforge.event.TagsUpdatedEvent e) -> com.cybersicilian.exile_core.heat.BlockHeat.tagsChanged());
         game.addListener((RegisterCommandsEvent e) -> {
             ExileCommand.register(e.getDispatcher());
             SkillCommands.register(e.getDispatcher());
