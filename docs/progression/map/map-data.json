@@ -33400,7 +33400,7 @@
   "ledger": {
    "rows": 25901,
    "byChange": {
-    "keep": 12886,
+    "keep": 12887,
     "loot": 548,
     "cut": 5551,
     "hide": 2572,
@@ -33409,7 +33409,7 @@
     "recipe": 1736,
     "config": 100,
     "gate": 925,
-    "hook": 126,
+    "hook": 125,
     "worldgen": 175
    },
    "byActChange": {
@@ -33544,8 +33544,8 @@
      "cut": 5
     },
     "10": {
-     "keep": 101,
-     "hook": 19,
+     "keep": 102,
+     "hook": 18,
      "gate": 59,
      "recipe": 21,
      "config": 2,

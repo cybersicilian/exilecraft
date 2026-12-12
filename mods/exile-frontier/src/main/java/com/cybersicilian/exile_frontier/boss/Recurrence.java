@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -19,6 +20,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -26,6 +28,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,6 +37,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -64,6 +70,8 @@ public final class Recurrence extends SavedData {
     private static final String NAME = "exile_frontier_recurrence";
     /** Marks a boss the Recurrence called, so it drops nothing. */
     public static final String TAG = "exile_frontier.recurrence";
+    /** The Recurrence's material reward (#3246): one Infinity Ingot per won run, cast into Endless Tinkers gear. */
+    public static final ResourceLocation INFINITY_INGOT = ResourceLocation.fromNamespaceAndPath("avaritia", "infinity_ingot");
     private static final int MAX_DEATHS = 3;
     private static final int PAUSE = 100;
     private static final double GROUP_REACH = 32.0;
@@ -245,7 +253,30 @@ public final class Recurrence extends SavedData {
                 com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_frontier:recall", "learned");
             }
         }
+        dropInfinityReward(server.overworld(), arena);
         end(server, Component.translatable("exile_frontier.recurrence.complete", deaths));
+    }
+
+    /** Drops one Infinity Ingot at the arena center per won Recurrence run (#3246). */
+    static boolean dropInfinityReward(ServerLevel level, BlockPos at) {
+        return dropReward(level, at, INFINITY_INGOT);
+    }
+
+    /** Drops one protected, glowing, non-despawning reward item at {@code at} if {@code itemId} is registered. */
+    static boolean dropReward(ServerLevel level, BlockPos at, ResourceLocation itemId) {
+        Optional<Item> item = BuiltInRegistries.ITEM.getOptional(itemId);
+        if (item.isEmpty()) {
+            return false;
+        }
+        ItemEntity drop = new ItemEntity(level, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, new ItemStack(item.get(), 1));
+        drop.setDeltaMovement(0.0, 0.2, 0.0);
+        drop.setUnlimitedLifetime();
+        drop.setInvulnerable(true);
+        drop.setGlowingTag(true);
+        level.addFreshEntity(drop);
+        level.sendParticles(ParticleTypes.END_ROD, at.getX() + 0.5, at.getY() + 1.2, at.getZ() + 0.5, 48, 1.0, 1.0, 1.0, 0.08);
+        level.playSound(null, at, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.2F, 1.0F);
+        return true;
     }
 
     private void end(MinecraftServer server, Component message) {

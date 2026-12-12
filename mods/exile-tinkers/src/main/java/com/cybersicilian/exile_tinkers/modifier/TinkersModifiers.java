@@ -86,6 +86,8 @@ public final class TinkersModifiers {
     public static final ModifierId SCHILLER_SIGHT = new ModifierId(ExileTinkers.id("schiller_sight"));
     public static final ModifierId GORGONS_GLARE = new ModifierId(ExileTinkers.id("gorgons_glare"));
     public static final ModifierId PHALANX_CAST = new ModifierId(ExileTinkers.id("phalanx_cast"));
+    /** Infinity material's trait (#3246): takes no wear at all; data modifier in tinkering/modifiers/endless.json. */
+    public static final ModifierId ENDLESS = new ModifierId(ExileTinkers.id("endless"));
     public static final List<ModifierId> RARITIES = List.of(
             new ModifierId(ExileTinkers.id("rarity_uncommon")),
             new ModifierId(ExileTinkers.id("rarity_rare")),
@@ -155,6 +157,7 @@ public final class TinkersModifiers {
         event.registerExpected(Conduction.LIGHTNING_ROD);
         event.registerExpected(GoggleLens.GOGGLES);   // #2503
         event.registerExpected(Spectralibur.SPECTRALIBUR);   // #2503
+        event.registerExpected(ENDLESS);   // Infinity material trait (#3246)
         RARITIES.forEach(event::registerExpected);
     }
 
