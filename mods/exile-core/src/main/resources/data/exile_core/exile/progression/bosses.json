@@ -32,6 +32,16 @@
       "change": "recipe"
     },
     {
+      "id": "exile_frontier:amberwax",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:anu_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:ascent_gate",
       "act": 4,
       "change": "hide"
@@ -63,6 +73,11 @@
       "station": "create:mechanical_press"
     },
     {
+      "id": "exile_frontier:bellbronze_edging",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:bellbronze_ingot",
       "act": 1,
       "change": "keep"
@@ -73,8 +88,23 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:bellwood_billet",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:boss_omen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:cannon_frame",
       "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:carved_stone",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -93,6 +123,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:charons_obol",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:chime_lily_plant",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:chiseled_forge_stone",
       "act": 5,
       "change": "keep"
@@ -100,6 +140,11 @@
     {
       "id": "exile_frontier:chiseled_foundry_stone",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:choir_mirror",
+      "act": 9,
       "change": "keep"
     },
     {
@@ -164,6 +209,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:cogvine",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:comb_light",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:comb_wall",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:cracked_forge_bricks",
       "act": 5,
       "change": "keep"
@@ -190,9 +250,19 @@
       "station": "exile:crafting_stump"
     },
     {
+      "id": "exile_frontier:crane_foreman_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:cryopod",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:crystal_crown",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:cured_slime_binding",
@@ -206,6 +276,11 @@
     },
     {
       "id": "exile_frontier:cut_foundry_stone",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:dead_king_core",
       "act": 5,
       "change": "keep"
     },
@@ -225,9 +300,30 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:discord_heart",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:dread_lich_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_frontier:dread_queen_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:egress_stone",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:falconers_lure",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_frontier:foreman_core",
@@ -350,6 +446,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:frostmaw_core",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:fulgurium_ingot",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:fulgurium_nugget",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:fulgurium_ore",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:gale_orrery_spawn_egg",
       "act": 0,
       "change": "hide"
@@ -360,9 +476,30 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:gilded_critter_frame",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:glow_propolis",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:glyph_tile",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:gorging_cask",
+      "act": 5,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_frontier:harmonizer",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:harrier_core",
@@ -370,9 +507,29 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:hive_crust",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:honeyed_wax",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "exile_frontier:iron_harrier_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_frontier:kaplans_beard",
+      "act": 10,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:keeper_seal",
@@ -415,13 +572,43 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:lit_resonance_crystal",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:lodestar",
       "act": 9,
       "change": "keep"
     },
     {
+      "id": "exile_frontier:looted_corpse",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:moonhorn",
       "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:mossback_engine_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_frontier:mossback_plating",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:mossback_plinth",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:mossback_vine_wall",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -433,6 +620,11 @@
       "id": "exile_frontier:mossy_foundry_bricks",
       "act": 5,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:ooze_regent_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:orrery_gimbal",
@@ -480,6 +672,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:prism_shard",
+      "act": 9,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:prismium_block",
       "act": 10,
       "change": "keep",
@@ -503,9 +700,29 @@
       "skill": "mining"
     },
     {
+      "id": "exile_frontier:propolis",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:pyrrhium_ore",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:queens_pipe",
       "act": 2,
       "change": "loot"
+    },
+    {
+      "id": "exile_frontier:rag_doll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:raw_fulgurium",
+      "act": 10,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:raw_prismium",
@@ -514,13 +731,38 @@
       "skill": "mining"
     },
     {
+      "id": "exile_frontier:raw_tensium",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:reckoning_board",
       "act": 0,
       "change": "hide"
     },
     {
+      "id": "exile_frontier:regent_gel",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:regent_gel_fill",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:regent_slag",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:regents_ember",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:regents_nucleus",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -532,6 +774,16 @@
       "id": "exile_frontier:resonance_panel",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:rift_matter",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:rift_scar",
+      "act": 9,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:rift_stabilizer",
@@ -547,6 +799,21 @@
       "id": "exile_frontier:royal_comb",
       "act": 2,
       "change": "loot"
+    },
+    {
+      "id": "exile_frontier:royal_stinger",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:royal_wax",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:sapper_leviathan_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:scorchsteel_block",
@@ -565,9 +832,34 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:sculptor_core",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:sealed_royal_comb",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:selenarch_spawn_egg",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:shard_ridge",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:shardglass",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:shardglass_cluster",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:sinking_sand",
@@ -580,6 +872,47 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:smoke_pot",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:soft_wax",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:sounding_weight",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:crafting_stump"
+    },
+    {
+      "id": "exile_frontier:sour_shardglass",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:sour_soil",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:sour_stone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:sour_turf",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:sour_vein",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:specimen_glass",
       "act": 0,
       "change": "hide"
@@ -588,6 +921,16 @@
       "id": "exile_frontier:splinter_core",
       "act": 2,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:splinter_fang",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:splinter_matriarch_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:starlit_lens",
@@ -600,6 +943,31 @@
       "id": "exile_frontier:storm_lens",
       "act": 5,
       "change": "recipe"
+    },
+    {
+      "id": "exile_frontier:swell_vent",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:tensium_ingot",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:tensium_nugget",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:tensium_ore",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:thrummother_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:tolling_ring_spawn_egg",
@@ -617,10 +985,46 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:tyros_core",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:umvuthi_core",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:uncapping_knife",
       "act": 2,
       "change": "recipe",
       "station": "exile:crafting_stump"
+    },
+    {
+      "id": "exile_frontier:vein_bulb",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:verdigris_scrapings",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:vohr_ym_terat_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_frontier:work_order",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_frontier:wroughtnaut_core",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:ziggurat_seal",
@@ -631,6 +1035,41 @@
       "id": "exile_frontier:ziggurat_ward",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "exile_wilderness:burrow",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:conjuring_frame",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:dart_trap",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hooked_ram_trap",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:ram_trap",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:spill_trap",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:warding_eye",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "immersive_portals:nether_portal_block",
@@ -2960,6 +3399,76 @@
       "id": "streamsreflowing:stream",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "terramity:cave_gnome_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:gnome_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:gob_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:golden_gnome_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:guardians_padlock",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:red_gnome_hat_helmet",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:royal_gnome_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:spikes",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:spire_key",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:spire_keyhole",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:stygian_blood",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:stygian_blood_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:stygian_bud",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:trial_guardian_spawn_egg",
+      "act": 0,
+      "change": "hide"
     }
   ]
 }

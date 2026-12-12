@@ -97,7 +97,7 @@ public final class OddJobsWaveFivePerks {
     /** Bribery IOU: creates a credit note signed for a week's grace. */
     public static ItemStack makeIou(long dueDay) {
         ItemStack note = new ItemStack(Items.PAPER);
-        note.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.bribery_iou"));
+        note.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.bribery_iou"));
         CustomData.update(DataComponents.CUSTOM_DATA, note, tag -> tag.putLong(IOU_KEY, dueDay));
         return note;
     }
@@ -109,7 +109,7 @@ public final class OddJobsWaveFivePerks {
     /** Carousing On the House: builds a complimentary tavern mug. */
     public static ItemStack makeTavernMug() {
         ItemStack mug = new ItemStack(Items.HONEY_BOTTLE);
-        mug.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.tavern_mug"));
+        mug.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.tavern_mug"));
         CustomData.update(DataComponents.CUSTOM_DATA, mug, tag -> tag.putBoolean(TAVERN_MUG_KEY, true));
         return mug;
     }

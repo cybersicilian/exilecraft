@@ -124,7 +124,7 @@ public final class ForagePerks {
     /** Glowkeeper: builds a bottled Glow Jar that lights a room with captured firefly/glow critters. */
     public static ItemStack makeGlowJar() {
         ItemStack jar = new ItemStack(Items.LANTERN);
-        jar.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.glow_jar"));
+        jar.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.glow_jar"));
         CustomData.update(DataComponents.CUSTOM_DATA, jar, tag -> tag.putBoolean(GLOW_JAR_KEY, true));
         return jar;
     }
@@ -142,7 +142,7 @@ public final class ForagePerks {
     /** Builds a Tan Bark bundle stripped from a wild tree ({@link #BARK_TAN}). */
     public static ItemStack makeTanBark() {
         ItemStack bark = new ItemStack(Items.PAPER);
-        bark.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.tan_bark"));
+        bark.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.tan_bark"));
         CustomData.update(DataComponents.CUSTOM_DATA, bark, tag -> tag.putBoolean(TAN_BARK_KEY, true));
         return bark;
     }

@@ -261,7 +261,7 @@ public final class DelveRising {
     /** A grave key: it opens only its own delve's strongbox. */
     static ItemStack key(int site) {
         ItemStack s = new ItemStack(Items.TRIAL_KEY);
-        s.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_legends.grave_key"));
+        s.set(DataComponents.ITEM_NAME, Component.translatable("exile_legends.item_name.grave_key"));
         CustomData.update(DataComponents.CUSTOM_DATA, s, t -> t.putInt(KEY, site));
         return s;
     }

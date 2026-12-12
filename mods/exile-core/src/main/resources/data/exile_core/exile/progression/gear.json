@@ -993,6 +993,151 @@
       "change": "cut"
     },
     {
+      "id": "celestisynth:aquaflora",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:breezebreaker",
+      "act": 6,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:celestial_crafting_table",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:celestial_debugger",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:celestial_spell_book",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:celestial_tier",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:crescentia",
+      "act": 6,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:frostbound",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:keres",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:lunar_stone_armor_bonus",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:lunar_stone_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:lunar_stone_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:lunar_stone_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:lunar_stone_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:no_more_celestial_workbench",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:passive_notice",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:poltergeist",
+      "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:rainfall_serenity",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:scroll_notice",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:shift_notice",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:skill_notice",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:solar_crystal_armor_bonus",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:solar_crystal_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:solar_crystal_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:solar_crystal_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:solar_crystal_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:solaris",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:starlit_factory",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:traverser_spawn_egg",
+      "act": 7,
+      "change": "hide"
+    },
+    {
       "id": "create_sa:blazing_cleaver",
       "act": -1,
       "change": "cut"
@@ -2273,7 +2418,7 @@
     {
       "id": "exile_core:core_regulator",
       "act": 7,
-      "change": "hide"
+      "change": "cut"
     },
     {
       "id": "exile_core:corrupt_chorus_crafting_stump",
@@ -2866,7 +3011,7 @@
     {
       "id": "exile_core:optic_lens",
       "act": 7,
-      "change": "hide"
+      "change": "cut"
     },
     {
       "id": "exile_core:paddle",
@@ -3100,7 +3245,12 @@
     {
       "id": "exile_core:servo",
       "act": 7,
-      "change": "hide"
+      "change": "cut"
+    },
+    {
+      "id": "exile_core:sintering_furnace",
+      "act": 9,
+      "change": "keep"
     },
     {
       "id": "exile_core:sketching_kit",
@@ -3419,9 +3569,25 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:amphithere_macuahuitl",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:anvil_lute",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:aquaflora",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:arc_wand",
@@ -3576,6 +3742,14 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:breezebreaker",
+      "act": 6,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:briar_sickle",
       "act": 1,
       "change": "keep",
@@ -3628,12 +3802,33 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:chaotic_link_matrix",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:chaotic_shield_matrix",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:chaotic_undying_matrix",
+      "act": 9,
+      "change": "keep"
+    },
+    {
       "id": "exile_tinkers:charcraw",
       "act": 3,
       "change": "keep",
       "skill": "smithing",
       "level": 15,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:chisel",
+      "act": 0,
+      "change": "keep",
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "exile_tinkers:choir_lute",
@@ -3713,6 +3908,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:crescentia",
+      "act": 6,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:crucible_mace",
       "act": 4,
       "change": "keep"
@@ -3726,6 +3929,126 @@
       "id": "exile_tinkers:damper_crossbow",
       "act": 5,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:deathworm_gauntlet_red",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_gauntlet_white",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_gauntlet_yellow",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_red_boots",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_red_chestplate",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_red_helmet",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_red_leggings",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_white_boots",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_white_chestplate",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_white_helmet",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_white_leggings",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_yellow_boots",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_yellow_chestplate",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_yellow_helmet",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:deathworm_yellow_leggings",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:deep_lute",
@@ -3773,11 +4096,378 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:draconic_link_matrix",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:draconic_shield_matrix",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:draconic_undying_matrix",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:dragon_boots",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragon_chestplate",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:dragon_harpoon",
       "act": 8,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragon_helmet",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragon_leggings",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_axe",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_bow",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_hoe",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_pickaxe",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_shovel",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_sword",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_sword_fire",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_sword_ice",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonbone_sword_lightning",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_axe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_boots",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_chestplate",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_helmet",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_hoe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_leggings",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_pickaxe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_shovel",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_fire_sword",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_axe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_boots",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_chestplate",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_helmet",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_hoe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_leggings",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_pickaxe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_shovel",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_ice_sword",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_axe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_boots",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_chestplate",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_helmet",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_hoe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_leggings",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_pickaxe",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_shovel",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dragonsteel_lightning_sword",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dread_knight_sword",
+      "act": 6,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dread_queen_staff",
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 30,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dread_queen_sword",
+      "act": 6,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:dread_sword",
+      "act": 6,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
       "station": "exile_tinkers:assembly"
     },
     {
@@ -3825,6 +4515,11 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:echo_glass",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_tinkers:echo_wand",
       "act": 6,
       "change": "keep"
@@ -3845,6 +4540,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:file",
+      "act": 0,
+      "change": "keep",
+      "station": "tconstruct:tinker_station"
+    },
+    {
       "id": "exile_tinkers:flail",
       "act": 7,
       "change": "keep",
@@ -3858,9 +4559,87 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:focus_crystal",
+      "act": 1,
+      "change": "keep",
+      "station": "tconstruct:part_builder"
+    },
+    {
+      "id": "exile_tinkers:forest_troll_leather_boots",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:forest_troll_leather_chestplate",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:forest_troll_leather_helmet",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:forest_troll_leather_leggings",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:foundry_whistle",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:frost_troll_leather_boots",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:frost_troll_leather_chestplate",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:frost_troll_leather_helmet",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:frost_troll_leather_leggings",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:frostbound",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:frostmaw_staff",
@@ -3935,6 +4714,14 @@
       "id": "exile_tinkers:gelcutter",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:ghost_sword",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:ghostveil",
@@ -4023,9 +4810,22 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:haunt_heart",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "exile_tinkers:heartbeat_hammer",
       "act": 6,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:heartseeker",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:heavy_boots",
@@ -4076,6 +4876,14 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:hippogryph_sword",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:hollow_seal_staff",
       "act": 10,
       "change": "keep",
@@ -4090,6 +4898,22 @@
     },
     {
       "id": "exile_tinkers:horn_of_the_shattercry",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:hunters_coat",
+      "act": 2,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:hunters_stake",
       "act": 2,
       "change": "keep",
       "skill": "smithing",
@@ -4163,6 +4987,14 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:keres",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 35,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:knapping_surface",
       "act": 0,
       "change": "keep"
@@ -4205,6 +5037,14 @@
       "change": "keep",
       "skill": "smithing",
       "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:lich_staff",
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 30,
       "station": "exile_tinkers:assembly"
     },
     {
@@ -4475,6 +5315,17 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:molten_starsteel_bucket",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_starsteel_fluid",
+      "act": 7,
+      "change": "keep",
+      "station": "tconstruct:smeltery"
+    },
+    {
       "id": "exile_tinkers:molten_terrasteel_bucket",
       "act": 6,
       "change": "keep"
@@ -4567,6 +5418,38 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:mountain_troll_leather_boots",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:mountain_troll_leather_chestplate",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:mountain_troll_leather_helmet",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:mountain_troll_leather_leggings",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:muffle_sling",
       "act": 6,
       "change": "keep"
@@ -4603,6 +5486,14 @@
       "id": "exile_tinkers:plant_fibre",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:poltergeist",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:pourers_cleaver",
@@ -4665,6 +5556,14 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rainfall_serenity",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 35,
       "station": "exile_tinkers:assembly"
     },
     {
@@ -4858,6 +5757,12 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:screwdriver",
+      "act": 0,
+      "change": "keep",
+      "station": "tconstruct:tinker_station"
+    },
+    {
       "id": "exile_tinkers:sculptors_lute",
       "act": 5,
       "change": "keep"
@@ -4868,6 +5773,38 @@
       "change": "keep",
       "skill": "arcana",
       "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:sea_serpent_boots",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:sea_serpent_chestplate",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:sea_serpent_helmet",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:sea_serpent_leggings",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
       "station": "exile_tinkers:assembly"
     },
     {
@@ -5012,6 +5949,20 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:soft_mallet",
+      "act": 0,
+      "change": "keep",
+      "station": "tconstruct:tinker_station"
+    },
+    {
+      "id": "exile_tinkers:solaris",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:sonic_staff",
       "act": 6,
       "change": "keep",
@@ -5056,8 +6007,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:staff",
+      "act": 2,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 10,
+      "station": "tconstruct:tinkers_anvil"
+    },
+    {
       "id": "exile_tinkers:starfall_sling",
       "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:starforge_plate",
+      "act": 5,
       "change": "keep"
     },
     {
@@ -5070,6 +6034,38 @@
       "id": "exile_tinkers:starsteel_nugget",
       "act": 7,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:steampunk_boots",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:steampunk_chestplate",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:steampunk_helmet",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:steampunk_leggings",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:steel_anvil",
@@ -5095,6 +6091,14 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:stymphalian_bird_dagger",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
       "station": "exile_tinkers:assembly"
     },
     {
@@ -5137,6 +6141,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:tide_trident",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:tidebreaker_spear",
       "act": 0,
       "change": "keep"
@@ -5168,6 +6180,13 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:tongs",
+      "act": 0,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:crafting_stump"
+    },
+    {
       "id": "exile_tinkers:tool/spear/blocking",
       "act": 0,
       "change": "hide"
@@ -5191,6 +6210,38 @@
       "id": "exile_tinkers:tower_horn",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:troll_weapon_axe",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:troll_weapon_column",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:troll_weapon_hammer",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:troll_weapon_trunk",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:tuning_fork_wand",
@@ -5217,6 +6268,26 @@
       "id": "exile_tinkers:void_lute",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:wand",
+      "act": 1,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 5,
+      "station": "tconstruct:tinker_station"
+    },
+    {
+      "id": "exile_tinkers:wand_binding",
+      "act": 1,
+      "change": "keep",
+      "station": "tconstruct:part_builder"
+    },
+    {
+      "id": "exile_tinkers:wand_shaft",
+      "act": 1,
+      "change": "keep",
+      "station": "tconstruct:part_builder"
     },
     {
       "id": "exile_tinkers:warhammer",
@@ -5270,6 +6341,12 @@
       "id": "exile_tinkers:wing_membrane",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:wire_cutters",
+      "act": 0,
+      "change": "keep",
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "exile_tinkers:wisplight_lute",
@@ -5366,6 +6443,21 @@
     {
       "id": "exile_tinkers:wyrmling_horn",
       "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:wyvern_link_matrix",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:wyvern_shield_matrix",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:wyvern_undying_matrix",
+      "act": 7,
       "change": "keep"
     },
     {
@@ -9489,7 +10581,7 @@
     },
     {
       "id": "tconstruct:piggy_backpack",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {

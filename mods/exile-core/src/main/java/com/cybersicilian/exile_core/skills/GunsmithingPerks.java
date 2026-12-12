@@ -102,7 +102,7 @@ public final class GunsmithingPerks {
     /** Builds a single-shot shoulder Hand Cannon ({@link #HAND_CANNON}). */
     public static ItemStack makeHandCannon() {
         ItemStack cannon = new ItemStack(Items.CROSSBOW);
-        cannon.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.hand_cannon"));
+        cannon.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.hand_cannon"));
         CustomData.update(DataComponents.CUSTOM_DATA, cannon, tag -> tag.putBoolean(HAND_CANNON_KEY, true));
         return cannon;
     }

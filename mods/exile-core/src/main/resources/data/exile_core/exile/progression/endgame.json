@@ -2826,14 +2826,6 @@
       "skill": "engineering",
       "level": 55,
       "station": "draconicevolution:crafting_core"
-    },
-    {
-      "id": "exile_legends:haunt_lantern",
-      "act": 2,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 10,
-      "station": "exile:survey_desk"
     }
   ]
 }

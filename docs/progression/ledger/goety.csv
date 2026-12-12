@@ -486,6 +486,10 @@ goety,mob:goety:inferno,Inferno,mob,5,Summoned by Goety's hostile casters in the
 goety,mob:goety:tormentor,Tormentor,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Envioker's minion
 goety,mob:goety:irk,Irk,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Vizier's minion
 goety,mob:goety:haunted_armor,Haunted Armor,mob,5,Goety's crypts: their NBT pieces and spawners (natural spawns off),,,,loot,datapack,,"verb: drops Goety's ectoplasm (#1237): the spirit in the armour; a hostile crypt guard, not a summon"
+goety,mob:goety:damned,Damned,mob,5,"Summoned in combat by Goety's Apostle (natural spawns off, #1766)",,,,keep,none,,"verb: projectile: a screaming condemned soul loosed by the Apostle"
+goety,mob:goety:vampire_bat,Vampire Bat,mob,5,"Summoned by Goety's Crone (natural spawns off, #1766)",,,,keep,none,,"verb: summon: a hostile blood-feeding bat raised in swarms by the Crone"
+goety,mob:goety:zombie_ravager,Zombie Ravager,mob,5,"Not offered (spawn removed, #1766): summoned servant variant is goety:zombie_ravager_servant",,,,hide,datapack,goety:zombie_ravager_servant,"Unspawned in the world (#1766; DESIGN-CALLS 11872)"
+goetydelight,mob:goetydelight:soul_lich,Soul Lich,mob,5,"Not offered (spawn removed, #1766)",,,,hide,datapack,,"Registered by Goety Delight with nothing spawning it (#1766; DESIGN-CALLS 11872)"
 goety,goety:unholy_fabric,Unholy Fabric,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Made only for the unholy hat and robe (gear, cut, rule 6); its ritual is off. A prefab of the unholy set would bring it back (gear family, #1134)"
 goety,goety:spent_totem,Spent Totem of Souls,item,-,removed,,,,cut,datapack,"the body's Resonance bar (Exile Core's SoulEnergyMixin, #645)",What an emptied Totem of Souls (cut) leaves; refilling it is off (#1134)
 goety,goety:soul_transfer,Transfer Gem,item,-,removed,,,,cut,datapack,"the dark altar draws the caster's Resonance (Exile Core's DarkAltarSoulsMixin, #645)",Bound a cursed cage to its owner's Arca (recipe off); the altar no longer reads the cage (#1134)

@@ -112,7 +112,7 @@ public final class LoggingPerks {
         Item stairs = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), wood + "_stairs"))
                 .orElse(Items.OAK_STAIRS);
         ItemStack beam = new ItemStack(stairs, 2);
-        beam.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.curved_beam"));
+        beam.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.curved_beam"));
         CustomData.update(DataComponents.CUSTOM_DATA, beam, tag -> tag.putBoolean(CURVED_BEAM_KEY, true));
         appendLore(beam, Component.translatable("exile_core.logging.curved_beam").withStyle(ChatFormatting.GOLD));
         return beam;
@@ -186,7 +186,7 @@ public final class LoggingPerks {
     /** Builds a ball of wood Pitch distilled at a kiln ({@link #PITCH_KILN}). */
     public static ItemStack makePitch() {
         ItemStack pitch = new ItemStack(Items.SLIME_BALL);
-        pitch.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.pitch"));
+        pitch.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.pitch"));
         CustomData.update(DataComponents.CUSTOM_DATA, pitch, tag -> tag.putBoolean(PITCH_KEY, true));
         return pitch;
     }

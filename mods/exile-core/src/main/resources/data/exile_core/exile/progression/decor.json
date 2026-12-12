@@ -100572,7 +100572,7 @@
     },
     {
       "id": "dustydecorations:beetroot_scarecrow",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
       "level": 1,
@@ -102080,11 +102080,11 @@
     },
     {
       "id": "dustydecorations:paper_stack",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "dustydecorations:peony_wicker_basket",
@@ -102248,7 +102248,7 @@
     },
     {
       "id": "dustydecorations:pumpkin_scarecrow",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
       "level": 1,
@@ -103270,9 +103270,54 @@
       "change": "hide"
     },
     {
-      "id": "exile_legends:betrothal_ring",
+      "id": "exile_core:assay_kit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ethanol_trail",
       "act": 2,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:find_coffer",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:find_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:find_sack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:find_urn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:formed_master",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:formed_part",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:note",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:betrothal_ring",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "exile_legends:carving_chisel",
@@ -103305,8 +103350,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_legends:haunt_lantern",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "exile_legends:headstone",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:heirloom",
+      "act": 2,
       "change": "keep"
     },
     {
@@ -103327,6 +103382,11 @@
     {
       "id": "exile_legends:notice_board",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:omen",
+      "act": 2,
       "change": "keep"
     },
     {
@@ -103355,6 +103415,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_legends:toll_bar",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:toll_post",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_legends:wet_stone",
       "act": 0,
       "change": "keep"
@@ -103363,6 +103433,710 @@
       "id": "exile_ramps:ramp",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:asurine_shingle_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:asurine_shingle_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:asurine_shingle_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:asurine_shingles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_asurine",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_crimsite",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_ochrum",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_scorchia",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_scoria",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_veridium",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_asurine",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_asurine_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_asurine_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_asurine_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_crimsite",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_crimsite_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_crimsite_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_crimsite_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_ochrum",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_ochrum_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_ochrum_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_ochrum_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scorchia",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scorchia_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scorchia_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scorchia_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scoria",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scoria_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scoria_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_scoria_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_veridium",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_veridium_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_veridium_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_veridium_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_asurine_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_crimsite_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_ochrum_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_scorchia_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_scoria_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_veridium_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:crimsite_shingle_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:crimsite_shingle_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:crimsite_shingle_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:crimsite_shingles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:limestone_shingle_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:limestone_shingle_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:limestone_shingle_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:limestone_shingles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_asurine_brick_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_asurine_brick_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_asurine_brick_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_asurine_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_crimsite_brick_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_crimsite_brick_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_crimsite_brick_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_crimsite_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_ochrum_brick_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_ochrum_brick_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_ochrum_brick_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_ochrum_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scorchia_brick_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scorchia_brick_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scorchia_brick_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scorchia_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scoria_brick_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scoria_brick_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scoria_brick_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_scoria_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_veridium_brick_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_veridium_brick_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_veridium_brick_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_veridium_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:ochrum_shingle_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:ochrum_shingle_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:ochrum_shingle_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:ochrum_shingles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scorchia_shingle_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scorchia_shingle_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scorchia_shingle_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scorchia_shingles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scoria_shingle_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scoria_shingle_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scoria_shingle_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:scoria_shingles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:veridium_shingle_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:veridium_shingle_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:veridium_shingle_wall",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:veridium_shingles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
     },
     {
       "id": "fairylights:black_string",
@@ -119658,7 +120432,7 @@
     },
     {
       "id": "mcwholidays:ground_skeleton",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -120393,7 +121167,7 @@
     },
     {
       "id": "mcwholidays:scarecrow",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "tailoring",
       "level": 1,
@@ -120425,7 +121199,7 @@
     },
     {
       "id": "mcwholidays:sitting_skeleton",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -140205,6 +140979,14 @@
       "change": "keep"
     },
     {
+      "id": "terramity:battery",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "terramity:blank_void",
       "act": 0,
       "change": "hide"
@@ -140439,6 +141221,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "terramity:moondrill_cannon",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "terramity:moonstone",
       "act": 3,
       "change": "keep",
@@ -140485,6 +141275,14 @@
       "skill": "construction",
       "level": 15,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_rock",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "terramity:moonstone_slab",

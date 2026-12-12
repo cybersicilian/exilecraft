@@ -12,7 +12,7 @@ iceandfire,mob:iceandfire:black_frost_dragon,Black Frost Dragon,mob,8,Decorative
 iceandfire,iceandfire:dragon_egg,Dragon egg,item,5,"Taken from a cave's hoard; hatches on a warm or cold or charged block, young in a nest",,,,keep,config,,Raising a young dragon is the road; riding waits for Act 8
 iceandfire,iceandfire:dragonegg,Dragon egg (item),item,5,Taken from a cave's hoard,,,,keep,none,,
 iceandfire,iceandfire:dragon_flute,Dragon flute,item,8,Calls a tamed dragon; riding a dragon opens at Act 8,,,,gate,core-hook,,"Held to Act 8 by exile/act_uses/iceandfire.json (ActUses, #2497); the three summoning crystals too"
-iceandfire,iceandfire:dragon_horn*,Dragon horns,item,8,Dropped by elder dragons; commands tamed dragons,,,,keep,none,,
+iceandfire,iceandfire:dragon_horn*,Dragon horns,item,8,Dropped by elder dragons; commands tamed dragons,,,,keep,none,,"verb: stores and releases a tamed dragon (dragon_horn, dragon_horn_fire, dragon_horn_ice, dragon_horn_lightning)"
 iceandfire,iceandfire:dragon_meal,Dragon meal,item,5,Feeds a young dragon,,,,keep,none,,
 iceandfire,iceandfire:sickly_dragon_meal,Sickly dragon meal,item,5,Cures a sick dragon,,,,keep,none,,
 iceandfire,iceandfire:dragon_seeker,Dragon seekers,item,0,A compass to dens; the Ledger and scouting do this,,,,hide,datapack,,Seeker items (all tiers) are not offered
@@ -57,11 +57,13 @@ iceandfire,mob:iceandfire:amphithere,Amphithere,mob,3,Jungle canopies from Act 3
 iceandfire,iceandfire:amphithere_*,Amphithere drops,item,3,Dropped by amphitheres,,,,keep,none,,
 iceandfire,mob:iceandfire:cockatrice,Cockatrice,mob,3,Plains and swamp nests from Act 3; level band 200-280,,,,keep,none,,"Verb: a petrifying gaze, answered by a mirror or a blindfold"
 iceandfire,iceandfire:cockatrice_*,Cockatrice drops,item,3,Dropped by cockatrices,,,,keep,none,,
-iceandfire,iceandfire:blindfold,Blindfold,item,3,Cloth and a cockatrice eye,,,,keep,none,,
+iceandfire,iceandfire:blindfold,Blindfold,item,3,Cloth and a cockatrice eye,,,,keep,none,,verb: prevents petrification from a cockatrice's or gorgon's gaze
 iceandfire,mob:iceandfire:stymphalian_bird,Stymphalian bird,mob,3,Flocks over wetlands from Act 3; level band 200-280,,,,keep,none,,Verb: a feather volley from the air; metal feathers
 iceandfire,iceandfire:stymphalian_*,Stymphalian drops,item,3,Dropped by the birds,,,,keep,none,,
+iceandfire,iceandfire:stymphalian_feather_bundle,Stymphalian Feather Bundle,item,3,Eight Stymphalian feathers in a crafting grid,,,,keep,none,,verb: thrown projectile fan that launches bronze Stymphalian feathers
 iceandfire,mob:iceandfire:deathworm,Death Worm,mob,2,"Deserts from Act 2; the sand-swimmer's cousin: one model, three sizes; level band 120-200",,,,keep,none,,Folds with the pack's sand-swimmer call (DESIGN-CALLS: the sand-swimmer is the sand boss's young): the death worm is the grown one
 iceandfire,iceandfire:deathworm_*,Death worm drops,item,2,Dropped by death worms,,,,keep,none,,
+iceandfire,iceandfire:deathworm_egg_giant,Giant Death Worm Egg,item,2,Rare drop from giant death worms in deserts,,,,keep,none,,verb: hatches a tamed giant death worm when thrown on sand
 iceandfire,mob:iceandfire:hippocampus,Hippocampus,mob,2,Wild in warm oceans from Act 2; a swimming mount; level band 120-200,,,,keep,none,,"Verb: breathe and swim fast, a water mount"
 iceandfire,iceandfire:hippocampus_*,Hippocampus drops,item,2,Dropped by hippocampi,,,,keep,none,,
 iceandfire,mob:iceandfire:sea_serpent,Sea Serpent,mob,5,Deep oceans from Act 5; grown as the dragons are; level band 360-450,,,,keep,config,,"Body verb: coils and drags a boat under. Seven colours, one mob"
@@ -71,14 +73,14 @@ iceandfire,mob:iceandfire:siren,Siren,mob,4,Siren islands in the ocean from Act 
 iceandfire,iceandfire:siren_*,Siren items,item,4,Siren tear and flute,,,,keep,none,,
 iceandfire,iceandfire:siren_flute,Siren flute,item,8,"A dragon flute, shiny scales and a siren tear",,,,keep,none,,Split from iceandfire:siren_*: built on the Act 8 dragon flute (#1093)
 iceandfire,structure:iceandfire:siren_island,Siren island,structure,4,Open ocean,,,,keep,datapack,,
-iceandfire,iceandfire:earplugs,Earplugs,item,4,Wax and string,,,,keep,none,,
+iceandfire,iceandfire:earplugs,Earplugs,item,4,Wax and string,,,,keep,none,,verb: silences a siren's luring song when worn in the helmet slot
 iceandfire,mob:iceandfire:cyclops,Cyclops,mob,5,Cyclops caves and wandering ones in hills from Act 5; level band 360-450,,,,keep,none,,Verb: a sheep-eating giant with one weak eye
 iceandfire,structure:iceandfire:cyclops_cave,Cyclops cave,structure,5,Hills,,,,keep,datapack,,
 iceandfire,iceandfire:cyclops_*,Cyclops drops,item,5,Dropped by cyclopes,,,,keep,none,,
 iceandfire,mob:iceandfire:gorgon,Gorgon,mob,5,Gorgon temples from Act 5; level band 360-450,,,,keep,none,,"Verb: a gaze that turns you to stone, answered by a mirror"
 iceandfire,structure:iceandfire:gorgon_temple,Gorgon temple,structure,5,Plains and swamp,,,,keep,datapack,,
 iceandfire,iceandfire:gorgon_head,Gorgon head,item,5,Slain gorgon; petrifies what looks at it,,,,keep,none,,
-iceandfire,iceandfire:stone_statue,Stone statue,block,5,A petrified creature,,,,keep,none,,
+iceandfire,iceandfire:stone_statue,Stone statue,block,5,A petrified creature,,,,keep,none,,"verb: petrified mob trophy left by a gorgon or cockatrice gaze; mined or kept as sculpture"
 iceandfire,mob:iceandfire:hydra,Hydra,mob,5,Hydra caves in swamps from Act 5; level band 360-450,,,,keep,none,,Verb: heads that regrow unless the wound is seared
 iceandfire,structure:iceandfire:hydra_cave,Hydra cave,structure,5,Swamps,,,,keep,datapack,,
 iceandfire,iceandfire:hydra_*,Hydra drops,item,5,Dropped by hydras,,,,keep,none,,"verb: hydra_heart brews restorative remedies at the Alchemy bench and hydra_fang crafts arrows/trophies (#3362)"
@@ -91,7 +93,7 @@ iceandfire,structure:iceandfire:graveyard,Graveyard,structure,3,Plains and fores
 iceandfire,structure:iceandfire:mausoleum,Mausoleum,structure,3,Graveyards,,,,keep,datapack,,
 iceandfire,iceandfire:graveyard_soil,Graveyard soil,block,3,A graveyard,,,,keep,none,,
 iceandfire,iceandfire:ghost_chest,Ghost chest,block,3,A mausoleum,,,,keep,none,,
-iceandfire,mob:iceandfire:dread_*,Dread undead,mob,6,The Dread Land: dread structures and their undead from the Echo Age; level band 450-550; the ziggurat: dread thrall in the Restless Dead from floor 10 (Act 6); dread knight in the Restless Dead from floor 10 (Act 6),,,,keep,config,,"Dread ghoul, thrall, scuttler, beast, horse, knight. The Dread Lich and Queen join the bosses family at Act 6 as optional fronts"
+iceandfire,mob:iceandfire:dread_*,Dread undead,mob,6,The Dread Land: dread structures and their undead from the Echo Age; level band 450-550; the ziggurat: dread thrall in the Restless Dead from floor 10 (Act 6); dread knight in the Restless Dead from floor 10 (Act 6),,,,keep,config,,"verb: haunts Dread Land structures and ruins (dread ghoul, thrall, scuttler, beast, horse, knight). The Dread Lich and Queen join the bosses family at Act 6 as optional fronts"
 iceandfire,iceandfire:dread_*,Dread blocks and keys,block,6,The Dread Land,,,,keep,none,,
 iceandfire,iceandfire:dreadwood_*,Dreadwood,block,6,Dreadwood trees of the Dread Land,,,,keep,none,,"Every dreadwood piece or none (consistency): planks, log, leaves, sapling"
 iceandfire,iceandfire:silver_ore,Silver ore,block,2,The pack's silver ore; this one is not generated,,,,merge,datapack,chemlib:silver_ingot,"Silver is the pack's, one canonical silver (Almost Unified). Worldgen off"
@@ -152,6 +154,9 @@ iceandfire,iceandfire:hippogryph_sword,Hippogryph sword,item,3,Prefab,,,,hide,da
 iceandfire,iceandfire:amphithere_macuahuitl,Amphithere macuahuitl,item,3,Prefab,,,,hide,datapack,exile_tinkers:amphithere_macuahuitl,"Prefab (#2496, built): "
 iceandfire,iceandfire:ghost_sword,Ghost sword,item,3,Prefab,,,,hide,datapack,exile_tinkers:ghost_sword,"Prefab (#2496, built): hurts the dead"
 iceandfire,iceandfire:tide_trident,Tide trident,item,5,Prefab,,,,hide,datapack,exile_tinkers:tide_trident,"Prefab (#2496, built): "
+iceandfire,iceandfire:tide_trident_inventory,Tide trident (inventory),item,5,Technical model item for Tide Trident,,,,hide,datapack,exile_tinkers:tide_trident,"Hidden beside iceandfire:tide_trident (#2496): replaced by the Tinkers prefab"
+iceandfire,iceandfire:chain_sticky,Chain (Sticky),item,5,Dragon chain and slimeball,,,,keep,none,,verb: tethers two mobs or dragons together
+iceandfire,iceandfire:ghost_cream,Ghost cream,item,3,Spectral haunt drop (iceandfire:delight/ghost_cream),,,,keep,none,,verb: spectral haunt trophy and ghost essence ingredient (#2496)
 iceandfire,iceandfire:dread_sword,Dread sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_sword,"Prefab (#2496, built): "
 iceandfire,iceandfire:dread_knight_sword,Dread knight sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_knight_sword,"Prefab (#2496, built): "
 iceandfire,iceandfire:dread_queen_sword,Dread queen sword,item,6,Prefab,,,,hide,datapack,exile_tinkers:dread_queen_sword,"Prefab (#2496, built): "

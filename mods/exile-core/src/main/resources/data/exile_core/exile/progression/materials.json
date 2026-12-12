@@ -11,7 +11,8 @@
     {
       "id": "alloyed:bronze_block",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "alloyed:bronze_casing",
@@ -211,7 +212,8 @@
     {
       "id": "alloyed:steel_block",
       "act": 4,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "alloyed:steel_boots",
@@ -789,6 +791,87 @@
       "change": "cut"
     },
     {
+      "id": "celestisynth:celestial_core",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:celestial_core_heated",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:celestial_netherite_ingot",
+      "act": 5,
+      "change": "merge"
+    },
+    {
+      "id": "celestisynth:crimson_piece",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:eyebomination",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:lunar_scrap",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:lunar_stone",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:solar_crystal",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:star_monolith",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:star_monolith_blood",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:starstruck_feather",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:starstruck_scrap",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:supernal_netherite_ingot",
+      "act": 5,
+      "change": "keep",
+      "station": "tconstruct:casting_table"
+    },
+    {
+      "id": "celestisynth:wintereis",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:wintereis_shard",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "celestisynth:zephyr_deposit",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "chemlib:acetic_acid",
       "act": 0,
       "change": "hide"
@@ -877,7 +960,8 @@
     {
       "id": "chemlib:aluminum_metal_block",
       "act": 9,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:aluminum_nitrate",
@@ -1248,12 +1332,16 @@
     {
       "id": "chemlib:bismuth_dust",
       "act": 7,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 46,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:bismuth_ingot",
       "act": 7,
-      "change": "keep"
+      "change": "keep",
+      "station": "minecraft:furnace"
     },
     {
       "id": "chemlib:bismuth_metal_block",
@@ -1283,7 +1371,10 @@
     {
       "id": "chemlib:boron_dust",
       "act": 7,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 46,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:bromine",
@@ -2093,7 +2184,14 @@
     {
       "id": "chemlib:ethylene_bucket",
       "act": 7,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_mixer"
+    },
+    {
+      "id": "chemlib:ethylene_fluid",
+      "act": 7,
+      "change": "keep",
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "chemlib:europium",
@@ -2373,7 +2471,10 @@
     {
       "id": "chemlib:hydrochloric_acid_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:hydrogen",
@@ -2382,6 +2483,14 @@
     },
     {
       "id": "chemlib:hydrogen_bucket",
+      "act": 3,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
+    },
+    {
+      "id": "chemlib:hydrogen_fluid",
       "act": 3,
       "change": "keep",
       "skill": "chemistry",
@@ -2668,7 +2777,8 @@
     {
       "id": "chemlib:lead_metal_block",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:lead_nitrate",
@@ -2771,7 +2881,8 @@
     {
       "id": "chemlib:lithium_metal_block",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:lithium_nitrate",
@@ -3170,7 +3281,10 @@
     {
       "id": "chemlib:nickel_chloride_dust",
       "act": 7,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 46,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:nickel_dust",
@@ -3185,7 +3299,8 @@
     {
       "id": "chemlib:nickel_metal_block",
       "act": 7,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:nickel_nitrate",
@@ -3296,7 +3411,10 @@
     {
       "id": "chemlib:nitric_acid_bucket",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:nitric_oxide",
@@ -3359,7 +3477,7 @@
       "id": "chemlib:osmium_metal_block",
       "act": 8,
       "change": "keep",
-      "station": "create:encased_fan"
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:osmium_nugget",
@@ -3379,6 +3497,14 @@
     },
     {
       "id": "chemlib:oxygen_bucket",
+      "act": 3,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
+    },
+    {
+      "id": "chemlib:oxygen_fluid",
       "act": 3,
       "change": "keep",
       "skill": "chemistry",
@@ -3481,7 +3607,8 @@
     {
       "id": "chemlib:platinum_metal_block",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:platinum_nugget",
@@ -3511,7 +3638,10 @@
     {
       "id": "chemlib:polonium_ingot",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:polonium_metal_block",
@@ -3760,12 +3890,16 @@
     {
       "id": "chemlib:radium_dust",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:radium_ingot",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "station": "minecraft:furnace"
     },
     {
       "id": "chemlib:radium_metal_block",
@@ -4095,7 +4229,8 @@
     {
       "id": "chemlib:silver_metal_block",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:silver_nugget",
@@ -4127,7 +4262,7 @@
     },
     {
       "id": "chemlib:sodium_carbonate",
-      "act": 0,
+      "act": 1,
       "change": "hide"
     },
     {
@@ -4214,7 +4349,10 @@
     {
       "id": "chemlib:sodium_sulfate_dust",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:starch",
@@ -4338,6 +4476,12 @@
     },
     {
       "id": "chemlib:sulfur_dioxide_bucket",
+      "act": 2,
+      "change": "keep",
+      "station": "exile_core:retort"
+    },
+    {
+      "id": "chemlib:sulfur_dioxide_fluid",
       "act": 2,
       "change": "keep",
       "station": "exile_core:retort"
@@ -4491,7 +4635,10 @@
     {
       "id": "chemlib:thorium_ingot",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 55,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:thorium_metal_block",
@@ -4556,7 +4703,8 @@
     {
       "id": "chemlib:tin_metal_block",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:tin_nugget",
@@ -4606,7 +4754,8 @@
     {
       "id": "chemlib:titanium_metal_block",
       "act": 9,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:titanium_nugget",
@@ -4652,7 +4801,8 @@
     {
       "id": "chemlib:tungsten_metal_block",
       "act": 9,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:tungsten_nugget",
@@ -4682,7 +4832,8 @@
     {
       "id": "chemlib:uranium_metal_block",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "chemlib:uranium_nugget",
@@ -4880,7 +5031,10 @@
     {
       "id": "chemlib:zinc_oxide_dust",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 5,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:zinc_plate",
@@ -5027,6 +5181,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:fulgurium_dust",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hide_glue",
       "act": 1,
       "change": "keep",
@@ -5038,8 +5197,50 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:jewel_band_mould",
+      "act": 1,
+      "change": "keep",
+      "station": "exile_core:pit_kiln"
+    },
+    {
+      "id": "exile_core:life_crystal",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mana_crystal",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:nullium_dust",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:parchment",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:prismium_dust",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pyrrhium_dust",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:resonium_dust",
+      "act": 3,
+      "change": "keep",
+      "station": "create:millstone"
+    },
+    {
+      "id": "exile_core:stamina_crystal",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5053,10 +5254,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:tensium_dust",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ultramarine",
       "act": 7,
       "change": "recipe",
       "station": "create:mechanical_mixer"
+    },
+    {
+      "id": "exile_core:unfired_jewel_band_mould",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:clay_bench"
     },
     {
       "id": "exile_tinkers:filled_ingot_mold",
@@ -5959,7 +6171,8 @@
     {
       "id": "tfmg:cast_iron_block",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "tfmg:cast_iron_chemical_vat",
@@ -6096,7 +6309,8 @@
     {
       "id": "tfmg:coal_coke_block",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "tfmg:coal_coke_dust",
@@ -8378,7 +8592,8 @@
     {
       "id": "tfmg:raw_lead_block",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "tfmg:raw_lithium",
@@ -8454,7 +8669,8 @@
       "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 22,
+      "station": "create:mechanical_press"
     },
     {
       "id": "tfmg:rebar_pillar",

@@ -151,7 +151,7 @@ public final class AlchemyPerks {
         if (card.isEmpty() || !card.has(AlchemyRegistry.CARD.get())) return ItemStack.EMPTY;
         ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
         bottle.set(AlchemyRegistry.CARD.get(), card.get(AlchemyRegistry.CARD.get()));
-        bottle.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_core.mother_liquor"));
+        bottle.set(DataComponents.ITEM_NAME, Component.translatable("exile_core.item_name.mother_liquor"));
         CustomData.update(DataComponents.CUSTOM_DATA, bottle, tag -> tag.putBoolean(MOTHER_LIQUOR_KEY, true));
         return bottle;
     }
