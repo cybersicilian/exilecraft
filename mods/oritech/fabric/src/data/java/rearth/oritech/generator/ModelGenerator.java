@@ -6,12 +6,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.blockstates.BlockStateGenerator;
+import net.minecraft.data.models.blockstates.Condition;
+import net.minecraft.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.data.models.blockstates.PropertyDispatch;
 import net.minecraft.data.models.blockstates.Variant;
 import net.minecraft.data.models.blockstates.VariantProperties;
 import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TexturedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -19,10 +22,12 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import rearth.oritech.Oritech;
+import rearth.oritech.block.blocks.processing.MachineCoreBlock;
 import rearth.oritech.init.BlockContent;
 import rearth.oritech.init.FluidContent;
 import rearth.oritech.init.ItemContent;
 import rearth.oritech.init.ToolsContent;
+import rearth.oritech.util.PortRole;
 
 public class ModelGenerator extends FabricModelProvider {
     
@@ -146,13 +151,13 @@ public class ModelGenerator extends FabricModelProvider {
         for (var fluid : FluidContent.FLUID_ATTRIBUTES)
             blockStateModelGenerator.createNonTemplateModelBlock(fluid.getBlock(), Blocks.WATER);
         
-        blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_CORE_1);
-        blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_CORE_2);
-        blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_CORE_3);
-        blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_CORE_4);
-        blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_CORE_5);
-        blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_CORE_6);
-        blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_CORE_7);
+        registerMachineCore(BlockContent.MACHINE_CORE_1, blockStateModelGenerator);
+        registerMachineCore(BlockContent.MACHINE_CORE_2, blockStateModelGenerator);
+        registerMachineCore(BlockContent.MACHINE_CORE_3, blockStateModelGenerator);
+        registerMachineCore(BlockContent.MACHINE_CORE_4, blockStateModelGenerator);
+        registerMachineCore(BlockContent.MACHINE_CORE_5, blockStateModelGenerator);
+        registerMachineCore(BlockContent.MACHINE_CORE_6, blockStateModelGenerator);
+        registerMachineCore(BlockContent.MACHINE_CORE_7, blockStateModelGenerator);
         blockStateModelGenerator.createNonTemplateModelBlock(BlockContent.MACHINE_CORE_HIDDEN, Blocks.AIR);   // never visible
         
         blockStateModelGenerator.createTrivialCube(BlockContent.MACHINE_EXTENDER);
@@ -307,6 +312,19 @@ public class ModelGenerator extends FabricModelProvider {
                                .select(AttachFace.CEILING, Direction.WEST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
                                .select(AttachFace.CEILING, Direction.SOUTH, Variant.variant().with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
                                .select(AttachFace.CEILING, Direction.NORTH, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180)));
+    }
+    
+    // Pack change (#2971): the core's cube while loose, and its port role's mark (port_mark_<role>, a hand-written model
+    // just outside the block) whatever its state, so a port shows on the machine it is part of.
+    public static void registerMachineCore(Block block, BlockModelGenerators generator) {
+        var cube = ModelTemplates.CUBE_ALL.create(block, TexturedModel.CUBE.get(block).getMapping(), generator.modelOutput);
+        var parts = MultiPartGenerator.multiPart(block)
+          .with(Condition.condition().term(MachineCoreBlock.USED, false), Variant.variant().with(VariantProperties.MODEL, cube));
+        for (var role : PortRole.values())
+            if (role != PortRole.NONE)
+                parts.with(Condition.condition().term(MachineCoreBlock.PORT, role),
+                  Variant.variant().with(VariantProperties.MODEL, Oritech.id("block/port_mark_" + role.id())));
+        generator.blockStateOutput.accept(parts);
     }
     
     // basically the original registerLever, but with parameters

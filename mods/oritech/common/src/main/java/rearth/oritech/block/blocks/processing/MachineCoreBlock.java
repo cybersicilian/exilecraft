@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import rearth.oritech.util.PortRole;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -39,13 +41,15 @@ import java.util.function.BiConsumer;
 public class MachineCoreBlock extends Block implements EntityBlock {
     
     public static final BooleanProperty USED = BooleanProperty.create("core_used");
+    /** Pack change (#2971): the core's port role, mirrored from its entity so the model can draw the role's mark. */
+    public static final EnumProperty<PortRole> PORT = EnumProperty.create("port", PortRole.class);
     private static final TagKey<Item> WRENCHES = TagUtils.cItemTag("tools/wrench");
     
     private final float coreQuality;
     
     public MachineCoreBlock(Properties settings, float coreQuality) {
         super(settings);
-        this.registerDefaultState(defaultBlockState().setValue(USED, false));
+        this.registerDefaultState(defaultBlockState().setValue(USED, false).setValue(PORT, PortRole.NONE));
         this.coreQuality = coreQuality;
     }
     
@@ -55,7 +59,7 @@ public class MachineCoreBlock extends Block implements EntityBlock {
     
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(USED);
+        builder.add(USED, PORT);
     }
     
     @Override
@@ -66,7 +70,8 @@ public class MachineCoreBlock extends Block implements EntityBlock {
     
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return state.getValue(USED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
+        // A used core is hidden inside its machine, but a port core keeps its mark on the machine's skin (#2971).
+        return state.getValue(USED) && state.getValue(PORT) == PortRole.NONE ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
     
     @Override

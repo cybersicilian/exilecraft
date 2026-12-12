@@ -1,7 +1,52 @@
 {
-  "variants": {
-    "": {
-      "model": "oritech:block/machine_core_4"
+  "multipart": [
+    {
+      "when": {
+        "core_used": "false"
+      },
+      "apply": {
+        "model": "oritech:block/machine_core_4"
+      }
+    },
+    {
+      "when": {
+        "port": "item_in"
+      },
+      "apply": {
+        "model": "oritech:block/port_mark_item_in"
+      }
+    },
+    {
+      "when": {
+        "port": "item_out"
+      },
+      "apply": {
+        "model": "oritech:block/port_mark_item_out"
+      }
+    },
+    {
+      "when": {
+        "port": "fluid_in"
+      },
+      "apply": {
+        "model": "oritech:block/port_mark_fluid_in"
+      }
+    },
+    {
+      "when": {
+        "port": "fluid_out"
+      },
+      "apply": {
+        "model": "oritech:block/port_mark_fluid_out"
+      }
+    },
+    {
+      "when": {
+        "port": "power"
+      },
+      "apply": {
+        "model": "oritech:block/port_mark_power"
+      }
     }
-  }
+  ]
 }

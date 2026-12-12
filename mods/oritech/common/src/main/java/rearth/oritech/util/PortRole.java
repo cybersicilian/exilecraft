@@ -1,5 +1,7 @@
 package rearth.oritech.util;
 
+import net.minecraft.util.StringRepresentable;
+
 import java.util.Locale;
 
 /**
@@ -8,10 +10,14 @@ import java.util.Locale;
  * ({@code libs/exile-rules} {@code Shell.Role}) and the port tags {@code exile_core:ports/<id>}; the fork keeps its
  * own copy so it still builds alone.
  */
-public enum PortRole {
+public enum PortRole implements StringRepresentable {
     NONE, ITEM_IN, ITEM_OUT, FLUID_IN, FLUID_OUT, POWER;
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
+
+    /** The core's "port" block state value (#2971), so its model can wear the role's mark. */
+    @Override
+    public String getSerializedName() { return id(); }
 
     public boolean items() { return this == ITEM_IN || this == ITEM_OUT; }
 

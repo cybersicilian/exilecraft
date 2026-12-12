@@ -67,6 +67,8 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
         this.role = role;
         resetCaches();
         setChanged();
+        if (level != null && getBlockState().hasProperty(MachineCoreBlock.PORT))   // the mark on the model (#2971)
+            level.setBlockAndUpdate(worldPosition, getBlockState().setValue(MachineCoreBlock.PORT, role));
         if (level instanceof ServerLevel server) {
             OritechPlatform.INSTANCE.resetCapabilities(server, worldPosition);
             server.blockUpdated(worldPosition, getBlockState().getBlock());

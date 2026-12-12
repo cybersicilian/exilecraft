@@ -81,7 +81,7 @@
     "tools/textures/item_drafts/standins_06_cells.json"
    ],
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12 (route slip and grave key stay vanilla; focus lens waits on its item, #3344)",
    "after": "route_slip and grave_key need item models; focus_lens needs its item registered (#3344, magic lane) before the model points at it",
    "prompts": [
     "tools/textures/item_drafts/standins_06_prompt.txt"
@@ -101,7 +101,7 @@
     "tools/textures/item_drafts/standins_07_cells.json"
    ],
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12",
    "after": "#3298's cannon_frame block faces are in block-era-sheets' sibling entry reach-cannon-frame",
    "prompts": [
     "tools/textures/item_drafts/standins_07_prompt.txt"
@@ -123,7 +123,7 @@
     "tools/textures/item_drafts/standins_09_cells.json"
    ],
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12 (the betrothal ring was retired; its cell is blank)",
    "after": "betrothal_ring needs an item model"
   },
   {
@@ -137,7 +137,7 @@
    "pipeline": "item-sheet",
    "draws": 7,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12 (31 glyphs, 88 emblems)",
    "prompts": [
     "tools/textures/item_drafts/room_glyphs_01_prompt.txt",
     "tools/textures/item_drafts/room_glyphs_02_prompt.txt",
@@ -185,7 +185,7 @@
    "pipeline": "item-sheet",
    "draws": 2,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12 (all 31)",
    "prompts": [
     "tools/textures/item_drafts/trophies_01_prompt.txt",
     "tools/textures/item_drafts/trophies_02_prompt.txt"
@@ -206,7 +206,7 @@
    "pipeline": "item-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12",
    "prompts": [
     "tools/textures/item_drafts/wave1_misc_01_prompt.txt"
    ],
@@ -225,7 +225,7 @@
    "pipeline": "item-sheet",
    "draws": 0,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12",
    "after": "drawn with wave1_misc_01"
   },
   {
@@ -238,7 +238,7 @@
    "pipeline": "item-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12",
    "prompts": [
     "tools/textures/item_drafts/bloom_01_prompt.txt"
    ],
@@ -257,7 +257,7 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12; the variants need registering (#958)",
    "prompts": [
     "tools/textures/block_drafts/vehicle_parts_prompt.txt"
    ],
@@ -273,7 +273,7 @@
    "pipeline": "block-sheet",
    "draws": 4,
    "owner": "art lane",
-   "status": "prompt ready (12 tiles an era, textures/formed/<era>/)",
+   "status": "drawn 2026-12-12; trip hammer, its arm and the windmill sails moved on; look_check passes",
    "prompts": [
     "tools/textures/block_drafts/era_hearth_prompt.txt",
     "tools/textures/block_drafts/era_mill_prompt.txt",
@@ -293,7 +293,7 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12, models repointed",
    "prompts": [
     "tools/textures/block_drafts/cannon_frame_prompt.txt"
    ],
@@ -310,7 +310,7 @@
    "pipeline": "block-sheet",
    "draws": 3,
    "owner": "art lane",
-   "status": "#2971 prompt ready; #268 to plan per machine with tools/model-preview",
+   "status": "#2971 drawn and wired 2026-12-12 (MachineCoreBlock.PORT, port_mark_<role> models); #268 to plan per machine with tools/model-preview",
    "prompts": [
     "tools/textures/block_drafts/oritech_ports_prompt.txt"
    ]
@@ -325,7 +325,7 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready (bronze body)",
+   "status": "drawn 2026-12-12",
    "prompts": [
     "tools/textures/block_drafts/electrolysis_cell_prompt.txt"
    ]
@@ -340,7 +340,7 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12: tools/textures/coal_burner.py draws the head from the coals; named Coal Burner",
    "prompts": [
     "tools/textures/block_drafts/coal_burner_prompt.txt"
    ],
@@ -371,7 +371,7 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready",
+   "status": "drawn 2026-12-12",
    "prompts": [
     "tools/textures/block_drafts/sea_blocks_prompt.txt"
    ],
@@ -387,7 +387,7 @@
    "pipeline": "item-sheet",
    "draws": 0,
    "owner": "art lane",
-   "status": "icons prompt ready; strands are a WireBundleModel change (code)",
+   "status": "icons drawn 2026-12-12; strands are a WireBundleModel change (code)",
    "prompts": [
     "tools/textures/item_drafts/wave1_misc_01_prompt.txt"
    ]
@@ -402,7 +402,7 @@
    "pipeline": "block-sheet",
    "draws": 1,
    "owner": "art lane",
-   "status": "prompt ready (8 tiles)",
+   "status": "drawn 2026-12-12 (8 tiles); the End palette swap itself is #2380",
    "prompts": [
     "tools/textures/block_drafts/end_eldritch_prompt.txt"
    ],
@@ -422,7 +422,7 @@
    "pipeline": "formed-model",
    "draws": 0,
    "owner": "art lane",
-   "status": "after block-era-sheets"
+   "status": "era sheets drawn; models to build"
   },
   {
    "id": "latex-works",
@@ -434,7 +434,7 @@
    "pipeline": "formed-model",
    "draws": 0,
    "owner": "art lane",
-   "status": "after block-era-sheets"
+   "status": "era sheets drawn; model to build"
   },
   {
    "id": "teleporter-pad",
@@ -446,7 +446,7 @@
    "pipeline": "formed-model",
    "draws": 0,
    "owner": "art lane",
-   "status": "after block-era-sheets"
+   "status": "era sheets drawn; model to build"
   },
   {
    "id": "trap-models",
