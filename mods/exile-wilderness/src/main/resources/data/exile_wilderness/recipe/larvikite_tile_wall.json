@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:larvikite_tiles"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_tile_wall",
+    "count": 6
+  }
+}

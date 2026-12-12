@@ -779,4 +779,40 @@ nbbbbbbbbbBb
 .wWw........
 www.........
 """,
+    # Schiller Sight: larvikite stone visor framing a glowing cyan schiller eye for deep cave vision.
+    "schiller_sight": ("""
+...llllllll...
+..lLLlllllll..
+.llllssssllll.
+llllsSSSSsllll
+llllsS##Ssllll
+.llllssssllll.
+..llll..llll..
+""", {"l": "larvikite", "s": "schiller"}),
+    # Gorgon's Glare: gilded marble eye with a vertical emerald serpent pupil and radiating stone serpents.
+    "gorgons_glare": ("""
+..f........f..
+.fFf.gggg.fFf.
+..f.gmMMmg.f..
+...gmb#Bbmg...
+...gmb#Bbmg...
+...gmb#Bbmg...
+..f.gmmmmg.f..
+.fFf.gggg.fFf.
+..f........f..
+""", {"m": "marble", "b": "beryl", "f": "malachite"}),
+    # Phalanx Cast: bronze hoplite javelin point driving straight through a gilded marble shield rim.
+    "phalanx_cast": ("""
+..........bb
+.........bBb
+....ggg.bBb.
+...gmmmgBb..
+..gm#bbBb...
+..gmbBBbmg..
+..gmbBb.mg..
+...wWw.gmg..
+..wWw.ggg...
+.wWw........
+www.........
+""", {"b": "bronze", "m": "marble"}),
 }

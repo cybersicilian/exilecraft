@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "MCM",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "item": "exile_wilderness:polished_larvikite_slab"
+    },
+    "M": {
+      "tag": "c:ingots/brass"
+    },
+    "C": {
+      "item": "exile_wilderness:larvikite_core"
+    },
+    "L": {
+      "item": "exile_wilderness:larvikite_pillar"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_lamp",
+    "count": 1
+  }
+}

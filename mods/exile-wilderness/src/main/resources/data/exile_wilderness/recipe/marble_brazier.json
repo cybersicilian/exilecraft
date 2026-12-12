@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "MCM",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "item": "exile_wilderness:polished_marble_slab"
+    },
+    "M": {
+      "tag": "c:nuggets/gold"
+    },
+    "C": {
+      "item": "minecraft:torch"
+    },
+    "L": {
+      "item": "exile_wilderness:marble_pillar"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:marble_brazier",
+    "count": 1
+  }
+}

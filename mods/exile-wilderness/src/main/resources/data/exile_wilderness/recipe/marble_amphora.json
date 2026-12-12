@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S S",
+    "PMP",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "exile_wilderness:polished_marble_slab"
+    },
+    "P": {
+      "item": "exile_wilderness:polished_marble"
+    },
+    "M": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:marble_amphora",
+    "count": 2
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "exile_wilderness:block/marble_brazier"
+    },
+    "lit=false": {
+      "model": "exile_wilderness:block/marble_brazier_unlit"
+    }
+  }
+}

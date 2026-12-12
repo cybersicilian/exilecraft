@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "exile_wilderness:block/polished_larvikite",
+    "top": "exile_wilderness:block/polished_larvikite",
+    "side": "exile_wilderness:block/polished_larvikite"
+  }
+}

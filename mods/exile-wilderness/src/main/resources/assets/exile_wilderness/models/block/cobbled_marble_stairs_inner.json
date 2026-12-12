@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "exile_wilderness:block/cobbled_marble",
+    "top": "exile_wilderness:block/cobbled_marble",
+    "side": "exile_wilderness:block/cobbled_marble"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_comment": "Larvikite Caverns and Marble Galleries reagents on the Alchemy map: Larvikite Core runs northeast toward Owl-Eye (two cores reach 4.0, 2.8); Gorgon Eye runs south toward Stoneskin (two eyes reach 0.70, -5.5). Checked with tools/pack-audit/alchemy_walks.py.",
+  "ingredients": {
+    "larvikite_core": {
+      "items": ["exile_wilderness:larvikite_core"],
+      "path": [[1.1, 0.8], [0.9, 0.6]]
+    },
+    "gorgon_eye": {
+      "items": ["exile_wilderness:gorgon_eye"],
+      "path": [[0.5, -1.3], [-0.15, -1.45]]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:polished_marble"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:polished_marble_wall",
+    "count": 6
+  }
+}

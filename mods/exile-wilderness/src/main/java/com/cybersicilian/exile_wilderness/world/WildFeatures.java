@@ -43,6 +43,16 @@ public final class WildFeatures {
     /** The region's own rock in place of plain stone (#1775, rock.CountryRock). */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.rock.CountryRockFeature> COUNTRY_ROCK =
             FEATURES.register("country_rock", com.cybersicilian.exile_wilderness.world.rock.CountryRockFeature::new);
+    /** Stepped Blue Pearl shrines and cantilevered ledges in the Larvikite Caverns. */
+    public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.cavern.CavernChamberFeature> LARVIKITE_SHRINE =
+            FEATURES.register("larvikite_shrine", () -> new com.cybersicilian.exile_wilderness.world.cavern.CavernChamberFeature(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC,
+                    com.cybersicilian.exile_wilderness.world.cavern.CavernChamberFeature.Kind.LARVIKITE));
+    /** Ruined classical marble colonnades and symposium galleries in the Marble Galleries. */
+    public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.cavern.CavernChamberFeature> MARBLE_GALLERY =
+            FEATURES.register("marble_gallery", () -> new com.cybersicilian.exile_wilderness.world.cavern.CavernChamberFeature(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC,
+                    com.cybersicilian.exile_wilderness.world.cavern.CavernChamberFeature.Kind.MARBLE));
 
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENTS =
             DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, ExileWilderness.MODID);

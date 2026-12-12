@@ -46,6 +46,7 @@ public final class ExileWilderness {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.PaletteStones.bootstrap(); // Create palette stones' missing looks (#2932)
+        com.cybersicilian.exile_wilderness.block.CavernStones.bootstrap(); // Larvikite Caverns and Marble Galleries stones
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         com.cybersicilian.exile_wilderness.block.sky.SkyBlocks.bootstrap(); // what grows on the floating islands (docs/sky-life.md)
@@ -58,9 +59,11 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.block.orchard.OrchardBlocks.bootstrap(); // HC2 trees' own leaves, trellis vines (#2521)
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
+        com.cybersicilian.exile_wilderness.block.cavern.CavernFurniture.register(modBus);
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.cavern.Gorgon::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.WildChorus::onPlayerTick); // birdsong at the local dawn (#1777)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.CagedCrickets::onPlayerTick); // a caged cricket reads the air (#1778)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.CagedCrickets::onLogout);

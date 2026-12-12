@@ -1,0 +1,98 @@
+{
+  "exile_wilderness:larvikite_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:larvikite_couch": {
+    "category": "seat",
+    "value": 6,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:larvikite_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:larvikite_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:larvikite_chandelier": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:larvikite_sconce": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:larvikite_pedestal": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:larvikite_vase": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_kline": {
+    "category": "seat",
+    "value": 6,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_brazier": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_chandelier": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_sconce": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_plinth": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 2
+  },
+  "exile_wilderness:marble_amphora": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  }
+}

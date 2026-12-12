@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " M ",
+    "CPC",
+    " C "
+  ],
+  "key": {
+    "M": {
+      "tag": "c:nuggets/gold"
+    },
+    "C": {
+      "item": "minecraft:torch"
+    },
+    "P": {
+      "item": "exile_wilderness:polished_marble"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:marble_chandelier",
+    "count": 1
+  }
+}

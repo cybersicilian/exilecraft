@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "exile_wilderness:block/marble_tiles"
+  }
+}

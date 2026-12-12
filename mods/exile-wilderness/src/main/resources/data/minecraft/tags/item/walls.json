@@ -26,6 +26,14 @@
     "exile_wilderness:cobbled_veridium_wall",
     "exile_wilderness:mossy_veridium_brick_wall",
     "exile_wilderness:veridium_shingle_wall",
-    "exile_wilderness:limestone_shingle_wall"
+    "exile_wilderness:limestone_shingle_wall",
+    "exile_wilderness:cobbled_larvikite_wall",
+    "exile_wilderness:polished_larvikite_wall",
+    "exile_wilderness:larvikite_brick_wall",
+    "exile_wilderness:larvikite_tile_wall",
+    "exile_wilderness:cobbled_marble_wall",
+    "exile_wilderness:polished_marble_wall",
+    "exile_wilderness:marble_brick_wall",
+    "exile_wilderness:marble_tile_wall"
   ]
 }

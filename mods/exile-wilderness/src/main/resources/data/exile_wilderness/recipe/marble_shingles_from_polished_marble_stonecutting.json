@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exile_wilderness:polished_marble"
+  },
+  "result": {
+    "id": "exile_wilderness:marble_shingles",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exile_wilderness:larvikite"
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_tiles",
+    "count": 1
+  }
+}

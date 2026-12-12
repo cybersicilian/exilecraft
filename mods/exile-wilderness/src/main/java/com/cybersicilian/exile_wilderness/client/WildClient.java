@@ -78,6 +78,13 @@ public final class WildClient {
         com.cybersicilian.exile_wilderness.entity.WildEntities.SKY_CRITTERS.forEach((kind, type) ->
                 event.registerEntityRenderer(type.get(), ctx -> new SkyCritterRenderer(ctx, kind))); // placeholder look (#2703)
         event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.CRYSTALBACK.get(), CrystalbackRenderer::new); // placeholder look (#1514)
+        event.registerBlockEntityRenderer(com.cybersicilian.exile_wilderness.block.cavern.CavernFurniture.PEDESTAL_ENTITY.get(), CavernPedestalRenderer::new);
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.CAVERN_SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.LARVIKITE_ELEMENTAL.get(), com.cybersicilian.exile_wilderness.client.cavern.LarvikiteElementalRenderer::new);
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.LARVIKITE_GOLEM.get(), com.cybersicilian.exile_wilderness.client.cavern.LarvikiteGolemRenderer::new);
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.HOPLITE.get(), com.cybersicilian.exile_wilderness.client.cavern.HopliteRenderer::new);
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.THROWN_JAVELIN.get(), com.cybersicilian.exile_wilderness.client.cavern.ThrownJavelinRenderer::new);
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.GORGON.get(), com.cybersicilian.exile_wilderness.client.cavern.GorgonRenderer::new);
     }
 
     @SubscribeEvent
@@ -88,6 +95,11 @@ public final class WildClient {
         event.registerLayerDefinition(SalamanderRenderer.LAYER, SalamanderRenderer.Model::layer);
         SkyCritterRenderer.LAYERS.forEach((kind, layer) -> event.registerLayerDefinition(layer, () -> SkyCritterRenderer.Model.layer(kind)));
         event.registerLayerDefinition(CrystalbackRenderer.LAYER, CrystalbackRenderer.Model::layer);
+        event.registerLayerDefinition(com.cybersicilian.exile_wilderness.client.cavern.LarvikiteElementalRenderer.LAYER, com.cybersicilian.exile_wilderness.client.cavern.LarvikiteElementalRenderer.Model::layer);
+        event.registerLayerDefinition(com.cybersicilian.exile_wilderness.client.cavern.LarvikiteGolemRenderer.LAYER, com.cybersicilian.exile_wilderness.client.cavern.LarvikiteGolemRenderer.Model::layer);
+        event.registerLayerDefinition(com.cybersicilian.exile_wilderness.client.cavern.HopliteRenderer.LAYER, com.cybersicilian.exile_wilderness.client.cavern.HopliteRenderer.Model::layer);
+        event.registerLayerDefinition(com.cybersicilian.exile_wilderness.client.cavern.ThrownJavelinRenderer.LAYER, com.cybersicilian.exile_wilderness.client.cavern.ThrownJavelinRenderer::layer);
+        event.registerLayerDefinition(com.cybersicilian.exile_wilderness.client.cavern.GorgonRenderer.LAYER, com.cybersicilian.exile_wilderness.client.cavern.GorgonRenderer.Model::layer);
     }
 
     @SubscribeEvent

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:cobbled_marble"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:cobbled_marble_slab",
+    "count": 6
+  }
+}

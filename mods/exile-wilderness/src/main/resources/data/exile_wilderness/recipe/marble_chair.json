@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "SSS",
+    "L L"
+  ],
+  "key": {
+    "P": {
+      "item": "exile_wilderness:polished_marble"
+    },
+    "S": {
+      "item": "exile_wilderness:polished_marble_slab"
+    },
+    "L": {
+      "item": "exile_wilderness:marble_pillar"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:marble_chair",
+    "count": 2
+  }
+}

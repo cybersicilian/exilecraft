@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P P",
+    "SSS",
+    "LML"
+  ],
+  "key": {
+    "P": {
+      "item": "exile_wilderness:polished_marble"
+    },
+    "S": {
+      "item": "exile_wilderness:polished_marble_slab"
+    },
+    "L": {
+      "item": "exile_wilderness:marble_pillar"
+    },
+    "M": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:marble_kline",
+    "count": 2
+  }
+}

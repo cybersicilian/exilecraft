@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SMS",
+    " L ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "exile_wilderness:polished_larvikite_slab"
+    },
+    "M": {
+      "tag": "c:ingots/brass"
+    },
+    "L": {
+      "item": "exile_wilderness:larvikite_pillar"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:larvikite_pedestal",
+    "count": 1
+  }
+}
