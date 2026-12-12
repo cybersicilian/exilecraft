@@ -13354,5 +13354,9 @@ The health lane turned CI green again after the afternoon's landings, with these
 4. **The drift (Act 10 rifts only)**: a random tick may lift one loose surface block (`#exile_frontier:rift_drifts`:
    sand, gravel, dirt) within 6 blocks as a weightless falling block, rising 3 blocks and hanging, at most 6 a rift;
    it falls home the tick its rift is gone. Drawn as vanilla's falling block until the look pass.
-5. **No catch-up yet** for rifts missed while nobody played; the cap stays open on #2377.
+5. **The catch-up (`reach/RiftCatchUp`)**: a player coming back to an Act 10 world is owed the rifts that would
+   have opened round them while away (1 in 30 a minute, the eruption rate), **at most 3**, counted on the wall clock
+   between logging out and in (a single-player world's own clock stops while nobody plays). They open one every
+   5 seconds after login round the player, each having spilled 12 times already; a ward still holds them off, and a
+   player whose ground refuses 12 tries in a row lets one go.
 
