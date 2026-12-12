@@ -1,0 +1,113 @@
+{
+  "_comment": "The Starfall Muster (invasion 9, Act 8, #557; docs/invasions-and-defense.md row 9): after the Ender Dragon falls and the Seal breaks, the Hollowed march under the Starborn banner with siege casters, breachers and heavy beasts (bombard crews join when #1913 lands). Stops for good when the Hollow Star falls. Answers: sortie through the Command Post or counter-fire with spotter's glass and cannons.",
+  "name": "The Starfall Muster",
+  "unlock": "killed/minecraft:ender_dragon",
+  "ends": "boss/hollow_star",
+  "when": "night",
+  "target": "centre",
+  "variant": "starborn",
+  "min_tier": 0,
+  "chance": 0.14,
+  "cooldown_days": 10,
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "minecraft:pillager",
+          "count": 5,
+          "points": 2
+        },
+        {
+          "entity": "minecraft:vindicator",
+          "count": 3,
+          "points": 2,
+          "role": "breacher"
+        },
+        {
+          "entity": "irons_artifice:illificer",
+          "count": 2,
+          "points": 3
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "minecraft:pillager",
+          "count": 4,
+          "points": 2
+        },
+        {
+          "entity": "minecraft:vindicator",
+          "count": 4,
+          "points": 2,
+          "role": "breacher"
+        },
+        {
+          "entity": "irons_spellbooks:magehunter_vindicator",
+          "count": 2,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "minecraft:evoker",
+          "count": 1,
+          "points": 5
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "minecraft:vindicator",
+          "count": 4,
+          "points": 2,
+          "role": "breacher"
+        },
+        {
+          "entity": "irons_artifice:illificer",
+          "count": 3,
+          "points": 3
+        },
+        {
+          "entity": "irons_spellbooks:archevoker",
+          "count": 1,
+          "points": 6
+        },
+        {
+          "entity": "minecraft:ravager",
+          "count": 1,
+          "points": 8,
+          "role": "breacher"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "minecraft:vindicator",
+          "count": 5,
+          "points": 2,
+          "role": "breacher"
+        },
+        {
+          "entity": "irons_spellbooks:magehunter_vindicator",
+          "count": 3,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "irons_spellbooks:archevoker",
+          "count": 2,
+          "points": 6
+        },
+        {
+          "entity": "minecraft:ravager",
+          "count": 2,
+          "points": 8,
+          "role": "breacher"
+        }
+      ]
+    }
+  ]
+}

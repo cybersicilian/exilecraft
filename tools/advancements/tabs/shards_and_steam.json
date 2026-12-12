@@ -1232,6 +1232,38 @@
         "route_hearts",
         "route_steam"
       ]
+    },
+    "shard_brood": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "icon": "exile_frontier:shardglass",
+      "title": "The Shard Brood",
+      "description": "After the Matriarch falls, shardlings and brood climbers scale the town wall in the dark. Overhanging lips and barbed coping turn them back.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:shard_brood",
+          "say": "Repel the Shard Brood"
+        }
+      ]
+    },
+    "backlash": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "icon": "exile_frontier:harmonizer",
+      "title": "The Backlash",
+      "description": "When a Harmonizer drives the Dissonance back, shardlings march straight on the machine. Hold the perimeter until the last wave breaks.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:backlash",
+          "say": "Defend the Harmonizer through a Backlash"
+        }
+      ]
     }
   }
 }
