@@ -61,6 +61,10 @@ public final class OddJobsWaveGameTest {
         h.assertTrue(OddJobsWaveFourPerks.isTownJunk(new ItemStack(Items.ROTTEN_FLESH)), "Rotten flesh counts as town junk for Landlord");
         h.assertTrue(OddJobsWaveFourPerks.isHat(new ItemStack(Items.LEATHER_HELMET)), "Leather helmet counts as a hat for Hats Off");
         h.assertFalse(OddJobsWaveFourPerks.isHat(new ItemStack(Items.STICK)), "Stick must not count as a hat");
+        h.assertTrue(OddJobsWaveFivePerks.isIou(OddJobsWaveFivePerks.makeIou(14L)), "Bribery IOU note should carry marker");
+        h.assertTrue(OddJobsWaveFivePerks.isTavernMug(OddJobsWaveFivePerks.makeTavernMug()), "On the House mug should carry marker");
+        h.assertTrue(OddJobsWaveFivePerks.isWorthlessDecoy(new ItemStack(Items.COBBLESTONE)), "Cobblestone counts as a Burglary Swap decoy");
+        h.assertTrue(OddJobsWaveFivePerks.isDrink(new ItemStack(Items.HONEY_BOTTLE)), "Honey bottle counts as a drink for Carousing");
         h.succeed();
     }
 }

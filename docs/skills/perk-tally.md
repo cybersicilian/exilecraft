@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**904 of 1194 perks live (75%), 290 waiting.**
+**922 of 1194 perks live (77%), 272 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -61,12 +61,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | skating | 1 | 5 | 5 |
 | odd | stargazing | 1 | 5 | 5 |
 | odd | tidying | 1 | 5 | 5 |
-| odd | bird_feeding | 2 | 5 | 5 |
-| odd | bounty_hunting | 2 | 5 | 5 |
-| odd | bribery | 2 | 5 | 5 |
-| odd | burglary | 2 | 5 | 5 |
-| odd | carousing | 2 | 5 | 5 |
-| odd | hoarding | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | masonry | 2 | 5 | 5 |
 | odd | musicianship | 2 | 5 | 5 |
@@ -82,8 +76,13 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | antivenom | 5 | 5 | 5 |
 | odd | arson | 5 | 5 | 5 |
 | odd | bartering | 5 | 5 | 5 |
+| odd | bird_feeding | 5 | 5 | 5 |
 | odd | bomb_squad | 5 | 5 | 5 |
+| odd | bounty_hunting | 5 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
+| odd | bribery | 5 | 5 | 5 |
+| odd | burglary | 5 | 5 | 5 |
+| odd | carousing | 5 | 5 | 5 |
 | odd | clumsiness | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
 | odd | corrosion | 5 | 5 | 5 |
@@ -107,6 +106,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | hats | 5 | 5 | 5 |
 | odd | helm | 5 | 5 | 5 |
 | odd | history | 5 | 5 | 5 |
+| odd | hoarding | 5 | 5 | 5 |
 | odd | hugging | 5 | 5 | 5 |
 | odd | improvised_armour | 5 | 5 | 5 |
 | odd | insomnia | 5 | 5 | 5 |
