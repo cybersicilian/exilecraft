@@ -46,7 +46,7 @@ public final class WoodlotGameTest {
         for (BlockPos p : new BlockPos[] {top.north(), top.south(), top.east(), top.west(), top.above()}) h.setBlock(p, leaf);
     }
 
-    @GameTest(template = "field", timeoutTicks = 1200)
+    @GameTest(template = "field", timeoutTicks = 1200, skyAccess = true)
     public static void aWoodcutterFellsAndReplantsTheGrownOaks(GameTestHelper h) {
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) h.setBlock(x, 0, z, Blocks.DIRT);
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(1, 1, 7)), b = h.absolutePos(new BlockPos(10, 1, 11));

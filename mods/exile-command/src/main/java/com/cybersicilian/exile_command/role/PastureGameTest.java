@@ -39,7 +39,7 @@ public final class PastureGameTest {
         return (EntityType<TownspersonEntity>) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("exile_commons:townsperson"));
     }
 
-    @GameTest(template = "field", timeoutTicks = 2400)
+    @GameTest(template = "field", timeoutTicks = 2400, skyAccess = true)
     public static void aShepherdFencesBreedsAndShearsAFlock(GameTestHelper h) {
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) h.setBlock(x, 0, z, Blocks.GRASS_BLOCK);
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(2, 1, 2)), b = h.absolutePos(new BlockPos(8, 1, 8));

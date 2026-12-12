@@ -48,18 +48,23 @@ public final class RealWorkGameTest {
 
     /** A town with a farmhouse, one farmer and a field; {@code worked}: a hand finished a job there today. */
     private static double grain(GameTestHelper h, String name, boolean worked) {
-        BlockPos c = h.absolutePos(new BlockPos(6, 1, 6));
-        SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, name);
-        Districts.District field = town.districts.paint(DistrictKind.FIELD, c.getX() - 4, c.getZ() - 4, c.getX() + 4, c.getZ() + 4,
-                (x, z) -> true, c.getX(), c.getZ()).orElseThrow();
-        Settlement s = town.settlement;
-        s.people.clear();
-        Townsperson p = new Townsperson(UUID.randomUUID(), null);
-        p.profession = "farmer";
-        s.people.add(p);
-        s.rooms.put(RoomType.FARMHOUSE, 1);
-        if (worked) DistrictYields.record(h.getLevel(), town.center, field, new Done(), UUID.randomUUID());
-        return s.step(DailyTick.goods, DailyTick.professions, UUID::randomUUID, Optional::empty).produced().getOrDefault("grain", 0.0);
+        BlockPos c = h.absolutePos(new BlockPos(worked ? 4 : 8, 1, 6));
+        SettlementData data = SettlementData.get(h.getLevel().getServer());
+        SettlementData.Town town = data.found(h.getLevel(), c, name);
+        try {
+            Districts.District field = town.districts.paint(DistrictKind.FIELD, c.getX() - 4, c.getZ() - 4, c.getX() + 4, c.getZ() + 4,
+                    (x, z) -> true, c.getX(), c.getZ()).orElseThrow();
+            Settlement s = town.settlement;
+            s.people.clear();
+            Townsperson p = new Townsperson(UUID.randomUUID(), null);
+            p.profession = "farmer";
+            s.people.add(p);
+            s.rooms.put(RoomType.FARMHOUSE, 1);
+            if (worked) DistrictYields.record(h.getLevel(), town.center, field, new Done(), UUID.randomUUID());
+            return s.step(DailyTick.goods, DailyTick.professions, UUID::randomUUID, Optional::empty).produced().getOrDefault("grain", 0.0);
+        } finally {
+            data.forget(town.settlement.id);
+        }
     }
 
     @GameTest(template = "field", timeoutTicks = 20)
@@ -72,21 +77,26 @@ public final class RealWorkGameTest {
 
     /** A town with a workshop, one smith and ore and fuel in its market; {@code worked}: a smith did real work at a forge. */
     private static double ingots(GameTestHelper h, String name, boolean worked) {
-        BlockPos c = h.absolutePos(new BlockPos(6, 1, 6));
-        SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, name);
-        Settlement s = town.settlement;
-        s.people.clear();
-        Townsperson p = new Townsperson(UUID.randomUUID(), null);
-        p.profession = "smith";
-        s.people.add(p);
-        s.rooms.put(RoomType.WORKSHOP, 1);
-        s.market.addStock("ore", 50);
-        s.market.addStock("fuel", 50);
-        if (worked) {
-            PathfinderMob smith = h.spawn(com.cybersicilian.exile_command.role.RoleGameTest.townsperson(), new BlockPos(6, 1, 6));
-            TradeStations.worked(h.getLevel(), smith, c.east(2), town.center, "smith");
+        BlockPos c = h.absolutePos(new BlockPos(worked ? 4 : 8, 1, 6));
+        SettlementData data = SettlementData.get(h.getLevel().getServer());
+        SettlementData.Town town = data.found(h.getLevel(), c, name);
+        try {
+            Settlement s = town.settlement;
+            s.people.clear();
+            Townsperson p = new Townsperson(UUID.randomUUID(), null);
+            p.profession = "smith";
+            s.people.add(p);
+            s.rooms.put(RoomType.WORKSHOP, 1);
+            s.market.addStock("ore", 50);
+            s.market.addStock("fuel", 50);
+            if (worked) {
+                PathfinderMob smith = h.spawn(com.cybersicilian.exile_command.role.RoleGameTest.townsperson(), new BlockPos(4, 1, 6));
+                TradeStations.worked(h.getLevel(), smith, c.east(2), town.center, "smith");
+            }
+            return s.step(DailyTick.goods, DailyTick.professions, UUID::randomUUID, Optional::empty).produced().getOrDefault("ingots", 0.0);
+        } finally {
+            data.forget(town.settlement.id);
         }
-        return s.step(DailyTick.goods, DailyTick.professions, UUID::randomUUID, Optional::empty).produced().getOrDefault("ingots", 0.0);
     }
 
     @GameTest(template = "field", timeoutTicks = 20)

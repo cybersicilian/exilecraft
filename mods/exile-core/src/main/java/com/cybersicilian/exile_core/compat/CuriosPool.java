@@ -20,9 +20,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.TriState;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
+import top.theillusivec4.curios.api.event.CurioCanEquipEvent;
 import top.theillusivec4.curios.api.type.ISlotType;
 import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
@@ -67,7 +69,19 @@ public final class CuriosPool {
         CuriosApi.registerCurioPredicate(POOL_VALIDATOR, result -> fits(result.stack()));
         CuriosApi.registerCurioPredicate(MIRROR_VALIDATOR, result -> result.stack().has(AccessoryRegistry.MIRROR.get()));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CuriosPool::nativeStats);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CuriosPool::canEquip);
         CuriosFusedMirrors.init();
+    }
+
+    /**
+     * Curios' {@code isStackValid} lets any item valid in any of the wearer's slots into {@code curio} before checking
+     * the pool's validator, so an open {@code curio} slot ahead of {@code hod} or {@code ammo} in the column would
+     * swallow cobblestone or arrows on shift-click (#2918). Refuse anything {@link #fits} refuses.
+     */
+    private static void canEquip(CurioCanEquipEvent event) {
+        if (AccessoryPool.POOL.equals(event.getSlotContext().identifier()) && !fits(event.getStack())) {
+            event.setEquipResult(TriState.FALSE);
+        }
     }
 
     static boolean fits(ItemStack stack) {

@@ -45,7 +45,7 @@ public final class RoadGameTest {
         return -1;
     }
 
-    @GameTest(template = "lane", timeoutTicks = 6000)
+    @GameTest(template = "lane", timeoutTicks = 6000, skyAccess = true)
     public static void aMasonPavesARoadOverARiseWithARamp(GameTestHelper h) {
         for (int x = 0; x < 24; x++) {
             for (int z = 0; z < 8; z++) {

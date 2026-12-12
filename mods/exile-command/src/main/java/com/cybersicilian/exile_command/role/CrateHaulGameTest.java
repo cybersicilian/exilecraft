@@ -84,7 +84,7 @@ public final class CrateHaulGameTest {
                 .paint(DistrictKind.STOCKPILE, a.getX(), a.getZ(), b.getX(), b.getZ(), (x, z) -> true, c.getX(), c.getZ());
     }
 
-    @GameTest(template = "field", timeoutTicks = 600)
+    @GameTest(template = "field", timeoutTicks = 600, skyAccess = true)
     public static void aHaulerFillsTheStockpilesBarrelBeforeTheStores(GameTestHelper h) {
         BarrelBlockEntity stores = town(h, "Logpile", ItemStack.EMPTY);
         yard(h);
@@ -98,7 +98,7 @@ public final class CrateHaulGameTest {
         });
     }
 
-    @GameTest(template = "field", timeoutTicks = 600)
+    @GameTest(template = "field", timeoutTicks = 600, skyAccess = true)
     public static void aHaulerSetsDownABarrelOnAnEmptyStockpile(GameTestHelper h) {
         BarrelBlockEntity stores = town(h, "Barrelby", new ItemStack(Items.BARREL, 2));
         yard(h);

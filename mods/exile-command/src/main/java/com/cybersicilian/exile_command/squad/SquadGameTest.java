@@ -76,6 +76,17 @@ public final class SquadGameTest {
         return mob;
     }
 
+    /** A player-created iron golem so Exile Commons does not convert and discard it as a village golem (#2916). */
+    private static IronGolem golem(GameTestHelper h, BlockPos rel) {
+        IronGolem g = EntityType.IRON_GOLEM.create(h.getLevel());
+        if (g == null) throw new IllegalStateException("no iron golem");
+        g.setPlayerCreated(true);
+        BlockPos abs = h.absolutePos(rel);
+        g.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+        h.getLevel().addFreshEntity(g);
+        return g;
+    }
+
     /** Squad 1 of a fresh town key, holding {@code members}, drawing on the crate. */
     private static Squads.Squad squad(GameTestHelper h, SquadData data, UUID town, Entity... members) {
         Squads squads = data.squads(town);
@@ -103,25 +114,30 @@ public final class SquadGameTest {
         ground(h);
         WorkCrateBlockEntity crate = crate(h, new ItemStack(Items.BREAD, 4), new ItemStack(CommonsRegistries.coin(Coins.Kind.SAPPHIRE)));
         TownspersonEntity mob = soldier(h, "Messhall");
-        SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).townAt(h.getLevel(), mob.blockPosition()).orElseThrow();
-        long wage = Wages.soldier(town.settlement.wage(town.settlement.person(mob.getUUID()).orElseThrow(), DailyTick.professions,
-                DailyTick.goods), CommandConfig.soldierRate());
-        long treasury = town.settlement.market.treasury();
-        SquadData data = SquadData.get(h.getLevel().getServer());
-        UUID key = UUID.randomUUID();
-        Squads.Squad squad = squad(h, data, key, mob);
-        h.assertFalse(Payday.serve(h.getLevel(), mob, squad, data), "a fed and paid soldier stays");
-        Payday.serve(h.getLevel(), mob, squad, data); // a second check the same day takes nothing more
-        long day = Payday.today(h.getLevel());
-        SquadUpkeep u = data.upkeepIfAny(mob.getUUID()).orElseThrow();
-        h.assertTrue(u.fedOn(day) && u.paidOn(day) && u.status(day) == SquadUpkeep.Status.OK, "today should be fed and paid");
-        h.assertTrue(count(crate, Items.BREAD) == 3, "one bread a day from the crate, has " + count(crate, Items.BREAD));
-        h.assertTrue(coins(crate) == Coins.SAPPHIRE - wage, "the crate should hold the sapphire bead's change after a wage of " + wage
-                + ", has " + coins(crate));
-        h.assertTrue(town.settlement.market.treasury() == treasury + wage, "the wage goes into the town's treasury");
-        data.squads(key).disband(1);
-        data.tidy();
-        h.succeed();
+        SettlementData settlements = SettlementData.get(h.getLevel().getServer());
+        SettlementData.Town town = settlements.townAt(h.getLevel(), mob.blockPosition()).orElseThrow();
+        try {
+            long wage = Wages.soldier(town.settlement.wage(town.settlement.person(mob.getUUID()).orElseThrow(), DailyTick.professions,
+                    DailyTick.goods), CommandConfig.soldierRate());
+            long treasury = town.settlement.market.treasury();
+            SquadData data = SquadData.get(h.getLevel().getServer());
+            UUID key = UUID.randomUUID();
+            Squads.Squad squad = squad(h, data, key, mob);
+            h.assertFalse(Payday.serve(h.getLevel(), mob, squad, data), "a fed and paid soldier stays");
+            Payday.serve(h.getLevel(), mob, squad, data); // a second check the same day takes nothing more
+            long day = Payday.today(h.getLevel());
+            SquadUpkeep u = data.upkeepIfAny(mob.getUUID()).orElseThrow();
+            h.assertTrue(u.fedOn(day) && u.paidOn(day) && u.status(day) == SquadUpkeep.Status.OK, "today should be fed and paid");
+            h.assertTrue(count(crate, Items.BREAD) == 3, "one bread a day from the crate, has " + count(crate, Items.BREAD));
+            h.assertTrue(coins(crate) == Coins.SAPPHIRE - wage, "the crate should hold the sapphire bead's change after a wage of " + wage
+                    + ", has " + coins(crate));
+            h.assertTrue(town.settlement.market.treasury() == treasury + wage, "the wage goes into the town's treasury");
+            data.squads(key).disband(1);
+            data.tidy();
+            h.succeed();
+        } finally {
+            settlements.forget(town.settlement.id);
+        }
     }
 
     @GameTest(template = "field")
@@ -129,28 +145,34 @@ public final class SquadGameTest {
         ground(h);
         crate(h);
         TownspersonEntity mob = soldier(h, "Hungerford");
-        SquadData data = SquadData.get(h.getLevel().getServer());
-        UUID key = UUID.randomUUID();
-        Squads.Squad squad = squad(h, data, key, mob);
-        long today = Payday.today(h.getLevel());
-        // Two unfed days behind it, paid yesterday: today, with the crate empty, is the third.
-        data.upkeep(mob.getUUID(), new SquadUpkeep(new Wages.Account(today - 3, today - 1, Wages.QUIT_AFTER - 1),
-                new Wages.Account(today - 1, today - 2, 0)));
-        mob.setData(CommandRegistries.ORDER, Order.hold(mob.blockPosition()));
-        h.assertTrue(Payday.serve(h.getLevel(), mob, squad, data), "the third dry day should send it out of the squad");
-        h.assertTrue(data.find(mob.getUUID()).isEmpty(), "it is in no squad");
-        h.assertTrue(data.upkeepIfAny(mob.getUUID()).isEmpty(), "and owes nothing now");
-        h.assertFalse(mob.hasData(CommandRegistries.ORDER), "its standing order ends, so it goes back to its role");
-        h.assertTrue(data.squads(key).get(1).isPresent(), "the squad itself stays");
-        data.squads(key).disband(1);
-        h.succeed();
+        SettlementData settlements = SettlementData.get(h.getLevel().getServer());
+        SettlementData.Town town = settlements.townAt(h.getLevel(), mob.blockPosition()).orElse(null);
+        try {
+            SquadData data = SquadData.get(h.getLevel().getServer());
+            UUID key = UUID.randomUUID();
+            Squads.Squad squad = squad(h, data, key, mob);
+            long today = Payday.today(h.getLevel());
+            // Two unfed days behind it, paid yesterday: today, with the crate empty, is the third.
+            data.upkeep(mob.getUUID(), new SquadUpkeep(new Wages.Account(today - 3, today - 1, Wages.QUIT_AFTER - 1),
+                    new Wages.Account(today - 1, today - 2, 0)));
+            mob.setData(CommandRegistries.ORDER, Order.hold(mob.blockPosition()));
+            h.assertTrue(Payday.serve(h.getLevel(), mob, squad, data), "the third dry day should send it out of the squad");
+            h.assertTrue(data.find(mob.getUUID()).isEmpty(), "it is in no squad");
+            h.assertTrue(data.upkeepIfAny(mob.getUUID()).isEmpty(), "and owes nothing now");
+            h.assertFalse(mob.hasData(CommandRegistries.ORDER), "its standing order ends, so it goes back to its role");
+            h.assertTrue(data.squads(key).get(1).isPresent(), "the squad itself stays");
+            data.squads(key).disband(1);
+            h.succeed();
+        } finally {
+            if (town != null) settlements.forget(town.settlement.id);
+        }
     }
 
     @GameTest(template = "field")
     public static void aGolemServesForNothing(GameTestHelper h) {
         ground(h);
         crate(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(4, 1, 4));
+        IronGolem golem = golem(h, new BlockPos(4, 1, 4));
         SquadData data = SquadData.get(h.getLevel().getServer());
         UUID key = UUID.randomUUID();
         Squads.Squad squad = squad(h, data, key, golem);
@@ -164,8 +186,8 @@ public final class SquadGameTest {
     public static void squadsSurviveSavingAndTheirMembersUnloading(GameTestHelper h) {
         ground(h);
         crate(h);
-        IronGolem stays = h.spawn(EntityType.IRON_GOLEM, new BlockPos(3, 1, 4));
-        IronGolem dies = h.spawn(EntityType.IRON_GOLEM, new BlockPos(5, 1, 4));
+        IronGolem stays = golem(h, new BlockPos(3, 1, 4));
+        IronGolem dies = golem(h, new BlockPos(5, 1, 4));
         SquadData data = SquadData.get(h.getLevel().getServer());
         UUID key = UUID.randomUUID();
         squad(h, data, key, stays, dies);

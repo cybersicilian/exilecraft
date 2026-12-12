@@ -181,7 +181,7 @@ public final class RtsGameTest {
     }
 
     /** A volley at bare ground: the archer's arrows come down within 3 blocks of the spot, with no mob there. */
-    @GameTest(template = "field", timeoutTicks = 200)
+    @GameTest(template = "field", timeoutTicks = 200, skyAccess = true)
     public static void volleyRainsOnAnEmptySpot(GameTestHelper h) {
         floor(h);
         Skeleton archer = enlisted(h, EntityType.SKELETON, new BlockPos(1, 1, 2), new ItemStack(Items.BOW), ItemStack.EMPTY);
@@ -267,7 +267,7 @@ public final class RtsGameTest {
         List<DrawnFormation.Slot> slots = DrawnFormation.slots(shape, squad.size(), Orders.SPACING);
         Lookout look = PostRules.lookout(h.getLevel(), p, h.absolutePos(POST), RANGE);
         int n = Orders.issue(h.getLevel(), look, p, squad.stream().map(IronGolem::getId).toList(), OrderKind.MOVE,
-                BlockPos.containing(c), -1, false, null, Direction.NORTH, Orders.spots(slots, c.y), Orders.faces(slots, c.y));
+                BlockPos.containing(c), -1, false, Stance.PASSIVE, Direction.NORTH, Orders.spots(slots, c.y), Orders.faces(slots, c.y));
         if (n != squad.size()) {
             h.fail("The squad refused the drawn ring: " + n);
             return;

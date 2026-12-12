@@ -75,7 +75,7 @@ public final class HiredDistrictGameTest {
         return builder;
     }
 
-    @GameTest(template = "field", timeoutTicks = 1200)
+    @GameTest(template = "field", timeoutTicks = 1200, skyAccess = true)
     public static void aPaidBuilderHiredOntoAWoodlotFellsItsOak(GameTestHelper h) {
         TownspersonEntity builder = hire(h, "Hireby", new ItemStack(CommonsRegistries.coin(Coins.Kind.SAPPHIRE)));
         h.succeedWhen(() -> {
@@ -84,7 +84,7 @@ public final class HiredDistrictGameTest {
         });
     }
 
-    @GameTest(template = "field", timeoutTicks = 200)
+    @GameTest(template = "field", timeoutTicks = 200, skyAccess = true)
     public static void anUnpaidHiredHandWaitsAndTheOakStands(GameTestHelper h) {
         TownspersonEntity builder = hire(h, "Stintby");
         h.runAfterDelay(120, () -> {

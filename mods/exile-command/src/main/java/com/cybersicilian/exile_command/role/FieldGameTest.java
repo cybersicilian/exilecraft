@@ -46,7 +46,7 @@ public final class FieldGameTest {
         return n;
     }
 
-    @GameTest(template = "field", timeoutTicks = 2400)
+    @GameTest(template = "field", timeoutTicks = 2400, skyAccess = true)
     public static void aFarmerSowsGrowsAndHarvestsAFieldIntoTheOutCrate(GameTestHelper h) {
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) h.setBlock(x, 0, z, x == 6 ? Blocks.STONE : Blocks.DIRT);
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(1, 1, 6)), b = h.absolutePos(new BlockPos(6, 1, 10));

@@ -193,7 +193,8 @@ public final class StationHandGameTest {
         long today = Payroll.today(h.getLevel());
         booked.employment.account = new Wages.Account(today - 3, today - 1, Wages.QUIT_AFTER - 1);
         h.assertTrue(Payroll.payday(h.getLevel(), worker) == Payroll.Pay.QUIT, "a third unpaid day should end the job");
-        h.assertTrue(LedgerNotes.of(h.getLevel().getServer(), employer).contains("exile_commons.ledger.note.worker_quit"),
+        h.assertTrue(LedgerNotes.of(h.getLevel().getServer(), employer).stream()
+                        .anyMatch(n -> "exile_commons.ledger.note.worker_quit".equals(n.key())),
                 "the employer's Ledger Notes should say the worker left");
         h.succeed();
     }
