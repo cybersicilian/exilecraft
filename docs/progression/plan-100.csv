@@ -266,7 +266,7 @@ System,"Conlang, tongues, names, factions and characters",52,Antigravity,Core fa
 System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Hollowed oath defector's way, the Hollow Spire, order-line titles",#3308
 System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Give town NPCs tongues by locale, dialects and interpreters",#2277
 System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Give each townsperson a voice (temperament, register, idioms)",#2278
-System,"Conlang, tongues, names, factions and characters",52,Antigravity,Load .conlang culture registers in game so tongues share the tool's files,
+System,"Conlang, tongues, names, factions and characters",52,Antigravity,Load .conlang culture registers in game so tongues share the tool's files,#3418
 System,"Conlang, tongues, names, factions and characters",52,Your build,Compile Legends; run CoreFactionGameTest; swear to the Hollowed and see a band spare you,#2112
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,DONE bc123170 (default: cap at the 10 planned forms) Cap the Act 9-10 roster until models exist; pick the families that ship,#2487
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,"DONE Ian 2026-12-11: ""Yes to all five""; filed #3373-#3381",#2472

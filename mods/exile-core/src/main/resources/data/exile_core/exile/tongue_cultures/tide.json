@@ -1,0 +1,358 @@
+{
+  "seeds": {
+    "environment": [
+      "coast"
+    ],
+    "livelihood": [
+      "fishing"
+    ],
+    "values": [
+      "hospitality",
+      "kin"
+    ],
+    "faith": [
+      "sea"
+    ],
+    "hierarchy": [
+      "flat"
+    ]
+  },
+  "options": {},
+  "classes": [
+    {
+      "name": "ruler",
+      "rank": 2,
+      "domains": [
+        "rule",
+        "war"
+      ]
+    },
+    {
+      "name": "priest",
+      "rank": 2,
+      "domains": [
+        "faith"
+      ]
+    },
+    {
+      "name": "artisan",
+      "rank": 1,
+      "domains": [
+        "craft",
+        "trade"
+      ]
+    },
+    {
+      "name": "commoner",
+      "rank": 1,
+      "domains": [
+        "work",
+        "kin"
+      ]
+    },
+    {
+      "name": "outcast",
+      "rank": 0,
+      "domains": [
+        "low"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "name": "plain",
+      "when": "above",
+      "pronouns": {},
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    },
+    {
+      "name": "familiar",
+      "when": "any",
+      "pronouns": {
+        "you": "naillim",
+        "your": "kinsaeh"
+      },
+      "words": {},
+      "verb": "",
+      "honorific": "",
+      "humble": "",
+      "particle": "",
+      "vocative": false,
+      "title": "",
+      "generated": true
+    }
+  ],
+  "pairs": [],
+  "address": [
+    {
+      "kind": "address",
+      "native": "Kanmish",
+      "literal": "lord",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.ruler",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Uli",
+      "literal": "seer",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.priest",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Kano",
+      "literal": "master",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.artisan",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Aeshash",
+      "literal": "friend",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.commoner",
+      "generated": true
+    },
+    {
+      "kind": "address",
+      "native": "Mimu",
+      "literal": "wretch",
+      "meaning": "",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "title.outcast",
+      "generated": true
+    }
+  ],
+  "sayings": [
+    {
+      "kind": "idiom",
+      "native": "Ka nyasin shaek wunli usosh.",
+      "literal": "He mends the net before the storm.",
+      "meaning": "fix a small fault before it grows",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "a stitch in time saves nine"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Ushu mosh mitak shiman.",
+      "literal": "The fish does not sit with the mother.",
+      "meaning": "keep to your station",
+      "classes": [
+        "ruler"
+      ],
+      "english": [
+        "know your place"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Tuwaesh tunik shash.",
+      "literal": "Every wave ends.",
+      "meaning": "hard times end",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "this too shall pass"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Shukim ushu wainsash nimae.",
+      "literal": "The slow fish reaches the deep.",
+      "meaning": "patience gets there in the end",
+      "classes": [
+        "priest"
+      ],
+      "english": [
+        "slow and steady wins the race"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Sha saenush ushu lima.",
+      "literal": "The fish left the hearth.",
+      "meaning": "a secret is out",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "the cat is out of the bag",
+        "let the cat out of the bag"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Kasu nan sik ushu wo minila.",
+      "literal": "The wise man does not eat the fish of tomorrow.",
+      "meaning": "do not count on what you do not have yet",
+      "classes": [
+        "artisan"
+      ],
+      "english": [
+        "don't count your chickens before they hatch",
+        "do not count your chickens before they hatch"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Nyashin ka wunna ushu.",
+      "literal": "He feeds a dead fish.",
+      "meaning": "to waste effort on a lost cause",
+      "classes": [
+        "commoner"
+      ],
+      "english": [
+        "flogging a dead horse",
+        "beating a dead horse"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "idiom",
+      "native": "Sha nyashin ka du ushu mitak un ushu.",
+      "literal": "He fed two fish with one fish.",
+      "meaning": "to solve two problems with one act",
+      "classes": [
+        "commoner"
+      ],
+      "english": [
+        "kill two birds with one stone",
+        "killed two birds with one stone"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Mimu laka ami ushu.",
+      "literal": "The greedy gull loses the fish.",
+      "meaning": "wanting too much loses everything",
+      "classes": [
+        "outcast"
+      ],
+      "english": [
+        "grasp all, lose all"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "aphorism",
+      "native": "Anyash lanko isa aemi.",
+      "literal": "The tall reed falls first.",
+      "meaning": "the proud are brought down first",
+      "classes": [
+        "outcast"
+      ],
+      "english": [
+        "pride comes before a fall"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "oath",
+      "native": "San shiman man aem.",
+      "literal": "The mother sees my word.",
+      "meaning": "I swear it",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "I swear",
+        "I swear it"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "curse",
+      "native": "Usosh lushhul ae.",
+      "literal": "The storm will take you.",
+      "meaning": "a curse on you",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "damn you",
+        "curse you"
+      ],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "insult",
+      "native": "Ae ushu wo anul.",
+      "literal": "You are a fish of the home.",
+      "meaning": "you are worthless",
+      "classes": [
+        "all"
+      ],
+      "english": [],
+      "key": "",
+      "generated": true
+    },
+    {
+      "kind": "euphemism",
+      "native": "Ikaesh ka linkon mikin.",
+      "literal": "He sleeps under the shore.",
+      "meaning": "he died",
+      "classes": [
+        "all"
+      ],
+      "english": [
+        "he died",
+        "he passed away"
+      ],
+      "key": "",
+      "generated": true
+    }
+  ]
+}

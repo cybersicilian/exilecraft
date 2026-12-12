@@ -15,3 +15,9 @@
 # sounds: {"onsets": {"r": 3, "l": 3, "s": 2, "v": 2, "y": 2, "th": 2, "m": 1, "n": 2, "w": 1}, "nuclei": {"a": 3, "e": 3, "ae": 2, "io": 1, "ea": 1, "o": 2, "y": 1}, "codas": {"l": 3, "n": 2, "r": 2, "th": 1, "s": 1}, "onset_chance": 0.7, "coda_chance": 0.35, "final_coda_chance": 0.5}
 [nouns]
 word = ran
+[culture]
+environment = forest
+livelihood = farming
+values = kin, silence
+faith = ancestors
+hierarchy = flat
