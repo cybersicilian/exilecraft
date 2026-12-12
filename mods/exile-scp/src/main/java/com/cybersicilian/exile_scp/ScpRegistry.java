@@ -14,6 +14,7 @@ import com.cybersicilian.exile_scp.leech.PowerLeechEntity;
 import com.cybersicilian.exile_scp.pest.PestEntity;
 import com.cybersicilian.exile_scp.pest.PestRules;
 import com.cybersicilian.exile_scp.quiet.BreachBlock;
+import com.cybersicilian.exile_scp.quiet.OverworldBreachFeature;
 import com.cybersicilian.exile_scp.quiet.QuietTownFeature;
 import com.cybersicilian.exile_scp.stalker.StalkerEntity;
 import com.cybersicilian.exile_scp.stalker.StalkerRules;
@@ -124,6 +125,8 @@ public final class ScpRegistry {
 
     public static final DeferredHolder<Feature<?>, QuietTownFeature> QUIET_TOWN =
             FEATURES.register("quiet_town", () -> new QuietTownFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, OverworldBreachFeature> OVERWORLD_BREACH =
+            FEATURES.register("overworld_breach", () -> new OverworldBreachFeature(NoneFeatureConfiguration.CODEC));
 
     static void init(IEventBus modBus) {
         ENTITIES.register(modBus);
