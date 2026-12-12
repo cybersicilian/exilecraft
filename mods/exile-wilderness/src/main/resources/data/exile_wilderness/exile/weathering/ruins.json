@@ -1,0 +1,125 @@
+{
+  "_comment": "Structure weathering (#3434, Weathering.java): which other mods' templates weather as they are placed, and how. Chosen from the 12 Dec 2026 jar survey: ruins, crypts and forts of one masonry block. Towns and the pack's own builds are never listed.",
+  "templates": [
+    "nova_structures:bunker/",
+    "nova_structures:creeping_crypt/",
+    "nova_structures:undead_crypt/",
+    "nova_structures:jungle_ruin/",
+    "nova_structures:toxic_lair/",
+    "nova_structures:conduit_ruin/",
+    "nova_structures:lone_citadel/",
+    "nova_structures:stray_fort/",
+    "nova_structures:donjon/",
+    "nova_structures:hamlet/",
+    "nova_structures:piglin_outstation/",
+    "minecraft:illager_mansion/",
+    "minecraft:nether_fortress/",
+    "irons_spellbooks:catacombs/",
+    "irons_spellbooks:pyromancer_tower/",
+    "irons_spellbooks:ice_spider_den/",
+    "irons_spellbooks:citadel/",
+    "fossilslegacy:mayan_city/",
+    "additionalstructures:",
+    "betterfortresses:",
+    "underground_bunkers:",
+    "twilightforest:feature/"
+  ],
+  "rules": {
+    "minecraft:stone_bricks": [
+      {
+        "to": "minecraft:cracked_stone_bricks",
+        "chance": 0.14
+      },
+      {
+        "to": "minecraft:mossy_stone_bricks",
+        "chance": 0.08,
+        "damp": true
+      }
+    ],
+    "minecraft:stone_brick_stairs": [
+      {
+        "to": "minecraft:mossy_stone_brick_stairs",
+        "chance": 0.08,
+        "damp": true
+      }
+    ],
+    "minecraft:stone_brick_slab": [
+      {
+        "to": "minecraft:mossy_stone_brick_slab",
+        "chance": 0.08,
+        "damp": true
+      }
+    ],
+    "minecraft:stone_brick_wall": [
+      {
+        "to": "minecraft:mossy_stone_brick_wall",
+        "chance": 0.1,
+        "damp": true
+      }
+    ],
+    "minecraft:cobblestone": [
+      {
+        "to": "minecraft:mossy_cobblestone",
+        "chance": 0.12,
+        "damp": true
+      }
+    ],
+    "minecraft:cobblestone_stairs": [
+      {
+        "to": "minecraft:mossy_cobblestone_stairs",
+        "chance": 0.1,
+        "damp": true
+      }
+    ],
+    "minecraft:cobblestone_slab": [
+      {
+        "to": "minecraft:mossy_cobblestone_slab",
+        "chance": 0.1,
+        "damp": true
+      }
+    ],
+    "minecraft:cobblestone_wall": [
+      {
+        "to": "minecraft:mossy_cobblestone_wall",
+        "chance": 0.1,
+        "damp": true
+      }
+    ],
+    "minecraft:polished_andesite": [
+      {
+        "to": "minecraft:andesite",
+        "chance": 0.1
+      }
+    ],
+    "minecraft:deepslate_bricks": [
+      {
+        "to": "minecraft:cracked_deepslate_bricks",
+        "chance": 0.14
+      }
+    ],
+    "minecraft:deepslate_tiles": [
+      {
+        "to": "minecraft:cracked_deepslate_tiles",
+        "chance": 0.12
+      }
+    ],
+    "minecraft:polished_blackstone_bricks": [
+      {
+        "to": "minecraft:cracked_polished_blackstone_bricks",
+        "chance": 0.14
+      }
+    ],
+    "minecraft:nether_bricks": [
+      {
+        "to": "minecraft:cracked_nether_bricks",
+        "chance": 0.12
+      }
+    ],
+    "minecraft:red_nether_bricks": [
+      {
+        "to": "minecraft:nether_bricks",
+        "chance": 0.06
+      }
+    ]
+  }
+}

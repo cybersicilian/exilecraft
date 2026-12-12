@@ -547,6 +547,22 @@ Abridged's, which the edge's ramp takes up. The wooden bridges (oak, spruce, bir
 badlands spans keep their own templates; their trapdoor rails already become railings through the motifs below.
 Not yet seen in game: the look was checked on a voxel preview only (#3434).
 
+The creek bridges in oak, spruce, birch and jungle are timber trestles from the same script: bents of log posts
+with knee braces and a cap beam, a plank deck framed by log edge beams, fence rails between log posts, staggered
+lanterns, and a gateway with a hung lantern at each bank. The pillager and badlands spans keep Abridged's own,
+which already have character.
+
+### Weathering other mods' masonry
+
+The 12 December jar survey (426 jars, 284 structure families) found many ruins, crypts and forts built of one
+masonry block: Dungeons and Taverns' bunker is 93% stone bricks, Fossils' Mayan city 91% in seven block kinds, Iron's
+Spells' catacombs 83%. Exile Wilderness's `Weathering` stage (after the motifs) weathers the templates listed in
+`data/exile_wilderness/exile/weathering/*.json` as they are placed: about one stone brick in seven cracked, mossy
+bricks, cobble, stairs, slabs and walls twice as often in the lowest quarter of a piece, cracked deepslate,
+blackstone and nether bricks. The roll is a hash of the world position, so a piece's chunks agree. Only listed
+template prefixes are touched (Exile Core notes each loaded template's id, `TemplateIds`, and `PieceStages.template()`
+names the piece's), so towns and our own landmarks keep their look. Written unbuilt (#3434).
+
 ### Structure motifs: misused blocks become real decor
 
 Ian, 2026-12-02, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use
