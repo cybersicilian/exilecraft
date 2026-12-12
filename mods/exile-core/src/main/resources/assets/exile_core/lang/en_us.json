@@ -10339,5 +10339,8 @@
   "item.exile_core.machine_blueprint": "Machine Blueprint",
   "block.exile_core.loader_bucket": "Loader Bucket",
   "block.exile_core.excavator_bucket": "Excavator Bucket",
-  "block.exile_core.dump_bed": "Dump Truck Bed"
+  "block.exile_core.dump_bed": "Dump Truck Bed",
+  "exile_core.ledger.settings.config.exile_core-optional": "Optional parts",
+  "exile_core.ledger.settings.config.exile_core-optional.soundtrack": "The pack's own music",
+  "exile_core.ledger.settings.config.exile_core-optional.distantHorizons": "Distant Horizons (far terrain)"
 }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.music.client;
 
+import com.cybersicilian.exile_core.client.optional.OptionalParts;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.music.ExileMusic;
 import com.cybersicilian.exile_core.music.MusicLayer;
@@ -67,7 +68,8 @@ public final class MusicDirector {
         var sting = ExileMusic.takeSting();
         boolean enabled = mc.player != null;
         boolean ambient = enabled && AmbientScore.INSTALLED;
-        ExileMusic.Wanted want = SceneClient.scored() ? null : ExileMusic.clientWanted();
+        // the soundtrack switched off (OptionalParts): our tracks fade out and vanilla's music comes back
+        ExileMusic.Wanted want = SceneClient.scored() || !OptionalParts.soundtrack() ? null : ExileMusic.clientWanted();
         if (!enabled) want = null;
         if (want != null && !silent(want) && sounds.getSoundEvent(want.track()) == null) {
             want = ExileMusic.clientWanted(t -> sounds.getSoundEvent(t) != null);

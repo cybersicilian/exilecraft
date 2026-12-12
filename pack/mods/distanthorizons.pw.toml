@@ -2,6 +2,11 @@ name = "Distant Horizons"
 filename = "DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar"
 side = "client"
 
+[option]
+optional = true
+default = true
+description = "Far terrain past your render distance. Leave it out on a machine short of memory; it can also be switched off in game (Ledger, Settings, Extras)."
+
 [download]
 url = "https://cdn.modrinth.com/data/uCdwusMi/versions/BoqqUsRP/DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar"
 hash-format = "sha512"
