@@ -1,5 +1,5 @@
 {
-  "_comment": "The Starfall Muster (invasion 9, Act 8, #557; docs/invasions-and-defense.md row 9): after the Ender Dragon falls and the Seal breaks, the Hollowed march under the Starborn banner with siege casters, breachers and heavy beasts (bombard crews join when #1913 lands). Stops for good when the Hollow Star falls. Answers: sortie through the Command Post or counter-fire with spotter's glass and cannons.",
+  "_comment": "The Starfall Muster (invasion 9, Act 8, #557, #1913; docs/invasions-and-defense.md row 9): after the Ender Dragon falls and the Seal breaks, the Hollowed march under the Starborn banner with siege casters, breachers, heavy beasts, and stand-off bombard crews screened by shield bearers. Stops for good when the Hollow Star falls. Answers: sortie through the Command Post or counter-fire with spotter's glass and crewed artillery.",
   "name": "The Starfall Muster",
   "unlock": "killed/minecraft:ender_dragon",
   "ends": "boss/hollow_star",
@@ -44,6 +44,18 @@
           "role": "breacher"
         },
         {
+          "entity": "minecraft:vindicator",
+          "count": 2,
+          "points": 2,
+          "role": "shield"
+        },
+        {
+          "entity": "irons_artifice:illificer",
+          "count": 1,
+          "points": 4,
+          "role": "bombard"
+        },
+        {
           "entity": "irons_spellbooks:magehunter_vindicator",
           "count": 2,
           "points": 3,
@@ -65,9 +77,16 @@
           "role": "breacher"
         },
         {
+          "entity": "minecraft:vindicator",
+          "count": 2,
+          "points": 2,
+          "role": "shield"
+        },
+        {
           "entity": "irons_artifice:illificer",
-          "count": 3,
-          "points": 3
+          "count": 2,
+          "points": 4,
+          "role": "bombard"
         },
         {
           "entity": "irons_spellbooks:archevoker",
@@ -89,6 +108,18 @@
           "count": 5,
           "points": 2,
           "role": "breacher"
+        },
+        {
+          "entity": "minecraft:vindicator",
+          "count": 3,
+          "points": 2,
+          "role": "shield"
+        },
+        {
+          "entity": "irons_artifice:illificer",
+          "count": 2,
+          "points": 4,
+          "role": "bombard"
         },
         {
           "entity": "irons_spellbooks:magehunter_vindicator",

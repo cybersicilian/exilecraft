@@ -132,11 +132,13 @@ public final class Orders {
             }
             case VOLLEY -> {
                 if (!look.reaches(level, Vec3.atCenterOf(target))) return 0;
-                List<PathfinderMob> archers = units.stream().filter(u -> !Combat.rangedWeapon(u).isEmpty()).toList();
-                if (archers.isEmpty()) return 0;
-                units.forEach(u -> put(u, (archers.contains(u) ? Order.volley(u.blockPosition(), target)
+                List<PathfinderMob> shooters = units.stream()
+                        .filter(u -> !Combat.rangedWeapon(u).isEmpty() || com.cybersicilian.exile_command.squad.GunCrew.canCrew(level, u))
+                        .toList();
+                if (shooters.isEmpty()) return 0;
+                units.forEach(u -> put(u, (shooters.contains(u) ? Order.volley(u.blockPosition(), target)
                         : Order.hold(u.blockPosition())).withStance(stanceOf(u)), player));
-                return archers.size();
+                return shooters.size();
             }
             case SHIELD_WALL -> {
                 if (!look.reaches(level, Vec3.atCenterOf(target))) return 0;

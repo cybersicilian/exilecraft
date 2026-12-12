@@ -12,7 +12,10 @@ public final class SquadsInit {
     }
 
     public static void init(IEventBus modBus, IEventBus game) {
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(SquadGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(SquadGameTest.class);
+            e.register(GunCrewGameTest.class);
+        });
         game.addListener((ServerTickEvent.Post e) -> Payday.onTick(e));
         game.addListener(SquadsInit::onLeave);
     }
