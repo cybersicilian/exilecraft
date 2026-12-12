@@ -292,7 +292,7 @@ tfmg,tfmg:traffic_light,,block,-,electric content,,,,cut,datapack,createaddition
 tfmg,tfmg:transistor,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
 tfmg,tfmg:electric_diode,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
 tfmg,tfmg:encased_diode,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
-tfmg,tfmg:magnet,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:magnet,Magnet,item,3,"Engineering 15 at the workbench: two iron ingots stroked on a scarlet or azure neodymium ingot, the Magnetic Caves' lodestone, make 2 (Act 3); from Act 7 a nickel and an iron ingot make 4 (#1386, Ian 2026-12-12)",exile:workbench,engineering,15,recipe,datapack,,"The pack's one permanent magnet: the poles of the alternator and the electric motor (Act 3). Nickel makes it cheaper: no lodestone, twice the yield. TFMG's own polarizer route stays cut"
 tfmg,tfmg:magnetic_alloy_ingot,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
 tfmg,tfmg:magnetic_alloy_sheet,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
 tfmg,tfmg:laminated_magnetic_alloy_block,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"

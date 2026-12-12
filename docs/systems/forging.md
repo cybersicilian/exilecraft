@@ -21,7 +21,7 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 | # | Outcome | Status |
 | --- | --- | --- |
 | 1 | Forging at the anvil whole: heat, workpieces, folds, cast blanks, pressed parts, smithy tiers, hand plate/wire/screw (#2337 hand and crank rungs) | Built, not compiled. GameTest fixes in c6e0a848 wait on a re-run (#2920, Antigravity row). Machine shop rung waits on the multiblock call (#2337) |
-| 2 | Every material has one role; no metal is an act gate only (Rule 11); at most 5 gear materials per act (#2482) | Mostly landed (#1386). Gear cap enforced by `check_ladder.py` (ladder rule 6); over-cap acts 4-6 trimmed on the ladder, in game by #3416. Agent leftovers in #1386 (tungsten recipe C14, locator eyes, flight lock, implants' crystals, laser receiver's platinum). Ian's magnets-nickel, charge-certus call applied (63efa973; Act 3 poles are copper field coils, a default) |
+| 2 | Every material has one role; no metal is an act gate only (Rule 11); about 5 gear materials per act, a target (#2482) | Mostly landed (#1386). The gear cap is a target (Ian 2026-12-12): `check_ladder.py` warns, Acts 4-6 stay over it; the proposed cuts are dropped and #3416 closed. Act 3 magnets back (Ian 2026-12-12): `tfmg:magnet` from iron on a neodymium lodestone, cheaper from nickel at Act 7; the alternator and motor take two each. Uncompiled. Agent leftovers in #1386 (tungsten recipe C14, locator eyes, flight lock, implants' crystals, laser receiver's platinum) |
 | 3 | Ores drawn as minerals and metal geodes placed | Built 2026-12-09, not booted. **Ian's build**: look in a client (#3128) |
 | 4 | Ore purity reaches the metal and shows as flaws on the anvil | Rule landed (`MeltFlaws`, #304). **Ian's call** where purity lives: component, bloom item, or melt only (#3040); anvil wiring follows (#304) |
 | 5 | Gems as data: 56 gem kinds (#1509), hook bonus types (#1511), finds (#1512, #3260), gem pockets in every home (#1513) | Built, not compiled. 28 pockets that waited on #1509's data joined 2026-12-11 (world update epoch 6). **Ian's build**: GemDataGameTest, GemBonusesGameTest, GemFindsGameTest, GemPocketGameTest (#1509, #1513, #3260) |
@@ -38,6 +38,9 @@ All four answered 2026-12-11 (DESIGN-CALLS § Ian's calls of 2026-12-11, items 2
 
 ## Log
 
+- 2026-12-12: Ian's two calls applied (DESIGN-CALLS § Ian's calls of 2026-12-12): an Act 3 magnet (`tfmg:magnet`, iron
+  on a neodymium lodestone; four from nickel and iron at Act 7) back in the alternator and motor (#1386); the gear cap
+  a target, `check_ladder.py` warns, cuts dropped, seven pillar moves kept, #3416 closed. Data only. Status after: about 57%.
 - 2026-12-11: tongs (#2851): `forge/Tongs`, the item, recipe, tag, lang and ledger row; uncompiled.
 - 2026-12-11: #2482's gear cap: rule in `check_ladder.py` and `ladder.md` § Gear per act; Acts 4-6 trimmed (clear
   moves to their pillars; defaults in DESIGN-CALLS § The gear cap applied); in-game follow-through #3416.

@@ -7821,8 +7821,11 @@
     },
     {
       "id": "tfmg:magnet",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "tfmg:magnetic_alloy_ingot",

@@ -7,7 +7,7 @@
 Reads docs/progression/ladder/<pillar>.json (schema in docs/progression/ladder/README.md), the matrix
 (check_matrix.load_matrix) and the role table in docs/progression/material-roles.md. Exits 1 on any problem:
 a missing act, an unknown or later subsystem, a material that names no role row or two, a live material that no
-cell uses, a duplicate name in the role table, an open cell with no issue, or a Fight cell over the gear cap (GEAR_RULE). Also runs the ages check (ages.py:
+cell uses, a duplicate name in the role table, an open cell with no issue, or a Fight cell whose `gear` sorting is wrong (an act over the gear target only warns, GEAR_RULE). Also runs the ages check (ages.py:
 each age's core material and new process, written to docs/progression/ages.md). Needs no content index.
 """
 import glob, json, os, re, sys
@@ -27,22 +27,37 @@ OPEN = {"wired", "designed", "hole"}
 RETIRED = re.compile(r"^(cut|resolved|merged)", re.I)
 
 # The gear cap (Ian, 2026-12-11, #2482): "up to 5 materials per act - 3 different sidegrades (at a maximum) and a
-# progression of 3 types of materials". Each Fight cell sorts every material it names (its own and its `also`
+# progression of 3 types of materials". A target, not a hard rule (Ian, 2026-12-12: "You can stay over the material
+# limit"): an act over it is a warning, printed and shown in ladder.md, never a failure. Each Fight cell sorts every material it names (its own and its `also`
 # entries') into `gear`: `climb`, at most one per kind (the three climbing types), `sidegrades` (same tier, another
 # verb) and `parts`, materials that go on gear without being one, each with its reason.
 GEAR_PILLAR = "fight"
 CLIMB_KINDS = ("head", "plate", "handle")
 MAX_GEAR, MAX_SIDEGRADES = 5, 3
 PART_REASONS = ("socket", "trim", "ingredient", "upgrade", "reagent", "folded", "not gear")
-GEAR_RULE = (f"At most {MAX_GEAR} gear materials per act: a climb of at most one material per type "
+GEAR_RULE = (f"Target: at most {MAX_GEAR} gear materials per act: a climb of at most one material per type "
              f"({', '.join(CLIMB_KINDS)}) and at most {MAX_SIDEGRADES} sidegrades (same tier, another verb). Parts "
-             f"(a {', '.join(PART_REASONS)}) go on gear without being a gear material and are not counted. A material "
-             "past the cap moves to the pillar its verb belongs to, merges with the one it repeats, or is cut "
-             "(material-roles.md: every material has its own role).")
+             f"(a {', '.join(PART_REASONS)}) go on gear without being a gear material and are not counted. An act may "
+             "stay over the target (Ian, 2026-12-12); a material past it whose verb is not a blow or a guard belongs "
+             "in its own pillar (material-roles.md: every material has its own role).")
+
+
+def gear_over(a, c):
+    """Warnings, not failures: one Fight cell over the gear target (Ian, 2026-12-12)."""
+    g, where = c.get("gear"), f"{GEAR_PILLAR} {a}"
+    if not isinstance(g, dict):
+        return []
+    climb, side = g.get("climb", {}), g.get("sidegrades", [])
+    out = []
+    if len(side) > MAX_SIDEGRADES:
+        out.append(f"{where}: {len(side)} sidegrades ({', '.join(side)}), over the target of {MAX_SIDEGRADES} (#2482)")
+    if len(climb) + len(side) > MAX_GEAR:
+        out.append(f"{where}: {len(climb) + len(side)} gear materials, over the target of {MAX_GEAR} (#2482)")
+    return out
 
 
 def gear_problems(a, c):
-    """The gear cap for one Fight cell."""
+    """The gear sorting for one Fight cell (the cap itself is gear_over's warning)."""
     g, where = c.get("gear"), f"{GEAR_PILLAR} {a}"
     if not isinstance(g, dict):
         return [f"{where}: no `gear` (climb, sidegrades, parts): {GEAR_RULE}"]
@@ -50,10 +65,6 @@ def gear_problems(a, c):
     out = [f"{where}: climb type `{k}` is not one of {', '.join(CLIMB_KINDS)}" for k in climb if k not in CLIMB_KINDS]
     out += [f"{where}: part `{m}` gives no reason starting {', '.join(PART_REASONS)}"
             for m, why in parts.items() if not str(why).startswith(PART_REASONS)]
-    if len(side) > MAX_SIDEGRADES:
-        out.append(f"{where}: {len(side)} sidegrades ({', '.join(side)}), more than {MAX_SIDEGRADES} (#2482)")
-    if len(climb) + len(side) > MAX_GEAR:
-        out.append(f"{where}: {len(climb) + len(side)} gear materials, more than {MAX_GEAR} (#2482)")
     sorted_ = list(climb.values()) + list(side) + list(parts)
     named = c.get("materials", []) + [m for e in c.get("also", []) for m in e.get("materials", [])]
     out += [f"{where}: `{m}` is sorted twice in `gear`" for m, n in Counter(sorted_).items() if n > 1]
@@ -154,6 +165,11 @@ def check(ladder, rows, subs, mods):
     return problems, used
 
 
+def gear_warnings(ladder):
+    acts = ladder.get(GEAR_PILLAR, {}).get("acts", {})
+    return [w for a in ACTS if acts.get(str(a)) for w in gear_over(a, acts[str(a)])]
+
+
 def render(ladder, rows, used, problems):
     L = ["# The tier ladder", "",
          "Generated by `tools/progression/check_ladder.py` from `docs/progression/ladder/*.json` and the role table in",
@@ -176,7 +192,9 @@ def render(ladder, rows, used, problems):
             climb, side = g.get("climb", {}), g.get("sidegrades", [])
             cl = ", ".join(f"{climb[k]} ({k})" for k in CLIMB_KINDS if k in climb)
             parts = "; ".join(f"{m} ({why})" for m, why in g.get("parts", {}).items())
-            L.append(f"| {a} | {cl} | {', '.join(side)} | {len(climb) + len(side)} | {parts} |")
+            n = len(climb) + len(side)
+            count = f"{n} (over)" if n > MAX_GEAR or len(side) > MAX_SIDEGRADES else str(n)
+            L.append(f"| {a} | {cl} | {', '.join(side)} | {count} | {parts} |")
     if problems:
         L += ["", "## Problems", ""] + [f"- {x}" for x in problems]
     L += ["", "## Materials by act", "", "Each live row of the role table and the cells that use it.", "",
@@ -218,6 +236,8 @@ def main(argv):
         open(REPORT, "w", encoding="utf-8").write(text)
     for x in problems:
         print(x)
+    for x in gear_warnings(ladder):
+        print(f"warning: {x}")
     open_cells = sum(1 for s in ladder.values() for c in s.get("acts", {}).values() if c.get("status") != "built")
     print(f"{len(problems)} problems; {open_cells} cells not yet built", file=sys.stderr)
     return 1 if problems else 0

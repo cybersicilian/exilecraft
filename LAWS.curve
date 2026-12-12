@@ -3,7 +3,8 @@
 # FAIL). The facts the laws speak about are generated: rerun `python3 tools/progression/curve_graph.py` after changing
 # recipes, the ledger or tools/progression/gtnh.json. The checker is curve/progression.curve.
 #
-# Drafted 2026-12-11 for Ian ("set up curve laws as well to make sure progression is all functional"); awaiting his read.
+# Drafted 2026-12-11 for Ian ("set up curve laws as well to make sure progression is all functional"). Ian kept all three
+# laws on 2026-12-12.
 
 import Base
 import ./curve/progression.curve as P

@@ -12,6 +12,9 @@
     "I": {
       "tag": "c:plates/iron"
     },
+    "M": {
+      "item": "tfmg:magnet"
+    },
     "R": {
       "tag": "c:rods/iron"
     },
@@ -21,7 +24,7 @@
   },
   "pattern": [
     " GAG ",
-    " SRS ",
+    " MSM ",
     "ISRSI",
     " ISI ",
     "  A  "

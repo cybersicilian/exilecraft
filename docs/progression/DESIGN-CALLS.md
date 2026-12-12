@@ -13513,3 +13513,26 @@ place; a part whose job an Exile part does is cut.
   rest. Dust is no longer laid as wire (`wiring/LooseDust`; machines that take dust still do), and stays the wire and
   electronics material. Redstone torches stay (verb: invert; the design names no torch). Observers, also named by the
   design, have no ledger row in this set. The other way: keep the repeater for Act 1 and gate only the comparator.
+
+## Ian's calls of 2026-12-12: Act 3 magnets and the gear cap as a target (#1386, #3416, #2482; Ian's)
+
+1. **#1386, Act 3 magnets (Ian's):** "Let's make a magnet accessible in that act, and maybe it becomes cheaper with
+   nickel?" Applied, overruling the copper field-coil default of 2026-12-11 (§ "#1386 applied" above):
+   - The pack's one magnet is `tfmg:magnet` (TFMG's Magnet item, uncut; its polarizer and magnetic alloy stay cut).
+   - **Act 3:** two iron ingots stroked on a scarlet or azure neodymium ingot make two magnets
+     (`tfmg/recipe/crafting/materials/magnet_lodestone.json`). The Magnetic Caves (Act 2) are the pack's lodestone:
+     touching iron to a natural magnet is the oldest way magnets were made, and the ingot is in hand before Act 3.
+   - **Act 7:** a nickel and an iron ingot make four (`magnet_nickel.json`): no lodestone trip and twice the yield.
+   - The alternator and the electric motor take two magnets for their poles again, in place of two of the four copper
+     field-coil spools. Ledger rows (materials, create-power), role rows (neodymium, nickel) and the map follow.
+     Nickel still owns magnets from Act 7; neodymium is the early lodestone and Alex's Caves' own polarity.
+2. **#3416 / #2482, the gear cap (Ian's):** "You can stay over the material limit". Five gear materials per act is a
+   target, not a rule: `check_ladder.py` prints an act over it as a warning and `ladder.md` marks it "(over)"; it never
+   fails. The proposed cuts and moves are dropped: forgotten metal (its Homeground stays; utherium's Rotbane is
+   back to `#undergarden:rotspawn`), queen's slime and cinderslime, fiery, ichor slime (a head again), shadow silk,
+   dragon bone and dragon scale (back at Act 5), terrasteel and elementium (back in Fight 6).
+   Of the nine moved to their own pillars, the moves kept are those whose verb is neither a blow nor a guard:
+   steeleaf's Harvest (Settle 4), abyssal amethyst's sight (Explore 4), manasteel's mana (Magic 4), cinderite's
+   Slagcutter (Make 5), zanite's Cling (Move 5), sculk bone's Echolocation (Explore 6), soul crystal's Soulbound
+   (Survive 6). Back in Fight: sea serpent scale (armour plating, Act 5) and corrodent teeth (Burrowing rides on an
+   arrowhead, a weapon part, Act 6). Acts 4, 5 and 6 now stand at 6, 11 and 9 gear materials.

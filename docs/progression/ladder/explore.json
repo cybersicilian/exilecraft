@@ -106,19 +106,17 @@
       "notes": "Place: the Outwash Plain (Hardlands, #1663), docs/biomes.md, #2289.",
       "also": [
         {
-          "verb": "Sense and open the dark: a sculk bone helmet lights moving creatures within 16 blocks (Echolocation), and corrodent teeth make arrows bore through stone (Burrowing).",
+          "verb": "Sense the dark: a sculk bone helmet lights moving creatures within 16 blocks (Echolocation).",
           "materials": [
-            "sculk bone",
-            "corrodent teeth"
+            "sculk bone"
           ],
-          "gate": "the Otherside and the Forlorn Hollows; the Tinker's worktable",
+          "gate": "the Otherside; the Tinker's worktable",
           "by": [
             "exile_tinkers:modifiers",
-            "alexscaves:creatures",
             "deeperdarker:otherside"
           ],
           "status": "built",
-          "notes": "Moved from Fight 6 by #2482's gear cap: a sense and a digging verb."
+          "notes": "Moved from Fight 6 by #2482's gear cap: a sense, not a blow or a guard. Kept on Ian's 2026-12-12 note."
         }
       ]
     },

@@ -157,7 +157,7 @@
       }
     },
     "4": {
-      "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes the Undergarden's creatures, and an ironwood handle shares its durability with the other tools you carry.",
+      "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes the Undergarden's creatures, an ironwood handle shares its durability with the other tools you carry, and ichor slime heads run on overslime (Godspeed) with arrowheads that Rebound and Bounce.",
       "materials": [
         "steel",
         "scorchsteel",
@@ -177,7 +177,7 @@
         "tconstruct:slime_islands"
       ],
       "status": "built",
-      "notes": "Gear cap (#2482): steel and ironwood climb, three sidegrades. Moved to their own pillars: steeleaf's Harvest (Settle 4), abyssal amethyst's sight (Explore 4), manasteel (Magic 4). Ichor slime is the force modifiers' reagent only (default, DESIGN-CALLS). Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act.",
+      "notes": "Gear cap (#2482, a target since Ian's 2026-12-12 note \"You can stay over the material limit\"): steel and ironwood climb, four sidegrades (over the target). Moved to their own pillars, each on a role of its own: steeleaf's Harvest (Settle 4), abyssal amethyst's sight (Explore 4), manasteel (Magic 4). Ichor slime, from the blood slime island on the Nether ceiling, is Tinkers' own: Godspeed, Rebound and Bounce (C3), and the force modifiers' reagent. Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act.",
       "gear": {
         "climb": {
           "head": "steel",
@@ -186,24 +186,30 @@
         "sidegrades": [
           "scorchsteel",
           "froststeel",
-          "utherium"
+          "utherium",
+          "ichor slime"
         ],
         "parts": {
-          "obsidian": "trim: the obsidian-faced shield's facing",
-          "ichor slime": "reagent: Tinkers' force modifiers"
+          "obsidian": "trim: the obsidian-faced shield's facing"
         }
       }
     },
     "5": {
-      "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, and hepatizon plate hardens after each hit it takes. Netherite is an upgrade, never a tier.",
+      "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, and sea serpent scale plating breathes and swims in the deep. Netherite is an upgrade, never a tier.",
       "materials": [
         "cobalt",
         "manyullyn",
         "knightmetal",
         "hepatizon",
+        "forgotten metal",
+        "queen's slime",
+        "fiery",
         "netherite",
         "skyroot",
-        "nethersteel"
+        "nethersteel",
+        "dragon bone",
+        "dragon scale",
+        "sea serpent scale"
       ],
       "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
       "by": [
@@ -217,7 +223,7 @@
         "createbigcannons:artillery"
       ],
       "status": "built",
-      "notes": "Gear cap (#2482): cobalt, hepatizon and skyroot climb, two sidegrades. Moved to their own pillars: cinderite's Slagcutter (Make 5), zanite's Cling and sea serpent scale's swimming (Move 5). Defaults (DESIGN-CALLS): forgotten metal folds into utherium, queen's slime and fiery are cut, dragon bone and scale open at Act 8. Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404). Nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543.",
+      "notes": "Gear cap (#2482, a target since Ian's 2026-12-12 note \"You can stay over the material limit\"): cobalt, hepatizon and skyroot climb, eight sidegrades (over the target). Moved to their own pillars, each on a role of its own: cinderite's Slagcutter (Make 5) and zanite's Cling (Move 5). Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404). Queen's slime and cinderslime are C3's overslime variants; dragon bone, dragon scale and sea serpent scale are #2496. Nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543.",
       "also": [
         {
           "verb": "Keep the proof: pyrium, found only in the Echo of Tyros's citadel vault and his drops, is cast into his statue and the disc \"Flame Still Burns\". It makes no gear.",
@@ -239,7 +245,13 @@
         },
         "sidegrades": [
           "manyullyn",
-          "knightmetal"
+          "knightmetal",
+          "forgotten metal",
+          "queen's slime",
+          "fiery",
+          "dragon bone",
+          "dragon scale",
+          "sea serpent scale"
         ],
         "parts": {
           "netherite": "upgrade: the Tinkers netherite modifier, never a head or armour (C7)",
@@ -249,17 +261,20 @@
       }
     },
     "6": {
-      "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite heads throw a foe skyward, resonarium plating takes the Warden's sonic boom down a fifth per piece, and the Dread Lich's gravewax and the Dread Queen's dreadvelvet come from their fights.",
+      "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite heads throw a foe skyward, resonarium plating takes the Warden's sonic boom down a fifth per piece, and the Dread Lich's gravewax and the Dread Queen's dreadvelvet come from their fights; terrasteel and elementium come from the elven tier.",
       "materials": [
         "echo shard",
         "gravitite",
         "resonarium",
         "gravewax",
-        "dreadvelvet"
+        "dreadvelvet",
+        "terrasteel",
+        "elementium"
       ],
       "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
       "by": [
         "minecraft:bosses",
+        "botania:elven",
         "aether:materials",
         "tconstruct:modifiers",
         "exile_tinkers:modifiers",
@@ -267,7 +282,7 @@
       ],
       "status": "built",
       "issue": "#2536",
-      "notes": "Gear cap (#2482): gravitite and resonarium climb, three sidegrades. Moved to their own pillars: terrasteel and elementium (Magic 6, default), sculk bone's Echolocation and corrodent teeth's Burrowing (Explore 6), soul crystal's Soulbound (Survive 6). Shadow silk is cut (default). The Warden's rework is #562; the Sculk tine trophy #543. Gravewax and dreadvelvet are #2536 and #2537.",
+      "notes": "Gear cap (#2482, a target since Ian's 2026-12-12 note): gravitite and resonarium climb, seven sidegrades (over the target). Moved to their own pillars, each on a role of its own: sculk bone's Echolocation (Explore 6) and soul crystal's Soulbound (Survive 6). Built beside it: gravitite's Uplift, terrasteel's Terra Beam and elementium's Pixie Kin (#633, #766). The Warden's rework is #562; the Sculk tine trophy #543. Gravewax and dreadvelvet are #2536 and #2537.",
       "gear": {
         "climb": {
           "head": "gravitite",
@@ -276,10 +291,31 @@
         "sidegrades": [
           "echo shard",
           "gravewax",
-          "dreadvelvet"
+          "dreadvelvet",
+          "terrasteel",
+          "elementium",
+          "shadow silk",
+          "corrodent teeth"
         ],
         "parts": {}
-      }
+      },
+      "also": [
+        {
+          "verb": "Fit out for the dark below: shadow silk armour shrouds you from mobs in the dark (Shrouded), and corrodent teeth make arrows bore through stone (Burrowing).",
+          "materials": [
+            "shadow silk",
+            "corrodent teeth"
+          ],
+          "gate": "the Forlorn Hollows; the Tinker's worktable; Tailoring 38 for shadow silk",
+          "by": [
+            "exile_tinkers:modifiers",
+            "tconstruct:modifiers",
+            "alexscaves:creatures"
+          ],
+          "status": "built",
+          "notes": "Back from #2482's proposed cut and move (Ian, 2026-12-12: the cap is a target): shadow silk is armour, and Burrowing rides on an arrowhead, a weapon part."
+        }
+      ]
     },
     "7": {
       "verb": "Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering.",
@@ -335,20 +371,6 @@
             "tconstruct:tools"
           ],
           "status": "built"
-        },
-        {
-          "verb": "Hunt the dragon: dragon bone heads strike dragons harder (Dragonbane, the Ender Dragon among them), and dragon scale plating turns fire and magic aside (Dragonhide).",
-          "materials": [
-            "dragon bone",
-            "dragon scale"
-          ],
-          "gate": "an Ice and Fire dragon's bones and scales, worked after the Ender Dragon",
-          "by": [
-            "tconstruct:tools"
-          ],
-          "status": "wired",
-          "issue": "#2496",
-          "notes": "Opened at Act 5 until #2482's cap moved them here (default, DESIGN-CALLS); the in-game gate is #2496."
         }
       ],
       "gear": {
@@ -356,9 +378,7 @@
           "head": "enderite"
         },
         "sidegrades": [
-          "ender slime",
-          "dragon bone",
-          "dragon scale"
+          "ender slime"
         ],
         "parts": {}
       }

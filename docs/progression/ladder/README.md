@@ -68,7 +68,8 @@ is checked: every cell is filled, every material is used for its role somewhere 
 5. `designed`, `wired` and `hole` cells name an issue.
 6. The gear cap (Ian, 2026-12-11, #2482: "up to 5 materials per act - 3 different sidegrades (at a maximum) and a
    progression of 3 types of materials"): each Fight cell has at most five gear materials, a climb of at most one per
-   type (head, plate, handle) and at most three sidegrades. A material past the cap moves to the pillar its verb
-   belongs to, merges with the one it repeats, or is cut; it is never kept by renaming it a part.
+   type (head, plate, handle) and at most three sidegrades. A target, not a hard rule (Ian, 2026-12-12: "You can stay
+   over the material limit"): an act over it prints a warning and shows "(over)" in ladder.md, and never fails. A
+   material whose verb is not a blow or a guard belongs in its own pillar; nothing is kept by renaming it a part.
 
 The report (`../ladder.md`) shows the grid by status, the gear per act, the materials per act, and each pillar's cells in full.

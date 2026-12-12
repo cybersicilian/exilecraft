@@ -63266,10 +63266,6 @@
       "required": false
     },
     {
-      "id": "tfmg:magnet",
-      "required": false
-    },
-    {
       "id": "tfmg:magnetic_alloy_ingot",
       "required": false
     },

@@ -169,21 +169,7 @@
         "apothic_enchanting:enchanting"
       ],
       "status": "built",
-      "notes": "Beside it: the elven tier on the apparatus (botania:elven), blood altar tier 3, Goety's storm and sky foci. The Lodestone staff waits on #736.",
-      "also": [
-        {
-          "verb": "Carry the elven metals: a full terrasteel swing sends the Terra Blade's beam (Terra Beam), and elementium raises the pixie chance (Pixie Kin); manasteel (Act 4) pays its wear from carried mana.",
-          "materials": [
-            "terrasteel"
-          ],
-          "gate": "Botania's elven gateway",
-          "by": [
-            "botania:elven"
-          ],
-          "status": "built",
-          "notes": "Moved from Fight 6 by #2482's gear cap (default, DESIGN-CALLS): Botania's metals are the mana line's gear. Terrasteel names the role row for all three."
-        }
-      ]
+      "notes": "Beside it: the elven tier on the apparatus (botania:elven), blood altar tier 3, Goety's storm and sky foci. The Lodestone staff waits on #736."
     },
     "7": {
       "verb": "Store Resonance in crystal: a Create spout fills certus with Liquid Resonance, and charged certus is legendary ink, the blood altar's fourth tier, the Sorcerer Blaze Burner's Source engine and the Resonance Coil's charge.",
