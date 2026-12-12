@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**1056 of 1194 perks live (88%), 138 waiting.**
+**1091 of 1194 perks live (91%), 103 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -30,9 +30,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | gunsmithing | 15 | 15 | 15 |
 | make | smithing | 21 | 21 | 21 |
 | make | tailoring | 15 | 15 | 15 |
-| odd | forgery | 0 | 5 | 5 |
-| odd | freeloading | 0 | 5 | 5 |
-| odd | highway_robbery | 0 | 5 | 5 |
 | odd | logistics | 0 | 5 | 5 |
 | odd | middle_management | 0 | 5 | 5 |
 | odd | photography | 0 | 5 | 5 |
@@ -42,11 +39,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | teaching | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | gardening | 1 | 5 | 5 |
-| odd | getting_lost | 1 | 5 | 5 |
-| odd | gift_giving | 1 | 5 | 5 |
-| odd | hitchhiking | 1 | 5 | 5 |
-| odd | hosting | 1 | 5 | 5 |
 | odd | hydrology | 1 | 5 | 5 |
 | odd | improvised_weapons | 1 | 5 | 5 |
 | odd | preserving | 1 | 5 | 5 |
@@ -98,15 +90,23 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | fencing | 5 | 5 | 5 |
 | odd | fermentation | 5 | 5 | 5 |
 | odd | firemaking | 5 | 5 | 5 |
+| odd | forgery | 5 | 5 | 5 |
+| odd | freeloading | 5 | 5 | 5 |
+| odd | gardening | 5 | 5 | 5 |
 | odd | getting_ambushed | 5 | 5 | 5 |
+| odd | getting_lost | 5 | 5 | 5 |
+| odd | gift_giving | 5 | 5 | 5 |
 | odd | gliding | 5 | 5 | 5 |
 | odd | gossip | 5 | 5 | 5 |
 | odd | grave_robbing | 5 | 5 | 5 |
 | odd | grounding | 5 | 5 | 5 |
 | odd | hats | 5 | 5 | 5 |
 | odd | helm | 5 | 5 | 5 |
+| odd | highway_robbery | 5 | 5 | 5 |
 | odd | history | 5 | 5 | 5 |
+| odd | hitchhiking | 5 | 5 | 5 |
 | odd | hoarding | 5 | 5 | 5 |
+| odd | hosting | 5 | 5 | 5 |
 | odd | hugging | 5 | 5 | 5 |
 | odd | improvised_armour | 5 | 5 | 5 |
 | odd | insomnia | 5 | 5 | 5 |

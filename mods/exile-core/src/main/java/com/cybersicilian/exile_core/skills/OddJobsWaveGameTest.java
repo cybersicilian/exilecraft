@@ -73,6 +73,12 @@ public final class OddJobsWaveGameTest {
         OddJobsWaveSixPerks.bakeFileInCake(cake);
         h.assertTrue(OddJobsWaveSixPerks.hasFileInCake(cake), "File in a Cake marker sticks");
         h.assertTrue(OddJobsWaveSixPerks.isDisguiseHead(new ItemStack(Items.ZOMBIE_HEAD)), "Zombie head counts as a disguise head");
+        ItemStack writ = new ItemStack(Items.PAPER);
+        OddJobsWaveSevenPerks.forgePaper(writ, true, true);
+        h.assertTrue(OddJobsWaveSevenPerks.isForged(writ), "Forged trade writ marker sticks");
+        ItemStack gift = new ItemStack(Items.BREAD);
+        OddJobsWaveSevenPerks.wrapGift(gift, "Maren", true, true);
+        h.assertTrue(OddJobsWaveSevenPerks.isGiftWrapped(gift), "Wrapped gift marker sticks");
         h.succeed();
     }
 }
