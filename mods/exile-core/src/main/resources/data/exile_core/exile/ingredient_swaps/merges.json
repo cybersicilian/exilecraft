@@ -7,6 +7,18 @@
     "trailandtales_delight:cherry_cheese_slice": "expandeddelight:cheese_slice",
     "trailandtales_delight:pottery_bowl": "minecraft:bowl",
     "twilightforest:maze_slime_ball": "minecraft:slime_ball",
-    "twilightforest:blueberry": "fruitsdelight:blueberry"
+    "twilightforest:blueberry": "fruitsdelight:blueberry",
+    "fossilslegacy:jade": "goety:jade",
+    "fossilslegacy:nautilus_shell": "minecraft:nautilus_shell",
+    "farm_and_charm:flour": "create:wheat_flour",
+    "farm_and_charm:onion": "farmersdelight:onion",
+    "farm_and_charm:tomato": "farmersdelight:tomato",
+    "culturaldelights:corn_kernels": "farm_and_charm:kernels",
+    "garnished:apple_cider": "farmersdelight:apple_cider",
+    "herbalbrews:coffee": "createcafe:iced_coffee",
+    "cgs:steel_nugget": "#c:nuggets/steel",
+    "terramity:stone_tiles": "supplementaries:stone_tile",
+    "terramity:stone_tile_slab": "supplementaries:stone_tile_slab",
+    "terramity:stone_tile_stairs": "supplementaries:stone_tile_stairs"
   }
 }

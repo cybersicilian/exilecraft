@@ -819,6 +819,8 @@ fossilslegacy,fossilslegacy:deepslate_fossil_ore,Deepslate Fossil Ore,item,2,"Ba
 fossilslegacy,fossilslegacy:permafrost,Permafrost,item,5,Tusk Steppe and Polygon Tundra permafrost (Hardlands),,,,keep,none,,Frozen remains: Ice Age DNA; Legacy's biome modifier narrowed to the Tusk Steppe (#2531) and the Polygon Tundra (#1663)
 fossilslegacy,fossilslegacy:relic_scrap,Relic Scrap,item,2,Brushed or dug from fossil beds,,,,keep,none,,To join vanilla brushing loot (#2531 remainder)
 fossilslegacy,fossilslegacy:stone_tablet,Stone Tablet,item,2,Brushed or dug from fossil beds,,,,keep,none,,Decor; to join vanilla brushing loot (#2531 remainder)
+fossilslegacy,fossilslegacy:jade,Jade (Legacy),item,5,Merged into goety:jade,,,,merge,datapack,goety:jade,"Rule 1 (#3345): merged into goety:jade (#c:gems/jade)"
+fossilslegacy,fossilslegacy:nautilus_shell,Nautilus Shell (Legacy),item,3,Merged into minecraft:nautilus_shell,,,,merge,datapack,minecraft:nautilus_shell,"Rule 1 (#3345): merged into minecraft:nautilus_shell; nautilus loot table overridden"
 fossilslegacy,fossilslegacy:dodo_dna,,item,-,Never made: Spawn's wild dodo is the one dodo,,,,cut,datapack,mob:spawn:dodo,Merge (rule 9): the replacement already lives in the world
 fossilslegacy,fossilslegacy:dodo_egg,,item,-,Never made: Spawn's wild dodo is the one dodo,,,,cut,datapack,mob:spawn:dodo,Merge (rule 9): the replacement already lives in the world
 fossilslegacy,fossilslegacy:incubated_dodo_egg,,item,-,Never made: Spawn's wild dodo is the one dodo,,,,cut,datapack,mob:spawn:dodo,Merge (rule 9): the replacement already lives in the world

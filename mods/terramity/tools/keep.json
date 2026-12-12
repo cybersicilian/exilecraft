@@ -166,7 +166,8 @@
   "_doc_owned": "owned: resource paths (prefix match) the port no longer writes or deletes, because another tool or a person keeps them: chest loot is rebuilt by tools/progression/structure_loot.py, and redrawn sprites follow docs/sprite-style.md.",
   "owned": [
     "data/terramity/loot_table/chests/",
-    "assets/terramity/textures/item/grateitem.png"
+    "assets/terramity/textures/item/grateitem.png",
+    "assets/terramity/textures/item/fairy_dust.png"
   ],
   "mineable": [
     "battery",

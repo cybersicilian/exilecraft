@@ -59,7 +59,7 @@ pyrite,gem,,,sulfide,,6.5,,exile_core:pyrite_cube,
 obsidian,gem,,,mineraloid,,5.5,,minecraft:obsidian minecraft:crying_obsidian,
 moldavite,gem,,,mineraloid,,5.5,,,
 fulgurite,gem,,,mineraloid,,6.5,,immersive_weathering:fulgurite,
-pearl,gem,,,organic,,3,,alexscaves:pearl,
+pearl,gem,,,organic,,3,,alexscaves:pearl crittersandcompanions:pearl,
 amber,gem,,,organic,,2.5,,alexscaves:amber aether:golden_amber,Primordial caves; golden amber in the Aether
 jet,gem,,,organic,,3,,exile_core:rough_jet,
 ammolite,gem,,,organic,,4,,exile_core:fossil,

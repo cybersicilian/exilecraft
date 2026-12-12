@@ -10,6 +10,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -68,6 +69,24 @@ public final class LedgerClient {
         RecipeBook.add(CorePages::write);
         com.cybersicilian.exile_core.compat.jei.JeiHold.init();   // JEI starts when the Craft spreads first want it (#3009)
         NeoForge.EVENT_BUS.addListener(LedgerClient::optionsInBook);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LedgerClient::advancementsInBook);
+    }
+
+    /**
+     * The advancements key (L) and the pause menu's Advancements button open the Ledger at its Advancements page, the
+     * tree drawn in the book (Ian, 2026-12-12: "the advancement view should be reconfigured to be in the journal
+     * completely"). Last in line, so any other mod's replacement tree screen is turned back into the book as well. From
+     * the pause menu the book goes back to it on close.
+     */
+    static void advancementsInBook(ScreenEvent.Opening e) {
+        Screen next = e.getNewScreen();
+        if (!(next instanceof net.minecraft.client.gui.screens.advancements.AdvancementsScreen)
+                && !next.getClass().getName().startsWith("betteradvancements.")) return;
+        if (Minecraft.getInstance().player == null) return;
+        LedgerScreen.lastSpread = LedgerScreen.Spread.TREE;
+        Screen from = e.getCurrentScreen();
+        e.setNewScreen(LedgerScreen.over(from instanceof LedgerScreen l ? l.parent() : from));
+        PacketDistributor.sendToServer(new Ledger.Open());
     }
 
     /**

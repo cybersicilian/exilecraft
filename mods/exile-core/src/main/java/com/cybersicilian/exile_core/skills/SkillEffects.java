@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.UltimineRange;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.SkillActs;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,13 +14,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.BlockItem;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
@@ -50,23 +54,46 @@ public final class SkillEffects {
     public void onIncoming(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         float amount = event.getAmount();
-        if (source.getEntity() instanceof ServerPlayer attacker && attacker != event.getEntity()) {
+        if (source.getEntity() instanceof LivingEntity attacker && attacker != event.getEntity()) {
             // A spell is Channeling's, even one that flies like an arrow; anything else is its weapon class's.
             Skill s = source.is(SPELLS) ? null : CombatEvents.skillFor(source, attacker);
             String stat = source.is(SPELLS) ? "channeling.spell_damage" : s == null ? null : s.id() + ".damage";
             if (stat != null) amount *= (float) (1.0 + ExileSkills.bonus(attacker, stat));
+            if (!event.isCanceled() && amount > 0 && attacker instanceof ServerPlayer p) {
+                float gain = (float) Math.max(0.0, SkillStats.hook(p, SkillStats.STAMINA_ON_HIT));
+                if (gain > 0.0F) Stamina.restore(p, gain);
+            }
         }
         // Summoning: a minion hits harder for its owner, and holds together longer under hits (#744).
         ServerPlayer commander = SkillActs.minionOwner(source.getEntity());
         if (commander != null) amount *= (float) (1.0 + ExileSkills.bonus(commander, "summoning.construct_damage"));
         ServerPlayer keeper = SkillActs.minionOwner(event.getEntity());
         if (keeper != null) amount *= (float) (1.0 - Math.min(0.9, ExileSkills.bonus(keeper, "summoning.construct_hold")));
-        if (event.getEntity() instanceof ServerPlayer victim) {
-            // Armour efficiency: up to +30% of the armour's own share of protection, scaled by how armoured you are.
+        LivingEntity victim = event.getEntity();
+        if (victim != null) {
+            // Armour efficiency: scaled by how armoured the entity is, clamped at 90% mitigation.
             double armor = Math.min(1.0, victim.getArmorValue() / 20.0);
-            amount *= (float) (1.0 - 0.5 * armor * ExileSkills.bonus(victim, "sentinel.armor_efficiency"));
+            amount *= (float) (1.0 - Math.min(0.9, 0.5 * armor * ExileSkills.bonus(victim, "sentinel.armor_efficiency")));
         }
         event.setAmount(amount);
+    }
+
+    @SubscribeEvent
+    public void onBlock(LivingShieldBlockEvent event) {
+        if (event.isCanceled() || !event.getBlocked()) return;
+        if (event.getEntity() instanceof ServerPlayer p) {
+            float gain = (float) Math.max(0.0, SkillStats.hook(p, SkillStats.STAMINA_ON_BLOCK));
+            if (gain > 0.0F) Stamina.restore(p, gain);
+        }
+    }
+
+    @SubscribeEvent
+    public void onKill(LivingDeathEvent event) {
+        if (event.isCanceled() || event.getEntity() == null) return;
+        if (event.getSource().getEntity() instanceof ServerPlayer p && p != event.getEntity()) {
+            float gain = (float) Math.max(0.0, SkillStats.hook(p, SkillStats.STAMINA_ON_KILL));
+            if (gain > 0.0F) Stamina.restore(p, gain);
+        }
     }
 
     @SubscribeEvent

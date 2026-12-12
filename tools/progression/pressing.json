@@ -50,10 +50,12 @@
     "iceandfire:dragonscale_bronze": "cold",
     "iceandfire:sea_serpent_scale_block_bronze": "cold",
     "ars_nouveau:source_gem_block": "hot",
-    "minecraft:lapis_block": "wet"
+    "minecraft:lapis_block": "wet",
+    "chemlib:lithium_metal_block": "cold"
   },
   "_tier_of_why": {
     "ars_nouveau:source_gem_block": "Ars uses the block at Act 3 (redstone relay), before blaze cakes",
-    "minecraft:lapis_block": "lapis is a soft pigment stone used at Act 3: a powder, bound wet"
+    "minecraft:lapis_block": "lapis is a soft pigment stone used at Act 3: a powder, bound wet",
+    "chemlib:lithium_metal_block": "soft alkali metal pressed cold in a basin (#3345)"
   }
 }

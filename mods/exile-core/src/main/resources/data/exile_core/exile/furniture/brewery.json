@@ -51,7 +51,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "brewery:patterned_carpet_block": {
     "category": "rug",

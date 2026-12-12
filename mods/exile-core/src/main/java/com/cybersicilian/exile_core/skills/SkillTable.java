@@ -94,6 +94,14 @@ public final class SkillTable {
                 .map(d -> d.bonuses().getOrDefault(stat, 0.0)).orElse(0.0);
     }
 
+    /** Human-readable fallback label for a skill stat from the skill table. */
+    public static String bonusText(String stat) {
+        int dot = stat.indexOf('.');
+        if (dot < 0) return stat;
+        return Skill.byId(stat.substring(0, dot)).flatMap(SkillTable::def)
+                .map(d -> d.bonusText().getOrDefault(stat, stat)).orElse(stat);
+    }
+
     /**
      * A skill's name: its lang key {@code exile_core.skill.<id>}, falling back to the id in title case, so a data skill
      * (a niche one) reads well before it has a lang line.

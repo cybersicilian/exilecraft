@@ -151,6 +151,18 @@
                 "flawless": 0.05,
                 "perfect": 0.07
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_hook.adrenaline_rate",
+            "gem_class": "apotheosis:leggings",
+            "operation": "add_value",
+            "values": {
+                "flawed": 0.1,
+                "normal": 0.13,
+                "flawless": 0.16,
+                "perfect": 0.2
+            }
         }
     ]
 }

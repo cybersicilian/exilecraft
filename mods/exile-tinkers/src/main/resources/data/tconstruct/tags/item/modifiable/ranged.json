@@ -1,5 +1,8 @@
 {
   "values": [
+    "#tconstruct:modifiable/ranged/longbows",
+    "#tconstruct:modifiable/ranged/crossbows",
+    "#tconstruct:modifiable/ranged/small",
     "exile_tinkers:sling",
     "exile_tinkers:tide_trident",
     {

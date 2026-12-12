@@ -180,6 +180,7 @@ alexscaves,alexscaves:*pearl*,Pearl and pearl block,block,4,"the Abyssal Chasm, 
 alexscaves,alexscaves:depth_glass,Depth glass,block,4,"the Abyssal Chasm, under deep ocean (Act 4)",,,,keep,none,,clearer underwater: the submarine's windows
 alexscaves,alexscaves:bioluminescent_*,Bioluminescent torches,block,4,"the Abyssal Chasm, under deep ocean (Act 4)",,,,keep,none,,light that works underwater
 alexscaves,alexscaves:*guano*,Guano and guanostone palette,block,6,the Forlorn Hollows (Act 6); pieces at the station,exile:masonry_table,construction,38,keep,none,,
+alexscaves,alexscaves:guano,Guano,item,0,Composted waste or bat guano (Act 0 lab saltpeter input),,,,keep,none,,Explicit Act 0 row below alexscaves:*guano* so saltpeter_from_guano sits cleanly in the early lab ladder,
 alexscaves,alexscaves:*coprolith*,Coprolith palette,block,6,the Forlorn Hollows (Act 6); pieces at the station,exile:masonry_table,construction,38,keep,none,,
 alexscaves,alexscaves:*thornwood*,Thornwood set,block,6,the Forlorn Hollows (Act 6); pieces at the station,exile:carpentry_bench,construction,38,keep,none,,Every Compat completes the set
 alexscaves,alexscaves:*underweed,Underweed,block,6,the Forlorn Hollows (Act 6),,,,keep,none,,

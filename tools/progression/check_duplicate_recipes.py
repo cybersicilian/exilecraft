@@ -42,7 +42,8 @@ OUR_ROOTS = sorted(set(glob.glob(os.path.join(REPO, "mods/*/src/*/resources/data
                    | set(glob.glob(os.path.join(REPO, "datapacks/*/data"))))
 # Types worked somewhere other than the crafting table, though their JSON carries a pattern and key.
 NOT_GRID = {"create:mechanical_crafting", "create_jetpack:copy_components_mechanical_crafting",
-            "alloyed:forging_shaped", "twilightforest:uncrafting", "farm_and_charm:crafting_bowl"}
+            "alloyed:forging_shaped", "twilightforest:uncrafting", "farm_and_charm:crafting_bowl",
+            "chipped:workbench"}
 NO_MIRROR = {"cucumber:shaped_no_mirror"}  # shaped types matched only as drawn
 COOKING = {"minecraft:smelting", "minecraft:blasting", "minecraft:smoking", "minecraft:campfire_cooking"}
 OURS_NS = ("exile",)
@@ -252,6 +253,8 @@ def read(rid, r, tags, origin, world):
             cells = [c for row in grid for c in row if c is not None]
         elif "ingredients" in r:
             grid, cells = None, [ingredient(x, tags) for x in r["ingredients"]]
+            if r.get("catalyst"):
+                cells.append(ingredient(r["catalyst"], tags))
         else:
             grid, cells = None, [ingredient(r.get("ingredient"), tags)]
     except (TypeError, AttributeError, KeyError):
@@ -265,7 +268,7 @@ def read(rid, r, tags, origin, world):
     rec.unified = u_out != out or u_cells != cells
     rec.mirrors = r.get("type") not in NO_MIRROR
     if st == "grid":
-        ring = max(len(grid), len(grid[0])) if grid else next(s for s in range(1, 7) if s * s >= len(cells))
+        ring = max(len(grid), len(grid[0])) if grid else next((s for s in range(1, 7) if s * s >= len(cells)), 6)
         rec.where = stations.assign(rid, u_out, ring)[0]
     ns, out_ns = rid.split(":")[0], out.split(":")[0]
     ours = bool(rec.origin)

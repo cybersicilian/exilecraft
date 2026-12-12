@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.FlatBonus;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 
 /**
  * The skills API every system and mod reads: levels, flat bonuses, perks, feats. Writing XP goes only through
@@ -19,16 +21,31 @@ public final class ExileSkills {
     /** Bonus levels from gear in a skill: they feed its flat bonus only, never perks, gates or XP. */
     public static int bonusLevels(ServerPlayer p, Skill s) { return SkillLevels.of(p, s); }
 
+    /** Bonus levels on any living entity (players, mounts, mobs, Apothic elites). */
+    public static int bonusLevels(LivingEntity e, Skill s) { return e == null || s == null ? 0 : SkillLevels.of(e, s); }
+
     /**
      * A flat bonus, e.g. {@code bonus(p, "mining.dig_speed")} is 0.5 at Mining 99 (+50%). The level sets it, plus any
-     * bonus levels the player's gear gives ({@link SkillLevels}), which carry it on past the 99 figure. Stats are
-     * listed in each skill's table file.
+     * bonus levels the player's gear gives ({@link SkillLevels}), plus direct skill-stat modifiers ({@link SkillStats}).
      */
     public static double bonus(ServerPlayer p, String stat) {
+        return bonus((LivingEntity) p, stat);
+    }
+
+    /** A flat bonus on any living entity: players read trained level + bonus levels + stat; mobs read bonus levels + stat. */
+    public static double bonus(LivingEntity e, String stat) {
+        if (e == null || stat == null) return 0.0;
         int dot = stat.indexOf('.');
         Skill s = dot < 0 ? null : Skill.byId(stat.substring(0, dot)).orElse(null);
-        if (s == null) return 0;
-        return SkillTable.at99(stat) * progress(p).flatBonusScale(s, SkillLevels.of(p, s));
+        if (s == null) return 0.0;
+        double fromLevel = 0.0;
+        if (e instanceof ServerPlayer p) {
+            fromLevel = SkillTable.at99(stat) * progress(p).flatBonusScale(s, SkillLevels.of(p, s));
+        } else {
+            int bonusLevels = SkillLevels.of(e, s);
+            if (bonusLevels > 0) fromLevel = SkillTable.at99(stat) * FlatBonus.scale(1, bonusLevels);
+        }
+        return Math.max(0.0, fromLevel + SkillStats.stat(e, stat));
     }
 
     /** Whether the player has taken a perk node, e.g. "mining.tap_test" (kept from a level-up draft). */

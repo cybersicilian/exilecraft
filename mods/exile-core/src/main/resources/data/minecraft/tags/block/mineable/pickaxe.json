@@ -52,6 +52,8 @@
     "exile_core:pyrrhium_coil",
     "exile_core:loader_bucket",
     "exile_core:excavator_bucket",
-    "exile_core:dump_bed"
+    "exile_core:dump_bed",
+    "exile_core:verdigris_alloy_block",
+    "exile_core:starsteel_block"
   ]
 }

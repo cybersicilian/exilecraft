@@ -327,73 +327,73 @@
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:crimson_full_drawers_2": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:crimson_full_drawers_4": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:crimson_half_drawers_1": {
     "category": "storage",
     "value": 1,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:crimson_half_drawers_2": {
     "category": "storage",
     "value": 1,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:crimson_half_drawers_4": {
     "category": "storage",
     "value": 1,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:warped_full_drawers_1": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:warped_full_drawers_2": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:warped_full_drawers_4": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:warped_half_drawers_1": {
     "category": "storage",
     "value": 1,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:warped_half_drawers_2": {
     "category": "storage",
     "value": 1,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:warped_half_drawers_4": {
     "category": "storage",
     "value": 1,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "storagedrawers:compacting_drawers_2": {
     "category": "storage",

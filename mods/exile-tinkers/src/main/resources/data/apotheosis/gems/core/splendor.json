@@ -40,6 +40,20 @@
                 "flawless": 3.0,
                 "perfect": 4.0
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.mining",
+            "gem_class": "apotheosis:breaker",
+            "operation": "add_value",
+            "values": {
+                "cracked": 1,
+                "chipped": 2,
+                "flawed": 2,
+                "normal": 3,
+                "flawless": 4,
+                "perfect": 4
+            }
         }
     ]
 }

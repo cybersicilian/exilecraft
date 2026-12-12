@@ -90,7 +90,9 @@ public final class Adrenaline {
         if (!on) {
             level = 0.0F;
         } else if (nearBoss(player)) {
-            level = Math.min(1.0F, level + FILL * (quickFill.test(player) ? 2 : 1));
+            float rate = (float) (1.0 + Math.max(0.0,
+                    com.cybersicilian.exile_core.skills.SkillStats.hook(player, com.cybersicilian.exile_core.skills.SkillStats.ADRENALINE_RATE)));
+            level = Math.min(1.0F, level + FILL * rate * (quickFill.test(player) ? 2 : 1));
         } else {
             level = Math.max(0.0F, level - DRAIN);
         }

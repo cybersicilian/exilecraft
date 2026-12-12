@@ -27,18 +27,42 @@ OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/tags/entity_typ
 # Boss parts and summons that carry a role for budgets but are never met on their own.
 SKIP = {"exile_frontier:orrery_planet", "exile_frontier:tolling_bell", "exile_frontier:shardling"}
 GONE = {"ars_nouveau"}  # removed from the pack (pack/ROSTER.md)
+# Non-boss pack monsters outside mob_roles.json that should still be eligible as Apothic elites (#3425).
+EXTRA_HOSTS = (
+    "exile_frontier:amp_eel",
+    "exile_frontier:surveyor",
+    "exile_frontier:arc_stalker",
+    "exile_frontier:spire_raider",
+    "exile_frontier:sparkcur",
+    "exile_frontier:stormhound",
+    "exile_frontier:coilgnaw",
+    "exile_frontier:glint_hunter",
+    "exile_frontier:mirror_raider",
+    "exile_frontier:kiln_stalker",
+    "exile_frontier:slag_raider",
+    "exile_frontier:pendulum_stalker",
+    "exile_frontier:gear_raider",
+    "exile_wilderness:larvikite_elemental",
+    "exile_wilderness:larvikite_golem",
+    "exile_wilderness:hoplite",
+    "exile_wilderness:gorgon",
+    "exile_legends:magpie",
+    "exile_legends:former_self",
+    "exile_scp:stalker",
+)
 
 
 def hosts():
     roles = json.loads(ROLES.read_text())["roles"]
-    out = []
+    seen = set()
     for mob, row in sorted(roles.items()):
         role = row if isinstance(row, str) else row.get("role")
         ns = mob.split(":")[0]
         if ns == "minecraft" or ns in GONE or mob in SKIP or role == "swarm":
             continue
-        out.append({"id": mob, "required": False})
-    return out
+        seen.add(mob)
+    seen.update(EXTRA_HOSTS)
+    return [{"id": mob, "required": False} for mob in sorted(seen)]
 
 
 def main():

@@ -116,16 +116,6 @@
     "group": "cooked",
     "variety": "iced_coffee"
   },
-  "createcafe:vanilla_iced_coffee": {
-    "calories": 150,
-    "carbs": 7,
-    "protein": 1,
-    "fat": 1,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "cooked",
-    "variety": "iced_coffee"
-  },
   "createcafe:apple_milk_tea": {
     "calories": 350,
     "carbs": 12,
@@ -380,17 +370,6 @@
     "variety": "milk_tea"
   },
   "createcafe:sweetberry_milk_tea": {
-    "calories": 350,
-    "carbs": 12,
-    "protein": 3,
-    "fat": 3,
-    "vitamins": 5,
-    "tier": "complex",
-    "group": "cooked",
-    "table_effect": "warm_belly",
-    "variety": "milk_tea"
-  },
-  "createcafe:vanilla_milk_tea": {
     "calories": 350,
     "carbs": 12,
     "protein": 3,

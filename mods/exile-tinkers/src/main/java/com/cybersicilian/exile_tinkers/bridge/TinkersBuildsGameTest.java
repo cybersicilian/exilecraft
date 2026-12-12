@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.compat.GoggleSight;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.modifier.GoggleLens;
 import com.cybersicilian.exile_tinkers.modifier.Spectralibur;
+import com.cybersicilian.exile_tinkers.vessel.Vessels;
 import com.mojang.authlib.GameProfile;
 import dev.shadowsoffire.apotheosis.tiers.WorldTier;
 import java.util.List;
@@ -19,6 +20,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Zombie;
@@ -54,6 +56,24 @@ public final class TinkersBuildsGameTest {
         h.assertTrue(ToolStack.from(found).getMaterials().get(0).getId().toString().equals("tconstruct:cobalt"),
                 "of the summit's metal where it bites");
         h.assertTrue(TinkersBuilds.built(found, WorldTier.SUMMIT) == found, "a built tool goes through untouched");
+
+        ItemStack bareBow = new ItemStack(tinkers(h, "longbow"));
+        ItemStack builtBow = TinkersBuilds.built(bareBow, WorldTier.SUMMIT);
+        h.assertFalse(TinkersBuilds.bare(builtBow), "a found longbow is built");
+        h.assertTrue(ToolStack.from(builtBow).getMaterials().get(0).getId().toString().equals("tconstruct:cobalt"),
+                "bow limbs take the summit's metal");
+
+        ItemStack bareWand = new ItemStack(Vessels.WAND.get());
+        bareWand.set(Vessels.FOUND_DECK.get(), Unit.INSTANCE);
+        ItemStack havenWand = TinkersBuilds.built(bareWand, WorldTier.HAVEN);
+        h.assertFalse(TinkersBuilds.bare(havenWand), "a found wand is built");
+        h.assertTrue(havenWand.has(Vessels.FOUND_DECK.get()), "found_deck survives vessel building");
+        h.assertTrue(ToolStack.from(havenWand).getMaterials().get(0).getId().toString().equals("exile_tinkers:starglass"),
+                "haven vessels take starglass");
+
+        ItemStack frontierWand = TinkersBuilds.built(bareWand.copy(), WorldTier.FRONTIER);
+        h.assertTrue(ToolStack.from(frontierWand).getMaterials().get(0).getId().toString().equals("exile_tinkers:shardglass"),
+                "frontier vessels upgrade to shardglass");
         h.succeed();
     }
 

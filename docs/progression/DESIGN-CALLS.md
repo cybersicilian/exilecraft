@@ -13566,3 +13566,22 @@ docs/warfare.md's table:
 - **One-Two Punch:** a bayonet blow makes the gun's rounds hit x1.3 for 3 s.
 - **Turbocharger / Powerful Cooler:** gatling fires a quarter faster; blazegun reloads in 60% of the time (each seats
   on its gun only).
+
+## Apothic skill affixes, socket gems, act-gated traits, and full content integration (#3425, 2026-12-12; default, Ian may overrule)
+
+- **Entity-wide skill attributes & hooks:** All 232 `exile_core:skill_stat.<skill>.<stat>` attributes and 7 `exile_core:skill_hook.<hook>` attributes (`stamina_on_hit`, `stamina_on_block`, `stamina_on_kill`, `adrenaline_rate`, `skill_xp_gain`, `wield_ease`, `reach_ease`) are registered and attached to every `LivingEntity`, feeding `ExileSkills.bonus(LivingEntity, String)`, `Hardiness`, `Affinities`/`Resistances`, `Adrenaline`, `Wielding`, `RecipeSkills`, `ResonanceCosts`, `SkillEffects`, and `Passives.mobOwn`.
+- **224 Apotheosis skill affixes:** Generates 112 `skill_level` affixes (31 core including `chemistry` plus `apotheosis:bow` on `gunnery` & `gunsmithing`, 12 super, 69 practical odd), 105 live `skill_stat` affixes, and 7 `skill_hook` affixes; clears `pending` from wired passives (`arson.firebomb_radius`, `enchanting.cost`, `seed_spitting.spit_range`) and keeps active `plundering.slow_full_sack` in `passives.json`.
+- **Disjoint gem bonuses & offhand/Curios `WornGems`:** All 56 Exile Tinkers gems keep disjoint `extra_bonuses` (13 spell gems keep `type: "resonant"` on `helmet`; 43 combat/hook gems use `accessory`), all 22 Apotheosis gem overrides carry disjoint `skill_level`/`skill_stat`/`skill_hook` bonuses, and `WornGems` reads all `EquipmentSlot.values()` plus `AccessoryPool.worn` (skipping `Wielding.effectsOff`).
+- **Act-gated mob traits & 12 elite templates:** Preserves all 9 traits from #3373 and adds `VENOMOUS` (Act 1), `BULWARK` (Act 4), `RALLYING` (Act 5), `SIPHONING` (Act 7), and `DISPLACING` (Act 8) for 14 total; adds 11 tier-gated elite templates alongside `hardened` and widens `apothic_elite_hosts` to 336 non-boss pack mobs.
+- **Full equipment, vessel, gun, prefab & artefact Apothic coverage:** Populates 415 `categories.json` entries (cutting `tconstruct:vein_hammer` and covering missing `tconstruct`, `TinkersItems.TOOLS`, `Prefabs.TOOLS` & `Prefabs.SETS`, and 132 `ArtefactTable.ENTRIES`), routes `Gunsmith.adapter` stacks to `apotheosis:bow` and any `IModifiable` fallback in `BridgeTables.category`, wires `starglass`/`shardglass` vessels and `Vessels.FOUND_DECK` in `TinkersWares`/`TinkersBuilds` + `gen_apotheosis_loot.py`, and maps `apothic_enchanting:knowledge_of_the_ages` to `tconstruct:luck`.
+
+## Graded storage, the pack's chest, every furnace a multiblock (#3436-#3438, 2026-12-12; Ian's card, rest default)
+
+- **Ian's card:** storage quality gives small size steps plus one trait per grade (Rough draughty, Plain baseline,
+  Fine sealed, Superior faced, Masterwork carried). Steps of 1 slot (basket, sack, crate) or 2 (chest, barrel) are
+  the agent's default.
+- **Ian:** "Chests should have a model, furnaces should be a multiblock, even basic ones." Defaults: pack chest
+  9 slots base at Act 1 with grade-shown fittings; barrel = bulk of one kind; trapped chest = a tripwire-rigged pack
+  chest; pit kiln must sit in a dug pit; ovens and stoves become hearths with a flue; the smoking station needs a hood;
+  Lili's kiln retired into the built kiln; campfire and crucible exempt (Ian may overrule).
+  docs/plans/graded-storage-and-hearths.md.

@@ -65,6 +65,16 @@ class AuditTagsTest(unittest.TestCase):
         a.close(idx)
         self.assertEqual([], a.audit(idx)[0])
 
+    def test_false_sibling_dusts_stay_out(self):
+        idx = index(
+            ["botania:pixie_dust", "iceandfire:pixie_dust", "supplementaries:ash", "iceandfire:ash"],
+            blocks=["iceandfire:ash"],
+            tags={"c:item/dusts/pixie": {"botania:pixie_dust"}, "c:item/dusts/ash": {"supplementaries:ash"}},
+        )
+        gaps = found(idx)
+        self.assertNotIn(("c:item/dusts/pixie", "iceandfire:pixie_dust"), gaps)
+        self.assertNotIn(("c:item/dusts/ash", "iceandfire:ash"), gaps)
+
 
 if __name__ == "__main__":
     unittest.main()

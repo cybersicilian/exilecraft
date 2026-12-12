@@ -129,8 +129,7 @@
     "stat": "arson.firebomb_radius",
     "at99": 0.3,
     "text": "firebomb radius",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "artisan": [
@@ -564,8 +563,7 @@
     "stat": "enchanting.cost",
     "at99": 0.3,
     "text": "less Resonance per enchantment",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    },
    {
     "stat": "enchanting.shelf_power",
@@ -1335,6 +1333,12 @@
     "at99": 0.3,
     "text": "plunder in a store",
     "kind": "custom"
+   },
+   {
+    "stat": "plundering.slow_full_sack",
+    "at99": 0.3,
+    "text": "less slow from a full plunder sack",
+    "kind": "custom"
    }
   ],
   "pottery": [
@@ -1498,8 +1502,7 @@
     "stat": "seed_spitting.spit_range",
     "at99": 0.5,
     "text": "spit range",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "sentinel": [

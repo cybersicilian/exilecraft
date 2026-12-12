@@ -91,6 +91,18 @@
                 "flawless": 0.22,
                 "perfect": 0.28
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.construction",
+            "gem_class": "apotheosis:helmet",
+            "operation": "add_value",
+            "values": {
+                "flawed": 2,
+                "normal": 3,
+                "flawless": 4,
+                "perfect": 4
+            }
         }
     ]
 }

@@ -86,6 +86,20 @@
                 "flawless": 0.18,
                 "perfect": 0.24
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_hook.stamina_on_kill",
+            "gem_class": "apotheosis:boots",
+            "operation": "add_value",
+            "values": {
+                "cracked": 2,
+                "chipped": 3,
+                "flawed": 4,
+                "normal": 6,
+                "flawless": 7,
+                "perfect": 8
+            }
         }
     ]
 }

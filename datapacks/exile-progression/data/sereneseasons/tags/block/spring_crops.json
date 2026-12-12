@@ -248,6 +248,22 @@
     {
       "id": "pamhc2crops:pamsunchokecrop",
       "required": false
+    },
+    {
+      "id": "expandeddelight:asparagus_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:ginger_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:lemongrass_leaf_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:lemongrass_stalk_crop",
+      "required": false
     }
   ]
 }

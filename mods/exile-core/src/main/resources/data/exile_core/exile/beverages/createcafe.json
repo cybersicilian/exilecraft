@@ -54,11 +54,6 @@
     "mb": 250,
     "container": "createcafe:boba_cup"
   },
-  "createcafe:vanilla_milk_tea": {
-    "fluid": "createcafe:vanilla_tea",
-    "mb": 250,
-    "container": "createcafe:boba_cup"
-  },
   "createcafe:watermelon_milk_tea": {
     "fluid": "createcafe:watermelon_tea",
     "mb": 250,

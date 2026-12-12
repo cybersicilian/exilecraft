@@ -765,17 +765,13 @@
     },
     {
       "id": "avaritia_integration:alloy_infinity",
-      "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "act": 10,
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:alloy_neutron",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:alpha_spark",
@@ -913,9 +909,7 @@
     {
       "id": "avaritia_integration:blood_orb_of_armok",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:creative_augment_base",
@@ -926,10 +920,8 @@
     },
     {
       "id": "avaritia_integration:creative_compound",
-      "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "act": 10,
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:creative_compressed_iron",
@@ -969,16 +961,12 @@
     {
       "id": "avaritia_integration:crystal_matrix_bolt",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_capacitor",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_casing",
@@ -997,86 +985,62 @@
     {
       "id": "avaritia_integration:crystal_matrix_dense_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_double_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_dust",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_gear",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_long_rod",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_nugget",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_ring",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_rod",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_screw",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_spring",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:crystal_matrix_wire",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:dense_neutron_collecting_factory",
@@ -1102,9 +1066,7 @@
     {
       "id": "avaritia_integration:efficiency_addon_crystal_matrix",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:efficiency_addon_infinity",
@@ -1158,9 +1120,7 @@
     {
       "id": "avaritia_integration:energy_addon_crystal_matrix",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:energy_addon_infinity",
@@ -1284,23 +1244,17 @@
     {
       "id": "avaritia_integration:infinity_bolt",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_capacitor",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_control_circuit",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_crux",
@@ -1312,51 +1266,37 @@
     {
       "id": "avaritia_integration:infinity_dense_plate",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_double_plate",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_dust",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_energy_tablet",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_gear",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_grinding_ball",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_long_rod",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_mana_pool",
@@ -1389,9 +1329,7 @@
     {
       "id": "avaritia_integration:infinity_plate",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_potato",
@@ -1403,23 +1341,17 @@
     {
       "id": "avaritia_integration:infinity_ring",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_rod",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_screw",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_solar_generator",
@@ -1438,9 +1370,7 @@
     {
       "id": "avaritia_integration:infinity_spring",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_storage_part",
@@ -1452,9 +1382,7 @@
     {
       "id": "avaritia_integration:infinity_wire",
       "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:matrix_mechanical_mixer",
@@ -1568,16 +1496,12 @@
     {
       "id": "avaritia_integration:neutron_bolt",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_capacitor",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_collector",
@@ -1589,51 +1513,37 @@
     {
       "id": "avaritia_integration:neutron_control_circuit",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_dense_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_double_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_dust",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_energy_tablet",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_grinding_ball",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_long_rod",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_mechanical_press",
@@ -1645,30 +1555,22 @@
     {
       "id": "avaritia_integration:neutron_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_ring",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_rod",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_screw",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_solar_generator",
@@ -1687,16 +1589,12 @@
     {
       "id": "avaritia_integration:neutron_spring",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_wire",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:overclocked_neutron_collecting_factory",
@@ -1736,9 +1634,7 @@
     {
       "id": "avaritia_integration:processing_addon_crystal_matrix",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:processing_addon_infinity",
@@ -1799,9 +1695,7 @@
     {
       "id": "avaritia_integration:speed_addon_crystal_matrix",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:speed_addon_infinity",

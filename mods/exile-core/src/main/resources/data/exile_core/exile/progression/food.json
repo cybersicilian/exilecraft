@@ -5376,7 +5376,7 @@
     },
     {
       "id": "displaydelight:bone_broth",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
       "level": 1
@@ -10649,7 +10649,7 @@
     },
     {
       "id": "farmersdelight:bone_broth",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
       "level": 5,
@@ -25742,7 +25742,7 @@
     },
     {
       "id": "minersdelight:bone_broth_cup",
-      "act": 1,
+      "act": 0,
       "change": "merge"
     },
     {

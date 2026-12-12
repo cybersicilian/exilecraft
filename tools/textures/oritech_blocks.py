@@ -184,6 +184,14 @@ def duratium_block() -> Canvas:
     return c
 
 
+def prometheum_block() -> Canvas:
+    label, joint = bands([4, 8, 4], [[11], [3, 12], [7]])
+    c = plate("prometheum", label, joint, clumps(81, [3, 4, 5], [2, 6, 2], grain=2))
+    glint(c, 5, 8, 3, 6)
+    glint(c, 12, 2, 2, 6)
+    return c
+
+
 def silicon_block() -> Canvas:
     label, joint = grid_cells(4)
     face = clumps(61, [3, 4], [6, 4], grain=2)
@@ -463,7 +471,8 @@ def designs(jar: VanillaJar, ramps: Ramps) -> dict[str, Design]:
     out: dict[str, Design] = {
         "steel_block": flat(steel_block), "nickel_block": flat(nickel_block),
         "electrum_block": flat(electrum_block), "platinum_block": flat(platinum_block),
-        "duratium_block": flat(duratium_block), "silicon_block": flat(silicon_block),
+        "duratium_block": flat(duratium_block), "prometheum_block": flat(prometheum_block),
+        "silicon_block": flat(silicon_block),
         "biosteel_block": flat(biosteel_block), "plastic_block_top": flat(plastic_block_top),
         "plastic_block_side": flat(plastic_block_side),
         "raw_nickel_block": flat(lambda: raw_block("nickel", 131, 8)),

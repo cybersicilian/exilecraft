@@ -1,63 +1,964 @@
 {
   "_comment": "Each new gem's socket bonus (#1509), read by tools/progression/gen_gem_data.py, which writes the Apotheosis gem data and checks it. One entry per gem in gems.json with bonus data or hook. class: a key of CLASSES in the generator. type: attribute, multi_attribute, enchantment, mob_effect, resonant (an attribute that counts only in electrum), or an exile_tinkers hook type (#1511). The value at perfect purity is peak (a number), level (an enchantment level), effect {duration, amplifier, cooldown} or flat (the same at every purity); lower purities take the generator's LADDER share of it. Defaults by rule 10, not tuned.",
   "gems": {
-    "padparadscha": {"class": "armor", "type": "mob_effect", "mob_effect": "minecraft:speed", "target": "hurt_self", "effect": {"duration": 100, "amplifier": 1, "cooldown": 400}},
-    "yellow_sapphire": {"class": "melee", "type": "attribute", "attribute": "minecraft:player.sweeping_damage_ratio", "operation": "add_value", "peak": 0.6},
-    "green_sapphire": {"class": "shield", "type": "enchantment", "enchantment": "apothic_enchanting:reflective_defenses", "level": 5},
-    "indigo_sapphire": {"class": "shield", "type": "enchantment", "enchantment": "apothic_enchanting:shield_bash", "level": 4},
-    "violet_sapphire": {"class": "melee", "type": "mob_effect", "mob_effect": "minecraft:levitation", "target": "attack_target", "effect": {"duration": 60, "amplifier": 1, "cooldown": 200}},
-    "white_sapphire": {"class": "boots", "type": "enchantment", "enchantment": "minecraft:frost_walker", "level": 2},
-    "black_star_sapphire": {"class": "armor", "type": "exile_tinkers:sight", "peak": 0.15},
-    "heliodor": {"class": "chestplate", "type": "exile_tinkers:worn_effect", "fields": {"effect": "minecraft:regeneration", "when": "sunlit"}, "amplifier": 1},
-    "morganite": {"class": "tools", "type": "enchantment", "enchantment": "apothic_enchanting:tempting", "level": 1},
-    "red_beryl": {"class": "melee", "type": "attribute", "attribute": "apothic_attributes:overheal", "operation": "add_value", "peak": 0.3},
-    "spessartine": {"class": "armor", "type": "enchantment", "enchantment": "apothic_enchanting:rebounding", "level": 3},
-    "tsavorite": {"class": "tools", "type": "enchantment", "enchantment": "apothic_enchanting:natures_blessing", "level": 3},
-    "demantoid": {"class": "melee", "type": "enchantment", "enchantment": "minecraft:fire_aspect", "level": 3},
-    "amazonite": {"class": "tools", "type": "enchantment", "enchantment": "apothic_enchanting:stable_footing", "level": 1},
-    "fire_agate": {"class": "armor", "type": "attribute", "attribute": "minecraft:generic.burning_time", "operation": "add_multiplied_total", "peak": -0.25},
-    "citrine": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:fire_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "fire"},
-    "snow_quartz": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:ice_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "ice"},
-    "rutilated_quartz": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:lightning_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "lightning"},
-    "amethyst": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:ender_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "ender"},
-    "chrysoprase": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:nature_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "nature"},
-    "bloodstone": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:blood_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "blood"},
-    "rock_crystal": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:holy_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "holy"},
-    "aventurine": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:evocation_spell_power", "operation": "add_multiplied_base", "peak": 0.2, "art": "evocation"},
-    "rose_quartz": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:cast_time_reduction", "operation": "add_multiplied_base", "peak": 0.15, "art": "cast_time"},
-    "smoky_quartz": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:cooldown_reduction", "operation": "add_multiplied_base", "peak": 0.15, "art": "cooldown"},
-    "agate": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:max_mana", "operation": "add_value", "peak": 75, "art": "intelligent"},
-    "jasper": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:spell_resist", "operation": "add_multiplied_base", "peak": 0.15, "art": "spell_resist"},
-    "onyx": {"class": "accessory", "type": "resonant", "attribute": "irons_spellbooks:summon_damage", "operation": "add_multiplied_base", "peak": 0.2, "art": "summoning"},
-    "black_opal": {"class": "melee", "type": "mob_effect", "mob_effect": "apothic_attributes:sundering", "target": "attack_target", "effect": {"duration": 100, "amplifier": 2, "cooldown": 100}},
-    "lonsdaleite": {"class": "weapons", "type": "attribute", "attribute": "apothic_attributes:armor_shred", "operation": "add_value", "peak": 0.35},
-    "moissanite": {"class": "weapons", "type": "attribute", "attribute": "apothic_attributes:prot_shred", "operation": "add_value", "peak": 0.35},
-    "cats_eye": {"class": "helmet", "type": "exile_tinkers:worn_effect", "fields": {"effect": "minecraft:night_vision", "when": "always"}, "flat": 0},
-    "alexandrite": {"class": "chestplate", "type": "exile_tinkers:by_daylight", "fields": {"day": "minecraft:generic.attack_damage", "night": "minecraft:generic.armor", "operation": "add_value"}, "peak": 3},
-    "turquoise": {"class": "leggings", "type": "exile_tinkers:mount_ward", "peak": 0.5},
-    "chrysocolla": {"class": "chestplate", "type": "exile_tinkers:effect_ward", "fields": {"effects": ["minecraft:poison"]}, "peak": 1.0},
-    "rhodochrosite": {"class": "armor", "type": "enchantment", "enchantment": "apothic_enchanting:life_mending", "level": 3},
-    "rhodonite": {"class": "chestplate", "type": "exile_tinkers:aura", "fields": {"effect": "minecraft:regeneration", "targets": "allies", "on_hurt": true, "radius": 8}, "amplifier": 1, "dimensions": ["minecraft:the_nether"]},
-    "celestine": {"class": "boots", "type": "attribute", "attribute": "minecraft:generic.safe_fall_distance", "operation": "add_value", "peak": 8},
-    "selenite": {"class": "helmet", "type": "exile_tinkers:effect_ward", "fields": {"effects": ["minecraft:darkness", "minecraft:blindness", "minecraft:nausea"]}, "peak": 1.0},
-    "pyrite": {"class": "tools", "type": "enchantment", "enchantment": "apothic_enchanting:boon_of_the_earth", "level": 3},
-    "fulgurite": {"class": "melee", "type": "exile_tinkers:storm_call", "peak": 0.5},
-    "pearl": {"class": "helmet", "type": "multi_attribute", "modifiers": [
-      {"attribute": "minecraft:generic.oxygen_bonus", "operation": "add_value", "peak": 3},
-      {"attribute": "minecraft:player.submerged_mining_speed", "operation": "add_value", "peak": 0.8}]},
-    "amber": {"class": "melee", "type": "mob_effect", "mob_effect": "minecraft:slowness", "target": "attack_target", "effect": {"duration": 40, "amplifier": 5, "cooldown": 300}},
-    "jet": {"class": "melee", "type": "mob_effect", "mob_effect": "minecraft:wither", "target": "attack_target", "effect": {"duration": 100, "amplifier": 1, "cooldown": 100}},
-    "ammolite": {"class": "melee", "type": "enchantment", "enchantment": "apothic_enchanting:scavenger", "level": 3},
-    "peridot": {"class": "chestplate", "type": "exile_tinkers:effect_ward", "fields": {"effects": ["minecraft:wither"]}, "peak": 1.0},
-    "spinel": {"class": "melee", "type": "mob_effect", "mob_effect": "apothic_attributes:grievous", "target": "attack_target", "effect": {"duration": 160, "amplifier": 0, "cooldown": 60}},
-    "kunzite": {"class": "chestplate", "type": "exile_tinkers:calm", "flat": 1},
-    "tanzanite": {"class": "leggings", "type": "attribute", "attribute": "minecraft:player.sneaking_speed", "operation": "add_value", "peak": 0.5},
-    "iolite": {"class": "boots", "type": "attribute", "attribute": "minecraft:generic.water_movement_efficiency", "operation": "add_value", "peak": 1.0},
-    "kyanite": {"class": "boots", "type": "attribute", "attribute": "minecraft:generic.jump_strength", "operation": "add_multiplied_base", "peak": 0.3},
-    "fluorite": {"class": "melee", "type": "mob_effect", "mob_effect": "minecraft:glowing", "target": "attack_target", "effect": {"duration": 200, "amplifier": 0, "cooldown": 0}},
-    "charoite": {"class": "helmet", "type": "exile_tinkers:aura", "fields": {"effect": "minecraft:strength", "targets": "tamed", "on_hurt": false, "radius": 12}, "amplifier": 1},
-    "autunite": {"class": "melee", "type": "mob_effect", "mob_effect": "alexscaves:irradiated", "target": "attack_target", "effect": {"duration": 200, "amplifier": 0, "cooldown": 100}, "requires": "alexscaves"},
-    "lapis_lazuli": {"class": "helmet", "type": "exile_tinkers:skill_xp", "peak": 0.25},
-    "painite": {"class": "melee", "type": "attribute", "attribute": "apothic_attributes:current_hp_damage", "operation": "add_value", "peak": 0.12}
+    "padparadscha": {
+      "class": "armor",
+      "type": "mob_effect",
+      "mob_effect": "minecraft:speed",
+      "target": "hurt_self",
+      "effect": {
+        "duration": 100,
+        "amplifier": 1,
+        "cooldown": 400
+      },
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.agility.stamina_cost",
+          "operation": "add_value",
+          "peak": 0.08
+        }
+      ]
+    },
+    "yellow_sapphire": {
+      "class": "melee",
+      "type": "attribute",
+      "attribute": "minecraft:player.sweeping_damage_ratio",
+      "operation": "add_value",
+      "peak": 0.6,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.warrior.attack_speed",
+          "operation": "add_value",
+          "peak": 0.08
+        }
+      ]
+    },
+    "green_sapphire": {
+      "class": "shield",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:reflective_defenses",
+      "level": 5,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_hook.stamina_on_block",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "indigo_sapphire": {
+      "class": "shield",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:shield_bash",
+      "level": 4,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.sentinel",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "violet_sapphire": {
+      "class": "melee",
+      "type": "mob_effect",
+      "mob_effect": "minecraft:levitation",
+      "target": "attack_target",
+      "effect": {
+        "duration": 60,
+        "amplifier": 1,
+        "cooldown": 200
+      },
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.jumping.jump_height",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "white_sapphire": {
+      "class": "boots",
+      "type": "enchantment",
+      "enchantment": "minecraft:frost_walker",
+      "level": 2,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.shivering.chill_gained",
+          "operation": "add_value",
+          "peak": 0.15
+        }
+      ]
+    },
+    "black_star_sapphire": {
+      "class": "armor",
+      "type": "exile_tinkers:sight",
+      "peak": 0.15,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.sneaking.sight_range_hostiles",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "heliodor": {
+      "class": "chestplate",
+      "type": "exile_tinkers:worn_effect",
+      "fields": {
+        "effect": "minecraft:regeneration",
+        "when": "sunlit"
+      },
+      "amplifier": 1,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.recovery.healing",
+          "operation": "add_value",
+          "peak": 0.1
+        }
+      ]
+    },
+    "morganite": {
+      "class": "tools",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:tempting",
+      "level": 1,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.foraging",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "red_beryl": {
+      "class": "melee",
+      "type": "attribute",
+      "attribute": "apothic_attributes:overheal",
+      "operation": "add_value",
+      "peak": 0.3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_hook.stamina_on_kill",
+          "operation": "add_value",
+          "level": 6
+        }
+      ]
+    },
+    "spessartine": {
+      "class": "armor",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:rebounding",
+      "level": 3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.resilience.harm",
+          "operation": "add_value",
+          "peak": 0.06
+        }
+      ]
+    },
+    "tsavorite": {
+      "class": "tools",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:natures_blessing",
+      "level": 3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.farming",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "demantoid": {
+      "class": "melee",
+      "type": "enchantment",
+      "enchantment": "minecraft:fire_aspect",
+      "level": 3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.emberskin.fire_harm",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "amazonite": {
+      "class": "tools",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:stable_footing",
+      "level": 1,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_hook.reach_ease",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "fire_agate": {
+      "class": "armor",
+      "type": "attribute",
+      "attribute": "minecraft:generic.burning_time",
+      "operation": "add_multiplied_total",
+      "peak": -0.25,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.emberskin",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "citrine": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:fire_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "fire",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_stat.channeling.spell_damage",
+          "operation": "add_value",
+          "peak": 0.1
+        }
+      ]
+    },
+    "snow_quartz": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:ice_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "ice",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_stat.channeling.cast_speed",
+          "operation": "add_value",
+          "peak": 0.1
+        }
+      ]
+    },
+    "rutilated_quartz": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:lightning_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "lightning",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_level.grounding",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "amethyst": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:ender_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "ender",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_level.arcana",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "chrysoprase": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:nature_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "nature",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_level.alchemy",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "bloodstone": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:blood_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "blood",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_stat.rotproof.decay_harm",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "rock_crystal": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:holy_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "holy",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_level.warding",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "aventurine": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:evocation_spell_power",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "evocation",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_stat.warding.healing",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "rose_quartz": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:cast_time_reduction",
+      "operation": "add_multiplied_base",
+      "peak": 0.15,
+      "art": "cast_time",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_level.enchanting",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "smoky_quartz": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:cooldown_reduction",
+      "operation": "add_multiplied_base",
+      "peak": 0.15,
+      "art": "cooldown",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_level.channeling",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "agate": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:max_mana",
+      "operation": "add_value",
+      "peak": 75,
+      "art": "intelligent",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_stat.arcana.resonance_output",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "jasper": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:spell_resist",
+      "operation": "add_multiplied_base",
+      "peak": 0.15,
+      "art": "spell_resist",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_stat.spellshock.arcane_harm",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "onyx": {
+      "class": "accessory",
+      "type": "resonant",
+      "attribute": "irons_spellbooks:summon_damage",
+      "operation": "add_multiplied_base",
+      "peak": 0.2,
+      "art": "summoning",
+      "extra_bonuses": [
+        {
+          "class": "helmet",
+          "type": "resonant",
+          "attribute": "exile_core:skill_level.summoning",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "black_opal": {
+      "class": "melee",
+      "type": "mob_effect",
+      "mob_effect": "apothic_attributes:sundering",
+      "target": "attack_target",
+      "effect": {
+        "duration": 100,
+        "amplifier": 2,
+        "cooldown": 100
+      },
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.precision.critical_hit_damage",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "lonsdaleite": {
+      "class": "weapons",
+      "type": "attribute",
+      "attribute": "apothic_attributes:armor_shred",
+      "operation": "add_value",
+      "peak": 0.35,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_hook.wield_ease",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "moissanite": {
+      "class": "weapons",
+      "type": "attribute",
+      "attribute": "apothic_attributes:prot_shred",
+      "operation": "add_value",
+      "peak": 0.35,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.warrior.damage",
+          "operation": "add_value",
+          "peak": 0.1
+        }
+      ]
+    },
+    "cats_eye": {
+      "class": "helmet",
+      "type": "exile_tinkers:worn_effect",
+      "fields": {
+        "effect": "minecraft:night_vision",
+        "when": "always"
+      },
+      "flat": 0,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.spelunking.movement_speed_dark",
+          "operation": "add_value",
+          "peak": 0.1
+        }
+      ]
+    },
+    "alexandrite": {
+      "class": "chestplate",
+      "type": "exile_tinkers:by_daylight",
+      "fields": {
+        "day": "minecraft:generic.attack_damage",
+        "night": "minecraft:generic.armor",
+        "operation": "add_value"
+      },
+      "peak": 3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_hook.adrenaline_rate",
+          "operation": "add_value",
+          "peak": 0.15
+        }
+      ]
+    },
+    "turquoise": {
+      "class": "leggings",
+      "type": "exile_tinkers:mount_ward",
+      "peak": 0.5,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.riding",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "chrysocolla": {
+      "class": "chestplate",
+      "type": "exile_tinkers:effect_ward",
+      "fields": {
+        "effects": [
+          "minecraft:poison"
+        ]
+      },
+      "peak": 1.0,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.antivenom",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "rhodochrosite": {
+      "class": "armor",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:life_mending",
+      "level": 3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.recovery",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "rhodonite": {
+      "class": "chestplate",
+      "type": "exile_tinkers:aura",
+      "fields": {
+        "effect": "minecraft:regeneration",
+        "targets": "allies",
+        "on_hurt": true,
+        "radius": 8
+      },
+      "amplifier": 1,
+      "dimensions": [
+        "minecraft:the_nether"
+      ],
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.warding.ward_strength",
+          "operation": "add_value",
+          "peak": 0.08
+        }
+      ]
+    },
+    "celestine": {
+      "class": "boots",
+      "type": "attribute",
+      "attribute": "minecraft:generic.safe_fall_distance",
+      "operation": "add_value",
+      "peak": 8,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.falling",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "selenite": {
+      "class": "helmet",
+      "type": "exile_tinkers:effect_ward",
+      "fields": {
+        "effects": [
+          "minecraft:darkness",
+          "minecraft:blindness",
+          "minecraft:nausea"
+        ]
+      },
+      "peak": 1.0,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.deep_breaths.foul_air_harm",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "pyrite": {
+      "class": "tools",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:boon_of_the_earth",
+      "level": 3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.mining.hand_ore",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "fulgurite": {
+      "class": "melee",
+      "type": "exile_tinkers:storm_call",
+      "peak": 0.5,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.grounding",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "pearl": {
+      "class": "helmet",
+      "type": "multi_attribute",
+      "modifiers": [
+        {
+          "attribute": "minecraft:generic.oxygen_bonus",
+          "operation": "add_value",
+          "peak": 3
+        },
+        {
+          "attribute": "minecraft:player.submerged_mining_speed",
+          "operation": "add_value",
+          "peak": 0.8
+        }
+      ],
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.swimming",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "amber": {
+      "class": "melee",
+      "type": "mob_effect",
+      "mob_effect": "minecraft:slowness",
+      "target": "attack_target",
+      "effect": {
+        "duration": 40,
+        "amplifier": 5,
+        "cooldown": 300
+      },
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.trapfinding.trap_damage",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "jet": {
+      "class": "melee",
+      "type": "mob_effect",
+      "mob_effect": "minecraft:wither",
+      "target": "attack_target",
+      "effect": {
+        "duration": 100,
+        "amplifier": 1,
+        "cooldown": 100
+      },
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.rotproof",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "ammolite": {
+      "class": "melee",
+      "type": "enchantment",
+      "enchantment": "apothic_enchanting:scavenger",
+      "level": 3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.looting.pocket_rolls",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "peridot": {
+      "class": "chestplate",
+      "type": "exile_tinkers:effect_ward",
+      "fields": {
+        "effects": [
+          "minecraft:wither"
+        ]
+      },
+      "peak": 1.0,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.corrosion.acid_harm",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "spinel": {
+      "class": "melee",
+      "type": "mob_effect",
+      "mob_effect": "apothic_attributes:grievous",
+      "target": "attack_target",
+      "effect": {
+        "duration": 160,
+        "amplifier": 0,
+        "cooldown": 60
+      },
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.bounty_hunting.damage_named_foes",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "kunzite": {
+      "class": "chestplate",
+      "type": "exile_tinkers:calm",
+      "flat": 1,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.husbandry",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "tanzanite": {
+      "class": "leggings",
+      "type": "attribute",
+      "attribute": "minecraft:player.sneaking_speed",
+      "operation": "add_value",
+      "peak": 0.5,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.sneaking",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    },
+    "iolite": {
+      "class": "boots",
+      "type": "attribute",
+      "attribute": "minecraft:generic.water_movement_efficiency",
+      "operation": "add_value",
+      "peak": 1.0,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.navigation.distance_found_places",
+          "operation": "add_value",
+          "peak": 0.2
+        }
+      ]
+    },
+    "kyanite": {
+      "class": "boots",
+      "type": "attribute",
+      "attribute": "minecraft:generic.jump_strength",
+      "operation": "add_multiplied_base",
+      "peak": 0.3,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.jumping",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "fluorite": {
+      "class": "melee",
+      "type": "mob_effect",
+      "mob_effect": "minecraft:glowing",
+      "target": "attack_target",
+      "effect": {
+        "duration": 200,
+        "amplifier": 0,
+        "cooldown": 0
+      },
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.exploration.bestiary",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "charoite": {
+      "class": "helmet",
+      "type": "exile_tinkers:aura",
+      "fields": {
+        "effect": "minecraft:strength",
+        "targets": "tamed",
+        "on_hurt": false,
+        "radius": 12
+      },
+      "amplifier": 1,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_stat.summoning.construct_damage",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "autunite": {
+      "class": "melee",
+      "type": "mob_effect",
+      "mob_effect": "alexscaves:irradiated",
+      "target": "attack_target",
+      "effect": {
+        "duration": 200,
+        "amplifier": 0,
+        "cooldown": 100
+      },
+      "requires": "alexscaves",
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_level.afterglow",
+          "operation": "add_value",
+          "level": 5
+        }
+      ]
+    },
+    "lapis_lazuli": {
+      "class": "helmet",
+      "type": "exile_tinkers:skill_xp",
+      "peak": 0.25,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_hook.skill_xp_gain",
+          "operation": "add_value",
+          "peak": 0.12
+        }
+      ]
+    },
+    "painite": {
+      "class": "melee",
+      "type": "attribute",
+      "attribute": "apothic_attributes:current_hp_damage",
+      "operation": "add_value",
+      "peak": 0.12,
+      "extra_bonuses": [
+        {
+          "class": "accessory",
+          "type": "attribute",
+          "attribute": "exile_core:skill_hook.stamina_on_hit",
+          "operation": "add_value",
+          "level": 4
+        }
+      ]
+    }
   }
 }

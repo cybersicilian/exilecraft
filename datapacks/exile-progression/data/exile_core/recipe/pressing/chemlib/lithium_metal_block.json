@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    },
+    {
+      "item": "chemlib:lithium_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:lithium_metal_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

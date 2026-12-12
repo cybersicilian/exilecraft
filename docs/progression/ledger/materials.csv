@@ -30,7 +30,7 @@ chemlib,chemlib:lithium_dust,,item,5,"Boiled from brine at a superheated mixer (
 chemlib,chemlib:lithium_ingot,,item,5,"Smelted from lithium dust (brine from Act 5, spodumene at Act 8)",,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_nugget,,item,5,Crafted from a lithium ingot (Act 5),minecraft:crafting_table,,,keep,datapack,,Canonical lithium nugget; nine craft back into an ingot (#1387)
 chemlib,chemlib:lithium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
-chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
+chemlib,chemlib:lithium_metal_block,,item,5,"Mechanical Press + Basin (cold): 9 lithium ingots",create:mechanical_press,,,keep,datapack,,canonical form (Almost Unified); pressed block (#3345)
 chemlib,chemlib:carbon,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:coal,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:carbon_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:nitrogen,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -53,8 +53,8 @@ chemlib,chemlib:silicon,,item,7,one item: ae2:silicon,,,,merge,config,ae2:silico
 chemlib,chemlib:silicon_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:phosphorus,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:phosphorus_dust,,item,2,"Retort: bone ash, sand and charcoal on a fire (Chemist's lab)",exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Phosphorus (#1120); fertilizer, matches"
-chemlib,chemlib:sulfur,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:sulfur_dust,,item,1,made from sulfur (Act 1); roasting pyrite on the roasting hearth (Chemist's lab) (Act 1),,,,keep,none,,canonical form (Almost Unified); paced: material-acts-2
+chemlib,chemlib:sulfur,,item,0,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sulfur_dust,,item,0,Fumaroles (exile_wilderness:fumarole) and early roasting (Act 0/1); canonical form (Almost Unified),,,,keep,none,,canonical form (Almost Unified); paced: material-acts-2
 chemlib,chemlib:chlorine,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:chlorine_bucket,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:potassium,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -221,11 +221,26 @@ chemlib,chemlib:arsenic_sulfide,,item,5,no recipe makes it in this pack,,,,hide,
 chemlib,chemlib:nickel_sulfide,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:nickel_sulfide_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:hydrochloric_acid,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:hydrochloric_acid_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:hydrochloric_acid_bucket,,item,3,"Chemist's lab: salt and sulfuric acid in the retort (exile_core:lab/hydrochloric_acid)",exile_core:lab,chemistry,15,keep,none,,leaches nickel ore in exile_core:lab/nickel_chloride (industrial_chemistry.json)
 chemlib,chemlib:ammonia,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:ammonia_bucket,,item,8,Haber: nitrogen and hydrogen over iron oxide at the lab,exile_core:lab,,,keep,none,exile_core Chemist's Chart entry (#34),"Ostwald's feed (exile_core:lab/haber, industrial_chemistry.json)"
 chemlib,chemlib:ethylene,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:ethylene_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:ethylene_bucket,,item,7,"Steam-cracked ethane/naphtha in the heated mixer (exile_core:gtnh/mixing/cracking_ethylene)",create:mechanical_mixer,,,keep,datapack,,polymerization feed for plastic
+chemlib,chemlib:zinc_oxide_dust,Zinc Oxide Dust,item,1,"Blende roasted on the Chemist's lab hearth (exile_core:lab/roast_zinc)",exile_core:lab,chemistry,5,keep,none,,reduced with charcoal in a retort to zinc (exile_core:lab/zinc_retort)
+chemlib,chemlib:sodium_sulfate_dust,Sodium Sulfate Dust,item,3,"Byproduct of hydrochloric acid at the Chemist's lab (exile_core:lab/hydrochloric_acid)",exile_core:lab,chemistry,15,keep,none,,glass fining and kraft pulping
+chemlib,chemlib:nickel_chloride_dust,Nickel Chloride Dust,item,7,"Pentlandite leached with hydrochloric acid at the Chemist's lab (exile_core:lab/nickel_chloride)",exile_core:lab,chemistry,46,keep,none,,electrolyzed to pure nickel and chlorine (exile_core:lab/electrolyze_nickel)
+chemlib,chemlib:nitric_acid_bucket,Nitric Acid Bucket,item,8,"Ostwald process: ammonia burned over platinum at the Chemist's lab (exile_core:lab/nitric_acid)",exile_core:lab,chemistry,55,keep,none,,nitration feed for nitro shells (industrial_chemistry.json)
+chemlib,chemlib:ethylene_fluid,Ethylene,fluid,7,"Steam cracking (exile_core:gtnh/mixing/cracking_ethylene)",create:mechanical_mixer,,,keep,datapack,,fluid form of ethylene
+chemlib,chemlib:hydrogen_fluid,Hydrogen,fluid,3,"Electrolysis cell at the Chemist's lab (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,fluid form of hydrogen
+chemlib,chemlib:oxygen_fluid,Oxygen,fluid,3,"Electrolysis cell at the Chemist's lab (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,fluid form of oxygen
+chemlib,chemlib:sulfur_dioxide_fluid,Sulfur Dioxide,fluid,2,"Captured sulfide roast fumes",exile_core:retort,,,keep,datapack,,fluid form of sulfur dioxide
+chemlib,chemlib:boron_dust,Boron Dust,item,7,"Brine leached with hydrochloric acid and quicklime at the Chemist's lab (exile_core:lab/boron_from_brine; #3360)",exile_core:lab,chemistry,46,keep,none,,"neutron absorber for pile control rods and RBMK absorber/control columns (#3360)"
+chemlib,chemlib:bismuth_dust,Bismuth Dust,item,7,"Recovered from galena/litharge slag with hydrochloric acid at the Chemist's lab (exile_core:lab/bismuth_from_lead_slime; #3360)",exile_core:lab,chemistry,46,keep,none,,"smelted to bismuth ingot (#3360)"
+chemlib,chemlib:bismuth_ingot,Bismuth Ingot,item,7,"Smelted from bismuth dust (exile_core:smelting/bismuth_ingot; #3360)",minecraft:furnace,,,keep,datapack,,"Hanford bismuth-phosphate plutonium carrier and RBMK outgasser feed for polonium (#3360)"
+chemlib,chemlib:radium_dust,Radium Dust,item,8,"Precipitated from uranium acid-leach tailings at the Chemist's lab (exile_core:lab/radium_from_tailings; #3360)",exile_core:lab,chemistry,55,keep,none,,"smelted to radium ingot (#3360)"
+chemlib,chemlib:radium_ingot,Radium Ingot,item,8,"Smelted from radium dust (exile_core:smelting/radium_ingot; #3360)",minecraft:furnace,,,keep,datapack,,"RBMK Ra-226Be startup source rod ingredient (#3360)"
+chemlib,chemlib:polonium_ingot,Polonium Ingot,item,8,"Bismuth irradiated in the RBMK outgasser (hbm:rbmk_outgasser) or transmuted at the Chemist's lab (exile_core:lab/polonium_from_bismuth; #3360)",exile_core:lab,chemistry,55,keep,none,,"Po-210Be startup source and implosion initiator core (#3360)"
+chemlib,chemlib:thorium_ingot,Thorium Ingot,item,8,"Reduced from thorianite dust with quicklime and charcoal at the Chemist's lab (exile_core:lab/thorium_reduction; #2782, #3360)",exile_core:lab,chemistry,55,keep,none,,"Th-232 breeder and ThMEU RBMK fuel rod metal (#3360)"
 chemlib,chemlib:periodic_table,Periodic Table of the Elements,item,0,the Chemist's Chart (Core reskin),,,,hide,datapack,exile_core Chemist's Chart (chemistry/ChemistsChart),"the Chart is built (#1122) and its recipe is already removed (recipe_rules/progression/chemlib.json): hidden (#34, #2506)"
 chemlib,mechanic:element_abbreviations,Element symbols on items,mechanic,0,none,,,,keep,none,,chemlib-common.toml default kept: symbols on element items only
 tfmg,tfmg:fire_extinguisher/item,TFMG electrical network and remaining machine parts,item,-,cut: a third electricity system beside Crafts and Additions and the Oritech FE network,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"rule 1; recipes removed; covers cables, motors, generators, circuits, lamps, meters"

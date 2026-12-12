@@ -2278,7 +2278,7 @@
     },
     {
       "id": "celestech:pentlandite",
-      "act": 8,
+      "act": 7,
       "change": "merge"
     },
     {
@@ -4408,11 +4408,22 @@
       "station": "oritech:assembler"
     },
     {
+      "id": "oritech:prometheum_block",
+      "act": 9,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "oritech:prometheum_ingot",
       "act": 9,
       "change": "gate",
       "skill": "engineering",
       "level": 65
+    },
+    {
+      "id": "oritech:prometheum_nugget",
+      "act": 9,
+      "change": "keep"
     },
     {
       "id": "oritech:promethium_axe",
@@ -5177,19 +5188,19 @@
     },
     {
       "id": "oritech:still_sulfuric_acid_block",
-      "act": 7,
+      "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "oritech:refinery_block"
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:lab"
     },
     {
       "id": "oritech:still_sulfuric_acid_bucket",
-      "act": 7,
+      "act": 3,
       "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "oritech:refinery_block"
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:lab"
     },
     {
       "id": "oritech:strange_matter",

@@ -9,10 +9,10 @@
       "tag": "c:dusts/boron"
     },
     {
-      "item": "minecraft:piston"
+      "item": "create:mechanical_piston"
     },
     {
-      "item": "minecraft:comparator"
+      "item": "create:stockpile_switch"
     }
   ],
   "result": {

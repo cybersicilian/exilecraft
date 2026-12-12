@@ -81,7 +81,7 @@ iceandfire,iceandfire:gorgon_head,Gorgon head,item,5,Slain gorgon; petrifies wha
 iceandfire,iceandfire:stone_statue,Stone statue,block,5,A petrified creature,,,,keep,none,,
 iceandfire,mob:iceandfire:hydra,Hydra,mob,5,Hydra caves in swamps from Act 5; level band 360-450,,,,keep,none,,Verb: heads that regrow unless the wound is seared
 iceandfire,structure:iceandfire:hydra_cave,Hydra cave,structure,5,Swamps,,,,keep,datapack,,
-iceandfire,iceandfire:hydra_*,Hydra drops,item,5,Dropped by hydras,,,,keep,none,,
+iceandfire,iceandfire:hydra_*,Hydra drops,item,5,Dropped by hydras,,,,keep,none,,"verb: hydra_heart brews restorative remedies at the Alchemy bench and hydra_fang crafts arrows/trophies (#3362)"
 iceandfire,mob:iceandfire:troll,Troll,mob,3,"Forest, mountain and frost trolls from Act 3; level band 200-280",,,,keep,none,,"Verb: slow, heavy, hit with weapons of stone and wood"
 iceandfire,iceandfire:troll_*,Troll drops,item,3,Dropped by trolls,,,,keep,none,,
 iceandfire,mob:iceandfire:ghost,Ghost,mob,3,Graveyards and mausoleums from Act 3; level band 200-280; the ziggurat: the Restless Dead from floor 1 (Act 3),,,,keep,none,,Verb: a haunt that is hurt only by silver or fire

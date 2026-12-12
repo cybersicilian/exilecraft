@@ -45,6 +45,18 @@
           "cooldown": 100
         }
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.precision.critical_hit_damage",
+      "operation": "add_value",
+      "values": {
+        "flawed": 0.06,
+        "normal": 0.078,
+        "flawless": 0.096,
+        "perfect": 0.12
+      }
     }
   ]
 }

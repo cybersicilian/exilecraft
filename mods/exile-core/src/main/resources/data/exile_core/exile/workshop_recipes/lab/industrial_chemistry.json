@@ -539,5 +539,229 @@
   "perks": {
    "chemistry.draught_hood": "half_smoke"
   }
+ },
+ "exile_core:lab/boron_from_brine": {
+  "_note": "Evaporite brine acidified and precipitated with quicklime for boric acid/boron (#3360).",
+  "result": {
+   "item": "chemlib:boron_dust",
+   "count": 2
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 2
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "exile_core:brine_bucket"
+   },
+   {
+    "item": "chemlib:hydrochloric_acid_bucket"
+   },
+   {
+    "item": "chemlib:calcium_oxide_dust"
+   }
+  ],
+  "needs": [
+   "tub",
+   "heat"
+  ],
+  "ring": 7,
+  "seconds": 45,
+  "calories": 15,
+  "first_xp": 48,
+  "xp": 6,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  }
+ },
+ "exile_core:lab/bismuth_from_lead_slime": {
+  "_note": "Refining litharge with hydrochloric acid precipitates bismuth anode slime (#3360).",
+  "result": {
+   "item": "chemlib:bismuth_dust",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "minecraft:bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "chemlib:lead_oxide_dust",
+    "count": 2
+   },
+   {
+    "item": "chemlib:hydrochloric_acid_bucket"
+   }
+  ],
+  "needs": [
+   "tub",
+   "heat"
+  ],
+  "ring": 7,
+  "seconds": 45,
+  "calories": 15,
+  "first_xp": 48,
+  "xp": 6,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  }
+ },
+ "exile_core:lab/radium_from_tailings": {
+  "_note": "Pitchblende/uranium sulfate leach tailings salted with sodium sulfate precipitate trace radium (#3360).",
+  "result": {
+   "item": "chemlib:radium_dust",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "hbm:yellowcake",
+    "count": 1
+   },
+   {
+    "item": "minecraft:bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "tag": "c:dusts/uranium",
+    "count": 2
+   },
+   {
+    "item": "oritech:still_sulfuric_acid_bucket"
+   },
+   {
+    "item": "chemlib:sodium_sulfate_dust"
+   }
+  ],
+  "needs": [
+   "tub",
+   "heat"
+  ],
+  "ring": 8,
+  "seconds": 60,
+  "calories": 20,
+  "first_xp": 80,
+  "xp": 10,
+  "smoke": 2,
+  "perks": {
+   "chemistry.quick_leach": "half_time",
+   "chemistry.draught_hood": "half_smoke"
+  }
+ },
+ "exile_core:lab/thorium_reduction": {
+  "_note": "Reduction of refined thorianite (ThO2) with quicklime flux and charcoal (#2782, #3360).",
+  "result": {
+   "item": "chemlib:thorium_ingot",
+   "count": 2
+  },
+  "ingredients": [
+   {
+    "item": "nuclearscience:thorianitedust",
+    "count": 2
+   },
+   {
+    "item": "chemlib:calcium_oxide_dust",
+    "count": 2
+   },
+   {
+    "item": "minecraft:charcoal"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 8,
+  "seconds": 60,
+  "calories": 25,
+  "first_xp": 80,
+  "xp": 10,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
+ },
+ "exile_core:lab/polonium_from_bismuth": {
+  "_note": "Radiochemical extraction of polonium from bismuth irradiated alongside uranium (#3360).",
+  "result": {
+   "item": "chemlib:polonium_ingot",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:uranium_ingot",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "tag": "c:ingots/bismuth"
+   },
+   {
+    "item": "hbm:irradiated_uranium"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 8,
+  "seconds": 60,
+  "calories": 20,
+  "first_xp": 80,
+  "xp": 10,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke"
+  }
+ },
+ "exile_core:lab/titanium_from_ilmenite": {
+  "_note": "Carbochlorination of ilmenite in the retort yielding reduced titanium and iron oxide slag (#3363).",
+  "result": {
+   "item": "chemlib:titanium_ingot",
+   "count": 2
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:iron_oxide_dust",
+    "count": 1
+   },
+   {
+    "item": "minecraft:bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "celestech:ilmenite_dust",
+    "count": 2
+   },
+   {
+    "item": "chemlib:chlorine_bucket"
+   },
+   {
+    "item": "minecraft:charcoal"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 8,
+  "seconds": 60,
+  "calories": 25,
+  "first_xp": 80,
+  "xp": 10,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
  }
 }

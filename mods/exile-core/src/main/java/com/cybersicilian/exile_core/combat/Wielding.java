@@ -72,7 +72,9 @@ public final class Wielding {
     public static Wield assess(ServerPlayer player, ItemStack stack) {
         Skill skill = stack.isEmpty() ? null : classOf(stack);
         if (skill == null) return Wield.FINE;
-        return WieldRules.assess(WieldLevels.required(stack), ExileXp.of(player).level(skill), CombatConfig.wield());
+        int ease = (int) Math.floor(Math.max(0.0,
+                com.cybersicilian.exile_core.skills.SkillStats.hook(player, com.cybersicilian.exile_core.skills.SkillStats.WIELD_EASE)) + 1e-6);
+        return WieldRules.assess(WieldLevels.required(stack), ExileXp.of(player).level(skill) + ease, CombatConfig.wield());
     }
 
     /** Re-checks the player's hands when either changed, and once a second for skill levels gained since. */
@@ -114,7 +116,9 @@ public final class Wielding {
         // say the level it needs.
         if (w.effectsOff()) Cue.no(player, Why.UNSKILLED);
         else player.playNotifySound(SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 0.6f, 0.6f);
-        int have = ExileXp.of(player).level(classOf(held));
+        int ease = (int) Math.floor(Math.max(0.0,
+                com.cybersicilian.exile_core.skills.SkillStats.hook(player, com.cybersicilian.exile_core.skills.SkillStats.WIELD_EASE)) + 1e-6);
+        int have = ExileXp.of(player).level(classOf(held)) + ease;
         Cue.glance(player, Cue.hands(player), Cue.Gauge.PROGRESS, (double) have / Math.max(1, have + w.gap()), held);
     }
 

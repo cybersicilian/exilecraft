@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.bridge;
 import com.cybersicilian.exile_core.gear.Wares;
 import com.cybersicilian.exile_tinkers.prefab.LegendaryLoot;
 import com.cybersicilian.exile_tinkers.prefab.Prefabs;
+import com.cybersicilian.exile_tinkers.vessel.Vessels;
 import dev.shadowsoffire.apotheosis.tiers.WorldTier;
 import java.util.List;
 import java.util.Map;
@@ -64,12 +65,14 @@ public final class TinkersBuilds {
                 && (!ToolStack.isInitialized(stack) || ToolStack.from(stack).getMaterials().isEmpty());
     }
 
-    /** {@code stack} as found at {@code tier}: a bare Tinkers item is built of that tier's metal; anything else is itself. */
+    /** {@code stack} as found at {@code tier}: a bare Tinkers item is built of that tier's metal/crystal; anything else is itself. */
     public static ItemStack built(ItemStack stack, @Nullable WorldTier tier) {
         if (!bare(stack)) return stack;
         String metal = TIER_METAL.getOrDefault(tier == null ? WorldTier.FRONTIER : tier, "iron");
-        ItemStack made = Wares.make(stack.getItem(), stack.getCount(), List.of("tconstruct:" + metal));
+        String crystal = tier == null || tier == WorldTier.HAVEN ? "exile_tinkers:starglass" : "exile_tinkers:shardglass";
+        ItemStack made = Wares.make(stack.getItem(), stack.getCount(), List.of("tconstruct:" + metal, crystal));
         keepApotheosis(stack, made);
+        ApothBridge.sync(made);
         return made;
     }
 
@@ -107,6 +110,7 @@ public final class TinkersBuilds {
         String metal = METAL.getOrDefault(id.getPath().substring(0, Math.max(0, id.getPath().indexOf('_'))), "iron");
         ItemStack made = Wares.make(piece.get(), old.getCount(), List.of("tconstruct:" + metal));
         keepApotheosis(old, made);
+        ApothBridge.sync(made);
         return made;
     }
 
@@ -163,12 +167,16 @@ public final class TinkersBuilds {
                 .anyMatch(m -> m.getId().getPath().startsWith("quality_"));
     }
 
-    /** Apotheosis' own data on {@code from} (rarity, affixes, sockets, gems) and its name go onto {@code to}. */
+    /** Apotheosis' own data on {@code from} (rarity, affixes, sockets, gems), its name, and vessel found_deck go onto {@code to}. */
     private static void keepApotheosis(ItemStack from, ItemStack to) {
         if (from == to) return;
         for (TypedDataComponent<?> c : from.getComponents()) {
             ResourceLocation key = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(c.type());
-            if (key != null && key.getNamespace().equals("apotheosis") || c.type() == DataComponents.CUSTOM_NAME) put(c, to);
+            if ((key != null && key.getNamespace().equals("apotheosis"))
+                    || c.type() == DataComponents.CUSTOM_NAME
+                    || c.type() == Vessels.FOUND_DECK.get()) {
+                put(c, to);
+            }
         }
     }
 

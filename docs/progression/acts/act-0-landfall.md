@@ -35,7 +35,7 @@ Target times are pacing goals, not measurements (#164).
 The tab is `sequence: true` ([advancements.md](../advancements.md)): every node waits on its parent, so the tree fills
 in strictly in order, and anything done early completes the moment its parent does. Each stage has a head node; the
 stage's tasks hang from the head and stack in one column; the next head hangs from the stage's last task and waits on
-all of them. In Better Advancements (key L) the columns read left to right:
+all of them. On the Ledger's Advancements page (key L) the columns read left to right:
 
 | Column | Nodes (optional in italics) |
 | --- | --- |

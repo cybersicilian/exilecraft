@@ -15,9 +15,11 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.FishingRodItem;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import com.li64.tide.Tide;
+import com.li64.tide.compat.ForeignRods;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
@@ -45,6 +48,26 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
             TideItems.BLAZING_FISHING_ROD, new Vec2(0f, -0.1f),
             TideItems.SUNFLOWER_FISHING_ROD, new Vec2(0.05f, -0.1f)
     );
+
+    /**
+     * Exilecraft fork (FORK.md, change 19): where the line leaves other mods' rods, by item id, as {@link #OFFSETS}
+     * (first person: screen fractions right and up from vanilla's rod tip). Tide cannot name these items, so ids.
+     * The Tinkers rod's tip sits further in and a touch lower than vanilla's: its pole arcs over to the left.
+     */
+    public static final Map<ResourceLocation, Vec2> FOREIGN_OFFSETS = Map.of(
+            ResourceLocation.fromNamespaceAndPath("tconstruct", "fishing_rod"), new Vec2(-0.135f, -0.01f)
+    );
+
+    /** Whether {@code stack} is a rod whose line this renderer draws: vanilla's or Tide's, or another mod's (change 5). */
+    static boolean isRod(ItemStack stack) {
+        return stack.getItem() instanceof FishingRodItem || ForeignRods.isForeign(stack);
+    }
+
+    static Vec2 tipOffset(ItemStack rod) {
+        Vec2 own = OFFSETS.get(rod.getItem());
+        if (own != null) return own;
+        return FOREIGN_OFFSETS.getOrDefault(BuiltInRegistries.ITEM.getKey(rod.getItem()), Vec2.ZERO);
+    }
 
     public TideFishingHookRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -92,10 +115,13 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
         float f4 = (float)(vec3.z - vec31.z);
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.lineStrip());
         PoseStack.Pose pose = poseStack.last();
+        // Exilecraft fork (FORK.md, change 20): a waiting line hangs slack, a bitten one snaps taut.
+        float tension = hookEntity.getLineTension(partialTick);
+        float droop = (1f - tension) * Math.min(0.6f, 0.03f * Mth.sqrt(f2 * f2 + f4 * f4));
 
         for (int k = 0; k <= 16; k++) {
             stringVertex(f2, f3, f4, vertexConsumer, pose, fraction(k),
-                    fraction(k + 1), player, FishingLineItem.getColor(hookEntity.getLine()), partialTick);
+                    fraction(k + 1), player, FishingLineItem.getColor(hookEntity.getLine()), partialTick, tension, droop);
         }
 
         // Iris's hacky fix for a bug where fishing lines connect
@@ -115,9 +141,15 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
 
     private Vec3 getPlayerHandPos(Player player, float anim, float partialTick) {
         int i = player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
+        // Exilecraft fork (FORK.md, change 19): upstream knew a rod only as a FishingRodItem, so another mod's rod (the
+        // pack's Tinkers rod) sent the line to the empty hand. The rod is whichever hand holds one, main hand first.
         ItemStack stack = player.getMainHandItem();
-        if (!(stack.getItem() instanceof FishingRodItem)) i = -i;
-        Vec2 stringOffset = OFFSETS.getOrDefault(stack.getItem(), new Vec2(0f, 0f));
+        if (!isRod(stack)) {
+            ItemStack off = player.getItemInHand(InteractionHand.OFF_HAND);
+            i = -i;
+            if (isRod(off)) stack = off;
+        }
+        Vec2 stringOffset = tipOffset(stack);
 
         if (!Tide.PLATFORM.isModLoaded("firstperson")
                 && this.entityRenderDispatcher.options.getCameraType().isFirstPerson()
@@ -151,12 +183,19 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
         return (float)pNumerator / (float) 16;
     }
 
-    private static void stringVertex(float x, float y, float z, VertexConsumer vertexConsumer, PoseStack.Pose pose, float frac1, float frac2, Player player, String colorHex, float partialTick) {
+    /** Height of the line at {@code frac} of the way from hook to hand: upstream's curve, pulled straight by tension. */
+    private static float lineY(float y, float frac, float tension, float droop) {
+        float curve = y * (frac * frac + frac) * 0.5F;
+        float straight = y * frac;
+        return Mth.lerp(tension, curve, straight) - droop * 4f * frac * (1f - frac) + 0.25F;
+    }
+
+    private static void stringVertex(float x, float y, float z, VertexConsumer vertexConsumer, PoseStack.Pose pose, float frac1, float frac2, Player player, String colorHex, float partialTick, float tension, float droop) {
         float f = x * frac1;
-        float f1 = y * (frac1 * frac1 + frac1) * 0.5F + 0.25F;
+        float f1 = lineY(y, frac1, tension, droop);
         float f2 = z * frac1;
         float f3 = x * frac2 - f;
-        float f4 = y * (frac2 * frac2 + frac2) * 0.5F + 0.25F - f1;
+        float f4 = lineY(y, frac2, tension, droop) - f1;
         float f5 = z * frac2 - f2;
         float f6 = Mth.sqrt(f3 * f3 + f4 * f4 + f5 * f5);
 

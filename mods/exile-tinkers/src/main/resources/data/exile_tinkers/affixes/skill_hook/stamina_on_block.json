@@ -1,0 +1,43 @@
+{
+  "type": "apotheosis:attribute",
+  "attribute": "exile_core:skill_hook.stamina_on_block",
+  "categories": [
+    "apotheosis:shield"
+  ],
+  "definition": {
+    "affix_type": "stat",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 8
+    }
+  },
+  "operation": "add_value",
+  "values": {
+    "apotheosis:common": {
+      "min": 2,
+      "max": 3,
+      "step": 1
+    },
+    "apotheosis:uncommon": {
+      "min": 3,
+      "max": 5,
+      "step": 1
+    },
+    "apotheosis:rare": {
+      "min": 5,
+      "max": 7,
+      "step": 1
+    },
+    "apotheosis:epic": {
+      "min": 7,
+      "max": 10,
+      "step": 1
+    },
+    "apotheosis:mythic": {
+      "min": 10,
+      "max": 15,
+      "step": 1
+    }
+  }
+}

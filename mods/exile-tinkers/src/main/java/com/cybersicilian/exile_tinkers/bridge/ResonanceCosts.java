@@ -132,6 +132,10 @@ public final class ResonanceCosts {
     }
 
     private static void pay(ServerPlayer player, int r) {
-        if (r > 0 && !Characters.has(player, CharacterVerbs.RUNE_HAND)) ResonancePool.spend(player, Math.min(r, ResonancePool.amount(player)));
+        if (r > 0 && !Characters.has(player, CharacterVerbs.RUNE_HAND)) {
+            double off = Math.min(0.9, com.cybersicilian.exile_core.skills.ExileSkills.bonus(player, "enchanting.cost"));
+            int due = off > 0 ? Math.max(1, (int) Math.round(r * (1.0 - off))) : r;
+            ResonancePool.spend(player, Math.min(due, ResonancePool.amount(player)));
+        }
     }
 }

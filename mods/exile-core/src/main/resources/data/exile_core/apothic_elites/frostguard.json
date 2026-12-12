@@ -1,0 +1,88 @@
+{
+  "type": "apotheosis:elite",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "basic_data": {
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:is_monster"
+      },
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_egg",
+            "spawner",
+            "trial_spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "weights": {
+      "frontier": {
+        "weight": 65,
+        "quality": 0.5
+      },
+      "ascent": {
+        "weight": 75,
+        "quality": 0.5
+      },
+      "summit": {
+        "weight": 65,
+        "quality": 0.5
+      }
+    }
+  },
+  "affix_data": {
+    "affix_chance": 0.35
+  },
+  "entities": "#exile_core:apothic_elite_hosts",
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_multiplied_base",
+        "value": {
+          "min": 0.4,
+          "max": 0.7
+        }
+      },
+      {
+        "attribute": "exile_core:skill_level.shivering",
+        "operation": "add_value",
+        "value": {
+          "min": 12,
+          "max": 24
+        }
+      },
+      {
+        "attribute": "exile_core:skill_stat.shivering.chill_gained",
+        "operation": "add_value",
+        "value": {
+          "min": 0.15,
+          "max": 0.3
+        }
+      },
+      {
+        "attribute": "exile_core:skill_stat.resilience.harm",
+        "operation": "add_value",
+        "value": {
+          "min": 0.06,
+          "max": 0.14
+        }
+      }
+    ],
+    "enchant_chance": 0.0,
+    "enchantment_levels": {
+      "primary": 0,
+      "secondary": 0
+    }
+  },
+  "success_chance": 0.025
+}

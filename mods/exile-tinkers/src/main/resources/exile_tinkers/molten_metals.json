@@ -2,6 +2,7 @@
   "_comment": "Exile Tinkers' molten metals (#1494, #1519): one Tinkers-style molten fluid per metal that has an ingot and no molten fluid of its own. MoltenMetals.java registers one fluid per row at start-up; mods/exile-tinkers/tools/gen_molten.py writes their assets, tags and smeltery recipes from this table. metal: the #c:ingots/<metal> name; act: the ingot's act; temperature: the smeltery's melting heat in degrees C (Tinkers' scale: bronze 700, steel and cobalt 950, netherite 1250); color: the tint on Tinkers' molten texture; forms (optional): the forms melted and cast, when the others are hidden; alloy (optional): Tinkers' smeltery alloy for an alloy metal. reused: metals whose molten fluid is another mod's, given only the #c:molten_<metal> tag.",
   "metals": [
     {"metal": "bellbronze", "act": 1, "temperature": 700, "color": "E0A050"},
+    {"metal": "verdigris_alloy", "act": 3, "temperature": 700, "color": "57937F"},
     {"metal": "cloggrum", "act": 4, "temperature": 850, "color": "A08060"},
     {"metal": "froststeel", "act": 4, "temperature": 950, "color": "A8C8F0"},
     {"metal": "manasteel", "act": 4, "temperature": 850, "color": "70A0FF"},
@@ -22,7 +23,8 @@
     {"metal": "prometheum", "act": 9, "temperature": 1400, "color": "7FA0A8"},
     {"metal": "titanium", "act": 9, "temperature": 1000, "color": "B8C0C8"},
     {"metal": "titanium_alloy", "act": 9, "temperature": 1050, "color": "8890A0",
-     "alloy": {"inputs": [{"tag": "c:molten_titanium", "amount": 270}, {"tag": "tconstruct:molten_debris", "amount": 90}], "amount": 360}}
+     "alloy": {"inputs": [{"tag": "c:molten_titanium", "amount": 270}, {"tag": "tconstruct:molten_debris", "amount": 90}], "amount": 360}},
+    {"metal": "prismium", "act": 10, "temperature": 1450, "color": "D498CF"}
   ],
   "reused": [
     {"metal": "fiery", "act": 5, "fluid_tag": "#tconstruct:fiery_liquid", "why": "Tinkers' fiery liquid is fiery's molten form (250 mB cast over an iron ingot, melting back into both), so it is tagged #c:molten_fiery, not given a second fluid"}

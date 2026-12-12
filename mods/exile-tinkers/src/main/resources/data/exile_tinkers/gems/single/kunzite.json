@@ -22,6 +22,20 @@
         "flawless": 1,
         "perfect": 1
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_level.husbandry",
+      "operation": "add_value",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 2,
+        "normal": 3,
+        "flawless": 4,
+        "perfect": 4
+      }
     }
   ]
 }

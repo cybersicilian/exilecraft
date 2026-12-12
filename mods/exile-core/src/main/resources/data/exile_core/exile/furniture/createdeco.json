@@ -15,31 +15,31 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "createdeco:blue_brass_lamp": {
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "createdeco:blue_copper_lamp": {
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "createdeco:blue_industrial_iron_lamp": {
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "createdeco:blue_iron_lamp": {
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "createdeco:blue_placard": {
     "category": "decor",
@@ -57,7 +57,7 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "createdeco:brown_placard": {
     "category": "decor",
@@ -99,7 +99,7 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "createdeco:green_brass_lamp": {
     "category": "lamp",
@@ -111,7 +111,7 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "createdeco:green_industrial_iron_lamp": {
     "category": "lamp",
@@ -231,7 +231,7 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "createdeco:red_brass_lamp": {
     "category": "lamp",
@@ -243,7 +243,7 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "createdeco:red_industrial_iron_lamp": {
     "category": "lamp",
@@ -297,7 +297,7 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "createdeco:yellow_industrial_iron_lamp": {
     "category": "lamp",

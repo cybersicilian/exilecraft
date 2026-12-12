@@ -3170,6 +3170,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:starsteel_block",
+      "act": 7,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_core:stick_post",
       "act": 0,
       "change": "keep"
@@ -3336,10 +3342,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:verdigris_alloy_block",
+      "act": 3,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_core:verdigris_alloy_ingot",
       "act": 3,
       "change": "keep",
       "station": "create:mechanical_mixer"
+    },
+    {
+      "id": "exile_core:verdigris_alloy_nugget",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "exile_core:warped_crafting_stump",
@@ -3374,6 +3391,16 @@
     {
       "id": "exile_core:willow_crate",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:windspar_crafting_stump",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:windspar_crate",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -4378,6 +4405,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:molten_prismium_bucket",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_prismium_fluid",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_tinkers:molten_prometheum_bucket",
       "act": 9,
       "change": "keep"
@@ -4465,6 +4502,16 @@
     {
       "id": "exile_tinkers:molten_titanium_fluid",
       "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_verdigris_alloy_bucket",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_verdigris_alloy_fluid",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -5018,6 +5065,11 @@
       "act": 7,
       "change": "keep",
       "station": "tconstruct:casting_basin"
+    },
+    {
+      "id": "exile_tinkers:starsteel_nugget",
+      "act": 7,
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:steel_anvil",

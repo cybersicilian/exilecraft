@@ -40,6 +40,20 @@
         "flawless": 3,
         "perfect": 3
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_level.recovery",
+      "operation": "add_value",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 2,
+        "normal": 3,
+        "flawless": 4,
+        "perfect": 4
+      }
     }
   ]
 }

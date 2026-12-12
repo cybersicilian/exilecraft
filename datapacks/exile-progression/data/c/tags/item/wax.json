@@ -16,6 +16,10 @@
     {
       "id": "species:wicked_wax",
       "required": false
+    },
+    {
+      "id": "exile_frontier:amberwax",
+      "required": false
     }
   ]
 }

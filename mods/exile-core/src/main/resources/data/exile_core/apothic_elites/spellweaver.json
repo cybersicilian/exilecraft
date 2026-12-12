@@ -1,0 +1,88 @@
+{
+  "type": "apotheosis:elite",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "basic_data": {
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:is_monster"
+      },
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_egg",
+            "spawner",
+            "trial_spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "weights": {
+      "ascent": {
+        "weight": 75,
+        "quality": 0.5
+      },
+      "summit": {
+        "weight": 80,
+        "quality": 0.5
+      },
+      "pinnacle": {
+        "weight": 75,
+        "quality": 0.5
+      }
+    }
+  },
+  "affix_data": {
+    "affix_chance": 0.45
+  },
+  "entities": "#exile_core:apothic_elite_hosts",
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_multiplied_base",
+        "value": {
+          "min": 0.35,
+          "max": 0.7
+        }
+      },
+      {
+        "attribute": "exile_core:skill_level.channeling",
+        "operation": "add_value",
+        "value": {
+          "min": 14,
+          "max": 28
+        }
+      },
+      {
+        "attribute": "exile_core:skill_stat.channeling.spell_damage",
+        "operation": "add_value",
+        "value": {
+          "min": 0.12,
+          "max": 0.25
+        }
+      },
+      {
+        "attribute": "exile_core:skill_stat.spellshock.arcane_harm",
+        "operation": "add_value",
+        "value": {
+          "min": 0.15,
+          "max": 0.3
+        }
+      }
+    ],
+    "enchant_chance": 0.0,
+    "enchantment_levels": {
+      "primary": 0,
+      "secondary": 0
+    }
+  },
+  "success_chance": 0.025
+}

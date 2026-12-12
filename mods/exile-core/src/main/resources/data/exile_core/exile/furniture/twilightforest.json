@@ -165,7 +165,7 @@
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 1
  },
  "twilightforest:birch_drying_rack": {
   "category": "counter",
@@ -177,49 +177,49 @@
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 1
  },
  "twilightforest:acacia_drying_rack": {
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 1
  },
  "twilightforest:dark_oak_drying_rack": {
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 1
  },
  "twilightforest:vangrove_drying_rack": {
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 1
  },
  "twilightforest:cherry_drying_rack": {
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 1
  },
  "twilightforest:bamboo_drying_rack": {
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 1
  },
  "twilightforest:crimson_drying_rack": {
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 4
  },
  "twilightforest:warped_drying_rack": {
   "category": "counter",
   "value": 3,
   "room": "any",
-  "act": 0
+  "act": 4
  },
  "twilightforest:chiseled_canopy_bookshelf": {
   "category": "shelf",

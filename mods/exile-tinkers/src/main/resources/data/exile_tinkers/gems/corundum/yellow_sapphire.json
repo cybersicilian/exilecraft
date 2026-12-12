@@ -38,6 +38,20 @@
         "flawless": 0.48,
         "perfect": 0.6
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.warrior.attack_speed",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.016,
+        "chipped": 0.028,
+        "flawed": 0.04,
+        "normal": 0.052,
+        "flawless": 0.064,
+        "perfect": 0.08
+      }
     }
   ]
 }

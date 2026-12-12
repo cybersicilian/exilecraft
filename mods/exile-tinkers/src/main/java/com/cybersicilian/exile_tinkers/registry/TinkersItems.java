@@ -78,6 +78,7 @@ public final class TinkersItems {
      * star. It is the Tinkers material whose trait spends the mana bar ({@code exile_tinkers:resonant}).
      */
     public static final DeferredItem<Item> STARSTEEL_INGOT = ITEMS.registerSimpleItem("starsteel_ingot");
+    public static final DeferredItem<Item> STARSTEEL_NUGGET = ITEMS.registerSimpleItem("starsteel_nugget");
 
     /**
      * The Archon's Starforge Plate (Act 11, #2987; docs/bosses/22-archon.md): set on a gunsmith's vise to make it
@@ -114,6 +115,7 @@ public final class TinkersItems {
                 com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
                 out.accept(WING_MEMBRANE.get());
                 out.accept(STARSTEEL_INGOT.get());
+                out.accept(STARSTEEL_NUGGET.get());
                 out.accept(STARFORGE_PLATE.get());
                 out.accept(ECHO_GLASS.get());
                 out.accept(WYVERN_SHIELD_MATRIX.get());

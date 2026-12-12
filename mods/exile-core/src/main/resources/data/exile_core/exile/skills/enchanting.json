@@ -14,8 +14,7 @@
       "stat": "enchanting.cost",
       "at99": 0.3,
       "text": "less Resonance per enchantment",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     },
     {
       "stat": "enchanting.shelf_power",

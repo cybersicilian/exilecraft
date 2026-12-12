@@ -74,6 +74,10 @@
     "exile_frontier:tensium_ore",
     "exile_frontier:starwake_slate",
     "exile_frontier:rift_matter",
-    "exile_frontier:rift_scar"
+    "exile_frontier:rift_scar",
+    "exile_frontier:bellbronze_block",
+    "exile_frontier:scorchsteel_block",
+    "exile_frontier:cinderite_block",
+    "exile_frontier:prismium_block"
   ]
 }

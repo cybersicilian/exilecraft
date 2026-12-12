@@ -11865,6 +11865,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:windspar_specimen_case",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:windswept_branch",
       "act": 0,
       "change": "hide"
@@ -12340,7 +12345,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:enderite_block",
+      "act": 8,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_wilderness:enderite_ingot",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:enderite_nugget",
       "act": 8,
       "change": "keep"
     },
@@ -13083,6 +13099,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:opalised_bone",
+      "act": 8,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:oyster",
       "act": 0,
       "change": "keep"
@@ -13350,11 +13371,6 @@
     {
       "id": "exile_wilderness:peat",
       "act": 1,
-      "change": "keep"
-    },
-    {
-      "id": "exile_wilderness:opalised_bone",
-      "act": 8,
       "change": "keep"
     },
     {

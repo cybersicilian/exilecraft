@@ -59,7 +59,8 @@ public final class StorageRegistry {
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
             "mangrove", "cherry", "bamboo", "crimson", "warped", "redwood",
             "pear", "peach", "hawthorn", "lychee", "mango", "mangosteen", "durian", "bayberry", "fig",  // Exile Wilderness's fruit woods (#1458): tools/wood/gen_woods.py WOODS
-            "olive", "pawpaw", "guava", "starfruit");  // and HarvestCraft 2's (#2521)
+            "olive", "pawpaw", "guava", "starfruit",  // and HarvestCraft 2's (#2521)
+            "windspar");  // the Welkin's tree (#3393, #3426)
     private static final List<String> NETHER_WOODS = List.of("crimson", "warped");
 
     // --- stockpiles ---

@@ -53,6 +53,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -634,6 +635,12 @@ public final class FrontierRegistries {
     /** Raw Bellbronze. Exile Tinkers turns it into a Tinkers head material; until then it is a plain ingot. */
     public static final DeferredItem<Item> BELLBRONZE_INGOT = ITEMS.registerSimpleItem("bellbronze_ingot",
             new Item.Properties());
+    public static final DeferredItem<Item> BELLBRONZE_NUGGET = ITEMS.registerSimpleItem("bellbronze_nugget",
+            new Item.Properties());
+    public static final DeferredBlock<Block> BELLBRONZE_BLOCK = BLOCKS.registerSimpleBlock("bellbronze_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(4.0F, 6.0F)
+                    .sound(SoundType.COPPER).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> BELLBRONZE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(BELLBRONZE_BLOCK);
     public static final DeferredItem<Item> BELL_SHARD = ITEMS.registerSimpleItem("bell_shard", new Item.Properties());
 
     /**
@@ -648,6 +655,13 @@ public final class FrontierRegistries {
     /** Scorchsteel: the Keeper's metal. Exile Tinkers turns it into a fire-touched head material. */
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> SCORCHSTEEL_NUGGET = ITEMS.registerSimpleItem("scorchsteel_nugget",
+            new Item.Properties().fireResistant());
+    public static final DeferredBlock<Block> SCORCHSTEEL_BLOCK = BLOCKS.registerSimpleBlock("scorchsteel_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5.0F, 1200.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> SCORCHSTEEL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            SCORCHSTEEL_BLOCK, new Item.Properties().fireResistant());
 
     // The Slag Regent: its summon item, its boss core and its metal.
     /** Keeper's Crucible metal rekindled with magma cream. Used in the Nether under the Foundry, it calls the Slag Regent. */
@@ -679,6 +693,13 @@ public final class FrontierRegistries {
      */
     public static final DeferredItem<Item> CINDERITE_INGOT = ITEMS.registerSimpleItem("cinderite_ingot",
             new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> CINDERITE_NUGGET = ITEMS.registerSimpleItem("cinderite_nugget",
+            new Item.Properties().fireResistant());
+    public static final DeferredBlock<Block> CINDERITE_BLOCK = BLOCKS.registerSimpleBlock("cinderite_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(5.0F, 1200.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> CINDERITE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            CINDERITE_BLOCK, new Item.Properties().fireResistant());
 
     /** Opens one Cast Lock in the Sunken Foundry. Found in Foundry chests and on its guardians. */
     public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
@@ -788,10 +809,10 @@ public final class FrontierRegistries {
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> {
-                List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
-                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT, BELLBRONZE_NUGGET, BELLBRONZE_BLOCK_ITEM,
+                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, SCORCHSTEEL_NUGGET, SCORCHSTEEL_BLOCK_ITEM, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // The Slag Regent's items.
-                List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
+                List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, CINDERITE_NUGGET, CINDERITE_BLOCK_ITEM, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));
                 List.of(FROSTMAW_CORE, UMVUTHI_CORE, SCULPTOR_CORE, WROUGHTNAUT_CORE, DEAD_KING_CORE, TYROS_CORE).forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
