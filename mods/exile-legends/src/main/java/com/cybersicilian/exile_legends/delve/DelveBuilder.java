@@ -639,8 +639,9 @@ public final class DelveBuilder {
 
     /** The lost heirloom's chest, facing into the room; what is in it is the history's (#2329). */
     private void lost(Cell at, Box b, Content.Lost lost) {
-        BlockState chest = Blocks.CHEST.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, facing(at, b));
+        // a find, as the graves' goods are (docs/loot-finds.md): the vanilla chest is retired (#3437)
+        BlockState chest = com.cybersicilian.exile_core.world.rewrite.LootHolds.find(Blocks.CHEST.defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, facing(at, b)), com.cybersicilian.exile_core.loot.find.FindBlock.Look.COFFER);
         if (!set(at.x(), at.y(), at.z(), chest)) return;
         stock(level, pos(at.x(), at.y(), at.z()), planned, lost);
     }
