@@ -149,6 +149,7 @@
     "world.BaseHeightCacheMixin",
     "world.ParallelStepsMixin",
     "world.StructureRewriteMixin",
+    "world.TemplateIdMixin",
     "world.StructureVetoMixin",
     "world.StructureVetoCheckMixin",
     "world.StructurePieceRewriteMixin",
