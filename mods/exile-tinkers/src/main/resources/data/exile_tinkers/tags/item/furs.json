@@ -8,6 +8,18 @@
     {
       "id": "garnished:polar_bear_hide",
       "required": false
+    },
+    {
+      "id": "werewolves:pelt",
+      "required": false
+    },
+    {
+      "id": "werewolves:dark_pelt",
+      "required": false
+    },
+    {
+      "id": "werewolves:white_pelt",
+      "required": false
     }
   ]
 }

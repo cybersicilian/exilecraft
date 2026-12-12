@@ -344,21 +344,6 @@
         ]
       ]
     },
-    "starheath": {
-      "items": [
-        "exile_wilderness:starheath_flower"
-      ],
-      "path": [
-        [
-          -0.5,
-          2.5
-        ],
-        [
-          0,
-          0.5
-        ]
-      ]
-    },
     "starmoss": {
       "items": [
         "exile_wilderness:starmoss"
@@ -582,6 +567,7 @@
     "pearl": {
       "items": [
         "crittersandcompanions:pearl",
+        "alexscaves:pearl",
         "garnished:lustrous_pearl"
       ],
       "path": [

@@ -17,7 +17,7 @@
       "item": "minecraft:redstone"
     },
     "C": {
-      "item": "minecraft:comparator"
+      "item": "create:stockpile_switch"
     }
   },
   "result": {

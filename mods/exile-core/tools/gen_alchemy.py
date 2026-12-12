@@ -88,7 +88,7 @@ ING = {
     "arsenic": (["chemlib:arsenic_dust"], [], None, "Arsenic"),  # white arsenic, roasted from pyrite in the retort (Act 2)
     # mind and luck
     "truffle": (["exile_wilderness:truffle", "wildernature:truffle"], [(1, 2), (0, 0.5)], None, "Truffle"),
-    "pearl": (["crittersandcompanions:pearl", "garnished:lustrous_pearl"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
+    "pearl": (["crittersandcompanions:pearl", "alexscaves:pearl", "garnished:lustrous_pearl"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
     "chime_lily": (["exile_core:chime_lily"], [(-1.5, 2)], None, "Chime lily"),
     "sculk_bloom": (["exile_core:sculk_bloom"], [(-2, -2)], None, "Sculk bloom"),
     "coffee_beans": (["createcafe:coffee_beans", "createcafe:coffee_fruit"], [(2.5, 0)], None, "Coffee beans"),
