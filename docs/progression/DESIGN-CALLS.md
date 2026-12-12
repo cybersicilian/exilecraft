@@ -13190,3 +13190,7 @@ and back below 290, by Sable's own clone steps (plot save, allocate in the far l
 under its floor (`min_y` 272), so as it crosses up its plot moves up by whole 16-block sections until its lowest block
 is at 272 or above (its rotation point with it, so it stays where it is in the world), and back down when it returns.
 Not built yet (uncompiled build, #1607 stays open with the spec); docs/welkin.md Gotchas records the plan.
+
+## Full biome audit: every biome scored (2026-12-12)
+
+Ian asked to audit every biome for structural, decorative and functional use (docs/biome-audit.md). Calls made: a biome counts as done when it has at least one structure, one feature or air, and one ore, plant or creature *of its own* (in few biomes of its dimension), measured by `tools/worldgen/biome_content`. Variety comes from two set pieces of different landform shapes plus one landmark per biome. Other mods' biomes (Terralith, vanilla) get theirs through generated overrides in datapacks/exile-world that only append (#3403). Broad everywhere modifiers are narrowed to fitting biomes (#3406).
