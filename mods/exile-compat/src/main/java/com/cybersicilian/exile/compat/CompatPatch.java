@@ -322,6 +322,15 @@ public enum CompatPatch {
     CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin", "BindableNameMixin", "BindingNameMixin",
             "TypedNameMixin", "OwnerNameMixin"), Set.of(), Mods.EXILE_CORE),
     /**
+     * NeoVitae's soul network and bindings are per character, not per account (Ian, 2026-12-11, #2841): every network
+     * lookup by an online account reads its character's, and an account's old network moves to the first character
+     * that asks ({@code vitae.VitaeNetworkMixin}); bindings and ritual owners name the character
+     * ({@code vitae.VitaeBindIdMixin}, {@code vitae.VitaeOwnerIdMixin}), and the Divination Sigil compares by it
+     * ({@code vitae.VitaeDivinationMixin}).
+     */
+    VITAE_PER_CHARACTER(Set.of("VitaeNetworkMixin", "VitaeBindIdMixin", "VitaeOwnerIdMixin", "VitaeDivinationMixin"),
+            Set.of(), Mods.NEOVITAE, Mods.EXILE_CORE),
+    /**
      * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
      * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
      */
@@ -487,6 +496,7 @@ public enum CompatPatch {
         public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
         public static final String BETTERF3 = "betterf3";
         public static final String GRAVESTONE = "gravestone";
+        public static final String NEOVITAE = "neovitae";
         public static final String MINETORIO = "minetorio";
         public static final String DUSTY_DECORATIONS = "dustydecorations";
         public static final String WEREWOLVES = "werewolves";

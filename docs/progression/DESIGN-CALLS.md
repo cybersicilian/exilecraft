@@ -10098,8 +10098,8 @@ defaults (keep, verb named):
 
 ## Other mods' names: shown as the character, typed as either (#1799)
 
-- **What a mod only shows, names the character.** NeoVitae's bindings (the binding is still matched by account id,
-  so its name follows whichever character holds it), Botania's relic line, Jade's owner line and Monster Expansion's
+- **What a mod only shows, names the character.** NeoVitae's bindings (keyed by the character since #2841's call,
+  2026-12-11), Botania's relic line, Jade's owner line and Monster Expansion's
   party and quest chat now read the chosen name. Jade falls back to the account's last known name for an owner who is
   offline: the server only knows online accounts' characters.
 - **What a mod compares by a name a player types, matches either name.** A Supplementaries present, a Create Mobile
@@ -13052,6 +13052,13 @@ it says so; the earlier text stands only as history.
 12. **#2969, implants:** "CelesTech". CelesTech owns implants (option a): Core's placeholder optic lens, regulator and
     servo are cut, and the mana implants (#2990) are made as CelesTech implants, not in core.json.
 13. **#2841, NeoVitae soul network:** "Per character". LP and bound items key by `Characters.id`, with a save migration.
+    Applied 2026-12-11 (Exile Compat `vitae.*` mixins, patch `VITAE_PER_CHARACTER`): every network lookup by an
+    online account reads the character it plays; the first time a character's network is asked for and it has none,
+    the account's old network becomes theirs (the migration: the first character played after the update keeps the
+    LP). New bindings, teleposer foci, demon lanterns and ritual-stone owners name the character's id, so a bound item
+    or a running ritual draws on its own character's network, played or not. Kept as they are: a binding made before
+    (names the account, so it draws on whichever character that account plays), and a sanguine crafter's owner (its
+    chunk loading matches the account on log-in).
 
 **Houses, towns and the world**
 14. **#1751, rooms:** "Yes, keep them": the Home page, the grade values (Bare 0 to Splendid 20) and the 20-copper
