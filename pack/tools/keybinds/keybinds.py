@@ -4,6 +4,7 @@
     python3 pack/tools/keybinds/keybinds.py            # check, then write pack/config/defaultoptions/keybindings.txt
     python3 pack/tools/keybinds/keybinds.py --check    # check only
     python3 pack/tools/keybinds/keybinds.py --report <instance>/logs/exile-keys.tsv   # refresh contexts from a game
+    python3 pack/tools/keybinds/keybinds.py --apply <instance>   # give an older instance the plan (#3319)
 
 Inputs, all beside this file unless named:
 - defaults.txt: every binding's mod default (from an instance's options.txt).
@@ -362,7 +363,39 @@ def refresh_from_report(path):
     print(f"contexts for {len(contexts)} bindings; {len(added)} new bindings added to defaults.txt")
 
 
+def apply_to(instance):
+    """Writes the plan into an instance made before it (#3319): Default Options applies keybindings.txt only on an
+    instance's first start. A binding still at its mod default takes the plan's key; one the player changed is kept.
+    Backs options.txt up first, and refuses while that instance's game runs (it rewrites options.txt on exit)."""
+    import shutil, subprocess, time
+    opts = os.path.join(instance, "options.txt")
+    if subprocess.run(["pgrep", "-f", os.path.abspath(instance)], capture_output=True).returncode == 0:
+        sys.exit(f"{instance}: its game is running; quit it first, or the game writes its old keys back on exit")
+    defaults = {n: split(k) for n, k in load_defaults().items()}
+    plan = {}
+    for l in read_lines(OUT):
+        name, rest = l[len("key_"):].split(":", 1)
+        plan[name] = split(rest)
+    lines, moved = open(opts).read().split("\n"), 0
+    for i, l in enumerate(lines):
+        if not l.startswith("key_") or ":" not in l:
+            continue
+        name, value = l[len("key_"):].split(":", 1)
+        if name in plan and name in defaults and split(value) == defaults[name] and plan[name] != defaults[name]:
+            key, mod = plan[name]
+            lines[i] = f"key_{name}:{key}" + ("" if mod == "NONE" else f":{mod}")
+            moved += 1
+    backup = f"{opts}.{time.strftime('%Y%m%d-%H%M%S')}.bak"
+    shutil.copy2(opts, backup)
+    with open(opts, "w") as f:
+        f.write("\n".join(lines))
+    print(f"{moved} bindings moved to the pack's plan; your own keys kept; old file at {backup}")
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--apply":
+        apply_to(sys.argv[2])
+        return
     if len(sys.argv) == 3 and sys.argv[1] == "--report":
         refresh_from_report(sys.argv[2])
     binds, contexts, rules = load_defaults(), load_contexts(), load_rules()
