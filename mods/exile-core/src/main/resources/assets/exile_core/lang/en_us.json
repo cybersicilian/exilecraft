@@ -3114,6 +3114,7 @@
   "exile_core.ledger.places.unmark": "Click to put its beam out",
   "exile_core.ledger.places.you": "You",
   "exile_core.ledger.places.scale": "%s blocks",
+  "exile_core.ledger.places.designator_pick": "Click to mark strike target (%s, %s)",
   "exile_core.ledger.place_at": "Found at %s",
   "exile_core.ledger.place_in": "In %s",
   "exile_core.ledger.place_here": "here",

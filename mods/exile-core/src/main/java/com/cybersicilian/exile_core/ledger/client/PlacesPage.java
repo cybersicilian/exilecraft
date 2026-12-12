@@ -10,6 +10,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.num;
 
 import com.cybersicilian.exile_core.calendar.CalendarSync;
 import com.cybersicilian.exile_core.geo.GeoText;
+import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces.Place;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import com.cybersicilian.exile_core.lore.LoreBooks;
@@ -24,6 +25,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
@@ -80,6 +82,7 @@ final class PlacesPage {
     }
 
     private static final String[] YOU = {"#...#", ".#.#.", "..#..", ".#.#.", "#...#"};
+    private static final String[] STRIKE = {"..#..", "..#..", "##.##", "..#..", "..#.."};
 
     final ListSearch<Place> search = new ListSearch<>(p -> p.name() + " " + kind(p.kind()).getString() + " " + p.in());
 
@@ -89,6 +92,10 @@ final class PlacesPage {
         c.header(tr("places"), c.lx());
         if (all.isEmpty()) {
             c.wrap(tr("no_places"), c.lx(), c.top() + 20, FADED);
+            var player = Minecraft.getInstance().player;
+            if (player != null && !heldDesignator(player).isEmpty()) {
+                map(c, List.of(), player.level().dimension(), null, c.lx(), c.top() + 36, w(), c.bottom() - c.top() - 36);
+            }
             return;
         }
         int y = search.draw(c.g(), c.font(), c.lx(), c.top() + 20, w(), all, List.of(
@@ -181,6 +188,8 @@ final class PlacesPage {
         if (h < 40) return;
         LedgerInk.outline(c.g(), x, y, w, h, FADED);
         var player = Minecraft.getInstance().player;
+        ItemStack desig = heldDesignator(player);
+        BlockPos strike = desig.isEmpty() ? null : Ledger.designatorTarget(desig);
         boolean here = player != null && player.level().dimension() == shown;
         if (lit != null && !lit.isIn(shown)) lit = null;   // lit on the gazetteer, but drawn on another dimension's map
         double cx, cz;
@@ -193,6 +202,9 @@ final class PlacesPage {
         }
         double range = LEAST_RANGE;
         for (Place p : kept) range = Math.max(range, Math.max(Math.abs(p.x() - cx) * h / (double) w, Math.abs(p.z() - cz)));
+        if (strike != null) {
+            range = Math.max(range, Math.max(Math.abs(strike.getX() - cx) * h / (double) w, Math.abs(strike.getZ() - cz)));
+        }
         double scale = (h / 2.0 - MAP_PAD) / range;   // map units a block
         int mx = x + w / 2, my = y + h / 2;
         compass(c, x + w - 9, y + 6);
@@ -203,6 +215,14 @@ final class PlacesPage {
             LedgerInk.glyph(c.g(), YOU, mx, my, RED_INK);
             taken.add(new int[] {mx - 3, my - 3, 7, 7});
             c.hot().add(mx - 3, my - 3, 7, 7, null, List.of(tr("places.you")));
+        }
+        if (strike != null) {
+            int tx = mx + (int) Math.round((strike.getX() - cx) * scale), ty = my + (int) Math.round((strike.getZ() - cz) * scale);
+            if (tx >= x + 3 && tx < x + w - 3 && ty >= y + 3 && ty < y + h - 3) {
+                InkFlow.ring(c.g(), tx - 3, ty - 3, 6, GOLD);
+                LedgerInk.glyph(c.g(), STRIKE, tx, ty, RED_INK);
+                taken.add(new int[] {tx - 3, ty - 3, 7, 7});
+            }
         }
         int[] litAt = null;
         for (Place p : kept) {
@@ -234,6 +254,23 @@ final class PlacesPage {
             c.g().fill(nx - 1, litAt[1] - 5, nx + nw + 1, litAt[1] + 5, 0xCCEADCB8);
             c.text(Component.literal(name), nx, litAt[1] - 4, RED_INK);
         }
+        if (!desig.isEmpty()) {
+            int wx = (int) Math.round(cx + (c.mouseX() - mx) / scale), wz = (int) Math.round(cz + (c.mouseY() - my) / scale);
+            List<Component> dTip = new ArrayList<>();
+            if (strike != null) {
+                dTip.add(Component.translatable("hbm.designator.target", strike.getX(), strike.getY(), strike.getZ())
+                        .withStyle(ChatFormatting.GOLD));
+            }
+            dTip.add(tr("places.designator_pick", num(wx), num(wz)));
+            c.hot().add(x + 1, y + 1, w - 2, h - 2, () -> c.send().accept(Ledger.Action.DESIGNATOR_MARK, wx + "," + wz), dTip);
+        }
+    }
+
+    private static ItemStack heldDesignator(@Nullable net.minecraft.world.entity.player.Player player) {
+        if (player == null) return ItemStack.EMPTY;
+        if (Ledger.isDesignator(player.getMainHandItem())) return player.getMainHandItem();
+        if (Ledger.isDesignator(player.getOffhandItem())) return player.getOffhandItem();
+        return ItemStack.EMPTY;
     }
 
     /** Whether a label fits inside the frame without touching what is already drawn; if it does, it is taken. */

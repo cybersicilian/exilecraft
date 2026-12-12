@@ -16,6 +16,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -26,6 +29,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -61,7 +67,10 @@ public final class Ledger {
     /** HISTORY_YEARS's arg is "from,to" (the chosen years of the History page) or "" for every year (#1726). */
     /** BREW_*'s arg is a remembered brew's key (#1220, the Alchemy page). */
     /** RESEARCH_*'s arg is a technology id (e.g. {@code exile:act1/create_core}, #3256). */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS, RESEARCH_QUEUE, RESEARCH_DEQUEUE }
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS, RESEARCH_QUEUE, RESEARCH_DEQUEUE, DESIGNATOR_MARK }
+
+    private static final ResourceLocation HBM_DESIGNATOR = ResourceLocation.fromNamespaceAndPath("hbm", "designator");
+    public static final String DESIGNATOR_TARGET = "hbm_target";
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -310,6 +319,10 @@ public final class Ledger {
                 ok = tech != null && ResearchPage.service.dequeue(player.server, tech);
                 said = Component.empty();
             }
+            case DESIGNATOR_MARK -> {
+                ok = markDesignator(player, arg);
+                said = Component.empty();
+            }
             default -> said = Component.empty();
         }
         // the book answers by itself: the page refreshes with the choice inked in, or a dull tap when it can't be had
@@ -319,5 +332,41 @@ public final class Ledger {
             syncHud(player, true);
         }
         sendPages(player);
+    }
+
+    /** Whether {@code stack} is HBM's missile target designator ({@code hbm:designator}). */
+    public static boolean isDesignator(ItemStack stack) {
+        return !stack.isEmpty() && HBM_DESIGNATOR.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+    }
+
+    /** The block packed under {@code hbm_target} on {@code stack}, or null if unmarked. */
+    public static BlockPos designatorTarget(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        CompoundTag tag = data.copyTag();
+        return tag.contains(DESIGNATOR_TARGET) ? BlockPos.of(tag.getLong(DESIGNATOR_TARGET)) : null;
+    }
+
+    /** Writes {@code hbm_target} onto the player's held designator at coordinates {@code "x,z"} (#3413). */
+    public static boolean markDesignator(ServerPlayer player, String arg) {
+        ItemStack stack = isDesignator(player.getMainHandItem()) ? player.getMainHandItem()
+                : isDesignator(player.getOffhandItem()) ? player.getOffhandItem() : ItemStack.EMPTY;
+        if (stack.isEmpty() || arg == null) return false;
+        String[] parts = arg.split(",", 2);
+        if (parts.length != 2) return false;
+        final int tx, tz;
+        try {
+            tx = Integer.parseInt(parts[0].trim());
+            tz = Integer.parseInt(parts[1].trim());
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        int y = player.level().hasChunk(tx >> 4, tz >> 4)
+                ? Math.max(player.level().getMinBuildHeight(), player.level().getHeight(Heightmap.Types.MOTION_BLOCKING, tx, tz) - 1)
+                : 0;
+        BlockPos pos = new BlockPos(tx, y, tz);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putLong(DESIGNATOR_TARGET, pos.asLong()));
+        player.inventoryMenu.broadcastChanges();
+        return true;
     }
 }
