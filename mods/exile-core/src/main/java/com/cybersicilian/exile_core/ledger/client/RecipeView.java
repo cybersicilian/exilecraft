@@ -15,8 +15,9 @@ import net.minecraft.Util;
 
 /**
  * What a recipe spread is open on: a thing looked up one way or the other, some kinds, or some recipes of a kind. Finding
- * which recipes can be shown means reading each, so they are read a little each frame: the open kind's first, then one of
- * every other kind, to know that it has any.
+ * which recipes can be shown means reading each, so they are read a little each frame: pack writers warm first, then
+ * categories are enumerated one source at a time, then the open kind's leaves and one leaf of every other kind, all
+ * inside the frame slice (#3074).
  */
 final class RecipeView {
     private static final long SLICE_NS = 6_000_000;
@@ -25,8 +26,12 @@ final class RecipeView {
     final Thing thing;
     @Nullable
     final Look look;
+    private final boolean lazyKinds;
     private final Map<PageKind, Supplier<List<Leaf>>> kinds = new LinkedHashMap<>();
     private Map<PageKind, Reading> readings = new LinkedHashMap<>();
+    private List<RecipeBook.Source> pendingSources;
+    private int sourceCursor;
+    private boolean kindsReady;
     private int edition = -1, told;
     PageKind open;
     int page;
@@ -41,9 +46,13 @@ final class RecipeView {
 
         boolean done() { return all != null && read >= all.size(); }
 
-        /** Reads on until enough have been found or the time is up. */
+        /** Reads on until enough have been found or the time is up; checks deadline before materializing leaves (#3074). */
         void read(int enough, long until) {
-            if (all == null) all = kinds.get(kind).get();
+            if (done() || found.size() >= enough) return;
+            if (all == null) {
+                if (Util.getNanos() >= until) return;
+                all = kinds.get(kind).get();
+            }
             while (read < all.size() && found.size() < enough && Util.getNanos() < until) {
                 Leaf leaf = all.get(read++);
                 if (RecipeBook.shows(leaf)) found.add(leaf);
@@ -51,38 +60,61 @@ final class RecipeView {
         }
     }
 
-    private RecipeView(@Nullable Thing thing, @Nullable Look look) {
+    private RecipeView(@Nullable Thing thing, @Nullable Look look, boolean lazyKinds) {
         this.thing = thing;
         this.look = look;
+        this.lazyKinds = lazyKinds;
+        this.kindsReady = !lazyKinds;
     }
 
+    /** Opens a thing lookup lazily: category enumeration runs inside {@link #read()} under the frame budget (#3074). */
     static RecipeView of(Thing t, Look look) {
-        RecipeView v = new RecipeView(t.times(1), look);
-        RecipeBook.kinds(t, look).forEach(k -> v.kinds.put(k, () -> RecipeBook.leaves(k, t, look)));
-        return v;
+        return new RecipeView(t.times(1), look, true);
     }
 
     static RecipeView of(List<PageKind> kinds) {
-        RecipeView v = new RecipeView(null, null);
+        RecipeView v = new RecipeView(null, null, false);
         kinds.forEach(k -> v.kinds.put(k, () -> RecipeBook.leaves(k, null, Look.MAKING)));
         return v;
     }
 
     static RecipeView of(PageKind kind, List<Leaf> leaves) {
-        RecipeView v = new RecipeView(null, null);
+        RecipeView v = new RecipeView(null, null, false);
         v.kinds.put(kind, () -> leaves);
         return v;
     }
 
-    /** Reads on for this frame. */
+    /** Reads on for this frame within {@value #SLICE_NS} ns. */
     void read() {
+        long until = Util.getNanos() + SLICE_NS;
+        if (!RecipeBook.isWarmed() && !RecipeBook.warmStep(until)) return;
         if (edition != RecipeBook.edition() || told != RecipeBook.told()) {
             edition = RecipeBook.edition();
             told = RecipeBook.told();
             readings = new LinkedHashMap<>();
-            kinds.keySet().forEach(k -> readings.put(k, new Reading(k)));
+            if (lazyKinds) {
+                kinds.clear();
+                pendingSources = RecipeBook.sourceList();
+                sourceCursor = 0;
+                kindsReady = false;
+            } else {
+                kinds.keySet().forEach(k -> readings.put(k, new Reading(k)));
+            }
         }
-        long until = Util.getNanos() + SLICE_NS;
+        if (lazyKinds && !kindsReady) {
+            while (pendingSources != null && sourceCursor < pendingSources.size()) {
+                if (Util.getNanos() >= until) return;
+                RecipeBook.Source src = pendingSources.get(sourceCursor++);
+                for (PageKind k : src.kinds(thing, look)) {
+                    if (!kinds.containsKey(k)) {
+                        kinds.put(k, () -> RecipeBook.leaves(k, thing, look));
+                        readings.put(k, new Reading(k));
+                    }
+                }
+            }
+            kindsReady = true;
+            pendingSources = null;
+        }
         if (open != null && readings.containsKey(open)) readings.get(open).read(Integer.MAX_VALUE, until);
         for (Reading r : readings.values()) {
             if (Util.getNanos() >= until) return;
@@ -97,8 +129,10 @@ final class RecipeView {
     /** The open kind's recipes, as far as they have been read. */
     List<Leaf> leaves() { return open == null || !readings.containsKey(open) ? List.of() : readings.get(open).found; }
 
-    /** Nothing more to read, and nothing found. */
-    boolean empty() { return readings.values().stream().allMatch(r -> r.done() && r.found.isEmpty()); }
+    /** Nothing more to read, and nothing found. False while writers or categories are still loading (#3074). */
+    boolean empty() {
+        return RecipeBook.isWarmed() && kindsReady && readings.values().stream().allMatch(r -> r.done() && r.found.isEmpty());
+    }
 
     void open(PageKind kind) {
         if (!kind.equals(open)) page = 0;

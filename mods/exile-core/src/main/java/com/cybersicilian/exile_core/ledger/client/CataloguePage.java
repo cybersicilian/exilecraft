@@ -32,10 +32,14 @@ final class CataloguePage extends ThingPage {
      * (a new compiled predicate) or a new list (things met, a reload) starts the scan over.
      */
     static final class Lines extends ListSearch<Entry> {
+        private static final long COUNT_SLICE_NS = 2_000_000;
+        private static final int CHECK_STEP = 64;
         private Catalogue.Sift sift;
         private Query query = Query.of("");
         private Predicate<Entry> keeping;
         private List<Entry> counted;
+        private int countedGen = -1, countCursor;
+        private List<Filter<Entry>> countedFilters;
         private final Map<String, Long> counts = new HashMap<>();
 
         Lines() { super(Component.translatable("exile_core.recipes.search"), Entry::name, 1); }
@@ -52,11 +56,35 @@ final class CataloguePage extends ThingPage {
             return sift.found();
         }
 
+        /** Advances filter counts over newly arrived entries in one shared pass inside {@value #COUNT_SLICE_NS} ns (#3074). */
+        void stepCounts(List<Entry> all, List<Filter<Entry>> filters) {
+            int gen = Catalogue.generation();
+            if (all != counted || gen != countedGen || filters != countedFilters) {
+                counts.clear();
+                for (Filter<Entry> f : filters) counts.put(f.key(), 0L);
+                counted = all;
+                countedGen = gen;
+                countedFilters = filters;
+                countCursor = 0;
+            }
+            if (countCursor >= all.size()) return;
+            long until = net.minecraft.Util.getNanos() + COUNT_SLICE_NS;
+            int checked = 0;
+            while (countCursor < all.size()) {
+                Entry e = all.get(countCursor++);
+                for (Filter<Entry> f : filters) {
+                    if (f.keeps().test(e)) counts.merge(f.key(), 1L, Long::sum);
+                }
+                if ((++checked & (CHECK_STEP - 1)) == 0 && net.minecraft.Util.getNanos() >= until) return;
+            }
+        }
+
         @Override
         protected long count(Filter<Entry> f, List<Entry> all) {
-            if (all != counted) counts.clear();
-            counted = all;
-            return counts.computeIfAbsent(f.key(), k -> super.count(f, all));
+            if (all == counted && Catalogue.generation() == countedGen) {
+                return counts.getOrDefault(f.key(), 0L);
+            }
+            return super.count(f, all);
         }
     }
 
@@ -82,7 +110,12 @@ final class CataloguePage extends ThingPage {
     protected void write(LedgerCtx c) {
         int w = LedgerCtx.w();
         c.header(tr("catalogue"), c.lx());
-        int y = LINES.draw(c.g(), c.font(), c.lx(), c.top() + 20, w, Catalogue.all(), FILTERS, c.hot());
+        if (!com.cybersicilian.exile_core.recipes.RecipeBook.isWarmed()) {
+            com.cybersicilian.exile_core.recipes.RecipeBook.warmStep(net.minecraft.Util.getNanos() + 1_500_000L);
+        }
+        List<Entry> entries = Catalogue.all();
+        LINES.stepCounts(entries, FILTERS);
+        int y = LINES.draw(c.g(), c.font(), c.lx(), c.top() + 20, w, entries, FILTERS, c.hot());
         List<Entry> kept = LINES.kept();
         if (kept.isEmpty()) c.text(tr("none"), c.lx(), y + 4, FADED);
         grid(c, new Shown(kept), c.lx(), y, w, c.bottom() - y, LINES.scroll());
