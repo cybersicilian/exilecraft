@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "terralith:volcanic_crater",
+  "features": "exile_wilderness:foreign/crater_scoria",
+  "step": "vegetal_decoration"
+}

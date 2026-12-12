@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "terralith:yellowstone",
+  "features": "exile_wilderness:foreign/yellowstone_sinter",
+  "step": "top_layer_modification"
+}

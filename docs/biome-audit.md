@@ -153,3 +153,21 @@ The Nether (Incendium and its structure mods) is the model: every biome has stru
   sub-biomes and the Grove of Einhar).
 - **Gate the broad things** so a biome's absence of something is also part of its character (#3406).
 - **Re-score after each wave** with `tools/worldgen/biome_content`; a biome is done when S, D and F are all at least 1.
+
+## Terralith and vanilla: air and set pieces (#3403, 2026-12-12)
+
+`mods/exile-wilderness/tools/foreign_air.py` holds both tables for the biomes we don't own. **SETPIECES** gives 33
+set pieces to 15 biomes from the landform shapes we have: fumarole vents, cinder cones and lava bombs on the volcanic
+peaks; fumaroles and hot pools in the caldera; scoria in the volcanic crater; geyser cones and sinter terraces on
+yellowstone; boulders, columns and an arch on the granite cliffs; tors and deadfall on the scarlet mountains;
+ventifacts, a clay pan and lag boulders on the gravel desert; a pond, deadfall and fairy ring in the lush valley;
+flowstone in each stone cave (andesite, diorite, granite, tuff); and needles, seracs, scree, arches and a moulin on the
+frozen and jagged peaks and snowy slopes. They are written now (`--features`) into the mod's resources under
+`exile_wilderness:foreign/`, each with a NeoForge biome modifier for its one biome, so Terralith's features stay
+and no biome file is replaced. **AIR** gives a particle (and land sound on the volcanic ground) to 121 Terralith and
+vanilla overworld biomes, 0.001-0.006 for most. Air can only be set by replacing a biome's whole file, so the writer
+(`--from DIR`) starts from the original and adds only the keys it lacks. **Done 2026-12-12:** the originals were taken from the pack's own server (vanilla 1.21.1's extra jar, with
+Terralith 2.6.2's copies over it) and the 121 overrides written into `datapacks/exile-world/data/{minecraft,terralith}/
+worldgen/biome/`; each is the original plus its air, features unchanged. **Gotcha:** they pin Terralith 2.6.2's biome
+files, so after a Terralith update re-extract and re-run the writer, or our copies hide Terralith's new features. Boot
+and re-score: #3403.
