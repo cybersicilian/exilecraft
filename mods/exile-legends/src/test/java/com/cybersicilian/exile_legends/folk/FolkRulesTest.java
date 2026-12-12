@@ -235,4 +235,27 @@ class FolkRulesTest {
         assertEquals(1.5 - 2, FolkRules.tieMood(a, Set.of(a.id, b.id, c.id)), 1e-9);
         assertEquals(1.5, FolkRules.tieMood(a, Set.of(a.id, b.id)), 1e-9);
     }
+
+    @Test
+    void pastAppliesTraitLeanAndLastingMemory() {
+        Folk f = folk("gregarious", "frugal");
+        var siteId = new com.cybersicilian.exile.rules.realm.model.Ids.SiteId(42);
+        var facts = new com.cybersicilian.exile.rules.story.Past.Facts(
+                siteId,
+                com.cybersicilian.exile.rules.story.Past.OriginKind.STANDING_TOWN,
+                1L,
+                com.cybersicilian.exile.rules.story.Past.BefellKind.PLAGUE,
+                2L,
+                com.cybersicilian.exile.rules.story.Past.TieKind.KIN_IN_TOWN,
+                Optional.empty(),
+                Optional.of(siteId));
+        FolkRules.applyPast(f, BOOK, facts, facts.line("Oakford", ""), 5);
+        assertNotNull(f.past);
+        assertTrue(f.has("solitary"), "replaces the clashing gregarious trait with plague's solitary lean");
+        assertFalse(f.has("gregarious"));
+        assertTrue(f.memory(FolkRules.MEMORY_PAST, null).isPresent());
+        FolkRules.Thought said = FolkRules.onMind(f, new Needs(), 5);
+        assertEquals("memory.past", said.key());
+        assertTrue(said.detail().contains("Oakford"));
+    }
 }

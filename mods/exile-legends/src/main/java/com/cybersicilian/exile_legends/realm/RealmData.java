@@ -172,6 +172,11 @@ public final class RealmData extends SavedData {
         return get(server).made.flatMap(m -> m.accounts().stream().filter(a -> a.site() == site).findFirst());
     }
 
+    /** All site accounts recorded for this world (#1721); empty when no realm history exists. */
+    public static List<SiteAccount> accounts(MinecraftServer server) {
+        return get(server).made.map(Made::accounts).orElse(List.of());
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("owed", owed);
