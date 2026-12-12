@@ -79,6 +79,12 @@ public final class OddJobsWaveGameTest {
         ItemStack gift = new ItemStack(Items.BREAD);
         OddJobsWaveSevenPerks.wrapGift(gift, "Maren", true, true);
         h.assertTrue(OddJobsWaveSevenPerks.isGiftWrapped(gift), "Wrapped gift marker sticks");
+        ItemStack pkg = new ItemStack(Items.PAPER);
+        OddJobsWaveEightPerks.sealPackage(pkg, "Bram");
+        h.assertTrue(OddJobsWaveEightPerks.isSealedPackage(pkg), "Logistics sealed package marker sticks");
+        h.assertTrue(OddJobsWaveEightPerks.isBrokenBottleShiv(OddJobsWaveEightPerks.makeBrokenBottleShiv()), "Broken bottle shiv marker sticks");
+        h.assertTrue(OddJobsWaveEightPerks.isPanOrPot(new ItemStack(Items.BOWL)), "Bowl counts as an improvised pan/pot");
+        h.assertTrue(OddJobsWaveEightPerks.isInstrument(new ItemStack(Items.GOAT_HORN)), "Goat horn counts as an instrument");
         h.succeed();
     }
 }

@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**1091 of 1194 perks live (91%), 103 waiting.**
+**1124 of 1194 perks live (94%), 70 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -30,8 +30,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | gunsmithing | 15 | 15 | 15 |
 | make | smithing | 21 | 21 | 21 |
 | make | tailoring | 15 | 15 | 15 |
-| odd | logistics | 0 | 5 | 5 |
-| odd | middle_management | 0 | 5 | 5 |
 | odd | photography | 0 | 5 | 5 |
 | odd | pottery | 0 | 5 | 5 |
 | odd | programming | 0 | 5 | 5 |
@@ -39,18 +37,11 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | teaching | 0 | 5 | 5 |
 | odd | undertaking | 0 | 5 | 5 |
 | odd | watchkeeping | 0 | 5 | 5 |
-| odd | hydrology | 1 | 5 | 5 |
-| odd | improvised_weapons | 1 | 5 | 5 |
 | odd | preserving | 1 | 5 | 5 |
 | odd | salvage | 1 | 5 | 5 |
 | odd | skating | 1 | 5 | 5 |
 | odd | stargazing | 1 | 5 | 5 |
 | odd | tidying | 1 | 5 | 5 |
-| odd | intimidation | 2 | 5 | 5 |
-| odd | masonry | 2 | 5 | 5 |
-| odd | musicianship | 2 | 5 | 5 |
-| odd | napping | 2 | 5 | 5 |
-| odd | pest_control | 2 | 5 | 5 |
 | odd | riding | 2 | 5 | 5 |
 | odd | rummaging | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
@@ -108,20 +99,29 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | hoarding | 5 | 5 | 5 |
 | odd | hosting | 5 | 5 | 5 |
 | odd | hugging | 5 | 5 | 5 |
+| odd | hydrology | 5 | 5 | 5 |
 | odd | improvised_armour | 5 | 5 | 5 |
+| odd | improvised_weapons | 5 | 5 | 5 |
 | odd | insomnia | 5 | 5 | 5 |
+| odd | intimidation | 5 | 5 | 5 |
 | odd | jumping | 5 | 5 | 5 |
 | odd | last_legs | 5 | 5 | 5 |
 | odd | lich | 15 | 15 | 15 |
 | odd | licking | 5 | 5 | 5 |
 | odd | linguistics | 5 | 5 | 5 |
 | odd | lockpicking | 5 | 5 | 5 |
+| odd | logistics | 5 | 5 | 5 |
 | odd | looting | 5 | 5 | 5 |
 | odd | lying | 5 | 5 | 5 |
+| odd | masonry | 5 | 5 | 5 |
+| odd | middle_management | 5 | 5 | 5 |
+| odd | musicianship | 5 | 5 | 5 |
+| odd | napping | 5 | 5 | 5 |
 | odd | navigation | 5 | 5 | 5 |
 | odd | observation | 5 | 5 | 5 |
 | odd | overachiever | 5 | 5 | 5 |
 | odd | percussive_maintenance | 5 | 5 | 5 |
+| odd | pest_control | 5 | 5 | 5 |
 | odd | petting | 5 | 5 | 5 |
 | odd | pickpocketing | 5 | 5 | 5 |
 | odd | plundering | 5 | 5 | 5 |
