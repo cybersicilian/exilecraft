@@ -10331,5 +10331,8 @@
   "exile_core.logging.curved_beam": "Curved Timber",
   "item.exile_core.hand_cannon": "Hand Cannon",
   "item.exile_core.bribery_iou": "Signed IOU",
-  "item.exile_core.tavern_mug": "Tavern Mug"
+  "item.exile_core.tavern_mug": "Tavern Mug",
+  "item.exile_core.arcane_scroll": "Arcane Scroll",
+  "item.exile_core.masterwork_furniture": "Masterwork Furniture",
+  "item.exile_core.one_way_pane": "One-Way Pane"
 }

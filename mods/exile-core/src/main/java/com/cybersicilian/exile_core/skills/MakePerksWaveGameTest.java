@@ -121,6 +121,16 @@ public final class MakePerksWaveGameTest {
         h.assertTrue("light".equals(GunsmithingPerks.cycleLoad(hc)), "First Loads cycle sets light");
         h.assertTrue("heavy".equals(GunsmithingPerks.cycleLoad(hc)), "Second Loads cycle sets heavy");
         h.assertTrue("gold".equals(GunsmithingPerks.metalTraitOf(new ItemStack(Items.GOLD_INGOT))), "Gold ingot resolves gold metal round trait");
+
+        // Make Wave 6: Arcana & Construction completion helpers
+        ItemStack crystal = new ItemStack(Items.AMETHYST_SHARD);
+        h.assertTrue("bolt".equals(ArcanaCraftPerks.cycleFocusShape(crystal)), "First Focus Cutting cycle selects bolt");
+        h.assertTrue("cone".equals(ArcanaCraftPerks.cycleFocusShape(crystal)), "Second Focus Cutting cycle selects cone");
+        h.assertTrue(ArcanaCraftPerks.isScroll(ArcanaCraftPerks.makeScroll()), "Arcane Scroll carries scroll marker");
+        h.assertTrue(ArcanaCraftPerks.flawGrade(Blocks.AMETHYST_CLUSTER.defaultBlockState()) == 4, "Cluster reads flaw grade 4");
+        h.assertTrue(ConstructionCraftPerks.isMasterwork(ConstructionCraftPerks.makeMasterwork()), "Masterwork furniture carries marker");
+        h.assertTrue(ConstructionCraftPerks.isOneWayPane(ConstructionCraftPerks.makeOneWayPane(2)), "One-Way Pane carries marker");
+        h.assertTrue(ConstructionCraftPerks.mouldingFor(Blocks.OAK_PLANKS.defaultBlockState()) == Blocks.OAK_STAIRS, "Oak planks carve oak stairs moulding");
         h.succeed();
     }
 }

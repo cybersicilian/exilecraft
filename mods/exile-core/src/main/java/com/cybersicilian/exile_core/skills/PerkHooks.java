@@ -29,5 +29,7 @@ public final class PerkHooks {
         OddJobsWaveFourPerks.init();  // Bomb Squad, Fasting, Grave Robbing, Insomnia, Gossip, Petting, Plundering, Waste Management, Hats (#1821)
         OddJobsWaveFivePerks.init();  // Bird Feeding, Bounty Hunting, Bribery, Burglary, Carousing, Hoarding (#1821)
         ExplorationPerks.init();      // Exploration: Contour, Naturalist, Blaze Trail, Map Sense, Echo Runner, Atlas Keeper, Worldwalker (#1818)
+        ArcanaCraftPerks.init();      // Arcana: all 13 remaining Scribe, Attuner, and Crystalwright perks (#1819)
+        ConstructionCraftPerks.init(); // Construction: all 13 remaining Carpenter, Mason, and Glazier perks (#1819)
     }
 }
