@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.api.MachineUpgradeHost;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeWatch;
 import com.simibubi.create.content.fluids.tank.BoilerData;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *   <li>efficiency lowers the water a level draws: each water sample counts as {@code 1 / fuel} of itself (a speed
  *       upgrade's own fuel cost raises the draw the same way).</li>
  * </ul>
- * The footprint is the tank's box grown by one (its walls, and the layer of heaters under it), read through the
+ * The footprint is the tank's blocks and the layer of heaters directly beneath it, read through the
  * {@link MachineUpgradeHost} seam at Act 2 (the steam engine's act), every few seconds by an {@link UpgradeWatch}. A
  * changed reading asks the boiler to work out its heat again. Server only: the heat and water are synced as before.
  */
@@ -46,7 +47,10 @@ abstract class BoilerUpgradesMixin {
         FluidTankBlockEntity c = tank.getControllerBE();
         if (c == null) return List.of();
         BlockPos min = c.getBlockPos();
-        return MachineUpgradeHost.shell(min, min.offset(c.getWidth() - 1, c.getHeight() - 1, c.getWidth() - 1));
+        int w = c.getWidth(), h = c.getHeight();
+        List<BlockPos> out = new ArrayList<>(w * w * (h + 1));
+        for (int x = 0; x < w; x++) for (int y = -1; y < h; y++) for (int z = 0; z < w; z++) out.add(min.offset(x, y, z));
+        return out;
     }
 
     @Unique

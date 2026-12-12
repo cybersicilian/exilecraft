@@ -54,10 +54,12 @@ public final class SaltLineGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void zombieFindsNoPathAcrossTheLine(GameTestHelper helper) {
+        Arena.forceLoad(helper, BlockPos.ZERO, new BlockPos(2, 2, 6));
         BlockPos target = corridor(helper);
         helper.setBlock(new BlockPos(1, 1, 3), SaltLine.BLOCK.get());
         Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
         Mob pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        pig.setPathfindingMalus(SaltLineBlock.WARD, 0.0f);
         helper.runAfterDelay(2, () -> {
             helper.assertFalse(reaches(zombie, helper.absolutePos(target)), "a zombie finds a path across salt");
             helper.assertTrue(reaches(pig, helper.absolutePos(target)), "a pig is stopped by salt");

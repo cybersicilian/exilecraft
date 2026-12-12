@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -44,9 +46,10 @@ public final class BasinBrewsGameTest {
         private WithCreate() {}
 
         static void run(GameTestHelper h) {
+            Arena.forceLoad(h, BlockPos.ZERO, COLD);
             RememberedBrewsGameTest.Found found = RememberedBrewsGameTest.find();
             int doses = AlchemyEffects.CFG.vialsPerBrew();
-            h.setBlock(HOT.below(), block("create:blaze_burner"));
+            h.setBlock(HOT.below(), block("create:blaze_burner").setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SMOULDERING));
             BasinBlockEntity hot = basin(h, HOT, found, doses);
             BasinBlockEntity cold = basin(h, COLD, found, doses);
             h.succeedWhen(() -> {
