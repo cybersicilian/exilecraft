@@ -33,6 +33,10 @@ EXEMPT: dict[str, str] = {
     "exile_core:weapon_rack": "works like an item frame: use a piece to hang it, an empty hand to take it",
     "exile_core:armour_rack": "works like an item frame: use a piece to hang it, an empty hand to take it",
     "exile_core:dart_trap": "a structure's trap: a wall stone to the hand (useWithoutItem passes); its tell is the click before it fires",
+    "exile_wilderness:ram_trap": "a structure's trap standing in for a piston (#1878): worked by redstone; the hand only disarms it with a wrench",
+    "exile_wilderness:hooked_ram_trap": "a structure's trap standing in for a sticky piston (#1878): worked by redstone; the hand only disarms it with a wrench",
+    "exile_wilderness:spill_trap": "a structure's trap standing in for a dropper (#1878): worked by redstone; the hand only disarms it or takes its load",
+    "exile_wilderness:conjuring_frame": "a structure's trap standing in for a crafter (#1878): worked by redstone; a wand dispels it",
     "exile_core:set_down_brews": "the bottles themselves, set down by sneak-using a brew; picking one up is the only use",
 }
 
