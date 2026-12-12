@@ -35,7 +35,7 @@
       "family": "hand", "components": ["exile_core:crucible", "exile_core:ingot_mould", "exile_core:pick_head_mould", "exile_core:axe_head_mould", "exile_core:blade_mould"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
       "beats": [
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]}, {"id": "exile_core:crucible", "at": [1, 2, 2]}], "focus": [1, 2, 2], "item": "exile_core:crucible", "smoke": true},
-        {"focus": [1, 2, 2], "item": "exile_lapidary:native_copper", "why": {"mark": "heat", "at": [1, 2, 2], "say": "on a cold fire it won't take the metal."}},
+        {"focus": [1, 2, 2], "item": "exile_wilderness:native_copper", "why": {"mark": "heat", "at": [1, 2, 2], "say": "on a cold fire it won't take the metal."}},
         {"set": [{"id": "minecraft:air", "at": [1, 2, 2]}], "focus": [1, 2, 2]},
         {"show": [{"id": "exile_core:ingot_mould", "at": [3, 1, 2]}], "focus": [3, 1, 2], "item": "exile_core:crucible", "smoke": true},
         {"focus": [3, 1, 2]}
@@ -908,7 +908,7 @@
       "family": "science", "skill": "chemistry", "title": "PUREX Reprocessing", "card": "hbm.hint.process.purex", "components": ["hbm:purex"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
         {"show": [{"id": "hbm:purex", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "PUREX: 1."},
-        {"item": "hbm:rbmk_fuel_ueu", "focus": [2, 1, 2], "say": "Use a spent fuel rod on it (75% burnt, hull under 200 °C)."},
+        {"item": "hbm:rbmk_fuel_meu", "focus": [2, 1, 2], "say": "Use a spent fuel rod on it (75% burnt, hull under 200 °C)."},
         {"focus": [2, 1, 2], "say": "2."},
         {"item": "minecraft:glass_bottle", "focus": [2, 1, 2], "say": "Use 2 nitric acid on it."},
         {"focus": [2, 1, 2], "say": "3."},
@@ -946,7 +946,7 @@
       "family": "power", "skill": "engineering", "title": "RBMK Console", "card": "hbm.hint.process.rbmk_console", "components": ["hbm:rbmk_console"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
         {"show": [{"id": "hbm:rbmk_console", "at": [2, 1, 3]}, {"id": "hbm:rbmk_fuel", "at": [2, 1, 1]}, {"id": "hbm:rbmk_lid", "at": [2, 2, 1]}], "focus": [2, 1, 3], "say": "RBMK: 1."},
-        {"item": "hbm:rbmk_fuel_ueu", "focus": [2, 2, 1], "say": "Fuel rods into fuel column lids (a Ra-Be or Po-Be source in one)."},
+        {"item": "hbm:rbmk_fuel_meu", "focus": [2, 2, 1], "say": "Fuel rods into fuel column lids (a Ra-Be or Po-Be source in one)."},
         {"show": [{"id": "hbm:rbmk_lever", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "2."},
         {"focus": [1, 1, 3], "say": "Lever up draws manual rods out."},
         {"show": [{"id": "hbm:rbmk_boiler", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "3."},
@@ -966,7 +966,7 @@
     "rbmk_lid": {
       "family": "power", "skill": "engineering", "title": "RBMK Column Lid", "card": "hbm.hint.process.rbmk_lid", "components": ["hbm:rbmk_lid"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
-        {"show": [{"id": "hbm:rbmk_fuel", "at": [2, 1, 2]}, {"id": "hbm:rbmk_lid", "at": [2, 2, 2]}], "item": "hbm:rbmk_fuel_ueu", "focus": [2, 2, 2], "say": "Use a rod or outgasser input on it to load the column below."},
+        {"show": [{"id": "hbm:rbmk_fuel", "at": [2, 1, 2]}, {"id": "hbm:rbmk_lid", "at": [2, 2, 2]}], "item": "hbm:rbmk_fuel_meu", "focus": [2, 2, 2], "say": "Use a rod or outgasser input on it to load the column below."},
         {"focus": [2, 2, 2], "say": "Empty hand takes the rod out (hull under 200 °C) or the outgasser's output."}
       ]
     },
@@ -974,7 +974,7 @@
       "family": "power", "skill": "engineering", "title": "RBMK Breeder Rod", "card": "hbm.hint.process.rbmk_breeder", "components": ["hbm:rbmk_fuel", "hbm:rbmk_moderator"], "plate": 5, "ground": ["minecraft:deepslate_bricks"],
       "beats": [
         {"show": [{"id": "hbm:rbmk_fuel", "at": [1, 1, 2]}, {"id": "hbm:rbmk_moderator", "at": [2, 1, 2]}, {"id": "hbm:rbmk_fuel", "at": [3, 1, 2]}, {"id": "hbm:rbmk_lid", "at": [3, 2, 2]}], "focus": [3, 2, 2], "say": "Breeder rod: 1."},
-        {"item": "hbm:rbmk_fuel_ueu", "focus": [3, 2, 2], "say": "Load it in a fuel column lid beside running fuel."},
+        {"item": "hbm:rbmk_fuel_meu", "focus": [3, 2, 2], "say": "Load it in a fuel column lid beside running fuel."},
         {"focus": [2, 1, 2], "say": "2."},
         {"focus": [2, 1, 2], "say": "It burns nothing; every neutron it catches breeds it (U-238 any, Th-232 slow only: put graphite between)."},
         {"focus": [3, 2, 2], "say": "3."},

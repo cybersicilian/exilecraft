@@ -3314,7 +3314,6 @@
   "exile_core.ledger.fishing.no_page": "No Bestiary page for this fish.",
   "exile_core.ledger.tree": "Advancements [%s]",
   "exile_core.ledger.advancements.none": "Nothing earned yet. Every step you take is written here.",
-  "exile_core.ledger.advancements.tree": "The whole tree [%s]",
   "exile_core.act_card.act": "Act %s",
   "exile_core.act_card.act_age": "Act %s · the %s",
   "exile_core.act.0": "Landfall",

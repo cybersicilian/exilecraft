@@ -42,6 +42,8 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
         // Trapdoor railings, fence-post tables and the like in every structure become real decor (Ian, 2026-12-02).
         com.cybersicilian.exile_wilderness.world.motif.StructureMotifs.register(container);
+        // Other mods' monotone masonry ruins weather as they are placed (#3434).
+        com.cybersicilian.exile_wilderness.world.motif.Weathering.register();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)

@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_core.compat.ponder;
 
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Verb;
+import com.cybersicilian.exile_core.hints.ScenePose;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -30,6 +35,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -51,7 +58,8 @@ record ProcessScene(String id, String process, String family, @Nullable String r
     /** One step of the card: what appears, changes and goes, where the eye goes and what the hand does. */
     record Beat(List<Cells> show, List<BlockPos> dig, List<Cells> set, List<Integer> hide, List<Spawn> entity,
                 List<Spawn> drop, BlockPos focus, @Nullable String item, boolean left, boolean sneak, boolean smoke,
-                @Nullable WhyMark why, @Nullable String say) {}
+                @Nullable WhyMark why, @Nullable String say, @Nullable String tell,
+                @Nullable SceneReadings.Reading reading) {}
 
     /**
      * A thing the step needs that is no block (#2636): a creature ({@code entity}, by entity type id) or an item lying
@@ -78,12 +86,13 @@ record ProcessScene(String id, String process, String family, @Nullable String r
         }
         scene.idle(10);
         Map<Integer, List<ElementLink<EntityElement>>> spawned = new LinkedHashMap<>();
-        for (int i = 0; i < beats.size(); i++) play(scene, util, claims, spawned, i + 1, beats.get(i));
+        Map<Integer, Verb> told = SceneTells.verbs(this, claims);
+        for (int i = 0; i < beats.size(); i++) play(scene, util, claims, spawned, i + 1, beats.get(i), told.get(i + 1));
         scene.markAsFinished();
     }
 
     private void play(SceneBuilder scene, SceneBuildingUtil util, Map<BlockPos, Integer> claims,
-                      Map<Integer, List<ElementLink<EntityElement>>> spawned, int n, Beat beat) {
+                      Map<Integer, List<ElementLink<EntityElement>>> spawned, int n, Beat beat, @Nullable Verb verb) {
         Selection shown = shownIn(util, claims, n);
         if (shown != null) {
             scene.world().showSection(shown, Direction.DOWN);
@@ -117,12 +126,35 @@ record ProcessScene(String id, String process, String family, @Nullable String r
         ItemStack held = stack(beat.item());
         if (!held.isEmpty()) hand = hand.withItem(held);
         if (beat.sneak()) hand.whileSneaking();
+        if (!held.isEmpty()) pose(scene, util, beat.focus(), held);
+        if (verb != null) SceneTells.show(scene, util, beat.focus(), verb, held, HAND_TICKS);
+        if (SceneReadings.any(verb, beat.reading(), tells(beat.focus()))) {
+            SceneReadings.show(scene, util, beat.focus(), verb, beat.reading(), words ? TEXT_TICKS : HAND_TICKS);
+        }
         if (beat.smoke()) {
             scene.effects().emitParticles(at.add(0, 0.5, 0), scene.effects().simpleParticleEmitter(
                     ParticleTypes.CAMPFIRE_COSY_SMOKE, new Vec3(0, 0.05, 0)), 1f, 30);
         }
         scene.idle(words ? TEXT_TICKS + 10 : HAND_TICKS - 10);
         if (beat.why() != null) why(scene, util, beat.why());
+    }
+
+    /**
+     * The block the hand points at takes the look the held item gives it in play ({@link ScenePose}): a carving, a
+     * knapping surface, a clay blank or a workpiece shows only what it holds, so without this it stands empty. The
+     * empty NBT edit after it redraws the block, for those drawn by their model (a wire bundle).
+     */
+    private static void pose(SceneBuilder scene, SceneBuildingUtil util, BlockPos at, ItemStack held) {
+        scene.world().modifyBlockEntity(at, BlockEntity.class, be -> {
+            if (be instanceof ScenePose p) {
+                try {
+                    p.pose(held.copy());
+                } catch (RuntimeException e) {
+                    ExileCore.LOGGER.debug("Ponder pose at {} failed", at, e);   // a scene never breaks on a pose
+                }
+            }
+        });
+        scene.world().modifyBlockEntityNBT(util.select().position(at), BlockEntity.class, tag -> {}, true);
     }
 
     /** The beat's creatures and dropped items, each stood on its cell; an unknown id is left out. */
@@ -186,7 +218,23 @@ record ProcessScene(String id, String process, String family, @Nullable String r
         }
     }
 
-    private static ItemStack stack(@Nullable String item) {
+    /** Whether the block a scene stands at {@code at} reads as a tell (its block entity is a {@link Tell}). */
+    boolean tells(BlockPos at) {
+        for (Beat b : beats) {
+            for (Cells c : b.show()) {
+                if (!c.at().contains(at)) continue;
+                BlockState state = state(c.state());
+                try {
+                    return state.getBlock() instanceof EntityBlock e && e.newBlockEntity(at, state) instanceof Tell;
+                } catch (RuntimeException ex) {   // a block entity that needs a live world to be made
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
+    static ItemStack stack(@Nullable String item) {
         ResourceLocation rl = item == null ? null : ResourceLocation.tryParse(item);
         return rl == null ? ItemStack.EMPTY : BuiltInRegistries.ITEM.getOptional(rl).map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
@@ -205,7 +253,28 @@ record ProcessScene(String id, String process, String family, @Nullable String r
                 list(o.getAsJsonArray("hide"), JsonElement::getAsInt), spawns(o, "entity"), spawns(o, "drop"),
                 pos(o.get("focus")), str(o, "item", null),
                 "left".equals(str(o, "click", "right")), bool(o, "sneak"), bool(o, "smoke"),
-                o.has("why") ? whyMark(o.getAsJsonObject("why")) : null, str(o, "say", null));
+                o.has("why") ? whyMark(o.getAsJsonObject("why")) : null, str(o, "say", null), str(o, "tell", null),
+                reading(o));
+    }
+
+    /** A beat's own dial ({@code "dial": {"gauge": "heat", "share": 0.6}}) and slip ({@code "slip": [{"icon", "value"}]}). */
+    @Nullable
+    private static SceneReadings.Reading reading(JsonObject o) {
+        if (!o.has("dial") && !o.has("slip")) return null;
+        Cue.Gauge gauge = null;
+        double share = 0;
+        if (o.has("dial")) {
+            JsonObject d = o.getAsJsonObject("dial");
+            try {
+                gauge = Cue.Gauge.valueOf(str(d, "gauge", "progress").toUpperCase(java.util.Locale.ROOT));
+            } catch (IllegalArgumentException e) {
+                gauge = Cue.Gauge.PROGRESS;
+            }
+            share = d.has("share") ? d.get("share").getAsDouble() : 0.5;
+        }
+        List<SceneReadings.Line> slip = list(o.getAsJsonArray("slip"), e -> new SceneReadings.Line(
+                str(e.getAsJsonObject(), "icon", ""), str(e.getAsJsonObject(), "value", "")));
+        return new SceneReadings.Reading(gauge, share, slip);
     }
 
     private static List<Spawn> spawns(JsonObject o, String key) {

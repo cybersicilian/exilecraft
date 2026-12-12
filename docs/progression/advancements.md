@@ -13,10 +13,13 @@ entire progression system." His calls (question cards, same day):
   (title card, fog, Tinkers world tiers, spell circles, dimension locks) reads it from them. No new gate reads an
   advancement: soft gates stay skill-based (README rule 12).
 - **A bespoke toast**, top right, with thematic sounds (not vanilla's toast).
-- **Better Advancements** draws the tree (key L; the Ledger's Advancements page links to it too).
-- **In the Ledger** (J, Diary chapter, Ian 2026-12-11: "make sure that advancements are also in the journal"): the
-  Advancements page lists every act and trade begun with how much of it is earned, and the open tab's steps in tree
-  order, earned in ink and the next ones in pencil; a step's title and what to do show under the tabs
+- **The tree lives in the Ledger, and only there** (J, Diary chapter; Ian 2026-12-11: "make sure that advancements are
+  also in the journal", then 2026-12-12: "the advancement view should be reconfigured to be in the journal
+  completely"). The advancements key (L) and the pause menu's Advancements button open the Ledger at its Advancements
+  page (`LedgerClient.advancementsInBook`, which also turns any other mod's tree screen back into the book); L inside the
+  book turns to the page, or shuts the book from it. Better Advancements left the pack the same day. The left page lists
+  every act and trade begun with how much of it is earned, and under them the step picked: title, what to do, and its
+  requirements as a checklist. The right page draws the open tab as a tree in ink, laid out as the game lays it out
   (`ledger/client/AdvancementsPage`). Tab order comes from `assets/exile_core/progress/tabs.json`, which `gen.py`
   writes (`ProgressIndex`).
 - **How and why from the other mods** (Ian 2026-12-11): each act tab carries optional nodes for the other mods' content
@@ -28,18 +31,21 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
 
 ## What the player sees
 
-- **The tree** (L, or the link on the Ledger's Advancements page): one tab per act reached, one per trade begun. A tab appears when its root
+- **The tree** (the Ledger's Advancements page; L opens it): one tab per act reached, one per trade begun. A tab appears when its root
   is earned, or when anything in it is earned early. Nodes show the vanilla way: earned ones, and the next two rows
-  past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects).
+  past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects). Earned steps are
+  drawn in colour in an inked frame, the rest as pencil shapes; a goal's frame has cut corners, a challenge's is doubled
+  in gold. A tree wider or taller than the page is dragged about it; a click on a step writes it out on the left.
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
   speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
   on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,
   2026-11-30). `tools/advancements/grounds.py` draws them (`--check` too); a new tab adds its hue there.
 - **What to do, on hover.** A node's description says plainly what to do and how: where the thing is found, which tool
   or station makes it, with its numbers (Ian, 2026-12-02: "make sure they feel useful and guiding"; the plain-words
-  rule of [feedback.md](../feedback.md#plain-words)). Under it, an unearned node with two or more requirements lists
-  its criteria as a checklist, `+` done in green and `x` to do in red: each criterion's `say`, and `After: <title>` for
-  the earlier steps it waits on (`criteriaDetail = "All"`, `pack/config/betteradvancements-client.toml`).
+  rule of [feedback.md](../feedback.md#plain-words)). Under it, on the Ledger's left page, a node with two or more
+  requirements lists its criteria as a checklist, a box inked in when done: each criterion's `say`, and
+  `After: <title>` for the earlier steps it waits on. The lines keep the lang key the old tree screen read,
+  `betteradvancements.criterion.<advancement>.<criterion>`.
 - **Run ahead freely.** Every criterion counts from the first login, whether its node shows yet or not; a node whose
   `after` was not yet earned completes the moment it is. Criteria are sticky.
 - **The toast** (`client/progress/ExileToast`): a parchment slip top right, the node's icon and title in ink, a wax
@@ -179,7 +185,7 @@ condition, so a missing mod drops the node instead of failing the load.
   `data/<ns>/exile/tabs/<tab>.json`: root, act, required nodes, notes, flags), `Acts` (the act from the act tabs'
   roots; `Acts.of`, `Acts.listen`), `Progress` (`has`, `knows`, `next` for the Wayfinder), `ActCard` and the client's
   `ExileToast`, `ActCardClient`, `ActFogClient`.
-- The Ledger keeps its other spreads; its Advancements page shows the tree in the book and links to the whole tree.
+- The Ledger keeps its other spreads; its Advancements page is the whole tree, and the only one.
 - The Wayfinder's Help (`exile_commons` `Guide`) names the next node of the player's current act (`Progress.next`: a
   required node before an optional one, one whose earlier steps are earned before one still waiting, then the furthest
   along in its own steps (an `after` is readiness, not progress); ties go to tab order; hidden nodes never), reads out

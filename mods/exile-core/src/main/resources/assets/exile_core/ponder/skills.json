@@ -164,7 +164,7 @@
         {"show": [{"id": "exile_core:chemists_bench", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Chemist's lab: Makes potash, sulfur, silver, saltpetre and ink from raw stuff.", "item": "minecraft:flint_and_steel"},
         {"show": [{"id": "exile_core:chemists_bench", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Chemist's Bench"},
         {"show": [{"id": "exile_core:retort", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Lab Appliances", "item": "exile_core:bellows"},
-        {"show": [{"id": "hbm:purex", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "PUREX Reprocessing", "item": "hbm:rbmk_fuel_ueu"},
+        {"show": [{"id": "hbm:purex", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "PUREX Reprocessing", "item": "hbm:rbmk_fuel_meu"},
         {"focus": [3, 1, 3], "say": "Chemistry grows with leaching, roasting, distilling and cupelling at the Chemist's bench."}
       ]
     },
@@ -337,10 +337,10 @@
         {"show": [{"id": "hbm:waste_drum", "at": [5, 1, 3]}], "focus": [5, 1, 3], "say": "Waste Drum", "item": "hbm:nuclear_waste"},
         {"show": [{"id": "hbm:pile_channel", "at": [7, 1, 3]}], "focus": [7, 1, 3], "say": "Graphite Pile", "item": "hbm:pile_control_rod"},
         {"show": [{"id": "hbm:rtg", "at": [9, 1, 3]}], "focus": [9, 1, 3], "say": "RTG", "item": "hbm:rtg_pellet"},
-        {"show": [{"id": "hbm:rbmk_console", "at": [1, 1, 5]}], "focus": [1, 1, 5], "say": "RBMK Console", "item": "hbm:rbmk_fuel_ueu"},
+        {"show": [{"id": "hbm:rbmk_console", "at": [1, 1, 5]}], "focus": [1, 1, 5], "say": "RBMK Console", "item": "hbm:rbmk_fuel_meu"},
         {"show": [{"id": "hbm:rbmk_lever", "at": [3, 1, 5]}], "focus": [3, 1, 5], "say": "RBMK Rod Lever"},
-        {"show": [{"id": "hbm:rbmk_fuel", "at": [5, 1, 5]}], "focus": [5, 1, 5], "say": "RBMK Column Lid", "item": "hbm:rbmk_fuel_ueu"},
-        {"show": [{"id": "hbm:rbmk_fuel", "at": [7, 1, 5]}], "focus": [7, 1, 5], "say": "RBMK Breeder Rod", "item": "hbm:rbmk_fuel_ueu"},
+        {"show": [{"id": "hbm:rbmk_fuel", "at": [5, 1, 5]}], "focus": [5, 1, 5], "say": "RBMK Column Lid", "item": "hbm:rbmk_fuel_meu"},
+        {"show": [{"id": "hbm:rbmk_fuel", "at": [7, 1, 5]}], "focus": [7, 1, 5], "say": "RBMK Breeder Rod", "item": "hbm:rbmk_fuel_meu"},
         {"show": [{"id": "draconicevolution:crafting_core", "at": [9, 1, 5]}], "focus": [9, 1, 5], "say": "Fusion Crafting Core", "item": "minecraft:diamond"},
         {"show": [{"id": "draconicevolution:basic_crafting_injector", "at": [1, 1, 7]}], "focus": [1, 1, 7], "say": "Fusion Crafting Injector", "item": "minecraft:diamond"},
         {"show": [{"id": "draconicevolution:energy_core", "at": [3, 1, 7]}], "focus": [3, 1, 7], "say": "Draconic Energy Core"},

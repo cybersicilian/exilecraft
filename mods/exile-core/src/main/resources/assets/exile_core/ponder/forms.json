@@ -104,9 +104,9 @@
       ]
     },
     "frame_fish_weir": {
-      "family": "frames", "title": "Fish Weir", "components": ["farmersdelight:basket"], "plate": 7, "ground": ["minecraft:stone_bricks"], "requires": "farmersdelight",
+      "family": "frames", "title": "Fish Weir", "components": ["farmersdelight:wooden_basket"], "plate": 7, "ground": ["minecraft:stone_bricks"], "requires": "farmersdelight",
       "beats": [
-        {"show": [{"id": "minecraft:oak_fence", "at": [1, 1, 2]}, {"id": "minecraft:water", "at": [2, 1, 2]}, {"id": "minecraft:water", "at": [3, 1, 2]}, {"id": "minecraft:water", "at": [4, 1, 2]}, {"id": "minecraft:oak_fence", "at": [5, 1, 2]}, {"id": "minecraft:water", "at": [1, 1, 3]}, {"id": "minecraft:oak_fence", "at": [2, 1, 3]}, {"id": "minecraft:water", "at": [3, 1, 3]}, {"id": "minecraft:oak_fence", "at": [4, 1, 3]}, {"id": "minecraft:water", "at": [5, 1, 3]}, {"id": "minecraft:water", "at": [1, 1, 4]}, {"id": "minecraft:water", "at": [2, 1, 4]}, {"id": "farmersdelight:basket", "at": [3, 1, 4]}, {"id": "minecraft:water", "at": [4, 1, 4]}, {"id": "minecraft:water", "at": [5, 1, 4]}], "item": "minecraft:water_bucket", "focus": [3, 1, 3]},
+        {"show": [{"id": "minecraft:oak_fence", "at": [1, 1, 2]}, {"id": "minecraft:water", "at": [2, 1, 2]}, {"id": "minecraft:water", "at": [3, 1, 2]}, {"id": "minecraft:water", "at": [4, 1, 2]}, {"id": "minecraft:oak_fence", "at": [5, 1, 2]}, {"id": "minecraft:water", "at": [1, 1, 3]}, {"id": "minecraft:oak_fence", "at": [2, 1, 3]}, {"id": "minecraft:water", "at": [3, 1, 3]}, {"id": "minecraft:oak_fence", "at": [4, 1, 3]}, {"id": "minecraft:water", "at": [5, 1, 3]}, {"id": "minecraft:water", "at": [1, 1, 4]}, {"id": "minecraft:water", "at": [2, 1, 4]}, {"id": "farmersdelight:wooden_basket", "at": [3, 1, 4]}, {"id": "minecraft:water", "at": [4, 1, 4]}, {"id": "minecraft:water", "at": [5, 1, 4]}], "item": "minecraft:water_bucket", "focus": [3, 1, 3]},
         {"show": [{"id": "minecraft:oak_fence", "at": [1, 2, 2]}, {"id": "minecraft:oak_fence", "at": [5, 2, 2]}, {"id": "minecraft:oak_fence", "at": [2, 2, 3]}, {"id": "minecraft:oak_fence", "at": [4, 2, 3]}, {"id": "minecraft:oak_fence", "at": [3, 2, 4]}], "item": "minecraft:oak_fence", "focus": [3, 2, 4]},
         {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 4], "say": "Strike it with a hammer: it forms."}
       ]
