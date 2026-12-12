@@ -472,7 +472,7 @@ System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Iris mixin: 
 System,"Invasions, raids and base defence",45,Claude lane,"DONE a6c21835 New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY (uncompiled; in-world check is a build)",#1878
 System,"Power, factories, Create, wiring and research",48,Claude lane,"HBM slices 5-8: nukes, missiles, silos, lasers (#2527-#2530)",#2527
 System,Alchemy (cauldron brewing),74,Claude lane,Gilt oil: a gilt-coated kill drops extra coin (LivingDropsEvent reader),#2928
-System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"DONE 63efa973 Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,DONE f717a382 Tongs in the off hand; hot metal without them burns,#2851
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Purity tracked on the melt only; #304 reads it,#304
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Lapidary wheel block, cut component and upgrade on the lap",#683
