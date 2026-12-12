@@ -1,7 +1,9 @@
 {
-  "_comment": "Wiring S4 (#2498): a cut redstone part another mod's recipe still asks for takes the ledger's replaced_by. Propulsion's redstone converter asked for Aeronautics' accumulator.",
+  "_comment": "Wiring S4 and S5 (#2498, #3427): a cut redstone part another mod's recipe still asks for takes the ledger's replaced_by. Propulsion's redstone converter asked for Aeronautics' accumulator; a repeater's job (a delay) is the 1 second timer's, a comparator's (reading a block) Create's threshold switch, whose own recipe takes quartz in its place (create/recipe/crafting/logistics/stockpile_switch.json).",
   "swaps": {
     "simulated:redstone_accumulator": "exile_core:and_gate",
-    "simulated:redstone_inductor": "exile_core:and_gate"
+    "simulated:redstone_inductor": "exile_core:and_gate",
+    "minecraft:repeater": "exile_core:timer_1s",
+    "minecraft:comparator": "create:stockpile_switch"
   }
 }

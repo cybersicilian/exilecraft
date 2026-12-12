@@ -2,7 +2,7 @@
   "category": "redstone",
   "key": {
     "C": {
-      "item": "minecraft:comparator"
+      "item": "create:stockpile_switch"
     },
     "D": {
       "tag": "c:glass_panes/colorless"

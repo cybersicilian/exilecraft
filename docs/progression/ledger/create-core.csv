@@ -239,7 +239,7 @@ create,create:package_filter,Package Filter,block,4,"Engineering 22; Zinc nugget
 create,create:display_board,Display Board,block,2,Engineering 10; Electron tube,exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:display_link,Display Link,block,2,"Engineering 10; Brass casing, transmitter",exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:content_observer,Smart Observer,block,2,Engineering 10; Observer (wiring may replace observers),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create,create:stockpile_switch,Threshold Switch,block,4,Engineering 22; Comparator (wiring may replace comparators),exile:workbench,engineering,22,keep,none,,paced: material-acts
+create,create:stockpile_switch,Threshold Switch,block,4,"Engineering 22; brass casing, electron tube and quartz",exile:workbench,engineering,22,keep,none,,paced: material-acts
 create,create:contraption_controls,,block,2,Engineering 10; Electron tube,exile:workbench,engineering,10,keep,none,,paced: material-acts
 create,create:metal_bracket,,block,1,Engineering 5; Iron,exile:workbench,engineering,5,keep,none,,
 create,create:metal_girder,Metal Girder,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,

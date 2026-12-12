@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 3 workshop (#1145): its 14 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 3 workshop (#1145): its 13 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act2/workshop"
   ],
@@ -26,7 +26,6 @@
     "exile_core:sextant",
     "exposure:developed_color_film",
     "firstaid:defibrillator",
-    "quark:redstone_randomizer",
     "species:deflector_dummy"
   ],
   "order": 327

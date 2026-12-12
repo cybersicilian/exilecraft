@@ -26,7 +26,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:repeater",
+          "name": "minecraft:redstone",
           "type": "minecraft:item",
           "weight": 4
         },

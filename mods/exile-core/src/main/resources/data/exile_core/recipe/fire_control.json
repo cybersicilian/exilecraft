@@ -17,7 +17,7 @@
       "item": "minecraft:compass"
     },
     "R": {
-      "item": "minecraft:repeater"
+      "item": "exile_core:timer_1s"
     }
   },
   "result": {

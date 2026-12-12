@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 5 aether (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 5 aether (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -14,8 +14,7 @@
   "unlocks": [
     "aether:incubator",
     "ascended_quark:ambrosium_torch_arrow",
-    "ascended_quark:blue_berry_crate",
-    "ascended_quark:zanite_button"
+    "ascended_quark:blue_berry_crate"
   ],
   "order": 501
 }

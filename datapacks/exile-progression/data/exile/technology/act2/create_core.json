@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 create-core (#1145): its 80 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 create-core (#1145): its 77 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/create_core"
   ],
@@ -27,8 +27,6 @@
     "create:electron_tube",
     "create:goggles",
     "create:mysterious_cuckoo_clock",
-    "create:pulse_extender",
-    "create:pulse_repeater",
     "create:sequenced_gearshift",
     "create:smart_chute",
     "create:steam_whistle",
@@ -63,7 +61,6 @@
     "create_connected:kinetic_bridge",
     "create_connected:kinetic_bridge_destination",
     "create_connected:overstress_clutch",
-    "create_connected:sequenced_pulse_generator",
     "create_dragons_plus:fragile_fluid_tank",
     "create_dragons_plus:levitite_fragile_fluid_tank",
     "create_things_and_misc:neon_tube",

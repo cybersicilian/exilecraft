@@ -1,7 +1,7 @@
 {
   "key": {
     "b": {
-      "item": "minecraft:comparator"
+      "item": "create:stockpile_switch"
     },
     "c": {
       "tag": "c:strings"

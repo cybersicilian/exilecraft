@@ -379,15 +379,15 @@ System,Ponder (the pack's way of showing),55,Antigravity,Scenes for the skills n
 System,Ponder (the pack's way of showing),55,Antigravity,"Scenes for remaining how-to cards: storage, defence, town, frontier",#3239
 System,Ponder (the pack's way of showing),55,Antigravity,DONE 868c4653 Rerun gen_form_ponder and gen_room_ponder for 12-11 rooms and frames (74/74 rooms; checks in CI),
 System,Ponder (the pack's way of showing),55,Your build,"Boot-check the Ponder scenes: frames, rooms and six process cards",#3230
-System,"Power, factories, Create, wiring and research",69,Your call,DONE Ian 2026-12-11: roles set by his 12-01 and 12-05 calls; MineTorio logistic chests cut for Create depots,#2369
-System,"Power, factories, Create, wiring and research",69,Your call,DONE Ian 2026-12-11: build HBM slices 5-8 (agents),#2527
-System,"Power, factories, Create, wiring and research",69,Antigravity,Fix the Manifold and other failing unit tests so buildMods runs without -x test,#3213
-System,"Power, factories, Create, wiring and research",69,Antigravity,"Research: kit sprites, Ledger research page, unload stop, big final batch (#3255-#3258)",#3256
-System,"Power, factories, Create, wiring and research",69,Antigravity,Wire Nuclear Science as radiochemistry,#2889
-System,"Power, factories, Create, wiring and research",69,Your build,"Build the Oritech fork, switch export.sh to it, re-enable the netherite foundry recipe",#267
-System,"Power, factories, Create, wiring and research",69,Your build,Run ManifoldResearchGameTest; a brass-kit line into a lab,#1145
-System,"Power, factories, Create, wiring and research",69,Your build,"Smoke-test Steam 'n' Rails, cannon casts and pantographs",#3219
-System,"Power, factories, Create, wiring and research",69,Art (after Dec 15),"Draw formed models: power loom, great cauldron, observatory, gas-wash, dissolving, fusion",#3210
+System,"Power, factories, Create, wiring and research",70,Your call,DONE Ian 2026-12-11: roles set by his 12-01 and 12-05 calls; MineTorio logistic chests cut for Create depots,#2369
+System,"Power, factories, Create, wiring and research",70,Your call,DONE Ian 2026-12-11: build HBM slices 5-8 (agents),#2527
+System,"Power, factories, Create, wiring and research",70,Antigravity,Fix the Manifold and other failing unit tests so buildMods runs without -x test,#3213
+System,"Power, factories, Create, wiring and research",70,Antigravity,"Research: kit sprites, Ledger research page, unload stop, big final batch (#3255-#3258)",#3256
+System,"Power, factories, Create, wiring and research",70,Antigravity,Wire Nuclear Science as radiochemistry,#2889
+System,"Power, factories, Create, wiring and research",70,Your build,"Build the Oritech fork, switch export.sh to it, re-enable the netherite foundry recipe",#267
+System,"Power, factories, Create, wiring and research",70,Your build,Run ManifoldResearchGameTest; a brass-kit line into a lab,#1145
+System,"Power, factories, Create, wiring and research",70,Your build,"Smoke-test Steam 'n' Rails, cannon casts and pantographs",#3219
+System,"Power, factories, Create, wiring and research",70,Art (after Dec 15),"Draw formed models: power loom, great cauldron, observatory, gas-wash, dissolving, fusion",#3210
 System,Pressing (compressed goods as automation),55,Antigravity,"Ledger rows for pressing, a fresh index, boot check",#3229
 System,Pressing (compressed goods as automation),55,Antigravity,"Rerun pressing.py for mods added since (Draconic, Avaritia, Terramity)",#3229
 System,Pressing (compressed goods as automation),55,Your build,Boot: press a block in a basin at each tier; grids gone in JEI,#3229
@@ -471,8 +471,8 @@ System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"Seas
 System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Delve puzzle gate before the hoard, answer found in the delve",#3158
 System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Iris mixin: keep the cached pipeline between linked worlds, with a pre-warm",#1611
 System,"Invasions, raids and base defence",45,Claude lane,"DONE a6c21835 New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY (uncompiled; in-world check is a build)",#1878
-System,"Power, factories, Create, wiring and research",69,Claude lane,"DONE 0c7ea9d8 c7cc9c2f b05850a8 HBM slices 5-7 landed uncompiled (strike sky tint, atlas target); left: #2529 structures (art pipeline), #3412 benchmark (Ian's build), slice 8 #2530 (Antigravity)",#2527
-System,"Power, factories, Create, wiring and research",69,Claude lane,"Wiring S5: cut vanilla loose dust, repeater and comparator with swaps and a full regen (S4 #2498 done)",#3427
+System,"Power, factories, Create, wiring and research",70,Claude lane,"DONE 0c7ea9d8 c7cc9c2f b05850a8 HBM slices 5-7 landed uncompiled (strike sky tint, atlas target); left: #2529 structures (art pipeline), #3412 benchmark (Ian's build), slice 8 #2530 (Antigravity)",#2527
+System,"Power, factories, Create, wiring and research",70,Claude lane,"DONE Wiring S5: repeater and comparator cut with swaps, dust no longer laid as wire (S4 #2498 done)",#3427
 System,Alchemy (cauldron brewing),74,Claude lane,Gilt oil: a gilt-coated kill drops extra coin (LivingDropsEvent reader),#2928
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"DONE 63efa973 Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386
 System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,DONE f717a382 Tongs in the off hand; hot metal without them burns,#2851

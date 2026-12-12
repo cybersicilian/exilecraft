@@ -10,7 +10,7 @@
   "key": {
     "C": { "item": "exile_commons:coin_cannon" },
     "I": { "tag": "c:ingots/iron" },
-    "R": { "item": "minecraft:repeater" }
+    "R": { "item": "exile_core:timer_1s" }
   },
   "result": { "id": "exile_core:coin_turret", "count": 1 }
 }

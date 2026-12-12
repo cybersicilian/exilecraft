@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 1 vanilla (#1145): its 24 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 vanilla (#1145): its 22 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -27,8 +27,6 @@
     "minecraft:redstone",
     "minecraft:redstone_torch",
     "minecraft:redstone_wall_torch",
-    "minecraft:redstone_wire",
-    "minecraft:repeater",
     "minecraft:target",
     "minecraft:tnt",
     "minecraft:tnt_minecart",

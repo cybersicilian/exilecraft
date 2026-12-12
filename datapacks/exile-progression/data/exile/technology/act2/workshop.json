@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 workshop (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 workshop (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/workshop"
   ],
@@ -18,7 +18,9 @@
     "exile_core:knife_bandolier",
     "exile_core:weighted_pommel",
     "exposure:camera",
-    "exposure:developed_black_and_white_film"
+    "exposure:developed_black_and_white_film",
+    "quark:gold_bars",
+    "supplementaries:jar_tinted"
   ],
   "order": 227
 }

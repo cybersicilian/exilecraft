@@ -13507,3 +13507,9 @@ place; a part whose job an Exile part does is cut.
 - **Split off as #3427:** vanilla's loose dust as wire, repeater and comparator (the design removes them; torches are
   not named). They are ingredients in some forty recipes, loot and research files, so their cut needs swaps and a full
   regen. The other way: keep the latches cut too and add an Exile memory gate.
+- **S5 (#3427, same day):** vanilla's repeater and comparator are cut too. Recipes that asked for a repeater take
+  the 1 second timer (a delay), those that asked for a comparator take Create's threshold switch (a reader), whose own
+  recipe takes quartz in the comparator's place; our overrides name them directly and Exile Core's swap covers the
+  rest. Dust is no longer laid as wire (`wiring/LooseDust`; machines that take dust still do), and stays the wire and
+  electronics material. Redstone torches stay (verb: invert; the design names no torch). Observers, also named by the
+  design, have no ledger row in this set. The other way: keep the repeater for Act 1 and gate only the comparator.

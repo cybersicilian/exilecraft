@@ -2,7 +2,7 @@
   "parent": "exile_core:engineering/breaker",
   "display": {
     "icon": {
-      "id": "minecraft:comparator"
+      "id": "exile_core:and_gate"
     },
     "title": {
       "translate": "exile_core.adv.engineering.logic"

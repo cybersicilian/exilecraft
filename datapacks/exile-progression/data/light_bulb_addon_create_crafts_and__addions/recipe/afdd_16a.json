@@ -5,7 +5,7 @@
       "item": "light_bulb_addon_create_crafts_and__addions:breaker_16a"
     },
     {
-      "item": "minecraft:comparator"
+      "item": "create:stockpile_switch"
     },
     {
       "tag": "c:wires/copper"

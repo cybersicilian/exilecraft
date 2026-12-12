@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 4 vehicles (#1145): its 32 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 4 vehicles (#1145): its 30 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/vehicles"
   ],
@@ -43,8 +43,6 @@
     "simulated:linked_typewriter",
     "simulated:modulating_linked_receiver",
     "simulated:optical_sensor",
-    "simulated:redstone_accumulator",
-    "simulated:redstone_inductor",
     "simulated:redstone_magnet"
   ],
   "order": 425

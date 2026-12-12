@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 4 create-core (#1145): its 59 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 4 create-core (#1145): its 58 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/create_core"
   ],
@@ -71,8 +71,7 @@
     "createcasing:warped_large_cogwheel",
     "createcasing:warped_shaft",
     "numismatics:banking_guide",
-    "numismatics:brass_depositor",
-    "petrolpark:shared/redstone_programmer"
+    "numismatics:brass_depositor"
   ],
   "order": 404
 }

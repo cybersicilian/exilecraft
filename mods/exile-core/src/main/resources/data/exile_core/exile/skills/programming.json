@@ -92,7 +92,7 @@
     "ground": "minecraft:deepslate_bricks",
     "show": [
       {
-        "id": "minecraft:comparator",
+        "id": "create:stockpile_switch",
         "at": [
           2,
           1,

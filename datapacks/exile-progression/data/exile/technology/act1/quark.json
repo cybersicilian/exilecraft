@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 1 quark (#1145): its 19 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 quark (#1145): its 18 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -16,7 +16,6 @@
     "quark:glowing_glass_item_frame",
     "quark:grate",
     "quark:gravisand",
-    "quark:iron_button",
     "quark:jungle_hedge",
     "quark:mangrove_hedge",
     "quark:paper_lantern",
