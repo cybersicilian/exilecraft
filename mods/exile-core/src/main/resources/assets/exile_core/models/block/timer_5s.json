@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_daylight_detector",
+  "textures": {
+    "top": "minecraft:block/repeater",
+    "side": "minecraft:block/smooth_stone_slab_side"
+  }
+}

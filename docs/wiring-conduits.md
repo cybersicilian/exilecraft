@@ -103,5 +103,22 @@ join. Laying, the wrench, the cutters, facades and the reveal work as for energy
 - `SignalWireGameTest`: a lever, a 20-tile run and an iron door; an off side ignores the lever; signal and energy
   wires never join. Uncompiled and not yet run (Ian's build).
 - Art: the signal wires borrow the energy wires' item icons and strands for now (#3387 tracks their own look).
-- Next slices: S2 actuators and timers (#3388), S3 logic gates and gate lamps, S4 the `hook` rows and removing dust,
-  repeaters, comparators and observers (#2498).
+- Next slices: S3 logic gates and gate lamps (#3408), S4 the `hook` rows and removing dust, repeaters, comparators and
+  observers (#2498).
+
+## Actuators and timers (#3388, slice 2 of #2498)
+
+- **Actuator** (`exile_core:actuator`, Act 3, 5 from an iron ingot and a red signal wire): used on any plain block
+  (no block entity, breakable, not a wire tile) it sets into that block; the level keeps the positions (`Actuators`,
+  saved data), so the block stays its own vanilla self while solid. While a signal tile beside it gives a lit signal
+  toward it, the block becomes `exile_core:actuated_block` (`ActuatedBlock`, holding the state in
+  `ActuatedBlockEntity`): no collision, no occlusion, drawn only for a player who reveals wires (`ActuatedRenderer`).
+  When the wire goes dark it turns back. Only signal wires work actuators, not loose redstone. `WireSignals.settle`
+  settles the actuated blocks beside every tile that flipped; the ghost's `neighborChanged` settles on a cut wire.
+  The wire cutters take an actuator out (and put a ghost back); breaking the block drops it.
+- **Timers** (`exile_core:timer_1s`, `timer_3s`, `timer_5s`, Act 3; the 1 s from a smooth stone slab, two redstone
+  and a red signal wire, then crafted round 1 s to 3 s to 5 s to 1 s): used by hand they switch on or off; while on they
+  give a half-second redstone pulse every period, which a signal wire beside them carries as any trigger.
+- `ActuatorGameTest`: a lever, a 4-tile run and an actuated andesite block that turns passable and back; a 1 s timer
+  pulsing a lamp at the far end of a wire. Uncompiled and not yet run (Ian's build). Art: the actuator borrows the iron
+  nugget, the timers the repeater top (#3387 tracks the wiring look).

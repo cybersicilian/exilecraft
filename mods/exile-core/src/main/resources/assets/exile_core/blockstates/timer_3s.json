@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "enabled=false,powered=false": {
+      "model": "exile_core:block/timer_3s"
+    },
+    "enabled=false,powered=true": {
+      "model": "exile_core:block/timer_3s"
+    },
+    "enabled=true,powered=false": {
+      "model": "exile_core:block/timer_3s_on"
+    },
+    "enabled=true,powered=true": {
+      "model": "exile_core:block/timer_3s_on"
+    }
+  }
+}
