@@ -23,6 +23,7 @@ mod hooks;
 mod intrigues;
 mod legacies;
 pub mod pace;
+pub mod past;
 pub mod model;
 mod places;
 pub mod refs;

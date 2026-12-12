@@ -1,7 +1,12 @@
 {
   "entity": "exile_frontier:glint_hunter",
-  "kind": "creature",
+  "kind": "monster",
   "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "role": "skirmisher",
   "level": 54,
   "habitat": [
     "exile_frontier:long_noon"

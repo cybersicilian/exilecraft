@@ -22,7 +22,7 @@
         "irons_spellbooks:spells",
         "exile_core:skills"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#1528",
       "notes": "Scrolls, common ink and the Starglass gem are in the data. The Tinkers wand and staff are built (#736): a Starglass focus crystal takes lightning and evocation cards; Starglass is glass until the gem item lands (#1528).",
       "also": [
@@ -52,7 +52,7 @@
         "irons_spellbooks:scribing",
         "irons_spellbooks:wards"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#1528",
       "notes": "Built: the Field tome (Ironbound Tome stand-in), uncommon ink, the ward rings, and the Shardglass focus crystal on the Tinkers wand and staff (#736; tinted glass until the gem item lands, #1528).",
       "also": [
@@ -235,7 +235,7 @@
       "by": [
         "celestech:implants"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#558",
       "notes": "Magic-industry seam 7 (magic-by-act fix 8); the implant adapter is #240 and #939."
     },
@@ -252,7 +252,7 @@
         "exile_frontier:reaches",
         "ars_nouveau:apparatus"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#558",
       "notes": "Magic-industry seam 8 (#3303): four focus crystal materials (exile_tinkers:{tensium,pyrrhium,fulgurium,prismium}_focus) assembled on the enchanting apparatus from Reach dusts and tech parts.",
       "also": [

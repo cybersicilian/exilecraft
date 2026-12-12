@@ -1,34 +1,4 @@
 {
-  "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb; a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. When a form is built: register it (a PartedMob on GeckoLib, docs/bosses/README.md), give it a bestiary page from this entry (docs/bestiary.md § Checklist), copy its genus to tools/bestiary/genera.csv and its taxon to species.csv, and the family's account to accounts.csv. Accounts follow docs/bestiary.md (a dry field naturalist; no drops, game words, 'you', or real places). Build issue: #2654. Built and dropped from here: the regolith skippers, Moon rams, vacuum drifters and the Mare Lurker (exile_frontier.moon, #2654).",
-  "families": [
-    {
-      "id": "arc_hound",
-      "name": "Arc hounds",
-      "place": "the Strikefields (Act 10, the redraft's recommended first Reach, #2286)",
-      "habitat": ["exile_frontier:strikefields"],
-      "genus": {"genus": "Fulgurocanis", "kingdom": "Sidera", "class": "Astrozoa", "order": "Fulguriformes", "family": "Fulgurocanidae"},
-      "account": "Lean pack hunters of the storm plains, coats standing on end in permanent indignation. They run along whatever conducts and are held by most authorities to be the weather's own dogs. Where a strike falls, one is very soon after.",
-      "forms": [
-        {"id": "sparkcur", "name": "Sparkcur", "taxon": "Fulgurocanis catenans", "acts": [10, 10], "role": "swarm",
-         "verb": "Chain: its bite arcs on to the nearest other player within 4 blocks.",
-         "behaviour": "Runs in packs. Its bite leaps to whoever stands close, so spread out."},
-        {"id": "stormhound", "name": "Stormhound", "taxon": "Fulgurocanis vector", "acts": [10, 10], "role": "skirmisher",
-         "verb": "Ride the strike: vanishes and arrives where the next lightning bolt lands within 24 blocks.",
-         "behaviour": "Comes with the lightning. The flicker of a forming strike shows where it will arrive."}
-      ]
-    },
-    {
-      "id": "coilgnaw",
-      "name": "Coilgnaws",
-      "place": "the Strikefields (#2286)",
-      "habitat": ["exile_frontier:strikefields"],
-      "genus": {"genus": "Cuprophagus", "kingdom": "Sidera", "class": "Astrozoa", "order": "Rodentiformes", "family": "Cuprophagidae"},
-      "account": "A burrowing gnawer that feeds on copper and is not particular about where the copper is. Settlements on the storm plains learn of it when their lightning rods go missing and their roofs, shortly after, catch fire. It is the only creature known to have been blamed by name in a building's founding charter.",
-      "forms": [
-        {"id": "coilgnaw", "name": "Coilgnaw", "taxon": "Cuprophagus exarmans", "acts": [10, 10], "role": "bruiser",
-         "verb": "Unground: raids bases and gnaws lightning rods and grounding blocks away, so strikes land on what they guarded.",
-         "behaviour": "Comes for a base's copper, rods first. Guard the rods and it has to fight its way to them."}
-      ]
-    }
-  ]
+  "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb; a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. Built and dropped from here: the regolith skippers, Moon rams, vacuum drifters and the Mare Lurker (exile_frontier.moon, #2654); Arc hounds (sparkcur, stormhound) and Coilgnaw (exile_frontier.reach, #3299).",
+  "families": []
 }

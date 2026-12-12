@@ -2,6 +2,11 @@
   "entity": "exile_frontier:pendulum_stalker",
   "kind": "monster",
   "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "role": "skirmisher",
   "level": 52,
   "habitat": [
     "exile_frontier:stillwork"

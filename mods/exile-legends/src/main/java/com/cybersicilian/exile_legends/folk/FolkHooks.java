@@ -1,9 +1,15 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile.rules.realm.calc.SiteNames;
+import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.model.Site;
+import com.cybersicilian.exile.rules.story.Past;
+import com.cybersicilian.exile.rules.story.facts.SiteAccount;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.town.Relationship;
@@ -15,6 +21,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.dead.DeadData;
 import com.cybersicilian.exile_legends.dead.DeadRules;
 import com.cybersicilian.exile_legends.dead.Departed;
+import com.cybersicilian.exile_legends.realm.RealmData;
 import com.cybersicilian.exile_legends.reeve.ReeveData;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -80,8 +87,10 @@ public final class FolkHooks implements TownEvents.Listener {
         FolkData data = FolkData.get(server);
         Folk f = data.folk.get(p.id);
         if (f == null) {
-            f = FolkRules.create(p.id, s.id, localBook(server, s), new Random(p.id.getMostSignificantBits()), drawnFemale(p));
+            TraitBook book = localBook(server, s);
+            f = FolkRules.create(p.id, s.id, book, new Random(p.id.getMostSignificantBits()), drawnFemale(p));
             f.age = AgeHooks.arrival(s, p);
+            assignPast(server, s, p, f, book);
             data.folk.put(p.id, f);
             data.setDirty();
         } else if (!s.id.equals(f.town)) {
@@ -89,6 +98,22 @@ public final class FolkHooks implements TownEvents.Listener {
             data.setDirty();
         }
         return f;
+    }
+
+    private static void assignPast(MinecraftServer server, Settlement s, Townsperson p, Folk f, TraitBook book) {
+        if (p.grownOn > 0 || p.isChild(s.day)) return;
+        List<Site> sites = RealmData.sites(server);
+        if (sites.isEmpty()) return;
+        Past.pickFromAccounts(sites, RealmData.accounts(server), LandId.NONE,
+                new Random(p.id.getLeastSignificantBits() ^ 0x7061_7374L)).ifPresent(facts -> {
+            Optional<Site> origin = sites.stream().filter(st -> st.id().equals(facts.origin())).findFirst();
+            Optional<SiteAccount> acc = RealmData.siteAccount(server, facts.origin().v());
+            String originName = acc.map(SiteAccount::name).orElseGet(() -> origin
+                    .map(st -> SiteNames.current(PeopleNames.peoples(), server.overworld().getSeed(), st))
+                    .orElse(""));
+            String detail = acc.flatMap(SiteAccount::house).orElse("");
+            FolkRules.applyPast(f, book, facts, facts.line(originName, detail), Towns.day(server));
+        });
     }
 
     /**

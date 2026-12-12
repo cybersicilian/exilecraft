@@ -107,7 +107,7 @@
         "exile_commons:towns",
         "create:trains"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#29",
       "notes": "Commons has the TRAIN link and rail migration; reporting the train_station feature from the world is owed."
     },
@@ -164,7 +164,7 @@
         "rocketnautics:space",
         "exile_core:home"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#1075",
       "notes": "Wired 2026-12-06 (f2fc49a1, unbuilt): GrowRoom adds SEALED in vacuum (grow_room.json vacuum list), Houses.scan marks an unsealed room 'unsealed'. A barn needs no rule of its own: its animals live in the same sealed room. The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece.",
       "also": [
@@ -189,7 +189,7 @@
         "exile_frontier:residents",
         "exile_frontier:reaches"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#1074"
     }
   }

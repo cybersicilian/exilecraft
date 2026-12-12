@@ -265,7 +265,7 @@
         "exile_tinkers:modifiers",
         "deeperdarker:otherside"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#2536",
       "notes": "Gear cap (#2482): gravitite and resonarium climb, three sidegrades. Moved to their own pillars: terrasteel and elementium (Magic 6, default), sculk bone's Echolocation and corrodent teeth's Burrowing (Explore 6), soul crystal's Soulbound (Survive 6). Shadow silk is cut (default). The Warden's rework is #562; the Sculk tine trophy #543. Gravewax and dreadvelvet are #2536 and #2537.",
       "gear": {

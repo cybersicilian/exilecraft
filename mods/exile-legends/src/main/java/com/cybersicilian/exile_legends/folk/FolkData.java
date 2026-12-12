@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
+import com.cybersicilian.exile.rules.realm.model.Ids.SiteId;
+import com.cybersicilian.exile.rules.story.Past;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -87,6 +90,7 @@ public final class FolkData extends SavedData {
             if (f.moves > 0) t.putInt("moves", f.moves);
             t.putInt("age", f.age);
             t.putLong("agedOn", f.agedOn);
+            if (f.past != null) t.put("past", savePast(f.past));
             if (!f.words.isEmpty()) t.put("words", WordHooks.save(f.words));
             list.add(t);
         }
@@ -95,6 +99,34 @@ public final class FolkData extends SavedData {
         for (Breaks.Letter l : letters) posted.add(saveLetter(l));
         tag.put("letters", posted);
         return tag;
+    }
+
+    private static CompoundTag savePast(Past.Facts p) {
+        CompoundTag t = new CompoundTag();
+        t.putInt("origin", p.origin().v());
+        t.putString("originKind", p.originKind().name());
+        t.putLong("originEvent", p.originEvent());
+        t.putString("befell", p.befell().name());
+        t.putLong("experienceEvent", p.experienceEvent());
+        t.putString("tieKind", p.tieKind().name());
+        p.wrongedByHouse().ifPresent(h -> t.putInt("wrongedByHouse", h.v()));
+        p.tiedSite().ifPresent(s -> t.putInt("tiedSite", s.v()));
+        return t;
+    }
+
+    private static Past.Facts loadPast(CompoundTag t) {
+        try {
+            SiteId origin = new SiteId(t.getInt("origin"));
+            Past.OriginKind originKind = Past.OriginKind.valueOf(t.getString("originKind"));
+            Past.BefellKind befell = Past.BefellKind.valueOf(t.getString("befell"));
+            Past.TieKind tieKind = Past.TieKind.valueOf(t.getString("tieKind"));
+            Optional<HouseId> house = t.contains("wrongedByHouse") ? Optional.of(new HouseId(t.getInt("wrongedByHouse"))) : Optional.empty();
+            Optional<SiteId> site = t.contains("tiedSite") ? Optional.of(new SiteId(t.getInt("tiedSite"))) : Optional.empty();
+            return new Past.Facts(origin, originKind, t.getLong("originEvent"), befell, t.getLong("experienceEvent"),
+                    tieKind, house, site);
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
     }
 
     private static CompoundTag saveLooming(Breaks.Looming l) {
@@ -178,6 +210,7 @@ public final class FolkData extends SavedData {
             f.age = t.contains("age") ? t.getInt("age")
                     : com.cybersicilian.exile.rules.folk.Ageing.arrivalAge(new Random(f.id.getLeastSignificantBits() ^ 0x5eed_a9e1L));
             f.agedOn = t.contains("agedOn") ? t.getLong("agedOn") : -1;
+            if (t.contains("past", Tag.TAG_COMPOUND)) f.past = loadPast(t.getCompound("past"));
             f.words = WordHooks.load(t.getList("words", Tag.TAG_COMPOUND));
             d.folk.put(f.id, f);
         }

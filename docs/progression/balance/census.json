@@ -80,19 +80,20 @@
     },
     {
       "act": 2,
-      "hostile": 33,
+      "hostile": 38,
       "target": 40,
-      "short": 7,
+      "short": 2,
       "spanning": 0,
       "bosses": 5,
       "roles": {
-        "common": 23,
+        "common": 24,
         "swarm": 2,
         "bruiser": 2,
-        "skirmisher": 6
+        "skirmisher": 6,
+        "unrecorded": 4
       },
       "missing_roles": [],
-      "native": 3,
+      "native": 7,
       "planned": 0,
       "planned_roles": [],
       "sources": {
@@ -105,7 +106,7 @@
     },
     {
       "act": 3,
-      "hostile": 73,
+      "hostile": 76,
       "target": 40,
       "short": 0,
       "spanning": 0,
@@ -114,10 +115,11 @@
         "bruiser": 7,
         "common": 45,
         "skirmisher": 18,
-        "swarm": 3
+        "swarm": 3,
+        "unrecorded": 3
       },
       "missing_roles": [],
-      "native": 3,
+      "native": 5,
       "planned": 0,
       "planned_roles": [],
       "sources": {
@@ -155,7 +157,7 @@
     },
     {
       "act": 5,
-      "hostile": 86,
+      "hostile": 89,
       "target": 40,
       "short": 0,
       "spanning": 0,
@@ -164,7 +166,8 @@
         "skirmisher": 36,
         "bruiser": 7,
         "common": 42,
-        "swarm": 1
+        "swarm": 1,
+        "unrecorded": 3
       },
       "missing_roles": [],
       "native": 2,
@@ -180,16 +183,17 @@
     },
     {
       "act": 6,
-      "hostile": 35,
+      "hostile": 38,
       "target": 40,
-      "short": 5,
+      "short": 2,
       "spanning": 0,
       "bosses": 16,
       "roles": {
         "common": 19,
         "skirmisher": 6,
         "swarm": 4,
-        "bruiser": 6
+        "bruiser": 6,
+        "unrecorded": 3
       },
       "missing_roles": [],
       "native": 0,
@@ -200,7 +204,7 @@
         "deeperdarker": 10,
         "iceandfire": 5,
         "alexscaves": 4,
-        "alexsmobs": 2
+        "the_sift": 3
       }
     },
     {
@@ -255,12 +259,13 @@
     },
     {
       "act": 9,
-      "hostile": 7,
+      "hostile": 8,
       "target": 40,
-      "short": 33,
+      "short": 32,
       "spanning": 7,
-      "bosses": 2,
+      "bosses": 3,
       "roles": {
+        "unrecorded": 1,
         "skirmisher": 2,
         "swarm": 1,
         "bruiser": 2,
@@ -271,32 +276,29 @@
       "planned": 0,
       "planned_roles": [],
       "sources": {
-        "exile_frontier": 7
+        "exile_frontier": 7,
+        "draconicevolution": 1
       }
     },
     {
       "act": 10,
-      "hostile": 7,
+      "hostile": 18,
       "target": 40,
-      "short": 33,
+      "short": 22,
       "spanning": 7,
       "bosses": 1,
       "roles": {
-        "skirmisher": 2,
-        "swarm": 1,
-        "bruiser": 2,
-        "common": 2
+        "skirmisher": 6,
+        "bruiser": 4,
+        "swarm": 2,
+        "common": 6
       },
       "missing_roles": [],
-      "native": 7,
-      "planned": 3,
-      "planned_roles": [
-        "bruiser",
-        "skirmisher",
-        "swarm"
-      ],
+      "native": 18,
+      "planned": 0,
+      "planned_roles": [],
       "sources": {
-        "exile_frontier": 7
+        "exile_frontier": 18
       }
     }
   ],
@@ -924,9 +926,9 @@
     }
   },
   "totals": {
-    "hostile": 373,
-    "hostile_short_of_total": 27,
-    "presence_short": 147,
+    "hostile": 399,
+    "hostile_short_of_total": 1,
+    "presence_short": 127,
     "artefacts_short": 0,
     "acts_without_weapon_material": [
       10

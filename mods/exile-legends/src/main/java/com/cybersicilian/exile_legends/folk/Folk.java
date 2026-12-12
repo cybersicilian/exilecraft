@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile.rules.story.Past;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -46,6 +47,8 @@ public final class Folk {
     public int age;
     /** The Legends day they last aged, so a day counts once. */
     public long agedOn = -1;
+    /** Ledger-backed origin and life event (#1721), or null for children or worlds without history. */
+    public Past.Facts past;
 
     public Folk(UUID id, UUID town, String name) {
         this.id = id;

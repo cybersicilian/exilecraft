@@ -267,7 +267,7 @@
         "rocketnautics:space",
         "exile_core:dissolving_plant"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#1080",
       "notes": "The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. Sintering and rolling are written (#1080, not booted): the tungsten powder is pressed with iron and coal in Create's compactor into raw carbide powder and fired under argon in CelesTech's plasma arc furnace into tungsten carbide; aluminium ingots are rolled on the rolling mill into airframe sheet (the Sputnik's plates). Still to come: the Moon's ore rows (#943) and carbide's drill-bit use."
     },
@@ -283,7 +283,7 @@
         "celestech:stellar",
         "exile_frontier:reaches"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#52",
       "notes": "Pyrrhium is on the Power ladder (fuel-free Starfire, #448)."
     }

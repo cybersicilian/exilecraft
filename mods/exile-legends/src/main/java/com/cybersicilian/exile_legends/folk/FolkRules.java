@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.folk;
 import com.cybersicilian.exile.rules.folk.Ageing;
 import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile.rules.names.Sex;
+import com.cybersicilian.exile.rules.story.Past;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Mood;
@@ -39,6 +40,10 @@ public final class FolkRules {
     public static final int COUPLE_AFTER_DAYS = 10;
     /** Skill levels between two at the same work for one to take the other on. */
     public static final int MENTOR_GAP = 10;
+    /** Memory kind for a newcomer's prehistory/realm past (#1721). */
+    public static final String MEMORY_PAST = "past";
+    /** Lasts a century of server days so its ±3 weight lingers in talk whenever nothing louder speaks. */
+    public static final int PAST_FADE_DAYS = 36500;
 
     static final String[] NEEDS = {"food", "home", "work", "safety", "community"};
     static final double[] BASE = {Needs.W_FOOD, Needs.W_HOME, Needs.W_WORK, Needs.W_SAFETY, Needs.W_COMMUNITY};
@@ -107,6 +112,23 @@ public final class FolkRules {
 
     private static String pick(List<String> from, Random r, String fallback) {
         return from.isEmpty() ? fallback : from.get(r.nextInt(from.size()));
+    }
+
+    /** Gives a newcomer the trait lean and lasting memory of their past (#1721). */
+    public static void applyPast(Folk f, TraitBook book, Past.Facts past, String line, long day) {
+        if (past == null) return;
+        f.past = past;
+        String lean = past.befell().traitLean();
+        if (book.get(lean).isPresent() && !f.has(lean)) {
+            List<String> clashing = f.traits.stream().filter(o -> clashes(book, o, lean)).toList();
+            if (clashing.isEmpty()) {
+                if (f.traits.size() < 3) f.traits.add(lean);
+                else f.traits.set(f.traits.size() - 1, lean);
+            } else if (clashing.size() == 1) {
+                f.traits.set(f.traits.indexOf(clashing.get(0)), lean);
+            }
+        }
+        f.remember(new Memory(MEMORY_PAST, past.befell().memoryWeight(), day, PAST_FADE_DAYS, null, line), day);
     }
 
     // --- mood ---

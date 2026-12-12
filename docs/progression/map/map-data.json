@@ -31438,7 +31438,7 @@
      "silver"
     ],
     "gate": "A stabilized rift (exile_frontier:rift_stabilizer, fed by an Enderic Laser)",
-    "status": "designed",
+    "status": "built",
     "issue": "#2286",
     "also": null
    }
@@ -31552,7 +31552,7 @@
     "verb": "Land on the Moon: orbit and the Moon's seven biomes, reached by rocket.",
     "materials": [],
     "gate": "Second Starfall (Act 9): a crewed rocket",
-    "status": "wired",
+    "status": "built",
     "issue": "#943",
     "also": null
    },
@@ -31560,7 +31560,7 @@
     "verb": "Explore the four lean Reaches in any order (2,048 blocks across, one biome each): the Stillwork, the Glassmelt, the Strikefields and the Long Noon, each with its keeper's hall, exotic, stranded Iteration resident and boss key.",
     "materials": [],
     "gate": "A stabilized rift (exile_frontier:rift_stabilizer)",
-    "status": "wired",
+    "status": "built",
     "issue": "#2286",
     "also": null
    }
@@ -31702,7 +31702,7 @@
      "dreadvelvet"
     ],
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
-    "status": "wired",
+    "status": "built",
     "issue": "#2536",
     "also": null
    },
@@ -31805,7 +31805,7 @@
      "starglass"
     ],
     "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge; Arcana 5",
-    "status": "wired",
+    "status": "built",
     "issue": "#1528",
     "also": [
      {
@@ -31829,7 +31829,7 @@
      "silver"
     ],
     "gate": "the Splinter Matriarch falls (three Discord Hearts); Arcana 10",
-    "status": "wired",
+    "status": "built",
     "issue": "#1528",
     "also": [
      {
@@ -31975,7 +31975,7 @@
     "verb": "Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers.",
     "materials": [],
     "gate": "the Second Starfall; the implant table; Arcana 65",
-    "status": "designed",
+    "status": "built",
     "issue": "#558",
     "also": null
    },
@@ -31988,7 +31988,7 @@
      "prismium"
     ],
     "gate": "The four Reaches; Arcana and Engineering 75",
-    "status": "wired",
+    "status": "built",
     "issue": "#558",
     "also": [
      {
@@ -32233,7 +32233,7 @@
      "aluminium"
     ],
     "gate": "Second Starfall (Act 9): the Moon; Engineering 65",
-    "status": "designed",
+    "status": "built",
     "issue": "#1080",
     "also": null
    },
@@ -32245,7 +32245,7 @@
      "prismium"
     ],
     "gate": "The four Reaches (Act 10): each Reach's exotic; Starfire heat",
-    "status": "designed",
+    "status": "built",
     "issue": "#52",
     "also": null
    }
@@ -32656,7 +32656,7 @@
     "verb": "Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads.",
     "materials": [],
     "gate": "Create trains (Act 5); a city-tier town with a train station",
-    "status": "wired",
+    "status": "built",
     "issue": "#29",
     "also": null
    },
@@ -32702,7 +32702,7 @@
     "verb": "Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum.",
     "materials": [],
     "gate": "Second wave; the Moon",
-    "status": "wired",
+    "status": "built",
     "issue": "#1075",
     "also": [
      {
@@ -32722,7 +32722,7 @@
     "verb": "Rescue each Reach's stranded Iteration at its keeper's hall: the Horologist (Stillwork), Glassblower (Glassmelt), Lineman (Strikefields) and Lens-grinder (Long Noon) move into Wake Hall's lodge and repair their Reach's exotic gear.",
     "materials": [],
     "gate": "Defeating each Reach's boss at its keeper's hall",
-    "status": "wired",
+    "status": "built",
     "issue": "#1074",
     "also": null
    }
@@ -32997,7 +32997,7 @@
      "copper"
     ],
     "gate": "Stabilized rifts into the Glassmelt and Strikefields",
-    "status": "designed",
+    "status": "built",
     "issue": "#2286",
     "also": [
      {
@@ -33398,9 +33398,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25904,
+   "rows": 25907,
    "byChange": {
-    "keep": 12893,
+    "keep": 12896,
     "loot": 548,
     "cut": 5551,
     "hide": 2572,
@@ -33414,7 +33414,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2582,
+     "keep": 2581,
      "merge": 236,
      "recipe": 440,
      "hook": 20,
@@ -33429,7 +33429,7 @@
     "2": {
      "loot": 71,
      "merge": 108,
-     "keep": 1285,
+     "keep": 1286,
      "hook": 12,
      "worldgen": 23,
      "recipe": 127,
@@ -33544,7 +33544,7 @@
      "cut": 5
     },
     "10": {
-     "keep": 102,
+     "keep": 105,
      "hook": 18,
      "gate": 59,
      "recipe": 21,
@@ -33722,7 +33722,8 @@
      "8": 13,
      "2": 76,
      "6": 5,
-     "9": 1
+     "9": 1,
+     "10": 3
     },
     "fishing": {
      "0": 195,
@@ -33737,12 +33738,12 @@
      "7": 2
     },
     "food": {
-     "1": 491,
+     "1": 490,
      "3": 632,
      "4": 114,
      "0": 742,
      "8": 72,
-     "2": 604,
+     "2": 605,
      "6": 38,
      "7": 1,
      "5": 90,

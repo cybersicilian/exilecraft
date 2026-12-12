@@ -1,0 +1,47 @@
+{
+  "entity": "exile_frontier:sparkcur",
+  "kind": "monster",
+  "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "role": "swarm",
+  "level": 53,
+  "habitat": [
+    "exile_frontier:strikefields"
+  ],
+  "drops": "exile_frontier:entities/sparkcur",
+  "lore": "exile_frontier.bestiary.sparkcur.lore",
+  "behaviour": "exile_frontier.bestiary.sparkcur.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 4,
+      "reveals": [
+        "drops",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}
