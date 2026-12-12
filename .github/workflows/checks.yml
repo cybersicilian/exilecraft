@@ -104,6 +104,8 @@ jobs:
           python3 tools/explosives/sprites.py --check
           python3 tools/gui/ledger_sprites.py --check
           python3 tools/gui/recipe_sprites.py --check
+      - name: Act 0 data matches gen_act0.py (#3414)
+        run: python3 mods/exile-tinkers/tools/gen_act0.py --check
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.3.12"
