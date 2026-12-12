@@ -146,12 +146,16 @@ def render() -> tuple[str, list[str]]:
         "## On 2026-12-15",
         "",
         "1. Draw the staged item sheets (Codex, command sandbox off): "
-        "`tools/textures/item_drafts/draft.sh " + " ".join(
+        "`tools/textures/item_drafts/draft.sh " + " ".join(dict.fromkeys(
             Path(p).name[: -len("_prompt.txt")] for e in ordered for p in e.get("prompts", [])
-            if p.startswith("tools/textures/item_drafts/")) + "`; the perk sheets: "
+            if p.startswith("tools/textures/item_drafts/"))) + "`; the block sheets: `tools/textures/block_drafts/draft.sh " + " ".join(dict.fromkeys(
+            Path(p).name[: -len("_prompt.txt")] for e in ordered for p in e.get("prompts", [])
+            if p.startswith("tools/textures/block_drafts/"))) + "`; the perk sheets: "
         "`python3 tools/skills/icons/perk_sheets.py draw` (it draws only sheets with no draft).",
         "2. Bind and fit each: `python3 tools/textures/item_drafts_bind.py NAME 5 tools/textures/item_drafts/NAME_cells.json`, "
         "then `python3 tools/textures/item_drafts.py` and `--sheet /tmp/NAME.png` to look before and after at 1x. "
+        "Block sheets: `python3 tools/textures/block_faces.py --bind $(cat tools/textures/block_drafts/NAME_bind.txt)`, then "
+        "`python3 tools/textures/block_faces.py` and `--sheet`. "
         "Perks: `python3 tools/textures/whole_icons.py tools/skills/icons/whole_drafts/perks tools/skills/icons/whole`, "
         "then `python3 tools/skills/skill_icons.py && python3 tools/skills/skill_icons.py --check` (a later sheet's "
         "drawing replaces an earlier one's, so perks_42 and perks_43 supersede the 44 rewritten perks' old cells).",

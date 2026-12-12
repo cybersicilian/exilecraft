@@ -1,0 +1,1 @@
+electrolysis_cell 5 exile_core:block/electrolysis_cell_side exile_core:block/electrolysis_cell_top exile_core:block/electrolysis_cell_rod

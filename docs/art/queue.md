@@ -6,8 +6,8 @@ The drawing quota (Codex image_gen and PixelLab) resets **2026-12-15**. Nothing 
 
 ## On 2026-12-15
 
-1. Draw the staged item sheets (Codex, command sandbox off): `tools/textures/item_drafts/draft.sh standins_06 standins_07 standins_08 standins_09 room_glyphs_01 room_glyphs_02 trophies_01 trophies_02`; the perk sheets: `python3 tools/skills/icons/perk_sheets.py draw` (it draws only sheets with no draft).
-2. Bind and fit each: `python3 tools/textures/item_drafts_bind.py NAME 5 tools/textures/item_drafts/NAME_cells.json`, then `python3 tools/textures/item_drafts.py` and `--sheet /tmp/NAME.png` to look before and after at 1x. Perks: `python3 tools/textures/whole_icons.py tools/skills/icons/whole_drafts/perks tools/skills/icons/whole`, then `python3 tools/skills/skill_icons.py && python3 tools/skills/skill_icons.py --check` (a later sheet's drawing replaces an earlier one's, so perks_42 and perks_43 supersede the 44 rewritten perks' old cells).
+1. Draw the staged item sheets (Codex, command sandbox off): `tools/textures/item_drafts/draft.sh standins_06 standins_07 standins_08 standins_09 room_glyphs_01 room_glyphs_02 room_emblems_01 room_emblems_02 room_emblems_03 room_emblems_04 room_emblems_05 trophies_01 trophies_02 wave1_misc_01 bloom_01`; the block sheets: `tools/textures/block_drafts/draft.sh vehicle_parts era_hearth era_mill era_foundry era_star cannon_frame oritech_ports electrolysis_cell coal_burner sea_blocks end_eldritch`; the perk sheets: `python3 tools/skills/icons/perk_sheets.py draw` (it draws only sheets with no draft).
+2. Bind and fit each: `python3 tools/textures/item_drafts_bind.py NAME 5 tools/textures/item_drafts/NAME_cells.json`, then `python3 tools/textures/item_drafts.py` and `--sheet /tmp/NAME.png` to look before and after at 1x. Block sheets: `python3 tools/textures/block_faces.py --bind $(cat tools/textures/block_drafts/NAME_bind.txt)`, then `python3 tools/textures/block_faces.py` and `--sheet`. Perks: `python3 tools/textures/whole_icons.py tools/skills/icons/whole_drafts/perks tools/skills/icons/whole`, then `python3 tools/skills/skill_icons.py && python3 tools/skills/skill_icons.py --check` (a later sheet's drawing replaces an earlier one's, so perks_42 and perks_43 supersede the 44 rewritten perks' old cells).
 3. Point each stand-in model at its new texture (room glyphs and trophy parts need no model: RoomGlyphs and Tinkers find them by path), rerun `tools/textures/missing_art.py` (it should lose those lines), land, and set the entry's status here.
 4. Then work down the waves: write the next prompt, draw, fit, look. A set is redrawn whole or left alone.
 
@@ -42,27 +42,27 @@ Pipelines:
 | 1.1 | Sheet standins_06: nine research kits (#3255), two discs, five Reach dusts, rock flour, route slip, grave key, Focus lens (20 icons) | [#3255](https://github.com/cybersicilian/exilecraft/issues/3255), [#3344](https://github.com/cybersicilian/exilecraft/issues/3344) | item-sheet | 1 | `standins_06_prompt.txt` | art lane | prompt ready. After: route_slip and grave_key need item models; focus_lens needs its item registered (#3344, magic lane) before the model points at it | Art pipeline; systems/power; systems/magic |
 | 1.2 | Sheet standins_07: four Reach keys, three boss cores, cask, lure, work order, prismium raw and ingot, starlit lens, seven biome endemics (20 icons) | [#3298](https://github.com/cybersicilian/exilecraft/issues/3298), [#3315](https://github.com/cybersicilian/exilecraft/issues/3315) | item-sheet | 1 | `standins_07_prompt.txt` | art lane | prompt ready. After: #3298's cannon_frame block faces are in block-era-sheets' sibling entry reach-cannon-frame | Act 10 The Reaches and the Cannon; systems/space; systems/worldgen |
 | 1.3 | Sheets standins_08 (betrothal ring, actuator, echo glass, starforge plate) and standins_09 (five gun perk tokens, on their own sheet: the image generator refused a gun-parts sheet before) | - | item-sheet | 2 | `standins_08_prompt.txt`, `standins_09_prompt.txt` | art lane | prompt ready. After: betrothal_ring needs an item model | - |
-| 1.4 | Sheets room_glyphs_01/02: the room card's 31 fact glyphs (CoreRoomFacts, CommonsRoomFacts), drawn to textures/gui/room_glyph/minecraft/<item>.png | - | item-sheet | 2 | `room_glyphs_01_prompt.txt`, `room_glyphs_02_prompt.txt` | art lane | prompt ready. After: the room-type emblems (textures/gui/room_emblem/<type>.png, 84 types in RoomGlyphs.EMBLEM_ITEMS) are a later sheet set; their stand-in items serve | - |
+| 1.4 | Sheets room_glyphs_01/02 (31 fact glyphs) and room_emblems_01-05 (88 room-type emblems, textures/gui/room_emblem/<type>.png) | - | item-sheet | 7 | `room_glyphs_01_prompt.txt`, `room_glyphs_02_prompt.txt`, `room_emblems_01_prompt.txt`, `room_emblems_02_prompt.txt`, `room_emblems_03_prompt.txt`, `room_emblems_04_prompt.txt`, `room_emblems_05_prompt.txt` | art lane | prompt ready. After: emblems are listed in item_drafts/room_emblems.py | - |
 | 1.5 | Sheets perks_42/43: 44 perks rewritten to their own objects (#2384's groups of 3+ near-repeats, one kept per group, and the muddy fits: cards, dominoes, armadillo, kindling) | [#2384](https://github.com/cybersicilian/exilecraft/issues/2384) | perk-sheet | 2 | `perks_42_prompt.txt`, `perks_43_prompt.txt` | art lane | prompt ready. After: perk_sheets.py pack also rewrote 25 older sheets' prompts to the new objects; their drawings are kept and superseded per perk by perks_42/43, so never redraw those sheets for this | Art pipeline; Skills; systems/skills |
 | 1.6 | Sheets trophies_01/02: the 31 trophy materials, each its own part sprite (tool/parts/<part>_exile_tinkers_<material>.png, Tinkers prefers it to the recolour) | [#3236](https://github.com/cybersicilian/exilecraft/issues/3236) | item-sheet | 2 | `trophies_01_prompt.txt`, `trophies_02_prompt.txt` | art lane | prompt ready. After: shapes and colours from tools/progression/trophies.py; rerun its prompt script for a new trophy | Forging |
-| 1.7 | Blade and plate profiles (straight, curved, leaf, broad), their own part sprites | [#2912](https://github.com/cybersicilian/exilecraft/issues/2912) | tinkers-sheet | 1 | - | art lane | prompt to write | - |
-| 1.8 | Redraw rough citrine (exile_core:item/rough_citrine) | [#3260](https://github.com/cybersicilian/exilecraft/issues/3260) | item-sheet | 1 | - | art lane | prompt to write; one icon, ride on the next sheet with room | - |
-| 1.9 | Wildflowers' bud and seed-head stages (bloom is vanilla's) | [#1781](https://github.com/cybersicilian/exilecraft/issues/1781) | block-sheet | 2 | - | art lane | prompt to write from the climate lane's flower list | - |
-| 1.10 | Vehicle parts in each wood and metal: draw grey and tint, one drawing a part | [#958](https://github.com/cybersicilian/exilecraft/issues/958) | item-sheet | 2 | - | art lane | prompt to write | Vehicles; systems/vehicles |
+| 1.7 | Forging profiles: four blade and four plate shapes, drawn grey for Tinkers' tint (sheet wave1_misc_01) | [#2912](https://github.com/cybersicilian/exilecraft/issues/2912) | item-sheet | 1 | `wave1_misc_01_prompt.txt` | art lane | prompt ready. After: texture names provisional (tool/parts/profile/*) until #2912's code picks a path | - |
+| 1.8 | Redraw rough citrine (on sheet wave1_misc_01) | [#3260](https://github.com/cybersicilian/exilecraft/issues/3260) | item-sheet | 0 | - | art lane | prompt ready. After: drawn with wave1_misc_01 | - |
+| 1.9 | Bud and seed-head stages of the dye flowers: bloom_01 (ten small vanilla dye flowers), cornflower and lily of the valley on wave1_misc_01 | [#1781](https://github.com/cybersicilian/exilecraft/issues/1781) | item-sheet | 1 | `bloom_01_prompt.txt` | art lane | prompt ready. After: names provisional (block/bloom/<flower>_bud|_seed) until #1781's model override lands | - |
+| 1.10 | Vehicle parts: Steam 'n' Rails ties in four pack woods, Bells & Whistles door steps in four pack metals | [#958](https://github.com/cybersicilian/exilecraft/issues/958) | block-sheet | 1 | `vehicle_parts_prompt.txt` | art lane | prompt ready. After: the variants must be registered first (#958), and railways/bellsandwhistles textures need a home in the tree before block_faces.py can write them | Vehicles; systems/vehicles |
 
 ## Wave 2: Block faces and texture sheets
 
 | # | Entry | Issues | Pipeline | Calls | Prompt | Owner | Status | Asked by |
 |---|-------|--------|----------|-------|--------|-------|--------|----------|
-| 2.1 | Four era texture sheets (Hearth, Mill, Foundry, Star) for formed models, and look_check.py | [#2546](https://github.com/cybersicilian/exilecraft/issues/2546) | block-sheet | 4 | - | art lane | prompt to write from docs/multiblock-look-and-panels.md | Art pipeline |
-| 2.2 | The Stellar Cannon frame block, both lens states (#3298) | - | block-sheet | 1 | - | art lane | prompt to write | - |
-| 2.3 | Oritech port: retexture (#268) and a mark on the model for each role | [#2971](https://github.com/cybersicilian/exilecraft/issues/2971), [#268](https://github.com/cybersicilian/exilecraft/issues/268) | block-sheet | 1 | - | art lane | prompt to write | Art pipeline; systems/power |
-| 2.4 | Electrolysis cell art pass (textures are placeholders) | [#2294](https://github.com/cybersicilian/exilecraft/issues/2294) | block-sheet | 1 | - | art lane | prompt to write | Act 3 Electric Age |
-| 2.5 | The coal burner's look (docs/systems/power.md row 9) | [#917](https://github.com/cybersicilian/exilecraft/issues/917) | block-sheet | 1 | - | art lane | prompt to write | systems/power |
-| 2.6 | Thrummother Royal Chamber block and knife art (vanilla stand-ins) | [#2656](https://github.com/cybersicilian/exilecraft/issues/2656) | block-sheet | 1 | - | art lane | prompt to write | The Thrummother |
-| 2.7 | Giant kelp, manganese nodule, sargassum, glasswort and black sand | [#3348](https://github.com/cybersicilian/exilecraft/issues/3348), [#3349](https://github.com/cybersicilian/exilecraft/issues/3349), [#3350](https://github.com/cybersicilian/exilecraft/issues/3350), [#3351](https://github.com/cybersicilian/exilecraft/issues/3351) | block-sheet | 1 | - | art lane | prompt to write | systems/worldgen |
-| 2.8 | Signal wire, actuator and timer look (wiring S1-S3) | [#3387](https://github.com/cybersicilian/exilecraft/issues/3387) | block-sheet | 1 | - | art lane | prompt to write | systems/power |
-| 2.9 | The End restyled at Act 8 with the eldritch palette and shapes | [#2380](https://github.com/cybersicilian/exilecraft/issues/2380) | block-sheet | 3 | - | art lane | prompt to write | Act 8 Void Age |
+| 2.1 | Four era texture sheets (Hearth, Mill, Foundry, Star) for formed models, and look_check.py | [#2546](https://github.com/cybersicilian/exilecraft/issues/2546) | block-sheet | 4 | `era_hearth_prompt.txt`, `era_mill_prompt.txt`, `era_foundry_prompt.txt`, `era_star_prompt.txt` | art lane | prompt ready (12 tiles an era, textures/formed/<era>/). After: look_check.py still to write (no quota) | Art pipeline |
+| 2.2 | The Stellar Cannon frame block, both lens states (#3298) | - | block-sheet | 1 | `cannon_frame_prompt.txt` | art lane | prompt ready. After: repoint blockstates/cannon_frame.json at the three faces | - |
+| 2.3 | Oritech port core role marks (#2971); the machines' retexture (#268) is GeckoLib UV skins, one per machine, not a face sheet | [#2971](https://github.com/cybersicilian/exilecraft/issues/2971), [#268](https://github.com/cybersicilian/exilecraft/issues/268) | block-sheet | 3 | `oritech_ports_prompt.txt` | art lane | #2971 prompt ready; #268 to plan per machine with tools/model-preview | Art pipeline; systems/power |
+| 2.4 | Electrolysis cell art pass (textures are placeholders) | [#2294](https://github.com/cybersicilian/exilecraft/issues/2294) | block-sheet | 1 | `electrolysis_cell_prompt.txt` | art lane | prompt ready (bronze body) | Act 3 Electric Age |
+| 2.5 | The coal burner's look (docs/systems/power.md row 9) | [#917](https://github.com/cybersicilian/exilecraft/issues/917) | block-sheet | 1 | `coal_burner_prompt.txt` | art lane | prompt ready. After: confirm Create's blaze burner texture paths from its jar and give them a home (a resource pack under the tree) before binding | systems/power |
+| 2.6 | Thrummother Royal Chamber: blocks and knife already drawn (3bb778a3); soft_wax's model repointed at its own texture (2026-12-11). Left: the smoke pot's censer model | [#2656](https://github.com/cybersicilian/exilecraft/issues/2656) | formed-model | 0 | - | art lane | faces done; censer model to build | The Thrummother |
+| 2.7 | Giant kelp, manganese nodule, sargassum, glasswort and black sand | [#3348](https://github.com/cybersicilian/exilecraft/issues/3348), [#3349](https://github.com/cybersicilian/exilecraft/issues/3349), [#3350](https://github.com/cybersicilian/exilecraft/issues/3350), [#3351](https://github.com/cybersicilian/exilecraft/issues/3351) | block-sheet | 1 | `sea_blocks_prompt.txt` | art lane | prompt ready. After: names provisional until the blocks are registered; plants bind with --cut | systems/worldgen |
+| 2.8 | Signal wire icons (on wave1_misc_01); thinner strands for the signal tile | [#3387](https://github.com/cybersicilian/exilecraft/issues/3387) | item-sheet | 0 | `wave1_misc_01_prompt.txt` | art lane | icons prompt ready; strands are a WireBundleModel change (code) | systems/power |
+| 2.9 | The End restyled at Act 8 with the eldritch palette and shapes | [#2380](https://github.com/cybersicilian/exilecraft/issues/2380) | block-sheet | 1 | `end_eldritch_prompt.txt` | art lane | prompt ready (8 tiles). After: names provisional; Nullscape config wiring is separate | Act 8 Void Age |
 
 ## Wave 3: Formed models (cuboids on wave 2's sheets)
 
@@ -112,6 +112,12 @@ Pipelines:
 
 ## Staged prompts with no drawing yet
 
+- `tools/textures/item_drafts/bloom_01_prompt.txt`
+- `tools/textures/item_drafts/room_emblems_01_prompt.txt`
+- `tools/textures/item_drafts/room_emblems_02_prompt.txt`
+- `tools/textures/item_drafts/room_emblems_03_prompt.txt`
+- `tools/textures/item_drafts/room_emblems_04_prompt.txt`
+- `tools/textures/item_drafts/room_emblems_05_prompt.txt`
 - `tools/textures/item_drafts/room_glyphs_01_prompt.txt`
 - `tools/textures/item_drafts/room_glyphs_02_prompt.txt`
 - `tools/textures/item_drafts/standins_06_prompt.txt`
@@ -120,6 +126,18 @@ Pipelines:
 - `tools/textures/item_drafts/standins_09_prompt.txt`
 - `tools/textures/item_drafts/trophies_01_prompt.txt`
 - `tools/textures/item_drafts/trophies_02_prompt.txt`
+- `tools/textures/item_drafts/wave1_misc_01_prompt.txt`
+- `tools/textures/block_drafts/cannon_frame_prompt.txt`
+- `tools/textures/block_drafts/coal_burner_prompt.txt`
+- `tools/textures/block_drafts/electrolysis_cell_prompt.txt`
+- `tools/textures/block_drafts/end_eldritch_prompt.txt`
+- `tools/textures/block_drafts/era_foundry_prompt.txt`
+- `tools/textures/block_drafts/era_hearth_prompt.txt`
+- `tools/textures/block_drafts/era_mill_prompt.txt`
+- `tools/textures/block_drafts/era_star_prompt.txt`
+- `tools/textures/block_drafts/oritech_ports_prompt.txt`
+- `tools/textures/block_drafts/sea_blocks_prompt.txt`
+- `tools/textures/block_drafts/vehicle_parts_prompt.txt`
 - `tools/skills/icons/whole_drafts/perks/perks_42_prompt.txt`
 - `tools/skills/icons/whole_drafts/perks/perks_43_prompt.txt`
 

@@ -1,0 +1,1 @@
+vehicle_parts 5 railways:block/track/redwood_ties railways:block/track/rubber_ties railways:block/track/date_palm_ties railways:block/track/mango_ties bellsandwhistles:block/tin_door_step bellsandwhistles:block/zinc_door_step bellsandwhistles:block/bronze_door_step bellsandwhistles:block/steel_door_step

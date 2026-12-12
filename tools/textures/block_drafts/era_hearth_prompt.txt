@@ -1,0 +1,17 @@
+Formed-model texture sheet, hearth era (#2546, docs/multiblock-look-and-panels.md § eras): the faces formed multiblock models of this era draw from, never minecraft:block/* or a recolour. Hearth era, Acts 0-2: timber, wattle and daub, fired brick, rope and rawhide; lashings, pegged joints and soot.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 3 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 timber frame: dark oak beams in a square frame with pegged corner joints
+2 wattle and daub panel: pale clay daub with woven wattle showing at a crack
+3 fired brick wall: small orange-red bricks with dark mortar
+4 rope lashing: tan rope wound tightly round a wooden post
+5 rawhide panel: a stretched brown hide laced to a wooden frame
+6 sooty brick: fired brick blackened by smoke near the top
+7 plank deck: rough-sawn oak planks with iron nails
+8 clay hatch: a small arched clay door with a wooden latch
+9 thatch: golden straw thatch in sloping bundles
+10 pegged corner: two crossing beams with a round wooden peg
+11 stone footing: rough grey fieldstones in clay mortar
+12 ember grate: a dark iron grate over glowing orange coals

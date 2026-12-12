@@ -1,0 +1,1 @@
+coal_burner 5 create:block/blaze_burner/block create:block/blaze_burner/block_top create:block/blaze_burner/coal_glow create:block/blaze_burner/coal_hot

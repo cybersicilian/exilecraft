@@ -1,0 +1,17 @@
+Formed-model texture sheet, mill era (#2546, docs/multiblock-look-and-panels.md § eras): the faces formed multiblock models of this era draw from, never minecraft:block/* or a recolour. Mill era, Acts 3-5: oak frames, iron straps, brass fittings, riveted copper; rivets, banded hoops, painted lettering (shapes only, no letters).
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 3 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 oak frame with iron strap: an oak beam bound by a riveted iron strap
+2 riveted copper panel: warm copper sheet with a ring of rivets
+3 brass fitting: a polished brass flange with four bolts on dark iron
+4 banded hoop: oak staves bound with two iron hoops
+5 painted plank: oak planks with a broad red painted band (no letters)
+6 iron strap grid: iron straps crossing over oak
+7 copper pipe: a horizontal riveted copper pipe with a brass collar
+8 gear window: a round glass window showing a brass gear
+9 brass gauge: a round brass dial with a black needle
+10 iron hatch: a small riveted iron door with a brass handle
+11 oak floor: wide oak boards with iron nail heads
+12 copper corner: a riveted copper corner cap over oak
