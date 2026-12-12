@@ -40,12 +40,13 @@ research), `mods/exile-compat/.../manifold` (Create belts and labs into the engi
 
 ## Status
 
-2026-12-11, second pass: about 53% before, about 58% after. Landed uncompiled and pushed: wiring S1, signal wires
-(8490fbda, #3382 closed); the pylon arm as IE's frame (97678372, #3370 closed); factory ports meet Create's funnels,
-chutes and arms (64d82081, #2369); HBM slice 5a, the crater engine (b21f1c14, #2527). Nothing of this has been compiled
-or seen in game. Agent work left: wiring S2 #3388, MineTorio robots at Create depots #3399, HBM 5b devices #3400 and 5c
-guard, plume and benchmark #3401, slices 6-8 #2528-#2530. Art: signal wire look #3387. The rest waits on Ian's build,
-art, or the Antigravity rows.
+2026-12-11, third pass: about 58% before, about 62% after. Landed uncompiled and pushed: wiring S2, actuators and
+timers (309dd775, #3388 closed; S3 logic gates filed as #3408); HBM 5b, the two bombs (2d5edac9, #3400 closed); HBM 5c,
+Exile Core's strike guard (a8f9ca33) and the port's plume, crater biomes, resume and benchmark (9208417a, #3401
+closed; follow-ups #3412). Nothing of this has been compiled or seen in game. Agent work left: MineTorio robots at
+Create depots #3399 (mixins; read the decompiled `LogisticRobotEntity` first), wiring S3 #3408, HBM slices 6-8
+#2528-#2530, #3412. Art: signal wire, actuator and timer look #3387; the bombs and cores borrow vanilla textures. The
+rest waits on Ian's build, art, or the Antigravity rows.
 
 ## Ian's calls in this system
 
