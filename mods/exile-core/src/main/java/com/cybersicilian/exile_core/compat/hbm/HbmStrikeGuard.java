@@ -29,7 +29,9 @@ final class HbmStrikeGuard implements StrikeGuard {
 
     @Override
     public void struck(ServerLevel level, BlockPos centre, @Nullable UUID owner, String device) {
-        Strikes.struck(level, centre, owner, device, deviceRadius(device));
+        int r = deviceRadius(device);
+        Strikes.struck(level, centre, owner, device, r);
+        HbmEggs.hatch(level, centre, r);   // a strike hatches Tremorzilla eggs, as Alex's Caves' own bomb did (#3412)
     }
 
     private static int deviceRadius(String device) {
