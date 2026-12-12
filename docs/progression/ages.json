@@ -179,20 +179,19 @@
       "age": "Starfire",
       "material": "pyrrhium",
       "verb": "Starfire heat without fuel: a ring of Pyrrhium coils in a furnace shell.",
-      "material_status": "designed",
-      "material_issue": "#52",
+      "material_status": "built",
       "process": {
         "kind": "fuel-free firing",
-        "what": "Heat that is built, not burned: every earlier furnace eats fuel; a Pyrrhium-coiled shell holds Starfire with an empty fuel input and melts the Reach exotics that no fuel can.",
-        "station": "the Mega Foundry, a furnace shell ringed with Pyrrhium coils (#462)",
+        "what": "Heat that is built, not burned: every earlier furnace eats fuel; a closed ring of eight Pyrrhium coils holds Starfire with an empty fuel input and melts the Reach exotics (Prismium and friends) that no fuel can (#448).",
+        "station": "a closed 3x3 ring of eight Pyrrhium coils (exile_core:pyrrhium_coil, #448) powering Starfire-heat stations (Forge Table, roasting hearth, crucible; Tinkers foundry adapter in #3297)",
         "multiblock": true,
         "by": [
           "exile_frontier:reaches",
           "exile_core:fire"
         ],
-        "status": "designed",
+        "status": "wired",
         "issue": "#448",
-        "notes": "Provisional: Act 10 is frozen until Ian approves the Reach redraft (#2286). Pyrrhium and fuel-free firing stand as the placeholder; nothing there is settled."
+        "notes": "Refreshed after the Reach redraft (#2286 closed; defaults taken 2026-12-11, docs/progression/acts/act-10-reaches.md). The four Reaches (Clockwork, Glassmelt, Stormwalk, Long Noon; #3299–#3302), Pyrrhium ore/dust/reagents, and the eight-coil Pyrrhium ring (exile_core:pyrrhium_coil, #448) are landed on main; the old Mega Foundry gate (#462) is closed. Remaining Tinkers foundry adapter, drawn coil art, and GameTest are tracked in #3297 and #448."
       }
     }
   }

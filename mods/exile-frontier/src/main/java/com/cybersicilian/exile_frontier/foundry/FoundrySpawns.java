@@ -81,8 +81,24 @@ public final class FoundrySpawns {
                 continue;
             }
             String depth = deep ? FoundrySpawnTable.DEEP : FoundrySpawnTable.UPPER;
-            FoundrySpawnTable.Entry entry = dweller ? FoundrySpawnTable.dweller(depth, level.random)
-                    : FoundrySpawnTable.pick(depth, level.random);
+            FoundrySpawnTable.Entry entry;
+            if (dweller) {
+                entry = FoundrySpawnTable.dweller(depth, level.random);
+            } else {
+                boolean starfall = com.cybersicilian.exile_core.progress.Acts.of(player) >= 8;
+                String roomKey = roomRoster(level, p);
+                entry = null;
+                if (roomKey != null && level.random.nextInt(100) < 60) {
+                    entry = FoundrySpawnTable.pick(roomKey, level.random);
+                }
+                if (entry == null && starfall) {
+                    entry = FoundrySpawnTable.pick(deep ? FoundrySpawnTable.DEEP_STARFALL : FoundrySpawnTable.UPPER_STARFALL,
+                            level.random);
+                }
+                if (entry == null) {
+                    entry = FoundrySpawnTable.pick(depth, level.random);
+                }
+            }
             if (entry == null) {
                 return;
             }
@@ -93,6 +109,34 @@ public final class FoundrySpawns {
             }
             return;
         }
+    }
+
+    /** Identifies a room-kind roster from local Foundry furnishings around {@code p} (#1198), or null for default. */
+    @org.jetbrains.annotations.Nullable
+    private static String roomRoster(ServerLevel level, BlockPos p) {
+        int bones = 0, bars = 0, lava = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -3; dx <= 3; dx += 2) {
+            for (int dz = -3; dz <= 3; dz += 2) {
+                for (int dy = -1; dy <= 2; dy++) {
+                    var state = level.getBlockState(m.set(p.getX() + dx, p.getY() + dy, p.getZ() + dz));
+                    if (state.is(net.minecraft.world.level.block.Blocks.BONE_BLOCK)
+                            || state.is(net.minecraft.world.level.block.Blocks.SKELETON_SKULL)
+                            || state.is(net.minecraft.world.level.block.Blocks.SKELETON_WALL_SKULL)) {
+                        bones++;
+                    } else if (state.is(net.minecraft.world.level.block.Blocks.IRON_BARS)) {
+                        bars++;
+                    } else if (state.is(net.minecraft.world.level.block.Blocks.LAVA)
+                            || state.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)) {
+                        lava++;
+                    }
+                }
+            }
+        }
+        if (bones >= 2) return FoundrySpawnTable.OSSUARY;
+        if (bars >= 3) return FoundrySpawnTable.CELLS;
+        if (lava >= 2) return FoundrySpawnTable.FORGE;
+        return null;
     }
 
     /** Guardians appear out of sight, round a corner or behind a wall, never in plain view. */

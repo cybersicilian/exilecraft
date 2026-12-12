@@ -36,6 +36,13 @@ import org.jetbrains.annotations.Nullable;
 public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
     public static final String UPPER = "upper";
     public static final String DEEP = "deep";
+    /** Post-Second Starfall (Act 8+) Foundry rosters: Terraria's post-Plantera dungeon upgrade (#1198). */
+    public static final String UPPER_STARFALL = "upper_starfall";
+    public static final String DEEP_STARFALL = "deep_starfall";
+    /** Room-kind rosters picked when a spawn lands in a recognizable chamber (#1198). */
+    public static final String OSSUARY = "ossuary";
+    public static final String CELLS = "cells";
+    public static final String FORGE = "forge";
 
     /**
      * One roster line. {@code hand} is an item the mob carries in its main hand, in plain sight, and always drops: the

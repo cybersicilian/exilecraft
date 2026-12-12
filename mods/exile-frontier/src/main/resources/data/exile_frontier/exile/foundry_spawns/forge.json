@@ -1,0 +1,9 @@
+{
+  "guardians": [
+    {"entity": "goety:haunted_armor", "weight": 34},
+    {"entity": "irons_spellbooks:pyromancer", "weight": 32},
+    {"entity": "minecraft:blaze", "weight": 22},
+    {"entity": "minecraft:magma_cube", "weight": 8},
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
+  ]
+}

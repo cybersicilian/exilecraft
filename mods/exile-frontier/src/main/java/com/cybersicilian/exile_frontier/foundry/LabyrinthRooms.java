@@ -75,6 +75,7 @@ final class LabyrinthRooms {
             }
             case OSSUARY -> ossuary(r);
             case STACKS -> stacks(r);
+            case ATRIUM -> atrium(r);
         }
         if (lamp(r) && air(r.cx, r.f + r.h, r.cz)) {
             b.set(r.cx, r.f + r.h, r.cz, FoundryBuilder.hanging(styleFor.apply(r.node.k()).hangingLight()));
@@ -82,16 +83,17 @@ final class LabyrinthRooms {
         furnish(r, openings);
         accents.room(r, styleFor.apply(r.node.k()), lamp(r), furnish.keepClear(r, openings));
         doors(r, openings);
+        placeTraps(r, openings);
         return points;
     }
 
     /**
      * Hangs a door in each way into the room and walls up the rest of that gap, so the room closes and reads as its kind
      * (#3212): rooms opened straight onto the maze, so a whole layer flooded as one space and no room read as anything.
-     * The Descent and the entry hall stay open; a way in something already fills (a vault's bars) is left as it is.
+     * The Descent, Atrium and entry hall stay open; a way in something already fills (a vault's bars) is left as it is.
      */
     private void doors(Room r, List<int[]> openings) {
-        if (r.kind == Kind.DESCENT || r.kind == Kind.ENTRY) {
+        if (r.kind == Kind.DESCENT || r.kind == Kind.ENTRY || r.kind == Kind.ATRIUM) {
             return;
         }
         FoundryBuilder.Style style = styleFor.apply(r.node.k());
@@ -143,7 +145,7 @@ final class LabyrinthRooms {
             case COLLAPSE, WEBS -> new int[]{14, 12, 3};
             case CELLS -> new int[]{16, 18, 3};
             case LAVA -> new int[]{0, 30, 8};
-            case ENTRY -> new int[]{0, 10, 2};
+            case ENTRY, ATRIUM -> new int[]{0, 12, 4};
             case DESCENT -> new int[]{0, 0, 0};
         };
         if (share[1] > 0) {
@@ -581,6 +583,99 @@ final class LabyrinthRooms {
         }
         if (air(r.cx + r.hx, f + r.h, r.cz + r.hz)) {
             b.set(r.cx + r.hx, f + r.h, r.cz + r.hz, Blocks.COBWEB);
+        }
+    }
+
+    /**
+     * The labyrinth's two-story Atrium (#1198): an open 5x5 central gallery well punched straight down into layer 1's
+     * ceiling, ringed with iron-bar balustrades, four corner pillars, and a suspended lantern chandelier.
+     */
+    private void atrium(Room r) {
+        int f = r.f;
+        int well = Math.min(2, Math.min(r.hx, r.hz) - 2);
+        if (well < 1) return;
+        for (int dx = -well; dx <= well; dx++) {
+            for (int dz = -well; dz <= well; dz++) {
+                int x = r.cx + dx, z = r.cz + dz;
+                for (int y = f - 5; y <= f; y++) {
+                    b.set(x, y, z, Blocks.AIR);
+                }
+            }
+        }
+        int rim = well + 1;
+        for (int dx = -rim; dx <= rim; dx++) {
+            for (int dz = -rim; dz <= rim; dz++) {
+                if (Math.abs(dx) != rim && Math.abs(dz) != rim) continue;
+                int x = r.cx + dx, z = r.cz + dz;
+                if (Math.abs(dx) == rim && Math.abs(dz) == rim) {
+                    for (int y = f + 1; y <= f + r.h; y++) {
+                        b.set(x, y, z, FrontierRegistries.FOUNDRY_PILLAR.get().defaultBlockState()
+                                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+                    }
+                } else if (air(x, f + 1, z)) {
+                    b.set(x, f + 1, z, Blocks.IRON_BARS);
+                }
+            }
+        }
+        // Chandelier hanging into the center of the well
+        for (int y = f + r.h; y >= f + 2; y--) {
+            b.set(r.cx, y, r.cz, y == f + 2
+                    ? FoundryBuilder.hanging(styleFor.apply(r.node.k()).hangingLight())
+                    : Blocks.CHAIN.defaultBlockState());
+        }
+    }
+
+    /**
+     * Plate-triggered dart traps (Exile Core's turret trap mode, #1197 / #1198) and recessed dripstone spike pits in
+     * selected rooms so the dungeon punishes careless sprinting while remaining readable by sight.
+     */
+    private void placeTraps(Room r, List<int[]> openings) {
+        if (r.kind == Kind.ENTRY || r.kind == Kind.DESCENT || r.kind == Kind.VAULT || r.kind == Kind.ATRIUM) {
+            return;
+        }
+        // 1. Plate-triggered dart trap inside a room's approach (~1 in 3 rooms)
+        if ((r.kind == Kind.PLAIN || r.kind == Kind.LOOT || r.kind == Kind.THEMED || r.kind == Kind.COLLAPSE)
+                && b.chance(r.cx, r.f + 77, r.cz, 3)) {
+            placeDartTrap(r);
+        }
+        // 2. Recessed 3x3 dripstone spike pit with narrow catwalk on COLLAPSE and deep PLAIN rooms
+        if ((r.kind == Kind.COLLAPSE || (r.kind == Kind.PLAIN && r.node.k() >= 1))
+                && r.shafts.isEmpty() && r.hx >= 3 && r.hz >= 3 && b.chance(r.cx, r.f + 83, r.cz, 3)) {
+            spikePit(r);
+        }
+    }
+
+    private void placeDartTrap(Room r) {
+        int f = r.f;
+        // Look for a clear floor spot one block inside a solid wall so a dart trap fires across the room.
+        Direction[] dirs = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+        Direction side = dirs[b.roll(r.cx, f + 79, r.cz, dirs.length)];
+        int wx = side.getStepX() != 0 ? r.cx + side.getStepX() * (r.hx + 1) : r.cx;
+        int wz = side.getStepZ() != 0 ? r.cz + side.getStepZ() * (r.hz + 1) : r.cz;
+        int px = wx - side.getStepX();
+        int pz = wz - side.getStepZ();
+        if (air(wx, f + 1, wz) || !air(px, f + 1, pz) || air(px, f, pz)) return;
+        BlockState trap = com.cybersicilian.exile_core.defense.DefenseRegistry.DART_TRAP.get()
+                .defaultBlockState()
+                .setValue(com.cybersicilian.exile_core.defense.TurretBlock.FACING, side.getOpposite());
+        b.set(wx, f + 1, wz, trap);
+        b.set(px, f + 1, pz, Blocks.STONE_PRESSURE_PLATE);
+    }
+
+    private void spikePit(Room r) {
+        int f = r.f;
+        BlockState spike = Blocks.POINTED_DRIPSTONE.defaultBlockState()
+                .setValue(PointedDripstoneBlock.TIP_DIRECTION, Direction.UP)
+                .setValue(PointedDripstoneBlock.THICKNESS, DripstoneThickness.TIP);
+        FoundryBuilder.Style style = styleFor.apply(r.node.k());
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                int x = r.cx + dx, z = r.cz + dz;
+                b.set(x, f - 3, z, style.floorA());
+                b.set(x, f - 2, z, spike);
+                b.set(x, f - 1, z, Blocks.AIR);
+                b.set(x, f, z, dz == 0 ? Blocks.DARK_OAK_SLAB.defaultBlockState() : Blocks.AIR.defaultBlockState());
+            }
         }
     }
 }

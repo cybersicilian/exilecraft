@@ -4,6 +4,7 @@ import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.EnumSet;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -57,7 +58,8 @@ public final class OrderGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return mob.hasData(CommandRegistries.ORDER) && !mob.isPassenger();
+        return mob.hasData(CommandRegistries.ORDER)
+                && (!mob.isPassenger() || com.cybersicilian.exile_command.squad.GunCrew.isGun(mob.getVehicle()));
     }
 
     @Override
@@ -115,7 +117,10 @@ public final class OrderGoal extends Goal {
                 yield false;
             }
             case VOLLEY -> {
-                if (!combat.volley(order.aim().orElse(order.post()))) set(Order.hold(mob.blockPosition()).withStance(order.stance()));
+                BlockPos aim = order.aim().orElse(order.post());
+                if (!com.cybersicilian.exile_command.squad.GunCrew.tickVolley(mob, aim) && !combat.volley(aim)) {
+                    set(Order.hold(mob.blockPosition()).withStance(order.stance()));
+                }
                 yield false;
             }
             case SHIELD_WALL -> {

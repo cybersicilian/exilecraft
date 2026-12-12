@@ -781,7 +781,13 @@ public class FactoryNetwork extends SavedData {
         if (nodes == null || !suspendedLines.remove(lineId)) return;
         if (replayed != null) LineExport.write(view(), nodes, replayed);
         for (Object node : nodes) {
-            if (node instanceof GlobalPos pos && producers.get(pos) instanceof Producer producer) producer.resumeFromPowerLoss();
+            if (!(node instanceof GlobalPos pos)) continue;
+            Producer producer = producers.get(pos);
+            if (producer != null) producer.resumeFromPowerLoss();
+            Machine machine = machines.get(pos);
+            if (machine != null) machine.resumeFromPowerLoss();
+            Generator generator = generators.get(pos);
+            if (generator != null) generator.resume();
         }
         suspendedNodes.removeAll(nodes);
         tickOrderDirty = true;

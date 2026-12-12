@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "minecraft:block/anvil",
+    "front": "minecraft:block/hopper_top",
+    "side": "minecraft:block/blast_furnace_side"
+  }
+}

@@ -43,7 +43,7 @@ final class FoundryLabyrinth {
     /** What a layer was for: the Keeper's prison at the top, the working forge, the deep at the bottom. */
     enum Theme { PRISON, FORGE, DEEP }
 
-    enum Kind { PLAIN, LOOT, LAVA, WEBS, COLLAPSE, THEMED, VAULT, ENTRY, DESCENT, CELLS, OSSUARY, STACKS }
+    enum Kind { PLAIN, LOOT, LAVA, WEBS, COLLAPSE, THEMED, VAULT, ENTRY, DESCENT, CELLS, OSSUARY, STACKS, ATRIUM }
 
     static final int N = 4;           // lattice cells run -N..N on x and z
     static final int PITCH = 12;      // blocks between lattice points
@@ -180,6 +180,13 @@ final class FoundryLabyrinth {
         descent.hz = 7;
         descent.h = 6;
         entry.kind = Kind.ENTRY;
+        Room atrium = pickAtrium(entry, descent);
+        if (atrium != null) {
+            atrium.kind = Kind.ATRIUM;
+            atrium.hx = 5;
+            atrium.hz = 5;
+            atrium.h = 7;
+        }
 
         LabyrinthCarver carver = new LabyrinthCarver(this);
         LabyrinthRooms dressing = new LabyrinthRooms(this);
@@ -236,6 +243,24 @@ final class FoundryLabyrinth {
         return new Result(entry, descentPoints[0], descentPoints[1], bottom());
     }
 
+    /** Picks one central layer-0 room (not entry or descent) above a layer-1 room to serve as the two-story Atrium (#1198). */
+    private Room pickAtrium(Room entry, Room descent) {
+        if (layers < 2) return null;
+        Room best = null;
+        int bestDist = Integer.MAX_VALUE;
+        for (Room r : rooms.values()) {
+            if (r == entry || r == descent || r.node.k() != 0) continue;
+            Room below = rooms.get(new Node(r.node.i(), r.node.j(), 1));
+            if (below == null || below == descent) continue;
+            int dist = Math.abs(r.node.i()) + Math.abs(r.node.j());
+            if (dist > 0 && dist < bestDist) {
+                bestDist = dist;
+                best = r;
+            }
+        }
+        return best;
+    }
+
     // ---- layout --------------------------------------------------------------------------------------------
 
     private void placeRooms(Random rng) {
@@ -256,10 +281,20 @@ final class FoundryLabyrinth {
                     } else {
                         r.cx = i * PITCH + rng.nextInt(2 * JITTER + 1) - JITTER;
                         r.cz = j * PITCH + rng.nextInt(2 * JITTER + 1) - JITTER;
-                        int big = rng.nextInt(10) == 0 ? 2 : 0;
-                        r.hx = 2 + rng.nextInt(3) + big;
-                        r.hz = 2 + rng.nextInt(3) + big;
-                        r.h = 4 + rng.nextInt(3);
+                        int shape = rng.nextInt(10);
+                        if (shape < 2) {
+                            // Long vaulted gallery hall breaking up the square grid (#1198)
+                            boolean eastWest = rng.nextBoolean();
+                            int longHalf = 5 + rng.nextInt(2);
+                            r.hx = eastWest ? longHalf : 2;
+                            r.hz = eastWest ? 2 : longHalf;
+                            r.h = 6;
+                        } else {
+                            int big = shape == 2 ? 2 : 0;
+                            r.hx = 2 + rng.nextInt(3) + big;
+                            r.hz = 2 + rng.nextInt(3) + big;
+                            r.h = 4 + rng.nextInt(3);
+                        }
                     }
                     rooms.put(n, r);
                 }
@@ -293,14 +328,14 @@ final class FoundryLabyrinth {
         for (Room r : rooms.values()) {
             for (Room[] c : candidates(r)) {
                 boolean sameLayer = c[0].node.k() == r.node.k();
-                if (!r.links.contains(c[0]) && rng.nextInt(100) < (sameLayer ? 11 : 3)) {
+                if (!r.links.contains(c[0]) && rng.nextInt(100) < (sameLayer ? 11 : 5)) {
                     connect(r, c[0], c[1] != null);
                 }
             }
         }
     }
 
-    /** The rooms one link away: level neighbours (weighted up), the room straight below or above, galleries. */
+    /** The rooms one link away: level neighbours (weighted up), the room straight below or above, sloping galleries. */
     private List<Room[]> candidates(Room r) {
         List<Room[]> out = new ArrayList<>();
         Node n = r.node;
@@ -321,6 +356,7 @@ final class FoundryLabyrinth {
             for (int[] d : new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
                 Room g = rooms.get(new Node(n.i() + d[0], n.j() + d[1], n.k() + dk));
                 if (g != null && galleryFits(r, g)) {
+                    out.add(new Room[]{g, null});
                     out.add(new Room[]{g, null});
                 }
             }

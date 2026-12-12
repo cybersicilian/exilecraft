@@ -49,6 +49,9 @@
     "exile_core:sapphire_glass_pane",
     "exile_core:starglass",
     "exile_core:dart_trap",
-    "exile_core:pyrrhium_coil"
+    "exile_core:pyrrhium_coil",
+    "exile_core:loader_bucket",
+    "exile_core:excavator_bucket",
+    "exile_core:dump_bed"
   ]
 }

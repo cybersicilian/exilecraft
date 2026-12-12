@@ -37,5 +37,7 @@ public final class PerkHooks {
         OddJobsWaveSixPerks.init();   // Bushcraft, Caravaneering, Coaching, Curating, Disguise, Doing Time, Fermentation (#1821)
         OddJobsWaveSevenPerks.init(); // Forgery, Freeloading, Gardening, Getting Lost, Gift Giving, Highway Robbery, Hitchhiking, Hosting (#1821)
         OddJobsWaveEightPerks.init(); // Hydrology, Improvised Weapons, Intimidation, Logistics, Masonry, Middle Management, Musicianship, Napping, Pest Control (#1821)
+        OddJobsWaveNinePerks.init();  // Photography, Pottery, Preserving, Programming, Property, Riding, Rummaging, Salvage (#1821)
+        OddJobsWaveTenPerks.init();   // Skating, Snowball Fights, Stargazing, Tax Evasion, Teaching, Tidying, Trapfinding, Undertaking, Watchkeeping (100% of all 1,194 perks live!, #1821)
     }
 }

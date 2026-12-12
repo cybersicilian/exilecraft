@@ -1,0 +1,9 @@
+{
+  "guardians": [
+    {"entity": "minecraft:vex", "weight": 30},
+    {"entity": "friendsandfoes:illusioner", "weight": 26},
+    {"entity": "enderzoology:fallen_knight", "weight": 24},
+    {"entity": "minecraft:vindicator", "weight": 16},
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
+  ]
+}

@@ -118,6 +118,9 @@ public final class ExileCore {
         com.cybersicilian.exile_core.food.SureFoot.init(modBus);
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
         com.cybersicilian.exile_core.vehicle.HoldMenu.init(modBus);   // a vehicle's hold, limited by weight (vehicle/Loads)
+        com.cybersicilian.exile_core.vehicle.WorkHeads.init(modBus);   // industrial vehicle work heads: loader/excavator buckets, dump bed (#3071)
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                e.register(com.cybersicilian.exile_core.vehicle.VehicleWorkHeadsGameTest.class));
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
         com.cybersicilian.exile_core.shop.PriceSlip.init(modBus);   // price slips carried between towns (#2125)

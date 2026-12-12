@@ -91,8 +91,10 @@ public final class RaidsInit {
         // Invasions: the Terraria-style event above a band (docs/invasions-and-command.md).
         game.addListener((AddReloadListenerEvent e) -> e.addListener(InvasionDefinitions.INSTANCE));
         game.addListener((AddReloadListenerEvent e) -> e.addListener(com.cybersicilian.exile_legends.raids.siege.SiegeDefinitions.INSTANCE));
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
-                e.register(com.cybersicilian.exile_legends.raids.siege.RealmSiegesGameTest.class));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(com.cybersicilian.exile_legends.raids.siege.RealmSiegesGameTest.class);
+            e.register(com.cybersicilian.exile_legends.raids.roles.BombardGameTest.class);
+        });
         game.addListener((RegisterCommandsEvent e) -> InvasionCommands.register(e.getDispatcher()));
         game.addListener(InvasionManager::onServerTick);
         game.addListener(InvasionManager::onDeath);
