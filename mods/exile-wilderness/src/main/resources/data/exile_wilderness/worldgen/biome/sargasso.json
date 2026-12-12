@@ -70,7 +70,8 @@
       "exile_wilderness:sargasso_weed",
       "exile_wilderness:sargasso_grass",
       "exile_wilderness:sargasso_ballast_mound",
-      "exile_wilderness:sargasso_weed_pillar"
+      "exile_wilderness:sargasso_weed_pillar",
+      "exile_wilderness:sargasso_mats"
     ],
     [
       "minecraft:freeze_top_layer"

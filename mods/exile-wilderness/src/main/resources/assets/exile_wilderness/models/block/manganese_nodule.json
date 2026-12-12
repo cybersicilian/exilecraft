@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "exile_wilderness:block/manganese_nodule"
+  },
+  "render_type": "minecraft:cutout"
+}

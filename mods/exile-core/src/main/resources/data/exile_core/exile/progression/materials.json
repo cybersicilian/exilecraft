@@ -2997,7 +2997,7 @@
     {
       "id": "chemlib:manganese_oxide_dust",
       "act": 0,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chemlib:manganese_plate",

@@ -1732,8 +1732,8 @@ false,
 false
 ],
 "chemlib:manganese_oxide_dust": [
-false,
-false
+true,
+true
 ],
 "chemlib:manganese_plate": [
 false,

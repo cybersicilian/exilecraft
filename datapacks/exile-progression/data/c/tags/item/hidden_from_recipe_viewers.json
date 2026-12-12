@@ -12870,10 +12870,6 @@
       "required": false
     },
     {
-      "id": "chemlib:manganese_oxide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:manganese_plate",
       "required": false
     },

@@ -139,8 +139,9 @@ sea("ice_shelf", "Ice Shelf", "frozen_ocean", -0.5, 0.5, {"water": 0x3938C9, "wa
     tide=["tide:is_cold", "tide:has_frozen_fish"])
 
 sea("trench", "Trench", "deep_ocean", 0.5, 0.5, {"water": 0x1E3A8A, "water_fog": 0x020618},
-    # The darkest deep: a floor of deepslate rubble and tuff where the manganese nodules will lie (#3349).
-    add={LOCAL: [disk("trench_floor", mix(cobbled_deepslate=3, tuff=2, gravel=1), (3, 6), 5, half_height=2)]},
+    # The darkest deep: a floor of deepslate rubble and tuff dotted with manganese nodules (#3349).
+    add={VEGETAL: [underwater("trench_nodules", "exile_wilderness:trench_nodules", 12)],
+         LOCAL: [disk("trench_floor", mix(cobbled_deepslate=3, tuff=2, gravel=1), (3, 6), 5, half_height=2)]},
     water=[mob("minecraft:cod", 5, 1, 3)],
     mods={"alexsmobs": [mob("alexsmobs:blobfish", 6, 1, 3), mob("alexsmobs:frilled_shark", 2, 1, 1),
                         mob("alexsmobs:giant_squid", 1, 1, 1)]},
@@ -157,7 +158,8 @@ sea("vent_field", "Vent Field", "deep_lukewarm_ocean", 0.8, 0.5, {"water": 0x2C5
 
 sea("sargasso", "Sargasso", "lukewarm_ocean", 0.8, 0.5, {"water": 0x3C8A6E, "water_fog": 0x0A2A22},
     # Still, warm water where weed climbs to the surface and lies there in mats (#3349); the eels' nursery (#3347).
-    add={VEGETAL: [underwater("sargasso_weed", "kelp", 40), underwater("sargasso_grass", "seagrass_mid", 16)]},
+    add={VEGETAL: [underwater("sargasso_weed", "kelp", 40), underwater("sargasso_grass", "seagrass_mid", 16),
+                   surface_patch("sargasso_mats", "exile_wilderness:sargasso_mats", 16)]},
     water=[mob("minecraft:tropical_fish", 15, 4, 8), mob("minecraft:pufferfish", 5, 1, 3)],
     mods={"alexsmobs": [mob("alexsmobs:flying_fish", 8, 2, 5)]},
     tags=OCEAN + ["minecraft:has_structure/ocean_ruin_warm"], tide=["tide:is_warm"])

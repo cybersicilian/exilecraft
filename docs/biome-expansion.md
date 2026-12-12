@@ -183,9 +183,9 @@ biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese no
 | **Kelp Forest** | Cold and temperate shallows | Giant kelp columns rising toward the surface; dried to kelp for iodine (`#3348`) | Chemistry (`exile_core:lab/iodine`), fishing | Giant kelp (`exile_wilderness:giant_kelp`) |
 | **Shoals** | Temperate open sea | Sand banks a boat can run aground on; spawning grounds | The richest fish table at sea (#351) | None |
 | **Ice Shelf** | Frozen sea | Sea ice to walk on, with holes through it | Ice fishing in deep winter | None |
-| **Trench** | Deep sea | Deeper than deep ocean, floored with manganese nodules | Chemistry (manganese), abyssal fish | Manganese nodule |
+| **Trench** | Deep sea | Deeper than deep ocean, floored with manganese nodules (`#3349`, deep terrain separate) | Chemistry (`exile_core:recipe/mixing/purple_stained_glass` via `chemlib:manganese_oxide_dust`), abyssal fish | Manganese nodule (`exile_wilderness:manganese_nodule`, `#3349`, uncompiled) |
 | **Vent Field** | Deep warm sea | Black smokers on the sea floor | Sulphides (sulphur, copper, zinc), vent critters | None (the fumarole vent, under water) |
-| **Sargasso** | Warm, still sea | Floating weed mats over deep water, eel nurseries | Fishing (eels), compost | Sargassum |
+| **Sargasso** | Warm, still sea | Floating weed mats (`#3349`) over deep water, eel nurseries | Fishing (eels), compost (`0.65`) | Sargassum (`exile_wilderness:sargassum`, `#3349`, uncompiled) |
 | **Salt Marsh** | Temperate low coast | Creeks and glasswort; leached/burned glasswort gives soda ash | Glass flux (chemistry), salt (#169) | Glasswort (#3350, uncompiled) |
 | **Tidal Flats** | Temperate coast | Mud bared at low water, clams beneath | Clam digging (food), bait | None |
 | **Black Sand Coast** | Volcanic and cold coasts | Black sand panned/washed for iron sand | A second road to iron (rule 13), bloomery | Black sand (#3351, uncompiled) |

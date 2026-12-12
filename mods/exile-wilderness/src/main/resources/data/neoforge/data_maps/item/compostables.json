@@ -63,6 +63,9 @@
     },
     "exile_wilderness:giant_kelp": {
       "chance": 0.3
+    },
+    "exile_wilderness:sargassum": {
+      "chance": 0.65
     }
   }
 }

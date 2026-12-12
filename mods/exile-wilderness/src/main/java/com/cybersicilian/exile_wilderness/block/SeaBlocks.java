@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_wilderness.block;
 
+import com.cybersicilian.exile_wilderness.block.reef.ReefGrowthBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -15,6 +18,7 @@ import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.WaterlilyBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -60,10 +64,27 @@ public final class SeaBlocks {
             () -> new GiantKelpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WATER).noCollission()
                     .instabreak().sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY)));
 
+    /**
+     * Trench (#3349): deep-sea polymetallic nodule yielding {@code chemlib:manganese_oxide_dust} for purple stained
+     * glass.
+     */
+    public static final DeferredBlock<ReefGrowthBlock> MANGANESE_NODULE = WildBlocks.BLOCKS.register("manganese_nodule",
+            () -> new ReefGrowthBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).noCollission()
+                    .strength(0.8F).sound(SoundType.DEEPSLATE).pushReaction(PushReaction.DESTROY)));
+
+    /**
+     * Sargasso (#3349): floating brown weed mat resting on still ocean water, placeable on water and compostable.
+     */
+    public static final DeferredBlock<WaterlilyBlock> SARGASSUM = WildBlocks.BLOCKS.register("sargassum",
+            () -> new WaterlilyBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission()
+                    .instabreak().sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY)));
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(BLACK_SAND);
         WildBlocks.ITEMS.registerSimpleBlockItem(GLASSWORT);
         WildBlocks.ITEMS.registerSimpleBlockItem(GIANT_KELP);
+        WildBlocks.ITEMS.registerSimpleBlockItem(MANGANESE_NODULE);
+        WildBlocks.ITEMS.register("sargassum", () -> new PlaceOnWaterBlockItem(SARGASSUM.get(), new Item.Properties()));
     }
 
     /** Loads this class, so its blocks and items join WildBlocks' registers before they are registered. */

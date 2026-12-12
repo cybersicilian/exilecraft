@@ -206,6 +206,7 @@ chemlib,chemlib:zinc_sulfide,,item,1,no recipe makes it in this pack,,,,hide,dat
 chemlib,chemlib:zinc_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:tin_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:tin_oxide_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:tin_oxide_dust,,item,1,"Breaks from tin stone (exile_wilderness:cassiterite_ore, Act 1); smelts to tin",,,,keep,none,,"canonical form (Almost Unified); its source is the ore's loot table, not a recipe (#963); verb in glass: clouds a melt to opal white (#984)"
+chemlib,chemlib:manganese_oxide_dust,,item,0,"Breaks from deep-sea manganese nodules on the Trench floor (exile_wilderness:manganese_nodule; #3349)",,,,keep,none,,"verb in glass: tints molten glass amethyst in a heated mixer (exile_core:recipe/mixing/purple_stained_glass; #984, #3349)"
 chemlib,chemlib:lead_sulfide,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_sulfide_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:ethanol,,item,2,no recipe makes it in this pack,,,,hide,datapack,createdieselgenerators:ethanol_bucket,Chemist's Chart entry (#34) shows it by formula
