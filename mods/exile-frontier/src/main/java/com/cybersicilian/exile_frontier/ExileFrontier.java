@@ -58,6 +58,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
         com.cybersicilian.exile_frontier.reach.ReachFauna.register(modBus);   // Act 10 Reach mobs (#3299)
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
+        com.cybersicilian.exile_frontier.ampeel.AmpEels.register(modBus); // Act 3 electric-draining sea mob (#3377)
         com.cybersicilian.exile_frontier.boss.kaplan.KeepGarrison.register(modBus); // Kaplan's Keep's colliers (#1944)
         com.cybersicilian.exile_frontier.boss.kaplan.KaplanDrops.register(modBus); // his parts' drops (#2835)
         com.cybersicilian.exile_frontier.sandswimmer.SandSwimmers.register(modBus); // the desert's sand-swimmer (#2183)

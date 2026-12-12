@@ -1,0 +1,63 @@
+{
+  "entity": "exile_frontier:amp_eel",
+  "kind": "monster",
+  "act": 3,
+  "acts": [
+    3,
+    3
+  ],
+  "role": "skirmisher",
+  "level": 20,
+  "habitat": [
+    "minecraft:ocean",
+    "minecraft:deep_ocean",
+    "minecraft:cold_ocean",
+    "minecraft:lukewarm_ocean"
+  ],
+  "drops": "exile_frontier:entities/amp_eel",
+  "weaknesses": [
+    "piercing"
+  ],
+  "resistances": [
+    "lightning"
+  ],
+  "lore": "exile_frontier.bestiary.amp_eel.lore",
+  "behaviour": "exile_frontier.bestiary.amp_eel.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

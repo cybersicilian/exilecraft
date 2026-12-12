@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:bronze_machine_core",
+    {
+      "id": "#c:storage_blocks/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/bellbronze",
+      "required": false
+    }
+  ]
+}

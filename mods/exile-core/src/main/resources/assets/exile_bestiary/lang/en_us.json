@@ -4348,5 +4348,9 @@
   "exile_bestiary.trait.hushed": "Stillness Shroud",
   "exile_bestiary.trait.hushed.meaning": "Moves without a sound.",
   "exile_bestiary.trait.frenzy": "Agonal Frenzy",
-  "exile_bestiary.trait.frenzy.meaning": "Below half its strength it quickens and strikes harder."
+  "exile_bestiary.trait.frenzy.meaning": "Below half its strength it quickens and strikes harder.",
+  "exile_bestiary.account.exile_frontier.amp_eel": "A long, ribbon-bodied predator of deep waters that carries living batteries along its flanks. Sailors anchored over cables or dynamo buoys know its approach when every lantern flickers down before the water lights up pale blue. Bronze housings keep their charge in front of it; bare iron and copper give it everything they hold.",
+  "exile_bestiary.anatomy.electrophorus_aestuans.back": "Lateral organs: stacked bio-cells firing in sequence down the flank",
+  "exile_bestiary.anatomy.electrophorus_aestuans.mouth": "Barbel jaws: feel for weak currents in turbid water",
+  "exile_bestiary.anatomy.electrophorus_aestuans.tail": "Fin ribbon: sculls silently beside hulls and pylons"
 }

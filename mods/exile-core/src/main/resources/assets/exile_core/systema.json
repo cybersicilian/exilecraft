@@ -1057,6 +1057,12 @@
       "Fractoriformes",
       "Echopiscidae"
     ],
+    "Electrophorus": [
+      "Animalia",
+      "Actinopterygii",
+      "Gymnotiformes",
+      "Gymnotidae"
+    ],
     "Elytrichthys": [
       "Vacua",
       "Enderia",
@@ -3947,6 +3953,7 @@
     "eternalnether:wraither": "Ossarius obsessus",
     "exile_commons:townsperson": "Homo sapiens",
     "exile_frontier:airleech": "Hirudovacuus spiritivorus",
+    "exile_frontier:amp_eel": "Electrophorus aestuans",
     "exile_frontier:caretaker": "Golemus aedituus",
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
     "exile_frontier:foundry_keeper": "Fusor custos",
