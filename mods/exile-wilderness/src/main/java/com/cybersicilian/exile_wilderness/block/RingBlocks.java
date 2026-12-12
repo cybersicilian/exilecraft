@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.block;
 import java.util.function.Function;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -76,10 +77,19 @@ public final class RingBlocks {
             () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
                     .strength(0.1F).sound(SoundType.MOSS_CARPET).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
+    /**
+     * Titan's Rest opalised giant bone (#3272): placed only by worldgen inside the giants' femurs and ribs; breaking it
+     * drops a plain bone block (even with Silk Touch, so each opalised bone rolls once) and can give a rough black opal
+     * to a pick (data/exile_wilderness/exile/specimens/titans_rest.json).
+     */
+    public static final DeferredBlock<RotatedPillarBlock> OPALISED_BONE = WildBlocks.BLOCKS.register("opalised_bone",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BONE_BLOCK)));
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(PEAT);
         WildBlocks.ITEMS.registerSimpleBlockItem(GORSE);
         WildBlocks.ITEMS.registerSimpleBlockItem(REINDEER_LICHEN);
+        WildBlocks.ITEMS.registerSimpleBlockItem(OPALISED_BONE);
     }
 
     // Stonewood Barrens petrified wood (#1711): a stone family with a wood grain. Silica, so it wants a pick; the
