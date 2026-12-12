@@ -1,0 +1,454 @@
+{
+  "_doc": "Pack artifact material table (#1425, #3288), derived from docs/progression/material-roles.md. Loaded at runtime by ArtifactMaterialReload and in exile-rules tests by ArtifactMaterials.all(). Adding a material here (plus its words and palette ramp in tools/artifacts/materials.json) reaches generated artifacts and tools/artifacts/library.txt without Java changes.",
+  "materials": [
+    {
+      "id": "oak",
+      "word": "Oak",
+      "act": 0,
+      "role": "a handle whose density sets its grip",
+      "trait": "dense_grip",
+      "uses": {
+        "arms": "a handle whose density sets its grip",
+        "regalia": "a body so dense its sound carries twice as far"
+      },
+      "parts": ["handle", "frame"]
+    },
+    {
+      "id": "flint",
+      "word": "Flint",
+      "act": 0,
+      "role": "the first edge, knapped by hand",
+      "trait": "knapped_edge",
+      "uses": {
+        "arms": "the first edge, knapped by hand"
+      },
+      "parts": ["head"]
+    },
+    {
+      "id": "stone",
+      "word": "Stone",
+      "act": 0,
+      "role": "the blunt head that breaks what it strikes",
+      "trait": "blunt_head",
+      "uses": {
+        "arms": "the blunt head that breaks what it strikes",
+        "armour": "a weight no blow can rock",
+        "regalia": "a weight no hand can tip from where it stands"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "leather",
+      "word": "Leather",
+      "act": 0,
+      "role": "light armour that never slows its wearer",
+      "trait": "never_slows",
+      "uses": {
+        "armour": "light armour that never slows its wearer",
+        "accessory": "a strap so light it never slows its wearer"
+      },
+      "parts": ["cloth", "binding"]
+    },
+    {
+      "id": "cordage",
+      "word": "Cord",
+      "act": 0,
+      "role": "the binding that holds what it ties",
+      "trait": "binding",
+      "uses": {
+        "arms": "the binding that holds what it ties",
+        "armour": "straps that hold however it is struck"
+      },
+      "parts": ["binding"]
+    },
+    {
+      "id": "copper",
+      "word": "Copper",
+      "act": 0,
+      "role": "carrying power, so lightning that strikes its bearer goes to ground",
+      "trait": "grounded",
+      "uses": {
+        "all": "carrying power, so lightning that strikes its bearer goes to ground",
+        "regalia": "carrying power, so lightning that strikes near it goes to ground"
+      },
+      "parts": ["setting", "plate"]
+    },
+    {
+      "id": "bellbronze",
+      "word": "Bellbronze",
+      "act": 1,
+      "role": "a ring that strikes the enemies nearby",
+      "trait": "tolling",
+      "uses": {
+        "arms": "a ring on every blow that strikes the enemies nearby",
+        "accessory": "a ring, when its wearer is struck, that strikes the enemies nearby",
+        "regalia": "a toll, when it is struck, that staggers the enemies nearby"
+      },
+      "parts": ["head", "setting"]
+    },
+    {
+      "id": "cast_iron",
+      "word": "Cast Iron",
+      "act": 1,
+      "role": "heavy cast bodies that resist wear",
+      "trait": "dense",
+      "uses": {
+        "arms": "a dense cast head that resists wear",
+        "regalia": "a heavy cast body that endures generations of use"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "brass",
+      "word": "Brass",
+      "act": 1,
+      "role": "precision fittings that never loosen",
+      "trait": "precision_fitted",
+      "uses": {
+        "accessory": "precision fittings that sit true and never loosen",
+        "regalia": "precision fittings that keep their voice and alignment"
+      },
+      "parts": ["setting", "frame"]
+    },
+    {
+      "id": "starglass",
+      "word": "Starglass",
+      "act": 1,
+      "role": "a focus shard, cut whole, that its bearer's spells are cast through",
+      "trait": "spell_focus",
+      "uses": {
+        "all": "a focus shard, cut whole, that its bearer's spells are cast through"
+      },
+      "parts": ["gem"]
+    },
+    {
+      "id": "lead",
+      "word": "Lead",
+      "act": 2,
+      "role": "mass that seals and weighs",
+      "trait": "heavy",
+      "uses": {
+        "arms": "mass that weighs on every blow",
+        "armour": "mass that will not be knocked back",
+        "regalia": "mass that seals whatever it is set over"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "silver",
+      "word": "Silver",
+      "act": 2,
+      "role": "bane of the undead",
+      "trait": "bane_undead",
+      "uses": {
+        "arms": "bane of the undead, striking them harder",
+        "armour": "bane of the undead, whose blows land light on it",
+        "accessory": "bane of the undead, who shy from its wearer",
+        "regalia": "bane of the undead, so none rises where it is kept"
+      },
+      "parts": ["head", "setting", "plate"]
+    },
+    {
+      "id": "gold",
+      "word": "Gold",
+      "act": 2,
+      "role": "gilding that holds an inscription, so enchantments take to it",
+      "trait": "gilded",
+      "uses": {
+        "all": "gilding that holds an inscription, so enchantments take to it",
+        "regalia": "gilding that holds an inscription, so its house's oath stays written on it"
+      },
+      "parts": ["setting", "plate"]
+    },
+    {
+      "id": "rose_gold",
+      "word": "Rose Gold",
+      "act": 2,
+      "role": "luck on what falls",
+      "trait": "luck",
+      "uses": {
+        "accessory": "luck on what falls",
+        "regalia": "luck on what falls to its keeper's house"
+      },
+      "parts": ["setting"]
+    },
+    {
+      "id": "electrum",
+      "word": "Electrum",
+      "act": 2,
+      "role": "contacts that carry Resonance",
+      "trait": "resonant_contact",
+      "uses": {
+        "all": "contacts that carry Resonance cleanly to its bearer",
+        "regalia": "contacts that carry Resonance across the hall it keeps"
+      },
+      "parts": ["setting", "plate"]
+    },
+    {
+      "id": "shardglass",
+      "word": "Shardglass",
+      "act": 2,
+      "role": "purified Resonium cut into a focus shard",
+      "trait": "purified_focus",
+      "uses": {
+        "all": "purified Resonium that channels clean Resonance"
+      },
+      "parts": ["gem"]
+    },
+    {
+      "id": "amethyst",
+      "word": "Amethyst",
+      "act": 2,
+      "role": "tuning",
+      "trait": "tuned",
+      "uses": {
+        "all": "tuning"
+      },
+      "parts": ["gem"]
+    },
+    {
+      "id": "ruby",
+      "word": "Ruby",
+      "act": 2,
+      "role": "a gain crystal that focuses a burning beam",
+      "trait": "gain_medium",
+      "uses": {
+        "all": "a gain crystal that focuses light into a searing point"
+      },
+      "parts": ["gem"]
+    },
+    {
+      "id": "sapphire",
+      "word": "Sapphire",
+      "act": 2,
+      "role": "a clear window no beam can scorch",
+      "trait": "beam_window",
+      "uses": {
+        "all": "a clear window that turns aside heat and beams unburnt"
+      },
+      "parts": ["gem"]
+    },
+    {
+      "id": "bronze",
+      "word": "Bronze",
+      "act": 3,
+      "role": "never corroding, wet or dry",
+      "trait": "weatherproof",
+      "uses": {
+        "all": "never corroding, wet or dry"
+      },
+      "parts": ["head", "plate", "setting"]
+    },
+    {
+      "id": "steel",
+      "word": "Steel",
+      "act": 4,
+      "role": "the quench, the temper and the fold",
+      "trait": "tempered",
+      "uses": {
+        "arms": "the quench, the temper and the fold, so its edge holds",
+        "armour": "the quench and the temper, so its plate keeps its shape"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "scorchsteel",
+      "word": "Scorchsteel",
+      "act": 4,
+      "role": "striking harder at what burns",
+      "trait": "scorching",
+      "uses": {
+        "arms": "striking harder at what burns"
+      },
+      "parts": ["head"]
+    },
+    {
+      "id": "obsidian",
+      "word": "Obsidian",
+      "act": 4,
+      "role": "plates no blast breaks",
+      "trait": "blastproof",
+      "uses": {
+        "armour": "plates no blast breaks",
+        "regalia": "a body no blast breaks"
+      },
+      "parts": ["plate"]
+    },
+    {
+      "id": "manasteel",
+      "word": "Manasteel",
+      "act": 4,
+      "role": "steel that drinks mana to mend itself",
+      "trait": "mana_mended",
+      "uses": {
+        "arms": "an edge that drinks mana to mend itself",
+        "armour": "plates that drink mana to close their dents",
+        "accessory": "a band that draws mana to stay whole",
+        "regalia": "a vessel that drinks mana to keep itself unblemished"
+      },
+      "parts": ["head", "plate", "setting"]
+    },
+    {
+      "id": "knightmetal",
+      "word": "Knightmetal",
+      "act": 5,
+      "role": "striking harder at the armoured",
+      "trait": "valiant",
+      "uses": {
+        "arms": "striking harder at the armoured",
+        "armour": "turning the blows of the armoured"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "cobalt",
+      "word": "Cobalt",
+      "act": 5,
+      "role": "light, fast heads",
+      "trait": "swift_head",
+      "uses": {
+        "arms": "light, fast heads"
+      },
+      "parts": ["head"]
+    },
+    {
+      "id": "manyullyn",
+      "word": "Manyullyn",
+      "act": 5,
+      "role": "each blow in a fight harder than the last",
+      "trait": "insatiable",
+      "uses": {
+        "arms": "each blow in a fight harder than the last"
+      },
+      "parts": ["head"]
+    },
+    {
+      "id": "terrasteel",
+      "word": "Terrasteel",
+      "act": 5,
+      "role": "a burst of earthbound mana on a full swing",
+      "trait": "earth_strike",
+      "uses": {
+        "arms": "a full swing that throws a burst of earthbound mana",
+        "armour": "plate that roots its wearer against every shock"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "elementium",
+      "word": "Elementium",
+      "act": 5,
+      "role": "calling pixies to answer blows",
+      "trait": "pixie_called",
+      "uses": {
+        "arms": "calling pixies to harry what it strikes",
+        "armour": "calling pixies whenever a blow lands on it",
+        "accessory": "calling pixies to defend its wearer",
+        "regalia": "calling pixies to attend whoever bears it"
+      },
+      "parts": ["head", "plate", "setting"]
+    },
+    {
+      "id": "gravewax",
+      "word": "Gravewax",
+      "act": 6,
+      "role": "hush that keeps a struck foe from healing",
+      "trait": "hush",
+      "uses": {
+        "arms": "hush that keeps a struck foe from healing",
+        "accessory": "hush that dims the mending of foes nearby",
+        "regalia": "hush that stills unnatural mending in its hall"
+      },
+      "parts": ["head", "setting"]
+    },
+    {
+      "id": "dreadvelvet",
+      "word": "Dreadvelvet",
+      "act": 6,
+      "role": "heraldry that marks a foe for every ally",
+      "trait": "heraldry",
+      "uses": {
+        "armour": "heraldry that marks any attacker for every ally",
+        "accessory": "heraldry that marks a foe for the next allied blow",
+        "regalia": "heraldry under which allies strike marked foes harder"
+      },
+      "parts": ["cloth", "binding"]
+    },
+    {
+      "id": "starsteel",
+      "word": "Starsteel",
+      "act": 7,
+      "role": "spending Resonance on every stroke",
+      "trait": "resonance_spent",
+      "uses": {
+        "arms": "spending Resonance on every stroke to strike deeper",
+        "armour": "spending Resonance to turn a fatal blow",
+        "accessory": "spending Resonance to sharpen its wearer's craft",
+        "regalia": "spending Resonance to keep its blessing lit"
+      },
+      "parts": ["head", "plate", "setting"]
+    },
+    {
+      "id": "adamant",
+      "word": "Adamant",
+      "act": 7,
+      "role": "hardbite that chews fastest through the toughest stone",
+      "trait": "hardbite",
+      "uses": {
+        "arms": "hardbite that cuts faster the harder the stone or plate",
+        "armour": "hardbite plates that blunt heavy blows"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "enderite",
+      "word": "Enderite",
+      "act": 8,
+      "role": "displace that blinks behind a struck foe",
+      "trait": "displace",
+      "uses": {
+        "arms": "displace that carries a lunge behind its target",
+        "armour": "displace that blinks its wearer clear of a killing strike"
+      },
+      "parts": ["head", "plate"]
+    },
+    {
+      "id": "dragon_bone",
+      "word": "Dragon Bone",
+      "act": 8,
+      "role": "dragonbane that bites deepest into drakes",
+      "trait": "dragonbane",
+      "uses": {
+        "arms": "dragonbane that bites deepest into drakes",
+        "regalia": "dragonbane bone that draws the eye of wyrms"
+      },
+      "parts": ["head", "handle"]
+    },
+    {
+      "id": "moonhorn",
+      "word": "Moonhorn",
+      "act": 9,
+      "role": "unmoored horn that strikes hardest at foes off the ground",
+      "trait": "unmoored",
+      "uses": {
+        "arms": "unmoored horn that strikes hardest at anything off the ground",
+        "regalia": "unmoored horn whose note carries across open sky"
+      },
+      "parts": ["head", "handle"]
+    },
+    {
+      "id": "nullium",
+      "word": "Nullium",
+      "act": 10,
+      "role": "nullium that drinks the void around it",
+      "trait": "void_drink",
+      "uses": {
+        "arms": "an edge that drinks the void around every strike",
+        "armour": "plates that drink voidfire before it bites",
+        "accessory": "a ring of nullium that stills the void near its wearer",
+        "regalia": "nullium that hushes the hollow around its house"
+      },
+      "parts": ["head", "plate", "setting"]
+    }
+  ]
+}

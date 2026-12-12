@@ -74,7 +74,7 @@ class ArtSpriteTest {
 
     @Test
     void everyGeneratedRecipeNamesOnlyRequiredPartsAndFineHasNoWear() {
-        Map<ArtifactForm, List<String>> need = ArtLibrary.required(ArtifactMaterials.STARTER);
+        Map<ArtifactForm, List<String>> need = ArtLibrary.required(ArtifactMaterials.all());
         Set<String> all = new HashSet<>();
         need.values().forEach(all::addAll);
         assertEquals(all.size(), need.values().stream().mapToInt(List::size).sum(), "no id twice");
@@ -83,7 +83,7 @@ class ArtSpriteTest {
             List<ArtifactRequest.LifeEvent> life = seed % 3 == 0 ? List.of()
                     : List.of(new ArtifactRequest.LifeEvent(ArtifactRequest.Deed.WAR, 10, "House Vey", "Ashford"));
             Artifact a = ArtifactGenerator.generate(new ArtifactRequest(seed, Optional.empty(), (int) (seed % 11),
-                    "Orla", "House Vey", 40, life), ArtifactMaterials.STARTER);
+                    "Orla", "House Vey", 40, life), ArtifactMaterials.all());
             for (Layer l : a.art().layers()) assertTrue(need.get(a.form()).contains(l.part()), l.part());
             if (life.isEmpty()) {
                 sawFine = true;
@@ -99,7 +99,7 @@ class ArtSpriteTest {
     void aCardKeepsTheRecipeAndTakesTheToldTitle() {
         Artifact a = ArtifactGenerator.generate(new ArtifactRequest(11, Optional.of(ArtifactForm.BLADE), 4, "Orla",
                 "House Vey", 40, List.of(new ArtifactRequest.LifeEvent(ArtifactRequest.Deed.WAR, 10, "Vey", "Ashford"))),
-                ArtifactMaterials.STARTER);
+                ArtifactMaterials.all());
         ArtifactCard card = ArtifactCard.of(a);
         assertEquals(a.art(), card.recipe(), "the slots come back from the ids");
         assertEquals(a.history(), card.history());
@@ -117,7 +117,7 @@ class ArtSpriteTest {
     void theCheckedInManifestIsTheRequiredList() throws IOException {
         Assumptions.assumeTrue(Files.isRegularFile(MANIFEST), "the tools folder is beside this library");
         List<String> want = new ArrayList<>();
-        ArtLibrary.required(ArtifactMaterials.STARTER).values().forEach(want::addAll);
+        ArtLibrary.required(ArtifactMaterials.all()).values().forEach(want::addAll);
         List<String> got = Files.readAllLines(MANIFEST).stream().map(String::strip)
                 .filter(l -> !l.isEmpty() && !l.startsWith("#")).toList();
         assertEquals(want, got, "regenerate tools/artifacts/library.txt (tools/artifacts/README.md)");
@@ -125,7 +125,7 @@ class ArtSpriteTest {
 
     /** Prints the manifest, for tools/artifacts/README.md's regeneration step. */
     public static void main(String[] args) {
-        Map<ArtifactForm, List<String>> need = ArtLibrary.required(ArtifactMaterials.STARTER);
+        Map<ArtifactForm, List<String>> need = ArtLibrary.required(ArtifactMaterials.all());
         System.out.println("# The artifact parts library (#1425): every part a recipe can name with the starter table.");
         System.out.println("# Generated from ArtLibrary.required; ArtSpriteTest checks it. One id per line, by form.");
         need.values().forEach(ids -> {

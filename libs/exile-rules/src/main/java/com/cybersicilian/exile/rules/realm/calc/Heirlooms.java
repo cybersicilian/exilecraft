@@ -26,10 +26,15 @@ public final class Heirlooms {
     private Heirlooms() {
     }
 
-    /** A {@code #c:} tag in words, the artifact table's word where it has one: {@code #c:ingots/lead} is Lead. */
+    /** A {@code #c:} tag in words, the pack artifact table's word where it has one: {@code #c:ingots/lead} is Lead. */
     public static String word(String tag) {
+        return word(tag, ArtifactMaterials.all());
+    }
+
+    /** A {@code #c:} tag in words against an explicit material table (#3288). */
+    public static String word(String tag, List<ArtifactMaterial> table) {
         String id = id(tag);
-        return ArtifactMaterials.STARTER.stream().filter(m -> m.id().equals(id)).map(ArtifactMaterial::word)
+        return table.stream().filter(m -> m.id().equals(id)).map(ArtifactMaterial::word)
                 .findFirst().orElseGet(() -> capital(id.replace('_', ' ')));
     }
 
@@ -55,11 +60,17 @@ public final class Heirlooms {
     /** The request with the deeds of its life its epithet may be drawn from (the story's pick, #1658). */
     public static ArtifactRequest request(Artifact a, long worldSeed, String maker, String house, int year,
                                           List<ArtifactRequest.LifeEvent> life) {
-        long seed = worldSeed * 0x9E3779B97F4A7C15L + a.id().v();
-        return new ArtifactRequest(seed, Optional.of(form(a.form())), main(a).act(), maker, house, year, life);
+        return request(a, worldSeed, maker, house, year, life, ArtifactMaterials.all());
     }
 
-    /** The generated heirloom, its main part of its own material and its other parts from the starter table. */
+    /** The request with an explicit material table (#3288). */
+    public static ArtifactRequest request(Artifact a, long worldSeed, String maker, String house, int year,
+                                          List<ArtifactRequest.LifeEvent> life, List<ArtifactMaterial> baseTable) {
+        long seed = worldSeed * 0x9E3779B97F4A7C15L + a.id().v();
+        return new ArtifactRequest(seed, Optional.of(form(a.form())), main(a, baseTable).act(), maker, house, year, life);
+    }
+
+    /** The generated heirloom, its main part of its own material and its other parts from the pack table. */
     public static com.cybersicilian.exile.rules.artifact.Artifact generate(Artifact a, long worldSeed, String maker,
                                                                          String house, int year) {
         return generate(a, worldSeed, maker, house, year, List.of());
@@ -69,27 +80,40 @@ public final class Heirlooms {
     public static com.cybersicilian.exile.rules.artifact.Artifact generate(Artifact a, long worldSeed, String maker,
                                                                          String house, int year,
                                                                          List<ArtifactRequest.LifeEvent> life) {
-        return ArtifactGenerator.generate(request(a, worldSeed, maker, house, year, life), table(a));
+        return generate(a, worldSeed, maker, house, year, life, ArtifactMaterials.all());
     }
 
-    /** The starter table with this heirloom's material as the only one for its form's main part. */
+    /** The generated heirloom against an explicit material table (#3288). */
+    public static com.cybersicilian.exile.rules.artifact.Artifact generate(Artifact a, long worldSeed, String maker,
+                                                                         String house, int year,
+                                                                         List<ArtifactRequest.LifeEvent> life,
+                                                                         List<ArtifactMaterial> baseTable) {
+        return ArtifactGenerator.generate(request(a, worldSeed, maker, house, year, life, baseTable), table(a, baseTable));
+    }
+
+    /** The pack table with this heirloom's material as the only one for its form's main part. */
     public static List<ArtifactMaterial> table(Artifact a) {
+        return table(a, ArtifactMaterials.all());
+    }
+
+    /** An explicit table narrowed so this heirloom's material is the only one for its form's main part (#3288). */
+    public static List<ArtifactMaterial> table(Artifact a, List<ArtifactMaterial> baseTable) {
         Part mainPart = form(a.form()).mainPart();
         List<ArtifactMaterial> out = new ArrayList<>();
-        out.add(main(a));
-        ArtifactMaterials.STARTER.stream().filter(m -> !m.fills(mainPart)).forEach(out::add);
+        out.add(main(a, baseTable));
+        baseTable.stream().filter(m -> !m.fills(mainPart)).forEach(out::add);
         return out;
     }
 
-    private static ArtifactMaterial main(Artifact a) {
+    private static ArtifactMaterial main(Artifact a, List<ArtifactMaterial> baseTable) {
         Part mainPart = form(a.form()).mainPart();
         String id = id(a.materialTag());
-        Optional<ArtifactMaterial> known = ArtifactMaterials.STARTER.stream().filter(m -> m.id().equals(id))
+        Optional<ArtifactMaterial> known = baseTable.stream().filter(m -> m.id().equals(id))
                 .findFirst();
         Set<Part> parts = EnumSet.of(mainPart);
         known.ifPresent(m -> parts.addAll(m.parts()));
         return known.map(m -> new ArtifactMaterial(m.id(), m.word(), m.act(), m.role(), m.trait(), m.uses(), parts))
-                .orElseGet(() -> new ArtifactMaterial(id, word(a.materialTag()), 0,
+                .orElseGet(() -> new ArtifactMaterial(id, word(a.materialTag(), baseTable), 0,
                         "the mark of the hands that made it", id,
                         Map.of(form(a.form()).family, "the mark of the hands that made it"), parts));
     }

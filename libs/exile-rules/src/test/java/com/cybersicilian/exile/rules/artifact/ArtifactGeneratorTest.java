@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 
 /** The artifact generator (#1425, docs/realms.md R9). */
 class ArtifactGeneratorTest {
-    private static final List<ArtifactMaterial> TABLE = ArtifactMaterials.STARTER;
+    private static final List<ArtifactMaterial> TABLE = ArtifactMaterials.all();
     private static final List<LifeEvent> LIFE = List.of(
             new LifeEvent(Deed.TREASURED, 180, "House Vey", "Veyhall"),
             new LifeEvent(Deed.WAR, 150, "House Vey", "Ashford"),

@@ -18,7 +18,10 @@ public final class RealmInit {
     private RealmInit() {}
 
     public static void init(IEventBus modBus) {
-        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RealmPeoples.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(RealmPeoples.INSTANCE);
+            e.addListener(ArtifactMaterialReload.INSTANCE);
+        });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> RealmCommand.register(e.getDispatcher()));
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
         RealmSitesShown.init();   // the ledger's sites to worldgen: capitals on their seats (#1685)
