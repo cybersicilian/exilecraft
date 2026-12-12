@@ -1,9 +1,13 @@
 package com.cybersicilian.exile_legends.delve;
 
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
+import com.cybersicilian.exile.rules.realm.model.Artifact;
+import com.cybersicilian.exile.rules.realm.model.Ids;
 import com.cybersicilian.exile.rules.story.delve.Delve.Content;
 import com.cybersicilian.exile.rules.story.delve.Goods;
+import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.realm.RealmData;
 import java.util.ArrayList;
@@ -41,14 +45,21 @@ import net.minecraft.world.phys.Vec3;
  * delve gives one list, every time. No coins, no XP (README rule 8): the tables hold gear, keepsakes and heirlooms.
  *
  * <p>Every good is marked with whose it was: a grave's with the dead's name, an heirloom with its title as the
- * Chronicle told it and its artifact id ({@value #HEIRLOOM} in custom data), for whatever comes to recover it, and
- * with what its making generated: its trait and history as lore and its sprite's parts ({@value #ART}).
+ * Chronicle told it, its artifact id ({@value #HEIRLOOM} in custom data), its runtime stats adapted via
+ * {@link Artefacts#adaptArtifact} (#3287), and what its making generated: its trait and history as lore and its
+ * sprite's parts ({@value #ART}).
  */
 public final class DelveGoods {
     /** Custom-data key on an heirloom stack: its realm artifact id. */
     public static final String HEIRLOOM = "exile_heirloom";
     /** Custom-data key on an heirloom stack: its sprite's parts library ids, bottom layer first (#1425). */
     public static final String ART = "exile_artifact_art";
+    /** Custom-data key on an heirloom stack: its {@code ArtifactForm} enum name (#3287). */
+    public static final String HEIRLOOM_FORM = "exile_heirloom_form";
+    /** Custom-data key on a regalia heirloom stack: its active verb id ({@code command}, {@code purify}, ...) (#3287). */
+    public static final String HEIRLOOM_VERB = "exile_heirloom_verb";
+    /** Custom-data key on an heirloom stack: its generated artifact trait id ({@code artifact_...}) (#3287). */
+    public static final String HEIRLOOM_TRAIT = "exile_heirloom_trait";
     private static final String ROOT = "delve/goods/";
 
     private DelveGoods() {
@@ -89,8 +100,8 @@ public final class DelveGoods {
         List<ItemStack> out = new ArrayList<>();
         for (ItemStack s : table.get().getRandomItems(params, seed(planned, g))) {
             if (s.isEmpty()) continue;
-            mark(server, planned, g, s);
-            out.add(s);
+            ItemStack marked = mark(level, planned, g, s);
+            if (!marked.isEmpty()) out.add(marked);
         }
         return out;
     }
@@ -146,22 +157,51 @@ public final class DelveGoods {
         return h ^ (h >>> 31);
     }
 
-    /** Whose it was: the dead's name on a grave's goods; an heirloom's title and artifact id on the heirloom. */
-    private static void mark(MinecraftServer server, DelvePlanned planned, Goods.Good g, ItemStack s) {
+    /** Whose it was: the dead's name on a grave's goods; an heirloom's real stats, title, lore and art (#3287). */
+    private static ItemStack mark(ServerLevel level, DelvePlanned planned, Goods.Good g, ItemStack base) {
+        MinecraftServer server = level.getServer();
+        ItemStack stack = base;
         if (g.source() instanceof Content.Grave grave) {
             String name = planned.names().get((long) grave.dead().v());
             if (name != null && !name.isBlank()) {
-                s.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("From the grave of " + name.strip()))));
+                stack.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("From the grave of " + name.strip()))));
             }
         }
-        g.heirloom().ifPresent(h -> {
+        if (g.heirloom().isPresent()) {
+            Goods.Heirloom h = g.heirloom().get();
             int id = h.artifact().v();
+            ArtifactProfile profile = RealmData.heirloomProfile(server, id)
+                    .orElseGet(() -> synthesizeProfile(server, h));
+            ItemStack adapted = Artefacts.adaptArtifact(stack, profile, level.getRandom());
+            if (!adapted.isEmpty()) stack = adapted;
+
             String title = RealmData.heirloomTitle(server, id)
                     .orElseGet(() -> Heirlooms.word(h.material()) + " " + Heirlooms.form(h.form()).noun);
-            s.set(DataComponents.CUSTOM_NAME, Component.literal(title));
-            CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> tag.putInt(HEIRLOOM, id));
-            RealmData.heirloomCard(server, id).ifPresent(card -> carry(s, card));
-        });
+            stack.set(DataComponents.CUSTOM_NAME, Component.literal(title));
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+                tag.putInt(HEIRLOOM, id);
+                tag.putString(HEIRLOOM_FORM, profile.form().name());
+                tag.putString(HEIRLOOM_TRAIT, profile.traitId());
+                profile.regaliaVerb().ifPresent(v -> tag.putString(HEIRLOOM_VERB, v));
+            });
+            Optional<ArtifactCard> card = RealmData.heirloomCard(server, id);
+            if (card.isPresent()) {
+                carry(stack, card.get());
+            } else {
+                Artifact generated = new Artifact(new Ids.ArtifactId(id), h.form(), h.material(),
+                        new Ids.PersonId(0), Optional.empty(), Optional.empty(), Optional.empty(), List.of());
+                carry(stack, ArtifactCard.of(Heirlooms.generate(generated, server.overworld().getSeed(),
+                        "a forgotten smith", "a fallen house", -100)));
+            }
+        }
+        return stack;
+    }
+
+    private static ArtifactProfile synthesizeProfile(MinecraftServer server, Goods.Heirloom h) {
+        Artifact stub = new Artifact(h.artifact(), h.form(), h.material(),
+                new Ids.PersonId(0), Optional.empty(), Optional.empty(), Optional.empty(), List.of());
+        return ArtifactProfile.of(Heirlooms.generate(stub, server.overworld().getSeed(),
+                "a forgotten smith", "a fallen house", -100));
     }
 
     /**

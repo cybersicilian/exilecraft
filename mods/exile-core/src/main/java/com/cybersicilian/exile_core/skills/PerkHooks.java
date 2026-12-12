@@ -34,5 +34,8 @@ public final class PerkHooks {
         EngineeringWavePerks.init();  // Engineering: all 14 remaining Mechanic, Electrician, and Architect perks (#1819)
         SuperAndFightWaveOnePerks.init(); // Super (100% live) + Archery, Throwing, Warding, Gunnery, Sentinel, Channeling (#2421)
         FightWaveTwoPerks.init();     // Fight completion: Siegecraft, Performance, Summoning (100% of Fight live, #2421)
+        OddJobsWaveSixPerks.init();   // Bushcraft, Caravaneering, Coaching, Curating, Disguise, Doing Time, Fermentation (#1821)
+        OddJobsWaveSevenPerks.init(); // Forgery, Freeloading, Gardening, Getting Lost, Gift Giving, Highway Robbery, Hitchhiking, Hosting (#1821)
+        OddJobsWaveEightPerks.init(); // Hydrology, Improvised Weapons, Intimidation, Logistics, Masonry, Middle Management, Musicianship, Napping, Pest Control (#1821)
     }
 }

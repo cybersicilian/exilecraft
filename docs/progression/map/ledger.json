@@ -7743,7 +7743,7 @@
 ["endgame","avaritia:neutron_compressor","Neutronium Compressor","block",8,"Fusion at a wyvern core: steel plates and draconium","recipe","engineering","55","draconicevolution:crafting_core",""],
 ["endgame","avaritia:singularity","Singularity","item",8,"The compressor, 4,096 ingots of one pack metal; data/avaritia/singularities (40 metals, generated)","recipe","","","avaritia:neutron_compressor",""],
 ["endgame","avaritia:infinity_catalyst","Starseed","item",10,"Fused at a chaotic core from one singularity of every metal (exile_core:endgame/starseed)","recipe","engineering","75","draconicevolution:crafting_core",""],
-["endgame","avaritia:infinity_ingot","Infinity Ingot","item",10,"The Recurrence's reward, one per won run","hook","","","",""],
+["endgame","avaritia:infinity_ingot","Infinity Ingot","item",10,"The Recurrence's reward, one per won run","keep","","","",""],
 ["endgame","avaritia:infinity_nugget","Infinity Nugget","item",10,"From the Infinity ingot (logical completion: every metal has its nugget and block)","keep","","","",""],
 ["endgame","avaritia:infinity","Infinity Block","block",10,"From the Infinity ingot (logical completion: every metal has its nugget and block)","keep","","","",""],
 ["endgame","avaritia:extreme_crafting_table","","block",9,"At the End table: crystal matrix, the dragon egg, a beacon, awakened draconium blocks (in place of reinforced deepslate)","recipe","engineering","65","avaritia:end_crafting_table",""],

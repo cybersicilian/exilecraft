@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.artefact;
 
 import com.cybersicilian.exile.rules.artifact.ArtefactState;
+import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -26,6 +27,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -83,6 +85,12 @@ public final class Artefacts {
         void write(ItemStack stack, @Nullable Mark mark);
     }
 
+    /** Turns a generated realm artifact's profile and base stack into its real runtime item (#3287). */
+    @FunctionalInterface
+    public interface GeneratedAdapter {
+        ItemStack adapt(ItemStack base, ArtifactProfile profile, RandomSource random);
+    }
+
     private static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCore.MODID);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Mark>> MARK =
@@ -107,6 +115,7 @@ public final class Artefacts {
     };
     private static final List<MarkStore> STORES = new CopyOnWriteArrayList<>(List.of(COMPONENT));
     private static final List<UnaryOperator<ItemStack>> FINISHERS = new CopyOnWriteArrayList<>();
+    private static final List<GeneratedAdapter> ADAPTERS = new CopyOnWriteArrayList<>();
     static final int SWEEP_TICKS = 40, RETURN_SWEEP_TICKS = 1200;
 
     private Artefacts() {}
@@ -129,6 +138,28 @@ public final class Artefacts {
     /** Adds a step that turns a bare item into what a find or a sale hands out (a mod builds and grades its tools). */
     public static void finisher(UnaryOperator<ItemStack> step) {
         FINISHERS.add(step);
+    }
+
+    /** Adds a runtime adapter that turns a generated realm artifact's profile into real gear/affixes (#3287). */
+    public static void artifactAdapter(GeneratedAdapter adapter) {
+        ADAPTERS.add(adapter);
+    }
+
+    /** Runs registered {@link #finisher} steps over {@code stack} (e.g. building and grading a Tinkers tool). */
+    public static ItemStack finish(ItemStack stack) {
+        ItemStack out = stack;
+        for (UnaryOperator<ItemStack> f : FINISHERS) out = f.apply(out);
+        return out;
+    }
+
+    /** Runs registered {@link #artifactAdapter} steps to realize {@code profile}'s stats on {@code base} (#3287). */
+    public static ItemStack adaptArtifact(ItemStack base, ArtifactProfile profile, RandomSource random) {
+        ItemStack out = base;
+        for (GeneratedAdapter a : ADAPTERS) {
+            ItemStack next = a.adapt(out, profile, random);
+            if (next != null && !next.isEmpty()) out = next;
+        }
+        return finish(out);
     }
 
     public static Optional<Mark> mark(ItemStack stack) {
@@ -170,8 +201,7 @@ public final class Artefacts {
 
     /** A stack of the Artefact as its seller or a find hands it out, marked pending until someone holds it. */
     public static ItemStack pending(ArtefactSpecs.Spec spec) {
-        ItemStack stack = new ItemStack(spec.item());
-        for (UnaryOperator<ItemStack> f : FINISHERS) stack = f.apply(stack);
+        ItemStack stack = finish(new ItemStack(spec.item()));
         write(stack, new Mark(spec.id(), Optional.empty()));
         return stack;
     }

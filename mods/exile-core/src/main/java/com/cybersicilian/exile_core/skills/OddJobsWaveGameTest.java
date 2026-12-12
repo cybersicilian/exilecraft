@@ -65,6 +65,26 @@ public final class OddJobsWaveGameTest {
         h.assertTrue(OddJobsWaveFivePerks.isTavernMug(OddJobsWaveFivePerks.makeTavernMug()), "On the House mug should carry marker");
         h.assertTrue(OddJobsWaveFivePerks.isWorthlessDecoy(new ItemStack(Items.COBBLESTONE)), "Cobblestone counts as a Burglary Swap decoy");
         h.assertTrue(OddJobsWaveFivePerks.isDrink(new ItemStack(Items.HONEY_BOTTLE)), "Honey bottle counts as a drink for Carousing");
+        ItemStack specimen = new ItemStack(Items.PAPER);
+        OddJobsWaveSixPerks.stampProvenance(specimen, "Maren", 12L);
+        OddJobsWaveSixPerks.markPinned(specimen);
+        h.assertTrue(OddJobsWaveSixPerks.hasProvenance(specimen) && OddJobsWaveSixPerks.isPinned(specimen), "Curating provenance and pin markers stick");
+        ItemStack cake = new ItemStack(Items.CAKE);
+        OddJobsWaveSixPerks.bakeFileInCake(cake);
+        h.assertTrue(OddJobsWaveSixPerks.hasFileInCake(cake), "File in a Cake marker sticks");
+        h.assertTrue(OddJobsWaveSixPerks.isDisguiseHead(new ItemStack(Items.ZOMBIE_HEAD)), "Zombie head counts as a disguise head");
+        ItemStack writ = new ItemStack(Items.PAPER);
+        OddJobsWaveSevenPerks.forgePaper(writ, true, true);
+        h.assertTrue(OddJobsWaveSevenPerks.isForged(writ), "Forged trade writ marker sticks");
+        ItemStack gift = new ItemStack(Items.BREAD);
+        OddJobsWaveSevenPerks.wrapGift(gift, "Maren", true, true);
+        h.assertTrue(OddJobsWaveSevenPerks.isGiftWrapped(gift), "Wrapped gift marker sticks");
+        ItemStack pkg = new ItemStack(Items.PAPER);
+        OddJobsWaveEightPerks.sealPackage(pkg, "Bram");
+        h.assertTrue(OddJobsWaveEightPerks.isSealedPackage(pkg), "Logistics sealed package marker sticks");
+        h.assertTrue(OddJobsWaveEightPerks.isBrokenBottleShiv(OddJobsWaveEightPerks.makeBrokenBottleShiv()), "Broken bottle shiv marker sticks");
+        h.assertTrue(OddJobsWaveEightPerks.isPanOrPot(new ItemStack(Items.BOWL)), "Bowl counts as an improvised pan/pot");
+        h.assertTrue(OddJobsWaveEightPerks.isInstrument(new ItemStack(Items.GOAT_HORN)), "Goat horn counts as an instrument");
         h.succeed();
     }
 }

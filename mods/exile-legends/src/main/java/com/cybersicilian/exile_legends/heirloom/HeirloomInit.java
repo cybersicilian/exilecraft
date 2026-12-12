@@ -21,6 +21,7 @@ public final class HeirloomInit {
 
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RegaliaVerbsGameTest.class));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 e.accept(HEIRLOOM.get());

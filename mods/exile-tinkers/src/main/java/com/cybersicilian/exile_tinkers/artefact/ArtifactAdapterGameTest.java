@@ -1,0 +1,91 @@
+package com.cybersicilian.exile_tinkers.artefact;
+
+import com.cybersicilian.exile.rules.artifact.Artifact;
+import com.cybersicilian.exile.rules.artifact.ArtifactForm;
+import com.cybersicilian.exile.rules.artifact.ArtifactGenerator;
+import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
+import com.cybersicilian.exile.rules.artifact.ArtifactRequest;
+import com.cybersicilian.exile_core.artefact.Artefacts;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import dev.shadowsoffire.apotheosis.affix.AffixHelper;
+import java.util.Optional;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.SlotType;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+
+/**
+ * Runtime stats adapter GameTests (#3287, part of #1425): a found heirloom blade/axe/helm becomes a real Tinkers tool
+ * with its rolled materials, reduced modifier slots and artifact trait; a found ring/amulet carries its two accessory
+ * affixes; a found crown carries its common-tier passive affix.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class ArtifactAdapterGameTest {
+    private ArtifactAdapterGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void foundBladeIsTinkersToolWithMaterialsSlotsAndTrait(GameTestHelper h) {
+        Artifact blade = ArtifactGenerator.generate(
+                new ArtifactRequest(42L, Optional.of(ArtifactForm.BLADE), 2, "Maren", "Ashford", -120));
+        ArtifactProfile profile = ArtifactProfile.of(blade);
+
+        ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.IRON_SWORD), profile, h.getLevel().getRandom());
+        h.assertTrue(adapted.getItem() instanceof IModifiable && ToolStack.isInitialized(adapted),
+                "found heirloom blade becomes an initialized Tinkers tool");
+        ToolStack tool = ToolStack.from(adapted);
+        h.assertTrue(tool.getMaterials().size() == 3, "blade carries three part materials");
+        h.assertTrue(tool.getFreeSlots(SlotType.UPGRADE) == profile.modifierSlots(),
+                "early blade carries 1 upgrade slot, got " + tool.getFreeSlots(SlotType.UPGRADE));
+        ModifierId trait = ArtifactTraitModifiers.modifierId(profile.traitId());
+        h.assertTrue(trait != null && tool.getModifierLevel(trait) == 1,
+                "blade carries its generated artifact trait " + profile.traitId());
+
+        // Act 6+ legendary axe and helm carry 2 modifier slots.
+        Artifact axe = ArtifactGenerator.generate(
+                new ArtifactRequest(99L, Optional.of(ArtifactForm.AXE), 7, "Torin", "Coldwater", -40));
+        ItemStack axeStack = Artefacts.adaptArtifact(ItemStack.EMPTY, ArtifactProfile.of(axe), h.getLevel().getRandom());
+        h.assertTrue(ToolStack.isInitialized(axeStack) && ToolStack.from(axeStack).getFreeSlots(SlotType.UPGRADE) == 2,
+                "Act 7 heirloom axe carries 2 upgrade slots");
+
+        Artifact helm = ArtifactGenerator.generate(
+                new ArtifactRequest(105L, Optional.of(ArtifactForm.HELM), 4, "Bran", "Stonehall", -80));
+        ItemStack helmStack = Artefacts.adaptArtifact(ItemStack.EMPTY, ArtifactProfile.of(helm), h.getLevel().getRandom());
+        h.assertTrue(ToolStack.isInitialized(helmStack) && ToolStack.from(helmStack).getMaterials().size() == 2,
+                "heirloom helm becomes a 2-part Tinkers plate helmet");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void foundRingCarriesTwoAccessoryAffixes(GameTestHelper h) {
+        Artifact ring = ArtifactGenerator.generate(
+                new ArtifactRequest(77L, Optional.of(ArtifactForm.RING), 4, "Sera", "Greymantle", -210));
+        ArtifactProfile profile = ArtifactProfile.of(ring);
+
+        ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.GOLD_NUGGET), profile, h.getLevel().getRandom());
+        h.assertTrue(AffixHelper.hasAffixes(adapted), "adapted heirloom ring carries Apotheosis affixes");
+        h.assertTrue(AffixHelper.getAffixes(adapted).size() == 2,
+                "adapted heirloom ring carries exactly two accessory affixes, got " + AffixHelper.getAffixes(adapted).size());
+        h.assertTrue(AffixHelper.getRarity(adapted).isBound(), "adapted heirloom ring carries an Apotheosis rarity");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void foundCrownCarriesCommonPassiveAffix(GameTestHelper h) {
+        Artifact crown = ArtifactGenerator.generate(
+                new ArtifactRequest(123L, Optional.of(ArtifactForm.CROWN), 5, "Vael", "Alder", -150));
+        ArtifactProfile profile = ArtifactProfile.of(crown);
+
+        ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.GOLDEN_HELMET), profile, h.getLevel().getRandom());
+        h.assertTrue(AffixHelper.hasAffixes(adapted), "adapted heirloom crown carries its passive affix");
+        h.assertTrue(AffixHelper.getAffixes(adapted).size() == 1,
+                "adapted heirloom crown carries one passive affix, got " + AffixHelper.getAffixes(adapted).size());
+        h.succeed();
+    }
+}

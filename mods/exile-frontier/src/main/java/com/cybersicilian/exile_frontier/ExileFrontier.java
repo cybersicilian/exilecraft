@@ -87,6 +87,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.reach.StillworkGameTest.class); // Stillwork Reach (#3302)
             e.register(com.cybersicilian.exile_frontier.reach.BrokenWorldGameTest.class); // Act 10 broken world (#2379)
             e.register(com.cybersicilian.exile_frontier.starwake.StarwakeSpreadGameTest.class); // Act 8 Starwake overwrite (#2288)
+            e.register(com.cybersicilian.exile_frontier.boss.RecurrenceRewardGameTest.class); // Recurrence Infinity Ingot drop (#3246)
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);

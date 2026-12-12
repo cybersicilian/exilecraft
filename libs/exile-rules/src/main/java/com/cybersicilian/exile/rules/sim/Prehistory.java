@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.sim;
 
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.calendar.Reckoning;
 import com.cybersicilian.exile.rules.calendar.Season;
 import com.cybersicilian.exile.rules.names.Peoples;
@@ -143,6 +144,11 @@ public final class Prehistory {
         /** The heirlooms' cards (#1425): what a found heirloom carries, its title as told. */
         public Map<Integer, ArtifactCard> cards() {
             return annals.cards();
+        }
+
+        /** The heirlooms' generated runtime stats profiles (#3287), by artifact id. */
+        public Map<Integer, ArtifactProfile> profiles() {
+            return annals.profiles();
         }
 
         /** The heirlooms' titles told so far, to be {@link #recall}ed by a teller resumed later. */
