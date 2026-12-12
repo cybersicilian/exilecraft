@@ -3775,6 +3775,7 @@
   "exile_core.kitchen.panel.why.bare": "No appliances touch the table.",
   "exile_core.kitchen.panel.why.pick": "No dish on the board. Pick one below.",
   "exile_core.kitchen.panel.why.ready": "%s is on the board. Use the board to cook it.",
+  "exile_core.kitchen.panel.why.locked": "%s needs its kitchen research before the table can cook it.",
   "exile_core.kitchen.panel.flow.waiting": "Waiting dish (click: take it)",
   "exile_core.kitchen.setting.signature": "Signature effect",
   "exile_core.kitchen.setting.signature.0": "None",

@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 5 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 5 workshop (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act4/workshop"
   ],
@@ -20,6 +20,8 @@
     "exile_core:lure",
     "irons_artifice:singularity_charge_modifier",
     "irons_artifice:soulfire_coin_modifier",
+    "minecraft:netherite_ingot",
+    "minecraft:respawn_anchor",
     "tconstruct:netherite_item_frame",
     "twilightforest:candelabra",
     "twilightforest:wrought_iron_bar",

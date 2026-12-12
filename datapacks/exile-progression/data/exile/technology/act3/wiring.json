@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 3 wiring (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 3 wiring (#1145): its 14 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -9,15 +9,22 @@
       "item": "exile_core:shardglass_kit"
     }
   ],
-  "count": 32,
+  "count": 34,
   "time": 15,
   "unlocks": [
+    "exile_core:actuator",
+    "exile_core:blue_signal_wire",
     "exile_core:blue_wire",
     "exile_core:conduit_binder_composite",
     "exile_core:conduit_facade",
+    "exile_core:green_signal_wire",
     "exile_core:green_wire",
     "exile_core:red_wire",
+    "exile_core:timer_1s",
+    "exile_core:timer_3s",
+    "exile_core:timer_5s",
     "exile_core:transparent_conduit_facade",
+    "exile_core:yellow_signal_wire",
     "exile_core:yellow_wire"
   ],
   "order": 326

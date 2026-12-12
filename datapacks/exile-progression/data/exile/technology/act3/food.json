@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 3 food (#1145): its 16 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 3 food (#1145): its 13 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act2/food"
   ],
@@ -14,9 +14,6 @@
   "count": 34,
   "time": 15,
   "unlocks": [
-    "culturaldelights:avocado_crate",
-    "culturaldelights:eggplant_crate",
-    "culturaldelights:white_eggplant_crate",
     "delightfulcreators:mechanical_cutter",
     "exile_core:breadfruit_seed",
     "exile_core:candlenut_seed",

@@ -146,6 +146,9 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + "why.bare")).pointing(at, ItemStack.EMPTY);
         Optional<WorkshopRecipes.Recipe> shown = recipe(be.boardDish());
         if (shown.isEmpty()) return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.pick"));
+        if (be.locked(shown.get()))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "why.locked", shown.get().result().getHoverName()))
+                    .pointing(at, shown.get().result().copy());
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.ready", shown.get().result().getHoverName()));
     }
 
@@ -159,9 +162,11 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     @Override
     public MachinePanel.Recipe recipe() {
         List<ItemStack> queue = new ArrayList<>(LISTED + 1);
-        recipe(be.boardDish()).ifPresent(r -> queue.add(r.result().copy()));
+        Optional<WorkshopRecipes.Recipe> shown = recipe(be.boardDish());
+        boolean locked = shown.isPresent() && be.locked(shown.get());
+        shown.ifPresent(r -> queue.add(r.result().copy()));
         for (WorkshopRecipes.Recipe r : listed()) queue.add(r.result().copy());
-        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, false);
+        return queue.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(queue, locked);
     }
 
     /**
@@ -177,7 +182,7 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
                 if (!r.id().equals(be.boardDish()) && WorkshopCraft.has(r, stores)) out.add(r);
             }
         }
-        for (WorkshopRecipes.Recipe r : CooksTableBlockEntity.makeable(kitchen(), XpCurve.MAX_LEVEL)) {
+        for (WorkshopRecipes.Recipe r : CooksTableBlockEntity.makeable(be.getLevel(), kitchen(), XpCurve.MAX_LEVEL)) {
             if (out.size() >= LISTED) break;
             if (!r.id().equals(be.boardDish())) out.add(r);
         }

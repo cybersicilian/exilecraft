@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 4 vehicles (#1145): its 30 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 4 vehicles (#1145): its 32 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/vehicles"
   ],
@@ -33,6 +33,8 @@
     "createpropulsion:symmetric_copycat_wing",
     "createpropulsion:symmetric_copycat_wing_12",
     "createpropulsion:symmetric_copycat_wing_8",
+    "exile_core:excavator_bucket",
+    "exile_core:loader_bucket",
     "offroad:borehead_bearing",
     "offroad:rockcutting_wheel",
     "simulated:directional_linked_receiver",

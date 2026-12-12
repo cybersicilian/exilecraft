@@ -1,7 +1,9 @@
 package com.cybersicilian.exile.compat.manifold;
 
+import com.cybersicilian.exile_core.food.kitchen.KitchenRecipes;
 import com.cybersicilian.exile_core.ledger.ResearchPage;
 import com.cybersicilian.exile_core.recipes.Patterns;
+import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
 import io.github.stainlessstasis.manifold.research.ManifoldResearch;
 import io.github.stainlessstasis.manifold.research.ManifoldTechnologies;
 import io.github.stainlessstasis.manifold.research.ResearchQueue;
@@ -98,13 +100,24 @@ public final class ManifoldResearchUnlocks {
         for (ResourceLocation recipe : recipes(server, unlock)) Patterns.learnWorld(server, recipe);
     }
 
-    /** The recipes an unlock names: the recipe by that id, else every hand (crafting) recipe whose result is that item. */
+    /**
+     * The recipes and patterns an unlock teaches: any hand crafting recipe by that id or making that item, plus any
+     * kitchen dish named by recipe id, result item, or pattern id (#3326).
+     */
     static List<ResourceLocation> recipes(MinecraftServer server, ResourceLocation unlock) {
-        if (server.getRecipeManager().byKey(unlock).isPresent()) return List.of(unlock);
         List<ResourceLocation> found = new ArrayList<>();
-        for (RecipeHolder<CraftingRecipe> holder : server.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
-            var result = holder.value().getResultItem(server.registryAccess());
-            if (!result.isEmpty() && BuiltInRegistries.ITEM.getKey(result.getItem()).equals(unlock)) found.add(holder.id());
+        if (server.getRecipeManager().byKey(unlock).isPresent()) found.add(unlock);
+        else {
+            for (RecipeHolder<CraftingRecipe> holder : server.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+                var result = holder.value().getResultItem(server.registryAccess());
+                if (!result.isEmpty() && BuiltInRegistries.ITEM.getKey(result.getItem()).equals(unlock)) found.add(holder.id());
+            }
+        }
+        for (WorkshopRecipes.Recipe k : KitchenRecipes.INSTANCE.all()) {
+            if (k.id().equals(unlock) || unlock.equals(k.pattern())
+                    || BuiltInRegistries.ITEM.getKey(k.result().getItem()).equals(unlock)) {
+                found.add(k.pattern() != null ? k.pattern() : k.id());
+            }
         }
         return found;
     }

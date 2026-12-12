@@ -62,8 +62,19 @@ public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {
 
     public record Recipe(String domain, ResourceLocation id, Item output, int count, List<Out> byproducts,
                          List<Ingredient> ingredients, List<String> needs, int ring, double seconds, double calories,
-                         @Nullable Double xp, List<String> skills, double firstXp, double smoke, Map<String, Perk> perks) {
+                         @Nullable Double xp, List<String> skills, double firstXp, double smoke, Map<String, Perk> perks,
+                         @Nullable ResourceLocation pattern) {
+        public Recipe(String domain, ResourceLocation id, Item output, int count, List<Out> byproducts,
+                      List<Ingredient> ingredients, List<String> needs, int ring, double seconds, double calories,
+                      @Nullable Double xp, List<String> skills, double firstXp, double smoke, Map<String, Perk> perks) {
+            this(domain, id, output, count, byproducts, ingredients, needs, ring, seconds, calories, xp, skills,
+                    firstXp, smoke, perks, null);
+        }
+
         public ItemStack result() { return new ItemStack(output, count); }
+
+        /** Whether this recipe stays locked until {@link #pattern} is learned. */
+        public boolean needsPattern() { return pattern != null; }
 
         /** Whether a perk the worker holds does {@code what} to this recipe. */
         public boolean perk(Perk what, Predicate<String> holds) {
@@ -151,10 +162,12 @@ public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {
             }
         }
         Double xp = o.has("xp") ? GsonHelper.getAsDouble(o, "xp") : null;
+        ResourceLocation pattern = o.has("pattern") ? ResourceLocation.parse(GsonHelper.getAsString(o, "pattern"))
+                : o.has("research") ? ResourceLocation.parse(GsonHelper.getAsString(o, "research")) : null;
         return new Recipe(domain, key, BuiltInRegistries.ITEM.get(outId), count, List.copyOf(by), List.copyOf(ings),
                 strings(o, "needs"), GsonHelper.getAsInt(o, "ring", 3), GsonHelper.getAsDouble(o, "seconds", 10),
                 GsonHelper.getAsDouble(o, "calories", 20), xp, strings(o, "skills"), GsonHelper.getAsDouble(o, "first_xp", 0),
-                GsonHelper.getAsDouble(o, "smoke", 0), perks(o));
+                GsonHelper.getAsDouble(o, "smoke", 0), perks(o), pattern);
     }
 
     @Nullable

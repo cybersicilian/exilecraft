@@ -212,13 +212,18 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     void openRack(ServerPlayer player) {
         if (busy(player)) return;
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
-        WorkshopRack.open(player, worldPosition, makeable(level, kitchen, Cooking.baseLevel(player)),
+        WorkshopRack.open(player, worldPosition, makeable(level, kitchen, Cooking.baseLevel(player), Characters.id(player)),
                 KitchenScanner.sources(level, kitchen, player, worldPosition));
     }
 
     @Override
     public void pickCard(ServerPlayer player, ResourceLocation recipe, boolean max) {
-        if (recipe(recipe) == null) return;
+        WorkshopRecipes.Recipe r = recipe(recipe);
+        if (r == null) return;
+        if (!knows(Worker.of(player), r)) {
+            Cue.no(player, worldPosition, Why.UNSKILLED);
+            return;
+        }
         shown = recipe;
         setChanged();
         cook(player);
@@ -266,6 +271,10 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** Starts {@code r}; true when it started. A player spends calories and rolls their grade; a townsperson neither. */
     boolean start(Worker who, WorkshopRecipes.Recipe r) {
         if (!ready.isEmpty()) return false;
+        if (!knows(who, r)) {
+            who.cue(p -> Cue.no(p, worldPosition, Why.UNSKILLED));
+            return false;
+        }
         int cookingLevel = cookingLevel(who);
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         Optional<FarmersPot.PotRecipe> fd = KitchenRecipes.INSTANCE.get(r.id()) == null
@@ -424,8 +433,16 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     }
 
     private boolean startable(WorkshopRecipes.Recipe r, Workshop.Layout kitchen) {
-        return ready.isEmpty() && hasStationFor(r, kitchen)
+        return ready.isEmpty() && knows(null, r) && hasStationFor(r, kitchen)
                 && WorkshopCraft.has(r, KitchenScanner.sources(level, kitchen, null, worldPosition));
+    }
+
+    boolean knows(@Nullable Worker who, WorkshopRecipes.Recipe r) {
+        return KitchenRecipes.knows(level, who == null ? null : Characters.idOf(who.body()), r);
+    }
+
+    boolean locked(@Nullable WorkshopRecipes.Recipe r) {
+        return r != null && !KitchenRecipes.knows(level, null, r);
     }
 
     @Override
@@ -471,13 +488,19 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     // ---- Recipes and ingredients ---------------------------------------------------------------------------
 
     static List<WorkshopRecipes.Recipe> makeable(Workshop.Layout kitchen, int baseCookingLevel) {
-        return makeable(null, kitchen, baseCookingLevel);
+        return makeable(null, kitchen, baseCookingLevel, null);
     }
 
     static List<WorkshopRecipes.Recipe> makeable(@Nullable Level level, Workshop.Layout kitchen, int baseCookingLevel) {
+        return makeable(level, kitchen, baseCookingLevel, null);
+    }
+
+    static List<WorkshopRecipes.Recipe> makeable(@Nullable Level level, Workshop.Layout kitchen, int baseCookingLevel,
+                                                 @Nullable UUID cook) {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>();
         for (WorkshopRecipes.Recipe r : KitchenRecipes.INSTANCE.all()) {
-            if (Kitchen.check(kitchen, r.needs(), r.ring(), baseCookingLevel) == Workshop.Verdict.OK) out.add(r);
+            if (KitchenRecipes.knows(level, cook, r)
+                    && Kitchen.check(kitchen, r.needs(), r.ring(), baseCookingLevel) == Workshop.Verdict.OK) out.add(r);
         }
         if (FarmersPot.hasPot(level, kitchen)) out.addAll(FarmersPot.recipes(level));
         return out;

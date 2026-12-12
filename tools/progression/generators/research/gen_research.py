@@ -75,6 +75,13 @@ def ledger_items(spec, reserved=None):
                     all_by_act.setdefault(a, set()).add(row["item"])
                     if row["item"] not in reserved.get(a, ()):
                         found.setdefault((a, family), set()).add(row["item"])
+    for act_str, items in spec.get("kitchen_unlocks", {}).items():
+        a = int(act_str)
+        for item in items:
+            if ID.match(item) and item not in exclude:
+                all_by_act.setdefault(a, set()).add(item)
+                if item not in reserved.get(a, ()):
+                    found.setdefault((a, "food"), set()).add(item)
     grouped = {}
     for (act, family), items in found.items():
         key = (act, family if len(items) >= spec["min_items"] else spec["small"])

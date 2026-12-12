@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 8 depths (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 8 depths (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/depths"
   ],
@@ -14,7 +14,6 @@
   "count": 81,
   "time": 40,
   "unlocks": [
-    "alexscaves:nuclear_bomb",
     "alexscaves:nuclear_siren",
     "alexscaves:siren_light",
     "alexscaves:uranium_rod"

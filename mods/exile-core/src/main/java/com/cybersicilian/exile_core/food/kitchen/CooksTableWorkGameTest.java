@@ -3,13 +3,16 @@ package com.cybersicilian.exile_core.food.kitchen;
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.Kitchen;
 import com.cybersicilian.exile.rules.ProcessJob;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.process.hub.Courier;
 import net.minecraft.world.level.block.Blocks;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStamp;
+import com.cybersicilian.exile_core.recipes.Patterns;
 import com.cybersicilian.exile_core.work.StationWork;
+import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.WorkCrateBlock;
 import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
 import com.cybersicilian.exile_core.work.WorkCrates;
@@ -173,5 +176,34 @@ public final class CooksTableWorkGameTest {
             helper.assertTrue(took >= cookTicks, "never faster than by hand: " + took + " < " + cookTicks);
             helper.assertTrue(took <= cookTicks + walk + 5, "its time plus the three legs: " + took);
         });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void aResearchGatedDishWaitsForItsPattern(GameTestHelper helper) {
+        ResourceLocation pattern = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/secret_honey_" + System.nanoTime());
+        WorkshopRecipes.Recipe r = new WorkshopRecipes.Recipe("kitchen",
+                ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/secret_honey"), Items.HONEY_BOTTLE, 1, List.of(),
+                List.of(new WorkshopRecipes.Ingredient("kelp", s -> s.is(Items.KELP), 2, Items.KELP, null)),
+                List.of("pot"), 0, 2, 0, 0.0, List.of(), 0, 0, Map.of(), pattern);
+        KitchenRecipes.INSTANCE.putForTest(r);
+        ServerLevel level = helper.getLevel();
+        helper.setBlock(TABLE, ExileFood.COOKS_TABLE.get().defaultBlockState());
+        helper.setBlock(POT_A, Blocks.CAULDRON.defaultBlockState());
+        helper.setBlock(IN, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.IN));
+        helper.setBlock(OUT, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.OUT));
+        ((WorkCrateBlockEntity) helper.getBlockEntity(IN)).setItem(0, new ItemStack(Items.KELP, 2));
+        Worktop.place(level, helper.absolutePos(OUT), WorkCrateBlock.SAMPLE, new ItemStack(Items.HONEY_BOTTLE), new Vector3f());
+        CooksTableBlockEntity be = (CooksTableBlockEntity) helper.getBlockEntity(TABLE);
+        Worker cook = Worker.mob(helper.spawn(EntityType.ARMOR_STAND, new BlockPos(3, 1, 3)),
+                skill -> skill == Skill.COOKING ? COOK_LEVEL : 1, stack -> stack);
+        be.show(r.id());
+        helper.assertTrue(new KitchenPanel(be).recipe().locked(), "locked dish shows locked on KitchenPanel");
+        helper.assertFalse(be.start(cook, r), "a research-gated dish cannot start before its pattern is learned");
+        helper.assertTrue(be.next() instanceof Step.Blocked, "a townsperson cannot queue a locked dish from the out crate");
+
+        Patterns.learnWorld(level.getServer(), pattern);
+        helper.assertFalse(new KitchenPanel(be).recipe().locked(), "researched dish unlocks on KitchenPanel");
+        helper.assertTrue(be.start(cook, r), "once researched, the dish starts cleanly");
+        helper.succeed();
     }
 }
