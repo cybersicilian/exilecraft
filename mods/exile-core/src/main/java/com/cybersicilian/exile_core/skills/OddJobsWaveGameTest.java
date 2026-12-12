@@ -51,6 +51,13 @@ public final class OddJobsWaveGameTest {
         HelmPerks.carveIce(boat);
         h.assertTrue(boat.getDeltaMovement().x < -0.45 && Math.abs(boat.getDeltaMovement().z) < 0.05,
                 "Ice Run should align boat velocity along facing vector");
+
+        ItemStack rocket = new ItemStack(Items.FIREWORK_ROCKET);
+        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 2, "First Fuse Timing cycle should advance to 2");
+        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 3, "Second Fuse Timing cycle should advance to 3");
+        h.assertTrue(OddJobsWaveThreePerks.cycleFuse(rocket) == 1, "Third Fuse Timing cycle should wrap back to 1");
+        h.assertTrue(OddJobsWaveThreePerks.isSmashable(Blocks.OAK_FENCE.defaultBlockState()), "Fences should smash in Demolition Derby");
+        h.assertTrue(OddJobsWaveThreePerks.DROP_BESTIARY.containsKey(Items.ROTTEN_FLESH), "Rotten flesh maps to Bestiary entry");
         h.succeed();
     }
 }

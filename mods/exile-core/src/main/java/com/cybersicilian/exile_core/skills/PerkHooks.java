@@ -22,5 +22,6 @@ public final class PerkHooks {
         com.cybersicilian.exile_core.chemistry.ChemistryPerks.init(); // Chemistry: Streak Reader, Nose for It, Assay Grade, Flash Test (#1819)
         com.cybersicilian.exile_core.food.EatingPerks.init(); // Eating: Sniff, Leftovers, Spread, Eating Contest (#1821)
         com.cybersicilian.exile_core.implant.CyberneticsPerks.init(); // Cybernetics: Phantom Feel, Interface, Hardened, Uplink (#1821)
+        OddJobsWaveThreePerks.init(); // Firemaking, Spelunking, Hugging, Licking, Getting Ambushed, Improvised Armour, Rustling, Pyrotechnics, Vandalism (#1821)
     }
 }
