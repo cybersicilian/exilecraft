@@ -68,7 +68,9 @@
       "minecraft:patch_pumpkin",
       "minecraft:seagrass_deep",
       "minecraft:seagrass_simple",
-      "minecraft:kelp_cold"
+      "minecraft:kelp_cold",
+      "exile_wilderness:trench_cold_seep",
+      "exile_wilderness:trench_abyssal_ribs"
     ],
     [
       "minecraft:freeze_top_layer"

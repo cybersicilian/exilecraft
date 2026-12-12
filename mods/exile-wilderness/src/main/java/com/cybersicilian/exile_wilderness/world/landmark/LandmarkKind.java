@@ -122,7 +122,9 @@ public enum LandmarkKind {
     HURDLE_MAKERS_YARD("hurdle_makers_yard", LandmarkNames.Culture.SETTLER, List.of("%s Hurdle Yard"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::hurdleMakersYard),
     BASALT_ASSAY_CAMP("basalt_assay_camp", LandmarkNames.Culture.ARTIFICER, List.of("%s Assay Post"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::basaltAssayCamp),
     CIDER_PRESS("cider_press", LandmarkNames.Culture.SETTLER, List.of("%s Cider Press"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::ciderPress),
-    REED_CUTTERS_JETTY("reed_cutters_jetty", LandmarkNames.Culture.SETTLER, List.of("%s Jetty"), 5, 5, 5, new Siting(2, 2, false), BiomeLandmarks::reedCuttersJetty);
+    REED_CUTTERS_JETTY("reed_cutters_jetty", LandmarkNames.Culture.SETTLER, List.of("%s Jetty"), 5, 5, 5, new Siting(2, 2, false), BiomeLandmarks::reedCuttersJetty),
+    SARGASSO_DRIFT_WRECK("sargasso_drift_wreck", LandmarkNames.Culture.SETTLER, List.of("The %s Hulk", "%s Drift Wreck"), 7, 7, 5, new Siting(96, 3, false), BiomeLandmarks::sargassoDriftWreck),
+    TRENCH_WHALE_CACHE("trench_whale_cache", LandmarkNames.Culture.HOLLOWED, List.of("The %s Fall", "%s Abyssal Cache"), 7, 7, 5, new Siting(160, 3, false), BiomeLandmarks::trenchWhaleCache);
 
     /**
      * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:

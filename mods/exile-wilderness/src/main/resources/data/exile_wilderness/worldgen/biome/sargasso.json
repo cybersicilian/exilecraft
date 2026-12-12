@@ -68,7 +68,9 @@
       "minecraft:seagrass_warm",
       "minecraft:kelp_warm",
       "exile_wilderness:sargasso_weed",
-      "exile_wilderness:sargasso_grass"
+      "exile_wilderness:sargasso_grass",
+      "exile_wilderness:sargasso_ballast_mound",
+      "exile_wilderness:sargasso_weed_pillar"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -13,7 +13,7 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 
 - #3392 The four Act 10 Reaches (Glassmelt, Long Noon, Stillwork, Strikefields): set pieces, Strikefields features/fulgurium ore, and four Lens tours added (`mods/exile-frontier/tools/gen_reach_setpieces.py`), pending Lens boot check.
 - #3393 The Welkin and Sky Isle need flora of their own.
-- #3394 Sargasso and Trench need a reason to go there.
+- #3394 Sargasso and Trench: submerged landmarks (`sargasso_drift_wreck`, `trench_whale_cache`), seafloor landforms (`gen_sea_finds.py`), and dive stops in `sea-biomes.json` added; pending compile/GameTest/Lens tour.
 - #3395 Verdigris Wilds needs a native creature or its shrine's verb.
 - Broad `is_overworld` biome modifiers add fairies, gnomes, lunar craters and life crystals to every biome, the Dissonance included. Worth a pass when each biome gets its own roster.
 
@@ -69,9 +69,9 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 | `exile_wilderness:shoals` | Sea | some | thin | some | Thin but fine for a crossing; seagrass and sand. |
 | `exile_wilderness:barrier_reef` | Sea | strong | some | some | Keep: the reef. |
 | `exile_wilderness:kelp_forest` | Sea | strong | some | some | Keep: kelp, rocks. |
-| `exile_wilderness:sargasso` | Sea | some | thin | some | Thin: weed mats. Owed: something under the weed (#3394). |
+| `exile_wilderness:sargasso` | Sea | strong | thin | strong | Dive finds (#3394): sunken drift wreck (`sargasso_drift_wreck`) + seafloor ballast mounds & prismarine pillars; dive stop in `sea-biomes.json`. |
 | `exile_wilderness:ice_shelf` | Sea | some | some | some | Keep: shelf with holes. Snow added. |
-| `exile_wilderness:trench` | Deep sea | some | thin | thin | Thin: a dark floor. Owed: a reason to dive (#3394). |
+| `exile_wilderness:trench` | Deep sea | strong | thin | strong | Dive finds (#3394): abyssal whale-fall bone cache (`trench_whale_cache`) + cold seep columns & rib arches; dive stop in `sea-biomes.json`. |
 | `exile_wilderness:vent_field` | Deep sea | strong | thin | some | Keep: smokers on the floor. |
 | `exile_wilderness:boundary_sea` | World edge | thin | thin | thin | Empty on purpose: the sea at the world's edge. |
 | `exile_wilderness:brine_caves` | Cave | strong | thin | some | Keep: brine pools. Salt in the damp added. |

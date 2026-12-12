@@ -650,6 +650,44 @@ final class BiomeLandmarks {
         Ruin.weather(pl, rnd, -3, 0, -4, 3, 3, 4, 0.04f, 0.02f, (x, z) -> false);
     }
 
+    /** 33. Sargasso: sunken drift hull pinned into reef ballast with prismarine encrustation and diver barrel find. */
+    static void sargassoDriftWreck(LandmarkPiece piece, Placer pl, RandomSource rnd) {
+        BlockState hull = Blocks.DARK_OAK_PLANKS.defaultBlockState();
+        BlockState keel = logAxis(pl, Blocks.DARK_OAK_LOG, Direction.SOUTH);
+        BlockState ballast = Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+        Ruin.floor(pl, -2, -3, 2, 3, -1, Blocks.PRISMARINE.defaultBlockState(), ballast, 4);
+        Ruin.fill(pl, -2, 0, -3, 2, 0, 3, hull);
+        Ruin.fill(pl, 0, 0, -3, 0, 0, 3, keel);
+        for (int z : new int[] {-2, 0, 2}) {
+            pl.set(-2, 1, z, hull);
+            pl.set(2, 1, z, hull);
+        }
+        pl.set(0, 1, -2, Blocks.PRISMARINE_BRICKS.defaultBlockState());
+        pl.set(-1, 1, 2, Blocks.COPPER_BLOCK.defaultBlockState());
+        pl.set(1, 1, 0, Blocks.SEA_LANTERN.defaultBlockState());
+        pl.loot(0, 1, 1, barrelUp(), loot("sargasso_drift_wreck"), RandomSource.create(piece.seed));
+    }
+
+    /** 34. Trench: deep-water whale-fall bone arches over basalt/deepslate seep with gilded blackstone and cache barrel. */
+    static void trenchWhaleCache(LandmarkPiece piece, Placer pl, RandomSource rnd) {
+        BlockState bone = Blocks.BONE_BLOCK.defaultBlockState();
+        BlockState floor = Blocks.COBBLED_DEEPSLATE.defaultBlockState();
+        Ruin.floor(pl, -3, -3, 3, 3, -1, floor, Blocks.BASALT.defaultBlockState(), 5);
+        for (int z : new int[] {-2, 0, 2}) {
+            for (int y = 0; y <= 2; y++) {
+                pl.set(-3, y, z, bone);
+                pl.set(3, y, z, bone);
+            }
+            pl.set(-2, 3, z, bone);
+            pl.set(2, 3, z, bone);
+            Ruin.fill(pl, -1, 4, z, 1, 4, z, bone);
+        }
+        pl.set(-1, 0, -1, Blocks.MAGMA_BLOCK.defaultBlockState());
+        pl.set(1, 0, 1, Blocks.GILDED_BLACKSTONE.defaultBlockState());
+        pl.set(0, 1, -2, Blocks.SEA_LANTERN.defaultBlockState());
+        pl.loot(0, 0, 0, barrelUp(), loot("trench_whale_cache"), RandomSource.create(piece.seed));
+    }
+
     /** Shared open-sided wayside shed: four posts, plank floor with stone footing, slab roof. */
     private static void shedFrame(Placer pl, int x0, int x1, int z0, int z1, BlockState floor, BlockState post,
                                   BlockState roof, BlockState footing) {
