@@ -150,7 +150,7 @@ public final class Past {
             if (s.made().turn() > birth || s.fell().map(f -> f.by().turn() < birth).orElse(false)) continue;
             if (world.event(s.made().eventId()).isEmpty()) continue;
             OriginKind originKind = classifyOrigin(s);
-            long maxTurn = s.fell().map(f -> (long) f.by().turn()).orElse(world.turn());
+            long maxTurn = s.fell().map(f -> (long) f.by().turn()).orElse((long) world.turn());
             for (RealmEvent e : world.history()) {
                 if (e.turn() < birth || e.turn() > world.turn() || e.turn() > maxTurn) continue;
                 if (!atSite(e, s)) continue;
@@ -161,7 +161,7 @@ public final class Past {
                         && (siege.outcome() == RealmEvent.Outcome.SACKED
                         || siege.outcome() == RealmEvent.Outcome.RAZED
                         || siege.outcome() == RealmEvent.Outcome.TAKEN)) {
-                    Optional<War> war = world.war(siege.war());
+                    Optional<War> war = world.war(siege.war().v());
                     if (war.isPresent() && s.house().map(h -> !h.equals(war.get().attacker())).orElse(true)) {
                         wronged = Optional.of(war.get().attacker());
                     }
