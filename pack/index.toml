@@ -177,10 +177,6 @@ file = "config/avaritia/integration/load_rules.json"
 hash = "7e83e1475be114c83f12e57362c66add478767eb0a03a55d2bea3457199ca381"
 
 [[files]]
-file = "config/betteradvancements-client.toml"
-hash = "a3b313d95e7064ac9c9915ec5a22145cf64f24f5bf1ce20132a2cf31acf5a8f9"
-
-[[files]]
 file = "config/betterdeserttemples/neoforge-1_21/armorstands.json"
 hash = "4a655b6e89469481667077322d65c3916342ecf3e7d1ae1b7e13ff741247c602"
 
@@ -1019,11 +1015,6 @@ metafile = true
 [[files]]
 file = "mods/bellsandwhistles.pw.toml"
 hash = "e1f4a53e3e52b534add5dd018597fefd345d9bd6350b9c46ef0ec281fc62af8e"
-metafile = true
-
-[[files]]
-file = "mods/better-advancements.pw.toml"
-hash = "93c4acd165a291c6d1e69c27b05b2747afc926b38a414712263fbc95f42da323"
 metafile = true
 
 [[files]]
