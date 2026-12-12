@@ -60,7 +60,8 @@ public final class Hushed {
         Holder<GameEvent> what = event.getVanillaEvent();
         boolean step = what.is(GameEvent.STEP.key()) || what.is(GameEvent.HIT_GROUND.key());
         boolean wound = what.is(GameEvent.ENTITY_DAMAGE.key()) || what.is(GameEvent.ENTITY_DIE.key());
-        if (step && quietFeet(cause) || wound && struckQuietly(cause)) {
+        boolean quiet = wound && (struckQuietly(cause) || hushed(cause.getMainHandItem()));
+        if (step && quietFeet(cause) || quiet) {
             event.setCanceled(true);
         }
     }

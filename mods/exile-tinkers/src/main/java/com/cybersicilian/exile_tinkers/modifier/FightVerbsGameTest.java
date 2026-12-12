@@ -23,6 +23,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.block.entity.SculkSensorBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -79,6 +81,7 @@ public final class FightVerbsGameTest {
             pig.hurt(hunter.damageSources().playerAttack(hunter), 1.0F);
             helper.assertTrue(before - pig.getHealth() == 1.0F + BroadheadModifier.BURST, "the next hit bursts them");
             helper.assertFalse(BroadheadModifier.lodged(pig, hunter), "and they are spent");
+            pig.discard();
             helper.succeed();
         });
     }
@@ -185,6 +188,11 @@ public final class FightVerbsGameTest {
      * listening, a player kills it. The sequence goes on from the kill.
      */
     private static GameTestSequence sculkKill(GameTestHelper helper, boolean hushed, BlockPos sensor) {
+        helper.getLevel().getEntitiesOfClass(
+                        Entity.class,
+                        new AABB(helper.absolutePos(sensor)).inflate(16.0),
+                        e -> !(e instanceof Player))
+                .forEach(Entity::discard);
         for (int x = 0; x < 4; x++) {
             helper.setBlock(new BlockPos(x, 0, 0), Blocks.STONE);
         }
@@ -235,6 +243,7 @@ public final class FightVerbsGameTest {
         ToolAttackUtil.attackEntity(tool, player, InteractionHand.MAIN_HAND, target, ToolAttackUtil.NO_COOLDOWN, false);
         helper.assertTrue(player.getX() > target.getX(), "the lunge ends past the target");
         helper.assertTrue(player.distanceTo(target) < 1.5F, "right at its back");
+        target.discard();
         TestPlayers.remove(player);
         helper.succeed();
     }
@@ -251,6 +260,8 @@ public final class FightVerbsGameTest {
         target.knockback(0.4, archer.getX() - target.getX(), archer.getZ() - target.getZ());
         helper.assertTrue(target.getDeltaMovement().x < 0, "the target moves toward the shooter, not away");
         helper.assertTrue(DisplaceModifier.pullStrength(30) == DisplaceModifier.MAX_PULL, "a far target is hauled, within reason");
+        target.discard();
+        archer.discard();
         helper.succeed();
     }
 
