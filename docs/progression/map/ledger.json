@@ -13744,6 +13744,7 @@
 ["gear","mechanic:exile_tinkers:obsidian_faced","Obsidian-faced shield","mechanic",4,"Three obsidian (Act 4) at the gunsmith's vise, on any Tinkers shield","keep","smithing","22","exile_tinkers:gunsmith_vise",""],
 ["gear","exile_tinkers:spear","Spear","item",0,"Small blade, tool handle, binding; Polearms","keep","smithing","1","exile_core:crafting_stump",""],
 ["gear","exile_tinkers:warhammer","Warhammer","item",1,"Hammer head, tool handle, large plate; Blunt","keep","smithing","5","exile_core:crafting_stump",""],
+["gear","exile_tinkers:tongs","Tongs","item",0,"Two copper ingots and a stick","keep","smithing","","exile_core:crafting_stump",""],
 ["gear","exile_tinkers:sling","Sling","item",0,"Cord (bowstring) and pouch (bow grip); Archery","keep","smithing","1","exile_tinkers:assembly",""],
 ["gear","exile_tinkers:quarterstaff","Quarterstaff","item",0,"Two bindings (the shod ends) and a tool handle; Blunt","keep","smithing","1","exile_tinkers:assembly",""],
 ["gear","exile_tinkers:mace","Mace","item",1,"Hammer head and tool handle; Blunt","keep","smithing","5","exile_tinkers:assembly",""],

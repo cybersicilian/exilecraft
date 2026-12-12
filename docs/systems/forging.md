@@ -27,20 +27,18 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 | 5 | Gems as data: 56 gem kinds (#1509), hook bonus types (#1511), finds (#1512, #3260), gem pockets in every home (#1513) | Built, not compiled. 28 pockets that waited on #1509's data joined 2026-12-11 (world update epoch 6). **Ian's build**: GemDataGameTest, GemBonusesGameTest, GemFindsGameTest, GemPocketGameTest (#1509, #1513, #3260) |
 | 6 | Gemcutting: rough stones and the lapidary wheel replace the Gem Cutting Table | Call defaulted to build (DESIGN-CALLS § "The lapidary wheel's rule"). Rule landed and unit-tested standalone (eebdbbab, `rules/gemcutting/LapGrid`). Left for an agent with a build to hand: the cut component, wheel block, renderer, upgrade, hiding the table, GameTest (#683) |
 | 7 | Jewelry: rings, pendants, circlets from Tinkers parts; gem staves | Not built; Antigravity's row (#684, #1515) |
-| 8 | Hot metal: tongs and burns | **Ian's call** (#2851): tongs, no burns, or burns only away from the fire |
+| 8 | Hot metal: tongs and burns | Ian: tongs needed. Built, not compiled: `forge/Tongs` (glowing metal bare-handed burns 2 s), `exile_tinkers:tongs` (copper and a stick), tag `#exile_tinkers:forging/tongs`, ledger row. Left: its own sprite (art lane, borrows shears) and a GameTest (#2851) |
 | 9 | Art: rough and cut gem sprites (#1508), 31 drawn trophy materials (#3236), blade profiles (#2912), rough citrine (#3260) | **Art lane**, after Dec 15 |
 | 10 | Compiled and seen in game: Tinkers GameTests pass, a part forged, a gem found, cut and set | **Ian's build** (#2920, #1509, #1513, #3260, #3128) |
 
 ## Questions for Ian
 
-- #683: the wheel is being built by default (your 2026-11-29 ask). Say so if you would rather cut gemcutting and keep
-  Apotheosis's cutting table.
-- #3040: where ore purity lives: (a) a component on ingots, (b) a bloom item refined to an ingot, (c) only on the melt.
-- #1386: magnets: nickel or neodymium; magic charge: Ars source gem or certus.
-- #2851: tongs and burns: (a) tongs in the off hand, (b) neither, (c) burns only away from the fire.
+All four answered 2026-12-11 (DESIGN-CALLS § Ian's calls of 2026-12-11, items 26-30): purity on the melt only
+(#3040), magnets nickel and charge certus (#1386), tongs needed (#2851), keep building the lapidary wheel (#683).
 
 ## Log
 
+- 2026-12-11: tongs (#2851): `forge/Tongs`, the item, recipe, tag, lang and ledger row; uncompiled.
 - 2026-12-11: #2482's gear cap: rule in `check_ladder.py` and `ladder.md` § Gear per act; Acts 4-6 trimmed (clear
   moves to their pillars; defaults in DESIGN-CALLS § The gear cap applied); in-game follow-through #3416.
 - 2026-12-11: system doc written (95c8e76e). Gem pockets: the last 28 joined, world update epoch 6 (d2804240, #1513).
