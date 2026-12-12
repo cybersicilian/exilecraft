@@ -63,6 +63,8 @@
     "exile_core:ergot",
     "fishofthieves:one_banana",
     "fishofthieves:one_mango",
+    "exile_frontier:moon_surveyor_salvage",
+    "exile_frontier:moon_selenarch_space_disc",
     "exile_core:boss_dyes/knell",
     "exile_core:boss_dyes/regents_gel",
     "exile_core:boss_dyes/splinterlight",
@@ -95,8 +97,6 @@
     "exile_core:boss_dyes/fallen_sky",
     "exile_core:boss_dyes/chordbreak",
     "exile_core:boss_dyes/first_light",
-    "exile_core:boss_dyes/afterlight",
-    "exile_frontier:moon_surveyor_salvage",
-    "exile_frontier:moon_selenarch_space_disc"
+    "exile_core:boss_dyes/afterlight"
   ]
 }

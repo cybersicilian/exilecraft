@@ -318,5 +318,23 @@
     "match": "exile_core:spinning_wheel",
     "text": "exile_core.hint.process.spinning_wheel",
     "tooltip": true
+  },
+  "loader_bucket": {
+    "trigger": "look",
+    "match": "exile_core:loader_bucket",
+    "text": "exile_core.hint.process.loader_bucket",
+    "tooltip": true
+  },
+  "excavator_bucket": {
+    "trigger": "look",
+    "match": "exile_core:excavator_bucket",
+    "text": "exile_core.hint.process.excavator_bucket",
+    "tooltip": true
+  },
+  "dump_bed": {
+    "trigger": "look",
+    "match": "exile_core:dump_bed",
+    "text": "exile_core.hint.process.dump_bed",
+    "tooltip": true
   }
 }

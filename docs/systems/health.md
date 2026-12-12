@@ -58,6 +58,13 @@ Starwake's rows used `mod-code`; advancement lang, cuts.md, map/ledger.json and 
 sprite step imports NumPy, which CI never installed (now installed). Defaults in DESIGN-CALLS, "CI defaults, second
 sweep". Every step, Act 0's included, passes on the merge 542248b0.
 
+Third sweep (2026-12-12, #3390): seven steps red after new content landed on `main`: `AdherentPowers.java:78` raw
+action-bar call became `Cue.overheard`; `WorkHeadBlock` (`loader_bucket`, `excavator_bucket`, `dump_bed`) gained process
+how-to cards and `Why` reasons on its five bare `Cue.no` calls; `ponder/rooms.json`, `room_hunting_lodge.nbt`, and
+ponder lang lines (`en_us.json`) were regenerated; `hollow_star.json` gained Act 10 `survive` node `reach_hazards`;
+`global_loot_modifiers.json` was synced via `gen_dyes.py`; and `lunar_ores_2026_12_12.json` (epoch 8) added `#943`'s
+lunar ores to world updates. All 43 Python checks and 22 `tools/skald` Bun tests pass locally (Java changes uncompiled).
+
 The sprite-generator step fails locally only where Python lacks Pillow and NumPy; CI installs both.
 
 ## Only a build can confirm

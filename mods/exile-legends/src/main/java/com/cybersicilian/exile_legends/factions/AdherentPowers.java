@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.cue.Cue;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.Set;
@@ -75,7 +76,7 @@ public final class AdherentPowers {
                     now = shelter(level, player, town.get(), city ? Optional.empty() : RoomsAt.typeAt(level, pos), city);
                 }
             }
-            if (now && !was) player.displayClientMessage(Component.translatable(KEY + "sanctuary"), true);
+            if (now && !was) Cue.overheard(player, player, Component.translatable(KEY + "sanctuary"));
             if (now) SHELTERED.add(player.getUUID());
             else SHELTERED.remove(player.getUUID());
         }

@@ -966,6 +966,27 @@
         "route_landing"
       ]
     },
+    "reach_hazards": {
+      "pillar": "survive",
+      "frame": "goal",
+      "required": false,
+      "icon": "minecraft:lightning_rod",
+      "title": "Weather the Reaches",
+      "description": "Cool machines with water or ice against Glassmelt heat, and stay under copper rods or grounded bands when Strikefields bolts fall.",
+      "after": [
+        "reach_strikefields"
+      ],
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:raw_fulgurium",
+          "say": "Storm-struck raw fulgurium"
+        }
+      ],
+      "exists": [
+        "exile_frontier:raw_fulgurium"
+      ]
+    },
     "last_muster": {
       "pillar": "fight",
       "frame": "challenge",
