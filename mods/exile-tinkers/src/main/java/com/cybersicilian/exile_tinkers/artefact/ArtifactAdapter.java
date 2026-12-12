@@ -246,7 +246,7 @@ public final class ArtifactAdapter {
             case UNCOMMON -> "uncommon";
             case RARE -> "rare";
             case EPIC -> "epic";
-            case MYTHIC, UNIQUE -> "mythic";
+            case MYTHIC, ANCIENT -> "mythic";
         };
         LootRarity found = RarityRegistry.INSTANCE.getValue(ResourceLocation.fromNamespaceAndPath("apotheosis", name));
         if (found == null) {

@@ -198,7 +198,7 @@ public final class DelveGoods {
     }
 
     private static ArtifactProfile synthesizeProfile(MinecraftServer server, Goods.Heirloom h) {
-        Artifact stub = new Artifact(h.artifact(), h.form(), h.material(),
+        Artifact stub = new Artifact(h.artifact().id(), h.form(), h.material(),
                 new Ids.PersonId(0), Optional.empty(), Optional.empty(), Optional.empty(), List.of());
         return ArtifactProfile.of(Heirlooms.generate(stub, server.overworld().getSeed(),
                 "a forgotten smith", "a fallen house", -100));

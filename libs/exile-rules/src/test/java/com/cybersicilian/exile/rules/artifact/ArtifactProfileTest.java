@@ -12,7 +12,7 @@ final class ArtifactProfileTest {
     @Test
     void legendaryBladeExtractsPartsSlotsAndTrait() {
         Artifact early = ArtifactGenerator.generate(
-                new ArtifactRequest(42L, Optional.of(ArtifactForm.BLADE), 2, "Maren", "Ashford", -120));
+                new ArtifactRequest(42L, Optional.of(ArtifactForm.BLADE), 2, "Maren", "Ashford", -120, List.of()), ArtifactMaterials.all());
         ArtifactProfile p = ArtifactProfile.of(early);
         assertEquals(ArtifactForm.BLADE, p.form());
         assertEquals(ArtifactForm.Kind.LEGENDARY, p.kind());
@@ -23,7 +23,7 @@ final class ArtifactProfileTest {
         assertTrue(p.regaliaVerb().isEmpty());
 
         Artifact late = ArtifactGenerator.generate(
-                new ArtifactRequest(99L, Optional.of(ArtifactForm.AXE), 7, "Torin", "Coldwater", -40));
+                new ArtifactRequest(99L, Optional.of(ArtifactForm.AXE), 7, "Torin", "Coldwater", -40, List.of()), ArtifactMaterials.all());
         ArtifactProfile lp = ArtifactProfile.of(late);
         assertEquals(2, lp.modifierSlots(), "Act 6+ legendaries carry 2 modifier slots");
     }
@@ -31,7 +31,7 @@ final class ArtifactProfileTest {
     @Test
     void accessoryExtractsTwoAffixesWithinTopTier() {
         Artifact ring = ArtifactGenerator.generate(
-                new ArtifactRequest(77L, Optional.of(ArtifactForm.RING), 4, "Sera", "Greymantle", -210));
+                new ArtifactRequest(77L, Optional.of(ArtifactForm.RING), 4, "Sera", "Greymantle", -210, List.of()), ArtifactMaterials.all());
         ArtifactProfile p = ArtifactProfile.of(ring);
         assertEquals(ArtifactForm.Kind.ACCESSORY, p.kind());
         assertEquals(0, p.modifierSlots());
@@ -50,7 +50,7 @@ final class ArtifactProfileTest {
                 ArtifactForm.BANNER, ArtifactForm.BOOK, ArtifactForm.INSTRUMENT);
         for (ArtifactForm f : regalia) {
             Artifact a = ArtifactGenerator.generate(
-                    new ArtifactRequest(100L + f.ordinal(), Optional.of(f), 3, "Vael", "Alder", -80));
+                    new ArtifactRequest(100L + f.ordinal(), Optional.of(f), 3, "Vael", "Alder", -80, List.of()), ArtifactMaterials.all());
             ArtifactProfile p = ArtifactProfile.of(a);
             assertEquals(ArtifactForm.Kind.REGALIA, p.kind());
             assertEquals(Optional.of(f.verb.id()), p.regaliaVerb());

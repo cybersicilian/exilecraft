@@ -3,11 +3,13 @@ package com.cybersicilian.exile_tinkers.artefact;
 import com.cybersicilian.exile.rules.artifact.Artifact;
 import com.cybersicilian.exile.rules.artifact.ArtifactForm;
 import com.cybersicilian.exile.rules.artifact.ArtifactGenerator;
+import com.cybersicilian.exile.rules.artifact.ArtifactMaterials;
 import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.artifact.ArtifactRequest;
 import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -33,7 +35,7 @@ public final class ArtifactAdapterGameTest {
     @GameTest(template = "empty")
     public static void foundBladeIsTinkersToolWithMaterialsSlotsAndTrait(GameTestHelper h) {
         Artifact blade = ArtifactGenerator.generate(
-                new ArtifactRequest(42L, Optional.of(ArtifactForm.BLADE), 2, "Maren", "Ashford", -120));
+                new ArtifactRequest(42L, Optional.of(ArtifactForm.BLADE), 2, "Maren", "Ashford", -120, List.of()), ArtifactMaterials.all());
         ArtifactProfile profile = ArtifactProfile.of(blade);
 
         ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.IRON_SWORD), profile, h.getLevel().getRandom());
@@ -49,13 +51,13 @@ public final class ArtifactAdapterGameTest {
 
         // Act 6+ legendary axe and helm carry 2 modifier slots.
         Artifact axe = ArtifactGenerator.generate(
-                new ArtifactRequest(99L, Optional.of(ArtifactForm.AXE), 7, "Torin", "Coldwater", -40));
+                new ArtifactRequest(99L, Optional.of(ArtifactForm.AXE), 7, "Torin", "Coldwater", -40, List.of()), ArtifactMaterials.all());
         ItemStack axeStack = Artefacts.adaptArtifact(ItemStack.EMPTY, ArtifactProfile.of(axe), h.getLevel().getRandom());
         h.assertTrue(ToolStack.isInitialized(axeStack) && ToolStack.from(axeStack).getFreeSlots(SlotType.UPGRADE) == 2,
                 "Act 7 heirloom axe carries 2 upgrade slots");
 
         Artifact helm = ArtifactGenerator.generate(
-                new ArtifactRequest(105L, Optional.of(ArtifactForm.HELM), 4, "Bran", "Stonehall", -80));
+                new ArtifactRequest(105L, Optional.of(ArtifactForm.HELM), 4, "Bran", "Stonehall", -80, List.of()), ArtifactMaterials.all());
         ItemStack helmStack = Artefacts.adaptArtifact(ItemStack.EMPTY, ArtifactProfile.of(helm), h.getLevel().getRandom());
         h.assertTrue(ToolStack.isInitialized(helmStack) && ToolStack.from(helmStack).getMaterials().size() == 2,
                 "heirloom helm becomes a 2-part Tinkers plate helmet");
@@ -65,7 +67,7 @@ public final class ArtifactAdapterGameTest {
     @GameTest(template = "empty")
     public static void foundRingCarriesTwoAccessoryAffixes(GameTestHelper h) {
         Artifact ring = ArtifactGenerator.generate(
-                new ArtifactRequest(77L, Optional.of(ArtifactForm.RING), 4, "Sera", "Greymantle", -210));
+                new ArtifactRequest(77L, Optional.of(ArtifactForm.RING), 4, "Sera", "Greymantle", -210, List.of()), ArtifactMaterials.all());
         ArtifactProfile profile = ArtifactProfile.of(ring);
 
         ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.GOLD_NUGGET), profile, h.getLevel().getRandom());
@@ -79,7 +81,7 @@ public final class ArtifactAdapterGameTest {
     @GameTest(template = "empty")
     public static void foundCrownCarriesCommonPassiveAffix(GameTestHelper h) {
         Artifact crown = ArtifactGenerator.generate(
-                new ArtifactRequest(123L, Optional.of(ArtifactForm.CROWN), 5, "Vael", "Alder", -150));
+                new ArtifactRequest(123L, Optional.of(ArtifactForm.CROWN), 5, "Vael", "Alder", -150, List.of()), ArtifactMaterials.all());
         ArtifactProfile profile = ArtifactProfile.of(crown);
 
         ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.GOLDEN_HELMET), profile, h.getLevel().getRandom());
