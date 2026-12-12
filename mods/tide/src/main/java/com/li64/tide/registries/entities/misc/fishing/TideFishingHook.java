@@ -203,6 +203,20 @@ public class TideFishingHook extends Projectile {
         return this.biting;
     }
 
+    // Exilecraft fork (FORK.md, change 20): how taut the line is drawn, 0 slack to 1 taut, eased on the client.
+    // A bite or a fight on the line pulls it straight; while the hook waits it hangs in a soft curve.
+    private float lineTension, lineTensionO;
+
+    public float getLineTension(float partialTick) {
+        return Mth.lerp(partialTick, this.lineTensionO, this.lineTension);
+    }
+
+    private void tickLineTension() {
+        this.lineTensionO = this.lineTension;
+        float target = this.biting || this.minigameActive ? 1f : 0f;
+        this.lineTension += (target - this.lineTension) * (target > this.lineTension ? 0.6f : 0.15f);
+    }
+
     public enum CatchType {
         FISH, CRATE,
         ITEM, NOTHING,
@@ -266,6 +280,7 @@ public class TideFishingHook extends Projectile {
 
     @Override
     public void tick() {
+        if (this.level().isClientSide()) tickLineTension(); // Exilecraft fork (FORK.md, change 20)
         // Exilecraft fork (FORK.md, change 11): a creature rising holds the line until it is up, rod in hand or not.
         if (this.surfacing != null && !this.level().isClientSide()) {
             this.surfacing.tick(this);

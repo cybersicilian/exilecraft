@@ -733,6 +733,10 @@ file = "config/tfmg-common.toml"
 hash = "4c8abdb9b1be5da22ca17babc1923b12b9ca503f540054d96a36e05c5d45528a"
 
 [[files]]
+file = "config/tide/tide_client.json"
+hash = "032fd1efa948adc57a7e6c13de0b0bad4a0c7539a87e8ef5b5ee9c09ce2aa3df"
+
+[[files]]
 file = "config/tide/tide_server.json"
 hash = "4d0db7298ac27d5a2bf39bacab395ba781f90b9e11bec9e6eccb218ed70c728c"
 

@@ -115,10 +115,13 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
         float f4 = (float)(vec3.z - vec31.z);
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.lineStrip());
         PoseStack.Pose pose = poseStack.last();
+        // Exilecraft fork (FORK.md, change 20): a waiting line hangs slack, a bitten one snaps taut.
+        float tension = hookEntity.getLineTension(partialTick);
+        float droop = (1f - tension) * Math.min(0.6f, 0.03f * Mth.sqrt(f2 * f2 + f4 * f4));
 
         for (int k = 0; k <= 16; k++) {
             stringVertex(f2, f3, f4, vertexConsumer, pose, fraction(k),
-                    fraction(k + 1), player, FishingLineItem.getColor(hookEntity.getLine()), partialTick);
+                    fraction(k + 1), player, FishingLineItem.getColor(hookEntity.getLine()), partialTick, tension, droop);
         }
 
         // Iris's hacky fix for a bug where fishing lines connect
@@ -180,12 +183,19 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
         return (float)pNumerator / (float) 16;
     }
 
-    private static void stringVertex(float x, float y, float z, VertexConsumer vertexConsumer, PoseStack.Pose pose, float frac1, float frac2, Player player, String colorHex, float partialTick) {
+    /** Height of the line at {@code frac} of the way from hook to hand: upstream's curve, pulled straight by tension. */
+    private static float lineY(float y, float frac, float tension, float droop) {
+        float curve = y * (frac * frac + frac) * 0.5F;
+        float straight = y * frac;
+        return Mth.lerp(tension, curve, straight) - droop * 4f * frac * (1f - frac) + 0.25F;
+    }
+
+    private static void stringVertex(float x, float y, float z, VertexConsumer vertexConsumer, PoseStack.Pose pose, float frac1, float frac2, Player player, String colorHex, float partialTick, float tension, float droop) {
         float f = x * frac1;
-        float f1 = y * (frac1 * frac1 + frac1) * 0.5F + 0.25F;
+        float f1 = lineY(y, frac1, tension, droop);
         float f2 = z * frac1;
         float f3 = x * frac2 - f;
-        float f4 = y * (frac2 * frac2 + frac2) * 0.5F + 0.25F - f1;
+        float f4 = lineY(y, frac2, tension, droop) - f1;
         float f5 = z * frac2 - f2;
         float f6 = Mth.sqrt(f3 * f3 + f4 * f4 + f5 * f5);
 
