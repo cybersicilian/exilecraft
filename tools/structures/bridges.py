@@ -18,7 +18,8 @@ the config's `extensions`. These templates keep that contract and replace the lo
   crumbling kerbs, vines, lanterns gone). Infested blocks are the crumble: the processor list makes half of them air.
 
 Tuff bridges use the stone templates through `abridged:tuff`'s block swap; sandstone bridges get their own palette.
-Writes datapacks/exile-world/data/abridged/structure/{stone,sandstone}/*.nbt. Run with --check to compare without
+Also the oak, spruce, birch and jungle creek bridges, rebuilt as timber trestles (see `trestle`).
+Writes datapacks/exile-world/data/abridged/structure/{stone,sandstone,oak/basic,spruce,birch,jungle}/*.nbt. Run with --check to compare without
 writing.
 """
 from __future__ import annotations
@@ -313,6 +314,97 @@ def _vines(b: Build, rng: random.Random, count: int) -> None:
             b.cells[(x, y, z)] = (VINE, props)
 
 
+# -- the timber trestles (creek bridges) ---------------------------------------------------------------------------
+# Oak, spruce, birch and jungle creek bridges were a slab deck on bare log posts. Now a trestle: a bent of two log
+# posts every 8 blocks (extended to the creek bed by the configs), knee braces under the deck, a cap beam across, a
+# plank deck framed by log edge beams, fence rails between log posts, lanterns staggered on the bents, and a gateway
+# (two tall posts, a beam, a hung lantern) at each bank.
+
+WOODS = {
+    "oak/basic": "oak", "spruce": "spruce", "birch": "birch", "jungle": "jungle",
+}
+W_SIZE = (16, 7, 7)
+W_DECK = 2
+W_BENTS = (4, 12)
+W_SIDES = (1, 5)
+W_WALK = range(2, 5)
+
+
+def _wood(w: str) -> dict[str, str]:
+    m = f"minecraft:{w}"
+    return {"log": f"{m}_log", "planks": f"{m}_planks", "fence": f"{m}_fence", "stairs": f"{m}_stairs",
+            "slab": f"{m}_slab"}
+
+
+def trestle(wood: str, is_edge: bool) -> Build:
+    pal = _wood(wood)
+    pal.update({k: pal["planks"] for k in ("body", "post", "kerb", "key", "pier", "core", "road")})
+    pal["wall"] = pal["fence"]
+    b = Build(pal)
+    start = 3 if is_edge else 0
+    log = lambda axis: {"axis": axis}
+    for x in range(start, SIZE[0]):
+        # deck: log edge beams, planks between
+        for z in W_SIDES:
+            b.put(x, W_DECK, z, "log", **log("x"))
+        for z in W_WALK:
+            b.put(x, W_DECK, z, "planks")
+        for z in W_WALK:
+            for y in range(W_DECK + 1, W_SIZE[1]):
+                b.put(x, y, z, AIR)
+    if is_edge:  # a step up from the bank onto the deck
+        for z in W_WALK:
+            b.stair(2, W_DECK, z, "east", role="stairs")
+            for y in range(W_DECK + 1, W_SIZE[1]):
+                b.put(2, y, z, AIR)
+    for bx in W_BENTS:
+        if is_edge and bx == W_BENTS[0]:
+            continue  # the bank end rests on its terminal posts
+        for z in W_SIDES:
+            for y in range(0, W_DECK + 2):
+                b.put(bx, y, z, "log", **log("y"))
+            for dx, facing in ((-1, "east"), (1, "west")):
+                if bx + dx >= start:
+                    b.stair(bx + dx, W_DECK - 1, z, facing, half="top", role="stairs")
+        for z in W_WALK:
+            b.put(bx, W_DECK - 1, z, "log", **log("z"))
+    # rails: fences on the edge beams, log posts at the bents (and the bank end), lanterns staggered
+    for x in range(start, SIZE[0]):
+        for z in W_SIDES:
+            if (x, W_DECK + 1, z) not in b.cells:
+                b.put(x, W_DECK + 1, z, "fence")
+    if is_edge:  # a gateway at the bank: two tall posts, a beam across, a lantern hung under it
+        top = W_SIZE[1] - 1
+        for z in W_SIDES:
+            for y in range(W_DECK + 1, top):
+                b.put(start, y, z, "log", **log("y"))
+        for z in range(W_SIDES[0], W_SIDES[1] + 1):
+            b.put(start, top, z, "log", **log("z"))
+        b.lantern(start, top - 1, 3, hanging=True)
+    for x in range(start + 4 if is_edge else 0, SIZE[0], 4):  # rail posts every four
+        if x in W_BENTS:
+            continue
+        for z in W_SIDES:
+            b.put(x, W_DECK + 1, z, "log", **log("y"))
+    if not is_edge:
+        b.lantern(W_BENTS[0], W_DECK + 2, W_SIDES[0], hanging=False)
+        b.lantern(W_BENTS[1], W_DECK + 2, W_SIDES[1], hanging=False)
+    _connect_fences(b, pal["fence"])
+    return b
+
+
+def _connect_fences(b: Build, fence: str) -> None:
+    dirs = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}
+    for (x, y, z), (name, props) in list(b.cells.items()):
+        if name != fence:
+            continue
+        for d, (dx, dz) in dirs.items():
+            n = b.name(x + dx, y, z + dz)
+            edge = not (0 <= x + dx < SIZE[0]) and d in ("east",)
+            props[d] = str(bool(edge or (n not in (None, AIR, LANTERN) and dz == 0))).lower()
+        props["waterlogged"] = "false"
+
+
 def templates() -> dict[str, bytes]:
     out = {}
     for kind, pal in PALETTES.items():
@@ -324,6 +416,10 @@ def templates() -> dict[str, bytes]:
             if not pal["crumble"]:
                 assert not any(n is None for n, _ in b.cells.values())
             out[f"{kind}/{name}.nbt"] = gzip.compress(dump(template(SIZE, b.placed())), compresslevel=6, mtime=0)
+    for path, wood in WOODS.items():
+        for name, is_edge in (("base", False), ("edge", True)):
+            b = trestle(wood, is_edge)
+            out[f"{path}/{name}.nbt"] = gzip.compress(dump(template(W_SIZE, b.placed())), compresslevel=6, mtime=0)
     return out
 
 
