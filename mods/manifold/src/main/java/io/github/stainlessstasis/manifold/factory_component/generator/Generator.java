@@ -126,9 +126,12 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         tryStartBurning();
     }
 
+    private long pausedBurnTicks = -1;
+
     /** Holds what a line replayed elsewhere left in the burner (#2215); the burn under way was the replay's. */
     public void restoreHeld(@Nullable ResourceLocation itemId, int count) {
         cancelScheduledTask();
+        pausedBurnTicks = -1;
         burning = false;
         heldItemId = count > 0 ? itemId : null;
         heldCount = heldItemId == null ? 0 : Math.min(count, capacityFor(heldItemId));
@@ -137,7 +140,21 @@ public class Generator implements Port, PowerProducingFactoryComponent {
 
     /** Stops the burn under way without finishing it, for a line handed elsewhere (#2215). */
     public void suspend() {
+        if (burnTask != null) {
+            pausedBurnTicks = Math.max(0, burnEndTick - scheduler.getCurrentTick());
+        }
         cancelScheduledTask();
+    }
+
+    /** Restarts a burn paused by {@link #suspend()} when a hand-over is refused (#3213). */
+    public void resume() {
+        if (pausedBurnTicks < 0) return;
+        long remaining = pausedBurnTicks;
+        pausedBurnTicks = -1;
+        if (burning && burnTask == null) {
+            burnEndTick = scheduler.getCurrentTick() + remaining;
+            burnTask = scheduler.schedule(burnEndTick, this::finishBurning);
+        }
     }
 
     public void cancelScheduledTask() {

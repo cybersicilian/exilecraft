@@ -34,8 +34,12 @@ public final class AnnalSeats {
     /** A start this near a seat (blocks, about half a region of the overworld's ~400) reads the seat's fate. */
     static final int REACH = 128;
     private static final int BUCKET = 256;
-    private static final Logger LOG = LoggerFactory.getLogger(ExileCommand.MODID + "/annal");
     private static volatile AnnalSeats loaded;
+
+    /** Lazy holder so plain JUnit tests ({@code AnnalSeatsTest}) can call {@link #parse} without slf4j on the classpath (#3213). */
+    private static final class Log {
+        static final Logger IT = LoggerFactory.getLogger(ExileCommand.MODID + "/annal");
+    }
 
     /** How a region's history ended. */
     public enum Fate {
@@ -150,13 +154,13 @@ public final class AnnalSeats {
                 loaded = seats;
                 SiteHistory.install(seats.history());
                 long living = seats.byRegion.values().stream().filter(s -> s.fate() == Fate.LIVING).count();
-                LOG.info("Annal seats from {}: {} regions, {} living, {} roads", p, seats.byRegion.size(), living, seats.roads.size());
+                Log.IT.info("Annal seats from {}: {} regions, {} living, {} roads", p, seats.byRegion.size(), living, seats.roads.size());
                 return;
             } catch (IOException | IllegalArgumentException e) {
-                LOG.error("Annal seats in {} could not be read; settlements place without history", p, e);
+                Log.IT.error("Annal seats in {} could not be read; settlements place without history", p, e);
             }
         }
-        LOG.info("No Annal seats for seed {} (looked in {}); settlements place without history", seed, tried);
+        Log.IT.info("No Annal seats for seed {} (looked in {}); settlements place without history", seed, tried);
         unload();
     }
 
