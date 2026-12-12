@@ -25,6 +25,7 @@ public final class HbmClient {
         modBus.addListener(HbmClient::fluids);
         modBus.addListener(HbmClient::bucketTints);
         modBus.addListener(HbmClient::renderers);
+        StrikeSky.init();   // the sky after a strike (#3412)
     }
 
     private static void fluids(RegisterClientExtensionsEvent e) {

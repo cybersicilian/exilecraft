@@ -90,6 +90,7 @@ public final class NukeRegistry {
         ENTITIES.register(modBus);
         modBus.addListener(NukeRegistry::tab);
         Craters.init();
+        StrikeGlow.init(modBus);   // the sky tint past the cloud's tracking range (#3412)
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent e) {

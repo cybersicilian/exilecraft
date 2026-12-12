@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
  * The mushroom cloud (#3400; NTM's {@code EntityNukeTorex} idea, plan § 2.2 "Clients"): one entity, no model, drawn
  * by the client as particles on a budget. A stem rises to two crater radii over the first quarter of its life, a cap
  * rolls out at the top, and a ground ring spreads at the base. The budget falls with the viewer's distance (a level of
- * detail), and past the entity's tracking range a client sees only the flash the device sent ({@link NukeDevice}).
+ * detail), and past the entity's tracking range a client sees the flash and the sky tint the device sent ({@link NukeDevice}, {@link StrikeGlow}).
  * Not saved: a restart ends the cloud, not the crater.
  */
 public final class MushroomCloud extends Entity {

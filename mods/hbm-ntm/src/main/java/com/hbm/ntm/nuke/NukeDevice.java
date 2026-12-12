@@ -32,7 +32,7 @@ public final class NukeDevice extends BlockEntity {
     /** Ticks between siren wails. */
     static final int SIREN_EVERY = 40;
     /** How far the flash is seen, in blocks. */
-    static final int FLASH_REACH = 1024;
+    public static final int FLASH_REACH = 1024;
 
     private boolean loaded;
     /** Ticks left; -1 while not armed. */
@@ -124,6 +124,7 @@ public final class NukeDevice extends BlockEntity {
             if (p.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()) > reach2) continue;
             level.sendParticles(p, ParticleTypes.FLASH, true, pos.getX() + 0.5, pos.getY() + r, pos.getZ() + 0.5, 1, 0, 0, 0, 0);
             p.playNotifySound(SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 4f, 0.4f);
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new StrikeGlow(pos.getX(), pos.getZ(), r));   // the sky tint (#3412)
         }
         return true;
     }
