@@ -1,7 +1,5 @@
 {
   "_comment": "Perk nodes with no verb yet, and why (#98). Keys: a node (skill.node), a branch (skill/branch) or a whole skill; the first that names a node wins. tools/skills/check_perks.py fails on a node that neither acts nor is named here, and on a node named here that already acts. Delete an entry when its verb lands.",
-  "agility.ledge_catch": "ParCool's hang_on already catches ledges from Agility 1; a catch while falling past one is new client movement (#1818)",
-  "agility.windrunner": "the pack has no air dash: ParCool's dodge is off for Monster Expansion's roll (#1818)",
   "agility/climber": "climbing ropes, chimneys and stone faces is client movement ParCool doesn't offer: a climb mixin, with the perk sent in AgilitySync.perks (#1818)",
   "agility/acrobat": "rolls and dodges are Monster Expansion's roll; these hook exile-compat's OneDodge (#1818)",
   "artisan.off_the_bench": "townsfolk don't yet watch a station or bid on a finished piece (#2233)",
@@ -173,8 +171,6 @@
   "gunsmithing.coated_rounds": "arrow coatings don't apply to NTGL rounds; needs a round coating recipe and an on-hit read in NtglGuns.perShot (#1819)",
   "gunsmithing.resonant_rounds": "no Resonance machine recipe charges rounds with a spell card; needs that recipe and an impact cast (#1819)",
   "hats": "no verb yet; the odd-jobs area's follow-up (#1821)",
-  "helm.ice_run": "boat steering is worked out on the steering player's client, so the perk must be read there: a Boat mixin on its turn damping plus the perk synced to the client (#2421)",
-  "helm.hard_about": "needs a ship mod's steering: an on-the-spot turn is that mod's controls, not a vanilla boat's (#2421)",
   "highway_robbery": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "history": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "hitchhiking": "no verb yet; the odd-jobs area's follow-up (#1821)",
@@ -269,16 +265,5 @@
   "warding.triage": "limb health syncs only to its own player; needs party-member limb sync and a through-wall client overlay (#2421)",
   "waste_management": "no verb yet; the odd-jobs area's follow-up (#1821)",
   "watchkeeping": "no verb yet; the odd-jobs area's follow-up (#1821)",
-  "werewolf": "no verb yet; the odd-jobs area's follow-up (#1821)",
-  "emberskin.hot_hands": "a lit log or a pot on a fire isn't a thing to lift: needs the campfire take-off verb in fire/ (#1837)",
-  "grounding.jump_start": "machines keep no stopped state Core can read across Create, IE and the power mods; needs a shared machine-run hook (#1837)",
-  "antivenom.milking": "the pack has no venom item; needs a venom drop for venomous beasts (bestiary) first (#1837)",
-  "corrosion.etch": "no acid vial item or acids tag yet; with one, it removes the lock through lockpick/Locks.remove (#1837)",
-  "spellshock.hold_the_thought": "Iron's Spells' cast break on damage isn't hooked by compat/irons yet (#1837)",
-  "spellshock.return_to_sender": "a spell bolt's near miss needs a spell-projectile tag and an impact hook (#1837)",
-  "deep_breaths.smoke_sight": "seeing through smoke is client rendering (fog and smoke particles) (#1837)",
-  "deep_breaths.fan_it_out": "smoke and gas aren't blocks or entities a swing can move; needs a gas cloud to push (#1837)",
-  "jumping.ledge_vault": "ParCool's vault already opens from Agility's Vault; one perk per action until Ian rules (#3334)",
-  "jumping.wall_kick": "ParCool's wall jump already opens from Agility's Kick Off; one perk per action until Ian rules (#3334)",
-  "sprinting.corner": "turning without losing a sprint is client movement ParCool doesn't offer (#1837)"
+  "werewolf": "no verb yet; the odd-jobs area's follow-up (#1821)"
 }

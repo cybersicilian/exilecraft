@@ -41,4 +41,16 @@ public final class OddJobsWaveGameTest {
                 "Stone should not count as a terminal");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void affinityAndHelmHelpers(GameTestHelper h) {
+        h.assertFalse(SkinPerks.isAcid(new ItemStack(Items.WATER_BUCKET)), "Water bucket must not count as acid");
+        var boat = new net.minecraft.world.entity.vehicle.Boat(h.getLevel(), 0, 0, 0);
+        boat.setYRot(90F);
+        boat.setDeltaMovement(0, 0, 0.5);
+        HelmPerks.carveIce(boat);
+        h.assertTrue(boat.getDeltaMovement().x < -0.45 && Math.abs(boat.getDeltaMovement().z) < 0.05,
+                "Ice Run should align boat velocity along facing vector");
+        h.succeed();
+    }
 }
