@@ -68,6 +68,7 @@ public final class Greenhouses {
      * server decides).
      */
     public static boolean shelters(Level level, BlockPos pos) {
-        return outOfSeason(level, pos) || GrowRooms.greenhouse(level, pos);
+        return outOfSeason(level, pos) || GrowRooms.greenhouse(level, pos)
+                || (level instanceof ServerLevel sl && com.cybersicilian.exile_core.skills.FarmPerks.smudgePotNear(sl, pos));
     }
 }
