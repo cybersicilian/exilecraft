@@ -261,7 +261,7 @@
    "prompts": [
     "tools/textures/block_drafts/vehicle_parts_prompt.txt"
    ],
-   "after": "the variants must be registered first (#958), and railways/bellsandwhistles textures need a home in the tree before block_faces.py can write them"
+   "after": "the variants must be registered first (#958); railways and bellsandwhistles textures go into Core's mod_look top pack"
   },
   {
    "id": "block-era-sheets",
@@ -280,7 +280,7 @@
     "tools/textures/block_drafts/era_foundry_prompt.txt",
     "tools/textures/block_drafts/era_star_prompt.txt"
    ],
-   "after": "look_check.py still to write (no quota)"
+   "after": "tools/multiblocks/look_check.py --check passes once every formed model draws from its era's sheet (today it lists the trip-hammer forge's vanilla textures and the windmill's missing act)"
   },
   {
    "id": "reach-cannon-frame",
@@ -344,7 +344,7 @@
    "prompts": [
     "tools/textures/block_drafts/coal_burner_prompt.txt"
    ],
-   "after": "confirm Create's blaze burner texture paths from its jar and give them a home (a resource pack under the tree) before binding"
+   "after": "confirm Create's blaze burner texture paths from its jar; block_faces.py writes them into Core's mod_look top pack"
   },
   {
    "id": "royal-chamber",

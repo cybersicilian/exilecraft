@@ -203,6 +203,9 @@ public final class ExileCore {
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "one_name", "Exile: one name, one thing");
         // Ores drawn as their minerals (2026-12-09): one overlay per ore over every host rock (tools/textures/ore_models.py).
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "ore_look", "Exile: ores drawn as their minerals");
+        // Other mods' blocks in the pack's look (#917, #958): textures block_faces.py writes for Create, Steam 'n' Rails
+        // and Bells & Whistles, so they win over those mods' own whatever the load order.
+        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "mod_look", "Exile: other mods' blocks in the pack's look");
         com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
 
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);

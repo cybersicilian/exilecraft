@@ -35,14 +35,21 @@ def drawn() -> set[str]:
         name for s in layered.values() for cell in s["cells"].values() for e in cell for name in e["textures"]}
 
 
+MOD_LOOK = ROOT / "mods/exile-core/src/main/resources/resourcepacks/mod_look/assets"  # Core's top pack for other mods
+
+
 def path(name: str) -> Path:
-    """A texture's file, in whichever mod's resources hold it."""
+    """A texture's file, in whichever mod's resources (or Core's top packs) hold it."""
     ns, rest = name.split(":")
     found = [p for tree in ("src", "common/src") for p in
              ROOT.glob(f"mods/*/{tree}/main/resources/assets/{ns}/textures/{rest}.png")]
+    if not found:
+        found = list(ROOT.glob(f"mods/exile-core/src/main/resources/resourcepacks/*/assets/{ns}/textures/{rest}.png"))
     if not found:  # a new texture goes to the one mod whose resources hold its namespace
         found = [p / f"textures/{rest}.png" for tree in ("src", "common/src") for p in
                  ROOT.glob(f"mods/*/{tree}/main/resources/assets/{ns}")]
+    if not found:  # another mod's texture (Create, Steam 'n' Rails, Bells & Whistles) goes in Core's mod_look pack
+        found = [MOD_LOOK / ns / f"textures/{rest}.png"]
     if len(found) != 1:
         raise SystemExit(f"{name}: {len(found)} files")
     return found[0]
