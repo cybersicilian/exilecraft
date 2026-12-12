@@ -252,4 +252,24 @@ class IslandShapeTest {
             }
         }
     }
+
+    /** #3393: gnarled root tendrils hang under the islands' rock bellies, bounded inside HANG. */
+    @Test
+    void rootTendrilsHangWithinBoxUnderIslands() {
+        for (long seed : SEEDS) {
+            IslandShape s = new IslandShape(seed, 24, 18);
+            int e = s.extent(), under = 0, tendrils = 0;
+            for (int x = -e; x <= e; x++) {
+                for (int z = -e; z <= e; z++) {
+                    if (!s.inside(x, z)) continue;
+                    if (s.bottom(x, z) >= 3) under++;
+                    int len = s.rootTendril(x, z);
+                    assertTrue(len >= 0 && len <= IslandShape.HANG, "seed " + seed + ": tendril " + len);
+                    if (len > 0) tendrils++;
+                }
+            }
+            assertTrue(tendrils > 0, "seed " + seed + ": some hanging root tendrils");
+            assertTrue(tendrils < under / 2, "seed " + seed + ": " + tendrils + " of " + under + " is too dense");
+        }
+    }
 }

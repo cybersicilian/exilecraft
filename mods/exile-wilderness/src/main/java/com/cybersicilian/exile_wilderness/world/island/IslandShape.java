@@ -267,6 +267,15 @@ public final class IslandShape {
         return hash(dx, dz, 16) < 0.45;
     }
 
+    /**
+     * Length of a gnarled hanging-root tendril under an island's rock belly (#3393), 0 for none, at most
+     * {@link #HANG} so it stays inside {@link #maxBelow()}. Clustered in loose curtains near the rim and lobes.
+     */
+    public int rootTendril(int dx, int dz) {
+        if (bottom(dx, dz) < 3) return 0;
+        return noise(dx, dz, 3.5, 29) > 0.66 && hash(dx, dz, 30) < 0.35 ? 2 + (int) (hash(dx, dz, 31) * 4) : 0;
+    }
+
     /** Length of a glow berry vine under a column of the hanging rock (not the rim), 0 for none. */
     public int glowVine(int dx, int dz) {
         return hash(dx, dz, 17) < 0.008 && bottom(dx, dz) >= 8 ? 2 + (int) (hash(dx, dz, 18) * 6) : 0;

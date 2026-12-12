@@ -124,26 +124,37 @@ public final class SkyIslandPiece extends StructurePiece {
             }
         }
         int under = c.getY() - below - 1;
-        if (-below <= rock && shape.glowVine(dx, dz) == 0 && shape.starmoss(dx, dz)) {
+        boolean hasStarmoss = -below <= rock && shape.glowVine(dx, dz) == 0 && shape.starmoss(dx, dz);
+        if (hasStarmoss) {
             put(level, box, at.set(c.getX() + dx, under, c.getZ() + dz), STARMOSS.get());
         }
-        if (!p.overgrown()) {
-            return;
-        }
         if (-below > rock) {
-            if (shape.roots(dx, dz)) {
+            if (shape.roots(dx, dz) && (p.overgrown() || shape.hash(dx, dz, 32) < 0.45)) {
                 put(level, box, at.set(c.getX() + dx, under, c.getZ() + dz), ROOTS);
             }
             return;
         }
+        if (!p.overgrown()) {
+            return;
+        }
         int length = shape.glowVine(dx, dz);
-        for (int i = 0; i < length; i++) {
-            boolean berries = shape.hash(dx * 31 + i, dz, 22) < 0.35;
-            BlockState s = i == length - 1
-                    ? Blocks.CAVE_VINES.defaultBlockState().setValue(BlockStateProperties.AGE_25, 25)
-                            .setValue(BlockStateProperties.BERRIES, berries)
-                    : Blocks.CAVE_VINES_PLANT.defaultBlockState().setValue(BlockStateProperties.BERRIES, berries);
-            put(level, box, at.set(c.getX() + dx, under - i, c.getZ() + dz), s);
+        if (length > 0) {
+            for (int i = 0; i < length; i++) {
+                boolean berries = shape.hash(dx * 31 + i, dz, 22) < 0.35;
+                BlockState s = i == length - 1
+                        ? Blocks.CAVE_VINES.defaultBlockState().setValue(BlockStateProperties.AGE_25, 25)
+                                .setValue(BlockStateProperties.BERRIES, berries)
+                        : Blocks.CAVE_VINES_PLANT.defaultBlockState().setValue(BlockStateProperties.BERRIES, berries);
+                put(level, box, at.set(c.getX() + dx, under - i, c.getZ() + dz), s);
+            }
+            return;
+        }
+        if (!hasStarmoss) {
+            int tendril = shape.rootTendril(dx, dz);
+            for (int i = 0; i < tendril; i++) {
+                BlockState s = i == tendril - 1 ? ROOTS : Blocks.MANGROVE_ROOTS.defaultBlockState();
+                put(level, box, at.set(c.getX() + dx, under - i, c.getZ() + dz), s);
+            }
         }
     }
 

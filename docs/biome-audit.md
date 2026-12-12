@@ -80,11 +80,11 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 | `exile_wilderness:rime_caves` | Cave | strong | thin | some | Keep: rime floor and ceiling. Snow drift added. |
 | `exile_wilderness:selenite_caves` | Cave | strong | thin | some | Keep: selenite. Crystal light added. |
 | `exile_wilderness:core` | The Core | thin | thin | some | Thin: layer seams only. Owned by the globe work (docs/globe.md); ash added. |
-| `exile_wilderness:welkin` | The Welkin | thin | some | some | Bland: bare islands. Owed: the Welkin's own flora (#3393). Cloud wisps added. |
-| `exile_wilderness:sky_isle` | The Welkin | thin | strong | some | Bland: meadow flowers only. Owed with #3393. Cloud wisps added. |
-| `exile_wilderness:bloom_isle` | The Welkin | thin | some | some | Was bland. Now flower drifts and falling petals. |
-| `exile_wilderness:gale_isle` | The Welkin | thin | some | some | Was bland. Now wind-scoured calcite boulders and wisps. |
-| `exile_wilderness:sky_fen` | The Welkin | thin | some | some | Was bland. Now moss-rimmed pools on the islands. |
+| `exile_wilderness:welkin` | The Welkin | some | some | some | Wild cloudcotton, wind-bent krummholz sky trees draped in starmoss (#3393), and cloud wisps. |
+| `exile_wilderness:sky_isle` | The Welkin | strong | strong | some | Wind-bent Welkin sky trees, wild cloudcotton/sunmelon, hanging under-island root tendrils (#3393), and cloud wisps. |
+| `exile_wilderness:bloom_isle` | The Welkin | strong | some | some | Flower drifts, falling petals, blossoming Welkin trees draped in starmoss, and wild sunmelon/cloudcotton (#3393). |
+| `exile_wilderness:gale_isle` | The Welkin | some | some | some | Wind-scoured calcite boulders, wild stormbloom/cloudcotton drifts, rim root wisps (#3393), and cloud wisps. |
+| `exile_wilderness:sky_fen` | The Welkin | strong | some | some | Moss-rimmed pools, gnarled Welkin fen trees draped in hanging roots/starmoss, and wild cloudcotton tussocks (#3393). |
 | `exile_scp:the_quiet` | Exile SCP | some | some | some | Not audited in depth: its own lane. |
 | `terramity:scorched_caves` | Terramity port | strong | some | some | Keep: igneostone and deltas. |
 
