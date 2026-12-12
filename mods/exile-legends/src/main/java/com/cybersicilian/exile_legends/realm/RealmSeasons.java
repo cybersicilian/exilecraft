@@ -153,6 +153,7 @@ final class RealmSeasons {
         List<Prehistory.Line> lines = teller.tell(new SimService.Past(s.turn(), s.events()));
         data.titles(teller.titles());
         data.cards(teller.cards());
+        data.profiles(teller.profiles());
         String overworld = Level.OVERWORLD.location().toString();
         int sea = server.overworld().getSeaLevel();
         for (Prehistory.Line l : lines) {

@@ -46,6 +46,7 @@ public final class ArtefactPlans implements PlanSource {
         ToolPlans.register(INSTANCE);
         Artefacts.finisher(ArtefactPlans::finishFound);
         Artefacts.store(new PersistentStore());
+        ArtifactAdapter.register();
     }
 
     @Override

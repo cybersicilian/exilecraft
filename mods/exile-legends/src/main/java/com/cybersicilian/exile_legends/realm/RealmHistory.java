@@ -115,6 +115,7 @@ final class RealmHistory {
         data.make(new RealmData.Made(survey, records.sites(), SiteAccounts.of(world, names, atSites(told))));
         data.titles(teller.titles());
         data.cards(teller.cards());
+        data.profiles(teller.profiles());
         RealmLore.flesh(server, spec, world, names, ages.get(), survey);   // story facts, off the server thread (#1658)
         ExileLegends.LOG.info("The world's history: {} lands, {} seasons, {} lines in the Chronicle, {} sites", survey.lands().size(),
                 spec.turns(), told.size(), records.sites().size());

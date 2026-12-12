@@ -1,6 +1,11 @@
 package com.cybersicilian.exile_legends.realm;
 
+import com.cybersicilian.exile.rules.Scaling;
+import com.cybersicilian.exile.rules.artifact.AccessoryAffix;
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile.rules.artifact.ArtifactForm;
+import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
+import com.cybersicilian.exile.rules.artifact.Part;
 import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.codec.Tree;
 import com.cybersicilian.exile.rules.realm.model.Site;
@@ -58,6 +63,8 @@ public final class RealmData extends SavedData {
     private final Map<Integer, String> titles = new HashMap<>();
     /** The heirlooms' cards (Annals#cards, #1425): trait, history and art, for what a found heirloom carries. */
     private final Map<Integer, ArtifactCard> cards = new HashMap<>();
+    /** The heirlooms' runtime stats profiles (Annals#profiles, #3287): form, materials, slots, affixes, regalia verb. */
+    private final Map<Integer, ArtifactProfile> profiles = new HashMap<>();
 
     static RealmData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(RealmData::new, RealmData::load, null), NAME);
@@ -113,6 +120,14 @@ public final class RealmData extends SavedData {
         if (changed) setDirty();
     }
 
+    /** Learns the teller's runtime stats profiles (#3287); one told again replaces the one kept. */
+    void profiles(Map<Integer, ArtifactProfile> told) {
+        boolean changed = false;
+        for (Map.Entry<Integer, ArtifactProfile> e : told.entrySet())
+            changed |= !e.getValue().equals(profiles.put(e.getKey(), e.getValue()));
+        if (changed) setDirty();
+    }
+
     List<Hamlet> hamlets() {
         return List.copyOf(hamlets);
     }
@@ -147,6 +162,11 @@ public final class RealmData extends SavedData {
         return Optional.ofNullable(d.cards.get(artifact)).map(c -> c.titled(d.titles.get(artifact)));
     }
 
+    /** An heirloom's generated runtime stats profile (#3287), by its artifact id; empty if untold. */
+    public static Optional<ArtifactProfile> heirloomProfile(MinecraftServer server, int artifact) {
+        return Optional.ofNullable(get(server).profiles.get(artifact));
+    }
+
     /** A ledger site's account (its name, dead, fall and Chronicle lines), by site id; empty when untold (#3278). */
     public static Optional<SiteAccount> siteAccount(MinecraftServer server, int site) {
         return get(server).made.flatMap(m -> m.accounts().stream().filter(a -> a.site() == site).findFirst());
@@ -176,6 +196,9 @@ public final class RealmData extends SavedData {
             carded.put(Integer.toString(id), t);
         });
         tag.put("cards", carded);
+        CompoundTag profiled = new CompoundTag();
+        profiles.forEach((id, p) -> profiled.put(Integer.toString(id), saveProfile(p)));
+        tag.put("profiles", profiled);
         return tag;
     }
 
@@ -189,6 +212,10 @@ public final class RealmData extends SavedData {
             CompoundTag t = carded.getCompound(id);
             d.cards.put(Integer.parseInt(id), new ArtifactCard(t.getString("title"), t.getString("trait"),
                     linesOf(t.getList("history", Tag.TAG_STRING)), linesOf(t.getList("art", Tag.TAG_STRING))));
+        }
+        CompoundTag profiled = tag.getCompound("profiles");
+        for (String id : profiled.getAllKeys()) {
+            loadProfile(profiled.getCompound(id)).ifPresent(p -> d.profiles.put(Integer.parseInt(id), p));
         }
         ListTag planned = tag.getList("hamlets", Tag.TAG_INT_ARRAY);
         for (int i = 0; i < planned.size(); i++) {
@@ -211,6 +238,65 @@ public final class RealmData extends SavedData {
             }
         }
         return d;
+    }
+
+    private static CompoundTag saveProfile(ArtifactProfile p) {
+        CompoundTag t = new CompoundTag();
+        t.putString("form", p.form().name());
+        t.putInt("act", p.act());
+        t.putInt("level", p.level());
+        t.putString("rarity", p.rarity().name());
+        t.putString("trait_id", p.traitId());
+        t.putString("trait_mat", p.traitMaterial());
+        t.putString("trait_text", p.traitText());
+        t.putInt("slots", p.modifierSlots());
+        p.regaliaVerb().ifPresent(v -> t.putString("verb", v));
+        ListTag parts = new ListTag();
+        for (ArtifactProfile.PartSpec ps : p.parts()) {
+            CompoundTag pt = new CompoundTag();
+            pt.putString("part", ps.part().name());
+            pt.putString("mat", ps.materialId());
+            parts.add(pt);
+        }
+        t.put("parts", parts);
+        ListTag affixes = new ListTag();
+        for (ArtifactProfile.AffixSpec as : p.affixes()) {
+            CompoundTag at = new CompoundTag();
+            at.putString("affix", as.affix().name());
+            at.putString("tier", as.tier().name());
+            affixes.add(at);
+        }
+        t.put("affixes", affixes);
+        return t;
+    }
+
+    private static Optional<ArtifactProfile> loadProfile(CompoundTag t) {
+        try {
+            ArtifactForm form = ArtifactForm.valueOf(t.getString("form"));
+            Scaling.Rarity rarity = Scaling.Rarity.valueOf(t.getString("rarity"));
+            List<ArtifactProfile.PartSpec> parts = new ArrayList<>();
+            ListTag pList = t.getList("parts", Tag.TAG_COMPOUND);
+            for (int i = 0; i < pList.size(); i++) {
+                CompoundTag pt = pList.getCompound(i);
+                parts.add(new ArtifactProfile.PartSpec(Part.valueOf(pt.getString("part")), pt.getString("mat")));
+            }
+            List<ArtifactProfile.AffixSpec> affixes = new ArrayList<>();
+            ListTag aList = t.getList("affixes", Tag.TAG_COMPOUND);
+            for (int i = 0; i < aList.size(); i++) {
+                CompoundTag at = aList.getCompound(i);
+                affixes.add(new ArtifactProfile.AffixSpec(
+                        AccessoryAffix.valueOf(at.getString("affix")), Scaling.Rarity.valueOf(at.getString("tier"))));
+            }
+            Optional<String> verb = t.contains("verb", Tag.TAG_STRING) && !t.getString("verb").isBlank()
+                    ? Optional.of(t.getString("verb")) : Optional.empty();
+            return Optional.of(new ArtifactProfile(
+                    form, t.getInt("act"), t.getInt("level"), rarity,
+                    t.getString("trait_id"), t.getString("trait_mat"), t.getString("trait_text"),
+                    parts, t.getInt("slots"), affixes, verb));
+        } catch (IllegalArgumentException ex) {
+            ExileLegends.LOG.warn("Skipping malformed heirloom profile in RealmData: {}", ex.getMessage());
+            return Optional.empty();
+        }
     }
 
     private static ListTag tagOf(List<String> lines) {

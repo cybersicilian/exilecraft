@@ -54,6 +54,8 @@ public final class ExileTinkers {
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs::registerModifiers);   // Artefact born verbs (#2585)
         com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs.register();
+        modBus.addListener(com.cybersicilian.exile_tinkers.artefact.ArtifactTraitModifiers::registerModifiers);   // generated artifact traits (#3287)
+        com.cybersicilian.exile_tinkers.artefact.ArtifactTraitModifiers.register();
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);

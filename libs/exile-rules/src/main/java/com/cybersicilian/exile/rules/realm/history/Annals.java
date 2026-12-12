@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.realm.history;
 
 import com.cybersicilian.exile.rules.realm.TurnConfig;
 import com.cybersicilian.exile.rules.artifact.ArtifactCard;
+import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.artifact.ArtifactRequest;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
@@ -44,6 +45,8 @@ public final class Annals {
     private final Map<Integer, String> heirlooms = new HashMap<>();
     /** Each heirloom as its making and subsequent moves generated it (#1425, #3278), its title as {@link #heirlooms} has it. */
     private final Map<Integer, ArtifactCard> cards = new HashMap<>();
+    /** Each heirloom's generated runtime stats profile (#3287), keyed by realm artifact id. */
+    private final Map<Integer, ArtifactProfile> profiles = new HashMap<>();
     private final Map<Integer, HeirloomRecord> heirloomRecords = new HashMap<>();
     private final Map<Integer, HouseId> keepers = new HashMap<>();
     private final Map<Integer, String> beasts = new HashMap<>();
@@ -87,6 +90,11 @@ public final class Annals {
         Map<Integer, ArtifactCard> out = new HashMap<>();
         cards.forEach((id, c) -> out.put(id, c.titled(heirlooms.get(id))));
         return out;
+    }
+
+    /** The heirlooms' generated runtime stats profiles (#3287), by artifact id, for what a find turns into. */
+    public Map<Integer, ArtifactProfile> profiles() {
+        return Map.copyOf(profiles);
     }
 
     /**
@@ -151,6 +159,7 @@ public final class Annals {
         heirloomRecords.put(a.id().v(), rec);
         var generated = life.isEmpty() ? titled : Heirlooms.generate(a, c.seed(), makerName, houseName, madeYear, life);
         cards.put(a.id().v(), ArtifactCard.of(generated).titled(titled.title()));
+        profiles.put(a.id().v(), ArtifactProfile.of(generated));
     }
 
     /** Names a holding by its people's word for its rank and its first land (a higher title keeps its de jure land). */
@@ -412,6 +421,7 @@ public final class Annals {
         rec.life().add(new ArtifactRequest.LifeEvent(deed, year, who, place));
         var updated = Heirlooms.generate(rec.artifact(), c.seed(), rec.maker(), rec.house(), rec.madeYear(), rec.life());
         cards.put(m.artifact().v(), ArtifactCard.of(updated).titled(heirlooms.get(m.artifact().v())));
+        profiles.put(m.artifact().v(), ArtifactProfile.of(updated));
     }
 
     private void learn(RealmEvent e) {
