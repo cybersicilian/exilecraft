@@ -481,6 +481,22 @@
         }
       ]
     },
+    "starwake": {
+      "pillar": "explore",
+      "parent": "dragon_falls",
+      "frame": "goal",
+      "required": false,
+      "icon": "exile_frontier:starwake_crust",
+      "title": "The Starwake",
+      "description": "With the Seal broken, fresh Second Starfall craters bleed alien matter across the land. It overtakes the Dissonance where they meet; a Harmonizer or bellbronze edging holds it back.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:starwake_loam|exile_frontier:starwake_crust|exile_frontier:starwake_slate|exile_frontier:starwake_tendril",
+          "say": "Gather Starwake matter"
+        }
+      ]
+    },
     "condenser": {
       "pillar": "make",
       "parent": "network",

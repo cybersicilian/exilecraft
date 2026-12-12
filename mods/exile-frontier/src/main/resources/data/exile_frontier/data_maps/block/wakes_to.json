@@ -1,0 +1,48 @@
+{
+  "_comment": "What healthy and Dissonance ground turns into where the Starwake touches it (#2288; StarwakeSpread, StarwakeCrater). Natural soil, stone and every Dissonance ground block — never a built block. Starwake blocks are absent from sours_to.json, so the Starwake strictly beats the Dissonance on contact.",
+  "values": {
+    "minecraft:grass_block": "exile_frontier:starwake_crust",
+    "minecraft:dirt": "exile_frontier:starwake_loam",
+    "minecraft:coarse_dirt": "exile_frontier:starwake_loam",
+    "minecraft:podzol": "exile_frontier:starwake_crust",
+    "minecraft:rooted_dirt": "exile_frontier:starwake_loam",
+    "minecraft:mycelium": "exile_frontier:starwake_crust",
+    "minecraft:moss_block": "exile_frontier:starwake_crust",
+    "minecraft:mud": "exile_frontier:starwake_loam",
+    "minecraft:farmland": "exile_frontier:starwake_loam",
+    "minecraft:dirt_path": "exile_frontier:starwake_loam",
+    "minecraft:sand": "exile_frontier:starwake_loam",
+    "minecraft:red_sand": "exile_frontier:starwake_loam",
+    "minecraft:stone": "exile_frontier:starwake_slate",
+    "minecraft:deepslate": "exile_frontier:starwake_slate",
+    "minecraft:granite": "exile_frontier:starwake_slate",
+    "minecraft:diorite": "exile_frontier:starwake_slate",
+    "minecraft:andesite": "exile_frontier:starwake_slate",
+    "minecraft:tuff": "exile_frontier:starwake_slate",
+    "minecraft:calcite": "exile_frontier:starwake_slate",
+    "minecraft:smooth_basalt": "exile_frontier:starwake_slate",
+    "minecraft:cobblestone": "exile_frontier:starwake_slate",
+    "minecraft:mossy_cobblestone": "exile_frontier:starwake_slate",
+    "minecraft:gravel": "exile_frontier:starwake_slate",
+    "minecraft:sandstone": "exile_frontier:starwake_slate",
+    "minecraft:red_sandstone": "exile_frontier:starwake_slate",
+    "minecraft:end_stone": "exile_frontier:starwake_slate",
+    "exile_frontier:sour_turf": "exile_frontier:starwake_crust",
+    "exile_frontier:sour_soil": "exile_frontier:starwake_loam",
+    "exile_frontier:sour_stone": "exile_frontier:starwake_slate",
+    "exile_frontier:sour_shardglass": "exile_frontier:starwake_slate",
+    "exile_frontier:shardglass_cluster": "exile_frontier:starwake_tendril",
+    "create:limestone": {
+      "value": "exile_frontier:starwake_slate",
+      "required": false
+    },
+    "quark:shale": {
+      "value": "exile_frontier:starwake_slate",
+      "required": false
+    },
+    "bloomingnature:cragstone": {
+      "value": "exile_frontier:starwake_slate",
+      "required": false
+    }
+  }
+}
