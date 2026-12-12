@@ -112,12 +112,22 @@ public final class LivestockGenetics {
      * random alleles from a crocus draught. Recorded on {@code young}; returns the genome.
      */
     public static Optional<Genome> bred(ServerLevel level, Entity mother, Entity father, Entity young, int extra) {
+        return bred(level, mother, father, young, extra, null);
+    }
+
+    /**
+     * As {@link #bred(ServerLevel, Entity, Entity, Entity, int)}, applying Stockbreeder perks
+     * ({@link LivestockPerks}) when {@code breeder} bred the pair by hand.
+     */
+    public static Optional<Genome> bred(ServerLevel level, Entity mother, Entity father, Entity young, int extra,
+                                        @javax.annotation.Nullable net.minecraft.world.entity.player.Player breeder) {
         Optional<GeneSet> set = set(level.registryAccess());
         if (set.isEmpty() || !bred(young)) return Optional.empty();
         Optional<Genome> m = genome(level, mother), f = genome(level, father);
         if (m.isEmpty() || f.isEmpty()) return Optional.empty();
         Genome cross = Breeding.offspring(set.get(), m.get(), f.get(), CropGenetics.random(level.random));
         Genome child = mutate(set.get(), new Genome(species(young), cross.genes(), cross.line(), cross.locked()), extra, level);
+        child = LivestockPerks.applyBreeding(level, breeder, set.get(), mother, m.get(), father, f.get(), young, child);
         put(young, child);
         return Optional.of(child);
     }
@@ -162,7 +172,7 @@ public final class LivestockGenetics {
         Mob a = e.getParentA(), b = e.getParentB();
         if (child == null || a == null || b == null || !(a.level() instanceof ServerLevel level)) return;
         int extra = child.getPersistentData().getInt(ReagentDraughts.EXTRA_MUTATIONS);
-        Optional<Genome> young = bred(level, a, b, child, extra);
+        Optional<Genome> young = bred(level, a, b, child, extra, e.getCausedByPlayer());
         long now = level.getGameTime();
         THIS_TICK.removeIf(r -> r.tick() != now);
         if (young.isPresent()) THIS_TICK.add(new Birth(level.dimension(), now, a.blockPosition(), a.getUUID(), b.getUUID(), extra));
@@ -174,7 +184,7 @@ public final class LivestockGenetics {
         if (twin == null) return;
         twin.setBaby(true);
         twin.moveTo(a.getX(), a.getY(), a.getZ(), 0.0F, 0.0F);
-        bred(level, a, b, twin, extra);   // its own draw from the same parents, recorded before it joins
+        bred(level, a, b, twin, extra, e.getCausedByPlayer());   // its own draw from the same parents, recorded before it joins
         level.addFreshEntityWithPassengers(twin);
     }
 
@@ -187,7 +197,8 @@ public final class LivestockGenetics {
         Optional<GeneSet> set = set(level.registryAccess());
         Optional<Genome> g = stored(e.getEntity());
         if (set.isEmpty() || g.isEmpty()) return;
-        double yield = set.get().stat(g.get(), YIELD) * LivestockTraits.climate(level, e.getEntity().blockPosition(), set.get(), g.get());
+        double yield = set.get().stat(g.get(), YIELD)
+                * LivestockTraits.climate(level, e.getEntity(), set.get(), g.get());
         if (Math.abs(yield - 1) < 1e-6) return;
         List<ItemEntity> drops = List.copyOf(e.getDrops());
         for (ItemEntity drop : drops) {

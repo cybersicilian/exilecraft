@@ -300,6 +300,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.FarmPerks.init();   // Farming: Shake the Tree, Tree Sense (#2421)
         com.cybersicilian.exile_core.skills.ForagePerks.init();     // Foraging: Poultice, Off the Land (#2421)
         com.cybersicilian.exile_core.skills.HusbandryPerks.init();  // Husbandry: Rotational Grazing, Pollination Routes (#2421)
+        com.cybersicilian.exile_core.skills.TradePerks.init();      // Trade: Sharp Eye fair-price tooltip (#1818)
+        com.cybersicilian.exile_core.skills.HuntingPerks.init();    // Hunting: Trophy Score inspection (#1818)
         com.cybersicilian.exile_core.skills.FightSync.init(modBus);   // client-side fight perks: Arc Shot, Quick Draw, Field of Fire (#2421)
         com.cybersicilian.exile_core.reading.ReadingPerks.init(modBus);   // Reading: Bookmark, Read Aloud, Squint, Fine Hand (#2421)
         com.cybersicilian.exile_core.skills.PerkHooks.init();   // make and odd-jobs perk verbs (#1819, #1821)

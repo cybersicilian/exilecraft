@@ -152,8 +152,11 @@ public final class SoilFertility {
     public static void onPost(CropGrowEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         BlockPos soil = soilUnder(level, e.getPos());
-        if (soil != null) grow(level, soil, SoilTable.INSTANCE.demand(e.getOriginalState()),
-                SoilTable.INSTANCE.gives(e.getOriginalState()));
+        if (soil != null) {
+            SoilNutrients gives = com.cybersicilian.exile_core.skills.FarmPerks.coverCropNitrogen(
+                    level, e.getPos(), e.getOriginalState(), SoilTable.INSTANCE.gives(e.getOriginalState()));
+            grow(level, soil, SoilTable.INSTANCE.demand(e.getOriginalState()), gives);
+        }
     }
 
     /**

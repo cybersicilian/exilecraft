@@ -41,7 +41,8 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             NavigationPerks.STAR_BEARING, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
             Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING,
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
-            com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG);
+            com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,
+            TradePerks.SHARP_EYE, HuntingPerks.TROPHY_SCORE);
 
     public static final Type<FightSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fight_perks"));
     public static final StreamCodec<FriendlyByteBuf, FightSync> CODEC = StreamCodec.composite(

@@ -286,8 +286,11 @@ public final class CounterTrade {
         for (int i = 0; i < counter.getContainerSize(); i++) {
             credit += ShopValues.quote(p, m, counter.getItem(i)).map(ShopValues.Quote::copper).orElse(0L);
         }
-        if (!ShopPrice.affordable(offer, p.getInventory(), Purse.balance(p) + credit)) return false;
-        dealt(p, m, () -> sellCounter(p, m));
+        long boosted = com.cybersicilian.exile_core.skills.TradePerks.barterCredit(p, credit);
+        if (!ShopPrice.affordable(offer, p.getInventory(), Purse.balance(p) + boosted)) return false;
+        long sold = dealt(p, m, () -> sellCounter(p, m));
+        long bonus = com.cybersicilian.exile_core.skills.TradePerks.barterCredit(p, sold) - sold;
+        if (bonus > 0) Purse.add(p, bonus);
         return true;
     }
 
