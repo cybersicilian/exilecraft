@@ -1,0 +1,51 @@
+{
+  "processors": [
+    {
+      "processor_type": "lithostitched:condition",
+      "if_true": {
+        "type": "lithostitched:random_chance",
+        "chance": 0.5
+      },
+      "then": {
+        "processor_type": "lithostitched:block_swap",
+        "blocks": {
+          "minecraft:infested_stone_bricks": "minecraft:air",
+          "minecraft:infested_cobblestone": "minecraft:air"
+        }
+      },
+      "else": {
+        "processor_type": "lithostitched:block_swap",
+        "blocks": {
+          "minecraft:infested_stone_bricks": "minecraft:tuff_bricks",
+          "minecraft:infested_cobblestone": "minecraft:tuff"
+        }
+      }
+    },
+    {
+      "processor_type": "lithostitched:block_swap",
+      "blocks": {
+        "minecraft:chiseled_stone_bricks": "minecraft:chiseled_tuff_bricks",
+        "minecraft:stone_bricks": "minecraft:tuff_bricks",
+        "minecraft:stone_brick_stairs": "minecraft:tuff_brick_stairs",
+        "minecraft:stone_brick_slab": "minecraft:tuff_brick_slab",
+        "minecraft:stone_brick_wall": "minecraft:tuff_brick_wall",
+        "minecraft:cobblestone": "minecraft:tuff",
+        "minecraft:cobblestone_stairs": "minecraft:tuff_stairs"
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "if_true": {
+        "type": "lithostitched:random_chance",
+        "chance": 0.2
+      },
+      "then": {
+        "processor_type": "lithostitched:block_swap",
+        "blocks": {
+          "minecraft:tuff": "minecraft:polished_tuff",
+          "minecraft:tuff_stairs": "minecraft:polished_tuff_stairs"
+        }
+      }
+    }
+  ]
+}
