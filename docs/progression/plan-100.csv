@@ -30,7 +30,7 @@ Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star: hitboxes, ar
 Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star boss and finale (model, animation, AI, arena, loot)",#2296
 Act,Act 11 The ending,15,Your call,"DONE Ian 2026-12-11: A, the Star Brought Home. Pick the end goal: A Star Brought Home (recommended), B Homecoming, or C Afterlight; record in DESIGN-CALLS",#3226
 Act,Act 11 The ending,15,Other thread,After pick: drop unchosen options from tools/stages/extras.json and open one issue per ending piece,#3226
-Act,Act 11 The ending,15,Antigravity,Ledger last page with party names,
+Act,Act 11 The ending,15,Antigravity,Ledger last page with party names,#3417
 Act,Act 11 The ending,15,Antigravity,Starforge transfer (lift a trophy modifier between archetypes),#2987
 Act,Act 11 The ending,15,Antigravity,Research: each act's last research as a big batch (Space Elevator moment),#3258
 Act,Act 11 The ending,15,Your build,"World heal: rifts seal into scars, none reopen, carried stars set in the sky",#2296

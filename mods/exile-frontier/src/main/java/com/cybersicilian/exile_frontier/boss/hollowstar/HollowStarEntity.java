@@ -425,8 +425,16 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity {
             heartFight.lower(server);
             hoard.reseal();
             BossSound.play(server, position(), HollowStarRig.S_DEATH, 6.0F, 1.0F);
-            FoundryData.get(server.getServer()).setFlag(FLAG);
+            FoundryData data = FoundryData.get(server.getServer());
+            boolean firstKill = !data.hasFlag(FLAG);
+            data.setFlag(FLAG);
             Resonance.bossFell(server.getServer());
+            if (firstKill) {
+                List<net.minecraft.server.level.ServerPlayer> party = server.players().isEmpty()
+                        ? server.getServer().getPlayerList().getPlayers()
+                        : server.players();
+                com.cybersicilian.exile_core.ledger.LastPage.inscribe(server.getServer(), party);
+            }
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.hollow_star.defeated"), false);
         }
