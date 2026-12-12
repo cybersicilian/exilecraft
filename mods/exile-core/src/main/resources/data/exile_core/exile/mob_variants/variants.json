@@ -1,5 +1,5 @@
 {
-  "_comment": "Mob variants (#2182; docs/progression/terraria/enemies.md thin spots 1-2). First rule that holds wins. Dissonant: on Dissonance ground (#exile_core:dissonant_ground) or in its biome (#exile_core:is_dissonance), one trait, two after the Seal (the Ender Dragon's kill); souring bolts turn stone/soil to exile_frontier:sour_soil. Starborn after the Seal: every Starwake spawn (#exile_core:starwake_ground / is_starwake), and night spawns anywhere; a band up and a glow; souring bolts wake ground to exile_frontier:starwake_loam. No drop, since Resonant motes were dropped (#533 call 2). Shards and bolts fly as exile_core:variant_shot. Apothic (Ian, 2026-12-12): never holds by place; Apotheosis's elites and invaders take their verbs from it (Core variant/ApothicVerbs), one verb, two in Dissonant and Hollow worlds (flag resonance/dissonant from Frontier). #3373 grows it by act.",
+  "_comment": "Mob variants (#2182, #3373; docs/progression/terraria/enemies.md thin spots 1-2, docs/inspiration/2026-12-06-mobs-for-scaling.md § P1). Dissonant, Starborn, and Apothic share one act-keyed affix table (Variants.Trait / AffixTable): base Dissonant traits and burning open at Act 1, charged at Act 3, shielding at Act 5, hushed at Act 6, frenzy (Starborn) at Act 8. Shards and bolts fly as exile_core:variant_shot.",
   "rules": [
     {
       "variant": "dissonant",
@@ -9,7 +9,11 @@
         "shard_shot",
         "split",
         "souring_bolt",
-        "climb"
+        "climb",
+        "burning",
+        "charged",
+        "shielding",
+        "hushed"
       ],
       "rolls": 1,
       "after": {
@@ -28,6 +32,10 @@
         "shard_shot",
         "souring_bolt",
         "climb",
+        "burning",
+        "charged",
+        "shielding",
+        "hushed",
         "frenzy"
       ],
       "band_up": 1,
@@ -42,6 +50,10 @@
         "shard_shot",
         "souring_bolt",
         "climb",
+        "burning",
+        "charged",
+        "shielding",
+        "hushed",
         "frenzy"
       ],
       "band_up": 1,
@@ -52,8 +64,12 @@
       "apothic": true,
       "traits": [
         "climb",
-        "frenzy",
-        "shard_shot"
+        "shard_shot",
+        "burning",
+        "charged",
+        "shielding",
+        "hushed",
+        "frenzy"
       ],
       "rolls": 1,
       "after": {

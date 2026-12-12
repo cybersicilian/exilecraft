@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.variant;
 
+import com.cybersicilian.exile.rules.Scaling;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.event.MobLevels;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +11,7 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Random;
 import java.util.WeakHashMap;
+import java.util.stream.StreamSupport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,7 +30,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -77,9 +82,14 @@ public final class MobTraits {
         VariantRules.INSTANCE.at(level, pos).ifPresent(r -> apply(mob, r, level));
     }
 
-    /** Makes {@code mob} a variant of {@code rule} now (also the GameTests' and commands' way in). */
+    /** Makes {@code mob} a variant of {@code rule} now, rolling affixes unlocked by its act (also the GameTests' way in). */
     public static void apply(Mob mob, VariantRules.Rule rule, ServerLevel level) {
-        apply(mob, rule, Variants.roll(rule.traits(), rule.rollsIn(level.getServer()), RNG));
+        apply(mob, rule, Variants.rollForAct(rule.traits(), rule.traitActs(), actOf(mob), rule.rollsIn(level.getServer()), RNG));
+    }
+
+    /** The Exile act of {@code mob}'s level (defaults to Act 1 when un-leveled so Act 1 affixes are open). */
+    public static int actOf(Mob mob) {
+        return Math.max(1, Scaling.actForLevel(MobLevels.levelOf(mob).orElse(Scaling.ACT_BANDS[1][0])));
     }
 
     /** As {@link #apply(Mob, VariantRules.Rule, ServerLevel)} with the traits given. */
@@ -98,6 +108,7 @@ public final class MobTraits {
             OptionalInt lv = MobLevels.levelOf(mob);
             if (lv.isPresent()) mob.getPersistentData().putInt(MobLevels.TAG, Variants.bandUp(lv.getAsInt(), rule.bandUp()));
         }
+        syncTraits(mob, traits);
         LIVE.put(mob, new int[1]);
     }
 
@@ -112,6 +123,12 @@ public final class MobTraits {
         for (Variants.Trait tr : traits) list.add(StringTag.valueOf(tr.id()));
         t.put("traits", list);
         mob.getPersistentData().put(TAG, t);
+        syncTraits(mob, traits);
+    }
+
+    private static void syncTraits(Mob mob, List<Variants.Trait> traits) {
+        mob.setData(ExileAttachments.VARIANT_AFFIX.get(), traits.isEmpty() ? "" : traits.getFirst().id());
+        if (traits.contains(Variants.Trait.HUSHED)) mob.setSilent(true);
     }
 
     /** The variant a mob carries, if any. */
@@ -129,10 +146,34 @@ public final class MobTraits {
         return out;
     }
 
+    /** Primary affix shown as an overhead icon (reads synced attachment on clients, persistent data on server). */
+    public static Optional<Variants.Trait> iconTrait(LivingEntity e) {
+        List<Variants.Trait> local = traits(e);
+        if (!local.isEmpty()) return Optional.of(local.getFirst());
+        String synced = e.getData(ExileAttachments.VARIANT_AFFIX.get());
+        return synced.isEmpty() ? Optional.empty() : Variants.Trait.byId(synced);
+    }
+
+    /** Icon item rendered overhead and in UI for {@code trait} (#3373). */
+    public static Item iconItem(Variants.Trait trait) {
+        return switch (trait) {
+            case SHARD_SHOT -> Items.AMETHYST_SHARD;
+            case SPLIT -> Items.SLIME_BALL;
+            case SOURING_BOLT -> Items.ECHO_SHARD;
+            case CLIMB -> Items.LADDER;
+            case BURNING -> Items.BLAZE_POWDER;
+            case CHARGED -> Items.LIGHTNING_ROD;
+            case SHIELDING -> Items.SHIELD;
+            case HUSHED -> Items.SCULK_SENSOR;
+            case FRENZY -> Items.NETHER_STAR;
+        };
+    }
+
     @SubscribeEvent
     static void onJoin(EntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide() && event.getEntity() instanceof Mob m && m.getPersistentData().contains(TAG)) {
             LIVE.putIfAbsent(m, new int[1]);
+            syncTraits(m, traits(m));
         }
     }
 
@@ -161,12 +202,60 @@ public final class MobTraits {
             }
             if (traits.contains(Variants.Trait.SHARD_SHOT) && t % SHOT_EVERY == 0) shoot(level, m, "");
             if (traits.contains(Variants.Trait.SOURING_BOLT) && t % BOLT_EVERY == BOLT_EVERY / 2) shoot(level, m, tag.getString("sours_to"));
+            if (traits.contains(Variants.Trait.BURNING)) tickBurning(level, m, t);
+            if (traits.contains(Variants.Trait.CHARGED)) tickCharged(level, m, t);
+            if (traits.contains(Variants.Trait.SHIELDING)) tickShielding(level, m, t);
+            if (traits.contains(Variants.Trait.HUSHED) && t % 20 == 0) {
+                m.setSilent(true);
+                level.sendParticles(ParticleTypes.SCULK_CHARGE_POP, m.getX(), m.getY() + 0.3, m.getZ(), 2, 0.25, 0.2, 0.25, 0.01);
+            }
             if (traits.contains(Variants.Trait.FRENZY) && !tag.getBoolean("frenzied") && m.getHealth() < m.getMaxHealth() / 2) {
                 tag.putBoolean("frenzied", true);
                 m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1));
                 m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 0));
                 level.sendParticles(ParticleTypes.ANGRY_VILLAGER, m.getX(), m.getY() + m.getBbHeight(), m.getZ(), 4, 0.3, 0.2, 0.3, 0.0);
                 m.playSound(SoundEvents.RAVAGER_ROAR, 0.8F, 1.6F);
+            }
+        }
+    }
+
+    private static void tickBurning(ServerLevel level, Mob m, int t) {
+        if (t % 60 == 40) {
+            level.sendParticles(ParticleTypes.FLAME, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 8, 0.35, 0.35, 0.35, 0.04);
+            m.playSound(SoundEvents.BLAZE_SHOOT, 0.5F, 1.4F);
+        } else if (t % 60 == 0) {
+            LivingEntity target = m.getTarget();
+            if (target != null && target.isAlive() && m.distanceTo(target) <= 3.5) {
+                target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), 60));
+                target.hurt(level.damageSources().onFire(), 1.5F);
+            }
+        }
+    }
+
+    private static void tickCharged(ServerLevel level, Mob m, int t) {
+        if (t % 80 == 60) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, m.getX(), m.getY() + m.getBbHeight() * 0.7, m.getZ(), 10, 0.4, 0.4, 0.4, 0.08);
+            m.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7F, 1.8F);
+        } else if (t % 80 == 0) {
+            LivingEntity target = m.getTarget();
+            if (target != null && target.isAlive() && m.distanceTo(target) <= 6.0 && m.hasLineOfSight(target)
+                    && StreamSupport.stream(target.getArmorSlots().spliterator(), false).anyMatch(s -> !s.isEmpty())) {
+                target.hurt(level.damageSources().lightningBolt(), 2.0F);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + target.getBbHeight() * 0.5,
+                        target.getZ(), 12, 0.3, 0.4, 0.3, 0.1);
+                m.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.4F, 1.8F);
+            }
+        }
+    }
+
+    private static void tickShielding(ServerLevel level, Mob m, int t) {
+        if (t % 100 == 80) {
+            level.sendParticles(ParticleTypes.WAX_ON, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 8, 0.5, 0.4, 0.5, 0.02);
+            m.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.6F, 1.3F);
+        } else if (t % 100 == 0) {
+            for (Mob ally : level.getEntitiesOfClass(Mob.class, m.getBoundingBox().inflate(6.0),
+                    a -> a != m && a instanceof Enemy && a.isAlive())) {
+                ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 0));
             }
         }
     }

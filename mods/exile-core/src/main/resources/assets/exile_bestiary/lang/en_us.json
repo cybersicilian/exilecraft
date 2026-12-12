@@ -4334,5 +4334,19 @@
   "exile_bestiary.trait.panic": "Fugal Response",
   "exile_bestiary.trait.panic.meaning": "Bolts when it is hurt.",
   "exile_bestiary.account.draconicevolution.draconic_guardian": "Far out past the outer islands, where the void opens, a shattered isle hangs around a single crystal, and over it something older than the Dragon sleeps. The Starwatch charts call it the Keeper and mark its isles with a broken ring. Those who woke it describe a dragon made of the crystal's own light, and say the crystal itself was what it guarded, not the island.",
-  "exile_bestiary.account.draconicevolution.guardian_wither": "Not withers as the Nether knows them: pale things the Keeper pulls out of the void when it is hurt."
+  "exile_bestiary.account.draconicevolution.guardian_wither": "Not withers as the Nether knows them: pale things the Keeper pulls out of the void when it is hurt.",
+  "exile_bestiary.trait.shard_shot": "Crystalline Volley",
+  "exile_bestiary.trait.shard_shot.meaning": "Fires a resonant shard from afar before closing in.",
+  "exile_bestiary.trait.souring_bolt": "Telluric Souring",
+  "exile_bestiary.trait.souring_bolt.meaning": "Hurls a resonance bolt that sours the ground where it strikes.",
+  "exile_bestiary.trait.burning": "Pyric Halo",
+  "exile_bestiary.trait.burning.meaning": "Gathers flame and scorches anyone who stands close.",
+  "exile_bestiary.trait.charged": "Galvanic Arc",
+  "exile_bestiary.trait.charged.meaning": "Builds a spark that leaps across to metal armour.",
+  "exile_bestiary.trait.shielding": "Aegis Ward",
+  "exile_bestiary.trait.shielding.meaning": "Raises a ward over its pack mates near by.",
+  "exile_bestiary.trait.hushed": "Stillness Shroud",
+  "exile_bestiary.trait.hushed.meaning": "Moves without a sound.",
+  "exile_bestiary.trait.frenzy": "Agonal Frenzy",
+  "exile_bestiary.trait.frenzy.meaning": "Below half its strength it quickens and strikes harder."
 }
