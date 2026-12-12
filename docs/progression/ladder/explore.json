@@ -156,7 +156,7 @@
       "by": [
         "rocketnautics:space"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#943",
       "notes": "The places exist; the Moon's ores, structures and loot (a reason to land) are owed. Place on Earth: Stonewood Barrens (Outlands), docs/biomes.md, #2289."
     },
@@ -167,7 +167,7 @@
       "by": [
         "exile_frontier:reaches"
       ],
-      "status": "wired",
+      "status": "built",
       "issue": "#2286"
     }
   }

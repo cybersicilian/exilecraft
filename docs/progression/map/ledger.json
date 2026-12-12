@@ -10450,7 +10450,7 @@
 ["food","vinery:cherry","Cherry","item",0,"Cut from cherry leaves on the cutting board with a knife (half the time); cherry-grove leaves also drop it. Vinery's own cherry trees are off","loot","farming","1","farmersdelight:cutting_board",""],
 ["food","vinery:rotten_cherry","Rotten Cherry","item",2,"Wild: a cherry left too long","keep","farming","10","",""],
 ["food","vinery:cherry_bag","Cherry Bag","block",2,"Nine cherries; Mechanical Press + Basin (cold, Act 1)","keep","construction","10","create:mechanical_press",""],
-["food","vinery:*grape_bag","","block",1,"Nine grapes at the workbench; Mechanical Press + Basin (cold, Act 1)","keep","construction","1","create:mechanical_press",""],
+["food","vinery:*grape_bag","","block",2,"Nine grapes at the workbench; Mechanical Press + Basin (cold, Act 2)","keep","construction","10","create:mechanical_press",""],
 ["food","vinery:apple_bag","Apple Bag","block",0,"Merged","merge","","","","quark:apple_crate"],
 ["food","vinery:apple_log","Apple Log","block",null,"Vinery apple trees are off (Dynamic Trees owns trees)","cut","","","","minecraft:oak_log"],
 ["food","vinery:apple_wood","Apple Wood","block",null,"Vinery apple trees are off (Dynamic Trees owns trees)","cut","","","","minecraft:oak_log"],
