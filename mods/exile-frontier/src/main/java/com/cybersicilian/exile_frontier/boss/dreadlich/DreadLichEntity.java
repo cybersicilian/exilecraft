@@ -375,10 +375,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         if (++unmadeThisPhase >= HOLLOW_COUNTER_AT && !registerRead && Resonance.hollow(level.getServer())) {
             registerRead = true; // the Hollow counter: he reads, and the lids stop binding him this phase
             level.playSound(null, getX(), getY(), getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 3.0F, 0.4F);
-            for (net.minecraft.world.entity.player.Player p : players(PRESENT)) {
-                p.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                        "exile_frontier.boss.dread_lich.register_read"), true);
-            }
+            com.cybersicilian.exile_core.cue.Cue.say(this, net.minecraft.network.chat.Component.translatable(
+                    "exile_frontier.boss.dread_lich.register_read"));
         }
     }
 
