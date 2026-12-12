@@ -305,10 +305,10 @@ System,"Forging, Tinkers, materials, ores and gems",50,Your build,"Compile and t
 System,"Forging, Tinkers, materials, ores and gems",50,Your build,Look at ore geodes and the ore redraw in a client,#3128
 System,"Forging, Tinkers, materials, ores and gems",50,Art (after Dec 15),Draw rough and cut gem sprites (combat gems have none),#1508
 System,"Forging, Tinkers, materials, ores and gems",50,Art (after Dec 15),Draw the 31 trophy materials instead of recolours,#3236
-System,GTNH-style recipes and Curve laws,50,Your call,Ian owns LAWS.curve: confirm the three drafted laws,#3235
-System,GTNH-style recipes and Curve laws,50,Antigravity,"Cracking, creosote graphite, nitric acid into nitro shells",#3234
-System,GTNH-style recipes and Curve laws,50,Antigravity,Widen the Curve graph to the whole pack and run PROOF.curve,#3235
-System,GTNH-style recipes and Curve laws,50,Your build,"Boot-check the parts batch, assembly lines, lab chemistry and moulds",#3233
+System,GTNH-style recipes and Curve laws,60,Your call,Ian owns LAWS.curve: confirm the three drafted laws,#3235
+System,GTNH-style recipes and Curve laws,60,Claude lane,"DONE 37dbe6c5 Cracking, creosote graphite, nitric acid into nitro shells",#3234
+System,GTNH-style recipes and Curve laws,60,Antigravity,Widen the Curve graph to the whole pack and run PROOF.curve,#3235
+System,GTNH-style recipes and Curve laws,60,Your build,"Boot-check the parts batch, assembly lines, lab chemistry and moulds",#3233
 System,"HUD, inventory and panels",45,Your call,"DONE 80c2eaae defaults recorded; Settle the room panel (room, owner, purpose)",#2454
 System,"HUD, inventory and panels",45,Your call,DONE d6c136af two pool slots; Curios slots from the implant frame,#2968
 System,"HUD, inventory and panels",45,Antigravity,"HUD rows for second-wave instruments: fish finder, climate gauge, weather radio, lunar calendar",#2949
