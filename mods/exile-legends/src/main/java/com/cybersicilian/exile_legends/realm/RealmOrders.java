@@ -17,6 +17,7 @@ import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Words;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -79,7 +80,7 @@ public final class RealmOrders {
                                     try {
                                         kind = PlayerOrder.Kind.valueOf(raw.toUpperCase(Locale.ROOT));
                                     } catch (IllegalArgumentException ex) {
-                                        Cue.no(player);
+                                        Cue.no(player, Why.CHOOSE);
                                         return 0;
                                     }
                                     return submit(player, kind, target).isPresent() ? 1 : 0;
@@ -119,7 +120,7 @@ public final class RealmOrders {
     public static Optional<PlayerOrder> submit(ServerPlayer player, PlayerOrder.Kind kind, int target) {
         Optional<HouseId> optHouse = playerHouse(player);
         if (optHouse.isEmpty()) {
-            Cue.no(player);
+            Cue.no(player, Why.MISSING);
             return Optional.empty();
         }
         HouseId house = optHouse.get();
@@ -160,7 +161,7 @@ public final class RealmOrders {
         Optional<RealmState> optState = ExileServices.sim().records();
         Optional<HouseId> optHouse = playerHouse(player);
         if (optState.isEmpty() || optHouse.isEmpty()) {
-            Cue.no(player);
+            Cue.no(player, Why.MISSING);
             return false;
         }
         RealmState state = optState.get();
