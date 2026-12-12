@@ -10328,5 +10328,6 @@
   "exile_core.logging.quarter_sawn": "Quarter-Sawn",
   "item.exile_core.glow_jar": "Glow Jar",
   "item.exile_core.curved_beam": "Curved Beam",
-  "exile_core.logging.curved_beam": "Curved Timber"
+  "exile_core.logging.curved_beam": "Curved Timber",
+  "item.exile_core.hand_cannon": "Hand Cannon"
 }

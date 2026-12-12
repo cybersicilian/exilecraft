@@ -109,6 +109,18 @@ public final class MakePerksWaveGameTest {
         h.assertTrue("swift".equals(TailoringPerks.beastTraitOf(new ItemStack(Items.RABBIT_HIDE))), "Rabbit hide maps to swift beast trait");
         h.assertTrue("precious".equals(SmithingMakePerks.sparkClass(new ItemStack(Items.GOLD_INGOT))), "Gold ingot sparks as precious");
         h.assertTrue(SmithingMakePerks.remeltYield(new ItemStack(Items.IRON_PICKAXE)).is(Items.IRON_INGOT), "Iron pickaxe remelts to iron ingots");
+
+        // Make Wave 5: Gemcutting & Gunsmithing completion helpers
+        ItemStack gem = new ItemStack(Items.DIAMOND);
+        h.assertTrue("vitality".equals(GemcuttingPerks.cycleFacet(gem)), "First Facet Choice cycle selects vitality");
+        h.assertTrue("swiftness".equals(GemcuttingPerks.cycleFacet(gem)), "Second Facet Choice cycle selects swiftness");
+        ItemStack hc = GunsmithingPerks.makeHandCannon();
+        h.assertTrue(GunsmithingPerks.isHandCannon(hc) && GunsmithingPerks.isFirearm(hc), "Hand Cannon registers as a firearm");
+        h.assertTrue("tight".equals(GunsmithingPerks.toggleChoke(hc)), "First Choke Bore toggle sets tight");
+        h.assertTrue("wide".equals(GunsmithingPerks.toggleChoke(hc)), "Second Choke Bore toggle sets wide");
+        h.assertTrue("light".equals(GunsmithingPerks.cycleLoad(hc)), "First Loads cycle sets light");
+        h.assertTrue("heavy".equals(GunsmithingPerks.cycleLoad(hc)), "Second Loads cycle sets heavy");
+        h.assertTrue("gold".equals(GunsmithingPerks.metalTraitOf(new ItemStack(Items.GOLD_INGOT))), "Gold ingot resolves gold metal round trait");
         h.succeed();
     }
 }
