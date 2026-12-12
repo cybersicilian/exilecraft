@@ -15,6 +15,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Rifts opening near players, by act (#2377; docs/progression/eldritch-end.md § By act). Once a minute each player
@@ -28,8 +29,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Act 10</b>, once the Selenarch has fallen: full rifts anywhere in the overworld, towns and bases included,
  *   day or night, 1 in {@link #CHANCE_IN}. A stabilizer's anchors can hold these open ({@link RiftBlock}).</li>
  * </ul>
- * Brief rifts ({@link RiftBlock#BRIEF}) close within minutes and leave their scar like any other. No rifts are caught
- * up for the time nobody played; that cap is left open on #2377.
+ * Brief rifts ({@link RiftBlock#BRIEF}) close within minutes and leave their scar like any other. Act 10 rifts missed
+ * while a player was away are caught up when they come back, with a cap ({@link RiftCatchUp}).
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID)
 public final class RiftEruptions {
@@ -63,20 +64,24 @@ public final class RiftEruptions {
         return end != null && end.getDragonFight() != null && end.getDragonFight().hasPreviouslyKilledDragon();
     }
 
-    /** Opens a rift to a random Reach over the ground somewhere round the player, unless the spot is void or warded. */
-    static void open(ServerLevel level, ServerPlayer player, RandomSource random, boolean brief) {
+    /**
+     * Opens a rift to a random Reach over the ground somewhere round the player, unless the spot is unloaded, void or
+     * warded; where it opened, or null.
+     */
+    static @Nullable BlockPos open(ServerLevel level, ServerPlayer player, RandomSource random, boolean brief) {
         double angle = random.nextDouble() * Math.PI * 2;
         int dist = NEAR + random.nextInt(FAR - NEAR + 1);
         int x = player.getBlockX() + (int) Math.round(Math.cos(angle) * dist);
         int z = player.getBlockZ() + (int) Math.round(Math.sin(angle) * dist);
-        if (!level.hasChunkAt(new BlockPos(x, 0, z))) return;
+        if (!level.hasChunkAt(new BlockPos(x, 0, z))) return null;
         int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
-        if (ground <= level.getMinBuildHeight()) return;   // over the void
+        if (ground <= level.getMinBuildHeight()) return null;   // over the void
         BlockPos at = new BlockPos(x, ground + 1, z);
-        if (!level.getBlockState(at).isAir() || RiftWards.warded(level, at)) return;
+        if (!level.getBlockState(at).isAir() || RiftWards.warded(level, at)) return null;
         Reach reach = Reach.values()[random.nextInt(Reach.values().length)];
         level.setBlockAndUpdate(at, ReachRegistry.rift(reach).defaultBlockState().setValue(RiftBlock.BRIEF, brief));
         RiftFinds.opened(level, at, reach);
         level.playSound(null, at, SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, brief ? 1.2f : 2.0f, 0.5f);   // the Draw, until music.md's
+        return at;
     }
 }
