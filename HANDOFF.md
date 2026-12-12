@@ -248,12 +248,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-12 07:10 MST** · antigravity · `apothic-skills` — Wired entity-wide `skill_stat`/`skill_hook` attributes, 224 skill affixes, disjoint gem bonuses + offhand/Curios `WornGems`, 5 act-gated traits (14 total) + 11 new elite templates + 336 hosts, and full 415-entry Apothic gear/vessel/gun/prefab/artefact integration (#3425). **Next:** Compile and run GameTests (`:exile-rules:test`, `:exile-core:build`, `:exile-tinkers:build`, `runGameTestServer`) on build machine; #3425 stays open.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 21:57 MST** · codex-mcp-client · `h-24f80c` — Verified and installed optional exile/ambient on fg27-test-all. **Next:** Test with and without the jar (#1245, #1256, #1257, #3354).
 - **2026-12-11 12:56 MST** · me · `h-a2b8f5` — Enforce act gating for Arcana worktop decks (#1518) **Next:** Run DeckWorktopGameTest and verify worktop rendering and interactions in game; close #1518 after verification.
 - **2026-12-11 12:45 MST** · me · `h-0b1d1e` — Reviewed existing collier and bookbinder implementation (#1526) **Next:** Verify both jobs are chosen and shops sell stocked fuel and books in game; close #1526 after verification.
 - **2026-12-11 12:44 MST** · me · `h-206760` — Generated 79 mineral-coloured rough and cut gem sprite pairs and review sheet (#1508) **Next:** Connect gem models to Apotheosis and the cut property when #683 defines it; review sprites in game.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 12:37 MST** · me · `h-a4a413` — Rechecked MineTorio boss trophy integration and recorded verification limits (#1529) **Next:** Run game-slot verification of both drops, recipe-viewer visibility and brewing; resolve shared progression audit failures separately.
 - **2026-12-11 12:24 MST** · me · `h-7a76e0` — Assigned MineTorio bosses as optional mid-bosses and made trophies alchemy ingredients (#1529). **Next:** Verify trophy drops and alchemy in game; full progression regeneration awaits a complete pack index.
 - **2026-12-11 12:09 MST** · me · `h-ca078c` — Rechecked existing #1546 landmark implementation and reopened for runtime verification **Next:** Generate both MES landmarks in a game, inspect chest loot and read the shrine lectern; close #1546 once verified.
