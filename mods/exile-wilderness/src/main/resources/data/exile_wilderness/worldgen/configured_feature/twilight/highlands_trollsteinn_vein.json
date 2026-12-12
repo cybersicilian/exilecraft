@@ -32,7 +32,15 @@
     "inner": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "twilightforest:trollsteinn_light"
+        "Name": "twilightforest:trollsteinn",
+        "Properties": {
+          "north": "false",
+          "south": "false",
+          "east": "false",
+          "west": "false",
+          "up": "false",
+          "down": "false"
+        }
       }
     },
     "inner_chance": 0.25

@@ -181,7 +181,7 @@ def build_files() -> dict[pathlib.Path, dict]:
         ("moon", "highlands_old_lander", 22, "rocketnautics:lunar_highlands", LOCAL, ["rocketnautics"], dict(
             shape="cone", radius=(3, 4), height=(2, 3),
             body=mix(rocketnautics__lunar_regolith_brick=3, iron_block=2, copper_block=1),
-            inner=mix(rocketnautics__booster_thruster=1, rocketnautics__gyroscope=1, raw_titanium_block=1),
+            inner=mix(rocketnautics__booster_thruster=1, rocketnautics__titanium_casing=1, rocketnautics__raw_titanium_block=1),
             inner_chance=0.25,
         )),
         ("moon", "highlands_anorthosite_vein", 9, "rocketnautics:lunar_highlands", LOCAL, ["rocketnautics"], dict(
