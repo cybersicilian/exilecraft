@@ -104,7 +104,12 @@ final class Ownership {
         SettlementData.Town town = SettlementData.get(level.getServer()).townAt(level, pos).orElse(null);
         if (town == null || players(level, pos)) return Optional.empty();
         Deed best = roomDeed(map(level, town), pos);
-        if (best == null && stockpile(level.getBlockState(pos).getBlock())) return Optional.of(new Deed(town.settlement.id, TOWN));
+        var holder = com.cybersicilian.exile_core.api.ExileServices.stockpiles().stockpileOwner(level, pos);
+        if (best == null && holder.isPresent()) return Optional.of(new Deed(holder.get(), HOUSE));
+        if (best == null && (stockpile(level.getBlockState(pos).getBlock())
+                || com.cybersicilian.exile_core.api.ExileServices.stockpiles().isUnownedStockpile(level, pos))) {
+            return Optional.of(new Deed(town.settlement.id, TOWN));
+        }
         return best == null || best.owner() == null ? Optional.empty() : Optional.of(best);
     }
 

@@ -65,6 +65,7 @@ public final class CalendarHooks {
         if (now % CHECK_TICKS != 7) return;
         StarfallNight.check(server);
         Hearthwatch.check(server);
+        WinterGiants.check(server);
     }
 
     /** One peal of every town's bell, at its hall, where a player is in earshot; the last peal lowest. */

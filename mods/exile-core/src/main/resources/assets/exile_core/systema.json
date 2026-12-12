@@ -1057,6 +1057,12 @@
       "Fractoriformes",
       "Echopiscidae"
     ],
+    "Electrophorus": [
+      "Animalia",
+      "Actinopterygii",
+      "Gymnotiformes",
+      "Gymnotidae"
+    ],
     "Elytrichthys": [
       "Vacua",
       "Enderia",
@@ -3330,6 +3336,12 @@
       "Saccharozoa",
       "Confectiformes",
       "Zingiberanthropidae"
+    ],
+    "Brumagigas": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Gigantidae"
     ]
   },
   "entities": {
@@ -3947,6 +3959,7 @@
     "eternalnether:wraither": "Ossarius obsessus",
     "exile_commons:townsperson": "Homo sapiens",
     "exile_frontier:airleech": "Hirudovacuus spiritivorus",
+    "exile_frontier:amp_eel": "Electrophorus aestuans",
     "exile_frontier:caretaker": "Golemus aedituus",
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
     "exile_frontier:foundry_keeper": "Fusor custos",
@@ -4888,7 +4901,8 @@
     "wildernature:squirrel": "Sciurus vulgaris",
     "wildernature:swift_fox": "Vulpes velox",
     "wildernature:termite": "Macrotermes bellicosus",
-    "wildernature:turkey": "Meleagris gallopavo"
+    "wildernature:turkey": "Meleagris gallopavo",
+    "exile_legends:winter_giant": "Brumagigas glacialis"
   },
   "items": {
     "aether:aechor_petal": "Aechoria venenata",

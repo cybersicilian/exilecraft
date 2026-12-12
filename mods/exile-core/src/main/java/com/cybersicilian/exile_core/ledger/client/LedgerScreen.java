@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.ledger.LastPage;
 import com.cybersicilian.exile_core.ledger.RealmPage;
 import com.cybersicilian.exile_core.ledger.ResearchPage;
 import com.cybersicilian.exile_core.ledger.TonguesPage;
+import com.cybersicilian.exile_core.ledger.WantedPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.recipes.Jotter;
@@ -96,7 +97,7 @@ public final class LedgerScreen extends Screen {
         SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF), REALM(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
-        PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD), ADDED_WORLD(Chapter.WORLD),
+        PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD), WANTED(Chapter.WORLD), ADDED_WORLD(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE), ADDED_NATURE(Chapter.NATURE),
         PROCESSES(Chapter.CRAFT), RESEARCH(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
@@ -350,6 +351,7 @@ public final class LedgerScreen extends Screen {
             case HISTORY -> historySpread.draw(c);
             case TONGUES -> TonguesSpread.draw(c);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lx, rx, top, bottom, this::hot, id -> send(Ledger.Action.READ_BOOK, id));
+            case WANTED -> WantedSpread.draw(c);
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
@@ -428,6 +430,7 @@ public final class LedgerScreen extends Screen {
             // the Bestiary, Herbarium and Lapidary always show: empty, they say how to fill them
             case FISHING -> !FishingPage.latest.caught().isEmpty();
             case LIBRARY -> !view.library().isEmpty();
+            case WANTED -> WantedPage.latest.any();
             case HISTORY -> !HistoryPage.latest.rows().isEmpty();
             case TONGUES -> !TonguesPage.latest.rows().isEmpty();
             case REALM -> RealmPage.latest.any();

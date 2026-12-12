@@ -683,6 +683,12 @@
     "Anura",
     "Brevicipitidae"
   ],
+  "Brumagigas": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Gigantidae"
+  ],
   "Bruta": [
     "Animalia",
     "Mammalia",
@@ -1654,6 +1660,12 @@
     "Magnoliopsida",
     "Fagales",
     "Echoxylaceae"
+  ],
+  "Electrophorus": [
+    "Animalia",
+    "Actinopterygii",
+    "Gymnotiformes",
+    "Gymnotidae"
   ],
   "Eleocharis": [
     "Plantae",

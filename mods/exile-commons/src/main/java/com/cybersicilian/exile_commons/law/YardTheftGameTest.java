@@ -94,4 +94,99 @@ public final class YardTheftGameTest {
             MockPlayers.leave(p);
         }
     }
+
+    @GameTest(template = "empty")
+    public static void takingFromTownStockpileYardWithWitnessReportsTheftAndMarksItem(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        SettlementData.Town town = town(h, "Stockpile Yard Test");
+        ServerPlayer thief = MockPlayers.join(h, "stockpile_thief");
+        com.cybersicilian.exile_commons.world.TownspersonEntity watcher = null;
+        BlockPos corner = h.absolutePos(new BlockPos(1, 2, 1));
+        for (int dx = 0; dx < 5; dx++) {
+            for (int dz = 0; dz < 5; dz++) {
+                h.setBlock(new BlockPos(1 + dx, 1, 1 + dz), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
+        try {
+            if (!com.cybersicilian.exile_core.storage.Ropes.ropeYard(level, corner, 3, 2)) {
+                h.fail("could not rope a town yard");
+                return;
+            }
+            BlockPos cell = corner.offset(1, 0, 1);
+            com.cybersicilian.exile_core.api.ExileServices.stockpiles().put(
+                    level, cell, cell, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 3), false);
+
+            var witness = new com.cybersicilian.exile_commons.town.Townsperson(java.util.UUID.randomUUID(), null);
+            town.settlement.people.add(witness);
+            watcher = com.cybersicilian.exile_commons.registry.CommonsRegistries.TOWNSPERSON.get().create(level);
+            watcher.setUUID(witness.id);
+            watcher.setHome(town.center);
+            watcher.moveTo(cell.getX() + 0.5, cell.getY(), cell.getZ() + 2.5, 180F, 0F);
+            level.addFreshEntity(watcher);
+            thief.moveTo(cell.getX() + 0.5, cell.getY(), cell.getZ() + 0.5, 0F, 0F);
+            watcher.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, thief.position());
+
+            double safetyBefore = town.settlement.safety;
+            thief.gameMode.destroyBlock(cell);
+
+            var lifted = thief.getInventory().items.stream()
+                    .filter(s -> s.is(net.minecraft.world.item.Items.COBBLESTONE))
+                    .findFirst()
+                    .orElse(net.minecraft.world.item.ItemStack.EMPTY);
+            if (lifted.isEmpty() || !Law.stolen(lifted)
+                    || !java.util.Optional.of(town.settlement.id).equals(Law.stolenFrom(lifted))) {
+                h.fail("taking from town yard must yield block stamped with town's mark");
+                return;
+            }
+            if (town.settlement.safety >= safetyBefore
+                    || Law.pending(level, witness.id, com.cybersicilian.exile_core.character.Characters.id(thief)).isEmpty()) {
+                h.fail("witnessed take from town yard must report THEFT and reduce safety");
+                return;
+            }
+            h.succeed();
+        } finally {
+            if (watcher != null) watcher.discard();
+            MockPlayers.leave(thief);
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void takingFromOwnStockpileIsNothing(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        SettlementData.Town town = town(h, "Own Stockpile Test");
+        ServerPlayer owner = MockPlayers.join(h, "stockpile_owner");
+        BlockPos corner = h.absolutePos(new BlockPos(1, 2, 1));
+        for (int dx = 0; dx < 5; dx++) {
+            for (int dz = 0; dz < 5; dz++) {
+                h.setBlock(new BlockPos(1 + dx, 1, 1 + dz), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
+        try {
+            if (!com.cybersicilian.exile_core.storage.Ropes.ropeYard(level, corner, 3, 2)) {
+                h.fail("could not rope player's stockpile");
+                return;
+            }
+            BlockPos cell = corner.offset(1, 0, 1);
+            com.cybersicilian.exile_core.api.ExileServices.stockpiles().put(
+                    level, cell, cell, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 3), false);
+            com.cybersicilian.exile_core.api.ExileServices.stockpiles().setStockpileOwner(
+                    level, cell, com.cybersicilian.exile_core.character.Characters.id(owner));
+
+            double safetyBefore = town.settlement.safety;
+            owner.moveTo(cell.getX() + 0.5, cell.getY(), cell.getZ() + 0.5, 0F, 0F);
+            owner.gameMode.destroyBlock(cell);
+
+            var taken = owner.getInventory().items.stream()
+                    .filter(s -> s.is(net.minecraft.world.item.Items.COBBLESTONE))
+                    .findFirst()
+                    .orElse(net.minecraft.world.item.ItemStack.EMPTY);
+            if (taken.isEmpty() || Law.stolen(taken) || town.settlement.safety != safetyBefore) {
+                h.fail("taking from player's own stockpile must never mark item or count as theft");
+                return;
+            }
+            h.succeed();
+        } finally {
+            MockPlayers.leave(owner);
+        }
+    }
 }

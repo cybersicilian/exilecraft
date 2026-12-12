@@ -50,10 +50,23 @@ public final class StockpilePileBlock extends BaseEntityBlock {
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
         if (!(level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile) || pile.count() <= 1) {
+            if (!level.isClientSide() && player instanceof net.minecraft.server.level.ServerPlayer sp
+                    && !player.getAbilities().instabuild
+                    && level.getBlockEntity(pos) instanceof StockpilePileBlockEntity lastPile && lastPile.count() == 1) {
+                ItemStack last = new ItemStack(lastPile.item());
+                com.cybersicilian.exile_core.api.ExileServices.crime().lifted(
+                        (net.minecraft.server.level.ServerLevel) level, pos, sp, last);
+                lastPile.take(1);
+                if (!player.getInventory().add(last)) Block.popResource(level, pos, last);
+            }
             return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
         }
         if (!level.isClientSide()) {
             ItemStack one = new ItemStack(pile.item());
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp && !player.getAbilities().instabuild) {
+                com.cybersicilian.exile_core.api.ExileServices.crime().lifted(
+                        (net.minecraft.server.level.ServerLevel) level, pos, sp, one);
+            }
             pile.take(1);
             if (!player.getAbilities().instabuild && !player.getInventory().add(one)) Block.popResource(level, pos, one);
             if (pile.item() instanceof BlockItem bi) {

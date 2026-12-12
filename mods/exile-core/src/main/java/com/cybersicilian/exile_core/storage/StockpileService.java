@@ -363,4 +363,26 @@ public final class StockpileService implements StockpileAccess {
         }
         return left;
     }
+
+    @Override
+    public boolean isUnownedStockpile(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel sl)) return false;
+        Stockpiles.Area a = StockpileData.get(sl).containing(pos);
+        return a != null && StockpileData.get(sl).owner(a) == null;
+    }
+
+    @Override
+    public Optional<java.util.UUID> stockpileOwner(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel sl)) return Optional.empty();
+        Stockpiles.Area a = StockpileData.get(sl).containing(pos);
+        return a == null ? Optional.empty() : Optional.ofNullable(StockpileData.get(sl).owner(a));
+    }
+
+    @Override
+    public void setStockpileOwner(Level level, BlockPos pos, @Nullable java.util.UUID owner) {
+        if (!(level instanceof ServerLevel sl)) return;
+        StockpileData data = StockpileData.get(sl);
+        Stockpiles.Area a = data.containing(pos);
+        if (a != null) data.setOwner(a, owner);
+    }
 }

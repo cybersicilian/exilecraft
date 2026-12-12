@@ -54,6 +54,8 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.heirloom.HeirloomInit.init(modBus);   // found realm heirlooms with assembled sprites (#3286)
         com.cybersicilian.exile_legends.delve.DelveInit.init(modBus);   // the history's delves and their interiors (#2344)
         com.cybersicilian.exile_legends.haunt.HauntInit.init(modBus);   // Haunt Lanterns, omens and repeatable delve runs (#3240)
+        com.cybersicilian.exile_legends.calendar.WinterGiants.init(modBus);   // seasonal winter giants per hemisphere (#3381)
+        com.cybersicilian.exile_legends.nemesis.Nemeses.init(modBus);   // nemesis killers & Ledger Wanted page (#3376)
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(ChronicleTemplates.INSTANCE));

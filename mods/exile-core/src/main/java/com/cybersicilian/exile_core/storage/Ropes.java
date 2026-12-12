@@ -283,6 +283,7 @@ public final class Ropes {
             return;
         }
         data.add(area, size.maxHeight());
+        data.setOwner(area, com.cybersicilian.exile_core.character.Characters.id(player));
         Stockpiles.Area live = StockpileWatcher.recompute(level, area);
         level.playSound(null, new BlockPos(x0, y, z0), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1f, 0.8f);
         Cue.done(level, new BlockPos(x0, y, z0));   // the floor and the tally slate appear on the corner post
