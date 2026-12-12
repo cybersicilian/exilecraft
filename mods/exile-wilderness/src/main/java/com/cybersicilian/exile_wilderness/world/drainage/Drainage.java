@@ -10,6 +10,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
 import com.cybersicilian.exile_wilderness.geo.drainage.LavaChannel;
+import com.cybersicilian.exile_wilderness.geo.drainage.Reach;
 import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.cybersicilian.exile_wilderness.world.globe.Globes;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
@@ -158,6 +159,37 @@ public final class Drainage {
     /** The overworld's plan, worked out on the first ask (the asker waits); null when drainage is off. */
     static Planned plan(ServerLevel level) {
         return start(level).join().orElse(null);
+    }
+
+    /**
+     * Whether the plan's water, or a valley side it cuts down ({@link Banks}), comes within {@code reach} blocks of
+     * column (x, z). The carve runs last of every feature, so whatever stands there before it is cut from under: a
+     * landform placed there was left hanging over the gorge (Ian, 2026-12-12: "floating shit over rivers"). False with
+     * no plan (another dimension, drainage off).
+     */
+    public static boolean nearWater(ServerLevel level, int x, int z, int reach) {
+        if (level.dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        Planned planned = plan(level);
+        if (planned == null) {
+            return false;
+        }
+        int pad = reach + Reach.BANK + 1; // the box reaches a bank's width past the footprint, so its banks are drawn
+        Channel.Columns cols = planned.channel().paint(x - pad, z - pad, 2 * pad + 1, 2 * pad + 1);
+        for (int dz = -reach; dz <= reach; dz++) {
+            for (int dx = -reach; dx <= reach; dx++) {
+                if (dx * dx + dz * dz > reach * reach) {
+                    continue;
+                }
+                int k = cols.index(x + dx, z + dz);
+                if (k >= 0 && (cols.level[k] != DrainagePlan.DRY || cols.lake[k] != DrainagePlan.DRY
+                        || cols.bank[k] != DrainagePlan.DRY)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** Waits for the overworld's plan, off the server thread. */
