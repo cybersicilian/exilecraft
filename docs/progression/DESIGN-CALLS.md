@@ -13543,3 +13543,15 @@ place; a part whose job an Exile part does is cut.
    Slagcutter (Make 5), zanite's Cling (Move 5), sculk bone's Echolocation (Explore 6), soul crystal's Soulbound
    (Survive 6). Back in Fight: sea serpent scale (armour plating, Act 5) and corrodent teeth (Burrowing rides on an
    arrowhead, a weapon part, Act 6). Acts 4, 5 and 6 now stand at 6, 11 and 9 gear materials.
+
+## Gun perks read from Superb Warfare's names (#609, 2026-12-12; default, Ian may overrule)
+
+Superb Warfare's own effects for these perks were not to hand, so the combat lane read them from their names and
+docs/warfare.md's table:
+
+- **Firefly:** a headshot sets the target alight for 3 s (ammo perk, Act 4).
+- **Magnificent Howl:** a kill gives the shooter and every player within 8 blocks Strength I for 5 s (damage perk, Act 6).
+- **High Impact Reserves:** the magazine's last round hits x1.5, not the last third (the shot knows rounds left, not
+  magazine size).
+- **Fair Means:** the second hit in a row on one target lands x1.3 (the table's "by second hit").
+- **Field Doctor:** a round striking another player does no harm and heals them 3.

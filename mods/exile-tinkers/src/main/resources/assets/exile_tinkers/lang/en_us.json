@@ -2349,5 +2349,9 @@
   "item.exile_tinkers.fourth_times_the_charm": "Fourth Time's the Charm",
   "item.exile_tinkers.fourth_times_the_charm.description": "Gun perk: every fourth headshot in a row refills the gun in hand.",
   "item.exile_tinkers.field_doctor": "Field Doctor",
-  "item.exile_tinkers.field_doctor.description": "Gun perk: rounds do no harm to other players and heal them a heart and a half."
+  "item.exile_tinkers.field_doctor.description": "Gun perk: rounds do no harm to other players and heal them a heart and a half.",
+  "item.exile_tinkers.firefly": "Firefly",
+  "item.exile_tinkers.firefly.description": "Gun perk: a headshot sets the target alight for three seconds.",
+  "item.exile_tinkers.magnificent_howl": "Magnificent Howl",
+  "item.exile_tinkers.magnificent_howl.description": "Gun perk: a kill gives you and every player within eight blocks Strength for five seconds."
 }

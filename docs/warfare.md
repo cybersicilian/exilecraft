@@ -116,7 +116,9 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
   - Then each perk on that gun multiplies the hit by `GunPerk.damage`.
   - Built so far: Silver Round, JHP Round, Monster Hunter, Head Seeker (headshot), Kill Clip (on-kill); then Riot
     Round, Aqua Round, Vorpal, Gutshot Straight, Killing Tally, Target Lock, Heal Clip and Subsistence; then
-    Desperado, High Impact Reserves, Fair Means, Fourth Time's the Charm and Field Doctor.
+    Desperado, High Impact Reserves, Fair Means, Fourth Time's the Charm and Field Doctor; then Firefly (a headshot
+    sets the target alight 3 s) and Magnificent Howl (a kill gives the shooter and players within 8 blocks Strength I
+    for 5 s). Both are default readings, Ian may overrule (docs/progression/DESIGN-CALLS.md).
   - Shot perks (`GunPerk.shot`: Desperado's fire rate after a kill, High Impact Reserves' last round) are
     `GunForm.Effect`s joined to the forms' and hats' in `ShotMemory.effects(shooter, gun, build)`, so both gun mods'
     per-shot paths read them. None holds at idle, so none is baked into a build. NTGL reads fire rate at build time,

@@ -165,10 +165,28 @@ public record GunPerk(String id, Kind kind, int act, Damage damage, OnHit onHit,
             },
             (s, g) -> { });
 
+    /** Firefly: a headshot sets the target alight for three seconds. */
+    public static final GunPerk FIREFLY = new GunPerk("firefly", Kind.AMMO, 4, h -> 1.0,
+            h -> {
+                if (h.headshot()) h.target().igniteForSeconds(3);
+            },
+            (s, g) -> { });
+    /** How long Magnificent Howl's strength lasts, in ticks, and how near (blocks) an ally must be to share it. */
+    static final int HOWL_TICKS = 100;
+    static final double HOWL_RANGE = 8;
+    /** Magnificent Howl: a kill gives the shooter and every player within eight blocks Strength I for five seconds. */
+    public static final GunPerk MAGNIFICENT_HOWL = new GunPerk("magnificent_howl", Kind.DAMAGE, 6, h -> 1.0, h -> { },
+            (s, g) -> {
+                s.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, HOWL_TICKS, 0));
+                for (Player p : s.level().getEntitiesOfClass(Player.class, s.getBoundingBox().inflate(HOWL_RANGE))) {
+                    if (p != s) p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, HOWL_TICKS, 0));
+                }
+            });
+
     /** Every perk, in the order their items are registered. */
     public static final List<GunPerk> ALL = List.of(SILVER_ROUND, JHP_ROUND, MONSTER_HUNTER, HEAD_SEEKER, KILL_CLIP,
             RIOT_ROUND, AQUA_ROUND, VORPAL, GUTSHOT_STRAIGHT, KILLING_TALLY, TARGET_LOCK, HEAL_CLIP, SUBSISTENCE,
-            DESPERADO, HIGH_IMPACT_RESERVES, FAIR_MEANS, FOURTH_TIMES_THE_CHARM, FIELD_DOCTOR);
+            DESPERADO, HIGH_IMPACT_RESERVES, FAIR_MEANS, FOURTH_TIMES_THE_CHARM, FIELD_DOCTOR, FIREFLY, MAGNIFICENT_HOWL);
 
     public static Optional<GunPerk> byId(String id) {
         return ALL.stream().filter(p -> p.id.equals(id)).findFirst();
