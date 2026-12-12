@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -74,7 +75,10 @@ public final class CaptureBlockEntity extends BlockEntity {
         if (!(level instanceof ServerLevel sl) || level.getGameTime() % PASS != (pos.asLong() & 63) % PASS) return;
         switch (be.kind) {
             case CISTERN -> be.rain(sl);
-            case DEW_CAIRN -> be.dawn(sl, true);
+            case DEW_CAIRN -> {
+                if (Catch.inCloud(sl, pos)) be.cloud(sl);
+                else be.dawn(sl, true);
+            }
             case WELL -> be.pump(sl);
         }
         if (be.kind == CaptureKind.CISTERN) be.dawn(sl, false);
@@ -86,6 +90,20 @@ public final class CaptureBlockEntity extends BlockEntity {
         int whole = (int) mb;
         rainRemainder = mb - whole;
         add(whole);
+    }
+
+    /**
+     * In the cloud layer a cairn drinks the cloud itself, all day (#3393): rime feathers its stones and melts into the
+     * tank. The rime shows as a few snowflakes off the cairn each pass while there is room for water.
+     */
+    private void cloud(ServerLevel level) {
+        if (tank.getFluidAmount() >= tank.getCapacity()) return;
+        double mb = WaterCapture.cloudMb(PASS) + rainRemainder;
+        int whole = (int) mb;
+        rainRemainder = mb - whole;
+        add(whole);
+        level.sendParticles(ParticleTypes.SNOWFLAKE, worldPosition.getX() + 0.5, worldPosition.getY() + 0.8,
+                worldPosition.getZ() + 0.5, 3, 0.35, 0.2, 0.35, 0.0);
     }
 
     /** Once each morning, by the sun over it (#1689): a cairn gathers dew; an open cistern in a hot place loses to the sun. */

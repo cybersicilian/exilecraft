@@ -7,6 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -132,5 +136,32 @@ public final class WelkinSky implements Sky.Source {
         bolt.moveTo(x + 0.5, y, z + 0.5);
         bolt.setVisualOnly(true);
         level.addFreshEntity(bolt);
+        fuse(level, new BlockPos(x, y - 1, z));
+    }
+
+    /** Immersive Weathering's lightning-glass, looked up by id so the Welkin runs without it (one mod per job). */
+    private static final ResourceLocation FULGURITE = ResourceLocation.fromNamespaceAndPath("immersive_weathering", "fulgurite");
+    private static final ResourceLocation VITRIFIED_SAND =
+            ResourceLocation.fromNamespaceAndPath("immersive_weathering", "vitrified_sand");
+
+    /**
+     * Storm-struck summits (#3393): a bolt that comes down on sand fuses it, as a storm does below. The struck block
+     * turns to fulgurite and the sand under it to vitrified sand, a block or two deep. Snow and rock take no mark, so
+     * the only way to catch it is to lay sand where the storms strike: round a storm-watch's rod, on a bare summit.
+     * The bolt itself still lights nothing and breaks nothing.
+     */
+    static void fuse(ServerLevel level, BlockPos struck) {
+        if (struck.getY() < Welkin.SEA_TOP || !level.getBlockState(struck).is(BlockTags.SAND)) return;
+        Block fulgurite = BuiltInRegistries.BLOCK.getOptional(FULGURITE).orElse(null);
+        if (fulgurite == null) return;
+        level.setBlockAndUpdate(struck, fulgurite.defaultBlockState());
+        Block glass = BuiltInRegistries.BLOCK.getOptional(VITRIFIED_SAND).orElse(null);
+        if (glass == null) return;
+        int depth = 1 + level.random.nextInt(2);
+        for (int i = 1; i <= depth; i++) {
+            BlockPos below = struck.below(i);
+            if (!level.getBlockState(below).is(BlockTags.SAND)) break;
+            level.setBlockAndUpdate(below, glass.defaultBlockState());
+        }
     }
 }

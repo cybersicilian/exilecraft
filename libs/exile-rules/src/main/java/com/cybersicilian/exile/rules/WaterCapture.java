@@ -20,6 +20,26 @@ public final class WaterCapture {
     public static final int DEW_MAX_MB = 250;
     /** What a cairn gathers even where the air is bone dry and the night barely cools, mB. */
     public static final int DEW_FLOOR_MB = 20;
+    /** What a dew cairn standing in cloud gathers a day, mB: a full tank, all day long, not only at dawn (the Welkin, #3393). */
+    public static final int CLOUD_MB_DAY = 1000;
+    /** Where the cloud layer lies: from its underside over the overworld up to the cloud sea's top in the Welkin. */
+    public static final int CLOUD_FROM_Y = 256;
+    public static final int CLOUD_TO_Y = 296;
+
+    /**
+     * Whether a block at height {@code y} stands in the cloud layer. The overworld holds the cloud from its underside up
+     * (to its top at 320), the Welkin from its floor up to the sea's top, so a cairn on a flank just under or over the
+     * crossing is in it on both sides.
+     */
+    public static boolean inCloud(boolean welkin, int y) {
+        return welkin ? y <= CLOUD_TO_Y : y >= CLOUD_FROM_Y;
+    }
+
+    /** mB a cairn in cloud gathers over {@code ticks}: {@link #CLOUD_MB_DAY} spread evenly over the day. */
+    public static double cloudMb(long ticks) {
+        return CLOUD_MB_DAY * Math.max(0, ticks) / 24000.0;
+    }
+
     /** A night's drop in temperature that gives a full dew, °C. */
     public static final double FULL_DROP_C = 15.0;
     /** A cairn, cistern or well tank holds this much, mB. */
