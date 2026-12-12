@@ -364,7 +364,7 @@ public final class FrontierRegistries {
     public static final DeferredBlock<Block> CAST_LOCK = BLOCKS.registerBlock("cast_lock",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.CAST_LOCK, p), gateProperties().noOcclusion());
     public static final DeferredBlock<Block> KEEPER_SEAL = BLOCKS.registerBlock("keeper_seal",
-            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties());
+            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties().noOcclusion());
 
     // Foundry stone: the Sunken Foundry's walls. Blast-proof, never a vanilla spawn floor, and next to unbreakable
     // without a tool from #exile_frontier:foundry_breakers (see FoundryStone). Textures: tools/textures/designs_foundry.py.

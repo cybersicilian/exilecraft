@@ -41,6 +41,24 @@ public class FoundryBarrierBlock extends Block {
     }
 
     @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getVisualShape(BlockState state,
+            net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.phys.shapes.CollisionContext context) {
+        return mode == Mode.KEEPER_SEAL ? net.minecraft.world.phys.shapes.Shapes.empty()
+                : super.getVisualShape(state, level, pos, context);
+    }
+
+    @Override
+    protected boolean propagatesSkylightDown(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return mode == Mode.KEEPER_SEAL || super.propagatesSkylightDown(state, level, pos);
+    }
+
+    @Override
+    protected float getShadeBrightness(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return mode == Mode.KEEPER_SEAL ? 1.0F : super.getShadeBrightness(state, level, pos);
+    }
+
+    @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {

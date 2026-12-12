@@ -1,0 +1,10 @@
+{
+  "guardians": [
+    {"entity": "enderzoology:fallen_knight", "weight": 28},
+    {"entity": "irons_spellbooks:necromancer", "weight": 22},
+    {"entity": "endermanoverhaul:dark_oak_enderman", "weight": 18},
+    {"entity": "goety:haunted_armor", "weight": 18},
+    {"entity": "minecraft:wither_skeleton", "weight": 10},
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
+  ]
+}

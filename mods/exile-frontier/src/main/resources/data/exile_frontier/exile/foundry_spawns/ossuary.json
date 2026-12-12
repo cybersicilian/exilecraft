@@ -1,0 +1,9 @@
+{
+  "guardians": [
+    {"entity": "quark:forgotten", "weight": 35},
+    {"entity": "irons_spellbooks:necromancer", "weight": 28},
+    {"entity": "minecraft:skeleton", "weight": 20},
+    {"entity": "minecraft:wither_skeleton", "weight": 13},
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
+  ]
+}
