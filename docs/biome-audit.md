@@ -166,7 +166,8 @@ frozen and jagged peaks and snowy slopes. They are written now (`--features`) in
 `exile_wilderness:foreign/`, each with a NeoForge biome modifier for its one biome, so Terralith's features stay
 and no biome file is replaced. **AIR** gives a particle (and land sound on the volcanic ground) to 121 Terralith and
 vanilla overworld biomes, 0.001-0.006 for most. Air can only be set by replacing a biome's whole file, so the writer
-(`--from DIR`) starts from the original and adds only the keys it lacks. **Remaining step:** on a machine with the
-jars, extract the originals (the vanilla client jar, then the Terralith jar over it; the script's docstring gives the
-commands), run `foreign_air.py --from <folder>` to write the overrides into `datapacks/exile-world`, then boot through
-the game slot and re-score. Until then the set pieces stand alone, and some of these biomes stay at D=1.
+(`--from DIR`) starts from the original and adds only the keys it lacks. **Done 2026-12-12:** the originals were taken from the pack's own server (vanilla 1.21.1's extra jar, with
+Terralith 2.6.2's copies over it) and the 121 overrides written into `datapacks/exile-world/data/{minecraft,terralith}/
+worldgen/biome/`; each is the original plus its air, features unchanged. **Gotcha:** they pin Terralith 2.6.2's biome
+files, so after a Terralith update re-extract and re-run the writer, or our copies hide Terralith's new features. Boot
+and re-score: #3403.
