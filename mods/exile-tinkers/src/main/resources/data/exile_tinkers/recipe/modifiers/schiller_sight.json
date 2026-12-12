@@ -6,7 +6,7 @@
     }
   ],
   "type": "tconstruct:modifier",
-  "allow_crystal": true,
+  "allow_crystal": false,
   "inputs": [
     {
       "item": "exile_wilderness:larvikite_core"
@@ -16,9 +16,6 @@
     "max": 1
   },
   "result": "exile_tinkers:schiller_sight",
-  "slots": {
-    "upgrades": 1
-  },
   "tools": {
     "tag": "tconstruct:modifiable/armor/helmets"
   }

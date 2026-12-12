@@ -3,18 +3,21 @@
   "category": "building",
   "pattern": [
     " M ",
-    "CPC",
+    "SPS",
     " C "
   ],
   "key": {
     "M": {
       "tag": "c:ingots/brass"
     },
-    "C": {
-      "item": "exile_wilderness:larvikite_core"
+    "S": {
+      "item": "exile_wilderness:polished_larvikite_slab"
     },
     "P": {
       "item": "exile_wilderness:polished_larvikite"
+    },
+    "C": {
+      "tag": "exile_wilderness:larvikite_lights"
     }
   },
   "result": {

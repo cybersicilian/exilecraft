@@ -16,9 +16,9 @@ import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 /**
- * Gorgon's Glare: the Gorgon Eye set into a helmet. When a nearby attacker strikes the wearer while within 6 blocks,
- * the eye flashes once every {@link #COOLDOWN} ticks, turning the blow aside with a crack of marble and locking the
- * attacker stone-stiff for {@link #PETRIFY_TICKS} ticks.
+ * Gorgon's Glare: the Gorgon Eye set into a helmet or Aegis-style shield (defense slot). When a nearby attacker
+ * strikes the wearer while within 6 blocks, the eye flashes once every {@link #COOLDOWN} ticks, turning the blow aside
+ * with a crack of marble and locking the attacker stone-stiff for {@link #PETRIFY_TICKS} ticks.
  */
 public final class GorgonsGlareModifier extends NoLevelsModifier implements DamageBlockModifierHook {
     public static final int COOLDOWN = 320;

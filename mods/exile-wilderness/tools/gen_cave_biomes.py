@@ -217,6 +217,8 @@ cave("marble_caves", "Marble Galleries", 0.9, 0.35,
      effects={"fog": 0x2A2622, "water": 0x3B8E9C, "water_fog": 0x12323A})
 
 # Loot tables for the shrines' iron-bound coffers and the galleries' sealed urns (#3322: finds, no vanilla gear).
+# Optional caving rewards: cavern modifier reagents, ready-to-place Act 2 room furniture (Home Score XP multiplier),
+# mineral specimens, bronze/gold salvage, and caving sustain.
 w(f"data/{NS}/loot_table/chests/larvikite_shrine.json", {
     "type": "minecraft:chest",
     "random_sequence": f"{NS}:chests/larvikite_shrine",
@@ -225,12 +227,21 @@ w(f"data/{NS}/loot_table/chests/larvikite_shrine.json", {
             {"type": "minecraft:item", "name": f"{NS}:larvikite_core", "weight": 4,
              "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 3.0}}]},
             {"type": "minecraft:item", "name": f"{NS}:polished_larvikite", "weight": 5,
-             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4.0, "max": 10.0}}]},
-            {"type": "minecraft:item", "name": "exile_core:geode_nodule", "weight": 3,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6.0, "max": 12.0}}]},
+            {"type": "minecraft:item", "name": f"{NS}:larvikite_couch", "weight": 3,
              "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
             {"type": "minecraft:item", "name": f"{NS}:larvikite_chandelier", "weight": 2},
             {"type": "minecraft:item", "name": f"{NS}:larvikite_vase", "weight": 3,
              "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
+        ]},
+        {"rolls": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}, "entries": [
+            {"type": "minecraft:item", "name": "exile_core:geode_nodule", "weight": 4,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
+            {"type": "minecraft:item", "name": "minecraft:amethyst_shard", "weight": 4,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2.0, "max": 5.0}}]},
+            {"type": "minecraft:item", "name": "minecraft:lantern", "weight": 3,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
+            {"type": "minecraft:item", "name": "minecraft:golden_apple", "weight": 1},
         ]},
     ],
 })
@@ -241,14 +252,25 @@ w(f"data/{NS}/loot_table/chests/marble_gallery.json", {
     "pools": [
         {"rolls": {"type": "minecraft:uniform", "min": 2.0, "max": 3.0}, "entries": [
             {"type": "minecraft:item", "name": f"{NS}:polished_marble", "weight": 5,
-             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4.0, "max": 12.0}}]},
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 6.0, "max": 14.0}}]},
             {"type": "minecraft:item", "name": f"{NS}:hoplite_spearhead", "weight": 4,
-             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
-            {"type": "minecraft:item", "name": f"{NS}:gorgon_eye", "weight": 2},
-            {"type": "minecraft:item", "name": "minecraft:gold_ingot", "weight": 3,
              "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 3.0}}]},
+            {"type": "minecraft:item", "name": f"{NS}:gorgon_eye", "weight": 2},
+            {"type": "minecraft:item", "name": f"{NS}:marble_kline", "weight": 3,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
             {"type": "minecraft:item", "name": f"{NS}:marble_amphora", "weight": 3,
              "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
+        ]},
+        {"rolls": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}, "entries": [
+            {"type": "minecraft:item", "name": "exile_core:quartz_point", "weight": 4,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 3.0}}]},
+            {"type": "minecraft:item", "name": "exile_core:pyrite_cube", "weight": 3,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
+            {"type": "minecraft:item", "name": "minecraft:gold_ingot", "weight": 3,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 3.0}}]},
+            {"type": "minecraft:item", "name": "minecraft:honey_bottle", "weight": 3,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]},
+            {"type": "minecraft:item", "name": "minecraft:golden_apple", "weight": 1},
         ]},
     ],
 })

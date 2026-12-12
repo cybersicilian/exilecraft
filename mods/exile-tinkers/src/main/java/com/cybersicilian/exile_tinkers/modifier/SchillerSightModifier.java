@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.modifier;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,14 +16,13 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 /**
- * Schiller Sight: Larvikite Core's verb on a helmet (Terraria Granite Golem's Night Vision Helmet carried on as a
- * Tinkers modifier). While the wearer is deep underground below y 40 out of sky light and in dim cave shadow, they see
- * clearly in the dark without vanilla's flicker.
+ * Schiller Sight: Larvikite Core's optional QoL verb on a helmet (Terraria Granite Golem's Night Vision Helmet carried
+ * on as a slotless Tinkers modifier). While the wearer is out of sky light in dim cave or delve shadow (and not
+ * submerged, keeping {@link AbyssalSightModifier}'s underwater role distinct), they see clearly without flicker.
  */
 public final class SchillerSightModifier extends NoLevelsModifier implements InventoryTickModifierHook {
     static final int SIGHT = 260;
     static final int CHECK = 20;
-    static final int MAX_Y = 40;
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
@@ -39,9 +39,12 @@ public final class SchillerSightModifier extends NoLevelsModifier implements Inv
     }
 
     public static boolean see(LivingEntity holder) {
+        if (holder.isEyeInFluid(FluidTags.WATER)) {
+            return false;
+        }
         Level level = holder.level();
         BlockPos eye = BlockPos.containing(holder.getEyePosition());
-        if (eye.getY() >= MAX_Y || level.getBrightness(LightLayer.SKY, eye) > 0
+        if (level.getBrightness(LightLayer.SKY, eye) > 0
                 || level.getBrightness(LightLayer.BLOCK, eye) > 9) {
             return false;
         }

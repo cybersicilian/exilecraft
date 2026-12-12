@@ -2171,7 +2171,7 @@
   "item.exile_tinkers.kill_clip.description": "Gun perk: for five seconds after a kill with this gun, its rounds hit a quarter harder.",
   "modifier.exile_tinkers.schiller_sight": "Schiller Sight",
   "modifier.exile_tinkers.schiller_sight.flavor": "Blue-pearl glint in the dark",
-  "modifier.exile_tinkers.schiller_sight.description": "While you stand deep underground out of sky light, dark caverns read clear to your eyes.",
+  "modifier.exile_tinkers.schiller_sight.description": "While you stand out of sky light in dark caverns or delves, the gloom reads clear to your eyes.",
   "modifier.exile_tinkers.gorgons_glare": "Gorgon's Glare",
   "modifier.exile_tinkers.gorgons_glare.flavor": "Look, and stand still",
   "modifier.exile_tinkers.gorgons_glare.description": "Turns aside a nearby attacker's blow and locks them stone-stiff for a moment, then recharges.",

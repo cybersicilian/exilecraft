@@ -14,7 +14,7 @@
       "tag": "c:ingots/brass"
     },
     "C": {
-      "item": "exile_wilderness:larvikite_core"
+      "tag": "exile_wilderness:larvikite_lights"
     },
     "L": {
       "item": "exile_wilderness:larvikite_pillar"
@@ -22,6 +22,6 @@
   },
   "result": {
     "id": "exile_wilderness:larvikite_lamp",
-    "count": 1
+    "count": 2
   }
 }

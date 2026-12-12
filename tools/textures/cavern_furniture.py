@@ -587,14 +587,16 @@ def write_furniture(out: Writer) -> None:
         slab = f"{NS}:polished_{stone}_slab"
         pillar = f"{NS}:{stone}_pillar"
         metal = {"tag": "c:ingots/brass"} if not is_marble else {"tag": "c:nuggets/gold"}
-        light_src = {"item": f"{NS}:larvikite_core"} if not is_marble else {"item": "minecraft:torch"}
+        light_src = {"tag": f"{NS}:larvikite_lights"} if not is_marble else {"item": "minecraft:torch"}
+        chandelier_pat = ([" M ", "SPS", " C "], {"M": metal, "S": {"item": slab}, "P": {"item": polished}, "C": light_src}, 1) \
+            if not is_marble else ([" M ", "CPC", " C "], {"M": metal, "C": light_src, "P": {"item": polished}}, 1)
 
         recipes = {
             pieces["chair"][0]: (["P  ", "SSS", "L L"], {"P": {"item": polished}, "S": {"item": slab}, "L": {"item": pillar}}, 2),
             pieces["couch"][0]: (["P P", "SSS", "LML"], {"P": {"item": polished}, "S": {"item": slab}, "L": {"item": pillar}, "M": metal}, 2),
             pieces["table"][0]: (["PPP", "L L", "L L"], {"P": {"item": polished}, "L": {"item": pillar}}, 2),
-            pieces["lamp"][0]: ([" S ", "MCM", " L "], {"S": {"item": slab}, "M": metal, "C": light_src, "L": {"item": pillar}}, 1),
-            pieces["chandelier"][0]: ([" M ", "CPC", " C "], {"M": metal, "C": light_src, "P": {"item": polished}}, 1),
+            pieces["lamp"][0]: ([" S ", "MCM", " L "], {"S": {"item": slab}, "M": metal, "C": light_src, "L": {"item": pillar}}, 2),
+            pieces["chandelier"][0]: chandelier_pat,
             pieces["sconce"][0]: (["C ", "PM"], {"C": light_src, "P": {"item": slab}, "M": metal}, 2),
             pieces["pedestal"][0]: (["SMS", " L ", "SSS"], {"S": {"item": slab}, "M": metal, "L": {"item": pillar}}, 1),
             pieces["vase"][0]: (["S S", "PMP", " S "], {"S": {"item": slab}, "P": {"item": polished}, "M": metal}, 2),
@@ -607,6 +609,15 @@ def write_furniture(out: Writer) -> None:
                 "key": key,
                 "result": {"id": f"{NS}:{rname}", "count": count},
             })
+
+    out.json(DATA / "tags/item/larvikite_lights.json", {
+        "replace": False,
+        "values": [
+            f"{NS}:larvikite_core",
+            f"{NS}:schiller_larvikite",
+            "minecraft:amethyst_shard",
+        ],
+    })
 
     # Loot tables for all 16 furniture blocks
     for bid in all_ids:
