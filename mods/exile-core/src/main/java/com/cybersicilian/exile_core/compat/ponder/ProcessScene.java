@@ -59,7 +59,7 @@ record ProcessScene(String id, String process, String family, @Nullable String r
     record Beat(List<Cells> show, List<BlockPos> dig, List<Cells> set, List<Integer> hide, List<Spawn> entity,
                 List<Spawn> drop, BlockPos focus, @Nullable String item, boolean left, boolean sneak, boolean smoke,
                 @Nullable WhyMark why, @Nullable String say, @Nullable String tell,
-                @Nullable SceneReadings.Reading reading) {}
+                @Nullable SceneReadings.Reading reading, List<SceneCues.Play> cues) {}
 
     /**
      * A thing the step needs that is no block (#2636): a creature ({@code entity}, by entity type id) or an item lying
@@ -131,6 +131,8 @@ record ProcessScene(String id, String process, String family, @Nullable String r
         if (SceneReadings.any(verb, beat.reading(), tells(beat.focus()))) {
             SceneReadings.show(scene, util, beat.focus(), verb, beat.reading(), words ? TEXT_TICKS : HAND_TICKS);
         }
+        for (SceneCues.Play cue : beat.cues()) SceneCues.play(scene, util, beat.focus(), cue);
+        for (SceneCues.Play cue : SceneCues.auto(this, beat, n, verb)) SceneCues.play(scene, util, beat.focus(), cue);
         if (beat.smoke()) {
             scene.effects().emitParticles(at.add(0, 0.5, 0), scene.effects().simpleParticleEmitter(
                     ParticleTypes.CAMPFIRE_COSY_SMOKE, new Vec3(0, 0.05, 0)), 1f, 30);
@@ -180,12 +182,11 @@ record ProcessScene(String id, String process, String family, @Nullable String r
         return out;
     }
 
+    /** A refusal as in play (Cue.no): the dust and the named why-mark over the block, and the scene's reason beside. */
     private static void why(SceneBuilder scene, SceneBuildingUtil util, WhyMark why) {
-        ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath("exile_core", "textures/cue/why/" + why.mark() + ".png");
-        scene.overlay().showControls(util.vector().topOf(why.at()), Pointing.DOWN, TEXT_TICKS)
-                .showing((g, x, y) -> g.blit(sprite, x, y, 0, 0, 16, 16, 16, 16));
+        SceneCues.play(scene, util, why.at(), new SceneCues.Play("no", null, List.of(), why.mark(), null, 0, null));
         scene.overlay().showText(TEXT_TICKS).colored(PonderPalette.RED)
-                .text(I18n.get("exile_core.why." + why.mark()) + ": " + why.say())
+                .text(why.say())
                 .pointAt(util.vector().centerOf(why.at())).placeNearTarget();
         scene.idle(TEXT_TICKS + 10);
     }
@@ -254,7 +255,7 @@ record ProcessScene(String id, String process, String family, @Nullable String r
                 pos(o.get("focus")), str(o, "item", null),
                 "left".equals(str(o, "click", "right")), bool(o, "sneak"), bool(o, "smoke"),
                 o.has("why") ? whyMark(o.getAsJsonObject("why")) : null, str(o, "say", null), str(o, "tell", null),
-                reading(o));
+                reading(o), SceneCues.parse(o.getAsJsonArray("cues")));
     }
 
     /** A beat's own dial ({@code "dial": {"gauge": "heat", "share": 0.6}}) and slip ({@code "slip": [{"icon", "value"}]}). */

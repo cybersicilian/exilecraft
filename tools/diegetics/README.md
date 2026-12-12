@@ -105,3 +105,7 @@ what goes in) beside the block (`compat/ponder/SceneTells`): a beat's own `"tell
 On the block's other side the scene shows its dial and, under it, its sneak-look slip (`compat/ponder/SceneReadings`):
 a beat's own `"dial": {"gauge": "heat", "share": 0.6}` and `"slip": [{"icon": "<item>", "value": "<figure>"}]`, else
 what the posed block itself reads as a `Tell`, else a WAIT beat turns a progress dial and a FUEL beat fills a fuel dial.
+Scenes play the Cue kit as the world does (`compat/ponder/SceneCues`, drawn by `CueRenderer.draw`): a beat's
+`"cues": [{"cue": "want|no|mark|show|glance|done|made|took|stirred|burst", "items": [...], "why", "gauge", "share",
+"particle", "at"}]`, and on every scene a set-in step is taken with a knock, a stroke knocks dust, a refusal is the dust
+and the named why-mark, and the last step finishes with the motes and what the process makes popping up.
