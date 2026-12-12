@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/bundle"
+    "layer0": "exile_core:item/orbit_kit"
   }
 }

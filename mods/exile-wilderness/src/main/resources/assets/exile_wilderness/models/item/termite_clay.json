@@ -1,7 +1,6 @@
 {
-  "_comment": "Stand-in until ChatGPT item draft (#3315).",
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/clay_ball"
+    "layer0": "exile_wilderness:item/termite_clay"
   }
 }
