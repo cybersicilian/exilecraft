@@ -138,6 +138,11 @@ public final class SettlePerksWaveTwoGameTest {
                 "Curved Timber beam should carry curved-beam marker");
         h.assertTrue(LoggingPerks.logForSapling(Blocks.SPRUCE_SAPLING.defaultBlockState()) == Blocks.SPRUCE_LOG,
                 "Living Timber should map spruce sapling to spruce log");
+
+        // Settle Wave 6: Agility, Exploration, Trade completion helpers (100% of Settle live)
+        h.assertTrue(MovePerks.isRopeOrChain(Blocks.CHAIN.defaultBlockState()), "Chain counts for Rope Climb");
+        ItemStack map = new ItemStack(Items.FILLED_MAP);
+        h.assertTrue(ExplorationPerks.stampContour(map, 67) == 64, "Contour should quantize elevation to 8-block band");
         h.succeed();
     }
 }
