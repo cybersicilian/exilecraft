@@ -12702,6 +12702,16 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   delta siting waits on the worldgen's delta marks (#2266). **Gilding is smooth sandstone, real gold only on the
   altars**: a city gilt in gold blocks would hand out hundreds of ingots at act 2. The Basilica is the planner's
   domed building until the Blender model can be placed as a template. Loot tables are act 2 (`adherent_*`).
+- **The later powers, wired** (#3335, Legends `factions/AdherentPowers`, `AdherentConfession`).
+  **Sanctuary** (Almoner): wanted in a town and standing in a room whose type is a shrine's (chapel, prayer hall,
+  ossuary, shrine), the town's watch looks away (`Watch.lookAway`, as the Back Room does), renewed each second, so
+  no arrest there; the heat stays, and stepping out ends it within two seconds. **Absolve** (Confessor): with no
+  crime of their own, the tithe at a cleric pardons the nearest other character wanted in that town within 6 blocks
+  of the cleric, once a day per town for each Confessor. There is no jailed townsperson in the law system to pardon,
+  so absolving is for characters only until one exists. **Keeper of the Lens**: a pardon they win, their own or
+  absolved, reaches every town under one of the same courts (the realm), and inside Grand Aester the whole city is
+  sanctuary to them; nothing turns a character away at a capital's gate yet, so "the gate never turns them away" is
+  that the watch never takes them there.
 
 ## Wave 9 perk verbs (2026-12-11, #1837, agent defaults)
 
