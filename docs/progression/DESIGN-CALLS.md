@@ -15067,3 +15067,32 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   Vampirism is loaded, with sprites pixeled from the blood and wood ramps by `tools/textures/mother_particles.py`.
 - **Her heartbeat and lash sounds are vanilla's** (the Warden's heartbeat, roots breaking): the issue asks for her
   own particles, not sounds.
+
+## The Dragon's layer (#2295, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`DragonSeal` is a `LayerFight` on vanilla's `EnderDragon`**, begun for any dragon that joins the End. The dragon
+  flies in one phase of ours (`SealPhase`, made through an invoker mixin on `EnderDragonPhase.create`, on both sides),
+  so vanilla's holding pattern, strafes, landings and take-offs never run. Vanilla's flight carries it between our
+  targets; the coil, the crash, the grounding, the perch and a stoop's dive set its place by hand. No
+  `EndDragonFightMixin`: the gateway, the egg, the ritual and the End's own boss bar are vanilla's, untouched, and the
+  layer shows no second health bar (only the Haul bar).
+- **No call into YUNG's Better End Island** (its jar is not on the build machine). Pillars are read from vanilla's
+  `SpikeFeature.getSpikesForLevel`; if that mod moves them, the Sky Breaks topples the wrong columns: a play check.
+- **A Seal winch is one block** on a 3×3 obsidian foot, stood 38 blocks out on the four compass points at the wake,
+  not a 3×3×3 machine at a pillar's foot. An empty hand fires its harpoon; holding use on it is the crank (a hand
+  counts for eight ticks after its last use; two hands a winch). **Create drives are not wired** (Frontier has no
+  Create dependency).
+- **Crystals are removed at the wake**, with a column of light, rather than left as lights: nothing heals the dragon.
+- **Part hits come from a small mixin** (`EnderDragon.hurt(part, ...)`, `require = 0`): it notes the part, and the
+  layer undoes vanilla's quarter rule, then head ×1.5, tail ×0.6, wings toward their tears. Without the mixin the
+  fight still runs, on vanilla's part rule.
+- **The ridges lie across the way to the portal**, six blocks in from each fallen pillar, not fanned outward: a wall
+  that runs out from the portal hides nobody from a breath swept round it. The pillar's column is cleared (kept in
+  `FightBlocks`) and put back, with the ridges gone, on a wipe and at the fight's end.
+- **A wipe is 600 empty ticks**, not "every fighter dead at once"; the dead come back on the End's landing platform
+  (`PlayerRespawnEvent`), as the plan's default has it.
+- **Chains, the footprint shadow, the lattice and the sky's crack are particles** until `SealSkyRenderer`, the
+  harness layer and the tether renderer are drawn. The dragon's model is vanilla's.
+- **Coins are diamond beads** (6 a player on a first kill, 2 after), the top bead, standing in for "platinum".
+  Dragon membrane, the Seal Plumb and the Seal Shard are plain Frontier items until Exile Tinkers defines the material
+  (trait Wingbeat), the hammer-head part and the Anchorline modifier; Dissonant has no extra drop until then.

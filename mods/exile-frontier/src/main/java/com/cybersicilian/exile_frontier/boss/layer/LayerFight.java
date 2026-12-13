@@ -87,6 +87,11 @@ public abstract class LayerFight {
     /** One tick of the fight, after the wind-ups. */
     protected abstract void run(ServerLevel level, Mob mob, long now);
 
+    /** Whether the layer shows its own boss bar (false for a mob that already has one, as the Ender Dragon does). */
+    protected boolean ownBar() {
+        return true;
+    }
+
     /** Ticks the arena may stand empty before {@link #emptied}. */
     protected int resetAfter() {
         return 200;
@@ -214,7 +219,7 @@ public abstract class LayerFight {
         age++;
         long now = level.getGameTime();
         List<ServerPlayer> in = fighters(level);
-        showBar(level, mob);
+        if (ownBar()) showBar(level, mob);
         boolean hollow = hollow(level);
         if (hollow && !in.isEmpty() && !(mob.getTarget() instanceof Player)) mob.setTarget(in.get(0));
         seal.anchorAt(centreVec());
