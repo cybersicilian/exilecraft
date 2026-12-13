@@ -14650,3 +14650,24 @@ The fight's second slice is written, not compiled. Choices made without asking:
 - **Projectiles of the layers** (soul skull, ash skull, breath bolt, harpoon, falling star, gust bolt, bog arrow, sun
   ember) are each their own entity type on one body, `LayerShot`, drawn as a server-sent particle trail until each
   gets its model (#2065).
+
+## The Hollow Star's faces, arena and dark (#3200, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The key order is the order the four Reach kill flags were first seen set** (`HollowKeys`, world data): the plan
+  says "the order the group took the keys", and the kill is when a key is taken. A world with none set keeps Motion,
+  Heat, Current, Light.
+- **The arena is laid in code around the Star, in whatever dimension it is summoned in.** There is no Dark Realm
+  dimension yet, and the arrival (the Cannon's shot, the rift, the pods) is not built; the Star faces north and the
+  Landing lies 68 blocks north of it. When the dimension exists the same layout is laid there.
+- **Nullium is two blocks with no item** (`nullium`, `nullium_seam`): unbreakable, laid and taken up by the fight.
+  They wear vanilla blackstone and gilded blackstone until their textures are drawn; the key lamps are vanilla
+  froglight, shroomlight, sea lantern and stained glass.
+- **Sight is fog, not a shader:** the client pulls the fog in to the synced sight distance, which works with or
+  without a shader pack. The filled sky after its death is drawn by the mod without a shader pack and by Exile
+  Lantern's `exileStarsHome` uniform with one.
+- **The answering gear is read by item tag, or by the item's name until the pack fills the tags**
+  (`exile_frontier:hollow_star/draw_boots`, `heat_lining`, `grounding`, `glare_lens`), as the Strikefields' grounding
+  is.
+- **A Hollow mote is one entity drawn as particles** (the Arc mote's convention) and drinks Iron's Spells mana through
+  its API by name, so the mod stays optional.
+- **The Starless phase is phase 4**, entered on Dissonant and Hollow at a tenth of the hoard once the Star is open.

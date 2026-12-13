@@ -61,6 +61,13 @@ final class HollowStrikes {
         return true;
     }
 
+    /** Nothing of the Star's lands on {@code p} for {@code ticks} (set down by the Underdraw). */
+    void shield(ServerLevel level, Player p, int ticks) {
+        long until = level.getGameTime() + ticks;
+        grace.merge(p.getUUID(), until, Math::max);
+        shellGrace.merge(p.getUUID(), until, Math::max);
+    }
+
     DamageSource damage(String type) {
         ResourceKey<DamageType> key = ResourceKey.create(Registries.DAMAGE_TYPE, ExileFrontier.id("hollow_star_" + type));
         return new DamageSource(star.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
