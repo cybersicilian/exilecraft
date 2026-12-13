@@ -1351,6 +1351,22 @@
     "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
     "sounds": [{"name": "minecraft:entity.iron_golem.death", "type": "event", "pitch": 0.4, "volume": 1.0}]
   },
+  "boss.concord_engine.muster": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.concord_engine.couple": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.concord_engine.spring": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:entity.iron_golem.damage", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.concord_engine.relock": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:block.chain.place", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
   "boss.crane_foreman.idle": {
     "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
     "sounds": [{"name": "minecraft:block.piston.extend", "type": "event", "pitch": 0.5, "volume": 1.0}]

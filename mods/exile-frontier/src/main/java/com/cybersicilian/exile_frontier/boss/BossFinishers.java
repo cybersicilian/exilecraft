@@ -132,6 +132,8 @@ final class BossFinishers {
             "iron_harrier", com.cybersicilian.exile_frontier.boss.harrier.HarrierFinisher.SPEC,
             // Clamshelled: the bucket lifts them and the ball swings into it; a knot with the bucket springs it (#3000).
             "crane_foreman", com.cybersicilian.exile_frontier.boss.foreman.ForemanFinisher.SPEC,
+            // Fed to the Worm: the crane's hook lowers them into the jaws; spring the reins (knot two booms) (#2074).
+            "concord_engine", com.cybersicilian.exile_frontier.boss.concord.ConcordFinisher.SPEC,
             // Curtain Call: lifted on her spike and reaped along her shadow; move the light off them (#2069).
             "vohr_ym_terat", com.cybersicilian.exile_frontier.boss.vohr.VohrFinisher.SPEC,
             // Rolled: it rolls shut round them and grinds; blows on its soft underside spring it open (#3096).

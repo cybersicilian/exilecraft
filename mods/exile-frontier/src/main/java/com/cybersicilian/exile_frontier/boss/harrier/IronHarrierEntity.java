@@ -94,6 +94,10 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final HarrierFlight flight = new HarrierFlight();
     private final HarrierMoves moves = new HarrierMoves(this);
+    /** Its place in the Concord's fight, when the Muster Yard's dais has yoked it (#2074); idle otherwise. */
+    private final com.cybersicilian.exile_frontier.boss.concord.Muster muster =
+            new com.cybersicilian.exile_frontier.boss.concord.Muster(this,
+                    com.cybersicilian.exile.rules.boss.ConcordRules.Engine.HARRIER);
     /** Ticks the iris scene holds it; ticks the shaft is empty; ticks left in a stall, floored or righting. */
     private int scene, empty, stateTicks, climbTicks;
     private boolean viaPart;
@@ -158,6 +162,61 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
         return moves;
     }
 
+    /** Its yoke into the Concord Engine (#2074). */
+    public com.cybersicilian.exile_frontier.boss.concord.Muster muster() {
+        return muster;
+    }
+
+    /** The Muster Yard's floor is its deck: its stall line is the yard's rim over it ({@link #line}). */
+    public void musterDeck(Vec3 deck) {
+        flight.deck(deck);
+        flight.roost(null);
+    }
+
+    /** Called to the Muster Yard: it wakes in its bay with its own summon clip, while the Concord's scene holds it. */
+    public void musterWake() {
+        onReveal(0);
+    }
+
+    /** The Concord couples it afresh: phase one's kit, in the air under its own wings, nothing winding. */
+    public void musterCouple() {
+        dropBlows();
+        moves.cancel();
+        bay(false);
+        scene = 0;
+        leap = null;
+        landed = null;
+        Leap.release(this);
+        setNoGravity(true);
+        flight.state(State.CRUISE);
+        entityData.set(GROUNDED, false);
+        velocity = Vec3.ZERO;
+        if (phase() != 1) setPhase(1);
+    }
+
+    /** The Concord sets it on its perch at the crane's mast top, folded, looking where the crane looks. */
+    public void musterPerch(Vec3 at, float yaw) {
+        velocity = Vec3.ZERO;
+        setPos(at.x, at.y, at.z);
+        setDeltaMovement(Vec3.ZERO);
+        entityData.set(AIRSPEED, 0.0F);
+        if (!windingUp()) {
+            setYRot(yaw);
+            setYBodyRot(yaw);
+            setYHeadRot(yaw);
+        }
+    }
+
+    /** Whether it may be taken back onto its perch: cruising, nothing winding, not carried along a dive. */
+    public boolean musterFree() {
+        return flight.state() == State.CRUISE && !windingUp() && !carried();
+    }
+
+    /** A stoop on {@code target}, as its own fight gives one: whoever stands over the yard's rim and is not its quarry. */
+    public boolean musterStoop(LivingEntity target) {
+        return level() instanceof ServerLevel level && musterFree() && moves.stoopOn(level, target);
+    }
+
     /** Binds the fight to the Eyrie whose post the lure was swung from (null: open ground). */
     void bind(@Nullable HarrierEyrie eyrie) {
         this.eyrie = eyrie;
@@ -206,6 +265,10 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
 
     /** The stall line's height now. */
     double line() {
+        if (muster.on()) { // the Muster Yard: the rim's lamp row, a row lower for each torn wing
+            return flight.deck().y + com.cybersicilian.exile_frontier.boss.concord.ConcordYard.RIM
+                    - HarrierFlight.OPEN_STEP * tornWings();
+        }
         return flight.line(phase(), tornWings());
     }
 
@@ -281,6 +344,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
 
     /** Players in the fight: within {@link #PRESENT} of its deck across, from below it to far over its roost. */
     List<Player> players() {
+        if (muster.on()) return muster.players();
         if (eyrie != null) {
             HarrierEyrie in = eyrie;
             int phase = phase();
@@ -345,7 +409,8 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (scene > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
-        if (!level().isClientSide && source.getEntity() instanceof LivingEntity by && flight.anchored()) {
+        if (muster.refuses(source)) return false; // spent, kept out, or struck from outside the Muster Yard
+        if (!level().isClientSide && !muster.on() && source.getEntity() instanceof LivingEntity by && flight.anchored()) {
             Vec3 d = by.position().subtract(flight.deck());
             if (eyrie != null ? !eyrie.inFight(by.position(), phase())
                     : d.x * d.x + d.z * d.z > (PRESENT + 8.0) * (PRESENT + 8.0)) return false; // outside the shaft
@@ -372,6 +437,13 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (muster.idles(level)) { // spent or kept out of the Concord's recouple: it lies in its third, on its back
+            if (!grounded()) {
+                entityData.set(GROUNDED, true);
+                act(Act.FLOORED);
+            }
+            return;
+        }
         flight.tick();
         tickCarry();
         moves.tickHazards(level);
@@ -385,8 +457,9 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
             if (!carried()) hover();
             return;
         }
-        if (resetIfEmpty(level)) return;
-        if (!windingUp() && !flight.down()) phases(level);
+        if (!muster.on() && resetIfEmpty(level)) return; // mustered, the Concord resets the yard
+        if (!windingUp() && !flight.down() && muster.ownPhases()) phases(level);
+        if (muster.held() && !flight.down() && flight.state() != State.STALL) return; // folded on its perch
         switch (flight.state()) {
             case CRUISE -> cruise(level);
             case CLIMB -> climb(level);
@@ -448,7 +521,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
         double alt = Math.min(flight.deck().y + HarrierFlight.CRUISE, line - 3.0);
         Vec3 orbit = new Vec3(target.getX() + Math.cos(t) * 12.0, Math.max(target.getY() + 6.0, alt), target.getZ() + Math.sin(t) * 12.0);
         fly(orbit, HarrierRig.CRUISE * (1.0 - 0.12 * tornWings()));
-        moves.tick(level, target, high, line);
+        if (muster.mayAct()) moves.tick(level, target, high, line); // the Concord's director: one wind-up at a time
     }
 
     private void startClimb(ServerLevel level, HeightQuarry.Pick high) {
@@ -485,6 +558,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
     private void stall(ServerLevel level) {
         flight.state(State.STALL);
         flight.stalled(level.getGameTime(), quarryAt);
+        muster.lever(com.cybersicilian.exile.rules.boss.ConcordRules.Lever.STALL, quarryAt); // yoked: the jess tears the perch out
         stateTicks = HarrierRig.STALL_TICKS;
         crashAt = ground(position());
         if (eyrie != null) crashAt = eyrie.crashFloor(position(), crashAt); // over the open mouth: the nets' frame
@@ -547,7 +621,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
         BossImpact.shake(level, crashAt, 32.0, 0.8F, 24);
         breakPlaced(crashAt);
         flight.state(State.FLOORED);
-        stateTicks = HarrierRig.flooredTicks(phase(), crowd());
+        stateTicks = muster.sprungTicks(HarrierRig.flooredTicks(phase(), crowd())); // yoked: floored while the perch is out
         act(Act.FLOORED);
     }
 
@@ -647,7 +721,14 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
     /** Stooped On needs it cruising low over the floor: never while it climbs, stalls, lies floored or is carried. */
     @Override
     protected boolean canFinish() {
-        return flight.state() == State.CRUISE && !carried() && getY() - ground(position()).y < 8.0 && super.canFinish();
+        return muster.finishes() && flight.state() == State.CRUISE && !carried()
+                && getY() - ground(position()).y < 8.0 && super.canFinish();
+    }
+
+    /** Yoked into the Concord it fights under the Concord's bar and theme. */
+    @Override
+    protected String musicTrack() {
+        return muster.on() ? null : super.musicTrack();
     }
 
     /** It drops from its roost and swings round the lure once, close enough to feel (100 ticks, unhurt). */
@@ -675,6 +756,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
 
     @Override
     public void die(DamageSource source) {
+        if (muster.holdsDeath()) return; // its share of the Concord's bar is spent: it lies spent, and drops nothing
         super.die(source);
         if (level() instanceof ServerLevel server) {
             moves.clear();
@@ -713,6 +795,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         flight.save(tag);
+        muster.save(tag);
         if (eyrie != null) eyrie.save(tag);
     }
 
@@ -720,6 +803,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         flight.load(tag);
+        muster.load(tag);
         bind(HarrierEyrie.load(tag, level()));
     }
 

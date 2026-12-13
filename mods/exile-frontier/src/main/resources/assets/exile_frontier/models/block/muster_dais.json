@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "minecraft:block/lodestone_top",
+    "side": "exile_frontier:block/foundry_bricks",
+    "front": "minecraft:block/chiseled_tuff_bricks"
+  }
+}

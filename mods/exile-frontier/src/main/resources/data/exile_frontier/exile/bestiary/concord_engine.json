@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:concord_engine",
+  "kind": "boss",
+  "act": 9,
+  "level": 880,
+  "habitat": ["exile_wilderness:stormglass_erg"],
+  "drops": "exile_frontier:entities/concord_engine",
+  "weaknesses": [],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.concord_engine.lore",
+  "behaviour": "exile_frontier.bestiary.concord_engine.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 2, "reveals": ["habitat", "level", "health"]},
+    {"at": 3, "reveals": ["drops"]},
+    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 8, "reveals": ["lore"]}
+  ]
+}

@@ -98,6 +98,10 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
     private final LeviathanChain chain = new LeviathanChain();
     private final LeviathanChained chained = new LeviathanChained(this);
     private final LeviathanLoose loose = new LeviathanLoose(this);
+    /** Its place in the Concord's fight, when the Muster Yard's dais has yoked it (#2074); idle otherwise. */
+    private final com.cybersicilian.exile_frontier.boss.concord.Muster muster =
+            new com.cybersicilian.exile_frontier.boss.concord.Muster(this,
+                    com.cybersicilian.exile.rules.boss.ConcordRules.Engine.LEVIATHAN);
     /** Ticks its seams stay open; ticks a scene holds it unhurt (the anchor, the unseaming); ticks the vault is empty. */
     private int openFor, scene, empty;
     /** Its clods' bile slicks: where each lies and the game time it dries. */
@@ -160,6 +164,43 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
 
     LeviathanLoose loose() {
         return loose;
+    }
+
+    /** Its yoke into the Concord Engine (#2074). */
+    public com.cybersicilian.exile_frontier.boss.concord.Muster muster() {
+        return muster;
+    }
+
+    /**
+     * The Concord chains it at its cradle: whole, phase one's kit, coiled {@link LeviathanChain#REST} out toward
+     * {@code toward} (the spoil third). Called at each couple and recouple.
+     */
+    public void musterAnchor(Vec3 anchor, Vec3 toward) {
+        dropBlows();
+        chained.clear();
+        if (level() instanceof ServerLevel level && loose.under()) loose.surfaceHere(level);
+        loose.clear();
+        if (openSeams() != 0) close();
+        scene = 0;
+        chain.mend(anchor, toward);
+        if (phase() != 1) setPhase(1);
+        place(chain.rest());
+        face(chain.rest().add(chain.out()));
+    }
+
+    /** Called to the Muster Yard: it wakes in its bay with its own summon clip, while the Concord's scene holds it. */
+    public void musterWake() {
+        onReveal(0);
+    }
+
+    /** The Concord's reins: its lunges stop at {@code share} of its reach (1: unreined). */
+    public void musterRein(double share) {
+        chain.rein(share);
+    }
+
+    /** Stretched now, its seams open: caught so when the Concord's horn ends, it comes to the cradle too late. */
+    public boolean stretched() {
+        return openSeams() != 0;
     }
 
     /** Binds the fight to the Stall the cask was rolled into (null: open floor). */
@@ -312,6 +353,7 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
 
     /** Players in the fight: within {@link #PRESENT} of its anchor (of itself, unanchored). */
     List<Player> players() {
+        if (muster.on()) return muster.players();
         Vec3 c = chain.anchored() ? chain.anchor() : position();
         AABB in = stall != null ? stall.vault() : new AABB(c, c).inflate(PRESENT, 16.0, PRESENT);
         return level().getEntitiesOfClass(Player.class, in, p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
@@ -393,7 +435,8 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if ((scene > 0 || loose.under()) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
-        if (!level().isClientSide && source.getEntity() instanceof LivingEntity by && chain.anchored()
+        if (muster.refuses(source)) return false; // spent, kept out, or struck from outside the Muster Yard
+        if (!level().isClientSide && !muster.on() && source.getEntity() instanceof LivingEntity by && chain.anchored()
                 && (stall != null ? !stall.inVault(by.position())
                         : LeviathanChain.distance(by.position(), chain.anchor()) > PRESENT + 8.0)) {
             return false; // outside the vault: the Hollow seal makes the refusal plain
@@ -412,6 +455,7 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (muster.idles(level)) return; // spent or kept out of the Concord's recouple: it lies in its third
         if (finisher().busy()) { // Taken Under: dragging them down stretches it, surface to maw
             if (openSeams() != LeviathanRig.ALL_SEAMS) entityData.set(OPEN, LeviathanRig.ALL_SEAMS);
             openFor = Math.max(openFor, 2);
@@ -426,10 +470,22 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
             scene--;
             return;
         }
-        if (resetIfEmpty(level)) return;
-        if (!windingUp()) phases(level);
+        if (!muster.on() && resetIfEmpty(level)) return; // mustered, the Concord resets the yard
+        if (!windingUp() && muster.ownPhases()) phases(level);
+        if (!muster.mayAct()) return; // the Concord's director: one wind-up at a time across its engines
         if (phase() == 1) chained.tick(level);
         else loose.tick(level);
+    }
+
+    /** Yoked into the Concord it fights under the Concord's bar and theme, and its finisher waits on the bedplate. */
+    @Override
+    protected String musicTrack() {
+        return muster.on() ? null : super.musicTrack();
+    }
+
+    @Override
+    protected boolean canFinish() {
+        return muster.finishes() && super.canFinish();
     }
 
     /** The hangar's share of each tick: the spoil, the trench that slumps behind it, placed blocks its body breaks. */
@@ -581,6 +637,7 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
 
     @Override
     public void die(DamageSource source) {
+        if (muster.holdsDeath()) return; // its share of the Concord's bar is spent: it lies spent, and drops nothing
         super.die(source);
         if (level() instanceof ServerLevel server) {
             chained.clear();
@@ -621,6 +678,7 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         chain.save(tag);
+        muster.save(tag);
         if (stall != null) stall.save(tag);
     }
 
@@ -628,6 +686,7 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         chain.load(tag);
+        muster.load(tag);
         stall = LeviathanStall.load(tag, level());
     }
 
