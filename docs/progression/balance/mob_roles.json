@@ -405,6 +405,10 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "draconicevolution:guardian_wither": {
+   "role": "skirmisher",
+   "why": "behaviour: \"flies\""
+  },
   "endermanoverhaul:badlands_enderman": {
    "role": "skirmisher",
    "why": "behaviour: \"teleport\""
@@ -541,6 +545,26 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:amp_eel": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:arc_stalker": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:bailey_clamp": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:coilgnaw": {
+   "role": "bruiser",
+   "why": "bestiary page"
+  },
+  "exile_frontier:collier": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
   "exile_frontier:dustskipper": {
    "role": "swarm",
    "why": "bestiary page"
@@ -549,12 +573,40 @@
    "role": "skirmisher",
    "why": "behaviour: \"circles\""
   },
+  "exile_frontier:gear_raider": {
+   "role": "common",
+   "why": "bestiary page"
+  },
   "exile_frontier:gel_cork": {
    "role": "skirmisher",
    "why": "behaviour: \"arrow\""
   },
+  "exile_frontier:gleamlet": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:glint_hunter": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:goad_hand": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:kiln_stalker": {
+   "role": "common",
+   "why": "bestiary page"
+  },
   "exile_frontier:mare_lurker": {
    "role": "bruiser",
+   "why": "bestiary page"
+  },
+  "exile_frontier:merlin": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:mirror_raider": {
+   "role": "common",
    "why": "bestiary page"
   },
   "exile_frontier:moonram": {
@@ -564,6 +616,18 @@
   "exile_frontier:orrery_planet": {
    "role": "skirmisher",
    "why": "behaviour: \"circles\""
+  },
+  "exile_frontier:pendulum_stalker": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:plate_louse": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:rigger": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
   "exile_frontier:ringhorn": {
    "role": "bruiser",
@@ -581,7 +645,31 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:slag_raider": {
+   "role": "bruiser",
+   "why": "bestiary page"
+  },
+  "exile_frontier:sparkcur": {
+   "role": "swarm",
+   "why": "bestiary page"
+  },
+  "exile_frontier:spent_iteration": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:spire_raider": {
+   "role": "common",
+   "why": "bestiary page"
+  },
   "exile_frontier:splinterling": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:stormhound": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:surveyor": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
@@ -596,6 +684,10 @@
   "exile_legends:wanderer": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_legends:winter_giant": {
+   "role": "bruiser",
+   "why": "bestiary page"
   },
   "exile_scp:carbuncle": {
    "role": "common",
@@ -614,6 +706,30 @@
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
   "exile_scp:power_leech": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_scp:stalker": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_wilderness:gorgon": {
+   "role": "skirmisher",
+   "why": "behaviour: \"fires\""
+  },
+  "exile_wilderness:hoplite": {
+   "role": "skirmisher",
+   "why": "behaviour: \"at range\""
+  },
+  "exile_wilderness:larvikite_elemental": {
+   "role": "bruiser",
+   "why": "behaviour: \"armoured\""
+  },
+  "exile_wilderness:larvikite_golem": {
+   "role": "bruiser",
+   "why": "behaviour: \"massive\""
+  },
+  "fossilslegacy:failuresaurus": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
@@ -1293,6 +1409,34 @@
    "role": "bruiser",
    "why": "behaviour: \"heavily\""
   },
+  "terramity:dungeon_effigy": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "terramity:dungeon_sentry": {
+   "role": "skirmisher",
+   "why": "behaviour: \"shoots\""
+  },
+  "terramity:royal_gnome": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "terramity:stygian_soul": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "the_sift:pollinator": {
+   "role": "skirmisher",
+   "why": "behaviour: \"keeps its distance\""
+  },
+  "the_sift:scavenger": {
+   "role": "skirmisher",
+   "why": "behaviour: \"fires\""
+  },
+  "the_sift:stalker": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
   "twilightforest:armored_giant": {
    "role": "bruiser",
    "why": "behaviour: \"giant\""
@@ -1481,6 +1625,18 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "vampirism:ghost": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "vampirism:vampire": {
+   "role": "skirmisher",
+   "why": "behaviour: \"fast\""
+  },
+  "vampirism:vampire_baron": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
   "variantsandventures:gelid": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
@@ -1496,6 +1652,10 @@
   "variantsandventures:verdant": {
    "role": "skirmisher",
    "why": "behaviour: \"shoots\""
+  },
+  "werewolves:werewolf_beast": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
   }
  }
 }

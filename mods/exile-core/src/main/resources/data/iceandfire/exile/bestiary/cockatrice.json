@@ -2,6 +2,10 @@
   "entity": "iceandfire:cockatrice",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "habitat": [
     "#iceandfire:entity_gen/cockatrice"
   ],

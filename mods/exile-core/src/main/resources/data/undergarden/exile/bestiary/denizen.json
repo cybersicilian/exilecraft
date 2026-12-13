@@ -2,6 +2,10 @@
   "entity": "undergarden:denizen",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "undergarden:depths",
     "undergarden:puff_mushroom_forest",

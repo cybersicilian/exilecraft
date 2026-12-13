@@ -2,6 +2,10 @@
   "entity": "minecraft:drowned",
   "kind": "monster",
   "act": 0,
+  "acts": [
+    0,
+    9
+  ],
   "habitat": [
     "#minecraft:is_ocean",
     "#minecraft:is_river",

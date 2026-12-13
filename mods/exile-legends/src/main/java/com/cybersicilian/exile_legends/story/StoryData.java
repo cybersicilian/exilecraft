@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.story;
 
+import com.cybersicilian.exile.rules.ai.WrittenQuestlines;
 import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.codec.Tree;
 import com.cybersicilian.exile.rules.story.Bond;
@@ -152,10 +153,11 @@ public final class StoryData extends SavedData {
      * @param turn   the last season the director's pass ran on
      * @param ended  the questlines an ending landed in: the director does not open one again
      * @param slain  the ledger's people killed in play, until a season's records show them dead
+     * @param written the open questlines' hooks as the writer wrote them (#3466)
      */
     public record Kept(List<Questline> open, SeasonPass.Memory memory, List<StoryRun> runs, Map<UUID, Sheet> sheets,
                        Map<String, Integer> opened, List<Variety.Told> world, long deeds, int turn, List<String> ended,
-                       List<Integer> slain) {
+                       List<Integer> slain, @Tree.Sparse List<WrittenQuestlines.Text> written) {
     }
 
     private final Map<String, Questline> open = new LinkedHashMap<>();
@@ -166,6 +168,7 @@ public final class StoryData extends SavedData {
     private SeasonPass.Memory memory = SeasonPass.Memory.none();
     private final Set<String> ended = new TreeSet<>();
     private final Set<Integer> slain = new TreeSet<>();
+    private final Map<String, WrittenQuestlines.Text> written = new TreeMap<>();
     private long deeds;
     private int turn = -1;
 
@@ -200,6 +203,7 @@ public final class StoryData extends SavedData {
             if (r != null) kept.put(q.id(), was.containsKey(q.id()) ? r.fit(was.get(q.id()), q) : r);
         }
         opened.keySet().retainAll(open.keySet());
+        written.keySet().retainAll(open.keySet());
         runs.clear();
         runs.putAll(kept);
         memory = left;
@@ -212,6 +216,7 @@ public final class StoryData extends SavedData {
         open.remove(id);
         runs.remove(id);
         opened.remove(id);
+        written.remove(id);
         setDirty();
     }
 
@@ -242,6 +247,20 @@ public final class StoryData extends SavedData {
     public void open(Questline q, int season) {
         open.put(q.id(), q);
         opened.putIfAbsent(q.id(), season);
+        setDirty();
+    }
+
+    // ---- The written hooks (#3466) -------------------------------------------------------------------------------
+
+    /** What the writer wrote for a questline's hook, whatever template it was written from. */
+    public Optional<WrittenQuestlines.Text> written(String questline) {
+        return Optional.ofNullable(written.get(questline));
+    }
+
+    /** A hook the writer wrote and the check passed: kept with its questline while that is open. */
+    public void written(WrittenQuestlines.Text text) {
+        if (!open.containsKey(text.questline()) || text.equals(written.get(text.questline()))) return;
+        written.put(text.questline(), text);
         setDirty();
     }
 
@@ -313,7 +332,7 @@ public final class StoryData extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         Kept kept = new Kept(List.copyOf(open.values()), memory, List.copyOf(runs.values()), new TreeMap<>(sheets),
                 new TreeMap<>(opened), List.copyOf(world), deeds, turn, List.copyOf(ended),
-                List.copyOf(slain));
+                List.copyOf(slain), List.copyOf(written.values()));
         tag.putByteArray("kept", Json.write(Tree.encode(kept)).getBytes(StandardCharsets.UTF_8));
         return tag;
     }
@@ -333,6 +352,7 @@ public final class StoryData extends SavedData {
             d.turn = k.turn();
             d.ended.addAll(k.ended());
             d.slain.addAll(k.slain());
+            k.written().forEach(t -> { if (d.open.containsKey(t.questline())) d.written.put(t.questline(), t); });
         } catch (RuntimeException ex) {
             ExileLegends.LOG.error("Can't read the story ledger; it starts anew", ex);
         }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.story;
 
+import com.cybersicilian.exile.rules.ai.WrittenQuestlines;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.story.Ending;
@@ -80,12 +81,28 @@ public final class StoryText {
         return Component.translatable(key, name(server, o.target()), place, with);
     }
 
-    /** A hook as it is told: %1$s the patron, %2$s where they are to be found. */
+    /**
+     * A hook as it is told: the writer's text where one was kept from this very template (#3466), else the template,
+     * %1$s the patron, %2$s where they are to be found.
+     */
     public static MutableComponent hook(MinecraftServer server, StoryWorld w, Questline q) {
-        String place = q.role(Role.PATRON).flatMap(r -> StoryPlaces.of(server, w, r)).map(StoryPlaces.Place::name)
-                .orElse("");
+        MutableComponent template = hookTemplate(server, w, q);
+        Optional<WrittenQuestlines.Text> kept = StoryData.get(server).written(q.id());
+        if (kept.isEmpty()) return template;
+        String told = template.getString();
+        String shown = WrittenQuestlines.shown(kept, q.id(), told);
+        return shown.equals(told) ? template : Component.literal(shown);
+    }
+
+    /** The hook as its templates tell it. */
+    static MutableComponent hookTemplate(MinecraftServer server, StoryWorld w, Questline q) {
         return Component.translatable(BASE + "hook." + q.hook().kind().name().toLowerCase(Locale.ROOT),
-                patron(server, q), place);
+                patron(server, q), hookPlace(server, w, q));
+    }
+
+    /** Where the patron is to be found, by the name the place goes by; "" for none. */
+    static String hookPlace(MinecraftServer server, StoryWorld w, Questline q) {
+        return q.role(Role.PATRON).flatMap(r -> StoryPlaces.of(server, w, r)).map(StoryPlaces.Place::name).orElse("");
     }
 
     /**

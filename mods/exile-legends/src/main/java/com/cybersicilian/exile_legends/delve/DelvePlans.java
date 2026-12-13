@@ -139,7 +139,7 @@ public final class DelvePlans {
      * The Chronicle's words for the events wanted, dated as the Chronicle dates them. The Annals must hear the whole
      * history in order to name what it tells, so it hears every event and keeps the wanted ones.
      */
-    static Map<Long, String> lines(List<RealmEvent> history, SimService.Spec spec, Prehistory.Ages ages, Set<Long> wanted) {
+    public static Map<Long, String> lines(List<RealmEvent> history, SimService.Spec spec, Prehistory.Ages ages, Set<Long> wanted) {
         Map<Long, String> out = new HashMap<>();
         if (wanted.isEmpty()) return out;
         Annals annals = new Annals(Prehistory.genesis(spec), spec.lands(), spec.config(), (int) ages.year(0));

@@ -2,6 +2,10 @@
   "entity": "exile_wilderness:hoplite",
   "kind": "monster",
   "act": 2,
+  "acts": [
+    2,
+    9
+  ],
   "level": 165,
   "habitat": [
     "exile_wilderness:marble_caves"

@@ -2,6 +2,10 @@
   "entity": "aquamirae:maw",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 240,
   "habitat": [
     "minecraft:deep_frozen_ocean",

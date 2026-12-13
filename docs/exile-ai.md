@@ -655,6 +655,19 @@ and Kotlin for Forge's Kotlin 2.4.21 is above the SDK's 1.9.0 floor; slf4j-api a
 out of the jar, since NeoForge's server already has them. It adds about 60 MB to `exile_core.jar` (DESIGN-CALLS
 § "The writer service").
 
+**The world bible (built, [#3464](https://github.com/cybersicilian/exilecraft/issues/3464); not compiled in the mods
+or booted).** `ai/WorldBible` (rules) renders a world's standing facts from its ledger: a header saying it is
+background (a piece still names only what its sheet lists, so `FactCheck` holds the same line), the house voice, the
+peoples (succession, titles, marriages, enmities), the independent realms (holder, lands), the lands by ring, the
+living houses and the saga's beats in the Chronicle's words. Every section is sorted and capped (48 lines; 20,000
+characters at most, cut at a line), so the same ledger gives the same bytes. Legends (`RealmBible`) builds it off the
+server thread when a world's history is made, before the first written sentence, or at the first whole season in a
+world made earlier, and Exile Core keeps it once in `exile_core_ai.dat` (`AiSetup.bibleKeeper`); a kept bible is never
+replaced, so the cache stays warm for the world's life. `ClaudeWriter` sends the rules and then the bible as system
+blocks, the breakpoint on the bible: the rules alone (about 300 tokens) are under Claude Opus 5.5's 512-token cache
+minimum, the two together are about 1,100 on a 50-year test world. The bible is not in `Requests.hash`: an answer
+written against an earlier bible stays (rule 5).
+
 ## Checks
 
 - **Same seed, same skeletons**: the director runs twice on one ledger, and the results match.
@@ -710,9 +723,15 @@ wired in.
    piece, one question a claim; `JevClaimsTest`), `AiSetup.forPlayer` puts one character's dialogue tags on a sheet,
    and the writer fills `Fleshing.Writer` (`ai/WrittenFacts`, from `RealmLore.flesh`): a site story's, a minor
    figure's and an heirloom epithet's sentence goes out as a sheet of its template and what each slot stands for, and
-   stops being asked for once the service is off, out of budget or twenty minutes in (`WrittenFactsTest`). Left: the
-   Claude adapter on `anthropic-java` (the Kotlin, OkHttp and Jackson check needs the pack's jars), questline text
-   through the service, and the live run with both keys.
+   stops being asked for once the service is off, out of budget or twenty minutes in (`WrittenFactsTest`). Questline
+   hooks go through the service too (#3466, 2026-12-13; the pure half run under `javac` and JUnit, Legends' wiring not
+   compiled): `ai/WrittenQuestlines` makes a sheet of the hook's rendered template, its cast by the ledger's names,
+   the patron's court and the wrong that started it with its calendar date, in the telling's mood; a text that passes
+   the check is kept in the story ledger (`StoryData`, beside the template it was written from) and `StoryText.hook`
+   tells it in the template's place. `StoryWriting` asks, one hook at a time, after each season's pass and once a
+   minute for any still unwritten, the home region's first (the patron's distance from spawn). A recast or renamed
+   hook tells its template until it is written anew (`WrittenQuestlinesTest`). Stage lines stay templates: an
+   objective's line is what the player must do, so it is not rewritten. Left: the live run with both keys.
 3. **Fleshing out the world**: figures' inner lives, site stories, minor figures as story facts, artifact epithets.
    Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658),
    rules and play wiring landed 2026-12-03 (§ Fleshing out the world, Built); a fresh world's check is left

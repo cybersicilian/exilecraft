@@ -2,6 +2,10 @@
   "entity": "terramity:stygian_soul",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "level": 380,
   "habitat": [
     "terramity:trial_spire"

@@ -27,6 +27,7 @@ public final class RealmInit {
         RealmSitesShown.init();   // the ledger's sites to worldgen: capitals on their seats (#1685)
         RealmSeasons.init();
         RealmStory.init();    // the ledger as the story reads it, live (#1660)
+        RealmBible.init();    // the writer's world bible, kept once a world (#3464)
         RealmHamlets.init();
         RealmHomes.init();    // the history's settlements as homes for new characters
         RealmTrade.init();

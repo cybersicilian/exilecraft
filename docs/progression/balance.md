@@ -240,6 +240,11 @@ weapon material in Act 10 and no new armour material in Acts 6, 7 and 10; no Art
   Whisperwoods, Sully's Mod and the like). The Moon (Act 9) and each Reach (Act 10) get rosters of our own.
 - **Order:** Acts 9 and 10 (empty), Act 0 (13), Acts 6 to 8; then spans and roles on every page, so the census reads
   the real floor.
+- **Spans and roles are on every page (2026-12-13).** `tools/progression/mob_spans.py` writes each monster's span from
+  its places (first its page's act, last as far as its habitat reaches), and `mob_roles.json` holds a role for each.
+  Acts 1 to 9 meet the floor with all four roles. Act 0 (13, no swarm) and Act 10 (22) are short: how to fill them is
+  [#3468](https://github.com/cybersicilian/exilecraft/issues/3468), and building the planned families is
+  [#3469](https://github.com/cybersicilian/exilecraft/issues/3469).
 
 ### Weapons: the road, a few forms, and Artefacts
 

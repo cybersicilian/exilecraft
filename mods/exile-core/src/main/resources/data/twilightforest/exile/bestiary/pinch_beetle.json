@@ -2,6 +2,10 @@
   "entity": "twilightforest:pinch_beetle",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "habitat": [
     "twilightforest:labyrinth",
     "twilightforest:large_hollow_hill",

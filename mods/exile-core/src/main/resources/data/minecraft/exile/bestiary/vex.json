@@ -2,6 +2,10 @@
   "entity": "minecraft:vex",
   "kind": "monster",
   "act": 2,
+  "acts": [
+    2,
+    9
+  ],
   "habitat": [
     "minecraft:mansion",
     "#minecraft:village"
