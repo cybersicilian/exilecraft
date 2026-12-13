@@ -38,6 +38,8 @@ export interface VerbDecl {
   name: string;
   approach: string;
   target: string;
+  /** Whether a goal by this verb names what is carried after its target: it must, it may, or (absent) it cannot. */
+  carry?: "required" | "optional";
 }
 
 export interface TenorDecl {
@@ -58,6 +60,8 @@ export interface Vocabulary {
   deeds: readonly string[];
   rewards: readonly RewardDecl[];
   ranks: readonly string[];
+  /** What a goal may carry (`goal deliver patron HEIRLOOM prize`); empty when the game has none. */
+  carries: readonly string[];
   tones: readonly string[];
   tenors: readonly TenorDecl[];
   facts: readonly FactDecl[];
@@ -122,7 +126,11 @@ export function readVocabulary(data: unknown, rules: Readonly<Record<string, Fac
   });
   const verbs = list(root, "verbs", at).map((v): VerbDecl => {
     const o = obj(v, "a verb");
-    return { name: str(o, "name", "a verb"), approach: str(o, "approach", "a verb"), target: str(o, "target", "a verb") };
+    const verb: VerbDecl = { name: str(o, "name", "a verb"), approach: str(o, "approach", "a verb"), target: str(o, "target", "a verb") };
+    const carry = o["carry"];
+    if (carry === undefined) return verb;
+    if (carry !== "required" && carry !== "optional") throw new VocabularyError(`verb \`${verb.name}\`: \`carry\` is \`required\` or \`optional\``);
+    return { ...verb, carry };
   });
   const cues = list(root, "cues", at).map((c) => str(obj(c, "a cue"), "name", "a cue"));
   const ranks = words(root, "ranks", at);
@@ -163,7 +171,9 @@ export function readVocabulary(data: unknown, rules: Readonly<Record<string, Fac
     roles: words(root, "roles", at),
     roleSources: words(root, "roleSources", at),
     deeds: words(root, "deeds", at),
+    carries: root["carries"] === undefined ? [] : words(root, "carries", at),
   };
+  unique(v.carries, "carry");
   unique(v.events.map((e) => e.name), "event");
   unique(v.roles, "role");
   unique(v.roleSources, "role source");

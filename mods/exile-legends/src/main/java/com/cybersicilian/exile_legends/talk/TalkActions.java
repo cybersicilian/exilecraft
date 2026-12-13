@@ -220,6 +220,7 @@ public final class TalkActions {
         Optional<Component> rumour = com.cybersicilian.exile_legends.story.Undertakings.rumour(c.player(), at)
                 .or(() -> com.cybersicilian.exile_legends.story.Undertakings.named(c.player()))   // the name their deeds earned (#1716)
                 .or(() -> RealmRumours.tell(c.player(), at, teller))
+                .or(() -> com.cybersicilian.exile_legends.story.SkaldPlay.rumour(c.player(), c.found().town()))   // a script's rumour cue (#1722)
                 .or(() -> SeasonTalk.dearGrain(SettlementData.get(c.server()), c.found().town(), DailyTick.goods))
                 .or(() -> (teller & 1) == 0 ? RealmLore.talk(c.player(), at).or(() -> RealmRumours.story(c.player(), at, teller))
                         : RealmRumours.story(c.player(), at, teller).or(() -> RealmLore.talk(c.player(), at)));

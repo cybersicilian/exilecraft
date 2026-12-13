@@ -5,7 +5,7 @@ etc. to support a framework while also being easily manipulatable and distribuat
 modifications." His two conditions: the compiler into Java is written in TypeScript and can also compile to
 TypeScript, and Curve does the validation.
 
-"Skald" is a working name. Status: P0 is in the repo at [tools/skald](../tools/skald/README.md) (#1723): the IR's meaning and laws in Curve, and the TypeScript compiler (lexer, parser, lowering, check). Epic: [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
+"Skald" is a working name. Status: every phase is written and in the repo at [tools/skald](../tools/skald/README.md) (P0 #1723, P1 #1970, P2 to P7 #1722; see § Phases for what each still waits on: the Java has not been compiled, and the new laws are not proven in Curve). Epic: [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
 
 ## In short
 
@@ -147,6 +147,20 @@ trigger bad_harvest on season.turn
 ```
 
 Every road is an ending. Its goals come first, and its last goal is the ending's verb, as `Ending` requires.
+
+Added with P2 to P6 (#1722):
+
+- **A road may have a `when`** after its tenors (`road price for debt duty when cast home`): it is offered only where
+  the condition is yes. Two roads with no `when` must stay open in every tenor, so a choice is never empty (L5).
+- **`variant of <quest>`** under a quest says it knowingly shares another's beats and roads; it must then differ in
+  tone and in tenor (V10).
+- **A goal** is `goal <verb> <role> [<carry> [<role>]]`; `deliver` and `escort` name what they carry, `take` may.
+- **A cue** is `cue <kind> <to> <text key> [roles...]`; a letter names who writes it first:
+  `cue letter <from> <to> <text key> [roles...]`.
+- **A patch sets** a cue's `to` or `key`, a goal's `target`, a quest's `tone` or `tenor` (words joined by commas),
+  its `lapse/after`, a road's `for`, and a trigger's `limit` (`once` or `<count>/<period>`); it **disables** any
+  named part. A patch's version is `1.0`, `1.*`, `>=1.0` or `1.0-1.4`; a context value of `*` is every value.
+- **A limit's period** is `day`, `week`, `season`, `year` or `ever`.
 
 - **Facts and conditions.** A fact is a question with a typed answer: yes, no, or unknown (the chunk isn't loaded, the
   server can't say). Conditions are `all`, `any`, `not`, comparisons and counts over facts. A gate opens, and a trigger
@@ -362,12 +376,12 @@ Riskiest first. Each names how it is checked.
 | --- | --- | --- |
 | P0 (done 2026-12-03, #1723) | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
 | P1 (written 2026-12-13, #1970; the Java half not compiled) | Vocabulary `exile.realm` as data (tones and tenors with it), resolved by the compiler; its parity test against the Java enums (`SkaldVocabularyTest`); `Tree` codec for IR in Java (`rules/skald/SkaldIr`, `SkaldIrTest`) | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java. `bun test` (32) and `tsc --strict` pass; the two JUnit classes wait for `:exile-rules:test` |
-| P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10); the near-duplicate check and the coverage report (§ Variety, V10) | Laws proven; a seeded sample fails each check with a readable message |
-| P3 | Java emitter and interpreter with the vector corpus | Compiled Java, the Java interpreter and Curve agree on the corpus |
-| P4 | TypeScript emitter, `simulate()`, `explain` | A quest plays through in `sim`; types need no hand-written declarations |
-| P5 | Contexts and patches (L7 to L9 and context order), datapack packages, conflict messages | Two patches on different parts commute in the built output; a conflict stops the build with both file positions |
-| P6 | One archetype (Recovery) written in Skald, next to `Arcs`' Java | On the seeds the story tests use, Skald's questlines equal Java's |
-| P7 | Play side: triggers, cues and endings in game | Needs #1660; done with its criteria |
+| P2 (written 2026-12-13, #1722) | The checker's laws in `tools/skald/src/core/laws.ts`: L4 (a quest lapses, has 1 to 7 beats, each with a goal), L5 (two roads always offered in every tenor; a road's deciding goal is unconditional; a choice with none open says why), the static half of `Checks` (roads by different verbs and two approaches, a goal's target and carry), L10 (`disjoint`, by sweeping `ir:eval`, with numbers on one fact held to one number), the near-duplicate check (V10, `variant of`) and `skald check --coverage` | `bun test`: a seeded sample fails each check with a readable message. **Not done:** the laws are decided by the proven functions but are not themselves stated and proven in Curve (no `curve` on the machine; `LAWS.curve` is Ian's), and `keybinds.py` keeps its own `disjoint` |
+| P3 (written 2026-12-13, #1722; Java not compiled) | The Java emitter (`src/emit/java.ts`: a class a package under `rules/skald/gen`, IR constants and compiled conditions), the Java interpreter (`SkaldEval`, `SkaldRun`), and the vector corpus (`skald_vectors.json`, written by `skald gen` from the Curve module's answers) | `SkaldVectorsTest` runs the corpus against the interpreter and the compiled conditions; `skald gen --check` is the staleness check. Waits for `:exile-rules:test` |
+| P4 (done 2026-12-13, #1722) | The TypeScript emitter (`gen/<package>.ts`: typed IR, typed casts, tenors, acts and roads, `simulate()`, `fire()`), the interpreter (`sim.ts`), `skald sim`, `skald explain`, `skald fmt` | `bun test` plays Recovery to each road through the generated module; `tsc --strict` needs no hand-written declarations |
+| P5 (written 2026-12-13, #1722; Java not compiled) | Contexts and patches (`patch.ts`, `SkaldPatches` in Java): version ranges, the most specific context wins (L8), a tie is a conflict with both positions, a patched package passes every check (L7), triggers' limits hold (L9, `sim.ts` `fire`), `skald patch apply|diff`, `skald pack` (IR under `data/<ns>/skald/`) | `bun test`: two patches on different parts give the same hash in either order; a conflict stops the build with both file positions; the corpus holds Java to the same results |
+| P6 (written 2026-12-13, #1722; Java not compiled) | `tools/skald/packages/recovery.skald`: Recovery in Skald (the lost and the taken heirloom, every road and tenor), compiled to `ExileRecovery`; `story/SkaldArcs` builds a questline from it; `Arcs.finish` is the reversal and place every arc ends with. The language gained a road's `when`, the `same.land` fact and the `heirloom.rest` role source for it | `SkaldRecoveryTest`: on seeds 7, 11, 2027, 3 and 42, for every Recovery lead, shape and tenor, Skald's questline equals `Arcs.build`'s. Waits for `:exile-rules:test` |
+| P7 (written 2026-12-13, #1722; not compiled or booted) | Legends `story/SkaldPlay`: packages and patches load from datapacks (`data/<ns>/skald/*.json`) beside the compiled ones; a season's turn fires `season.turn` for each town with the town's ledger answering `town.*`; rumour, journal and letter cues play; limits are saved with the world; `exile.seasons` ships the `bad_harvest` rumour. Recovery is told from its script with `-Dexile.skald.recovery=true` (`SkaldArcs.scripted`) | Not seen in play. Left: `talk`, `scene`, `pin` and `sound` cues, the `delve.entered` event, per-town patch contexts (ring, culture, realm, house) |
 
 ## Ian's calls (2026-12-01, by card)
 

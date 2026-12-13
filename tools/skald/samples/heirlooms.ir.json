@@ -441,6 +441,7 @@
       "path": "lost_heirloom/return",
       "name": "return",
       "tenors": [],
+      "when": null,
       "steps": [
         5,
         6,
@@ -455,6 +456,7 @@
       "path": "lost_heirloom/keep",
       "name": "keep",
       "tenors": [],
+      "when": null,
       "steps": [
         10,
         11,
@@ -468,6 +470,7 @@
       "path": "taken_heirloom/steal",
       "name": "steal",
       "tenors": [],
+      "when": null,
       "steps": [
         16,
         17,
@@ -483,6 +486,7 @@
       "path": "taken_heirloom/ransom",
       "name": "ransom",
       "tenors": [],
+      "when": null,
       "steps": [
         22,
         23,
@@ -504,6 +508,7 @@
       ],
       "tones": [],
       "tenors": [],
+      "variantOf": null,
       "cast": [
         {
           "name": "patron",
@@ -571,6 +576,7 @@
       ],
       "tones": [],
       "tenors": [],
+      "variantOf": null,
       "cast": [
         {
           "name": "patron",
@@ -810,5 +816,5 @@
       "id": 27
     }
   },
-  "hash": "7d69beb667e941900b0dbfe4ae70265924f6882d58e67fc10377d6bf92d6b277"
+  "hash": "4fa71d32163215946d2b062d5efc3162a41c4880f6a8131b3991f563ce222e55"
 }

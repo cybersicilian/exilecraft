@@ -67,6 +67,9 @@ class SkaldIrTest {
         roundTrips("heirlooms.ir.json");
         roundTrips("delve.ir.json");
         roundTrips("frostmarch.patch.ir.json");
+        roundTrips("conds.ir.json");
+        roundTrips("reach.patch.ir.json");
+        roundTrips("thaw.patch.ir.json");
     }
 
     @Test
