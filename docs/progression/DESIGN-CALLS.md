@@ -15112,6 +15112,34 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   standing within 64 blocks of the receiving court, within three times the envoy's own days on the road.
 - **At most three envoys** on the roads at once, one for a pair of houses.
 
+## The Prism Choir's fork, stone, Discord and wash (#3199, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Mended Fork is a Cracked Tuning Fork and four Prismium ingots, on the stump for now.** The plan names
+  CelesTech's assembler; that mod's recipe format is not on this machine, so the stump recipe stands in. The ledger's
+  older recipe (with the Occultor's Iris and a starlit crystal) gives way to the plan's two ingredients.
+- **The tuning stone stands on the Long Noon hall's dais** where the chiselled quartz stood, and the beacon over it
+  is gone: the Choir hangs there. A world whose hall is already built keeps its old dais until the hall is rebuilt.
+- **Called by the fork, the Belfry's floor is what the stone stands on,** whatever is built round it, and the Choir
+  hangs 4 over the stone's top.
+- **The stone rests by counting its own looks,** one every 100 ticks, seven of them: 600 to 700 ticks, not 600 flat.
+  A block can queue one scheduled tick, and the stone is already looking for its Choir while a fork is lodged.
+- **A lodged fork is never lost.** If the stone finds no Choir within 64 blocks (it was removed some other way), it
+  gives the fork back as a reset does.
+- **A placed block keeps its own look and is clouded with white breath;** it stops one beam and shatters, or goes
+  after 100 ticks. Shattering breaks it and drops it, as the Archon's room and Nullium do, so the shield costs time
+  and no blocks. Swapping it for a clouded block would lose what was placed.
+- **Discord is one body with three pools.** The split heart keeps one bar; its health is the three shards' together.
+  A blow lands on a lit shard if one is lit (the one with most left), else on the shard nearest whoever struck; what
+  it has past that shard's last is lost. Three separate bodies would need three models and targets; this keeps the
+  rule (light a shard, then hit it) with what is drawn now.
+- **The glaze is fight state, not a block state.** The rim mirrors' tints (rose, mint, sky, repeating) are kept by
+  the fight and drawn as tinted light on the panes, so the mirror's sixteen-bearing blockstate does not grow fourfold.
+- **Split, a returned Lighthouse beam lights its shard instead of taking the heart's 1%.** The pane is still pushed a
+  step off home and the heart still reels.
+- **The Flare's wash peaks at 92% white,** never opaque, so a tell's shape still shows through it; the server picks
+  who is washed and tells only them. A tinted lens as its answer is not built.
+
+
 ## The spread find (#3324, agent defaults, 2026-12-13)
 
 - **Rolled for the place, not the player.** A spread's loot is one roll seeded by its position, so everyone sees the same things; each player takes their own copy. Luck and per-player loot modifiers (Rummaging, Jackpot) therefore don't touch a spread. Default kept because the brief asks for "rolled once per place".

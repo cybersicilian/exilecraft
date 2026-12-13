@@ -150,7 +150,7 @@ public final class ReachHalls {
 
     /**
      * Builds the Prism Choir's Keeper Hall in the Long Noon (#3300): a 25x25 quartz and calcite mirror court ringed
-     * by eight glass-and-end-rod reflector columns, a central Prismium Ore choir dais, and a shaded north alcove
+     * by eight glass-and-end-rod reflector columns, a central Prismium Ore choir dais with the tuning stone, and a shaded north alcove
      * seating the Lens-grinder.
      */
     public static void buildLongNoonHall(ServerLevel level, BlockPos center) {
@@ -167,14 +167,16 @@ public final class ReachHalls {
                 }
             }
         }
-        // Central Prismium Ore choir dais topped with a beacon reflector
+        // Central Prismium Ore choir dais holding the tuning stone
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 level.setBlock(center.offset(dx, 0, dz), ReachRegistry.PRISMIUM_ORE.get().defaultBlockState(), flags);
             }
         }
-        level.setBlock(center.offset(0, 1, 0), Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState(), flags);
-        level.setBlock(center.offset(0, 2, 0), Blocks.BEACON.defaultBlockState(), flags);
+        // The tuning stone (#3199): a Mended Fork used on it calls the Prism Choir, which hangs over it. Nothing
+        // stands on the stone: the Choir comes down where the beacon reflector stood.
+        level.setBlock(center.offset(0, 1, 0),
+                com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.TUNING_STONE.get().defaultBlockState(), flags);
 
         // Eight reflector columns around the perimeter
         int[][] cols = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};

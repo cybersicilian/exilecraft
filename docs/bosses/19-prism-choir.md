@@ -340,8 +340,36 @@ toll, the Dissonant split, fogged panes, the Mended Fork and tuning stone's rese
 2, cap 1, 3 or 5, a 40-tick drift to a named mirror, a radius-4 toll every 60 ticks told 20 ticks ahead, 8%, grounded
 players only; all drop off at the Octave, the leash and its death) and fogged panes (`ChoirMirrorBlock.FOGGED`: the
 tracer stops a beam at a fogged pane, and no hymn or Duet half sings at one). The bell is drawn as a small block of
-glass until the Tolling Ring's bell model is lent to it. Still deferred: the Dissonant split, the placed block's
-clouding, the Mended Fork and tuning stone's reset, the Flare overlay and the mirrors' textures.
+glass until the Tolling Ring's bell model is lent to it.
+
+**Built, #3199 part 2 (2026-12-13, not compiled, not played):**
+
+- **The Mended Fork and the tuning stone** (`MendedForkItem`, `TuningStoneBlock`, in `PrismRegistry`): the fork used
+  on the stone lodges and the Choir comes down over it; anywhere else it fizzles. The Long Noon's hall sets the
+  stone on its dais (`ReachHalls.buildLongNoonHall`; the beacon over it is gone). The recipe is a Cracked Tuning Fork
+  and four Prismium ingots on the stump until CelesTech's assembler format is to hand.
+- **The reset**: with nobody within 32 blocks for 200 ticks the Choir leaves, the mirrors sink, clouded blocks
+  shatter and the stone gives the fork back; the stone then rests 600 to 700 ticks. A kill spends the fork. A stone
+  that holds a fork and finds no Choir within 64 blocks gives it back too.
+- **Placed blocks** (`PrismBelfry.placed`, `PrismPlaced`): a block set within 24 of the centre clouds (white breath
+  over it), stops one beam and shatters, or goes after 100 ticks; it drops as the block it was.
+- **Dissonant's Discord** (`PrismChoirDiscord`, phase 4 at 15%): the `split` clip, three pools of a third each
+  turning at radius 3 once in 400 ticks, the rim glazed rose, mint, sky; a Lighthouse beam returned by a glazed pane
+  lights its shard for 100 ticks (whole damage; a fifth unlit); the Keynote sings at two opposite inner mirrors. One
+  body and one bar: see DESIGN-CALLS. Shards and glaze are drawn as tinted light.
+- **The Flare's wash** (`client/PrismFlareOverlay`): white over the screen of those the server picks, 92% at its
+  peak, half gone at tick 20, gone at 60. Blindness is no longer used.
+- **GameTests** (`PrismChoirGameTest`, batch `prism_choir`): phases at 65% and 30%, the 10 ticks between blows, the
+  reset (fork back, mirrors sunk, the stone resting), a kill's spend, a placed block's clouding and shatter, the
+  Discord's rules and the wash's curve. Not written: both Octave branches, the skyward Solo, the Keynote's reel and
+  Hollow's far-mirror targeting.
+
+Still not built: the tinted lens as the Flare's answer, Adrenaline's burst dodge through a beam and the *Returning*
+modifier (Exile Tinkers), CelesTech's assembler recipe, and the art: the mirror pane, pedestal and shard textures, a
+fogged and a glazed pane's look, the echo bell's model, the tuning stone and the Mended Fork's icon (chiselled
+quartz and the Cracked Tuning Fork's icon stand in). The Long Noon's hall is 25 by 25, smaller than the Belfry the
+fight lays (inner mirrors at 11 meet its columns, rim mirrors at 20 stand outside it): the hall needs the Belfry's
+size before the fight is played there.
 
 **Classes** (Exile Frontier, `boss/prism/`; every file under 600 lines, no `any`-style raw types):
 - `PrismChoirEntity` (`exile_frontier:prism_choir`, extends `Monster`): phases, synced data, the damage-taken rule,

@@ -142,7 +142,8 @@ public final class PrismChoirRig {
     static final String S_DESCEND = "boss.prism_choir.descend", S_HYMN = "boss.prism_choir.hymn_aim",
             S_RETURNED = "boss.prism_choir.returned", S_CHORD = "boss.prism_choir.rising_chord",
             S_TOLL = "boss.prism_choir.bronze_toll", S_SHATTER = "boss.prism_choir.shatter",
-            S_DEATH = "boss.prism_choir.death";
+            S_DEATH = "boss.prism_choir.death", S_SPLIT = "boss.prism_choir.split",
+            S_SHARD_LIT = "boss.prism_choir.shard_lit", S_FLARE = "boss.prism_choir.flare";
 
     // ---- particles (boss_particles/prism_choir.json) ----
 
