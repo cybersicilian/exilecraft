@@ -194,6 +194,92 @@ public final class KaplanGameTest {
     }
 
     /** A Span laid on the test's ground, him kneeling on its King's Bay, and a player beside it on the floor. */
+    // ---- slice 2 (#1942): the trespasser, the hoist, the Summons, the Hand's shapes. Written unbuilt, never run. ----
+
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "kaplan_trespasser")
+    public static void aTrespasserOnTheDaisTurnsHim(GameTestHelper helper) {
+        Span span = Span.open(helper, "trespasser");
+        TestPlayer[] onDais = new TestPlayer[1];
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertTrue(span.him.mode() == Mode.STAND, "he is " + span.him.mode()))
+                .thenExecute(() -> {
+                    helper.assertTrue(span.him.trespasser(span.level) == null, "nobody is on the dais yet");
+                    Vec3 throne = span.arena.throne();
+                    onDais[0] = TestPlayers.spawn(helper, new Vec3(throne.x, span.arena.walkY() + 1.0, throne.z + 6.0), "trespasser_dais");
+                })
+                .thenIdle(12)
+                .thenExecute(() -> {
+                    helper.assertTrue(span.him.trespasser(span.level) == onDais[0], "the player on the dais is no trespasser");
+                    helper.assertTrue(span.him.getTarget() == onDais[0], "he did not turn on the trespasser");
+                    TestPlayers.remove(onDais[0]);
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500, batch = "kaplan_hoist")
+    public static void theHoistReturnsAFallenPlayer(GameTestHelper helper) {
+        Span span = Span.open(helper, "hoist");
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertTrue(span.him.mode() == Mode.STAND, "he is " + span.him.mode()))
+                .thenExecute(() -> {
+                    span.player.hits.clear();
+                    span.player.teleportTo(span.arena.x() + 20.0, span.arena.walkY() - AshHoist.HOOK_UNDER - 2.0, span.arena.bayZ(2));
+                })
+                .thenIdle(3)
+                .thenExecute(() -> helper.assertTrue(span.him.hoist().hauling(span.player), "the hoist never hooked them"))
+                .thenIdle(AshHoist.HAUL + 3)
+                .thenExecute(() -> {
+                    Vec3 landing = span.arena.landing();
+                    helper.assertTrue(span.player.position().distanceTo(landing) < 3.0, "set down " + span.player.position() + ", not on the landing");
+                    helper.assertFalse(span.him.hoist().hauling(span.player), "the hoist still has them");
+                    helper.assertTrue(span.player.hits.size() == 1, "the haul cost " + span.player.hits.size() + " blows, not one");
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "kaplan_summons")
+    public static void theSummonsBreaksOnATrespasserAndElseRelaysTheSpan(GameTestHelper helper) {
+        Span span = Span.open(helper, "summons");
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertTrue(span.him.mode() == Mode.STAND, "he is " + span.him.mode()))
+                .thenExecute(() -> {
+                    KaplanSummons summons = span.him.summons();
+                    helper.assertFalse(summons.tick(span.level, false, false), "he called before his last phase");
+                    span.him.enterPhase(KaplanSummons.FROM_PHASE);
+                    for (int t = 0; t < KaplanSummons.EVERY && !summons.calling(); t++) summons.tick(span.level, false, false);
+                    helper.assertTrue(summons.calling(), "ninety seconds on, he never called");
+                    for (int t = 0; t < KaplanSummons.KNEEL / 2; t++) summons.tick(span.level, false, false);
+                    helper.assertTrue(summons.bands() == KaplanSummons.BANDS / 2, "half the call lit " + summons.bands() + " bands");
+                    helper.assertFalse(summons.tick(span.level, true, false), "a trespasser did not break the call");
+                    helper.assertFalse(summons.calling(), "he still calls with a trespasser on the dais");
+                    // Unbroken, the keep answers: a fallen bay is re-laid.
+                    span.bays().fall(span.level, 0);
+                    helper.assertFalse(span.bays().standing(0), "bay 0 did not fall");
+                    for (int t = 0; t < KaplanSummons.EVERY && !summons.calling(); t++) summons.tick(span.level, false, false);
+                    for (int t = 0; t < KaplanSummons.KNEEL + KaplanSummons.ANSWER + 1 && summons.calling(); t++) {
+                        summons.tick(span.level, false, false);
+                    }
+                    helper.assertFalse(summons.calling(), "the call never ended");
+                    helper.assertTrue(span.bays().standing(0), "the keep's answer did not re-lay bay 0");
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "kaplan_hand")
+    public static void theHandsShadowsLandWhereTheyAreDrawn(GameTestHelper helper) {
+        Vec3 feet = new Vec3(0.0, 64.0, 0.0), out = new Vec3(0.0, 0.0, 1.0), side = new Vec3(-1.0, 0.0, 0.0);
+        helper.assertTrue(KaplanHand.raked(new Vec3(1.5, 64.0, 12.0), feet, out, side), "on a finger's line and not raked");
+        helper.assertFalse(KaplanHand.raked(new Vec3(0.0, 64.0, 12.0), feet, out, side), "between the fingers and raked");
+        helper.assertFalse(KaplanHand.raked(new Vec3(1.5, 64.0, 30.0), feet, out, side), "past the fingers' reach and raked");
+        helper.assertTrue(KaplanHand.fanned(new Vec3(2.0, 64.0, 12.0), feet, out), "in the cone and not burned");
+        helper.assertFalse(KaplanHand.fanned(new Vec3(0.0, 64.0, 3.0), feet, out), "under him and burned");
+        helper.assertFalse(KaplanHand.fanned(new Vec3(12.0, 64.0, 6.0), feet, out), "outside the cone and burned");
+        helper.succeed();
+    }
+
     private record Span(GameTestHelper helper, ServerLevel level, KaplanArena arena, KaplanEntity him, TestPlayer player) {
         private static final BlockState DECK = Blocks.OAK_PLANKS.defaultBlockState();
         private static final BlockState BEARER = Blocks.OAK_LOG.defaultBlockState()

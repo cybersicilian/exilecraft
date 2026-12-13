@@ -36,6 +36,8 @@ public record KaplanArena(BlockPos origin) {
     private static final int FLOOR_SOUTH = 39;
     private static final int FLOOR_BOTTOM = -41;
     private static final int FLOOR_TOP = 56;
+    /** The dais (KeepPlan.DAIS: x ±24, z -92 to -72), the throne's z, and the Pit's half width. */
+    static final int DAIS_HALF = 24, DAIS_NORTH = -92, DAIS_SOUTH = -72, THRONE_Z = -84, PIT_HALF = 24;
     /** Keys per bay, one at each corner. */
     public static final int KEYS = 4;
 
@@ -95,6 +97,28 @@ public record KaplanArena(BlockPos origin) {
     public AABB floor() {
         return new AABB(origin.getX() - FLOOR_HALF, origin.getY() + FLOOR_BOTTOM, origin.getZ() + FLOOR_NORTH,
                 origin.getX() + FLOOR_HALF + 1, origin.getY() + FLOOR_TOP, origin.getZ() + FLOOR_SOUTH + 1);
+    }
+
+    /** The dais and Einhar's throne, north of the King's Bay (KeepPlan.DAIS): whoever stands here is a trespasser. */
+    public AABB dais() {
+        return new AABB(origin.getX() - DAIS_HALF, origin.getY(), origin.getZ() + DAIS_NORTH,
+                origin.getX() + DAIS_HALF + 1, origin.getY() + 16, origin.getZ() + DAIS_SOUTH + 1);
+    }
+
+    /** The throne's back, where its ten bands light (KeepPlan.THRONE_Z). */
+    public Vec3 throne() {
+        return new Vec3(x(), origin.getY() + 8.0, origin.getZ() + THRONE_Z + 0.5);
+    }
+
+    /** The Pit under the Span, from the lava up to the deck: where the ash hoist hooks whoever fell. */
+    public AABB pit() {
+        return new AABB(origin.getX() - PIT_HALF, origin.getY() + FLOOR_BOTTOM - 8, origin.getZ() + bayNorth(KINGS_BAY),
+                origin.getX() + PIT_HALF + 1, origin.getY() + DECK, origin.getZ() + PIT_SOUTH + 1);
+    }
+
+    /** The landing south of bay 0, where the hoist sets a fallen player down. */
+    public Vec3 landing() {
+        return new Vec3(x(), walkY(), origin.getZ() + PIT_SOUTH + 5.5);
     }
 
     /** The bay whose stance is nearest z: bay 0 for anywhere south of the Span, the King's Bay north of it. */

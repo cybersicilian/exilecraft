@@ -47,8 +47,11 @@ import java.util.Comparator;
  * phase's top, and the Span is made whole.
  *
  * <p>Slice 1 (#1942): the floor ({@link SpanBays}, {@link SpanKey}), his stride ({@link KaplanStride}), the lines, brought
- * low, the Fall and the Climb, and the Axe's Felling Stroke ({@link KaplanAxe}). The Hand, the Clamp, the trespasser,
- * the ash hoist, the adds and the scenes come in later slices. His look (#2067) is a GeckoLib model drawn at scale 2,
+ * low, the Fall and the Climb, and the Axe's Felling Stroke ({@link KaplanAxe}). Slice 2 (#1942, not compiled): the
+ * Hand's Palm, Rake, Swat and Ember Fan ({@link KaplanHand}), the trespasser (a player on the dais turns him and walks
+ * him back, a stride each {@link #TRESPASS_STRIDE} ticks), the Summons ({@link KaplanSummons}) and the ash hoist
+ * ({@link AshHoist}). The Clamp, the Hand's Grab and Cage Throw, the Axe's other strokes, the adds, the Last Fall and
+ * the keep seating him at the throne are still to come. His look (#2067) is a GeckoLib model drawn at scale 2,
  * its clips cued by {@link KaplanBody}, and his parts are {@link KaplanParts}.
  */
 public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
@@ -70,6 +73,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     static final float FALL_COST = 0.15F;
     static final float LOW_TAKEN = 1.5F;
     static final int IDLE_RESET = 600;
+    /** With a trespasser on the dais he strides back toward it this often. */
+    static final int TRESPASS_STRIDE = 15;
     /**
      * Ticks from his rise to the end of his reveal ({@code kaplan_reveal}: 80 bpm, he rises on beat 12 of 17). He
      * kneels through its close shots and the pull-out that shows his size, and rises in its wide shot (Ian, 2026-12-04).
@@ -94,6 +99,9 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     private final SpanBays bays = new SpanBays(this);
     private final KaplanStride stride = new KaplanStride();
     private final KaplanAxe axe = new KaplanAxe(this);
+    private final KaplanHand hand = new KaplanHand(this);
+    private final KaplanSummons summons = new KaplanSummons(this);
+    private final AshHoist hoist = new AshHoist(this);
     /** His smoke's colour, and Flared: a stoker's {@code smoke.flare(this)} (#1942), Clamp attacks' {@code flared}. */
     final KaplanSmoke smoke = new KaplanSmoke();
     /** Set as the first Fall ends phase 1: at that Climb he tears his left hand off the haft (KaplanBody.Cue.SHED). */
@@ -166,6 +174,31 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     KaplanArena arena() {
         if (arena == null) throw new IllegalStateException("Kaplan has no arena yet");
         return arena;
+    }
+
+    /** For the GameTests: puts him in {@code phase} as a Fall at his line would. */
+    void enterPhase(int phase) {
+        setPhase(phase);
+    }
+
+    KaplanHand hand() {
+        return hand;
+    }
+
+    KaplanSummons summons() {
+        return summons;
+    }
+
+    AshHoist hoist() {
+        return hoist;
+    }
+
+    /** The trespasser: a living player on the dais, the nearest to the throne. Nobody passes to his master. */
+    @Nullable Player trespasser(ServerLevel level) {
+        Vec3 throne = arena().throne();
+        return level.getEntitiesOfClass(Player.class, arena().dais(),
+                        p -> p.isAlive() && !p.isSpectator() && !p.isCreative()).stream()
+                .min(Comparator.comparingDouble(p -> p.distanceToSqr(throne))).orElse(null);
     }
 
     SpanBays bays() {
@@ -275,6 +308,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
             }
         }
         place();
+        if (mode() != Mode.KNEEL) hoist.tick(level);
         if (mode() != Mode.KNEEL && tickCount % 20 == 0) watchFloor(level);
         entityData.set(FEET, new Vector3f((float) (stride.footZ(0) - stride.z()), (float) (stride.footZ(1) - stride.z()),
                 lowFoot + 1));
@@ -308,13 +342,24 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     }
 
     private void fight(ServerLevel level) {
-        Player target = pickTarget(level);
+        // A trespasser on the dais takes all of him: every actor aims at them and he strides back toward the throne.
+        Player trespasser = trespasser(level);
+        Player target = trespasser != null ? trespasser : pickTarget(level);
+        if (trespasser != null) {
+            setTarget(trespasser);
+            strideIn = Math.min(strideIn, TRESPASS_STRIDE);
+        }
         face(target);
         if (still || revealing()) return;
+        // The Summons: planted to the throne, the Axe and the Hand still, until it is broken or the keep answers.
+        if (summons.tick(level, trespasser != null, axe.busy() || hand.busy() || windingUp() || stride.stepping())) return;
         axe.tick(level, target);
+        hand.tick(level, target);
         if (axe.busy() || windingUp() || stride.stepping() || --strideIn > 0) return;
-        strideIn = strideEvery();
-        if (target != null) stride.stride(bays, arena().nearestBay(target.getZ()));
+        strideIn = trespasser != null ? TRESPASS_STRIDE : strideEvery();
+        if (target != null) {
+            stride.stride(bays, trespasser != null ? KaplanArena.KINGS_BAY : arena().nearestBay(target.getZ()));
+        }
     }
 
     private int strideEvery() {
@@ -396,6 +441,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         cost(LOW_COST);
         director.clear();
         axe.reset();
+        hand.reset();
+        summons.broken(level);
         BossSound.play(level, position().add(0, 8, 0), "entity.kaplan.low", 5.0F, 0.3F);
     }
 
@@ -406,6 +453,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         lowFoot = -1;
         director.clear();
         axe.reset();
+        hand.reset();
+        summons.broken(level);
         KaplanArena at = arena();
         double lava = at.walkY() + KaplanArena.WADE + 8;
         level.sendParticles(FX.get("lava_spark"), at.x(), lava, stride.z(), 240, 6.0, 4.0, 6.0, 0.6);
@@ -460,6 +509,9 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         setHealth(top());
         director.clear();
         axe.reset();
+        hand.reset();
+        summons.reset();
+        hoist.reset();
         idle = 0;
         lowFoot = -1;
         fellThrough = -1;
@@ -482,6 +534,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
             spark(level, source);
             return false;
         }
+        summons.struck(level, source, amount); // 6% to his head breaks the Summons
         clamping = true;
         try {
             return super.hurt(source, mode == Mode.LOW ? amount * LOW_TAKEN : amount);
