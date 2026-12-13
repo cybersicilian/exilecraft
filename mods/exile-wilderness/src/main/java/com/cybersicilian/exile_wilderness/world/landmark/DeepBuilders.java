@@ -31,8 +31,9 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
  *   resonator column, its core of gold sealed under the floor, a sponge room, three elder guardians (the guardians
  *   come from the structure's spawn overrides);</li>
  *   <li>{@link #hushedCity}, for the ancient city: houses of deepslate round an empty plaza (the Warden's arena, #2292)
- *   in a cavern it carves for itself, the listening frame on the plaza's north side, sensors and shriekers that warn
- *   before anything wakes, a keeper's house whose door is a dart trap that shows its faces.</li>
+ *   in a cavern it carves for itself, the listening frame on the plaza's north side with the Sift's eight consoles
+ *   before it (the way into the Sift is sung there), sensors and shriekers that warn before anything wakes, a keeper's
+ *   house whose door is a dart trap that shows its faces.</li>
  * </ul>
  * The pack's traps warn before they fire (#1878): a dart trap's face shows, and a skull lies where the last one fell.
  */
@@ -211,6 +212,8 @@ final class DeepBuilders {
     // ---------------------------------------------------------------- the ancient city
 
     private static final int CAVERN = 22;
+    /** The Sift's console (#3202); a row of chiseled deepslate when the Sift is not installed. */
+    private static final String SIFT_CONSOLE = "the_sift:sonorous_deepslate";
 
     /** Local frame: origin on the cavern floor at the plaza's middle (the structure's floor_y); north is -z. */
     static void hushedCity(LandmarkPiece piece, Placer pl, RandomSource rnd) {
@@ -236,6 +239,10 @@ final class DeepBuilders {
             }
         }
         // 2. The plaza, left empty: the Warden's arena when the bell calls it (#2292). The listening frame on its north.
+        //    The Sift opens a closed rectangle of reinforced deepslate with an open middle (its PortalFrameScanner: 3 to
+        //    23 a side), sung within 10 blocks of its eight consoles (#3202). So the frame has its sill on the floor, and
+        //    the consoles stand two apart in a row before it, as in the Sift's own Ancient City centres, in their
+        //    default (horn) mode as there.
         for (int x = -6; x <= 6; x++) {
             for (int z = -6; z <= 6; z++) {
                 pl.set(x, -1, z, Math.max(Math.abs(x), Math.abs(z)) == 6 ? Blocks.DEEPSLATE_TILES.defaultBlockState()
@@ -246,6 +253,11 @@ final class DeepBuilders {
         Ruin.fill(pl, -4, 0, -9, -4, 8, -9, frame);
         Ruin.fill(pl, 4, 0, -9, 4, 8, -9, frame);
         Ruin.fill(pl, -4, 9, -9, 4, 9, -9, frame);
+        Ruin.fill(pl, -4, -1, -9, 4, -1, -9, frame);
+        BlockState console = Placer.modBlock(SIFT_CONSOLE, Blocks.CHISELED_DEEPSLATE);
+        for (int x = -7; x <= 7; x += 2) {
+            pl.set(x, 0, -7, console);
+        }
         for (int sx = -1; sx <= 1; sx += 2) {
             for (int sz = -1; sz <= 1; sz += 2) {
                 pl.set(6 * sx, 0, 6 * sz, Blocks.SOUL_LANTERN.defaultBlockState());

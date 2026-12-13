@@ -187,7 +187,8 @@
     "jei.farmersdelight.CuttingRegistrationMixin",
     "jei.farmersdelight.CuttingToolIngredientMixin",
     "accessories.client.AccessoryDyeMixin",
-    "punchy.MappedModelBonesMixin"
+    "punchy.MappedModelBonesMixin",
+    "werewolves.client.BeastCoatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

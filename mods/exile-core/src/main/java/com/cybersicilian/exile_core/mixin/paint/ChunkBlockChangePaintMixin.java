@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.paint;
 
+import com.cybersicilian.exile_core.house.ChunkStamps;
 import com.cybersicilian.exile_core.paint.Paints;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -13,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
  * Paint leaves a block that becomes another block (#1555): every change of a placed block goes through
  * {@code LevelChunk.setBlockState}, and the section write there hands back the state it replaced. Breaking, replacing,
  * explosions, fluids, pistons and contraptions all pass here; {@link Paints#blockChanged} keeps paint through a state
- * change and a piston's move. Server only; a chunk with no paint costs one attachment lookup.
+ * change and a piston's move. Server only; a chunk with no paint costs one attachment lookup. The same change stamps
+ * its chunk for the room and house scan caches ({@link ChunkStamps}, #3419).
  */
 @Mixin(LevelChunk.class)
 abstract class ChunkBlockChangePaintMixin {
@@ -23,7 +25,7 @@ abstract class ChunkBlockChangePaintMixin {
         if (was != now) {
             LevelChunk chunk = (LevelChunk) (Object) this;
             Paints.blockChanged(chunk, pos, was, now);
-            com.cybersicilian.exile_core.house.ChunkStamps.mark(chunk, pos);
+            ChunkStamps.mark(chunk, pos, was, now);   // room and house caches (#3419)
         }
         return was;
     }
