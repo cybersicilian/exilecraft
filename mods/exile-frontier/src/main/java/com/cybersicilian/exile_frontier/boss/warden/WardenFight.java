@@ -143,8 +143,8 @@ public final class WardenFight extends LayerFight {
 
     /** Whether a bell at {@code pos} stands in the Hushed City (or vanilla's ancient city, where a pack keeps it). */
     static boolean inCity(ServerLevel level, BlockPos pos) {
-        return level.structureManager().getStructureWithPieceAt(pos, HUSHED_CITY).isValid()
-                || level.structureManager().getStructureWithPieceAt(pos, ANCIENT_CITY).isValid();
+        return level.structureManager().getStructureWithPieceAt(pos, h -> h.is(HUSHED_CITY)).isValid()
+                || level.structureManager().getStructureWithPieceAt(pos, h -> h.is(ANCIENT_CITY)).isValid();
     }
 
     /** The fight a bell at {@code pos} is the centre of, if one runs. */

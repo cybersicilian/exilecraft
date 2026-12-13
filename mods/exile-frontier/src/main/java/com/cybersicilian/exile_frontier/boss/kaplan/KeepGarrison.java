@@ -100,7 +100,7 @@ public final class KeepGarrison {
             }
             BlockPos clamp = new BlockPos(c[0], 0, c[1]);
             int working = level.getEntitiesOfClass(CollierEntity.class, new AABB(clamp).inflate(CollierEntity.WORK_RANGE + 4.0),
-                    c -> c.job() == CollierEntity.Job.GARRISON).size();
+                    collier -> collier.job() == CollierEntity.Job.GARRISON).size();
             for (int i = working; i < PER_CLAMP; i++) {
                 int side = i % 2 == 0 ? 1 : -1;
                 stationAt(level, clamp, clamp.offset(side * STAND_OFF, 0, 0));
