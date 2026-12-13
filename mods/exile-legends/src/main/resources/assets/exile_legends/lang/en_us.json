@@ -1115,5 +1115,12 @@
   "exile_legends.story.scene.beast_track.note": "Was shown the track of %s.",
   "exile_legends.story.scene.beast_track.fight": "Then follow the track, %1$s, and may you come back down it.",
   "exile_legends.story.scene.done": "We have said what we had to say.",
-  "exile_legends.story.rumour.named": "%1$s? %2$s, they call you. Word walks faster than you do."
+  "exile_legends.story.rumour.named": "%1$s? %2$s, they call you. Word walks faster than you do.",
+  "entity.exile_legends.envoy.named": "Envoy of %s",
+  "message.exile_legends.envoy.talk": "I carry the gift of %1$s to %2$s: %3$s, and their good word. Walk with me if you mean it well.",
+  "message.exile_legends.envoy.talk.titled": "You bear the name of envoy yourself. I go from %1$s to %2$s; stoop for the casket and it is yours to carry in.",
+  "message.exile_legends.envoy.handed": "Then it is yours. Stand in the court of %s with it, and soon: they are waiting.",
+  "exile_legends.envoy.note.carrying": "Took the gift of %1$s from its envoy, to carry to the court of %2$s.",
+  "exile_legends.envoy.note.brought": "Brought the gift of %1$s into the court of %2$s.",
+  "exile_legends.envoy.note.failed": "The gift of %1$s never reached %2$s in my hands. They will not think well of each other for it."
 }

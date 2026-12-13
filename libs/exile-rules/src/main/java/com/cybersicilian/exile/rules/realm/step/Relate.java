@@ -215,7 +215,9 @@ final class Relate {
     /**
      * The gifts given in the world since the last turn (#1918, {@link Gift}): each pair of houses whose gifts together
      * are noticed by the receiving seat is on better terms for {@link Diplomacy#GOODWILL_TURNS} seasons; a gift given
-     * while goodwill lasts renews it. The coin moved in the game already.
+     * while goodwill lasts renews it. The coin moved in the game already. A gift of less than nothing is one that was
+     * sent and never came, its envoy robbed on the road: it counts for nothing, and when nothing the seat notices came
+     * beside it, the seat takes back the goodwill that stood between the two.
      */
     private static void given(Ctx x, Relations rel) {
         Index ix = x.ix;
@@ -226,9 +228,22 @@ final class Relate {
             if (g.from().equals(g.to()) || ix.house(g.from()) == null || ix.house(g.to()) == null) continue;
             if (!ix.house(g.from()).living() || !ix.house(g.to()).living() || rel.atWar(g.from(), g.to())) continue;
             long copper = 0;
-            for (Gift o : gifts) if (o.from().equals(g.from()) && o.to().equals(g.to())) copper += Math.max(0, o.copper());
+            boolean lost = false;
+            for (Gift o : gifts) {
+                if (!o.from().equals(g.from()) || !o.to().equals(g.to())) continue;
+                copper += Math.max(0, o.copper());
+                lost |= o.copper() < 0;
+            }
             Optional<TownView> seat = ix.realm(g.to()).flatMap(ix::seatTown);
-            if (seat.isEmpty() || !Diplomacy.noticed(copper, seat.get().incomeCopper())) continue;
+            if (seat.isEmpty()) continue;
+            if (!Diplomacy.noticed(copper, seat.get().incomeCopper())) {
+                // The gift never came (its envoy was robbed), and nothing else did: the seat takes its goodwill back.
+                if (lost && rel.pact(g.from(), g.to(), Pact.Kind.GOODWILL).isPresent()) {
+                    x.emit(new PactBroken(x.head(15, seat.get().land(), g.to().v(), g.from().v()), g.to(), g.from(),
+                            Pact.Kind.GOODWILL));
+                }
+                continue;
+            }
             Pact p = new Pact(g.from(), g.to(), Pact.Kind.GOODWILL, x.turn + Diplomacy.GOODWILL_TURNS, false);
             x.emit(new PactMade(x.head(15, seat.get().land(), g.from().v(), g.to().v()), p));
         }

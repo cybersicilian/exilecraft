@@ -258,6 +258,7 @@ public final class Annals {
             case PactBroken p -> styled(p.breaker()) + switch (p.kind()) {
                 case TRADE -> " shut its roads to ";
                 case TRIBUTE -> " stopped its tribute to ";
+                case GOODWILL -> " took back its goodwill from ";
                 default -> " broke faith with ";
             } + styled(p.other());
             case WarDeclared w -> styled(w.war().attacker()) + " made war on " + styled(w.war().defender()) + " "

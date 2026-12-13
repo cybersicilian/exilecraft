@@ -400,6 +400,36 @@ fn a_gift_raises_standing_the_next_season() {
 }
 
 #[test]
+fn a_gift_that_never_came_takes_the_goodwill_back() {
+    let mut s = start();
+    let (a, b) = s.pair(true);
+    s.standing(30);
+    s.state.houses.get_mut(&a).expect("the house").player = true;   // no gift of the realm's own choosing
+    let seat = s.seat(b);
+    let income = s.world.towns.iter().find(|t| t.id == seat).expect("the seat").income_copper;
+    let enough = income * diplomacy::GIFT_NOTICED / 1000;
+    let key = (a.min(b), a.max(b), PactKind::Goodwill);
+
+    s.world.gifts = vec![Gift { from: a, to: b, copper: -enough }];
+    let r = s.run();
+    assert!(broken(&r.events, PactKind::Goodwill).is_empty(), "nothing stood to take back");
+
+    s.world.gifts = vec![];
+    s.pact(Pact::new(a, b, PactKind::Goodwill, s.state.turn + diplomacy::GOODWILL_TURNS, false));
+    assert!(s.run().next.pacts.contains_key(&key), "goodwill stands while nothing is lost");
+
+    s.world.gifts = vec![Gift { from: a, to: b, copper: -enough }];
+    let r = s.run();
+    assert_eq!(broken(&r.events, PactKind::Goodwill), vec![(b, a)], "the seat that waited takes it back");
+    assert!(!r.next.pacts.contains_key(&key));
+
+    s.world.gifts = vec![Gift { from: a, to: b, copper: -enough }, Gift { from: a, to: b, copper: enough }];
+    let r = s.run();
+    assert!(broken(&r.events, PactKind::Goodwill).is_empty(), "a gift that did come makes up for the one that did not");
+    assert!(r.next.pacts.contains_key(&key));
+}
+
+#[test]
 fn goodwill_lapses_when_its_seasons_run_out() {
     let mut s = start();
     let (a, b) = s.pair(true);

@@ -312,6 +312,29 @@ class RealmDiplomacyTest {
     }
 
     @Test
+    void aGiftThatNeverCameTakesTheGoodwillBack() {
+        HouseId[] hs = new HouseId[2];
+        Hand h = pair(hs, 30, 5, 5, true);
+        long enough = 1_000L * Diplomacy.GIFT_NOTICED / 1000;
+        WorldView lost = h.world().withGifts(List.of(new Gift(hs[0], hs[1], -enough)));
+        assertTrue(broken(WorldTurn.run(h.state(), lost, h.config).events(), Pact.Kind.GOODWILL).isEmpty(),
+                "nothing stood to take back");
+
+        h.pacts.add(new Pact(hs[0], hs[1], Pact.Kind.GOODWILL, Hand.TURN + Diplomacy.GOODWILL_TURNS, false));
+        lost = h.world().withGifts(List.of(new Gift(hs[0], hs[1], -enough)));
+        TurnResult r = WorldTurn.run(h.state(), lost, h.config);
+        List<PactBroken> off = broken(r.events(), Pact.Kind.GOODWILL);
+        assertEquals(1, off.size());
+        assertEquals(hs[1], off.get(0).breaker(), "the seat that waited takes it back");
+        assertTrue(r.next().pacts().stream().noneMatch(p -> p.kind() == Pact.Kind.GOODWILL));
+
+        WorldView both = h.world().withGifts(List.of(new Gift(hs[0], hs[1], -enough), new Gift(hs[0], hs[1], enough)));
+        r = WorldTurn.run(h.state(), both, h.config);
+        assertTrue(broken(r.events(), Pact.Kind.GOODWILL).isEmpty(), "a gift that did come makes up for the one lost");
+        assertTrue(r.next().pacts().stream().anyMatch(p -> p.kind() == Pact.Kind.GOODWILL));
+    }
+
+    @Test
     void goodwillLapsesWhenItsSeasonsRunOut() {
         HouseId[] hs = new HouseId[2];
         Hand h = pair(hs, 30, 5, 5, true);

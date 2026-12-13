@@ -56,6 +56,7 @@ public final class RoadsData extends SavedData {
             c.putString("status", t.status.name());
             if (t.merchant != null) c.putUUID("merchant", t.merchant);
             if (t.walker != null) c.putString("walker", t.walker);
+            if (t.carrier != null) c.putUUID("carrier", t.carrier);
             CompoundTag cargo = new CompoundTag();
             t.cargo.forEach(cargo::putInt);
             c.put("cargo", cargo);
@@ -116,6 +117,7 @@ public final class RoadsData extends SavedData {
             }
             if (c.contains("walker")) t.walker = c.getString("walker");
             if (c.hasUUID("merchant")) t.merchant = c.getUUID("merchant");
+            if (c.hasUUID("carrier")) t.carrier = c.getUUID("carrier");
             d.travelers.add(t);
         }
         for (Tag m : tag.getList("merchants", Tag.TAG_COMPOUND)) d.merchants.add(loadMerchant((CompoundTag) m));

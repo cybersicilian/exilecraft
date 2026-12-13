@@ -15096,3 +15096,18 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **Coins are diamond beads** (6 a player on a first kill, 2 after), the top bead, standing in for "platinum".
   Dragon membrane, the Seal Plumb and the Seal Shard are plain Frontier items until Exile Tinkers defines the material
   (trait Wingbeat), the hammer-head part and the Anchorline modifier; Dissonant has no extra drop until then.
+
+## Envoys on the road (#1918, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Only a realm's own gift has an envoy.** A player house's gift is handed over at the Council Map Folio and needs
+  no one to carry it. An envoy is planned from the season's goodwill pact and the coin move that caused it.
+- **Robbing is killing.** There is no hold-up for an envoy (the peddler's "stand and deliver" stays the peddler's).
+  A robbed, lost or dropped gift takes the goodwill back: the game sends the simulation a gift of less than nothing,
+  and the seat that waited breaks the goodwill pact next season, without a grudge. A real gift in the same season
+  makes up for it.
+- **No coin is made.** What spills from a dead envoy is taken out of the receiving court's town treasury (else the
+  giving one's), at most 64 beads of each kind; where no town stands at either court, nothing spills.
+- **Carrying needs the Envoy title** of the giving or the receiving house (an undertaking's reward). The carrier
+  stoops to the envoy to take the casket; there is no casket item, the record is the gift. It is brought in by
+  standing within 64 blocks of the receiving court, within three times the envoy's own days on the road.
+- **At most three envoys** on the roads at once, one for a pair of houses.
