@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Draw the eight research kits, the incomplete kit and the Manifold lab (#3255).
 
-One case silhouette (handle, body, clasp); each act's material is the accent
-(clasp, studs, emblem). Pure stdlib PNG writer. Run from the repo root; --check
-fails if a written file differs.
+Fits the committed draft sheet to the shared material ramps and draws the lab.
+Run from the repo root; --check fails if a written file differs.
 """
-import struct, sys, zlib
+import io, struct, sys, zlib
+from sprite_fit import cells, fit, keyed, ramp
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,8 +14,6 @@ MAN = ROOT / "mods/manifold/src/main/resources/assets/manifold"
 
 def rgb(h): return tuple(int(h[i:i+2], 16) for i in (0, 2, 4)) + (255,)
 
-# case body: steel ramp (outline, dark, mid, light); palette.json steel
-BODY = {"o": rgb("1f2228"), "d": rgb("30343c"), "b": rgb("454b55"), "l": rgb("5f6672")}
 # accent ramps (dark outline-ish, dark, mid, light) from palette.json materials
 ACC = {
     "brass": ("5a4119", "99752f", "d2ae5c", "e8cc80"),
@@ -30,68 +28,12 @@ ACC = {
 KITS = {"brass_kit": "brass", "shardglass_kit": "shardglass", "gearwork_kit": "bronze",
         "foundry_kit": "steel", "echo_kit": "echo", "star_kit": "starsteel",
         "seal_kit": "ender", "orbit_kit": "titanium"}
-# emblem on the clasp, 3 wide x 3 tall: A light, a mid, k dark
-EMBLEM = {
-    "brass_kit": ["AaA", "aAa", "AaA"],        # cog
-    "shardglass_kit": [".A.", "AaA", ".a."],   # shard
-    "gearwork_kit": ["aAa", "AkA", "aAa"],     # gear hub
-    "foundry_kit": [".A.", "AaA", "aka"],      # flame
-    "echo_kit": ["A.A", ".a.", "A.A"],         # ripple
-    "star_kit": [".A.", "AAA", ".A."],         # star
-    "seal_kit": ["aAa", "AkA", "aAa"],         # eye
-    "orbit_kit": ["AAA", "AkA", "AAA"],        # lens ring
-}
-BODY_ART = [
- "................",
- "....oooooooo....",
- "...odddddddlo...",
- "...od......do...",
- "...od......do...",
- ".oooooooooooooo.",
- ".olllllllllllbo.",
- ".olbbbbbbbbbbbo.",
- ".olbbbbbbbbbbdo.",
- ".olbbbbbbbbbbdo.",
- ".olbbbbbbbbbbdo.",
- ".olbbbbbbbbbbdo.",
- ".obbbbbbbbbbddo.",
- ".oddddddddddddo.",
- ".oooooooooooooo.",
- "................",
-]
-
 def png(path, px, w, h):
     raw = b"".join(b"\0" + b"".join(bytes(p) for p in px[y*w:(y+1)*w]) for y in range(h))
     def ch(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
     data = b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) \
         + ch(b"IDAT", zlib.compress(raw, 9)) + ch(b"IEND", b"")
     return path, data
-
-def kit(name, acc, emblem):
-    o, d, m, l = (rgb(c) for c in ACC[acc]) if acc else (None,) * 4
-    px = [(0, 0, 0, 0)] * 256
-    for y, row in enumerate(BODY_ART):
-        for x, c in enumerate(row):
-            if c in BODY: px[y*16+x] = BODY[c]
-    if acc:
-        amap = {"A": l, "a": m, "k": o}
-        for x in (2, 13):                       # corner studs
-            for y in (6, 13): px[y*16+x] = m
-        for y in range(7, 12):                  # clasp plate x5..10
-            for x in range(5, 11):
-                px[y*16+x] = o if y in (7, 11) or x in (5, 10) else d
-        for y in range(5, 8): px[y*16+7] = m; px[y*16+8] = m   # strap over the lid
-        for ey, row in enumerate(emblem):
-            for ex, c in enumerate(row):
-                if c in amap: px[(8+ey)*16+6+ex] = amap[c]
-    else:                                       # incomplete: empty dark clasp slot
-        for y in range(7, 12):
-            for x in range(5, 11): px[y*16+x] = BODY["o"] if (x+y) % 2 else BODY["d"]
-    return png(CORE / f"textures/item/{name}.png", px, 16, 16)
-
-def tile(path, art, pal):
-    px = [pal[c] for row in art for c in row]
-    return png(path, px, 16, 16)
 
 def lab():
     B = [rgb(c) for c in ("3e2c10", "5a4119", "7a5a22", "99752f", "b8913e", "d2ae5c", "e8cc80")]
@@ -124,6 +66,7 @@ def lab():
     return out
 
 MODEL_LAB = """{
+  "render_type": "minecraft:translucent",
   "textures": {
     "particle": "manifold:block/lab_side",
     "side": "manifold:block/lab_side",
@@ -154,13 +97,24 @@ MODEL_LAB = """{
 """
 
 def main():
-    files = [kit(n, a, EMBLEM[n]) for n, a in KITS.items()]
-    files.append(kit("incomplete_research_kit", None, None))
+    draft = keyed(ROOT / "tools/textures/research_kit_drafts/sheet.png")
+    files = []
+    names = [*KITS, "incomplete_research_kit"]
+    for name, part in zip(names, cells(draft, 3, 3)):
+        if part is None:
+            raise ValueError(f"missing draft cell for {name}")
+        ramps = [ramp(["1f2228", "30343c", "454b55", "5f6672"])]
+        if name in KITS:
+            ramps.append(ramp(list(ACC[KITS[name]])))
+        if name == "foundry_kit":
+            ramps.append(ramp(list(ACC["titanium"])))
+        buf = io.BytesIO()
+        fit(part, ramps).save(buf, format="PNG")
+        files.append((CORE / f"textures/item/{name}.png", buf.getvalue()))
     files += lab()
     texts = {MAN / "models/block/lab.json": MODEL_LAB}
     for n in [*KITS, "incomplete_research_kit"]:
         texts[CORE / f"models/item/{n}.json"] = '{\n  "parent": "minecraft:item/generated",\n  "textures": {\n    "layer0": "exile_core:item/%s"\n  }\n}\n' % n
-    labmodel = MAN / "models/block/lab.json"
     bs = (MAN / "blockstates/lab.json").read_text().replace("manifold:block/consumer", "manifold:block/lab")
     texts[MAN / "blockstates/lab.json"] = bs
     texts[MAN / "models/item/lab.json"] = '{\n  "parent": "manifold:block/lab"\n}\n'
