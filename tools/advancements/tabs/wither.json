@@ -257,7 +257,7 @@
       ],
       "icon": "exile_core:beam_face",
       "title": "Belt on a beam",
-      "description": "Silver plates, silicon and a glass pane make a Beam Face. Wrench it onto a drive pulley with it in your off hand, then aim a laser at the pulley: the belt runs with no wire, and its signal still sets the speed.",
+      "description": "Silver plates, silicon and a lead glass lens make a Beam Face. Wrench it onto a drive pulley with it in your off hand, then aim a laser at the pulley: the belt runs with no wire, and its signal still sets the speed.",
       "criteria": [
         {
           "kind": "hint",

@@ -70,7 +70,7 @@ have a row here.
 | Starglass | 1 | The first star material: cut whole on the Arcana bench into Act 1 focus shards; holds Resonium only Act 3 can refine out | magic | ok |
 | Bellbronze | 1 | Its hits ring and strike nearby enemies (Tolling) | gear | ok |
 | Earth and sky slime, slimesteel | 0-1 | Overslime, each slime its own way: earth Overgrowth (grows it), sky Skyfall, slimesteel Overcast (holds more) | gear | ok (C3 applied) |
-| Lead | 2 | Mass (Tinkers' Heavy), and what stands still: counterweights, the lead sheath on energy wire, lead lining against radiation, and the lead-acid battery, storage that stays where it is built (C15) | gear, world | ok (C1, C15 applied) |
+| Lead | 2 | Mass (Tinkers' Heavy), and what stands still: counterweights, the lead sheath on energy wire, lead lining against radiation, and the lead-acid battery, storage that stays where it is built (C15). Litharge in the glass batch makes lead glass, the dense glass that is the Beam Face's lens (Act 7, #984; Ian, 2026-12-13) | gear, world | ok (C1, C15 applied) |
 | Silver | 2 | Bane of the undead; enchanting shelves; the Luck modifier (luck books become it, #1083) | gear | ok (its coin role is gone: coins can't be made) |
 | Gold | 2 | Piglin barter; the noble half of rose gold and electrum | world | ok |
 | Rose gold | 2 | Luck on drops: Tinkers' Luck is its trait; the Luck modifier is made with silver (#1083) | gear | ok (C4 applied) |

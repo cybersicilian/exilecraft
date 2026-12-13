@@ -16548,3 +16548,22 @@ Agent defaults inside his answer, each one his to change:
 
 Not compiled and not booted.
 
+
+## Lead glass is built: the Act 7 lens block (#984, #3485; Ian, 2026-12-13)
+
+Ian, on the dashboard's Your calls: build lead glass (the Act 7 lens block). The glass slice (dd1ecbc0) had left it
+unbuilt for want of a registered item and a use. Not compiled, not booted.
+
+- **The block** is `exile_core:lead_glass` (`power/LaserOptics`), a plain see-through glass block that drops itself.
+  Verb: the lens. Its texture is a stand-in (sapphire glass re-coloured pale grey-green) until it is drawn.
+- **The recipe** is the glass batch with litharge in place of lime (agent default): four sand, potash or soda ash and
+  two litharge (`chemlib:lead_oxide_dust`) make four lead glass in a heated Create mixer. Litharge is an Act 2
+  material; the ledger row sets lead glass at Act 7, where its one use opens.
+- **Its use is the Beam Face's lens** (agent default): the Beam Face (Act 7, Engineering 46) takes a block of lead
+  glass where it took a glass pane, so the part that gathers a laser beam is made of the glass that bends light most.
+  The Lumen Lens (Act 9) keeps sapphire glass.
+- **It is not a beam window.** Sapphire glass stays the only glass in `#oritech:laser_passthrough`; a beam cuts lead
+  glass like any other. One verb each: sapphire lets a beam in, lead glass gathers it.
+- **No pane, no stained forms, no radiation shielding**: lead lining already shields, and the block has one job.
+- **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
+  source, so purple keeps its dye).

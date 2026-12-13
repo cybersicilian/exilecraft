@@ -3119,6 +3119,12 @@
       "station": "create:mechanical_press"
     },
     {
+      "id": "exile_core:lead_glass",
+      "act": 7,
+      "change": "keep",
+      "station": "create:mechanical_mixer"
+    },
+    {
       "id": "exile_core:sapphire_glass_pane",
       "act": 7,
       "change": "keep"

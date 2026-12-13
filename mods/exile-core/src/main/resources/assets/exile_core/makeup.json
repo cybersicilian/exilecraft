@@ -23822,6 +23822,7 @@
 "exile_core:fulgurium_reagent": "Fg Cu",
 "exile_core:garbage": "Ca P O C H N Al Si Fe",
 "exile_core:geode_nodule": "Si O",
+"exile_core:lead_glass": "Si O Pb K",
 "exile_core:raw_tin_block": "Sn O",
 "exile_core:rough_opal": "Si O H",
 "exile_core:rough_jet": "C H O",
