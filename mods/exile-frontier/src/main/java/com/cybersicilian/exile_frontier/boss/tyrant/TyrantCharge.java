@@ -35,7 +35,7 @@ final class TyrantCharge {
                     level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.3, 0.6, 0.3, 0.02);
                 }
             }
-            if (tell % 10 == 0) for (Player p : players) TyrantRig.sound(level, p.position(), "charge_buzz", 1.0F, 1.0F + (TELL - tell) / 40.0F);
+            if (tell % 10 == 0) for (Player p : players) TyrantRig.sound(level, p.position(), TyrantRig.S_CHARGE_BUZZ, 1.0F, 1.0F + (TELL - tell) / 40.0F);
             if (--tell < 0) discharge(level, players);
             return;
         }

@@ -107,7 +107,8 @@ final class TyrantRig {
         LEADER(TyrantRig.LEADER, 70), LANDFALL(TyrantRig.LANDFALL, 71), EARTHED_FALL(TyrantRig.EARTHED_FALL, 72),
         SWAT(TyrantRig.SWAT, 73), RECOIL(TyrantRig.RECOIL, 74), LASH(TyrantRig.LASH, 75), TRIP(TyrantRig.TRIP, 76),
         CHARGED_AIR(TyrantRig.CHARGED_AIR, 77), GRAND_FALL(TyrantRig.GRAND_FALL, 78),
-        GROUND_FAULT(TyrantRig.GROUND_FAULT, 79), RIDE(TyrantRig.RIDE, 80), STAGGER(TyrantRig.STAGGER, 81), SUMMON(TyrantRig.SUMMON, 82);
+        GROUND_FAULT(TyrantRig.GROUND_FAULT, 79), RIDE(TyrantRig.RIDE, 80), STAGGER(TyrantRig.STAGGER, 81), SUMMON(TyrantRig.SUMMON, 82),
+        CROWN_CHARGE(TyrantRig.CROWN_CHARGE, 83);
 
         final String clip;
         final byte event;
@@ -122,6 +123,11 @@ final class TyrantRig {
 
     static final String S_LEADER = "leader_hiss", S_STROKE = "stroke", S_SWAT = "swat_crack", S_RECOIL = "recoil_whine",
             S_BUSBAR = "busbar_hum", S_HUNTED = "hunted", S_DEATH = "death";
+    /** Slice 2 (#3146): the breakers, the spokes, the water, Backfeed and the Crown Charge. */
+    static final String S_BREAKER_THROW = "breaker_throw", S_BREAKER_RETURN = "breaker_return",
+            S_BREAKER_CLICK = "breaker_click", S_SPOKE_RISE = "spoke_rise", S_WATER_FIZZ = "water_fizz",
+            S_BACKFEED = "backfeed_whine", S_CROWN_RING = "crown_ring", S_TRIP = "trip_crackle",
+            S_GRAND_EARTH = "grand_earth", S_DISCHARGE = "crown_discharge", S_CHARGE_BUZZ = "charge_buzz";
 
     /** Plays {@code exile_frontier:entity.arc_tyrant.<name>} at {@code at}. */
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {

@@ -14825,3 +14825,18 @@ The last of the fight's code is written, not compiled. Choices made without aski
 - **Pincer** counts any other striker (a partner, a servant, a tamed beast) whose blow landed from 120 degrees or
   more round the target within a second; a ranged blow counts from where its owner stands.
 - **The audits' clip re-keys** (the summon's snaps, the sinks) stay with the art pass.
+
+## The Arc Tyrant's wheel and breakers (#3146, 2026-12-13; agent defaults, Ian may overrule)
+
+Slice 2 is written, not compiled. Choices made without asking:
+
+- **The wheel is laid by the Tyrant about its centre,** not built into a structure: lightning-rod spires under copper
+  caps, the throne, and six breaker stands, laid when the fight starts and taken up when it ends. It keeps slice 1's
+  ring (spires at radius 12, caps 24 up), so the stands sit 5.5 in and 3 clockwise of each spoke. The plan's radius 24
+  and its pools, causeways and parapet wait for the Spire Forest's own build.
+- **A breaker is a vanilla lever on a copper platform, its lamp a copper bulb,** until the knife switch has its own
+  block. The throw is instant, not 10 ticks; the handle can't be pulled back by hand.
+- **Sags run on the wheel:** a neighbour's chord, or two spokes through the throne. Slice 1 drew any chord, which ran
+  under stands.
+- **Live Water electrifies whatever water is in the wedge.** The wheel lays no pools; on a dry floor it only glows.
+- **Not built: wiring stands in pairs,** the black sky, Dissonant's Ground Fault, Hollow, the Grounding band.

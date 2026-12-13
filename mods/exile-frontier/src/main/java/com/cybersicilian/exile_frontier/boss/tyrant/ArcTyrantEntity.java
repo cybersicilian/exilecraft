@@ -53,8 +53,14 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * player, and phase one ({@link TyrantAttacks}: Ride the Arc with its leader, Landfall, the earthing, the Spark Swat and
  * Recoil while earthed, the Busbar Lash). The spires are six caps on a ring about its centre, {@link #CAP_UP} blocks
  * up; the plan's breaker stand at each spire's foot is stood in for by a player standing at the foot as the stroke
- * comes. Left for slice 2 (#3105): the spires and breaker stands as blocks, Backfeed, Live Water, the Ring Main's live
- * spokes and the Sag, Arc Motes, the Crown Charge and the Grand Fall, the third phase, Dissonant and Hollow.
+ * comes.
+ *
+ * <p>Slice 2 (#3146, not compiled): the wheel ({@link TyrantWheel}: the spires and the throne as columns, the six
+ * breaker stands with their switches and lamps, the Ring Main's live spokes, Live Water), so it is earthed by a thrown
+ * breaker and picks only live spires; Backfeed when none is left, the Forked Leader, a crown segment lost to each
+ * phase-three earthing ({@link TyrantAttacks}); the Ring Main's closing at 70% and the Crown Charge with its Trips, the
+ * Grand Earthing and the Crown Discharge ({@link TyrantCrown}). Still to come: wiring stands in pairs, Dissonant and
+ * Hollow, the Grounding band.
  */
 public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/arc_tyrant";
@@ -72,7 +78,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
 
     /** Its blows, each its own damage type ({@code exile_frontier:arc_tyrant_<name>}), for the death message. */
     enum Blow {
-        SWAT, LASH, LANDFALL, STROKE, SAG, MOTE, CHARGE;
+        SWAT, LASH, LANDFALL, STROKE, SAG, MOTE, CHARGE, SPOKE, WATER, BACKFEED, TRIP, DISCHARGE;
 
         final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
                 ExileFrontier.id("arc_tyrant_" + name().toLowerCase(Locale.ROOT)));
@@ -88,6 +94,10 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final TyrantAttacks attacks = new TyrantAttacks(this);
+    private final TyrantWheel wheel = new TyrantWheel(this);
+    private final TyrantCrown crown = new TyrantCrown(this);
+    /** Game time the Ring Main's closing ends: until then nothing hurts it. */
+    private long closingUntil;
     /** Damage each player dealt it lately, with when: the most of it is hunted. */
     private final Map<UUID, float[]> dealt = new HashMap<>();
     private int empty;
@@ -166,6 +176,41 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
 
     TyrantAttacks attacks() {
         return attacks;
+    }
+
+    TyrantWheel wheel() {
+        return wheel;
+    }
+
+    TyrantCrown crown() {
+        return crown;
+    }
+
+    /**
+     * The live spire nearest {@code at}: never the one it is on, never {@code except}, never one whose breaker is
+     * thrown (it only picks live spires as a leader starts). -1 when every other spire is grounded: Backfeed.
+     */
+    int liveSpireNear(Vec3 at, int except) {
+        int best = -1;
+        double bestD = Double.MAX_VALUE;
+        for (int i = 0; i < SPIRES; i++) {
+            if (i == spire || i == except || wheel.grounded(i)) continue;
+            double d = foot(i).distanceToSqr(at.x, foot(i).y, at.z);
+            if (d < bestD) {
+                bestD = d;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    /** An earthing in phase three costs it a crown segment: the next one still lit goes dark and falls. */
+    void loseSegment() {
+        for (int i = 0; i < TyrantRig.SEGMENTS; i++) {
+            if (parts().broken(TyrantRig.segment(i))) continue;
+            parts().shatter(TyrantRig.segment(i), false);
+            return;
+        }
     }
 
     Vec3 centre() {
@@ -281,8 +326,9 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     /** Riding, nothing reaches it; earthed, it takes half again; every hit counts toward who it hunts. */
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (riding() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
-        float taken = earthed() ? amount * EARTHED_TAKES : amount;
+        if ((riding() || level().getGameTime() < closingUntil)
+                && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        float taken = !earthed() ? amount : amount * (crown.grand() ? TyrantCrown.GRAND_TAKES : EARTHED_TAKES);
         boolean hit = super.hurt(source, taken);
         if (hit && !level().isClientSide && source.getEntity() instanceof Player p) {
             float[] d = dealt.computeIfAbsent(p.getUUID(), k -> new float[2]);
@@ -298,10 +344,14 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (arena.centre().equals(BlockPos.ZERO)) arena.setCentre(blockPosition()); // hatched from an egg: here is its throne's foot
         attacks.tickHazards(level);
         if (resetIfEmpty()) return;
-        if (!windingUp() && !earthed() && !riding()) phases();
+        if (!wheel.raised() && !players(PRESENT).isEmpty()) wheel.raise(level);
+        wheel.tick(level);
+        if (!windingUp() && !earthed() && !riding() && !crown.active()) phases();
         setDeltaMovement(Vec3.ZERO);
+        crown.tick(level);
         attacks.tick(level);
     }
 
@@ -311,14 +361,35 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         else if (phase() < 3 && share <= CROWN_AT) setPhase(3);
     }
 
-    /** The Ring Main's closing and the Crown Charge are slice 2's (#3105): until then it rides to its spire's cap. */
+    /** Ticks the Ring Main takes to close at 70%, when nothing hurts it. */
+    static final int CLOSING = 100;
+
+    /**
+     * At 70% the Ring Main closes: it rides to the throne's top, the six spokes light one by one, each on its note,
+     * and two stay live; {@link #CLOSING} ticks, when nothing hurts it. At 35%, the first Crown Charge.
+     */
     @Override
     protected void phaseBeat(int from, int to) {
-        if (!(level() instanceof ServerLevel)) return;
+        if (!(level() instanceof ServerLevel level)) return;
         dropBlows();
         attacks.cancel();
+        if (to >= 3) {
+            crown.start(level);
+            return;
+        }
+        Vec3 top = crown.throneTop();
+        setPos(top.x, top.y, top.z);
         act(Act.RECOIL);
-        windup(TyrantRig.RECOIL_TELL + 40, null, () -> {});
+        closingUntil = level.getGameTime() + CLOSING;
+        for (int i = 0; i < SPIRES; i++) {
+            int spoke = i;
+            windup(20 + 12 * i, null, () -> {
+                Vec3 foot = foot(spoke);
+                TyrantRig.sound(level, foot, TyrantRig.S_SPOKE_RISE, 4.0F, 0.7F + 0.1F * spoke);
+                level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), foot.x, foot.y + 1.0, foot.z, 20, 0.4, 1.0, 0.4, 0.1);
+            });
+        }
+        windup(CLOSING, null, attacks::rideHome);
     }
 
     /** No player near the spires for {@link #RESET} ticks: it perches and heals 1% a second (the built pattern). */
@@ -326,6 +397,13 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         if (arena.centre().equals(BlockPos.ZERO)) return false;
         empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
         if (empty < RESET) return false;
+        if (empty == RESET && level() instanceof ServerLevel level) { // the fight is over: the wheel is as it was
+            dropBlows();
+            attacks.cancel();
+            crown.cancel(level);
+            wheel.clear(level);
+            attacks.rideHome();
+        }
         if (earthed() || riding()) attacks.rideHome();
         if (tickCount % 20 == 0) heal(getMaxHealth() * 0.01F);
         return true;
@@ -361,6 +439,8 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         spin(TyrantRig.SPIN_NONE);
         if (level() instanceof ServerLevel server) {
             attacks.clear(server);
+            crown.cancel(server);
+            wheel.clear(server);
             TyrantRig.sound(server, position(), TyrantRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -371,7 +451,11 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() && level() instanceof ServerLevel server) attacks.clear(server);
+        if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
+            attacks.clear(server);
+            crown.cancel(server);
+            wheel.clear(server);
+        }
         super.remove(reason);
     }
 
@@ -396,6 +480,8 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         tag.putInt("Spire", spire);
+        wheel.save(tag);
+        crown.save(tag);
     }
 
     @Override
@@ -403,6 +489,8 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         spire = tag.getInt("Spire");
+        wheel.load(tag);
+        crown.load(tag);
     }
 
     @Override
