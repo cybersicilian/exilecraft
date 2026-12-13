@@ -74,6 +74,7 @@ Main’s later updates are preserved in [current state, 13 December](docs/handof
 - Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
 - Agents: [#3469](https://github.com/cybersicilian/exilecraft/issues/3469) (L) · build the 14 planned Acts 0-8 forms (Moon fauna pattern); done when the census counts them as met.
 - Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small: build `:exile-core`, boot keyless (one "Writer off" line), then with both keys see "Writer on" and written story facts kept; decide [#3465](https://github.com/cybersicilian/exilecraft/issues/3465). Same boot covers [#3466](https://github.com/cybersicilian/exilecraft/issues/3466): build `:exile-legends` too; done when a questline's hook reads in written text ("The writer wrote N of M questline hooks" in the log) and still does after a restart. It also closes [#3464](https://github.com/cybersicilian/exilecraft/issues/3464): in a new world look for "world bible is kept", then a second `Writer call: … N read from the cache` line with N > 0.
+- Agents (Ian's build, one client): [#3059](https://github.com/cybersicilian/exilecraft/issues/3059) small: compile Core and Commons (afflictions drawn on every species, bff8b076, unbuilt), then in a client with Werewolves and Vampirism look at a werewolf's beast and four-legged forms on a Human with hair, a Mosskin, a Grimalkin and a horned species, and at a Vampirism vampire and hunter; done when the fur colour, the head and hip fits of ears, horns and tail, and the folk look right (adjust `BeastCoat`'s HEAD_*/HIP_* if not). Art follow-up: [#3478](https://github.com/cybersicilian/exilecraft/issues/3478).
 - Agents (pure Java): [#3471](https://github.com/cybersicilian/exilecraft/issues/3471) small: a broken tribute pact throws in `Ledger.apply` (`PactBroken` builds a payer-less `Pact`), so most 300-season histories crash (`StorySagaTest` fails); done when it passes at 300 again.
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
@@ -118,6 +119,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 ## Open work
 
 - [#2487](https://github.com/cybersicilian/exilecraft/issues/2487) · Mob roster epic: 414 hostile, spans and roles on every page; left: Act 0 and Act 10 floors ([#3468](https://github.com/cybersicilian/exilecraft/issues/3468)), building the planned forms ([#3469](https://github.com/cybersicilian/exilecraft/issues/3469)), the ports, the stale content index ([#3470](https://github.com/cybersicilian/exilecraft/issues/3470)).
+
+- [#3059](https://github.com/cybersicilian/exilecraft/issues/3059) · Afflictions through the one character engine: Werewolves' forms take the look's coat colour, ears, horns and tail (`forms/client/BeastCoat`, `BeastCoatMixin`); Vampirism's people are folk (`VampirismFolkRenderer`, `exile_looks/afflicted.json`). Written unbuilt; needs a compile and a look in a client. Garments of their own: [#3478](https://github.com/cybersicilian/exilecraft/issues/3478).
 
 - [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
 
@@ -203,6 +206,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
+
+- 2026-12-13 · [#3059](https://github.com/cybersicilian/exilecraft/issues/3059) · A werewolf's coat is the look's hair colour, or its skin's with no hair (`LookKit.coat`), multiplied into Werewolves' white fur; the skin picked in Werewolves' own appearance screen gives way, as the body follows the species. Vampirism's people with no record of a species are human half the time, else any species the kit dresses (`Looks.anyone`); the baron and minions keep Vampirism's renderers.
 
 - 2026-12-13 · [#3464](https://github.com/cybersicilian/exilecraft/issues/3464) · The writer's world bible is kept once per world in `exile_core_ai.dat` and never replaced, so the cached prefix stays the same bytes for the world's life. It is background, not facts to cite: the sheet still governs names. It is not in `Requests.hash`, so answers written against an older bible stay (rule 5). Details in docs/exile-ai.md § Cost and budgets.
 
