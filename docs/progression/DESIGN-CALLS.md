@@ -14841,6 +14841,22 @@ Slice 2 is written, not compiled. Choices made without asking:
 - **Live Water electrifies whatever water is in the wedge.** The wheel lays no pools; on a dry floor it only glows.
 - **Not built: wiring stands in pairs,** the black sky, Dissonant's Ground Fault, Hollow, the Grounding band.
 
+## The Gleam Consort's arena, crown and Pair (#3147, agent defaults, 2026-12-13)
+
+- **Refusals are cues, not sentences.** The plan's two lines ("The stars aren't falling yet", "There isn't room for it
+  here") became a dull chime plus `Cue.no` (TIME, PLACE), under the no-expository-text rule.
+- **The arena's own floor gives nothing.** A floor block broken inside the rim drops no item and grows back as glaze
+  in 60 ticks; the original returns when the fight ends. Otherwise each fight would be a free quarry of the island.
+- **The pair's second plunge is a whole plunge.** The plan gave two readings (20 ticks apart with a blink, or the
+  full 30 + 15 for the second target). We took the fair one: rise, follow and lock again after the first lands.
+- **The Pair is one fight with a twin.** The second half has no health, bar or drops; a blow on it lands on the first.
+- **The material drop is star glaze** (`exile_frontier:star_glaze`, the plan's rename of "gleam gel"): Exile Tinkers
+  makes its gleam gel material of it, one glaze a unit, beside the Regent's crown. The *gleaming* modifier is not
+  built. The Prism is the core (the plan's option (a)).
+- **The crown's lens** is the tag `exile_frontier:crown_lenses`, holding a spyglass until the Act 8 optics lens exists.
+- **Gems and platinum:** not in its table yet; it pays the usual coin roll. Ian's call if the Apotheosis End-pool gem
+  should be wired here or ladder-wide.
+
 ## The Concord Engine's rules as pure code (#2074, 2026-12-13; agent defaults, Ian may overrule)
 
 `ConcordRules` (libs/exile-rules) and the three coupling items are written, not compiled. Where the plan left a rule

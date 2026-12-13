@@ -85,6 +85,8 @@ public final class TinkersModifiers {
      * Dissonant-only drop, Levied (a fifth more on a mounted foe). */
     public static final ModifierId HERALDRY = new ModifierId(ExileTinkers.id("heraldry"));
     public static final ModifierId LEVIED = new ModifierId(ExileTinkers.id("levied"));
+    /** Cradling, the Gleam Consort's Dissonant-only drop (#3147): the chestplate that shares an ally's hit. */
+    public static final ModifierId CRADLING = new ModifierId(ExileTinkers.id("cradling"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
     /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
     public static final ModifierId CURED_BINDING = new ModifierId(ExileTinkers.id("cured_binding"));
@@ -146,6 +148,7 @@ public final class TinkersModifiers {
         event.registerStatic(SMOTHER, new SmotherModifier());
         event.registerStatic(HERALDRY, new HeraldryModifier());
         event.registerStatic(LEVIED, new LeviedModifier());
+        event.registerStatic(CRADLING, new CradlingModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);

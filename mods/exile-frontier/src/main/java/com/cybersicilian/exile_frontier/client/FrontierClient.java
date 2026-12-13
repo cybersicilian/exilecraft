@@ -104,6 +104,9 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.GLEAM_CONSORT.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.GleamConsortGeoModel(), 2.6F));
         event.registerEntityRenderer(FrontierRegistries.GLEAM_SHARD.get(), c -> new BossShotRenderer<>(c, "gleam_shard"));
+        event.registerEntityRenderer(FrontierRegistries.GLEAMLET.get(), c -> new BossGeoRenderer<>(c,
+                new software.bernie.geckolib.model.DefaultedEntityGeoModel<com.cybersicilian.exile_frontier.boss.consort.GleamletEntity>(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "gleamlet")), 0.4F)); // (#3147)
         event.registerEntityRenderer(FrontierRegistries.ESCAPEMENT.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.EscapementGeoModel(), 2.0F));
         event.registerEntityRenderer(FrontierRegistries.ESCAPEMENT_TOOTH.get(), c -> new BossShotRenderer<>(c, "escapement_tooth"));

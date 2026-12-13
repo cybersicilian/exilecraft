@@ -11,6 +11,106 @@
     "subtitle": "subtitles.exile_frontier.block.discord_heart.call",
     "sounds": ["exile_frontier:block/discord_heart/call_1"]
   },
+  "entity.gleam_consort.chime_charge": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.chime_charge",
+    "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.2}]
+  },
+  "entity.gleam_consort.chime_lock": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.chime_lock",
+    "sounds": [{"name": "minecraft:block.amethyst_block.break", "type": "event", "pitch": 1.4}]
+  },
+  "entity.gleam_consort.shard_fire": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.shard_fire",
+    "sounds": [{"name": "minecraft:block.amethyst_cluster.break", "type": "event", "pitch": 1.0}]
+  },
+  "entity.gleam_consort.blink_out": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.blink_out",
+    "sounds": [{"name": "minecraft:entity.enderman.teleport", "type": "event", "pitch": 1.4}]
+  },
+  "entity.gleam_consort.blink_in": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.blink_in",
+    "sounds": [{"name": "minecraft:entity.enderman.teleport", "type": "event", "pitch": 0.8}]
+  },
+  "entity.gleam_consort.plunge_rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.plunge_rise",
+    "sounds": [{"name": "minecraft:entity.slime.jump", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.plunge_land": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.plunge_land",
+    "sounds": [{"name": "minecraft:entity.slime.squish", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.veil": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.veil",
+    "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 0.7}]
+  },
+  "entity.gleam_consort.death": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.death",
+    "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.rim_rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.rim_rise",
+    "sounds": [{"name": "minecraft:block.slime_block.place", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.rim_bounce": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.rim_bounce",
+    "sounds": [{"name": "minecraft:block.slime_block.fall", "type": "event", "pitch": 1.0}]
+  },
+  "entity.gleam_consort.catch": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.catch",
+    "sounds": [{"name": "minecraft:entity.slime.attack", "type": "event", "pitch": 0.6}]
+  },
+  "entity.gleam_consort.star_fall": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.star_fall",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event", "pitch": 1.6}]
+  },
+  "entity.gleam_consort.star_land": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.star_land",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.twinkle", "type": "event", "pitch": 0.8}]
+  },
+  "entity.gleam_consort.lance_hum": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.lance_hum",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 1.6}]
+  },
+  "entity.gleam_consort.lance_fire": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.lance_fire",
+    "sounds": [{"name": "minecraft:entity.guardian.attack", "type": "event", "pitch": 1.3}]
+  },
+  "entity.gleam_consort.gleamlet_merge": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.gleamlet_merge",
+    "sounds": [{"name": "minecraft:entity.slime.squish_small", "type": "event", "pitch": 1.2}]
+  },
+  "entity.gleam_consort.split": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.split",
+    "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.7}]
+  },
+  "entity.gleam_consort.tether": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.tether",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 2.0}]
+  },
+  "entity.gleam_consort.tether_drop": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.tether_drop",
+    "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 1.5}]
+  },
   "entity.dread_queen.rise": {
     "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
     "subtitle": "subtitles.exile_frontier.entity.dread_queen.rise",

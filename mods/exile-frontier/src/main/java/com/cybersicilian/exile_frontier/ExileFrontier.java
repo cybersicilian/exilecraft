@@ -190,6 +190,7 @@ public final class ExileFrontier {
         event.put(FrontierRegistries.DREAD_RIDER.get(), com.cybersicilian.exile_frontier.boss.dreadqueen.DreadRiderEntity.createAttributes().build());
         event.put(FrontierRegistries.GLEAM_CONSORT.get(),
                 com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity.createAttributes().build());
+        event.put(FrontierRegistries.GLEAMLET.get(), com.cybersicilian.exile_frontier.boss.consort.GleamletEntity.createAttributes().build());
         event.put(FrontierRegistries.ESCAPEMENT.get(),
                 com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity.createAttributes().build());
         event.put(FrontierRegistries.CRUCIBLE_WYRM.get(),
