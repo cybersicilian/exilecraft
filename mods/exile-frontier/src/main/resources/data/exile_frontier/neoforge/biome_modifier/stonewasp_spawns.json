@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:stonewasp_hive",
+  "spawners": [
+    {
+      "type": "exile_frontier:stonewasp_warder",
+      "weight": 8,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:stonewasp_spitter",
+      "weight": 12,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

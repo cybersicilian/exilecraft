@@ -15901,3 +15901,37 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **A card page torn out at Iron's table is put back** the next time the tome is on the bench, so a card is never
   stranded on a tome.
 - Not compiled. Iron's registry key, mutable container and `Utils.getPlayerSpellbookStack` are written from memory.
+
+## Wild fauna built: five families, 14 forms (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+The five planned families of `docs/progression/balance/roster.json` are built in Exile Frontier's `wilds` package
+in the Moon fauna's pattern (a `PartedMob` on GeckoLib, one verb a form, a tell of at least 15 ticks before a heavy
+blow, one breakable part that takes the verb away). Not compiled, not seen in play. Defaults taken:
+
+- **Stand-in models and skins, drawn by rule** (`tools/textures/wild_fauna.py`), as the Moon fauna's are: one box
+  model a family, a banded skin a form with its field marks. The five family models and 14 skins are art owed.
+- **No new entities for thrown things.** The Stump Brute's clod, the Quillcaster's quills, the Spitter's gob and the
+  Bonebreaker's stone are particles along their path and a burst where they land, so nothing new needs a model.
+- **No jelly cell block yet.** The stonewasp hive is hidden in the rock: a player's digging in stone below y 0 in a
+  hive biome stirs it, the rock drips as a warning from 12 blocks, and at 20 a cell splits behind the last block
+  broken and eight grubs pour out after two seconds, unless the hole was sealed or there is fire by it. Resting
+  settles the hive (one block every five seconds). A placed cell block, the jelly as food and machine drills waking
+  the hive (only a player's own digging counts now) wait for art and a follow-up.
+- **Felling wakes the rootlings**: one log in twelve in old woodland stands over a den (four Rootlings and a Mender
+  come up after a second and a half), at most one band a player every five minutes.
+- **The Warder's plate is a rule of facing, not a hitbox**: blows from within 75 degrees of its front let a
+  twentieth through and crack the plate by the whole blow; it breaks after 60% of the Warder's health has landed
+  on it. It turns four degrees a tick.
+- **The Gloom Skink's answer is a blow while it swells** (it swallows the tongue), since its snare needs no clear
+  line once started; its throat is a weak spot and, destroyed, ends the snare for good.
+- **The Thornback's ball pricks only blows by hand** (an arrow pricks nobody) and takes a fifth of them; it cannot
+  curl again for a few seconds after it uncurls.
+- **The Ashpicker never attacks anyone at half health or better.** It has no other attack.
+- **The Pyre Kite's lane is ten blocks.** Where the mobGriefing rule is off it leaves no fire behind but still sets
+  alight whoever is in the lane.
+- **Loot is coins only**, by role as the Moon fauna's (swarm 8-16, skirmisher 12-24, common 20-40, bruiser 40-80):
+  no new material, so nothing new needs a role.
+- **Spawns** are by biome tag and in the dark like vanilla monsters (the ash kites in any light, the stonewasps
+  only below y 0); the weights are first guesses and nothing gates a family by act beyond where it lives. The
+  Stonewasp Grub has no spawn rule.
+- **Sounds are vanilla's** (frog, armadillo, fox, bee, phantom) until the families have their own.

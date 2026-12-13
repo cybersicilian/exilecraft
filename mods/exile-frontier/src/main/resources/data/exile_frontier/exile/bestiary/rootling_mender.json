@@ -1,0 +1,61 @@
+{
+  "entity": "exile_frontier:rootling_mender",
+  "kind": "monster",
+  "act": 0,
+  "acts": [
+    0,
+    2
+  ],
+  "role": "skirmisher",
+  "level": 25,
+  "habitat": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest"
+  ],
+  "drops": "exile_frontier:entities/rootling_mender",
+  "weaknesses": [
+    "fire",
+    "ranged"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.rootling_mender.lore",
+  "behaviour": "exile_frontier.bestiary.rootling_mender.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

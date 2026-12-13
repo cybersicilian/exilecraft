@@ -66,6 +66,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
+        com.cybersicilian.exile_frontier.wilds.WildFauna.register(modBus); // wall skinks, rootlings, thornbacks, stonewasps, ash kites (#2487)
         com.cybersicilian.exile_frontier.reach.ReachFauna.register(modBus);   // Act 10 Reach mobs (#3299)
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
         com.cybersicilian.exile_frontier.ampeel.AmpEels.register(modBus); // Act 3 electric-draining sea mob (#3377)
