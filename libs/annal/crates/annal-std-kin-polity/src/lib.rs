@@ -6,7 +6,11 @@
 //!
 //! Laws (draft, T4): a place belongs to one polity at a time; a polity is at war with at most one other, and both
 //! know it; every war has a cause.
+//!
+//! [`court`] holds who rules each polity: crownings, deaths, and plots that change the ruler (#3208).
 #![forbid(unsafe_code)]
+
+pub mod court;
 
 use annal_det::{Fix, Hash, Stream, Value};
 use annal_model::{Kind, Schema, SchemaError};
@@ -31,6 +35,12 @@ pub const FOR_DEFAULT: i64 = 1;
 pub const FOR_BORDER: i64 = 2;
 
 pub fn kinds() -> Vec<Kind> {
+    let mut kinds = realm_kinds();
+    kinds.extend(court::kinds());
+    kinds
+}
+
+fn realm_kinds() -> Vec<Kind> {
     vec![
         Kind::new(FORMED, "polity.formed", &[(POLITY, "polity"), (PLACE, "seat")]),
         Kind::new(WAR, "polity.war", &[(ATTACKER, "attacker"), (DEFENDER, "defender")]),
@@ -215,6 +225,7 @@ pub fn vectors() -> String {
         let holders: Vec<String> = realm.holder.values().map(|h| h.to_string()).collect();
         out.push_str(&format!("{case} {} {} {}\n", realm.polities.len(), lane.proposals.len(), holders.join(",")));
     }
+    court::vectors(&schema, &mut out);
     out
 }
 

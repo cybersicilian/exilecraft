@@ -259,9 +259,9 @@ impl Temperament {
 pub fn presets() -> Vec<Temperament> {
     let t = |name: &str, per_era: usize, w: &[(&str, u32)]| Temperament { name: name.into(), weights: w.iter().map(|(n, x)| (n.to_string(), *x)).collect(), per_era };
     vec![
-        t("martial", 6, &[("debt_war_won", 5), ("debt_war", 3), ("betrayal", 4), ("plague_after_war", 2)]),
+        t("martial", 6, &[("debt_war_won", 5), ("debt_war", 3), ("betrayal", 4), ("plague_after_war", 2), ("fall_after_defeat", 2)]),
         t("elegiac", 6, &[("ruin_and_return", 5), ("plague_after_war", 4), ("debt_war", 1)]),
-        t("intrigue", 4, &[("betrayal", 6), ("debt_war_won", 2)]),
+        t("intrigue", 4, &[("coup", 6), ("fall_after_defeat", 6), ("betrayal", 5), ("foiled_plot", 3), ("debt_war_won", 2)]),
     ]
 }
 
@@ -291,6 +291,23 @@ pattern ruin_and_return
 pattern plague_after_war within 1680
   polity.war attacker=A defender=D
   demography.epidemic
+
+# a plot strikes and its plotter rules
+pattern coup within 1680
+  polity.plotted polity=P plotter=X
+  polity.struck after 0 polity=P plotter=X
+  polity.crowned after 1 polity=P ruler=X
+
+# a ruler loses a place, is plotted against for it, and falls to the plotter
+pattern fall_after_defeat within 3360
+  polity.conquered loser=P
+  polity.plotted after 0 polity=P plotter=X
+  polity.crowned polity=P ruler=X
+
+# a plot found out before it could rule
+pattern foiled_plot within 1680
+  polity.plotted polity=P plotter=X
+  polity.exposed after 0 polity=P plotter=X
 ";
 
 /// Records a digest as an event whose causes are its rows.

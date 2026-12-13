@@ -13955,3 +13955,25 @@ builds the two parts that need neither AE2's nor Cyberspace's code. Not compiled
   block holds one stack of one item kind; the store's capacity is 63 kinds per Virtual Machine, the same as a 64k
   cell's kinds, with no autocraft part (Act 8 keeps recursion); the jack is a Curios head slot item.
 - To overrule: delete the lock file to reopen the pocket dimension; delete the two recipe files to restore the mod's.
+
+## Annal: courts, lazy people and Lorelog past the horizon (2026-12-13, agent defaults, #3208 #3214 #3353)
+
+Built and tested in `libs/annal` (`cargo test`, 168 passed); no game code. Defaults an agent set, open to change:
+
+1. **Intrigue lives in the kin-polity pack**, not a pack of its own (`annal-std-kin-polity::court`): a court is part
+   of what a polity is, and one pack per job. A ruler is an office-holder with an entity of their own, not one of a
+   place's counted people, so people stay conserved.
+2. **A plot needs a reason the record holds.** A ruler is plotted against for a place lost in war or a loan
+   defaulted on (one chance in 4 a year), or after 12 years' reign from ambition (1 in 50). A plot ripens in 1 to 4
+   years, is found out 1 year in 8, and strikes 7 times in 10. A coup changes the ruler and nothing else: wars,
+   treasuries and loans go on (so the soak's bands did not move).
+3. **A plot is in the record from the day it is hatched** so the record can explain it later; what a player sees
+   before it is exposed or strikes is the host's to withhold (decision 14).
+4. **Relations are drawn, never stored:** a pure function of the seed and a pair of figure ids within 16 of each
+   other in one cohort; a relative who has not been promoted yet is the person that id becomes.
+5. **An alibi covers the burnings of a figure's lifetime** (age 16 to 56 at promotion): at home 3 times in 4,
+   otherwise at a neighbouring place settled by then.
+6. **Demotion folds authors too.** In a coarse year every figure but the faith's founder folds into the count; a
+   singer's ballad still names them, and the digest row cites their promotion. Off unless `Config::fine_years` is set.
+7. **Lorelog, past the recorded horizon:** a question that rests on a negation or a belief is unknown, never yes or
+   no (a later row could reverse either). This was a bug against the stated law, found writing draft law M7.
