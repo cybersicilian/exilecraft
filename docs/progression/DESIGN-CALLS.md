@@ -13629,3 +13629,14 @@ Not compiled; the three recipes have not been seen at the part builder, the Tink
 - **No pneumatic drill modifier.** The sledge hammer already digs wide; a powered version would be the same verb
   faster (rule 2).
 - **Bee-proof stays open on #935**: it needs Complicated Bees' test for the apiarist suit.
+
+## Jumping's Ledge Vault and Wall Kick: verbs of their own (#3334, 2026-12-13; Ian's call, the verbs are the agent's default)
+
+- **Ian (2026-12-11):** "Give the Jumping perks new verbs". Agility keeps ParCool's vault (hop low walls at a sprint)
+  and wall jump (kick away from a wall to change direction).
+- **Ledge Vault (Jumping 25):** a jump that meets a ledge one block up carries straight over its lip in one motion, with
+  no hang and no climb. Its verb is *clear the lip*.
+- **Wall Kick (Jumping 65):** at the top of a jump against a wall you face, one kick carries you a second jump's height
+  straight up it, once an airtime; crouching holds it back. Its verb is *gain height*; it never turns you away from the
+  wall. Both are Exile Core's own moves (`skills/MovePerks`), not ParCool actions, so `AgilityRules.PARCOOL_PERKS` is
+  unchanged. Uncompiled; the kick's height (0.55) is untuned.
