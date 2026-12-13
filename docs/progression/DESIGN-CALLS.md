@@ -14989,3 +14989,26 @@ in the pack has. Defaults taken, none of them Ian's yet:
 - **Hollow's deep tail** counts burnouts per phase and brings the tail up on a hairpin or in the Coil.
 - **Tail Lamp's glow** is the game's own outline (white, seen by everyone) on hostile mobs only, refreshed twice a
   second. An amber outline seen only by the wearer's company waits for a client pass.
+
+## Terramity wiring (#3264, agent defaults, 2026-12-13)
+
+The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and docs; nothing compiled or booted.
+
+- **Side-boss materials (BRIEF rule 9), through `tools/progression/trophies.py`:** Gob drops a broad blade of
+  **Gnome King's Gold**, trait **Magnetic** (the hoarder draws the drops in), Act 3, melee. The Trial Guardian drops
+  a focus crystal of the **Guardian's Eye**, trait **Unstable**, taking the blood school, Act 5, magic. Both are
+  trophy materials (not craftable), dropped every kill as other mods' bosses are. Unstable is also the Echo of the
+  Chord's trait; a trait of the Guardian's own would need a new modifier, which this pass does not add.
+- **Recipes for the structure-only blocks,** from kept stock on the stump: a lamp is four moonstone (omen: a lantern;
+  accursed: a redstone torch) or four reinforced blackstone (soul: a soul lantern; chthonic: a chthonic crystal block)
+  round its light; four chthonic crystal blocks are four amethyst shards, four blackstone and a glowstone dust; four
+  one-way stones are four moonstone and a fairy dust; the permeable one is a one-way stone and a glass block.
+- **Systema:** a new genus *Gnomus* (Fae, Goblinoformes, Gnomidae) for the cave gnome (*G. cavernarum*), the royal
+  gnome (*G. regalis*) and Gob (*G. tyrannus*); the effigy and sentry are *Simulacrum carceris* and *S. vigil*, the
+  stygian soul *Phantasma stygium*, the Trial Guardian *Golemus custos*.
+- **Bands:** the gnomes and Gob are Act 3 (level band 200-280), the spire's mobs and the Guardian Act 5 (360-450),
+  after their blocks' ledger acts.
+- **Boss plans:** one file for both, `docs/bosses/terramity-side-bosses.md`, verdict (a) keep the mod's fight. It
+  lists where each still misses the brief (no grace window, the Guardian's Hexed chain, arrow immunity).
+- **Still owed, and not done here:** the spire's chest table under `structure_loot.py` (it is a block table, and the
+  tool reads only chest tables from a pack run, which this machine does not have), and `:terramity:build`.

@@ -58,7 +58,8 @@ has its own).
 - **Gnomes and Gob (S4).** A diamond still buys a cave gnome's red hat, the key that calls Gob at the Court of
   Gnomes' golden statue. The hat is a plain item (no armour: the pack has no non-Tinkers gear), and the blue hat, the
   boss-drop barter, Gob's claymore, gilded hat, belt, gnome ring and music sheet are cut with their categories. Gob
-  drops gold (4-7) in the mod; the pack's datapack adds coins by worth (#1500). Its Tinkers material is #668's S8.
+  drops gold (4-7) in the mod; the pack's datapack adds coins by worth (#1500). Its Tinkers material is Gnome King's Gold (a broad blade, Magnetic;
+  `tools/progression/trophies.py`, #3264).
   Fixed from upstream (specs/gnomes.md §10): trades run on the server; melee reach is vanilla's; cave gnomes spawn
   on the ground; the player-death despawn takes Gob, not the killer; Gob owns its fangs; at most 8 royal gnomes stand
   near Gob; the shockwave honours mobGriefing and skips block entities and unbreakable blocks; the statue keeps its
@@ -74,7 +75,7 @@ has its own).
   Cut: the Guardian's hand (only the cut Guardian Grimoire made one), the Perish Staff and decayed bedrock, the
   stygian safety talisman, and every gear, curio and music-sheet drop. The Guardian drops a spire key (the fight
   can be repeated); effigies and sentries drop one 2 times in 15; the pack's datapack adds coins. Its Tinkers
-  material is S8. The spire's chest table (`blocks/trial_spire_chest_loot`) lost its vanilla diamond armour, its
+  material is the Guardian's Eye (a focus crystal, Unstable, blood; `tools/progression/trophies.py`, #3264). The spire's chest table (`blocks/trial_spire_chest_loot`) lost its vanilla diamond armour, its
   XP bottles and its books' enchantments by hand (#3264, 2026-12-13) and is in keep.json `owned`, so the port leaves
   it alone. It is a block's table, so `tools/progression/structure_loot.py` does not read it yet: the act's coin
   pools and material swaps are still owed (S8).
@@ -89,7 +90,10 @@ has its own).
   `/summon`, and omits cut `opaline_moonstone`. Pack recipes for the cannon and battery live in
   `datapacks/exile-progression` (`specs/moondrill-cannon.md`, #3263).
 - **Recipes** survive only when every ingredient is kept. The lamps, chthonic crystal block and one-way stones lost
-  theirs to cut souls and crystals; they are structure-only until #668's wiring slice gives them pack recipes.
+  theirs to cut souls and crystals; the pack's datapack gives them new ones from kept stock (#3264,
+  `datapacks/exile-progression/data/terramity/recipe/`): a lamp is four moonstone or reinforced blackstone round its
+  light (a lantern, a redstone torch, a soul lantern, a chthonic crystal block), the crystal block is amethyst,
+  blackstone and glowstone dust, and a one-way stone is four moonstone and a fairy dust.
 
 ## Decisions for the bosses (Ian, 2026-11-29)
 

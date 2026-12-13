@@ -13,6 +13,7 @@ To play a fight in survival with any gear and skills, unable to die, and log how
 [trials.md](trials.md) (`/exile trial`).
 
 MineTorio’s [Queen and Overmind](minetorio-mid-bosses.md) are optional Act 7 and 8 mid-bosses; their trophies are alchemy ingredients (#1529).
+Terramity's [Gob and the Trial Guardian](terramity-side-bosses.md) are optional Act 3 and Act 5 side bosses, kept as the mod's fights; their trophies are Tinkers parts (#3264).
 
 ## The ladder
 

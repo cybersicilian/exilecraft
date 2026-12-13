@@ -281,6 +281,12 @@
     "Magnoliales",
     "Annonaceae"
   ],
+  "Annulovermis": [
+    "Animalia",
+    "Clitellata",
+    "Megadrili",
+    "Annulovermidae"
+  ],
   "Anobium": [
     "Animalia",
     "Insecta",
@@ -1373,6 +1379,12 @@
     "Cupressales",
     "Cupressaceae"
   ],
+  "Cuprophagus": [
+    "Sidera",
+    "Astrozoa",
+    "Rodentiformes",
+    "Cuprophagidae"
+  ],
   "Curculio": [
     "Animalia",
     "Insecta",
@@ -1937,11 +1949,23 @@
     "Hirudiniformes",
     "Fulgurisugidae"
   ],
+  "Fulgurocanis": [
+    "Sidera",
+    "Astrozoa",
+    "Fulguriformes",
+    "Fulgurocanidae"
+  ],
   "Fumixylon": [
     "Plantae",
     "Magnoliopsida",
     "Malvales",
     "Grongylaceae"
+  ],
+  "Funambulus": [
+    "Machinae",
+    "Artificia",
+    "Ancilliformes",
+    "Funambulidae"
   ],
   "Fungilepus": [
     "Animalia",
@@ -2045,6 +2069,12 @@
     "Coleoptera",
     "Geotrupidae"
   ],
+  "Geranos": [
+    "Machinae",
+    "Artificia",
+    "Geraniformes",
+    "Geranidae"
+  ],
   "Ghula": [
     "Necrota",
     "Revenantia",
@@ -2098,6 +2128,12 @@
     "Gnetopsida",
     "Gnetales",
     "Gnetaceae"
+  ],
+  "Gnomus": [
+    "Fae",
+    "Sylvestria",
+    "Goblinoformes",
+    "Gnomidae"
   ],
   "Gobelinus": [
     "Fae",
@@ -2860,6 +2896,12 @@
     "Magnoliopsida",
     "Proteales",
     "Proteaceae"
+  ],
+  "Machinaquila": [
+    "Machinae",
+    "Artificia",
+    "Ornithopteriformes",
+    "Machinaquilidae"
   ],
   "Machinula": [
     "Machinae",
@@ -3634,6 +3676,12 @@
     "Aves",
     "Galliformes",
     "Phasianidae"
+  ],
+  "Pediculus": [
+    "Animalia",
+    "Insecta",
+    "Psocodea",
+    "Pediculidae"
   ],
   "Pelecanus": [
     "Animalia",
@@ -4715,6 +4763,12 @@
     "Alismatales",
     "Araceae"
   ],
+  "Stimulator": [
+    "Machinae",
+    "Artificia",
+    "Ancilliformes",
+    "Stimulatoridae"
+  ],
   "Strelitzia": [
     "Plantae",
     "Liliopsida",
@@ -5062,12 +5116,6 @@
     "Magnoliopsida",
     "Crepusculales",
     "Crepusculaceae"
-  ],
-  "Umbrasequax": [
-    "Sidera",
-    "Astrozoa",
-    "Umbrasequaciformes",
-    "Umbrasequacidae"
   ],
   "Ursus": [
     "Animalia",

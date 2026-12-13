@@ -67,6 +67,11 @@ TROPHIES = [
       "exile_tinkers:immovable", "1e2a1a", "5e7a3c", "b8c88a"),
     T("exile_frontier:foundry_keeper", 4, R, LIMBP, "keepers_mould", "Keeper's Mould", "A casting mould from the Keeper's bench",
       "exile_tinkers:burrowing", "2a1c14", "8a5a3a", "e0b48a"),
+    # Terramity's optional side bosses (#3264, #668 S8): off the main ladder, a material with one trait each (BRIEF rule 9)
+    T("terramity:gob", 3, M, "tconstruct:broad_blade", "gnome_kings_gold", "Gnome King's Gold",
+      "Gob's hoard-gold, hammered to an edge", "tconstruct:magnetic", "3a2a08", "c8961e", "ffe27a"),
+    T("terramity:trial_guardian", 5, G, CRYS, "guardians_eye", "Guardian's Eye", "The Trial Guardian's eye, shut for good",
+      "exile_tinkers:unstable", "140a1e", "6a2a6e", "e08adf", ("blood",)),
     T("exile_frontier:slag_regent", 5, M, "tconstruct:broad_axe_head", "slag_maw", "Slag Maw", "The Regent's jaw, still glowing",
       "tconstruct:scorching", "2a1008", "a8401a", "ffb050"),
     T("exile_frontier:gale_orrery", 5, R, LIMBP, "gale_brass", "Gale Brass", "A gimbal arm of the Gale Orrery",

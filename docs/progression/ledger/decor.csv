@@ -2530,14 +2530,14 @@ terramity,terramity:stone_tile_slab,Stone Tile Slab,block,0,Merged into suppleme
 terramity,terramity:stone_tile_stairs,Stone Tile Stairs,block,0,Merged into supplementaries:stone_tile_stairs,,,,merge,datapack,supplementaries:stone_tile_stairs,"#1403, rule 1: one stone tile, Supplementaries' (Stoneworks' went to it too, #320); recipes off; block drops give the survivor"
 terramity,terramity:*dungeon*,Dungeon blocks,item,5,Not a building set: the Trial Spire's unbreakable walls (#668 S5),,,,hide,none,,Unbreakable as upstream; structure-only
 terramity,terramity:amethyst_block,Polished Block of Amethyst,block,1,Nine amethyst shards,,,,keep,none,,"verb: build: polished amethyst, the port's stand-in for cut gem blocks"
-terramity,terramity:chthonic_crystal_block,Block of Chthonic Crystal,block,4,The Chthonian breach (structure only until #668 S7),,,,keep,none,,verb: light: a glowing crystal block
+terramity,terramity:chthonic_crystal_block,Block of Chthonic Crystal,block,4,"Amethyst shards, blackstone and glowstone dust on the stump (four a craft); also the Chthonian breach",,,,recipe,datapack,,"verb: light: a glowing crystal block (recipe #3264)"
 terramity,terramity:brimslag,Brimslag,block,5,The Chthonian breach; a diamond-tier pick,,,,keep,none,,verb: build: a hard slag stone
-terramity,terramity:accursed_lamp,Accursed Lamp,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,verb: light: a lamp
-terramity,terramity:chthonic_lamp,Chthonic Lamp,block,4,The Chthonian breach (recipe pending #668),,,,keep,none,,verb: light: a lamp
-terramity,terramity:omen_lamp,Omen Lamp,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,verb: light: a lamp
-terramity,terramity:soul_lamp,Soul Lamp,block,4,Terramity's structures (recipe pending #668),,,,keep,none,,verb: light: a soul-fire lamp
-terramity,terramity:one_way_stone,One-Way Window,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,"verb: pass: solid from one side, walk-through from the other"
-terramity,terramity:permeable_one_way_stone,Permeable One-Way Window,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,verb: pass: the see-through one-way stone
+terramity,terramity:accursed_lamp,Accursed Lamp,block,3,"Four moonstone round a redstone torch; also Terramity's structures",,,,recipe,datapack,,"verb: light: a lamp (recipe #3264)"
+terramity,terramity:chthonic_lamp,Chthonic Lamp,block,4,"Four reinforced blackstone round a block of chthonic crystal; also the Chthonian breach",,,,recipe,datapack,,"verb: light: a lamp (recipe #3264)"
+terramity,terramity:omen_lamp,Omen Lamp,block,3,"Four moonstone round a lantern; also Terramity's structures",,,,recipe,datapack,,"verb: light: a lamp (recipe #3264)"
+terramity,terramity:soul_lamp,Soul Lamp,block,4,"Four reinforced blackstone round a soul lantern; also Terramity's structures",,,,recipe,datapack,,"verb: light: a soul-fire lamp (recipe #3264)"
+terramity,terramity:one_way_stone,One-Way Window,block,3,"Four moonstone and a fairy dust (four a craft); also Terramity's structures",,,,recipe,datapack,,"verb: pass: solid from one side, walk-through from the other (recipe #3264)"
+terramity,terramity:permeable_one_way_stone,Permeable One-Way Window,block,3,"A one-way window and a glass block; also Terramity's structures",,,,recipe,datapack,,"verb: pass: the see-through one-way stone (recipe #3264)"
 terramity,terramity:fairy_dust,Fairy Dust,item,1,Shed by a kept fairy every 5 to 10 minutes (caught in a jar),,,,keep,none,,verb: glow: the reagent fairies give; makes fairystone
 terramity,terramity:fairystone,Fairystone,block,1,Eight stone around fairy dust,,,,keep,none,,verb: light: a softly glowing stone
 terramity,terramity:grate,Grate,block,-,Cut: Quark's grate,,,,cut,datapack,quark:grate,"Rule 1: Quark's grate (forge, Smithing 5) is the pack's iron grate; its recipe also took plain iron ingots (rule 7). Kept in Terramity's structures as placed"

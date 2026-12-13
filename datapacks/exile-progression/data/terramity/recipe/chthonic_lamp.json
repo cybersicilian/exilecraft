@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": {
+      "item": "terramity:reinforced_blackstone"
+    },
+    "L": {
+      "item": "terramity:chthonic_crystal_block"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SLS",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "terramity:chthonic_lamp"
+  }
+}

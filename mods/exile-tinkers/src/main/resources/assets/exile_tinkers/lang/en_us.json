@@ -2851,5 +2851,9 @@
   "exile_tinkers.lapidary.cut.brilliant": "brilliant",
   "exile_tinkers.lapidary.cut.drilled": "drilled",
   "exile_tinkers.lapidary.tooltip.cut": "%s %s",
-  "exile_tinkers.lapidary.tooltip.cut_by": "%s %s, cut by %s"
+  "exile_tinkers.lapidary.tooltip.cut_by": "%s %s, cut by %s",
+  "material.exile_tinkers.gnome_kings_gold": "Gnome King's Gold",
+  "material.exile_tinkers.gnome_kings_gold.flavor": "Gob's hoard-gold, hammered to an edge",
+  "material.exile_tinkers.guardians_eye": "Guardian's Eye",
+  "material.exile_tinkers.guardians_eye.flavor": "The Trial Guardian's eye, shut for good"
 }
