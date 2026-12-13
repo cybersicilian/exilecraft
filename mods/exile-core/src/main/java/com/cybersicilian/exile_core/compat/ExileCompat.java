@@ -47,6 +47,7 @@ public final class ExileCompat {
     /** Called once from Exile Core's constructor. */
     public static void init(IEventBus modBus) {
         CompatAttachments.TYPES.register(modBus);
+        com.cybersicilian.exile_core.compat.vampirism.MotherFight.PARTICLES.register(modBus);   // exile_core:mother/pulse and /lash (#3161)
         MachineHum.init(modBus);   // exile_core:machine_hum, the game event running machines send to sculk (#1487)
         SpeciesFeature.register(modBus);   // exile_core:species, a named Dynamic Trees species as a feature (#1305)
         TrunkNestFeature.register(modBus);   // exile_core:trunk_nest, a nest at a living tree's foot (#1312)
@@ -115,6 +116,7 @@ public final class ExileCompat {
         if (mods.isLoaded("vampirism")) {   // the vampire and werewolf forms kept by the mods, levelled by our skills (#3056)
             com.cybersicilian.exile_core.compat.vampirism.VampirismForms.init(mods.isLoaded("werewolves"));
             com.cybersicilian.exile_core.compat.vampirism.MotherReveal.init();   // the Mother's intro reveal (#3061)
+            com.cybersicilian.exile_core.compat.vampirism.MotherFight.init();    // her pulse, the lever and the root lash (#3161)
         }
         if (mods.isLoaded(PARCOOL)) {
             com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);

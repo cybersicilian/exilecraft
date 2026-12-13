@@ -3397,6 +3397,8 @@
   "exile_core.weather.when.today": "before the day is out",
   "death.attack.exile_core.sandstorm": "%1$s was flayed by a sandstorm",
   "death.attack.exile_core.sandstorm.player": "%1$s was flayed by a sandstorm while fighting %2$s",
+  "death.attack.exile_core.mother_lash": "%1$s was lashed by the Mother's roots",
+  "death.attack.exile_core.mother_lash.player": "%1$s was lashed by the Mother's roots while fighting %2$s",
   "death.attack.exile_core.barbs": "%1$s was cut down from the barbs",
   "death.attack.exile_core.barbs.player": "%1$s was cut down from the barbs while fighting %2$s",
   "death.attack.exile_core.through_guard": "%1$s was struck through their guard by %2$s",

@@ -81,6 +81,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.HeraldryModifier.register();   // Dreadvelvet's trait, the Dread Queen's drop (#3113)
+        com.cybersicilian.exile_tinkers.modifier.TaprootModifier.register();    // Gloamroot's trait, the Mother's drop (#3161)
         com.cybersicilian.exile_tinkers.modifier.HushModifier.register();       // Gravewax's trait, the Dread Lich's drop (#3201)
         com.cybersicilian.exile_tinkers.modifier.CradlingModifier.register();   // the Gleam Consort's Dissonant drop (#3147)
         com.cybersicilian.exile_tinkers.modifier.SunfedModifier.register();   // verdigris alloy plating in daylight (#934)

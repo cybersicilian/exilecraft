@@ -40,12 +40,16 @@ margin: "Kill the root and the forest is only a forest."
   `block.vampirism.mother`, the key her bar is named by; `entity.vampirism.vulnerable_remains_dummy` carries it too).
 - **The pulse (tell).** One remains at a time draws: a red sap pulse climbs its roots for 40 ticks with a heartbeat at
   it, and it stays drawing for 120 ticks. Then the pulse moves on, never to the remains just struck. With half her
-  remains gone the pulse moves every 80 ticks; with one left it never leaves it. (#3161)
+  remains gone the pulse moves every 80 ticks; with one left it never leaves it. A remains the pulse is still climbing
+  to takes a quarter, like a dormant one. Built: `compat/vampirism/MotherFight` (#3161, not compiled).
 - **Root lash (her one blow).** Floor roots lash where a player stands. Wind-up 20 ticks: the soil heaves and
-  dark-red motes rise in a ring the size of the strike. Dodging it is a step. (#3161)
+  dark-red motes rise in a ring the size of the strike. Dodging it is a step. Every 100 ticks (60 with half her
+  remains gone), radius 2, 12% of the struck player's health. Built: `MotherFight` (#3161, not compiled).
 - **Guards.** Vampirism's Ancient Crystals (`remains_defender`) and Cryptwraiths stay as they are.
-- **Own particles** (#2061): `exile_core:mother/pulse` and `exile_core:mother/lash`, never vanilla stand-ins. (#3161,
-  needs drawn sprites)
+- **Own particles** (#2061): `exile_core:mother/pulse` and `exile_core:mother/lash`, never vanilla stand-ins. Built:
+  Exile Core's own particle types, sprites pixeled by `tools/textures/mother_particles.py` (#3161).
+- **The lever in code.** The blow is weighed in the dummy's own `hurt` (mixin `MotherRemainsHurtMixin`, by name), with
+  the damage event as the fallback.
 
 ## Drops and material
 
@@ -53,7 +57,10 @@ margin: "Kill the root and the forest is only a forest."
   Beacon), Ancient Trophy (`vampirism:mother_trophy`, her trophy), Vampire Soul.
 - **Her material: Gloamroot**, the dark-red heartwood of her root mass. Its verb is **Taproot**: a foe it strikes is held
   to the ground for 2 seconds (it cannot jump, fly, climb or be knocked away). Not Ironwood's Deciduous, not the Heavy
-  prefab's Immovable (which holds *you*), not Gravewax's Hush. (#3161)
+  prefab's Immovable (which holds *you*), not Gravewax's Hush. Built (#3161, not compiled): the item
+  `exile_tinkers:gloamroot`, 3 to 6 given up where her last remains is cut (dropped by `MotherFight`, never on a
+  reset); the Tinkers material `exile_tinkers:gloamroot` (head, handle, binding, tier 3) with the trait
+  `exile_tinkers:taproot`.
 - Manifest: `docs/progression/ledger/bosses.csv`, her `mob:vampirism:vulnerable_remains_dummy` row.
 
 ## Finisher

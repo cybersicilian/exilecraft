@@ -15047,3 +15047,23 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **The spire's chest table** is a block table, which `structure_loot.py` does not read, so the datapack overrides it
   by hand: gold for its diamonds (Act 6 in an Act 5 place) and a chest's coins by worth (`coin_worth.chest_pools(5)`).
 - **Still owed, and not done here:** `:terramity:build` and a boot.
+
+## The Mother's pulse, lash and Gloamroot (#3161, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The 40-tick climb is the tell, not the window.** The pulse climbs to a remains for 40 ticks (it still takes a
+  quarter), then that remains draws for 120 ticks (80 once half her remains are gone) and takes full damage.
+- **The lever is weighed where the blow arrives:** a mixin on Vampirism's dummy `hurt`, by name, with the damage event
+  as the fallback for a build that names it otherwise. Exile Core still does not compile against Vampirism.
+- **Root lash:** every 100 ticks (60 once half are gone) at one player's feet, radius 2, 12% of the struck player's
+  health and a short toss. Creative players are never its target.
+- **Gloamroot is dropped in code,** 3 to 6 where her last remains was cut, and only with a player in the chamber (a
+  reset drops nothing). Vampirism's own loot is untouched. The item is `exile_tinkers:gloamroot`; without Exile
+  Tinkers nothing extra drops.
+- **Gloamroot is a full Tinkers material** (head, handle, binding; tier 3; Act 5 wield tag) drawn from Tinkers' wood
+  fallback sprites tinted heartwood red until the part-sprite generator runs. Its item icon is a vanilla stand-in.
+- **Taproot leaves a held foe its legs:** it can walk and strike; jumping, flying, climbing and knockback are what
+  go. Two seconds from the last hit, not stacking.
+- **Her particles are Exile Core's own types** (`exile_core:mother/pulse`, `/lash`), registered whether or not
+  Vampirism is loaded, with sprites pixeled from the blood and wood ramps by `tools/textures/mother_particles.py`.
+- **Her heartbeat and lash sounds are vanilla's** (the Warden's heartbeat, roots breaking): the issue asks for her
+  own particles, not sounds.

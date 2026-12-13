@@ -74,6 +74,12 @@ public final class TinkersItems {
     public static final DeferredItem<Item> WING_MEMBRANE = ITEMS.registerSimpleItem("wing_membrane");
 
     /**
+     * Gloamroot (Act 5, #3161): the dark-red heartwood of the Mother's root mass, given up when her last remains is cut
+     * (Exile Core's compat/vampirism/MotherFight drops it by id). The Tinkers material whose trait is Taproot.
+     */
+    public static final DeferredItem<Item> GLOAMROOT = ITEMS.registerSimpleItem("gloamroot");
+
+    /**
      * Starsteel (Act 7, #934): steel poured over a Nether Star in a casting basin (the star is used up), eight ingots a
      * star. It is the Tinkers material whose trait spends the mana bar ({@code exile_tinkers:resonant}).
      */
@@ -114,6 +120,7 @@ public final class TinkersItems {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
                 com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
                 out.accept(WING_MEMBRANE.get());
+                out.accept(GLOAMROOT.get());
                 out.accept(STARSTEEL_INGOT.get());
                 out.accept(STARSTEEL_NUGGET.get());
                 out.accept(STARFORGE_PLATE.get());
