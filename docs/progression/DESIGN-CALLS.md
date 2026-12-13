@@ -14390,3 +14390,16 @@ Built from docs/bosses/wreck-and-passives.md § The roster, not compiled. Choice
   posts in turn and she doesn't walk a round. The Foundry Keeper does walk one, bench to basin.
 - **Vohr's applause is look and sound only**: gilt and her own clap along the tiers, on a reap that takes someone.
 - To overrule: `GelTrail.LASTS`; `PassiveRows.CLUSTERS`, `CLUSTER_EVERY`, `GUST_REACH`, `SEATS_FROM`, `SEATS_TO`.
+
+## The Prism Choir's echo bells and the Archon's kneel (agent defaults, 2026-12-13, #3199 and #3151)
+
+Not compiled. Choices made in the build:
+
+- **Echo bell cap by fighters:** 1 below three fighters, 3 from three, 5 from seven (the plan gives 1, 3 and 5 for
+  one, four and eight players and nothing between). To overrule: `PrismChoirSong.bellCap`.
+- **The echo bell's toll is told 20 ticks ahead** (a ding and the ring on the floor), inside its 60-tick cycle; the
+  plan names no tell length. `EchoBellEntity.TELL`.
+- **A fogged pane stops a beam as a pane's back does** (`LightBeam.End.STOPPED`): nothing is returned and nobody is
+  hurt. The bell is drawn as a block of orange glass until the Tolling Ring's bell model is lent to it.
+- **The Archon kneels over his own feet** in Iteration One and the Long Step (hips down 8.5 px, knees forward, the
+  coat tail laid back), and walks four steps out of the pod. `archon_clips.py`: `KNELT`, `CARRY`, `TAKEN`, `wake`.
