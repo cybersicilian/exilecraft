@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/smooth_stone",
-    "wood": "minecraft:block/spruce_planks",
-    "stone_side": "minecraft:block/smooth_stone_slab_side",
-    "stone_top": "minecraft:block/smooth_stone",
-    "eye": "minecraft:block/deepslate_top",
-    "grain": "minecraft:block/hay_block_top"
+    "particle": "exile_core:block/quern_stone_top",
+    "wood": "exile_core:block/quern_wood",
+    "stone_side": "exile_core:block/quern_stone_side",
+    "stone_top": "exile_core:block/quern_stone_top",
+    "eye": "exile_core:block/quern_eye",
+    "grain": "exile_core:block/quern_grain"
   },
   "elements": [
     {

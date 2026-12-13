@@ -2138,5 +2138,11 @@
     {"exile_tinkers:gui/modifiers/wyrmbreath": ["mana_crystal", "parchment", "ultramarine", "enderite"]},
     {"exile_tinkers:gui/modifiers/wyrmling": ["spent_resonance", "tallow", "grave_flame"]},
     {"exile_tinkers:gui/modifiers/yoke": ["cassiterite", "hide", "banana", "wood"]}
+  ]},
+  "sweep_items": {"grid": [5, 4], "cells": [
+    {"exile_core:item/carbide_drill_head": ["andesite", "marble"]},
+    {"exile_frontier:item/chiavellite_ingot": ["rope", "tint_lemon", "force_brass"]},
+    {"exile_wilderness:item/gypsum": ["marble", "andesite", "steam"]},
+    {"exile_commons:item/forged_paper": ["lizard_tan_throat", "blood", "wood"]}
   ]}
 }

@@ -42,11 +42,11 @@ builds are open. When he does, build through `tools/game-slot/build.py` as AGENT
 Goal: zero open issues, resolved not dropped (GEMINI.md § The goal). Order of work:
 
 1. Finish the issues already labelled `antigravity` (your claims), biome audit first.
-2. Then take **every other open issue**, oldest first, except: `needs-ian` (Ian's call; you may add a
+2. Then take **every other open issue**, oldest first (the Claude sweep works newest first), except: anything labelled `claude` (a Claude session holds it; the sweep restarted on 13 Dec), `needs-ian` (Ian's call; you may add a
    `Question for Ian:` comment with options and a recommended default if it has none), `needs-art` (unless you
    can draw it to `docs/sprite-style.md`), and #3450 (the play-check tracker). Claim each as usual with the
    `antigravity` label. List the candidates:
-   `gh issue list -R cybersicilian/exilecraft --state open --limit 400 --json number,labels,title --jq '.[] | select([.labels[].name] | index("antigravity") or index("needs-ian") or index("needs-art") | not) | "\(.number) \(.title)"'`
+   `gh issue list -R cybersicilian/exilecraft --state open --limit 400 --json number,labels,title --jq '.[] | select([.labels[].name] | index("antigravity") or index("claude") or index("needs-ian") or index("needs-art") | not) | "\(.number) \(.title)"'`
 3. Before each issue, check it is not half-done in the working tree: `git status --short` and `git log -5 --
    <its paths>`. On 13 Dec the Claude sweep stopped mid-wave on a usage limit and left uncommitted changes
    (bosses, story ledger, shops, gear, folk outfits). Do not commit, revert or overwrite files you did not

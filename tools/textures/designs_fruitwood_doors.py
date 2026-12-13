@@ -265,6 +265,93 @@ def _hawthorn_trap(x, y):
     return _saltire(x, y, 2, 2, 12, 12) or "abde"[(x - 2) // 3]
 
 
+# ---------------------------------------------------------------- olive: horizontal boards, three iron straps
+
+def _olive_door(x, y):
+    if x == 0 and y in (4, 5, 26, 27):
+        return "h"
+    if y in (17, 18) and x in (12, 13):
+        return "k"
+    if y in (4, 15, 26) and x < 11:
+        return "i"
+    if box(x, y, 6, 7, 4, 3):
+        return "."
+    return BOARDS[(y // 3) % len(BOARDS)]
+
+
+def _olive_trap(x, y):
+    if y in (3, 12) and x < 11:
+        return "i"
+    return BOARDS[(y // 3) % len(BOARDS)]
+
+
+# ---------------------------------------------------------------- pawpaw: frame, two narrow lights, three flat panels
+
+def _pawpaw_door(x, y):
+    f = frame(x, y, 32, hinges=(3, 4, 27, 28), knob=(17, 18), rails=(13, 21))
+    if f:
+        return f
+    if y < 13:
+        if x in (7, 8):
+            return "m"
+        return "." if box(x, y, 3, 3, 10, 8) else "P"
+    if y < 21:
+        return "c" if outline(x, y, 3, 15, 10, 6) else "Q"
+    return "c" if outline(x, y, 3, 23, 10, 7) else "S"
+
+
+def _pawpaw_trap(x, y):
+    f = frame(x, y, 16, rails=(7,))
+    if f:
+        return f
+    return "c" if outline(x, y, 3, 2, 10, 5) or outline(x, y, 3, 9, 10, 5) else ("P" if y < 7 else "Q")
+
+
+# ---------------------------------------------------------------- guava: studded vertical boards, a small grille
+
+def _guava_door(x, y):
+    if x == 0 and y in (5, 6, 25, 26):
+        return "h"
+    if y in (17, 18) and x in (12, 13):
+        return "k"
+    if x % 4 == 1 and y % 6 == 2:
+        return "i"
+    if box(x, y, 5, 5, 6, 5):
+        return "i" if (x - 5) % 2 == 1 else "."
+    return BOARDS[x // 4]
+
+
+def _guava_trap(x, y):
+    if x % 4 == 1 and y % 6 == 2:
+        return "i"
+    if box(x, y, 5, 5, 6, 6):
+        return "i" if (x - 5) % 2 == 1 else "."
+    return BOARDS[x // 4]
+
+
+# ---------------------------------------------------------------- starfruit: frame with a five-pointed light, braced below
+
+STAR = {(7, 3), (8, 3), (6, 5), (7, 4), (8, 4), (9, 5), (3, 6), (4, 6), (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6),
+        (11, 6), (12, 6), (5, 7), (6, 7), (7, 7), (8, 7), (9, 7), (10, 7), (6, 8), (7, 8), (8, 8), (9, 8), (5, 9),
+        (6, 9), (9, 9), (10, 9), (4, 10), (5, 10), (10, 10), (11, 10), (7, 5), (8, 5)}
+
+
+def _starfruit_door(x, y):
+    f = frame(x, y, 32, hinges=(3, 4, 27, 28), knob=(18, 19), rails=(14,))
+    if f:
+        return f
+    if y < 14:
+        return "." if (x, y) in STAR else "P"
+    return _saltire(x, y, 2, 16, 12, 14) or "abde"[(x - 2) // 3]
+
+
+def _starfruit_trap(x, y):
+    f = frame(x, y, 16)
+    if f:
+        return f
+    return "." if (x, y - 1) in STAR else "P"
+
+
 # ---------------------------------------------------------------- the table
 
 DOORS: dict[str, tuple[Art, Art, str]] = {  # wood -> (door, trapdoor, pieces cut from the sapwood)
@@ -277,6 +364,10 @@ DOORS: dict[str, tuple[Art, Art, str]] = {  # wood -> (door, trapdoor, pieces cu
     "bayberry": (paint(32, _bayberry_door), paint(16, _bayberry_trap), ""),
     "fig": (paint(32, _fig_door), paint(16, _fig_trap), ""),
     "hawthorn": (paint(32, _hawthorn_door), paint(16, _hawthorn_trap), ""),
+    "olive": (paint(32, _olive_door), paint(16, _olive_trap), ""),
+    "pawpaw": (paint(32, _pawpaw_door), paint(16, _pawpaw_trap), ""),
+    "guava": (paint(32, _guava_door), paint(16, _guava_trap), ""),
+    "starfruit": (paint(32, _starfruit_door), paint(16, _starfruit_trap), ""),
 }
 
 for _w, (_d, _t, _s) in DOORS.items():
