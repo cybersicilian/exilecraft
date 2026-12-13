@@ -365,7 +365,33 @@ public final class Undertakings {
             }
         }
         SAID.clear();
-        if (server.getTickCount() % 100 == 11) StoryFigures.tend(server, w.get(), data);
+        if (server.getTickCount() % 100 == 11) {
+            StoryFigures.tend(server, w.get(), data);
+            written(server, w.get(), data);
+        }
+    }
+
+    /**
+     * What is written at a place offers the matter that turns on it (the lore's hook): a character who comes to a
+     * site an open questline casts, and has not been told of it, reads the place's name and the hook there, and the
+     * patron's court is pinned.
+     */
+    private static void written(MinecraftServer server, StoryWorld w, StoryData data) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (p.isSpectator()) continue;
+            UUID me = Characters.id(p);
+            Set<String> heard = data.sheet(me).told().stream().map(Variety.Told::questline).collect(Collectors.toSet());
+            for (Questline q : offered(data, me)) {
+                if (heard.contains(q.id())) continue;
+                Optional<StoryPlaces.Place> site = q.role(Role.SITE).flatMap(r -> StoryPlaces.of(server, w, r));
+                if (site.isEmpty() || !StoryPlaces.at(p, site.get())) continue;
+                data.told(List.of(me), new Variety.Told(q.id(), Signature.of(q, w), w.turn()));
+                q.role(Role.PATRON).flatMap(r -> StoryPlaces.of(server, w, r))
+                        .ifPresent(pl -> pin(p, BOARD + q.id() + ":hook", pl, StoryText.patron(server, q)));
+                Cue.read(p, List.of(Component.literal(site.get().name()), StoryText.hook(server, w, q)));
+                break;
+            }
+        }
     }
 
     static List<ServerPlayer> awake(MinecraftServer server, StoryRun run) {

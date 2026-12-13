@@ -14754,6 +14754,9 @@ The rest of the fight is written, not compiled. Choices made without asking:
 - **Epithets are data** (`data/exile_legends/legends/epithets/`), the rules' table as the default file. A figure
   greets a named character by how their own traits take to the name.
 - **Openings by mood:** three lines a mood, drawn from a bag a character empties before it refills.
+- **No mark over a figure's head, and no new HUD** (the issue's rule): figures are found by the hook's word and the
+  atlas pin. Open objectives do show on the quest tracker that asks already use (#2683), since that is where a
+  player looks for what they promised. What is written at a site a questline casts tells its hook to whoever comes.
 - **Stand-in clothes:** nobles, courtiers, envoys, couriers, mourners, guards and exiles wear the merchants',
   pilgrims' and refugees' outfits with a different hat. Their own outfits are art owed.
 

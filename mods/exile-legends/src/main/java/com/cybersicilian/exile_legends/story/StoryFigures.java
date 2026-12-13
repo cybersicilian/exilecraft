@@ -78,12 +78,7 @@ public final class StoryFigures {
         Asks.register(new Asks.Source() {
             @Override
             public Collection<Ask> of(ServerPlayer player, Entity giver) {
-                return asks(player, giver);
-            }
-
-            @Override
-            public boolean canHandIn(ServerPlayer player, Ask ask) {
-                return ready(player, ask);
+                return List.of();   // no mark over a figure's head (docs/feedback.md): they are found by word and by pin
             }
 
             @Override
@@ -320,53 +315,7 @@ public final class StoryFigures {
                 "name", StoryText.name(server, Ref.of(id))), List.of(killer.getUUID()), true);
     }
 
-    // ---- The marks over their heads and the tracker --------------------------------------------------------------
-
-    /** What a figure asks of a player: an offer, or the open objective that is done to their face. */
-    private static List<Ask> asks(ServerPlayer player, Entity giver) {
-        if (!(giver instanceof TravelerEntity t) || t.actor().filter(k -> k.startsWith(FIGURE)).isEmpty()) return List.of();
-        MinecraftServer server = player.server;
-        Optional<StoryWorld> world = RealmStory.world(server);
-        if (world.isEmpty()) return List.of();
-        StoryWorld w = world.get();
-        StoryData data = StoryData.get(server);
-        UUID me = Characters.id(player);
-        PersonId id = new PersonId(person(t.actor().get()));
-        long due = WorldCalendar.today(server) + 365;
-        List<Ask> out = new ArrayList<>();
-        for (StoryRun run : data.runsOf(me)) {
-            Optional<Questline> q = data.questline(run.questline());
-            if (q.isEmpty()) continue;
-            for (StoryRun.Open o : run.open(q.get())) {
-                Objective ob = o.objective();
-                if (StoryText.person(w, ob.target()).filter(id::equals).isEmpty()) continue;
-                if (ob.verb() != Verb.TALK && ob.verb() != Verb.DELIVER && ob.verb() != Verb.FIND) continue;
-                out.add(new Ask(Ask.Kind.UNDERTAKING, Undertakings.key(run, o.at()), giver.getUUID(), null, "", 1, 0, due));
-            }
-        }
-        if (out.isEmpty()) {
-            Undertakings.offered(data, me).stream()
-                    .filter(q -> q.role(Role.PATRON).flatMap(r -> StoryText.person(w, r)).filter(id::equals).isPresent())
-                    .findFirst().ifPresent(q -> out.add(new Ask(Ask.Kind.UNDERTAKING, Undertakings.BOARD + q.id(),
-                            giver.getUUID(), null, "", 1, 0, due)));
-        }
-        return out;
-    }
-
-    /** Whether what a figure asks could be done to their face now: a word always, a delivery with the thing in hand. */
-    private static boolean ready(ServerPlayer player, Ask ask) {
-        if (ask.kind() != Ask.Kind.UNDERTAKING || ask.id().startsWith(Undertakings.BOARD)) return false;
-        StoryData data = StoryData.get(player.server);
-        for (StoryRun run : data.runsOf(Characters.id(player))) {
-            Optional<Questline> q = data.questline(run.questline());
-            if (q.isEmpty()) continue;
-            for (StoryRun.Open o : run.open(q.get())) {
-                if (!Undertakings.key(run, o.at()).equals(ask.id())) continue;
-                return o.objective().verb() != Verb.DELIVER || Undertakings.canPay(player, run, o.objective());
-            }
-        }
-        return false;
-    }
+    // ---- The tracker ---------------------------------------------------------------------------------------------
 
     /** A character's open objectives, as the quest tracker shows them. */
     private static List<Asks.Held> held(ServerPlayer player) {
