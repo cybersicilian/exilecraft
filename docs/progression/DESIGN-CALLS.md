@@ -14248,3 +14248,20 @@ Built unbuilt (not compiled). Defaults taken, all easy to change in `rules/chemi
 - **Tools only for now.** Armour and plain (non-Tinkers) iron items don't rust; say so if they should.
 - The wear hook is a mixin with `require = 0`: if Tinkers' damage method differs, rust is silently off, so check it
   in play.
+
+## Forgery's first paper (#1501, agent defaults, 2026-12-13)
+
+Built unbuilt (not compiled): `exile_commons` `law/Forgery`, numbers in `rules/crime/ForgeryRules`.
+
+- **One item, one use for now.** The pack has no pass, writ, pardon or letter items to copy, so the forged paper
+  copies none: it is made out to a town and shown at that town's guard stop. To overrule, add the real papers first.
+- **Made for the town that wants you most.** No heat anywhere, nothing to forge, so Forgery trains only off a live
+  crime. Paper in hand, ink in the other, sneak-use on a lectern or a study desk (`#exile_core:workshop/arcana/desk`).
+- **One paper, two strengths.** Taken by the guard, the watch looks away for a day (as a believed lie). From Forged
+  Pardon (70), against heat of severity 2 or less, it clears the heat instead. Under 70 it is never a pardon.
+- **Chance:** 30% at level 0, up to +35% by level, +15% from Steady Hand (20), plus the skill's bonus, less 7% a step
+  of severity; Masterwork (90) always passes. The paper keeps its maker's hand, so a traded paper is as good as its
+  forger.
+- **Seen through:** the guard keeps the paper, takes no second one at that stop, and it is FRAUD worth 100 copper a
+  step of severity.
+- The icon is vanilla paper until one is drawn.
