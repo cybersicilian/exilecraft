@@ -61,6 +61,13 @@ class SetPiecesTest {
         assertTrue(p.tags().shells().contains(Delve.Shell.CRYPT));
         assertTrue(p.tags().roles().contains(Delve.Room.Kind.BURIAL));
         assertEquals(3, p.variants().size());
+        // The n-of rule's right side is glyphs, not weighted options: "nsub 2 r = . x" turns two r to floor, the rest to x.
+        SetPiece.Variant nsub = p.variants().get(1);
+        assertEquals(SetPiece.Variant.Kind.NSUBST, nsub.kind());
+        assertEquals('r', nsub.glyph());
+        assertEquals(2, nsub.count());
+        assertEquals(List.of(new SetPiece.Option('.', 1), new SetPiece.Option('x', 1)), nsub.options());
+        assertEquals(List.of(new SetPiece.Option('x', 3), new SetPiece.Option('c', 1)), p.variants().get(0).options());
     }
 
     @Test
