@@ -1,0 +1,37 @@
+{
+ "_doc": "What a shed Mossback plate throws off, on each clip's clock (anim_fx.py bakes it into mossback_plate.animation.json; BossFx plays it). The server plays the roll's rumble, the heave marks down its lane, the clods and the eruption as it starts to topple, and the brake as the burrow cracks it; the clips carry the rock on its rim before it rolls, the slam as it lands flat, the seam splitting and the halves parting. Seconds.",
+ "points": {
+  "seam": {"plate_seam": [0, 0, 0]}
+ },
+ "clips": {
+  "wobble": [
+   {"t": 0.0, "sound": "minecraft:block.copper.step", "volume": 1.2, "pitch": 0.6, "note": "rocks on its rim"},
+   {"t": 0.12, "particle": "exile_frontier:mossback_engine/dust", "bone": "root", "ground": 1, "count": 3, "spread": 0.5, "speed": 0.02},
+   {"t": 0.25, "sound": "minecraft:block.copper.step", "volume": 1.2, "pitch": 0.7},
+   {"t": 0.25, "particle": "exile_frontier:mossback_engine/dust", "bone": "root", "ground": 1, "count": 3, "spread": 0.5, "speed": 0.02},
+   {"t": 0.38, "particle": "exile_frontier:mossback_engine/moss", "bone": "plate", "count": 2, "spread": 0.6, "speed": 0.03}
+  ],
+  "topple": [
+   {"t": [0.0, 0.2], "every": 0.05, "particle": "exile_frontier:mossback_engine/moss", "bone": "plate", "count": 1, "spread": 0.8, "speed": 0.03, "note": "tips over"},
+   {"t": 0.3, "sound": "minecraft:block.anvil.land", "volume": 0.7, "pitch": 0.5, "note": "lands flat"},
+   {"t": 0.3, "particle": "exile_frontier:mossback_engine/dust", "bone": "root", "ground": 1, "ring": 1.6, "count": 18, "speed": 0.14, "up": 0.03},
+   {"t": 0.3, "particle": "exile_frontier:mossback_engine/chips", "bone": "plate", "count": 6, "spread": 1.2, "speed": 0.12, "up": 0.08},
+   {"t": 0.45, "sound": "minecraft:block.copper.hit", "volume": 0.8, "pitch": 0.6, "note": "settles"},
+   {"t": 0.45, "particle": "exile_frontier:mossback_engine/dust", "bone": "root", "ground": 1, "ring": 1.9, "count": 8, "speed": 0.05}
+  ],
+  "crack": [
+   {"t": 0.08, "sound": "minecraft:block.copper.break", "volume": 1.4, "pitch": 0.6, "note": "the seam splits"},
+   {"t": 0.08, "particle": "exile_frontier:mossback_engine/spark", "from": "seam", "count": 10, "spread": 0.9, "speed": 0.15, "up": 0.1},
+   {"t": 0.16, "particle": "exile_frontier:mossback_engine/swarf", "from": "seam", "count": 6, "spread": 1.0, "speed": 0.08, "up": 0.06},
+   {"t": 0.16, "particle": "exile_frontier:mossback_engine/chips", "from": "seam", "count": 5, "spread": 1.0, "speed": 0.1, "up": 0.1}
+  ],
+  "death": [
+   {"t": 0.15, "sound": "minecraft:block.copper.break", "volume": 1.6, "pitch": 0.45, "note": "the halves part"},
+   {"t": 0.15, "particle": "exile_frontier:mossback_engine/chips", "from": "seam", "count": 10, "spread": 1.0, "speed": 0.16, "up": 0.12},
+   {"t": 0.15, "particle": "exile_frontier:mossback_engine/steam", "from": "seam", "count": 6, "spread": 0.8, "speed": 0.02, "up": 0.06},
+   {"t": [0.3, 0.9], "every": 0.15, "particle": "exile_frontier:mossback_engine/dust", "bone": "root", "ground": 1, "ring": 1.7, "count": 6, "speed": 0.04, "note": "sinks into the floor"},
+   {"t": 0.6, "sound": "minecraft:block.rooted_dirt.break", "volume": 1.2, "pitch": 0.6},
+   {"t": 0.6, "particle": "exile_frontier:mossback_engine/clod", "bone": "root", "ground": 1, "count": 8, "spread": 1.4, "speed": 0.06, "up": 0.05}
+  ]
+ }
+}
