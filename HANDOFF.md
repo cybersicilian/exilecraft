@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-13 · the writer's Claude adapter ([#1656](https://github.com/cybersicilian/exilecraft/issues/1656), not Gradle-built)** `ai/ClaudeWriter` in Exile Core writes through the official `anthropic-java` 3.21.0, jar-in-jar (checked against the pack: no OkHttp, Okio or Jackson elsewhere; Kotlin for Forge's 2.4.21 covers its Kotlin; slf4j and error_prone left to NeoForge). House rules (`WriterPrompt`, exile-rules) as a cached system prefix, structured output to a `Reply` record, `writer_effort` in `[ai]` (default high). `AiSetup` installs it by default; with `ANTHROPIC_API_KEY` set the service is on. `javac` of all exile-rules plus the adapter, the `ai` package's 20 JUnit tests and a local stub of the Messages API pass; no Gradle build, no live call. It adds ~60 MB to `exile_core.jar` ([#3465](https://github.com/cybersicilian/exilecraft/issues/3465), Ian's call). Batch API [#3463](https://github.com/cybersicilian/exilecraft/issues/3463) and the world bible [#3464](https://github.com/cybersicilian/exilecraft/issues/3464) wait for callers.
+
 **2026-12-13 · issue sweep (unbuilt)** Open issues 562 to 259 in three ten-agent waves from a cloud checkout; about 250 commits of Java landed without a compiler, so the next authorized build is the first compile of all of it. Play checks on [#3450](https://github.com/cybersicilian/exilecraft/issues/3450); leftovers on #3453-#3457; label `claude` marks Claude-held issues (Antigravity sweeps the rest oldest first). Compile risks, jar-blocked issues, work that exists only on Ian's Mac and the per-lane notes: [docs/handoff/issue-sweep-2026-12-13.md](docs/handoff/issue-sweep-2026-12-13.md).
 
 **2026-12-12 · [Local Annal](libs/annal/crates/annal-exile/README.md)** is opt-in. Disposable Wayworks Flight seed 27 generated 1,200 seasons and 575 sites. Reload retained the Chronicle and advanced the economy from checkpoint 81 to 87. Direct Java 21 overlays, no installation or hosted change.
@@ -93,6 +95,7 @@ Gradle assembled Wilderness. Three tests lacked game classes. Direct JUnit with 
 
 ## Triage
 
+- Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small-medium: build `:exile-core` (first compile of the SDK dependency and the `ai/` package) and boot keyless (one "Writer off" info line, nothing else); then with `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` make a world and see "Writer on" and written story facts kept in `data/exile_core_ai.dat`. Also decide [#3465](https://github.com/cybersicilian/exilecraft/issues/3465) (the SDK's 60 MB).
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.

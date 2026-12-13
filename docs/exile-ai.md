@@ -650,7 +650,10 @@ The same seed gives the same skeletons. Only the words differ between a world ma
 | Rough cost | Cents a day | About $25-40 per world over a long campaign (some 400 calls), most of it the first acts' write-ahead |
 
 The official `anthropic-java` SDK goes into Exile Core as jar-in-jar. Phase 2 first checks it against the pack's
-other users of Kotlin, OkHttp and Jackson.
+other users of Kotlin, OkHttp and Jackson. Checked 2026-12-13 (3.21.0): no pack jar carries OkHttp, Okio or Jackson,
+and Kotlin for Forge's Kotlin 2.4.21 is above the SDK's 1.9.0 floor; slf4j-api and error_prone_annotations are left
+out of the jar, since NeoForge's server already has them. It adds about 60 MB to `exile_core.jar` (DESIGN-CALLS
+§ "The writer service").
 
 ## Checks
 

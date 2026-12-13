@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.ai.Writer;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.AiService;
 import com.cybersicilian.exile_core.api.ExileServices;
+import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.ArrayList;
@@ -28,9 +29,9 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * is never in config, logs, the pack or the repo.
  *
  * <p>The claim judge is Jev ({@link JevClaims} over {@code ExileServices.judge()}, read on every call), unless
- * {@link #installJudge} puts another in. The live writer is plugged in by its adapter ({@link #installWriter}): the
- * Claude adapter is not in yet, so until it is the service is off and every text is its template, with one info line
- * in the log. With a writer and no Jev key no piece passes the second pass, so every text is still its template.
+ * {@link #installJudge} puts another in. The live writer is {@link ClaudeWriter} on the official {@code anthropic-java}
+ * SDK, unless {@link #installWriter} puts another in (a test's). With a writer and no Jev key no piece passes the
+ * second pass, so every text is still its template. The writer's client is closed when the server stops.
  */
 public final class AiSetup {
     public static final String KEY_ENV = "ANTHROPIC_API_KEY";
@@ -40,12 +41,19 @@ public final class AiSetup {
     private static ModConfigSpec.IntValue PER_DAY;
     private static ModConfigSpec.IntValue PER_WORLD;
     private static ModConfigSpec.IntValue TIMEOUT_MS;
+    private static ModConfigSpec.ConfigValue<String> EFFORT;
+    private static final List<String> EFFORTS = List.of("low", "medium", "high", "xhigh", "max");
 
     /** What an adapter is given to build its writer. The key is not here: the adapter reads the environment itself. */
-    public record Config(String model, int timeoutMs) {
+    public record Config(String model, String effort, int timeoutMs) {
     }
 
-    private static volatile Function<Config, Writer> writers = c -> Writer.NONE;
+    /** Claude, unless a test installs another. */
+    private static final Function<Config, Writer> CLAUDE =
+            c -> ClaudeWriter.create(c.model(), c.effort(), Duration.ofMillis(c.timeoutMs()));
+    private static volatile Function<Config, Writer> writers = CLAUDE;
+    /** The writer of the running server, closed when it stops. */
+    private static volatile Writer live = Writer.NONE;
     /** Jev's claim check over whichever judge is installed now. */
     private static final ClaimJudge JEV = new JevClaims(ExileServices::judge);
     private static volatile ClaimJudge claimJudge = JEV;
@@ -64,17 +72,19 @@ public final class AiSetup {
         PER_WORLD = b.comment("Writer calls allowed over the whole life of a world.")
                 .defineInRange("calls_per_world", 600, 0, 1_000_000);
         TIMEOUT_MS = b.comment("Whole-request timeout, ms.").defineInRange("timeout_ms", 120_000, 1_000, 600_000);
+        EFFORT = b.comment("How hard the writer thinks: low, medium, high, xhigh or max. Higher costs more a call.")
+                .define("writer_effort", "high", v -> v instanceof String e && EFFORTS.contains(e));
         b.pop();
     }
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> start(e.getServer()));
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> ExileServices.installAi(AiService.NONE));
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
     }
 
-    /** The Claude adapter registers itself here at mod construction; null puts the service back to off. */
+    /** Another writer in Claude's place (a test's); null puts Claude back. Takes effect at the next server start. */
     public static void installWriter(Function<Config, Writer> factory) {
-        writers = factory == null ? c -> Writer.NONE : factory;
+        writers = factory == null ? CLAUDE : factory;
     }
 
     /** Another claim judge in Jev's place (a test's); null puts Jev's claim check back. */
@@ -109,11 +119,18 @@ public final class AiSetup {
             ExileCore.LOGGER.info("Writer off: no {} in the server environment", KEY_ENV);
             return;
         }
-        Writer writer = writers.apply(new Config(MODEL.get(), TIMEOUT_MS.get()));
+        Writer writer;
+        try {
+            writer = writers.apply(new Config(MODEL.get(), EFFORT.get(), TIMEOUT_MS.get()));
+        } catch (RuntimeException | LinkageError e) {
+            ExileCore.LOGGER.info("Writer off: the writer adapter did not start ({})", e.toString());
+            return;
+        }
         if (writer == null || writer == Writer.NONE) {
             ExileCore.LOGGER.info("Writer off: no writer adapter installed");
             return;
         }
+        live = writer;
         AiStore store = AiStore.get(server);
         Budget budget = new Budget(PER_DAY.get(), PER_WORLD.get(), store.calls(), System::currentTimeMillis);
         store.count(budget::usedInWorld);
@@ -129,7 +146,20 @@ public final class AiSetup {
 
             @Override public int usedInWorld() { return budget.usedInWorld(); }
         });
-        ExileCore.LOGGER.info("Writer on ({}; {} calls a day, {} a world, {} spent, {} answers kept)", MODEL.get(),
-                PER_DAY.get(), PER_WORLD.get(), store.calls(), store.size());
+        ExileCore.LOGGER.info("Writer on ({}, effort {}; {} calls a day, {} a world, {} spent, {} answers kept)",
+                MODEL.get(), EFFORT.get(), PER_DAY.get(), PER_WORLD.get(), store.calls(), store.size());
+    }
+
+    private static void stop() {
+        ExileServices.installAi(AiService.NONE);
+        Writer writer = live;
+        live = Writer.NONE;
+        if (writer instanceof AutoCloseable closeable) {
+            try {
+                closeable.close();
+            } catch (Exception e) {
+                ExileCore.LOGGER.debug("Writer client did not close cleanly", e);
+            }
+        }
     }
 }

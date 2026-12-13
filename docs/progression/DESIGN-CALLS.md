@@ -15863,7 +15863,24 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   that says off or out of budget, and stops after twenty minutes whatever happens; the rest keep their templates.
   With the default 40 calls a day only the first few dozen stories of a world get written text. Raising
   `calls_per_day` for a world's first day, or the Batch API, is the way to more.
-- **The Claude adapter is not built**, and no dependency was added: the design asks for the official `anthropic-java`
-  SDK jar-in-jar after checking its Kotlin, OkHttp and Jackson against the pack's jars, which are not on the cloud
-  machine. Until it is in, the service is off and every text is its template.
-- Not compiled; `JevClaimsTest` and `WrittenFactsTest` have not been run.
+- **The Claude adapter is `ai/ClaudeWriter`, on `anthropic-java` 3.21.0, jar-in-jar in Exile Core** (2026-12-13).
+  The check against the pack's jars (`pack-run/server`): no pack jar carries OkHttp, Okio or Jackson; Kotlin for Forge
+  brings kotlin-stdlib and kotlin-reflect 2.4.21, above the SDK's 1.9.0 floor, and JarJar loads the highest version
+  asked for; slf4j-api 2.0.9 and error_prone_annotations 2.18.0 are already NeoForge server libraries, so the jar
+  leaves them out (and two jars with no classes). **Cost to flag: the SDK and its libraries add about 60 MB to
+  `exile_core.jar`** (anthropic-java-core alone is 54 MB), on clients too, though only the server calls it. If that
+  is too much, the way out is a server-only companion jar; that is Ian's call.
+- **The request:** the house rules (`WriterPrompt.RULES`, written to what `FactCheck` enforces) as a cached system
+  prefix, the sheet and brief as the user turn, the answer to a schema derived from a `Reply(text, claims)` record
+  (`output_config.format`). Adaptive thinking (always on for Claude Opus 5.5), `writer_effort = "high"` in `[ai]`,
+  16,000 max tokens, two SDK retries, the `timeout_ms` per request. A refusal, a cut-off answer or one that won't
+  parse is an empty answer, so the template stands; no refusal fallback to another model, since the template is the
+  fallback and a second model would write the world in two hands.
+- **Two parts of the design wait for a caller**, each with its issue: the **world bible** (peoples, realms, saga)
+  after the house rules in the cached prefix (the rules alone are under the size the API caches, so nothing is
+  cached until the bible is there), and the **Batch API** for non-urgent catch-up (every caller today waits for one
+  piece at a time, so there is nothing to batch until a caller hands over many sheets at once).
+- Compiled only by `javac` against the SDK jars (`ClaudeWriter` and the `ai` contract) and run against a local stub
+  of the Messages API (the request carries the schema, effort and cache control; the reply parses into a `Piece`).
+  All of libs/exile-rules compiles under plain `javac`, and the `ai` package's 20 JUnit tests (`ScribeTest`,
+  `JevClaimsTest`, `WrittenFactsTest`, `WriterPromptTest`) pass on the console launcher. No Gradle build of Exile Core.
