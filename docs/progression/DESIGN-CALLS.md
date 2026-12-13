@@ -11893,6 +11893,9 @@ counterplay or arena contradicts. Default applied: (b). Ian can overrule any row
 
 ## Bestiary pages for creatures nothing spawns (2026-12-09, agent defaults, #1766)
 
+**Added by Ian's overrule of 2026-12-13:** the stellar alien, which that sweep left as a page nothing could fill, now
+has an arrival (see "Ian's overrules of 2026-12-13: the stellar alien arrives" at the end).
+
 Read from the jars (Goety 3.2.3, Goety Delight, Alex's Mobs 2.3.0) and our configs and data:
 
 1. **Removed: six pages nobody can fill.** Goety's preacher, ripper and trampler come only from Goety raids and
@@ -16507,3 +16510,26 @@ the cut of Electrodynamics' thorium ore. Not compiled, not booted; no jars on th
   Nuclear Science's leach takes it (the ledger says "raw thorium leached in sulfuric acid").
 - **Still open on #2782**: beryllium's and zirconium's recipes (beryl and zircon at Act 8) are unwritten; they need
   the content index for ChemLib's ids.
+
+## Ian's overrules of 2026-12-13: the stellar alien arrives (#1766, tracked on #3485)
+
+Ian, on the dashboard's Your calls: `celestech:stellar_alien` gets an arrival built; keep the page. CelesTech
+registers the alien and nothing spawns it, and its spawn egg is hidden, so its page could never be filled.
+
+- **Built:** Exile Compat's `celestech/StellarArrival`. The first time a player carries star matter
+  (`#exile_compat:star_matter`, CelesTech's thirteen `materia_estelar_*` items), one alien appears a few blocks in
+  front of them with a ring of starlight and a chime. No text on screen. It matches the page's own account ("Arrived
+  with the matter of stars") and the ledger row's old gate.
+- **The page stays** as written; its ledger row is now `keep, core-hook` (was `hook, fork`).
+
+Agent defaults inside his answer, each one his to change:
+
+1. **Once per player, for good.** The mark is kept through death, so a lost alien does not come back. The other
+   choice was one per star-matter craft, which makes a herd.
+2. **Carrying, not crafting, is the trigger,** so star matter got by trade or from a chest counts too.
+3. **It takes to the player it came for** if CelesTech's alien is a tameable animal. This was not checked against the
+   jar (none on the machine that wrote it); if it tames some other way the alien arrives untamed.
+4. **Anywhere,** not only in deep space: the page's habitat still names `rocketnautics:deep_space`.
+
+Not compiled and not booted.
+
