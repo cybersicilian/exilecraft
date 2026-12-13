@@ -104,6 +104,10 @@ public final class SettlementStructure extends Structure implements com.cybersic
                     (gx, gz) -> Math.min(this.cavern.maxFloor(), keep(gen, height, noise, gx, gz) - (this.cavern.ceiling() ? 0 : CavernPiece.ROOF)),
                     needs, shelter);
             if (pick.isEmpty()) return Optional.empty();
+        } else if (com.cybersicilian.exile_core.world.gen.GradedSites.graded(gen, mx, mz)) {
+            // Wayworks levelled this start's ground before it generated (#3453): the chunk's middle is dry and level,
+            // with no search. (Reading y above computed the pad's level, which the check needs.)
+            pick = Optional.of(new SiteScore.Pick(mx, mz, y + 1, new SiteScore.Score(false, false, false)));
         } else {
             // A surface site: the best-scoring dry spot near the chunk's middle for water, a crossing and a ruin (#2752).
             pick = SurfaceSite.choose(SurfaceSite.noise(gen, height, noise, ctx.biomeSource()), mx, mz, needs,
