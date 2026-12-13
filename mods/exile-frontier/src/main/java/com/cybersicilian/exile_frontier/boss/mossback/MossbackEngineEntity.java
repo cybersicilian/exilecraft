@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.mossback.MossbackRig.Act;
+import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -17,6 +18,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -44,7 +47,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  *
  * <p>Phases: Moss-backed (to {@link #BURN_OFF}), the Burn-off, Burned clean; Dissonant adds "Thrown gear" at
  * {@link #THROWN_GEAR}, with its Gyre ({@link MossbackGyre}) and two rolling plates ({@link MossbackPlate}, #3100). Attacks in
- * {@link MossbackAttacks}; rig, parts and clips in {@link MossbackRig}.
+ * {@link MossbackAttacks}; rig, parts and clips in {@link MossbackRig}. Its legs are limbs ({@link MossbackRig#LIMBS}):
+ * each one lost slows it and lists it, and with three gone it lies on its belly, where it neither stamps nor slams and
+ * burrows the more. Its finisher is Rolled ({@link MossbackFinisher}).
  *
  * <p>Its home is the Mossback shrine (#2578): the heart plinth ({@link MossbackPlinthBlockEntity}) wakes it out of its
  * mound and is the arena's centre, and a reset puts it back to sleep in the mound ({@link #fromShrine}). A spawn egg
@@ -74,6 +79,10 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     private final MossbackAttacks attacks = new MossbackAttacks(this);
     private final MossbackGuard guard = new MossbackGuard(this);
     private int empty;
+    /** The tick its last wound-up blow lands by: a flinch waits for it. */
+    private int blowUntil;
+    /** Damage its soft body has taken through this hold of its finisher ({@link MossbackFinisher#UNDERSIDE}). */
+    private float struckUnder;
     /** The heart plinth that woke it, or null for one a spawn egg made. */
     private @Nullable BlockPos plinth;
 
@@ -182,11 +191,18 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     }
 
     void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        blowUntil = Math.max(blowUntil, tickCount + ticks);
         windup(ticks, mark, land);
     }
 
     void windUp(int ticks, Runnable land) {
+        blowUntil = Math.max(blowUntil, tickCount + ticks);
         windup(ticks, land);
+    }
+
+    /** On its belly: three legs or more are stumps ({@link MossbackRig#grounded}). */
+    boolean grounded() {
+        return MossbackRig.grounded(parts());
     }
 
     void act(Act act) {
@@ -235,6 +251,39 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
         return burrow.buried() || attacks.gyre().buried() || super.isInvulnerableTo(source);
+    }
+
+    /** No Rolled while it is under the floor, on its back, docked, in its Gyre or still waking. */
+    @Override
+    protected boolean canFinish() {
+        return stance() == Stance.WALK && !burrow.running() && !attacks.docking() && !attacks.gyre().running()
+                && !revealing() && super.canFinish();
+    }
+
+    /**
+     * While it holds someone rolled up, blows on its soft body count toward springing it open
+     * ({@link MossbackFinisher#UNDERSIDE}): the held player's all do (they are inside the curl), anyone else's that
+     * meet its flesh or its heart.
+     */
+    @Override
+    public boolean hurtPart(MonsterPartEntity<?> part, DamageSource source, float amount) {
+        ServerPlayer held = finisher().held();
+        if (held == null || !com.cybersicilian.exile_frontier.boss.BossFinisher.pinned(held)) {
+            struckUnder = 0.0F;
+            return super.hurtPart(part, source, amount);
+        }
+        float before = getHealth();
+        boolean hit = super.hurtPart(part, source, amount);
+        boolean under = source.getEntity() == held
+                || part instanceof BossPartEntity<?> box && MossbackRig.soft(box.bone());
+        if (hit && under) {
+            struckUnder += Math.max(0.0F, before - getHealth());
+            if (struckUnder >= getMaxHealth() * MossbackFinisher.UNDERSIDE) {
+                struckUnder = 0.0F;
+                finisher().free();
+            }
+        }
+        return hit;
     }
 
     @Override
@@ -342,6 +391,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
             return true;
         }
         setHealth(getMaxHealth());
+        MossbackRig.LIMBS.regrow(this, parts());
         Vec3 c = centre();
         setPos(c.x, c.y, c.z);
         setStance(Stance.DORMANT);
@@ -353,6 +403,11 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         if (level() instanceof ServerLevel level) {
             level.sendParticles(MossbackRig.fx(MossbackRig.P_CHIPS), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.1);
             reel(10);
+            // A leg off while it stands and no blow is winding: it flinches off the stump.
+            if (MossbackRig.LIMBS.loss(zone) != null && stance() == Stance.WALK && tickCount >= blowUntil
+                    && !finisher().busy()) {
+                act(Act.STAGGER);
+            }
         }
     }
 

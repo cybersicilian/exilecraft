@@ -14324,3 +14324,31 @@ Built under Ian's "Ship diplomacy only" (2026-12-11). Not compiled in Java; the 
   now; goods at their worth and the envoy who carries a gift on the road are what is left of #1918.
 - **Townsfolk wants (#1899):** a room given to a townsperson does not credit the giver's regard, because a room's
   owner is the townsperson who sleeps there, not the player who built it; only a gift in hand names its giver.
+
+## Mossback Engine: its legs answer, and Rolled (#3096, #2737, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/finishers.md and the 2026-12-09 audit, not compiled. Choices made in the build:
+
+- **Three legs is the line.** Each leg lost slows it 8% and lists it (`Sag`). With three of six gone it lies on its
+  belly: no Cogvine Stamp, no Shell Slam or Double Slam, and its burrows come a quarter sooner. Its verb never goes:
+  breaking legs buys fewer sprouts and no slams, and costs more lanes to lead.
+- **Rolled frees on the underside only.** The plan's row also said "or lead its burrow into a pier", but it cannot burrow
+  while it holds someone, so that half was dropped. The held player is inside the curl, so all their blows count as on
+  the underside; anyone else must find the flesh or the heart. 1.5% of its health springs it open, half a shell flinch.
+- **Its feet under a sag are swung, not solved.** Its legs are clip-animated, so the client swings each whole leg at
+  the hip to keep its foot on the floor rather than running the planted-foot IK the Matriarch has.
+- **The tail is not a limb.** `tail_shell` stays part of the shell zone: it carries the whistles its burrow shows
+  by, and the fight has no move that could lose it.
+- To overrule: `MossbackRig.LEG_SLOW`, `BELLY_LEGS`; `MossbackAttacks.BELLY_BURROW`; `MossbackFinisher.UNDERSIDE`.
+
+## Thrummother: Heat Ball as her finisher (#3093, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/finishers.md, not compiled. Choices made in the build:
+
+- **It reuses the Dissonant heat ball.** The same ball entity is drawn round the held player, so the finisher and the
+  Dissonant heat dance read as one thing. The finisher's ball deals nothing itself; the kill is the finisher's.
+- **One blow on her frees.** The plan says "strike her while she dances the ball's count". Any player's blow on her
+  through the hold throws the count. Three blows on the ball break it too (one fewer than the Dissonant ball's four),
+  so a held solo player has a way out from inside it.
+- **Borrowed clips.** `pipe`, `launch`, `buzz_fast` and `dance_turn` stand in until her model is redrawn (#3093's art).
+- To overrule: `ThrumFinisher.BREAKS`, `RING`, `RING_FORWARD`.

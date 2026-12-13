@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,8 @@ import software.bernie.geckolib.animation.RawAnimation;
  *
  * <p>The brass shell turns blows (×{@link #SHELL_HIT}) and cracks from the middle plate out; the living woodlouse
  * between the bands and under the keel takes them whole; the heart, which shows only when it rears or lies flipped,
- * takes ×{@link #HEART_HIT}. Its legs break to their stumps (the rig's {@code leg_*_stump}).
+ * takes ×{@link #HEART_HIT}. Its legs break to their stumps (the rig's {@code leg_*_stump}), and the fight answers
+ * each one ({@link #LIMBS}, {@link #grounded}).
  */
 final class MossbackRig {
     private MossbackRig() {
@@ -52,7 +54,7 @@ final class MossbackRig {
             ERUPT = "erupt", ERUPT_FLIP = "erupt_flip", FLIPPED = "flipped", RIGHT_ITSELF = "right_itself", GYRE = "gyre",
             SLAM = "slam", DOUBLE_SLAM_L = "double_slam_l", DOUBLE_SLAM_R = "double_slam_r", STAMP = "stamp",
             COG_TOSS = "cog_toss", COG_TOSS_TWO = "cog_toss_two", EXHAUST = "exhaust", DOCK = "dock",
-            SHED_PLATES = "shed_plates", DEATH = "death", WHIRR = "whirr";
+            SHED_PLATES = "shed_plates", DEATH = "death", WHIRR = "whirr", STAGGER = "stagger";
     /** Ticks into a clip its blow lands (the moves' impact frames). */
     static final int SLAM_IMPACT = 30, DOUBLE_SECOND = 50, STAMP_IMPACT = 7, EXHAUST_BLOW = 25, TOSS_RELEASE = 15;
     static final int SUMMON_TICKS = 100, DEATH_TICKS = 40;
@@ -64,6 +66,27 @@ final class MossbackRig {
     static final float LEG_SHARE = 0.12F, SHELL_SHARE = 1.0F;
 
     static final BossParts.Spec PARTS = parts();
+    /** A leg's share of its speed, gone with it. */
+    static final float LEG_SLOW = 0.08F;
+    /** Legs lost that put it on its belly ({@code Sag.BELLY} of its six): it can't lift its feet to stamp or rear to slam. */
+    static final int BELLY_LEGS = 3;
+    /**
+     * What its legs cost it (#3096, #2737): each one lost slows it by {@link #LEG_SLOW} and its body lists toward the
+     * side it lost them on, sinking ({@code Sag}); with {@link #BELLY_LEGS} gone it lies on its belly and drags itself.
+     */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .legs(LEG_SLOW, LEGS.toArray(String[]::new))
+            .build());
+
+    /** On its belly: {@link #BELLY_LEGS} legs or more are stumps. It still burrows, tosses cogs, vents and rolls. */
+    static boolean grounded(BossParts parts) {
+        return LIMBS.lost(parts, Limbs.Kind.LEG) >= BELLY_LEGS;
+    }
+
+    /** Whether the hitbox on {@code bone} is its soft body or its heart, not its brass shell or a leg. */
+    static boolean soft(String bone) {
+        return HEART.equals(bone) || HEAD.equals(bone) || TAIL.equals(bone) || PLATES.contains(bone);
+    }
 
     private static BossParts.Spec parts() {
         List<BossParts.Hitbox> boxes = new ArrayList<>();
@@ -86,12 +109,16 @@ final class MossbackRig {
                 Blocks.WAXED_OXIDIZED_COPPER.defaultBlockState(), SoundEvents.COPPER_HIT, SoundEvents.COPPER_BREAK);
     }
 
-    /** What the clients play by entity event: the design's numbers (71 to 78), 79 for the summon, 80 to 83 its others. */
+    /**
+     * What the clients play by entity event: the design's numbers (71 to 78), 79 for the summon, 80 to 83 its others.
+     * Its finisher's clips ({@code finisher_mark} to {@code finisher_break}) need no entry: {@code BossFinisher} plays them.
+     */
     enum Act {
         ERUPT_FLIP(MossbackRig.ERUPT_FLIP, 71), RIGHT_ITSELF(MossbackRig.RIGHT_ITSELF, 72), ERUPT(MossbackRig.ERUPT, 73),
         DOUBLE_SLAM_L(MossbackRig.DOUBLE_SLAM_L, 74), STAMP(MossbackRig.STAMP, 75), COG_TOSS(MossbackRig.COG_TOSS, 76),
         EXHAUST(MossbackRig.EXHAUST, 77), SHED_PLATES(MossbackRig.SHED_PLATES, 78), SUMMON(MossbackRig.SUMMON, 79),
-        SLAM(MossbackRig.SLAM, 80), DOUBLE_SLAM_R(MossbackRig.DOUBLE_SLAM_R, 81), COG_TOSS_TWO(MossbackRig.COG_TOSS_TWO, 82);
+        SLAM(MossbackRig.SLAM, 80), DOUBLE_SLAM_R(MossbackRig.DOUBLE_SLAM_R, 81), COG_TOSS_TWO(MossbackRig.COG_TOSS_TWO, 82),
+        STAGGER(MossbackRig.STAGGER, 83);
 
         final String clip;
         final byte event;

@@ -405,6 +405,77 @@ def whirr() -> dict:
     return keyed(3.0, [(0.0, "linear", at(0.0)), (1.5, "linear", at(0.5)), (3.0, "linear", at(1.0))], True)
 
 
+# -- Rolled, its finisher, and its flinch (#3096) --------------------------------------------------------------------
+
+ROLL = FACE + 20  # curled round its catch, the gauges turned down on them
+
+
+def rolled(geo: dict, u: float, face: float, extra: dict | None = None) -> dict:
+    """Curled ``u`` of the way round what it holds, resting on the floor."""
+    return grounded(geo, lit(curled(u, face, extra), u))
+
+
+def mixed(a: dict, b: dict, w: float) -> dict:
+    """Pose ``a`` carried ``w`` of the way to ``b``, channel by channel (a bone one of them lacks is at rest there)."""
+    def channels(v) -> dict:
+        return {"rotation": v} if isinstance(v, list) else v
+    out = {}
+    for bone in sorted(set(a) | set(b)):
+        ca, cb = channels(a.get(bone, {})), channels(b.get(bone, {}))
+        out[bone] = {k: r3([x + (y - x) * w for x, y in zip(ca.get(k, [0, 0, 0]), cb.get(k, [0, 0, 0]))])
+                     for k in sorted(set(ca) | set(cb))}
+    return out
+
+
+def finisher_mark(geo: dict) -> dict:
+    """1 s, held: it rears over the marked player, its heart showing, the drill grinding (the crimson ring fills)."""
+    return keyed(1.0, [(0.0, "linear", {}), (0.25, "in_out", grounded(geo, CROUCH)), (0.8, "in_out", grounded(geo, REAR)),
+                       (1.0, "in_out", grounded(geo, GRIND))], "hold")
+
+
+def finisher_seize(geo: dict, t: float) -> dict:
+    """0.6 s, held: its front comes down over them and it rolls shut round them (SEIZE 12, the last frame)."""
+    u = ramp(t, 0.0, 0.55)
+    pose = lit(curled(u, ROLL * u), u)
+    if t < 0.25:  # out of the rear the mark left it in
+        pose = mixed(GRIND, pose, smooth(t / 0.25))
+    return grounded(geo, pose)
+
+
+def finisher_kill(geo: dict, t: float) -> dict:
+    """1 s: rolled shut, it grinds: the wheel works back and forth, juddering, and bears down (KILL 14)."""
+    work = 14 * wave(t, 0.2) * ramp(t, 0.0, 0.3) * (1 - ramp(t, 0.75, 1.0))
+    pose = rolled(geo, 1.0, ROLL + work)
+    bear = blip(t, 0.7, 0.06)
+    pose["root"] = {"rotation": r3([0, 0, 2.5 * wave(t, 0.1)]), "position": pose["root"]["position"]}
+    pose["drill"] = {"rotation": r3([0, 0, 720 * t]), "position": r3([0, 0, 12])}
+    pose["needle_l"] = r3([0, 0, 40 + 30 * bear])
+    pose["needle_r"] = r3([0, 0, -40 - 30 * bear])
+    return pose
+
+
+def finisher_break(geo: dict, t: float) -> dict:
+    """0.9 s: struck on its underside it springs open, drops what it held and shakes its head."""
+    u = 1.0 - ramp(t, 0.0, 0.45)
+    pose = rolled(geo, u, ROLL * u)
+    daze = ramp(t, 0.4, 0.55) * (1 - ramp(t, 0.75, 0.9))
+    pose["head"] = r3([pose["head"][0] + 5 * daze, 16 * daze * wave(t - 0.4, 0.25), 0])
+    pose["needle_l"] = r3([0, 0, 45 * daze * wave(t, 0.2)])
+    pose["needle_r"] = r3([0, 0, -45 * daze * wave(t, 0.23)])
+    return pose
+
+
+def stagger(geo: dict) -> dict:
+    """0.6 s: a limb comes off and it flinches off that blow: the shell jolts back and its head ducks, then it steadies."""
+    jolt = {"body": {"rotation": [-5, 0, 3], "position": [0, 0, 1.5]}, "head": [10, 12, 0], "plate1": [3, 0, 0],
+            "tail": [4, 0, 0], "needle_l": [0, 0, 60], "needle_r": [0, 0, -60], "antenna_l": [-25, 0, 0],
+            "antenna_r": [-25, 0, 0]}
+    back = {"body": {"rotation": [2, 0, -1.5], "position": [0, 0, -0.5]}, "head": [-4, -6, 0],
+            "needle_l": [0, 0, -20], "needle_r": [0, 0, 20]}
+    return keyed(0.6, [(0.0, "linear", {}), (0.1, "out", grounded(geo, jolt)), (0.32, "in_out", grounded(geo, back)),
+                       (0.6, "in_out", {})])
+
+
 def clips(geo: dict) -> dict:
     s = 0.05
     summon_clip = sampled(11, 0.25, lambda b: summon(geo, b), False, bpm=BPM, beats=11,
@@ -441,4 +512,11 @@ def clips(geo: dict) -> dict:
         "death": sampled(2.0, s, lambda t: death(geo, t), "hold",
                          marks=[{"t": 2.0, "label": "The body is removed (deathTicks 40)", "end": True}]),
         "whirr": whirr(),
+        "finisher_mark": finisher_mark(geo),
+        "finisher_seize": sampled(0.6, s, lambda t: finisher_seize(geo, t), "hold",
+                                  marks=[{"t": 0.6, "label": "Rolled shut round them (SEIZE 12): the hold begins"}]),
+        "finisher_kill": sampled(1.0, s, lambda t: finisher_kill(geo, t), False,
+                                 marks=[{"t": 0.7, "label": "It bears down (KILL 14)"}]),
+        "finisher_break": sampled(0.9, s, lambda t: finisher_break(geo, t), False),
+        "stagger": stagger(geo),
     }

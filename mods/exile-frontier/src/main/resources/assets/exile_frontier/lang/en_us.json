@@ -844,6 +844,8 @@
   "death.attack.exile_frontier.tolling_ring_swoop": "%1$s was swept up by %2$s",
   "death.attack.exile_frontier.kaplan_felling_stroke": "%1$s was felled by %2$s's axe",
   "death.exile_frontier.finisher.vohr_ym_terat": "%1$s took their curtain call with %2$s",
+  "death.exile_frontier.finisher.mossback_engine": "%1$s was rolled up by %2$s",
+  "death.exile_frontier.finisher.thrummother": "%1$s was balled by %2$s's swarm",
   "death.attack.exile_frontier.vohr_ym_terat_reap": "%1$s stood in the shadow when %2$s reaped",
   "death.attack.exile_frontier.vohr_ym_terat_great_reap": "%1$s held no light when %2$s reaped",
   "death.attack.exile_frontier.vohr_ym_terat_scythe": "%1$s was cut down by %2$s's scythe",

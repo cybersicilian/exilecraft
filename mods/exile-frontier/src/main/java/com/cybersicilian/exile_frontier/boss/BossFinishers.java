@@ -133,7 +133,11 @@ final class BossFinishers {
             // Clamshelled: the bucket lifts them and the ball swings into it; a knot with the bucket springs it (#3000).
             "crane_foreman", com.cybersicilian.exile_frontier.boss.foreman.ForemanFinisher.SPEC,
             // Curtain Call: lifted on her spike and reaped along her shadow; move the light off them (#2069).
-            "vohr_ym_terat", com.cybersicilian.exile_frontier.boss.vohr.VohrFinisher.SPEC);
+            "vohr_ym_terat", com.cybersicilian.exile_frontier.boss.vohr.VohrFinisher.SPEC,
+            // Rolled: it rolls shut round them and grinds; blows on its soft underside spring it open (#3096).
+            "mossback_engine", com.cybersicilian.exile_frontier.boss.mossback.MossbackFinisher.SPEC,
+            // Heat Ball: the swarm balls them and cooks; a blow on her as she dances its count scatters it (#3093).
+            "thrummother", com.cybersicilian.exile_frontier.boss.thrummother.ThrumFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
