@@ -24930,10 +24930,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:deepslateorethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:deepslateoretin",
       "required": false
     },
@@ -25534,10 +25530,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:orethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:oretin",
       "required": false
     },
@@ -25694,10 +25686,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:raworeblockthorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:raworeblocktin",
       "required": false
     },
@@ -25727,10 +25715,6 @@
     },
     {
       "id": "electrodynamics:raworesilver",
-      "required": false
-    },
-    {
-      "id": "electrodynamics:raworethorium",
       "required": false
     },
     {

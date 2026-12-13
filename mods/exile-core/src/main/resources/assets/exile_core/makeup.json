@@ -22718,6 +22718,10 @@
 "dynamictreesplus:saguaro_cactus_seed": "C H O N",
 "dynamictreesplus:saguaro_fruit": "C H O N",
 "effortlessbuilding:randomizer_tool": "Fe C H O",
+"electrodynamics:deepslateorethorium": "Th Ce P O Si Al Fe Mg",
+"electrodynamics:orethorium": "Th Ce P O",
+"electrodynamics:raworeblockthorium": "Th Ce P O",
+"electrodynamics:raworethorium": "Th Ce P O",
 "enderio:advanced_capacitor_bank": "Si Cu Au",
 "enderio:alloy_smelter": "Fe",
 "enderio:attractor_obelisk": "Au Ag",
@@ -45370,6 +45374,8 @@
 "wok_and_bowl:wok_and_bowl_banner": "C H O N S"
 },
 "minerals": {
+"electrodynamics:deepslateorethorium": "Monazite (Ce,La,Th)PO₄",
+"electrodynamics:orethorium": "Monazite (Ce,La,Th)PO₄",
 "exile_wilderness:cassiterite_ore": "Cassiterite SnO₂",
 "exile_wilderness:deepslate_cassiterite_ore": "Cassiterite SnO₂",
 "exile_wilderness:echo_ore": "Echo crystal in sculk-veined deepslate",

@@ -367,6 +367,7 @@ Seamless has no host variants for our tin stone, so it wears a cassiterite overl
 | Ancient debris | 5 | Nether, 8 to 24, any Nether stone, never exposed to air | 3 | 2 | Deep Nether, an Act 5 pick (#41) |
 | Echo-bearing deepslate (Exile Wilderness) | 6 | -64 to -32, deepslate only | 5 | 2 | Echo shards mined, not only looted: the Hushed rung (#782) |
 | Enderite-bearing end stone (Exile Wilderness) | 8 | outer End (not the main island), whole height, end stone only, half of air-exposed blocks discarded | 4 | 16 | Enderite, the Act 8 gear metal: Displace heads (#1073) |
+| Monazite (Electrodynamics' thorium ore) | 8 | -40 to 24, stone and deepslate | 4 | one chunk in 6 | Thorium, the breeding fuel. The rarest Overworld ore: thorium's common road is the uranium leach's byproduct (Ian, 2026-12-13, #2782). Breaks into monazite sand, leached to thorianite |
 
 Rubber trees (#7) are Exile Wilderness's: a straight jungle tree of rubber logs under jungle leaves, one in three
 jungle chunks (`tools/gen_rubber.py`). A wild log weeps latex; a bowl held to it takes a Bowl of Latex (Act 0), and it

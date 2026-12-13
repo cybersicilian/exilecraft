@@ -63,6 +63,8 @@
     "oritech:endstone_platinum_ore": {"streak": "black"},
     "oritech:uranium_ore": {"streak": "brown_black"},
     "oritech:deepslate_uranium_ore": {"streak": "brown_black"},
+    "electrodynamics:orethorium": {"streak": "white"},
+    "electrodynamics:deepslateorethorium": {"streak": "white"},
     "tconstruct:cobalt_ore": {"streak": "grey_black"},
     "tfmg:lead_ore": {"streak": "lead_grey"},
     "tfmg:deepslate_lead_ore": {"streak": "lead_grey"},

@@ -13744,7 +13744,8 @@ recorded here. Nothing was compiled or booted.
 16. **An unformed RBMK still SCRAMs (#2777).** The fail-safe stays: breaking a shield block unforms the reactor and
     drops the rods. The danger is in running it badly (heat, xenon, the lid), not in a wall knocked out by accident.
 17. **Thorium is kept (#2782).** Ian's 2026-12-08 card kept Nuclear Science's wet bench with thorium leached to
-    thorianite, and the Chemist's lab reduces it to the ingot (#3360). Beryllium (isolated from beryl at Act 8) and
+    thorianite, and the Chemist's lab reduces it to the ingot (#3360). _Its source is answered by Ian, 2026-12-13:
+    both a byproduct and monazite ore; see § "Thorium comes two ways" further down._ Beryllium (isolated from beryl at Act 8) and
     zirconium (from zircon at Act 8, as rod cladding) keep the issue's defaults; their recipes are still to write.
 18. **Glass stays the glassblower's daily figure (#2807).** § Workshop fittings already says so; no glass station or
     ladder is built for one trade.
@@ -16479,3 +16480,30 @@ only (the one proven in Curve) and left all eight as drafts.
   `receipt.json` pins `LAWS.curve`'s hash, and the acceptance changed its head comment. No law or proof changed. The
   receipt was not edited by hand.
 
+
+## Thorium comes two ways: a byproduct and monazite ore, scattered seldom (#2782, #3485; Ian, 2026-12-13)
+
+Ian, on the dashboard's Your calls: thorium comes both as a byproduct and from monazite ore, scattered seldom. This
+answers the question the sweep left open ("The ore road stays #2782", "Raw thorium's source to confirm") and overrules
+the cut of Electrodynamics' thorium ore. Not compiled, not booted; no jars on the building machine.
+
+- **Monazite is Electrodynamics' thorium ore** (`electrodynamics:orethorium`, `deepslateorethorium`), placed by the
+  ore pack (`gen_ores.py` SPECIAL row `monazite`, Act 8): pockets of 4, one chunk in six, y -40 to 24, in stone and
+  deepslate. No new block: the mod's ore, raw item and raw block are shown as Monazite, Deepslate Monazite, Monazite
+  Sand and Block of Monazite Sand by the `one_name` pack. Electrodynamics' own placement stays off in its config. The
+  four ids are unhidden and their ledger rows are worldgen and keep at Act 8, Mining 55; the rest of Electrodynamics
+  stays a hidden library.
+- **"Scattered seldom" is one chunk in six** (agent default): rarer than any other Overworld ore, so a player finds a
+  pocket now and then while prospecting for uranium, and the byproduct is the dependable road.
+- **The byproduct rides the uranium leach** (agent default): `exile_core:lab/radium_from_tailings` at the Chemist's
+  lab leaves one thorianite dust beside the radium. Pitchblende carries thorium, so the liquor that gives radium gives
+  thorianite too. No new recipe and no new station.
+- **Both roads meet at thorianite dust.** Monazite sand is leached in sulfuric acid at the radiochemist's wet bench
+  (Nuclear Science's own kept recipe) into thorianite; `exile_core:lab/thorium_reduction` makes the ingot from it.
+- **The cabinet and the assay know it**: mineral `monazite` (phosphate, honey-brown, resinous, streak white) with its
+  page, notes and makeup.
+- **To check with the jars**: the lang keys in `one_name/assets/electrodynamics/lang/en_us.json`
+  (`block.electrodynamics.orethorium` and the like), that the ore drops `electrodynamics:raworethorium`, and that
+  Nuclear Science's leach takes it (the ledger says "raw thorium leached in sulfuric acid").
+- **Still open on #2782**: beryllium's and zirconium's recipes (beryl and zircon at Act 8) are unwritten; they need
+  the content index for ChemLib's ids.

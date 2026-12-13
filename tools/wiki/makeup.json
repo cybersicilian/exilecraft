@@ -46,6 +46,8 @@
     "celestech:deepslate_pentlandite_ore": "Pentlandite (Fe,Ni)₉S₈",
     "oritech:uranium_ore": "Uraninite UO₂",
     "oritech:deepslate_uranium_ore": "Uraninite UO₂",
+    "electrodynamics:orethorium": "Monazite (Ce,La,Th)PO₄",
+    "electrodynamics:deepslateorethorium": "Monazite (Ce,La,Th)PO₄",
     "oritech:endstone_platinum_ore": "Sperrylite PtAs₂",
     "oritech:deepslate_platinum_ore": "Sperrylite PtAs₂",
     "apotheosis:core/ballast": "Hematite Fe₂O₃",

@@ -260,6 +260,19 @@ SPECIAL = [
     "min_inclusive": {"above_bottom": 10}, "max_inclusive": {"below_top": 10}}}, {"type": "minecraft:biome"}],
   {"type": "neoforge:and", "values": ["#minecraft:is_end", {"type": "neoforge:not", "value": "minecraft:the_end"}]},
   "underground_ores", ["exile_wilderness:enderite_ore"], "the_end", 0, 256, "exile_wilderness"),
+ # Monazite (Ian, 2026-12-13, #2782: thorium "from monazite ore, scattered seldom"): Electrodynamics' thorium ore, its
+ # own placement off in its config, shown as Monazite (Exile Core's one_name pack). Small pockets, one chunk in six:
+ # rarer than any other Overworld ore, so thorium's common road stays the uranium leach's byproduct.
+ ("monazite", 8, {"type": "minecraft:ore", "config": {"size": 4, "discard_chance_on_air_exposure": 0.0, "targets": [
+                 {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
+                  "state": {"Name": "electrodynamics:orethorium"}},
+                 {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"},
+                  "state": {"Name": "electrodynamics:deepslateorethorium"}}]}},
+  [{"type": "minecraft:rarity_filter", "chance": 6}, {"type": "minecraft:in_square"},
+   {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+    "min_inclusive": {"absolute": -40}, "max_inclusive": {"absolute": 24}}}, {"type": "minecraft:biome"}],
+  "#minecraft:is_overworld", "underground_ores", ["electrodynamics:orethorium", "electrodynamics:deepslateorethorium"],
+  "overworld", -40, 24, "electrodynamics"),
 ]
 for name, act, cf, placement, biomes, step, blocks, dim, lo, hi, mod in SPECIAL:
     c = [{"type": "neoforge:mod_loaded", "modid": mod}]

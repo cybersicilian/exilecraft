@@ -301,6 +301,18 @@
       "min_y": 0,
       "max_y": 256,
       "requires_mod": "exile_wilderness"
+    },
+    {
+      "name": "monazite",
+      "act": 8,
+      "blocks": [
+        "electrodynamics:orethorium",
+        "electrodynamics:deepslateorethorium"
+      ],
+      "dimension": "overworld",
+      "min_y": -40,
+      "max_y": 24,
+      "requires_mod": "electrodynamics"
     }
   ],
   "stones": [

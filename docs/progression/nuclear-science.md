@@ -22,7 +22,7 @@ the gaps between them on the chemist's side and adds nothing that repeats a verb
 |---|---|---|---|
 | Chemical Extractor, heavy-water and deuterium cells | extract heavy water from water | 8, Chemistry 55 | A second, Earth-bound road to deuterium beside CelesTech's nebula gas (rule 13); heavy water moderates the pile and the RBMK |
 | Radioactive Processor | dissolve radioactive matter in acid | 8, Chemistry 60 | Thorium leached to thorianite (the thorium road, #2782); contaminated soil and wood washed clean |
-| Thorianite dust | thorium's refined mineral | 8, Chemistry 60 | Feed for the RBMK's Th-232 breeder rods |
+| Thorianite dust | thorium's refined mineral | 8, Chemistry 60 | Feed for the RBMK's Th-232 breeder rods. Two roads (Ian, 2026-12-13, #2782): monazite sand from the rare monazite ore, leached here; and a byproduct of the uranium leach at the Chemist's lab |
 | Iodine solution and tablet | block uptake before exposure | 4, Chemistry 40 | Iodine from kelp, made from ChemLib iodine at the Chemist's lab. The cure brew treats after a dose; the tablet guards before one |
 | Decontamination foam | decontaminate a spot by hand | 8, Chemistry 55 | HBM's land contamination (keep row 13), made at the retort |
 | Fallout scrubber | decontaminate an area on power | 8, Chemistry 60 | The automated grade of the foam |

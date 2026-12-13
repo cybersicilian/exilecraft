@@ -97,6 +97,7 @@ pentlandite,ore,Pentlandite,"(Fe,Ni)9S8",sulfide,pentlandite,3.5,7,oritech:nicke
 ilmenite,ore,Ilmenite,FeTiO3,oxide,ilmenite,5.5,8,rocketnautics:titanium_ore rocketnautics:deepslate_titanium_ore rocketnautics:raw_titanium,"Overworld deepslate, below y -8"
 spodumene,ore,Spodumene,LiAlSi2O6,silicate,pyroxene,7,8,celestech:spodumene_ore celestech:deepslate_spodumene_ore,"Overworld deepslate, below y -8"
 uraninite,ore,Uraninite,UO2,oxide,uraninite,5.5,8,oritech:deepslate_uranium_ore oritech:uranium_crystal oritech:raw_uranium alexscaves:radrock_uranium_ore,"Overworld, below y -24; toxic caves"
+monazite,ore,Monazite,"(Ce,La,Th)PO4",phosphate,monazite,5,8,electrodynamics:orethorium electrodynamics:deepslateorethorium electrodynamics:raworethorium,"Overworld, y -40 to 24, seldom"
 sperrylite,ore,Sperrylite,PtAs2,sulfide,pyrite,6.5,8,oritech:endstone_platinum_ore oritech:raw_platinum,The outer End
 enderite,ore,Enderite,Enderite in end stone,otherworldly,enderite,8,8,exile_wilderness:enderite_ore exile_wilderness:raw_enderite,The outer End
 ambrosium,ore,Ambrosium,Ambrosium,otherworldly,aether,3,5,aether:ambrosium_ore aether:ambrosium_shard,Holystone (the Aether)
