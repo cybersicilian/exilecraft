@@ -18,5 +18,6 @@ public final class StoryInit {
         Undertakings.init();
         StoryFigures.init();
         StoryEvents.init();
+        RoadScenes.init();
     }
 }

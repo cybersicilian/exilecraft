@@ -555,6 +555,15 @@ dead can no longer take. Gatherings: the season's weddings, and a court day each
 the town lies in. Not built: feasts (#1641), strikes as fights in the world (a strike is a letter with its
 replies), and a favour's everyday errand (`Errands.promise`).
 
+**Road scenes in play ([#1699](https://github.com/cybersicilian/exilecraft/issues/1699), Legends `story/RoadScenes`; not compiled or
+booted).** Once a day a character walking a road between two towns (within ten blocks of a link's route) meets the
+next scene of `Scenes.find` that lies in the land they walk and that they have not met. Its people stand on the
+road thirty-six blocks ahead, in the direction the walker faces, and hail them at fourteen. Speaking to one is the
+scene's choice; a duel is also sided with by striking one of its men down; walking on declines. The choice lands
+its deed where it has one, pins the place pilgrims or a beast's track lead to, or leaves a house's regard, and is
+written in the Diary and the Chronicle. The people walk off and are gone once the walker is well past. The courier
+with a letter is the bearer the day's event sends. Scenes are met on roads only, not yet near sites off the road.
+
 ### Questlines from events
 
 An event left open, or answered in a way that opens a road, becomes a questline through the director's archetypes. A
