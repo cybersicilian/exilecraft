@@ -26,6 +26,16 @@
       ]
     },
     {
+      "name": "gems",
+      "rolls": {"type": "minecraft:uniform", "min": 1, "max": 2},
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/kaplan_gems"
+        }
+      ]
+    },
+    {
       "name": "exile_coins",
       "rolls": 1,
       "entries": [
