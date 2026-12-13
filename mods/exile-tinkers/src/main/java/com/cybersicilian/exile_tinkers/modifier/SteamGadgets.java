@@ -4,6 +4,9 @@ import com.cybersicilian.exile_core.compat.BoilerSteam;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -17,10 +20,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 
 /**
@@ -33,8 +39,9 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
  *   <li>helmet, radar: every {@link #RADAR_PERIOD} ticks the hostile creatures within {@link #RADAR_RANGE} blocks
  *       glow for a moment ({@link #ping});</li>
  *   <li>chestplate, clock: it chimes each hour of the day to its wearer ({@link #tickClock});</li>
- *   <li>leggings, steam jump: a jump is thrown higher by a burst of steam ({@link #boost}); the true mid-air double
- *       jump needs a client key payload this mod does not have yet (#3020 stays open for it);</li>
+ *   <li>leggings, steam jump: the jump key pressed again in mid-air kicks the wearer up on a burst of steam, once a
+ *       flight ({@link #secondJump}). Movement is the client's, so the client lifts itself and sends
+ *       {@link SecondJump}; the server checks the same rule and spends the steam;</li>
  *   <li>boots, steam jet: a fall that would hurt is caught by a jet, no damage, for steam by the block fallen
  *       ({@link #onFall}).</li>
  * </ul>
@@ -56,7 +63,10 @@ public final class SteamGadgets {
     static final int RADAR_PERIOD = 60, RADAR_RANGE = 24, RADAR_MB = 3;
     static final int CLOCK_MB = 1;
     static final int JUMP_MB = 10;
-    static final double JUMP_BOOST = 0.3;
+    /** The second jump's upward speed, a little over a jump from the ground (0.42). */
+    static final double SECOND_JUMP = 0.5;
+    /** Set on the wearer once the second jump is spent, until they stand on the ground again. */
+    private static final String JUMPED = "exile_tinkers.steam_second_jump";
     /** mB a caught fall costs per block fallen, and the least a catch costs. */
     static final int JET_MB_PER_BLOCK = 2, JET_MIN_MB = 10;
     private static final String LAST_HOUR = "exile_tinkers.steam_clock_hour";
@@ -64,10 +74,23 @@ public final class SteamGadgets {
     private SteamGadgets() {
     }
 
-    public static void register() {
+    /** Client to server: the jump key was pressed in mid-air with the steam leggings on. */
+    public record SecondJump() implements CustomPacketPayload {
+        public static final Type<SecondJump> TYPE = new Type<>(ExileTinkers.id("steam_second_jump"));
+        public static final StreamCodec<FriendlyByteBuf, SecondJump> CODEC = StreamCodec.unit(new SecondJump());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public static void register(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(SteamGadgets::onTick);
-        NeoForge.EVENT_BUS.addListener(SteamGadgets::onJump);
         NeoForge.EVENT_BUS.addListener(SteamGadgets::onFall);
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToServer(SecondJump.TYPE, SecondJump.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p && p.isAlive() && !p.isSpectator()) secondJump(p);
+                })));
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_tinkers.modifier.client.SteamJumpClient.init();
     }
 
     /** The steam a piece holds, in mB. */
@@ -97,6 +120,7 @@ public final class SteamGadgets {
 
     static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive() || player.isSpectator()) return;
+        if (player.onGround()) landed(player);
         if (player.tickCount % 20 == 0) fill(player, BoilerSteam.heatNear(player.level(), player.blockPosition(), BOILER_REACH));
         if (player.tickCount % RADAR_PERIOD == 0) ping(player);
         tickClock(player, player.level().getDayTime());
@@ -160,21 +184,37 @@ public final class SteamGadgets {
         return true;
     }
 
-    static void onJump(LivingEvent.LivingJumpEvent event) {
-        if (event.getEntity() instanceof Player player) boost(player);
+    /** Whether the wearer is in free air, where a second jump can be had: not standing, swimming, climbing, riding or flying. */
+    static boolean airborne(LivingEntity jumper) {
+        return !jumper.onGround() && !jumper.isInWater() && !jumper.isInLava() && !jumper.onClimbable()
+                && !jumper.isPassenger() && !jumper.isFallFlying()
+                && !(jumper instanceof Player player && player.getAbilities().flying);
     }
 
-    /** A jump with steam in the leggings goes higher; both sides lift (movement is the client's), the server spends. */
-    static boolean boost(LivingEntity jumper) {
+    /**
+     * The second jump: in free air, with steam in the leggings and none taken since the wearer last stood, a burst
+     * throws them up and their fall so far is forgotten. Both sides lift (movement is the client's); the server spends
+     * the steam and shows the burst. False, and nothing spent, when the rule doesn't hold.
+     */
+    public static boolean secondJump(LivingEntity jumper) {
+        if (!airborne(jumper) || jumper.getPersistentData().getBoolean(JUMPED)) return false;
         ItemStack legs = gadget(jumper, EquipmentSlot.LEGS, JUMP);
         if (legs.isEmpty() || steam(legs) < JUMP_MB) return false;
+        jumper.getPersistentData().putBoolean(JUMPED, true);
         Vec3 v = jumper.getDeltaMovement();
-        jumper.setDeltaMovement(v.x, v.y + JUMP_BOOST, v.z);
+        jumper.setDeltaMovement(v.x, SECOND_JUMP, v.z);
+        jumper.fallDistance = 0;
         if (jumper.level() instanceof ServerLevel level) {
             spend(legs, JUMP_MB);
-            level.sendParticles(ParticleTypes.CLOUD, jumper.getX(), jumper.getY(), jumper.getZ(), 4, 0.2, 0, 0.2, 0.02);
+            level.playSound(null, jumper.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.5F, 1.7F);
+            level.sendParticles(ParticleTypes.CLOUD, jumper.getX(), jumper.getY(), jumper.getZ(), 6, 0.2, 0, 0.2, 0.03);
         }
         return true;
+    }
+
+    /** The wearer stands again: the next flight has its second jump. Either side. */
+    public static void landed(LivingEntity jumper) {
+        if (jumper.getPersistentData().contains(JUMPED)) jumper.getPersistentData().remove(JUMPED);
     }
 
     /** The jet catches a fall that would hurt: no damage, for steam by the block. */

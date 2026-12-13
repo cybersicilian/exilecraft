@@ -1896,7 +1896,7 @@
   "modifier.exile_tinkers.steam_clock.description": "Chimes each hour of the day, higher as the day goes on. 1 mB of steam a chime.",
   "modifier.exile_tinkers.steam_jump": "Steam jump",
   "modifier.exile_tinkers.steam_jump.flavor": "A kick of steam",
-  "modifier.exile_tinkers.steam_jump.description": "Jumps go higher. 10 mB of steam a jump.",
+  "modifier.exile_tinkers.steam_jump.description": "Jump again in mid-air, once a flight. 10 mB of steam a jump.",
   "modifier.exile_tinkers.steam_jet": "Steam jet",
   "modifier.exile_tinkers.steam_jet.flavor": "Lands on a cushion of steam",
   "modifier.exile_tinkers.steam_jet.description": "A fall that would hurt is caught: no fall damage, for 2 mB of steam a block fallen.",
