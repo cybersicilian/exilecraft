@@ -80,6 +80,7 @@ Main’s later updates are preserved in [current state, 13 December](docs/handof
 - Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
 
+- Agents (Ian's build, one client): [#3477](https://github.com/cybersicilian/exilecraft/issues/3477) small: compile `:exile-wilderness`; at a Hushed City blow a goat horn, play the Singer's song on the eight consoles, enter the Sift; done when it opens and the Sift's sun is its own.
 - Agents (Ian's build, game slot): [#3411](https://github.com/cybersicilian/exilecraft/issues/3411) small-medium: compile `:exile-wilderness` and `:exile-tinkers`, run `CavernBiomesGameTest`, export worldmap for `tools/worldgen/cave_volume.py`, and inspect Larvikite Caverns & Marble Galleries, 3D furniture, room scan and the 4 guardians in a dev client; done when all pass.
 - Agents (Ian's build, one client): [#3322](https://github.com/cybersicilian/exilecraft/issues/3322) small: compile Core, Frontier, Wilderness and Legends; run `ZigguratGameTest`, `EinharsGroveGameTest` and `WaysideGameTest`; in a client, check that a village, a YUNG's dungeon and a landmark show finds with no chests, finds take nothing in, and a broken find drops rubble. Done when all of that holds.
 - Agents (Ian's build, game slot): [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) small: build exile-tinkers, run `GemDataGameTest` and `GemBonusesGameTest`, then `/apotheosis gem` in a dev world lists the 56 and a spell gem shows its bonus only in electrum; done when that holds.
@@ -203,6 +204,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
+
+- 2026-12-13 · [#3202](https://github.com/cybersicilian/exilecraft/issues/3202) · The Sift's door is the Hushed City's listening frame: the frame is closed and has eight consoles, because the vanilla Ancient City is off and the Sift's songs are eight notes. The merged vanilla centres ship too, for a world where the vanilla city generates.
 
 - 2026-12-13 · [#3464](https://github.com/cybersicilian/exilecraft/issues/3464) · The writer's world bible is kept once per world in `exile_core_ai.dat` and never replaced, so the cached prefix stays the same bytes for the world's life. It is background, not facts to cite: the sheet still governs names. It is not in `Requests.hash`, so answers written against an older bible stay (rule 5). Details in docs/exile-ai.md § Cost and budgets.
 
