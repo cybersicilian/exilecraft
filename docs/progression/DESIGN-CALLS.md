@@ -16052,3 +16052,12 @@ blow, one breakable part that takes the verb away). Not compiled, not seen in pl
   digs its crypt in a cave, so beasts ran out of dens and the bounty, gift and den tests lost their subjects. The floor
   on surviving realms stays open until beasts' dens are settled with it.
 
+## Delve shells built in code (#2344, 2026-12-13; agent default, Ian may overrule)
+
+- **A code-built shell stands in for the authored templates.** When a delve's doorway arch is first raised,
+  `DelveShells` builds a shell round it in the delve's masonry: a broken ring of wall (tower 5 courses, keep 4, village,
+  cloister and shrine 3, vault, camp and workings 2, less one to four courses by decay), a roofed house for a crypt, an
+  earth mound for a barrow, mossy rocks for a den. It sets blocks only into air and follows the ground, so it never
+  cuts into a hill or a building. Authored templates per shell and culture are art, #3484; where one exists it should
+  replace the code-built shell.
+
