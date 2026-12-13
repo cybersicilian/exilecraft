@@ -338,7 +338,7 @@ public final class StoryEvents {
         List<com.cybersicilian.exile.rules.story.Bond> ties = data.sheet(me).ties();
         com.cybersicilian.exile.rules.story.Variety.Memory memory = data.memory(me);
         long seed = RealmStory.seed(server);
-        CompletableFuture.supplyAsync(() -> Director.planFor(mine, Director.Config.defaults(), Choices.seeded(seed), ties, memory)
+        CompletableFuture.supplyAsync(() -> Director.planFor(mine, Director.Config.inPlay(), Choices.seeded(seed), ties, memory)
                 .questlines().stream().filter(q -> q.id().equals(id)).findFirst())
                 .whenComplete((found, ex) -> server.execute(() -> {
                     if (ex != null || found == null || found.isEmpty() || !server.isRunning()) return;

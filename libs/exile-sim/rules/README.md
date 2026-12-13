@@ -68,6 +68,13 @@ writes them.
 The director's reasons for turning a telling down name refs as the Java's records print (`PersonRef[id=PersonId[v=5]]`),
 so `Ref`'s `Display` keeps that form.
 
+## The saga
+
+`story/saga.rs` is the Java's `Saga` (#1664): the world's one central conflict and its beats over the act bands.
+`Config::in_play()` keeps its tenor from the order lines (V5, #3456); `Config::default()` does not, since the golden
+plans were printed without it. `cargo test --test saga` checks it on every cut of the story goldens. The Java side
+(`StorySagaTest`) has the same checks; no fixture holds the two together yet.
+
 ## Not ported
 
 - **Spelled names** (`SiteNames`, `BeastNames`, `Heirlooms`): no event or record carries one. Readers spell them from

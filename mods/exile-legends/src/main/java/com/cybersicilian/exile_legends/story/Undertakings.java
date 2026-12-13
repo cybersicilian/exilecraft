@@ -169,7 +169,7 @@ public final class Undertakings {
     private static SeasonPass.Result pass(StoryWorld w, List<Reader> readers, Map<Integer, Integer> parties,
                                           List<Questline> open, SeasonPass.Memory last, long seed,
                                           java.util.function.Predicate<String> ended) {
-        Director.Config cfg = Director.Config.defaults();
+        Director.Config cfg = Director.Config.inPlay();
         Choices choices = Choices.seeded(seed);
         List<List<Questline>> plans = new ArrayList<>();
         if (readers.isEmpty()) plans.add(Director.plan(w, cfg, choices).questlines());

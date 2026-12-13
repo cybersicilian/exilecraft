@@ -213,10 +213,12 @@ character when a town's talk tells its hook, when what is written at its site is
 (every party member awake, and one who joins later). The season's pass plans for each character awake with
 `Director.planFor(w, cfg, choices, ties, memory)`; the hook a town tells, and the one a patron asks first, come
 from `Variety.offer` (V3). V8: three openings a mood (`exile_legends.story.opening.<mood>.<n>`), drawn from a bag
-a character empties before it refills. An heirloom laid to rest reaches the world turn as `PlayerDeed.LAID`. Not
-built: the saga in V5. The saga has no telling of its own yet and no twin in the Rust rules
-(`libs/exile-sim/rules/src/story`), so giving it a leading tenor in the director would part the Java plan from the
-Rust one and from the shared fixtures; it needs both sides changed and their tests run together.
+a character empties before it refills. An heirloom laid to rest reaches the world turn as `PlayerDeed.LAID`. The
+saga joins V5 ([#3456](https://github.com/cybersicilian/exilecraft/issues/3456)): its tenor (`Saga.tenor`, the first its conflict's first shape can be told in) counts as led, so
+an order line with another telling free does not lead with it. The saga is in the Rust rules too
+(`libs/exile-sim/rules/src/story/saga.rs`, `tests/saga.rs`). It is `Director.Config.sagaLeads`, on in play
+(`Config.inPlay()`, used by Legends and the module) and off in `Config.defaults()`, which the golden plans were
+printed with; turn the default on when the goldens are next regenerated.
 
 **What repeated before.** The director used each fact once, capped an archetype at four and picked the arc's shape by
 dice. Seed 2027's 17 questlines had 13 patterns of steps and roads: three Recoveries shared hook, shape and roads, and

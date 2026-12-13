@@ -130,7 +130,8 @@ disputed heir), a usurper's line, or a beast that still raids, the weightiest fi
 it has stood, up to a century. Its beats are the conflict's own salient ledger events (those its cast figures in, and
 its hook), oldest to newest, one to each ring's act band as it opens (three to five), each citing the event it tells
 (`Fact.Told`) and the part it is about. Text keys `story.saga.<kind>` and `story.saga.<kind>.<n>`. It gates nothing.
-`StorySagaTest` prints the sagas of three seeds. Not yet: Legends tells each beat as its band opens (#1660).
+`StorySagaTest` prints the sagas of three seeds. The Rust rules have the same saga (`story/saga.rs`), and in play its
+tenor is kept from the order lines (quest-script.md § Variety, V5). Not yet: Legends tells each beat as its band opens.
 
 ## RimWorld's part: the pace, and the small stories
 
