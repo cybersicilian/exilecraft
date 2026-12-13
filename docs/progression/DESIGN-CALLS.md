@@ -15801,3 +15801,17 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **The call is Ian's.** (a) Retire the 240 aim and the tool's `--strict`, since the stat raises it counted no longer
   exist; the pool rule stands alone. (b) Keep 240 as a cap on something else that still grows a stat (vessels and
   crystals now cap at 20 a pool). (c) Bring stat cards back to the level-up. An agent would take (a); none was taken.
+
+## Exile Portals follow-ups (#2993, 2026-12-13; agent defaults, Ian may overrule)
+
+- **What carries across a crossing is what belongs to you, not to the place.** Music, ambience, voices and the
+  player's own sounds play on; block, creature, weather and jukebox sounds stop, because they would go on playing at
+  the same coordinates of another world.
+- **Far light is resent four ticks after a change** that gives off or blocks light, for the changed section and the
+  26 round it that lie in the far box. Changes that move no light (stone for deepslate) resend nothing.
+- **A pool's way back is the pool's own columns** when the far end sits on the block grid; off the grid it stays the
+  bounding rectangle, since half columns cannot be cut.
+- **Other shader packs keep the flat glow.** The pack ships Exile Lantern, which lights the far side by the far
+  world's rules (#1601). An unshaded far image composited after an arbitrary pack is not built: it is a render pass
+  per pack pipeline for packs the pack does not ship.
+- Not compiled or booted.
