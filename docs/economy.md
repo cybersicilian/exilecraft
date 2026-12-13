@@ -113,6 +113,9 @@ the loss up as players' trades. Now:
   (`Settlement.bringStockInTrade`), so a new town's shops open with goods on the first day.
 - A keeper with nothing to trade says why: out of their goods, no coin in the treasury to buy, no shop room of their own
   (docs/townsfolk-talk.md).
+- **The jobless hawk from a basket** (#2280, #3456; not compiled). A grown townsperson with no trade, post or calling
+  sells a small lot (8 at most) of two goods the town has to spare and buys one small lot of the good it is shortest
+  of, one lot of each a visit, at the town's prices (`TownShop.basket`; `TownShopGameTest.theJoblessSellFromABasket`).
 
 ## Prices, and the shopkeeper's reserve
 

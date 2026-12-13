@@ -15245,4 +15245,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   lies in; the storyteller may bid a character to it as it does to a court day.
 - **A strike answered with steel is a fight**: three raiders of the land's act (the raid band's kinds) come from
   twelve blocks off, set on the reader. The reply still lands as written.
+- **The jobless hawk from a basket** (#2280 part 1). A grown townsperson with no trade, post or calling sells a
+  small lot (8 at most) of two of the goods the town has to spare, one lot of each a visit, and buys one small lot
+  of the good the town is shortest of. Which two is theirs by who they are. It is the town's stock and coin at the
+  town's prices: people still hold no goods of their own.
 
