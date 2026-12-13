@@ -13977,3 +13977,45 @@ Built and tested in `libs/annal` (`cargo test`, 168 passed); no game code. Defau
    singer's ballad still names them, and the digest row cites their promotion. Off unless `Config::fine_years` is set.
 7. **Lorelog, past the recorded horizon:** a question that rests on a negation or a belief is unknown, never yes or
    no (a later row could reverse either). This was a bug against the stated law, found writing draft law M7.
+
+## Formed machines get cuboid models from their own patterns (#2550, 2026-12-13; agent defaults, Ian may overrule)
+
+Every formed machine had to stop drawing its frame blocks back (#2550, #2596, #2628, #2634, #2693, #2727, #3118,
+#3210, #2632, #2773). The look kit's pipeline is a ChatGPT concept sculpted in Blender per machine; nobody could draw
+or sculpt thirty of them in this pass, and the era sheets (#2546) were already drawn. Defaults taken:
+
+- **Cuboid models, generated.** `tools/multiblocks/formed_models.py` builds each machine's body, signature part and
+  state dressings from the definition's pattern, in its era's sheet. A sculpt can replace any one later by taking the
+  machine out of the tool; nothing else changes. Rule held: its own art in the era's look (rule 1 and 2), never a
+  vanilla texture.
+- **Glass is mullions.** The sheets have no glass tile, so glazing is a lattice of bars and a tank is its frame. It
+  also shows what stands inside (brine, sludge, the clone), which is rule 4's point.
+- **State on the body is data.** `"dress"` in the form block draws a model by state, by a key of the machine's data,
+  as a level or along a rail (`FormLook.Dress`), so a new machine needs no Java for its fire or its sight-glass.
+  Where the sheet has no tile for the thing shown (grain, milk, meat, water, a Mill-era fire) the nearest tile of the
+  era stands in; the tiles are on the art list.
+- **The era follows the act the check reads.** The power loom and great cauldron are Act 6 by their upgrades, so they
+  are drawn in the Foundry sheet, though the look doc's table gave them as Mill examples. The kiln, bloomery and
+  Spring House are Act 1 and the curing chamber Act 2 (Hearth); their definitions now say so.
+- **No loop or particles yet.** Rule 7 wants each machine's own sound and particles; none are recorded or drawn, so
+  the new machines name none rather than a vanilla stand-in.
+- **The RBMK's formed look is its shield.** Columns and lids are kept blocks, so the formed model
+  (`hbm:formed/rbmk_<n>`, Star sheet) is the biological shield as a ceramic curb with a gilt coping and the console's
+  face; the columns' own block art is still placeholder (#2773, art).
+
+Not compiled and not seen in a client.
+
+## Grand Aester's seat is the designed Basilica; the city grew round it (#3415, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The template is placed at full size.** The Basilica model is 84 x 106 on the ground and 99 high. The old city
+  (radius 90, top terrace about 37 across its radius) could not hold it, so Grand Aester is now radius 112, the
+  largest a capital may be (a start's pieces must stay within eight chunks).
+- **One terrace, not two.** With two terraces round a plot that size the rings left too little room and the planner
+  placed 26 buildings, 9 of them houses. With one terrace (`rings: [0.67]`, the Basilica's) it places all 48 on eight
+  seeds. The climb is one step of 6 and the Basilica's own podium.
+- **The Basilica has no planned rooms or residents now.** The model is a shell with its own nave; the confessionals,
+  treasury, lantern fittings and the four clergy that the planner's basilica had are furnishing work for the template
+  (#2266). The clergy houses, seminary and infirmary still stand and hold their people.
+- **A template's front is its south side**, the model pipeline's rule; the planner turns it to the building's front.
+- To overrule: scale the model down in `tools/structures/mesh_to_blocks.py` (`--scale`), set the kind's `width`,
+  `depth` and `height` to the new size, and put `radius` and `rings` back in `exile/capitals/adherent.json`.

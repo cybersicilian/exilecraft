@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed observatory's telescope, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/glass_gauge", "t0": "exile_core:formed/foundry/glass_gauge", "t1": "exile_core:formed/foundry/bolted_flange", "t2": "exile_core:formed/foundry/steel_plate"},
+  "elements": [
+    {"from": [6.0, 6.0, -3.0], "to": [10.0, 10.0, 19.0], "rotation": {"origin": [8.0, 8.0, 8.0], "axis": "x", "angle": 45}, "faces": {"north": {"uv": [6.0, 3.0, 10.0, 7.0], "texture": "#t0"}, "south": {"uv": [6.0, 3.0, 10.0, 7.0], "texture": "#t1"}, "west": {"uv": [0, 3.0, 16, 7.0], "texture": "#t2"}, "east": {"uv": [0, 3.0, 16, 7.0], "texture": "#t2"}, "down": {"uv": [6.0, 0, 10.0, 16], "texture": "#t2"}, "up": {"uv": [6.0, 0, 10.0, 16], "texture": "#t2"}}}
+  ]
+}

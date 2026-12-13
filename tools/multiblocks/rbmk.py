@@ -71,6 +71,8 @@ def main() -> None:
     for n in range(MIN, MAX + 1):
         (OUT / f"rbmk_{n}.json").write_text(json.dumps(definition(n), indent=2) + "\n")
     print(f"wrote rbmk_{MIN}..rbmk_{MAX} to {OUT.relative_to(ROOT)}")
+    import formed_models   # the formed look keys (model, body, signature, dress) go back onto the definitions just written
+    formed_models.apply()
 
 
 if __name__ == "__main__":

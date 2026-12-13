@@ -138,7 +138,7 @@ observatory itself is formed (#2303, `exile/multiblocks/observatory.json`): a st
 rod) on it and an orrery (a daylight detector) beside it; the bench against the plinth stands at tier 4 only with it
 (arcana.json's `"formed"`). An empty hand on the orrery reads the moon's phase; on the telescope it says whether the
 night workings can come off now, a time mark by day and a missing mark under a shut sky (`crafting/Observatory`,
-`crafting/ObservatoryFormGameTest`; written, not compiled; no model yet). Not read
+`crafting/ObservatoryFormGameTest`; written, not compiled; formed model from `tools/multiblocks/formed_models.py`, not seen in a client). Not read
 yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyGameTest`. It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.
 
 | Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
@@ -206,7 +206,7 @@ last the cauldron's own heat sources). The great cauldron is formed (#2302, `exi
 iron Cauldron walled in brick over a brick firebox round a campfire, under an iron-bar gantry with a chain ladle. The
 vat and the hearth are kept, so the brew map and the heat are the cauldron's own; formed, the vat bottles three times
 the vials (`alchemy/GreatCauldron`, `properties.great_cauldron.batch`), an item on the firebox goes to the hearth and an
-empty hand on the ladle ladles the vat. Three loose iron Cauldrons no longer make tier 4. No model yet. Tested by
+empty hand on the ladle ladles the vat. Three loose iron Cauldrons no longer make tier 4. Its formed model (gantry, rocking ladle, firebox glow) is written by `tools/multiblocks/formed_models.py`, not seen in a client. Tested by
 `alchemy/GreatCauldronGameTest` (written, not compiled). The tier caps the potency a cauldron bottles
 (`alchemy/ApothecaryTier`): the grade the brewer works the bench at (one lower per 10 Alchemy levels short, no higher
 than their act allows) is the highest grade, Plain II, Fine III, Superior IV, Masterwork V. A cauldron with no bench in

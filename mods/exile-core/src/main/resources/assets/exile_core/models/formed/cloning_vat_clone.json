@@ -1,0 +1,10 @@
+{
+  "__comment": "The formed cloning vat's clone: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/crystal_inlay", "t0": "exile_core:formed/star/crystal_inlay"},
+  "elements": [
+    {"from": [4.289, -13.7714, 4.0416], "to": [12.2058, 0.0831, 11.9584], "faces": {"north": {"uv": [4.0, 0, 12.0, 14.0], "texture": "#t0"}, "south": {"uv": [4.0, 0, 12.0, 14.0], "texture": "#t0"}, "west": {"uv": [4.0, 0, 12.0, 14.0], "texture": "#t0"}, "east": {"uv": [4.0, 0, 12.0, 14.0], "texture": "#t0"}, "down": {"uv": [4.0, 4.0, 12.0, 12.0], "texture": "#t0"}}},
+    {"from": [4.289, 0.0831, 4.0416], "to": [12.2058, 11.9584, 11.9584], "faces": {"north": {"uv": [4.0, 4.0, 12.0, 16], "texture": "#t0"}, "south": {"uv": [4.0, 4.0, 12.0, 16], "texture": "#t0"}, "west": {"uv": [4.0, 4.0, 12.0, 16], "texture": "#t0"}, "east": {"uv": [4.0, 4.0, 12.0, 16], "texture": "#t0"}, "up": {"uv": [4.0, 4.0, 12.0, 12.0], "texture": "#t0"}}}
+  ]
+}

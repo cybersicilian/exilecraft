@@ -26,7 +26,8 @@ import net.minecraft.world.phys.AABB;
 /**
  * Draws a formed machine from its master (#2298): its formed model, turned with the machine about the controller, or,
  * for a machine with no model of its own, each replaced cell's original block where it stood, so it looks exactly like
- * its frame. The parts themselves are invisible. The body's state, signature part, trim and fitted upgrades are drawn by
+ * its frame. A model wider than three blocks is authored small and drawn at the look's body scale
+ * ({@link com.cybersicilian.exile_core.multiblock.form.FormLook.Body}, #2550). The parts themselves are invisible. The body's state, signature part, trim and fitted upgrades are drawn by
  * {@link FormedBodyRenderer} (#2547); what the machine holds after, by its {@link FormedDressings}.
  */
 public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMasterBlockEntity> {
@@ -47,8 +48,14 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         pose.translate(0.5, model == null ? 0 : FormedBodyRenderer.DROP * (1f - formed) * (1f - formed), 0.5);   // drops and settles
         pose.mulPose(Axis.YP.rotationDegrees(-90f * be.rotation()));   // quarter turns clockwise seen from above
         pose.translate(-0.5, 0, -0.5);
-        if (model != null) blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
-                1f, 1f, 1f, glow, OverlayTexture.NO_OVERLAY);
+        if (model != null) {
+            pose.pushPose();
+            FormedBodyRenderer.bodySpace(be, pose);   // a frame wider than a model's bounds: scaled about its centre (#2550)
+            blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                    1f, 1f, 1f, glow, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+            if (formed >= 1f) FormedBodyRenderer.dressings(be, blocks, pose, buffers, glow);   // state on the body, once it has settled
+        }
         FormedBodyRenderer.signature(be, blocks, partial, pose, buffers, glow);
         pose.popPose();
         FormedBodyRenderer.dress(be, blocks, partial, pose, buffers, light);

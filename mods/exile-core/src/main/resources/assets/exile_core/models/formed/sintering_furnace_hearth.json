@@ -1,0 +1,17 @@
+{
+  "__comment": "The formed sintering furnace's hearth: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/light_panel", "t0": "exile_core:formed/star/light_panel"},
+  "elements": [
+    {"from": [-6.3997, -1.5998, -6.3997], "to": [3.2001, -1.2158, 3.2001], "faces": {"north": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "west": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [-6.3997, -1.5998, 3.2001], "to": [3.2001, -1.2158, 12.7999], "faces": {"west": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [-6.3997, -1.5998, 12.7999], "to": [3.2001, -1.2158, 22.3997], "faces": {"south": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "west": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [3.2001, -1.5998, -6.3997], "to": [12.7999, -1.2158, 3.2001], "faces": {"north": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [3.2001, -1.5998, 3.2001], "to": [12.7999, -1.2158, 12.7999], "faces": {"down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [3.2001, -1.5998, 12.7999], "to": [12.7999, -1.2158, 22.3997], "faces": {"south": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [12.7999, -1.5998, -6.3997], "to": [22.3997, -1.2158, 3.2001], "faces": {"north": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "east": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [12.7999, -1.5998, 3.2001], "to": [22.3997, -1.2158, 12.7999], "faces": {"east": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [12.7999, -1.5998, 12.7999], "to": [22.3997, -1.2158, 22.3997], "faces": {"south": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "east": {"uv": [0, 15.36, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}}
+  ]
+}

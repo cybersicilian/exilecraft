@@ -1,0 +1,11 @@
+{
+  "__comment": "The formed power loom's warp: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/steel_grille", "t0": "exile_core:formed/foundry/steel_grille"},
+  "elements": [
+    {"from": [-8.0, 5.0, 2.0], "to": [0.0, 5.48, 14.0], "faces": {"north": {"uv": [8.0, 2.52, 16, 3.0], "texture": "#t0"}, "south": {"uv": [8.0, 2.52, 16, 3.0], "texture": "#t0"}, "west": {"uv": [2.0, 2.52, 14.0, 3.0], "texture": "#t0"}, "down": {"uv": [8.0, 2.0, 16, 14.0], "texture": "#t0"}, "up": {"uv": [8.0, 2.0, 16, 14.0], "texture": "#t0"}}},
+    {"from": [0.0, 5.0, 2.0], "to": [16.0, 5.48, 14.0], "faces": {"north": {"uv": [0, 2.52, 16, 3.0], "texture": "#t0"}, "south": {"uv": [0, 2.52, 16, 3.0], "texture": "#t0"}, "down": {"uv": [0, 2.0, 16, 14.0], "texture": "#t0"}, "up": {"uv": [0, 2.0, 16, 14.0], "texture": "#t0"}}},
+    {"from": [16.0, 5.0, 2.0], "to": [24.0, 5.48, 14.0], "faces": {"north": {"uv": [0, 2.52, 8.0, 3.0], "texture": "#t0"}, "south": {"uv": [0, 2.52, 8.0, 3.0], "texture": "#t0"}, "east": {"uv": [2.0, 2.52, 14.0, 3.0], "texture": "#t0"}, "down": {"uv": [0, 2.0, 8.0, 14.0], "texture": "#t0"}, "up": {"uv": [0, 2.0, 8.0, 14.0], "texture": "#t0"}}}
+  ]
+}

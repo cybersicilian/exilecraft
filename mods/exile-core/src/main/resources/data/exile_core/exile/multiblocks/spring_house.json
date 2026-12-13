@@ -1,5 +1,6 @@
 {
   "_comment": "The Spring House (#475 step 5; docs/irrigation-and-water.md): Act 1, the Brass Age. Its verb: draw endless water from the ground, as fast as the place is wet. GregTech's primitive water pump, built the pack's way: a Rain Cistern (C, the controller and the basin) sunk in a stone curb (W), a Create fluid pipe through the front of the curb as the spout (S, the control part), four corner posts (P) and a 3x3 roof (R) over it. The roof keeps the basin covered and catches rain as a roofed cistern does. It seeps WaterCapture.springMbMinute: 300 mB a minute at humidity 1, x1.5 with water within 8, at least 10, a quarter under freezing; the pack's one endless water before Act 7 (README rule 5). Formed with any hammer; no model yet, so the frame's own blocks are drawn. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "act": 1,
   "controller": "C",
   "layers": [
     [
@@ -44,6 +45,10 @@
     ]
   },
   "form": {
+    "model": "exile_core:formed/spring_house",
+    "body": {"scale": 1.0625, "at": [8, 20, 9.5]},
+    "signature": {"part": "dipper", "model": "exile_core:formed/spring_house_dipper", "pivot": [8, 32, 8], "axis": "x", "motion": "rock", "swing": 10, "scale": 1},
+    "dress": [{"model": "exile_core:formed/spring_house_ice", "when": ["key:frozen"]}],
     "parts": {
       "C": "basin",
       "W": "curb",

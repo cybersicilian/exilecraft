@@ -46,6 +46,10 @@
     "I": "any"
   },
   "form": {
+    "model": "exile_core:formed/biogas_digester",
+    "body": {"scale": 1.3334, "at": [8, 16, -8]},
+    "signature": {"part": "crank", "model": "exile_core:formed/biogas_digester_crank", "pivot": [-17, 8, -8], "axis": "x", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/biogas_digester_load", "level": "load", "of": 64, "base": -8}],
     "keep": [
       "H",
       "O",
