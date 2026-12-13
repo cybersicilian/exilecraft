@@ -33403,7 +33403,7 @@
    "rows": 26609,
    "byChange": {
     "keep": 13512,
-    "loot": 533,
+    "loot": 532,
     "cut": 5586,
     "hide": 2642,
     "merge": 1235,
@@ -33412,7 +33412,7 @@
     "config": 100,
     "gate": 924,
     "hook": 97,
-    "worldgen": 187
+    "worldgen": 188
    },
    "byActChange": {
     "1": {
@@ -33468,12 +33468,12 @@
      "hook": 9
     },
     "8": {
-     "loot": 26,
+     "loot": 25,
      "keep": 716,
      "recipe": 55,
      "gate": 162,
      "hide": 157,
-     "worldgen": 24,
+     "worldgen": 25,
      "hook": 8,
      "config": 6,
      "merge": 87,
