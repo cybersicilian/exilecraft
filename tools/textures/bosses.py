@@ -230,6 +230,7 @@ UNCLIP_SKIP.setdefault("escapement", set()).update(
 # Its lock crosses both anchors behind the hood into the wheel by design: turning them clear undoes the lock's pose.
 UNCLIP_SKIP["escapement"].update({"lock_windup", "lock_clunk", "lock_release"})
 SHOTS["escapement"] = ["escapement_tooth"]
+SHOTS["mossback_engine"] = ["mossback_cog"]  # its tossed cogwheel (mossback_cog_rig.py, #2648)
 # The Crucible Wyrm (docs/bosses/17-crucible-wyrm.md, #3104): each of its eighteen bead shells cracks and shatters by
 # its own hits (glass, the core left spent); its head and collars never break; it spits its own kiln glass.
 BOSSES["crucible_wyrm"] = ["crucible_wyrm"]

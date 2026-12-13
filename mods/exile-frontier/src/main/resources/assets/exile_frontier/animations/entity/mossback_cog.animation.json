@@ -5,10 +5,10 @@
    "loop": true,
    "animation_length": 0.5,
    "bones": {
-    "cog": {
+    "cog_spin": {
      "rotation": {
       "0": [
-       0.0,
+       -0.0,
        0.0,
        0.0
       ],
