@@ -14165,3 +14165,18 @@ The last open bullet of #667 (rule 11: burlap and Farmer's Delight canvas are on
 - **The burlap carpet is a look of the canvas rug**: Chipped group `chipped:exile/canvas_rug`, its own recipe off.
 - The skulls stay hidden (call 32 of the 2026-12-12 sweep above), so #667 has nothing left.
 - To overrule: delete the recipe rule and the swap line and burlap is its own cloth again.
+
+## Skald P1: the vocabulary as data (2026-12-13, agent defaults, #1970)
+
+`bun test` (32) and `tsc --strict` pass; the Java (`SkaldIr`, `SkaldIrTest`, `SkaldVocabularyTest`) is not compiled.
+
+1. **The vocabulary file is JSON** (`tools/skald/vocab/exile.realm.json`, schema `skald.vocabulary/0`), read by the
+   compiler and by the JUnit parity test, so one file serves both.
+2. **Cast role names stay the author's.** `roles` mirrors `Role` for parity, and a `lead.<role>` source must name
+   one, but a quest may call its roles what it likes (the delve quest has `keeper`, `dead`, `kin`).
+3. **`bad_harvest` reads the town ledger:** `town.fed town < 600` and `town.player town is no`, on `season.turn`.
+   Town facts are `TownView`'s fields; a number fact must be compared with a whole number, a yes-or-no fact must not.
+4. **`place` is a reward word**, since `Reward.Place` exists and parity wants every reward reachable.
+5. **A `lead` event takes a `Hook.Kind`**; an unknown one is a compile error.
+6. **The IR codec lives in `rules/skald`**, outside `story`, so retiring the Java story rules (#3182) does not take
+   it. It keeps `parts` in path order, not file order (the content hash sorts keys anyway).
