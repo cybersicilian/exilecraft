@@ -1,7 +1,10 @@
 import Base
 import ./model.curve as M
 
-# TIER 1 (KERNEL) LAWS. DRAFT FOR IAN'S REVIEW: none is accepted until he says so.
+# TIER 1 (KERNEL) LAWS.
+# ACCEPTED by Ian, 2026-12-13 (#3164, dashboard "Your calls": accept all Annal draft laws K1 to K8): K1 to K8, as
+# written here. They are no longer drafts: change one only with his word.
+# DRAFT FOR IAN'S REVIEW, not accepted until he says so: K9 to K16.
 # Strength of each, per the paper: proven over this model, conformed by vectors every build must match, or
 # guarded by an audit of real archives.
 #

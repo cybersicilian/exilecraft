@@ -25,6 +25,10 @@ public final class StillworkGameTest {
         ReachHalls.buildStillworkHall(level, center);
         h.assertTrue(level.getBlockState(center).is(ReachRegistry.TENSIUM_ORE.get()),
                 "central escapement dais sits on Tensium Ore");
+        h.assertTrue(!(level.getBlockState(center.above()).getBlock()
+                        instanceof com.cybersicilian.exile_frontier.boss.escapement.DialKeyholeBlock),
+                "the first court still holds a keyhole: it is the Great Dial's alone (#3453)");
+        h.assertTrue(!StillworkDial.arbor(level, center.above()), "a court with no dial reads as the Dial's arbor");
 
         h.assertTrue(ReachRegistry.TENSIUM_INGOT.get() != null, "Tensium Ingot registered");
         h.assertTrue(ReachFauna.BRASS_DRONE.get().create(level) != null, "Brass Drone spawns");

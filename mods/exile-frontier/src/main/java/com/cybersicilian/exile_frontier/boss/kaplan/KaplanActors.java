@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * and coal) each ask the AttackDirector as an actor of their own, with one tell slot each, and the Pit's {@link
  * GapSpouts gaps} are a fourth (from phase 3). Across them the director lands at most two blows on any one player in
  * thirty ticks. This also holds what the actors share: the tells that don't hold his feet ({@link KaplanTells}), what
- * burns on the floor ({@link KaplanEmbers}), the fire cages, the colliers, and the blocks players placed that char.
+ * burns on the floor ({@link KaplanEmbers}), the fire cages, the colliers, the blocks players placed that char, and Dissonant's {@link KaplanKiln Kiln}.
  */
 final class KaplanActors {
     static final String AXE = "axe", HAND = "hand", CLAMP = "clamp", ARENA = "arena";
@@ -35,6 +35,8 @@ final class KaplanActors {
     final GapSpouts spouts;
     final KaplanCages cages;
     final KaplanAdds adds;
+    /** Dissonant's Kiln: the bays his Ember Wake sets alight (real fire), and the fight floor held fireproof. */
+    final KaplanKiln kiln;
     /** Blocks players placed on the Span, the dais or over the Pit: each chars at once and crumbles. */
     final FightBlocks.Laid charred = new FightBlocks.Laid(KaplanChar::crumble);
 
@@ -47,6 +49,7 @@ final class KaplanActors {
         spouts = new GapSpouts(him);
         cages = new KaplanCages(him);
         adds = new KaplanAdds(him);
+        kiln = new KaplanKiln(him);
     }
 
     /** A share of an on-band player's health, as damage. */
@@ -106,6 +109,7 @@ final class KaplanActors {
         spouts.tick(level);
         adds.tick(level);
         charred.tick(level);
+        kiln.tick(level);
         if (him.clampActs()) clamp.tick(level);
     }
 
@@ -129,6 +133,7 @@ final class KaplanActors {
         spouts.reset();
         tells.clear();
         embers.clear();
+        kiln.clear(level);
         charred.undoAll(level);
         cages.restoreAll(level);
         adds.reset(level, wipe);
@@ -155,11 +160,13 @@ final class KaplanActors {
         tag.put("Cages", cages.save());
         tag.put("Adds", adds.save());
         charred.save(tag, "Charred");
+        kiln.save(tag);
     }
 
     void load(CompoundTag tag, KaplanArena arena, HolderGetter<Block> blocks) {
         cages.load(tag.getCompound("Cages"), arena, blocks);
         adds.load(tag.getCompound("Adds"));
         charred.load(tag, "Charred");
+        kiln.load(tag);
     }
 }

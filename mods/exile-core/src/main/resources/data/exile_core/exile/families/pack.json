@@ -9218,13 +9218,16 @@
               "item": "exile_wilderness:cassiterite_ore"
             },
             "deepslate_ore": {
-              "cut": "cassiterite forms in granite country above y -16; it has no deepslate host"
+              "item": "exile_wilderness:deepslate_cassiterite_ore"
             },
             "raw": {
               "item": "chemlib:tin_oxide_dust"
             },
             "raw_block": {
-              "cut": "cassiterite gives tin oxide dust, a dust, which has no raw block"
+              "item": "exile_core:raw_tin_block",
+              "tags": [
+                "c:storage_blocks/raw_tin"
+              ]
             },
             "crushed_ore": {
               "item": "create:crushed_raw_tin"
@@ -9551,16 +9554,25 @@
         "silver": {
           "members": {
             "ore": {
-              "cut": "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld"
+              "item": "immersiveengineering:ore_silver",
+              "tags": [
+                "c:ores/silver"
+              ]
             },
             "deepslate_ore": {
-              "cut": "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld"
+              "item": "immersiveengineering:deepslate_ore_silver"
             },
             "raw": {
-              "cut": "no silver ore, so no raw silver"
+              "item": "immersiveengineering:raw_silver",
+              "tags": [
+                "c:raw_materials/silver"
+              ]
             },
             "raw_block": {
-              "cut": "no silver ore, so no raw silver"
+              "item": "immersiveengineering:raw_block_silver",
+              "tags": [
+                "c:storage_blocks/raw_silver"
+              ]
             },
             "crushed_ore": {
               "item": "create:crushed_raw_silver"

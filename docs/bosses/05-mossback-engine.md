@@ -358,7 +358,7 @@ Hollow also seals the arches with vine walls.
 | **Verdigris scrapings** (raw verdigris; mixed with copper in a Create mixer into Verdigris alloy, the Tinkers head, binding and armor material, "Grows back durability in sunlight", act 3; see Open questions) | 8-12 | 4-6 |
 | **Mossback plating** (trophy part: Tinkers chestplate plating, moss-grown look, Verdigris alloy stats) | 1 | 1 in 10 |
 | Apotheosis gems | 1 uncommon, 20% chance of a rare | 1 common, 10% chance of an uncommon |
-| Exile Core coins | 15-20 silver | 6-10 silver |
+| Beads | 15-20 topaz beads | 6-10 topaz beads (the table as built pays 15-20 on every kill) |
 | Dissonant only: **Curl** modifier | 1 | 1 in 4 |
 
 No finished non-Tinkers gear. Death sets the flag `boss/mossback_engine` and calls `Resonance.bossFell`. The plinth's

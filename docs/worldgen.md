@@ -355,8 +355,9 @@ Seamless has no host variants for our tin stone, so it wears a cassiterite overl
 | Iron | 1 | -24 to 72, peak 24 | 9 | 10 | Create's brass tier, the smeltery's first casts |
 | Zinc (Create) | 1 | -16 to 64, peak 24 | 9 | 6 | Brass. Placed only when Create is loaded |
 | Redstone | 1 | -64 to 16, peak -32 | 8 | 5 | The wiring carrier (#22) |
-| Tin (tin stone, cassiterite) | 1 | -16 to 80, stone only | 9 | 7 | Bronze. Exile Wilderness's block (#7); breaks into cassiterite dust, smelted to tin |
+| Tin (tin stone, cassiterite) | 1 | -16 to 80, peak 32; deepslate tin stone where a vein reaches the deepslate | 9 | 7 | Bronze. Exile Wilderness's blocks (#7, #1826); breaks into cassiterite dust, smelted to tin |
 | Gold | 2 | -64 to 32, peak -16 | 9 | 4 | Shardglass parts and Resonance contacts |
+| Silver (Immersive Engineering) | 2 | -48 to 40, peak -4 | 7 | 3 | Mirrors and wards, undead bane. Silver glance; IE's ore and raw silver, its own placement off (Ian, 2026-12-13, #1826). The cupel still parts silver from lead (#1125). Rich deposits in andesite and limestone country |
 | Lapis | 3 | -64 to 32, peak -16 | 7 | 2 | Pigment and first multiblock lenses |
 | Diamond | 6 | -64 to -40, deepslate only | 8 | 3 | The Deep Dark rung: echo resonators and enchanting tiers |
 | Emerald | none | not placed | | | Emeralds leave the pack with emerald trading |
@@ -366,6 +367,7 @@ Seamless has no host variants for our tin stone, so it wears a cassiterite overl
 | Ancient debris | 5 | Nether, 8 to 24, any Nether stone, never exposed to air | 3 | 2 | Deep Nether, an Act 5 pick (#41) |
 | Echo-bearing deepslate (Exile Wilderness) | 6 | -64 to -32, deepslate only | 5 | 2 | Echo shards mined, not only looted: the Hushed rung (#782) |
 | Enderite-bearing end stone (Exile Wilderness) | 8 | outer End (not the main island), whole height, end stone only, half of air-exposed blocks discarded | 4 | 16 | Enderite, the Act 8 gear metal: Displace heads (#1073) |
+| Monazite (Electrodynamics' thorium ore) | 8 | -40 to 24, stone and deepslate | 4 | one chunk in 6 | Thorium, the breeding fuel. The rarest Overworld ore: thorium's common road is the uranium leach's byproduct (Ian, 2026-12-13, #2782). Breaks into monazite sand, leached to thorianite |
 
 Rubber trees (#7) are Exile Wilderness's: a straight jungle tree of rubber logs under jungle leaves, one in three
 jungle chunks (`tools/gen_rubber.py`). A wild log weeps latex; a bowl held to it takes a Bowl of Latex (Act 0), and it
@@ -418,11 +420,11 @@ rock frays into the old stone over 11 blocks; a chunk already whole is never cha
 | Stone | 2 | Coal, iron | Rock Crystal, Pyrite (any stone) |
 | Granite | 3 | Tin, gold | Spessartine, Smoky Quartz, Tourmaline (Heathmoor tors); Moonstone (Fogwood coast); Heliodor, Morganite, Cat's Eye, Kunzite (pegmatites) |
 | Diorite | 2 | Copper, gold, nickel | none |
-| Andesite | 2 | Copper, redstone | none |
+| Andesite | 2 | Copper, redstone, silver | none |
 | Tuff | 2 | Redstone, diamond | none |
 | Smooth basalt | 2 | Iron, nickel, diamond | Sunstone (cinder cones); Fire Opal, Peridot (the Nether's basalt deltas) |
 | Sandstone | 2 | Coal, copper, lead | Ammolite (sandstone fossils) |
-| Limestone (Create) | 3 | Zinc, lead, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
+| Limestone (Create) | 3 | Zinc, lead, silver, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
 | Shale (Quark) | 2 | Coal, zinc | Jet (coal's heart) |
 | Cragstone (Blooming Nature) | 2 | Iron, gold, lapis | none |
 

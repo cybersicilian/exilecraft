@@ -611,7 +611,7 @@
   }
  },
  "exile_core:lab/radium_from_tailings": {
-  "_note": "Pitchblende/uranium sulfate leach tailings salted with sodium sulfate precipitate trace radium (#3360).",
+  "_note": "Pitchblende/uranium sulfate leach tailings salted with sodium sulfate precipitate trace radium (#3360). The thorium the pitchblende carried settles out of the same liquor as thorianite: thorium's byproduct road (Ian, 2026-12-13, #2782), beside the rare monazite ore.",
   "result": {
    "item": "chemlib:radium_dust",
    "count": 1
@@ -619,6 +619,10 @@
   "byproducts": [
    {
     "item": "hbm:yellowcake",
+    "count": 1
+   },
+   {
+    "item": "nuclearscience:thorianitedust",
     "count": 1
    },
    {
@@ -654,7 +658,7 @@
   }
  },
  "exile_core:lab/thorium_reduction": {
-  "_note": "Reduction of refined thorianite (ThO2) with quicklime flux and charcoal (#2782, #3360).",
+  "_note": "Reduction of refined thorianite (ThO2) with quicklime flux and charcoal (#2782, #3360). Thorianite comes two ways (Ian, 2026-12-13): out of the uranium leach as a byproduct (radium_from_tailings), and from monazite sand leached at the radiochemist's wet bench.",
   "result": {
    "item": "chemlib:thorium_ingot",
    "count": 2

@@ -19,6 +19,12 @@ metal's ramp, block and item models, blockstate, loot table, tags, recipe, name,
   door                                six ingots, three doors
   trapdoor                            six sheets, two trapdoors
   lantern                             eight nuggets about a torch
+  raw_block                           nine of the metal's raw form pressed in a basin, and back by hand (tin's is
+                                      cassiterite dust: the one raw block no mod in the pack has)
+
+The full ore set is kept (Ian, 2026-12-13, #3485): nothing in it is cut. Silver's ore, deepslate ore, raw silver and
+raw block are Immersive Engineering's, placed by the ore pack (datapacks/tools/gen_ores.py); tin's deepslate ore is
+Exile Wilderness's deepslate tin stone. FILLS names them for the manifest.
 
 The block textures are stand-ins by rule (one pattern for every metal, told apart by ramp); the art pass is owed.
 
@@ -78,7 +84,7 @@ FORMS = {  # form: (title, #c: tag folder, family member)
 # The decor set no mod in the pack has, per metal (the same table as MetalFamily.java's decor rows).
 DECOR = [
     ("copper", ["bricks", "pillar", "lantern"]),
-    ("tin", ["cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern"]),
+    ("tin", ["cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern", "raw_block"]),
     ("zinc", ["cut", "tiles", "pillar", "grate", "chain", "lantern"]),
     ("lead", ["cut", "bricks", "tiles", "pillar", "grate", "chain", "door", "trapdoor", "lantern"]),
     ("silver", ["cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern"]),
@@ -92,19 +98,27 @@ DECOR = [
 KINDS = {  # kind: name pattern
     "cut": "Cut {}", "bricks": "{} Bricks", "tiles": "{} Tiles", "pillar": "{} Pillar", "grate": "{} Grate",
     "bars": "{} Bars", "chain": "{} Chain", "door": "{} Door", "trapdoor": "{} Trapdoor", "lantern": "{} Lantern",
+    "raw_block": "Block of Raw {}",
 }
+NAMES = {("tin", "raw_block"): "Block of Cassiterite"}  # a name that is not the pattern's
+# A raw block's raw form: (item pressed nine to the block, ramp it is drawn in, what the ledger calls nine of it)
+RAW = {"tin": ("chemlib:tin_oxide_dust", "cassiterite", "cassiterite dust")}
 CUT_KINDS = ("cut", "bricks", "tiles", "pillar", "grate")  # cut from the block at the mason table
 BLOCKS_ROOT = "data/minecraft/tags/block"
-# Members of the manifest that are cut, with the reason (docs/progression/DESIGN-CALLS.md).
-CUTS = {
-    ("silver", "ore"): "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld",
-    ("silver", "deepslate_ore"): "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld",
-    ("silver", "raw"): "no silver ore, so no raw silver",
-    ("silver", "raw_block"): "no silver ore, so no raw silver",
-    ("tin", "deepslate_ore"): "cassiterite forms in granite country above y -16; it has no deepslate host",
-    ("tin", "raw_block"): "cassiterite gives tin oxide dust, a dust, which has no raw block",
+# Members of the manifest that are cut, with the reason (docs/progression/DESIGN-CALLS.md). None now: Ian kept the full
+# ore set (2026-12-13, #3485), overruling the six cuts of silver's and tin's ores and raws made here earlier that day.
+CUTS: dict[tuple[str, str], str] = {}
+# Members other mods' items fill. UNCUT are the six that were cut: a manifest that still says so is put right.
+FILLS = {
+    ("tin", "raw"): {"item": "chemlib:tin_oxide_dust"},  # what cassiterite ore drops
+    ("tin", "deepslate_ore"): {"item": "exile_wilderness:deepslate_cassiterite_ore"},
+    ("silver", "ore"): {"item": "immersiveengineering:ore_silver", "tags": ["c:ores/silver"]},
+    ("silver", "deepslate_ore"): {"item": "immersiveengineering:deepslate_ore_silver"},
+    ("silver", "raw"): {"item": "immersiveengineering:raw_silver", "tags": ["c:raw_materials/silver"]},
+    ("silver", "raw_block"): {"item": "immersiveengineering:raw_block_silver", "tags": ["c:storage_blocks/raw_silver"]},
 }
-FILLS = {("tin", "raw"): {"item": "chemlib:tin_oxide_dust"}}  # what cassiterite ore drops
+UNCUT = {("silver", "ore"), ("silver", "deepslate_ore"), ("silver", "raw"), ("silver", "raw_block"),
+         ("tin", "deepslate_ore"), ("tin", "raw_block")}
 
 ROLLING_ACT = 1  # the rolling mill and its rods are Act 1 (create-power.csv)
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22}  # the skill level the metal's own ingot asks at its act
@@ -190,6 +204,8 @@ def draw(metal: str, form: str, ramp: str, seed: int) -> Canvas:
 # ---------------------------------------------------------------- decor blocks
 
 def block_id(metal: str, kind: str) -> str:
+    if kind == "raw_block":
+        return f"raw_{metal}_block"
     return f"cut_{metal}" if kind == "cut" else f"{metal}_{kind}"
 
 
@@ -217,6 +233,22 @@ def t_cut(mat: str, seed: int) -> Canvas:
     idx = speck(seed, np.full((16, 16), 3))
     idx = np.where((qx == 0) | (qy == 0), 4, idx)
     idx = np.where((qx == 7) | (qy == 7), 2, idx)
+    return plate(mat, idx)
+
+
+def t_raw(mat: str, seed: int) -> Canvas:
+    """A raw block: lumps of the mineral packed together, each lit from the top-left and dark at its lower rim."""
+    r = np.random.default_rng(seed)
+    pts = r.random((11, 2)) * 16
+    y, x = grid()
+    d = np.stack([np.minimum(abs(x - px), 16 - abs(x - px)) ** 2 + np.minimum(abs(y - py), 16 - abs(y - py)) ** 2
+                  for px, py in pts])
+    near = np.argmin(d, axis=0)
+    idx = speck(seed + 1, 2 + (near % 2))
+    idx = np.where(np.roll(near, 1, axis=0) != near, idx + 1, idx)     # top edge of a lump catches the light
+    idx = np.where(np.roll(near, 1, axis=1) != near, idx + 1, idx)     # so does its left edge
+    idx = np.where(np.roll(near, -1, axis=0) != near, 1, idx)          # its lower rim is in shadow
+    idx = np.where(np.roll(near, -1, axis=1) != near, 1, idx)
     return plate(mat, idx)
 
 
@@ -469,6 +501,11 @@ def axis_state(upright: str, lying: str) -> dict:
 def decor_recipe(metal: str, kind: str, path: str) -> dict:
     ingot, nugget, plate_ = {"tag": f"c:ingots/{metal}"}, {"tag": f"c:nuggets/{metal}"}, {"tag": f"c:plates/{metal}"}
     result = lambda n: {"id": f"{NS}:{path}", "count": n}  # noqa: E731
+    if kind == "raw_block":  # pressed in a basin, as the pack's other storage blocks are (docs/progression/pressing.md)
+        raw = RAW[metal][0]
+        return {"type": "create:compacting", "ingredients": [{"item": raw}] * 9, "results": [{"id": f"{NS}:{path}"}],
+                "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": m}
+                                        for m in dict.fromkeys(["create", raw.split(":")[0]])]}
     if kind in CUT_KINDS:
         return {"type": "minecraft:stonecutting", "ingredient": {"tag": f"c:storage_blocks/{metal}"}, "result": result(4)}
     shaped = {"type": "minecraft:crafting_shaped", "category": "building"}
@@ -486,6 +523,11 @@ def decor_recipe(metal: str, kind: str, path: str) -> dict:
 
 def decor_row(metal: str, title: str, act: int, kind: str, path: str) -> list[str]:
     low = title.lower()
+    if kind == "raw_block":
+        return [NS, f"{NS}:{path}", NAMES.get((metal, kind), KINDS[kind].format(title)), "block", str(act),
+                f"Nine {RAW[metal][2]} pressed in a basin (Mechanical Press, Act 1); broken back to nine by hand",
+                "create:mechanical_press", "", "", "keep", "none", "",
+                f"The metal's raw block (full ore set, Ian 2026-12-13, {ISSUE}): tools/textures/metal_family.py"]
     if kind in CUT_KINDS:
         gate, station = f"Cut from a block of {low} at the mason table, four a block", "exile:masonry_table"
     else:
@@ -520,7 +562,18 @@ def decor(out: "Out", ramps: dict, lang: dict, rows: list, members: dict) -> int
             state = {"variants": {"": {"model": f"{NS}:block/{path}"}}}
             item_model = {"parent": f"{NS}:block/{path}"}
             flat = {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{path}"}}
-            if kind in ("cut", "bricks", "tiles"):
+            if kind == "raw_block":
+                raw = RAW[metal]
+                png(path, t_raw(raw[1], seed))
+                block_model(path, model("minecraft:block/cube_all", {"all": tex_id(path)}))
+                entry = [{"id": bid, "required": False}]
+                out.tag(RES / f"data/c/tags/block/storage_blocks/raw_{metal}.json", entry)
+                out.tag(TAGS / f"storage_blocks/raw_{metal}.json", entry)
+                out.json(RECIPES / kind / f"{metal}_unpack.json", {
+                    "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": bid}],
+                    "result": {"id": raw[0], "count": 9},
+                    "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": raw[0].split(":")[0]}]})
+            elif kind in ("cut", "bricks", "tiles"):
                 png(path, {"cut": t_cut, "bricks": t_bricks, "tiles": t_tiles}[kind](ramp, seed))
                 block_model(path, model("minecraft:block/cube_all", {"all": tex_id(path)}))
             elif kind == "pillar":
@@ -587,9 +640,10 @@ def decor(out: "Out", ramps: dict, lang: dict, rows: list, members: dict) -> int
             out.json(RES / f"data/{NS}/loot_table/blocks/{path}.json",
                      {"type": "minecraft:block", "pools": [pool], "random_sequence": f"{NS}:blocks/{path}"})
             out.json(RECIPES / kind / f"{metal}.json", decor_recipe(metal, kind, path))
-            lang[f"block.{NS}.{path}"] = KINDS[kind].format(title)
+            lang[f"block.{NS}.{path}"] = NAMES.get((metal, kind), KINDS[kind].format(title))
             rows.append(decor_row(metal, title, act, kind, path))
-            members[(metal, kind)] = {"item": bid}
+            members[(metal, kind)] = {"item": bid, "tags": [f"c:storage_blocks/raw_{metal}"]} if kind == "raw_block" \
+                else {"item": bid}
             pick.append(bid)
     out.tag(RES / BLOCKS_ROOT / "mineable/pickaxe.json", pick)
     out.tag(RES / BLOCKS_ROOT / "doors.json", doors)
@@ -758,9 +812,13 @@ def main() -> int:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     variants = manifest["families"]["metal"]["variants"]
     changed = False
+    def unset(now, key) -> bool:
+        """A member still to fill: missing, open, or one of the six cuts Ian undid."""
+        return now is None or "open" in now or ("cut" in now and key in UNCUT)
+
     for (metal, member), filled in members.items():
         now = variants[metal]["members"].get(member)
-        if now != filled and (now is None or "open" in now):
+        if now != filled and unset(now, (metal, member)):
             variants[metal]["members"][member] = filled
             changed = True
     for (metal, member), why in CUTS.items():
@@ -770,7 +828,7 @@ def main() -> int:
             changed = True
     for (metal, member), filled in FILLS.items():
         now = variants[metal]["members"].get(member)
-        if now is None or "open" in now:
+        if now != filled and unset(now, (metal, member)):
             variants[metal]["members"][member] = filled
             changed = True
     if changed:

@@ -24930,10 +24930,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:deepslateorethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:deepslateoretin",
       "required": false
     },
@@ -25534,10 +25530,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:orethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:oretin",
       "required": false
     },
@@ -25694,10 +25686,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:raworeblockthorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:raworeblocktin",
       "required": false
     },
@@ -25727,10 +25715,6 @@
     },
     {
       "id": "electrodynamics:raworesilver",
-      "required": false
-    },
-    {
-      "id": "electrodynamics:raworethorium",
       "required": false
     },
     {
@@ -30454,6 +30438,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:prehistoric_coin",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:pteranodon_spawn_egg",
       "required": false
     },
@@ -30695,6 +30683,10 @@
     },
     {
       "id": "fossilslegacy:therizinosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:time_machine",
       "required": false
     },
     {
@@ -35866,10 +35858,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:deepslate_ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:deepslate_ore_uranium",
       "required": false
     },
@@ -36398,10 +36386,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:ore_uranium",
       "required": false
     },
@@ -36518,10 +36502,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:raw_block_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:raw_block_uranium",
       "required": false
     },
@@ -36531,10 +36511,6 @@
     },
     {
       "id": "immersiveengineering:raw_nickel",
-      "required": false
-    },
-    {
-      "id": "immersiveengineering:raw_silver",
       "required": false
     },
     {

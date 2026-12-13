@@ -70,6 +70,17 @@ public final class StarforgeGameTest {
         helper.assertTrue(plate.isEmpty(), "Starforge Plate is consumed on install");
         helper.assertTrue(vise.isStarforge(), "vise is now a Starforge");
 
+        // The Starforge takes all three Echo Cores, one from each Echo, before it lifts anything (#3454).
+        helper.assertFalse(vise.lit(), "a Starforge with no Echo Core works");
+        helper.assertFalse(vise.lay(smith, rangedTrophy.copy()), "a Starforge with no Echo Core took a trophy");
+        ItemStack fall = new ItemStack(TinkersItems.ECHO_CORE_FALL.get());
+        helper.assertTrue(vise.setCore(smith, fall) && fall.isEmpty(), "the Fall's core is set and spent");
+        helper.assertFalse(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_FALL.get())), "it took a second core of the Fall");
+        helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_CHORD.get())), "the Chord's core is set");
+        helper.assertFalse(vise.lit(), "two cores lit the Starforge");
+        helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_VOICE.get())), "the Voice's core is set");
+        helper.assertTrue(vise.lit() && vise.cores() == TinkersItems.ECHO_CORES, "three cores did not light the Starforge");
+
         // Without Echo Glass, the strike refuses cleanly and keeps the trophy laid.
         helper.assertTrue(vise.lay(smith, rangedTrophy.copy()), "Starforge accepts the ranged trophy on a melee sword");
         helper.assertFalse(vise.strike(smith), "strike refuses without Echo Glass");
@@ -106,6 +117,9 @@ public final class StarforgeGameTest {
         ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
         helper.assertTrue(vise.setStarforge(smith, new ItemStack(TinkersItems.STARFORGE_PLATE.get())),
                 "Starforge Plate upgrades the vise");
+        for (int core = 0; core < TinkersItems.ECHO_CORES; core++) {
+            helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.echoCore(core))), "Echo Core " + core + " is set");
+        }
 
         ItemStack sword = buildWoodenSword(helper);
         ItemStack meleeTrophy = TinkersParts.part(ResourceLocation.parse("tconstruct:hammer_head"), "exile_tinkers:tolling_bell");
@@ -134,6 +148,9 @@ public final class StarforgeGameTest {
         helper.setBlock(at, Vise.VISE.get());
         ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
         helper.assertTrue(vise.setStarforge(smith, new ItemStack(TinkersItems.STARFORGE_PLATE.get())), "the vise is a Starforge");
+        for (int core = 0; core < TinkersItems.ECHO_CORES; core++) {
+            helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.echoCore(core))), "Echo Core " + core + " is set");
+        }
 
         Item swordItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:sword"));
         java.util.function.Function<List<String>, ItemStack> sword = mats -> ToolBuildHandler.buildItemFromMaterials(

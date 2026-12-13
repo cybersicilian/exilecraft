@@ -244,7 +244,7 @@ turns amber.
 - **The Hundredcar's crown**, a trophy and wall decor (its six petals, broken ones included, as they were at the kill).
 - **A ruby lens** from a car, whole: a laser emitter's gain rod without the lapidary wheel, once per first kill.
 - Its bestiary page (kind `boss`, scholarly voice), and a boss share row in `exile/boss_shares/`.
-- Apotheosis gems and Exile Core coins at Act 7's rate. No gear (the pack's drop rules).
+- Apotheosis gems, and 50 sapphire beads on the first kill, 15 after (named in its table). No gear (the pack's drop rules).
 
 ### Drawsteel: its material
 

@@ -65,7 +65,9 @@ pub struct Home {
     pub working: bool,
     /// A specialist or a founder: they stay.
     pub keeps_role: bool,
-    /// Someone answers for them (Legends): the clock does not move them on, and neither does the database.
+    /// Someone answers for them: the clock does not move them on, and neither does the database. The game sends it
+    /// false for everyone now (Ian, 2026-12-13: the database may move people Legends knows too); it is kept for a
+    /// mod that must hold someone.
     pub stays: bool,
 }
 

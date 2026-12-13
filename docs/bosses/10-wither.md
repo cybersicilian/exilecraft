@@ -73,8 +73,11 @@ Nether's lava sea, open to the cavern above.
   breaks after 100 ticks; soul skulls break them on contact. Tithe brick, the dais and the posts are unbreakable
   while the Wither lives (blast- and wither-proof, like Foundry stone).
 - **Digging in:** the floor cannot be dug. The court is open above, so pillaring means placed blocks, which crumble.
-- **Reset:** if no player is inside the court for 600 ticks the Wither returns to the dais at full health; the
-  skulls are lost (you hunt three more).
+- **Reset:** if no player is inside the court for 600 ticks the Wither returns to the dais at full health and
+  sleeps there: no bar, out of reach, the gates open, the posts relit, every placed block and furrow fire gone. It
+  wakes as it first did (the charge-up and the blast, then phase one from the top) when a living player walks back
+  inside the walls. The skulls are **not** lost (Ian, 2026-12-13, #3485; the first build discarded it and asked for
+  three more). `WitherTithe.emptied`, state `RESTING`; `WitherGameTest.aWipeReturnsTheWitherToTheDais`.
 
 **Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, as vanilla.** Its skull blasts and its rage
 break blocks. The court (tithe brick, dais, posts, walls and gate grates) is boss-proof, so what breaks is placed

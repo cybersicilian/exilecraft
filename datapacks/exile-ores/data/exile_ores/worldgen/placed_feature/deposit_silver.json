@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "feature": "exile_ores:deposit_silver",
+  "placement": [
+    {
+      "type": "exile_wilderness:ore_plan",
+      "ore": "silver",
+      "chance": 15
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "exile_wilderness:ring",
+      "from": "frontier"
+    },
+    {
+      "type": "exile_wilderness:country_rock",
+      "rocks": [
+        "minecraft:andesite",
+        "create:limestone"
+      ]
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

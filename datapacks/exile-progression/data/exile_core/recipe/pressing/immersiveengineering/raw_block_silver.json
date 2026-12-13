@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    },
+    {
+      "item": "immersiveengineering:raw_silver"
+    }
+  ],
+  "results": [
+    {
+      "id": "immersiveengineering:raw_block_silver"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

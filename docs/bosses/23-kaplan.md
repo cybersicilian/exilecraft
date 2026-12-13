@@ -151,7 +151,7 @@ its keys are cut (the verb) or when his Felling Run tears out a bay with one key
 otherwise, placed blocks char (the rule above), and the donjon's chains re-lay fallen bays at each Climb. **At rest**
 he kneels before the empty throne, head bowed, axe planted, smoke drifting from his mask. **In the fight**, from phase
 3, his Ember Wake: his footprints burn for 80 ticks, plainly drawn, 5% a second; don't follow in his steps
-(Dissonant's Kiln sets the bays he strides on alight).
+(Dissonant's Kiln sets the bays he strides on alight, with real fire; the Span itself is fireproof while the fight is on).
 
 ## Model
 
@@ -449,6 +449,10 @@ In Hollow the colliers come from phase 1.
   loses a key every 10 s unless someone beats the fire out (breaks its fire blocks). The Summons comes every 60 s. The
   group chooses which floor to save. Modifier drop: **Smoulder** (Tinkers, Dissonant only): hits on a burning target
   stack; at five stacks its fire can't be put out for 5 s.
+  **The fire is real, and the Span is fireproof during the fight** (Ian, 2026-12-13, #3485): six fire blocks stand on
+  the burning bay's deck and hurt as fire does, and while his fight is on no fire on the fight floor spreads, burns
+  timber or burns out. A fire block breaks at a touch, the one thing the arena rule lets a player break. A reset or
+  his death puts the fires out. The Kiln never burns a key out of the King's Bay while it is pinned for the Last Fall.
 - **Hollow** counter: cut a bay ahead of him twice and he reads it. From then on he won't stride or plant on a bay with
   fewer than two keys. The answer is to take two keys in one window (the Stroke's stick, a brought-low, a Summons):
   more hands at once, not one key at a time.
@@ -461,8 +465,9 @@ In Hollow the colliers come from phase 1.
 | Material | **Bellwood**, charred bell-frame oak (Tinkers handle and binding). Its one role is **Unpinning**: double damage to keys, weak points, linked shields and a boss's breakable parts. It takes out what holds. Each broken hoop drops a billet more | 1 to 2, and the hoops' billets |
 | Trophy | **Kaplan's Beard**, the axe's bearded edge (trophy part) | 25%, or certain if the beard was broken that fight |
 | Relic | **Fellshot** (barrel, built #3133, `RELICS` in `gen_gun_forms.py`): steady fire bites deeper (x1.6 damage and through one target after four shots in two seconds); it kicks harder always. "Cut what holds him." Double damage to a held thing stays Bellwood's Unpinning alone | 35%, as every relic (the relic loot modifier) | 35% |
+| Modifier | **Smoulder** crystal, Dissonant and Hollow only: one, on the first such kill in a world | Dissonant and Hollow only, 20% |
 | Gems | 1 to 2 perfect Apotheosis gems (`entities/kaplan_gems`, #3133) | 1 to 2 perfect |
-| Coins | Diamond beads | Diamond beads |
+| Beads | 4 to 8 diamond beads, named in his table (Ian, 2026-12-13: "we ditched coins. We're on beads") | 4 to 8 diamond beads |
 
 **He comes back** (Ian, by card). Seven days after a kill the lavafalls run again, the colliers have re-laid the Span
 and relit the colossi's clamps, and he kneels again. The throne stays fallen after the first kill, and he kneels before
@@ -568,11 +573,17 @@ A summoned Kaplan takes the spot he stands on as the middle of the King's Bay; t
   centre when its chunks load; after a kill the keep's fires go out (`KeepFires`) and he is seated again 7 days later.
 - **Resonance:** Hollow sends colliers from phase 1 and wakes the counter above; Dissonant runs the Summons every
   1200 ticks.
+- **The Kiln** (`KaplanKiln`, Ian 2026-12-13; not compiled): in Dissonant and Hollow, from phase 4, a footfall sets
+  its bay alight (six `minecraft:fire` on the deck); every 200 ticks a burning bay loses its first standing key
+  (`SpanBays.burnKey`) until none of its fires is left. `FireBlockMixin` holds every fire tick on the fight floor
+  while the fight is on (`KaplanKiln.fireproof`); with the mixin missing the Kiln goes dark within 60 ticks.
+  `KaplanChar.onBreak` lets a fire block be broken. His death sets `boss/kaplan/dissonant`, and `kaplan.json` pays
+  the **Smoulder** crystal (`exile_tinkers:smoulder`, `SmoulderModifier`) on the first Dissonant kill and 20% after.
+  `KaplanGameTest.theKilnBurnsABaysKeysUntilItsFiresAreBeatenOut`, and a Kaplan row in `DissonantDropsGameTest`.
 - `KaplanGameTest`: seven more (actor slots and the landings cap, the Bailey hearts, the reset, the Summons lenses,
   the Last Fall, the char rule, the peggers).
 
-**Left out of slice 3:** the Dissonant **Kiln** and its Smoulder modifier drop: real fire would burn the oak Span, so
-how a burning bay is shown and put out is Ian's call. **Art owed:** the pegger's mallet and the stoker's basket (the
+**Art owed:** Smoulder's icon, the pegger's mallet and the stoker's basket (the
 stoker carries a magma block for now), the clamp heart's model, the hoist's hook, and the clips for the Summons'
 knee, the last stand, the hang and each hand letting go; his attacks reuse existing sound events. The head lens reads
 the blow's height, not the mask's own hitbox.

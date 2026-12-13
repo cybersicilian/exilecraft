@@ -57,6 +57,8 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
     private ItemStack clamped = ItemStack.EMPTY;
     private ItemStack laid = ItemStack.EMPTY;
     private boolean starforge = false;
+    /** Which Echo Cores are set in the Starforge: bit 0 the Fall's, 1 the Chord's, 2 the Voice's (#3454). */
+    private int cores = 0;
 
     public ViseBlockEntity(BlockPos pos, BlockState state) {
         super(Vise.VISE_ENTITY.get(), pos, state);
@@ -72,6 +74,59 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
 
     public boolean isStarforge() {
         return starforge;
+    }
+
+    /** How many Echo Cores are set in it. */
+    public int cores() {
+        return Integer.bitCount(cores);
+    }
+
+    /**
+     * Whether the Starforge works: the Archon's plate is set and it holds all three Echo Cores, one from each Echo
+     * (docs/bosses/21-echoes.md § Drops; Ian, 2026-12-13, #3454).
+     */
+    public boolean lit() {
+        return starforge && cores == (1 << TinkersItems.ECHO_CORES) - 1;
+    }
+
+    /** Sets an Echo Core in the Starforge. The plate goes on first, and it takes one core from each Echo, no second. */
+    public boolean setCore(ServerPlayer player, ItemStack core) {
+        int which = TinkersItems.echoCoreOf(core);
+        if (which < 0) {
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
+            return false;
+        }
+        if (!starforge) { // a plain vise has nowhere to seat it: the plate comes first
+            Cue.want(player, worldPosition, new ItemStack(TinkersItems.STARFORGE_PLATE.get()));
+            return false;
+        }
+        if ((cores & 1 << which) != 0) {
+            Cue.no(player, worldPosition, Why.DONE);
+            return false;
+        }
+        cores |= 1 << which;
+        core.consume(1, player);
+        level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9F, 0.8F + 0.2F * cores());
+        if (lit()) level.playSound(null, worldPosition, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.8F, 1.2F);
+        Cue.done(player.serverLevel(), worldPosition);
+        sync();
+        return true;
+    }
+
+    /**
+     * A trophy part or an Echo Glass offered to a Starforge that still lacks a core: shows the first core it wants
+     * and answers true, so the use is not passed on as if the vise were plain.
+     */
+    boolean wantsCore(ServerPlayer player, ItemStack stack) {
+        if (!starforge || lit() || clamped.isEmpty() || !laid.isEmpty()) return false;
+        if (!StarforgeTransfer.canLay(clamped, stack) && !LineageTool.canLay(clamped, stack)) return false;
+        for (int i = 0; i < TinkersItems.ECHO_CORES; i++) {
+            if ((cores & 1 << i) == 0) {
+                Cue.want(player, worldPosition, new ItemStack(TinkersItems.echoCore(i)));
+                break;
+            }
+        }
+        return true;
     }
 
     /** Sets the Archon's Starforge Plate on this vise, upgrading it into a Starforge (#2987). */
@@ -102,8 +157,8 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
             return !Vise.fitters(stack).isEmpty();
         }
         return laid.isEmpty() && (GunWear.mends(clamped, stack)
-                || (starforge && StarforgeTransfer.canLay(clamped, stack))
-                || (starforge && LineageTool.canLay(clamped, stack))
+                || (lit() && StarforgeTransfer.canLay(clamped, stack))
+                || (lit() && LineageTool.canLay(clamped, stack))
                 || Vise.fitter(clamped, stack).isPresent());
     }
 
@@ -144,7 +199,7 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
             sync();
             return true;
         }
-        if (starforge && LineageTool.canLay(clamped, laid)) {   // the Starforge's second verb: wake a Lineage (#1175)
+        if (lit() && LineageTool.canLay(clamped, laid)) {   // the Starforge's second verb: wake a Lineage (#1175)
             Beats.beat(player, WorkBeat.STRIKE, "smithy");
             clamped = LineageTool.wake(clamped);
             laid = ItemStack.EMPTY;   // the Echo Glass is spent
@@ -155,7 +210,7 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
             sync();
             return true;
         }
-        if (starforge && StarforgeTransfer.canLay(clamped, laid)) {   // Act 11 Starforge transfer (#2987)
+        if (lit() && StarforgeTransfer.canLay(clamped, laid)) {   // Act 11 Starforge transfer (#2987)
             StarforgeTransfer.Outcome pre = StarforgeTransfer.check(clamped, laid);
             if (pre.ok()) {
                 StarforgeTransfer.Outcome done = StarforgeTransfer.transfer(clamped, laid, player);
@@ -265,6 +320,10 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
             out.add(new ItemStack(TinkersItems.STARFORGE_PLATE.get()));
             starforge = false;
         }
+        for (int i = 0; i < TinkersItems.ECHO_CORES; i++) {
+            if ((cores & 1 << i) != 0) out.add(new ItemStack(TinkersItems.echoCore(i)));
+        }
+        cores = 0;
         out.removeIf(ItemStack::isEmpty);
         clamped = ItemStack.EMPTY;
         laid = ItemStack.EMPTY;
@@ -290,6 +349,9 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
         if (starforge) {
             tag.putBoolean("Starforge", true);
         }
+        if (cores != 0) {
+            tag.putInt("EchoCores", cores);
+        }
     }
 
     @Override
@@ -298,6 +360,7 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
         clamped = ItemStack.parseOptional(registries, tag.getCompound("Clamped"));
         laid = ItemStack.parseOptional(registries, tag.getCompound("Laid"));
         starforge = tag.getBoolean("Starforge");
+        cores = tag.getInt("EchoCores") & (1 << TinkersItems.ECHO_CORES) - 1;
     }
 
     @Override

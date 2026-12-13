@@ -37,6 +37,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * grate (see-through, waterloggable), bars, chain, door and trapdoor (opened by hand, as copper's are) and lantern.
  * A cut block is {@code exile_core:cut_<metal>}; the rest are {@code exile_core:<metal>_<kind>}. The generator writes
  * each one's textures, models, blockstate, loot, tags, recipe, name, ledger row and manifest member.
+ *
+ * <p>A {@code raw_block} is the metal's raw form pressed nine to a block, {@code exile_core:raw_<metal>_block}, for a
+ * metal whose raw block no mod has: tin's, the Block of Cassiterite (the full ore set is kept; Ian, 2026-12-13, #3485).
  */
 public final class MetalFamily {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
@@ -62,7 +65,7 @@ public final class MetalFamily {
         row("cast_iron", "dust", "rod", "wire", "gear");
 
         decor("copper", "bricks", "pillar", "lantern");
-        decor("tin", "cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern");
+        decor("tin", "cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern", "raw_block");
         decor("zinc", "cut", "tiles", "pillar", "grate", "chain", "lantern");
         decor("lead", "cut", "bricks", "tiles", "pillar", "grate", "chain", "door", "trapdoor", "lantern");
         decor("silver", "cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern");
@@ -85,7 +88,8 @@ public final class MetalFamily {
 
     private static void decor(String metal, String... kinds) {
         for (String kind : kinds) {
-            String path = kind.equals("cut") ? "cut_" + metal : metal + "_" + kind;
+            String path = kind.equals("cut") ? "cut_" + metal
+                    : kind.equals("raw_block") ? "raw_" + metal + "_block" : metal + "_" + kind;
             DeferredBlock<Block> block = BLOCKS.register(path, () -> make(kind));
             DECOR.put(path, block);
             DECOR_ITEMS.put(path, ITEMS.register(path, () -> kind.equals("door")
@@ -110,6 +114,7 @@ public final class MetalFamily {
                     .isValidSpawn((s, l, at, e) -> false)) { };
             case "lantern" -> new LanternBlock(p.strength(3.5F).sound(SoundType.LANTERN).lightLevel(s -> 15)
                     .noOcclusion().pushReaction(PushReaction.DESTROY)) { };
+            case "raw_block" -> new Block(p.mapColor(MapColor.RAW_IRON).strength(5.0F, 6.0F).sound(SoundType.STONE));
             default -> new Block(p);   // cut, bricks, tiles
         };
     }

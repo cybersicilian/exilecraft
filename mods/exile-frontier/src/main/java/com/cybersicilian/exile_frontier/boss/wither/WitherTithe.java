@@ -66,7 +66,8 @@ public final class WitherTithe extends LayerFight {
     static final DustParticleOptions ASH = new DustParticleOptions(new Vector3f(0.25F, 0.22F, 0.2F), 1.4F);
     private static final ResourceLocation LOOT = ExileFrontier.id("entities/the_wither");
 
-    enum State { WAKING, FIGHT, HOMING, COLLECTION, PINNED, DIVE, GROUNDED }
+    /** RESTING: back on the dais after a wipe, whole and asleep, until someone walks into the court (Ian, 2026-12-13). */
+    enum State { WAKING, FIGHT, HOMING, COLLECTION, PINNED, DIVE, GROUNDED, RESTING }
 
     State state = State.WAKING;
     int stateTicks;
@@ -102,14 +103,19 @@ public final class WitherTithe extends LayerFight {
     public static WitherTithe begin(ServerLevel level, WitherBoss wither, BlockPos dais) {
         WitherTithe fight = new WitherTithe(wither.getUUID());
         fight.centre = dais.immutable();
-        boolean solid = Resonance.hollow(level.getServer());
-        BlockState grate = WitherRegistry.TITHE_GRATE.get().defaultBlockState().setValue(TitheGrateBlock.SOLID, solid);
-        for (BlockPos gate : TitheCourt.gates(dais)) {
-            if (level.isLoaded(gate) && level.getBlockState(gate).isAir()) fight.grates.place(level, gate, grate, Long.MAX_VALUE);
-        }
+        fight.shut(level);
         LayerFights.of(level).begin(fight);
         BossSound.play(level, Vec3.atCenterOf(dais), "boss.wither.waking", 3.0F, 1.0F);
         return fight;
+    }
+
+    /** The gates' grates go up: the court is shut for the fight. */
+    private void shut(ServerLevel level) {
+        boolean solid = Resonance.hollow(level.getServer());
+        BlockState grate = WitherRegistry.TITHE_GRATE.get().defaultBlockState().setValue(TitheGrateBlock.SOLID, solid);
+        for (BlockPos gate : TitheCourt.gates(centre)) {
+            if (level.isLoaded(gate) && level.getBlockState(gate).isAir()) grates.place(level, gate, grate, Long.MAX_VALUE);
+        }
     }
 
     private static void clearIf(ServerLevel level, BlockPos pos, Block block) {
@@ -173,7 +179,7 @@ public final class WitherTithe extends LayerFight {
     void go(State next, WitherBoss wither) {
         state = next;
         stateTicks = 0;
-        boolean ours = next != State.FIGHT && next != State.WAKING;
+        boolean ours = next != State.FIGHT && next != State.WAKING; // RESTING is ours too: it hangs still over the dais
         wither.setNoAi(ours);
         if (ours) {
             wither.setTarget(null);
@@ -205,6 +211,10 @@ public final class WitherTithe extends LayerFight {
         }
         placed.tick(level);
         if (age % 10 == 0) posts(level, now);
+        if (state == State.RESTING) {
+            rest(level, wither, in);
+            return;
+        }
         if (age % 20 == 0) grates(level, wither);
         switch (state) {
             case WAKING -> {
@@ -230,6 +240,7 @@ public final class WitherTithe extends LayerFight {
                     go(State.FIGHT, wither);
                 }
             }
+            case RESTING -> { } // handled above
         }
         if (state != State.WAKING && state != State.HOMING) brands(level, wither, now, in);
         attacks.always(level, wither, now, in);
@@ -523,11 +534,70 @@ public final class WitherTithe extends LayerFight {
         placed.undo(level, pos);
     }
 
+    /**
+     * A wipe (the court empty for {@link #resetAfter} ticks) returns the Wither to the dais (Ian, 2026-12-13, #2293):
+     * the skulls are not lost and no frame is raised again. Everything the fight laid goes, the gates open, the posts
+     * relight, and it hangs over the dais healed, asleep and out of reach until someone walks back into the court.
+     */
     @Override
     protected void emptied(ServerLevel level, Mob mob) {
-        // The skulls are lost: the frame must be raised again.
-        mob.discard();
-        LayerFights.of(level).end(level, boss);
+        if (state == State.RESTING || !(mob instanceof WitherBoss wither)) return;
+        long now = level.getGameTime();
+        dropBlows();
+        clearBrands(now);
+        attacks.cancel(level);
+        placed.undoAll(level);
+        grates.undoAll(level);
+        fires.undoAll(level);
+        heldLast.clear();
+        markedLast.clear();
+        noHeal.clear();
+        step.clear();
+        lastAt.clear();
+        for (int i = 0; i < 4; i++) {
+            postDark[i] = 0;
+            chained[i] = false;
+        }
+        posts(level, now);
+        phase = 1;
+        branded = false;
+        needed = 0;
+        pin = 0;
+        wokeAt = Long.MIN_VALUE;
+        wither.setInvulnerableTicks(0);
+        wither.setHealth(wither.getMaxHealth());
+        wither.setPos(restAt());
+        go(State.RESTING, wither);
+        BossSound.play(level, Vec3.atCenterOf(centre), "boss.wither.waking", 2.0F, 0.6F);
+    }
+
+    /** Where it waits after a wipe: over the dais, where the frame stood. */
+    Vec3 restAt() {
+        return centreVec().add(0, 1.0, 0);
+    }
+
+    /** Asleep on the dais: held still and whole, until a living player stands inside the court's walls again. */
+    private void rest(ServerLevel level, WitherBoss wither, List<ServerPlayer> in) {
+        wither.setPos(restAt());
+        wither.setDeltaMovement(Vec3.ZERO);
+        if (wither.getHealth() < wither.getMaxHealth()) wither.setHealth(wither.getMaxHealth());
+        if (age % 40 == 0) {
+            level.sendParticles(ParticleTypes.SOUL, wither.getX(), wither.getY() + 1.5, wither.getZ(), 3, 0.6, 0.8, 0.6, 0.01);
+        }
+        for (ServerPlayer p : in) {
+            if (flat(p.position()) > (double) TitheCourt.WALL * TitheCourt.WALL) continue;
+            // It wakes as it first did: vanilla's charge-up, the blast, then the fight from the top.
+            shut(level);
+            wither.makeInvulnerable();
+            go(State.WAKING, wither);
+            BossSound.play(level, Vec3.atCenterOf(centre), "boss.wither.waking", 3.0F, 1.0F);
+            return;
+        }
+    }
+
+    @Override
+    protected boolean ownBar() {
+        return state != State.RESTING; // asleep on the dais it shows no bar
     }
 
     @Override
@@ -538,7 +608,7 @@ public final class WitherTithe extends LayerFight {
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, mob.getX(), mob.getY() + 1.5, mob.getZ(), 6, 0.5, 0.5, 0.5, 0.02);
             return 0.0F;
         }
-        if (state == State.WAKING || state == State.COLLECTION || state == State.HOMING) return 0.0F;
+        if (state == State.WAKING || state == State.COLLECTION || state == State.HOMING || state == State.RESTING) return 0.0F;
         float out = amount;
         if (state == State.PINNED) out *= 2.0F;
         else if (phase >= 2 && (source.is(DamageTypeTags.IS_PROJECTILE) || state == State.GROUNDED)) out *= 1.5F;

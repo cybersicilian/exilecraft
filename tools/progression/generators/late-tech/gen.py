@@ -711,7 +711,7 @@ for i in cids:
 for (it, nm, act, ch, gate, rb, notes, sk) in [
     ("mob:celestech:combat_drone", "Combat drone", 9, "keep", "Summoning 65; the drone hangar", "", "A sentry you build and command: Summoning, only while commanded.", "summoning"),
     ("mob:celestech:drone_bolt", "Drone bolt", 9, "keep", "Fired by drones", "", "Projectile.", ""),
-    ("mob:celestech:stellar_alien", "Stellar alien", 9, "hook", "Arrives with star matter", "Exile Core level band 750-850", "Where it spawns is code-side; its level band and drops must match Act 9.", ""),
+    ("mob:celestech:stellar_alien", "Stellar alien", 9, "keep", "Arrives once, the first time you carry star matter", "", "Nothing in CelesTech spawns it, so Exile Compat brings one to each player the first time they carry star matter (#exile_compat:star_matter; celestech/StellarArrival), once and kept through death (Ian 2026-12-13, #1766). Its spawn egg stays hidden.", ""),
     ("mechanic:celestech:star_power", "Star power", 9, "keep", "Star radar, cannon and star generators", "", "The pack's fusion (materials). Stars wear out (vidaAstros stays true).", "engineering"),
     ("mechanic:celestech:asteroid_mining", "Asteroid mining missions", 8, "hook", "Rocket shipyard and launch platform", "asteroid loot tables in the fork", "Returns only what maps don't drop; the Act 8 source of End and asteroid ores.", "engineering"),
     ("mechanic:celestech:implants", "Implants", 9, "hook", "Implant table, surgery chair", "Exile Core stats, body parts, Curios slots", "The one implant system (audit).", "engineering"),
@@ -719,7 +719,7 @@ for (it, nm, act, ch, gate, rb, notes, sk) in [
     ("mechanic:celestech:multiblock_costs", "Hologram multiblocks", 8, "hook", "Structure assembler (now platinum)", "Act-material build costs", "What each multiblock consumes is in code: the fork checks the costs use Act 8-9 materials.", "engineering"),
     ("mechanic:celestech:tags", "CelesTech c: tags", 8, "hook", "none", "materials family tags", "0.1.10's tag files name old Spanish ids (lingote_niquel, mena_ilmenita): every celestech c: tag is empty in game.", ""),
 ]:
-    row(C, it, act, gate, ch, nm, it.split(":")[0], skill=sk, level=LV.get(act, "") if sk else "", mechanism="fork" if ch == "hook" else "datapack" if ch == "cut" else "none",
+    row(C, it, act, gate, ch, nm, it.split(":")[0], skill=sk, level=LV.get(act, "") if sk else "", mechanism="core-hook" if it == "mob:celestech:stellar_alien" else "fork" if ch == "hook" else "datapack" if ch == "cut" else "none",
         replaced_by=rb, notes=notes)
 
 # CelesTech recipes

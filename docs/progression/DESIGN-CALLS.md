@@ -11893,6 +11893,9 @@ counterplay or arena contradicts. Default applied: (b). Ian can overrule any row
 
 ## Bestiary pages for creatures nothing spawns (2026-12-09, agent defaults, #1766)
 
+**Added by Ian's overrule of 2026-12-13:** the stellar alien, which that sweep left as a page nothing could fill, now
+has an arrival (see "Ian's overrules of 2026-12-13: the stellar alien arrives" at the end).
+
 Read from the jars (Goety 3.2.3, Goety Delight, Alex's Mobs 2.3.0) and our configs and data:
 
 1. **Removed: six pages nobody can fill.** Goety's preacher, ripper and trampler come only from Goety raids and
@@ -12056,6 +12059,8 @@ Its 26 decisions are recorded in [docs/annal.md](../annal.md) § Decision regist
    wait for his word (AGENTS.md, Monolith § 2).
 
 All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U0 (#3164) is first.
+**Ian accepted the kernel's K1 to K8 on 2026-12-13** (see "Ian's overrules of 2026-12-13: Annal's laws K1 to K8 are
+accepted" at the end).
 
 ## Crime perks that waited on Legends (2026-12-10, agent defaults, #1553)
 
@@ -13742,7 +13747,8 @@ recorded here. Nothing was compiled or booted.
 16. **An unformed RBMK still SCRAMs (#2777).** The fail-safe stays: breaking a shield block unforms the reactor and
     drops the rods. The danger is in running it badly (heat, xenon, the lid), not in a wall knocked out by accident.
 17. **Thorium is kept (#2782).** Ian's 2026-12-08 card kept Nuclear Science's wet bench with thorium leached to
-    thorianite, and the Chemist's lab reduces it to the ingot (#3360). Beryllium (isolated from beryl at Act 8) and
+    thorianite, and the Chemist's lab reduces it to the ingot (#3360). _Its source is answered by Ian, 2026-12-13:
+    both a byproduct and monazite ore; see § "Thorium comes two ways" further down._ Beryllium (isolated from beryl at Act 8) and
     zirconium (from zircon at Act 8, as rod cladding) keep the issue's defaults; their recipes are still to write.
 18. **Glass stays the glassblower's daily figure (#2807).** § Workshop fittings already says so; no glass station or
     ladder is built for one trade.
@@ -14006,6 +14012,9 @@ Built and tested in `libs/annal` (`cargo test`, 168 passed); no game code. Defau
    no (a later row could reverse either). This was a bug against the stated law, found writing draft law M7.
 
 ## Formed machines get cuboid models from their own patterns (#2550, 2026-12-13; agent defaults, Ian may overrule)
+
+_Overruled by Ian, 2026-12-13: redo the formed machines now in Blender. The cuboid models below stand only until each
+machine is sculpted; see § "The formed machines are redone in Blender" further down._
 
 Every formed machine had to stop drawing its frame blocks back (#2550, #2596, #2628, #2634, #2693, #2727, #3118,
 #3210, #2632, #2773). The look kit's pipeline is a ChatGPT concept sculpted in Blender per machine; nobody could draw
@@ -14940,7 +14949,9 @@ open, the code takes these readings:
   ghost of the dais (`Cue.want` needs a shape we have not drawn).
 - **A second mixin turns off vanilla's arrow armour** (`WitherBoss.isPowered`, server side) while the layer runs, so
   the cracked cage is a weak point for range all phase two, as planned. The shimmer the client draws stays.
-- **A wipe loses the skulls:** the court empty for 600 ticks discards the Wither; the frame is raised again.
+- **Overruled by Ian, 2026-12-13 (#3485): a wipe returns the Wither to the dais; see "Ian's overrules of
+  2026-12-13: bosses and their drops".** The default was: a wipe loses the skulls: the court empty for 600 ticks
+  discards the Wither; the frame is raised again.
 - **Phase one's plain ash volley is the Wither's own skulls** (vanilla's, as W:R tunes them). The layer fires its own
   ash skulls only in the Collection, the leading volley and from Dissonant's severed heads.
 - **The severed heads are `LayerShot` bodies** shot down in eight hits each, not mobs with 6% of its health.
@@ -15109,7 +15120,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   layer shows no second health bar (only the Haul bar).
 - **No call into YUNG's Better End Island** (its jar is not on the build machine). Pillars are read from vanilla's
   `SpikeFeature.getSpikesForLevel`; if that mod moves them, the Sky Breaks topples the wrong columns: a play check.
-- **A Seal winch is one block** on a 3×3 obsidian foot, stood 38 blocks out on the four compass points at the wake,
+- **Overruled by Ian, 2026-12-13 (#3485): the winch is 3×3×3 with a Create shaft input; see "Ian's overrules of
+  2026-12-13: bosses and their drops".** The default was: a Seal winch is one block on a 3×3 obsidian foot, stood 38 blocks out on the four compass points at the wake,
   not a 3×3×3 machine at a pillar's foot. An empty hand fires its harpoon; holding use on it is the crank (a hand
   counts for eight ticks after its last use; two hands a winch). **Create drives are not wired** (Frontier has no
   Create dependency).
@@ -15393,8 +15405,10 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 
 ## Kaplan's fight, the rest (#1942, 2026-12-13; agent defaults, Ian may overrule)
 
-- **The Dissonant Kiln is left out.** Real fire would burn the oak Span, so a burning bay needs its own show and its
-  own way to be put out; that and the Smoulder modifier it drops wait for Ian. Dissonant still runs the Summons
+- **Overruled by Ian, 2026-12-13 (#3485): the Kiln is built with real fire and the Span is fireproof during the
+  fight; see "Ian's overrules of 2026-12-13: bosses and their drops".** The default was: the Dissonant Kiln is left
+  out. Real fire would burn the oak Span, so a burning bay needs its own show and its own way to be put out; that
+  and the Smoulder modifier it drops wait for Ian. Dissonant still runs the Summons
   every 1200 ticks.
 - **The Hand's, the Clamp's and the arena's tells don't hold his facing.** A `FrontierBoss` windup freezes his yaw, so
   only the Axe uses one; the others run on `KaplanTells`.
@@ -15437,6 +15451,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   and each person's home. It sends those as a town's `census` and a person's `home` with every push.
 - **Arrivals stay the game's.** A newcomer needs a body, a name and (for a specialist) a condition only the game can
   read, so a database day brings nobody new; the game's `Settlement.grow` runs as before.
+- **Overruled by Ian, 2026-12-13: the database may move people Legends knows too.** The next entry was the agent
+  default; see "Ian's overrules of 2026-12-13: the database moves Legends' folk too" at the end.
 - **Anyone Legends knows stays.** The game's clock already leaves the unhappiest to Legends, who has them walk out in
   their own time. The database is told the same (`Migration.known`), so its mood migration moves only folk Legends does
   not answer for; a grown child with no bedroom of their own moves either way, as in the game.
@@ -15487,7 +15503,8 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 **The Escapement.**
 
-- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the keyhole is the Great Dial's alone.** The default was: the keyhole is a block in the
+  Stillwork's hall floor, where the hall's copper column stood, since the Great
   Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
   clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
 - **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
@@ -15512,13 +15529,15 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 - **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
   half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
-- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the pools are built into the Spire Forest only.** The default was: the pools are dug by the
+  wheel and put back, as the wheel's spires are, so the fight works on any floor. A cell
   that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
 - **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
   Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
   wheel goes up, so it must be laid before the call.
 - **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
-- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the band costs more.** The default was: the Grounding band is two Fulgurium ingots and a
+  chain for one upgrade slot, one level. It also counts as
   grounding against the Strikefields' sky strikes.
 - **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
   health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
@@ -15546,7 +15565,8 @@ never in a slice. None of them is in the issue's lines.
 - **Both are Act 7 Engineering 46** at the engineering bench, made of Cyberspace's carbon and core on AE2's cell
   housing, 16k component, wireless receivers and fluix cable.
 - **Left for Ian**: whether Spatial IO at Act 9 is replaced by moving a build into Cyberspace (needs the Cyberspace
-  mod's plot layout, not on this machine).
+  mod's plot layout, not on this machine). _Answered by Ian, 2026-12-13: yes; see § "Spatial IO is replaced by moving a build
+  into Cyberspace" further down._
 
 ## The arrival in the Dark Realm, the Starwatch charts and the Echoes' drops (#3454, 2026-12-13; agent defaults, Ian may overrule)
 
@@ -15567,8 +15587,9 @@ never in a slice. None of them is in the issue's lines.
   there to its Echo's shard 200 blocks out (west, north, east), and sneaking at a shard's well carries a player
   back. The chart is spent when the Echo rises; an Echo left alive rests at its well, so nothing is returned.
 - **The Star Tomb's chart page** is a written book in the chamber's chest (lore; it opens nothing).
-- **The Echoes drop Echo glass (3, then 2)**, the Starforge's fuel, which is the Afterlight's material; no Echo
-  Core, since the Archon's plate makes the Starforge. Their three Dissonant crystals are Afterimage, Close Order
+- **Overruled in part by Ian, 2026-12-13 (#3485): there is an Echo Core; see "Ian's overrules of 2026-12-13:
+  bosses and their drops". Echo glass stays.** The default was: the Echoes drop Echo glass (3, then 2), the
+  Starforge's fuel, which is the Afterlight's material; no Echo Core, since the Archon's plate makes the Starforge. Their three Dissonant crystals are Afterimage, Close Order
   and Thrown Voice. Their trophy tables were keyed to loot tables that did not exist (`entities/echo_fall`); they
   now key to the entities' own (`remembered_fall`, `broken_chord`, `first_voice`).
 - **A set Echo is one large fixed star,** drawn by the mod in the Dark Realm and in the overworld's night; shader
@@ -15580,7 +15601,8 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 **The Escapement.**
 
-- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the keyhole is the Great Dial's alone.** The default was: the keyhole is a block in the
+  Stillwork's hall floor, where the hall's copper column stood, since the Great
   Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
   clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
 - **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
@@ -15605,13 +15627,15 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 - **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
   half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
-- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the pools are built into the Spire Forest only.** The default was: the pools are dug by the
+  wheel and put back, as the wheel's spires are, so the fight works on any floor. A cell
   that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
 - **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
   Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
   wheel goes up, so it must be laid before the call.
 - **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
-- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the band costs more.** The default was: the Grounding band is two Fulgurium ingots and a
+  chain for one upgrade slot, one level. It also counts as
   grounding against the Strikefields' sky strikes.
 - **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
   health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
@@ -15659,6 +15683,9 @@ never in a slice. None of them is in the issue's lines.
   (the steward counts it), unless the holder has Cooked Books. Tribute between realms is left alone.
 
 ## Metal family, the decor set and the cut members (#1826, 2026-12-13; agent defaults, Ian may overrule)
+
+_Overruled in part by Ian, 2026-12-13: the full ore set is kept and silver ore is in the ore table. The first two
+points below (silver's and tin's cut members) no longer hold; see § "The full ore set" further down._
 
 - **Silver has no ore, deepslate ore, raw or raw block.** Silver is not in the ore table (`datapacks/exile-ores`), so
   it is not mined in the overworld; the four members are cut in the manifest. Superb Warfare's silver ore stays hidden.
@@ -16295,6 +16322,62 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   `entity.exile_frontier.hand.<kind>`), which the boss bar and death lines read. The jar's tag
   (`integrated_aether.keeper_of_*`), our class names, fight kinds, sound ids and loot table ids keep "keeper": no
   player reads them, and renaming saved kinds would orphan a fight in progress.
+- **The Escapement's keyhole is the Great Dial's alone** (#3453). The Dial stands now (#3459, `reach/StillworkDial`)
+  with the keyhole at its hub, so the first court no longer holds one (`ReachHalls.buildStillworkHall`), and the
+  Winding Key turns only in the Dial's own arbor (`StillworkDial.arbor`: the world's dial is built, the keyhole sits
+  in the hub's half-step on the Tensium dais). A keyhole anywhere else refuses the key and spends nothing.
+- **The Arc Tyrant's pools are the Spire Forest's, not the wheel's** (#3453). The wheel no longer digs and refills a
+  floor: `boss/tyrant/SpireForestPools` floods the same cells once into the Strikefields hall's floor, which is the
+  Spire Forest's floor (the Master Switch stands on its plinth), and they stay. Agent defaults inside the answer: the
+  hall is the Spire Forest until a larger one is built (the wheel still stands at ring 12); the Lineman's alcove is
+  kept dry; a Tyrant called anywhere else (the command) fights on a dry wheel, where Live Water finds nothing.
+- **The Grounding band is four Fulgurium ingots and a chain** (#3453), not two: twice the Fulgurium, and five inputs
+  means the Tinker's Anvil, not the station. Still one upgrade slot, one level.
+- **A Tithe Court wipe returns the Wither to the dais** (#2293); the court stays a standalone Nether structure, as
+  built. With the court empty for 600 ticks, `WitherTithe.emptied` no longer discards it: brands, placed blocks,
+  furrow fires and grates go, the posts relight, and the Wither hangs over the dais at full health in a new
+  `RESTING` state (no AI, no bar, no damage taken). Agent defaults inside the answer: it wakes when a living player
+  stands inside the court's walls, with vanilla's own charge-up and blast, and the fight starts again from phase
+  one; a second empty spell changes nothing; it never despawns while resting (it is persistent, as any Wither).
+  It still stays out of `#exile_core:boss_fights` (#2078's respawn waits), which is unchanged.
+- **There is an Echo Core** (#3454), as the Echoes' plan drew it: one from each Echo on its first kill in a world,
+  25% after, and the Starforge takes all three. Agent defaults inside the answer: they are three items, one per
+  Echo (`exile_tinkers:echo_core_fall`, `echo_core_chord`, `echo_core_voice`), so "one from each" cannot be met by
+  farming one Echo; they are set into the vise after the Archon's Starforge Plate, and the Starforge does nothing
+  (no transfer, no Lineage) until all three are in (`ViseBlockEntity.lit`); a Starforge short of a core shows the
+  one it wants. Echo glass stays the fuel. The plate still drops one a fighter, so a second Starforge costs a
+  second set of cores, which is the plan's "25% (a second Starforge)". Sprites are Echo Glass's until drawn.
+- **The Dissonant Kiln uses real fire, and the Span is fireproof during the fight** (#1942), which unblocks the
+  Smoulder drop. Agent defaults inside the answer: in Dissonant and Hollow, from phase 4, the bay a foot comes down
+  on catches (six fire blocks on its deck, `KaplanKiln`); a burning bay loses a key every 200 ticks, never the
+  King's Bay while it is pinned hard for the Last Fall; breaking every fire on the bay puts it out, and the char
+  rule lets a fire block be broken. Fireproof means that while his fight is on no fire block on the fight floor
+  ticks (`FireBlockMixin`), so no fire there spreads, burns timber or burns out, the Kiln's or a player's; a reset or
+  his death puts the Kiln's fires out. If the mixin is ever missing the Kiln sees it within 60 ticks and stays dark
+  rather than burn the keep. Peggers hammer burnt keys back as they do pulled ones.
+- **Smoulder** (`exile_tinkers:smoulder`, melee weapons, one upgrade slot, from its crystal): a hit on a burning
+  target stacks, stacks fade 5 s after the last hit, and at five the target's fire can't be put out for 5 s (water
+  and rain are undone each tick and the burn is dealt all the same). It lights nothing itself. Kaplan pays the
+  crystal on the first Dissonant or Hollow kill in a world and one time in five after; his death now sets
+  `boss/kaplan/dissonant`.
+- **The Seal winch is 3×3×3 with a Create shaft input** (#2295). Agent defaults inside the answer: it is built of
+  the one `seal_winch` block in four looks (`part`: frame, drum, crank, launcher), 27 blocks on the old 3×3 obsidian
+  foot, the crank toward the portal; a hand on any of its blocks fires the harpoon or turns the crank, as the one
+  block did. The shaft stands against the middle of the back face with its axis into it; at 128 RPM or more it is
+  one of the winch's two hands (never a third), and a Thrash throws its clutch for 100 ticks, during which the winch
+  counts as let go. The speed is read through Exile Core's `KineticSpeed`, so Frontier takes no Create dependency
+  and the drive is simply absent without Create. The shaft draws no stress. A winch from before (one block) is
+  rebuilt in place at the next wake. The four looks are vanilla stand-ins until the winch's model is drawn.
+- **Every boss reward of ours pays in bead items, not by worth** (#3455; Ian, 2026-12-13, asked whether the answer
+  reached past the Warden, Wither and Dragon: "Yep, we ditched coins. We're on beads"). The eighteen Frontier boss
+  tables that still paid through `exile_commons:coins` (Kaplan, the Archon, the three Echoes, the Concord Engine,
+  the Crane Foreman, the Iron Harrier, the Sapper Leviathan, the Hundredcar, the Selenarch, the Gleam Consort, the
+  Dread Lich and Queen, the Mossback Engine, the Splinter Matriarch, the Thrummother, the Ooze Regent) name their
+  beads again. Agent default: each amount is kept, paid as the largest bead that divides it (4 to 8 million is 4
+  to 8 diamond beads; 900 to 1,800 is 9 to 18 topaz; the Thrummother's repeat 60 stays 60 garnets), so nothing was
+  retuned. `coin_worth.py` reads the boss rows of `bosses.csv` (our mods' mobs, plus the Echoes) and its `--check`
+  fails on any of them paying by worth. Not changed, for Ian or the loot lane: other mods' boss tables in the
+  datapack (generated; they pay by worth), mob drops and chests.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 
@@ -16372,3 +16455,184 @@ compiled. The limits below are agent defaults inside his answer.
   **the landmark sets**, which already stand on the history's own sites (`HistorySeats`); reading them into the
   survey the history is made from would turn in a circle.
 
+## Ian's overrules of 2026-12-13: the Prehistory is cut, its structures stand as ruins (#2531, tracked on #3485)
+
+Ian, on the dashboard's Your calls: Prehistory: keep the seven structures as ruins and cut the dimension. The sweep's
+recommended default had been to cut all of it; nothing was built for either. Built now, not compiled.
+
+- **The dimension is closed, not removed:** a `closed` dimension lock in Exile Core, as for Iron's pocket dimension.
+  The Time Machine and the Prehistoric Coin are cut (ledger, `ledger_cuts.json`, hidden tag).
+- **Seven places, eight ids.** `mayan_city` and `small_mayan_temple` are together the Mayan temple.
+- **A ruin is weathered in place, by tag** (`#exile_wilderness:stands_as_ruin`, `StandingRuins`), not by rewriting
+  Legacy's templates: fragile things mostly gone (3 in 4), worked timber rotted (about 1 in 5), masonry cracked,
+  mossed and vined. What holds something is never touched, so the lab's machines are salvage. Agent defaults.
+- **Ring floor: the Frontier** for all eight (Act 3, where the revival chain starts). Agent default.
+- **Not done here (jar needed):** thinning the sets on the ball, their chest loot, landmark names.
+
+
+## The full ore set: silver ore in the ore table, deepslate tin stone, a block of cassiterite (#1826, #3485; Ian, 2026-12-13)
+
+Ian's answer on the dashboard: "keep the full ore set and undo the cuts; add silver ore to the ore table". It overrules
+the six members cut in § "Metal family, the decor set and the cut members" (silver's ore, deepslate ore, raw and raw
+block; tin's deepslate ore and raw block). No member of the metal family is cut now (`metal_family.py` `CUTS` is empty).
+
+- **Silver ore is Immersive Engineering's** (`immersiveengineering:ore_silver`, `deepslate_ore_silver`, `raw_silver`,
+  `raw_block_silver`), uncut and unhidden: four mods in the pack carry a silver ore and none was placed, and IE's is
+  the one whose raw forms the ledger already named as the pack's tags. Agent default; the other three stay merged.
+- **Where it is** (`datapacks/tools/gen_ores.py`, agent defaults): Act 2, y -48 to 40, veins of 7, three tries a
+  chunk, with rich deposits in andesite and limestone country. Its top is below the surface samples' reach, so it
+  has no loose sample, like gold. The mineral is silver glance (acanthite, Ag2S), with a Lapidary page.
+- **Two roads to silver, on purpose.** The cupel hearth still parts silver from lead (#1125): galena hides silver, and
+  that is its page's point. The ore is the plain road; the cupel is the chemist's.
+- **Raw silver smelts or blasts to the pack's silver ingot** (`exile_core:smelting/silver_ingot_from_raw` and three
+  beside it), since the rules had removed IE's own. Nine raw silver press to IE's raw block in a heated basin.
+- **Tin's deepslate ore is Deepslate Tin Stone** (`exile_wilderness:deepslate_cassiterite_ore`): the tin row places it
+  where a vein runs below the stone, y -16 to 8. Same loot, its own item; drawn as deepslate under the tin overlay.
+- **Tin's raw block is the Block of Cassiterite** (`exile_core:raw_tin_block`): nine cassiterite dust pressed cold in
+  a basin, broken back by hand. Its texture is a stand-in drawn by rule.
+- **Left for the build session** (pack files, with a content index): `tools/progression/unload.py` (IE's four ids
+  leave `pack/config/exile_compat/unload.json`'s cut list; no namespace is enabled, so it is inert today),
+  `pressing.py` (IE's grid recipe for the raw block) and `build.py --write`.
+- Java not compiled (one block in `WildOres`, one in `MetalFamily`); nothing seen in game.
+
+## Ian's overrules of 2026-12-13: the database moves Legends' folk too (#2324, tracked on #3485)
+
+Ian, on the dashboard's Your calls: the database may move people Legends knows too. This overrules "anyone Legends
+knows stays" in "The town day on the economy's dawn" above. Not compiled.
+
+- **Legends holds nobody back.** It no longer sets `Migration.known`, so the game sends `stays: false` for everyone
+  and the database's mood migration picks among all of a town's adults who keep no role.
+- **The move is still told.** It is read back as a setting out (`FolkHooks.setsOut`): the letter on the Census Board
+  gives their reason, the Chronicle has its line, and their Folk record goes with them to the new town.
+- **The game's own clock is unchanged** for a town the database does not run: Legends is still asked first there, and
+  its folk walk out in their own time.
+- **The `stays` flag is kept** in the rules crate and the module for a mod that must hold someone; nothing sets it.
+
+## Ian's overrules of 2026-12-13: Annal's laws K1 to K8 are accepted (#3164, tracked on #3485)
+
+Ian, on the dashboard's Your calls: accept all Annal draft laws K1 to K8. The sweep had recommended accepting K2
+only (the one proven in Curve) and left all eight as drafts.
+
+- **K1 to K8 are accepted as written** in `libs/annal/laws/T1/LAWS.curve`: append-only, state is the fold, the hash
+  chain, injective encoding, exact share splitting, the torn tail, references point backward, same seed same bytes.
+  The file's head says so; changing one now needs his word.
+- **K9 to K16 and tiers 2 and 3 stay drafts.** His answer names K1 to K8 only.
+- **The receipt must be renewed on a machine with Curve** (`cd libs/annal/laws/T1 && curve PROOF.curve`):
+  `receipt.json` pins `LAWS.curve`'s hash, and the acceptance changed its head comment. No law or proof changed. The
+  receipt was not edited by hand.
+
+
+## Thorium comes two ways: a byproduct and monazite ore, scattered seldom (#2782, #3485; Ian, 2026-12-13)
+
+Ian, on the dashboard's Your calls: thorium comes both as a byproduct and from monazite ore, scattered seldom. This
+answers the question the sweep left open ("The ore road stays #2782", "Raw thorium's source to confirm") and overrules
+the cut of Electrodynamics' thorium ore. Not compiled, not booted; no jars on the building machine.
+
+- **Monazite is Electrodynamics' thorium ore** (`electrodynamics:orethorium`, `deepslateorethorium`), placed by the
+  ore pack (`gen_ores.py` SPECIAL row `monazite`, Act 8): pockets of 4, one chunk in six, y -40 to 24, in stone and
+  deepslate. No new block: the mod's ore, raw item and raw block are shown as Monazite, Deepslate Monazite, Monazite
+  Sand and Block of Monazite Sand by the `one_name` pack. Electrodynamics' own placement stays off in its config. The
+  four ids are unhidden and their ledger rows are worldgen and keep at Act 8, Mining 55; the rest of Electrodynamics
+  stays a hidden library.
+- **"Scattered seldom" is one chunk in six** (agent default): rarer than any other Overworld ore, so a player finds a
+  pocket now and then while prospecting for uranium, and the byproduct is the dependable road.
+- **The byproduct rides the uranium leach** (agent default): `exile_core:lab/radium_from_tailings` at the Chemist's
+  lab leaves one thorianite dust beside the radium. Pitchblende carries thorium, so the liquor that gives radium gives
+  thorianite too. No new recipe and no new station.
+- **Both roads meet at thorianite dust.** Monazite sand is leached in sulfuric acid at the radiochemist's wet bench
+  (Nuclear Science's own kept recipe) into thorianite; `exile_core:lab/thorium_reduction` makes the ingot from it.
+- **The cabinet and the assay know it**: mineral `monazite` (phosphate, honey-brown, resinous, streak white) with its
+  page, notes and makeup.
+- **To check with the jars**: the lang keys in `one_name/assets/electrodynamics/lang/en_us.json`
+  (`block.electrodynamics.orethorium` and the like), that the ore drops `electrodynamics:raworethorium`, and that
+  Nuclear Science's leach takes it (the ledger says "raw thorium leached in sulfuric acid").
+- **Still open on #2782**: beryllium's and zirconium's recipes (beryl and zircon at Act 8) are unwritten; they need
+  the content index for ChemLib's ids.
+
+## Ian's overrules of 2026-12-13: the stellar alien arrives (#1766, tracked on #3485)
+
+Ian, on the dashboard's Your calls: `celestech:stellar_alien` gets an arrival built; keep the page. CelesTech
+registers the alien and nothing spawns it, and its spawn egg is hidden, so its page could never be filled.
+
+- **Built:** Exile Compat's `celestech/StellarArrival`. The first time a player carries star matter
+  (`#exile_compat:star_matter`, CelesTech's thirteen `materia_estelar_*` items), one alien appears a few blocks in
+  front of them with a ring of starlight and a chime. No text on screen. It matches the page's own account ("Arrived
+  with the matter of stars") and the ledger row's old gate.
+- **The page stays** as written; its ledger row is now `keep, core-hook` (was `hook, fork`).
+
+Agent defaults inside his answer, each one his to change:
+
+1. **Once per player, for good.** The mark is kept through death, so a lost alien does not come back. The other
+   choice was one per star-matter craft, which makes a herd.
+2. **Carrying, not crafting, is the trigger,** so star matter got by trade or from a chest counts too.
+3. **It takes to the player it came for** if CelesTech's alien is a tameable animal. This was not checked against the
+   jar (none on the machine that wrote it); if it tames some other way the alien arrives untamed.
+4. **Anywhere,** not only in deep space: the page's habitat still names `rocketnautics:deep_space`.
+
+Not compiled and not booted.
+
+
+## Lead glass is built: the Act 7 lens block (#984, #3485; Ian, 2026-12-13)
+
+Ian, on the dashboard's Your calls: build lead glass (the Act 7 lens block). The glass slice (dd1ecbc0) had left it
+unbuilt for want of a registered item and a use. Not compiled, not booted.
+
+- **The block** is `exile_core:lead_glass` (`power/LaserOptics`), a plain see-through glass block that drops itself.
+  Verb: the lens. Its texture is a stand-in (sapphire glass re-coloured pale grey-green) until it is drawn.
+- **The recipe** is the glass batch with litharge in place of lime (agent default): four sand, potash or soda ash and
+  two litharge (`chemlib:lead_oxide_dust`) make four lead glass in a heated Create mixer. Litharge is an Act 2
+  material; the ledger row sets lead glass at Act 7, where its one use opens.
+- **Its use is the Beam Face's lens** (agent default): the Beam Face (Act 7, Engineering 46) takes a block of lead
+  glass where it took a glass pane, so the part that gathers a laser beam is made of the glass that bends light most.
+  The Lumen Lens (Act 9) keeps sapphire glass.
+- **It is not a beam window.** Sapphire glass stays the only glass in `#oritech:laser_passthrough`; a beam cuts lead
+  glass like any other. One verb each: sapphire lets a beam in, lead glass gathers it.
+- **No pane, no stained forms, no radiation shielding**: lead lining already shields, and the block has one job.
+- **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
+  source, so purple keeps its dye).
+
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; not built yet)
+
+Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
+in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
+kit's own pipeline is what he wants, now and not later.
+
+**Not built.** The sweep's machine has no Blender (no `blender` binary, no `bpy`), so nothing was sculpted. What the
+next session on a machine with Blender builds:
+
+- **Every definition with a `form` block gets a sculpt**: 68 definitions in `exile/multiblocks/` today, about thirty
+  machines once the sizes are counted as one (kiln, bloomery, greenhouse, grain silo, evaporation tower, field gantry
+  and RBMK come in sizes). The list is whatever `tools/multiblocks/look_check.py` reads.
+- **The pipeline is the look doc's** (`docs/multiblock-look-and-panels.md` § Part 1, "Pipeline"): a ChatGPT concept
+  per machine, modelled in Blender, exported as one baked JSON body, GeckoLib only for the moving parts, a texture
+  sheet fitted to 16 px a block in the machine's era (Hearth, Mill, Foundry, Star). The trip-hammer forge is first, as
+  the proof; then the rest by act.
+- **A sculpted machine leaves `tools/multiblocks/formed_models.py`**, so the tool stops writing its cuboid model. The
+  form block's keys (`body`, the signature part, `dress`, the control plate) and `FormLook` stay as they are: the
+  sculpt replaces model files, not the framework. A sized machine needs a body per size that still fits its frame.
+- **The cuboid models stay in the game until their sculpt lands**, so no machine goes back to drawing its frame.
+- **Each machine's loop and particles** (rule 7) are owed with its sculpt.
+- #2550 is reopened to carry this. The per-machine issues the cuboid pass closed (#2596, #2628, #2634, #2693, #2727,
+  #3118, #3210, #2632, #2773) name the machines.
+
+## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; not built yet)
+
+Ian, on the dashboard's Your calls: replace AE2's Spatial IO with moving a build into Cyberspace. This answers the
+item left for him in § "Cyberspace as AE2's store and network view".
+
+**Not built.** It needs the Cyberspace mod's plot layout (how it places each player's plot in its dimension) and
+AE2's spatial classes, and neither jar is on the sweep's machine. What the next session with the jars builds:
+
+- **AE2's spatial dimension goes.** `dimension:ae2:spatial_storage` is cut with `replaced_by` Cyberspace, and nothing
+  sends a build there. Cyberspace stays the pack's one pocket world (rule 1).
+- **The verb is kept, at Act 9**: a build is taken out of the world and set down again. The Spatial IO Port's ledger
+  row (`storage.csv`: `ae2:spatial_io_port`, Act 9, Engineering 65, grand assembly table, prometheum) and the spatial
+  pylons and cells keep their act and gate; what changes is where the captured blocks stand. They are set down in the
+  owner's Cyberspace, beside the Cyberspace Store's floor, at full size, and can be walked through by jacking in.
+- **Swapping back works as Spatial IO's does**: the port trades the pylons' volume in the world for the cell's volume
+  in Cyberspace.
+- **To settle when it is written** (agent defaults to take, not questions): where on the plot captures stand so they
+  never meet the store's floor or each other (one bay a cell, sized by the cell); whose Cyberspace a cell belongs to
+  (its first user's, as the store's does); what happens to a player standing in a volume that is swapped out.
+- **The spine already names it**: step `spatial` ("A room in a cell", `above_the_sky/spatial`) and the steps that
+  need it stay; the node's text should say the room stands in Cyberspace once this is built.

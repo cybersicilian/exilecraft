@@ -178,3 +178,26 @@ off the Reckoning Board, as side bosses do.
 1. **Ask Revival's authors** for permission to ship a trimmed 1.21.1 port of their art. A yes would let Revival
    replace Legacy later, with its 66 animated animals. Default: no ask; Legacy stays.
 2. **Anu's epithet:** *Exhumed Pharaoh* is the default. Epithets are often Ian's pick.
+
+### The Prehistory dimension and Legacy's structures (Ian, 2026-12-13, #2531)
+
+Found while reading the 1.4.9 source, not in this plan: Legacy has a **Prehistory dimension**
+(`fossilslegacy:prehistory`, reached by a Time Machine fed a Prehistoric Coin) and overworld structures. Ian: **keep
+the seven structures as ruins and cut the dimension.** Built 2026-12-13, not compiled and not booted.
+
+- **The dimension is closed** by Exile Core's dimension lock (`exile/dimension_locks/fossils_prehistory.json`,
+  `closed`), so nothing carries a survival player there. The Time Machine and the Prehistoric Coin are cut in the
+  ledger (`fauna.csv`), in `ledger_cuts.json` and in the hidden tag. The revived animals live in the overworld.
+- **The structures stand as ruins.** Legacy registers eight ids for the seven places: `academy`, `lab`,
+  `weapon_shop`, `machu_picchu`, `mayan_city` and `small_mayan_temple` (the Mayan temple), `moai`, `totem_pole`.
+  All are in `#exile_wilderness:stands_as_ruin`: Exile Wilderness weathers a tagged structure as each chunk of it
+  is laid (`world/ruin/StandingRuins`, by `StandingRuinMixin` on `StructureStart.placeInChunk`): doors, glass, beds,
+  cloth and lights mostly gone, worked timber rotted through in places, masonry cracked, mossed and vined. Chests,
+  machines and anything else that holds something are left as set, so the lab's analyser and culture vat are
+  salvage. The tag works for any mod's structure.
+- **From the Frontier out** (`rings/structures.json`, all eight at `frontier`): the revival chain is Act 3, and the
+  lab holds its machines.
+- **Left for the Mac (needs the jar):** `tools/worldgen/structure_spread.py` to thin the eight sets on the ball; the
+  structures' chest loot through `structure_loot.py` (the weapon shop's holds the cut ancient gear); names for them
+  in `landmarks/adopted.json`.
+

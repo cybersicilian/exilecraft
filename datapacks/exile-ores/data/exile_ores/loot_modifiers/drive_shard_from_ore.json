@@ -41,7 +41,19 @@
         },
         {
           "condition": "neoforge:loot_table_id",
+          "loot_table_id": "exile_wilderness:blocks/deepslate_cassiterite_ore"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
           "loot_table_id": "exile_wilderness:blocks/echo_ore"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "immersiveengineering:blocks/deepslate_ore_silver"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "immersiveengineering:blocks/ore_silver"
         },
         {
           "condition": "neoforge:loot_table_id",
