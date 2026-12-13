@@ -51,7 +51,8 @@ public record LatitudeClimate(double weight, double equator, double pole, double
 
     /** The latitude's share of the temperature {@code r} blocks out: nothing on the home ground, {@link #weight} past its fade. */
     public double share(double r) {
-        if (r <= homeRadius) return 0;
+        // No home ground (radius 0) leaves no column out: the pole's own column, r = 0, is tinted like its neighbours.
+        if (homeRadius > 0 && r <= homeRadius) return 0;
         if (homeFade <= 0 || r >= homeRadius + homeFade) return weight;
         double t = (r - homeRadius) / homeFade;
         return weight * t * t * (3 - 2 * t);

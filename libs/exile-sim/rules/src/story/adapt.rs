@@ -234,6 +234,11 @@ fn swapped(q: &Questline, m: &BTreeMap<Ref, Ref>) -> Questline {
     let f = |r: &Ref| *m.get(r).unwrap_or(r);
     let o = |x: &Objective| Objective { target: f(&x.target), with: x.with.as_ref().map(f), ..x.clone() };
     let d = |x: &Deed| Deed { kind: x.kind, subject: f(&x.subject), object: x.object.as_ref().map(f) };
+    let e = |e: &Ending| Ending {
+        objectives: e.objectives.iter().map(o).collect(),
+        deeds: e.deeds.iter().map(d).collect(),
+        ..e.clone()
+    };
     Questline {
         cast: q.cast.iter().map(|c| Cast { role: c.role, reference: f(&c.reference) }).collect(),
         undertakings: q
@@ -241,23 +246,16 @@ fn swapped(q: &Questline, m: &BTreeMap<Ref, Ref>) -> Questline {
             .iter()
             .map(|u| Undertaking {
                 stages: u.stages.iter().map(|s| Stage { objectives: s.objectives.iter().map(o).collect() }).collect(),
+                choice: u.choice.iter().map(e).collect(),
                 ..u.clone()
             })
             .collect(),
-        endings: q
-            .endings
-            .iter()
-            .map(|e| Ending {
-                objectives: e.objectives.iter().map(o).collect(),
-                deeds: e.deeds.iter().map(d).collect(),
-                ..e.clone()
-            })
-            .collect(),
+        endings: q.endings.iter().map(e).collect(),
         ..q.clone()
     }
 }
 
-/// Drops the endings and stages that need someone dead (a witness to talk to, a claimant to escort).
+/// Drops the endings, choices and stages that need someone dead (a witness to talk to, a claimant to escort).
 fn drop_dead(q: Questline, w: &StoryWorld, dropped: &mut Vec<String>) -> Questline {
     let dead = |r: &Ref| r.as_person().is_some_and(|p| !w.alive(p));
     let needs_dead = |o: &Objective| dead(&o.target) || o.with.as_ref().is_some_and(dead);
@@ -282,8 +280,16 @@ fn drop_dead(q: Questline, w: &StoryWorld, dropped: &mut Vec<String>) -> Questli
         if stages.len() < u.stages.len() {
             note(&u.key);
         }
+        let mut choice = vec![];
+        for e in &u.choice {
+            if e.objectives.iter().any(needs_dead) {
+                note(&e.key);
+            } else {
+                choice.push(e.clone());
+            }
+        }
         if !stages.is_empty() {
-            undertakings.push(Undertaking { stages, ..u.clone() });
+            undertakings.push(Undertaking { stages, choice, ..u.clone() });
         }
     }
     dropped.extend(gone.iter().cloned());
