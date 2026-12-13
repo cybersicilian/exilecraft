@@ -16018,3 +16018,22 @@ blow, one breakable part that takes the verb away). Not compiled, not seen in pl
 - **Tax Evasion's bonus** lightens tolls only; tithes move inside the realm simulation and are not touched.
 - **Left as stand-ins**: Cash Only, Charitable Foundation, Yard Rules, Retainer, and the bounty-coin bonus.
 - Not compiled; the new GameTest (`WatchGameTest.aForgedPaperIsShownAtTheStop`) has not been run.
+
+## Sentries play a deck (#3398, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The sentry is Ars' basic, timer and enchanted spell turret**, by block id; no new block. The rotating turret keeps
+  Ars' own one-sentence cast (it aims itself in its own code) and takes no cards.
+- **Four slots, one card a cast, a second between casts, two seconds to recharge, full burn, no school**: a short
+  deck, under the six of the first wand. A school's sentry is any sentry holding that school's cards (#1831's rule).
+- **No menu**: a card used on the turret is laid at the end; sneak-use empty-handed takes the last one back, anywhere
+  (no Arcana bench needed, as the deck sits on a placed block). A written parchment used on a turret is now a card, so
+  Ars' own way of setting a turret's sentence is closed; a turret with no cards still casts a sentence it already had.
+- **It pays in Source after the cast**, 1 Source a Resonance, from jars within 10 blocks. An unpaid cast is owed and
+  the sentry stays silent until the jars pay it, so a sentry with no jar gets one cast per placement.
+- **Its circle is the Channeling of whoever laid its last card**, one over allowed, as in their hand.
+- **A found card's charges run down in a sentry** as on a wand: the sentry knows no words.
+- **Breaking it drops the cards**; an explosion or a piston loses them (the turret's own item does not carry a deck).
+  Unravelling is by card, since the sentry is a block and not a vessel item.
+- **It casts as one shared fake player**, "[Sentry]", so its kills and hits are nobody's.
+- Not compiled. `BasicSpellTurret.shootSpell(ServerLevel, BlockPos)` is from memory; the mixin is not required, so a
+  wrong name leaves Ars' cast in place and the GameTest `aSentryFiresAHolyCard` fails.

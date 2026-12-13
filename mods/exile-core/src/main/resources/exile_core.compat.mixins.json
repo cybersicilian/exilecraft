@@ -58,6 +58,7 @@
     "ars.ScribeActMixin",
     "ars.RitualActMixin",
     "ars.WixieNoBrewMixin",
+    "ars.SentryDeckMixin",
     "weathering.GrowthShapeMixin",
     "weathering.SkyTickRainMixin",
     "paraglider.StillFanWindMixin",

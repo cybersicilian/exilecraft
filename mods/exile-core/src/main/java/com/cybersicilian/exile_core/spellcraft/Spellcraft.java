@@ -55,6 +55,7 @@ public final class Spellcraft {
         FallenStars.init(modBus);
         com.cybersicilian.exile_core.spellcraft.deck.DeckItems.init(modBus);
         com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.init();
+        com.cybersicilian.exile_core.spellcraft.deck.Sentries.init(modBus);   // sentries play a deck (#3398)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> { e.addListener(GlyphSchools.INSTANCE); e.addListener(StainReactions.INSTANCE); });
         StainTicks.init();
         StainReaders.init();

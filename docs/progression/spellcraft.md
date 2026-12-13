@@ -269,6 +269,17 @@ Built (#2403): `exile_tinkers_wand` and `_staff` affix loot entries (all five wo
 | Sentry | A short deck | Ars' spell turret, reskinned: plays its deck on its own (the Magic tab's sentries) |
 | Construct core | One card | The construct casts it (the Magic tab: "the core decides what the construct does") |
 
+Built (#3398, not compiled): **sentries play a deck** (`spellcraft/deck/Sentries`, `compat/ars/ArsSentries`,
+`mixin/compat/ars/SentryDeckMixin`). Ars' basic, timer and enchanted spell turrets are the sentry; the rotating turret
+keeps Ars' own cast. Use a card on a turret to lay it at the end of its deck (four slots, one card a cast), sneak-use
+it with an empty hand to take the last card back; breaking it drops the cards. Each redstone pulse (or timer beat)
+plays the deck's next cast through the deck runtime, from the turret's mouth along its facing, so deck cards, logic
+cards, Iron's scrolls and Ars parchments all work, and a school's sentry is any sentry holding that school's cards. It
+waits a second between casts and two after the deck runs out. What a cast costs is taken in Source from jars within 10
+blocks, 1 Source a Resonance, after the cast; a sentry that could not pay stays silent (the dispenser's empty click)
+until the jars can. Its circle is the Channeling of whoever laid its last card. A turret with no cards casts as Ars
+has it.
+
 Built (#735, not compiled): **tomes hold cards as pages.** An Iron's spellbook is the tome; Iron's spells are its
 pages as before, and a card Iron's cannot hold (an Ars sentence card) takes a page too. Lay the tome on a cell of the
 Arcana bench, use the parchment on it to set it on the next free page, sneak-use with an empty hand to take the last
@@ -297,8 +308,9 @@ Tier I words are made at the scribe's table, as in Ars now. Everything above tha
   sneak-use one on the bench and it breaks; each card holding words you don't know yet, within your Arcana circle,
   is unravelled (Iron's spells to the learned list, Ars glyphs to the known-glyph list, through each mod's
   `CardSource.teach`), and every other card (deck and logic cards, known words, cards beyond the circle) comes back.
-  A vessel with nothing new to teach stays whole, so your own wand can't be broken by mistake. Sentries unravel the
-  same way once they are vessel items (not built yet); a loose Ars parchment does not unravel on its own.
+  A vessel with nothing new to teach stays whole, so your own wand can't be broken by mistake. A sentry is a block, not
+  a vessel item (#3398): break it and its cards drop, and each unravels as a loose card does; a loose Ars parchment
+  does not unravel on its own.
 - **Copying** (D&D's wizard): copy a found scroll into a tome page with charged ink. An Arcana roll decides it; a
   failed copy spends the ink and keeps the scroll.
 - **Friends**: write any card you know onto a scroll and hand it over. In a pack for friends, spells are something
