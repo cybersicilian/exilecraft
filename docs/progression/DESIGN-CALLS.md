@@ -15738,3 +15738,16 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **Only the angler sees the run**; others see the taut line (change 20). The rod does not bend: the Tinkers rod is a
   flat item model, and a bend needs a model of its own.
 - Not compiled and not seen in a client. If the ring reads badly in play, turn `worldCues` off to get the bar back.
+
+## Fitted implants show on the body as their own items (#2967, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The implant's item is its worn look**, at a fifth of an item's size just off the skin, until worn models are
+  drawn: an optic over an eye, a core on the chest, a servo down the outside of its limb; up to four a part
+  (`implant/client/ImplantWornLayer`). It is the belt holders' convention (`HolderBelt`).
+- **Armour hides them.** They sit under the armour layer, so a covered part shows nothing; an implant is in the body,
+  not on the kit.
+- **CelesTech's implants show too**, on the Core part their zone maps to; an arms or legs implant shows on both sides,
+  since CelesTech has one zone for the pair.
+- **The frame shows nothing** of its own: it is one more slot in every part, and what fills the slots shows.
+- **Everyone who sees you sees them** (`ImplantSync`, once a second on change), so a chromed player reads as one.
+- Not compiled and not seen in a client; the spots are set by the player model's numbers, not by eye.
