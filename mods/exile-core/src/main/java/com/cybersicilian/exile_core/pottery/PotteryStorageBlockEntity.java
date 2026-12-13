@@ -28,7 +28,19 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * nothing inside ages until the seal is broken ({@link Spoilage.Storage#SEALED}, whatever the room). A sealed jar
  * takes nothing in and gives nothing out, to hands or hoppers, until it is opened.
  */
-public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState {
+public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.part.Moves {
+    /** The jar's wax cap (#1842): a part that sets over the mouth while the jar is sealed. */
+    public static final int CAP = 0;
+    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
+
+    @Override
+    public com.cybersicilian.exile_core.part.PartState parts() { return parts; }
+
+    /** The block's own state says: sealed, the cap is on. */
+    @Override
+    public float want(int part) {
+        return getBlockState().hasProperty(PotteryStorageBlock.SEALED) && getBlockState().getValue(PotteryStorageBlock.SEALED) ? 1 : 0;
+    }
     /** How long a room reading stands before the crock scans again (ticks); hoppers pull often. */
     private static final long ROOM_REFRESH_TICKS = 1200;
     private Spoilage.Storage roomStorage = Spoilage.Storage.WARM;

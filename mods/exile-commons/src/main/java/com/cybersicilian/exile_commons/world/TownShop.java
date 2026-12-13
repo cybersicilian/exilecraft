@@ -108,6 +108,7 @@ public final class TownShop {
     /** Mod init (#2514): townsfolk answer for their shop counter (#2508) and post everyday errands (#2279). */
     public static void init() {
         CounterTrade.answer(new CounterParty());
+        TownHaggle.init();   // their prices can be talked down, by temper, custom and tongue (#2280)
         TownErrands.init();
     }
 
@@ -158,6 +159,7 @@ public final class TownShop {
             job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, markup, exact));
         }
         if (p.profession != null) professionWares(level, town.get(), p.profession, stall, markup, exact);   // the Scribe's words (#549)
+        TownShops.stock(level, town.get(), p, stall, markup, exact);   // the roster shop they keep: its line, imports, odd lots (#2281)
         check(level, town.get(), stall);
         return stall;
     }
@@ -174,6 +176,7 @@ public final class TownShop {
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job != null && (deals(s, job.product(), true) || job.inputs().keySet().stream().anyMatch(c -> deals(s, c)))) return true;
         if (ProfessionWares.of(p.profession).isPresent()) return true;   // a trade with its own stock (#549)
+        if (TownShops.shopOf(level, town, person).isPresent()) return true;   // one of the town's roster shops (#2281)
         ResourceLocation id = p.isSpecialist() ? ResourceLocation.tryParse(p.specialist) : null;
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
         return def != null && (def.goods().stream().anyMatch(c -> deals(s, c))
@@ -196,15 +199,28 @@ public final class TownShop {
                     .map(p -> p.relationship(Characters.id(player))).orElse(0))) {
                 return Optional.of(Component.translatable("exile_commons.talk.wont_trade"));
             }
+            Optional<SettlementData.Town> home = e.talkTown(level);
+            Optional<Townsperson> keeper = home.flatMap(t -> t.settlement.person(e.getUUID()));
+            if (home.isPresent() && !TownShops.open(level, home.get(), e.getUUID())) {
+                return Optional.of(TownShops.shut(level, home.get(), e.getUUID()));   // shop hours, by the town's sun (#2281)
+            }
             e.setTradingPlayer(player);
             if (e.getOffers().isEmpty()) {
                 e.setTradingPlayer(null);
-                // Why there is nothing: out of their goods, no coin to buy, no shop room of their own (2026-12-11).
-                return Optional.of(e.talkTown(level).flatMap(t -> t.settlement.person(e.getUUID())
-                                .map(p -> TownChatter.whyEmpty(t, p, e.getRandom())))
-                        .orElseGet(() -> Component.translatable("exile_commons.talk.sold_out")));
+                // Why there is nothing: out of their goods, no coin to buy, no shop room of their own (2026-12-11);
+                // a roster shop's keeper says when they expect more (#2281).
+                return Optional.of(keeper.map(p -> {
+                    net.minecraft.network.chat.MutableComponent why = TownChatter.whyEmpty(home.get(), p, e.getRandom()).copy();
+                    TownShops.expects(level, home.get(), p).ifPresent(more -> why.append(" ").append(more));
+                    return (Component) why;
+                }).orElseGet(() -> Component.translatable("exile_commons.talk.sold_out")));
             }
-            e.openTradingScreen(player, e.getDisplayName(), 1);
+            // The sign over the door, and a word from the keeper: what they are out of, else their patter (#2281).
+            e.openTradingScreen(player, keeper.map(p -> TownShops.sign(level, home.get(), p, e.getDisplayName()))
+                    .orElseGet(e::getDisplayName), 1);
+            keeper.ifPresent(p -> com.cybersicilian.exile_core.cue.Cue.say(e,
+                    TownShops.expects(level, home.get(), p).orElseGet(() -> TownShops.patter(p, e.getRandom()))));
+            TownHaggle.met(player, e);   // how their people trade, once (#2280)
             return Optional.empty();
         }
         if (!(keeper instanceof Mob body) || !ResidentBodies.isBody(body) || shunned(player)) return Optional.empty();
@@ -497,6 +513,13 @@ public final class TownShop {
         ShopLots.Coin pay = ShopLots.payout(lot.copper());
         return new MerchantOffer(new ItemCost(item, lot.units()), Optional.empty(),
                 new ItemStack(CommonsRegistries.coin(pay.kind()), pay.count()), 0, lot.uses(), 0, 0F);
+    }
+
+    /** {@code old} at a new price in coins (a haggled deal, #2280): the same goods, the same stock left. */
+    static MerchantOffer repriced(MerchantOffer old, long copper) {
+        List<ShopLots.Coin> coins = ShopLots.cost(copper, true);
+        Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
+        return new MerchantOffer(cost(coins.get(0)), second, old.getResult().copy(), old.getUses(), old.getMaxUses(), 0, 0F);
     }
 
     private static ItemCost cost(ShopLots.Coin coin) {

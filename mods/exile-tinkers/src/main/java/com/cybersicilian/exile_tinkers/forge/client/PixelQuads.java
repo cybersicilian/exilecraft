@@ -16,7 +16,8 @@ import org.joml.Vector3f;
  * finds that layer's front and back quads by sprite, reads their geometry, and replaces the layer with one front and
  * one back quad per kept pixel and a side wherever a kept pixel meets a gap. A layer with a front and no back (Mantle's
  * flat GUI quad) gets front pixels only. Tint, shade, light and colour are the
- * original quads', so it draws as before except where told.
+ * original quads', so it draws as before except where told. {@link #reshape} redraws a layer to another outline the same
+ * way (a forged part's profile, #2912).
  */
 final class PixelQuads {
     /** BLOCK vertex format: 8 ints per vertex; position 0-2, colour 3, uv 4-5, light 6. */
@@ -30,6 +31,130 @@ final class PixelQuads {
     }
 
     private record Face(BakedQuad quad, Vector3f origin, Vector3f ex, Vector3f ey, int[][] corners) {
+    }
+
+    /**
+     * A layer redrawn to another outline (#2912): an {@code n} x {@code n} grid over the sprite's square. A cell is
+     * drawn where {@code kept} says, darkened by {@code shade} (1 leaves it be), and takes its texture from the
+     * sprite's own pixel ({@code srcX}, {@code srcY}), so the material's look is carried onto the new shape.
+     */
+    record Shape(int n, boolean[] kept, float[] shade, int[] srcX, int[] srcY) {
+        boolean kept(int x, int y) {
+            return x >= 0 && y >= 0 && x < n && y < n && kept[y * n + x];
+        }
+    }
+
+    /**
+     * {@code quads} with {@code sprite}'s layer redrawn to {@code shape}: a front and a back quad a kept cell and a
+     * side wherever a kept cell meets a gap, as {@link #rebuild} does, but over the shape's cells and with each cell
+     * textured from the pixel the shape names. Unchanged when the layer isn't found.
+     */
+    static List<BakedQuad> reshape(List<BakedQuad> quads, TextureAtlasSprite sprite, Shape shape) {
+        Face front = null;
+        Face back = null;
+        int at = -1;
+        for (int i = 0; i < quads.size(); i++) {
+            BakedQuad q = quads.get(i);
+            if (q.getSprite() != sprite || !spansSprite(q, sprite)) {
+                continue;
+            }
+            if (q.getDirection() == Direction.SOUTH && front == null) {
+                front = face(q, sprite);
+                at = at < 0 ? i : at;
+            } else if (q.getDirection() == Direction.NORTH && back == null) {
+                back = face(q, sprite);
+                at = at < 0 ? i : at;
+            }
+        }
+        if (front == null) {
+            return quads;
+        }
+        int n = shape.n();
+        int w = sprite.contents().width();
+        int h = sprite.contents().height();
+        List<BakedQuad> layer = new ArrayList<>();
+        Vector3f depth = back == null ? null : new Vector3f(back.origin()).sub(front.origin());
+        for (int y = 0; y < n; y++) {
+            for (int x = 0; x < n; x++) {
+                if (!shape.kept(x, y)) {
+                    continue;
+                }
+                int i = y * n + x;
+                float k = shape.shade()[i];
+                int sx = shape.srcX()[i];
+                int sy = shape.srcY()[i];
+                layer.add(cell(front, sprite, x, y, n, sx, sy, w, h, k));
+                if (back == null) {
+                    continue;
+                }
+                layer.add(cell(back, sprite, x, y, n, sx, sy, w, h, k));
+                int[][] steps = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+                for (int[] s : steps) {
+                    if (!shape.kept(x + s[0], y + s[1])) {
+                        layer.add(wall(front, depth, sprite, x, y, n, sx, sy, w, h, s[0], s[1], k * 0.85F));
+                    }
+                }
+            }
+        }
+        List<BakedQuad> out = new ArrayList<>(quads.size() + layer.size());
+        for (int i = 0; i < quads.size(); i++) {
+            if (i == at) {
+                out.addAll(layer);
+            }
+            if (quads.get(i).getSprite() != sprite) {
+                out.add(quads.get(i));
+            }
+        }
+        return out;
+    }
+
+    /** A shape cell's quad on {@code f}'s plane, textured from the sprite's pixel (sx, sy). */
+    private static BakedQuad cell(Face f, TextureAtlasSprite sprite, int x, int y, int n, int sx, int sy, int w, int h,
+                                  float k) {
+        QuadBakingVertexConsumer b = start(f.quad(), sprite, f.quad().getDirection());
+        Direction dir = f.quad().getDirection();
+        Vector3f normal = new Vector3f(dir.getStepX(), dir.getStepY(), dir.getStepZ());
+        for (int[] c : f.corners()) {
+            vertex(b, f, at(f, (x + c[0]) / (float) n, (y + c[1]) / (float) n),
+                    sprite.getU((sx + c[0]) / (float) w), sprite.getV((sy + c[1]) / (float) h), normal, k);
+        }
+        return b.bakeQuad();
+    }
+
+    /** The wall where shape cell (x, y) meets a gap one step {@code (dx, dy)} away, front plane to back. */
+    private static BakedQuad wall(Face front, Vector3f depth, TextureAtlasSprite sprite, int x, int y, int n, int sx,
+                                  int sy, int w, int h, int dx, int dy, float k) {
+        float ax;
+        float ay;
+        float bx;
+        float by;
+        if (dx != 0) {
+            ax = bx = (x + (dx > 0 ? 1 : 0)) / (float) n;
+            ay = y / (float) n;
+            by = (y + 1) / (float) n;
+        } else {
+            ay = by = (y + (dy > 0 ? 1 : 0)) / (float) n;
+            ax = x / (float) n;
+            bx = (x + 1) / (float) n;
+        }
+        Vector3f p0 = at(front, ax, ay);
+        Vector3f p1 = at(front, bx, by);
+        Vector3f p2 = new Vector3f(p1).add(depth);
+        Vector3f p3 = new Vector3f(p0).add(depth);
+        Vector3f out = new Vector3f(dx != 0 ? front.ex() : front.ey()).mul(dx != 0 ? dx : dy).normalize();
+        Vector3f wound = new Vector3f(p1).sub(p0).cross(new Vector3f(p3).sub(p0));
+        Vector3f[] ring = wound.dot(out) >= 0 ? new Vector3f[]{p0, p3, p2, p1} : new Vector3f[]{p0, p1, p2, p3};
+        Direction dir = Direction.getNearest(out.x(), out.y(), out.z());
+        QuadBakingVertexConsumer b = start(front.quad(), sprite, dir);
+        float u0 = sprite.getU(sx / (float) w);
+        float u1 = sprite.getU((sx + 1) / (float) w);
+        float v0 = sprite.getV(sy / (float) h);
+        float v1 = sprite.getV((sy + 1) / (float) h);
+        float[][] uv = {{u0, v0}, {u0, v1}, {u1, v1}, {u1, v0}};
+        for (int i = 0; i < 4; i++) {
+            vertex(b, front, ring[i], uv[i][0], uv[i][1], out, k);
+        }
+        return b.bakeQuad();
     }
 
     private PixelQuads() {

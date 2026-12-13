@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.shop.client;
 
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.CounterTrade;
+import com.cybersicilian.exile_core.shop.Haggling;
 import com.cybersicilian.exile_core.shop.Shop;
 import com.cybersicilian.exile_core.shop.ShopCounter;
 import com.cybersicilian.exile_core.shop.ShopPrice;
@@ -42,6 +43,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * Ctrl-click sells a stack at once. Slots are tinted by what they fetch here: gold for market goods, green for
  * goods the merchant buys, red with a red hand for stolen goods an honest merchant won't touch (docs/crime/stores.md).
  *
+ * <p>Where the keeper haggles (a townsperson, {@link Haggling}), right-click a tile to ask for some percent off;
+ * Ctrl-scroll over it changes the ask. Their answer shows on the tile's card: taken (the price drops), a counter (the
+ * ask moves to it, so a second right-click takes it), a refusal, or offence.
+ *
  * <p>While the stock scrolls, a search line with filters sits over the grid ({@link ShopSearch}, #1752).
  *
  * <p>The menu is vanilla's {@link MerchantMenu}; this screen hides its payment and result slots (the server fills
@@ -70,6 +75,9 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     private int scroll;
     private boolean dragging;
     private int hovered = -1;
+    /** Percent off the next haggle asks for, and the last answer this screen has reacted to. */
+    private int ask = 10;
+    private Haggling.Answered heard;
 
     public ShopScreen(MerchantMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -118,7 +126,30 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     protected void containerTick() {
         super.containerTick();
         counter.tick();
+        hear();
         if (searchWanted() != searching || rowsWanted() != rows) rebuildWidgets();
+    }
+
+    /** The trader's answer to a haggle, once: their yes or no aloud, and a counter becomes the next ask. */
+    private void hear() {
+        Haggling.Answered a = Haggling.ClientState.answered(menu.containerId);
+        if (a == null || a == heard) return;
+        heard = a;
+        switch (a.said()) {
+            case TAKEN -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_YES, 1F));
+            case COUNTERED -> {
+                ask = Mth.clamp(a.percent(), 1, Haggling.MOST);
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_TRADE, 1F));
+            }
+            case REFUSED -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1F));
+            case OFFENDED -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_HURT, 1F));
+        }
+    }
+
+    /** Whether the offer at {@code offer} can be haggled over right now. */
+    boolean haggles(int offer) {
+        return offer >= 0 && offer < menu.getOffers().size() && !menu.getOffers().get(offer).isOutOfStock()
+                && Haggling.ClientState.terms(menu.containerId).at(offer) == Haggling.OPEN;
     }
 
     /** Top of the counter strip, under the grid. */
@@ -380,8 +411,31 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         }
         lines.add(Component.translatable(buys ? "exile_core.shop.sell_hint" : "exile_core.shop.buy_hint")
                 .withStyle(ChatFormatting.DARK_GRAY));
+        haggleLines(o, lines);
         lines.forEach(c -> out.add(Either.left(c)));
         return out;
+    }
+
+    /** The haggle on an offer's card: what was agreed, what they last said to an ask, and how to ask. */
+    private void haggleLines(MerchantOffer o, List<Component> lines) {
+        int index = menu.getOffers().indexOf(o);
+        int agreed = Haggling.ClientState.terms(menu.containerId).at(index);
+        if (agreed > 0) {
+            lines.add(Component.translatable("exile_core.shop.haggle.agreed", agreed).withStyle(ChatFormatting.GREEN));
+            return;
+        }
+        if (!haggles(index)) return;
+        Haggling.Answered a = Haggling.ClientState.answered(menu.containerId);
+        if (a != null && a.offer() == index) {
+            switch (a.said()) {
+                case COUNTERED -> lines.add(Component.translatable("exile_core.shop.haggle.countered", a.percent())
+                        .withStyle(ChatFormatting.YELLOW));
+                case REFUSED -> lines.add(Component.translatable("exile_core.shop.haggle.refused").withStyle(ChatFormatting.RED));
+                case OFFENDED -> lines.add(Component.translatable("exile_core.shop.haggle.offended").withStyle(ChatFormatting.RED));
+                default -> { }
+            }
+        }
+        lines.add(Component.translatable("exile_core.shop.haggle.hint", ask).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     // ---- Input ---------------------------------------------------------------------------------------------
@@ -416,6 +470,10 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
             }
         }
         int t = tileAt(mx, my);
+        if (t >= 0 && button == 1 && menu.getCarried().isEmpty() && haggles(t)) {
+            PacketDistributor.sendToServer(new Haggling.Ask(t, ask));   // right-click: ask for less (#2280)
+            return true;
+        }
         if (t >= 0 && (button == 0 || button == 1)) {
             if (menu.getCarried().isEmpty()) trade(t, hasShiftDown());
             return true;
@@ -440,6 +498,10 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        if (hasControlDown() && haggles(tileAt(mx, my))) {
+            ask = Mth.clamp(ask + (int) Math.signum(scrollY), 1, Haggling.MOST);   // Ctrl-scroll: the ask
+            return true;
+        }
         if (inGrid(mx, my) || inBar(mx, my)) {
             scroll = Mth.clamp(scroll - (int) Math.round(scrollY * 16), 0, maxScroll(layout()));
             return true;

@@ -84,8 +84,11 @@ final class LeviathanChained {
         Vec3 bait = bait(level);
         LivingEntity target = worm.getTarget();
         boolean fired;
+        Player high = worm.pillared();
         if (bait != null) {
             fired = lunge(level, bait, null);
+        } else if (high != null) {
+            fired = lunge(level, high.position(), high); // a pillar is just a taller target
         } else if (target == null || !target.isAlive()) {
             return;
         } else {
@@ -325,6 +328,7 @@ final class LeviathanChained {
             }
             level.sendParticles(LeviathanRig.fx(LeviathanRig.P_SPOIL), at.x, at.y + 0.5, at.z, 40, 1.2, 0.6, 1.2, 0.3);
             BossImpact.shake(level, at, 20.0, 0.5F, 12);
+            worm.churn(at, CRACK); // the square is churned to a hole one deep, 300 ticks
             worm.windUp(LeviathanRig.SURFACE_TICKS + 14, null, this::drawBack);
         });
         return true;

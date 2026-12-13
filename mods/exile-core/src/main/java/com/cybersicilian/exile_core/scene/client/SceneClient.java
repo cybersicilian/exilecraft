@@ -43,14 +43,17 @@ import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.SelectMusicEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Plays the scenes the server sends ({@link Scenes}): the camera follows the scene's track (through
  * {@link CameraDirector}), letterbox bars slide in, a fade to black and frost on the glass come and go, sounds and
  * names over the lower bar land on their ticks; a boss's intro card freezes the picture ({@link FreezeFrame}). While
  * it plays nothing else is on the screen ({@link Cinematics}), the player's body stays where it is and their input is
- * held; holding Sneak for a second skips their own view. A scene waits while the world is still loading, and takes
- * over from a kill cam.
+ * held; holding Sneak for a second skips their own view (and tells the server, which ends the scene once every
+ * viewer has). A scene waits while the world is still loading, and takes over from a kill cam. A group scene runs on
+ * the server's clock: a client that starts it late (a slow packet, a loading screen, a rejoin) joins it that far in,
+ * without the one-off sounds it missed, and one that comes too late for any of it plays nothing.
  *
  * <p>Performance (Ian, 2026-12-11: "the cutscenes perform poorly"). A scene that arrives just after a level loads (the
  * first wake on joining, an arrival vista) used to start the moment the loading screen closed, while the chunk builder
@@ -65,6 +68,8 @@ public final class SceneClient {
     /** The anchor's eye: where clipping is measured from, so the camera never ends up inside a wall. */
     private static final double EYE = 1.6;
     private static final int SKIP_HOLD = 20, CARD_FADE = 10;
+    /** A group scene this few ticks behind the server starts from its top: the level clock is only that exact. */
+    static final int IN_STEP = 3;
     /** The longest a scene waits for the terrain it looks at to be built, in ticks. */
     static final int READY_WAIT = 60;
     /** How long after a level loads a scene still waits for its terrain: later ones start at once, on their beat. */
@@ -176,8 +181,11 @@ public final class SceneClient {
             if (cue.tick() <= t && p.fired().add(i)) fire(cue, p, mc, t);
         }
         sneakHeld = p.spec().skippable() && mc.options.keyShift.isDown() ? sneakHeld + 1 : 0;
-        if (mc.player == null || !mc.player.isAlive() || mc.level != p.level() || t >= p.length()
-                || sneakHeld >= SKIP_HOLD) {
+        boolean skip = sneakHeld >= SKIP_HOLD;
+        if (skip && mc.getConnection() != null && mc.getConnection().hasChannel(Scenes.Skip.TYPE)) {
+            PacketDistributor.sendToServer(new Scenes.Skip(p.id()));
+        }
+        if (mc.player == null || !mc.player.isAlive() || mc.level != p.level() || t >= p.length() || skip) {
             if (t < p.length() && scored()) stopMusic();
             now = null;
             card = null;
@@ -233,10 +241,19 @@ public final class SceneClient {
         KillCamClient.stop();
         Scenes.Anchor a = play.anchor();
         int length = play.shortForm() && spec.seenLength() > 0 ? Math.min(spec.seenLength(), spec.length()) : spec.length();
+        // A group scene keeps the server's time: how far in it already is, by the level's clock.
+        long late = play.group() && mc.level != null ? mc.level.getGameTime() - play.start() : 0;
+        if (late <= IN_STEP) late = 0;
+        if (late >= length) return;
         spec = AmbientScenes.arrange(play.id(), spec, length, mc.getSoundManager());
         if (music != null) stopMusic();
-        now = new Playing(play.id(), spec, new Frame(new V3(a.x(), a.y(), a.z()), a.yaw()), a.entity(), clock, length,
-                mc.level, new HashSet<>());
+        Set<Integer> fired = new HashSet<>();
+        for (int i = 0; late > 0 && i < spec.cues().size(); i++) {
+            // Joining late: the one-off sounds already past are not played in a heap; music and names still are.
+            if (spec.cues().get(i) instanceof SceneSpec.Sound snd && !snd.music() && snd.tick() < late) fired.add(i);
+        }
+        now = new Playing(play.id(), spec, new Frame(new V3(a.x(), a.y(), a.z()), a.yaw()), a.entity(), clock - late,
+                length, mc.level, fired);
         card = null;
         sneakHeld = 0;
         FreezeFrame.release();
@@ -246,7 +263,8 @@ public final class SceneClient {
         switch (cue) {
             case SceneSpec.Card c -> {
                 card = c;
-                cardAt = t;
+                cardAt = c.tick(); // not the tick it fired on: a late joiner sees the name as far along as everyone
+
             }
             case SceneSpec.Sound s -> {
                 if (mc.getSoundManager().getSoundEvent(s.sound()) == null) {

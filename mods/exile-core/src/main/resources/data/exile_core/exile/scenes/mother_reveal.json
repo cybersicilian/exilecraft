@@ -1,6 +1,7 @@
 {
   "_doc": "Reveal of Vampirism's Mother (docs/bosses/31-mother.md, #3061), played by compat/vampirism/MotherReveal when the first of her remains stirs. Anchored at that remains, z toward the players. A heartbeat in the dark (ticks 0 to 30), the roots round the remains heave (30 to 50), her name and epithet stamp over the freeze (46 to 76); the camera starts low across the root floor and climbs to look down the roots at the remains; a hard cut at 80, where the fight starts.",
   "length": 80,
+  "audience": {"radius": 40},
   "letterbox": {"in": 12, "out": 8, "style": "intro"},
   "seen": 30,
   "track": [

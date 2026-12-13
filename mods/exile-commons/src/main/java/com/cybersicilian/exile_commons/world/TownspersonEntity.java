@@ -408,6 +408,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Nullable @Override public Player getTradingPlayer() { return customer; }
 
+    /** The stall this visit trades from, or null with no customer (a haggled deal is written into it, #2280). */
+    @Nullable TownShop.Stall stall() { return stall; }
+
     @Override public MerchantOffers getOffers() {
         if (!(level() instanceof ServerLevel server) || bound) return stall != null ? stall.offers() : new MerchantOffers();
         if (stall == null || (customer == null && stall.builtAt() != server.getGameTime())) stall = TownShop.open(server, getUUID(), customer);

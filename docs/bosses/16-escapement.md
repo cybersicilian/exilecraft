@@ -373,8 +373,37 @@ reposition and bank. Lock timings and the Striking Hour are the same for every g
 tick of every entity within the leash but players, what they ride, and the clock, so its teeth, your arrows and dropped
 items hang with their motion kept, each drawing its next 20 ticks in amber. Locks follow the phase (400/80 with 100
 solo, 360/100, 280/60). In phase 2 the clock walks in its locks and lays Set Strikes, and in phase 3 it lays Tooth Rain
-(`EscapementSetPieces`); both land at release. Still to come: the Great Dial's rings and clutches, the Stopped Moment
-and the mainspring's snap as scenes, the Winders, the hands, the Striking Hour, and the real sounds.
+(`EscapementSetPieces`); both land at release.
+
+**Built, slice 2 part 2 (#3144, not compiled).** The rest of the fight, kept by the clock about its centre so it runs
+on the built dial and on any floor it is called onto:
+
+- **The rings** (`GreatDial`). From the Stopped Moment the inner ring (radius 3-10) carries whoever stands on it
+  clockwise and the middle (10-17) counter-clockwise, at the plan's edge speeds, shown by twelve brass marks moving
+  round each. The carry is the clock's own (the plan's fallback), not a Create bearing: each player's client moves
+  them. A lock opens the clutches.
+- **The scenes.** At 65% the Stopped Moment: the usual tell and clunk, then it walks, and its first Set Strike goes to
+  whoever banked the most in the lock before; the rings turn at release. At 30% the mainspring snaps: the outer ring's
+  seams glow 60 ticks and its twelve segments fall from 12 on, 5 ticks apart (the floor under each goes through the
+  boss's wreck, so a wipe mends it), while it walks to the hub and mounts the arbor. Nothing reaches it in either.
+- **The catch.** Whoever falls 14 blocks under the dial is carried back up to the middle ring at 12, 4 or 8 o'clock
+  in 160 ticks, unhurt. A fallen segment whose floor could not be taken away shoves you back onto the dial.
+- **Phase 3, mounted.** It stays on the arbor and strikes out from it. The two hands (`EscapementHands`) sweep
+  clockwise, once in 600 and 1,200 ticks, 20% and a 3-block shove, with a hole to step through at radius 11-13 and
+  6-8; in a lock they stand and show their next 40 ticks. They are drawn in brass dust until they have models.
+- **The Striking Hour** (`EscapementHour`), once at 15%: twelve tolls, a 240-tick lock, eleven wedges lit one every 15
+  ticks in clock order from the one after the hour hand's (never lit), struck at release 6 ticks apart for 40% and a
+  knock up. Banking is capped at 4% in it.
+- **The Winders** (`EscapementWinders`): a pair from the ring seams after every second phase-2 lock, capped 2/4/6.
+  Each heals it 1.5% for every 60 ticks it clings. The Stillwork's brass drone stands in for the Winder's own body.
+- **The way out** (`EscapementSetPieces.fair`): a piece that would leave someone no clear 2×2 cell within half their
+  walk before release is moved 2 blocks aside, or not laid. The hands' next arc is not part of the check yet.
+- **Hollow's mark:** a ticking dial hangs over whoever banked the most, and the next lock's first piece is theirs.
+- **Sounds:** every event the fight plays is in `sounds.json` as a vanilla stand-in.
+
+Not built: Dissonant's Split Second, the placed-block rule at a lock's start, the Winding Key and its keyhole (it is
+still called ahead of the caller), and the Great Dial as a structure. Art owed: the hands' and the Winder's models,
+and the sounds.
 
 ## Open questions
 

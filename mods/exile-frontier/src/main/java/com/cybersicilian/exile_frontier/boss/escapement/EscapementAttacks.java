@@ -77,12 +77,13 @@ final class EscapementAttacks {
         }
         if (--minor > 0) return;
         // On a knee (a shin lost), every other turn it brings both anchors down before it if the target is in reach.
-        if (which % 2 == 0 && Kneel.kneeling(clock) && KNEEL_STRIKE.reaches(clock, target) && kneelStrike(target)) {
+        if (which % 2 == 0 && !clock.mounted() && Kneel.kneeling(clock) && KNEEL_STRIKE.reaches(clock, target) && kneelStrike(target)) {
             which++;
             minor = Kneel.TELL + MINOR / 2;
             return;
         }
-        boolean fired = switch (which++ % 3) {
+        // Mounted on the arbor (phase three) it neither fans nor steps: the anchor strikes out from the hub.
+        boolean fired = clock.mounted() ? pallet(level, target) : switch (which++ % 3) {
             case 0 -> pallet(level, target);
             case 1 -> clock.teeth() >= FAN_TEETH ? fan(level, target) : pallet(level, target);
             default -> step(level, target);
@@ -234,7 +235,7 @@ final class EscapementAttacks {
             EscapementRig.sound(level, clock.position(), EscapementRig.S_LOCK, 4.0F, 1.0F);
             Vec3 hood = clock.position().add(0.0, clock.getBbHeight() * 0.85, 0.0);
             level.sendParticles(EscapementRig.fx(EscapementRig.P_RING), hood.x, hood.y, hood.z, 1, 0.0, 0.0, 0.0, 0.0);
-            clock.lock(length, phase >= 2, true);
+            clock.lock(length, phase >= 2, phase >= 2 ? Math.min(phase, 3) : 0);
         });
         return true;
     }

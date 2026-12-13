@@ -14406,7 +14406,8 @@ Not compiled. Choices made in the build:
 
 ## Haggling: tempers, customs and the give (#2280, 2026-12-13; agent defaults, Ian may overrule)
 
-Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter does not call them yet.
+Rules in `libs/exile-rules` `folk/Haggle`; called from the shop counter since 2026-12-13 (Core `shop/Haggling`,
+Commons `world/TownHaggle`; not compiled).
 
 - **No dice.** The same trader, buyer and ask give the same answer, so a player learns a trader. Option not taken: a
   roll on each ask.
@@ -14418,6 +14419,49 @@ Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter do
 - **One counter.** An ask past the give is countered once with the give, then refused. Offence costs 10 goodwill for
   3 days; among a fixed-price people any ask is the offence and is remembered 7 days.
 - **Six customs from a people's seed:** open, gift first, fixed price, tea first, barter only, credit to kin.
+- **The ask is a right-click on the tile**, 10% by default, Ctrl-scroll to change it (1 to 50). A counter becomes
+  the next ask, so a second right-click takes it. Left-click still buys. Options not taken: a slider, a typed offer.
+- **A deal holds for the visit**, on that offer only; a new visit asks again and gets the same answer (no dice).
+  Only what they sell is haggled, not what they buy from you.
+- **A people is the tongue a keeper was born to.** Its custom comes from the world seed and that tongue's id, so a
+  migrant keeps their people's custom in a foreign town. `TownHaggle.pin` lets a pack name a people's custom.
+- **Which tongue the haggle is in:** the trader's own when the customer knows it at least as well as the trader
+  knows common; otherwise common at the trader's fluency (whole with a hired interpreter).
+- **"Spoken with them today"** (tea first) is any talk button other than Shop. **Paying in goods** (barter only) is
+  goods set on the counter. **Kin** is a character born to the trader's tongue.
+- **An offence gives its regard back** when its days are up (3, or 7 among a fixed-price people); it is a souring,
+  not a lasting mark.
+- **Townsfolk swapping goods** (`world/FolkSwaps`) is a scene at the market hour near a player, one at a time in a
+  town: each holds what their trade makes, they swap, and the one whose goods are worth less pays the difference
+  from their own purse. No town stock moves.
+
+## Shops by place: rosters, imports, odd lots, keepers (#2281, 2026-12-13; agent defaults, Ian may overrule)
+
+Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); not compiled.
+
+- **A roster shop is kept by a townsperson on top of their trade**, and sells out of the town's stock like any shop.
+  No new buildings or people: one mod per job, the town's market stays the one stock. A shop goes first to someone
+  whose trade makes a good in its line (the fisher keeps the fishmonger's).
+- **Roster size by tier:** hamlet 0 (only its working folk's own shops), village 2, town 4, city 6; a capital 2 more
+  and every specialist whatever its size.
+- **Nineteen kinds.** Eleven follow the land's staples (fishmonger, chandler, smelter, gem dealer, sawyer, mason,
+  corn factor, greengrocer, draper, tanner, collier); seven specialists come with size (victualler, ironmonger,
+  glazier, joiner, stationer, apothecary, armourer); an importer wherever a trade link reaches the town.
+- **Two towns of one size differ** by land first, then by the specialist their people favour (seeded by the town's
+  home tongue), then by an order seeded by the town.
+- **An import** is a good in a shop's line that the town's land does not give and a linked town's does. It costs at
+  least its price in that town times 1.1, plus a quarter per 512 blocks of road, to at most three times. The stack
+  carries a "from <town>" line, so imported goods don't stack with local ones. Option not taken: showing the origin
+  only in the shop window.
+- **Odd lots:** one per shop (two in a city or capital), out of whatever else the town holds, moving on every two
+  days.
+- **Running out:** a line the town can't spare a lot of is not offered, and the keeper says when more is due:
+  tomorrow for what the town makes, a day per 384 blocks of road for an import.
+- **Shop hours:** a townsperson's shop is open through their working day and the market hour by the town's own sun
+  (`DayPlan` WORK and MARKET), shut before and after. This holds for every townsperson's shop, specialists too.
+- **The sign** is the trade window's title: the shop's name, the word in the town's script where its tongue has one,
+  then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
+- **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
 
 ## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
 
@@ -14439,3 +14483,71 @@ Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter do
 - **Spacing kept** (26/18, Nullscape's, #618); `minecraft:end_cities` is frequency 0. The file was switched off by
   hand, since the script needs the pack's jars; rerun `tools/worldgen/structure_spread.py` to put it in its form.
 - **Landmarks never stand on the void**: a site whose ground is the bottom of the world is refused.
+
+## The machine shop (#2337, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Built from the rungs below it.** Two bench vises are the bar rack and the crank drawing bench is the lathe, as
+  sawhorses build the lumber mill. Frame: polished andesite or andesite casing. Power: a copper block, FE.
+- **Its verb is the plan, not yield.** Plates, rods, wire, screws, or a kit of all four in one pass, each at the
+  press's and rolling mill's own counts (1/1). Eight pieces a pass, 600 FE a piece.
+- **The laser grade is a setup, not a number.** From an Act 7 upgrade the beam needs no bar to grip, so the rack
+  also takes plates (cut to wire) and metal rods (cut to screws). It adds no yield and no speed.
+- **No new advancement.** The lumber mill has none either; the ponder scene and the ledger row carry it.
+
+## The diegetic sweep's moving parts (#1842, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One move per block, the one its use names.** The cauldron's pot tips over and rights itself when its rim is
+  taken; the vise's jaw closes on what is clamped; the night soil rises in the toilet's bowl; the storage jar's wax
+  cap sets over its mouth; the chemist's bench's retort hops as a batch starts. Nothing else on them moves.
+- **The pot is drawn by the cauldron's renderer.** A part that leaves its place can't stay in the chunk's model, so
+  the iron cauldron's chunk model is its legs and the clay one's is empty. Their items still show every box.
+- **Three blocks keep their own renderers.** The crucible (it sits into its fire and its melt rises), the clay
+  forming board (every voxel, each press and pinch tweened) and the gear rack (what hangs on it) already show
+  their state; a model made of parts would show less.
+
+## The Escapement's dial without Create (#3144, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The rings carry by the clock's own rule, not a Create bearing.** The plan named this as its fallback. No Create
+  jar is on the build machine, and the boss is still called onto any floor, so the carry, the falling outer ring and
+  the catch are kept about its centre. On the built dial the same rules run.
+- **The hands are drawn in brass dust** and the Winders borrow the brass drone's body, until each has a model.
+- **A fallen segment takes the floor's top layer** through the boss's wreck: mended on a wipe, kept as a scar on a
+  win. A floor no boss may break stays, and shoves you back onto the dial instead.
+- **Dissonant's Split Second is not built.** It was outside slice 2's list; it needs its own pass.
+
+## The Sapper Leviathan's Stall, spoil and lice (#2999, 2026-12-13; agent defaults, Ian may overrule)
+
+The fight's second slice is written, not compiled. Choices made without asking:
+
+- **One Stall, in the Outlands.** `exile_frontier:leviathan_stall` is a landmark set: one copy between 6,000 and
+  9,500 blocks out, steered up to 2,000 blocks toward the Stonewood Barrens, its stair's head on the land and the
+  vault 5 blocks under it. A hangar's Cast Lock shuts the way in at the gallery.
+- **The vault is 41 wide, not 40,** so the anchor and the feed chute share a middle column.
+- **Stand-in blocks.** Spoil is coarse dirt, the gouge ring a dirt path across it and cobbled Foundry stone across the
+  walkway, hangar plate is Foundry stone, the anchor bellbronze, the lamps copper bulbs. The feed chute is a new block
+  with a stand-in face.
+- **Any hole in the spoil fills 300 ticks after it is seen,** whoever dug it; one that someone stands in waits.
+- **The coil's gap** opens 100 degrees wide at its tail end and closes evenly over the tell. The ring itself turns
+  back whoever presses on it, unhurt.
+- **The wall slab is put back on a reset** as well as on a kill, though the chain stays broken (the plan's
+  "restored on reset or death").
+- **The spine path needs no packet:** each side draws it from the collar's own place.
+- **Overreach's "landing or missing"** is read as: the target's blow reached anything in the last second, or its arm
+  is still in its swing.
+- **Plate lice and goad-hands** carry flat numbers until the first playtest. Goad-hands are only registered and
+  drawn; the realm thread sends them.
+- **The audits' clip re-keys** (`dive`, `coil`, the sinks) stay with the art pass.
+
+## Forged profiles (#2912, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Three shaped rows a part, the straight part unstamped.** Curved, leaf and broad are part-wheel rows after the
+  small blade, the broad blade and the large plate. The plain row is the straight part and carries no stamp, so cast
+  and pressed parts are straight too. The drawn straight sprites stay unused: a straight part keeps Tinkers' sprite.
+- **Leans are small trades, in data.** Curved: +10% attack speed, -5% durability. Leaf: +8% damage, -5% attack speed.
+  Broad: +15% durability, -5% attack speed. The tool leans by its first shaped part; a part swap re-leans it.
+- **All four are Smithing 1** ("basic profiles" in skills/smithing.json). The gate is in code so a later profile can
+  sit higher.
+- **The part keeps its material's texture.** The profile sprite gives the outline and the shading; the pixels are the
+  material's own, so no per-material art is owed.
+- **Hubs and casts make straight parts.** A profile is a smith's choice at the anvil; a press whose die was learned
+  from a shaped part presses that shape.

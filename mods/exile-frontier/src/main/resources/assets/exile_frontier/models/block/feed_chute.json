@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "exile_frontier:block/foundry_bricks",
+    "side": "exile_frontier:block/foundry_bricks",
+    "front": "minecraft:block/barrel_top_open"
+  }
+}

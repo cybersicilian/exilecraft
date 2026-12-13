@@ -70,7 +70,8 @@ final class AmbientScenes {
             cues.add(cue);
         }
         return new SceneSpec(spec.length(), spec.barIn(), spec.barOut(), spec.letterbox(), spec.bars(), spec.skippable(),
-                spec.clip(), spec.needsSky(), spec.seenLength(), spec.track(), spec.black(), spec.frost(), List.copyOf(cues));
+                spec.clip(), spec.needsSky(), spec.seenLength(), spec.track(), spec.black(), spec.frost(), List.copyOf(cues),
+                spec.audience());
     }
 
     /**
