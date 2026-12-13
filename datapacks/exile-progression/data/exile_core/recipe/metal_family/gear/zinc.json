@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#/#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/zinc"
+    },
+    "/": {
+      "tag": "c:rods/zinc"
+    }
+  },
+  "result": {
+    "id": "exile_core:zinc_gear",
+    "count": 1
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:gears/copper",
+      "required": false
+    },
+    {
+      "id": "#c:gears/tin",
+      "required": false
+    },
+    {
+      "id": "#c:gears/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:gears/lead",
+      "required": false
+    },
+    {
+      "id": "#c:gears/silver",
+      "required": false
+    },
+    {
+      "id": "#c:gears/gold",
+      "required": false
+    },
+    {
+      "id": "#c:gears/iron",
+      "required": false
+    },
+    {
+      "id": "#c:gears/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:gears/steel",
+      "required": false
+    },
+    {
+      "id": "#c:gears/cast_iron",
+      "required": false
+    }
+  ]
+}
