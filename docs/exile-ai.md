@@ -571,8 +571,15 @@ with a road becomes a small undertaking of the reader's own, tracked as any othe
 or closes after two seasons. The town's own doings (couples, quarrels, rivals, mentors) reach the storyteller from
 the Chronicle entries Legends' folk already write. After each season `Storyteller.season` drops the replies the
 dead can no longer take. Gatherings: the season's weddings, and a court day each season of the house whose realm
-the town lies in. Not built: feasts (#1641), strikes as fights in the world (a strike is a letter with its
-replies), and a favour's everyday errand (`Errands.promise`).
+the town lies in, and the calendar's next feast when it is two days off or nearer, kept by that same house. A
+strike answered with steel brings three of the land's raiders at the reader where they stand.
+
+**More hooks ([#3456](https://github.com/cybersicilian/exilecraft/issues/3456), Legends `story/`; not compiled or booted).** Word of an open questline also reaches a
+character (`Undertakings.tell`: told once, the patron's court pinned, a line in the Journal): from a lore book that
+tells a storied place's account, wherever it is read (Core `LoreBooks.onSiteRead`); at a feast attended, the host
+house's matter; after a strike met with steel or a guard, the matter held against the plotter; and a townsperson
+thanked for an errand adds the town's word of one (Commons `TownErrands.word`). An ending that pays no coin,
+heirloom or place gives each member awake a treatise of the questline's acts that they have not read.
 
 **Road scenes in play ([#1699](https://github.com/cybersicilian/exilecraft/issues/1699), Legends `story/RoadScenes`; not compiled or
 booted).** Once a day a character walking a road between two towns (within ten blocks of a link's route) meets the

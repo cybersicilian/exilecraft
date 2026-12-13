@@ -28,6 +28,7 @@ import com.cybersicilian.exile.rules.story.Verb;
 import com.cybersicilian.exile.rules.story.WorldDeeds;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownErrands;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
@@ -36,6 +37,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces;
+import com.cybersicilian.exile_core.lore.LoreBooks;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.delve.DelveData;
@@ -127,6 +129,8 @@ public final class Undertakings {
             StoryActors.reset();
         });
         LedgerNotes.source(Undertakings::journal);
+        LoreBooks.onSiteRead(Undertakings::bookRead);                       // a book about a storied place (#3456)
+        TownErrands.word((p, giver) -> rumour(p, giver.blockPosition()));   // thanks for an errand come with word
     }
 
     // ---- The season's pass (#3135) -------------------------------------------------------------------------------
@@ -736,6 +740,7 @@ public final class Undertakings {
                 .map(c -> Bonds.after(c, before.get(c), q.id(), ending, w).deeds()).orElse(ending.deeds());
         send(server, data, all, w, keeper);
         reward(server, w, data, run, ending.rewards(), awake);
+        if (!StoryEvents.is(q)) treatise(q, ending, awake);
         if (StoryEvents.is(q)) {   // an event's road done: its diary closes it, and the Chronicle keeps to questlines
             StoryEvents.roadDone(server, w, data, q, run);
             return;
@@ -745,6 +750,63 @@ public final class Undertakings {
         ChronicleData.record(first.serverLevel(), "story.ended", first.blockPosition(),
                 Map.of("who", who, "patron", StoryText.patron(server, q)),
                 awake.stream().map(ServerPlayer::getUUID).toList(), true);
+    }
+
+    /**
+     * A treatise for an ending that leaves nothing in the hand (#1660's reward list, #3456): where the road chosen
+     * pays no coin, heirloom or place, the patron gives a book from their shelves instead, a treatise of the acts the
+     * questline belongs to. Each member awake gets one they have not read, picked by the questline's id so it is the
+     * same book however often the ending is asked for; a member who has read them all gets none.
+     */
+    private static void treatise(Questline q, Ending ending, List<ServerPlayer> awake) {
+        boolean inHand = ending.rewards().stream().anyMatch(r -> r instanceof Reward.Coin || r instanceof Reward.Heirloom
+                || r instanceof Reward.Place);
+        if (inHand) return;
+        List<LoreBooks.Definition> shelf = LoreBooks.treatises(q.band().low(), q.band().high());
+        for (ServerPlayer p : awake) {
+            List<LoreBooks.Definition> unread = shelf.stream()
+                    .filter(d -> !p.getData(LoreBooks.LIBRARY).has(d.id().toString())).toList();
+            if (unread.isEmpty()) continue;
+            LoreBooks.Definition book = unread.get(Math.floorMod(q.id().hashCode(), unread.size()));
+            give(p, LoreBooks.copy(book));
+            LedgerNotes.add(p.server, Characters.id(p), StoryText.BASE + "note.treatise",
+                    List.of(Component.literal(StoryText.patron(p.server, q)), Component.literal(book.title())));
+        }
+    }
+
+    /**
+     * Word of an undertaking that reaches a character outside talk (#3456): from a book about a storied place, at a
+     * feast's board, behind a strike. Of the questlines open to them that {@code which} picks and they have not been
+     * told, the one least like what they remember ({@link Variety#offer}) is told: it joins their memory, its patron's
+     * court is pinned, and the Journal notes it under {@code note} (the questline's title, then who asks). False
+     * when there is none to tell.
+     */
+    static boolean tell(ServerPlayer player, java.util.function.Predicate<Questline> which, String note) {
+        MinecraftServer server = player.server;
+        Optional<StoryWorld> w = RealmStory.world(server);
+        if (w.isEmpty()) return false;
+        StoryData data = StoryData.get(server);
+        UUID me = Characters.id(player);
+        List<Questline> open = offered(data, me).stream().filter(which).toList();
+        Optional<Questline> pick = Variety.offer(open, data.memory(me), w.get());
+        if (pick.isEmpty()) return false;
+        Questline q = pick.get();
+        data.told(List.of(me), new Variety.Told(q.id(), Signature.of(q, w.get()), w.get().turn()));
+        q.role(Role.PATRON).flatMap(r -> StoryPlaces.of(server, w.get(), r))
+                .ifPresent(pl -> pin(player, BOARD + q.id() + ":hook", pl, StoryText.patron(server, q)));
+        LedgerNotes.add(server, me, StoryText.BASE + note,
+                List.of(StoryText.title(q), Component.literal(StoryText.patron(server, q))));
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.2F);
+        return true;
+    }
+
+    /**
+     * A lore book that tells a storied place's account was read (Core's {@code LoreBooks.onSiteRead}, #1660's
+     * lore-book hook): the matter that turns on that place is told, wherever the book was opened.
+     */
+    static void bookRead(ServerPlayer player, int site) {
+        tell(player, q -> q.role(Role.SITE).filter(r -> r instanceof Ref.SiteRef s && s.id().v() == site).isPresent(),
+                "note.book");
     }
 
     /** A name earned (#1716): the Journal says so, and the Chronicle where the character is awake to be seen. */

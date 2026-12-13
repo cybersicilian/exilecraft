@@ -262,6 +262,22 @@ final class TownErrands {
                 .append(" ").append(stars(x.stars())), icons(x)));
     }
 
+    /** What a giver adds to their thanks for an errand done. */
+    @FunctionalInterface
+    public interface Word {
+        Optional<Component> after(ServerPlayer player, TownspersonEntity giver);
+    }
+
+    private static volatile Word word = (player, giver) -> Optional.empty();
+
+    /**
+     * Sets what a thankful giver has to tell (#1660's errand hook, #3456: Legends gives word of an undertaking the
+     * town has heard of). One teller; the last set stands.
+     */
+    public static void word(Word teller) {
+        word = teller;
+    }
+
     /** Errand pressed: hand it in when the player can meet it, else say what is wanted and offer to take it on. */
     static void press(ServerPlayer player, TownspersonEntity e) {
         for (var c : TownCarries.to(player, e.getUUID())) {
@@ -283,6 +299,7 @@ final class TownErrands {
                 Places.say(player.server, x.lead()).ifPresent(l -> said.append(" ").append(l));
                 Places.pointed(player, x.lead());
             }
+            if (paid.isPresent()) word.after(player, e).ifPresent(l -> said.append(" ").append(l));
             TownTalk.say(player, e, said);
             return;
         }

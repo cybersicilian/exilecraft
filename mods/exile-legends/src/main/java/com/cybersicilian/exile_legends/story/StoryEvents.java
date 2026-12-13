@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_legends.story;
 
+import com.cybersicilian.exile.rules.calendar.Reckoning;
+import com.cybersicilian.exile.rules.defence.RaidRole;
+import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 import com.cybersicilian.exile.rules.story.ActBand;
 import com.cybersicilian.exile.rules.story.ArcShape;
 import com.cybersicilian.exile.rules.story.Archetype;
@@ -17,6 +21,7 @@ import com.cybersicilian.exile.rules.story.Mood;
 import com.cybersicilian.exile.rules.story.Questline;
 import com.cybersicilian.exile.rules.story.Ref;
 import com.cybersicilian.exile.rules.story.Reply;
+import com.cybersicilian.exile.rules.story.Role;
 import com.cybersicilian.exile.rules.story.StoryWorld;
 import com.cybersicilian.exile.rules.story.Storyteller;
 import com.cybersicilian.exile.rules.story.Telling;
@@ -36,6 +41,9 @@ import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Towns;
 import com.cybersicilian.exile_legends.pace.TownPace;
+import com.cybersicilian.exile_legends.raids.RaidDirector;
+import com.cybersicilian.exile_legends.raids.RaidManager;
+import com.cybersicilian.exile_legends.raids.Trick;
 import com.cybersicilian.exile_legends.realm.RealmOrders;
 import com.cybersicilian.exile_legends.realm.RealmStory;
 import com.cybersicilian.exile_legends.roads.TravelerEntity;
@@ -47,13 +55,16 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -66,6 +77,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * the simulation and the character's tally), its terms, and the ties after. A reply with a road becomes a small
  * undertaking of the reader's own, tracked as any other, and lands when its road is done. What is not answered by its
  * day is answered by silence; after each season events lose the replies their dead can no longer take.
+ *
+ * <p>The calendar's feasts are gatherings too ({@link #feast}); a feast attended tells the matter its host has open,
+ * and a strike answered with steel brings the plotter's blades and, met, the matter held against them (#3456).
  */
 public final class StoryEvents {
     /** The prefix of the questline an event's road is. */
@@ -104,7 +118,31 @@ public final class StoryEvents {
         Optional<Ref.TownRef> home = p == null ? Optional.empty() : townOf(server, w, p);
         return new Circle(character, w, s.ties(), s.titles(), p == null ? Optional.empty() : RealmOrders.playerHouse(p),
                 home, false, s.renown(), s.done(), home.isEmpty() ? List.of() : words(server, p, home.get()),
-                home.map(t -> courtDay(w, t)).orElse(List.of()));
+                home.map(t -> gatherings(server, w, t)).orElse(List.of()));
+    }
+
+    /** The gatherings a town's people may be bidden to: the season's court day, and a feast of the calendar near at hand. */
+    private static List<Circle.Gathering> gatherings(MinecraftServer server, StoryWorld w, Ref.TownRef town) {
+        List<Circle.Gathering> out = new ArrayList<>(courtDay(w, town));
+        out.addAll(feast(server, w, town));
+        return out;
+    }
+
+    /** Days ahead of a feast that its board is laid and the bidding goes out. */
+    private static final long FEAST_AHEAD = 2;
+
+    /**
+     * The calendar's next feast (#1641), when it falls today or within {@link #FEAST_AHEAD} days: the house whose
+     * realm the town lies in keeps it and bids the town's people to its board. One gathering a feast a year.
+     */
+    private static List<Circle.Gathering> feast(MinecraftServer server, StoryWorld w, Ref.TownRef town) {
+        long today = WorldCalendar.today(server);
+        Optional<Reckoning.Upcoming> next = WorldCalendar.reckoning().next(today).filter(u -> u.inDays(today) <= FEAST_AHEAD);
+        if (next.isEmpty()) return List.of();
+        return w.landOf(town).flatMap(l -> w.ix.realmHouse(l)).filter(w::living)
+                .map(h -> List.of(new Circle.Gathering("feast:" + next.get().feast().id() + ":" + next.get().day() + ":" + h.v(),
+                        Happening.Kind.FEAST, town, h)))
+                .orElse(List.of());
     }
 
     /** The season's court day of the house whose realm a town lies in: a gathering the town's people may be bidden to. */
@@ -307,6 +345,50 @@ public final class StoryEvents {
                 List.of(p));
         remembered(server, p, h, r);
         r.opens().ifPresent(o -> opens(server, w, data, p, o));
+        if (h.kind() == Happening.Kind.STRIKE) struck(w, p, h, r);
+    }
+
+    /** Blades that answer steel: how many come. */
+    private static final int BLADES = 3;
+    /** How far off they come out of the dark. */
+    private static final double BLADES_OFF = 12;
+
+    /**
+     * A strike met in the world (#3456): answered with steel, the plotter's blades come at the reader where they
+     * stand, a small band of the land's own raiders (the act's kind, as a raid's are) set on them. Met with steel or
+     * a guard, the reader learns whose hand it was: the matter the ledger holds against the plotter is told
+     * ({@link Undertakings#tell}).
+     */
+    private static void struck(StoryWorld w, ServerPlayer p, Happening h, Reply r) {
+        if (r.does() != Reply.Does.FIGHT && r.does() != Reply.Does.GUARD) return;
+        if (r.does() == Reply.Does.FIGHT) {
+            ServerLevel level = p.serverLevel();
+            BlockPos at = p.blockPosition();
+            int act = RaidManager.act(level, at);
+            List<RaidRole> band = RaidDirector.band(BLADES, Trick.NONE);
+            double turn = p.getRandom().nextDouble() * Math.PI * 2;
+            for (int i = 0; i < band.size(); i++) {
+                double angle = turn + i * Math.PI * 2 / band.size();
+                int x = (int) Math.floor(p.getX() + Math.cos(angle) * BLADES_OFF);
+                int z = (int) Math.floor(p.getZ() + Math.sin(angle) * BLADES_OFF);
+                BlockPos from = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+                Mob m = RaidManager.spawnRaider(level, from, band.get(i), Trick.NONE, Optional.empty(), act, at, at);
+                if (m != null) m.setTarget(p);
+            }
+            p.playNotifySound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON.value(),
+                    net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 0.7F);
+        }
+        Optional<PersonId> plotter = h.role(Role.TARGET).flatMap(x -> StoryText.person(w, x));
+        plotter.ifPresent(who -> Undertakings.tell(p, q -> q.cast().stream()
+                .anyMatch(c -> StoryText.person(w, c.ref()).filter(who::equals).isPresent()), "note.strike"));
+    }
+
+    /** A feast attended (#3456): at the host's board the reader hears the matter that house has open. */
+    private static void feasted(StoryWorld w, ServerPlayer p, Happening h, Reply r) {
+        if (h.kind() != Happening.Kind.FEAST || r.does() != Reply.Does.ATTEND) return;
+        Optional<HouseId> host = h.role(Role.PATRON).flatMap(x -> StoryText.person(w, x)).flatMap(w::houseOf);
+        host.ifPresent(house -> Undertakings.tell(p, q -> q.role(Role.PATRON).flatMap(x -> StoryText.person(w, x))
+                .flatMap(w::houseOf).filter(house::equals).isPresent(), "note.feast"));
     }
 
     /** An event's road is done ({@link Undertakings} landed its ending): the diary closes on it. */
@@ -322,6 +404,7 @@ public final class StoryEvents {
             data.sheet(c, s -> s.unpicked(event));
             ServerPlayer p = Characters.awake(server, c);
             if (p != null) r.flatMap(Reply::opens).ifPresent(o -> opens(server, w, data, p, o));
+            if (p != null && r.isPresent()) feasted(w, p, h, r.get());
         }
     }
 

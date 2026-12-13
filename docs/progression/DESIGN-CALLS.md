@@ -15234,3 +15234,15 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   under 90 degrees off home returned the beam; it now measures the slack in blocks, as the plan says.
 - **The robbers' dig in the Star Tomb** skips the first three traps and holds no loot; the seal still stands, so
   the chamber is not opened by it.
+- **A treatise is the patron's gift where an ending leaves nothing in the hand** (no coin, heirloom or place): one
+  of the pack's treatises of the questline's act band that the member has not read, the same book for the same
+  questline. The rules' `Reward` is unchanged, so the golden plans hold.
+- **More ways to hear of an undertaking**, each told once and noted in the Journal with the patron's court pinned:
+  a lore book that tells a storied place's account (read anywhere), a feast attended (the host house's matter), a
+  strike met with steel or a guard (the matter against the plotter), and a townsperson's thanks for an errand (the
+  town's word, as talk's news gives it).
+- **Feasts are gatherings**: the calendar's next feast, from two days before, kept by the house whose realm the town
+  lies in; the storyteller may bid a character to it as it does to a court day.
+- **A strike answered with steel is a fight**: three raiders of the land's act (the raid band's kinds) come from
+  twelve blocks off, set on the reader. The reply still lands as written.
+
