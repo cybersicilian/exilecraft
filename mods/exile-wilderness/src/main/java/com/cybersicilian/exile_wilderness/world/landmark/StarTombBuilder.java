@@ -8,6 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.BellBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
+import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -42,6 +44,11 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * and up into the chamber; the others open on a dead-end pit of dripstone (look down first: the points are the tell)
  * and loose the dart trap set face-up in the floor behind the lever (its face shows; the fallen star's is unloaded).
  * Which star fell is the tomb's own, so the chart is read each time.
+ *
+ * <p>There is a second way in, and it is not a safe one (#1196, #3454): Hollowed robbers cut a shaft from the
+ * pyramid's first ledge on its west side, a black banner and their spoil beside the hole, down to the fourth flight.
+ * It passes the dart run, the eye and the pit, and comes out before the fire run, where the robbers lie: their skulls
+ * are that trap's tell. They never reached the seal, so the chart still has to be read.
  *
  * <p>Local frame: origin on the sand at the pyramid's centre; the door faces +z.
  */
@@ -90,6 +97,38 @@ final class StarTombBuilder {
         }
         chamber(pl, rnd);
         seal(pl, fallen);
+        robbersDig(pl);
+    }
+
+    /** The robbers' shaft: one column west of the fourth flight's wall, and where it breaks into that flight. */
+    private static final int DIG_X = -13, DIG_Z = 3;
+
+    /**
+     * The dead Hollowed robbers' dig (#1196, #3454). A hole in the first ledge of the west face ({@link #DIG_X},
+     * {@link #DIG_Z}), a step of spoil below it and a heap beside it, and the Star's black banner planted by the hole:
+     * that is what shows from outside. A ladder goes down the shaft's east wall to the fourth flight's level, where
+     * the wall is broken through into the stair two cells before the fire run. Rubble from the breach lies in the
+     * corridor, and the robbers lie where the fire caught them: two skulls short of the plates, one past them.
+     * Nothing here is loot; the tunnel saves three traps and costs none of the chart.
+     */
+    private static void robbersDig(Placer pl) {
+        int floor = TOP - STEPS * 4; // the fourth flight's floor
+        Ruin.clear(pl, DIG_X, floor + 1, DIG_Z, DIG_X, 1, DIG_Z);
+        BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, pl.turn(Direction.WEST));
+        for (int y = floor + 3; y <= 1; y++) {
+            pl.set(DIG_X, y, DIG_Z, ladder);
+        }
+        Ruin.clear(pl, DIG_X + 1, floor + 1, DIG_Z, DIG_X + 1, floor + 2, DIG_Z); // the breach in the stair's wall
+        // Outside: a step cut from spoil, the heap, and the banner.
+        pl.set(DIG_X - 1, 0, DIG_Z, Blocks.SANDSTONE.defaultBlockState());
+        pl.set(DIG_X, 2, DIG_Z + 1, Blocks.SANDSTONE.defaultBlockState());
+        pl.set(DIG_X + 1, 2, DIG_Z + 1, Blocks.SAND.defaultBlockState());
+        pl.set(DIG_X + 1, 2, DIG_Z - 1, Blocks.BLACK_BANNER.defaultBlockState().setValue(BannerBlock.ROTATION, 4));
+        // Inside: the wall's rubble, and the robbers.
+        pl.set(DIG_X + 2, floor + 1, DIG_Z + 1, Blocks.SANDSTONE_SLAB.defaultBlockState());
+        pl.set(-10, floor + 1, 1, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, 3));
+        pl.set(-11, floor + 1, 0, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, 14));
+        pl.set(-9, floor + 1, -3, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, 9));
     }
 
     /** Eight tiers, two high, each two in from the one below; the lowest sits in the sand. Verdigris cap and spire. */
