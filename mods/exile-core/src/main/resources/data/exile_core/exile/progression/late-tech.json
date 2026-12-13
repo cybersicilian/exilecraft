@@ -3474,10 +3474,10 @@
     },
     {
       "id": "oritech:deep_drill_block",
-      "act": 8,
+      "act": 9,
       "change": "gate",
       "skill": "engineering",
-      "level": 55,
+      "level": 65,
       "station": "exile:grand_assembly_table"
     },
     {
@@ -4709,26 +4709,26 @@
     },
     {
       "id": "oritech:resource_node_coal",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_copper",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_diamond",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
@@ -4738,34 +4738,34 @@
     },
     {
       "id": "oritech:resource_node_gold",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_iron",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_lapis",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_nickel",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
@@ -4775,18 +4775,18 @@
     },
     {
       "id": "oritech:resource_node_redstone",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_uranium",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {

@@ -129,7 +129,7 @@ have a row here.
 | Sculk bone (Deeper and Darker) | 6 | Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark | gear | ok (#347) |
 | Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
 | Reinforced echo shard (Deeper and Darker) | 6 | None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed | - | cut for resonarium's Sonic Ward (#347) |
-| Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7. Bits are tungsten's (C14) | machine | ok (C9, C14 applied; the Bedrock Extractor's bit is C14's open move) |
+| Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7. Bits are tungsten's (C14) | machine | ok (C9, C14 applied: the Bedrock Extractor's bit is carbide since 2026-12-13) |
 | Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds ([gemstones.md](../gemstones.md)). Grown by flux from beryl and chromium from Act 7 (#1527). Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
 | Ruby (red corundum) | 2 | The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8, doped with chromium oxide (#1527; furnace and gating still needed). Also the Warlord socket gem | machine, gear | ok (Ian, 2026-12-01) |
 | Sapphire (blue corundum) | 2 | The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum (#1516). Also the Guardian socket gem | machine, gear | ok (Ian, 2026-12-01) |
@@ -159,12 +159,12 @@ have a row here.
 | Thorium | 8 | Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel | machine | kept (Ian's 2026-12-08 card: Nuclear Science's wet bench leaches thorium to thorianite; the Chemist's lab reduces it, #3360). Raw thorium's source to confirm on #2782 |
 | Beryllium | 8-9 | Neutron reflector: it sends neutrons back into a core (the RBMK's reflector columns) and is the (alpha, n) target of the Ra-Be and Po-Be source rods that start a cold core or a pile (#2525, #2526). Its isolation from beryl is Act 9 (materials.csv) | machine | open: the reflector and sources need it at Act 8, before beryl is isolated; #2782 |
 | Zirconium | 8 | Cladding: the tube that stands between fuel and water, transparent to neutrons (fuel rods). Not lead's shielding or steel's casing | machine | designed: no recipe takes it and no road makes it from zircon yet; #2782 |
-| Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
+| Duratium | 8 | Late machine frames only: no armor, no Tinkers row. Not an implant part and not the Bedrock Extractor's gate since 2026-12-13 (#1386) | machine | ok (C2 applied) |
 | Overcharged crystal (Oritech) | 8 | The overcharge: more charge than a cell holds, in one crystal, spent whole to force a change (two make Prometheum at the atomic forge; one seeds a budding amethyst in the assembler; two crown the Ultimate addon). Collided from fluix and energite dust, or built from an advanced battery, amethyst and superconductor | machine | C18: 18 tier I implants and the Bedrock Extractor take it as Act 8's gate |
 | Lithium | 5-9 | The light cell, power that is carried or worn: the advanced battery, the vehicles' battery pack, the holotablet, the robots (C15) | machine | ok (C6, C15 applied) |
 | Oxygen | 6 | Washes ore: the gas-wash plant's drum scours raw ore with oxygen from the electrolysis cell for three of its metal (#2340). Not a fuel or an atmosphere here; breathing in space is the suits' | machine | default, Ian may overrule (#3390); designed (#2340) |
 | Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 (its molten fluid, kept at Act 9 since #1494, casts ingots only, not parts) | machine | ok |
-| Tungsten | 9 | Carbide: every bit that bites rock, drill and quarry alike. Drill carbide is its form (Superb Warfare's cemented carbide). No recipe takes it yet (C14) | machine | ok (C8, C14 applied) |
+| Tungsten | 9 | Carbide: every bit that bites rock, drill and quarry alike. Drill carbide is its form (Superb Warfare's cemented carbide): the carbide drill head and the Bedrock Extractor's bit take it (C14) | machine | ok (C8, C14 applied) |
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |
 | Prometheum | 9 | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | machine | ok (C7 applied) |
@@ -226,7 +226,7 @@ carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts
 | Resonium | Resonance itself: where magic and machines meet; compacting | Plain storage | 29; drawers take iron, only compacting drawers and upgrades keep it (C10i); now also Mystical Agriculture's growth accelerator (C17) |
 | Certus quartz | Stored Resonance: rituals, charging | | 15, right |
 | Prometheum | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | | 17 (C7, C10d, C10e) |
-| Diamond | Precise cuts: silk touch, gem cutting, scrying lenses | Bits (tungsten's, C14), tier gates | 12 (2026-12-01); left the quarry addon, five Goety foci, the lava crystal and the star fertilizer (C14, C17). The Bedrock Extractor's bit is C14's open move; the focus of block shaping, Goety's budding amethyst and the beacon still take it as a gate (C17) |
+| Diamond | Precise cuts: silk touch, gem cutting, scrying lenses | Bits (tungsten's, C14), tier gates | 12 (2026-12-01); left the quarry addon, five Goety foci, the lava crystal and the star fertilizer (C14, C17). The Bedrock Extractor's bit went to carbide (C14, Ian 2026-12-13); the focus of block shaping, Goety's budding amethyst and the beacon still take it as a gate (C17) |
 | Plastic | Insulation and housings for electronics and engines | | 7, right |
 | Rubber | Seals, belts, tires | | 4: tires, the lane belt Mk2 (#1083) |
 | Silicon | Logic: processors | | |
@@ -235,7 +235,7 @@ carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts
 | Lithium | Cells that are carried or worn: the advanced battery (C6), the holotablet, the vehicles' battery pack (C15) | Storage that stands still (lead's) | 13 (2026-12-01): those, MineTorio's two robots and the spidertron |
 | Obsidian | Blast-proof parts | | 2 |
 | Netherite | The upgrade on a thing you already have | | 2 (bulk cell, sightshelf) |
-| Tungsten | Bits: whatever bites rock (carbide) | | 0: no recipe yet; the Bedrock Extractor is C14's open move |
+| Tungsten | Bits: whatever bites rock (carbide) | | 2: the carbide drill head (three ingots) and the Bedrock Extractor's bit (one ingot; C14, Ian 2026-12-13) |
 | Titanium | What takes rocket exhaust: nozzles | Hull plates, tier gates | 1: the titanium nozzle. The magnetic stabilizer keeps its own titanium casing; its two loose plates went to iron (C17) |
 | Aluminium | Light airframes and rocket hulls: what flies | | 5: the spidertron, its remote and the sputnik; the Flügel Tiara and Goety's flight focus (C17) |
 
@@ -496,6 +496,10 @@ storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second sou
   Tungsten is Act 9 (hangar loot), so a carbide bit takes the extractor and its bedrock nodes from Act 8 to Act 9,
   after Ore Excavation's endless veins. That is a pacing call, left to Ian: a tungsten bit at Act 9, or a diamond
   on the one bit that comes before carbide.
+- **Ian, 2026-12-13 (#1386, #3485):** tungsten carbide at Act 9, not diamond. The extractor's recipe ends in a
+  cemented carbide ingot (`tools/progression/big_recipes/oritech.json`), and the extractor, its bedrock nodes and
+  its core-route step ("Ore from the bedrock") are Act 9, Engineering 65, after the route's "Tungsten carbide" step.
+  The agents' default (keep the diamond, 2026-12-13) is overruled. No recipe in the pack takes a diamond as a bit now.
 
 **C15. Two battery metals: lead and lithium.** They differed only in capacity.
 - Options:
@@ -566,13 +570,18 @@ or kept from the mods' defaults. Each move keeps the recipe's act on another ing
 use of its own (the overcharge spent at the atomic forge; stardust), and each is also the stock part of a tier of
 implants: 18 tier I recipes take an overcharged crystal, 20 tier II and III recipes a starlight crystal. In those 38
 the two differ only by tier, so they fail the swap test there, and the Bedrock Extractor takes an overcharged crystal
-as an Act 8 part beside its duratium.
+as a part beside its duratium (Act 9 since its carbide bit, C14).
 - Options:
   - (a) One of them is the implant's charge in every tier. Overcharged crystal fits (it holds charge); tier II and
     III then keep their act on the star parts they already take (technetium rods), and starlight crystal keeps
     stardust alone.
   - (b) Leave both as tier parts and record implants as a ladder.
 - Recommend (a). Not applied: implants are also where duratium is the gate, which is one of Ian's calls below.
+- **Applied (Ian took the default, 2026-12-13, #1386):** (a). Overcharged crystal is the implants' charge and the
+  only crystal an implant takes: 19 tier I recipes hold one, and no tier II or III recipe takes a starlight crystal
+  today (0 of 79 in `celestech/recipe/mesa_implantes`; they keep their acts on neutronium, plasma conduit and
+  iridium alloy), so no recipe had to move. Starlight crystal keeps stardust alone. The Bedrock Extractor still
+  spends one overcharged crystal, in role (the overcharge that drives the string).
 
 **Ian's calls (asked 2026-12-01, #1386).** Four collisions were his to settle. Answered 2026-12-11 for the first two: "Magnets: nickel; charge: certus" (applied: the role rows above; the alternator's and motor's poles are copper field coils, DESIGN-CALLS § #1386 applied).
 - **Nickel and neodymium, both magnets.** Nickel is an ingredient of 26 things we ship recipes for: Oritech's
@@ -588,7 +597,18 @@ as an Act 8 part beside its duratium.
 - **Rose gold and silver, both Luck.** Rose gold's Tinkers trait is Luck and it is an ingredient in nothing. The
   Luck modifier's three recipes take silver.
 - **Duratium's verb.** "Late machine frames" covers the condenser, atomic forge, accelerator controller and
-  unstable container; the Bedrock Extractor and 21 tier I implants take it as Act 8's gate.
+  unstable container; 21 tier I implants take it as Act 8's gate, and the Bedrock Extractor (Act 9 since its
+  carbide bit, C14) is framed in it.
+- **Ian's answers, 2026-12-13 (the dashboard's "Your calls"; #1386, #3485).** The Bedrock Extractor's bit is tungsten
+  carbide at Act 9 (C14, overruling the default). The other three took the defaults:
+  - **Luck:** silver keeps the Luck modifier and rose gold keeps the trait. Nothing moved.
+  - **Duratium is late machine frames only.** The 22 tier I implants that took a duratium ingot take a platinum
+    ingot (`#c:ingots/platinum`: the inert metal a body tolerates, and Act 8 like the rest of the tier), and the
+    Bedrock Extractor's derrick is steel. Duratium is left in the atomic forge, the accelerator's motor and
+    controller, the unstable container, the ME condenser and the best uranium pellet.
+  - **Implant crystals:** overcharged crystal (C18, applied above).
+  - **The five locator eyes** (moss, magma, frost, bones, soul) keep their ring's metal: the ring is the gate, and
+    no token item per ring is made.
 
 ## Keeping it true
 

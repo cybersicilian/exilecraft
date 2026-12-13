@@ -15864,7 +15864,9 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   non-locality. Aluminium is the Act 9 metal whose role is what flies (material-roles.md, C17), so free flight stays
   at Act 9 and each metal keeps one job.
 - **What #1386 still holds, all Ian's:** the Bedrock Extractor's bit (C14: tungsten at Act 9, or diamond on the one
-  bit before carbide); the five locator eyes that take a ring's metal (a token per ring, or the ring is the gate);
+  bit before carbide; **answered by Ian 2026-12-13: tungsten carbide at Act 9**, see § "The Bedrock Extractor's bit
+  is tungsten carbide" below);
+  the five locator eyes that take a ring's metal (a token per ring, or the ring is the gate);
   the implants' crystal (C18) with duratium's verb; rose gold or silver for Luck. The apiary's silver waits for the
   Shardglass window or the Royal Comb to exist as items.
 - Data only; the two recipes have not been seen in game.
@@ -16219,3 +16221,27 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   `--check` fails if one of them pays by worth or pays no bead. Every boss plan's coin line now counts in beads
   ("N platinum" reads "N diamond beads", the Slag Regent's "gold" reads sapphire beads). The other bosses' tables
   still pay whole millions through `exile_commons:coins`, which comes out as the same diamond beads.
+
+## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
+
+Ian's answer on the dashboard: "the Bedrock Extractor's bit uses tungsten carbide at Act 9, not diamond". It overrules
+the agents' default of 2026-12-13 (keep the diamond on the one bit that comes before carbide; § "Flight is
+aluminium's", material-roles.md C14).
+
+- **The recipe ends in a cemented carbide ingot** (`superbwarfare:cemented_carbide_ingot`, the pack's tungsten
+  carbide) where it ended in a diamond (`tools/progression/big_recipes/oritech.json`; both written recipes).
+- **The extractor is Act 9, Engineering 65**, with its bedrock nodes (Mining 65): ledger `late-tech.csv`, matrix
+  `oritech:deep_drill` (it takes the dissolving plant's tungsten, and the Act 8 reactor no longer leans on it for
+  uranium), ladder Make 9.
+- **Its core-route step moved with it.** "Ore from the bedrock" left The Ender Dragon's route (23 steps now) for Above
+  the Sky's (26), after "Tungsten carbide" and Act 8's "Fission". "A hull for the sky" no longer waits on it.
+- **Ian's other #1386 calls took the defaults**, so they are applied as written there:
+  - Duratium is late machine frames only: the 22 tier I implants that took a duratium ingot take a platinum ingot
+    (the inert metal a body tolerates, Act 8), and the extractor's derrick is steel.
+  - Overcharged crystal is the implants' one crystal. No tier II or III recipe takes a starlight crystal today
+    (0 of 79), so nothing moved.
+  - The ring is the five locator eyes' gate (no token per ring), silver keeps the Luck modifier and rose gold the
+    trait. Nothing moved.
+- Still waiting, not a call: the apiary's silver, until the Shardglass window or the Royal Comb exists as an item.
+- Data only, not seen in game. To check: the extractor's recipe at the grand assembly table shows the carbide ingot,
+  and the Act 9 tab shows the step under "Harder Than the Rock".
