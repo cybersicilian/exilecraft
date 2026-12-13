@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-24 problems, 102 roads: 48 built, 26 wired, 28 designed, 0 hole. 0 errors, 0 notes against the principle.
+26 problems, 103 roads: 48 built, 39 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -33,8 +33,10 @@ not the answers: anything that meets a problem's test solves it.
 | 9 | second-starfall | build, people, summon, tech (4/3) | 0 of 4 |  |
 | 9 | vacuum | alchemy, build, gear, tech (4/3) | 3 of 4 |  |
 | 9 | war-engines | build, fight, summon, tech (4/3) | 0 of 4 |  |
-| 10 | reach-gates | build, husbandry, knowledge, magic, tech (5/3) | 0 of 12 |  |
+| 10 | hollow-star | build, fight, gear, move (4/3) | 0 of 4 |  |
+| 10 | reach-gates | build, knowledge, tech (3/3) | 0 of 3 |  |
 | 10 | reach-hazards | alchemy, build, gear (3/3) | 1 of 3 |  |
+| 10 | reach-rules | build, husbandry, knowledge, tech (4/3) | 0 of 6 |  |
 
 ## Lenses
 
@@ -252,7 +254,7 @@ Beat the Ender Dragon on its perch.
 | --- | --- | --- | --- | --- |
 | fight | shoot the crystals, fight the perch | Bows and guns for the crystals, melee on the perch. | `minecraft:bosses`, `tconstruct:tools` | ● built |
 | magic | cast from range | Spells from range. | `irons_spellbooks:spells` | ● built |
-| tech | winch it down and shell it | The harpoon-and-winch rework, and artillery on the islands. | `createbigcannons:artillery` | ○ designed #562 |
+| tech | winch it down and shell it | The harpoon-and-winch rework, and artillery on the islands. | `createbigcannons:artillery` | ○ designed #2295 |
 | summon | hold the perch with servants | A Goety host stands on the perch and takes its dives while you work the crystals. | `goety:necromancy` | ● built |
 
 ## Act 8: end-void
@@ -294,7 +296,7 @@ Work beside a fission reactor.
 | --- | --- | --- | --- | --- |
 | build | shield the space | Lead lining and leaded concrete between you and the fuel ports. | `oritech:reactor`, `immersiveengineering:steelworks` | ◐ wired #938 |
 | alchemy | purge the dose | Iodine draught purges the dose you carry. | `exile_core:alchemy` | ● built |
-| knowledge | map the dose and avoid it | A Geiger counter shows where the dose is, so you work where it isn't. | `exile_core:body` | ○ designed #1033 |
+| knowledge | map the dose and avoid it | A Geiger counter shows where the dose is, so you work where it isn't. | `exile_core:body` | ◐ wired #1033 |
 | gear | wear lead | Lead-lined armour: one piece lined with lead at the worktable lands the dose at a tenth. | `exile_tinkers:modifiers` | ● built |
 
 ## Act 9: moon
@@ -336,7 +338,7 @@ Breathe on the Moon and in orbit.
 | --- | --- | --- | --- | --- |
 | tech | fit an implant | CelesTech's hermetic seal implant (Implant Table II) is worn air: it never runs out. | `celestech:implants` | ● built |
 | gear | carry a tank of oxygen | A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air in vacuum, 2 mB a second. | `tconstruct:modifiers`, `chemlib:elements` | ● built |
-| build | seal a room | An airlocked room the scanner judges sealed counts as a home. | `exile_core:home` | ○ designed #1075 |
+| build | seal a room | An airlocked room the scanner judges sealed counts as a home. | `exile_core:home` | ◐ wired #1075 |
 | alchemy | drink before the dash | The clearbreath draught counts as worn air in vacuum, for a dash across it. | `exile_core:alchemy` | ● built |
 
 ## Act 9: war-engines
@@ -347,42 +349,65 @@ Break the Second Starfall's war engines: the Sapper Leviathan, the Crane Foreman
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| fight | work the lever under fire | Work the lever by hand under fire. | `exile_frontier:bosses` | ○ designed #563 |
-| summon | send drones | CelesTech's combat drones. | `celestech:drones` | ○ designed #563 |
-| tech | plug it by machine or get under the guns | A deployer plugs the card; a tunnel or a flier gets under the guns. | `create:contraptions` | ○ designed #1130 |
-| build | dig in and wall it | Dig in: a stone bunker inside the guns' minimum range, and stone laid in the bore's path. | `superbwarfare:fortifications`, `minecraft:building` | ○ designed #563 |
+| fight | work the lever under fire | Work the lever by hand under fire. | `exile_frontier:bosses` | ○ designed #2999 |
+| summon | send drones | CelesTech's combat drones. | `celestech:drones` | ○ designed #3001 |
+| tech | plug it by machine or get under the guns | A deployer plugs the card; a tunnel or a flier gets under the guns. | `create:contraptions` | ○ designed #3000 |
+| build | dig in and wall it | Dig in: a stone bunker inside the guns' minimum range, and stone laid in the bore's path. | `superbwarfare:fortifications`, `minecraft:building` | ○ designed #3000 |
+
+## Act 10: hollow-star
+
+Carry the stars home from the Hollow Star in the Dark Realm, against its pull and its four forces.
+
+**Test:** stars delivered to the rift: weapons only crack the shell open, and its bar falls by the hoarded stars carried back; each force is a condition (distance from the face, height off the floor, spacing between players, where you look)
+
+_Reaching the Dark Realm is a boss lock (rule 12: the four keys in the Stellar Cannon), so it is not a problem of its own, like the Twilight's zones and the Otherside's portal. Roads from docs/bosses/20-hollow-star.md; the fight is built on #2296 and #3200._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | crack the shell and cover the carriers | Crack the awake face's shell and emblem open by blade, bow or gun so the stars spill, and cover the carriers. | `exile_frontier:bosses` | ○ designed #2296 |
+| move | carry the stars out | Take a spilled star and carry it to the rift against the Draw: walk away during an Inhale, throw it to a nearer hand at a Recall. | `exile_frontier:bosses` | ○ designed #2296 |
+| build | put a wall in the beam | Any block stops a Lance and puts out a Lens Burn: raise a wall on the rubble, or stand behind a cooled reef. | `minecraft:building` | ○ designed #3200 |
+| gear | wear the four Reaches' answers | The Reaches' answers, worn: Pyrrhium lining halves Glassfall, a Grounding band halves an Arc Chain, a Prismium lens cuts the Glare. | `tconstruct:modifiers` | ○ designed #3200 |
 
 ## Act 10: reach-gates
 
-Open a Reach: deliver its tech gate's quantity.
+Open a Reach: hold a rift open and pay for each crossing.
 
-**Test:** a quantity delivered (reach-gates.md): stress stored in the Great Flywheel (1.57 GJ), the Mega Foundry's hearth at Blazing or above for a day, one Discharge Tower pulse of 16.4 million FE, light held at the Prism Array's focus (1,024 FE/t for a quarter day)
+**Test:** a rift standing in a formed rift stabilizer's window, and beam charge at its port: each crossing pays a minute of one fully fed laser (act-10-reaches.md § The door)
 
-_Each gate has three roads from at least two lenses (#1131); the quantities, thresholds and roads are in reach-gates.md, and any other source of the quantity counts. Thresholds are defaults (design-calls-sweep-1130.md)._
+_The four tech gates (the Great Flywheel, Mega Foundry, Discharge Tower and Prism Array) were dropped with the redraft (#461 to #463 closed; #2286): the stabilizer is the only door and the Reaches open in any order. reach-gates.md is kept for the Starfire furnace and the Cannon's charging. Working under a Reach's rule is reach-rules._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | burn fuel in engines | Great Flywheel: steam or Diesel engines on its input shaft. | `create:steam`, `createdieselgenerators:engines` | ○ designed #2286 |
-| tech | turn grid power into motion | Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid. | `createaddition:power` | ○ designed #2286 |
-| husbandry | set draft animals walking | Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days. | `createhorsepower:horse_crank` | ○ designed #2286 |
-| tech | feed caged blazes | Mega Foundry: Create blaze burners on blaze cake under the hearth. | `create:burner` | ○ designed #2286 |
-| magic | pipe Source to the burners | Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething. | `createarscompact:sorcerer_burner`, `ars_nouveau:source` | ○ designed #2286 |
-| tech | burn star matter | Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448). | `celestech:stellar` | ○ designed #2286 |
-| tech | wire the grid to it | Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires. | `oritech:power`, `createaddition:power` | ○ designed #2286 |
-| magic | grow Resonance and pipe it in | Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports. | `botania:mana`, `ars_nouveau:source`, `create_enchantment_industry:resonance` | ○ designed #2286 |
-| knowledge | catch a storm's lightning | Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar. | `weather2:storms` | ○ designed #2286 |
-| tech | bounce lasers into it | Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink. | `oritech:machines` | ○ designed #2286 |
-| build | aim a field of mirrors at the sun | Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night. | `exile_frontier:reach_gates`, `weather2:storms` | ○ designed #2286 |
-| tech | focus a far star | Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus. | `celestech:stellar` | ○ designed #2286 |
+| knowledge | chart the rifts | Rifts you have come near are kept on the star chart's sky layer, so you pick which to hold before it closes. | `exile_frontier:reaches` | ◐ wired #3352 |
+| build | build the frame round a rift | Crying obsidian within three blocks holds a raw rift open; raise the stabilizer's anchors round it before the hour is out. | `exile_frontier:reaches` | ◐ wired #2378 |
+| tech | feed the port by laser | An Enderic Laser on the port fills its beam charge from any grid; the door is a load on the Act 9 laser grid. | `oritech:machines` | ◐ wired #2378 |
 
 ## Act 10: reach-hazards
 
-Weather a Reach: gusts, radiant heat, arcing current or glare.
+Weather a Reach: the Glassmelt's heat on the body and the Strikefields' strikes, which take the tallest conductor.
 
-**Test:** each Reach's one quantity: wind force, radiant heat, current, glare
+**Test:** the heat on the body (Core's body temperature, in the Glassmelt) and being the tallest conductor under a strike (the Strikefields); the Stillwork and the Long Noon have no hazard
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| gear | wear the right gear | Gear you already make: heavy armour against gusts, the copper rod that draws strikes. | `exile_frontier:reaches` | ○ designed #1076 |
-| build | build shelter | Windbreaks, heat shields, grounded cages and shade. | `exile_frontier:reaches` | ○ designed #1076 |
-| alchemy | drink immunity | Stormproof draught: lightning can't hurt you (the Conduit Reach's current). | `exile_core:alchemy` | ● built |
+| gear | wear a ground | A Grounding band or pendant (or the Grounding perk) earths you, so the bolt passes you by. | `exile_frontier:reaches` | ◐ wired #3299 |
+| build | build a taller rod and a cool spot | Stand a lightning rod taller than you nearby and it takes the strike; keep water, ice or snow within reach and the heat lets go. | `exile_frontier:reaches` | ◐ wired #3301 |
+| alchemy | drink immunity | Stormproof draught: lightning can't hurt you; a fire resistance draught spares the body the Glassmelt's heat. | `exile_core:alchemy` | ● built |
+
+## Act 10: reach-rules
+
+Run a working base under a Reach's one rule: rotation only (the Stillwork), free heat and costly cooling (the Glassmelt), current only from the sky (the Strikefields), power only as light (the Long Noon).
+
+**Test:** the rate a machine runs at in the Reach: full on the Reach's own kind of power, a quarter off it, never refused (reach/StillworkRule, GlassmeltRule, StrikefieldsRule, LongNoonRule)
+
+_The rule is soft (act-10-reaches.md), so bringing the wrong power and four times the machines is itself a road. Each Reach's exotic (Tensium, Pyrrhium, Fulgurium, Prismium) is what the rule teaches, not a key to it._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| tech | run it all off shafts | The Stillwork: carry and store power as motion, shafts from wheels and engines; off-rule machines still turn at a quarter. | `create:steam` | ◐ wired #3302 |
+| husbandry | set draft animals walking | The Stillwork: a paddock of horse cranks, each draft animal walking its circle, where nothing burns well. | `createhorsepower:horse_crank` | ◐ wired #3302 |
+| build | cool what you build | The Glassmelt: furnaces run off the ground's heat with no fuel; set water, ice or snow within reach of each machine and it runs at full rate. | `exile_frontier:reaches` | ◐ wired #3301 |
+| knowledge | catch a storm's lightning | The Strikefields: lightning rods over capacitors take each strike as power; the forecast radar says where the storm stands. | `weather2:storms` | ◐ wired #3299 |
+| build | aim a field of mirrors at the sun | The Long Noon: mirrors, lenses and beacons under the standing sun throw its light onto capacitors and machines. | `exile_frontier:reaches` | ◐ wired #3300 |
+| tech | bounce lasers to the machines | The Long Noon: Enderic Lasers routed mirror to mirror carry power where wire runs at a quarter. | `oritech:machines` | ◐ wired #3300 |
