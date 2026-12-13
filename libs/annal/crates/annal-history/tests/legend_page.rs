@@ -4,11 +4,12 @@
 //!   cargo test --release -p annal-history --test legend_page -- --ignored --nocapture
 //! The small run below it holds the same pages to a scan on every build.
 //!
-//! Result, 2026-12-13 (seed 2027, 770,558 rows in 13 segments, 66,137 entities, release, x86_64 Linux): FAILED.
-//! Median page (2 events) 1.65 ms; ninety-ninth percentile (191 events) 26.4 ms; busiest (3,515 events) 8.7 ms;
-//! slowest of 200 27.0 ms. A page costs about 2 ms a segment it touches: the whole file is read and its rows are
-//! stepped over from the first, because a segment carries no table of where its rows start. On the small world
-//! below (34,542 rows, one segment) every page is inside 2.7 ms. What it needs is on #3169.
+//! Result, 2026-12-13, first run (seed 2027, 770,558 rows in 13 segments, 66,137 entities, release, x86_64 Linux):
+//! FAILED, ninety-ninth percentile 26.4 ms, because each segment was read whole and stepped from its first row.
+//! Second run, after row marks and reads of part of a file (`annal_store::marks`), at db87af4c on arm64 macOS under
+//! a load of about 35: PASSED. Median page (2 events) 0.13 ms; ninety-ninth percentile (191 events) 1.41 ms, of it
+//! 0.17 ms the index; busiest (3,515 events) 2.35 ms; slowest of 200 pages 3.31 ms. Every page sampled for the
+//! scan comparison (four) equals a scan; the 200 are timed only.
 
 use annal_archive::package;
 use annal_history::tier::{generate, Tier};
