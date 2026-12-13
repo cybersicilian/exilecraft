@@ -1724,7 +1724,7 @@ hearth_and_timber,hearth_and_timber:waxed_weathered_thatch_stairs,Waxed Weathere
 hearth_and_timber,hearth_and_timber:weathered_thatch,Weathered Thatch,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:weathered_thatch_slab,Weathered Thatch Slab,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:weathered_thatch_stairs,Weathered Thatch Stairs,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-hearth_and_timber,hearth_and_timber:white_plaster,White Plaster,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+hearth_and_timber,hearth_and_timber:white_plaster,White Plaster,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"Also fired from gypsum in the pit kiln (#3383)"
 hearth_and_timber,hearth_and_timber:yellow_plaster,Yellow Plaster,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 herbalbrews,herbalbrews:black_tea,Black Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:black_tea_block,Black Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen

@@ -723,8 +723,8 @@ Clinging down the glass.
 #### Sound and build
 
 Vanilla's breeze sounds plus `exile_frontier:entity.wind_keeper.*`: `updraft_chord` (a rising open fifth), `hop`, a
-`downburst` rush, `struck_down` (a long falling whistle and a thud). Build: `WindKeeperEntity` (Breeze's wind charge
-reused for the bolt; our `UpdraftCharge` projectile with a fixed launch), `KeeperPerches` (FightBlocks), the model
+`downburst` rush, `struck_down` (a long falling whistle and a thud). Build: `WindKeeperEntity` (the gust bolt is its own
+`BossShot`, `gust_bolt`, a spindle of white cloud wound tight, not the Breeze's wind charge, #2065; our `UpdraftCharge` projectile with a fixed launch), `KeeperPerches` (FightBlocks), the model
 layer. GameTests: an updraft ring throws a player to within 1 block of its perch's height; a gust bolt hits nobody
 within 15 ticks of their landing; perches and clouds restore. **Scaling:** solo, one perch per height and Downburst
 off; eight, Cyclone every 300.
@@ -781,7 +781,7 @@ plane), `kelp` planes (8 × 12 × 0 on the shoulders). Texture `tide_keeper_kit.
 
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
-| Bog volley (every 60 ticks) | 20 ticks: the bow creaks, the lantern goes bright green | three poisoned arrows at one player | sidestep, or duck under the water (arrows slow in water, as in vanilla) | 12% and poison 3 s |
+| Bog volley (every 60 ticks) | 20 ticks: the bow creaks, the lantern goes bright green | three poisoned arrows at one player (its own `BossShot`, `bog_arrow`: a reed shaft fletched with fen grass, a green drip at the head; never a vanilla arrow, #2065) | sidestep, or duck under the water (arrows slow in water, as in vanilla) | 12% and poison 3 s |
 | Riptide surge (a player within 6 while it is in water) | 20 ticks: it sinks, bubbles run along a 1.5-wide lane | surges the lane | sidestep | 25% |
 | Undertow (every 200, at flood) | 30 ticks: a whirlpool ring opens at a drain, the water's surface streams toward it | for 60 ticks the water drags everyone within 8 toward the ring | sprint across the current, or stand on a plinth | 15% if you reach the ring |
 | Rain of arrows (at ebb, every 80) | 25 ticks: the stave points at the sky; a 90° cone marked on the floor | arrows fall across the cone | leave the cone | 20% |
@@ -865,7 +865,7 @@ its twelve rods vanilla's. Ours: `dial` (24 × 24 × 1 behind the head, gnomon 1
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
 | Glare (every 200 ticks) | 30 ticks: the glass brightens from the dome's rim inward, rods stop and point out, a rising bright hum, the screen's edge warms | everyone facing it is hit and dazzled | turn your back to it | 25% and dazzled |
-| Fire volley (every 80) | 20 ticks: smoke, glowing rods | three fireballs at one player (vanilla's volley) | sidestep | 10% each and fire |
+| Fire volley (every 80) | 20 ticks: smoke, glowing rods | three embers at one player, paced as a blaze's volley (its own `BossShot`, `sun_ember`: a white-gold bead with a corona; never vanilla's small fireball, #2065) | sidestep | 10% each and fire |
 | Sunspot (every 160) | 25 ticks: a 2-block circle of focused light under 1 to 3 players | it burns | leave the circle | 20% |
 | Ember dive (struck in melee three times in 60 ticks) | 20 ticks: rods tuck, it rises; a 3-block ring under it | it slams down | step out | 20% |
 

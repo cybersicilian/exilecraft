@@ -288,6 +288,15 @@ or band 3 on spoke 6 next time.
     dial from being a free spot.
 - **Workers** are particles only: they crawl over placed blocks to show the wax-over. They have no hitbox.
 
+## Finisher: Heat Ball (built 2026-12-13, #3093; not compiled)
+
+`ThrumFinisher` (`docs/bosses/finishers.md`, rung 4). On a spent player before her she pipes and sends the swarm; it
+balls them where they hang and buzzes until it cooks them. The ball is the Dissonant heat ball's own entity, drawn
+round the held player. She dances the ball's count while it cooks, so any player's blow on her through the hold throws
+the count and the swarm scatters; three blows on the ball break it too, which the held player can land from inside.
+She balls nobody under her coat of bees, in her cluster, on the wing, mid-dance, mid-charge or with a heat ball already
+up. It borrows `pipe`, `launch`, `buzz_fast` and `dance_turn` until her model's next pass gives her finisher clips.
+
 ## Resonance modes
 
 - **Dissonant, phase 3 at 25%: the Cluster.**

@@ -314,6 +314,24 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         return swarming >= 0 || super.isInvulnerableTo(source);
     }
 
+    /**
+     * No Heat Ball under her coat of bees, in her cluster, on the wing, mid-dance or mid-charge, or with a heat ball
+     * already up ({@link ThrumFinisher}).
+     */
+    @Override
+    protected boolean canFinish() {
+        return woke && swarming < 0 && cluster < 0 && hop == null && !flying() && !dance.running() && !charge.running()
+                && !heat.up() && super.canFinish();
+    }
+
+    /** A player's blow on her while she dances her finisher's count throws it: the swarm scatters off who it balled. */
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean hit = super.hurt(source, amount);
+        if (hit && heat.counting() && source.getEntity() instanceof Player) finisher().free();
+        return hit;
+    }
+
     @Override
     public boolean isPushable() {
         return false;
@@ -343,7 +361,8 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         flood.tick(level);
         chamber.tick(level);
         heat.tick(level);
-        entityData.set(HOT, heat.up() || dance.running() && dance.heat());
+        heat.finishing(level);
+        entityData.set(HOT, heat.up() || heat.counting() || dance.running() && dance.heat());
         if (swarming >= 0) {
             tickSwarming(level);
             return;
@@ -585,8 +604,17 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     }
 
     /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    /** The hive's round at rest (#2717): four posts on the comb, {@value #ROUND} blocks out from the dial's centre. */
+    private static final int ROUND = 5;
+
+    private List<BlockPos> combPosts() {
+        BlockPos c = arena.centre();
+        if (c.equals(BlockPos.ZERO)) return List.of();
+        return List.of(c.offset(ROUND, 0, 0), c.offset(0, 0, ROUND), c.offset(-ROUND, 0, 0), c.offset(0, 0, -ROUND));
+    }
+
     @Override
     protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
-        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.thrummother(this);
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.thrummother(this, this::combPosts);
     }
 }

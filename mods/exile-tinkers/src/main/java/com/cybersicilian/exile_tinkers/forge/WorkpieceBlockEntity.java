@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.forging.MeltFlaws;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -218,7 +219,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         Work was = piece.get(Forge.WORK.get());
         Work work = new Work(part.id(), BuiltInRegistries.ITEM.getKey(part.result()), metal.material(),
                 DrawGrid.Work.lay(part.pattern(), part.rootX(), part.rootY()), false,
-                was == null ? Optional.empty() : was.fold());   // a fold laid in stays through the part wheel
+                was == null ? Optional.empty() : was.fold(),   // a fold laid in stays through the part wheel
+                PixelMask.EMPTY);   // plain ingots carry no flaws: purity is on the melt only (#304)
         piece.set(Forge.WORK.get(), work);
         sync(now);
         return work;
@@ -267,11 +269,14 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
                 : metal.coldWork() ? DrawGrid.Temp.WORK_HARDENING : DrawGrid.Temp.TOO_COLD;
         if (heat == DrawGrid.Temp.TOO_COLD) Cue.no(player, worldPosition, Why.HEAT);
         lastStrike = now;
-        DrawGrid.Blow blow = DrawGrid.blow(work.draw(), x, y, heat);
-        work = work.with(blow.work());
+        // a blow on slag the melt left works that flaw out; anywhere else it is the grid's own blow (#304)
+        MeltFlaws.Struck struck = work.flaws().blow(work.draw(), x, y, heat);
+        DrawGrid.Blow blow = struck.blow();
+        work = work.with(blow.work()).withFlaws(struck.flaws());
         ring(blow.mark(), x, y, temp);
         Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
-        if (work.draw().done()) {
+        // a smith who reads flaws (Smithing 60) isn't done until they are worked out; below that the slag stays in
+        if (work.flaws().done(work.draw(), smithing(player))) {
             finish(player, metal, part.get(), work, anvil.get());
             return Strike.DONE;
         }
@@ -297,13 +302,28 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
      */
     private void sweetSpot(ServerPlayer player) {
         Work work = piece.get(Forge.WORK.get());
-        int[] at = work == null || !Smith.edgeSense(player) ? null : DrawGrid.bestBlow(work.draw());
+        if (work != null) {   // the melt's flaws, as dark specks only a smith who reads them sees (#304)
+            PixelMask slag = work.flaws().shown(smithing(player)).and(work.draw().metal());
+            for (int i = 0; i < PixelMask.SIZE * PixelMask.SIZE && !slag.isEmpty(); i++) {
+                if (slag.has(i % PixelMask.SIZE, i / PixelMask.SIZE)) {
+                    Vec3 s = onFace(i % PixelMask.SIZE, i / PixelMask.SIZE, 0.14);
+                    ((ServerLevel) level).sendParticles(player, ParticleTypes.SMOKE, true, s.x, s.y, s.z, 1,
+                            0.0, 0.0, 0.0, 0.0);
+                }
+            }
+        }
+        int[] at = work == null || !Smith.edgeSense(player) ? null
+                : work.flaws().bestBlow(work.draw(), smithing(player));
         if (at == null) {
             return;
         }
         Vec3 p = onFace(at[0], at[1], 0.16);
         ((ServerLevel) level).sendParticles(player, ParticleTypes.ELECTRIC_SPARK, true, p.x, p.y, p.z, 2,
                 0.0, 0.01, 0.0, 0.0);
+    }
+
+    private static int smithing(ServerPlayer player) {
+        return com.cybersicilian.exile_core.skills.ExileSkills.level(player, com.cybersicilian.exile.rules.Skill.SMITHING);
     }
 
     /** What the smith hears and sees of a blow, at the pixel it landed on. */
@@ -343,7 +363,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
     private void finish(ServerPlayer player, ForgeTable.Metal metal, ForgeTable.Part part, Work work,
                         ForgeTable.Anvil anvil) {
         // the anvil's cap, and the smithy tier's (#2132): a finer room and anvil let a finer part off it
-        ForgeQuality grade = DrawGrid.grade(work.draw(), Smith.qualityGrades(player),
+        // slag left in the part caps its grade, a step below Superior per flaw (#304)
+        ForgeQuality grade = work.flaws().grade(work.draw(), Smith.qualityGrades(player),
                 SmithyTier.cap(level, worldPosition.below(), anvil, player), Smith.masterworkRoll(player));
         ItemStack made = TinkersParts.part(part.result(), metal.material());
         if (made.isEmpty()) {

@@ -14232,3 +14232,210 @@ one verb a form:
 - Drops are not set here (no new material is implied); each family's build issue settles them against the
   material-roles table.
 - To overrule: edit or delete the family in `roster.json` and rerun `tools/progression/content_census.py`.
+
+## Corrosion from makeup (#982, agent defaults, 2026-12-13)
+
+Built unbuilt (not compiled). Defaults taken, all easy to change in `rules/chemistry/Corrosion`:
+
+- **Kind from the main element.** Fe rusts unless the makeup also has Cr or Ni (stainless resists). Cu with Sn or Zn
+  resists (bronze, brass); Cu alone patinas at no cost. Tin as makeup counts for nothing by itself (material-roles C16:
+  tin is a plating, and nothing is plated yet). Everything else is inert.
+- **Material to metal** goes through the forging metals table to the ingot's `makeup.json` row, so nothing is assigned
+  by hand and no per-material trait file exists. The tooltip line is how the player sees it.
+- **A tool rusts** when more than half of its metal parts rust. The cost is double wear while its holder is in water
+  or rain. No stat changes.
+- **Oiling:** sneak-use the tool with `#exile_tinkers:tool_oils` (the pack's fat) in the off hand; one fat, one day.
+- **Tools only for now.** Armour and plain (non-Tinkers) iron items don't rust; say so if they should.
+- The wear hook is a mixin with `require = 0`: if Tinkers' damage method differs, rust is silently off, so check it
+  in play.
+
+## Forgery's first paper (#1501, agent defaults, 2026-12-13)
+
+Built unbuilt (not compiled): `exile_commons` `law/Forgery`, numbers in `rules/crime/ForgeryRules`.
+
+- **One item, one use for now.** The pack has no pass, writ, pardon or letter items to copy, so the forged paper
+  copies none: it is made out to a town and shown at that town's guard stop. To overrule, add the real papers first.
+- **Made for the town that wants you most.** No heat anywhere, nothing to forge, so Forgery trains only off a live
+  crime. Paper in hand, ink in the other, sneak-use on a lectern or a study desk (`#exile_core:workshop/arcana/desk`).
+- **One paper, two strengths.** Taken by the guard, the watch looks away for a day (as a believed lie). From Forged
+  Pardon (70), against heat of severity 2 or less, it clears the heat instead. Under 70 it is never a pardon.
+- **Chance:** 30% at level 0, up to +35% by level, +15% from Steady Hand (20), plus the skill's bonus, less 7% a step
+  of severity; Masterwork (90) always passes. The paper keeps its maker's hand, so a traded paper is as good as its
+  forger.
+- **Seen through:** the guard keeps the paper, takes no second one at that stop, and it is FRAUD worth 100 copper a
+  step of severity.
+- The icon is vanilla paper until one is drawn.
+
+## Ditch, olla and drip line (#475 steps 3 and 4, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Three waterers, three verbs.** The ditch moves a store's water to a field (free, and it pays the whole draw);
+  the olla is the hand-filled garden pot (40% of the draw); the drip line is the piped one that also feeds the soil.
+- **A ditch is dug, not crafted.** A shovel on dirt beside a store or a ditch makes one in place of a path; it has no
+  item and breaks to dirt. Its heads are any fluid handler beside its run, so a Create tank works as a cistern does.
+- **Ollas and drip lines give no water back.** They take a bucket or a pipe and only the field drinks them, so
+  neither is a cheap tank. Ditches don't draw from them.
+- **Recipes.** Olla: seven terracotta for two (clay, fired). Drip line: three bronze plates over three dirt for three
+  (bronze faces water), Act 3. No pit-kiln recipe type exists for blocks yet, so the olla is a bench recipe from
+  fired clay.
+- **Fertigation keeps the amendment's total.** One amendment dissolved is 16 doses, each to the soil of one crop the
+  line waters; the sum equals what the item gives spread by hand over its radius. pH (lime) is not carried.
+- **Stand-in art.** Vanilla dirt, mud, terracotta and cut copper until the blocks are drawn.
+
+## Selenite crystal and gypsum (#3383, agent defaults, 2026-12-13)
+
+- **The crystal is a full block**, stood in columns the way the calcite stand-in was, not an amethyst-style cluster.
+  A cluster shape needs its own model and art; change it when the crystal is drawn.
+- **Gypsum to plaster is one to one**, in the pit kiln, on a short cool burn (4000 ticks, 600 energy). The carpentry
+  bench still makes plaster too.
+- **The selenite gem's pockets moved** from the Saltcrust Flats to the Selenite Caves (y -56 to 0). Celestine stays
+  on the flats.
+- Both new things wear placeholder art (calcite's face, bone meal's icon) until drawn.
+
+## Seasonal bloom: what picking a flower out of bloom gives (#1781, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Twelve flowers, the ones with drawn art.** The ten small vanilla dye flowers, the cornflower and the lily of the
+  valley. Windows are in code (`world/bloom/Blooms`), spring bulbs first and the blue orchid last.
+- **Three stages, no dormant fourth.** Bloom for the window, seed head for three months after, bud the rest of the
+  year (winter included).
+- **Bud drops nothing, seed head sows, shears lift whole.** The issue says dye from blooms and seed from seed heads,
+  and the flower item carries no stage, so the drop is where the rule can live. A seed head sows up to two plants
+  within 2 blocks instead of dropping. Every dye has other sources, so a winter without flower dye leaves no hole.
+- **In the deep tropics a flower holds one stage all year** (the local month never moves there): summer flowers
+  bloom, spring bulbs stand in seed.
+
+## The realms' diplomacy: trade pacts, tribute and gifts (#1916, #1917, #1918, 2026-12-13; agent defaults, Ian may overrule)
+
+Built under Ian's "Ship diplomacy only" (2026-12-11). Not compiled in Java; the Rust twin is tested.
+
+- **No new event and no new tuning field.** A trade pact, a tribute and the goodwill of a gift are each a `Pact`
+  (`TRADE`, `TRIBUTE` with its payer, `GOODWILL`), made and broken by the events there already; tribute and a realm's
+  own gift move coin as a `TitheMoved`. The numbers are constants in `calc/Diplomacy`, so old saves and configs read
+  as before. Option not taken: `TributePaid` and `GiftGiven` events with their own Annals lines.
+- **Trade pact:** standing 40 between bordering realms at peace, ten years, no toll and +10 standing; broken off by
+  the stronger under 10, with no grudge. A player house is bound only by its own `TREAT` order, taken at 20.
+- **A war shuts roads on both sides' allies.** Declaring breaks every trade pact between one side (leader, allies,
+  those who join) and the other's leader, and `TradeLaw` shuts those roads (`ALLY_AT_WAR`) while the war lasts.
+- **Tribute is between peoples.** Three times the power, different culture (one people's baronies swear fealty
+  instead), asked 1 season in 20; a tenth of the seat's seasonal income, twenty years; the protector defends as an
+  ally and neither wars on the other. Refusing or stopping gives the stronger a `TRIBUTE` claim (strength 1, forgotten
+  like a lost title's). A player house is never asked: that is phase 8 (#1919), frozen.
+- **Gifts:** noticed at a tenth of the receiving seat's seasonal income, summed over the season; +10 standing for two
+  years. A player's gift is ten topaz from their purse at the Council Map Folio, as often as they like. Only coin for
+  now; goods at their worth and the envoy who carries a gift on the road are what is left of #1918.
+- **Townsfolk wants (#1899):** a room given to a townsperson does not credit the giver's regard, because a room's
+  owner is the townsperson who sleeps there, not the player who built it; only a gift in hand names its giver.
+
+## Mossback Engine: its legs answer, and Rolled (#3096, #2737, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/finishers.md and the 2026-12-09 audit, not compiled. Choices made in the build:
+
+- **Three legs is the line.** Each leg lost slows it 8% and lists it (`Sag`). With three of six gone it lies on its
+  belly: no Cogvine Stamp, no Shell Slam or Double Slam, and its burrows come a quarter sooner. Its verb never goes:
+  breaking legs buys fewer sprouts and no slams, and costs more lanes to lead.
+- **Rolled frees on the underside only.** The plan's row also said "or lead its burrow into a pier", but it cannot burrow
+  while it holds someone, so that half was dropped. The held player is inside the curl, so all their blows count as on
+  the underside; anyone else must find the flesh or the heart. 1.5% of its health springs it open, half a shell flinch.
+- **Its feet under a sag are swung, not solved.** Its legs are clip-animated, so the client swings each whole leg at
+  the hip to keep its foot on the floor rather than running the planted-foot IK the Matriarch has.
+- **The tail is not a limb.** `tail_shell` stays part of the shell zone: it carries the whistles its burrow shows
+  by, and the fight has no move that could lose it.
+- To overrule: `MossbackRig.LEG_SLOW`, `BELLY_LEGS`; `MossbackAttacks.BELLY_BURROW`; `MossbackFinisher.UNDERSIDE`.
+
+## Thrummother: Heat Ball as her finisher (#3093, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/finishers.md, not compiled. Choices made in the build:
+
+- **It reuses the Dissonant heat ball.** The same ball entity is drawn round the held player, so the finisher and the
+  Dissonant heat dance read as one thing. The finisher's ball deals nothing itself; the kill is the finisher's.
+- **One blow on her frees.** The plan says "strike her while she dances the ball's count". Any player's blow on her
+  through the hold throws the count. Three blows on the ball break it too (one fewer than the Dissonant ball's four),
+  so a held solo player has a way out from inside it.
+- **Borrowed clips.** `pipe`, `launch`, `buzz_fast` and `dance_turn` stand in until her model is redrawn (#3093's art).
+- To overrule: `ThrumFinisher.BREAKS`, `RING`, `RING_FORWARD`.
+
+## Latitude climate: the mechanism lands switched off (#3372, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Temperature only, by blending.** The climate map's temperature becomes its own noise blended toward the
+  latitude's target; wetness and terrain stay. This is step 1 and the wiring of step 2.
+- **Off until the palettes are moved.** With it on, the Hardlands (7 to 50 south) read hot to temperate and their
+  five guaranteed snow biomes no longer fit, and without a home ground the Wake is polar. Moving an act's biomes is
+  step 3 and Ian's, so no `latitude_climate` block is in the ring data yet (docs/globe.md § Climate by latitude).
+- **A home ground is offered, not chosen.** `home_radius` and `home_fade` let the Wake keep the map's climate while
+  "both poles cold" holds for the south. Ian said both poles cold, so this needs his word.
+
+## Lineage (#1175, agent defaults, 2026-12-13)
+
+Ian kept Lineage on 2026-11-30; the numbers and the way it is woken are defaults.
+
+- **Woken, not automatic.** Clamp the tool in the Starforge, lay an Echo Glass on it and strike. One glass, once.
+  This keeps it a Starforge verb and gives the Echo Glass a second use.
+- **Three rungs** are counted from the tool's own part materials against the trophy ladder, one keeper a rung.
+- **The echo is the tool's own strike** repeated on the same foe right after the blow, so every trophy part's verb
+  fires again without a per-verb table. Only a hand-to-hand blow echoes; the echo doesn't echo.
+- **Fading in turn:** the first keeper's echo lands half a blow, each later one three quarters of the one before,
+  never under a fifth, then the round starts again.
+- A Lineage tool can still take a Starforge transfer, and a transferred tool can still be woken.
+
+## Boss passives, the second cut (#2717, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/wreck-and-passives.md § The roster, not compiled. Choices made in the build:
+
+- **The Ooze's gel slows, and only that.** Slowness I while you stand on a slick cell, gone a second after you step
+  off; the trail is as wide as the Regent and dries in 100 ticks. It hurts nobody and changes no block.
+- **The Matriarch's clusters are hers.** Small amethyst buds laid through her wreck, so a wipe takes them away; 16 a
+  fight at most, one try every 100 ticks, never within two blocks of a peg or the knot. A bud drops nothing by hand.
+- **A campfire the Orrery blows out stays out.** It holds a block entity, which the wreck never notes, so it is not
+  relit on a wipe. A flint relights it.
+- **The Thrummother stays put at rest.** The row says the drones patch the comb, so the hive's chore shows at four
+  posts in turn and she doesn't walk a round. The Foundry Keeper does walk one, bench to basin.
+- **Vohr's applause is look and sound only**: gilt and her own clap along the tiers, on a reap that takes someone.
+- To overrule: `GelTrail.LASTS`; `PassiveRows.CLUSTERS`, `CLUSTER_EVERY`, `GUST_REACH`, `SEATS_FROM`, `SEATS_TO`.
+
+## The Prism Choir's echo bells and the Archon's kneel (agent defaults, 2026-12-13, #3199 and #3151)
+
+Not compiled. Choices made in the build:
+
+- **Echo bell cap by fighters:** 1 below three fighters, 3 from three, 5 from seven (the plan gives 1, 3 and 5 for
+  one, four and eight players and nothing between). To overrule: `PrismChoirSong.bellCap`.
+- **The echo bell's toll is told 20 ticks ahead** (a ding and the ring on the floor), inside its 60-tick cycle; the
+  plan names no tell length. `EchoBellEntity.TELL`.
+- **A fogged pane stops a beam as a pane's back does** (`LightBeam.End.STOPPED`): nothing is returned and nobody is
+  hurt. The bell is drawn as a block of orange glass until the Tolling Ring's bell model is lent to it.
+- **The Archon kneels over his own feet** in Iteration One and the Long Step (hips down 8.5 px, knees forward, the
+  coat tail laid back), and walks four steps out of the pod. `archon_clips.py`: `KNELT`, `CARRY`, `TAKEN`, `wake`.
+
+## Haggling: tempers, customs and the give (#2280, 2026-12-13; agent defaults, Ian may overrule)
+
+Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter does not call them yet.
+
+- **No dice.** The same trader, buyer and ask give the same answer, so a player learns a trader. Option not taken: a
+  roll on each ask.
+- **Five tempers, drawn per person:** stingy (4% off at most), fair (10%), soft (16%), gullible (24%), proud (10%, and
+  offended by an ask 1.5 times what they would give, where others bear 2.5 to 4 times).
+- **The give is four equal shares** of the temper's most: the trader's mood, their goodwill toward the buyer, the
+  buyer's Bartering (whole at level 50), and the tongue (fluency, whole only in the trader's home tongue; common
+  counts half).
+- **One counter.** An ask past the give is countered once with the give, then refused. Offence costs 10 goodwill for
+  3 days; among a fixed-price people any ask is the offence and is remembered 7 days.
+- **Six customs from a people's seed:** open, gift first, fixed price, tea first, barter only, credit to kin.
+
+## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The hive is passed by.** The bore runs Core, Nether, Undergarden, then the overworld's muzzle. A section in the
+  hive would open an Act 7 place from the Undergarden; it stays reached by the Outlands' burrows.
+- **Laid on approach, not as structures.** The pregen never reaches a lower layer's rim, so each section is laid the
+  first time a player comes within 48 blocks of its axis or arrives by the bore.
+- **Both ways once opened.** The dais refuses from above until someone has come up through it (a locked knock, no
+  words). After that the dais and each section's floor plate go down on a sneak, so the Rising is also a way home.
+- **A ladder stands in for the rifling's ledge** in the lower sections; the look is owed.
+
+## The End city rebuilt, the fortress kept (#3431, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The fortress stays YUNG's Better Fortresses.** It holds the Wither's altar (#2293). A rebuild would have to
+  carry the altar across for no new verb, so the fortress is settled as keep and #157's last kind is the End city.
+- **The End city is the Mooring Spire** (Starwatch names): one purpur spire and one moored ship, smaller than
+  vanilla's jigsaw city. Shulkers, `end_city_treasure`, and the ship's stern chest on `lootr:chests/elytra` (#936).
+  No traps.
+- **Spacing kept** (26/18, Nullscape's, #618); `minecraft:end_cities` is frequency 0. The file was switched off by
+  hand, since the script needs the pack's jars; rerun `tools/worldgen/structure_spread.py` to put it in its form.
+- **Landmarks never stand on the void**: a site whose ground is the bottom of the world is refused.

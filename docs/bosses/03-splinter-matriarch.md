@@ -198,7 +198,9 @@ Refined by Ian's cards (2026-12-03):
   2 / 5 / 4 / 1.5, no toughness), its trait **Unbinding** (`exile_tinkers:unbinding`, data): double damage to
   `#exile_tinkers:tethers` (the Tolling Ring's bells, the Orrery's planets) and cobweb (`#exile_tinkers:silk`) cut at
   once. Her pegs and leashed mobs take the double too (2026-12-13, uncompiled: Frontier's `Tethers` asks Tinkers'
-  `Unbinding.on`; a hand-to-hand hit only). Still to do: the armour half (halving holds on the wearer), code.
+  `Unbinding.on`; a hand-to-hand hit only). The armour half (2026-12-13, uncompiled): an effect in
+  `#exile_tinkers:holds` (Slowness, Iron's Spells' Rooted and Slowed) laid on a wearer of an Unbinding piece lasts half
+  as long. Standing in cobweb is a block, not an effect, and is not halved.
 - **Pluck, restring and ridges (#2048, 2026-12-09, uncompiled):** `MatriarchStrands`. *Pluck* (on her web, both
   phases; tried before a volley 40% of the time): she hooks the standing strand whose shadow passes within 8 blocks of
   her target; for 30 ticks it glows from her end outward, glitter falls under it and lies along its shadow, and its

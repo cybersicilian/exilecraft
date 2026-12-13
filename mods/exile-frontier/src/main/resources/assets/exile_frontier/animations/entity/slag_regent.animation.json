@@ -74051,6 +74051,119 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.3000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.3001": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.4000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.4001": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.5000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.5001": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.6001": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.7001": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.8000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.8001": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "0.9001": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02; v.oy = -15;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:slag_regent/clinker",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 28; v.speed = 0.22; v.up = 0.1; v.ring = 1.2; v.ground = 1; v.oy = -15;"
+    },
+    "1.0001": {
+     "effect": "exile_frontier:slag_regent/clinker",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 28; v.speed = 0.22; v.up = 0.1; v.ring = 1.2; v.ground = 1; v.oy = -15;"
+    },
+    "1.0002": {
+     "effect": "exile_frontier:slag_regent/soot",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 8; v.speed = 0.05; v.ring = 1.6; v.ground = 1; v.oy = -15;"
+    },
+    "1.0003": {
+     "effect": "exile_frontier:slag_regent/soot",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 8; v.speed = 0.05; v.ring = 1.6; v.ground = 1; v.oy = -15;"
+    },
+    "1.0004": {
+     "effect": "exile_frontier:slag_regent/spatter",
+     "locator": "left_forearm",
+     "pre_effect_script": "v.count = 4; v.spread = 0.4; v.ground = 1; v.oy = -15;"
+    },
+    "1.0005": {
+     "effect": "exile_frontier:slag_regent/spatter",
+     "locator": "right_forearm",
+     "pre_effect_script": "v.count = 4; v.spread = 0.4; v.ground = 1; v.oy = -15;"
+    }
+   },
+   "sound_effects": {
+    "0.1000": {
+     "effect": "minecraft:block.grindstone.use|1.2|0.5"
+    },
+    "0.8500": {
+     "effect": "minecraft:entity.player.attack.sweep|2|0.5"
+    },
+    "1.0000": {
+     "effect": "minecraft:item.mace.smash_ground|2|0.5"
+    }
    }
   },
   "animation.slag_regent.kneel_left": {
@@ -79329,6 +79442,74 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.2000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "0.4000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "0.5000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "0.8000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:slag_regent/cinder",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:slag_regent/slagfire",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 6; v.spread = 0.5;"
+    },
+    "1.0001": {
+     "effect": "exile_frontier:slag_regent/clinker",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 28; v.speed = 0.22; v.up = 0.1; v.ring = 1.2; v.ground = 1;"
+    },
+    "1.0002": {
+     "effect": "exile_frontier:slag_regent/soot",
+     "locator": "maul_fissures",
+     "pre_effect_script": "v.count = 8; v.speed = 0.05; v.ring = 1.6; v.ground = 1;"
+    }
+   },
+   "sound_effects": {
+    "0.1000": {
+     "effect": "minecraft:block.grindstone.use|1.2|0.45"
+    },
+    "0.8500": {
+     "effect": "minecraft:entity.player.attack.sweep|2.2|0.45"
+    },
+    "1.0000": {
+     "effect": "minecraft:item.mace.smash_ground_heavy|2|0.55"
     }
    }
   }

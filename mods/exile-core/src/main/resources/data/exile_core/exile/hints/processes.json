@@ -277,6 +277,12 @@
     "text": "exile_core.hint.process.crank_stamp_mill",
     "tooltip": true
   },
+  "quern": {
+    "trigger": "look",
+    "match": "exile_core:quern",
+    "text": "exile_core.hint.process.quern",
+    "tooltip": true
+  },
   "crank_stone_saw": {
     "trigger": "look",
     "match": "exile_core:crank_stone_saw",

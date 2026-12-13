@@ -632,6 +632,10 @@ wired in.
    `ExileServices.ai()` in Exile Core, Jev claim checks, the answer store, budgets and `[ai]` config. Done when a fake
    writer's invented name is turned down for the template, a live run with keys writes and keeps one questline, and
    a run without keys is clean. [#1656](https://github.com/cybersicilian/exilecraft/issues/1656)
+   The pure half landed 2026-12-13, not compiled: `ai/` holds `Sheet`, `Piece`, `Writer`, `ClaimJudge`, `FactCheck`
+   (code pass, then every claim "supports" at 0.8), `Requests.hash`, `Budget`, `Answers` and `Scribe` (store, write,
+   rewrite once, template), with `ScribeTest`. The Claude adapter, Jev's claim judge, the world-save store, the
+   `[ai]` config and `ExileServices.ai()` are left.
 3. **Fleshing out the world**: figures' inner lives, site stories, minor figures as story facts, artifact epithets.
    Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658),
    rules and play wiring landed 2026-12-03 (§ Fleshing out the world, Built); a fresh world's check is left

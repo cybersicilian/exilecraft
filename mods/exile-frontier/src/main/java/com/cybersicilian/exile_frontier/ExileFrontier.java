@@ -188,6 +188,8 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity.createAttributes().build());
         event.put(FrontierRegistries.PRISM_CHOIR.get(),
                 com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity.createAttributes().build());
+        event.put(FrontierRegistries.ECHO_BELL.get(),
+                com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity.createAttributes().build());
         event.put(FrontierRegistries.HOLLOW_STAR.get(),
                 com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity.createAttributes().build());
         for (var echo : java.util.List.of(FrontierRegistries.REMEMBERED_FALL, FrontierRegistries.BROKEN_CHORD, FrontierRegistries.FIRST_VOICE)) {

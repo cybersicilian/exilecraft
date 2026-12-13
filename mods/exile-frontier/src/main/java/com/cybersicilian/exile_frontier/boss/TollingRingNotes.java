@@ -35,6 +35,8 @@ final class TollingRingNotes {
     /** Notes rung since the Hush joined the phrase. */
     private int phrase;
     private Note told = Note.TOLL;
+    /** Notes struck since it was made: its passives shiver the ground once for each (#2717). */
+    private int struck;
     /** A peal round the hoop (the phase beat's, the Last Hour's): notes left. */
     private int pealLeft;
 
@@ -100,6 +102,10 @@ final class TollingRingNotes {
         }
     }
 
+    int struck() {
+        return struck;
+    }
+
     /** Strikes {@code note} for its usual damage. Returns true if anyone was in reach and nobody was caught. */
     boolean strike(ServerLevel level, Note note) {
         return strike(level, note, 0.0F);
@@ -111,6 +117,7 @@ final class TollingRingNotes {
      * anyone was in reach and nobody was caught.
      */
     boolean strike(ServerLevel level, Note note, float share) {
+        struck++;
         boolean hush = note == Note.HUSH;
         ring.playSound(hush ? SoundEvents.BELL_RESONATE : SoundEvents.BELL_BLOCK, 5.0F, hush ? 1.8F : 0.8F);
         BossImpact.shake(level, ring.position(), 24.0, hush ? 0.15F : 0.3F, 8);

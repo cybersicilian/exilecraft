@@ -112,6 +112,14 @@ public final class BossWreck {
         return state != to && changeable(level, pos, state) && set(level, pos, to, false);
     }
 
+    /**
+     * Lays {@code to} in the open cell at {@code pos} (the Matriarch's shed clusters, #2717), noted like a break so a
+     * mend takes it away again. Only into air, never where the boss spares. Griefing is the caller's to ask. True if laid.
+     */
+    public boolean lay(ServerLevel level, BlockPos pos, BlockState to) {
+        return level.getBlockState(pos).isAir() && !spare.test(pos) && set(level, pos, to, false);
+    }
+
     private boolean set(ServerLevel level, BlockPos pos, BlockState to, boolean burst) {
         BlockPos at = pos.immutable();
         BlockState from = level.getBlockState(at);

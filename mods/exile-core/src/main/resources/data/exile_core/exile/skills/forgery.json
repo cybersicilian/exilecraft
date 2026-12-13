@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 4,
   "discovered": "New skill: Forgery. Signed, sealed, made up.",
-  "trained_by": "forging papers at a writing desk",
+  "trained_by": "forging a paper at a writing desk (sneak-use paper on a lectern or study desk, ink in the other hand) for a town that wants you",
   "stations": "None",
   "root": {
     "name": "Forgery",
@@ -14,8 +14,7 @@
       "stat": "forgery.chance_forgery_passes",
       "at99": 0.3,
       "text": "chance a forgery passes a check",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [

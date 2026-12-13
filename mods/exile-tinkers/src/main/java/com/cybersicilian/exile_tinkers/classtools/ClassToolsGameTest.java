@@ -115,6 +115,9 @@ public final class ClassToolsGameTest {
         helper.assertTrue(WhirlingModifier.turn(WhirlingModifier.WIND_UP - 1, 12) == -1, "nothing lands during the wind-up");
         helper.assertTrue(WhirlingModifier.momentum(0) < WhirlingModifier.momentum(2)
                 && WhirlingModifier.momentum(10) == 1.0F, "turns gather momentum up to a full blow");
+        float first = WhirlingModifier.cooldownFor(WhirlingModifier.momentum(0));
+        helper.assertTrue(Math.abs(0.2F + 0.8F * first * first - WhirlingModifier.START) < 0.001F
+                && WhirlingModifier.cooldownFor(1.0F) == 1.0F, "the first turn lands the stated share of a blow");
         TestPlayers.remove(player);
         helper.succeed();
     }
@@ -137,6 +140,26 @@ public final class ClassToolsGameTest {
         tool.getPersistentData().remove(ModifiableCrossbowItem.KEY_CROSSBOW_AMMO);   // as a shot would
         helper.assertFalse(RepeaterItem.rack(tool, repeater, player, item.getSupportedHeldProjectiles()),
                 "an empty magazine racks nothing: draw again");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    /** #2622: a real draw (use, then release at full charge) loads the groove and fills the magazine. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aFullDrawFillsTheRepeatersMagazine(GameTestHelper helper) {
+        TestPlayers.TestPlayer player = TestPlayers.spawn(helper, helper.absoluteVec(new Vec3(2.5, 1, 2.5)), "repeater_draw");
+        ItemStack repeater = FightVerbsGameTest.build(helper, ExileTinkers.MODID + ":repeater",
+                "tconstruct:wood", "tconstruct:wood", "tconstruct:string");
+        RepeaterItem item = (RepeaterItem) repeater.getItem();
+        player.setItemInHand(InteractionHand.MAIN_HAND, repeater);
+        player.getInventory().add(new ItemStack(Items.ARROW, 8));
+        item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        item.releaseUsing(repeater, helper.getLevel(), player, 0);   // held to the end of the use: fully drawn
+        ToolStack tool = ToolStack.from(repeater);
+        helper.assertTrue(RepeaterItem.loaded(tool), "a full draw loads a bolt");
+        helper.assertTrue(tool.getPersistentData().getInt(RepeaterItem.KEY_MAGAZINE) == RepeaterItem.MAGAZINE,
+                "and fills the magazine, got " + tool.getPersistentData().getInt(RepeaterItem.KEY_MAGAZINE));
+        helper.assertTrue(player.getInventory().countItem(Items.ARROW) == 7, "one bolt left the ammo");
         TestPlayers.remove(player);
         helper.succeed();
     }

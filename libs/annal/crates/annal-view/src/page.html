@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annal record</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --dim: #888; }
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 72rem; padding: 1rem; }
+  h1 { font-size: 1.2rem; margin: 0 0 .25rem; }
+  #status { color: var(--dim); margin-bottom: 1rem; overflow-wrap: anywhere; }
+  form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1rem; }
+  input { font: inherit; padding: .25rem .4rem; width: 11rem; }
+  button { font: inherit; padding: .25rem .7rem; cursor: pointer; }
+  button[aria-pressed="true"] { font-weight: 600; }
+  #what { font-weight: 600; margin: .5rem 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; vertical-align: top; padding: .2rem .6rem .2rem 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 500; }
+  td.body { font-family: ui-monospace, monospace; font-size: 12px; overflow-wrap: anywhere; max-width: 28rem; }
+  a { color: inherit; }
+  .dim { color: var(--dim); }
+</style>
+</head>
+<body>
+<h1>Annal record</h1>
+<div id="status">Reading the record…</div>
+<form id="ask">
+  <button type="button" id="rows">Rows</button>
+  <button type="button" id="older">Older</button>
+  <button type="button" id="newer">Newer</button>
+  <button type="button" id="live" aria-pressed="false">Follow the tail</button>
+  <label>Entity <input id="entity" inputmode="numeric" autocomplete="off"></label>
+  <label>as of row <input id="asof" inputmode="numeric" autocomplete="off" placeholder="now"></label>
+  <button type="submit">Legend</button>
+</form>
+<div id="what"></div>
+<div class="scroll"><table>
+  <thead><tr><th>Row</th><th>Time</th><th>Kind</th><th>Who</th><th>Rests on</th><th>Body</th></tr></thead>
+  <tbody id="out"></tbody>
+</table></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const PAGE = 100;
+let from = 0, end = 0, timer = null;
+
+async function get(path) {
+  const answer = await fetch(path);
+  const body = await answer.json();
+  if (!answer.ok) throw new Error(body.error || answer.statusText);
+  return body;
+}
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function link(text, act) {
+  const a = el("a", text);
+  a.href = "#";
+  a.addEventListener("click", ev => { ev.preventDefault(); act(); });
+  return a;
+}
+function line(row) {
+  const tr = el("tr");
+  const seq = el("td");
+  seq.append(link(String(row.seq), () => why(row.seq)));
+  const who = el("td");
+  row.roles.forEach(([role, name, entity], i) => {
+    if (i) who.append(", ");
+    who.append((name ?? "role " + role) + " ", link(entity, () => legend(entity)));
+  });
+  const rests = el("td");
+  row.causes.forEach((c, i) => { if (i) rests.append(", "); rests.append(link(String(c), () => why(c))); });
+  const precise = row.precision ? " ±" + row.precision : "";
+  tr.append(seq, el("td", row.time + precise), el("td", row.kind_name ?? "kind " + row.kind), who, rests,
+            el("td", row.body === null ? "" : JSON.stringify(row.body), "body"));
+  return tr;
+}
+function show(what, rows, keep) {
+  $("what").textContent = what;
+  if (!keep) $("out").replaceChildren();
+  $("out").append(...rows.map(line));
+  if (!rows.length && !keep) $("out").append(el("tr")).append(el("td", "Nothing here.", "dim"));
+}
+function fail(e) { $("what").textContent = "Could not read: " + e.message; }
+function stop() {
+  if (timer) clearInterval(timer);
+  timer = null;
+  $("live").setAttribute("aria-pressed", "false");
+}
+async function status() {
+  const s = await get("/status");
+  end = s.rows;
+  $("status").textContent = s.rows + " rows, " + s.sealed + " of them sealed in " + s.segments.length
+    + " segments; branch " + s.branch + "; head " + s.head.slice(0, 16) + (s.named ? "" : "; no schema text here, so kinds are numbers");
+}
+async function rows(at) {
+  stop();
+  try {
+    await status();
+    from = Math.max(0, Math.min(at, Math.max(0, end - 1)));
+    const got = await get("/rows?from=" + from + "&limit=" + PAGE);
+    show("Rows " + got.from + " to " + got.next + " of " + got.end, got.rows);
+  } catch (e) { fail(e); }
+}
+async function legend(entity) {
+  stop();
+  $("entity").value = entity;
+  const asof = $("asof").value.trim();
+  try {
+    const got = await get("/legend?entity=" + encodeURIComponent(entity) + (asof ? "&as_of=" + encodeURIComponent(asof) : ""));
+    show("Entity " + got.entity + ": " + got.events.length + " events" + (asof ? " before row " + asof : ""), got.events);
+  } catch (e) { fail(e); }
+}
+async function why(seq) {
+  stop();
+  try {
+    const got = await get("/why?seq=" + seq);
+    show("Row " + seq + " and everything it rests on (" + got.length + " rows)", got);
+  } catch (e) { fail(e); }
+}
+async function follow() {
+  if (timer) return stop();
+  $("live").setAttribute("aria-pressed", "true");
+  try { await status(); } catch (e) { return fail(e); }
+  let next = Math.max(0, end - 20);
+  show("The tail, from row " + next, []);
+  $("out").replaceChildren();
+  const step = async () => {
+    try {
+      const got = await get("/tail?from=" + next);
+      if (got.changed) {
+        next = Math.max(0, got.end - 20);
+        show("The history changed; the tail again from row " + next, []);
+        $("out").replaceChildren();
+        return;
+      }
+      next = got.next;
+      if (got.rows.length) show("The tail, up to row " + got.next + " of " + got.end, got.rows, true);
+    } catch (e) { stop(); fail(e); }
+  };
+  await step();
+  timer = setInterval(step, 2000);
+}
+$("rows").addEventListener("click", () => rows(0));
+$("older").addEventListener("click", () => rows(from - PAGE));
+$("newer").addEventListener("click", () => rows(from + PAGE));
+$("live").addEventListener("click", follow);
+$("ask").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const entity = $("entity").value.trim();
+  if (entity) legend(entity);
+});
+rows(0);
+</script>
+</body>
+</html>

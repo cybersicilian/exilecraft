@@ -12,8 +12,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * How two houses' realms stand: R = mean(border town ties) + 20·alliance + 15·marriage − 30·alwaysHostile −
- * Σ grudge heat/5, clamped to -100..100. Computed fresh from the frozen state and the world's ties.
+ * How two houses' realms stand: R = mean(border town ties) + 20·alliance + 15·marriage + 10·trade pact + 10·goodwill
+ * of a gift − 30·alwaysHostile − Σ grudge heat/5, clamped to -100..100. Computed fresh from the frozen state and the world's ties.
  */
 public final class Relations {
     private final Index ix;
@@ -65,6 +65,8 @@ public final class Relations {
         }
         if (pact(a, b, Pact.Kind.ALLIANCE).isPresent()) r += 20;
         if (pact(a, b, Pact.Kind.ALLIANCE).map(Pact::marriage).orElse(false)) r += 15;
+        if (pact(a, b, Pact.Kind.TRADE).isPresent()) r += Diplomacy.TRADE_STANDING;
+        if (pact(a, b, Pact.Kind.GOODWILL).isPresent()) r += Diplomacy.GOODWILL_STANDING;
         if (ix.cultureOf(a).hostileTo(ix.cultureOf(b))) r -= 30;
         r -= (heat(a, b) + heat(b, a)) / 5;
         return (int) Math.max(-100, Math.min(100, r));
@@ -77,6 +79,35 @@ public final class Relations {
 
     public boolean allied(HouseId a, HouseId b) {
         return pact(a, b, Pact.Kind.ALLIANCE).isPresent();
+    }
+
+    /** The tribute {@code payer} renders, to whomever; a realm has one protector at most. */
+    public Optional<Pact> tributeOf(HouseId payer) {
+        for (Pact p : ix.s.pacts()) if (p.kind() == Pact.Kind.TRIBUTE && p.payer().get().equals(payer)) return Optional.of(p);
+        return Optional.empty();
+    }
+
+    /** The house that defends {@code payer} for its tribute. */
+    public Optional<HouseId> protector(HouseId payer) {
+        return tributeOf(payer).flatMap(Pact::protector);
+    }
+
+    /**
+     * Whether one of the two shuts its roads on the other for an ally's sake (#1916): it is allied to a house that
+     * leads a war the other fights on the far side of, and is not itself in that war.
+     */
+    public boolean embargoed(HouseId a, HouseId b) {
+        return shuts(a, b) || shuts(b, a);
+    }
+
+    private boolean shuts(HouseId ally, HouseId enemy) {
+        for (War w : ix.s.wars()) {
+            if (w.involves(ally)) continue;
+            boolean onA = w.attacker().equals(enemy) || w.alliesA().contains(enemy);
+            boolean onD = w.defender().equals(enemy) || w.alliesD().contains(enemy);
+            if ((onA && allied(ally, w.defender())) || (onD && allied(ally, w.attacker()))) return true;
+        }
+        return false;
     }
 
     /** Heat of the grudges {@code holder} bears {@code against}. */

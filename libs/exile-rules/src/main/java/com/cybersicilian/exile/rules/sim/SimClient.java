@@ -6,6 +6,8 @@ import com.cybersicilian.exile.rules.realm.codec.Tree;
 import com.cybersicilian.exile.rules.realm.event.Apply;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.world.Gift;
+import com.cybersicilian.exile.rules.realm.world.PlayerDeed;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.SiegeOutcome;
 
@@ -182,6 +184,16 @@ public final class SimClient implements SimService, AutoCloseable {
     @Override
     public void deed(String id, SiegeOutcome siege) {
         report(new Pending.Deed(id, act(siege)));
+    }
+
+    @Override
+    public void deed(String id, Gift gift) {
+        report(new Pending.Deed(id, act(gift)));
+    }
+
+    @Override
+    public void deed(String id, PlayerDeed deed) {
+        report(new Pending.Deed(id, act(deed)));
     }
 
     @Override

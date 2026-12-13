@@ -265,6 +265,11 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
   (`DelveRisingGameTest`, `DelveQuestGameTest`); closed 2026-12-13, its run and look are on the play-check list.
 - [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in
   place.
+  **Rule written 2026-12-13** (`story/delve/DelveChange`, `DelveChangeTest` 5): the change between two plans of one
+  site is RAISED (no delve before: every room is new), GREW (only the added rooms and contents are laid), REMADE
+  (the shell changed or something is gone: lay it again) or NONE; rooms match by kind in plan order, a newer telling
+  or scar replaces the older, and a built place is never changed with a player inside. Not yet used in the game:
+  Legends has no sink for the live turn's result, and `DelveData` keeps its plans once.
 - [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) Undertakings in play: objectives tested by the
   anchored room's bounds, the Journal, atlas pins.
 - [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Live beasts at their lairs: the den's beast.

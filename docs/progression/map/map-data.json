@@ -359,9 +359,9 @@
    "act": 9,
    "side": true,
    "boss": "The Concord Engine",
-   "status": "to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's",
-   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card)",
-   "model": "The Walker, the Abbot and the Loom coupled, 12.3 blocks"
+   "status": "re-planned for the new trio (2026-12-13, #2074); not built, and the model in the mod is still the old three's",
+   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the Harrier, knot the booms, make the worm overreach)",
+   "model": "The Leviathan carrying the Foreman on its collar and the Harrier on the crane's mast, about 14 blocks"
   },
   {
    "rung": "10 Reach",
@@ -33400,9 +33400,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26601,
+   "rows": 26609,
    "byChange": {
-    "keep": 13505,
+    "keep": 13512,
     "loot": 532,
     "cut": 5586,
     "hide": 2642,
@@ -33412,11 +33412,11 @@
     "config": 100,
     "gate": 924,
     "hook": 97,
-    "worldgen": 187
+    "worldgen": 188
    },
    "byActChange": {
     "1": {
-     "keep": 2720,
+     "keep": 2721,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33468,12 +33468,12 @@
      "hook": 9
     },
     "8": {
-     "loot": 26,
+     "loot": 25,
      "keep": 716,
      "recipe": 55,
      "gate": 162,
      "hide": 157,
-     "worldgen": 24,
+     "worldgen": 25,
      "hook": 8,
      "config": 6,
      "merge": 87,
@@ -33485,7 +33485,7 @@
     },
     "0": {
      "hide": 1160,
-     "keep": 4042,
+     "keep": 4047,
      "merge": 477,
      "loot": 53,
      "config": 31,
@@ -33497,7 +33497,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1313,
+     "keep": 1314,
      "merge": 72,
      "recipe": 179,
      "gate": 116,
@@ -33549,6 +33549,7 @@
     "10": {
      "keep": 132,
      "hook": 18,
+     "loot": 1,
      "gate": 59,
      "recipe": 21,
      "config": 2,
@@ -33613,7 +33614,7 @@
      "2": 88,
      "7": 25,
      "9": 24,
-     "10": 37
+     "10": 38
     },
     "botania": {
      "3": 83,
@@ -33642,7 +33643,7 @@
      "4": 7
     },
     "create-core": {
-     "0": 163,
+     "0": 164,
      "1": 322,
      "4": 108,
      "2": 105,
@@ -33762,14 +33763,14 @@
      "5": 6
     },
     "gear": {
-     "1": 324,
-     "0": 337,
+     "1": 325,
+     "0": 339,
      "4": 166,
      "8": 99,
      "6": 58,
      "5": 109,
      "2": 107,
-     "3": 117,
+     "3": 118,
      "10": 22,
      "7": 50,
      "9": 47
@@ -33861,7 +33862,7 @@
      "10": 5
     },
     "nature": {
-     "0": 634,
+     "0": 636,
      "4": 72,
      "1": 169,
      "8": 225,

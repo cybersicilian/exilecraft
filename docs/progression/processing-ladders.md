@@ -217,13 +217,22 @@ works at every rung and no rung beats them on yield (`rules/work/Stock`). Screws
 rod files into four of the first `#c:screws` item (`satiscraftory:screws`). The bench vise is its own
 block, not the gunsmith's vise: that one fits parts into guns, this one works stock from Act 0.
 
-### Grain (mostly built)
+### Grain (built through the rotation rung)
 
 | Rung | Act | Power | Setup | State |
 | --- | --- | --- | --- | --- |
 | Mortar and pestle | 0 | Hand | Wheat on the prep table, six strokes to flour (`food/kitchen/Handwork`) | Built |
-| Quern | 1 | Crank | A batch of grain, a crank, flour by the stack | [#169](https://github.com/cybersicilian/exilecraft/issues/169) |
+| **Quern** | 1 | Crank | A stack of grain in the eye of a rotary quern (`exile_core:quern`); two turns of the handle a grain; the flour runs into the tray; hoppers, funnels, a deployer and townsfolk work it | **Built**, not yet compiled ([#2331](https://github.com/cybersicilian/exilecraft/issues/2331), `quern/`) |
 | Millstone | 3 | Rotation | Create's | Create |
+
+- **Quern** (`exile_core:quern`): a stick, four stone and two logs.
+  - It is the crank stamp mill's pattern: a handle, a tray, and an eye that takes a stack. A grain is an item in
+    `#exile_core:quern_grain` (the cereal crops) and gives what `create:milling` guarantees for it (`quern/Grinding`,
+    `rules/work/Grain`), so the millstone keeps its chance extras and no rung beats it on yield.
+  - Two turns a grain, 1 calorie and 0.5 Cooking XP each. No factory rung: bread is the bakery's and the Farm's
+    work from Act 3 on, and a flour mill building would be a second job for the millstone (rule 1).
+  - Tests: `quern/QuernGameTest` (two wheat fed through its handler come out of the tray as the millstone's flour)
+    and `GrainTest`. Block art is owed (the models use vanilla textures).
 
 ### Fibre (the textile ladder owns it)
 

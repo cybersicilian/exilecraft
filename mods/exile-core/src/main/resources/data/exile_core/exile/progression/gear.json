@@ -2844,6 +2844,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:quern",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crimson_barrel",
       "act": 4,
       "change": "keep",

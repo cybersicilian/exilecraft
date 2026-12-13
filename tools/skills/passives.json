@@ -714,8 +714,7 @@
     "stat": "forgery.chance_forgery_passes",
     "at99": 0.3,
     "text": "chance a forgery passes a check",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "freeloading": [

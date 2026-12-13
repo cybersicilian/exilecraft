@@ -363,6 +363,7 @@ fn claims(w: &StoryWorld, out: &mut Vec<Lead>) {
             ClaimKind::Marriage => vec![ArcShape::Succession, ArcShape::Betrayal],
             ClaimKind::DeJure => vec![ArcShape::Restoration, ArcShape::Succession],
             ClaimKind::Forged => vec![ArcShape::Betrayal, ArcShape::Succession],
+            ClaimKind::Tribute => vec![ArcShape::Betrayal, ArcShape::Restoration],
         };
         let weight = 20 + 10 * c.strength + w.recency(c.since_turn);
         succession(w, hook(HookKind::Claim, c.cause), patron, w.ix.holding(c.on), shapes, weight, out);

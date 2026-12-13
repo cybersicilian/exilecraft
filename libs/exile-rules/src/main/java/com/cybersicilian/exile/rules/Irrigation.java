@@ -75,6 +75,43 @@ public final class Irrigation {
         return new Drink((int) (total % t.sourceMb()), (int) (total / t.sourceMb()));
     }
 
+    /** An olla waters at this share of a ditch's draw: it seeps only what the roots beside it pull (step 3). */
+    public static final double OLLA_SHARE = 0.4;
+    /** One dissolved amendment feeds this many stages through a drip line (step 4, fertigation). */
+    public static final int FERTIGATION_DOSES = 16;
+
+    /** mB a stage draws from an olla beside the crop: {@link #OLLA_SHARE} of the stage's draw, never under 1. */
+    public static int ollaDraw(int stageDrawMb) {
+        return stageDrawMb <= 0 ? 0 : Math.max(1, (int) Math.round(stageDrawMb * OLLA_SHARE));
+    }
+
+    /**
+     * What a waterer beside the crop pays of one stage's draw. {@code heldMb} is the water in it, {@code wantMb} what
+     * the stage draws from it (an olla's {@link #ollaDraw}, a drip line's whole draw). Returns the mB it gives and the
+     * mB of the stage's draw still to be found elsewhere: nothing when it paid in full, else the unpaid share of
+     * {@code stageDrawMb}.
+     */
+    public static Paid payFromWaterer(int stageDrawMb, int wantMb, int heldMb) {
+        if (stageDrawMb <= 0 || wantMb <= 0) return new Paid(0, Math.max(0, stageDrawMb));
+        int given = Math.max(0, Math.min(wantMb, heldMb));
+        int left = given >= wantMb ? 0 : (int) Math.round(stageDrawMb * (1.0 - (double) given / wantMb));
+        return new Paid(given, left);
+    }
+
+    /** A waterer's payment: what it gave, and what of the stage's draw is left to find. */
+    public record Paid(int givenMb, int leftMb) {}
+
+    /**
+     * Fertigation: the dose one stage carries to one soil from an amendment dissolved in a drip line. Spread by hand
+     * the amendment gives {@code add} to each of the {@code soils} soils it covers; dissolved, the same total goes out
+     * over {@link #FERTIGATION_DOSES} stages, each component capped at 1.
+     */
+    public static SoilNutrients fertigationDose(SoilNutrients add, int soils) {
+        double k = Math.max(1, soils) / (double) FERTIGATION_DOSES;
+        return new SoilNutrients(Math.min(1, add.nitrogen() * k), Math.min(1, add.phosphorus() * k),
+                Math.min(1, add.potassium() * k));
+    }
+
     /** How many stages one still water block grows at this draw (for the readout and the tests). */
     public static int stagesPerSource(Outdoor outdoor, Tuning t) {
         int draw = stageDraw(outdoor, t);

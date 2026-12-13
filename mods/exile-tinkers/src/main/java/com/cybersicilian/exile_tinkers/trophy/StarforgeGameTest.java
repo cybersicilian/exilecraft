@@ -121,6 +121,50 @@ public final class StarforgeGameTest {
         helper.succeed();
     }
 
+    /** #1175: a sword of trophy parts from three rungs is woken with an Echo Glass, and its echoes take turns. */
+    @GameTest(template = "empty")
+    public static void aToolOfThreeRungsWakesItsLineage(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("exile_frontier")) {
+            helper.succeed();
+            return;
+        }
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
+        smith.getInventory().clearContent();
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        helper.assertTrue(vise.setStarforge(smith, new ItemStack(TinkersItems.STARFORGE_PLATE.get())), "the vise is a Starforge");
+
+        Item swordItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:sword"));
+        java.util.function.Function<List<String>, ItemStack> sword = mats -> ToolBuildHandler.buildItemFromMaterials(
+                (IModifiable) swordItem, new MaterialNBT(mats.stream()
+                        .map(m -> MaterialVariant.of(MaterialVariantId.parse(m))).toList()));
+        // rungs 1, 5 and 10; two parts of one rung and wood make only two
+        ItemStack two = sword.apply(List.of("exile_tinkers:tolling_bell", "exile_tinkers:gale_brass", "tconstruct:wood"));
+        ItemStack three = sword.apply(List.of("exile_tinkers:tolling_bell", "exile_tinkers:gale_brass", "exile_tinkers:choir_prism"));
+        helper.assertTrue(LineageTool.check(two).equals(java.util.Optional.of(LineageTool.Refusal.TOO_FEW_RUNGS)),
+                "two rungs are not a lineage");
+        helper.assertTrue(LineageTool.keepers(three).size() == 3 && LineageTool.check(three).isEmpty(),
+                "three rungs are, got " + LineageTool.keepers(three));
+
+        helper.assertTrue(vise.clamp(smith, three), "the Starforge clamps the sword");
+        helper.assertTrue(vise.lay(smith, new ItemStack(TinkersItems.ECHO_GLASS.get())), "an Echo Glass lies on it");
+        helper.assertTrue(vise.strike(smith), "a blow wakes the lineage");
+        ItemStack woken = vise.clamped();
+        helper.assertTrue(LineageTool.woken(woken), "the sword is woken");
+        helper.assertTrue(LineageTool.check(woken).equals(java.util.Optional.of(LineageTool.Refusal.ALREADY_WOKEN)),
+                "and can't be woken twice");
+
+        net.minecraft.world.entity.monster.Zombie foe = helper.spawnWithNoFreeWill(
+                net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        smith.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, woken);
+        LineageTool.echo(smith, woken, foe);
+        LineageTool.echo(smith, woken, foe);
+        helper.assertTrue(ToolStack.from(woken).getPersistentData().getInt(LineageTool.LINEAGE) == 2,
+                "each echo passes the turn to the next keeper");
+        helper.succeed();
+    }
+
     private static ItemStack buildWoodenSword(GameTestHelper helper) {
         Item sword = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:sword"));
         helper.assertTrue(sword instanceof IModifiable, "tconstruct:sword is a Tinkers tool");

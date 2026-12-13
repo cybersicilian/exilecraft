@@ -128,14 +128,16 @@ def queen() -> dict:
         key(0.0, {}),
         key(0.15, merge(cells_up, {"mantle": [-6, 0, 0]}, wings(0.4, 15)), "out"),
         key(0.6, merge(wings(0.1)))])
+    # She lifts off before she curls: the abdomen swings down under her as it curls, and at the old 8 to 10 px it
+    # went 17 px into the floor (#3093). She rises clear of it, then leans in and settles to the plan's height.
     clips["charge_windup"] = clip(1.5, [
         key(0.0, {}),
-        key(0.4, merge(rise(8, -5), wings(1.0, 30), curl(15), legs(0, 0, 0, 20))),
-        key(0.45, merge(rise(9, -5), wings(1.0, -30), curl(18), legs(0, 0, 0, 25)), "linear"),
-        key(0.5, merge(rise(10, -5), wings(1.0, 30), curl(20), legs(0, 0, 0, 25)), "linear"),
-        key(1.2, merge(rise(16, 15), wings(1.0, -30), curl(30), {"head": [15, 0, 0]}, legs(0, 0, 0, 30))),
-        key(1.25, merge(rise(16, 15), wings(1.0, 30), curl(30), {"head": [15, 0, 0]}, legs(0, 0, 0, 30)), "linear"),
-        key(1.5, merge(rise(16, 18), wings(1.0, -30), curl(32), {"head": [15, 0, 0]}, legs(0, 0, 0, 30)), "linear")],
+        key(0.4, merge(rise(25, -5), wings(1.0, 30), curl(15), legs(0, 0, 0, 20))),
+        key(0.45, merge(rise(26, -5), wings(1.0, -30), curl(18), legs(0, 0, 0, 25)), "linear"),
+        key(0.5, merge(rise(27, -5), wings(1.0, 30), curl(20), legs(0, 0, 0, 25)), "linear"),
+        key(1.2, merge(rise(18, 15), wings(1.0, -30), curl(30), {"head": [15, 0, 0]}, legs(0, 0, 0, 30))),
+        key(1.25, merge(rise(18, 15), wings(1.0, 30), curl(30), {"head": [15, 0, 0]}, legs(0, 0, 0, 30)), "linear"),
+        key(1.5, merge(rise(18, 18), wings(1.0, -30), curl(32), {"head": [15, 0, 0]}, legs(0, 0, 0, 30)), "linear")],
         loop="hold")
     clips["charge_turn"] = clip(1.0, [
         key(0.0, merge(rise(16, 18), wings(1.0, 30), curl(30), legs(0, 0, 0, 30))),
@@ -167,13 +169,14 @@ def queen() -> dict:
     cracked = {f"royal_cell_{c}": {"scale": [0, 0, 0]} for c in ("l1", "l2", "r1")}
     clips["swarming"] = clip(5.0, [
         key(0.0, {}),
-        key(0.6, merge(rise(6, -40), {"head": [-30, 0, 0]}, antennae(-40), curl(-20), wings(0.6, 20))),
-        key(1.0, merge(rise(7, -42), {"head": [-30, 0, 0]}, antennae(-40), curl(-22), wings(1.0, 40))),
+        # Reared this far back her abdomen's end was 6 px under the comb (#3093): she lifts 13 px, not 6.
+        key(0.6, merge(rise(13, -40), {"head": [-30, 0, 0]}, antennae(-40), curl(-20), wings(0.6, 20))),
+        key(1.0, merge(rise(13, -42), {"head": [-30, 0, 0]}, antennae(-40), curl(-22), wings(1.0, 40))),
         # The wings stay up and spread over the pour; they had swept down over a second and snapped back up in a
         # frame at 1.95 s (80 degrees, the animation audit), which read as a twitch, not a beat.
-        key(1.95, merge(rise(7, -42), curl(-22), wings(1.0, 30), cells_up)),
-        key(2.0, merge(rise(7, -42), curl(-22), wings(1.0, 30), cracked), "linear"),
-        key(4.0, merge(rise(6, -38), curl(-18), wings(1.0, 20), cracked)),
+        key(1.95, merge(rise(13, -42), curl(-22), wings(1.0, 30), cells_up)),
+        key(2.0, merge(rise(13, -42), curl(-22), wings(1.0, 30), cracked), "linear"),
+        key(4.0, merge(rise(13, -38), curl(-18), wings(1.0, 20), cracked)),
         key(5.0, merge(cracked, wings(0.3)))], loop="hold")
     clips["death"] = clip(3.0, [
         key(0.0, {}),

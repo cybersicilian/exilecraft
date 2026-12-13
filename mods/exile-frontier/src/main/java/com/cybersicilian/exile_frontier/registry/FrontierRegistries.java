@@ -141,6 +141,11 @@ public final class FrontierRegistries {
             ENTITIES.register("prism_choir", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity>of(
                     com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity::new, MobCategory.MONSTER)
                     .sized(1.5F, 2.25F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":prism_choir"));
+    /** The Prism Choir's echo bells (#3199): small bronze-glass bells that fog a mirror and toll at the ground. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity>> ECHO_BELL =
+            ENTITIES.register("echo_bell", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity>of(
+                    com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity::new, MobCategory.MONSTER)
+                    .sized(0.75F, 0.75F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":echo_bell"));
     // The Hollow Star, Starving Sun (the Dark Realm's boss, docs/bosses/20-hollow-star.md): a 24-block Nullium cube with
     // a face for each force; its plates, emblems and heart are parts.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity>> HOLLOW_STAR =

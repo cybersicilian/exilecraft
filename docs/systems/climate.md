@@ -24,7 +24,7 @@ crop seasons, crop climate bands, soil, irrigation ([irrigation-and-water.md](..
 | 7 | Weather: Weather2 storm density and the one-mod-per-job culls | **Ian's call** (#1397) |
 | 8 | Climate by latitude on the sphere | **Ian's call** (#1600); default applied: climate stays per act |
 | 9 | Farming perks whole: the Seed Vault perk has a mechanic | Done, not compiled (#3036; Ian, 2026-12-11: "Re-aim the perk"): a seed packet pinned by a Seed Vault farmer replants from its line and pays no seed (`PinnedPackets.Pin.vaulted`) |
-| 10 | Seasonal bloom: wildflowers show bud, bloom and seed head | Open (#1781): stage rule and wrapper are code; bud and seed-head art is Ian's/art lane |
+| 10 | Seasonal bloom: wildflowers show bud, bloom and seed head | Written, not compiled (#1781, 2026-12-13): rule `BloomStage`, Core `world/bloom/Blooms` and `client/bloom/SeasonalFlowers` for the twelve drawn dye flowers; the look in a client and the month-end rebuild are unmeasured |
 | 11 | Compiled and seen in game: SoilGameTest, FieldWaterGameTest, seasons tests, a dry-band crop grows unwatered; a client sees the sun, nights, sleep and a storm | **Ian's build** (#475, #2489) |
 
 ## Questions for Ian

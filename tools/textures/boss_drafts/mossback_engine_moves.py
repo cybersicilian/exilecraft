@@ -222,23 +222,30 @@ CROUCH = {"body": {"rotation": [3, 0, 0], "position": [0, -1.5, -1]}, "head": [5
 SLAM_MARK = "The front comes down (SLAM 30): 3.5 wide, from its middle to 2 past its head"
 
 
-def slam() -> dict:
-    """2 s: it rears (26 ticks; the heart shows), grinds, and slams (tick 30), then recovers."""
-    return keyed(2.0, [(0.0, "linear", {}), (0.25, "in_out", CROUCH), (1.05, "in_out", REAR), (1.3, "in_out", GRIND),
-                       (1.5, "in_cubic", SLAM), (1.62, "out", SETTLE), (2.0, "in_out", {})],
+def slam(geo: dict) -> dict:
+    """2 s: it rears (26 ticks; the heart shows), grinds, and slams (tick 30), then recovers. Every pose rests on
+    the floor (#3096: the rear and the slam sank 15 px)."""
+    def g(pose: dict) -> dict:
+        return grounded(geo, pose)
+    return keyed(2.0, [(0.0, "linear", {}), (0.25, "in_out", g(CROUCH)), (1.05, "in_out", g(REAR)),
+                       (1.3, "in_out", g(GRIND)), (1.5, "in_cubic", g(SLAM)), (1.62, "out", g(SETTLE)),
+                       (2.0, "in_out", {})],
                  marks=[{"t": 1.5, "label": SLAM_MARK, "ring": [2.5, 2.5]}])
 
 
-def double_slam(turn: float) -> dict:
-    """3 s: a slam (tick 30), a 90 degree turn on shuffling feet with a grind (16), a second slam (tick 50)."""
+def double_slam(geo: dict, turn: float) -> dict:
+    """3 s: a slam (tick 30), a 90 degree turn on shuffling feet with a grind (16), a second slam (tick 50). Every
+    pose rests on the floor (#3096)."""
     def turned(pose: dict, a: float) -> dict:
-        return {**pose, "root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}
+        return grounded(geo, {**pose, "root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}) if pose else \
+            {"root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}
     half = merge(REAR, {"body": {"rotation": [-10, 0, 0], "position": [0, 2.5, 1]}, "plate2": [-5, 0, 0],
                         "head": [-8, 0, 0]}, leg_pose(lambda leg, s, n: (30, 15, -10, 5) if n == 2 else (0, 0, 0, 0)))
     step_a = merge(SETTLE, all_legs(20, 0, 20, 0, only=TRIPODS[0]))
     step_b = merge(SETTLE, all_legs(20, 0, 20, 0, only=TRIPODS[1]))
-    return keyed(3.0, [(0.0, "linear", {}), (0.25, "in_out", CROUCH), (1.05, "in_out", REAR), (1.3, "in_out", GRIND),
-                       (1.5, "in_cubic", SLAM), (1.62, "out", SETTLE), (1.8, "in_out", turned(step_a, turn * 0.4)),
+    return keyed(3.0, [(0.0, "linear", {}), (0.25, "in_out", turned(CROUCH, 0.0)), (1.05, "in_out", turned(REAR, 0.0)),
+                       (1.3, "in_out", turned(GRIND, 0.0)), (1.5, "in_cubic", turned(SLAM, 0.0)),
+                       (1.62, "out", turned(SETTLE, 0.0)), (1.8, "in_out", turned(step_a, turn * 0.4)),
                        (2.02, "in_out", turned(step_b, turn * 0.85)), (2.3, "in_out", turned(half, turn)),
                        (2.5, "in_cubic", turned(SLAM, turn)), (2.62, "out", turned(SETTLE, turn)),
                        (3.0, "in_out", turned({}, turn))],
@@ -405,6 +412,77 @@ def whirr() -> dict:
     return keyed(3.0, [(0.0, "linear", at(0.0)), (1.5, "linear", at(0.5)), (3.0, "linear", at(1.0))], True)
 
 
+# -- Rolled, its finisher, and its flinch (#3096) --------------------------------------------------------------------
+
+ROLL = FACE + 20  # curled round its catch, the gauges turned down on them
+
+
+def rolled(geo: dict, u: float, face: float, extra: dict | None = None) -> dict:
+    """Curled ``u`` of the way round what it holds, resting on the floor."""
+    return grounded(geo, lit(curled(u, face, extra), u))
+
+
+def mixed(a: dict, b: dict, w: float) -> dict:
+    """Pose ``a`` carried ``w`` of the way to ``b``, channel by channel (a bone one of them lacks is at rest there)."""
+    def channels(v) -> dict:
+        return {"rotation": v} if isinstance(v, list) else v
+    out = {}
+    for bone in sorted(set(a) | set(b)):
+        ca, cb = channels(a.get(bone, {})), channels(b.get(bone, {}))
+        out[bone] = {k: r3([x + (y - x) * w for x, y in zip(ca.get(k, [0, 0, 0]), cb.get(k, [0, 0, 0]))])
+                     for k in sorted(set(ca) | set(cb))}
+    return out
+
+
+def finisher_mark(geo: dict) -> dict:
+    """1 s, held: it rears over the marked player, its heart showing, the drill grinding (the crimson ring fills)."""
+    return keyed(1.0, [(0.0, "linear", {}), (0.25, "in_out", grounded(geo, CROUCH)), (0.8, "in_out", grounded(geo, REAR)),
+                       (1.0, "in_out", grounded(geo, GRIND))], "hold")
+
+
+def finisher_seize(geo: dict, t: float) -> dict:
+    """0.6 s, held: its front comes down over them and it rolls shut round them (SEIZE 12, the last frame)."""
+    u = ramp(t, 0.0, 0.55)
+    pose = lit(curled(u, ROLL * u), u)
+    if t < 0.25:  # out of the rear the mark left it in
+        pose = mixed(GRIND, pose, smooth(t / 0.25))
+    return grounded(geo, pose)
+
+
+def finisher_kill(geo: dict, t: float) -> dict:
+    """1 s: rolled shut, it grinds: the wheel works back and forth, juddering, and bears down (KILL 14)."""
+    work = 14 * wave(t, 0.2) * ramp(t, 0.0, 0.3) * (1 - ramp(t, 0.75, 1.0))
+    pose = rolled(geo, 1.0, ROLL + work)
+    bear = blip(t, 0.7, 0.06)
+    pose["root"] = {"rotation": r3([0, 0, 2.5 * wave(t, 0.1)]), "position": pose["root"]["position"]}
+    pose["drill"] = {"rotation": r3([0, 0, 720 * t]), "position": r3([0, 0, 12])}
+    pose["needle_l"] = r3([0, 0, 40 + 30 * bear])
+    pose["needle_r"] = r3([0, 0, -40 - 30 * bear])
+    return pose
+
+
+def finisher_break(geo: dict, t: float) -> dict:
+    """0.9 s: struck on its underside it springs open, drops what it held and shakes its head."""
+    u = 1.0 - ramp(t, 0.0, 0.45)
+    pose = rolled(geo, u, ROLL * u)
+    daze = ramp(t, 0.4, 0.55) * (1 - ramp(t, 0.75, 0.9))
+    pose["head"] = r3([pose["head"][0] + 5 * daze, 16 * daze * wave(t - 0.4, 0.25), 0])
+    pose["needle_l"] = r3([0, 0, 45 * daze * wave(t, 0.2)])
+    pose["needle_r"] = r3([0, 0, -45 * daze * wave(t, 0.23)])
+    return pose
+
+
+def stagger(geo: dict) -> dict:
+    """0.6 s: a limb comes off and it flinches off that blow: the shell jolts back and its head ducks, then it steadies."""
+    jolt = {"body": {"rotation": [-5, 0, 3], "position": [0, 0, 1.5]}, "head": [10, 12, 0], "plate1": [3, 0, 0],
+            "tail": [4, 0, 0], "needle_l": [0, 0, 60], "needle_r": [0, 0, -60], "antenna_l": [-25, 0, 0],
+            "antenna_r": [-25, 0, 0]}
+    back = {"body": {"rotation": [2, 0, -1.5], "position": [0, 0, -0.5]}, "head": [-4, -6, 0],
+            "needle_l": [0, 0, -20], "needle_r": [0, 0, 20]}
+    return keyed(0.6, [(0.0, "linear", {}), (0.1, "out", grounded(geo, jolt)), (0.32, "in_out", grounded(geo, back)),
+                       (0.6, "in_out", {})])
+
+
 def clips(geo: dict) -> dict:
     s = 0.05
     summon_clip = sampled(11, 0.25, lambda b: summon(geo, b), False, bpm=BPM, beats=11,
@@ -428,7 +506,7 @@ def clips(geo: dict) -> dict:
         "flipped": sampled(1.0, s, lambda t: on_back(geo, t), True),
         "right_itself": sampled(0.7, s, lambda t: right_itself(geo, t), False),
         "gyre": sampled(0.5, s, gyre, True),
-        "slam": slam(), "double_slam_l": double_slam(-90.0), "double_slam_r": double_slam(90.0),
+        "slam": slam(geo), "double_slam_l": double_slam(geo, -90.0), "double_slam_r": double_slam(geo, 90.0),
         "stamp": stamp(), "cog_toss": cog_toss(False), "cog_toss_two": cog_toss(True),
         "exhaust": sampled(2.25, s, exhaust, False,
                            marks=[{"t": 1.25, "label": "The steam blows (EXHAUST 25): a cone 8 long, 60 degrees wide, "
@@ -441,4 +519,11 @@ def clips(geo: dict) -> dict:
         "death": sampled(2.0, s, lambda t: death(geo, t), "hold",
                          marks=[{"t": 2.0, "label": "The body is removed (deathTicks 40)", "end": True}]),
         "whirr": whirr(),
+        "finisher_mark": finisher_mark(geo),
+        "finisher_seize": sampled(0.6, s, lambda t: finisher_seize(geo, t), "hold",
+                                  marks=[{"t": 0.6, "label": "Rolled shut round them (SEIZE 12): the hold begins"}]),
+        "finisher_kill": sampled(1.0, s, lambda t: finisher_kill(geo, t), False,
+                                 marks=[{"t": 0.7, "label": "It bears down (KILL 14)"}]),
+        "finisher_break": sampled(0.9, s, lambda t: finisher_break(geo, t), False),
+        "stagger": stagger(geo),
     }

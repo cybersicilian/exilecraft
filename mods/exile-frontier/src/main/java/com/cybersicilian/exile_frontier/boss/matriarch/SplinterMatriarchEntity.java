@@ -690,8 +690,20 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     }
 
     /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    /** Whether {@code pos} is within two blocks of either end of a strand (a peg) or of the knot: no cluster there. */
+    private boolean byAPeg(net.minecraft.core.BlockPos pos) {
+        Vec3 at = Vec3.atCenterOf(pos);
+        for (int i = 0; i < web.size(); i++) {
+            MatriarchWeb.Strand s = web.strand(i);
+            if (s != null && (at.distanceToSqr(s.low) < 4.0 || at.distanceToSqr(s.high) < 4.0 || at.distanceToSqr(s.knot) < 4.0)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     protected java.util.List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
-        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.splinterMatriarch(this);
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.splinterMatriarch(this, this::byAPeg);
     }
 }

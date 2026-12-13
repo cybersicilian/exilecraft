@@ -709,6 +709,29 @@
           ],
           "wait_ticks": 200
         },
+    {
+      "name": "mooring_spire-0",
+      "phases": [
+        {
+          "commands": [
+            "execute in minecraft:the_end run tp @s 1200 120 0"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:mooring_spire 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~30 ~30 ~30 facing ~ ~15 ~"
+          ],
+          "wait_ticks": 60
+        }
+      ]
+    },
         {
           "commands": [
             "exile_wilderness goto exile_wilderness:gilded_hold 0"

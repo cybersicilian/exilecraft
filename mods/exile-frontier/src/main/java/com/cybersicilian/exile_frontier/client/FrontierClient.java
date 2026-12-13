@@ -82,6 +82,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.CROWN_BOLT.get(), c -> new BossShotRenderer<>(c, "crown_bolt"));
         event.registerEntityRenderer(FrontierRegistries.PRISM_CHOIR.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.PrismChoirGeoModel(), 3.0F));
+        event.registerEntityRenderer(FrontierRegistries.ECHO_BELL.get(), EchoBellRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.HOLLOW_STAR.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.HollowStarGeoModel(), 0.0F)
                 .withScale(2.0F)); // built at 12 blocks, drawn at its 24

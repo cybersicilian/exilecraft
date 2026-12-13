@@ -79,9 +79,11 @@ final class RealmCommand {
     /** A crossing in plain words, with its number. */
     static String plain(TradeLaw.Passage p) {
         return switch (p.kind()) {
-            case OPEN -> p.why() == TradeLaw.Why.ALLIANCE ? "free, allied" : "free, standing " + p.standing();
+            case OPEN -> p.why() == TradeLaw.Why.ALLIANCE ? "free, allied"
+                    : p.why() == TradeLaw.Why.PACT ? "free, trade pact" : "free, standing " + p.standing();
             case TOLLED -> "toll " + p.tollPermille() / 10 + "% of the price, standing " + p.standing();
-            case CLOSED -> p.why() == TradeLaw.Why.WAR ? "shut, at war" : "shut, embargo at standing " + p.standing();
+            case CLOSED -> p.why() == TradeLaw.Why.WAR ? "shut, at war"
+                    : p.why() == TradeLaw.Why.ALLY_AT_WAR ? "shut, for an ally at war" : "shut, embargo at standing " + p.standing();
         };
     }
 

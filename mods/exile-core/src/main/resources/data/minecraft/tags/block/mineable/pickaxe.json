@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "exile_core:find_urn",
+    "exile_core:quern",
     "exile_core:crystal_nest",
     "#exile_core:machine_upgrades",
     "exile_core:cauldron",
@@ -45,6 +46,7 @@
     "exile_core:rain_cistern",
     "exile_core:dew_cairn",
     "exile_core:well",
+    "exile_core:drip_line",
     "exile_core:sapphire_glass",
     "exile_core:sapphire_glass_pane",
     "exile_core:starglass",

@@ -164,6 +164,36 @@ The sun, moon and stars stand where they would over each place on the sphere, an
 you, with more day than night everywhere: the sky's pole is turned off the Foundry so the starting area has a day of
 its own, and the prime meridian's equator at an equinox has vanilla's day tick for tick. See [sky.md](sky.md).
 
+## Climate by latitude
+
+Ian, 2026-12-11 (#3372): "Full latitude climate". Both poles cold, the equator ring (5,009 out) hot, temperate bands
+between. **The mechanism is written and off (2026-12-13, not compiled); the ring palettes are not yet moved.**
+
+- **Rule:** exile-rules `world/LatitudeClimate` (`LatitudeClimateTest`). A column `r` blocks from (0, 0) stands at
+  latitude 90 degrees less its arc on the sphere. Its climate temperature becomes the map's own noise blended toward
+  the latitude's target (`pole` at 90 north or south, `equator` at 0, by the sun's cosine) at `weight`; the rest stays
+  noise, so a band's edge is ragged. A home ground round the north pole can be left alone (`home_radius`,
+  `home_fade`). Wetness and the ground's shape are untouched, so terrain doesn't move.
+- **Wiring:** Wilderness `world/rings/LatitudeSampler` gives the climate map a sampler with that temperature;
+  `RingBiomeSource.climate` uses it for every column, and `RingInstaller` and `RingAudit` read the map through it, so
+  niches, anchors and the audit see the same climate the world is laid with.
+- **Switch:** a `latitude_climate` block in `rings/overworld.json`, for example
+  `{"weight": 0.75, "equator": 0.75, "pole": -0.75, "home_radius": 1200, "home_fade": 1800}`. With no block (today)
+  nothing changes. Adding it changes the ring cache's key, so niches and anchors are sampled again.
+
+What that example gives at zero noise, against what each ring guarantees now:
+
+| Ring | Blocks out | Latitude | Temperature | Reads | Clash with the ring's guaranteed biomes |
+| --- | --- | --- | --- | --- | --- |
+| Wake | 0 to 1,200 | 90 to 68 N | the map's own | as now | none with a home ground; with none it is polar, and plains and birch forest are out |
+| Settling | 1,200 to 3,000 | 68 to 36 N | 0.0 to 0.35 | temperate to warm | savanna only fits the outer edge; taiga the inner |
+| Frontier | 3,000 to 5,400 | 36 N to 7 S | 0.35 to 0.56 | warm to hot | fits jungle, desert, badlands, mangrove; redwood and old-growth taiga are too cool |
+| Hardlands | 5,400 to 7,800 | 7 to 50 S | 0.55 to 0.16 | hot to temperate | **snowy plains, snowy taiga, ice spikes, frozen peaks and snowy slopes no longer fit**; an anchor never brings snow to rain |
+| Outlands | 7,800 to 9,763 | 50 to 85 S | 0.16 to -0.47 | temperate to frozen | the volcanic and skyland set is not cold |
+
+So switching it on needs step 3 of #3372 first: where the Hardlands' snow act goes (its ice and snow biomes belong
+in the Outlands by latitude), and whether the Wake is polar or a home ground. Those are Ian's.
+
 ## The poles
 
 The ways between the overworld and the underground are the two poles and the Outlands' burrows down into the hive
@@ -179,7 +209,7 @@ The ways between the overworld and the underground are the two poles and the Out
   - In the overworld at (0, 9,876), in the Boundary Seas 143 blocks short of the pole. The Rising comes up there as
     the bore of the **Stellar Cannon**, with the Vigil, Maserrinth's city of the dead, round it
     ([stellar-cannon.md](stellar-cannon.md)). The lower mouths are the Cannon's barrel and breech.
-  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,489), Nether (0, 1,236),
+  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,488), Nether (0, 1,236),
     Core (0, 610).
 
   Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,505 blocks of
@@ -378,7 +408,8 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
    aren't in this checkout, so the lit-portal method names can't be checked: read them from the pack jars first. The
    pack has no biter-world mod, so there is no burrow gate to convert; the Outlands burrows are Exile's own (`Descents`).
 
-#1573, #1574 and #1575 use plain teleports; the Rising's lower mouths and crossings (#1576) still need implementation.
+#1573, #1574 and #1575 use plain teleports; the Rising's lower mouths and crossings (#1576) are written, not compiled (2026-12-13:
+`world/globe/RisingCrossing`, docs/stellar-cannon.md).
 See-through seams and the Rising remain to be integrated and verified. Their GameTests are written but not yet run.
 Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 

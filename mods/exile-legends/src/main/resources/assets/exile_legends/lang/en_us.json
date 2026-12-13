@@ -773,6 +773,8 @@
   "exile_legends.order.steal": "Plot to reclaim the stolen %s",
   "exile_legends.order.accept": "Accept a match for %s",
   "exile_legends.order.marry": "Propose marriage with %s",
+  "exile_legends.order.treat": "Treat with House %s for open roads",
+  "exile_legends.order.gift": "Send House %s a gift of ten topaz",
   "exile_legends.order.grant": "Grant the vassals' demand",
   "exile_legends.order.refuse": "Refuse the vassals' demand",
   "exile_legends.order.hold_peace": "Hold the peace this season",

@@ -73,6 +73,9 @@ public enum LandmarkKind {
     /** Replaces the bastion remnant: a Hollowed hold of gilded blackstone, piglins and brutes, its hoard behind a dart run. */
     GILDED_HOLD("gilded_hold", LandmarkNames.Culture.HOLLOWED, List.of("Gilded Hold of %s", "%s Bulwark"), 13, 12, 10, 0,
             NetherBuilders::gildedHold),
+    /** Replaces the End city: a purpur spire with a ship moored at its top; the ship's stern holds the elytra chest (#936). */
+    MOORING_SPIRE("mooring_spire", LandmarkNames.Culture.STARWATCH, List.of("Mooring Spire of %s", "%s Mooring"), 19, 12, 38, 0,
+            EndBuilders::mooringSpire),
     /** A settlers' bell tower half-drowned in swamp shallows, its bell still hung (the Tolling Ring). */
     BELL_TOWER("bell_tower", LandmarkNames.Culture.SETTLER, List.of("%s Bell Tower", "Drowned Bell of %s", "Belfry at %s"),
             6, 14, 14, 6, BellTowerBuilder::build),

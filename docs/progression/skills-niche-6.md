@@ -195,7 +195,11 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Trained by:** forging a paper at a writing desk: copying a real pass, toll writ, pardon, letter of introduction
   or deed you hold (ink, paper and the original). One new item, a forged paper, with a component naming what it
   copies. Never coins: the coin die stays cut (#1359). A guard who checks one and spots it reports FRAUD (a new kind,
-  below).
+  below). _Built (#1501, not compiled): `exile_commons:forged_paper`, made by sneak-using paper on a lectern or a
+  study desk with ink in the other hand, for the town where your heat is hottest; shown at that town's guard stop.
+  Taken, the watch looks away for a day, and from Forged Pardon (70) against light heat it clears the heat. Steady
+  Hand, Forged Pardon, Masterwork and the bonus are live; the other papers (toll writ, deed, letter, confession,
+  seal copy, title writ) are not built._
 - **Unlocks:** 20 Steady Hand: forged papers pass a quick look. 45 Seal Copy: press a wax copy of a seal you've held
   and forge in that house's name. 70 Forged Pardon: a forged pardon (R2) clears a mark of severity 2 or less, unless
   the hall checks its archive. 99 Letters Patent: forge a title's writ (R8); one holding's townsfolk treat you as its

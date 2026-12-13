@@ -56,10 +56,17 @@ pub fn toll(standing: i32) -> i64 {
 /// The law between two realms from how they stand: war shuts the border, an alliance opens it, standing at or below
 /// [`EMBARGO_AT`] is an embargo, and otherwise the toll follows standing.
 pub fn by_standing(standing: i32, war: bool, allied: bool) -> Passage {
-    if war || !allied && standing <= EMBARGO_AT {
+    by_pacts(standing, war, allied, false, false)
+}
+
+/// The law with the realms' diplomacy in it (#1916, Java `TradeLaw.of`): after war and alliance, a realm shuts its
+/// roads on the enemy of an ally at war (`embargo`), and a trade pact (`trade`) opens them where standing alone
+/// would toll.
+pub fn by_pacts(standing: i32, war: bool, allied: bool, embargo: bool, trade: bool) -> Passage {
+    if war || !allied && (embargo || standing <= EMBARGO_AT) {
         return Passage::Closed;
     }
-    match if allied { 0 } else { toll(standing) } {
+    match if allied || trade { 0 } else { toll(standing) } {
         0 => Passage::Open,
         t => Passage::Tolled(t),
     }
@@ -71,7 +78,8 @@ pub fn law(ix: &Index, from: LandId, to: LandId) -> Passage {
     if a == b {
         return Passage::Open;
     }
-    by_standing(ix.tie(a, b), ix.at_war(a, b), ix.pact(a, b, PactKind::Alliance).is_some())
+    let (allied, trade) = (ix.allied(a, b), ix.pact(a, b, PactKind::Trade).is_some());
+    by_pacts(ix.tie(a, b), ix.at_war(a, b), allied, ix.embargoed(a, b), trade)
 }
 
 /// The far towns' goods: grain, the staple their land grows and their people need, which keeps a while in store.
