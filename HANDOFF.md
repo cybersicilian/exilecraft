@@ -73,7 +73,7 @@ Main’s later updates are preserved in [current state, 13 December](docs/handof
 
 - Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
 - Agents: [#3469](https://github.com/cybersicilian/exilecraft/issues/3469) (L) · build the 14 planned Acts 0-8 forms (Moon fauna pattern); done when the census counts them as met.
-- Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small: build `:exile-core`, boot keyless (one "Writer off" line), then with both keys see "Writer on" and written story facts kept; decide [#3465](https://github.com/cybersicilian/exilecraft/issues/3465).
+- Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small: build `:exile-core`, boot keyless (one "Writer off" line), then with both keys see "Writer on" and written story facts kept; decide [#3465](https://github.com/cybersicilian/exilecraft/issues/3465). Same boot covers [#3466](https://github.com/cybersicilian/exilecraft/issues/3466): build `:exile-legends` too; done when a questline's hook reads in written text ("The writer wrote N of M questline hooks" in the log) and still does after a restart.
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.
