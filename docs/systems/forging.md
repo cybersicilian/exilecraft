@@ -20,7 +20,7 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 
 | # | Outcome | Status |
 | --- | --- | --- |
-| 1 | Forging at the anvil whole: heat, workpieces, folds, cast blanks, pressed parts, smithy tiers, hand plate/wire/screw (#2337 hand and crank rungs) | Built, not compiled. GameTest fixes in c6e0a848 wait on a re-run (#2920, Antigravity row). Machine shop rung waits on the multiblock call (#2337) |
+| 1 | Forging at the anvil whole: heat, workpieces, folds, cast blanks, pressed parts, smithy tiers, hand plate/wire/screw (#2337 hand and crank rungs) | Built, not compiled. GameTest fixes in c6e0a848 wait on a re-run (#2920, Antigravity row). The machine shop rung is written, not compiled (#2337, `stock/MachineShop`) |
 | 2 | Every material has one role; no metal is an act gate only (Rule 11); about 5 gear materials per act, a target (#2482) | Mostly landed (#1386). The gear cap is a target (Ian 2026-12-12): `check_ladder.py` warns, Acts 4-6 stay over it; the proposed cuts are dropped and #3416 closed. Act 3 magnets back (Ian 2026-12-12): `tfmg:magnet` from iron on a neodymium lodestone, cheaper from nickel at Act 7; the alternator and motor take two each. Uncompiled. Agent leftovers in #1386 (tungsten recipe C14, locator eyes, flight lock, implants' crystals, laser receiver's platinum) |
 | 3 | Ores drawn as minerals and metal geodes placed | Built 2026-12-09, not booted. **Ian's build**: look in a client (#3128) |
 | 4 | Ore purity reaches the metal and shows as flaws on the anvil | Rule landed (`MeltFlaws`, #304). **Ian's call** where purity lives: component, bloom item, or melt only (#3040); anvil wiring follows (#304) |

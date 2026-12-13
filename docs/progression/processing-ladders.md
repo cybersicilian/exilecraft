@@ -209,13 +209,34 @@ The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):
 | Hand stock | 0-1 | Hand, hammer, file, wire cutters | Beat a cold ingot to the press's plate with a hammer on the stone anvil (`stock/Beating`, six blows); clamp an ingot or plate at the bench vise's draw plate and pull it through, five pulls, to the rolling mill's rods or wire; clamp a metal rod in its jaws and file it, four strokes, into four screws (`#c:screws`) | Beat, draw, file | Built, unbooted ([#2337](https://github.com/cybersicilian/exilecraft/issues/2337), `stock/`, rungs in `rules/work/Stock`); filing waits on the file ([#2333](https://github.com/cybersicilian/exilecraft/issues/2333), `#exile_core:tools/files` is empty until then) |
 | Crank bench | 1 | Crank | The crank drawing bench: a stack of ingots through the hand rolls to plates, or of plates through the die to wire, three turns a piece; hoppers, funnels, a deployer and townsfolk work it | Crank | Built, unbooted ([#2337](https://github.com/cybersicilian/exilecraft/issues/2337), `stock/DrawingBench*`) |
 | Press, rolling mill | 1 | Rotation | Create's press (sheets) and Crafts & Additions' rolling mill (rods, wire) | Feed | Create, Additions |
-| Machine shop | 4-7 | Electricity, then beam | A building that makes a bill of parts to a drawing (a plan) in one pass; laser cutting from Act 7 | Plan the parts | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337), with the multiblock call |
+| **Machine shop** | 4 (laser grade 7) | Electricity, then beam | One formed shop: a bar rack, a lathe and parts bins. A pass of ingots is cut to the plan set on its panel, plates, rods, wire or screws, or a kit of all four in one pass. At its Act 7 grade it cuts with a beam, from sheet and bar as well as ingots | Plan the parts | [#2337](https://github.com/cybersicilian/exilecraft/issues/2337): written (`stock/MachineShop`), not compiled |
 
 Each stock rung reads the recipe of the machine above it, as the ore rungs do: beating gives what `create:pressing`
 makes of the ingot, drawing what `createaddition:rolling` makes of the ingot or plate, so a metal the machines take
 works at every rung and no rung beats them on yield (`rules/work/Stock`). Screws have no machine recipe to follow: a
 rod files into four of the first `#c:screws` item (`satiscraftory:screws`). The bench vise is its own
 block, not the gunsmith's vise: that one fits parts into guns, this one works stock from Act 0.
+
+- **Machine shop** (`exile/multiblocks/machine_shop.json`, #2337): two bench vises as the bar rack, the crank drawing
+  bench as the lathe (the controller), two parts bins (barrels or crafting tables), a copper block behind the lathe as
+  the power part, on a polished andesite or andesite-casing frame; struck with any hammer. The lower rungs' own
+  blocks build it, as sawhorses build the lumber mill.
+  - Code: `exile_core` `stock/MachineShop`, with `Machining` (the cut), `ShopPanel` (Plan: plates, rods, wire,
+    screws, kit) and `ShopItems` (funnels on the rack and the bins). It runs on `FormedEnergyFaces` and `FormedStock`,
+    as the lumber mill does.
+  - A pass of up to eight pieces every five seconds (upgrades: speed, jobs, capacity, draw); each piece costs 600 FE.
+    The rack holds one metal at a time, 256 pieces.
+  - The plan shares the pass among the parts (`rules/work/PartsPlan`): a kit of eight ingots is two as plates, two as
+    rods, two as wire and two as screws. Each part is made by the steps the lower rungs make by hand, read from the
+    same recipes (`MetalStock`): a plate is the press's, a rod the rolling mill's, wire the rolling mill's of the
+    pressed plate, screws four a rolled rod. No yield over the machines (`Stock.MACHINE_SHOP`, 1/1): the shop's gain
+    is the plan. A metal with no recipe for a step keeps that share as the nearest form it reaches.
+  - **Laser grade** (Act 7): once an upgrade of Act 7 or later counts on the shop (a machine core of that act lifts
+    its grade, as the gas-wash plant's acid grade; `properties.machine_shop.laser_act`), the beam needs no bar to
+    grip, so the rack takes plates and metal rods too: a plate is cut to wire, a rod to screws. A different setup,
+    not a bigger number.
+  - Tests: `stock/MachineShopGameTest` (skips without Create's press recipe for iron) and `PartsPlanTest`. The formed
+    model is `tools/multiblocks/formed_models.py`'s (`machine_shop`: the chuck turns, bar lies in it while it works).
 
 ### Grain (built through the rotation rung)
 

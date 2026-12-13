@@ -14439,3 +14439,13 @@ Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter do
 - **Spacing kept** (26/18, Nullscape's, #618); `minecraft:end_cities` is frequency 0. The file was switched off by
   hand, since the script needs the pack's jars; rerun `tools/worldgen/structure_spread.py` to put it in its form.
 - **Landmarks never stand on the void**: a site whose ground is the bottom of the world is refused.
+
+## The machine shop (#2337, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Built from the rungs below it.** Two bench vises are the bar rack and the crank drawing bench is the lathe, as
+  sawhorses build the lumber mill. Frame: polished andesite or andesite casing. Power: a copper block, FE.
+- **Its verb is the plan, not yield.** Plates, rods, wire, screws, or a kit of all four in one pass, each at the
+  press's and rolling mill's own counts (1/1). Eight pieces a pass, 600 FE a piece.
+- **The laser grade is a setup, not a number.** From an Act 7 upgrade the beam needs no bar to grip, so the rack
+  also takes plates (cut to wire) and metal rods (cut to screws). It adds no yield and no speed.
+- **No new advancement.** The lumber mill has none either; the ponder scene and the ledger row carry it.
