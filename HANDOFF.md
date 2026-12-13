@@ -73,7 +73,8 @@ Main’s later updates are preserved in [current state, 13 December](docs/handof
 
 - Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
 - Agents: [#3469](https://github.com/cybersicilian/exilecraft/issues/3469) (L) · build the 14 planned Acts 0-8 forms (Moon fauna pattern); done when the census counts them as met.
-- Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small: build `:exile-core`, boot keyless (one "Writer off" line), then with both keys see "Writer on" and written story facts kept; decide [#3465](https://github.com/cybersicilian/exilecraft/issues/3465).
+- Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small: build `:exile-core`, boot keyless (one "Writer off" line), then with both keys see "Writer on" and written story facts kept; decide [#3465](https://github.com/cybersicilian/exilecraft/issues/3465). Same boot closes [#3464](https://github.com/cybersicilian/exilecraft/issues/3464): build `:exile-legends` too, make a new world, and look for "world bible is kept", then a second `Writer call: … N read from the cache` line with N > 0.
+- Agents (pure Java): [#3471](https://github.com/cybersicilian/exilecraft/issues/3471) small: a broken tribute pact throws in `Ledger.apply` (`PactBroken` builds a payer-less `Pact`), so most 300-season histories crash (`StorySagaTest` fails); done when it passes at 300 again.
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.
@@ -207,6 +208,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
+
+- 2026-12-13 · [#3464](https://github.com/cybersicilian/exilecraft/issues/3464) · The writer's world bible is kept once per world in `exile_core_ai.dat` and never replaced, so the cached prefix stays the same bytes for the world's life. It is background, not facts to cite: the sheet still governs names. It is not in `Requests.hash`, so answers written against an older bible stay (rule 5). Details in docs/exile-ai.md § Cost and budgets.
 
 - 2026-12-13 · [#2487](https://github.com/cybersicilian/exilecraft/issues/2487) · A mob's span: first is its page's act (places never pull it earlier), last is as far as its habitat reaches (overworld to Act 9, a dimension its own act). Boss-fight adds keep budgets but are not Apotheosis elite hosts. DESIGN-CALLS § "Mob spans come from the places a mob lives".
 
