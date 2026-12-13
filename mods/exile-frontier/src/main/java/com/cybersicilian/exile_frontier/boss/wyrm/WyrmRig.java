@@ -32,7 +32,8 @@ import software.bernie.geckolib.animation.RawAnimation;
  * zones, limbs, sounds and particles, and the controllers that play them. The model is one chained GeckoLib model
  * ({@code geo/entity/crucible_wyrm.geo.json}: a crucible head, eighteen glass beads on iron collars, each bead its parent
  * of the next, a tail and a fluke), drawn by {@code tools/textures/boss_drafts/crucible_wyrm_moves.py}. The plan's
- * per-bead part entities that follow the head's path are slice 2's; here the chain bends by its clips.
+ * beads trail the path the head swam (#3145): their hitboxes by the spec's solver ({@link CrucibleWyrmEntity#rideBone}),
+ * their bones by the model, on top of what the clips pose.
  */
 final class WyrmRig {
     private WyrmRig() {
@@ -48,6 +49,22 @@ final class WyrmRig {
     /** Bead {@code i}'s glass shell (1 to 18, head to tail): each its own zone, holding 5% of its health. */
     static String shell(int i) {
         return String.format("bead_%02d_shell", i);
+    }
+
+    /** How far behind the head bead {@code i}'s middle rides, in blocks of path: each bead is two blocks long. */
+    static double arcOfBead(int i) {
+        return 1.25 + 2.0 * (i - 1);
+    }
+
+    /** How far behind the head {@code bone}'s hitbox rides, or -1 for one its clips place (the head). */
+    static double arcOf(String bone) {
+        if (bone.equals(TAIL)) return arcOfBead(BEADS + 1);
+        if (!bone.startsWith("bead_") || bone.length() < 7) return -1.0;
+        try {
+            return arcOfBead(Integer.parseInt(bone.substring(5, 7)));
+        } catch (NumberFormatException e) {
+            return -1.0;
+        }
     }
 
     // ---- clips (animation.crucible_wyrm.<clip>) ----
@@ -86,7 +103,8 @@ final class WyrmRig {
         boxes.add(BossParts.Hitbox.of(TAIL));
         zones.add(BossParts.Zone.breaks(TAIL, TAIL_HIT, TAIL_SHARE, 0.0F).chips(Blocks.ORANGE_STAINED_GLASS.defaultBlockState()));
         return new BossParts.Spec(ExileFrontier.id(MODEL), SCALE, List.copyOf(boxes), List.copyOf(zones),
-                Blocks.MAGMA_BLOCK.defaultBlockState(), SoundEvents.GLASS_HIT, SoundEvents.GLASS_BREAK);
+                Blocks.MAGMA_BLOCK.defaultBlockState(), SoundEvents.GLASS_HIT, SoundEvents.GLASS_BREAK,
+                (boss, bone, posed) -> boss instanceof CrucibleWyrmEntity wyrm ? wyrm.rideBone(bone, posed) : posed);
     }
 
     /** Its tail snapped off at the first joint: the tail lash is gone, and it swims a little slower. */
@@ -113,6 +131,10 @@ final class WyrmRig {
 
     static final String S_BREACH_TELL = "breach_tell", S_SPIT_TELL = "spit_tell", S_TAIL_TELL = "tail_tell",
             S_DIVE_TELL = "dive_tell", S_BOIL = "boil", S_DEATH = "death";
+    /** Slice 2 (#3145): the ride, the basin's working parts, the coil, the wake and the crabs. */
+    static final String S_BOARDABLE = "boardable", S_RIDE = "ride", S_ROLL_TELL = "roll_tell", S_SHRUG = "shrug",
+            S_DIVE = "dive", S_HISS = "hiss", S_SET = "set", S_FORGE_BELL = "forge_bell", S_CHAIN_SNAP = "chain_snap",
+            S_COIL_TELL = "coil_tell", S_WAKE_TELL = "wake_tell", S_SLOP = "slop", S_CLACK = "crab_clack";
 
     /** Plays {@code exile_frontier:entity.crucible_wyrm.<name>} at {@code at}. */
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {

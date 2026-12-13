@@ -1,0 +1,26 @@
+{
+  "_comment": "The Raising Yard, the Crane Foreman's yard (docs/bosses/14-crane-foreman.md, #3000): one copy, sunk 16 into the dunes of the Stormglass Erg toward the Outlands (the hangar row of the Act 9 plot), steered up to 2,000 blocks toward that biome. Its walls' tops are level with the land and a stair leads down its west side.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:raising_yard",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1420083014,
+    "inner_radius": 6000,
+    "outer_radius": 9500,
+    "count": 1,
+    "guaranteed_within": 10000,
+    "min_spacing": 100000,
+    "preferred_biomes": "#exile_frontier:has_raising_yard",
+    "steer_radius": 2000
+  }
+}

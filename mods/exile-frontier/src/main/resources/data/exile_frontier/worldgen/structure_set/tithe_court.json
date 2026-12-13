@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "exile_frontier:tithe_court",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 772293107,
+    "spacing": 28,
+    "separation": 12
+  }
+}

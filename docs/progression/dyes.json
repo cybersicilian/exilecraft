@@ -1125,8 +1125,8 @@
         "9ab8a8"
       ],
       "source": [],
-      "boss": "iceandfire:dread_lich",
-      "drop": "iceandfire:entities/dread_lich",
+      "boss": "exile_frontier:dread_lich",
+      "drop": "exile_frontier:entities/dread_lich",
       "act": 6,
       "look": "a grave-green pallor, half there"
     },

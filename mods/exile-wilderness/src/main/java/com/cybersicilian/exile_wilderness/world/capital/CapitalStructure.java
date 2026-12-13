@@ -94,12 +94,17 @@ public final class CapitalStructure extends Structure {
         LandmarkNames.Culture culture = LandmarkNames.culture(style.culture());
         String title = style.titles().get(rnd.nextInt(style.titles().size()));
         // On its people's seat in the history (#1685) the city bears the seat's name, as the Chronicle spells it.
-        String first = HistorySeats.near(ExileServices.realmSites(), capital, chunk.getMiddleBlockX(), chunk.getMiddleBlockZ())
-                .map(RealmSites.Placed::name).orElseGet(() -> LandmarkNames.name(culture, rnd));
+        Optional<RealmSites.Placed> seat = HistorySeats.near(ExileServices.realmSites(), capital,
+                chunk.getMiddleBlockX(), chunk.getMiddleBlockZ());
+        String first = seat.map(RealmSites.Placed::name).orElseGet(() -> LandmarkNames.name(culture, rnd));
+        // What the history did at the seat leaves its set pieces in the city (#3121); nothing without a history.
+        com.cybersicilian.exile_wilderness.city.CityHistory history = seat
+                .map(p -> CityScars.history(ExileServices.realmSites(), p))
+                .orElse(com.cybersicilian.exile_wilderness.city.CityHistory.NONE);
         String name = LandmarkNames.claim("capital:" + capital, String.format(title, first), culture, style.titles(), seed);
         return Optional.of(new GenerationStub(origin, builder -> {
             for (BoundingBox tile : tiles(origin, reach, ABOVE + style.layout().rise())) {
-                builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile));
+                builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile, history));
             }
             // After the tiles, so in each chunk the ground is laid before a designed building stands on it (#3415).
             CapitalTemplates.pieces(ctx.structureTemplateManager(), Capitals.plan(capital, seed), origin)

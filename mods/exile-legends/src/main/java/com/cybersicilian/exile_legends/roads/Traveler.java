@@ -20,7 +20,21 @@ public final class Traveler {
     /** Seconds a player must walk alongside before they count as an escort (or a pilgrim's guide). */
     public static final int ESCORT_SECONDS = 60;
 
-    public enum Role { PEDDLER, REFUGEE, PILGRIM }
+    /**
+     * {@code ENVOY} (#1918): one who walks from a realm's seat to another's with its gift ({@link #purse}); {@link #from}
+     * and {@link #to} name the two houses ({@link #house}), not towns.
+     */
+    public enum Role { PEDDLER, REFUGEE, PILGRIM, ENVOY }
+
+    /** The id an envoy's record carries for a house of the ledger, in place of a town's. */
+    public static UUID house(int id) {
+        return new UUID(0x656e766f79L, id);
+    }
+
+    /** The ledger house an envoy's {@link #from} or {@link #to} names; -1 for a town's id. */
+    public static int house(@javax.annotation.Nullable UUID id) {
+        return id != null && id.getMostSignificantBits() == 0x656e766f79L ? (int) id.getLeastSignificantBits() : -1;
+    }
 
     public enum Status { ON_ROAD, ARRIVED, ROBBED }
 

@@ -3738,6 +3738,10 @@
       "required": false
     },
     {
+      "id": "apotheosis:gem_cutting_table",
+      "required": false
+    },
+    {
       "id": "apotheosis:gold_upgrade_smithing_template",
       "required": false
     },

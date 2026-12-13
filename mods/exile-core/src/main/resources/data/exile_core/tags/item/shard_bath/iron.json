@@ -1,0 +1,10 @@
+{
+  "_comment": "The iron salt a shard bath takes to tune a shard to blood (#1123).",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:iron_ii_sulfate_dust",
+      "required": false
+    }
+  ]
+}

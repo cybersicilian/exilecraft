@@ -388,8 +388,43 @@ Tell lengths are the same for every group size.
 earthed 160, 140, then 120. The lash is one lane, then the Twin Lash (±20°), then the Fan Lash (−25°, 0, +25°). From
 phase 2 a jump between two spires sags along their chord (a lane 2 wide, 30%), and a missed earthing throws two Arc
 Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs between charged players within 6 blocks.
-Still to come: the spires and breaker stands as blocks, Live Water, the Ring Main's spokes, the Forked Leader, the
-Crown Charge and Grand Fall, crown segments lost to earthing, and the real sounds.
+
+**Built, slice 2 part 2 (#3146, not compiled).** The rest of the fight but its wiring and its modes:
+
+- **The wheel** (`TyrantWheel`), laid about its centre when the fight starts and taken up when it ends. Six spires
+  (lightning-rod columns under 3 × 3 copper caps) on the ring slice 1 set (radius 12, caps 24 up, not yet the plan's
+  24), and the throne at the centre, 36 up. By each spire a **breaker stand**: a 2 × 2 copper platform 5.5 blocks in
+  toward the centre and 3 clockwise of its spoke (3.2 blocks clear of every Sag chord), with a knife switch (a vanilla
+  lever) and a lamp (a copper bulb, lit while live). Throwing the lever grounds the spire for 100 ticks (the throw is
+  instant, not the plan's 10 ticks); the ratchet clicks five times in the last 25; it can't be pulled back by hand; it
+  holds while the Tyrant lies earthed at that spire.
+- **Earthing is the breaker now.** It picks only live spires as a leader starts, and a spire grounded as the stroke
+  lands earths it. Slice 1's stand-in (a player at the spire's foot) holds only where a stand has no switch.
+- **Sags run on the wheel:** along a neighbour's chord, or down one spoke to the throne and out along the other
+  (slice 1 drew any chord). No stand is within 2 blocks of either.
+- **Backfeed:** with every other spire grounded it does not jump; each thrown stand whines 25 ticks, then 25% within
+  2 blocks of it, and the breakers kick live.
+- **The Ring Main closes at 70%:** 100 ticks on the throne's top when nothing hurts it, the six spokes sounding one by
+  one. From then two opposite spokes are live walls (20%, thrown back the way you came), moving on every 200 ticks
+  (160 in phase 3), the next pair brightening 40 ticks before.
+- **Live Water** every 300, 260, then 240 ticks: the wedge clockwise of its spire glows 30 ticks, then any water in
+  it is live 60 ticks, 8% a second, doubled beside a live spoke in phase 2; two opposite wedges in phase 3. The wheel
+  lays no pools: on a dry floor it only glows.
+- **Forked Leader** (phase 3, leader 30; phase 2's is 35): two leaders to the two live spires nearest the hunted. It
+  is earthed only if both are grounded; else it lands on the live one, with Landfall down each live one.
+- **Each phase-3 earthing breaks a crown segment.**
+- **The Crown Charge** (`TyrantCrown`), first at 35%, then every 1,200 ticks (900 after a failure): it sits the
+  throne, the Ring Main goes dark, ten rings light 40 ticks apart, thrown breakers latch. Trips at 100, 200 and 300
+  ticks (30 tell; 20% and 3 blocks to anyone on the stand; it goes live). All six grounded at the tenth ring: the
+  **Grand Earthing**, 300 ticks at the throne's foot taking double. Otherwise the **Crown Discharge**, 40% to everyone
+  not on a grounded stand.
+- Sounds: every `entity.arc_tyrant.*` event the fight plays has a vanilla stand-in in `sounds.json`.
+- GameTests: `ArcTyrantGameTest` (the stands' places against the chords and spokes, the spoke pairs, the wedges, the
+  leader by phase, where a forked stroke lands, the crown's rings and its end).
+
+Still to come: wiring stands in pairs with Fulgurium wire, the pools, causeways and parapet (the Spire Forest's own
+build), the black sky of the Crown Charge, the Grounding band, Dissonant's Ground Fault and Hollow, the breaker's own
+block and model, and the real sounds.
 
 ## Open questions
 

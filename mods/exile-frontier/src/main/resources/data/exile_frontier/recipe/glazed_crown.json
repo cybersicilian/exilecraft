@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "CLC",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "tconstruct:sky_congealed_slime"
+    },
+    "C": {
+      "item": "tconstruct:ender_slime_crystal"
+    },
+    "L": {
+      "tag": "exile_frontier:crown_lenses"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:glazed_crown",
+    "count": 1
+  }
+}

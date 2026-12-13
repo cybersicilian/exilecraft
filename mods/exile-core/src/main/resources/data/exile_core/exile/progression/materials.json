@@ -5170,10 +5170,89 @@
       "station": "farmersdelight:cooking_pot"
     },
     {
+      "id": "exile_core:brass_dust",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:brass_wire",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:bronze_dust",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bronze_gear",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_rod",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:bronze_wire",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:cast_iron_dust",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cast_iron_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:cast_iron_rod",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:cast_iron_wire",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "createaddition:rolling_mill"
+    },
+    {
       "id": "exile_core:congealed_blood",
       "act": 5,
       "change": "keep",
       "station": "neovitae:ara_vitae"
+    },
+    {
+      "id": "exile_core:copper_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:ergot",
@@ -5184,6 +5263,14 @@
       "id": "exile_core:fulgurium_dust",
       "act": 10,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:gold_gear",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:hide_glue",
@@ -5197,10 +5284,42 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:iron_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:jewel_band_mould",
       "act": 1,
       "change": "keep",
       "station": "exile_core:pit_kiln"
+    },
+    {
+      "id": "exile_core:lead_gear",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:lead_rod",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:lead_wire",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "createaddition:rolling_mill"
     },
     {
       "id": "exile_core:life_crystal",
@@ -5239,6 +5358,30 @@
       "station": "create:millstone"
     },
     {
+      "id": "exile_core:silver_gear",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:silver_rod",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:silver_wire",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "createaddition:rolling_mill"
+    },
+    {
       "id": "exile_core:stamina_crystal",
       "act": 1,
       "change": "keep"
@@ -5254,9 +5397,59 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:steel_dust",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:steel_gear",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_rod",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "createaddition:rolling_mill"
+    },
+    {
       "id": "exile_core:tensium_dust",
       "act": 10,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:tin_dust",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:tin_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:tin_rod",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:tin_wire",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "createaddition:rolling_mill"
     },
     {
       "id": "exile_core:ultramarine",
@@ -5269,6 +5462,35 @@
       "act": 1,
       "change": "keep",
       "station": "exile:clay_bench"
+    },
+    {
+      "id": "exile_core:zinc_dust",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:zinc_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:zinc_rod",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:zinc_wire",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "createaddition:rolling_mill"
     },
     {
       "id": "exile_tinkers:filled_ingot_mold",

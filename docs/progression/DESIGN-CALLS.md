@@ -14463,6 +14463,75 @@ Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); no
   then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
 - **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
 
+## Capitals: set pieces from the seat's history (#3121, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Wilderness `city/CityHistory`, `world/capital/CityScars`; not compiled.
+
+- **The plan is not changed; the history is laid over it.** A world without a history lays the same city, block for
+  block. Option not taken: new building kinds in the planner (a "ruin" kind), which would shift every other pick.
+- **Razed** is the seat's own fall (`Site.How.RAZED`): 8 buildings of one quarter keep a few courses of wall.
+  **Sacked** is read from the seat's account, since no record marks it: a standing seat whose Chronicle lines tell of
+  a sack or a siege loses the upper floors of 3 buildings. Rebuilt quarters are not modelled.
+- **The quarter** is one of four by the city's seed, its buildings taken from the wall inward; never the seat, never
+  a templated building.
+- **The memorial** stands on the plaza beside the seat's centre line: a stone with a sign per face, the first saying
+  what it remembers and when, the rest the account's dead (at most three are kept).
+- **The crypt** is under the plaza, entered by a trapdoor in the paving, when the seat's house keeps a tomb on the
+  seat's land: a brick vault, two stone coffins, the house's name. Vanilla blocks; Commons' coffins are not used
+  (Wilderness does not depend on Commons).
+
+## Boundary stones and seat banners (#1420, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Legends `realm/RealmMarks`; not compiled.
+
+- **A boundary stone stands beside a town road wherever it passes from one barony's land into the next**, not only
+  where it changes realm (the toll post marks that). Vanilla blocks, no new art: chiseled stone brick under a slab,
+  a waxed sign toward the road naming the land behind and the land ahead.
+- **The stone stands on the right of the way on**, else on the left two blocks back, clear of a toll post. It goes up
+  when its place is loaded and again a day after it is torn down, as the toll posts do.
+- **A seat's banner hangs in the town hall of the most-peopled town on the seat's land**, a vanilla wall banner in
+  the holding house's arms: the field is the cloth, the charge one or two vanilla patterns (fess, pale, chief,
+  quarterly, bordure, cross). Where two titles sit on one land, the higher title's house hangs its banner.
+- **Hung once:** a banner a player takes down stays down until the seat changes hands, when the new arms go up.
+  Option not taken: a standing banner outside the hall door (no sure way to find the door's free side).
+
+## The Archive: the Chronicle as bound volumes (#1428, 2026-12-13; agent defaults, Ian may overrule)
+
+Commons `RoomType.ARCHIVE` (data `room_types.json`), Exile Legends `realm/Archive`; not compiled.
+
+- **The room is a library with a lectern:** a lectern among six shelves, no bed or stove, from Act 3. It counts as a
+  Library and a Study, and lifts Community by 1 (Keep The Chronicle). No new block: the lectern is the fixture.
+- **Only a town keeps one:** the lectern opens the volumes in a settlement of tier town or higher; in a smaller one
+  it says so. A lectern holding a book, or a book in the hand, behaves as vanilla.
+- **Five volumes, read as vanilla books:** the houses and their figures, the sites, the realms, the heirlooms, the
+  wars. A name is an underlined cross-reference; touching it closes the book and opens the volume it names. There is
+  no menu screen. Option not taken: a custom browser screen.
+- **Places go on the atlas from the page:** a site, a realm's seat, a lost heirloom's land and each war line of the
+  Chronicle has a mark link, pinned as a rumoured place.
+- **Wars that have ended are the Chronicle's own lines** (declared, sieges, peace, revolts, usurpations); the records
+  keep only wars still fought, so only those have a page of their own.
+- **A world without a history** opens one volume, the Chronicle's newest lines.
+
+## Great hunts: a bounty per monster, a fresh quarry (#1472, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Legends `reeve/GreatHunts`, data `exile/hunts` (Monster Expansion's five are in its own data); not compiled.
+
+- **The hunts are cards on the reeve's notice board**, beside the rare-creature bounties, in any town with a reeve.
+  A reader sees every hunt their own act has opened (Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5, Rhyza 8).
+- **Taking the card places the quarry:** the nearest spot to the town (256 to 6144 blocks out) in the monster's own
+  biome tag and ring (Skrythe from the Settling ring out, Ignathos and Rakoth from the Frontier, Leivekilth from
+  the Hardlands, Rhyza in the End), read from the generator without loading chunks. It goes on the compass card.
+- **The quarry is spawned fresh when the hunter comes within 64 blocks**, as upstream's SlayQuest does, and is kept
+  from despawning. Its death pays whoever took the hunt, whoever struck the last blow.
+- **The purse is 800 copper an act, new coin**, like a monster's own money drop: a hunt is never withheld because a
+  town's treasury is low. Option not taken: paid from the treasury, as the rare-creature bounties are.
+- **Repeatable:** a hunt can be taken again 3 days after it was paid; one not finished in 10 days lapses.
+- **Upstream's quest board is off:** a client's request to start an upstream quest is dropped
+  (`ServerboundStartQuestPacket.QUEST_BOARD`); quest data still loads and the test commands still work.
+- **Weakness charts** are the Bestiary's weaknesses and resistances, from upstream's elemental effectiveness:
+  Skrythe weak to cold and fire; Rakoth weak to cold, resists fire; Rhyza weak to fire, resists cold. The per-part
+  hitzone chart is not carried over (it is a picture in the hidden guidebook).
+
 ## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
 
 - **The hive is passed by.** The bore runs Core, Nether, Undergarden, then the overworld's muzzle. A section in the
@@ -14551,3 +14620,372 @@ The fight's second slice is written, not compiled. Choices made without asking:
   material's own, so no per-material art is owed.
 - **Hubs and casts make straight parts.** A profile is a smith's choice at the anvil; a press whose die was learned
   from a shaped part presses that shape.
+
+## The Dread Queen's courts, hall and seal (#3113, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Taking the colours is a hand hold, not an item.** The plan says "a hand hold, 2 seconds"; the issue said "a pickup
+  item". Standing at the fallen cloth for 40 ticks takes it; letting go slips back twice as fast. No item, no slot.
+- **A taken standard is gone for good, knight and horse with it,** until the Levy (the phase 2 beat) calls every court
+  out afresh. Taking all four in phase 1 leaves her uncommanded to 65%: the reward for the harder play.
+- **Pairs: a standard is struck only with both seats empty at once.** A lone knight on foot climbs back after his 12
+  seconds and she does not stagger. Any unseating still frees Knighted.
+- **Only a block a player set throws a horse.** The hall's own stone (a pillar, the wall) stops the Charge without an
+  unseating, so the pillars are cover and not a free lever. An egg-called fight in open country reads the same.
+- **The knight on foot** is Ice and Fire's `dread_knight` when loaded, a wither skeleton otherwise; killing it early
+  does not stop the remount (they are the dead), only the colours do.
+- **Dissonant's horn** calls a colour by count: one blast crimson, two azure, three gold, four green, with the dais
+  and that court wreathed in its dye. A wrong colour unhorsed is back up at once and nothing staggers.
+- **The Review's helplessness comes after the drum,** all at once (100 ticks a rider down), so the pass is spent
+  unseating and the window is spent hitting.
+- **The Hall of Standards stands in snowy and taiga biomes** (`#exile_frontier:has_hall_of_standards`), 96 chunks
+  apart on the globe spread, until the Dread Land has a biome of its own (the plan's open question 1).
+- **The Seal is pressed into the dais's seat stone** (chiselled deepslate ringed by flagstones); the block throne on
+  the dais gives way to her own and comes back on a reset, with the seal on the seat.
+- **Dreadvelvet stays a plain item** with Heraldry built as `exile_tinkers:heraldry`; its Tinkers parts wait on the
+  part-sprite generator, which needs the Tinkers jar.
+
+## The Echoes' shards, scenes and rules (#3111, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Each Echo lays its own shard where it rises.** No generator places the Dark Realm's three shards yet, so the fight
+  builds its ground of shard stone over air (never over ground already there). Set in the sky, the shard is made whole
+  and stays as the Realm's ground; a discarded Echo takes it away. When the generator comes it can place the same
+  shapes and the fight will adopt its stone.
+- **A turning shard moves its gaps, not its players.** The Fall's wedges and the Chord's islands are a rule of place
+  and turn, and the stone is brought to the rule every 4 ticks. Nobody is carried: a fissure reaches you at under a
+  walk, and you step over it. Carrying players on moving stone would fight the client's own movement.
+- **A slammed wedge slides you, it does not tilt.** Whoever stands on it is pushed toward its rim for 100 ticks.
+- **Phases stay at 65% and 25%** (slice 1's), though the plan's tables say 50%. Each phase's scene waits for the marks
+  and calls already begun, and the shard changes when the scene ends, not when the health line is crossed.
+- **The slab splits after the Struck window,** with its cross crackling for 40 ticks first, so a won Hold the Chord is
+  spent hitting the heart and nobody is dropped by the win.
+- **In Hold the Chord a discord mark falls off when it is carried out of the circle.** The plan's "carry out and back
+  in before its fuse ends" left it unclear what ends the mark; here stepping past the circle sheds it, and it bursts
+  only on a player who kept it in (fuse 60).
+- **Arpeggio and Sweep fly on the notes no call holds, two at most.** Calls last 100 ticks and come every 80 to 120,
+  so four-note fillers would never find the notes free. A Sweep with two notes has wider gaps than the plan's four.
+- **Eight players:** the Fall still dives at one player at a time (it has one body); the Chord's third unison is the
+  Chord Pair grown to three circles.
+- **Health: the Fall 4000, the Chord 3600, the Voice 3000** for one player, before the group's scaling. First figures
+  for playtest; the target stays 5 to 6 minutes for four on-band players.
+- **Nullium breaks a placed block and drops it** (as the Archon's room does), so a pillar costs time and no blocks.
+- **A blow from outside the fight never lands on an Echo,** so it cannot be worn down from past its leash.
+- **Foreseen lets go when a strike lands on nobody** (a dive, sweep, slam or crater; not a shard): the group was
+  somewhere else when it landed.
+- **Hollow's band record covers the Crater Echo and the Tail Sweep,** not the Fall Remembered, which happens once.
+
+## The vanilla reworks are layers (#2292, #2293, #2295, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The route, for all three: a layer on vanilla's entity, not our own entity.** The Warden, the Wither and the Ender
+  Dragon stay `minecraft:warden`, `minecraft:wither` and `minecraft:ender_dragon`; each fight is a `LayerFight`
+  (`boss/layer/`) kept by the level under the mob's id and driven from NeoForge events, with a mixin only where no
+  event reaches (the Wither's summon pattern, the Dragon's part hits). This is #562's hooking spike settled: gateways,
+  the egg, the respawn ritual, advancements, the boss ladder's flags, Wither: Reincarnated and other mods' hooks keep
+  working. The Wither was already settled so by Ian's card (#2372); the Warden's plan said "extends Monster" and is
+  superseded.
+- **A layer's blows are a share of the struck player's own health** (as the Valkyrie Queen's layer does it): a vanilla
+  mob has no attack attribute scaled to its act. Group health stays Exile Core's party scaling.
+- **The Warden's own brain is off for the fight** (`NoAI`): no anger, no Darkness, no digging away. `WardenFight` walks
+  it and sets vanilla's poses, so vanilla's emerge, roar, sniff, dig, attack and sonic-boom animations play unchanged.
+  Its size is the `scale` attribute at 1.25, so the hitbox grows with the model and no renderer is replaced.
+- **Listener buds are blocks, not mobs** (`exile_frontier:listener_bud`): they never move and have no blow, and "one
+  hit" is a block break. Breaking one is the plan's +12 noise.
+- **The shrieker's Warden keeps no heart, in code:** `LivingDropsEvent` takes Deeper and Darker's Heart of the Deep
+  out of every Warden's drops, and the bell's Warden pays it from `exile_frontier:entities/warden`. No override of the
+  jar's loot modifier is needed.
+- **After the fight the arena is put back at once** (sculk, lanterns, shriekers, buds, placed blocks), not over the
+  plan's 600 ticks: the fight object ends with its mob.
+- **Spells' +10 noise is not wired** (no cast event is shared by the pack's magic mods); a spell that hits it is heard
+  as a shot (+8). The Hushed modifier reaches the fight through `WardenRegistry.registerSilencer`.
+- **Projectiles of the layers** (soul skull, ash skull, breath bolt, harpoon, falling star, gust bolt, bog arrow, sun
+  ember) are each their own entity type on one body, `LayerShot`, drawn as a server-sent particle trail until each
+  gets its model (#2065).
+
+## The Hollow Star's faces, arena and dark (#3200, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The key order is the order the four Reach kill flags were first seen set** (`HollowKeys`, world data): the plan
+  says "the order the group took the keys", and the kill is when a key is taken. A world with none set keeps Motion,
+  Heat, Current, Light.
+- **The arena is laid in code around the Star, in whatever dimension it is summoned in.** There is no Dark Realm
+  dimension yet, and the arrival (the Cannon's shot, the rift, the pods) is not built; the Star faces north and the
+  Landing lies 68 blocks north of it. When the dimension exists the same layout is laid there.
+- **Nullium is two blocks with no item** (`nullium`, `nullium_seam`): unbreakable, laid and taken up by the fight.
+  They wear vanilla blackstone and gilded blackstone until their textures are drawn; the key lamps are vanilla
+  froglight, shroomlight, sea lantern and stained glass.
+- **Sight is fog, not a shader:** the client pulls the fog in to the synced sight distance, which works with or
+  without a shader pack. The filled sky after its death is drawn by the mod without a shader pack and by Exile
+  Lantern's `exileStarsHome` uniform with one.
+- **The answering gear is read by item tag, or by the item's name until the pack fills the tags**
+  (`exile_frontier:hollow_star/draw_boots`, `heat_lining`, `grounding`, `glare_lens`), as the Strikefields' grounding
+  is.
+- **A Hollow mote is one entity drawn as particles** (the Arc mote's convention) and drinks Iron's Spells mana through
+  its API by name, so the mod stays optional.
+- **The Starless phase is phase 4**, entered on Dissonant and Hollow at a tenth of the hoard once the Star is open.
+
+## The Crucible Wyrm's ride and basin (#3145, 2026-12-13; agent defaults, Ian may overrule)
+
+Slice 2 is written, not compiled. Choices made without asking:
+
+- **The basin's working parts are laid by the Wyrm about its centre,** not built into a structure: four forge decks of
+  smooth basalt at radius 20, laid when the fight starts and taken up when it ends (the Prism Belfry's pattern), so it
+  can still be called onto any floor. The catwalks between decks are not laid.
+- **Its back is solid by its own hitboxes** (`WalkableBody`: a boss part collides like a boat while its owner says
+  so), and each client carries its own player along the path. No seat, no mount: you walk its back.
+- **The damage gate is the plan's:** nothing in the glass, a fifth in the air, all of it ridden, boardable or beached.
+  A fight where nobody boards it does not end; that is the verb.
+- **The Twin Breach's second and third lanes are bursts of glass,** not a second body: one head, one boarding window.
+- **A shell raft is brown stained glass, the slagback borrows the slagshell's body,** until each has its own.
+- **Not built: the last ride at 10%,** Dissonant and Hollow. The fight ends where its health does.
+
+## The Iron Harrier's Eyrie, lamps, nets and merlins (#3001, 2026-12-13; agent defaults, Ian may overrule)
+
+The rest of the fight is written, not compiled. Choices made without asking:
+
+- **One Eyrie, in the Hardlands.** `exile_frontier:harrier_eyrie` is a landmark set: one copy between 3,500 and
+  6,500 blocks out, steered up to 2,000 blocks toward the Tusk Steppe, its iris flush with the land.
+- **The way in is an open stair** from the land to the third gallery. Only the side room is behind a Cast Lock: the
+  fight is not gated twice.
+- **The iris and the nets are given back on a kill or a discard, not on a reset.** After a wipe in phase two the
+  Harrier roosts on the mast with the shaft still open; the plan's own reset says so.
+- **The nets are a block nothing collides with;** the Eyrie catches whoever falls to their layer and sets them on
+  the third gallery, with no fall damage.
+- **Merlins:** two in the air, three with eight fighting (the plan's cap 3), one launched every 100 ticks; flat
+  numbers until the first playtest.
+- **Mast Rake** joins phase two's rotation only in the Eyrie and only while someone is on the mast.
+- **Stand-in faces:** the lamps wear the redstone lamp's, the net a cobweb's, the post is a pillar with an arm.
+- **Windward** asks only whether its wearer is rising through the air for more than half a second (or gliding),
+  whatever lifts them; it adds a quarter to the climb, on the wearer's own client. It fits chestplates; wings count
+  when they are in that tag.
+- **The audits' clip re-keys** (the stall and death jolts, the sinks) stay with the art pass.
+
+## Undertakings in play (#1660, #3135, #1716, #1732, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Journal is the Ledger's Diary.** No new page: a dated note for each thing that happened in a questline, and
+  a live line for each objective still open. The atlas pins open objectives as places of kind `undertaking`.
+- **One run a questline, shared.** Whoever takes a questline shares it with their party awake; a member who wakes
+  later joins it. A second party taking the same questline joins the same run: the world has one story, not a copy
+  each.
+- **Three ways in:** a town's talk tells the hook (once a character, the one least like what they were last told),
+  the notice board keeps a card for it, and the patron asks at their court. All three for questlines of the town's
+  own realm, or whose patron holds court within 3,000 blocks.
+- **Roads are picked from a letter.** When a choice opens the patron's letter lists each road with its first
+  objective; clicking a line picks it, and another may be picked until the road's last objective is met.
+- **The ledger's people stand at their court** (the town in their land, else the history's seat, else the land's
+  middle) as walkers, while a player is within 80 blocks; at most twelve at once; gone with the session. Killing one
+  is a death in the ledger from the next season, tallied as a deed (three make a Kinslayer) whether or not a
+  questline asked for it.
+- **What objectives ask in the world:** reach and read are being there (read opens the site's account); talk,
+  find and deliver are done to the figure's face; an heirloom is recovered from its delve's hoard, or lies in the
+  open where it was lost, or its holder hands it over (recover) or has it lifted while the player sneaks (take), or
+  drops it when killed; a proof is lifted by sneaking within twelve blocks of where it is kept; petitions, offers,
+  warnings, relief tallies and levy rolls are sealed papers the patron hands out; a blood price is ten topaz from
+  the purse; an escort's charge walks beside the party once spoken to; a town is defended by beating off a raid or
+  invasion there that day, or by a night's watch of seven and a half minutes.
+- **Rewards:** standing is ten a reward, kept per house on the character's sheet; a title is kept on the sheet; coin
+  is a tenth of the paying town's treasury, capped at twenty topaz and split among those awake; a place is an
+  Outpost Deed; an heirloom is the item.
+- **Epithets are data** (`data/exile_legends/legends/epithets/`), the rules' table as the default file. A figure
+  greets a named character by how their own traits take to the name.
+- **Openings by mood:** three lines a mood, drawn from a bag a character empties before it refills.
+- **No mark over a figure's head, and no new HUD** (the issue's rule): figures are found by the hook's word and the
+  atlas pin. Open objectives do show on the quest tracker that asks already use (#2683), since that is where a
+  player looks for what they promised. What is written at a site a questline casts tells its hook to whoever comes.
+- **Stand-in clothes:** nobles, courtiers, envoys, couriers, mourners, guards and exiles wear the merchants',
+  pilgrims' and refugees' outfits with a different hat. Their own outfits are art owed.
+
+## The lapidary wheel (#683, agent defaults, 2026-12-13)
+
+Built to docs/gemcutting-and-jewelry.md; these are the choices that document left open. None compiled or booted.
+
+- **A gem is rough until cut.** `exile_tinkers:cut` (`lapidary/GemCut`: pattern, grade, lost cells, cutter) marks a cut
+  gem. `GemSetting.cut` and the jewel setting's fitter now ask for it, so every gem that drops or is found is a rough
+  stone and sets nowhere until it has been on the wheel. Gems already seated stay seated.
+- **The wheel is Act 1, Gemcutting 1**, as the design says, and takes the gem cutting table's recipe at the Arcana
+  bench. Since no gem sets uncut, the pacing move that put gem cutting at Act 2 (`gem-cutting` in pacing.json) is
+  dropped: it would have left Act 1's gems unusable. Raising a purity is still paced by its materials (the rarity
+  material of the purity reached: common Act 0, uncommon 2, rare 4, epic 6, mythic 9).
+- **Upgrade costs are data, not read from Apotheosis's recipe.** `exile/lapidary/upgrades.json`: a second cut gem of
+  the same kind and purity, gem dust (1, 3, 5, 7, 9 by step) and three of the rarity material of the purity reached.
+  The design asked to read Apotheosis's own upgrade recipe; its recipe class could not be checked without a build,
+  so the costs are written out and can be set to match in one file.
+- **Parcels:** four of a small stone (a diamond, an emerald, a corundum cluster), one specimen or block; a parcel cuts
+  at cracked, or flawed for a mineral of Act 7 on (where its gem drops flawed and up).
+- **Any use grinds;** no tool is held and nothing wears. The crank is in the model only.
+- **A ruined cut:** grinding the heart leaves gem dust, one and one more per purity above cracked; a raise that
+  shatters loses the gem and its materials the same way. A raise ground three cells past the line keeps the gem at
+  its old purity (Rough) and spends the materials.
+- **Lifting a raise** gives back the gem and the materials; only a rough stone keeps its work.
+- **Masterwork:** a clean cut at Gemcutting 99 has the forge's one-in-four chance of Masterwork.
+- **XP:** 6 Gemcutting XP times the purity's rank (1 to 6), raised a quarter per grade step, five times for the first
+  of each gem and purity.
+- **The Gem Cutting Table** is cut: recipe off, hidden, and a placed one never opens and points to the wheel
+  (`exile_core:retired_gem_cutting_tables`).
+- **Not done here:** the ruby rod ground from red corundum (#1516), and the wheel's own block art (it stands on
+  vanilla planks and smooth stone).
+
+## The Crane Foreman's Raising Yard, tally board and Pincer (#3000, 2026-12-13; agent defaults, Ian may overrule)
+
+The last of the fight's code is written, not compiled. Choices made without asking:
+
+- **One Raising Yard, on the Outlands side of the Erg.** `exile_frontier:raising_yard` is a landmark set: one copy
+  between 6,000 and 9,500 blocks out, steered up to 2,000 blocks toward the Stormglass Erg, its walls' tops level
+  with the land.
+- **The yard is 57 by 57, not 56,** so the tally board and the bay share a middle column.
+- **The stair is open; the Cast Lock shuts the bay.** A pit open to the sky cannot be locked, so the hangar key
+  opens the Foreman's bay (its racks), and the work order calls the Foreman to the middle of the yard whether or not
+  the bay was opened.
+- **The stacks and frames are not in the template.** The fight raises them when the order is hung and gives the
+  floor back on a kill, as before; on an empty-yard reset they are rebuilt.
+- **The rim** of the built yard is the land round the pit (past the walls and above them); the 40-tick chalk is
+  unchanged.
+- **Stand-ins:** the floor's packed sand is plain sand, the gantry rails are a bronze curb along the two walls, the
+  tally board's face is borrowed.
+- **Pincer** counts any other striker (a partner, a servant, a tamed beast) whose blow landed from 120 degrees or
+  more round the target within a second; a ranged blow counts from where its owner stands.
+- **The audits' clip re-keys** (the summon's snaps, the sinks) stay with the art pass.
+
+## The Arc Tyrant's wheel and breakers (#3146, 2026-12-13; agent defaults, Ian may overrule)
+
+Slice 2 is written, not compiled. Choices made without asking:
+
+- **The wheel is laid by the Tyrant about its centre,** not built into a structure: lightning-rod spires under copper
+  caps, the throne, and six breaker stands, laid when the fight starts and taken up when it ends. It keeps slice 1's
+  ring (spires at radius 12, caps 24 up), so the stands sit 5.5 in and 3 clockwise of each spoke. The plan's radius 24
+  and its pools, causeways and parapet wait for the Spire Forest's own build.
+- **A breaker is a vanilla lever on a copper platform, its lamp a copper bulb,** until the knife switch has its own
+  block. The throw is instant, not 10 ticks; the handle can't be pulled back by hand.
+- **Sags run on the wheel:** a neighbour's chord, or two spokes through the throne. Slice 1 drew any chord, which ran
+  under stands.
+- **Live Water electrifies whatever water is in the wedge.** The wheel lays no pools; on a dry floor it only glows.
+- **Not built: wiring stands in pairs,** the black sky, Dissonant's Ground Fault, Hollow, the Grounding band.
+
+## The Gleam Consort's arena, crown and Pair (#3147, agent defaults, 2026-12-13)
+
+- **Refusals are cues, not sentences.** The plan's two lines ("The stars aren't falling yet", "There isn't room for it
+  here") became a dull chime plus `Cue.no` (TIME, PLACE), under the no-expository-text rule.
+- **The arena's own floor gives nothing.** A floor block broken inside the rim drops no item and grows back as glaze
+  in 60 ticks; the original returns when the fight ends. Otherwise each fight would be a free quarry of the island.
+- **The pair's second plunge is a whole plunge.** The plan gave two readings (20 ticks apart with a blink, or the
+  full 30 + 15 for the second target). We took the fair one: rise, follow and lock again after the first lands.
+- **The Pair is one fight with a twin.** The second half has no health, bar or drops; a blow on it lands on the first.
+- **The material drop is star glaze** (`exile_frontier:star_glaze`, the plan's rename of "gleam gel"): Exile Tinkers
+  makes its gleam gel material of it, one glaze a unit, beside the Regent's crown. The *gleaming* modifier is not
+  built. The Prism is the core (the plan's option (a)).
+- **The crown's lens** is the tag `exile_frontier:crown_lenses`, holding a spyglass until the Act 8 optics lens exists.
+- **Gems and platinum:** not in its table yet; it pays the usual coin roll. Ian's call if the Apotheosis End-pool gem
+  should be wired here or ladder-wide.
+
+## The Concord Engine's rules as pure code (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+`ConcordRules` (libs/exile-rules) and the three coupling items are written, not compiled. Where the plan left a rule
+open, the code takes these readings:
+
+- **A cold coupling still covers.** Cold is locked and unlit: it holds, it gives its cover, and it will not spring.
+- **A relocking coupling covers nothing yet** and its weak point is already shut: the 60 ticks are only the tell.
+- **The bedplate springs in two steps.** An overreach bares its bolts (never while the reins hold); blows worth 2% of
+  the bar shear them. The bared bolts stay bared until they shear.
+- **Which couplings a recoupled body has:** those whose two engines both reached the cradle. The perch joins the
+  Harrier to the crane; the reins and the bedplate join the crane to the worm. So the worm and the Harrier alone do
+  not couple, and the crane is in every coupled body.
+- **Hanging open** counts from the moment the third coupling springs, and the early Split needs the bar under 70%.
+- **The couplings drop from every kill** of their engines, in a pool of their own, before the Concord can be called.
+  They have nothing to do until the dais is built; their lore says what they are for.
+
+## The Wither's layer (#2293, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`WitherTithe` is a `LayerFight` on vanilla's `WitherBoss`, with no call into Wither: Reincarnated.** Its jar is
+  not on the build machine, so its goals, renderer and config keys were not read. The layer uses only vanilla's class
+  and NeoForge events, so it holds with or without that mod. Vanilla's brain (and W:R's goals on it) runs between our
+  set pieces and is switched off (`NoAI`) while we move it: the leash's flight home, the Collection, the pin, the
+  dive and its grounding. Which of W:R's moves to turn off in `witherreincarnated-common.toml` (its laser against our
+  gaze, its charge against our dive) is a play check with the jar in hand.
+- **The Tithe Court stands on its own in the Nether** (`exile_frontier:tithe_court`, laid in code like the Hall of
+  Standards; `minecraft:random_spread`, spacing 28, dais at y 45), not as a piece on a Better Fortresses bridge: that
+  mod's pool cannot be read here. "One within 1,000 blocks of the Descent's landing" is the spread's job for now.
+- **The court is its own blocks.** Tithe brick, tithe soil (furrows and plates), the dais block, the post and the grate
+  cannot be mined (bedrock's hardness) and are in `wither_immune` and `dragon_immune`; during a fight a blast or the
+  Wither's body takes only what players placed. The walls are tithe brick, with nether brick fence on top.
+- **The summon is vanilla's, gated by a mixin:** `WitherSkullBlock.checkSpawn` is cancelled unless a `tithe_dais`
+  block lies under the frame; anywhere else the skull sits and the nearest player gets `Cue.no` (wrong place), not a
+  ghost of the dais (`Cue.want` needs a shape we have not drawn).
+- **A second mixin turns off vanilla's arrow armour** (`WitherBoss.isPowered`, server side) while the layer runs, so
+  the cracked cage is a weak point for range all phase two, as planned. The shimmer the client draws stays.
+- **A wipe loses the skulls:** the court empty for 600 ticks discards the Wither; the frame is raised again.
+- **Phase one's plain ash volley is the Wither's own skulls** (vanilla's, as W:R tunes them). The layer fires its own
+  ash skulls only in the Collection, the leading volley and from Dissonant's severed heads.
+- **The severed heads are `LayerShot` bodies** shot down in eight hits each, not mobs with 6% of its health.
+- **Chains, the brand's column and motes, and the gaze are particles**, not block displays or a screen vignette.
+- **Nether Stars:** vanilla's Wither drops one itself; on a first kill the layer adds one per further player, up to
+  four in all. Tithebone and the Tithe Jaw are plain Frontier items until Exile Tinkers defines the material (trait
+  Denying), the axe-head part and the Tithing modifier; Dissonant has no extra drop until then.
+
+## The shard bath (#1123, agent defaults, 2026-12-13)
+
+Built to docs/progression/chemistry-early.md § 3.1. Not compiled or booted.
+
+- **The dope is one component, `exile_core:doped`** (element symbol and school), on the shard, on the crystal knapped
+  from it and on the wand or staff built on that crystal. A doped vessel takes that one school, whatever its crystal's
+  material takes undoped; an undoped Starglass or Shardglass crystal still takes its material's schools, so the bath
+  narrows and retunes and nothing made before it breaks.
+- **The soak is a lab workshop recipe** in the leaching tub: the shard, vinegar (`#exile_core:vinegar`) and one salt
+  (`#exile_core:shard_bath/<element>`: quicklime, slaked lime or bone ash for calcium; verdigris for copper; silver
+  nugget or dust; potash or saltpetre for potassium; sea salt or soda ash for sodium; sulfur; green vitriol for iron;
+  quicksilver). Sixteen recipes, eight schools on each shard. A doped shard can be soaked again to retune it.
+- **One skill per step** (#99): the soak pays Chemistry as the lab recipe's XP, and knapping the crystal pays Arcana
+  through the act `exile_core:shard_cut` (8 XP).
+- **The act gate is on the cut:** a dope for a school that is not open takes, but the knapping surface refuses a
+  doped shard until the player's act reaches the school's (`School.openAct`).
+- **Blood before Act 5:** iron salt on Shardglass tunes blood, and the gate holds it to Act 5, when Dead King's bone
+  is also there. Fire (sulfur) and eldritch (quicksilver) open the same way at Acts 4 and 6.
+- **Not done:** a part swapped at the vise does not move the dope, and Ender and Reach foci wait on their fantasy
+  elements, as the issue says.
+
+## The metal family's item forms (#1826, agent defaults, 2026-12-13)
+
+`tools/textures/metal_family.py` and Exile Core's `crafting/MetalFamily.java` fill the dust, rod, wire and gear no mod
+in the pack has. Defaults taken, none of them Ian's yet:
+
+- **Exile Core owns a missing form** (`exile_core:<metal>_<form>`), under the `#c:` tag the other mods' forms use, so
+  recipes ask for the tag and never for ours by name.
+- **One verb a form, the same for every metal.** Dust is milled from the ingot. Rod is rolled from the ingot and wire
+  from the sheet, two a roll, in the rolling mill that already rolls copper, iron and brass. A gear is four sheets
+  about a rod at the workbench.
+- **Act and gate follow the metal's ingot**, never earlier than the rolling mill (Act 1) for rod, wire and gear:
+  copper gear Act 1; tin, zinc, iron, brass, cast iron Act 1; lead, silver, gold Act 2; bronze Act 3; steel Act 4.
+- **Tin and zinc get ramps** in `palette.json` (tin a bright cool grey, zinc a green-grey like Create's).
+- **The icons are drawn by rule** (bar, coil, eight-tooth cog, heap), one shape for every metal, told apart by ramp.
+- **Raw tin and raw silver wait for their ores**: a raw form with no ore that drops it would be a hole.
+
+## The Dread Lich's Sepulchre, lids and Register (#3201, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A lid is pushed, not held.** The plan's lever says "hold use for 2 seconds"; one use starts the lid sliding and the
+  slide is the wait: 10 ticks in the Register, 30 from the Roll (the plan's 1.5 seconds), 20 with eight players. A
+  thrown item that lands on an open lid pushes it as a hand does, and a block set in an open lid's place shuts the
+  grave at once. Pistons can't move a lid (it is court work, unbreakable).
+- **The Sepulchre stands in snowy and taiga biomes** (`#exile_frontier:has_sepulchre`), 96 chunks apart on the globe
+  spread, as the Hall of Standards does, until the Dread Land has a biome of its own. Its floor is deepslate tile:
+  dread stone is Ice and Fire's, and the template must place without it.
+- **The Register is found in Ice and Fire's mausoleum chests,** one chest in four, added as a pool in code
+  (`LootTableLoadEvent` on `iceandfire:chest/mausoleum_chest`) so the pack's own copy of that table is left alone.
+- **The Register stays on the lectern while he stands.** A court left empty for 300 ticks puts him back under with the
+  book still open there, and a bare hand on the lectern calls him again; only a kill spends it.
+- **He re-forms beside the grave, not over it,** a block toward the court's middle, and is lifted out if he ever
+  stands in a pit: an open mouth is 2 deep and would hold him. The shallow dead climb out the same way.
+- **The Roll Call's wraiths have no blow and take none.** Each heals him 1% when it reaches him, and those still out
+  when the reading ends reach him at once; shutting its lid is the only answer. They are drawn as cold wisps until
+  their box model is made.
+- **Interred's "pit or doorway"** is a full block on two opposite sides of the foe's feet.
+- **The Hollow counter stays as provisionally built** (shut lids stop binding him after his second Unmaking in a
+  phase); Ian's ruling is still open.
+
+## The Hundredcar's pieces under one bar, and Tail Lamp (#3078, 2026-12-13; agent defaults, Ian may overrule)
+
+`TrainSet` (libs/exile-rules) and the Tail Lamp modifier are written, not compiled. Readings taken:
+
+- **Nothing comes off the bar until a piece has burned out** (60 ticks of stall, then 40 of burnout); then all its
+  cars come off at once.
+- **A stalled piece can be cut again;** both halves stall afresh. A burning piece's couplings take no more blows.
+- **Dissonant's crawl** starts when the stall ends, only while a train still runs, and lasts 100 ticks; blows worth
+  2% of the bar finish it. A piece that couples back on costs the bar nothing.
+- **Hollow's deep tail** counts burnouts per phase and brings the tail up on a hairpin or in the Coil.
+- **Tail Lamp's glow** is the game's own outline (white, seen by everyone) on hostile mobs only, refreshed twice a
+  second. An amber outline seen only by the wearer's company waits for a client pass.

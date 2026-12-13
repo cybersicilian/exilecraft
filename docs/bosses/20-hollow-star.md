@@ -357,9 +357,44 @@ reefs and spires going at each turn; the advance (2 blocks on each of phase 2's 
 at tick 140 and the cross of petals laid at 160; phase 3's Quartering, Twin Lance, Heart Pulse and Unmaking Edge
 (`HollowHeart`); the Recall; the reseal after 1,200 ticks alone. Departures: the throw is a held sneak (a bare-hand
 use never reaches the server), the petals are blackstone until a Nullium block exists, and the dazzle is blindness
-until its overlay is drawn. The rest (turning hitboxes, the arena's islands and crumbling, phase 3's dark and sight,
-gear halving, motes, the death sky, sounds, GameTests) is
-[#3200](https://github.com/cybersicilian/exilecraft/issues/3200).
+until its overlay is drawn. (All three of these are replaced in the next slice, except the held sneak.)
+
+**Built, slice 3 (2026-12-13, [#3200](https://github.com/cybersicilian/exilecraft/issues/3200); written, not yet
+compiled or played):**
+- **The faces turn.** The four faces sit in the order the group took the Reach keys (`HollowKeys` notes the order the
+  four kill flags were first seen set; a world with none keeps Motion, Heat, Current, Light). The part hitboxes turn
+  with the shell (`HollowStarRig.solve`), only the awake face's plates and emblem take blows, and anything else rings
+  off Nullium (`null_clink`). The client turns the shell and seats each face by the same order
+  (`HollowStarGeoModel`).
+- **The arena** (`DarkRealmArena`): the Landing with its copper Homeward Ring, the fourteen islands in four rows with
+  two outcrops each, and the four key lamps, which light in key order as the fight starts (a player steps off the
+  Landing, or 600 ticks after the first arrives) and fly to the bridge's tip at the Opening. Placed blocks crack and
+  crumble after 100 ticks; rubble can't be broken while the Star lives; the advance flashes then unmakes the ground
+  ahead of it; the falling faces crush what they land on.
+- **Phase 3's dark** (`HollowDark`): the light is inhaled at tick 180 of the Opening and the dark falls at 240. Sight
+  is a synced number (40 blocks, down 2 per delivery to 12; Starless starts lower and gives 6 back per delivery) that
+  the client turns into fog (`HollowStarClient`). The Starless phase (Dissonant, hoard at a tenth) is phase 4.
+- **Gear** (`HollowGear`, item tags `exile_frontier:hollow_star/draw_boots|heat_lining|grounding|glare_lens`, or the
+  item's name until the pack fills them): Tensium boots halve the Draw, a Pyrrhium lining halves Glassfall, grounding
+  halves Arc Chain, a Prismium lens cuts the dazzle from 60 ticks to 20. The dazzle is its own white overlay now
+  (`HollowNet.Dazzle`), not blindness.
+- **Hollow motes** (`HollowMoteEntity`): pairs every 400 ticks from phase 2 (cap 2/4/6 by players), drifting to the
+  nearest carrier; a touch drops the star and drinks 20 mana; one hit kills one.
+- **The death** (`HollowDark.death`): the petals crumble over 100 ticks, every living player is set on the Landing,
+  the delivered stars rise from tick 140, and the client draws the filled sky. Afterwards the overworld's night sky
+  keeps its stars: `HollowNet.Stars` tells every client, which mends the broken sky, draws the starfield, and sets
+  Exile Lantern's `exileStarsHome` uniform (`exile_core.sky.StarsHome`).
+- **Petals are Nullium** (`exile_frontier:nullium`, `nullium_seam`; unbreakable, no item), **20 sound events** of its
+  own (vanilla stand-ins in `sounds.json`), and **four GameTests** (`HollowStarGameTest`: a delivery lowers the bar a
+  fortieth, a taken-back star regrows its plate, the Underdraw lifts a faller to the Landing, an empty arena
+  reseals).
+- **Also set right from slice 2:** a faller stays the fight's until the Underdraw catches them, a plate or emblem
+  worn through by hits gives its star, the most-cracked plate pops first, and the petals stay through the death.
+
+Stand-ins and departures: the arena is laid in code around the summoned Star (there is no Dark Realm dimension yet;
+the arrival by the Cannon's shot, the rift and the pods is not built),
+its Yaw is pinned north, Nullium wears vanilla blackstone textures and the lamps are vanilla lights until their art
+is drawn, the mote is drawn as particles, and the hitboxes are not solid to walk on.
 
 **Classes** (Exile Frontier, `boss/hollowstar/`, each under 600 lines):
 - `HollowStarEntity`: synced state, the hoard and spills, phases and thresholds, Resonance hooks, drops.

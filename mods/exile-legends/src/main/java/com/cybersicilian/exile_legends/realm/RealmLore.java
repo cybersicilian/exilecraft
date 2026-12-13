@@ -56,7 +56,7 @@ public final class RealmLore {
     private RealmLore() {}
 
     /** A Chronicle entry made of a story fact: its kind, when, where, and its words. */
-    private record Line(String kind, long dated, int x, int z, String line, String rumour, String place) {
+    private record Line(String kind, long dated, int x, int z, String line, String rumour, String place, String about) {
     }
 
     private record Told(Fleshed facts, List<Line> lines, Map<Integer, String> talk) {
@@ -104,10 +104,10 @@ public final class RealmLore {
             String place = w.landOf(x.subject()).flatMap(w::land).map(Land::name).orElse("");
             long dated = ages.day(Reckonings.FALL, turn);
             lines.add(new Line(kind(x), dated, at.get().x(), at.get().z(), FactText.fill(FactText.archive(x), n),
-                    FactText.fill(FactText.rumour(x), n), place));
+                    FactText.fill(FactText.rumour(x), n), place, about(x.subject())));
             if (x instanceof SiteStory s) FactText.page(s).ifPresent(p -> lines.add(new Line("story.page",
                     ages.day(Reckonings.FALL, w.event(s.page().get().event()).map(RealmEvent::turn).orElse(turn)),
-                    at.get().x(), at.get().z(), FactText.fill(p, n), "", place)));
+                    at.get().x(), at.get().z(), FactText.fill(p, n), "", place, about(s.subject()))));
             if (x instanceof InnerLife l) talk.put(l.subject().id().v(), FactText.fill(FactText.talk(l), n));
         }
         return new Told(f, lines, talk);
@@ -122,6 +122,16 @@ public final class RealmLore {
         };
     }
 
+    /** Whom a story line is about, as the Archive's volumes look it up (#1428); empty for a subject it has no volume of. */
+    private static String about(Ref r) {
+        return switch (r) {
+            case Ref.PersonRef p -> "person:" + p.id().v();
+            case Ref.SiteRef s -> "site:" + s.id().v();
+            case Ref.ArtifactRef a -> "artifact:" + a.id().v();
+            default -> "";
+        };
+    }
+
     private static Optional<LandSurvey.Spot> spot(Ref r, StoryWorld w, LandSurvey survey) {
         if (r instanceof Ref.SiteRef s) return w.site(s.id()).map(survey::at);
         return w.landOf(r).filter(l -> l.v() >= 0 && l.v() < survey.lands().size()).map(survey::middle);
@@ -133,7 +143,7 @@ public final class RealmLore {
         int sea = server.overworld().getSeaLevel();
         for (Line l : told.lines()) {
             ChronicleData.recordOn(server, l.dated(), l.kind(), overworld, new BlockPos(l.x(), sea, l.z()),
-                    Map.of("line", l.line(), "rumour", l.rumour(), "place", l.place()), List.of(), false);
+                    Map.of("line", l.line(), "rumour", l.rumour(), "place", l.place(), "about", l.about()), List.of(), false);
         }
         LoreData.get(server).keep(told.facts(), told.talk());
         Fleshed f = told.facts();

@@ -462,21 +462,45 @@ the sound off.
 
 ## Build plan
 
-**Built, slice 2 part 1 (2026-12-11, #3111, not yet compiled).** The Broken Chord's four notes (`ChordNoteEntity`)
-orbit the heart, and `ChordFight` runs its calls. Unison (N pips; held: 4% and a 40-tick stagger at ×1.5; short: 15%
-per dark pip; empty: a 40% burst within 8) and Discord (30% to the others in the ring) alternate every 120 ticks, 100 in
-phase 2 and 80 in phase 3, and from phase 2 both come at once with the discord on a player the count does not need.
-Arpeggio and Sweep fill the rests. Blows are shares of an on-band player's health, which is 2.5 of its attack damage.
-The First Voice (`VoiceFight`): it floats on its circle with three answers (`VoiceAnswerEntity`, seven from phase 2).
-They cascade Plate Clap, Chime Rods and Sung Line clockwise, 15 ticks apart (10 from phase 2), and from phase 2 come
-The Round and Converge. Voice Swap happens every 7% lost or every 600 ticks, and a blow on an answer rings hollow.
-The Remembered Fall (`FallFight`): its ghost (`FallGhostEntity`, drawn see-through by `FallGhostRenderer`) plans every
-move, and the star replays its place, heading and clips 60 ticks behind. Each of the ghost's strikes leaves a gold
-outline that fills over those 60 ticks. Its strikes are Starfall Dive (the Comet Chain from phase 2), Tail Sweep with
-its safe wedge, Shell Shards and Burning Trail with its burn. The sounds are vanilla stand-ins. Still to come: `SafeCell`'s check, the star lying 30 ticks after a dive, Wedge Slam, Crater Echo, the sounding boards, the Hall of Voices, Crossed Lines, the islands, Chord Pair, Walking Unison, Cadence, Hum Break, Hold the
-Chord and the Cracked Heart, plus the Fall's ghost and the Voice's answers.
+**Built (2026-12-13, #3111; not compiled, not played).** All of it is in Exile Frontier, `boss/echoes/`.
 
-**Classes** (Exile Frontier, `boss/echo/`; every file under 600 lines):
+- **The shards** (`EchoShard`, block `echo_shard_stone`). No generator places the Dark Realm's shards yet, so each
+  Echo lays its own where it rises, over air only: the Fall's disc with its ten ridges, the Chord's slab, the Voice's
+  disc with its eight sounding boards. A shard's shape is a rule of place, phase and turn, and the stone is brought to
+  the rule every 4 ticks: the Fall's disc breaks into a centre and six wedges whose fissures turn, the Chord's slab
+  splits into four islands that turn, a Hum Break widens one gap, a slammed wedge slides whoever stands on it to its
+  rim. Turning stone moves its gaps and does not carry the players on it. Set in the sky, the shard is made whole and
+  stays; a discarded Echo takes its shard with it. Shard stone cannot be mined.
+- **The Afterlight's rules** (`EchoArena`): in the fight within 44 of the well and 32 up or down; the leash at 24; 200
+  empty ticks and it sinks to its well and heals 1% a second; a placed block crumbles from tick 60 and breaks (and
+  drops) at 100; a fall of 16 is caught and lifted over 60 ticks to the nearest rim for 10% and a 40-tick grace; one
+  10-tick hit grace for all Echo damage; a blow from outside the fight never lands. Hollow's seal is at radius 34.
+- **The Remembered Fall** (`FallFight`, `FallMarks`, `FallGhostEntity`, `SafeCell`): the ghost plans every move and the
+  star replays its place, heading and clips 60 ticks behind. Starfall Dive (the star lies 30 ticks), Comet Chain, Tail
+  Sweep, Shell Shards, Burning Trail, Wedge Slam, Crater Echo, the Fall Remembered (the shard breaks when the star
+  lands it) and the Last Night. Before the ghost commits, `SafeCell` checks that every player has a clear 2 × 2 cell in
+  walking reach, and it waits 20 ticks if not. Dissonant's Second Memory: the planner leads by another 60, a second
+  ghost strikes at half, the star in full. Hollow's band record lights the band a player waited in twice.
+- **The Broken Chord** (`ChordFight`, `ChordFlights`, `ChordGround`, `HoldTheChord`, `ChordNoteEntity`): Unison,
+  Discord, both together, Chord Pair, Walking Unison, Arpeggio, Sweep, Cadence, Hum Break, Hold the Chord and the
+  Cracked Heart. The count is cut to the players who can reach the circle at a walk without a humming crossing.
+  Arpeggio and Sweep are flown by the notes no call holds, two at most. In Hold the Chord a discord mark falls off its
+  player when they carry it out of the circle. Dissonant's Exact Chord and Hollow's huddle are in.
+- **The First Voice** (`VoiceFight`, `HallOfVoices`, `VoiceAnswerEntity`): Plate Clap, Chime Rods, Sung Line (stopped
+  by a standing board), the Round, Converge, Crossed Lines, Voice Swap, the Hall of Voices and the Bare Hall.
+  Dissonant's Two Voices (the second is an answer whose blows land on the Voice) and Hollow's crowd swap are in.
+- **Finishers' ways out**: Foreseen lets go when a strike (not a shard) lands on nobody; Unison when a chord is held;
+  Last Word when the Voice is struck.
+- **Scaling**: one player and eight players as below, except that the Fall dives at one player at a time for any group
+  (one body), and the Chord's "third unison" for eight is the Chord Pair grown to three circles.
+- **GameTests** (`EchoesGameTest`): the shards' shapes, the boards, the craters' bands, `SafeCell`, the Chord's counts,
+  the Voice's wedge and line, the arena's reach. They ask the rules and spawn nothing. The plan's tests that need a
+  mock player in a fight (2, 4, 5, 7 to 10 below) are not written.
+- **Not built here**: the Starwatch chart, the Astronomer's trades, drops, the sky's stars and the Recurrence entry
+  (#182); the slab's 1-block dish; the dimmed light in the two scenes. Sounds are vanilla stand-ins in `sounds.json`.
+  The shard stone and the boards use polished blackstone's texture until theirs is drawn.
+
+**Classes as first planned** (the built ones are named above; every file under 600 lines):
 - `EchoBoss`: the shared base for the three (extends the shared `FrontierBoss`): summon from the well, the shard's
   `BossArena`, the Starwatch chart rule, drops, the sky flag, Recurrence entry.
 - `RememberedFallEntity` (the star, replaying) and `RememberedFallGhost` (the planner and its AI); `FallMarks` (ring,

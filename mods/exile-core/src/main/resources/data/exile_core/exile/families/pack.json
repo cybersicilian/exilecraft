@@ -9166,7 +9166,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:copper_gear",
+              "tags": [
+                "c:gears/copper"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_copper_bucket"
@@ -9227,7 +9230,10 @@
               "item": "create:crushed_raw_tin"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:tin_dust",
+              "tags": [
+                "c:dusts/tin"
+              ]
             },
             "nugget": {
               "item": "chemlib:tin_nugget",
@@ -9254,13 +9260,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:tin_rod",
+              "tags": [
+                "c:rods/tin"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:tin_wire",
+              "tags": [
+                "c:wires/tin"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:tin_gear",
+              "tags": [
+                "c:gears/tin"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_tin_bucket"
@@ -9330,7 +9345,10 @@
               "item": "create:crushed_raw_zinc"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:zinc_dust",
+              "tags": [
+                "c:dusts/zinc"
+              ]
             },
             "nugget": {
               "item": "create:zinc_nugget",
@@ -9357,13 +9375,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:zinc_rod",
+              "tags": [
+                "c:rods/zinc"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:zinc_wire",
+              "tags": [
+                "c:wires/zinc"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:zinc_gear",
+              "tags": [
+                "c:gears/zinc"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_zinc_bucket"
@@ -9463,13 +9490,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:lead_rod",
+              "tags": [
+                "c:rods/lead"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:lead_wire",
+              "tags": [
+                "c:wires/lead"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:lead_gear",
+              "tags": [
+                "c:gears/lead"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_lead_bucket"
@@ -9560,13 +9596,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:silver_rod",
+              "tags": [
+                "c:rods/silver"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:silver_wire",
+              "tags": [
+                "c:wires/silver"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:silver_gear",
+              "tags": [
+                "c:gears/silver"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_silver_bucket"
@@ -9675,7 +9720,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:gold_gear",
+              "tags": [
+                "c:gears/gold"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_gold_bucket"
@@ -9787,7 +9835,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:iron_gear",
+              "tags": [
+                "c:gears/iron"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_iron_bucket"
@@ -9848,7 +9899,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:bronze_dust",
+              "tags": [
+                "c:dusts/bronze"
+              ]
             },
             "nugget": {
               "item": "alloyed:bronze_nugget",
@@ -9875,13 +9929,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:bronze_rod",
+              "tags": [
+                "c:rods/bronze"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:bronze_wire",
+              "tags": [
+                "c:wires/bronze"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:bronze_gear",
+              "tags": [
+                "c:gears/bronze"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_bronze_bucket"
@@ -9942,7 +10005,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:brass_dust",
+              "tags": [
+                "c:dusts/brass"
+              ]
             },
             "nugget": {
               "item": "create:brass_nugget",
@@ -9975,7 +10041,10 @@
               ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:brass_wire",
+              "tags": [
+                "c:wires/brass"
+              ]
             },
             "gear": {
               "item": "gnkinetics:brass_gear"
@@ -10039,7 +10108,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:steel_dust",
+              "tags": [
+                "c:dusts/steel"
+              ]
             },
             "nugget": {
               "item": "alloyed:steel_nugget",
@@ -10066,7 +10138,10 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:steel_rod",
+              "tags": [
+                "c:rods/steel"
+              ]
             },
             "wire": {
               "item": "immersiveengineering:wire_steel",
@@ -10075,7 +10150,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:steel_gear",
+              "tags": [
+                "c:gears/steel"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_steel_bucket"
@@ -10136,7 +10214,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_dust",
+              "tags": [
+                "c:dusts/cast_iron"
+              ]
             },
             "nugget": {
               "item": "tfmg:cast_iron_nugget",
@@ -10163,13 +10244,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_rod",
+              "tags": [
+                "c:rods/cast_iron"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_wire",
+              "tags": [
+                "c:wires/cast_iron"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_gear",
+              "tags": [
+                "c:gears/cast_iron"
+              ]
             },
             "molten": {
               "item": "createbigcannons:molten_cast_iron_bucket"

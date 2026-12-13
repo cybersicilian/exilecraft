@@ -18,14 +18,16 @@ constructs, whips, sentries or accessories exist yet, and nothing pays Channelin
 **A focus name is not an item (Ian, 2026-12-11, #1831).** The Foci column names wands and staves (the Starmoss wand,
 the Grave lantern); each is any Exile Tinkers wand or staff whose crystal takes that school. A school's pages are its
 spell cards (Iron's scrolls of its spells), and its construct any Golem Magicka construct casting them. No new items.
-Today Shardglass (Act 2) takes holy; no crystal takes blood until the shard bath tunes one with iron salt (#1123), and
+A Starglass crystal (Act 1) takes evocation and lightning and a Shardglass crystal (Act 2) ice, nature and holy; either
+is tuned to one school by the shard bath (#1123: the shard soaked with one element's salt before it is cut; iron salt
+tunes blood, held to Act 5 by the school's act), and
 sentries wait on #3398.
 
 | Act | School opens | Foci (Magic tab) | Tome and ink | Summoning | Accessory | Built today |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 Landfall | none | none | none | none | none | Nothing, by design: magic starts with brass. **The Hedge mage background promises a spark wand (see 7)** |
-| 1 Tolling Ring | evocation, lightning | Spark wand (lightning), Gale staff (evocation) | Common ink | Clockwork finch | Grounding band | Inscription table and scroll forge (brass, Arcana 5); common ink in a mixer; scrolls. **No crystal source for a focus before Act 3 (see 1)** |
-| 2 Splinter Matriarch | ice, nature, holy | Frost needle (ice), Rainleaf staff | Field tome (3 pages); uncommon ink (silver) | Brass hound | Focus lens | Ironbound Tome; uncommon ink; frost, poison and visibility rings; five Iron's structures. **Holy has no focus until Act 7 (see 3)**. Silver has no placed ore yet (see 12) |
+| 1 Tolling Ring | evocation, lightning | Spark wand (lightning), Gale staff (evocation); Starglass, tuned by the shard bath | Common ink | Clockwork finch | Grounding band | Inscription table and scroll forge (brass, Arcana 5); common ink in a mixer; scrolls. **No crystal source for a focus before Act 3 (see 1)** |
+| 2 Splinter Matriarch | ice, nature, holy | Frost needle (ice), Rainleaf staff; Shardglass, tuned by the shard bath | Field tome (3 pages); uncommon ink (silver) | Brass hound | Focus lens | Ironbound Tome; uncommon ink; frost, poison and visibility rings; five Iron's structures. **Holy has no focus until Act 7 (see 3)**. Silver has no placed ore yet (see 12) |
 | 3 Mossback Engine | none | Stormwire rod (lightning), Quarry staff (nature) | Rare ink (lapis) | Lantern wisps | Siphon locket, Resonance coil | Rare ink; expulsion ring; Liquid Resonance from a stand-in mixer recipe. Resonium is refined from here, so Resonance machines start here |
 | 4 Foundry Keeper | fire | Cinder wand, Ember brazier (fire) | none | Ember imp | Conductor's baton | Fire school; fireward ring; Blaze Enchanter; pyromancer tower; Lich scrolls (two are blood, a school early, as intended: see 11) |
 | 5 Overworld bosses | blood | Grave lantern (blood) | Grimoire (6 pages); epic ink (cobalt) | Grave moth swarm | Spellguard charm | Enchanted Spell Book; epic ink; the Dead King and Tyros |

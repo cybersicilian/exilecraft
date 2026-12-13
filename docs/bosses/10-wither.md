@@ -1,7 +1,9 @@
 # The Wither
 
 **Rung / act / level band:** rung 7 / Act 7 / levels 55-65. **Fight:** 4 minutes, 2 phases (a third in Dissonant).
-**Status:** new (a rework of the vanilla Wither, built on Wither: Reincarnated; #2293).
+**Status:** built 2026-12-13 as a layer on vanilla's Wither (#2293; not compiled, not played): `boss/wither/` on
+`boss/layer/LayerFight`, DESIGN-CALLS "The Wither's layer". Where this plan says `TheWitherEntity`, read `WitherTithe`;
+the redrawn yoke, cage and jaws, the court's textures and the bespoke sounds are art owed.
 **Signature verb:** settle the tithe: the Wither brands one of you at a time with a timed debt, and the group
 clears it by touching hands (each contact resets its fuse) or banks it at a Tithe Post before it comes due.
 

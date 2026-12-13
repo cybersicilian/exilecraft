@@ -49,10 +49,13 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.BossLoot.register(modBus); // first-kill and per-player boss loot (#2730)
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichRegistry.register(modBus); // the Sepulchre's lids, lectern and Register (#3201)
+        com.cybersicilian.exile_frontier.boss.hollowstar.HollowRegistry.register(modBus); // the Hollow Star's Nullium and motes (#3200)
         com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRegistry.register(modBus); // the Sapper Leviathan (#2999)
         com.cybersicilian.exile_frontier.boss.archon.ArchonRegistry.register(modBus); // the Archon's Key (#3223)
         com.cybersicilian.exile_frontier.boss.foreman.ForemanRegistry.register(modBus); // the Crane Foreman (#3000)
         com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.register(modBus); // the Belfry's mirrors (#3101)
+        com.cybersicilian.exile_frontier.boss.echoes.EchoRegistry.register(modBus); // the Echoes' shard stone (#3111)
         com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.register(modBus); // the Iron Harrier (#3001)
         com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
@@ -72,9 +75,13 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.dissonance.SourMoon.register(); // the Sour Moon's push and door-trying shardlings (#1172)
         com.cybersicilian.exile_frontier.dissonance.SourVeins.register(modBus); // the chasms' blood-ruby lining and the hive crust below
         com.cybersicilian.exile_frontier.dissonance.SourChasms.register(modBus); // the deep chasms and their arteries (structure)
+        com.cybersicilian.exile_frontier.boss.dreadqueen.DreadHalls.register(modBus); // the Hall of Standards (structure, #3113)
         com.cybersicilian.exile_frontier.starwake.StarwakeGround.register(modBus); // Act 8's alien counter-biome (#2288)
         com.cybersicilian.exile_frontier.eldritch.OutsideStone.register(modBus); // the End's outside palette and restyle (#2380)
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
+        com.cybersicilian.exile_frontier.boss.layer.LayerRegistry.register(modBus); // fights laid over mobs not ours, and their shots (#2292)
+        com.cybersicilian.exile_frontier.boss.warden.WardenRegistry.register(modBus); // the Warden rework: bell, buds, drops (#2292)
+        com.cybersicilian.exile_frontier.boss.wither.WitherRegistry.register(modBus); // the Wither rework: the Tithe Court, brands, drops (#2293)
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
@@ -86,6 +93,8 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.delver.DelverGameTest.class);
             e.register(com.cybersicilian.exile_frontier.boss.prism.PrismBeamGameTest.class); // the Prism's beam rules (#3101)
             e.register(com.cybersicilian.exile_frontier.boss.escapement.EscapementGameTest.class); // the Escapement's dial rules (#3144)
+            e.register(com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmGameTest.class); // the Crucible Wyrm's ride and basin rules (#3145)
+            e.register(com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantGameTest.class); // the Arc Tyrant's wheel and crown rules (#3146)
             e.register(com.cybersicilian.exile_frontier.boss.cannon.CannonGameTest.class); // the Cannon's chargers and shot (#1962)
             e.register(com.cybersicilian.exile_frontier.reach.StrikefieldsGameTest.class); // Strikefields Reach (#3299)
             e.register(com.cybersicilian.exile_frontier.reach.LongNoonGameTest.class); // Long Noon Reach (#3300)
@@ -117,6 +126,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.foundry.ColdRoom.class); // the hatch, the Archon's wake, his room's stone (#3221)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.archon.ArchonAttacks.class); // blocks placed in his room go back at the Count's zero (#3112)
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.echoes.EchoArena.class); // Nullium unmakes blocks placed in an Echo's fight (#3111)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.RegentCourt.class); // the Regent's Forge on the Nether's axis (#1594)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);
         NeoForge.EVENT_BUS.register(DescentDrop.class);
@@ -181,6 +191,7 @@ public final class ExileFrontier {
         event.put(FrontierRegistries.DREAD_RIDER.get(), com.cybersicilian.exile_frontier.boss.dreadqueen.DreadRiderEntity.createAttributes().build());
         event.put(FrontierRegistries.GLEAM_CONSORT.get(),
                 com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity.createAttributes().build());
+        event.put(FrontierRegistries.GLEAMLET.get(), com.cybersicilian.exile_frontier.boss.consort.GleamletEntity.createAttributes().build());
         event.put(FrontierRegistries.ESCAPEMENT.get(),
                 com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity.createAttributes().build());
         event.put(FrontierRegistries.CRUCIBLE_WYRM.get(),

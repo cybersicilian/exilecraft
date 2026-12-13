@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.jewel;
 
+import com.cybersicilian.exile_tinkers.lapidary.GemCut;
+import com.cybersicilian.exile_tinkers.lapidary.Lapidary;
 import com.cybersicilian.exile.rules.assembly.ToolGrade;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_tinkers.forge.Forge;
@@ -77,8 +79,15 @@ public record JewelBuild(List<Piece> parts, ForgeQuality fit, ForgeQuality grade
         return new JewelBuild(List.copyOf(pieces), fit, ToolGrade.of(grades, fit));
     }
 
-    /** A cut gem's grade: its Forged cut stamp if present, else mapped from its Apotheosis purity. */
+    /**
+     * A cut gem's grade: the grade it was cut to on the lapidary wheel ({@link GemCut}, #683), else a Forged stamp if
+     * it has one, else mapped from its Apotheosis purity.
+     */
     public static ForgeQuality gemGrade(ItemStack gem) {
+        GemCut cut = gem.get(Lapidary.CUT.get());
+        if (cut != null) {
+            return cut.grade();
+        }
         Forged forged = gem.get(Forge.FORGED.get());
         if (forged != null) {
             return forged.quality();

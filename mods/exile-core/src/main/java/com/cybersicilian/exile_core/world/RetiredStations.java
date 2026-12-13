@@ -31,7 +31,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * and repair, modifiers, part swaps and names are struck in at the vise, #2559; they stay assembly benches and forging
  * anvils, whose hand work runs before this), the Tinkers Part Builder (parts are knapped, whittled, carved and cut by
  * hand, #2574), crafting tables and the Tinkers crafting station
- * (the crafting stump is the grid), enchanting tables (the arcana bench enchants, #2416) and the brewing stands of
+ * (the crafting stump is the grid), enchanting tables (the arcana bench enchants, #2416), Apotheosis's gem
+ * cutting table (gems are cut on the lapidary wheel, #683) and the brewing stands of
  * churches, igloos and End ships
  * (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
  * ({@code mixin.RetiredFurnaceMixin}, {@code mixin.RetiredBrewingStandMixin}, so a funnel can't feed one either), and
@@ -111,6 +112,10 @@ public final class RetiredStations {
     public static final TagKey<Block> ENCHANTING = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_enchanting_tables"));
 
+    /** Gem cutting tables that never open again: gems are cut and raised by hand on the lapidary wheel (#683). */
+    public static final TagKey<Block> GEM_CUTTERS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_gem_cutting_tables"));
+
     /** A retired kind: its blocks, and the stations that do its work now (shown as a cue). */
     private record Retired(TagKey<Block> blocks, Supplier<List<ItemLike>> where) {}
 
@@ -130,7 +135,8 @@ public final class RetiredStations {
             new Retired(TINKER_STATIONS, () -> both(named("exile_core", "oak_crafting_stump"), named("exile_tinkers", "gunsmith_vise"))),
             new Retired(PART_BUILDERS, () -> both(named("minecraft", "stick"), named("tconstruct", "small_blade"))),
             new Retired(CRAFTING, () -> named("exile_core", "oak_crafting_stump")),
-            new Retired(ENCHANTING, () -> named("exile_core", "arcana_bench")));
+            new Retired(ENCHANTING, () -> named("exile_core", "arcana_bench")),
+            new Retired(GEM_CUTTERS, () -> named("exile_tinkers", "lapidary_wheel")));
 
     private RetiredStations() {}
 

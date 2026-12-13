@@ -1,0 +1,14 @@
+{
+  "_comment": "The potassium salt a shard bath takes to tune a shard to nature (#1123).",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:potassium_carbonate_dust",
+      "required": false
+    },
+    {
+      "id": "chemlib:potassium_nitrate_dust",
+      "required": false
+    }
+  ]
+}

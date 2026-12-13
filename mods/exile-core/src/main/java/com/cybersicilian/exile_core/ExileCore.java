@@ -190,6 +190,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
         com.cybersicilian.exile_core.crafting.AssemblyKits.init(modBus);   // half-built tier parts (gtnh.json)
         com.cybersicilian.exile_core.chemistry.FantasyElements.init(modBus);
+        com.cybersicilian.exile_core.chemistry.ShardBath.init(modBus);   // doped shards (#1123)
         com.cybersicilian.exile_core.chemistry.SaltLine.init(modBus);
         com.cybersicilian.exile_core.chemistry.ChemistsChart.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);

@@ -8,7 +8,7 @@
   "parent": "exile_core:library/salvage",
   "display": {
     "icon": {
-      "id": "apotheosis:gem_cutting_table"
+      "id": "exile_tinkers:lapidary_wheel"
     },
     "title": {
       "translate": "exile_core.adv.library.gem_cutter"
@@ -26,7 +26,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "apotheosis:gem_cutting_table",
+        "match": "exile_tinkers:lapidary_wheel",
         "count": 1
       }
     },

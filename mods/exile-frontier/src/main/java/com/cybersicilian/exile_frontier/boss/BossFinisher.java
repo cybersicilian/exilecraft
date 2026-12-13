@@ -253,7 +253,7 @@ public final class BossFinisher {
     }
 
     /** Starts a mark on {@code p}; false if they may not be marked now (the director, or not a candidate). */
-    boolean mark(ServerLevel level, ServerPlayer p) {
+    public boolean mark(ServerLevel level, ServerPlayer p) {
         long now = level.getGameTime();
         if (spec() == null || busy() || !candidate(level, p, line(level))
                 || !boss.director().admit(p.getUUID(), now, spec.rung().tell)) return false;
@@ -461,7 +461,7 @@ public final class BossFinisher {
     /** Server: plays a beat's clip on every client and on the boss's part hitboxes. */
     private void cue(ServerLevel level, byte beat) {
         level.broadcastEntityEvent(boss, beat);
-        String clip = spec.clips().of(beat);
+        String clip = boss.finisherClip(spec.clips().of(beat));
         if (clip != null && boss instanceof PartedBoss parted) parted.parts().play(clip);
     }
 
@@ -469,7 +469,7 @@ public final class BossFinisher {
     static boolean onEvent(FrontierBoss boss, byte id) {
         if (id < MARK || id > BREAK) return false;
         Spec s = boss.finisher().spec();
-        String clip = s == null ? null : s.clips().of(id);
+        String clip = s == null ? null : boss.finisherClip(s.clips().of(id));
         if (clip != null && boss instanceof GeoEntity geo) {
             if (clip.startsWith(OWN)) own(boss, geo, clip, id);
             geo.triggerAnim("action", clip);

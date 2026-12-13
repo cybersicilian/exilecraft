@@ -28,7 +28,7 @@ public final class SettingFitter implements ItemFitter {
 
     @Override
     public boolean fits(ItemStack held, ItemStack fitting) {
-        if (!handles(held) || !fitting.is(Apoth.Items.GEM)) {
+        if (!handles(held) || !GemSetting.cut(fitting)) {   // a rough stone is cut on the wheel first (#683)
             return false;
         }
         ItemStack existing = held.get(Jewelry.SET_GEM.get());

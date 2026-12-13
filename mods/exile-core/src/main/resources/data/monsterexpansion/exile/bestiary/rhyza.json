@@ -10,6 +10,12 @@
     "monsterexpansion:rhyza_structure"
   ],
   "drops": "monsterexpansion:entities/rhyza",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
   "lore": "exile_bestiary.account.monsterexpansion.rhyza",
   "behaviour": "exile_core.bestiary.monsterexpansion.rhyza.behaviour"
 }

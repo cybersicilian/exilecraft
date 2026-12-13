@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#/#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/bronze"
+    },
+    "/": {
+      "tag": "c:rods/bronze"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_gear",
+    "count": 1
+  }
+}

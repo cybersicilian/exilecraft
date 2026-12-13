@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.delve;
 
 import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.codec.Tree;
+import com.cybersicilian.exile.rules.story.delve.DelveChange;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.nio.charset.StandardCharsets;
@@ -64,6 +65,8 @@ public final class DelveData extends SavedData {
     private final Map<Integer, LairBeast> beasts = new HashMap<>();
     /** BeastIds slain in play so they never respawn in their lair or raid again (#1694). */
     private final Set<Integer> slainBeasts = new TreeSet<>();
+    /** The plan each built plot was laid from, for sites whose plan changed since (#2328). */
+    private final Map<Integer, DelvePlanned> behind = new HashMap<>();
     /** Layouts as laid this session, by site: not saved, as the same seed lays the same one again. */
     private final Map<Integer, DelveLayout> laid = new HashMap<>();
 
@@ -104,6 +107,42 @@ public final class DelveData extends SavedData {
         planned = true;
         reindex();
         setDirty();
+    }
+
+    /**
+     * Takes a new plan for a site from the live world turn (#2328): a site that had a delve gets the new plan in its
+     * old plot, a site that had none gets the next plot, so every other delve keeps its place. Where the old plot is
+     * already built, the plan it was built from is kept ({@link #behind}) until the plot is brought up to the new one
+     * ({@code DelvePlots.catchUp}); a second change before then still counts from the plan as built.
+     *
+     * @return what changed, by {@link DelveChange#between}
+     */
+    public DelveChange replan(DelvePlanned next) {
+        int site = next.site();
+        Integer at = index.get(site);
+        Optional<DelvePlanned> old = at == null ? Optional.empty() : Optional.of(delves.get(at));
+        DelveChange change = DelveChange.between(old.map(DelvePlanned::delve), next.delve());
+        if (change.kind() == DelveChange.Kind.NONE && old.isPresent() && old.get().equals(next)) return change;
+        List<DelvePlanned> all = new ArrayList<>(delves);
+        if (at == null) all.add(next);
+        else all.set(at, next);
+        delves = List.copyOf(all);
+        planned = true;
+        reindex();
+        laid.remove(site);
+        if (old.isPresent() && built.contains(site) && change.kind() != DelveChange.Kind.NONE) behind.putIfAbsent(site, old.get());
+        setDirty();
+        return change;
+    }
+
+    /** The plan a built plot was laid from, when the site's plan has changed since (#2328). */
+    Optional<DelvePlanned> behind(int site) {
+        return Optional.ofNullable(behind.get(site));
+    }
+
+    /** The plot now shows the site's plan. */
+    void caughtUp(int site) {
+        if (behind.remove(site) != null) setDirty();
     }
 
     /** Keeps historical beast metadata beside the planned delves (#1694). */
@@ -201,6 +240,9 @@ public final class DelveData extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("planned", planned);
         if (planned) tag.putByteArray("delves", Json.write(Tree.encode(new Kept(delves))).getBytes(StandardCharsets.UTF_8));
+        if (!behind.isEmpty()) {
+            tag.putByteArray("behind", Json.write(Tree.encode(new Kept(List.copyOf(behind.values())))).getBytes(StandardCharsets.UTF_8));
+        }
         tag.putIntArray("built", built.stream().mapToInt(Integer::intValue).toArray());
         ListTag mouthList = new ListTag();
         mouths.forEach((site, p) -> mouthList.add(new IntArrayTag(new int[] {site, p.getX(), p.getY(), p.getZ()})));
@@ -246,6 +288,14 @@ public final class DelveData extends SavedData {
                 d.delves = new ArrayList<>(k.delves());
             } catch (RuntimeException ex) {
                 ExileLegends.LOG.error("Can't read the world's delves", ex);
+            }
+        }
+        if (tag.contains("behind", Tag.TAG_BYTE_ARRAY)) {
+            try {
+                Kept k = (Kept) Tree.decode(Json.parse(new String(tag.getByteArray("behind"), StandardCharsets.UTF_8)), Kept.class);
+                for (DelvePlanned p : k.delves()) d.behind.put(p.site(), p);
+            } catch (RuntimeException ex) {
+                ExileLegends.LOG.error("Can't read the delves' plans as built", ex);
             }
         }
         d.reindex();

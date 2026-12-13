@@ -60,13 +60,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * and the lamp chalks every player amber. Phase two adds Three-Hand, the Ram, Strides and the Girder Drop
  * ({@link GirderShot}); Dissonant's overtime at a quarter adds Four-Hand and the Slew, and a knot spits burning oil.
  *
- * <p>Its yard ({@link ForemanYard}): girder stacks and tower frames raised where it was called until the Raising Yard is
- * built, the rim's chalk, Dissonant's Rail Grab and the riggers ({@link RiggerEntity}) that splice its knots. Its
+ * <p>Its yard ({@link ForemanYard}): the Raising Yard when the work order is hung on its tally board, girder stacks
+ * and tower frames raised where it was called, the rim's chalk, Dissonant's Rail Grab and the riggers ({@link RiggerEntity}) that splice its knots. Its
  * finisher is Clamshelled ({@link ForemanFinisher}); a knot with the bucket springs it. Each boom turns on the slew
  * toward what it strikes, synced ({@link #aim}).
  *
- * <p>Left (#3000): the Raising Yard as worldgen with its tally board and Cast Lock, the trophy ball, Pincer, and the
- * art and sound pass (Codex's half of the split).
+ * <p>Left (#3000): the art and sound pass (Codex's half of the split) and a first compile.
  */
 public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
     public static final String FLAG = "boss/crane_foreman";

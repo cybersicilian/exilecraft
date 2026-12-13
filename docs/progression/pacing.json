@@ -85,15 +85,6 @@
       "subsystems": ["createcobblestone:generator"]
     },
     {
-      "id": "gem-cutting",
-      "to": 2,
-      "why": "Gems drop and socket from Act 1; cutting them up comes with Act 2's mountain emeralds, Gemcutting's first tier.",
-      "rows": [
-        {"family": "gear", "item": "^apotheosis:gem_cutting_table$", "from": [1]}
-      ],
-      "keys": {"skill": "gemcutting", "from_rows": true}
-    },
-    {
       "id": "factory-readouts",
       "to": 2,
       "why": "Display boards, nixie tubes, content observers and pulse timing read and steer a factory that already exists; Act 1 builds the first line, Act 2 instruments it.",

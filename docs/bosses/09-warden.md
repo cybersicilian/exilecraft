@@ -1,7 +1,9 @@
 # The Warden
 
 **Rung / act / level band:** rung 6, Act 6, level band 45-55 (the boss is level 52). **Fight:** 4 minutes (3-5),
-2 phases (Dissonant adds a third). **Status:** new (vanilla mob, reworked into a Frontier boss).
+2 phases (Dissonant adds a third). **Status:** built 2026-12-13 as a layer on vanilla's Warden (#2292; not compiled,
+not played): `boss/warden/` on `boss/layer/LayerFight`, DESIGN-CALLS "The vanilla reworks are layers". Where this plan
+says `WardenBossEntity`, read `WardenFight`; the rig (plates, heart) and the bespoke clips and particles are art owed.
 **Signature verb:** pass the noise. It is blind and hunts the loudest sound, so the group decides who is loud and
 who goes silent, and hands its attention from player to player.
 **Lever (a condition, #1130):** the noise that reaches it picks its target (How it hears, below). Anything that

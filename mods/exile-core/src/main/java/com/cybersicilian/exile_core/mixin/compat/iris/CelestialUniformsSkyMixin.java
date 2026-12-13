@@ -27,7 +27,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * stays opposite the sun, as packs expect of it. Three more uniforms carry the frame itself in world axes
  * ({@code exileSkyX}, {@code exileSkyY}, {@code exileSkyZ}) and the celestial pole ({@code exileNorthPole}), so a pack
  * can wheel its own stars; they are zero where the sky is vanilla's. {@code exileMist} is the ground mist's thickness and
- * the height of its top ({@link SkyMist}, #1784).
+ * the height of its top ({@link SkyMist}, #1784). {@code exileStarsHome} is 1 once the Hollow Star has fallen and the
+ * stars are home ({@code sky/StarsHome}, #3200), else 0.
  */
 @Mixin(value = CelestialUniforms.class, remap = false)
 abstract class CelestialUniformsSkyMixin {
@@ -58,7 +59,9 @@ abstract class CelestialUniformsSkyMixin {
                     return v == null || LocalSky.frame(Minecraft.getInstance().level) == null ? new Vector3f()
                             : new Vector3f((float) v.pole().x(), (float) v.pole().y(), (float) v.pole().z());
                 })
-                .uniform2f(UniformUpdateFrequency.PER_FRAME, "exileMist", () -> new Vector2f(SkyMist.strength(), SkyMist.top()));
+                .uniform2f(UniformUpdateFrequency.PER_FRAME, "exileMist", () -> new Vector2f(SkyMist.strength(), SkyMist.top()))
+                .uniform1f(UniformUpdateFrequency.PER_FRAME, "exileStarsHome",
+                        () -> com.cybersicilian.exile_core.sky.StarsHome.amount()); // the Hollow Star fell: a full sky (#3200)
     }
 
     private static Vector3f exile$axis(double x, double y, double z) {

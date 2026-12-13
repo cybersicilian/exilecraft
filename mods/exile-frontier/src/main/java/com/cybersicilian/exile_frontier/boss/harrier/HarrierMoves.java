@@ -42,7 +42,9 @@ final class HarrierMoves {
     static final double STOOP_RING = 2.0, RAKE_LANE = 8.0, RAKE_HALF = 1.5, BOMB_CIRCLE = 1.5, BOMB_STEP = 3.0,
             CARPET_GAP = 4.0, DOWNBEAT_RING = 5.0, GRAPNEL_LONG = 16.0, GRAPNEL_HALF = 1.0, GRAPNEL_PULL = 6.0,
             PASS = 12.0;
-    static final int MINOR = 50, TWIN_GAP = 20, FALL = 10, WAKE_TICKS = 100, DEBRIS_TELL = 30;
+    static final int MINOR = 50, TWIN_GAP = 20, FALL = 10, WAKE_TICKS = 100, DEBRIS_TELL = 30, MAST_TELL = 20;
+    /** The Mast Rake's 25%, against the Stoop's 35%. */
+    static final float MAST = 0.71F;
 
     private final IronHarrierEntity h;
     private int minor = 60, which;
@@ -83,7 +85,7 @@ final class HarrierMoves {
             fired = stoopOn(level, body);
         }
         if (!fired) {
-            int pick = which++ % 4;
+            int pick = which++ % (h.phase() > 1 && h.eyrie() != null ? 5 : 4);
             fired = h.phase() == 1 ? switch (pick) {
                 case 1 -> rake(level, target);
                 case 2 -> bombs(level, target, false);
@@ -93,6 +95,7 @@ final class HarrierMoves {
                 case 1 -> bombs(level, target, true);
                 case 2 -> grapnel(level, target);
                 case 3 -> stoopOn(level, target);
+                case 4 -> mastRake(level) || stoopOn(level, target);
                 default -> twinStoop(level);
             };
         }
@@ -279,6 +282,46 @@ final class HarrierMoves {
                 h.act(Act.GRAPNEL_REEL);
                 h.pullOut();
             });
+        });
+        return true;
+    }
+
+    // ---- the Mast Rake ----
+
+    /**
+     * Mast Rake (phase two, the Eyrie's launch mast): it circles the mast once with its talons out, the horn sounding
+     * a short note, and the cage lights at one height band, round whoever stands highest on the mast
+     * ({@link HarrierRig#RAKE_TELL} and a beat more: 20 ticks). Then it rakes the cage at that band. Climb above or
+     * below it; the cage holds everyone on the ladder. 25%. False when nobody is on the mast.
+     */
+    boolean mastRake(ServerLevel level) {
+        HarrierEyrie eyrie = h.eyrie();
+        if (eyrie == null) return false;
+        Player top = null;
+        for (Player p : h.players()) {
+            if (eyrie.onMast(p.position()) && (top == null || p.getY() > top.getY())) top = p;
+        }
+        if (top == null || !h.director().admit(top.getUUID(), now(), MAST_TELL)) return false;
+        Vec3 foot = eyrie.mastFoot();
+        double mid = top.getY() + 1.0;
+        Vec3 axis = new Vec3(foot.x, mid, foot.z);
+        h.act(Act.RAKE);
+        HarrierRig.sound(level, axis, HarrierRig.S_HORN, 4.0F, 1.6F);
+        h.carry(new Leap(h.position(), axis.add(HarrierMoves.dir(axis, h.position()).scale(6.0)), MAST_TELL, 1.0), () -> {});
+        for (int t = 0; t < MAST_TELL; t += 5) { // the cage lights at the band
+            h.windUp(t + 1, null, () -> {
+                for (double y = mid - HarrierEyrie.BAND; y <= mid + HarrierEyrie.BAND; y += 1.0) {
+                    level.sendParticles(HarrierRig.LINE_AMBER, axis.x, y, axis.z, 6, 1.2, 0.1, 1.2, 0.0);
+                }
+            });
+        }
+        h.windUp(MAST_TELL, null, () -> {
+            for (Player p : h.players()) {
+                if (eyrie.onMast(p.position()) && HarrierEyrie.inBand(p.getY() + 1.0, mid)) h.strike(p, Blow.RAKE, MAST, 0.0, null);
+            }
+            HarrierRig.sound(level, axis, HarrierRig.S_RAKE, 4.0F, 0.9F);
+            level.sendParticles(HarrierRig.fx(HarrierRig.P_SPARK), axis.x, mid, axis.z, 30, 1.2, HarrierEyrie.BAND, 1.2, 0.1);
+            h.pullOut();
         });
         return true;
     }

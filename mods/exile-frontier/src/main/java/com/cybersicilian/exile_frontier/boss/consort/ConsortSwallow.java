@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.consort;
 
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.Leap;
+import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.consort.ConsortRig.Act;
 import com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity.Blow;
 import java.util.HashMap;
@@ -45,6 +46,11 @@ final class ConsortSwallow {
     private float cut;
     private boolean spared;
     private final Map<UUID, Float> cutters = new HashMap<>();
+    /** Hollow's mark (#3147): whoever cut the most in the last cut-out is swallowed next, down a longer strip. */
+    private @Nullable UUID marked;
+    /** While burdened it fans at its top cutter each {@link #FAN_EVERY} ticks, first at {@link #FAN_FIRST}. */
+    static final int FAN_EVERY = 60, FAN_FIRST = 30;
+    static final double MARK_LONGER = 2.0;
 
     ConsortSwallow(GleamConsortEntity consort) {
         this.consort = consort;
@@ -70,25 +76,26 @@ final class ConsortSwallow {
         if (!consort.director().admit(target.getUUID(), now, TELL + LUNGE)) return false;
         consort.face(target.position());
         Vec3 fwd = Vec3.directionFromRotation(0.0F, consort.getYRot()).multiply(1.0, 0.0, 1.0).normalize();
-        Vec3 from = consort.position(), to = from.add(fwd.scale(STRIP_LONG));
+        double reach = STRIP_LONG + (target.getUUID().equals(marked) ? MARK_LONGER : 0.0);
+        Vec3 from = consort.position(), to = from.add(fwd.scale(reach));
         consort.act(Act.SWALLOW_TELL);
         ConsortRig.sound(level, from, ConsortRig.S_CHIME_CHARGE, 2.0F, 0.8F);
         consort.windUp(FACE_LOCK, null, () -> ConsortRig.sound(level, consort.position(), ConsortRig.S_CHIME_LOCK, 2.0F, 1.0F));
         consort.windUp(TELL, new GroundLane(from, to, STRIP_HALF, ConsortRig.WHITE), () -> {
             consort.act(Act.GULP);
-            consort.fly(new Leap(from, to, LUNGE, 0.0), () -> gulp(level, from, fwd));
+            consort.fly(new Leap(from, to, LUNGE, 0.0), () -> gulp(level, from, fwd, reach));
         });
         return true;
     }
 
     /** Down the strip: the nearest player in it is swallowed, the rest are pushed aside. */
-    private void gulp(ServerLevel level, Vec3 from, Vec3 fwd) {
+    private void gulp(ServerLevel level, Vec3 from, Vec3 fwd, double reach) {
         Player taken = null;
         double best = Double.MAX_VALUE;
-        for (Player p : consort.players(STRIP_LONG + 4.0)) {
+        for (Player p : consort.players(reach + 4.0)) {
             Vec3 o = p.position().subtract(from);
             double along = o.x * fwd.x + o.z * fwd.z, side = o.x * -fwd.z + o.z * fwd.x;
-            if (along < -1.0 || along > STRIP_LONG + 1.0 || Math.abs(side) > STRIP_HALF || Math.abs(o.y) > 3.0) continue;
+            if (along < -1.0 || along > reach + 1.0 || Math.abs(side) > STRIP_HALF || Math.abs(o.y) > 3.0) continue;
             double d = p.distanceToSqr(consort);
             if (d < best) {
                 if (taken != null) shove(taken, fwd, from);
@@ -100,6 +107,8 @@ final class ConsortSwallow {
         }
         if (taken == null) return;
         captive = taken.getUUID();
+        if (captive.equals(marked)) marked = null; // the mark is paid
+        consort.setState(GleamConsortEntity.State.BURDENED);
         held = 0;
         cut = 0.0F;
         cutters.clear();
@@ -120,10 +129,12 @@ final class ConsortSwallow {
 
     void tick(ServerLevel level) {
         if (open > 0) open--;
+        tickMark(level);
         if (captive == null) return;
         Player p = level.getPlayerByUUID(captive);
         if (p == null || !p.isAlive() || consort.isDeadOrDying()) {
             captive = null;
+            consort.setState(GleamConsortEntity.State.DRIFT);
             return;
         }
         held++;
@@ -141,7 +152,27 @@ final class ConsortSwallow {
         if (held % BITE_EVERY == 0 && !(spared && p.getHealth() <= consort.damage(BITE) + 1.0F)) {
             consort.strike(p, Blow.DIGEST, BITE, 0.0);
         }
+        if (held % FAN_EVERY == FAN_FIRST && cutter != null) consort.attacks().burdenedFan(level, cutter);
         if (held >= DIGEST) spit(level, p);
+    }
+
+    /** Hollow's mark, or null: the next swallow's target wherever they stand. */
+    @Nullable Player mark(ServerLevel level) {
+        Player p = marked == null ? null : level.getPlayerByUUID(marked);
+        if (p == null || !p.isAlive()) marked = null;
+        return marked == null ? null : p;
+    }
+
+    /** The mark is always shown: a ring of gleam motes circles the marked player, for everyone to see. */
+    private void tickMark(ServerLevel level) {
+        Player p = mark(level);
+        if (p == null || consort.tickCount % 2 != 0) return;
+        double a = consort.tickCount * 0.3;
+        for (int i = 0; i < 2; i++) {
+            double b = a + Math.PI * i;
+            level.sendParticles(ConsortRig.fx(ConsortRig.P_MOTE), p.getX() + Math.cos(b) * 0.9, p.getY() + 1.0,
+                    p.getZ() + Math.sin(b) * 0.9, 1, 0.0, 0.0, 0.0, 0.0);
+        }
     }
 
     private @Nullable Player topCutter(ServerLevel level) {
@@ -167,6 +198,8 @@ final class ConsortSwallow {
         boolean front = by != null && inFront(by.position());
         float take = front || holds(by) ? amount : amount * SIDE_TAKEN;
         float count = take * (holds(by) ? CAPTIVE_COUNT : front ? FRONT_COUNT : 1.0F);
+        // Each gleamlet clinging to the cradle (three at most) takes a quarter off the cut: clear them first.
+        if (consort.level() instanceof ServerLevel here) count *= 1.0F - 0.25F * GleamletEntity.clinging(here, consort);
         if (by != null) cutters.merge(by.getUUID(), count, Float::sum);
         cut += count;
         if (cut >= consort.getMaxHealth() * CRADLE && consort.level() instanceof ServerLevel level) cutOut(level);
@@ -184,6 +217,8 @@ final class ConsortSwallow {
     private void cutOut(ServerLevel level) {
         Player p = captive == null ? null : level.getPlayerByUUID(captive);
         boolean quick = held < QUICK;
+        Player top = topCutter(level);
+        if (top != null && Resonance.hollow(level.getServer())) marked = top.getUUID(); // free a captive and you're next
         free(level, p);
         consort.act(Act.SHATTER);
         ConsortRig.sound(level, consort.position(), ConsortRig.S_SHARD_FIRE, 3.0F, 0.7F);
@@ -206,6 +241,10 @@ final class ConsortSwallow {
     }
 
     /** Lets the captive go (the Veil, a reset, death): with grace, no spit. */
+    void forget() {
+        marked = null;
+    }
+
     void release(ServerLevel level) {
         if (captive != null) free(level, level.getPlayerByUUID(captive));
         open = 0;
@@ -214,6 +253,7 @@ final class ConsortSwallow {
     private void free(ServerLevel level, @Nullable Player p) {
         captive = null;
         cutters.clear();
+        consort.setState(GleamConsortEntity.State.DRIFT);
         if (p == null) return;
         Vec3 front = consort.position().add(Vec3.directionFromRotation(0.0F, consort.getYRot()).scale(2.5));
         p.teleportTo(front.x, front.y, front.z);

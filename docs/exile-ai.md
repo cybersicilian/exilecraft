@@ -276,6 +276,24 @@ history told.
   new lords, and the grown children of the war dead. Longer-lived houses (#1562) feed the feud hooks unchanged.
   Tombs, battlefields, vaults, ruins and lairs are now hooks too (§ Places in the story).
 
+**In play ([#1660](https://github.com/cybersicilian/exilecraft/issues/1660), Legends `story/`; not compiled or booted).**
+`RealmStory` keeps the ledger live (the records, this world's lands and towns, and every event of the history, read
+back from the simulation a page at a time when a world opens). After each season `Undertakings` plans for the
+characters awake (`Director.planFor`, each with their ties and what they have been told), runs `SeasonPass.run` with
+the parties counted by the realm each stands in, and saves the result in `StoryData` (the open questlines, each
+`StoryRun`, the pass's memory, and a sheet per character: ties, renown, what they were told, titles, standing). A
+questline is offered three ways: a town's talk tells its hook once and pins the patron's court; the notice board
+shows a card for each the town has word of; and the patron, standing at their court, asks. Taking it shares it with
+the party awake, and a member who wakes later joins. Once a second the open objectives are tested: a place reached
+or read, a figure spoken to, found or killed, an heirloom in hand, a paper or a blood price handed over, a charge
+walked to a town, a night's watch kept. When a step's choice or the endings open, a letter from the patron lists the
+roads, one line each; picking one sets its objectives. An ending's deeds go to the simulation
+(`WorldDeeds`, [#3135](https://github.com/cybersicilian/exilecraft/issues/3135)) and into each member's ties and
+renown ([#1716](https://github.com/cybersicilian/exilecraft/issues/1716)), and its rewards are paid. The Journal is
+the Ledger's Diary: a dated line for each thing that happened and a line for each objective still open; the atlas
+pins each open objective's place, and the quest tracker lists them. The ledger's figures stand at their courts as
+walkers in a noble's or a courtier's clothes (`StoryFigures`), this session's only.
+
 ### Places in the story
 
 **Built (#1680, `story` `SiteLeads`).** The director reads the site ledger (lore-generation § sites, #1633) and the
@@ -522,6 +540,20 @@ the separate `EventBudget` was removed (#1698). Exile Core's `Words.letter` take
 last page of two or three underlined replies, each running its command as the reader, so picking one is the answer.
 Not yet: Legends firing events in play (a saved `Diary` per player, the day's event, an answer command landing the
 reply's deeds), which needs #1660's saved story ledger.
+
+**In play ([#1698](https://github.com/cybersicilian/exilecraft/issues/1698), Legends `story/StoryEvents`; not compiled or booted).**
+Each character's `Diary` is saved on their sheet in the story ledger. Every ten seconds, for each character awake,
+`Storyteller.lapsed` closes what was not answered by its day, and if nothing has come today `Happenings.find` and
+`Storyteller.day` pick the day's event, asking the tension of the town they stand in (`TownPace`). Someone brings
+it (a courier, or a visitor for a thing brought in person), and it is a sealed letter: the body, then a line for
+each reply with its price beside it. Clicking a line runs `/legends answer`. A reply with nothing to go and do lands
+at once (deeds to the simulation and the tally, ties, terms, and a memory on each townsperson it touched); a reply
+with a road becomes a small undertaking of the reader's own, tracked as any other, and lands when the road is done
+or closes after two seasons. The town's own doings (couples, quarrels, rivals, mentors) reach the storyteller from
+the Chronicle entries Legends' folk already write. After each season `Storyteller.season` drops the replies the
+dead can no longer take. Gatherings: the season's weddings, and a court day each season of the house whose realm
+the town lies in. Not built: feasts (#1641), strikes as fights in the world (a strike is a letter with its
+replies), and a favour's everyday errand (`Errands.promise`).
 
 ### Questlines from events
 

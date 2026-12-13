@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#/#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/lead"
+    },
+    "/": {
+      "tag": "c:rods/lead"
+    }
+  },
+  "result": {
+    "id": "exile_core:lead_gear",
+    "count": 1
+  }
+}

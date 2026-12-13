@@ -388,8 +388,41 @@ equals its drawn box; the Hollow counter switches to lunges after 30 s on the St
 (`WyrmLateBlows`): the Blown Bubble (`WyrmBubble`, popped by any hit; one in phase 2, two in phase 3), the Kiln Breath
 (a 60° cone 14 long for 40 ticks, shaded by anything solid between the mouth and you) and the Beach Lunge (a lane 12
 long, then 60 ticks beached). Phase 2 mixes the bubble into phase one's three; phase 3 is lunge, breath, bubbles and
-lash. Still to come: the ride, the beads as trailing parts, the decks, rafts, bells and Strand, the Twin Breach, the
-Coil, the Roll, the Wake slop, the crabs, and the real sounds.
+lash.
+
+**Built, slice 2 part 2 (#3145, not compiled).** The rest of the fight but its last ride:
+
+- **The ride** (`WyrmRide`). A breach's landing, a coil and a beach lunge light its lugs (40 ticks, the coil's whole
+  length, 60 beached); it lies still while they glow, and whoever comes within 2.2 blocks of its back is aboard. Ridden
+  it swims its lap for 160, 120 or 100 ticks by phase (200 out of a coil). Its back is solid underfoot (its hitboxes
+  collide while boardable or ridden, `WalkableBody`) and carries whoever stands on it (each client moves its own
+  player with the stretch of back under them). The crest's four stages are synced; the Roll comes every 80 ticks (20
+  tell; crouch to hold on); the dive tell starts only alongside footing (it swims on up to 80 ticks to find some); the
+  catch sets a thrown rider on the nearest sound deck, raft or stretch of the Strand for 10% and the grace window.
+  Mid-ride it only spits, and never at a lone rider.
+- **The beads trail the head** (`SpinePath`, shared with the Sapper Leviathan): the hitboxes by the rig's solver, the
+  bones by the model on top of the clips. The tail lash strikes from where the tail really is.
+- **The damage gate.** In the glass it takes nothing (a spark and a hiss; the spit's flinch still counts the hit); in
+  the air of a breach or a lunge a fifth; ridden, boardable or beached all of it.
+- **The basin** (`WyrmBasin`), laid about its centre when the fight starts and taken up when it ends: four 9 × 9
+  forge decks at radius 20 (W, NW, NE, E), each round a 3 × 3 forge; in phase 2 the NW bell rings 600 ticks in and the E
+  bell 1,800 ticks in, the other two at phase 3; a bell rings 200 ticks, then the glass takes a ring of the deck every
+  60. From phase 2 a shattered bead throws its shell down as a 3 × 3 raft for 900 ticks; at phase 3 the rafts stand up
+  on the Strand as slabs. Phase 3 opens with 500 ticks of bubbles only.
+- **Twin Breach** (phase 2): a second ring and lane on another player at least 8 blocks off, 20 ticks later; a third
+  from six players. Only the first is the head's and opens a boarding window. No breach lands within 8 blocks of a
+  ringing deck.
+- **The Coil** (`WyrmCoil`, phase 2) and **the Wake slop** (`WyrmWake`, every phase), as the tables have them; a slop
+  never starts while it is coiled, boardable or ridden.
+- **Slagback crabs** (`WyrmCrabs`): a pair after each boarding from phase 2, one a player at most; they crawl to the
+  nearest unspent bead, clack 20 ticks and clamp it shut; washed off when it goes under.
+- Sounds: every `entity.crucible_wyrm.*` event the fight plays has a vanilla stand-in in `sounds.json`.
+- GameTests: `CrucibleWyrmGameTest` (ride lengths and crest, the catch's footing, the decks' places, the coil, slop,
+  lanes and crab cap, the beads' places).
+
+Still to come: the last ride at 10% (the shelves, the sea gate, the paired rolls), Dissonant and Hollow, the catwalks
+between decks, the wake's glow on the glass, the slagback's own body, the lugs' glow overlay, and the real sounds. The
+second and third lanes of a Twin Breach are bursts of glass, not a body.
 
 ## Open questions
 

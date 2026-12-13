@@ -13,7 +13,8 @@ import java.util.*;
 
 /**
  * Records to and from a plain tree of maps, lists, strings, numbers and booleans (what NBT, JSON or a socket can
- * carry). Optional is a value or null; enums are names; maps are lists of [key, value] pairs; a record that
+ * carry). Optional is a value or null; enums are names; a {@link UUID} is its string (a character's id in the story
+ * ledger, #1660); maps are lists of [key, value] pairs; a record that
  * implements a sealed interface carries an {@code "@type"} with its simple name. Decoding is driven by the declared
  * generic types, so it needs no schema of its own; a generic record ({@code Pick<Want>}) takes its components' types
  * from the declared arguments. A component marked {@link Sparse} is left out while it is an empty list (or an empty
@@ -38,6 +39,7 @@ public final class Tree {
         if (o == null || o instanceof String || o instanceof Boolean) return o;
         if (o instanceof Integer || o instanceof Long || o instanceof Double) return o;
         if (o instanceof Enum<?> e) return e.name();
+        if (o instanceof UUID u) return u.toString();
         if (o instanceof Optional<?> opt) return opt.map(Tree::encode).orElse(null);
         if (o instanceof Collection<?> c) {
             List<Object> out = new ArrayList<>(c.size());
@@ -106,6 +108,7 @@ public final class Tree {
         if (c == double.class || c == Double.class) return ((Number) v).doubleValue();
         if (c == boolean.class || c == Boolean.class || c == String.class) return v;
         if (c.isEnum()) return Enum.valueOf((Class) c, (String) v);
+        if (c == UUID.class) return UUID.fromString((String) v);
         Map<String, Object> m = (Map<String, Object>) v;
         if (c.isSealed()) c = subtype(c, (String) m.get(TYPE));
         if (!c.isRecord()) throw new IllegalArgumentException("cannot decode " + c);
