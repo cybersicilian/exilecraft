@@ -342,6 +342,9 @@ All under `exile_frontier:boss.the_wither.*`, hostile category.
 - `TitheBrand`: the fight's brands (fuse, debt, eligibility, banking, passing, the Hollow fuse cut).
 - `TithePostBlock` and `TithePostBlockEntity`: the plate, the bracket light, relight timer and chain anchor.
 - `AshSkullProjectile` (straight or leading aim) and `SoulSkullProjectile` (homing, shootable, breaks placed blocks).
+  Each is a `BossShot` with a model of its own from the Wither's palette, never vanilla's wither skull (#2065):
+  `ash_skull`, a jawless skull of packed ash shedding flakes behind it, and `soul_skull`, the same skull hollow and lit
+  blue from inside, its jaw working as it homes.
 - `WitherHeadEntity`: the Dissonant severed heads.
 - `WitherSummon` plus a `WitherSkullBlockMixin` on `checkSpawn`: the pattern spawns ours on a court dais and nothing
   elsewhere.

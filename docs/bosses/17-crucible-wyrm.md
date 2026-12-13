@@ -352,7 +352,8 @@ grate grinding. **gate_ram**: iron grate struck, a basin-wide thud. **final_set*
   lang, bestiary entry `bestiary/crucible_wyrm.json`.
 
 **Reused.** `Resonance` (dissonant, hollow, bossFell), the Slag Regent's leash-and-cool pattern and its
-`MoltenGlobProjectile` (the spit), the Foundry Keeper's entity-event animation start, `FoundryData` flags
+`BossShot` kit for its own spit (`wyrm_glass_glob`: a gather of white-hot glass drawing a thread behind it, not the
+Regent's `MoltenGlobProjectile`; #2065), the Foundry Keeper's entity-event animation start, `FoundryData` flags
 (`boss/crucible_wyrm`), Exile Core's `Heat` and climate for radiant heat, Exile Core limbs for glass burns, Adrenaline.
 
 **Shared boss primitives** (these should live outside this class):

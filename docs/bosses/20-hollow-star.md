@@ -368,7 +368,8 @@ gear halving, motes, the death sky, sounds, GameTests) is
 - `HollowStarScenes`: the Cracking, the Opening (petal block handoff), the Last Star, the Sky Fills.
 - `HollowStarParts`: the `PartEntity` hitboxes, placed from `FACING`, `ADVANCE` and `OPEN`.
 - `HoardStarEntity` (carry, throw, catch, drift, take-back, deliver), `FlywheelEntity`, `ChargedSpireEntity`,
-  `HollowMoteEntity`. Slag Reef globs reuse `MoltenGlobProjectile` with a reef landing.
+  `HollowMoteEntity`. Slag Reef globs are its own `BossShot`, `reef_glob` (a clot of
+  black star-slag with a violet core, landing as reef; not the Regent's `MoltenGlobProjectile`, #2065).
 - `DarkRealmArena`: the field, outcrops, Landing, Homeward Rings, placed-block crumbling, the Underdraw, the
   Advance, the Unmaking Edge, the petal blocks.
 - Client: `HollowStarModel`, `HollowStarAnimations`, `HoardStarModel`, `FlywheelModel`, `SpireModel`,
@@ -379,7 +380,7 @@ bestiary JSON, Exile Tinkers definitions (Nullium, Unmake, Drawing), the Ledger'
 entry 11 (book JSON), and a ledger row in `docs/progression/ledger/bosses.csv`.
 
 **Reused:** `Resonance` (modes, `bossFell`); the built bosses' timed-hazard lists (Slag Regent's `Wave`/`Eruption`,
-the Orrery's `Strike`); the Tolling Ring's shown-part mask; `Keys`; `FoundryData` flags; `MoltenGlobProjectile`; Core's
+the Orrery's `Strike`); the Tolling Ring's shown-part mask; `Keys`; `FoundryData` flags; the `BossShot` kit (its `reef_glob`); Core's
 Adrenaline, `Sky` and `#c:bosses`; the Escapement plan's primitives below.
 
 **Shared boss primitives** (asked for by the Escapement plan too, marked *; new ones are general mechanisms):

@@ -236,7 +236,7 @@ is caught by the Seal's light (Slow Falling for 60 ticks) as it drops. Then it c
 The island looks different from here on, and the sky stays broken.
 
 Built from: a `SealSkyRenderer` (`RenderLevelStageEvent`, after the sky, in the End only) drawing the lattice in three
-states (whole, cracked, gone) from the synced stage and the world flag; `StarShardEntity` (shared with Starfall
+states (whole, cracked, gone) from the synced stage and the world flag; `FallingStarEntity` (shared with Starfall
 craters); a `PillarToppler` that captured each pillar's blocks at first wake, plays the fall with falling-block
 visuals and places the ridge from a template. The kill ends it: in the dragon's last 40 death ticks its plates tear
 loose, the cracked lattice shatters and drifts away, and the End sky shows stars for the first time.
@@ -354,7 +354,9 @@ Keep the vanilla entity and drive it, rather than replace it. All in `boss/drago
   with Create (Frontier has no Create dependency today; compile-only).
 - `HarpoonEntity`, `ChainTether` (winch to dragon part: length, life, tension) and a client `TetherRenderer` (chain
   links drawn like a lead).
-- `StarShardEntity`, `PillarToppler`, `HaulBar` (the second boss bar), `DragonFightSync` payload.
+- `BreathBoltProjectile` (the Breath bolt: its own `BossShot`, `breath_bolt`, a violet knot of breath with a pale
+  core trailing frost; never vanilla's dragon fireball, #2065).
+- `FallingStarEntity` (the shared FallingStar primitive, README; this plan first called it `StarShardEntity`), `PillarToppler`, `HaulBar` (the second boss bar), `DragonFightSync` payload.
 - Client: `SealDragonRenderer`, registered for `EntityType.ENDER_DRAGON`, with a typed `SealDragonModel` (vanilla's
   boxes copied as a `HierarchicalModel` for head, jaw, body, wings and legs; neck and tail drawn as vanilla's
   procedural chain), `SealHarnessLayer`, `SealDragonAnimations` (Keys.java), `SealSkyRenderer`.

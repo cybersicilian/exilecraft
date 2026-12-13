@@ -168,7 +168,7 @@ Build these once in Exile Frontier (`boss/` and subpackages). "Grows from" names
 | **ArenaScene** | A scripted set-piece step list: boss untargetable, attacks paused, its own tells allowed, and the outcome picks the next phase | Ooze (Drink), Matriarch, Thrummother, Mossback, Keeper, Regent, Warden (Stalk), Wither, Dragon, Consort (Veil), Leviathan (the anchor), Foreman (Standing Order), Harrier (the iris), Echoes, Archon | New; part of FrontierBoss's transitions |
 | **Hold** | A capped hold with break-out, ally free and a grace window | Mossback (vines), Consort (swallow) | Exile Core's rooted effect |
 | **ForceField + cover ray** | Directional or radial push with crouch, lee and per-entity factors, plus a block ray that tests cover from a source | Orrery (wind), Hollow Star (Draw), Thrummother (Fan), Choir (pane shelter) | The Orrery's built gusts |
-| **FallingStar** | A star projectile with a landing circle, flight time fixed at launch, and a crater | Dragon, Consort, Hollow Star, Echoes, Archon, Starfall craters | New (`StarShardEntity` in the Dragon plan) |
+| **FallingStar** | A star projectile with a landing circle, flight time fixed at launch, and a crater | Dragon, Consort, Hollow Star, Echoes, Archon, Starfall craters | New: one name, `FallingStarEntity` (the Dragon plan first called it `StarShardEntity`; #2065) |
 | **BossShot** | A boss's own projectile (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): a model of its own from the boss's palette, turned along its flight, a looping `flight` clip, more than one look by `look_<n>` bones | Every boss that throws something (a FallingStar is one too) | Landed 2026-12-03 (#2065): `boss/BossShot`, `client/BossShotRenderer`, `tools/textures/shot_rig.py`; the Regent's `molten_glob` and `flue_jet`, the Matriarch's `matriarch_glob` and `matriarch_shard` |
 | **Model kit** | GlowLayer, `Keys` event numbers from 70, a shown-part mask, ring-segment builder | Ring, Orrery, Choir, Escapement, Tyrant, Archon, all models | `TollingRingModel` (`bellShown`, hoop) and `Keys.java` on the art branch |
 
@@ -262,7 +262,15 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    splash are the boss's own particles as above. A boss may fly one shot for several attacks (the Matriarch's
    shard rains). The Slag Regent's glob and its organ's jets of fire, and the Splinter Matriarch's venom, web and shards, have theirs; the
    Foundry Keeper's cast copy is the copied item in the round, glowing hot and tumbling (`CastCopyRenderer`); the
-   rest follow as each boss is built (#2065).
+   rest follow as each boss is built (#2065). Their looks are named so no plan falls back on a vanilla shot or another
+   boss's: the Ooze Regent `gel_glob` (built); the Regent's Flue Barrage `flue_jet` (built); Vohr's `vohr_spike`
+   (built); the Gale Orrery's bearing drop `orrery_bearing` (a brass ball bearing, oil-dark, a ring of rain round it);
+   the Crucible Wyrm `wyrm_glass_glob`; the Hollow Star `reef_glob`; the Wither `ash_skull` and `soul_skull`; the
+   Dragon `breath_bolt`; the Prism Choir `choir_facet` (a cut facet in its voice's colour, one `look_<n>` a voice);
+   the Echoes `echo_shell_shard` and `echo_chime_rod`; Kaplan's `kaplan_coal` (a charcoal billet, one end alight);
+   the Consort `consort_shard`, the Escapement `escapement_tooth` and the Arc Tyrant `tyrant_mote`; the Aether
+   Keepers' `gust_bolt`, `bog_arrow` and `sun_ember`; the Act 9 trio's in #2101. A falling star is one primitive,
+   `FallingStarEntity`.
 5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
    then **write** everything into the mod with `python3 tools/textures/bosses.py` (it caps every sheet at 1024 a side,
    `sheet_cap.py`, and drops baked keyframes a straight line already gives, `anim_thin.py`: Ian, 2026-12-11, #2725),
