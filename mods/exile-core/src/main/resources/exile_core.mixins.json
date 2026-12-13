@@ -9,6 +9,7 @@
     "FallowAcidRainMixin",
     "CopperAcidRainMixin",
     "BrushFindMixin",
+    "PieceChestFindMixin",
     "ShoringFallMixin",
     "SoftFeetMixin", "HotSwapMixin",
     "ChickenLayMixin",

@@ -84,5 +84,9 @@ Status (2026-12-11): written, not compiled or seen in a game ([#3322](https://gi
   [#3324](https://github.com/cybersicilian/exilecraft/issues/3324).
 - **Find art.** The finds borrow the crate, hide sack and crock models for now; their own sprites by the style guide:
   [#3323](https://github.com/cybersicilian/exilecraft/issues/3323).
-- **Chest minecarts** in mineshafts and code-built pieces' chests (`StructurePiece.createChest`) still go to Lootr: a
-  minecart drops a minecart with chest, and a Lootr chest still takes deposits (#3324).
+- **Code-built pieces' chests** (`StructurePiece.createChest`: vanilla's Nether fortress, any mod's piece that calls
+  it) are finds since 2026-12-13 (Core `mixin/PieceChestFindMixin`, not compiled): once the chest is down it is
+  swapped for the find `LootHolds.forLoot` gives, with the same table.
+- **Chest minecarts** are ruled out for the pack's worlds: vanilla's mineshafts and Better Mineshafts are switched off
+  (`structure_spread.py` SWITCHED_OFF, frequency 0), and none of the pack's own builders sets one down. A chest
+  minecart saved in another mod's template would still be Lootr's entity; none is known (#3324).
