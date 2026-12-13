@@ -40,6 +40,7 @@
     "vented_mix": { "carbon_dioxide": 1 },
     "rows": {
       "#c:methane": { "vent": 0.3, "vented": { "carbon_dioxide": 1 }, "flared": { "carbon_dioxide": 1 } },
+      "#c:ethylene": { "vent": 0.3, "vented": { "carbon_dioxide": 1 }, "flared": { "carbon_dioxide": 0.8, "soot": 0.2 } },
       "chemlib:carbon_monoxide_fluid": { "vent": 0.2, "vented": { "carbon_dioxide": 1 }, "flared": { "carbon_dioxide": 1 } },
       "chemlib:hydrogen_sulfide_fluid": { "vent": 0.3, "vented": { "sulphur_dioxide": 1 }, "flared": { "sulphur_dioxide": 0.8, "carbon_dioxide": 0.2 } },
       "#c:sulfur_dioxide": { "vent": 0.3, "vented": { "sulphur_dioxide": 1 } },

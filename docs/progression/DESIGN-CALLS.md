@@ -13873,7 +13873,8 @@ compounds still failed it, each needing a choice, not a declaration. Defaults ta
 4. **Sodium hydroxide cooks kraft pulp.** Four sawdust (`#c:dusts/wood`), one sodium hydroxide and water, heated in a
    Create mixer, give four pulp (`exile_core:mixing/kraft_pulp`), so the sawmills' sawdust becomes paper and the
    electrolysis cell's caustic has work outside the lab. Other roads: soap, the Castner sodium route.
-5. **Ethylene keeps one use**, the polyethylene sheet: a feedstock with one product, as cracking made it for. It
+5. **Ethylene keeps one use** (overruled by Ian, 2026-12-13: ethylene is also a fuel gas; § "Ethylene is a fuel gas"
+   below), the polyethylene sheet: a feedstock with one product, as cracking made it for. It
    passes with one consumer system (`one_system`). Other road: ripening fruit in the larder.
 
 ## The sewing table is built (#1809, 2026-12-13; agent default on the 2026-12-12 call, Ian may overrule)
@@ -16285,3 +16286,20 @@ aluminium's", material-roles.md C14).
 - Still waiting, not a call: the apiary's silver, until the Shardglass window or the Royal Comb exists as an item.
 - Data only, not seen in game. To check: the extractor's recipe at the grand assembly table shows the carbide ingot,
   and the Act 9 tab shows the step under "Harder Than the Rock".
+
+## Ethylene is a fuel gas (#3120, #3485; Ian, 2026-12-13)
+
+Ian's answer on the dashboard: "add ethylene as a fuel gas". It overrules call 5 of § "Chemistry weave: the last eight
+gaps" (ethylene keeps one use, the polyethylene sheet).
+
+- **Ethylene burns in Diesel Generators' engines**, as methane does: `#c:ethylene` has a fuel type of its own
+  (`data/exile_core/createdieselgenerators/fuel_type/ethylene.json`, methane's engine figures: 96 rpm, 2048, 3072 and
+  6144 su) and a row in the one fuel table (`exile/fuel/fluids.json`).
+- **14 MJ a bucket** (agent default, Ian may change the figure): above biogas (methane 9) and ethanol (12), below
+  biodiesel (18) and diesel (24), so burning the cracker's gas is worth doing but never beats refining the liquid.
+- **Vented raw it fouls the air like methane; flared or burnt it smokes a little** (`air_mixes.json` gases:
+  four parts carbon dioxide to one of soot, an ethylene flame being a sooty one).
+- **The Chart's weave:** ethylene now has consumers in three systems (crafting, fuel, pollution), so it left
+  `chemistry-weave.json` `one_system`; `check_chemistry_weave.py --check` passes.
+- Data only; not seen in game. To check: a Diesel Generators engine fed ethylene from the steam cracker runs, and a
+  bucket lasts about half again as long as a bucket of methane in the same engine.
