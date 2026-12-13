@@ -14104,3 +14104,17 @@ nothing read) are removed. Written, not compiled, not seen in play. Open to Ian'
 GameTests: `CrimePerksGameTest` (the trail's line, an heirloom read in a grave), `CampCrimesGameTest` (takes counted by
 character and force, a camp's banner marked and kept on the item). The empty camp, the captain riding out, the halved
 draw and Barrow King need a town, a raid leader, dusk or a built delve: play checks.
+
+## Livestock shelter, water, space and manure (2026-12-13, agent defaults, #316)
+
+The last husbandry pieces of #316, each a hook on what is there rather than a new system. Written, not compiled.
+
+- **Shelter:** a roof over an animal (it cannot see the sky) spares it the cold: tender stock in a byre yields in full
+  where it would lose a quarter in the open. No walls are detected, as with the pen.
+- **Water:** water within 6 blocks spares it the dry in the same way. Feed is the trough (#2357).
+- **Space:** a pen has room for eight grown livestock within the trough's 8-block reach. Over that, a pair that
+  breeds by itself (trough or machine) does not; hand breeding is never refused. This caps a self-running herd by
+  ground, not by a number on a screen.
+- **Manure** was already built and stays as it is: fed livestock leave night soil (`LivestockNightSoil`), and
+  Rotational Grazing manures the ground. No second fertiliser.
+- **Coat** stays read-only until skins are drawn (art); the genome attachment is synced to the client with them.
