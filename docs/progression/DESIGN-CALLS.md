@@ -15607,3 +15607,15 @@ never in a slice. None of them is in the issue's lines.
   (Kaplan's own, or Runehands bought into his service) is still Ian's.
 - **Stand-ins:** the hearth is chiselled nether brick (magma when open), the shackle post an iron bar, the winch a
   grindstone.
+
+## Feats written ahead of their code (#2232, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A feat whose verb is not in code is not offered.** The 314 feats written to bring the pool past twice level 999
+  live in `exile/feats/written.json`, each with `"deferred"`; `SkillTable.FeatList` skips them, so a level-up or a
+  creation boon never deals a feat that does nothing. They count for `check_pool.py`. A perk in the same state is
+  still shown, marked "not in play yet", as before.
+- **The pool was closed with feats and knacks, not new odd jobs** (the 2026-12-06 plan's step 2): feats need no
+  skill, so no new skills, stations or training were invented to hold them.
+- **Fourteen new knacks act by a lever alone**: ten immunities by damage type or sickness and four by an attribute
+  (a full block's step, digging under water, no blast knockback, fire that does not cling). They are knacks, not
+  boons, so no background owns them.
