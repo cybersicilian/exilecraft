@@ -4338,6 +4338,11 @@
       "change": "cut"
     },
     {
+      "id": "exile_core:sewing_table",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sintering_furnace",
       "act": 9,
       "change": "keep"

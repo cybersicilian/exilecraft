@@ -112,7 +112,7 @@ Alchemy, Arcana, Tailoring, Trade. Fight: Blades, Blunt, Polearms, Archery, Defe
 
 Stations (Exile Core, #20; not all built yet, so the ledger records them for Core to enforce): `exile:workbench`
 (Construction), `exile:carpentry_bench` (Construction), `exile:masonry_table` (Construction), `exile:loom`
-(Tailoring), `exile:kitchen` (Cooking: Farmer's Delight stations and the Cook's Table), `exile:forge` (Smithing: forge,
+(Tailoring: the sewing table, `exile_core:sewing_table`, which owns these rows through `#exile_core:sewn`, #1809), `exile:kitchen` (Cooking: Farmer's Delight stations and the Cook's Table), `exile:forge` (Smithing: forge,
 anvil and the Tinkers stations), `exile:engineering_bench` (Engineering), `exile:arcana_bench` (Arcana),
 `exile:alchemy_bench` (Alchemy, with the cauldron), `exile:survey_desk` (Exploration). A machine that is already a
 physical station (a Create press, a Tinkers smeltery) is its own station: use its block id.

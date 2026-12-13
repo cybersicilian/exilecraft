@@ -13849,3 +13849,21 @@ compounds still failed it, each needing a choice, not a declaration. Defaults ta
    electrolysis cell's caustic has work outside the lab. Other roads: soap, the Castner sodium route.
 5. **Ethylene keeps one use**, the polyethylene sheet: a feedstock with one product, as cracking made it for. It
    passes with one consumer system (`one_system`). Other road: ripening fruit in the larder.
+
+## The sewing table is built (#1809, 2026-12-13; agent default on the 2026-12-12 call, Ian may overrule)
+
+Call 6 of the needs-ian sweep gave sewing a table of its own. Built, not compiled:
+
+- **`exile_core:sewing_table`** is a tray station (`StationKind.SEWING_TABLE`), as the prep table and the Arcana bench
+  are. Its recipe is planks, logs, a wool and string on the stump, Act 0.
+- **What it owns** is an item tag, `#exile_core:sewn`, written from the ledger by `tools/progression/sewn_tag.py`:
+  every row made at `exile:loom` that is not cut, hidden or merged (347 items: cushions, curtains, awnings, carpets,
+  banners, backpacks, tents, sails, the paraglider). The ledger keeps the station name `exile:loom`; it now means the
+  sewing table.
+- **Beds and plain wool stay on the stump** (never leave a hole): the first night needs them before a textile room.
+- **Tailoring by ingredient**, one skill per act (#99). The "sewing" wording in `tailoring.json` stays.
+- **Its ladder** (`station_ladders/sewing.json`) reads what joins it by the textile room's tags: the loom table, then
+  a dye vat and a spinning wheel, then a drying rack. It asks for no workroom of its own and counts as the loom room's
+  bench beside Let's Do's sewing kit, so one room serves both.
+- To overrule: delete `exile/stations/sewing_table.json` and the rows go back to where they craft today; option (b)
+  of the issue (the loom and the stump cover sewing) is then a wording change in `tailoring.json`.

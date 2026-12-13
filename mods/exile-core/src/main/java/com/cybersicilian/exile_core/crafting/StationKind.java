@@ -68,6 +68,13 @@ public record StationKind(ResourceLocation id, int cap, float top, float span, V
      */
     public static final StationKind ARCANA_BENCH = add("arcana_bench", 4, 14, 14, BENCH, false, BENCH_SHELF, true);
 
+    /**
+     * The textile room's sewing table (#1809), for cloth and leather goods only (not a general station): a parts tray,
+     * its places (4 to 12) from the sewing ladder (exile/station_ladders/sewing.json). It owns every recipe whose result
+     * is in {@code #exile_core:sewn} (exile/stations/sewing_table.json) and trains Tailoring by ingredient.
+     */
+    public static final StationKind SEWING_TABLE = add("sewing_table", 4, 14, 14, BENCH, false, BENCH_SHELF, true);
+
     private static StationKind add(String path, int cap, float topPx, float spanPx, VoxelShape shape, boolean general,
                                    @Nullable Shelf.Layout shelf, boolean tray) {
         StationKind k = new StationKind(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path), cap,

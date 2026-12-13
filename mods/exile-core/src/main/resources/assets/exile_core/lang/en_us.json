@@ -1225,6 +1225,8 @@
   "exile_core.crafting.batch_none": "Nothing in reach for another batch.",
   "block.exile_core.crafting_stump.cells": "Inlaid: %s of %s cells",
   "block.exile_core.crafting_stump.tip": "Lay items on top. Use a side to craft; sneak for a batch.",
+  "block.exile_core.sewing_table": "Sewing Table",
+  "block.exile_core.sewing_table.tip": "Lay cloth, hide and thread on top, use a side to stitch them. For sewn goods. Draws on the textile room's shelves.",
   "block.exile_core.workbench": "Workbench",
   "block.exile_core.arcana_bench": "Arcana Bench",
   "block.exile_core.arcana_bench.tip": "Lay the makings on top, use a side to work them. For magic. Draws on the study's shelves.",
