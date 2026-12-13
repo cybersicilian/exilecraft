@@ -813,8 +813,8 @@ nothing and leaves vanilla's music alone. Gaps, beds, sections from cue sheets a
   (structure bounds), T02 in a town at its festival (`HarvestHome.festive`), else T01 in a town by day. Event: T04
   near a raid or an invasion, T05 for the Long Toll, T07 for the Wreckers. Exile Wilderness's
   `world/places/PlaceDiscovery` pushes S01 at a Tuning Tower, S02 at a workshop ruin and T03 at a hollowed watch, by
-  the landmark the player stands in. T06 has nothing to push it yet: the Sour Moon night is not built (#1172), and its
-  push belongs in `WorldScore.event` when it is. Starfall nights push O19 on the Event layer.
+  the landmark the player stands in. T06 plays over the whole overworld on a Sour Moon night (`WorldScore.event` asks
+  Frontier's `SourMoon.over`, #1172), under a raid's or an invasion's own track. Starfall nights push O19 on the Event layer.
 - **Scene cues (F, the vistas' O sections).** With the score installed, the client's `scene/client/AmbientScenes` adds
   each scene's cue to its timeline when the sound exists: F04 at every fall (a Reach's own cut in its Reach), F05 on
   S5, F07 on S2, F09 on S6, F10 on S1, and `music.o<04 + act>.vista` on the act vistas; F08 is stung by `WorldScore`

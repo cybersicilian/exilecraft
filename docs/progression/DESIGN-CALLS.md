@@ -13895,3 +13895,19 @@ head in the off hand (`compat/drill/CarbideHeads`). Choices made in the build:
 - **The head is one per drill and comes back**: a sneaking wrench or a broken drill drops it. A drill on a contraption
   keeps its head in its carried data.
 - To overrule: empty the tag and every drill bites everything again.
+
+## The Sour Moon: what the night does (#1172, 2026-12-13; agent defaults, Ian may overrule)
+
+- **It replaces both blood moons.** Enhanced Celestials' blood moon and super blood moon get an empty `dimensions`
+  map (they never roll); `exile_core:sour_moon` rolls instead, on any phase, at least six nights apart. It keeps the
+  blood moon's surface spawning and blocked sleep (the one night you can't skip, as before) and multiplies monsters by
+  1.5, not 3: the danger of the night is the push, not a bigger number.
+- **It rolls from the first night, not from Act 2.** A lunar event's probability cannot read the act. Before a player
+  is near sour ground the night is only a lilac moon and more monsters; the push needs the Dissonance within 96 blocks.
+- **The push is shardlings only, and they open doors, not break them.** A pack of 2 to 3 every 20 seconds, at most 8
+  near a player, on the surface 20 to 30 blocks toward the sour ground. No critter turns hostile (Ian, 2026-12-04).
+- **The landfall node keeps its id** (`landfall/blood_moon`, which the townsfolk's line reads) and is retitled "The
+  Sour Moon"; it still counts an Enhanced Celestials blood moon in a world that has one.
+- **Not built:** Dissonant fish biting on the night (world-and-events thin spot 8 names it; the pack has no such fish).
+- To overrule: the numbers are constants in Frontier `dissonance/SourMoon` and Core's `lunar/event_probability/sour_moon.json`;
+  deleting the two overrides in `datapacks/exile-progression/.../lunar/event_probability/` brings the blood moon back.

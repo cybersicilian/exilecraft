@@ -68,6 +68,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.dissonance.Harmonizers.register(modBus); // tunes sour ground back (#3005)
         com.cybersicilian.exile_frontier.dissonance.SourGround.register(modBus); // the sour ground and its spread (#3003)
         com.cybersicilian.exile_frontier.dissonance.SourWilds.register(modBus); // spires, glassed trees, rifts, swell vents, tuning posts
+        com.cybersicilian.exile_frontier.dissonance.SourMoon.register(); // the Sour Moon's push and door-trying shardlings (#1172)
         com.cybersicilian.exile_frontier.dissonance.SourVeins.register(modBus); // the chasms' blood-ruby lining and the hive crust below
         com.cybersicilian.exile_frontier.dissonance.SourChasms.register(modBus); // the deep chasms and their arteries (structure)
         com.cybersicilian.exile_frontier.starwake.StarwakeGround.register(modBus); // Act 8's alien counter-biome (#2288)
@@ -91,6 +92,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.reach.BrokenWorldGameTest.class); // Act 10 broken world (#2379)
             e.register(com.cybersicilian.exile_frontier.starwake.StarwakeSpreadGameTest.class); // Act 8 Starwake overwrite (#2288)
             e.register(com.cybersicilian.exile_frontier.eldritch.OutsideEndGameTest.class); // the End restyled (#2380)
+            e.register(com.cybersicilian.exile_frontier.dissonance.SourMoonGameTest.class); // the Sour Moon's push (#1172)
             e.register(com.cybersicilian.exile_frontier.boss.RecurrenceRewardGameTest.class); // Recurrence Infinity Ingot drop (#3246)
             e.register(com.cybersicilian.exile_frontier.world.RoadEliteGameTest.class); // Via Romana night road elites (#3378)
         });

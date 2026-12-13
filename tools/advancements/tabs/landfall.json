@@ -835,14 +835,14 @@
       "parent": "first_night",
       "required": false,
       "icon": "minecraft:clock",
-      "title": "The Red Moon",
-      "description": "Some nights the moon rises red and monsters swarm. Stay in the overworld, and alive, from moonrise to dawn.",
+      "title": "The Sour Moon",
+      "description": "Some nights the moon rises lilac and sour, and monsters swarm. Near sour ground its shardlings walk out and try doors. Stay in the overworld, and alive, from moonrise to dawn.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:event_survived",
-          "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
-          "say": "Live through a blood moon"
+          "match": "exile_core:sour_moon|enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
+          "say": "Live through a Sour Moon"
         }
       ]
     },

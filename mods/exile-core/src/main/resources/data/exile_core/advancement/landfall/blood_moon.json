@@ -26,7 +26,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "exile_core:event_survived",
-        "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
+        "match": "exile_core:sour_moon|enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
         "count": 1
       }
     },
