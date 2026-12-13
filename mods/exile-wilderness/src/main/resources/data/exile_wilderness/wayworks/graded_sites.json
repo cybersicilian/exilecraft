@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure sets whose starts Wayworks levels the land for before generation (#3453): flat radius and blend in blocks around each start chunk's middle. Only worlds whose generator says graded_sites get pads, and only random-spread placements (vanilla's or the globe's), whose starts the seed alone decides. Landmark-placed sets (capitals, landmarks) read the realm survey, which reads the terrain, so they can't shape it yet. A set listed here whose start can't stand still leaves a level clearing.",
+  "_comment": "Structure sets whose starts Wayworks levels the land for before generation (#3488): flat radius and blend in blocks around each start chunk's middle. Only worlds whose generator says graded_sites get pads, and only random-spread placements (vanilla's or the globe's), whose starts the seed alone decides. Landmark-placed sets (capitals, landmarks) read the realm survey, which reads the terrain, so they can't shape it yet. A set listed here whose start can't stand still leaves a level clearing.",
   "sets": [
     {
       "set": "exile_command:settlement_steadings",

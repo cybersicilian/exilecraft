@@ -32,7 +32,7 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
      */
     private final boolean quickTerrain;
     /**
-     * Wayworks levels the land for chosen structure starts before they generate (SitePads, #3453), so settlements stop
+     * Wayworks levels the land for chosen structure starts before they generate (SitePads, #3488), so settlements stop
      * searching for dry, level ground. It shapes the terrain, so saved worlds lack the field and keep their land.
      */
     private final boolean gradedSites;
@@ -72,7 +72,7 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
         this.gradedSites = gradedSites;
     }
 
-    /** Whether the start whose chunk middle is block x, z stands on a pad this world levelled for it (#3453). */
+    /** Whether the start whose chunk middle is block x, z stands on a pad this world levelled for it (#3488). */
     public static boolean graded(ChunkGenerator generator, int x, int z) {
         return generator instanceof WayworksGenerator w && w.pads != null && w.pads.graded(x, z);
     }

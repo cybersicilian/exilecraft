@@ -4,7 +4,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /**
  * Where the world's generator levelled the land for a structure start before anything was built (Wayworks' graded
- * sites, #3453). A start on a graded site skips its search for dry, level ground: the generator already made it, at the
+ * sites, #3488). A start on a graded site skips its search for dry, level ground: the generator already made it, at the
  * placement's chunk middle. Generators that grade nothing answer false, and callers keep their own search.
  */
 public final class GradedSites {

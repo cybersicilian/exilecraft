@@ -105,7 +105,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
                     needs, shelter);
             if (pick.isEmpty()) return Optional.empty();
         } else if (com.cybersicilian.exile_core.world.gen.GradedSites.graded(gen, mx, mz)) {
-            // Wayworks levelled this start's ground before it generated (#3453): the chunk's middle is dry and level,
+            // Wayworks levelled this start's ground before it generated (#3488): the chunk's middle is dry and level,
             // with no search. (Reading y above computed the pad's level, which the check needs.)
             pick = Optional.of(new SiteScore.Pick(mx, mz, y + 1, new SiteScore.Score(false, false, false)));
         } else {

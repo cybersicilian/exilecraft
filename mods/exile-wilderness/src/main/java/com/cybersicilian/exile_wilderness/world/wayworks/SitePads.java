@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Wayworks' graded sites (#3453): the starts of chosen structure sets, found from the seed alone, each given a level pad
+ * Wayworks' graded sites (#3488): the starts of chosen structure sets, found from the seed alone, each given a level pad
  * in the terrain before any chunk is built, the way Flight grades its parcels so the land meets the streets. A settlement
  * on a pad needs no search for dry, level ground; that search, and the town layouts it threw away, were a quarter of a
  * new world's generation time (2026-12-12 profile).
