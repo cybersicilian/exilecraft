@@ -47,6 +47,9 @@ def lend(pipeline: bool = True) -> None:
     import bosses
     bosses.BOSSES.setdefault(MODEL, MODELS)
     bosses.CRACKS.setdefault(MODEL, CRACKS)
+    # His coat tail is cloth cut from the coat's own wool: it hangs behind his calves and brushes them in every
+    # stride and kneel. Counted as a body, it made the unclip pass turn both legs off their planted feet (#3151).
+    bosses.CLOTH.setdefault(MODEL, ["coat_tail"])
     # His knee clips are solved onto the floor (kneel.py), as the other bipeds' are: a limb turned clear would lift a
     # crutch hand or slide a planted one.
     bosses.UNCLIP_SKIP.setdefault(MODEL, set()).update(

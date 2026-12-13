@@ -632,7 +632,7 @@
    "Tome and ink": "Codex (9 pages)",
    "Summoning": "none",
    "Accessory": "none",
-   "Built today": "Ancient Codex; portal frames and the pocket dimension"
+   "Built today": "Ancient Codex; portal frames (paired portals; the pocket dimension is cut for Cyberspace, #2375)"
   },
   {
    "act": 9,
@@ -1552,7 +1552,7 @@
    "acts": "8",
    "role": "Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel",
    "where": "machine",
-   "status": "open: no thorium road (New Age's ore was cut); Ian's call, #2782"
+   "status": "kept (Ian's 2026-12-08 card: Nuclear Science's wet bench leaches thorium to thorianite; the Chemist's lab reduces it, #3360). Raw thorium's source to confirm on #2782"
   },
   {
    "material": "Beryllium",
@@ -31957,7 +31957,7 @@
     ]
    },
    "8": {
-    "verb": "Fold space: the ender school opens, portal frames with electrum carrying Resonance open Iron's pocket dimension, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere.",
+    "verb": "Fold space: the ender school opens, portal frames with electrum carrying Resonance pair into portals, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere.",
     "materials": [
      "electrum"
     ],
@@ -33392,27 +33392,27 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26565,
+   "rows": 26598,
    "byChange": {
-    "keep": 13475,
+    "keep": 13506,
     "loot": 532,
-    "cut": 5581,
-    "hide": 2644,
+    "cut": 5586,
+    "hide": 2641,
     "merge": 1234,
     "retag": 52,
-    "recipe": 1737,
+    "recipe": 1739,
     "config": 100,
-    "gate": 926,
+    "gate": 924,
     "hook": 97,
     "worldgen": 187
    },
    "byActChange": {
     "1": {
-     "keep": 2721,
+     "keep": 2720,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
-     "hide": 461,
+     "hide": 459,
      "loot": 55,
      "worldgen": 33,
      "retag": 14,
@@ -33423,7 +33423,7 @@
     "2": {
      "loot": 70,
      "merge": 108,
-     "keep": 1353,
+     "keep": 1354,
      "hook": 7,
      "worldgen": 25,
      "recipe": 127,
@@ -33451,7 +33451,7 @@
      "keep": 881,
      "hide": 184,
      "retag": 3,
-     "recipe": 93,
+     "recipe": 92,
      "config": 14,
      "merge": 52,
      "gate": 78,
@@ -33461,10 +33461,10 @@
     },
     "8": {
      "loot": 26,
-     "keep": 709,
+     "keep": 716,
      "recipe": 55,
      "gate": 162,
-     "hide": 158,
+     "hide": 157,
      "worldgen": 24,
      "hook": 8,
      "config": 6,
@@ -33473,11 +33473,11 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5518
+     "cut": 5523
     },
     "0": {
      "hide": 1160,
-     "keep": 4024,
+     "keep": 4044,
      "merge": 476,
      "loot": 53,
      "config": 31,
@@ -33489,7 +33489,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1311,
+     "keep": 1313,
      "merge": 72,
      "recipe": 179,
      "gate": 116,
@@ -33515,13 +33515,13 @@
      "config": 1
     },
     "7": {
-     "keep": 495,
+     "keep": 494,
      "loot": 35,
      "hide": 136,
-     "recipe": 97,
+     "recipe": 99,
      "worldgen": 5,
      "hook": 4,
-     "gate": 47,
+     "gate": 45,
      "config": 1,
      "cut": 5,
      "merge": 76,
@@ -33529,8 +33529,8 @@
     },
     "9": {
      "hook": 14,
-     "keep": 282,
-     "recipe": 50,
+     "keep": 283,
+     "recipe": 51,
      "hide": 78,
      "gate": 167,
      "config": 3,
@@ -33539,7 +33539,7 @@
      "cut": 5
     },
     "10": {
-     "keep": 130,
+     "keep": 132,
      "hook": 18,
      "gate": 59,
      "recipe": 21,
@@ -33601,11 +33601,11 @@
      "1": 121,
      "6": 14,
      "4": 55,
-     "8": 37,
+     "8": 45,
      "2": 88,
      "7": 25,
      "9": 21,
-     "10": 35
+     "10": 37
     },
     "botania": {
      "3": 83,
@@ -33642,7 +33642,7 @@
      "3": 8,
      "7": 15,
      "8": 25,
-     "9": 1,
+     "9": 2,
      "6": 6
     },
     "create-power": {
@@ -33717,7 +33717,7 @@
      "8": 13,
      "2": 76,
      "6": 5,
-     "9": 1,
+     "9": 2,
      "10": 3
     },
     "fishing": {
@@ -33755,7 +33755,7 @@
     },
     "gear": {
      "1": 324,
-     "0": 336,
+     "0": 337,
      "4": 166,
      "8": 99,
      "6": 58,
@@ -33816,7 +33816,7 @@
     },
     "letsdo": {
      "0": 1502,
-     "1": 406,
+     "1": 405,
      "4": 10,
      "3": 70,
      "2": 131,
@@ -33829,12 +33829,12 @@
     },
     "magic": {
      "1": 96,
-     "2": 34,
-     "8": 10,
+     "2": 35,
      "5": 49,
      "0": 25,
      "6": 7,
-     "3": 12,
+     "8": 8,
+     "3": 14,
      "7": 3,
      "4": 19,
      "9": 1
@@ -33845,15 +33845,15 @@
      "9": 55,
      "7": 65,
      "8": 42,
-     "1": 135,
-     "5": 53,
+     "1": 133,
+     "5": 52,
      "2": 54,
      "4": 41,
      "6": 7,
      "10": 5
     },
     "nature": {
-     "0": 615,
+     "0": 634,
      "4": 72,
      "1": 169,
      "8": 225,
@@ -33920,7 +33920,7 @@
      "1": 9,
      "5": 74,
      "6": 58,
-     "7": 46
+     "7": 45
     },
     "undergarden": {
      "4": 90,

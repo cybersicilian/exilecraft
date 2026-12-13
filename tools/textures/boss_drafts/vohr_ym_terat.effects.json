@@ -1159,6 +1159,108 @@
         "pitch": 1.4,
         "note": "closed in fifth"
       }
+    ],
+    "kneel_strike": [
+      {
+        "t": 0.1,
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
+        "volume": 1.4,
+        "pitch": 0.5,
+        "note": "on her knees the scythe still goes all the way up, the arms creaking past where they should"
+      },
+      {
+        "t": [
+          0.5,
+          0.9
+        ],
+        "particle": "exile_frontier:vohr_ym_terat/glint",
+        "from": "edge",
+        "count": 1,
+        "spread": 0.1,
+        "every": 0.1
+      },
+      {
+        "t": 0.9,
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
+        "volume": 2.0,
+        "pitch": 0.5
+      },
+      {
+        "t": 1.0,
+        "particle": "exile_frontier:vohr_ym_terat/reap",
+        "from": "edge",
+        "count": 5,
+        "spread": 0.8,
+        "note": "the chop lands in the floor before her knees"
+      },
+      {
+        "t": 1.0,
+        "particle": "exile_frontier:vohr_ym_terat/pall",
+        "from": "blade",
+        "count": 14,
+        "ground": 1,
+        "ring": 1.4,
+        "speed": 0.25
+      },
+      {
+        "t": 1.0,
+        "sound": "exile_frontier:entity.vohr_ym_terat.stomp",
+        "volume": 1.6,
+        "pitch": 0.6
+      },
+      {
+        "t": 1.5,
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
+        "volume": 1.0,
+        "pitch": 0.6,
+        "note": "she works the blade back out of the boards"
+      }
+    ],
+    "prone_strike": [
+      {
+        "t": 0.3,
+        "sound": "exile_frontier:entity.vohr_ym_terat.creak",
+        "volume": 1.2,
+        "pitch": 0.45,
+        "note": "the blade worked free of the floor"
+      },
+      {
+        "t": [
+          0.6,
+          0.95
+        ],
+        "particle": "exile_frontier:vohr_ym_terat/glint",
+        "from": "edge",
+        "count": 1,
+        "spread": 0.1,
+        "every": 0.07
+      },
+      {
+        "t": 0.92,
+        "sound": "exile_frontier:entity.vohr_ym_terat.sweep",
+        "volume": 2.0,
+        "pitch": 0.55
+      },
+      {
+        "t": 1.0,
+        "particle": "exile_frontier:vohr_ym_terat/reap",
+        "from": "edge",
+        "count": 6,
+        "spread": 1.2,
+        "note": "edge leading, across the floor before her"
+      },
+      {
+        "t": [
+          1.0,
+          1.3
+        ],
+        "particle": "exile_frontier:vohr_ym_terat/ash",
+        "from": "blade",
+        "count": 3,
+        "ground": 1,
+        "spread": 0.6,
+        "every": 0.1
+      }
     ]
   }
 }

@@ -90,6 +90,8 @@
     "create.BeltInventoryAccess",
     "create.BeltHoldMixin",
     "create.BeltExtendMixin",
+    "create.DrillCarbideHeadMixin",
+    "create.DrillContraptionCarbideMixin",
     "create.FormedStressMixin",
     "create.SmartTickerMixin",
     "create.BasinBrewMixin",

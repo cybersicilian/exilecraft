@@ -38,7 +38,7 @@
     },
     {
       "level": 99,
-      "text": "First Pick: when your side wins a siege you fought in, you take the town's best stack before the off-screen sack takes the rest"
+      "text": "First Pick: when a raid leader has fallen, the store in its camp holds one find more for you"
     }
   ],
   "branches": [
@@ -73,10 +73,10 @@
         {
           "id": "trophy",
           "name": "Trophy",
-          "text": "take a camp's or ship's banner; while it hangs in your hall, that faction raids your town less",
+          "text": "take a camp's banner; while it hangs in your town, that faction is drawn against it half as often",
           "level": 65,
-          "needs": "a banner",
-          "how": "Take a camp's or ship's banner and hang it in your hall to cut that faction's raids."
+          "needs": "a camp's banner",
+          "how": "Break the banner standing at a raid leader's camp and hang it inside your town; that faction comes half as often."
         },
         {
           "id": "dread_name",

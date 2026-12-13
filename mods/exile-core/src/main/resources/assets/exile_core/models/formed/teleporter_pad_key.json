@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed teleporter pad's key: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/crystal_inlay", "t0": "exile_core:formed/star/crystal_inlay"},
+  "elements": [
+    {"from": [25.0789, 1.5218, 31.1154], "to": [28.6125, 5.0554, 31.9988], "faces": {"north": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "south": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "west": {"uv": [0.0, 5.0, 1.5, 11.0], "texture": "#t0"}, "east": {"uv": [0.0, 5.0, 1.5, 11.0], "texture": "#t0"}, "down": {"uv": [5.0, 0.0, 11.0, 1.5], "texture": "#t0"}, "up": {"uv": [5.0, 0.0, 11.0, 1.5], "texture": "#t0"}}}
+  ]
+}

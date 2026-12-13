@@ -314,7 +314,9 @@ None. Her shadow is the pressure; the stage and its lights are the group's tool.
   walks: once a reap lands, each lane that took someone stays on the floor for 100 ticks as a hazard, inked, cutting
   whoever stands in it each second for a third of the reap's weight (about 10% of an on-band player's health;
   `VohrAttacks.walk`). Dissonant-only modifier: *Encore* (Exile Tinkers): a hit that would kill you is taken by your
-  shadow instead, once a minute (not built).
+  shadow instead, once a minute (built 2026-12-13, not compiled: `exile_tinkers:encore`, an armour upgrade set from
+  its modifier crystal; her first Dissonant kill pays the crystal and a repeat pays it one time in five; a death nobody
+  dealt that goes through invulnerability, the void or `/kill`, is not taken).
 - **Hollow: she learns your light (built 2026-12-09).** After her first Unpaid, she snuffs the key light (breaks it, as
   lights out does) at the start of every reap's tell, so the group must have a second light ready, or carry one: a
   light held in hand is beyond her (`VohrShadow.snuffKey`). The arena seals (#183).
@@ -382,9 +384,14 @@ breaking), `hit` and `part_break` (porcelain struck and breaking). `lights_out` 
 GameTests `vohrShadowFallsFromTheLight`, `vohrUnpaidStaggers`, `vohrGreatReapSparesTheLit` in `VohrGameTest`
 (batches `vohr_shadow`, `vohr_unpaid`, `vohr_great_reap`).
 
+**Slice 3 (written 2026-12-13, #2069, not compiled or run):** the Curtain Call finisher (`VohrFinisher`,
+`VohrYmTeratEntity.curtain`; docs/bosses/finishers.md); the knee and floor strikes' effects (`kneel_strike`,
+`prone_strike` in `vohr_ym_terat.effects.json`, baked); the Encore modifier and her Dissonant loot pools; her relic,
+the Footlight lock (docs/gun-forms.md).
+
 **To build:** the Masque Stage and the obol's place at the Vigil (#2068); her own sounds and theme B23 (#2070); the
-obol's sprite (#2071); the clips' last limb crossings (#2161); the Curtain Call finisher, her relic, the kneel strike's
-effects and a client check of the whole fight (#2069). The fallen crawl was solved and checked offline only
+obol's sprite (#2071); the clips' last limb crossings (#2161); her own finisher clips (she borrows `pierce`,
+`shadow_reap` and `unpaid`), Encore's modifier icon, and a client check of the whole fight. The fallen crawl was solved and checked offline only
 (`gait.py vohr_ym_terat`: nothing under the floor, both fists on the haft); it wants a look in game.
 
 **Shared:** `VohrShadow`'s key-light search is general ("where does the brightest light near X come from"); if a

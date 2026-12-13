@@ -39,6 +39,61 @@
       ]
     },
     {
+      "name": "chiavellite_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/iron_harrier"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:chiavellite_ingot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 8,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chiavellite_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/iron_harrier"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:chiavellite_ingot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "gem_first",
       "rolls": {
         "type": "exile_frontier:fighters"

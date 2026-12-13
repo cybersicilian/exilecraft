@@ -9,7 +9,9 @@ multiblock that names it: Hearth for Acts 0-2, Mill 3-5, Foundry 6-7, Star 8-10,
 - a vanilla or other mod's texture (minecraft:block/*, create:*, a recolour of them);
 - a texture of the pack's formed sheets, but another era's.
 A model no multiblock names, or whose multiblock has no act, is reported as having no era (also a fault: give the
-multiblock its act). The era trims and upgrade brackets (trim_<era>, bracket_<era>, #2614) are named by no
+multiblock its act). Two more faults, of a definition (#2550): a form block that names no model (the machine would
+draw its frame blocks back), and a model, signature or dressing it names that is not a file under models/formed/.
+The models themselves are written by tools/multiblocks/formed_models.py. The era trims and upgrade brackets (trim_<era>, bracket_<era>, #2614) are named by no
 multiblock: FormedBodyRenderer picks them by the machine's grade, and their era is the one in their name. Texture references to another key of the model ("#log") are followed, not judged.
 """
 from __future__ import annotations
@@ -65,6 +67,22 @@ def model_eras() -> dict[str, str | None]:
     return out
 
 
+def definition_faults() -> list[str]:
+    """Definitions that form with no model, or name a formed model that is not there."""
+    out = []
+    for path in sorted(MULTIBLOCKS.glob("*.json")):
+        text = path.read_text()
+        form = json.loads(text).get("form")
+        if form is None:
+            continue
+        if not form.get("model"):
+            out.append(f"{path.stem}: its form block names no model")
+        for name in MODEL_REF.findall(text):
+            if not (MODELS / f"{name}.json").is_file():
+                out.append(f"{path.stem}: names exile_core:formed/{name}, which is not a model")
+    return out
+
+
 def faults(model: Path, era: str | None) -> list[str]:
     textures: dict[str, str] = json.loads(model.read_text()).get("textures", {})
     if era is None:
@@ -95,8 +113,11 @@ def main() -> None:
             print(f"{model.stem} ({era or 'no era'}): {'ok' if not found else ''}")
             for f in found:
                 print(f"  {f}")
+    missing = definition_faults()
+    for line in missing:
+        print(line)
     if args.check:
-        sys.exit(1 if bad else 0)
+        sys.exit(1 if bad or missing else 0)
 
 
 if __name__ == "__main__":

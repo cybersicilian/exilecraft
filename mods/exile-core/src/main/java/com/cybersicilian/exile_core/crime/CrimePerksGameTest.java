@@ -347,4 +347,35 @@ public final class CrimePerksGameTest {
             done(h, pinned ? null : "a named foe the hunter hit wasn't pinned", p);
         });
     }
+
+    /** Trail (#1553): a puff every eight blocks along the first 64 of the way to the camp, or as far as a nearer camp. */
+    @GameTest(template = "empty")
+    public static void aFledFoesTrailRunsTowardItsCamp(GameTestHelper h) {
+        BlockPos from = new BlockPos(0, 64, 0);
+        java.util.List<BlockPos> far = Bounty.trail(from, new BlockPos(300, 64, 0));
+        java.util.List<BlockPos> near = Bounty.trail(from, new BlockPos(0, 64, -20));
+        String err = far.size() != Bounty.TRAIL_LENGTH / Bounty.TRAIL_STEP ? "a far camp's trail has " + far.size() + " puffs"
+                : !far.get(0).equals(new BlockPos(8, 64, 0)) || !far.get(far.size() - 1).equals(new BlockPos(64, 64, 0)) ? "the trail doesn't run east toward the camp: " + far
+                : near.size() != 2 || !near.get(1).equals(new BlockPos(0, 64, -16)) ? "a near camp's trail overshoots it: " + near
+                : !Bounty.trail(from, from).isEmpty() ? "a camp underfoot leaves a trail" : null;
+        if (err != null) h.fail(err);
+        else h.succeed();
+    }
+
+    /** Heirloom (#1553): a grave that holds a realm heirloom is known by the mark Exile Legends stamps on it. */
+    @GameTest(template = "empty")
+    public static void aGraveHoldingAnHeirloomIsKnown(GameTestHelper h) {
+        BlockPos plain = new BlockPos(1, 2, 1), rich = new BlockPos(3, 2, 1);
+        h.setBlock(plain, Blocks.BARREL);
+        h.setBlock(rich, Blocks.BARREL);
+        net.minecraft.world.item.ItemStack relic = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_HELMET);
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, relic,
+                tag -> tag.putInt(Graves.HEIRLOOM_KEY, 7));
+        ((net.minecraft.world.Container) h.getBlockEntity(plain)).setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE));
+        ((net.minecraft.world.Container) h.getBlockEntity(rich)).setItem(4, relic);
+        String err = !Graves.heirloomIn(h.getBlockEntity(plain)).isEmpty() ? "a grave of bones reads as holding an heirloom"
+                : Graves.heirloomIn(h.getBlockEntity(rich)).isEmpty() ? "the heirloom in the grave isn't found" : null;
+        if (err != null) h.fail(err);
+        else h.succeed();
+    }
 }

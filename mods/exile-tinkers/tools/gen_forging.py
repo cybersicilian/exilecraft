@@ -71,6 +71,10 @@ METALS = {
     # Enderite (#1073), Act 8: Exile Wilderness's outer-End metal, hot-worked at a seething blaze on the steel anvil.
     "enderite": dict(tag="c:ingots/enderite", material="exile_tinkers:enderite", work_temp=1500, anvil=2,
                      treatment="hot_work"),
+    # Chiavellite (#3002), Act 9: the Iron Harrier's key metal. It is never melted (no smeltery fluid): hot-worked at
+    # a seething blaze on the steel anvil, and pressed hot into hangar keys.
+    "chiavellite": dict(tag="c:ingots/chiavellite", material="exile_tinkers:chiavellite", work_temp=1500, anvil=2,
+                        treatment="hot_work"),
 }
 # Materials-tab metals with no row, and why (#305).
 NO_ROW = {
@@ -83,7 +87,7 @@ NO_ROW = {
 }
 # Ingot tags the pack's own metals need (Frontier makes the ingots; Tinkers tags its own).
 INGOT_TAGS = {"bellbronze": "exile_frontier:bellbronze_ingot", "scorchsteel": "exile_frontier:scorchsteel_ingot",
-              "cinderite": "exile_frontier:cinderite_ingot"}
+              "cinderite": "exile_frontier:cinderite_ingot", "chiavellite": "exile_frontier:chiavellite_ingot"}
 
 # The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
 # head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409);

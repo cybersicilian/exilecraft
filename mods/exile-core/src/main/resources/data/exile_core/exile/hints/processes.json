@@ -20,7 +20,7 @@
   },
   "bench": {
     "trigger": "look",
-    "match": "exile_core:workbench|exile_core:engineering_bench|exile_core:grand_assembly_table|exile_core:arcana_bench",
+    "match": "exile_core:workbench|exile_core:engineering_bench|exile_core:grand_assembly_table|exile_core:arcana_bench|exile_core:sewing_table",
     "text": "exile_core.hint.process.bench",
     "tooltip": true
   },

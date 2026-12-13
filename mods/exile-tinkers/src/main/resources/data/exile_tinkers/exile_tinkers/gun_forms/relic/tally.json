@@ -1,0 +1,25 @@
+{
+  "part": "stock",
+  "relic": {
+    "from": [
+      "exile_frontier:thrummother"
+    ]
+  },
+  "effects": [
+    {
+      "when": "last_round",
+      "stat": "damage",
+      "multiply": 2.2
+    },
+    {
+      "when": "last_round",
+      "stat": "knockback",
+      "add": 1.0
+    },
+    {
+      "when": "always",
+      "stat": "reload",
+      "multiply": 0.85
+    }
+  ]
+}

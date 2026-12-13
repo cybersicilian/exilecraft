@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed milking parlour's fodder: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/oak_floor", "t0": "exile_core:formed/mill/oak_floor"},
+  "elements": [
+    {"from": [-1.4283, 10.5714, -4.4282], "to": [3.7144, 11.4285, -0.1426], "faces": {"north": {"uv": [2.0, 0, 14.0, 2.0], "texture": "#t0"}, "south": {"uv": [2.0, 0, 14.0, 2.0], "texture": "#t0"}, "west": {"uv": [3.0, 0, 13.0, 2.0], "texture": "#t0"}, "east": {"uv": [3.0, 0, 13.0, 2.0], "texture": "#t0"}, "down": {"uv": [2.0, 3.0, 14.0, 13.0], "texture": "#t0"}}},
+    {"from": [-1.4283, 11.4285, -4.4282], "to": [3.7144, 11.857, -0.1426], "faces": {"north": {"uv": [2.0, 15.0, 14.0, 16], "texture": "#t0"}, "south": {"uv": [2.0, 15.0, 14.0, 16], "texture": "#t0"}, "west": {"uv": [3.0, 15.0, 13.0, 16], "texture": "#t0"}, "east": {"uv": [3.0, 15.0, 13.0, 16], "texture": "#t0"}, "up": {"uv": [2.0, 3.0, 14.0, 13.0], "texture": "#t0"}}},
+    {"from": [5.4286, 10.5714, -4.4282], "to": [10.5714, 11.4285, -0.1426], "faces": {"north": {"uv": [2.0, 0, 14.0, 2.0], "texture": "#t0"}, "south": {"uv": [2.0, 0, 14.0, 2.0], "texture": "#t0"}, "west": {"uv": [3.0, 0, 13.0, 2.0], "texture": "#t0"}, "east": {"uv": [3.0, 0, 13.0, 2.0], "texture": "#t0"}, "down": {"uv": [2.0, 3.0, 14.0, 13.0], "texture": "#t0"}}},
+    {"from": [5.4286, 11.4285, -4.4282], "to": [10.5714, 11.857, -0.1426], "faces": {"north": {"uv": [2.0, 15.0, 14.0, 16], "texture": "#t0"}, "south": {"uv": [2.0, 15.0, 14.0, 16], "texture": "#t0"}, "west": {"uv": [3.0, 15.0, 13.0, 16], "texture": "#t0"}, "east": {"uv": [3.0, 15.0, 13.0, 16], "texture": "#t0"}, "up": {"uv": [2.0, 3.0, 14.0, 13.0], "texture": "#t0"}}},
+    {"from": [12.2856, 10.5714, -4.4282], "to": [17.4283, 11.4285, -0.1426], "faces": {"north": {"uv": [2.0, 0, 14.0, 2.0], "texture": "#t0"}, "south": {"uv": [2.0, 0, 14.0, 2.0], "texture": "#t0"}, "west": {"uv": [3.0, 0, 13.0, 2.0], "texture": "#t0"}, "east": {"uv": [3.0, 0, 13.0, 2.0], "texture": "#t0"}, "down": {"uv": [2.0, 3.0, 14.0, 13.0], "texture": "#t0"}}},
+    {"from": [12.2856, 11.4285, -4.4282], "to": [17.4283, 11.857, -0.1426], "faces": {"north": {"uv": [2.0, 15.0, 14.0, 16], "texture": "#t0"}, "south": {"uv": [2.0, 15.0, 14.0, 16], "texture": "#t0"}, "west": {"uv": [3.0, 15.0, 13.0, 16], "texture": "#t0"}, "east": {"uv": [3.0, 15.0, 13.0, 16], "texture": "#t0"}, "up": {"uv": [2.0, 3.0, 14.0, 13.0], "texture": "#t0"}}}
+  ]
+}

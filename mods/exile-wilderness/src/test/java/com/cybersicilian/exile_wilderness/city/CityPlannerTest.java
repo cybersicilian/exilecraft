@@ -63,6 +63,25 @@ class CityPlannerTest {
         }
     }
 
+    /** A designed seat (#3415): Grand Aester's Basilica keeps exactly its template's plot and plans no rooms. */
+    @Test
+    void aTemplatedSeatReservesItsTemplatesPlot() {
+        for (CityPlan p : plans) {
+            Building seat = p.buildings().get(0);
+            if (!p.style().id().equals("adherent")) {
+                assertFalse(seat.kind().templated(), p.style().id() + "'s seat is a template");
+                continue;
+            }
+            assertTrue(seat.kind().templated(), "Grand Aester's seat is not the designed Basilica");
+            assertEquals("exile_wilderness:grand_aester/basilica", seat.kind().template());
+            assertEquals(84, seat.rect().w(), "the Basilica's plot is not its template's width");
+            assertEquals(106, seat.rect().d(), "the Basilica's plot is not its template's depth");
+            assertEquals(Side.SOUTH, seat.front(), "the seat does not face south");
+            assertTrue(seat.rooms().isEmpty(), "a template has planned rooms");
+            assertEquals(99, seat.topY(), "the Basilica's box is not its template's height");
+        }
+    }
+
     @Test
     void buildingsKeepApartAndOffTheWall() {
         for (CityPlan p : plans) {

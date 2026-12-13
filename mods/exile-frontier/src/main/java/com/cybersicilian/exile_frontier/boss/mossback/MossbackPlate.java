@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.mossback;
 
+import com.cybersicilian.exile_frontier.boss.BossFx;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -288,7 +289,7 @@ public class MossbackPlate extends Monster implements GeoEntity {
         for (String held : new String[]{TOPPLE_CLIP, CRACK_CLIP, DEATH_CLIP}) {
             action.triggerableAnim(held, RawAnimation.begin().thenPlayAndHold(anim(held)));
         }
-        controllers.add(action);
+        controllers.add(BossFx.on(action)); // the rock, the slam, the seam: boss_drafts/mossback_plate.effects.json (#1992)
     }
 
     @Override

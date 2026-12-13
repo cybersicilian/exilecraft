@@ -138,7 +138,7 @@ observatory itself is formed (#2303, `exile/multiblocks/observatory.json`): a st
 rod) on it and an orrery (a daylight detector) beside it; the bench against the plinth stands at tier 4 only with it
 (arcana.json's `"formed"`). An empty hand on the orrery reads the moon's phase; on the telescope it says whether the
 night workings can come off now, a time mark by day and a missing mark under a shut sky (`crafting/Observatory`,
-`crafting/ObservatoryFormGameTest`; written, not compiled; no model yet). Not read
+`crafting/ObservatoryFormGameTest`; written, not compiled; formed model from `tools/multiblocks/formed_models.py`, not seen in a client). Not read
 yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyGameTest`. It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.
 
 | Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
@@ -206,7 +206,7 @@ last the cauldron's own heat sources). The great cauldron is formed (#2302, `exi
 iron Cauldron walled in brick over a brick firebox round a campfire, under an iron-bar gantry with a chain ladle. The
 vat and the hearth are kept, so the brew map and the heat are the cauldron's own; formed, the vat bottles three times
 the vials (`alchemy/GreatCauldron`, `properties.great_cauldron.batch`), an item on the firebox goes to the hearth and an
-empty hand on the ladle ladles the vat. Three loose iron Cauldrons no longer make tier 4. No model yet. Tested by
+empty hand on the ladle ladles the vat. Three loose iron Cauldrons no longer make tier 4. Its formed model (gantry, rocking ladle, firebox glow) is written by `tools/multiblocks/formed_models.py`, not seen in a client. Tested by
 `alchemy/GreatCauldronGameTest` (written, not compiled). The tier caps the potency a cauldron bottles
 (`alchemy/ApothecaryTier`): the grade the brewer works the bench at (one lower per 10 Alchemy levels short, no higher
 than their act allows) is the highest grade, Plain II, Fine III, Superior IV, Masterwork V. A cauldron with no bench in
@@ -237,6 +237,24 @@ canvas), landing on the cloth beam (`workshop/PowerLoom`). A loose shaft no long
 of its own (a new block, with art), and the loom's model (it is drawn as its own blocks). Tested by
 `workshop/TextileTierGameTest` and `workshop/PowerLoomGameTest` (written, not compiled).
 
+**The sewing table** (#1809, `exile_core:sewing_table`, `StationKind.SEWING_TABLE`) is the room's tray station, as
+the prep table is the kitchen's: cloth, hide and thread lie a stack per place and a side use stitches them. It owns
+every crafting recipe whose result is in `#exile_core:sewn`, the ledger rows made at `exile:loom` (cushions, curtains,
+awnings, carpets, banners, backpacks, tents, the paraglider), written by `tools/progression/sewn_tag.py`; beds and
+plain wool stay on the stump so the first night needs no textile room. It pays Tailoring by ingredient. Its ladder is
+`exile/station_ladders/sewing.json`, by what joins it through the room's tags, with no workroom of its own (it counts
+as the loom room's bench, beside Let's Do's sewing kit):
+
+| Tier | Station | Act | Skill | Places | Grade cap | Needs |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Sewing table | 0 | Tailoring 0 | 4 | Plain | none |
+| 2 | With the loom table | 2 | Tailoring 20 | 6 | Fine | the loom table |
+| 3 | With a vat and a wheel | 4 | Tailoring 45 | 9 | Superior | those, a dye vat, a spinning wheel |
+| 4 | The full room | 6 | Tailoring 70 | 12 | Masterwork | those and a drying rack |
+
+Tested by `crafting/SewingTableGameTest` (written, not compiled). Its faces are placeholders (wool top on spruce); its
+own block art is owed.
+
 ### Not in a ladder
 
 - **Kilns and furnaces.** The pit kiln, built kiln and blast furnace already climb by heat (`heat/Heat`) and are
@@ -261,7 +279,7 @@ doors) and none of its stations belong to another family. Tags under `exile_core
 | apothecary | Apothecary | the Alchemy bench, cauldrons |
 | arcana | Study | the Arcana bench |
 | smithy | Smithy | the Anvil (any metal), the gunsmith's vise, the assembly bench |
-| textile | Textile room | the loom, Chipped's loom table |
+| textile | Textile room | the loom, Chipped's loom table, the sewing table |
 
 Every ladder reads its workroom, so a joinery shared with a kitchen counts as not dedicated.
 

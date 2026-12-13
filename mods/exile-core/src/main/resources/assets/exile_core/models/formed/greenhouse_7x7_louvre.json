@@ -1,0 +1,11 @@
+{
+  "__comment": "The formed greenhouse 7x7's louvre, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/painted_plank", "t0": "exile_core:formed/mill/painted_plank"},
+  "elements": [
+    {"from": [-8.0, 7.0, 8.0], "to": [0.0, 9.0, 24.0], "faces": {"north": {"uv": [8.0, 4.0, 16, 6.0], "texture": "#t0"}, "south": {"uv": [8.0, 4.0, 16, 6.0], "texture": "#t0"}, "west": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "down": {"uv": [8.0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [8.0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [0.0, 7.0, 8.0], "to": [16.0, 9.0, 24.0], "faces": {"north": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "south": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [16.0, 7.0, 8.0], "to": [24.0, 9.0, 24.0], "faces": {"north": {"uv": [0, 4.0, 8.0, 6.0], "texture": "#t0"}, "south": {"uv": [0, 4.0, 8.0, 6.0], "texture": "#t0"}, "east": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "down": {"uv": [0, 0, 8.0, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 8.0, 16], "texture": "#t0"}}}
+  ]
+}

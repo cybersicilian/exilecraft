@@ -3011,7 +3011,7 @@
     {
       "id": "cyberspace:quantum_core",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -3053,7 +3053,7 @@
     {
       "id": "cyberspace:virtual_machine_core",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"

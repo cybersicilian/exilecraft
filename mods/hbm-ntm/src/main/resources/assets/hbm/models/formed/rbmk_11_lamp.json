@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed rbmk 11's lamp: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/light_panel", "t0": "exile_core:formed/star/light_panel"},
+  "elements": [
+    {"from": [7.5394, 8.866, 31.9077], "to": [8.4606, 9.7873, 31.9998], "faces": {"north": {"uv": [6.0, 8.0, 10.0, 12.0], "texture": "#t0"}, "south": {"uv": [6.0, 8.0, 10.0, 12.0], "texture": "#t0"}, "west": {"uv": [0.0, 8.0, 0.4, 12.0], "texture": "#t0"}, "east": {"uv": [0.0, 8.0, 0.4, 12.0], "texture": "#t0"}, "down": {"uv": [6.0, 0.0, 10.0, 0.4], "texture": "#t0"}, "up": {"uv": [6.0, 0.0, 10.0, 0.4], "texture": "#t0"}}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "__comment": "The formed daylight breeder's still body, in the star sheet. Written by tools/multiblocks/formed_models.py from the definition's pattern; authored about its own centre and drawn at scale 1 (FormLook.Body). Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/gilt_conduit", "t0": "exile_core:formed/star/gilt_conduit", "t1": "exile_core:formed/star/dark_ceramic", "t2": "exile_core:formed/star/white_ceramic_panel", "t3": "exile_core:formed/star/crystal_inlay", "t4": "exile_core:formed/star/ceramic_vent"},
+  "elements": [
+    {"from": [-16.0, 10.0, 5.75], "to": [-14.0, 22.0, 9.75], "faces": {"north": {"uv": [0, 4.0, 2.0, 16], "texture": "#t0"}, "south": {"uv": [0, 4.0, 2.0, 16], "texture": "#t0"}, "west": {"uv": [6.0, 4.0, 10.0, 16], "texture": "#t0"}, "east": {"uv": [6.0, 4.0, 10.0, 16], "texture": "#t0"}, "down": {"uv": [0, 6.0, 2.0, 10.0], "texture": "#t0"}, "up": {"uv": [0, 6.0, 2.0, 10.0], "texture": "#t0"}}},
+    {"from": [30.0, 10.0, 5.75], "to": [32.0, 22.0, 9.75], "faces": {"north": {"uv": [14.0, 4.0, 16.0, 16], "texture": "#t0"}, "south": {"uv": [14.0, 4.0, 16.0, 16], "texture": "#t0"}, "west": {"uv": [6.0, 4.0, 10.0, 16], "texture": "#t0"}, "east": {"uv": [6.0, 4.0, 10.0, 16], "texture": "#t0"}, "down": {"uv": [14.0, 6.0, 16.0, 10.0], "texture": "#t0"}, "up": {"uv": [14.0, 6.0, 16.0, 10.0], "texture": "#t0"}}},
+    {"from": [-16.0, -6.0, -0.25], "to": [0.0, 10.0, 15.75], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "south": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "west": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [16.0, -6.0, -0.25], "to": [32.0, 10.0, 15.75], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "south": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "east": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t1"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
+    {"from": [0.0, -6.0, -0.25], "to": [16.0, 10.0, 15.75], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#t2"}, "south": {"uv": [0, 0, 16, 16], "texture": "#t3"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t2"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t4"}}}
+  ]
+}

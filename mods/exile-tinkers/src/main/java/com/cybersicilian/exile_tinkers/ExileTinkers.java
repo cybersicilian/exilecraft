@@ -77,6 +77,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.SunfedModifier.register();   // verdigris alloy plating in daylight (#934)
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
+        com.cybersicilian.exile_tinkers.modifier.Encore.register();   // Vohr Ym Terat's Dissonant drop (#2069)
         com.cybersicilian.exile_tinkers.modifier.RagingPlate.register();   // the Warrior prefab's Raging on armour (#3018)
         com.cybersicilian.exile_tinkers.modifier.ArrowCatching.register();   // the Wooden prefab's caught arrows (#3018)
         com.cybersicilian.exile_tinkers.modifier.Spellward.register();   // the Robe prefab's fire on attackers (#3019)
@@ -107,6 +108,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
         com.cybersicilian.exile_tinkers.modifier.GoggleLens.register();   // goggles set in a helmet (#2503)
         com.cybersicilian.exile_tinkers.modifier.Unbinding.register();   // leashed mobs, and Frontier's pegs (#2050)
+        com.cybersicilian.exile_tinkers.modifier.Passkey.register();   // chiavellite turns locks (#3002)
     }
 
     public static ResourceLocation id(String path) {

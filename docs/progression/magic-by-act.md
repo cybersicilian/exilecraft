@@ -31,7 +31,7 @@ sentries wait on #3398.
 | 5 Overworld bosses | blood | Grave lantern (blood) | Grimoire (6 pages); epic ink (cobalt) | Grave moth swarm | Spellguard charm | Enchanted Spell Book; epic ink; the Dead King and Tyros |
 | 6 The Warden | eldritch | Lodestone staff (eldritch) | none | Stormwire drones | Mirror pendant | Eldritch school (echo shard, knowledge fragments). Ars Nouveau opens at Act 3, Neo Vitae at 5 (4, applied) |
 | 7 The Wither | none | Starmoss wand (holy) | Legendary ink (certus) | Stone warden | Starcharm | Legendary ink; affix augmentor |
-| 8 Ender Dragon | ender | Void staff (ender) | Codex (9 pages) | none | none | Ancient Codex; portal frames and the pocket dimension |
+| 8 Ender Dragon | ender | Void staff (ender) | Codex (9 pages) | none | none | Ancient Codex; portal frames (paired portals; the pocket dimension is cut for Cyberspace, #2375) |
 | 9 Second wave | none | none | none | Starling | none | **Nothing (see 8)** |
 | 10 The four Reaches | none | Reach foci, one per Reach | none | none | Hollow seal | **Each Reach's school isn't named (see 10)** |
 | 11 Dark Realm | none | none | none | none | none | Nothing, by design: the finale |

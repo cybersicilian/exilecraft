@@ -112,6 +112,23 @@ RELICS = [
      "Cut what holds him.",
      [("sustained", "damage", "multiply", 1.6), ("sustained", "piercing", "add", 1),
       ("always", "recoil", "multiply", 1.3)]),
+    # Vohr Ym Terat's verb is moving the light round her (#2069): the gun wants its bearer moving too.
+    ("footlight", "lock", "exile_frontier:vohr_ym_terat", "Footlight %s",
+     "Fired on the run it hits harder and holds true",
+     "Move the light.",
+     [("running", "damage", "multiply", 1.4), ("running", "spread", "multiply", 0.6)]),
+    # The Mossback is led into the piers while it ploughs (#3096): dug in, its rounds plough on through.
+    ("ploughshare", "barrel", "exile_frontier:mossback_engine", "Ploughshare %s",
+     "Braced, rounds plough through two and shove hard; slower to fire",
+     "Lead it into the pier.",
+     [("braced", "piercing", "add", 2), ("braced", "knockback", "add", 1.0),
+      ("always", "fire_rate", "multiply", 0.85)]),
+    # The Thrummother's dance is a count (#3093): the round you counted down to is the one that lands.
+    ("tally", "stock", "exile_frontier:thrummother", "Tally %s",
+     "The last round of each load hits far harder and shoves; quicker to reload",
+     "Count the buzzes.",
+     [("last_round", "damage", "multiply", 2.2), ("last_round", "knockback", "add", 1.0),
+      ("always", "reload", "multiply", 0.85)]),
 ]
 
 SALVAGE_MATERIALS = ["tconstruct:iron", "tconstruct:copper", "tconstruct:bronze", "tconstruct:steel",

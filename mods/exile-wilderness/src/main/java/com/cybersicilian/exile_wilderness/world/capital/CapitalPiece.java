@@ -59,8 +59,11 @@ public final class CapitalPiece extends StructurePiece {
         CityGround.lay(canvas, plan);
         CityWalls.raise(canvas, plan);
         // Each building stands on its own terrace's ground (floorY; 0 in a city on one level).
-        plan.buildings().forEach(b -> new CityMason(canvas.lift(b.floorY()), plan).build(b));
-        plan.buildings().forEach(b -> new CityInterior(canvas.lift(b.floorY()), plan).furnish(b));
+        // A templated building (#3415) is its own piece of the start (CapitalTemplates); nothing is built here.
+        plan.buildings().stream().filter(b -> !b.kind().templated())
+                .forEach(b -> new CityMason(canvas.lift(b.floorY()), plan).build(b));
+        plan.buildings().stream().filter(b -> !b.kind().templated())
+                .forEach(b -> new CityInterior(canvas.lift(b.floorY()), plan).furnish(b));
     }
 
     /** The city's name: "Ashford, Seat of the Crown". */

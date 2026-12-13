@@ -42,7 +42,7 @@ import sys
 import numpy as np
 
 from bosses import ASSETS, BOSSES, CRACKS
-from bosses import HIDDEN
+from bosses import HIDDEN, bodiless  # noqa: F401
 from boss_drops import report as drop_report
 from geo_unclip import Body, pose_at, still
 from geo_stumps import LIMB
@@ -233,7 +233,7 @@ def main() -> int:
                 problems += not mark
                 todo += bool(mark)
         if both or args.collide:
-            hits = sorted(collisions(geo, clips, still(geo, materials_of(model), HIDDEN.get(model, [])), args.tol, args.joint, args.step),
+            hits = sorted(collisions(geo, clips, still(geo, materials_of(model), bodiless(model)), args.tol, args.joint, args.step),
                           key=lambda h: (h[0], -h[3]))
             for clip, a, b, worst, t, frames in hits:
                 extra = f" ({frames} frames)" if args.verbose else ""

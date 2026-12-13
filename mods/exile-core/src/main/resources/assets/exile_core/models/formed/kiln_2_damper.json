@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed kiln 2's damper, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/clay_hatch", "t0": "exile_core:formed/hearth/clay_hatch"},
+  "elements": [
+    {"from": [2.0, 7.5, 7.0], "to": [14.0, 8.5, 19.0], "faces": {"north": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "south": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "west": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "east": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "down": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "up": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}}}
+  ]
+}

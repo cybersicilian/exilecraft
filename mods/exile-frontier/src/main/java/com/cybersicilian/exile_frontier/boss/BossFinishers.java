@@ -131,7 +131,9 @@ final class BossFinishers {
             // Stooped On: it drops onto them and drives its beak down; anyone above its stall line draws it off (#3001).
             "iron_harrier", com.cybersicilian.exile_frontier.boss.harrier.HarrierFinisher.SPEC,
             // Clamshelled: the bucket lifts them and the ball swings into it; a knot with the bucket springs it (#3000).
-            "crane_foreman", com.cybersicilian.exile_frontier.boss.foreman.ForemanFinisher.SPEC);
+            "crane_foreman", com.cybersicilian.exile_frontier.boss.foreman.ForemanFinisher.SPEC,
+            // Curtain Call: lifted on her spike and reaped along her shadow; move the light off them (#2069).
+            "vohr_ym_terat", com.cybersicilian.exile_frontier.boss.vohr.VohrFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);

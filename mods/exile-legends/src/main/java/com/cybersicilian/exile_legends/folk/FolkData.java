@@ -91,6 +91,8 @@ public final class FolkData extends SavedData {
             t.putInt("age", f.age);
             t.putLong("agedOn", f.agedOn);
             if (f.past != null) t.put("past", savePast(f.past));
+            if (f.want != null) t.put("want", saveWant(f.want));
+            if (f.wantMetOn >= 0) t.putLong("wantMetOn", f.wantMetOn);
             if (!f.words.isEmpty()) t.put("words", WordHooks.save(f.words));
             list.add(t);
         }
@@ -99,6 +101,24 @@ public final class FolkData extends SavedData {
         for (Breaks.Letter l : letters) posted.add(saveLetter(l));
         tag.put("letters", posted);
         return tag;
+    }
+
+    private static CompoundTag saveWant(com.cybersicilian.exile.rules.folk.Wants.Want w) {
+        CompoundTag t = new CompoundTag();
+        t.putString("kind", w.kind().id());
+        if (w.rival() != null) t.putUUID("rival", w.rival());
+        t.putString("detail", w.detail());
+        t.putLong("since", w.since());
+        t.putInt("mark", w.mark());
+        return t;
+    }
+
+    /** A saved want, or null when its kind is no longer one (it is drawn again). */
+    private static com.cybersicilian.exile.rules.folk.Wants.Want loadWant(CompoundTag t) {
+        com.cybersicilian.exile.rules.folk.Wants.Kind kind = com.cybersicilian.exile.rules.folk.Wants.Kind.byId(t.getString("kind"));
+        if (kind == null || (kind.rivalrous() && !t.hasUUID("rival"))) return null;
+        return new com.cybersicilian.exile.rules.folk.Wants.Want(kind, t.hasUUID("rival") ? t.getUUID("rival") : null,
+                t.getString("detail"), t.getLong("since"), t.getInt("mark"));
     }
 
     private static CompoundTag savePast(Past.Facts p) {
@@ -211,6 +231,8 @@ public final class FolkData extends SavedData {
                     : com.cybersicilian.exile.rules.folk.Ageing.arrivalAge(new Random(f.id.getLeastSignificantBits() ^ 0x5eed_a9e1L));
             f.agedOn = t.contains("agedOn") ? t.getLong("agedOn") : -1;
             if (t.contains("past", Tag.TAG_COMPOUND)) f.past = loadPast(t.getCompound("past"));
+            if (t.contains("want", Tag.TAG_COMPOUND)) f.want = loadWant(t.getCompound("want"));
+            f.wantMetOn = t.contains("wantMetOn") ? t.getLong("wantMetOn") : -1;
             f.words = WordHooks.load(t.getList("words", Tag.TAG_COMPOUND));
             d.folk.put(f.id, f);
         }

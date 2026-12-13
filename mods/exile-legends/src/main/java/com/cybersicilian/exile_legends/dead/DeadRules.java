@@ -1,7 +1,12 @@
 package com.cybersicilian.exile_legends.dead;
 
 import com.cybersicilian.exile_commons.town.Needs;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_legends.folk.Folk;
+import com.cybersicilian.exile_legends.folk.FolkRules;
 import java.util.Collection;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -17,6 +22,28 @@ public final class DeadRules {
     public static final int GRAVE_REACH = 2;
 
     private DeadRules() {}
+
+    /**
+     * A townsperson of {@code s} died: the record of them joins {@code dead}, and the town's folk grieve
+     * ({@link FolkRules#grieve}). {@code risen} when they walk as zombie townsfolk; otherwise there is a body, and the
+     * caller leaves a coffin for it ({@link #leavesCoffin}). No server in it, so a test can drive a town's deaths (#3329).
+     */
+    public static Departed depart(Settlement s, Townsperson p, String name, long day, String how, boolean risen,
+                                  Map<UUID, Departed> dead, Collection<Folk> townFolk) {
+        Departed departed = new Departed(p.id, s.id, name, day, how);
+        departed.specialist = p.specialist == null ? "" : p.specialist;
+        departed.trade = p.profession == null ? "" : p.profession;
+        departed.species = p.species == null ? "" : p.species;
+        departed.risen = risen;
+        dead.put(p.id, departed);
+        FolkRules.grieve(p.id, name, townFolk, day);
+        return departed;
+    }
+
+    /** A death leaves a coffin to bury unless the dead walk. */
+    public static boolean leavesCoffin(Departed d) {
+        return !d.risen;
+    }
 
     /** Buried on time if laid to rest within the grace days. */
     public static boolean onTime(Departed d, long day) {

@@ -15,14 +15,14 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | `annal-model` | T2 | Derived indexes, the schema and upcasters, claims with ranks and three-valued answers, provenance (witness, copy, distortion), the legends query |
 | `annal-sim` | T3 | Clock and schedule; proposals with a sorted merge independent of threads; the spread kernel; levels of detail for people |
 | `annal-std-geo` | T4 | The planet plan on a ball in integers: regions, raster pages, ore bodies, caves, the region graph, mines; terrain deltas that keep players' blocks; calendars as data (`cargo test --release -p annal-std-geo -- --ignored --nocapture` times the overworld) |
-| `annal-std-demography` | T4 | Cohorts and figures: settling, census, promotion, death, culling back |
+| `annal-std-demography` | T4 | Cohorts and figures: settling, census, promotion, death, culling back; relations drawn from the seed when asked, alibis for late-promoted figures, whole-cohort demotion behind a digest row |
 | `annal-std-faith-tales` | T4 | Faiths and conversions, tales as claims retold with distortion operators, works (ballads, chronicles) |
 | `annal-std-artifacts` | T4 | Sites, strata, artifacts, destruction and ruin; `dig` reports |
 | `annal-std-ecology` | T4 | Land shares, fertility and pollution; a year's harvest, clearing, abandoning and fallowing |
 | `annal-std-culture` | T4 | Cultures as bounded traits that drift, meet and split; names from a grammar held as data |
 | `annal-history` | T4 | A planet plan's pre-history: each region's seat and fate (living, ruin, never settled) and roads between living seats, as `annal-seats 1` text (`cargo run --release -p annal-history --example seats -- SEED [YEARS]`) |
 | `annal-std-economy` | T4 | Markets priced by stock against want (Commons' curves in integers), supplies from outside, loans repaid or defaulted |
-| `annal-std-kin-polity` | T4 | Polities: places and treasury, war for a cause, conquest, peace |
+| `annal-std-kin-polity` | T4 | Polities: places and treasury, war for a cause, conquest, peace; courts (`court.rs`): rulers, heirs, and plots that change who rules |
 | `annal-lorelog` | T2 | Lorelog: a Datalog over the record with as-of, why and three-valued answers; standing aggregates by deltas |
 | `annal-archive` | T2 | Era digests, compaction into cold segments, and archives with fixity, schema, encoding and decoders |
 | `annal-std-deeds` | T4 | Deeds taken once through an outbox, recorded with actor and place; fame |

@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed great cauldron's ladle, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/rust_weld", "t0": "exile_core:formed/foundry/rust_weld", "t1": "exile_core:formed/foundry/steel_plate"},
+  "elements": [
+    {"from": [7.5, -3.0, 7.5], "to": [8.5, 8.0, 8.5], "faces": {"north": {"uv": [7.5, 2.0, 8.5, 13.0], "texture": "#t0"}, "south": {"uv": [7.5, 2.0, 8.5, 13.0], "texture": "#t0"}, "west": {"uv": [7.5, 2.0, 8.5, 13.0], "texture": "#t0"}, "east": {"uv": [7.5, 2.0, 8.5, 13.0], "texture": "#t0"}, "down": {"uv": [7.5, 7.5, 8.5, 8.5], "texture": "#t0"}, "up": {"uv": [7.5, 7.5, 8.5, 8.5], "texture": "#t0"}}},
+    {"from": [5.0, -6.0, 5.0], "to": [11.0, -5.0, 11.0], "faces": {"north": {"uv": [5.0, 15.0, 11.0, 16.0], "texture": "#t1"}, "south": {"uv": [5.0, 15.0, 11.0, 16.0], "texture": "#t1"}, "west": {"uv": [5.0, 15.0, 11.0, 16.0], "texture": "#t1"}, "east": {"uv": [5.0, 15.0, 11.0, 16.0], "texture": "#t1"}, "down": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t1"}, "up": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t1"}}},
+    {"from": [5.0, -5.0, 5.0], "to": [11.0, -2.0, 6.0], "faces": {"north": {"uv": [5.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "south": {"uv": [5.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "west": {"uv": [5.0, 12.0, 6.0, 15.0], "texture": "#t1"}, "east": {"uv": [5.0, 12.0, 6.0, 15.0], "texture": "#t1"}, "down": {"uv": [5.0, 5.0, 11.0, 6.0], "texture": "#t1"}, "up": {"uv": [5.0, 5.0, 11.0, 6.0], "texture": "#t1"}}},
+    {"from": [5.0, -5.0, 10.0], "to": [11.0, -2.0, 11.0], "faces": {"north": {"uv": [5.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "south": {"uv": [5.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "west": {"uv": [10.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "east": {"uv": [10.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "down": {"uv": [5.0, 10.0, 11.0, 11.0], "texture": "#t1"}, "up": {"uv": [5.0, 10.0, 11.0, 11.0], "texture": "#t1"}}},
+    {"from": [5.0, -5.0, 6.0], "to": [6.0, -2.0, 10.0], "faces": {"north": {"uv": [5.0, 12.0, 6.0, 15.0], "texture": "#t1"}, "south": {"uv": [5.0, 12.0, 6.0, 15.0], "texture": "#t1"}, "west": {"uv": [6.0, 12.0, 10.0, 15.0], "texture": "#t1"}, "east": {"uv": [6.0, 12.0, 10.0, 15.0], "texture": "#t1"}, "down": {"uv": [5.0, 6.0, 6.0, 10.0], "texture": "#t1"}, "up": {"uv": [5.0, 6.0, 6.0, 10.0], "texture": "#t1"}}},
+    {"from": [10.0, -5.0, 6.0], "to": [11.0, -2.0, 10.0], "faces": {"north": {"uv": [10.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "south": {"uv": [10.0, 12.0, 11.0, 15.0], "texture": "#t1"}, "west": {"uv": [6.0, 12.0, 10.0, 15.0], "texture": "#t1"}, "east": {"uv": [6.0, 12.0, 10.0, 15.0], "texture": "#t1"}, "down": {"uv": [10.0, 6.0, 11.0, 10.0], "texture": "#t1"}, "up": {"uv": [10.0, 6.0, 11.0, 10.0], "texture": "#t1"}}}
+  ]
+}

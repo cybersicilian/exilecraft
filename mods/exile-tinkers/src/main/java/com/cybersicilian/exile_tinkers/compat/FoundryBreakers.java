@@ -30,6 +30,7 @@ public final class FoundryBreakers {
         if (ModList.get().isLoaded(FRONTIER)) {
             FrontierCompat.registerBreaker();
             FrontierCompat.registerUnbinder();
+            FrontierCompat.registerLocks();   // Passkey opens the Cast Lock and the hangar lock (#3002)
             ExileTinkers.LOGGER.info("Foundry stone breaker registered: heads in #{}", MATERIALS.location());
         }
     }

@@ -1,0 +1,31 @@
+{
+  "_comment": "Cyberspace is an extension of AE2 (Ian, 2026-12-05, #2375): the Virtual Machine's processor is the pack's carbon and plastic (graphene mesh, the synthetic capsule) around AE2's three processors and a fluix crystal, so it is made only once the Act 7 inscriber runs. Replaces Cyberspace's own recipe of the same id; the file name follows the mod's <item>_recipe pattern and was not checked against its jar.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "glg",
+    "ese",
+    "gcg"
+  ],
+  "key": {
+    "g": {
+      "item": "cyberspace:graphene_mesh"
+    },
+    "l": {
+      "item": "ae2:logic_processor"
+    },
+    "e": {
+      "item": "ae2:engineering_processor"
+    },
+    "c": {
+      "item": "ae2:calculation_processor"
+    },
+    "s": {
+      "item": "cyberspace:synthetic_capsule"
+    }
+  },
+  "result": {
+    "id": "cyberspace:quantum_core",
+    "count": 1
+  }
+}

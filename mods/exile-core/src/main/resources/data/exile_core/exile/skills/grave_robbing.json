@@ -30,7 +30,7 @@
     },
     {
       "level": 45,
-      "text": "Heirloom: an old grave can hold a lost artifact"
+      "text": "Heirloom: opening a grave in a tomb shows where a lost heirloom lies in it"
     },
     {
       "level": 70,
@@ -38,7 +38,7 @@
     },
     {
       "level": 99,
-      "text": "Barrow King: a crypt's master tomb opens without waking its guardians"
+      "text": "Barrow King: a tomb lord's room opens without waking its dead"
     }
   ],
   "branches": [
