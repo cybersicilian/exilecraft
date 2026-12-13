@@ -262,6 +262,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-view"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-wasm"
 version = "0.0.1"
 dependencies = [
