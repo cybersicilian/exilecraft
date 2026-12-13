@@ -13882,3 +13882,16 @@ Call 6 of the needs-ian sweep gave sewing a table of its own. Built, not compile
   rework (#2295) owns its look. To overrule: add the biome to the tag.
 - **Rates are first drafts** (don't block on balance): a hanging bell in one chunk of three, a repeat stack in one of
   ten, a lone eye in one of six; constants in `OutsideEndFeature`.
+
+## The carbide drill head is built (#3295, 2026-12-13; the default of Ian's 2026-12-11 "/shrug")
+
+Call 32 of 2026-12-11 is built as written, not compiled: `exile_core:carbide_drill_head` (three cemented carbide
+ingots, a steel ingot and a shaft; Act 9, Engineering 65), fitted to Create's mechanical drill with a wrench and the
+head in the off hand (`compat/drill/CarbideHeads`). Choices made in the build:
+
+- **`#exile_core:drill/carbide`** holds obsidian, crying obsidian, `#c:obsidians`, and the Moon's megaregolith and
+  aged basalt. The Moon's titanium ore is left out, so no Act 8 metal waits on an Act 9 part (never leave a hole).
+- **A plain drill now refuses obsidian.** Create's drill broke it slowly before; the tag is the head's whole verb.
+- **The head is one per drill and comes back**: a sneaking wrench or a broken drill drops it. A drill on a contraption
+  keeps its head in its carried data.
+- To overrule: empty the tag and every drill bites everything again.
