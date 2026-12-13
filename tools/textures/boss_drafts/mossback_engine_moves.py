@@ -222,23 +222,30 @@ CROUCH = {"body": {"rotation": [3, 0, 0], "position": [0, -1.5, -1]}, "head": [5
 SLAM_MARK = "The front comes down (SLAM 30): 3.5 wide, from its middle to 2 past its head"
 
 
-def slam() -> dict:
-    """2 s: it rears (26 ticks; the heart shows), grinds, and slams (tick 30), then recovers."""
-    return keyed(2.0, [(0.0, "linear", {}), (0.25, "in_out", CROUCH), (1.05, "in_out", REAR), (1.3, "in_out", GRIND),
-                       (1.5, "in_cubic", SLAM), (1.62, "out", SETTLE), (2.0, "in_out", {})],
+def slam(geo: dict) -> dict:
+    """2 s: it rears (26 ticks; the heart shows), grinds, and slams (tick 30), then recovers. Every pose rests on
+    the floor (#3096: the rear and the slam sank 15 px)."""
+    def g(pose: dict) -> dict:
+        return grounded(geo, pose)
+    return keyed(2.0, [(0.0, "linear", {}), (0.25, "in_out", g(CROUCH)), (1.05, "in_out", g(REAR)),
+                       (1.3, "in_out", g(GRIND)), (1.5, "in_cubic", g(SLAM)), (1.62, "out", g(SETTLE)),
+                       (2.0, "in_out", {})],
                  marks=[{"t": 1.5, "label": SLAM_MARK, "ring": [2.5, 2.5]}])
 
 
-def double_slam(turn: float) -> dict:
-    """3 s: a slam (tick 30), a 90 degree turn on shuffling feet with a grind (16), a second slam (tick 50)."""
+def double_slam(geo: dict, turn: float) -> dict:
+    """3 s: a slam (tick 30), a 90 degree turn on shuffling feet with a grind (16), a second slam (tick 50). Every
+    pose rests on the floor (#3096)."""
     def turned(pose: dict, a: float) -> dict:
-        return {**pose, "root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}
+        return grounded(geo, {**pose, "root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}) if pose else \
+            {"root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}
     half = merge(REAR, {"body": {"rotation": [-10, 0, 0], "position": [0, 2.5, 1]}, "plate2": [-5, 0, 0],
                         "head": [-8, 0, 0]}, leg_pose(lambda leg, s, n: (30, 15, -10, 5) if n == 2 else (0, 0, 0, 0)))
     step_a = merge(SETTLE, all_legs(20, 0, 20, 0, only=TRIPODS[0]))
     step_b = merge(SETTLE, all_legs(20, 0, 20, 0, only=TRIPODS[1]))
-    return keyed(3.0, [(0.0, "linear", {}), (0.25, "in_out", CROUCH), (1.05, "in_out", REAR), (1.3, "in_out", GRIND),
-                       (1.5, "in_cubic", SLAM), (1.62, "out", SETTLE), (1.8, "in_out", turned(step_a, turn * 0.4)),
+    return keyed(3.0, [(0.0, "linear", {}), (0.25, "in_out", turned(CROUCH, 0.0)), (1.05, "in_out", turned(REAR, 0.0)),
+                       (1.3, "in_out", turned(GRIND, 0.0)), (1.5, "in_cubic", turned(SLAM, 0.0)),
+                       (1.62, "out", turned(SETTLE, 0.0)), (1.8, "in_out", turned(step_a, turn * 0.4)),
                        (2.02, "in_out", turned(step_b, turn * 0.85)), (2.3, "in_out", turned(half, turn)),
                        (2.5, "in_cubic", turned(SLAM, turn)), (2.62, "out", turned(SETTLE, turn)),
                        (3.0, "in_out", turned({}, turn))],
@@ -499,7 +506,7 @@ def clips(geo: dict) -> dict:
         "flipped": sampled(1.0, s, lambda t: on_back(geo, t), True),
         "right_itself": sampled(0.7, s, lambda t: right_itself(geo, t), False),
         "gyre": sampled(0.5, s, gyre, True),
-        "slam": slam(), "double_slam_l": double_slam(-90.0), "double_slam_r": double_slam(90.0),
+        "slam": slam(geo), "double_slam_l": double_slam(geo, -90.0), "double_slam_r": double_slam(geo, 90.0),
         "stamp": stamp(), "cog_toss": cog_toss(False), "cog_toss_two": cog_toss(True),
         "exhaust": sampled(2.25, s, exhaust, False,
                            marks=[{"t": 1.25, "label": "The steam blows (EXHAUST 25): a cone 8 long, 60 degrees wide, "
