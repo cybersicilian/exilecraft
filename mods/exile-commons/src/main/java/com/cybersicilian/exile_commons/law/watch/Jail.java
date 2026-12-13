@@ -65,6 +65,13 @@ final class Jail {
     private static final int FADE_TICKS = 40;
     /** What the jailer asks for a loaf (Doing Time's Commissary), in copper. */
     static final long COMMISSARY_COPPER = 4;
+    /** Doing Time's branch perks that act in the cell (docs/progression/skills-niche-6.md). */
+    static final String CELLMATE = "doing_time.cellmate", FILE_IN_A_CAKE = "doing_time.file_in_a_cake",
+            CONNECTIONS = "doing_time.connections";
+    static final int CELLMATE_TICKS = 600;
+    static final long CONNECTIONS_LEAD_TICKS = 6000;
+    /** No town's id: Connections may lead to the fence of the very town that held them. */
+    private static final UUID NOWHERE = new UUID(0L, 0L);
 
     private Jail() {}
 
@@ -78,6 +85,7 @@ final class Jail {
         NeoForge.EVENT_BUS.addListener(Jail::onSetSpawn);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Jail::onBreak);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Jail::onUse);
+        NeoForge.EVENT_BUS.addListener(Jail::onCake);
     }
 
     static boolean serving(ServerLevel level, UUID who) {
@@ -172,6 +180,7 @@ final class Jail {
         }
         s.servedTicks += ticks;
         data.setDirty();
+        cellmate(p, s);
         for (BlockPos d : s.doors) {
             if (Locks.passUntil(level, p, d) > 0 && !openByHand(level, d)) swing(level, d, true);
         }
@@ -196,6 +205,59 @@ final class Jail {
             outside(level, s).ifPresent(at -> p.teleportTo(level, at.x, at.y, at.z, p.getYRot(), p.getXRot()));
         }
         jailer(level, s).ifPresent(g -> Cue.say(g, Challenge.line("served")));
+        if (served) connections(p, s);
+    }
+
+    /**
+     * Cellmate (Doing Time 15): half a minute into a sentence, a knock on the wall and one rumour of the realm from the
+     * next cell, once a sentence ({@link Watch#cellmate} finds it; with nothing new to tell, the wall stays quiet).
+     */
+    private static void cellmate(ServerPlayer p, WatchData.Sentence s) {
+        if (s.cellmateTold || s.servedTicks < CELLMATE_TICKS || !ExileSkills.has(p, CELLMATE)) return;
+        s.cellmateTold = true;
+        Watch.cellmate.apply(p, s.inside).ifPresent(line -> {
+            p.serverLevel().playSound(null, s.inside, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.NEUTRAL, 0.5f, 0.6f);
+            Cue.read(p, List.of(line));
+        });
+    }
+
+    /**
+     * Connections (Doing Time 90): served out, they leave knowing where the nearest fence keeps shop: the compass
+     * leads there for five minutes, as Know a Guy's does. A breakout or a pardon teaches nothing.
+     */
+    private static void connections(ServerPlayer p, WatchData.Sentence s) {
+        if (!ExileSkills.has(p, CONNECTIONS)) return;
+        com.cybersicilian.exile_commons.law.LawPerks.nearestFenced(p.serverLevel(), s.inside, NOWHERE).ifPresent(town -> {
+            com.cybersicilian.exile_core.skills.NavigationPerks.lead(p, town.square(), CONNECTIONS_LEAD_TICKS);
+            Cue.read(p, List.of(net.minecraft.network.chat.Component.translatable(
+                    "exile_commons.law_talk.know_a_guy.done", town.settlement.name)));
+        });
+    }
+
+    /**
+     * File in a Cake (Doing Time 60): a prisoner who uses a cake baked with a file in it (crouch-use a placed cake to
+     * bake one) eats it and files the lock: the cell door lets them through for {@link Locks#PASS_TICKS}. Walking out is
+     * still a breakout, so the heat stays and the watch still wants them.
+     */
+    private static void onCake(PlayerInteractEvent.RightClickItem e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        ItemStack held = e.getItemStack();
+        if (!com.cybersicilian.exile_core.skills.OddJobsWaveSixPerks.hasFileInCake(held)) return;
+        ServerLevel level = p.serverLevel();
+        WatchData.Sentence s = WatchData.get(level.getServer()).sentence(Characters.id(p)).orElse(null);
+        if (s == null || s.doors.isEmpty() || !s.holds(p.blockPosition())) return;
+        if (!ExileSkills.has(p, FILE_IN_A_CAKE)) {
+            Cue.no(p, Why.UNSKILLED);
+            return;
+        }
+        held.shrink(1);
+        p.getFoodData().eat(2, 0.1f);
+        BlockPos door = s.doors.get(0);
+        level.playSound(null, door, SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.6f, 1.6f);
+        for (BlockPos d : s.doors) Locks.grantPass(level, p, d, level.getGameTime() + Locks.PASS_TICKS);
+        Cue.mark(p, door);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        e.setCanceled(true);
     }
 
     /** Left the cell before the time was up: half the heat again, the watch told where they are, Doing Time trained. */

@@ -79,7 +79,7 @@
           "text": "the prisoner in the next cell tells you a rumour",
           "level": 25,
           "needs": "",
-          "how": "Talk to the prisoner in the next cell for a rumour."
+          "how": "Works by itself: half a minute into a sentence, the next cell knocks and passes on a rumour."
         },
         {
           "id": "yard_rules",
@@ -95,7 +95,7 @@
           "text": "a groupmate can bake you a way out",
           "level": 65,
           "needs": "a groupmate and a kitchen",
-          "how": "A groupmate bakes you a cake with a file hidden in it."
+          "how": "Crouch-use a placed cake to bake a file into it; a prisoner who uses that cake in the cell can walk through the door for a minute."
         },
         {
           "id": "connections",
@@ -103,7 +103,7 @@
           "text": "on release, the underworld has work for you: a fence's job on the board",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: on release, a fence's job appears on the board."
+          "how": "Works by itself: serve your time and your compass leads to the nearest fence for five minutes."
         }
       ]
     }

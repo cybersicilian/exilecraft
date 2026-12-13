@@ -6,6 +6,17 @@
 and Bounty Hunting (Exile Core `event/CrimeActs`, `exile/act_xp/crime.json`; Legends credits Bounty Hunting and
 names its raid leaders' camps). Their unlocks, perks and bonus stats followed the same day (`crime/`: Looting, Stores, Graves, Arson, Bounty), except the pieces that wait on something the pack doesn't have yet: the law's board, ownership and jail (#1427) for Bounty Hunting's posters, Bring Them In, Manacles, Retainer and bounty coin, Grave Robbing's Fill It In and Arson's Not Me; the still's ethanol and a tailored sack for Firebomb, Fuse Trail and Plunder Sack, with their bonuses ([#1552](https://github.com/cybersicilian/exilecraft/issues/1552)); and Legends' factions, sieges and artifacts for First Pick, Trophy, Dread Name, Heirloom, Barrow King, Trail, Stakeout and Description ([#1553](https://github.com/cybersicilian/exilecraft/issues/1553)). The other eleven skills wait on the law.
 
+**Built (2026-12-13, #1501; not compiled):** the branch perks that had only a generic stand-in now act through the
+law: Highway Robbery's five and its four unlocks (Legends `roads/RoadAgent`, `roads/HoldUp`); Burglary's Soft Landing,
+Make Yourself at Home, Swap and Ghost, with Soft Soles and Clean Getaway, and Grave Robbing's Fill It In (Commons
+`law/Burglar`); Rustling's Horse Thief and Long Rope, with Sweet Talk and Cattle Drive (`law/Rustling`); Bribery's IOU,
+Wave Through and Bought and Intimidation's Good Cop, Leave Town and Bogeyman (`law/CrimePerks`, `law/talk/Leverage`);
+Doing Time's Cellmate, File in a Cake and Connections (`law/watch/Jail`); Bounty Hunting's Manacles (Core
+`crime/Bounty`). The bonuses for cargo handed over, speed leading animals and tolls are read. Still stand-ins, each
+waiting on a system the pack lacks: Tax Evasion's Cash Only (no market fee) and Charitable Foundation (no chapterhouse
+gifts), Doing Time's Yard Rules (no other prisoners), Bounty Hunting's Retainer and the bounty-coin bonus (towns post no
+bounties). The defaults taken are in `DESIGN-CALLS.md` (crime niche perks, #1501).
+
 Ian, 2026-12-01: "Let's imagine some more skills to add! Looting, Plundering, Arson, various crime related ones."
 The rules, format, bar and touchstone (Dungeon Crawler Carl) are the same as [wave 1](skills-niche.md). Each skill
 has a discovery line, an action and the event that trains it, unlocks at 20, 45, 70 and 99, one branch of five verbs

@@ -14,8 +14,7 @@
       "stat": "rustling.speed_leading_animals",
       "at99": 0.3,
       "text": "speed leading animals",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -95,7 +94,7 @@
           "text": "lead five animals at once",
           "level": 90,
           "needs": "leads",
-          "how": "Lead five animals at once."
+          "how": "Crouch-use one lead on an animal and up to four more of the herd nearby come on the same rope."
         }
       ]
     }

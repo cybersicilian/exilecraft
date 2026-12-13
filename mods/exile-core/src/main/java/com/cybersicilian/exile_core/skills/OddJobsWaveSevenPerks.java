@@ -213,13 +213,7 @@ public final class OddJobsWaveSevenPerks {
             }
         }
 
-        // Highway Robbery: Toll Collector — crouch-use sign by a road to set a toll post
-        if (p.isSecondaryUseActive() && state.is(BlockTags.ALL_SIGNS) && ExileSkills.has(p, TOLL_COLLECTOR)) {
-            p.addEffect(new MobEffectInstance(MobEffects.LUCK, 600, 0));
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("highway_robbery"), 5.0, "toll_collector:" + pos.asLong());
-            return;
-        }
+        // Toll Collector: the real behaviour lives with the law now (#1501).
 
         // Hosting: Next-Day Stew & Dinner Party at a table/campfire/door
         if (p.isSecondaryUseActive() && (state.is(Blocks.CAMPFIRE) || state.is(BlockTags.WOODEN_DOORS) || state.is(Blocks.CRAFTING_TABLE))) {
@@ -350,25 +344,7 @@ public final class OddJobsWaveSevenPerks {
             }
         }
 
-        // Highway Robbery: Spook the Horses & Legend of the Road (bow/shot or mask intimidate)
-        if (p.isSecondaryUseActive() && ExileSkills.has(p, SPOOK_THE_HORSES)) {
-            boolean spooked = false;
-            for (AbstractHorse mount : level.getEntitiesOfClass(AbstractHorse.class, p.getBoundingBox().inflate(18.0), LivingEntity::isAlive)) {
-                Vec3 away = mount.position().subtract(p.position()).normalize().scale(0.8);
-                mount.push(away.x, 0.25, away.z);
-                spooked = true;
-            }
-            if (spooked) {
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("highway_robbery"), 5.0, "spook_the_horses");
-            }
-        }
-        if (p.isSecondaryUseActive() && ExileSkills.has(p, LEGEND_OF_THE_ROAD)) {
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0));
-            }
-            ExileXp.awardFirst(p, Skill.named("highway_robbery"), 7.0, "legend_of_the_road");
-        }
+        // Legend Of The Road: the real behaviour lives with the law now (#1501).
 
         // Hitchhiking: Backseat & Are We There Yet while riding
         if (p.isPassenger()) {
@@ -415,10 +391,7 @@ public final class OddJobsWaveSevenPerks {
         // Highway Robbery: Over the Hedge — stepping into leaves/brush off-road drops pursuit
         BlockState feet = level.getBlockState(p.blockPosition());
         BlockState below = level.getBlockState(p.blockPosition().below());
-        if (ExileSkills.has(p, OVER_THE_HEDGE) && (feet.is(BlockTags.LEAVES) || below.is(Blocks.GRASS_BLOCK))) {
-            event.setCanceled(true);
-            ExileXp.awardFirst(p, Skill.named("highway_robbery"), 5.0, "over_the_hedge");
-        }
+        // Over The Hedge: the real behaviour lives with the law now (#1501).
     }
 
     private static void onTick(PlayerTickEvent.Post event) {
@@ -444,12 +417,7 @@ public final class OddJobsWaveSevenPerks {
             }
         }
 
-        // Highway Robbery: Lie in Wait — crouched by a road highlights approaching traders/caravans
-        if (p.isCrouching() && ExileSkills.has(p, LIE_IN_WAIT)) {
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(64.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false));
-            }
-        }
+        // Lie In Wait: the real behaviour lives with the law now (#1501).
 
         // Hitchhiking: Lookout (from passenger seat highlight hostiles ahead) & Roof Rider (steady atop moving vehicle)
         if (p.isPassenger() && ExileSkills.has(p, LOOKOUT)) {

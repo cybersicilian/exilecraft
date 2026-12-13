@@ -15935,3 +15935,29 @@ blow, one breakable part that takes the verb away). Not compiled, not seen in pl
   only below y 0); the weights are first guesses and nothing gates a family by act beyond where it lives. The
   Stonewasp Grub has no spawn rule.
 - **Sounds are vanilla's** (frog, armadillo, fox, bee, phantom) until the families have their own.
+
+## Crime niche perks get their real behaviour (#1501, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Toll Collector pays in kind and is no crime**: a crouch-used sign by a road is the highwayman's toll sign for a
+  day; each laden peddler who passes leaves a twentieth of each good, collected empty-handed. Nobody reports it.
+- **Masked (Highway Robbery 70) means no report and no lost regard** while a mask is worn (item tag
+  `exile_core:highwayman_masks`: the bandana); Gentleman Thief (99) takes the best crate whole and leaves no grudge.
+- **Legend of the Road**: masked, a peddler never refuses and the chronicle names the mask. "Twice the escort" is not
+  built: peddlers walk without one.
+- **Spook the Horses** spills a quarter of a load once per peddler and is reported as theft; **Roadblock** (45) is a
+  log set down within twelve blocks ahead of a walker, who halts for thirty seconds.
+- **Swap and Ghost delay the report** (a day; until dawn) rather than cancel it; **Fill It In** counts a crypt chest or
+  a coffin or sarcophagus block as a grave, within five minutes of the take, with dirt in hand.
+- **IOU**: one note at a time, for a witness's or a guard's bribe; unpaid after seven days it comes back as twice the
+  heat it bought off. Settled by asking anyone of that town.
+- **Bought** needs a guard bribed within the payroll's days, once a day; **Wave Through** covers players within
+  sixteen blocks of the one who paid.
+- **Leave Town** keeps a scared witness from telling for seven days (kept in memory: a restart brings them back);
+  **Bogeyman** quiets every other pending witness of that town when one threat works; **Good Cop** lets another player
+  talk a witness round at twice the lying chance within a minute of the failed threat.
+- **Cellmate** is one realm rumour per sentence, half a minute in; **Connections** leads to the nearest fence on a
+  served release (no job board exists); **File in a Cake** opens the cell door for a minute and is still a breakout.
+- **Manacles** is a chain on a named foe: pinned for good. Bring Them In (walking a bound foe in) is not built.
+- **Tax Evasion's bonus** lightens tolls only; tithes move inside the realm simulation and are not touched.
+- **Left as stand-ins**: Cash Only, Charitable Foundation, Yard Rules, Retainer, and the bounty-coin bonus.
+- Not compiled; the new GameTest (`WatchGameTest.aForgedPaperIsShownAtTheStop`) has not been run.

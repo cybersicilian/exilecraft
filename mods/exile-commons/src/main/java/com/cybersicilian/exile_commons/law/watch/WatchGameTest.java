@@ -106,6 +106,37 @@ public final class WatchGameTest {
         });
     }
 
+    /**
+     * The guard's stop with a forged paper (#1501): only a paper made out to this town is offered; shown, the guard
+     * keeps it either way; taken, the stop ends and the heat is no worse; seen through, it is fraud on top.
+     */
+    @GameTest(template = "empty")
+    public static void aForgedPaperIsShownAtTheStop(GameTestHelper h) {
+        Scene s = scene(h, "Paper Test");
+        ServerLevel level = h.getLevel();
+        UUID townId = s.town().settlement.id;
+        Challenge.claim(s.who(), s.guard().getUUID(), townId);
+        s.player().getInventory().add(com.cybersicilian.exile_commons.law.Forgery.paper(UUID.randomUUID(), "Elsewhere", 60, 0, false));
+        boolean strangers = Challenge.options(s.player(), s.guard(), s.town()).stream().anyMatch(o -> o.id().equals(Challenge.FORGED));
+        s.player().getInventory().clearContent();
+        s.player().getInventory().add(com.cybersicilian.exile_commons.law.Forgery.paper(townId, "Paper Test", 60, 0, false));
+        boolean offered = Challenge.options(s.player(), s.guard(), s.town()).stream().anyMatch(o -> o.id().equals(Challenge.FORGED));
+        int before = Law.standing(level, townId, s.who()).heat();
+        Challenge.open(s.player(), s.guard(), s.town());
+        s.guard().choose(s.player(), Challenge.FORGED);
+        boolean kept = com.cybersicilian.exile_commons.law.Forgery.heldFor(s.player(), townId).isEmpty();
+        int after = Law.standing(level, townId, s.who()).heat();
+        boolean taken = !Challenge.underway(s.who());
+        String wrong = strangers ? "a paper made out to another town was offered"
+                : !offered ? "a paper made out to this town was not offered"
+                : !kept ? "the guard handed the paper back"
+                : taken && after > before ? "a paper the guard took still raised the heat"
+                : !taken && after <= before ? "a paper seen through was no fraud" : null;
+        done(s);
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void payingTheFineClearsTheHeat(GameTestHelper h) {
         Scene s = scene(h, "Fine Test");
