@@ -23,8 +23,10 @@ Code: `mods/exile-core/.../forms/` (`Forms`, `FormTable`, `FormState`, `Werewolf
 | Lich | 8 | Goety's Potion of Transformation (necroturgy ritual) | Goety's own | **No body**: no bodily needs, the multiplier from the home alone (#669); spells land harder by `lich.spell_damage` | Goety's: the sun, and holy things | Kills as a lich (Goety's foci still train Channeling and Summoning) |
 
 Forms show on the body to everyone near (`forms/BeastSync`): the werewolf's beast shape as a great wolf (#1110), and
-the vampire's pallor, drawn as its built look on the palest tone of its own family with red irises, all from the look
-kit's existing art (`forms/client/VampireLook`, #2838; an account's own skin has no tones and shows nothing).
+the vampire's pallor, drawn as its built look on the palest tone of its own family with red irises and fangs (two
+points under the mouth, one layer over any species' face, #3059), from the look kit's art (`forms/client/VampireLook`,
+#2838; an account's own skin has no tones and shows nothing). A townsperson or traveller who says they are a vampire
+(`Wearer.affliction`) is drawn by the same two steps in the folk renderer; no folk say so yet.
 
 Vampire and lich have no bodily needs (the form table's `needs_off`); the werewolf keeps them. Silver oil, the Act 2
 coating that already bit the undead, bites werewolves and vampires too (`silver_bane`).
