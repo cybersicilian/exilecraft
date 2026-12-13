@@ -15909,6 +15909,15 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   of the Messages API (the request carries the schema, effort and cache control; the reply parses into a `Piece`).
   All of libs/exile-rules compiles under plain `javac`, and the `ai` package's 20 JUnit tests (`ScribeTest`,
   `JevClaimsTest`, `WrittenFactsTest`, `WriterPromptTest`) pass on the console launcher. No Gradle build of Exile Core.
+- **A questline's hook is the writer's; its stage lines are not** (#3466). The hook is how townsfolk tell of the
+  wrong (talk's rumour, the board's card, a site's reading), so it is written prose once the check passes. An
+  objective's line is what the player must do and where, so it stays the template's plain words, which name the
+  target and the place exactly. The hook's sheet is its rendered template (the patron and court filled in), the cast
+  by the ledger's names, the wrong that started it with its date, and the telling's mood as the voice; no teller, so
+  the plain chronicle tells it. The kept text is stored with the questline beside the template it came from, so a
+  recast or renamed hook (or, on a single-player world, another client language) tells its template until it is
+  written anew. The asking runs after each season's pass and once a minute for what is left, the home region's first
+  (patron's court nearest spawn), one call at a time, so the day's budget goes to the hooks a new player meets first.
 
 ## Mob spans come from the places a mob lives; every monster has a role (#2487, 2026-12-13; agent defaults, Ian may overrule)
 
