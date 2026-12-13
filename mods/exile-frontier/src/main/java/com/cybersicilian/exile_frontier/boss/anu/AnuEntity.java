@@ -58,8 +58,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * {@link #SWAPPED}, Swapped Weights. Attacks in {@link AnuAttacks}; his rig, parts and clips in {@link AnuRig}; his
  * finisher, Weighed ({@link AnuFinisher}), is freed by grounding the feather's pan.
  *
- * <p>Slice 1 (#2533): a spawn egg or the boss call brings him where it is used; the Weighing Hall, the Canopic Heart's
- * chain, Call the Embalmed, Bone Revival and his rise to a tower are the next slices (#3099).
+ * <p>He floats, so a tower is no refuge: he rises to follow a player up one and bolts it out from under them
+ * ({@link AnuHeight}).
+ *
+ * <p>Slice 1 (#2533): a spawn egg or the boss call brings him where it is used; the Weighing Hall and the Canopic
+ * Heart's chain are the next slices (#3099).
  */
 public class AnuEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/anu";
@@ -94,6 +97,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     private final AnuScales scales = new AnuScales(this);
     private final AnuAttacks attacks = new AnuAttacks(this);
     private final AnuAdds adds = new AnuAdds(this);
+    private final AnuHeight height = new AnuHeight(this);
     private int empty;
     private int grounded;
     private boolean swapQueued;
@@ -301,6 +305,8 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         if (scales.weighing()) assessors(level);
         if (swapQueued && !scales.down() && !windingUp()) swap(level);
         if (resetIfEmpty()) return;
+        // His height (AnuHeight): he keeps what he has while he is busy, grounded pans and all, and sinks with no target.
+        height.tick(level, grounded > 0 || scales.down() ? null : getTarget());
         if (busy()) return;
         phases(level);
         if (arena.pullHome(this)) return;
@@ -322,6 +328,11 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         setYRot(yaw);
         setYBodyRot(yaw);
         setYHeadRot(yaw);
+        if (height.aloft()) { // no floor under him to walk on: he drifts
+            getNavigation().stop();
+            if (level() instanceof ServerLevel level) height.drift(level, target);
+            return;
+        }
         if (distanceTo(target) <= APPROACH) getNavigation().stop();
         else if (tickCount % 10 == 0) getNavigation().moveTo(target, 0.8);
     }
@@ -401,6 +412,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         if (empty < RESET) return false;
         if (level() instanceof ServerLevel level) adds.clear(level);
         scales.reset();
+        height.land();
         discard();
         return true;
     }
@@ -441,6 +453,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     @Override
     public void die(DamageSource source) {
         super.die(source);
+        height.land(); // he falls where he floated
         if (level() instanceof ServerLevel server) {
             adds.clear(server);
             server.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
@@ -481,6 +494,13 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         arena.load(tag);
         scales.load(tag);
         weighingDone = tag.getBoolean("AnuWeighed");
+        height.land(); // saved aloft: he comes down and rises again if he must
+    }
+
+    /** He floats: coming down off a tower never hurts him. */
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return false;
     }
 
     @Override

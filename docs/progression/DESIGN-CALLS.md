@@ -15703,3 +15703,12 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **Her guard drones break nowhere** (`boss_checks.ADDS`): they die whole.
 - **Heat Ball keeps borrowing** `pipe`, `launch`, `buzz_fast` and `dance_turn`; she has no finisher clips of her own.
 - **Clip effects are not written**: her particles and sounds are thrown by the fight code (`ThrumRig.fx`, `sound`).
+
+## Anu's height rule (#3099, 2026-12-13; agent defaults, Ian may overrule)
+
+- **He rises to stand level with his target**, not over them, once they are more than 1.5 blocks above the floor he
+  last stood on, at 0.12 blocks a tick up to 10 blocks; a ceiling stops him. Aloft he drifts at 2 blocks a second.
+- **The tower bolt comes every 50 ticks** with the Sun Bolt's own 20-tick tell and breaks one block, the one under
+  the player's feet, dropping it as an item.
+- **"Placed" is read from the block**, since the game does not remember who set it: anything but soul sand, soul
+  soil, bone block and wither-immune blocks. The hall's fight blocks will replace this when the hall is built.
