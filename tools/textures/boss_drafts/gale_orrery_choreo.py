@@ -282,11 +282,13 @@ def sweep() -> dict:
 
 
 def downdraft() -> dict:
-    """2.4 s (``OrreryBlows.DOWN_*``): it hunkers, the ring spread wide and the bob wound up into the cage, the storm
+    """2.4 s (``OrreryBlows.DOWN_*``): it hunkers, the ring spread wide and the bob drawn up taut under the cage, the storm
     drawn in; at 1.3 s it slams down (the server drops it two blocks) and the ring claps; it hangs low after."""
-    # The bob winds up 5, not 8: at 8 it drove the glass and cap_bottom through chain_link_0-2; the slam drops the body
-    # 4 px, not 10, since the server already drops it two blocks and the clip's drop sank it 11 px below its hang (#3098).
-    wound = {"bob": {"position": [0, 5, 0]}, "vane": {"rotation": [-10, 0, 0]}}
+    # The bob winds up 1 px, the slack its chain has in the cap's eye: at 8 and at 5 it drew chain_link_0-2 up through
+    # the cap and the glass, and the unclip pass then kinked the chain 40 degrees aside and left it there. The slam
+    # drops the body 4 px, not 10, since the server already drops it two blocks and the clip's drop sank it 11 px
+    # below its hang (#3098).
+    wound = {"bob": {"position": [0, 1, 0]}, "vane": {"rotation": [-10, 0, 0]}}
     return {"length": 2.4, "loop": False, "keys": [
         key(0.0, {}),
         key(0.2, merge(body((-4, 0, 0), (0, 2, 0)), flare(1.0)), "out"),
