@@ -173,6 +173,10 @@ public final class ExileWilderness {
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.trap.Traps::addBlockEntityBlocks); // spill trap, conjuring frame (#1878)
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.WildOres::readHostedAsBase);   // #3129
+        // Wayworks draws Distant Horizons' far terrain from the seed instead of generated chunks (#3451).
+        if (ModList.get().isLoaded("distanthorizons")) {
+            com.cybersicilian.exile_wilderness.world.wayworks.far.DhFarTerrain.register();
+        }
         if (ModList.get().isLoaded("terrablender")) {
             // Its own class, so TerraBlender's types only load when TerraBlender is present.
             event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);
