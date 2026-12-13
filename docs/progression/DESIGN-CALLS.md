@@ -13810,3 +13810,18 @@ Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md
   work factor with the town rows (EconomySync) would add a column and a sync path for a number nobody sees.
 - To overrule: have EconomySync send `Settlement.WORK` for each worker with the town rows, and scale the trade's
   output by it in the database step.
+
+## Terramity port: the calls made in FORK.md for the gnomes, Gob and the Trial Spire (#3264, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The red gnome hat is a plain item**, bought from a cave gnome for a diamond, and the key that calls Gob at the
+  Court of Gnomes' golden statue. It is not armour: the pack has no gear outside Tinkers (no vanilla gear).
+- **Cut: the blue hat and the boss-drop barter**, with Gob's claymore, gilded hat, belt, gnome ring and music sheet.
+  They are gear, curios and a second trade loop; the gnome keeps one verb, selling the hat (one mod per job).
+- **Cut: the Trial Guardian's hand**, which only the cut Guardian Grimoire made, with the Perish Staff, decayed
+  bedrock, the stygian safety talisman and every gear, curio and music-sheet drop of the spire.
+- **Coins by worth on both bosses**, added by the pack's datapack, untuned: Gob 300-500 copper beside the mod's 4-7
+  gold, the Trial Guardian 800-1200 copper beside its spire key (don't block on balance).
+- **The spire's chests hold no vanilla gear, enchantments or XP**: the four diamond armour pieces and the XP bottle
+  are out of `blocks/trial_spire_chest_loot`, and its books are plain.
+- To overrule: the hats and drops are in `mods/terramity/FORK.md` § Gnomes and Gob and § The Trial Spire; the coins
+  are the bosses' rows in the progression datapack.

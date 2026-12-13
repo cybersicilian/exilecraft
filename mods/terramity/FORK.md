@@ -74,8 +74,10 @@ has its own).
   Cut: the Guardian's hand (only the cut Guardian Grimoire made one), the Perish Staff and decayed bedrock, the
   stygian safety talisman, and every gear, curio and music-sheet drop. The Guardian drops a spire key (the fight
   can be repeated); effigies and sentries drop one 2 times in 15; the pack's datapack adds coins. Its Tinkers
-  material is S8. The spire's chest table (`blocks/trial_spire_chest_loot`) still carries vanilla diamond armour
-  and XP bottles until `tools/progression/structure_loot.py` takes it in (S8).
+  material is S8. The spire's chest table (`blocks/trial_spire_chest_loot`) lost its vanilla diamond armour, its
+  XP bottles and its books' enchantments by hand (#3264, 2026-12-13) and is in keep.json `owned`, so the port leaves
+  it alone. It is a block's table, so `tools/progression/structure_loot.py` does not read it yet: the act's coin
+  pools and material swaps are still owed (S8).
 - **The asset tool leaves owned paths alone.** keep.json `owned` lists resources another tool or a person keeps
   (chest loot, rebuilt by `tools/progression/structure_loot.py`; redrawn sprites); `port_assets.py` neither writes
   nor deletes them.
