@@ -197,6 +197,9 @@ public final class DelvePlots {
                 Set.<RelativeMovement>of(), 0F, 0F);   // yaw 0 faces +z, inward
         climbed(player);
         DelveQuests.onEnter(interior, site, player);
+        // Skald's `delve.entered` triggers (#1722), after the delve's quest is cast so its roles have names.
+        data.returnOf(player.getUUID()).ifPresent(r -> com.cybersicilian.exile_legends.story.SkaldPlay.onDelve(interior, site,
+                player, r.dimension(), BlockPos.containing(r.x(), r.y(), r.z())));
         return true;
     }
 

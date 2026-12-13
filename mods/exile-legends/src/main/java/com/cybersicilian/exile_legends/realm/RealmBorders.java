@@ -47,7 +47,32 @@ public final class RealmBorders {
         return RealmTrade.index(server).flatMap(ix -> ix.realmHouse(land)).map(h -> String.valueOf(h.v()));
     }
 
+    /**
+     * What a Skald patch may be written for in a land (docs/quest-script.md § Patches, #1722): the {@code culture}
+     * of its barony, the {@code house} of whoever holds the barony and the {@code realm} it lies in, named for the
+     * house at its head. Houses are written as their name in one lower-case word ({@code house.Vael Dorn} is
+     * {@code vael_dorn}). Empty where no history has been sent, and a land nobody holds has no house or realm.
+     */
+    public static java.util.Map<String, String> contexts(MinecraftServer server, LandId land) {
+        java.util.Map<String, String> out = new java.util.TreeMap<>();
+        RealmTrade.index(server).ifPresent(ix -> {
+            ix.barony(land).ifPresent(barony -> {
+                out.put("culture", barony.culture().v());
+                ix.houseOf(barony).ifPresent(h -> out.put("house", word(ix.house(h).nameKey())));
+            });
+            ix.realmHouse(land).ifPresent(h -> out.put("realm", word(ix.house(h).nameKey())));
+        });
+        return out;
+    }
+
+    /** A house's name key as one word a patch can name: no {@code house.} prefix, lower case, {@code _} for the rest. */
+    static String word(String nameKey) {
+        return nameKey.replaceFirst("^house\\.", "").toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "_")
+                .replaceAll("^_|_$", "");
+    }
+
     /** The arms of the realm holding a land, from its house's banner seed. */
+
     public static Optional<Arms> arms(MinecraftServer server, LandId land) {
         return RealmTrade.index(server).flatMap(ix -> ix.realmHouse(land).map(h -> Arms.of(ix.house(h).bannerSeed())));
     }

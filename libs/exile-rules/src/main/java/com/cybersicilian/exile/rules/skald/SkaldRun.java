@@ -77,7 +77,7 @@ public final class SkaldRun {
     }
 
     /** Who a word names: a role, a role's part ({@code patron.house}), or the word itself. */
-    static String who(String word, World w) {
+    public static String who(String word, World w) {
         int dot = word.indexOf('.');
         String head = dot < 0 ? word : word.substring(0, dot);
         // A role is who the cast binds it to; outside a quest (a trigger's cue), a scope word is what the world says.

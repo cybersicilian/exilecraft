@@ -26,10 +26,15 @@ public final class SkaldArcs {
 
     /**
      * The archetypes {@link Arcs#build} tells from a script instead of its own Java: empty unless the play side sets
-     * it (Legends' {@code SkaldPlay}, on {@code -Dexile.skald.recovery=true}). A script that has no quest on a
-     * lead's hook leaves that lead to the Java.
+     * it (Legends' {@code SkaldPlay} sets Recovery, unless the server runs with
+     * {@code -Dexile.skald.recovery=false}). A script that has no quest on a lead's hook leaves that lead to the
+     * Java, and so does one that fails to build it ({@link #onFault} hears why).
      */
     public static volatile Map<Archetype, SkaldIr.Package> scripted = Map.of();
+
+    /** Told when a script could not build a lead's questline and the Java told it instead; the play side logs it. */
+    public static volatile java.util.function.Consumer<String> onFault = why -> {
+    };
 
     /** The quest of a package that starts on this lead's hook ({@code quest lost on lead HEIRLOOM_LOST}). */
     public static Optional<SkaldIr.Quest> questFor(SkaldIr.Package ir, Lead l) {

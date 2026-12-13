@@ -15751,3 +15751,26 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **The frame shows nothing** of its own: it is one more slot in every part, and what fills the slots shows.
 - **Everyone who sees you sees them** (`ImplantSync`, once a second on change), so a chromed player reads as one.
 - Not compiled and not seen in a client; the spots are set by the player model's numbers, not by eye.
+
+## Skald: the key proof, the play side's last cues, Recovery from its script (#1722, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`keybinds.py` proves nothing now.** Skald's L10 decides which key rules can never apply at once
+  (`tools/skald/src/keys.ts`: each rule's `when` lowered into the IR's conditions and swept with `ir:eval`) and
+  writes `pack/tools/keybinds/disjoint.json`; the Python reads it. A table, not a call to Bun, so the Python check
+  still runs where Bun is not installed; the table carries the rule files' hash and a stale one fails. On today's 52
+  rules the sweep and the old hand proof agree on all 242 pairs. Java's `KeyCondition.disjoint` stays (the game's
+  Controls screen uses it at run time).
+- **A talk cue is said when its speaker is next spoken to**, once to each listener: a town's folk for a town's
+  trigger, the delve's dead for `delve.entered`. Nothing is pushed at the player.
+- **A scene's and a sound's key is its id** (`exile_legends:` unless the key names a namespace); a pin goes on the
+  atlas under the undertakings' pin kind, at the town, or at the mouth the player went in by.
+- **`delve.entered` fires once for each player and site**, after the delve's quest is cast, so the script's roles
+  (`place`, `keeper`, `fallen`, `dead`, `kin`) carry the names the ledger holds. The delve's own quest is still
+  played by `DelveQuests`' Java.
+- **Patch contexts are read where the trigger fires**: `ring` from the globe's rings, `culture` from the land's
+  barony, `house` from whoever holds it, `realm` from the house at the head of its lieges. A house is written as its
+  name in one lower-case word.
+- **Recovery is told from `exile.recovery` by default.** `-Dexile.skald.recovery=false` turns it off, and a lead
+  the script fails to build is told by `Arcs`' Java with a line in the log, so a fault in the script cannot cost a
+  lead its story. If `SkaldRecoveryTest` fails on first compile, set the property until it passes.
+- Not compiled and not seen in play. The Curve statements of L4, L5, L7 to L10 and V10 are still owed (#1971).

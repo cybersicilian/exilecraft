@@ -26,6 +26,9 @@ Balm). Default Options sets defaults only: a player's own changed keys stay, Res
   found; the rest are built at runtime and read as in-game). The game's report is exact: see below.
 - `keybinds.py`: checks every binding against the rules and REMAP, refuses ties and any rule that would take a
   vanilla movement, chat or hotbar key, then writes `keybindings.txt`. `--check` only checks.
+- `disjoint.json`: which pairs of rules can never apply at once. `keybinds.py` only reads it; Skald's L10 proves it
+  (`tools/skald/src/keys.ts`, docs/quest-script.md). It carries the hash of the rule files, so after editing a rule
+  run `bun src/cli.ts keys` in `tools/skald` and commit the table, or `keybinds.py` stops and says so.
 
 ## When mods change
 
@@ -36,7 +39,8 @@ Balm). Default Options sets defaults only: a player's own changed keys stay, Res
    rule) and logs how many pairs still share a key.
 2. `python3 pack/tools/keybinds/keybinds.py --report <instance>/logs/exile-keys.tsv` takes the real contexts and adds
    new bindings to `defaults.txt` (check their default is the mod's own).
-3. Fix each CLASH with a rule if a situation separates the two, else with a REMAP line; rerun; `cd pack && packwiz refresh`.
+3. Fix each CLASH with a rule if a situation separates the two, else with a REMAP line; after a rule edit run
+   `bun src/cli.ts keys` in `tools/skald`; rerun; `cd pack && packwiz refresh`.
 
 ## Shared on purpose
 
