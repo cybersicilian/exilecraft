@@ -11,12 +11,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -51,6 +53,8 @@ public final class SimSetup {
     }
 
     private static volatile SimClient live;
+    /** The folder this save was copied from, while the save is an unlinked copy (#1774); null otherwise. */
+    private static volatile String copiedFrom;
 
     private SimSetup() {
     }
@@ -64,6 +68,7 @@ public final class SimSetup {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> poll(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SimCommand.register(e.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> SimCommand.warnOfCopy(e.getEntity()));
     }
 
     /** Takes in what has come back; a tick does it, and whoever waits for the history before the first tick. */
@@ -118,11 +123,61 @@ public final class SimSetup {
         return live != null;
     }
 
+    /** The folder the save this server runs was copied from, when it is a copy no operator has ruled on yet. */
+    static Optional<String> copiedFrom() {
+        return Optional.ofNullable(copiedFrom);
+    }
+
+    /**
+     * An operator's ruling on a copied save (#1774), then the link. {@code ownLedger}: the copy drops the identity it
+     * shares with its original and is given one of its own, so its history and economy start over in the database and
+     * the original's ledger is never touched. Otherwise this folder is the original from now on (the other folder was
+     * the backup) and keeps the ledger.
+     */
+    static void rule(MinecraftServer server, boolean ownLedger) {
+        stop();
+        SimData data = SimData.get(server);
+        if (ownLedger) data.forget();
+        data.home(folder(server));
+        copiedFrom = null;
+        start(server);
+    }
+
+    private static String folder(MinecraftServer server) {
+        return server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize().toString();
+    }
+
+    /**
+     * Whether this save is a copy: it was last linked from another folder, and that folder still holds its own
+     * simulation save. A save moved, renamed or restored over the original has no such other folder and is the
+     * original still. A copy taken to another machine cannot be told apart and links as before.
+     */
+    private static boolean copied(SimData data, String here) {
+        String home = data.home();
+        if (home.isEmpty() || home.equals(here) || data.last().token().isEmpty()) return false;
+        try {
+            return Files.isRegularFile(Path.of(home, "data", "exile_core_sim.dat"));
+        } catch (RuntimeException e) {
+            return false; // a path this machine cannot even name is not a folder on it
+        }
+    }
+
     private static void start(MinecraftServer server) {
         stop();
         Target t = target().orElse(null);
         if (t == null) return;
         SimData data = SimData.get(server);
+        String here = folder(server);
+        if (copied(data, here)) {
+            copiedFrom = data.home();
+            ExileCore.LOGGER.warn("This world is a copy of the save in {} and shares its place in the simulation, so it is"
+                    + " not linked: linking both would rewind each other's history. An operator runs /exile sim copy own"
+                    + " (this copy starts a ledger of its own) or /exile sim copy original (this folder is the original"
+                    + " now).", copiedFrom);
+            return;
+        }
+        copiedFrom = null;
+        data.home(here);
         live = new SimClient(token -> new SpacetimeLink(t.url(), t.database(), token), data.last(), ExileCore.LOGGER::warn,
                 RETRY_MS, SimSetup::key);
         data.follow(live);
@@ -133,6 +188,7 @@ public final class SimSetup {
     private static void stop() {
         SimClient old = live;
         live = null;
+        copiedFrom = null;
         ExileServices.installSim(SimService.NONE);
         if (old != null) old.close();
     }

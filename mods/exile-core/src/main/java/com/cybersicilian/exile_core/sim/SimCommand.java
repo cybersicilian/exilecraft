@@ -26,6 +26,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.fml.loading.FMLPaths;
 
 /**
@@ -60,7 +61,35 @@ final class SimCommand {
     static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("exile").then(Commands.literal("sim").requires(SimCommand::admin)
                 .executes(ctx -> status(ctx.getSource()))
-                .then(Commands.literal("setup").executes(ctx -> setup(ctx.getSource())))));
+                .then(Commands.literal("setup").executes(ctx -> setup(ctx.getSource())))
+                .then(Commands.literal("copy")
+                        .then(Commands.literal("own").executes(ctx -> ruleOnCopy(ctx.getSource(), true)))
+                        .then(Commands.literal("original").executes(ctx -> ruleOnCopy(ctx.getSource(), false))))));
+    }
+
+    private static final String COPY_HOW = " /exile sim copy own starts this copy on a ledger of its own (its history and"
+            + " economy begin again; the original keeps its own). /exile sim copy original says this folder is the"
+            + " original now and keeps the ledger: only when the other folder will not be played again.";
+
+    /** A copied save (#1774) is not linked until an operator says which of the two it is. */
+    private static int ruleOnCopy(CommandSourceStack src, boolean ownLedger) {
+        if (SimSetup.copiedFrom().isEmpty()) {
+            fail(src, "This world is not an unlinked copy: nothing to rule on.");
+            return 0;
+        }
+        SimSetup.rule(src.getServer(), ownLedger);
+        say(src, ownLedger ? "This copy has a ledger of its own from now on. The original's is untouched."
+                : "This folder is the original now and keeps the ledger. Don't play the other folder again while linked.");
+        return 1;
+    }
+
+    /** Tells an operator who logs in to a copied save why its simulation is not linked, and what to run. */
+    static void warnOfCopy(Player player) {
+        if (!(player instanceof ServerPlayer p) || SimSetup.copiedFrom().isEmpty()) return;
+        MinecraftServer server = p.getServer();
+        if (server == null || !(p.hasPermissions(4) || server.isSingleplayerOwner(p.getGameProfile()))) return;
+        p.sendSystemMessage(Component.literal("This world is a copy of the save in " + SimSetup.copiedFrom().get()
+                + ", so its simulation is not linked (two copies would rewind each other)." + COPY_HOW));
     }
 
     private static boolean admin(CommandSourceStack src) {
@@ -73,6 +102,11 @@ final class SimCommand {
         Optional<SimSetup.Target> at = SimSetup.target();
         if (at.isEmpty()) {
             say(src, "Simulation: off. /exile sim setup gives this server its own database.");
+            return 0;
+        }
+        if (SimSetup.copiedFrom().isPresent()) {
+            say(src, "Simulation: not linked. This world is a copy of the save in " + SimSetup.copiedFrom().get() + "."
+                    + COPY_HOW);
             return 0;
         }
         SimSetup.Target t = at.get();
