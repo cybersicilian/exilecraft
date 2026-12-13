@@ -36,7 +36,21 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
  * the client for the renderer.
  */
 @KeepsState.Exempt("A worksite: a clamped item, a laid fitting, and any Starforge Plate; breaking it drops all.")
-public class ViseBlockEntity extends BlockEntity {
+public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.exile_core.part.Moves {
+    /** The moving jaw (#1842): it closes on what is clamped and backs off when the vise is empty. */
+    public static final int JAW = 0;
+    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
+
+    @Override
+    public com.cybersicilian.exile_core.part.PartState parts() {
+        return parts;
+    }
+
+    /** The vise's own state says: with something clamped the jaw is closed on it. */
+    @Override
+    public float want(int part) {
+        return clamped.isEmpty() ? 0 : 1;
+    }
     /** XP (in the fitter's skill) for a fitting seated; the first of each fitting counts five times. */
     static final double XP_PER_SEAT = 6.0;
 

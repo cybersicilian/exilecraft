@@ -14465,3 +14465,14 @@ Commons `world/TownHaggle`; not compiled).
 - **The laser grade is a setup, not a number.** From an Act 7 upgrade the beam needs no bar to grip, so the rack
   also takes plates (cut to wire) and metal rods (cut to screws). It adds no yield and no speed.
 - **No new advancement.** The lumber mill has none either; the ponder scene and the ledger row carry it.
+
+## The diegetic sweep's moving parts (#1842, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One move per block, the one its use names.** The cauldron's pot tips over and rights itself when its rim is
+  taken; the vise's jaw closes on what is clamped; the night soil rises in the toilet's bowl; the storage jar's wax
+  cap sets over its mouth; the chemist's bench's retort hops as a batch starts. Nothing else on them moves.
+- **The pot is drawn by the cauldron's renderer.** A part that leaves its place can't stay in the chunk's model, so
+  the iron cauldron's chunk model is its legs and the clay one's is empty. Their items still show every box.
+- **Three blocks keep their own renderers.** The crucible (it sits into its fire and its melt rises), the clay
+  forming board (every voxel, each press and pinch tweened) and the gear rack (what hangs on it) already show
+  their state; a model made of parts would show less.

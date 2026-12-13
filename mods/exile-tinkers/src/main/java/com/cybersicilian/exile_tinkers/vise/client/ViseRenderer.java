@@ -19,16 +19,24 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
- * Draws what the vise holds: the clamped item lying in the jaws, along them, and a laid fitting resting on top of it
+ * Draws the vise's moving jaw and its screw (a part, {@link #JAW}: it closes on what is clamped, #1842; the model
+ * is tools/textures/works_sweep.py's) and what the vise holds: the clamped item lying in the jaws, along them, and a laid fitting resting on top of it
  * at the jaws' centre, smaller, until the hammer seats it.
  */
 public class ViseRenderer implements BlockEntityRenderer<ViseBlockEntity> {
+    /** The moving jaw as the vise faces north: it slides a texel and a half toward the fixed jaw to grip. */
+    public static final java.util.List<com.cybersicilian.exile_core.part.client.Moving> JAW = java.util.List.of(
+            com.cybersicilian.exile_core.part.client.Moving.of(ExileTinkers.MODID, "gunsmith_vise", "jaw", ViseBlockEntity.JAW,
+                    com.cybersicilian.exile_core.part.client.Moving.Drive.ease(6),
+                    com.cybersicilian.exile_core.part.client.Moving.Motion.slide(0, 0, -1.5F)));
+
     public ViseRenderer(BlockEntityRendererProvider.Context context) {
     }
 
     @Override
     public void render(ViseBlockEntity entity, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
+        com.cybersicilian.exile_core.part.client.PartRenderer.moving(entity, JAW, partialTick, pose, buffers, light);
         ItemStack clamped = entity.clamped();
         if (clamped.isEmpty() || entity.getLevel() == null) {
             return;
@@ -61,6 +69,14 @@ public class ViseRenderer implements BlockEntityRenderer<ViseBlockEntity> {
         @SubscribeEvent
         public static void register(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(Vise.VISE_ENTITY.get(), ViseRenderer::new);
+        }
+
+        /** The jaw's model is no block's own: it is loaded beside them. */
+        @SubscribeEvent
+        public static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event) {
+            for (com.cybersicilian.exile_core.part.client.Moving m : JAW) {
+                event.register(m.model());
+            }
         }
     }
 }
