@@ -36,7 +36,7 @@ Target: at most 5 gear materials per act: a climb of at most one material per ty
 | 4 | steel (head), ironwood (handle) | scorchsteel, froststeel, utherium, ichor slime | 6 (over) | obsidian (trim: the obsidian-faced shield's facing) |
 | 5 | cobalt (head), hepatizon (plate), skyroot (handle) | manyullyn, knightmetal, forgotten metal, queen's slime, fiery, dragon bone, dragon scale, sea serpent scale, gloamroot | 12 (over) | netherite (upgrade: the Tinkers netherite modifier, never a head or armour (C7)); nethersteel (not gear: cannon barrels); pyrium (not gear: the Echo of Tyros's proof) |
 | 6 | gravitite (head), resonarium (plate) | echo shard, gravewax, dreadvelvet, terrasteel, elementium, shadow silk, corrodent teeth | 9 (over) |  |
-| 7 | starsteel (head) | adamant | 2 | diamond (ingredient: adamant's) |
+| 7 | starsteel (head) | adamant, tithebone, drawsteel | 4 | diamond (ingredient: adamant's) |
 | 8 | enderite (head) | ender slime | 2 |  |
 | 9 | drill carbide (head) | Moonhorn, chiavellite | 3 | engine bronze (folded: into tungsten (C8)); gunmetal (folded: into nethersteel (C8)) |
 | 10 | nullium (head) | tensium, fulgurium, infinity | 4 |  |
@@ -149,11 +149,13 @@ Each live row of the role table and the cells that use it.
 | 6 | Sculk bone (Deeper and Darker) | gear | Explore 6 |
 | 6 | Shadow silk (Alex's Caves) | gear | Fight 6 |
 | 6 | Soul crystal (Deeper and Darker) | gear | Survive 6 |
+| 6 | Warden carapace | gear | Explore 6 |
 | 7 | Adamant | gear | Fight 7 |
 | 7 | Alumina | machine | Make 7 |
 | 7 | Certus quartz | magic | Magic 7 |
 | 7 | Chromatic compound | machine | Build 7 |
 | 7 | Chromium oxide | machine | Make 7 |
+| 7 | Drawsteel | gear | Fight 7 |
 | 7 | Energite | machine | Power 7 |
 | 7 | Fluix | machine | Store 7 |
 | 7 | Nickel | machine | Make 7 |
@@ -161,9 +163,11 @@ Each live row of the role table and the cells that use it.
 | 7 | Refined radiance, shadow steel | machine | Build 7 |
 | 7 | Silicon | machine | Make 7, Store 7 |
 | 7 | Starsteel | gear, magic | Fight 7 |
+| 7 | Tithebone | gear | Fight 7 |
 | 8 | Beryllium | machine | Power 8 |
 | 8 | Depleted uranium | machine | Power 8 |
 | 8 | Draconium | machine | Power 8 |
+| 8 | Dragon membrane | gear | Move 8 |
 | 8 | Duratium | machine | Make 8 |
 | 8 | Ender slime | gear | Fight 8 |
 | 8 | Enderite (outer-End ore) | gear | Fight 8 |

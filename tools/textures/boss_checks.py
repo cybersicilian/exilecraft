@@ -95,9 +95,10 @@ FIGHTS = {
     "mossback_engine": ["mossback/MossbackRig.java"], "thrummother": ["thrummother/ThrumRig.java"],
     # #2094: built fights whose model passes both checks. The others built since (Anu, the Dread Lich, Queen and Rider,
     # the Hundredcar, the Sapper Leviathan, the Crane Foreman, Kaplan) pass the parts check and join when their clips
-    # are clear of themselves; the Iron Harrier joins when its rebake with the talon and tail stumps is on main.
+    # are clear of themselves; the Iron Harrier joined with its rebake (talon and tail stumps, #3483).
     "ooze_regent": ["ooze/OozeRig.java", "ooze/OozeRegentEntity.java"],
     "concord_engine": ["concord/ConcordRig.java", "concord/ConcordEngineEntity.java"],
+    "iron_harrier": ["harrier/HarrierRig.java", "harrier/IronHarrierEntity.java"],
     "selenarch": ["selenarch/SelenarchRig.java", "selenarch/SelenarchEntity.java"],
 }
 # A projectile, an add or a summoned piece, not a boss with a body to break: only checked for collisions.
