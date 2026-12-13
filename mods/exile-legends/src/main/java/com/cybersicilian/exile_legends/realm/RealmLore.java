@@ -52,6 +52,8 @@ public final class RealmLore {
     /** Jev's questions per world: one per figure, the first figures in id order (the oldest houses' heads). */
     private static final int JEV_CALLS = 48;
     private static final Duration WAIT = Duration.ofSeconds(8);
+    /** How long one written sentence is waited for, and how long the whole fleshing may spend asking for them. */
+    private static final Duration WRITER_WAIT = Duration.ofMinutes(5), WRITER_RUN = Duration.ofMinutes(20);
 
     private RealmLore() {}
 
@@ -86,7 +88,11 @@ public final class RealmLore {
         Picks picks = Picks.judged(ExileServices.judge(), Picks.seeded(seed), JEV_CALLS, WAIT);
         CompletableFuture.supplyAsync(() -> {
             com.cybersicilian.exile_legends.delve.DelvePlans.keep(server, w, n, survey, spec, ages);   // every delve, kept with the world (#2344)
-            Fleshed f = Fleshing.run(w, seed, picks, namer, Fleshing.Writer.NONE);
+            // The writer's sentence for each story the Chronicle tells (#1656); off, it is Writer.NONE in effect.
+            Fleshing.Writer writer = com.cybersicilian.exile.rules.ai.WrittenFacts.writer(
+                    (sheet, brief, template) -> ExileServices.ai().write(sheet, brief, template),
+                    slot -> FactText.name(slot, n), WRITER_WAIT, WRITER_RUN, System::currentTimeMillis);
+            Fleshed f = Fleshing.run(w, seed, picks, namer, writer);
             return told(f, w, n, ages, survey);
         }).whenComplete((told, ex) -> {
             if (ex != null) ExileLegends.LOG.error("The world's story facts could not be made", ex);

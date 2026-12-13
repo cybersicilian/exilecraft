@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.ai;
 
 import com.cybersicilian.exile.rules.ai.Budget;
 import com.cybersicilian.exile.rules.ai.ClaimJudge;
+import com.cybersicilian.exile.rules.ai.JevClaims;
 import com.cybersicilian.exile.rules.ai.Scribe;
 import com.cybersicilian.exile.rules.ai.Sheet;
 import com.cybersicilian.exile.rules.ai.Writer;
@@ -10,7 +11,10 @@ import com.cybersicilian.exile_core.api.AiService;
 import com.cybersicilian.exile_core.api.ExileServices;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -23,9 +27,10 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * JevSetup registers ({@link #define}). The key is read from the server environment ({@code ANTHROPIC_API_KEY}) and
  * is never in config, logs, the pack or the repo.
  *
- * <p>The live writer and the claim judge are plugged in by their adapters ({@link #installWriter},
- * {@link #installJudge}): the Claude adapter and Jev's claim check are not in yet, so until they are the service is
- * off and every text is its template, with one info line in the log.
+ * <p>The claim judge is Jev ({@link JevClaims} over {@code ExileServices.judge()}, read on every call), unless
+ * {@link #installJudge} puts another in. The live writer is plugged in by its adapter ({@link #installWriter}): the
+ * Claude adapter is not in yet, so until it is the service is off and every text is its template, with one info line
+ * in the log. With a writer and no Jev key no piece passes the second pass, so every text is still its template.
  */
 public final class AiSetup {
     public static final String KEY_ENV = "ANTHROPIC_API_KEY";
@@ -41,7 +46,9 @@ public final class AiSetup {
     }
 
     private static volatile Function<Config, Writer> writers = c -> Writer.NONE;
-    private static volatile ClaimJudge claimJudge = ClaimJudge.NONE;
+    /** Jev's claim check over whichever judge is installed now. */
+    private static final ClaimJudge JEV = new JevClaims(ExileServices::judge);
+    private static volatile ClaimJudge claimJudge = JEV;
 
     private AiSetup() {}
 
@@ -70,9 +77,20 @@ public final class AiSetup {
         writers = factory == null ? c -> Writer.NONE : factory;
     }
 
-    /** Jev's claim check registers itself here; null means no piece passes the second pass. */
+    /** Another claim judge in Jev's place (a test's); null puts Jev's claim check back. */
     public static void installJudge(ClaimJudge judge) {
-        claimJudge = judge == null ? ClaimJudge.NONE : judge;
+        claimJudge = judge == null ? JEV : judge;
+    }
+
+    /**
+     * A sheet for a piece only this player reads: the same sheet with their character's dialogue tags on it
+     * (docs/exile-ai.md § fact sheet, #2121), so the writer may colour the text for a soldier or a mage as talk
+     * does. A piece everyone reads keeps its sheet untagged.
+     */
+    public static Sheet forPlayer(Sheet sheet, ServerPlayer player) {
+        List<String> tags = new ArrayList<>(com.cybersicilian.exile_core.character.CharacterTags.of(player));
+        java.util.Collections.sort(tags);   // sorted, so the request hashes the same every time
+        return new Sheet(sheet.kind(), sheet.names(), sheet.facts(), sheet.teller(), sheet.voice(), tags);
     }
 
     /** True when the server environment holds a writer key. */

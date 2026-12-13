@@ -15848,3 +15848,22 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **A hall's centre is found by its dais.** The heightmap answered the top of the keyhole, the tuning stone or the
   plinth's rod on a later visit, one or two blocks over the block the hall was built round.
 - Not compiled; GameTests written, not run.
+
+## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's
+  confidence; a judge that does not say answers at 0, which the 0.8 bar never passes. Jev's `min_confidence` config
+  does not apply to it (the fact check has its own bar), it is not cached (the world save keeps the decided text),
+  and each piece's check takes one call from Jev's daily budget.
+- **The first text the writer writes is the story facts' sentences** (site stories, minor figures, heirloom
+  epithets): they already have the slot, the template and the code check (#1658). Inner lives are not asked for,
+  since nothing reads their sentence. A sentence keeps its names as slots, so the writer is given the template and
+  what each slot stands for.
+- **Fleshing never waits on the writer for long.** It asks in the order Fleshing runs, stops at the first answer
+  that says off or out of budget, and stops after twenty minutes whatever happens; the rest keep their templates.
+  With the default 40 calls a day only the first few dozen stories of a world get written text. Raising
+  `calls_per_day` for a world's first day, or the Batch API, is the way to more.
+- **The Claude adapter is not built**, and no dependency was added: the design asks for the official `anthropic-java`
+  SDK jar-in-jar after checking its Kotlin, OkHttp and Jackson against the pack's jars, which are not on the cloud
+  machine. Until it is in, the service is off and every text is its template.
+- Not compiled; `JevClaimsTest` and `WrittenFactsTest` have not been run.

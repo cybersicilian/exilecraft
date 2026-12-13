@@ -72,7 +72,6 @@ public final class RealmBorders {
     }
 
     /** The arms of the realm holding a land, from its house's banner seed. */
-
     public static Optional<Arms> arms(MinecraftServer server, LandId land) {
         return RealmTrade.index(server).flatMap(ix -> ix.realmHouse(land).map(h -> Arms.of(ix.house(h).bannerSeed())));
     }
