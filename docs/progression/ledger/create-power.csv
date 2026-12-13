@@ -106,7 +106,7 @@ createdieselgenerators,createdieselgenerators:lighter*,Lighter,item,-,Cut: a sec
 createdieselgenerators,createdieselgenerators:hammer,Hammer,item,-,Cut: hand sheets are the forge's hand tier,,,,cut,datapack,"exile:forge (hand tier), create:mechanical_press",
 createdieselgenerators,createdieselgenerators:wire_cutters*,Wire Cutters,item,-,Cut: wires are rolled,,,,cut,datapack,createaddition:rolling_mill,
 createdieselgenerators,createdieselgenerators:mold*,Molds,item,-,Cut: compression molding repeats vanilla and Create recipes,,,,cut,datapack,create:mechanical_press,
-createdieselgenerators,createdieselgenerators:sheet_metal_panel,Sheet Metal Panel,block,1,Four iron plates (molding cut),exile:workbench,construction,5,recipe,datapack,,New crafting recipe in place of compression molding
+createdieselgenerators,createdieselgenerators:sheet_metal_panel,Sheet Metal Panel,block,1,Two iron plates riveted with two iron nuggets (molding cut),exile:workbench,construction,5,recipe,datapack,,New crafting recipe in place of compression molding
 createdieselgenerators,createdieselgenerators:wood_chip,Wood Chip,item,1,Crushed wooden things,create:crushing_wheel,logging,5,keep,none,,c:dusts/wood: sawdust. Fuel table: 0.2 MJ
 createdieselgenerators,createdieselgenerators:chip_wood_*,"Chip wood block, slab, stairs, beam",block,1,Wood chips,exile:workbench,construction,5,keep,none,,Particleboard decor; in minecraft:planks (decor family: Every Compat completes the set if wanted)
 createdieselgenerators,createdieselgenerators:andesite_girder*,"Andesite Girder, encased shaft, strut",block,0,Andesite alloy,exile:workbench,construction,1,keep,none,,Logical completion of Create's metal girder in andesite

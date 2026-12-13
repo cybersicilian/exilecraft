@@ -1,0 +1,22 @@
+{
+  "_comment": "#2231: replaces minecraft:mossy_red_bricks_from_moss_block, which took the same items as another mod's recipe. Now bricks and moss carpet: bricks with a moss block or vine stay Immersive Weathering's mossy bricks.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdeco"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bricks"
+    },
+    {
+      "item": "minecraft:moss_carpet"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createdeco:mossy_red_bricks"
+  }
+}

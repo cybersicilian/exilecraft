@@ -7433,6 +7433,31 @@ falls to applied) and finds the clashes. By default:
    logs are the grapevine stem), Farm & Charm's cooked beef from minced beef (it cooks to the patty), vanilla's red
    dye from a rose bush (it gives Candlelight's roses). Replacements are `exile_core:dedupe/<ns>/<path>` recipes,
    the originals in `duplicates.json`'s `remove`.
+7. **#2231, second pass (2026-12-13): the last 42 settled, `known_conflicts` empty.** Rule of thumb: the recipe a
+   family shares keeps its shape (Create Deco's 2×2 sheet metals, Macaw's shutters from three trapdoors, Let's Do's
+   slab-top cabinets, Meadow's slab tables, our olla's seven terracotta), and the odd one out moves. Reshaped: the
+   Oritech tech door takes a motor and the TFMG heavy plated door steel plates (six steel ingots stay the Alloyed
+   door); Alpine Whispers' cabinet a planks top; the polished sourcestone button a smooth sourcestone slab; Macaw's
+   large pumpkin carved pumpkins; the light blue butterfly origami and the furniture blueprints two paper (blueprints
+   with blue dye; paper and light blue dye stay Create's schematic); Macaw's bell wall deco a gold nugget; CBC's big
+   cartridge sheet three brass sheets in a row; Create Deco's industrial iron door a rivet (nugget) and its bars
+   overlay two columns of sheets (our cast iron door and trapdoor keep theirs); Display Delight's food plate a slab
+   on a stick; Dusty's corrugated button one sheet and its corrugated sheet three plates in a ridge; Candlelight's
+   note paper two paper and its table sign a stick spine; Kaleidoscope's recipe card two paper and an ink sac;
+   FramedBlocks' sliced sloped pieces the slab or panel *over* the half slope (its framing saw is cut, so both
+   shapes need the grid); Let's Do's wooden planter a deeper box (the flower box is worldgen's); Create Connected's
+   crank wheels add andesite alloy (G&N's cog cranks keep hand crank and cog); G&N's tiny cogwheel a wooden button;
+   Goety's snowy dirt a snow layer on dirt; Handcrafted's thick pot a full ring; Hearth & Timber's pine railing
+   pine planks; Create Deco's mossy red bricks moss carpet; Blooming Nature's sand two sand; the sidewalk smooth
+   stone around an iron nugget; Macaw's bamboo shutter bamboo trapdoors; Macaw's laying hay bale two hay bales;
+   the ancient dripstone block pointed dripstone; Vinery's cherry shelf slabs above and below; the diesel sheet
+   metal panel two plates riveted with nuggets; the incendiary tip a fire charge (gunpowder stays the Desperado).
+   Cut: Create Deco's furnace-cracked red bricks (its blast furnace recipe stays; the furnace cracks Immersive
+   Weathering's), its mossy red bricks from vine, and our Quark vertical oak planks override (Chipped's carpenter's
+   table makes them, as every other wood). Recipes a generator writes are replaced through `dedupe/` too, so a
+   regen cannot bring the clash back; the Ars Additions generator no longer keeps the button it replaced.
+   Two pairs do one job and are worth a merge later: Create Connected's crank wheels and G&N's cog cranks, and
+   Create Deco's mossy/cracked red bricks and Immersive Weathering's.
 
 ## MineTorio's map screen folds into the atlas (2026-12-04)
 

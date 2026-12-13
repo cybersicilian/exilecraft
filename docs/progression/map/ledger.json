@@ -4434,7 +4434,7 @@
 ["create-power","createdieselgenerators:hammer","Hammer","item",null,"Cut: hand sheets are the forge's hand tier","cut","","","","exile:forge (hand tier), create:mechanical_press"],
 ["create-power","createdieselgenerators:wire_cutters*","Wire Cutters","item",null,"Cut: wires are rolled","cut","","","","createaddition:rolling_mill"],
 ["create-power","createdieselgenerators:mold*","Molds","item",null,"Cut: compression molding repeats vanilla and Create recipes","cut","","","","create:mechanical_press"],
-["create-power","createdieselgenerators:sheet_metal_panel","Sheet Metal Panel","block",1,"Four iron plates (molding cut)","recipe","construction","5","exile:workbench",""],
+["create-power","createdieselgenerators:sheet_metal_panel","Sheet Metal Panel","block",1,"Two iron plates riveted with two iron nuggets (molding cut)","recipe","construction","5","exile:workbench",""],
 ["create-power","createdieselgenerators:wood_chip","Wood Chip","item",1,"Crushed wooden things","keep","logging","5","create:crushing_wheel",""],
 ["create-power","createdieselgenerators:chip_wood_*","Chip wood block, slab, stairs, beam","block",1,"Wood chips","keep","construction","5","exile:workbench",""],
 ["create-power","createdieselgenerators:andesite_girder*","Andesite Girder, encased shaft, strut","block",0,"Andesite alloy","keep","construction","1","exile:workbench",""],
