@@ -38,6 +38,13 @@ final class SceneTable extends SimpleJsonResourceReloadListener {
         scenes = Map.copyOf(out);
     }
 
+    /** Adds or replaces one scene until the next reload: a GameTest's own scene, without a file in the pack. */
+    void define(ResourceLocation id, JsonElement json) {
+        Map<ResourceLocation, Entry> out = new HashMap<>(scenes);
+        out.put(id, new Entry(json.toString(), SceneSpec.parse(json.getAsJsonObject())));
+        scenes = Map.copyOf(out);
+    }
+
     Entry get(ResourceLocation id) { return scenes.get(id); }
 
     Set<ResourceLocation> ids() { return scenes.keySet(); }

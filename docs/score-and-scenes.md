@@ -354,7 +354,8 @@ anchor's frame: x right, y up, z forward along the anchor's facing.
 |---|---|
 | `length` | ticks |
 | `letterbox` | `{"in": ticks, "out": ticks, "style": "thin"}`, or `false` for none; `"style": "intro"` is a boss's reveal (thick bars, the card stamped in) |
-| `skippable` | default true; hold Sneak for 1 s to skip your own view |
+| `audience` | who it plays to when the caller asks the file (`Scenes.audience`, the six-argument `Scenes.play`): `"self"` (default, the one player it is about), `{"radius": blocks}` (everyone alive within that of the anchor), or `"arena"` (everyone the caller's boundary accepts; `{"radius": blocks, "arena": true}` sets how far it reaches when the caller bounds none, 64 by default). Anything but `self` is a group scene |
+| `skippable` | default true; hold Sneak for 1 s to skip your own view. The client tells the server; a group stays held while anyone still watches, and once every viewer has skipped the scene ends there (its remaining `event` cues happen at once, its remaining `say` lines are dropped, `onEnd` runs) |
 | `clip` | default true: the camera stops short of blocks between it and the anchor's eye |
 | `needs_sky` | wait (up to a minute) until the player can see the sky before playing |
 | `seen` | ticks a player sees once they've seen it whole (0 = nothing; omit = always whole) |
@@ -362,13 +363,22 @@ anchor's frame: x right, y up, z forward along the anchor's facing.
 | `black`, `frost` | ramps `{"t", "from", "to", "length"}`, 0 to 1 |
 | `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "under": "<lang key>", "length"}` (each viewer's client); `{"t", "say": "<lang key>"}` (the entity the anchor follows says it in a world bubble; nothing without one) or `{"t", "event": "<ns:id>"}` (a world event, done by the handler registered with `Scenes.on`): these two run on the server once per playing, for everyone near, inside the longest view |
 
-Calls: `Scenes.play(id, anchor, players, onEnd)` plays now; the whole audience is held as a group until the
+Calls: `Scenes.play(id, anchor, level, self, arena, onEnd)` plays now to the audience the file names (`arena` is
+the caller's boundary, a `Predicate<ServerPlayer>`; `self` the player it is about; either may be null), and
+`Scenes.play(id, anchor, players, onEnd)` to the players a caller already has; the whole audience is held as a group until the
 longest view ends (no damage, no new hunters), even one who skipped or saw only the short form, and `onEnd` runs
 then (it may start another scene). `Scenes.playWhenSafe(player, id, anchorFn, started)` waits for a safe moment
 (on the ground, nothing open, nothing hunting them) and gives up after a minute. `Scenes.on(eventId, handler)`
 registers what an `"event"` cue does. Seen scenes stand in the Ledger's Library (kind Scenes, named by their first
 card); "Watch again" closes the Ledger and plays the scene whole at the player through the safe wait
 (`Scenes.replay`), keeping their seen record and without its lines or events happening again. `/exile scene play|forget|list` (operators) films and tunes them.
+
+The scene runs on the server's clock. The play packet carries the level's game time at the scene's first tick; a
+group scene's client that starts late (a slow packet, a loading screen) joins it that far in, without the one-off
+sounds it missed, and plays nothing if it is over; a viewer who logs back in mid-scene is held again and sent it. A
+personal scene still starts from its top once its terrain is built. `scene/SceneGameTest` covers the hold, the
+skip, an ending that starts another scene, the audience from the file and the one-minute safe wait (#1255;
+written 2026-12-13, not compiled or run).
 
 **Built (#1257, 2026-12-10; written, not yet compiled or seen in a dev world):**
 
