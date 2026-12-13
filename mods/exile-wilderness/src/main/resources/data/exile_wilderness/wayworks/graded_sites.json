@@ -4,17 +4,20 @@
     {
       "set": "exile_command:settlement_steadings",
       "flat": 28,
-      "blend": 24
+      "blend": 24,
+      "town": "steading"
     },
     {
       "set": "exile_command:settlement_hamlets",
       "flat": 72,
-      "blend": 32
+      "blend": 32,
+      "town": "hamlet"
     },
     {
       "set": "exile_command:settlement_hubs",
       "flat": 96,
-      "blend": 40
+      "blend": 40,
+      "town": "hub"
     },
     {
       "set": "nova_structures:villages_birch",

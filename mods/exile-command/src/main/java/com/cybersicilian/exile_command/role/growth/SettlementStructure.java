@@ -47,10 +47,6 @@ public final class SettlementStructure extends Structure implements com.cybersic
             Codec.BOOL.optionalFieldOf("wayworks", false).forGetter(s -> s.wayworks)
     ).apply(i, SettlementStructure::new));
 
-    /** The building traditions Wayworks compiled a town of each size in (wayworks_town/<size>/<tradition>). */
-    static final String[] TRADITIONS = {"crown", "hearth", "forge", "root", "tide", "watch", "warren", "cinder", "sun",
-            "hollow", "fen", "fell", "light"};
-
     /** A layer with a roof of its own keeps this much of the world's top whole: its bedrock roof (#2662). */
     static final int CEILING = 8;
 
@@ -60,6 +56,8 @@ public final class SettlementStructure extends Structure implements com.cybersic
     final Settlements.Site site;
     final CavernSite.Settings cavern;
     final SurfaceSite.Settings surface;
+    /** How long a start waits for the host's Wayworks helper before it takes the library's town. */
+    static final long WAIT_MILLIS = Long.getLong("exile.wayworks.wait", 15_000L);
     /** A whole Wayworks town on ground Wayworks levelled (#3488), in place of the planned town where it did. */
     final boolean wayworks;
 
@@ -180,10 +178,12 @@ public final class SettlementStructure extends Structure implements com.cybersic
      * cell, from the seed), turned at random.
      */
     private Optional<GenerationStub> wayworksTown(GenerationContext ctx, int x, int z, int floor) {
-        long region = ctx.seed() ^ (x >> 9) * 0x9E3779B97F4A7C15L ^ (z >> 9) * 0xC2B2AE3D27D4EB4FL;
-        region ^= region >>> 31;
-        String tradition = TRADITIONS[(int) Math.floorMod(region * 0xBF58476D1CE4E5B9L >>> 33, (long) TRADITIONS.length)];
-        var id = WayworksTownPiece.template(size, tradition);
+        String tradition = com.cybersicilian.exile_core.world.gen.WayworksTowns.tradition(ctx.seed(), x, z);
+        // Planned for this start by the host's Wayworks helper when it has one (usually already, from the prefetch
+        // around players); else the compiled library's town of this size and tradition.
+        long townSeed = com.cybersicilian.exile_core.world.gen.WayworksTowns.seed(ctx.seed(), x >> 4, z >> 4);
+        var id = com.cybersicilian.exile_core.world.gen.WayworksTowns.town(size.getSerializedName(), tradition, townSeed, WAIT_MILLIS)
+                .orElse(WayworksTownPiece.template(size, tradition));
         var templates = ctx.structureTemplateManager();
         var template = templates.get(id).orElse(null);
         if (template == null) return Optional.empty();

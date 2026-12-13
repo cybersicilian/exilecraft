@@ -72,6 +72,11 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
         this.gradedSites = gradedSites;
     }
 
+    /** This world's graded sites, or null. */
+    static SitePads pads(ChunkGenerator generator) {
+        return generator instanceof WayworksGenerator w ? w.pads : null;
+    }
+
     /** Whether the start whose chunk middle is block x, z stands on a pad this world levelled for it (#3488). */
     public static boolean graded(ChunkGenerator generator, int x, int z) {
         return generator instanceof WayworksGenerator w && w.pads != null && w.pads.graded(x, z);

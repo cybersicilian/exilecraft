@@ -42,7 +42,7 @@ public final class SitePads {
     private static final String DATA = "/data/exile_wilderness/wayworks/graded_sites.json";
 
     /** One graded set: its placement, its structures' quick word, its pad's flat radius and blend, in blocks. */
-    private record Graded(RandomSpreadStructurePlacement placement, List<QuickSite> quick, int flat, int blend) {
+    private record Graded(RandomSpreadStructurePlacement placement, List<QuickSite> quick, int flat, int blend, String town) {
         int reach() {
             return flat + blend;
         }
@@ -51,13 +51,23 @@ public final class SitePads {
     /** A start's pad. Its level is read from the land the first time a column near it asks. */
     static final class Pad {
         final int x, z, flat, blend;
+        /** The Wayworks town size laid on it ({@code graded_sites.json}'s town), or null. */
+        @Nullable
+        final String town;
         private volatile double offset = Double.NaN;
 
-        Pad(int x, int z, int flat, int blend) {
+        Pad(int x, int z, int flat, int blend, @Nullable String town) {
             this.x = x;
             this.z = z;
             this.flat = flat;
             this.blend = blend;
+            this.town = town;
+        }
+
+        /** False only once its level is known to be off the land (under the shore, over the peaks). */
+        boolean mayLevel() {
+            double o = offset;
+            return Double.isNaN(o) || levelled(o);
         }
 
         double offset(DoubleBinaryOperator land) {
@@ -103,7 +113,8 @@ public final class SitePads {
             for (StructureSet.StructureSelectionEntry entry : set.structures()) {
                 if (entry.structure().value() instanceof QuickSite q) quick.add(q);
             }
-            sets.add(new Graded(spread, quick, o.get("flat").getAsInt(), o.get("blend").getAsInt()));
+            sets.add(new Graded(spread, quick, o.get("flat").getAsInt(), o.get("blend").getAsInt(),
+                    o.has("town") ? o.get("town").getAsString() : null));
         }
         if (sets.isEmpty()) return null;
         ExileWilderness.LOGGER.info("Wayworks levels the ground for {} structure sets before they generate", sets.size());
@@ -150,6 +161,19 @@ public final class SitePads {
         return !Double.isNaN(o) && p.levelled(o);
     }
 
+    /** The pads within {@code radius} blocks of x, z that carry a Wayworks town, each once. */
+    List<Pad> towns(int x, int z, int radius) {
+        java.util.Set<Pad> out = new java.util.LinkedHashSet<>();
+        for (int cx = (x - radius) >> CELL_BITS; cx <= (x + radius) >> CELL_BITS; cx++) {
+            for (int cz = (z - radius) >> CELL_BITS; cz <= (z + radius) >> CELL_BITS; cz++) {
+                for (Pad p : near(cx << CELL_BITS, cz << CELL_BITS)) {
+                    if (p.town != null && p.mayLevel() && Math.hypot(p.x - x, p.z - z) <= radius) out.add(p);
+                }
+            }
+        }
+        return new ArrayList<>(out);
+    }
+
     private static double ease(double t) {
         t = Math.clamp(t, 0.0, 1.0);
         return t * t * (3 - 2 * t);
@@ -178,7 +202,7 @@ public final class SitePads {
                     int px = c.getMiddleBlockX(), pz = c.getMiddleBlockZ();
                     if (px + r < bx0 || px - r >= bx1 || pz + r < bz0 || pz - r >= bz1) continue;
                     if (!stands(g, px, pz) || !g.placement().isStructureChunk(state, c.x, c.z)) continue;
-                    out.add(pads.computeIfAbsent(c.toLong(), k -> new Pad(px, pz, g.flat(), g.blend())));
+                    out.add(pads.computeIfAbsent(c.toLong(), k -> new Pad(px, pz, g.flat(), g.blend(), g.town())));
                 }
             }
         }
