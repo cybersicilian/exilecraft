@@ -14940,7 +14940,9 @@ open, the code takes these readings:
   ghost of the dais (`Cue.want` needs a shape we have not drawn).
 - **A second mixin turns off vanilla's arrow armour** (`WitherBoss.isPowered`, server side) while the layer runs, so
   the cracked cage is a weak point for range all phase two, as planned. The shimmer the client draws stays.
-- **A wipe loses the skulls:** the court empty for 600 ticks discards the Wither; the frame is raised again.
+- **Overruled by Ian, 2026-12-13 (#3485): a wipe returns the Wither to the dais; see "Ian's overrules of
+  2026-12-13: bosses and their drops".** The default was: a wipe loses the skulls: the court empty for 600 ticks
+  discards the Wither; the frame is raised again.
 - **Phase one's plain ash volley is the Wither's own skulls** (vanilla's, as W:R tunes them). The layer fires its own
   ash skulls only in the Collection, the leading volley and from Dissonant's severed heads.
 - **The severed heads are `LayerShot` bodies** shot down in eight hits each, not mobs with 6% of its health.
@@ -16312,6 +16314,13 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   kept dry; a Tyrant called anywhere else (the command) fights on a dry wheel, where Live Water finds nothing.
 - **The Grounding band is four Fulgurium ingots and a chain** (#3453), not two: twice the Fulgurium, and five inputs
   means the Tinker's Anvil, not the station. Still one upgrade slot, one level.
+- **A Tithe Court wipe returns the Wither to the dais** (#2293); the court stays a standalone Nether structure, as
+  built. With the court empty for 600 ticks, `WitherTithe.emptied` no longer discards it: brands, placed blocks,
+  furrow fires and grates go, the posts relight, and the Wither hangs over the dais at full health in a new
+  `RESTING` state (no AI, no bar, no damage taken). Agent defaults inside the answer: it wakes when a living player
+  stands inside the court's walls, with vanilla's own charge-up and blast, and the fight starts again from phase
+  one; a second empty spell changes nothing; it never despawns while resting (it is persistent, as any Wither).
+  It still stays out of `#exile_core:boss_fights` (#2078's respawn waits), which is unchanged.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 
