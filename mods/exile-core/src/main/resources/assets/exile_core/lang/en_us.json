@@ -11039,5 +11039,6 @@
   "item.exile_core.cast_iron_rod": "Cast Iron Rod",
   "item.exile_core.cast_iron_wire": "Cast Iron Wire",
   "item.exile_core.cast_iron_gear": "Cast Iron Gear",
+  "exile_core.shard_bath.doped": "Doped with %s: tuned to %s",
   "block.exile_core.find_spread": "Laid-Out Goods"
 }

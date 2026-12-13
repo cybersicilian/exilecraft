@@ -558,7 +558,7 @@
    "act": 1,
    "label": "1 Tolling Ring",
    "School opens": "evocation, lightning",
-   "Foci (Magic tab)": "Spark wand (lightning), Gale staff (evocation)",
+   "Foci (Magic tab)": "Spark wand (lightning), Gale staff (evocation); Starglass, tuned by the shard bath",
    "Tome and ink": "Common ink",
    "Summoning": "Clockwork finch",
    "Accessory": "Grounding band",
@@ -568,7 +568,7 @@
    "act": 2,
    "label": "2 Splinter Matriarch",
    "School opens": "ice, nature, holy",
-   "Foci (Magic tab)": "Frost needle (ice), Rainleaf staff",
+   "Foci (Magic tab)": "Frost needle (ice), Rainleaf staff; Shardglass, tuned by the shard bath",
    "Tome and ink": "Field tome (3 pages); uncommon ink (silver)",
    "Summoning": "Brass hound",
    "Accessory": "Focus lens",
@@ -1670,9 +1670,17 @@
    "material": "Gravewax (Dread Lich)",
    "act": 6,
    "acts": "6",
-   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`)",
+   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`); the trait is `exile_tinkers:hush` and the item `exile_frontier:gravewax`, its Tinkers parts wait on the part-sprite generator",
    "where": "gear",
-   "status": "designed (#2536)"
+   "status": "trait built (#3201, not compiled)"
+  },
+  {
+   "material": "Gloamroot (the Mother)",
+   "act": 5,
+   "acts": "5",
+   "role": "Taproot: a foe it strikes is held to the ground for 2 seconds (it cannot jump, fly, climb or be knocked away; it can still walk and strike). Not Ironwood's Deciduous, the Heavy prefab's Immovable (which holds you) or Gravewax's Hush; nothing else pins a foe. The Mother's drop (`docs/bosses/31-mother.md`): head, handle and binding, tier 3, trait `exile_tinkers:taproot`",
+   "where": "gear",
+   "status": "built (#3161, not compiled)"
   },
   {
    "material": "Dreadvelvet (Dread Queen)",
@@ -14102,6 +14110,11 @@
      "what": "any Tinkers tool as its tool upgrade, materials and modifiers kept (exile_core:turtle_tools)"
     },
     {
+     "to": "terramity:side_bosses",
+     "via": "material",
+     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic) and a focus crystal of the Guardian's Eye (Unstable, blood)"
+    },
+    {
      "to": "exile_tinkers:bridge",
      "via": "hook",
      "what": "Tinkers tools"
@@ -14457,7 +14470,7 @@
     {
      "from": "terramity:places",
      "via": "place",
-     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone, lamps and one-way stones only from its structures until #668 gives them recipes",
+     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone from the Moondrill Cannon; the lamps, the chthonic crystal block and the one-way stones from its structures or the stump (#3264)",
      "known": true,
      "optional": false
     }
@@ -19681,7 +19694,12 @@
     {
      "to": "terramity:blocks",
      "via": "place",
-     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone, lamps and one-way stones only from its structures until #668 gives them recipes"
+     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone from the Moondrill Cannon; the lamps, the chthonic crystal block and the one-way stones from its structures or the stump (#3264)"
+    },
+    {
+     "to": "terramity:side_bosses",
+     "via": "place",
+     "what": "the Court of Gnomes and the Trial Spire"
     }
    ]
   },
@@ -24439,6 +24457,34 @@
      "what": "a storage bus reads a drawer wall into the network"
     }
    ]
+  },
+  {
+   "id": "terramity:side_bosses",
+   "family": "decor",
+   "mod": "terramity",
+   "modName": "Terramity (our trimmed port)",
+   "name": "Gob at the Court of Gnomes and the Trial Guardian in the Trial Spire",
+   "pillar": "fight",
+   "act": 3,
+   "role": "Two optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Each drops coins and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "terramity:places",
+     "via": "place",
+     "what": "the Court of Gnomes and the Trial Spire",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "tconstruct:tools",
+     "via": "material",
+     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic) and a focus crystal of the Guardian's Eye (Unstable, blood)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "yungsextras:wells",
@@ -33395,20 +33441,20 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 529,
-   "links": 1815,
+   "subsystems": 530,
+   "links": 1817,
    "mods": 265
   },
   "ledger": {
-   "rows": 26609,
+   "rows": 26701,
    "byChange": {
-    "keep": 13512,
-    "loot": 532,
-    "cut": 5586,
-    "hide": 2642,
+    "keep": 13587,
+    "loot": 534,
+    "cut": 5587,
+    "hide": 2647,
     "merge": 1235,
     "retag": 52,
-    "recipe": 1741,
+    "recipe": 1750,
     "config": 100,
     "gate": 924,
     "hook": 97,
@@ -33416,7 +33462,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2721,
+     "keep": 2739,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33431,7 +33477,7 @@
     "2": {
      "loot": 70,
      "merge": 108,
-     "keep": 1354,
+     "keep": 1360,
      "hook": 7,
      "worldgen": 25,
      "recipe": 127,
@@ -33444,8 +33490,8 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1135,
-     "recipe": 211,
+     "keep": 1136,
+     "recipe": 214,
      "worldgen": 17,
      "cut": 5,
      "hide": 105,
@@ -33455,8 +33501,8 @@
      "retag": 1
     },
     "5": {
-     "loot": 83,
-     "keep": 881,
+     "loot": 84,
+     "keep": 884,
      "hide": 184,
      "retag": 3,
      "recipe": 92,
@@ -33469,10 +33515,10 @@
     },
     "8": {
      "loot": 25,
-     "keep": 716,
+     "keep": 719,
      "recipe": 55,
      "gate": 162,
-     "hide": 157,
+     "hide": 158,
      "worldgen": 25,
      "hook": 8,
      "config": 6,
@@ -33481,11 +33527,11 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5523
+     "cut": 5524
     },
     "0": {
-     "hide": 1160,
-     "keep": 4047,
+     "hide": 1161,
+     "keep": 4048,
      "merge": 477,
      "loot": 53,
      "config": 31,
@@ -33499,10 +33545,10 @@
     "3": {
      "keep": 1314,
      "merge": 72,
-     "recipe": 179,
+     "recipe": 183,
      "gate": 116,
      "hide": 249,
-     "loot": 39,
+     "loot": 40,
      "worldgen": 22,
      "hook": 15,
      "cut": 3,
@@ -33510,10 +33556,10 @@
      "retag": 10
     },
     "6": {
-     "keep": 434,
+     "keep": 450,
      "retag": 1,
      "loot": 31,
-     "recipe": 45,
+     "recipe": 46,
      "gate": 26,
      "worldgen": 7,
      "cut": 1,
@@ -33523,9 +33569,9 @@
      "config": 1
     },
     "7": {
-     "keep": 494,
+     "keep": 497,
      "loot": 35,
-     "hide": 136,
+     "hide": 137,
      "recipe": 99,
      "worldgen": 5,
      "hook": 4,
@@ -33537,7 +33583,7 @@
     },
     "9": {
      "hook": 14,
-     "keep": 284,
+     "keep": 307,
      "recipe": 52,
      "hide": 79,
      "gate": 167,
@@ -33547,13 +33593,13 @@
      "cut": 5
     },
     "10": {
-     "keep": 132,
+     "keep": 133,
      "hook": 18,
+     "recipe": 22,
+     "hide": 21,
      "loot": 1,
      "gate": 59,
-     "recipe": 21,
      "config": 2,
-     "hide": 19,
      "merge": 1
     }
    },
@@ -33604,17 +33650,17 @@
      "8": 4
     },
     "bosses": {
-     "5": 123,
-     "0": 122,
-     "3": 121,
+     "5": 127,
+     "0": 123,
+     "3": 122,
      "1": 121,
-     "6": 14,
+     "6": 31,
      "4": 55,
-     "8": 45,
+     "8": 49,
      "2": 88,
-     "7": 25,
-     "9": 24,
-     "10": 38
+     "7": 29,
+     "9": 47,
+     "10": 42
     },
     "botania": {
      "3": 83,
@@ -33665,7 +33711,7 @@
      "7": 17
     },
     "decor": {
-     "0": 1116,
+     "0": 1117,
      "1": 990,
      "2": 35,
      "4": 258,
@@ -33763,13 +33809,13 @@
      "5": 6
     },
     "gear": {
-     "1": 325,
+     "1": 326,
      "0": 339,
-     "4": 166,
+     "4": 167,
      "8": 99,
      "6": 58,
      "5": 109,
-     "2": 107,
+     "2": 106,
      "3": 118,
      "10": 22,
      "7": 50,
@@ -33850,14 +33896,14 @@
     },
     "materials": {
      "0": 54,
-     "3": 44,
+     "3": 48,
      "9": 55,
      "7": 65,
      "8": 42,
-     "1": 133,
+     "1": 150,
      "5": 52,
-     "2": 54,
-     "4": 41,
+     "2": 61,
+     "4": 44,
      "6": 7,
      "10": 5
     },

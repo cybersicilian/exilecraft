@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_tinkers:chiavellite",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:sappers_jaw",
       "required": false
     },
@@ -14,10 +18,6 @@
     },
     {
       "id": "exile_tinkers:concord_bronze",
-      "required": false
-    },
-    {
-      "id": "exile_tinkers:chiavellite",
       "required": false
     }
   ]
