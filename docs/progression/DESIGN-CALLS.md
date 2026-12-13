@@ -13602,3 +13602,18 @@ docs/warfare.md's table:
   - `grain`: Wheat porridge = `accdelight:pewen_porridge`; Barley/Rice `straw` = `farmersdelight:straw`, barley porridge = `farm_and_charm:barley_soup`, rice bread/porridge = `kaleidoscope_cookery:sticky_rice_cake` / `pamhc2foodextended:ricepuddingitem`; merged redundant raw grain flour/dough/barley bread back to `create:wheat_flour`, `create:dough`, and `minecraft:bread` (Rules 1, 2, 11).
   - `milk`: Standardized kept `farm_and_charm:butter`, `pamhc2foodcore:creamitem`, and `expandeddelight:cheese_wheel` across cow/goat/sheep/buffalo alongside `expandeddelight:goat_cheese_wheel` (Rules 1, 11).
   - `magic_school.blood`: Proved `wand` and `staff` from `exile_tinkers/tinkering/materials/stats/dead_kings_bone.json` (Dead King's Bone, Act 5, alongside Starheart, Act 10), leaving Act 2 shard-bath tuning on `#1123` and sentries on `#3398`.
+
+## Cut gear ideas carried to Tinkers: each built or declined (#623, 2026-12-13; agent defaults, Ian may overrule)
+
+The weave pass's list of Tinkers material and modifier candidates is ruled item by item in
+`docs/progression/families/gear.md` § "Cut gear ideas from the weave pass". In short:
+
+- **No new Tinkers material.** Heavyweight (Wrecking), shadow silk (Shrouded), corrodent teeth (Burrowing), the hazmat
+  set (Lead Lining), the Spectralibur ability, kinetic cores (Reflecting) and the two gun hats were built already.
+- **Three drops that had no use get one from a system we have**, as data: tough hide counts as rawhide for a binding;
+  the Gum Worm's sweet tooth is a tooth for Sharpness, worth three; eight iron ingots round the Magnetron's Heart of
+  Iron make eight magnets (the Act 3 magnet of Ian's 2026-12-12 call, without a neodymium ingot each).
+- **Declined:** neodymium as a material (nickel owns magnets, #1386), tectonic shard, heavy bone, telecore, pure
+  darkness, werefang for Quick Charge, and all seven Dungeons and Taverns player enchantments.
+
+Not compiled; the three recipes have not been seen at the part builder, the Tinker Station or the workbench.
