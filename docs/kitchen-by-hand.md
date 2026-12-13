@@ -34,6 +34,7 @@ of appliances you can see and use.
 | Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579. Spice mix used on it rubs the meat or sausage it holds: smoked, it comes out spiced (`food/Spicing`, #1402) |
 | Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
 | Stew, soup, pot dishes | Farmer's Delight cooking pot | Farmer's Delight | Menu: goes in-world by the vessel rule |
+| Fry and grill | Farmer's Delight skillet (placed) and stove top | Farmer's Delight | In-world already. What they cook is stamped, keeps the raw item's loads and pays Cooking to the last player who used the block (`SkilletDishMixin`, `FarmersStoveDishMixin`, `SurfaceWork.beginHot`, #3327; not compiled or played yet). The skillet held in the hand is not hooked |
 | Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | By hand, no menus (#498, #2561) |
 | Keep cold | Ice box, then cold room | **Core gap** | #84 |
 
