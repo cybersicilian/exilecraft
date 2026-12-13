@@ -2,7 +2,6 @@ package net.saksolm.monsterexpansion.event;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -171,7 +170,9 @@ public class ForgeClientEvents {
                   Entity targetEntity = getTargetedEntity(mc.player, 200.0);
                   if (targetEntity != null && targetEntity != mc.player && targetEntity != arborix) {
                      ModNetwork.sendToServer(new ArborixAutoPilotPacket(targetEntity.getId()));
-                     mc.player.displayClientMessage(Component.literal("§cEngaging Battle Mode: " + targetEntity.getName().getString()), true);
+                     // The target takes a burst of strike sparks and the rider hears the lock: no action-bar line.
+                     mc.particleEngine.createTrackingEmitter(targetEntity, net.minecraft.core.particles.ParticleTypes.CRIT);
+                     mc.player.playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value(), 1.0F, 0.6F);
                      event.setCanceled(true);
                   } else {
                      BlockPos targetPos = performRaycast(mc.player, 200.0);
