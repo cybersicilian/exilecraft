@@ -9203,6 +9203,7 @@
 ["fauna","exile_legends:rhev_boul","Rhev Boul","mob",1,"Behind his counter in the Emporium","keep","","","",""],
 ["fauna","mob:exile_frontier:gale_rider","Gale-rider","mob",5,"Thunderstorms near floating ground (over minor islands or from y 150 in the overworld, under Welkin thunderheads); Storm Night, the Act 5 invasion after the Gale Orrery; level band 360-450; the ziggurat: the Storm Court from floor 13 (Act 7)","keep","","","",""],
 ["fauna","mob:exile_frontier:sand_swimmer","Sand-swimmer","mob",3,"Loose sand in deserts, the Scintillant Sands and the Stormglass Erg; a sandstorm lets every spawn roll through (clear air one in three); level band 200-280","keep","","","",""],
+["fauna","mob:exile_frontier:surveyor","The Surveyor","mob",9,"The Moon's Highlands, within reach of a Starwatch observatory; one at a time; level band 800-880","keep","","","",""],
 ["fauna","mob:exile_frontier:shardling","Shardling","mob",2,"The Dissonance (#exile_core:is_dissonance, empty until #13); a Dissonant splitter dies into two","keep","","","",""],
 ["fauna","fossilslegacy:*","","item",3,"Fossil revival chain: analyser, culture vat, incubation (Act 3, Frontier, where the fossil beds are)","keep","","","",""],
 ["fauna","fossilslegacy:*_spawn_egg","","item",0,"Creative only","hide","","","",""],
