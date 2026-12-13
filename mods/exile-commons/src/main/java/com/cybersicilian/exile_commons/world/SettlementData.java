@@ -673,6 +673,19 @@ public final class SettlementData extends SavedData {
         CompoundTag rel = new CompoundTag();
         p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
         pt.put("rel", rel);
+        CompoundTag haggles = new CompoundTag();   // an offence still sour, a fixed-price people's memory (#2280)
+        p.haggles.forEach((k, m) -> {
+            if (m.sourBy == 0 && m.fixedUntil < 0 && m.spokeDay < 0 && m.counteredDay < 0) return;
+            CompoundTag h = new CompoundTag();
+            h.putLong("spoke", m.spokeDay);
+            h.putLong("countered", m.counteredDay);
+            h.putInt("sourBy", m.sourBy);
+            h.putLong("sourUntil", m.sourUntil);
+            h.putLong("fixedUntil", m.fixedUntil);
+            h.putInt("fixedAsk", m.fixedAsk);
+            haggles.put(k.toString(), h);
+        });
+        if (!haggles.isEmpty()) pt.put("haggles", haggles);
         if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
         return pt;
     }
@@ -703,6 +716,18 @@ public final class SettlementData extends SavedData {
         for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
         CompoundTag rel = pt.getCompound("rel");
         for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
+        CompoundTag haggles = pt.getCompound("haggles");
+        for (String k : haggles.getAllKeys()) {
+            CompoundTag h = haggles.getCompound(k);
+            com.cybersicilian.exile_commons.town.HaggleMemory m = new com.cybersicilian.exile_commons.town.HaggleMemory();
+            m.spokeDay = h.getLong("spoke");
+            m.counteredDay = h.getLong("countered");
+            m.sourBy = h.getInt("sourBy");
+            m.sourUntil = h.getLong("sourUntil");
+            m.fixedUntil = h.getLong("fixedUntil");
+            m.fixedAsk = h.getInt("fixedAsk");
+            p.haggles.put(UUID.fromString(k), m);
+        }
         if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
         return p;
     }

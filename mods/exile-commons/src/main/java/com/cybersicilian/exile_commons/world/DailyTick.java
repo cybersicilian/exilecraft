@@ -125,6 +125,7 @@ public final class DailyTick {
                 ExileCommons.LOG.info("{} is now a {}", town.settlement.name, report.tier());
                 world.ifPresent(l -> TownCrier.tier(l, town, was, report.tier()));   // someone says so, and what it means
             }
+            TownHaggle.dawn(town);   // offences whose days are up are forgiven (#2280)
             ensureTownClaim(server, data, town, day);
         }
         data.stepLinks(server);

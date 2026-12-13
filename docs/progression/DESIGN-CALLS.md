@@ -14406,7 +14406,8 @@ Not compiled. Choices made in the build:
 
 ## Haggling: tempers, customs and the give (#2280, 2026-12-13; agent defaults, Ian may overrule)
 
-Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter does not call them yet.
+Rules in `libs/exile-rules` `folk/Haggle`; called from the shop counter since 2026-12-13 (Core `shop/Haggling`,
+Commons `world/TownHaggle`; not compiled).
 
 - **No dice.** The same trader, buyer and ask give the same answer, so a player learns a trader. Option not taken: a
   roll on each ask.
@@ -14418,6 +14419,21 @@ Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter do
 - **One counter.** An ask past the give is countered once with the give, then refused. Offence costs 10 goodwill for
   3 days; among a fixed-price people any ask is the offence and is remembered 7 days.
 - **Six customs from a people's seed:** open, gift first, fixed price, tea first, barter only, credit to kin.
+- **The ask is a right-click on the tile**, 10% by default, Ctrl-scroll to change it (1 to 50). A counter becomes
+  the next ask, so a second right-click takes it. Left-click still buys. Options not taken: a slider, a typed offer.
+- **A deal holds for the visit**, on that offer only; a new visit asks again and gets the same answer (no dice).
+  Only what they sell is haggled, not what they buy from you.
+- **A people is the tongue a keeper was born to.** Its custom comes from the world seed and that tongue's id, so a
+  migrant keeps their people's custom in a foreign town. `TownHaggle.pin` lets a pack name a people's custom.
+- **Which tongue the haggle is in:** the trader's own when the customer knows it at least as well as the trader
+  knows common; otherwise common at the trader's fluency (whole with a hired interpreter).
+- **"Spoken with them today"** (tea first) is any talk button other than Shop. **Paying in goods** (barter only) is
+  goods set on the counter. **Kin** is a character born to the trader's tongue.
+- **An offence gives its regard back** when its days are up (3, or 7 among a fixed-price people); it is a souring,
+  not a lasting mark.
+- **Townsfolk swapping goods** (`world/FolkSwaps`) is a scene at the market hour near a player, one at a time in a
+  town: each holds what their trade makes, they swap, and the one whose goods are worth less pays the difference
+  from their own purse. No town stock moves.
 
 ## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
 

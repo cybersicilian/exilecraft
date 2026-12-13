@@ -100,6 +100,19 @@ public final class ShopLots {
         return uses < 1 ? Optional.empty() : Optional.of(new Lot(Side.BUYS, c.id(), units, copper, (int) uses));
     }
 
+    /**
+     * A price after a haggled deal of {@code percent} off (#2280), in whole coins rounded the buyer's way, so the deal
+     * is never rounded back up; never under one copper.
+     */
+    public static long off(long copper, int percent) {
+        return Math.max(1, value(cost(com.cybersicilian.exile.rules.folk.Haggle.price(copper, percent), true)));
+    }
+
+    /** A lot sold at a haggled price: the same goods, {@code percent} off. */
+    public static Lot off(Lot lot, int percent) {
+        return new Lot(lot.side(), lot.commodity(), lot.units(), off(lot.copper(), percent), lot.uses());
+    }
+
     /** One lot changing hands: the town's stock and treasury move by exactly the lot. */
     public static void apply(Market market, Lot lot) {
         boolean sold = lot.side() == Side.SELLS;

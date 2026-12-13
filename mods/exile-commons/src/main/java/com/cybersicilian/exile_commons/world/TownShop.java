@@ -108,6 +108,7 @@ public final class TownShop {
     /** Mod init (#2514): townsfolk answer for their shop counter (#2508) and post everyday errands (#2279). */
     public static void init() {
         CounterTrade.answer(new CounterParty());
+        TownHaggle.init();   // their prices can be talked down, by temper, custom and tongue (#2280)
         TownErrands.init();
     }
 
@@ -205,6 +206,7 @@ public final class TownShop {
                         .orElseGet(() -> Component.translatable("exile_commons.talk.sold_out")));
             }
             e.openTradingScreen(player, e.getDisplayName(), 1);
+            TownHaggle.met(player, e);   // how their people trade, once (#2280)
             return Optional.empty();
         }
         if (!(keeper instanceof Mob body) || !ResidentBodies.isBody(body) || shunned(player)) return Optional.empty();
@@ -497,6 +499,13 @@ public final class TownShop {
         ShopLots.Coin pay = ShopLots.payout(lot.copper());
         return new MerchantOffer(new ItemCost(item, lot.units()), Optional.empty(),
                 new ItemStack(CommonsRegistries.coin(pay.kind()), pay.count()), 0, lot.uses(), 0, 0F);
+    }
+
+    /** {@code old} at a new price in coins (a haggled deal, #2280): the same goods, the same stock left. */
+    static MerchantOffer repriced(MerchantOffer old, long copper) {
+        List<ShopLots.Coin> coins = ShopLots.cost(copper, true);
+        Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
+        return new MerchantOffer(cost(coins.get(0)), second, old.getResult().copy(), old.getUses(), old.getMaxUses(), 0, 0F);
     }
 
     private static ItemCost cost(ShopLots.Coin coin) {

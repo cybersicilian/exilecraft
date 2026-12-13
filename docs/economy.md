@@ -186,6 +186,12 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
 - **Haggling** (#2126): a short haggle at the counter (Ian's call). Offer under the asking price; the keeper meets you
   within a band that Bartering widens and goodwill shifts. A bad offer sours them for the day; a blind offer is
   never worse than the asking price.
+  Built under #2280 (2026-12-13, not compiled): the ask is a percent off, on the offer's card (right-click a tile,
+  Ctrl-scroll to change it); the keeper takes it, counters once, refuses, or takes offence, by their temper, mood,
+  goodwill, your Bartering and the tongue (`folk/Haggle`, Core `shop/Haggling`, Commons `world/TownHaggle`). Each
+  people has a trade custom (open, gift first, fixed price, tea first, barter only, credit to kin).
+- **Barter** (#2280): goods on the counter are credit at the town's own price for them (`MarketBuyer`: stock against
+  target), so what a town is short of buys more there; coins fill the gap.
 
 ## Seeing it outside the game
 
