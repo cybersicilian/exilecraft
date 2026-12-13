@@ -207,6 +207,16 @@ protections to minimize redundancy, though the same archetypes and flavors can s
 director runs V1, V2, V4, V5 and V7, and V3 and V6 are pure functions (`Variety.offer`, `Variety.Memory`) nothing in
 game calls yet ([#1732](https://github.com/cybersicilian/exilecraft/issues/1732)). V8 to V10 wait on the text, the writer and Skald. Laws L11 and L12 are not in `LAWS.curve`.
 
+**In play** ([#1732](https://github.com/cybersicilian/exilecraft/issues/1732), Legends `story/`; not compiled or booted). The story ledger keeps `Variety.Memory`: each
+character's last 12 on their sheet (keyed by `Characters.id`) and the world's last 48. A questline is told to a
+character when a town's talk tells its hook, when what is written at its site is read, and when they take it up
+(every party member awake, and one who joins later). The season's pass plans for each character awake with
+`Director.planFor(w, cfg, choices, ties, memory)`; the hook a town tells, and the one a patron asks first, come
+from `Variety.offer` (V3). V8: three openings a mood (`exile_legends.story.opening.<mood>.<n>`), drawn from a bag
+a character empties before it refills. An heirloom laid to rest reaches the world turn as `PlayerDeed.LAID`. V5:
+the saga's leading tenor (the first its conflict allows) is taken before any order line picks one
+(`Director.planFor`, `Variety.leads`); that line of the rules has not been run against `StoryVarietyTest`.
+
 **What repeated before.** The director used each fact once, capped an archetype at four and picked the arc's shape by
 dice. Seed 2027's 17 questlines had 13 patterns of steps and roads: three Recoveries shared hook, shape and roads, and
 all four Successions offered the same three roads. New words are not enough, so the roads vary too. Now each of the 17

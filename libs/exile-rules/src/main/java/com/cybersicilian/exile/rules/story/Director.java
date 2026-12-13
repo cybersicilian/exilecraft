@@ -110,6 +110,10 @@ public final class Director {
         Map<Lead, List<Questline>> tellings = new HashMap<>();
         Map<String, Lead> leads = new HashMap<>();
         Variety variety = new Variety(memory, w);
+        // V5 (#1732): the world's saga is a storyline too. Its conflict's first tenor is its leading one, and no order
+        // line leads with the same.
+        Saga.of(w, cfg).flatMap(sg -> sg.lead().shapes().stream().findFirst()
+                .flatMap(sh -> Tellings.tenors(sg.lead(), sh, w).stream().findFirst())).ifPresent(variety::leads);
         boolean again = false;
         int cap = cfg.perHouse();
         // Spread over houses first; a world with few houses then fills its quota a house's share at a time. Only when
