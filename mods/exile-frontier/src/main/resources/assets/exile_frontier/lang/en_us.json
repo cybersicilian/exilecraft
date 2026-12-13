@@ -1181,6 +1181,7 @@
   "item.exile_frontier.foreman_core": "Foreman Core",
   "item.exile_frontier.foreman_core.lore": "The Crane Foreman's core, its lamp still faintly amber. It goes into the Stellar Cannon's frame.",
   "item.exile_frontier.crane_foreman_spawn_egg": "Crane Foreman Spawn Egg",
+  "block.exile_frontier.tally_board": "Tally Board",
   "exile_frontier.boss.crane_foreman.summoned": "A bay door grinds up. A lamp lights in the dark, and something on four legs crawls out with its arms folded.",
   "exile_frontier.boss.crane_foreman.defeated": "The Crane Foreman's rams vent one by one. Its booms drop, and the lamp goes out last.",
   "death.attack.exile_frontier.crane_foreman_scoop": "%1$s was scooped out of the yard by %2$s",

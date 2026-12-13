@@ -7,24 +7,30 @@ import com.cybersicilian.exile_frontier.registry.LoreItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Crane Foreman's own registers (docs/bosses/14-crane-foreman.md, #3000): the crane, its girder, the work order that
- * calls it, the core it drops and its spawn egg. {@code ExileFrontier} calls {@link #register}; {@code
+ * calls it, the tally board it is hung on, the core it drops and its spawn egg. {@code ExileFrontier} calls {@link #register}; {@code
  * client/ForemanClient} draws them.
  */
 public final class ForemanRegistry {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileFrontier.MOD_ID);
     static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ExileFrontier.MOD_ID);
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileFrontier.MOD_ID);
 
     /** The crane: its box is its chassis; its booms, hoses, heads and furnace are its part hitboxes ({@link ForemanRig#PARTS}). */
     public static final DeferredHolder<EntityType<?>, EntityType<CraneForemanEntity>> CRANE_FOREMAN =
@@ -41,6 +47,12 @@ public final class ForemanRegistry {
             ENTITIES.register("rigger", () -> EntityType.Builder.<RiggerEntity>of(RiggerEntity::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.25F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":rigger"));
 
+    /** The Raising Yard's tally board: yard stone's rules, it never breaks or burns. The work order is hung on it. */
+    public static final DeferredBlock<TallyBoardBlock> TALLY_BOARD = BLOCKS.registerBlock("tally_board",
+            TallyBoardBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+                    .strength(-1.0F, 3600000.0F).sound(SoundType.WOOD).noLootTable());
+    public static final DeferredItem<BlockItem> TALLY_BOARD_ITEM = ITEMS.registerSimpleBlockItem(TALLY_BOARD);
+
     /** A titanium-alloy sheet stamped in a Create press: hung up, it calls the Foreman out. Used up. */
     public static final DeferredItem<WorkOrderItem> WORK_ORDER = ITEMS.registerItem("work_order",
             WorkOrderItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
@@ -55,6 +67,7 @@ public final class ForemanRegistry {
 
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
+        BLOCKS.register(modBus);
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) ->
                 e.put(CRANE_FOREMAN.get(), CraneForemanEntity.createAttributes().build()));
@@ -67,6 +80,7 @@ public final class ForemanRegistry {
         event.accept(WORK_ORDER.get());
         event.accept(FOREMAN_CORE.get());
         event.accept(CRANE_FOREMAN_SPAWN_EGG.get());
+        event.accept(TALLY_BOARD_ITEM.get());
         event.accept(BossOmenBlock.stack(CRANE_FOREMAN.get()));
     }
 }

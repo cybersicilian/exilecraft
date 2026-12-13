@@ -14786,3 +14786,24 @@ Built to docs/gemcutting-and-jewelry.md; these are the choices that document lef
   (`exile_core:retired_gem_cutting_tables`).
 - **Not done here:** the ruby rod ground from red corundum (#1516), and the wheel's own block art (it stands on
   vanilla planks and smooth stone).
+
+## The Crane Foreman's Raising Yard, tally board and Pincer (#3000, 2026-12-13; agent defaults, Ian may overrule)
+
+The last of the fight's code is written, not compiled. Choices made without asking:
+
+- **One Raising Yard, on the Outlands side of the Erg.** `exile_frontier:raising_yard` is a landmark set: one copy
+  between 6,000 and 9,500 blocks out, steered up to 2,000 blocks toward the Stormglass Erg, its walls' tops level
+  with the land.
+- **The yard is 57 by 57, not 56,** so the tally board and the bay share a middle column.
+- **The stair is open; the Cast Lock shuts the bay.** A pit open to the sky cannot be locked, so the hangar key
+  opens the Foreman's bay (its racks), and the work order calls the Foreman to the middle of the yard whether or not
+  the bay was opened.
+- **The stacks and frames are not in the template.** The fight raises them when the order is hung and gives the
+  floor back on a kill, as before; on an empty-yard reset they are rebuilt.
+- **The rim** of the built yard is the land round the pit (past the walls and above them); the 40-tick chalk is
+  unchanged.
+- **Stand-ins:** the floor's packed sand is plain sand, the gantry rails are a bronze curb along the two walls, the
+  tally board's face is borrowed.
+- **Pincer** counts any other striker (a partner, a servant, a tamed beast) whose blow landed from 120 degrees or
+  more round the target within a second; a ranged blow counts from where its owner stands.
+- **The audits' clip re-keys** (the summon's snaps, the sinks) stay with the art pass.
