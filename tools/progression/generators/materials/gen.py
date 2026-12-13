@@ -743,15 +743,11 @@ put("chemlib/recipe/mixing/salt_from_water.json", {
     "results": [{"id": "chemlib:sodium_chloride_dust", "count": 1}]})
 R("chemlib", "recipe:chemlib:mixing/salt_from_water", "Salt by evaporation", "recipe", 1, "create:mixer (heated)",
   "recipe", station="create:mechanical_mixer", skill="alchemy", notes="the one salt (c:dusts/salt) before Garnished's Act 3 chain")
-# lithium from brine (#946, Ian 30 Nov): salt dissolved in water and boiled down hard; most salt comes back, a trace of
-# lithium is left in the bitter liquor. The slow source before spodumene's bulk (Act 8, behind the tier-8 tool).
-put("chemlib/recipe/mixing/lithium_from_brine.json", {
-    "type": "create:mixing", "heat_requirement": "superheated",
-    "ingredients": [{"type": "neoforge:single", "fluid": "minecraft:water", "amount": 1000}] + [{"tag": "c:dusts/salt"}] * 4,
-    "results": [{"id": "chemlib:lithium_dust", "chance": 0.25}, {"id": "chemlib:sodium_chloride_dust", "count": 2}]})
-R("chemlib", "recipe:chemlib:mixing/lithium_from_brine", "Lithium from brine", "recipe", 5, "create:mixer (superheated)",
-  "recipe", station="create:mechanical_mixer", skill="alchemy",
-  notes="#946: a bucket of water and four salt boiled down at a superheated mixer give two salt back and a 1 in 4 lithium dust; the slow lithium before spodumene (Act 8)")
+# lithium from brine (#946, Ian 30 Nov) was a superheated-mixer recipe here; the evaporation tower took it over
+# (#2341, Ian's card; cut on #2694), so the recipe file is gone and its row is a cut.
+R("chemlib", "recipe:chemlib:mixing/lithium_from_brine", "Lithium from brine", "recipe", "-", "cut", "cut",
+  repl="the evaporation tower (exile_core:evaporation_tower_4, 6 and 8: a salt a bucket of brine, a lithium dust every four)",
+  notes="Rule 1 (#2694): Ian's card for the evaporation tower (#2341) has it take over the superheated mixer's slow lithium (#946); the tower is brine lithium's one Act 5 road, spodumene the Act 8 bulk")
 # lye from wood ash (quark request), one way
 put("chemlib/recipe/mixing/lye_from_ash.json", {
     "type": "create:mixing",

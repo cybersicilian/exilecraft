@@ -713,6 +713,9 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     Default applied: Create superheated mixing, Act 5 (the Slag Regent's blaze tier), a bucket of water and 4 salt
     give back 2 salt and a 1 in 4 chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene
     stays Act 8 and gives lithium by the ore. The numbers are the ones to tune.
+    **Changed 2026-12-13 (#2694):** the mixer recipe is cut. Ian's card for the evaporation tower (#2341,
+    design-calls-processing.md call 22) has the tower take this route over: a lithium dust every four buckets of
+    brine boiled, still Act 5 and still slower than spodumene's bulk, so his "brine earlier and slower" holds.
 
 ## nature
 
