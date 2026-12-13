@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.wayworks;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.UnaryOperator;
@@ -23,14 +24,22 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class WayworksGenerator extends NoiseBasedChunkGenerator {
     private final boolean living;
+    /**
+     * Geography reads the land's height by a surface search on the terrain's density (the drainage plan's reading,
+     * LandSurface) rather than filling every noise cell up the column (TerrainHeight): several times fewer noise reads
+     * for the region survey, which held a new world's prep for about three minutes (#3452). Answers can differ from the
+     * full fill by a block, so region borders and names can too: saved worlds lack the field and keep the full fill.
+     */
+    private final boolean quickTerrain;
     private static final MapCodec<WayworksGenerator> CODEC = version(false);
     private static final MapCodec<WayworksGenerator> LIVING = version(true);
 
     private static MapCodec<WayworksGenerator> version(boolean living) {
         return RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource),
-            NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoiseBasedChunkGenerator::generatorSettings)
-    ).apply(i, (source, settings) -> new WayworksGenerator(source, settings, living)));
+            NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoiseBasedChunkGenerator::generatorSettings),
+            Codec.BOOL.optionalFieldOf("quick_terrain_reads", false).forGetter(g -> g.quickTerrain)
+    ).apply(i, (source, settings, quick) -> new WayworksGenerator(source, settings, living, quick)));
     }
 
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> GENERATORS =
@@ -47,9 +56,16 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
         FUNCTIONS.register(bus);
     }
 
-    private WayworksGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, boolean living) {
+    private WayworksGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, boolean living,
+                              boolean quickTerrain) {
         super(biomes, settings);
         this.living = living;
+        this.quickTerrain = quickTerrain;
+    }
+
+    /** Whether this world's geography reads heights by surface search ({@link #quickTerrain}). */
+    public static boolean quickTerrain(ChunkGenerator generator) {
+        return generator instanceof WayworksGenerator w && w.quickTerrain;
     }
 
     public static boolean living(ChunkGenerator generator) {
