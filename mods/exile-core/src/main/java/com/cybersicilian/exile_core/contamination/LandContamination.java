@@ -6,6 +6,9 @@ import com.cybersicilian.exile.rules.world.Contamination.Kind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.world.weather.Sky;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import java.util.function.ToLongFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -46,6 +49,11 @@ public final class LandContamination {
     public static final TagKey<Block> TOPSOIL = tag("contamination/topsoil");
     /** Block entities that wash the chunk they stand in, as rain does ({@code #exile_core:contamination/washers}). */
     public static final TagKey<Block> WASHERS = tag("contamination/washers");
+    /**
+     * Tests that say a washer is standing idle (a machine out of power or water, #2889), registered by compat code that
+     * knows the machine; a washer counts unless one of them holds. Sprinklers register none and always count.
+     */
+    private static final List<Predicate<BlockEntity>> IDLE = new CopyOnWriteArrayList<>();
     /** How far under the column's top a topsoil block may lie and still count as its top layer. */
     static final int TOP_LAYER = 2;
 
@@ -93,13 +101,23 @@ public final class LandContamination {
         return ContaminationData.get(level).scale(chunk, Contamination.washFactor(seconds), now(level));
     }
 
-    /** Whether the loaded {@code chunk} is being washed now: rain on its middle column, or a sprinkler in it. */
+    /** Registers a test that says a washer machine is idle and washes nothing (compat/voltaic's fallout scrubber, #2889). */
+    public static void washerIdle(Predicate<BlockEntity> idle) {
+        IDLE.add(idle);
+    }
+
+    private static boolean idle(BlockEntity be) {
+        for (Predicate<BlockEntity> p : IDLE) if (p.test(be)) return true;
+        return false;
+    }
+
+    /** Whether the loaded {@code chunk} is being washed now: rain on its middle column, or a running washer in it. */
     static boolean wet(ServerLevel level, LevelChunk chunk) {
         ChunkPos cp = chunk.getPos();
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, cp.getMiddleBlockPosition(0));
         if (Sky.wetFromSky(level, top)) return true;
         for (BlockEntity be : chunk.getBlockEntities().values()) {
-            if (be.getBlockState().is(WASHERS)) return true;
+            if (be.getBlockState().is(WASHERS) && !idle(be)) return true;
         }
         return false;
     }

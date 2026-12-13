@@ -70,13 +70,30 @@ and bricks (Electrodynamics' ceramic plate is hidden); the clear-glass cell reci
 potassium iodide made at the Chemist's lab, iodine dust (kelp ash) and potash in the tub over a fire
 (`workshop_recipes/lab/radiochemistry.json`); Nuclear Science's iodine solution is cut with the crystalliser.
 
+## Contamination, the tablet and the scrubber (Exile Core)
+
+- **Iodine tablet** (`contamination/IodineGuard`, `#exile_core:iodine_tablets`, `SicknessSources.damping`): eating
+  `nuclearscience:iodinetablet` (32 ticks, so `LivingEntityUseItemEvent.Finish` fires) cuts incoming radiation sickness
+  gain to 35% for 6,000 ticks (5 minutes), the length of the Radiation Resistance effect the tablet itself shows
+  (Voltaic's `ItemIodineTablet`), so the timer on screen is the guard's.
+- **Irradiated ground** (`LandContamination.irradiate`): loaded chunks at contamination 10 or more turn surface grass,
+  soils and tree logs into Nuclear Science's irradiated grass, soil and petrified wood, a few columns per wash tick.
+  Irradiated grass and soil are `#exile_core:contamination/topsoil`, so digging them carries the load off.
+- **Decontamination foam** (`exile_core:radiochemistry/decontamination_foam`): a heated Create mixer turns 500 mB
+  water, potash, sulfur dust and a slime ball into 1,000 mB of foam.
+- **Fallout scrubber** washes its chunk as a sprinkler does (`#exile_core:contamination/washers`), but only while it
+  runs: `compat/voltaic/VoltaicActivity` registers a `LandContamination.washerIdle` test that reads the machine's own
+  `active` property (power, water or foam, no redstone stop). Its power face is the **bottom** (Nuclear Science's
+  input direction), so the FE cable goes under it.
+
 ## Open ([#2889](https://github.com/cybersicilian/exilecraft/issues/2889))
 
-- Landed uncompiled (2026-12-12):
-  - Decontamination foam fluid route (`datapacks/exile-progression/data/exile_core/recipe/radiochemistry/decontamination_foam.json`): Create heated mixer turns 500 mB water, potash (`chemlib:potassium_carbonate_dust`), `#c:dusts/sulfur`, and a slime ball into 1,000 mB `nuclearscience:decontaminationfoam`.
-  - Iodine tablet uptake guard (`contamination/IodineGuard`, `#exile_core:iodine_tablets`, `SicknessSources.damping`): eating `nuclearscience:iodinetablet` cuts incoming radiation sickness exposure gain to 35% for 10 minutes (12,000 ticks).
-  - Land contamination ground irradiation (`LandContamination.irradiate`): loaded chunks at contamination >= 10 turn surface grass, soils, and tree logs into Nuclear Science's irradiated grass, soil, and petrified wood; `irradiatedblockgrass`/`soil` join `#exile_core:contamination/topsoil` and `falloutscrubber` joins `#exile_core:contamination/washers`.
-- Remaining (needs build/boot/fresh index):
-  - Compile and run `ContaminationGameTest` (`iodineTabletCutsRadiationDoseGain`, `heavyContaminationIrradiatesGrassSoilAndLogs`).
-  - Boot check: an FE cable from an Oritech generator feeds each bridged machine, and check nothing of Nuclear Science's own radiation survives `radiationSystemEnabled = false`.
-  - Re-run `tools/progression/build.py --index DIR --write` after the next `index_pack.sh` so the ledger rows reach `ledger_cuts.json` and the recipe-viewer hide tag.
+Everything above is written; none of the Java has been compiled (no-build rule) and nothing has been booted.
+
+- Compile `:exile-core` and run `ContaminationGameTest` (`iodineTabletCutsRadiationDoseGain`,
+  `heavyContaminationIrradiatesGrassSoilAndLogs`).
+- Boot check: the three jars load beside the HBM port and Oritech with no registry clash; an FE cable from an Oritech
+  generator runs each bridged machine (the scrubber from below); an unpowered scrubber leaves its chunk's
+  contamination alone; nothing of Nuclear Science's own radiation survives `radiationSystemEnabled = false`.
+- Re-run `tools/progression/build.py --index DIR --write` after the next `index_pack.sh`, so the ledger rows reach
+  `ledger_cuts.json` and the recipe-viewer hide tag.
