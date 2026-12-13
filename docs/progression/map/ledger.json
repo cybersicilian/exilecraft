@@ -19433,6 +19433,7 @@
 ["magic","irons_spellbooks:chained_book","Chained Book","item",5,"loot (chronicle: gold + electrum)","keep","","","","Ledger lore pages (#45)"],
 ["magic","irons_spellbooks:archevoker_logbook_*","Archevoker's Logbook","item",2,"loot (chronicle: gold + electrum)","keep","","","","Ledger lore pages (#45)"],
 ["magic","exile_core:lore_book","Lore Book","item",0,"Structure loot (survey posts, cold camps, elder redwood cellars and the rest)","keep","","","",""],
+["magic","exile_core:focus_lens","Focus Lens","item",2,"Brass ingots round a glass pane on a stick, at the workbench","keep","arcana","10","exile:workbench",""],
 ["magic","irons_spellbooks:dead_king_phylactery","Dead King Phylactery","item",5,"Act 5 boss loot or summon","keep","","","",""],
 ["magic","irons_spellbooks:dead_king_phylactery_shard","Phylactery Shard","item",5,"Act 5 boss loot or summon","keep","","","",""],
 ["magic","irons_spellbooks:bone_key","Bone Key","item",5,"Act 5 boss loot or summon","keep","","","",""],

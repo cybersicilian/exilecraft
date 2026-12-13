@@ -60,7 +60,7 @@ public final class Spellcraft {
         StainReaders.init();
         Concentrating.init();
         ManaOverflow.init();
-        Scan.init();   // a lens reads what a block is made of (#2507)
+        Scan.init(modBus);   // a lens reads what a block is made of (#2507); the Focus lens is the first (#3344)
         Seeps.init(modBus);   // Starfall craters give Liquid Resonance to a pump (#2507)
         ModList mods = ModList.get();
         if (mods.isLoaded("irons_spellbooks")) com.cybersicilian.exile_core.compat.irons.IronsSpellcraft.init();

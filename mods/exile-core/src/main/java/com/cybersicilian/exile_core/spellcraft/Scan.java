@@ -20,20 +20,28 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Scan (#2507, docs/progression/thaumaturgy.md § 1): a lens held up to a block reads what it is made of. Each element
  * of its makeup ({@link MakeupData}) shows as that element's flame colour over the block. The first scan of each
  * distinct thing pays Arcana once, more for rarer things. Scanning writes nothing on the Chart: the colours say which
  * flame to look for, and naming and isolating stay the bench's flame test and the hand's (so their Chemistry firsts
- * still pay). The lenses are the {@link #LENSES} tag, so the Focus lens (Act 2) joins by data when its
- * item lands; no text is shown (feedback is diegetic).
+ * still pay). The lenses are the {@link #LENSES} tag: the Focus lens ({@link #FOCUS_LENS}, Act 2, #3344) is in it by
+ * data, and another lens joins the same way; no text is shown (feedback is diegetic).
  */
 public final class Scan {
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+    /** The Focus lens (#3344): a brass-rimmed glass, one to a slot. It has no behaviour of its own; the tag scans. */
+    public static final DeferredItem<Item> FOCUS_LENS = ITEMS.registerSimpleItem("focus_lens", new Item.Properties().stacksTo(1));
     /** Items that scan when used on a block. */
     public static final TagKey<Item> LENSES =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "scanning_lenses"));
@@ -44,7 +52,11 @@ public final class Scan {
 
     private Scan() {}
 
-    static void init() {
+    static void init(IEventBus modBus) {
+        ITEMS.register(modBus);
+        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(FOCUS_LENS);
+        });
         NeoForge.EVENT_BUS.addListener(Scan::onUse);
     }
 

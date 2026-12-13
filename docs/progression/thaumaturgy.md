@@ -38,7 +38,7 @@ and no player-facing text says "Thaumcraft" or "aspect". Every piece below passe
 record in Core's progress data. Small.
 
 **Landed 2026-12-11 (uncompiled), with two changes:** `spellcraft/Scan` reads a block for any item in
-`#exile_core:scanning_lenses` (empty until the Focus lens item exists, #3344). Each element shows as its flame colour over
+`#exile_core:scanning_lenses`, which holds the Focus lens (`exile_core:focus_lens`, #3344: brass ingots round a glass pane on a stick at the workbench, Act 2, Arcana 10). Each element shows as its flame colour over
 the block, and the first scan of each thing pays Arcana once (3 x (rarity + 1)). It writes nothing on the Chart: filling
 a square by scan would take the flame test's and the hand's Chemistry firsts away, so the colours only say which flame to
 look for. The icon layer, mobs and plants, and the Ledger gating by scan are left for later.

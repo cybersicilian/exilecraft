@@ -81,8 +81,8 @@
     "tools/textures/item_drafts/standins_06_cells.json"
    ],
    "owner": "art lane",
-   "status": "drawn 2026-12-12 (route slip and grave key stay vanilla; focus lens waits on its item, #3344)",
-   "after": "route_slip and grave_key need item models; focus_lens needs its item registered (#3344, magic lane) before the model points at it",
+   "status": "drawn 2026-12-12 (route slip and grave key stay vanilla; the focus lens is on its item, #3344)",
+   "after": "route_slip and grave_key need item models; focus_lens has its item and model (exile_core:focus_lens, #3344, 2026-12-13)",
    "prompts": [
     "tools/textures/item_drafts/standins_06_prompt.txt"
    ]
