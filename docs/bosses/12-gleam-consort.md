@@ -403,7 +403,7 @@ own `gleam_rim` and `gleam_glaze` blocks are art owed; the rules are whole). A g
 The three items wear vanilla sprites. Every sound is a vanilla event. The starfall has no clip of its own (it holds
 its idle for 20 ticks), and the falling star is drawn in particles, not as a `FallingStarEntity`. The Pair is the
 same model at half scale (`Attributes.SCALE`); whether its monster parts follow the scale is a play check. The
-gems from Apotheosis' End pool and the diamond-bead split are not in its loot table: it pays the ladder's coin roll.
+gems from Apotheosis' End pool and the diamond-bead split are not in its loot table: it pays 10 to 20 topaz beads, named in its table.
 
 ## Open questions
 

@@ -16368,6 +16368,16 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   counts as let go. The speed is read through Exile Core's `KineticSpeed`, so Frontier takes no Create dependency
   and the drive is simply absent without Create. The shaft draws no stress. A winch from before (one block) is
   rebuilt in place at the next wake. The four looks are vanilla stand-ins until the winch's model is drawn.
+- **Every boss reward of ours pays in bead items, not by worth** (#3455; Ian, 2026-12-13, asked whether the answer
+  reached past the Warden, Wither and Dragon: "Yep, we ditched coins. We're on beads"). The eighteen Frontier boss
+  tables that still paid through `exile_commons:coins` (Kaplan, the Archon, the three Echoes, the Concord Engine,
+  the Crane Foreman, the Iron Harrier, the Sapper Leviathan, the Hundredcar, the Selenarch, the Gleam Consort, the
+  Dread Lich and Queen, the Mossback Engine, the Splinter Matriarch, the Thrummother, the Ooze Regent) name their
+  beads again. Agent default: each amount is kept, paid as the largest bead that divides it (4 to 8 million is 4
+  to 8 diamond beads; 900 to 1,800 is 9 to 18 topaz; the Thrummother's repeat 60 stays 60 garnets), so nothing was
+  retuned. `coin_worth.py` reads the boss rows of `bosses.csv` (our mods' mobs, plus the Echoes) and its `--check`
+  fails on any of them paying by worth. Not changed, for Ian or the loot lane: other mods' boss tables in the
+  datapack (generated; they pay by worth), mob drops and chests.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 

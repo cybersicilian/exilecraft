@@ -14,9 +14,10 @@ rate merchants pay (Ian, 2026-12-01), except in a block's own drops.
 Weight, quality, conditions and other functions are kept. An entry whose count can't be scaled (a binomial, an
 `add`, a conditional set_count) is left as it is and reported. Coin piles' own block tables stay item drops: a pile
 is one kind of coin, and so is a Create Deco coin stack (merged into the piles, #3459). A boss fight's own reward
-names its beads too (Ian, 2026-12-13: "beads are correct"; there are no gold or platinum coin sizes, #3485): the
-Warden's, the Wither's, the Dragon's and the Keepers' tables in BOSS_REWARDS pay a count of diamond beads, whole, and
-are left alone. With no PATH it rewrites every loot table in datapacks/exile-progression, our mods' resources
+names its beads too (Ian, 2026-12-13: "beads are correct", then "Yep, we ditched coins. We're on beads"; there are no
+gold or platinum coin sizes, #3485): every boss table of our own mods (boss_tables(): the `boss` rows of
+docs/progression/ledger/bosses.csv under an exile_* namespace, and the ones in BOSS_REWARDS) pays a count of whole
+beads and is left alone. Other mods' boss tables in the datapack are generated and still pay by worth. With no PATH it rewrites every loot table in datapacks/exile-progression, our mods' resources
 and the structure-loot bases; fixup_datapack.py runs it after every regeneration. --check writes nothing and exits 1
 when an entry is left to convert.
 """
@@ -32,10 +33,35 @@ EMERALDS = {"minecraft:emerald": 100, "minecraft:emerald_block": 900, "minecraft
 ENTRY = "exile_commons:coins"
 # A boss's reward is a count of whole beads, named in its own table (Ian, 2026-12-13, #3485): never rolled as a worth,
 # which would pay a Warden's 10 to 16 diamond beads as some odd sum of all four.
+# These four must exist and pay beads; the ledger adds every other boss of ours (boss_tables), which may pay none.
 BOSS_REWARDS = tuple("exile_frontier/loot_table/entities/" + n + ".json"
                      for n in ("warden", "the_wither", "ender_dragon", "keeper_reward"))
+# Fights the ledger does not list as a `boss` mob row but whose tables are a boss's reward: the three Echoes.
+BOSS_EXTRA = tuple("exile_frontier/loot_table/entities/" + n + ".json"
+                   for n in ("remembered_fall", "broken_chord", "first_voice"))
+LEDGER = "docs/progression/ledger/bosses.csv"
+
+
+def boss_tables():
+    """The loot tables that are a boss's own reward in our mods, as path suffixes: BOSS_REWARDS, BOSS_EXTRA and every
+    `boss` row of the ledger whose mob is ours (`mob:exile_<mod>:<name>`). Ian, 2026-12-13: every one pays in beads."""
+    import csv
+    out = list(BOSS_REWARDS + BOSS_EXTRA)
+    try:
+        with open(os.path.join(ROOT, LEDGER), encoding="utf-8", newline="") as f:
+            for row in csv.reader(f):
+                if len(row) > 3 and row[3] == "boss" and row[1].startswith("mob:exile_"):
+                    _, ns, name = row[1].split(":", 2)
+                    suffix = f"{ns}/loot_table/entities/{name}.json"
+                    if suffix not in out:
+                        out.append(suffix)
+    except OSError:
+        pass
+    return tuple(out)
+
+
 # a pile's (or coin stack's) block table drops that pile's own beads; a boss's reward table names its beads
-KEEP = ("_bead_pile.json", "_coinstack.json") + BOSS_REWARDS
+KEEP = ("_bead_pile.json", "_coinstack.json") + boss_tables()
 GLOBS = ["datapacks/exile-progression/data/*/loot_table/**/*.json", "mods/*/src/main/resources/data/*/loot_table/**/*.json",
          "tools/progression/structure_loot_bases/**/*.json", "tools/progression/generators/bosses/structures/**/*.json",
          "tools/progression/generators/magic/boss_pools.json"]
@@ -162,18 +188,19 @@ def paths(args):
 
 
 def boss_rewards():
-    """What is wrong with the boss reward tables: each must exist and pay at least one bead by name, none by worth."""
+    """What is wrong with the boss reward tables: none of our bosses' tables pays by worth, and the four in BOSS_REWARDS
+    must exist and pay at least one bead by name (a boss with no money in its table is fine)."""
     out = []
-    for suffix in BOSS_REWARDS:
+    for suffix in boss_tables():
         found = glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data", suffix))
-        if not found:
+        if not found and suffix in BOSS_REWARDS:
             out.append(f"boss reward table missing: {suffix}")
         for p in found:
             text = open(p, encoding="utf-8").read()
             rel = os.path.relpath(p, ROOT)
             if '"' + ENTRY + '"' in text:
                 out.append(f"boss reward pays by worth, not in beads: {rel}")
-            if not any('"' + bead + '"' in text for bead in WORTH):
+            if suffix in BOSS_REWARDS and not any('"' + bead + '"' in text for bead in WORTH):
                 out.append(f"boss reward pays no beads: {rel}")
     return out
 
