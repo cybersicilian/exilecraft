@@ -15608,6 +15608,8 @@ never in a slice. None of them is in the issue's lines.
 - **Cave mouths are landforms, not carver caves.** A sinkhole, a sea cave and a painted shelter are the `CAVE`
   features; a cinder cone, a fumarole field, mud pots and the lava plan's vents are `VOLCANIC`. They are placed by
   the seed's plan in place of a rarity roll, at the same odds, so the history and the world agree.
+- **Overruled by Ian, 2026-12-13: lore features adopt the pack's own structures too.** The next entry was the agent
+  default; see "Ian's overrules of 2026-12-13: the pack's own structures are adopted" at the end.
 - **The pack's own structures are not adopted.** Only other mods' surface structures in sets spaced 12 chunks or
   more become `STRUCTURE` features, the nearest four in a region; `exile_frontier:starfall_crater` is the `CRATER`.
 - **A structure start and a named lake each give a free site**, as a ford or an ore body does.
@@ -16333,4 +16335,19 @@ compiled. The numbers below are agent defaults inside his answer; he may move th
   not ended or taken off the books, so its name, charter and districts stay.
 - **The ruin keeps the town's old ground** (`lastDay` `fell_ground`): the roll empties, the tier falls to hamlet, and
   the ruin is still laid over the whole town that stood.
+
+## Ian's overrules of 2026-12-13: the pack's own structures are adopted (#1674, tracked on #3485)
+
+Ian, on the dashboard's Your calls: lore features adopt the pack's own structures too. This overrules "the pack's
+own structures are not adopted" in "Seed-time lore sources" above. Built in `SeedSources` (Exile Wilderness), not
+compiled. The limits below are agent defaults inside his answer.
+
+- **Every `exile_*` surface structure in a spread set spaced 12 chunks or more is a `STRUCTURE` feature,** tagged
+  with its id, as another mod's is.
+- **An allowance of their own: four a region, the rarest set first, then the nearest.** The pack has some fifty
+  wayside sets; without this they would crowd out other mods' structures and the pack's great places alike.
+- **The wonders are adopted:** Olsyippius and Thanok's pithead, where the site search stood them.
+- **Left out: Command's settlements** (`exile_command:settlement_*`), which are living towns the game founds, and
+  **the landmark sets**, which already stand on the history's own sites (`HistorySeats`); reading them into the
+  survey the history is made from would turn in a circle.
 
