@@ -14280,3 +14280,13 @@ Built unbuilt (not compiled): `exile_commons` `law/Forgery`, numbers in `rules/c
 - **Fertigation keeps the amendment's total.** One amendment dissolved is 16 doses, each to the soil of one crop the
   line waters; the sum equals what the item gives spread by hand over its radius. pH (lime) is not carried.
 - **Stand-in art.** Vanilla dirt, mud, terracotta and cut copper until the blocks are drawn.
+
+## Selenite crystal and gypsum (#3383, agent defaults, 2026-12-13)
+
+- **The crystal is a full block**, stood in columns the way the calcite stand-in was, not an amethyst-style cluster.
+  A cluster shape needs its own model and art; change it when the crystal is drawn.
+- **Gypsum to plaster is one to one**, in the pit kiln, on a short cool burn (4000 ticks, 600 energy). The carpentry
+  bench still makes plaster too.
+- **The selenite gem's pockets moved** from the Saltcrust Flats to the Selenite Caves (y -56 to 0). Celestine stays
+  on the flats.
+- Both new things wear placeholder art (calcite's face, bone meal's icon) until drawn.
