@@ -16406,3 +16406,17 @@ compiled. The limits below are agent defaults inside his answer.
   **the landmark sets**, which already stand on the history's own sites (`HistorySeats`); reading them into the
   survey the history is made from would turn in a circle.
 
+## Ian's overrules of 2026-12-13: the Prehistory is cut, its structures stand as ruins (#2531, tracked on #3485)
+
+Ian, on the dashboard's Your calls: Prehistory: keep the seven structures as ruins and cut the dimension. The sweep's
+recommended default had been to cut all of it; nothing was built for either. Built now, not compiled.
+
+- **The dimension is closed, not removed:** a `closed` dimension lock in Exile Core, as for Iron's pocket dimension.
+  The Time Machine and the Prehistoric Coin are cut (ledger, `ledger_cuts.json`, hidden tag).
+- **Seven places, eight ids.** `mayan_city` and `small_mayan_temple` are together the Mayan temple.
+- **A ruin is weathered in place, by tag** (`#exile_wilderness:stands_as_ruin`, `StandingRuins`), not by rewriting
+  Legacy's templates: fragile things mostly gone (3 in 4), worked timber rotted (about 1 in 5), masonry cracked,
+  mossed and vined. What holds something is never touched, so the lab's machines are salvage. Agent defaults.
+- **Ring floor: the Frontier** for all eight (Act 3, where the revival chain starts). Agent default.
+- **Not done here (jar needed):** thinning the sets on the ball, their chest loot, landmark names.
+

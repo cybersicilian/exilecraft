@@ -30454,6 +30454,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:prehistoric_coin",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:pteranodon_spawn_egg",
       "required": false
     },
@@ -30695,6 +30699,10 @@
     },
     {
       "id": "fossilslegacy:therizinosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:time_machine",
       "required": false
     },
     {
