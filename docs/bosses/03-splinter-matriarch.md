@@ -197,8 +197,8 @@ Refined by Ian's cards (2026-12-03):
   (`exile_frontier:first_kill`). Shardglass is now a Tinkers binding and plating material too (Act 2 plating: armour
   2 / 5 / 4 / 1.5, no toughness), its trait **Unbinding** (`exile_tinkers:unbinding`, data): double damage to
   `#exile_tinkers:tethers` (the Tolling Ring's bells, the Orrery's planets) and cobweb (`#exile_tinkers:silk`) cut at
-  once. Still to do: her pegs (plain entities, so a Tinkers damage module can't see them) and leashed mobs, and the
-  armour half (halving holds on the wearer), all code.
+  once. Her pegs and leashed mobs take the double too (2026-12-13, uncompiled: Frontier's `Tethers` asks Tinkers'
+  `Unbinding.on`; a hand-to-hand hit only). Still to do: the armour half (halving holds on the wearer), code.
 - **Pluck, restring and ridges (#2048, 2026-12-09, uncompiled):** `MatriarchStrands`. *Pluck* (on her web, both
   phases; tried before a volley 40% of the time): she hooks the standing strand whose shadow passes within 8 blocks of
   her target; for 30 ticks it glows from her end outward, glitter falls under it and lies along its shadow, and its

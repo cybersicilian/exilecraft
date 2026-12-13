@@ -29,6 +29,7 @@ public final class FoundryBreakers {
     public static void hookFrontier() {
         if (ModList.get().isLoaded(FRONTIER)) {
             FrontierCompat.registerBreaker();
+            FrontierCompat.registerUnbinder();
             ExileTinkers.LOGGER.info("Foundry stone breaker registered: heads in #{}", MATERIALS.location());
         }
     }
