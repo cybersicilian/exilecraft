@@ -147,6 +147,8 @@ chargers clear the crown's rails; and that the terraces step down to the sea. No
 Open:
 
 - The lower sections, the crossings and the hatch: [#1576](https://github.com/cybersicilian/exilecraft/issues/1576).
+- After the Archon a charger takes the Starseed and the Recurrence begins on the Kneeling Ring (#1114, written
+  2026-12-13 in `boss/Recurrence.loadStarseed`, not compiled; rule in `design-calls-singularities.md` call 9).
 - The acolytes and revenants, and their going up with the shot:
   [#1961](https://github.com/cybersicilian/exilecraft/issues/1961).
 - The chargers, the frame and the shot are written (#1962, `boss/cannon/`, not compiled; #533's Reach-gate rule is

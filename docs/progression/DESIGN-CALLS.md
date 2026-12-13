@@ -13760,3 +13760,16 @@ recorded here. Nothing was compiled or booted.
     `Script.URUN.figure` waits for a tally that needs it.
 38. **The sphere's sea share is held to Ian's later targets (#1673):** 65% land, the Wake mostly land, the Foundry on
     land. The per-ring spread is accepted; `SeaShare` probes more heights so the lift reaches the real share.
+
+## The Starseed starts the Recurrence at the Stellar Cannon (#1114, 2026-12-13; agent defaults, Ian may overrule)
+
+Call 9 of `design-calls-singularities.md` is applied in Exile Frontier, not compiled. Once the Archon has fallen, a
+Starseed (Re:Avaritia's Infinity Catalyst) used on a woken, empty charger on the Cannon's crown is taken and the
+Recurrence begins. Defaults:
+
+- **Setting the Starseed is the firing.** The gun is not shot again and needs no lens or keys for it.
+- **The run is fought on the Kneeling Ring**, due east of the bore at the Cannon's foot, not on the crown: the crown
+  is a ring round an open bore 180 blocks deep. The first shape gathers after 20 seconds, time to come down the stair.
+- **Spent on a win, handed back otherwise** (option a): a run lost to three deaths, abandoned or stopped drops the
+  Starseed at the arena.
+- `/recurrence start` stays for operators.

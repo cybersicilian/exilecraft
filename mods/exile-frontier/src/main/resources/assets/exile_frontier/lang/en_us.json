@@ -2385,7 +2385,7 @@
   "betteradvancements.criterion.exile_frontier:hollow_star/archon.c0": "Kill the Archon",
   "betteradvancements.criterion.exile_frontier:hollow_star/archon.after": "After: The Hollow Star",
   "exile_frontier.adv.hollow_star.recurrence": "The Recurrence",
-  "exile_frontier.adv.hollow_star.recurrence.desc": "After the Archon, start the Recurrence: every boss returns in order, back to back, and the third death ends the run. Clear it to learn Recall, which steps you back into your cryopod from anywhere.",
+  "exile_frontier.adv.hollow_star.recurrence.desc": "After the Archon, set a Starseed in a charger on the Stellar Cannon's crown. Every boss returns in order on the Kneeling Ring below; the third death ends the run and hands the Starseed back. Clear it to learn Recall.",
   "betteradvancements.criterion.exile_frontier:hollow_star/recurrence.c0": "Clear the Recurrence",
   "betteradvancements.criterion.exile_frontier:hollow_star/recurrence.after": "After: The Twelfth Pod",
   "exile_frontier.adv.shards_and_steam.root": "Shards and Steam",
