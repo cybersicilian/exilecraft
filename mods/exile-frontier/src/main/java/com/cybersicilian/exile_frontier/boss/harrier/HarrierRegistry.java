@@ -83,6 +83,9 @@ public final class HarrierRegistry {
     /** Opens one hangar lock and is spent; two chiavellite ingots cast hot in a Create press (recipe {@code hangar_key}). */
     public static final DeferredItem<Item> HANGAR_KEY = ITEMS.registerSimpleItem("hangar_key",
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    /** Its coupling, dropped on every kill: one of the three the Muster Yard's dais takes to call the Concord (#2074). */
+    public static final DeferredItem<Item> JESS_SHACKLE = ITEMS.registerItem("jess_shackle", LoreItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final DeferredItem<Item> IRON_HARRIER_SPAWN_EGG = ITEMS.registerItem("iron_harrier_spawn_egg",
             p -> new DeferredSpawnEggItem(IRON_HARRIER, 0x3a3d44, 0xc9a24a, p), new Item.Properties());
 
@@ -104,6 +107,7 @@ public final class HarrierRegistry {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(FALCONERS_LURE.get());
         event.accept(HARRIER_CORE.get());
+        event.accept(JESS_SHACKLE.get());
         event.accept(CHIAVELLITE_INGOT.get());
         event.accept(HANGAR_KEY.get());
         event.accept(IRON_HARRIER_SPAWN_EGG.get());

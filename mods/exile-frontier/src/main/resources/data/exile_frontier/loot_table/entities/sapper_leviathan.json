@@ -39,6 +39,16 @@
       ]
     },
     {
+      "name": "coupling",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:yoke_pin"
+        }
+      ]
+    },
+    {
       "name": "teeth_first",
       "rolls": 1,
       "conditions": [

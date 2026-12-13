@@ -63,6 +63,9 @@ public final class LeviathanRegistry {
     /** Its core, one per player on the first kill (the Stellar Cannon's frame, Ian's card 2026-12-05 on #563). */
     public static final DeferredItem<Item> LEVIATHAN_CORE = ITEMS.registerItem("leviathan_core", LoreItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+    /** Its coupling, dropped on every kill: one of the three the Muster Yard's dais takes to call the Concord (#2074). */
+    public static final DeferredItem<Item> YOKE_PIN = ITEMS.registerItem("yoke_pin", LoreItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final DeferredItem<Item> SAPPER_LEVIATHAN_SPAWN_EGG = ITEMS.registerItem("sapper_leviathan_spawn_egg",
             p -> new DeferredSpawnEggItem(SAPPER_LEVIATHAN, 0x5b2a24, 0x5f8a6e, p), new Item.Properties());
 
@@ -88,6 +91,7 @@ public final class LeviathanRegistry {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(GORGING_CASK.get());
         event.accept(LEVIATHAN_CORE.get());
+        event.accept(YOKE_PIN.get());
         event.accept(SAPPER_LEVIATHAN_SPAWN_EGG.get());
         event.accept(GOAD_HAND_SPAWN_EGG.get());
         event.accept(FEED_CHUTE_ITEM.get());

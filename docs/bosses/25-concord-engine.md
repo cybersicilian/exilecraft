@@ -265,6 +265,12 @@ its own finisher (Taken Under, Clamshelled, Stooped On).
 
 Build issue: [#2074](https://github.com/cybersicilian/exilecraft/issues/2074). In this order:
 
+**Built so far (written, not compiled):** the rules as pure code, `libs/exile-rules` `boss/ConcordRules` with
+`ConcordRulesTest` (each coupling's lever, the cover a locked one gives, cold and warm, the hanging-open window, the
+Split's shares, who reaches the recouple and what couplings that body has, the missing engines' multiplier); and the
+three couplings as items (`yoke_pin`, `slew_ring`, `jess_shackle`), one from every kill of their engines. Steps 1 to
+3 below are all still to do; the entity reads its rules from `ConcordRules`.
+
 1. **Model and clips.** Rewrite `concord_engine_rig.py` and `concord_engine_moves.py` to graft the three new rigs
    (§ Model, § Animations); add the three coupling zones to `bosses.CRACKS`; bake with `bosses.py --only
    concord_engine`; retire the four old models. Hold it to `boss_checks.py`, `anim_audit.py` and `boss_coverage.py`.

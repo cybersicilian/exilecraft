@@ -14840,3 +14840,19 @@ Slice 2 is written, not compiled. Choices made without asking:
   under stands.
 - **Live Water electrifies whatever water is in the wedge.** The wheel lays no pools; on a dry floor it only glows.
 - **Not built: wiring stands in pairs,** the black sky, Dissonant's Ground Fault, Hollow, the Grounding band.
+
+## The Concord Engine's rules as pure code (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+`ConcordRules` (libs/exile-rules) and the three coupling items are written, not compiled. Where the plan left a rule
+open, the code takes these readings:
+
+- **A cold coupling still covers.** Cold is locked and unlit: it holds, it gives its cover, and it will not spring.
+- **A relocking coupling covers nothing yet** and its weak point is already shut: the 60 ticks are only the tell.
+- **The bedplate springs in two steps.** An overreach bares its bolts (never while the reins hold); blows worth 2% of
+  the bar shear them. The bared bolts stay bared until they shear.
+- **Which couplings a recoupled body has:** those whose two engines both reached the cradle. The perch joins the
+  Harrier to the crane; the reins and the bedplate join the crane to the worm. So the worm and the Harrier alone do
+  not couple, and the crane is in every coupled body.
+- **Hanging open** counts from the moment the third coupling springs, and the early Split needs the bar under 70%.
+- **The couplings drop from every kill** of their engines, in a pool of their own, before the Concord can be called.
+  They have nothing to do until the dais is built; their lore says what they are for.

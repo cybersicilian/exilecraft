@@ -39,6 +39,16 @@
       ]
     },
     {
+      "name": "coupling",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:slew_ring"
+        }
+      ]
+    },
+    {
       "name": "plate_first",
       "rolls": 1,
       "conditions": [

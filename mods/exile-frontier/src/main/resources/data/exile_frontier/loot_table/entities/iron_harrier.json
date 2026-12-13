@@ -39,6 +39,16 @@
       ]
     },
     {
+      "name": "coupling",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:jess_shackle"
+        }
+      ]
+    },
+    {
       "name": "chiavellite_first",
       "rolls": 1,
       "conditions": [
