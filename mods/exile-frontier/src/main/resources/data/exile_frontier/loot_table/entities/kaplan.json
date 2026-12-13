@@ -10,14 +10,28 @@
         {
           "type": "minecraft:item",
           "name": "exile_frontier:bellwood_billet",
-          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ]
     },
     {
       "name": "beard",
       "rolls": 1,
-      "conditions": [{"condition": "minecraft:random_chance", "chance": 0.25}],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -27,7 +41,11 @@
     },
     {
       "name": "gems",
-      "rolls": {"type": "minecraft:uniform", "min": 1, "max": 2},
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
       "entries": [
         {
           "type": "minecraft:loot_table",
@@ -40,9 +58,12 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:diamond_bead",
-          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 4000000,
+            "max": 8000000
+          }
         }
       ]
     }

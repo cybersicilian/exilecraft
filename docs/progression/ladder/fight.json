@@ -340,12 +340,33 @@
           "head": "starsteel"
         },
         "sidegrades": [
-          "adamant"
+          "adamant",
+          "tithebone",
+          "drawsteel"
         ],
         "parts": {
           "diamond": "ingredient: adamant's"
         }
-      }
+      },
+      "also": [
+        {
+          "verb": "Take the boss's lesson into the forge: Tithebone maille and plating deny a heal to whatever strikes you for three seconds (Denying), and a Drawsteel head counts half again toward breaking a limb, a plate or a coupling (Disjoint).",
+          "materials": [
+            "tithebone",
+            "drawsteel"
+          ],
+          "gate": "the Wither's ribs (Tithebone); the Hundredcar's couplings, forged at a seething blaze on the steel anvil (Drawsteel)",
+          "by": [
+            "exile_tinkers:modifiers",
+            "exile_frontier:bosses",
+            "tconstruct:tools",
+            "tconstruct:armor"
+          ],
+          "status": "built",
+          "issue": "#3455",
+          "notes": "Written, not compiled (#3455, #3078). Tithebone is the worn half of Gravewax's Hush, so it makes no head or binding; Drawsteel is a head only."
+        }
+      ]
     },
     "8": {
       "verb": "Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights.",

@@ -44,14 +44,8 @@
       ],
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:sapphire_bead",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 10000
         }
       ]
     }
