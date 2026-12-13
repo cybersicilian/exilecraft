@@ -1,6 +1,7 @@
 //! Where an unhappy townsperson goes (#2324): the best nearby town with a free bedroom and a better life. The twin of
 //! Commons' `town/Migration.destination`, so the choice can be made on the economy's dawn for towns no player is near;
-//! the game keeps the bodies. Nothing calls it yet: the dawn does not own who lives where.
+//! the game keeps the bodies. [`super::town::migrate_all`] moves a day's migrants by it; the database's dawn does not
+//! call that yet, since it does not own who lives where.
 
 /// Towns this close (blocks) swap people by road.
 pub const ROAD_RANGE: f64 = 512.0;
@@ -22,7 +23,7 @@ pub struct Place {
 }
 
 pub fn distance(a: &Place, b: &Place) -> f64 {
-    (a.x - b.x).hypot(a.z - b.z)
+    libm::hypot(a.x - b.x, a.z - b.z) // fdlibm's, as Java's Math.hypot: the same bits natively and in wasm
 }
 
 /// The happiest town in reach with a free bedroom and a better life, a friendly town counted happier by its standing

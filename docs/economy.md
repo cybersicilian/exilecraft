@@ -307,6 +307,7 @@ the module keeps the rows and the clock.
 | Every town, loaded or not | Its shape: buildings, people, levels, moods, appetites, roads; players' trades as deltas | Its life: each person's day and work steps, wages, buying, eating, stores, treasury, purses, caravans |
 | Far realm towns | Nothing | A season of trade along realm roads under the law (`econ::trade::season`, #1920) |
 | Prices | `PriceCurve`, `DemandCurve` in `libs/exile-rules` | `econ::price_multiplier`, `econ::demand_share`: the same curves, one shared fixture (`libs/exile-rules/src/test/resources/economy/curves.txt`) |
+| Tier, needs, mood, arrivals, migration | `Tier`, `Needs`, `Mood`, `Settlement.step`, `DailyTick.migrate` in Commons (the game steps them today) | `econ::town`, the same rules, one shared fixture (`economy/town.txt`); not yet called by the dawn (#2324) |
 | Players see | Counters, boards, talk, slips, from figures read back each half minute | The web page, live |
 
 ## Ian's calls
