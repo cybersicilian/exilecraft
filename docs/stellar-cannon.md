@@ -152,4 +152,8 @@ Open:
 - The chargers, the frame and the shot are written (#1962, `boss/cannon/`, not compiled; #533's Reach-gate rule is
   dropped, DESIGN-CALLS.md). Left: a compile and `CannonGameTest`, and the rift the shot opens (#3200).
 - A look at the Cannon and the Vigil in a client: [#1963](https://github.com/cybersicilian/exilecraft/issues/1963).
-- Maserrinth's acolytes' writings, and where he is now: [#1964](https://github.com/cybersicilian/exilecraft/issues/1964).
+- Done, not compiled (#1964): three of the acolytes' writings (`exile_core/exile/books/vigil_the_count`,
+  `vigil_what_we_hold`, `vigil_the_empty_bier`) lie on lecterns on the biers of about one roofed house in eight
+  (`Vigil.house`). They state what the acolytes held and waited for. Where Maserrinth is now is left open on
+  purpose: the acolytes themselves disagree (down the bore at the breech, out over the ice, never left the bells),
+  and no book settles it. Ian can settle it later; the books won't need rewriting unless he does.
