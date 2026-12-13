@@ -23,6 +23,8 @@ final class StoryCommand {
         d.register(Commands.literal("legends")
                 .then(Commands.literal("road").then(Commands.argument("pick", StringArgumentType.greedyString())
                         .executes(c -> two(c, "pick", Undertakings::road))))
+                .then(Commands.literal("answer").then(Commands.argument("reply", StringArgumentType.greedyString())
+                        .executes(c -> two(c, "reply", StoryEvents::answer))))
                 .then(Commands.literal("story").requires(s -> s.hasPermission(2))
                         .executes(c -> show(c.getSource()))
                         .then(Commands.literal("pass").executes(c -> {

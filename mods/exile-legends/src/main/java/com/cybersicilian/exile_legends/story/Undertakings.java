@@ -147,7 +147,8 @@ public final class Undertakings {
             readers.add(new Reader(c, data.sheet(c).ties(), data.memory(c)));
         }
         Map<Integer, Integer> parties = parties(server, now);
-        List<Questline> open = data.open();
+        // An event's road is not the director's to adapt: the storyteller closes it (StoryEvents).
+        List<Questline> open = data.open().stream().filter(q -> !StoryEvents.is(q)).toList();
         SeasonPass.Memory last = data.memory();
         Set<String> ended = data.endedIds();
         long seed = RealmStory.seed(server);
@@ -223,7 +224,9 @@ public final class Undertakings {
             data.run(q.id()).ifPresent(run -> run.members().forEach(c ->
                     LedgerNotes.add(server, c, StoryText.BASE + "note.recast", List.of(StoryText.title(q)))));
         }
-        data.passed(r.open(), r.next(), turn);
+        List<Questline> now = new ArrayList<>(r.open());
+        data.open().stream().filter(StoryEvents::is).forEach(now::add);
+        data.passed(now, r.next(), turn);
         RealmStory.world(server).ifPresent(w -> data.runs().forEach(run -> repin(server, w, data, run)));
         ExileLegends.LOG.info("The season's story ({}): {} open, {} opened, {} closed", turn, r.open().size(),
                 r.opened().size(), r.closed().size());
@@ -241,7 +244,7 @@ public final class Undertakings {
 
     /** The questlines a character could take up, in the ledger's order: open, and not theirs already. */
     static List<Questline> offered(StoryData data, UUID character) {
-        return data.open().stream()
+        return data.open().stream().filter(q -> !StoryEvents.is(q))   // an event's road is its reader's own
                 .filter(q -> data.run(q.id()).filter(r -> r.shares(character)).isEmpty()).toList();
     }
 
@@ -690,7 +693,7 @@ public final class Undertakings {
         for (StoryRun.Landed l : moved.landed()) {
             switch (l) {
                 case StoryRun.Landed.StepDone s -> {
-                    reward(server, w, data, q, run, s.step().rewards(), awake);
+                    reward(server, w, data, run, s.step().rewards(), awake);
                     run.members().forEach(c -> LedgerNotes.add(server, c, StoryText.BASE + "note.step",
                             List.of(StoryText.title(q), Component.translatable(s.step().key()))));
                 }
@@ -729,7 +732,11 @@ public final class Undertakings {
         }
         Optional<HouseId> keeper = awake.stream().map(RealmOrders::playerHouse).flatMap(Optional::stream).findFirst();
         send(server, data, ending.deeds(), w, keeper);
-        reward(server, w, data, q, run, ending.rewards(), awake);
+        reward(server, w, data, run, ending.rewards(), awake);
+        if (StoryEvents.is(q)) {   // an event's road done: its diary closes it, and the Chronicle keeps to questlines
+            StoryEvents.roadDone(server, w, data, q, run);
+            return;
+        }
         ServerPlayer first = awake.get(0);
         String who = awake.stream().map(Characters::name).collect(Collectors.joining(" and "));
         ChronicleData.record(first.serverLevel(), "story.ended", first.blockPosition(),
@@ -762,8 +769,8 @@ public final class Undertakings {
     }
 
     /** Pays rewards out: standing and titles to every member, things and coin to those awake. */
-    static void reward(MinecraftServer server, StoryWorld w, StoryData data, Questline q, StoryRun run,
-                       List<Reward> rewards, List<ServerPlayer> awake) {
+    static void reward(MinecraftServer server, StoryWorld w, StoryData data, StoryRun run, List<Reward> rewards,
+                       List<ServerPlayer> awake) {
         for (Reward r : rewards) {
             switch (r) {
                 case Reward.Standing s -> run.members().forEach(c ->

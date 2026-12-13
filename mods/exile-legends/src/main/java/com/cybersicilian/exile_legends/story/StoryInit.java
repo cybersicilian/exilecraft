@@ -17,5 +17,6 @@ public final class StoryInit {
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> StoryCommand.register(e.getDispatcher()));
         Undertakings.init();
         StoryFigures.init();
+        StoryEvents.init();
     }
 }

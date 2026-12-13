@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.realm.codec.Tree;
 import com.cybersicilian.exile.rules.story.Bond;
 import com.cybersicilian.exile.rules.story.Circle;
 import com.cybersicilian.exile.rules.story.Diary;
+import com.cybersicilian.exile.rules.story.Happening;
 import com.cybersicilian.exile.rules.story.Questline;
 import com.cybersicilian.exile.rules.story.Renown;
 import com.cybersicilian.exile.rules.story.Reward;
@@ -55,10 +56,11 @@ public final class StoryData extends SavedData {
      * @param standing their standing with each house, by its id
      * @param openings the openings they have heard since the bag was last shuffled (#1732, V8)
      * @param scenes   the road scenes they have met
+     * @param picked   the events answered by a reply whose road is not yet done
      */
     public record Sheet(List<Bond> ties, Renown renown, List<Variety.Told> told, Diary diary, List<Circle.Done> done,
                         List<Reward.Title> titles, Map<Integer, Integer> standing, List<String> openings,
-                        List<String> scenes) {
+                        List<String> scenes, List<Picked> picked) {
         public Sheet {
             ties = List.copyOf(ties);
             told = List.copyOf(told);
@@ -67,59 +69,78 @@ public final class StoryData extends SavedData {
             standing = Map.copyOf(standing);
             openings = List.copyOf(openings);
             scenes = List.copyOf(scenes.subList(Math.max(0, scenes.size() - SCENES), scenes.size()));
+            picked = List.copyOf(picked);
         }
 
         static Sheet fresh(UUID character) {
             return new Sheet(List.of(), Renown.none(character), List.of(), Diary.fresh(), List.of(), List.of(), Map.of(),
-                    List.of(), List.of());
+                    List.of(), List.of(), List.of());
         }
 
         public Sheet ties(List<Bond> now) {
-            return new Sheet(now, renown, told, diary, done, titles, standing, openings, scenes);
+            return new Sheet(now, renown, told, diary, done, titles, standing, openings, scenes, picked);
         }
 
         public Sheet renown(Renown now) {
-            return new Sheet(ties, now, told, diary, done, titles, standing, openings, scenes);
+            return new Sheet(ties, now, told, diary, done, titles, standing, openings, scenes, picked);
         }
 
         public Sheet told(List<Variety.Told> now) {
-            return new Sheet(ties, renown, now, diary, done, titles, standing, openings, scenes);
+            return new Sheet(ties, renown, now, diary, done, titles, standing, openings, scenes, picked);
         }
 
         public Sheet diary(Diary now) {
-            return new Sheet(ties, renown, told, now, done, titles, standing, openings, scenes);
+            return new Sheet(ties, renown, told, now, done, titles, standing, openings, scenes, picked);
         }
 
         public Sheet did(List<Circle.Done> more) {
             List<Circle.Done> all = new ArrayList<>(done);
             all.addAll(more);
-            return new Sheet(ties, renown, told, diary, all, titles, standing, openings, scenes);
+            return new Sheet(ties, renown, told, diary, all, titles, standing, openings, scenes, picked);
         }
 
         public Sheet titled(Reward.Title t) {
             if (titles.contains(t)) return this;
             List<Reward.Title> all = new ArrayList<>(titles);
             all.add(t);
-            return new Sheet(ties, renown, told, diary, done, all, standing, openings, scenes);
+            return new Sheet(ties, renown, told, diary, done, all, standing, openings, scenes, picked);
         }
 
         public Sheet stood(int house, int by) {
             Map<Integer, Integer> all = new TreeMap<>(standing);
             all.merge(house, by, Integer::sum);
-            return new Sheet(ties, renown, told, diary, done, titles, all, openings, scenes);
+            return new Sheet(ties, renown, told, diary, done, titles, all, openings, scenes, picked);
         }
 
         public Sheet openings(List<String> now) {
-            return new Sheet(ties, renown, told, diary, done, titles, standing, now, scenes);
+            return new Sheet(ties, renown, told, diary, done, titles, standing, now, scenes, picked);
         }
 
         public Sheet met(String scene) {
             List<String> all = new ArrayList<>(scenes);
             all.add(scene);
-            return new Sheet(ties, renown, told, diary, done, titles, standing, openings, all);
+            return new Sheet(ties, renown, told, diary, done, titles, standing, openings, all, picked);
+        }
+
+        /** A reply with a road was picked: the event waits on the sheet until the road is done or lapses. */
+        public Sheet picking(Picked p) {
+            List<Picked> all = new ArrayList<>(picked);
+            all.removeIf(x -> x.event().id().equals(p.event().id()));
+            all.add(p);
+            return new Sheet(ties, renown, told, diary, done, titles, standing, openings, scenes, all);
+        }
+
+        public Sheet unpicked(String event) {
+            List<Picked> all = new ArrayList<>(picked);
+            if (!all.removeIf(x -> x.event().id().equals(event))) return this;
+            return new Sheet(ties, renown, told, diary, done, titles, standing, openings, scenes, all);
         }
 
         public int standing(int house) { return standing.getOrDefault(house, 0); }
+    }
+
+    /** An event whose picked reply has a road still to be done (#1698): the event, the reply's key, the season picked. */
+    public record Picked(Happening event, String reply, int turn) {
     }
 
     /**
@@ -254,6 +275,9 @@ public final class StoryData extends SavedData {
         sheets.put(character, now);
         setDirty();
     }
+
+    /** Every character with a sheet. */
+    public List<UUID> characters() { return List.copyOf(sheets.keySet()); }
 
     /** What a character and the world have been told (#1732). */
     public Variety.Memory memory(UUID character) {

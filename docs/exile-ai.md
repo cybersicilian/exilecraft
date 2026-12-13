@@ -541,6 +541,20 @@ last page of two or three underlined replies, each running its command as the re
 Not yet: Legends firing events in play (a saved `Diary` per player, the day's event, an answer command landing the
 reply's deeds), which needs #1660's saved story ledger.
 
+**In play ([#1698](https://github.com/cybersicilian/exilecraft/issues/1698), Legends `story/StoryEvents`; not compiled or booted).**
+Each character's `Diary` is saved on their sheet in the story ledger. Every ten seconds, for each character awake,
+`Storyteller.lapsed` closes what was not answered by its day, and if nothing has come today `Happenings.find` and
+`Storyteller.day` pick the day's event, asking the tension of the town they stand in (`TownPace`). Someone brings
+it (a courier, or a visitor for a thing brought in person), and it is a sealed letter: the body, then a line for
+each reply with its price beside it. Clicking a line runs `/legends answer`. A reply with nothing to go and do lands
+at once (deeds to the simulation and the tally, ties, terms, and a memory on each townsperson it touched); a reply
+with a road becomes a small undertaking of the reader's own, tracked as any other, and lands when the road is done
+or closes after two seasons. The town's own doings (couples, quarrels, rivals, mentors) reach the storyteller from
+the Chronicle entries Legends' folk already write. After each season `Storyteller.season` drops the replies the
+dead can no longer take. Gatherings: the season's weddings, and a court day each season of the house whose realm
+the town lies in. Not built: feasts (#1641), strikes as fights in the world (a strike is a letter with its
+replies), and a favour's everyday errand (`Errands.promise`).
+
 ### Questlines from events
 
 An event left open, or answered in a way that opens a road, becomes a questline through the director's archetypes. A
