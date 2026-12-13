@@ -334,16 +334,26 @@ What #1572 takes from the spike:
 6. **Sounds carry across the crossing.** `Minecraft.setLevel` stops them all.
 7. **The client predicts the camera dip** through the plane.
 
-**The one blocker is crossing with shaders on.** Iris destroys and recompiles its whole pipeline on every dimension
+**The one blocker was crossing with shaders on.** Iris destroys and recompiles its whole pipeline on every dimension
 change, 2.3 to 3.7 s on Ian's Mac. It does this even when `dimension.properties` maps both worlds to one folder, and no
-screen trick hides it. The way out is Ian's call (#1611).
+screen trick hides it.
 
-**Recommendation for #1611 (proposed 2026-12-10, awaiting Ian's pick; nothing built).** Take option 2 now: accept the
-~2 s freeze with shaders on. Sodium-only crossings stay seamless, and portals are not yet booted (#1572), so a patch
-against Iris would be guarded by nothing. Revisit option 1 (a narrow client mixin skipping `destroyPipeline()` between
-linked globe worlds, pre-warmed at login) only once windows boot and Iris users report the stall as a problem; its
-open checks are per-world shadow map, `worldTime`/dimension uniforms and `allChanged` on a reused pipeline, plus
-measured VRAM. Option 3 (upstream) can be filed in parallel at no cost.
+**Ian's call (#1611, 2026-12-11): "Fix it with a mixin". Written 2026-12-13, not compiled, not seen in a client.**
+Exile Portals keeps Iris's pipelines for the one level change a crossing makes (`client/IrisPipelines`):
+- `mixin/IrisPipelineManagerMixin` (client, pseudo, not required) asks at the head of Iris's
+  `PipelineManager.destroyPipeline()`. It is skipped once per crossing, and only when the client already stands in the
+  window's far world, so `pipelinesPerDimension` then serves the far world's pipeline. Any other dimension change and
+  every shader reload destroy them as before.
+- The far world's pipeline is compiled ahead of time when a window into another world opens for the player (within 64
+  blocks of it, shaders on): the two to four seconds are spent once, in front of the door, and Iris is put back on the
+  near world's pipeline.
+- Iris is reached by reflection, so the mod builds without it. A wrong name logs once and Iris rebuilds as it always
+  did. `-Dexile_portals.iris.rebuild=true` turns it off.
+- Cost: one more pipeline's render targets in VRAM per far world seen (tens of MB at 3456x2168), until the next
+  ordinary dimension change or shader reload.
+- To check in a client with Exile Lantern on: an Overworld, Undergarden, Overworld round trip has no frame over 100 ms
+  after the pre-warm; the shadow map, `worldTime` and the DIMENSION-dependent look are right on the reused pipeline;
+  terrain draws with the arriving world's programs; VRAM growth is measured.
 
 **Consumers:** the Descent and Ascent; the seams, the Core's floor and the Rising; realm portals (the Twilight Forest
 pool and the other realm gates); the ziggurat's lit Egress Stone, which shows the foot. Factory doors keep their

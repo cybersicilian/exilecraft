@@ -26,13 +26,12 @@ The last 20% is Ian's build and play check.
 | 6 | The puzzle gate before the hoard | Ian's call, #3158 (is a gate wanted, or are traps, the lord and the way back enough?) |
 | 7 | Haunts, set-piece vaults, haunt foes, each delve's story as a Skald quest | Antigravity: #3240, #3241, #3242, #2391 |
 | 8 | All five SCP specimens Ian chose (#522) built: pest, power leech, gem crab, stalker, glowbulb | All five written: pest, leech, gem crab (#1056, #1057, #1060), stalker and glowbulb (#1058, #1059, 2026-12-11); build and art remain; art #3281 (after Dec 15) |
-| 9 | Realm gates on Exile Portals, and crossing without the Iris freeze | Ziggurat Egress and the Twilight pool done (#1577, rest open); the freeze is Ian's call, #1611 |
+| 9 | Realm gates on Exile Portals, and crossing without the Iris freeze | Ziggurat Egress and the Twilight pool done (#1577, rest open); the freeze's fix is written, a client mixin that keeps Iris's pipelines across a crossing (#1611, uncompiled) |
 | 10 | Compiled and seen in game: Legends delves, `DelveRisingGameTest`, `:exile-scp` with `GemCrabGameTest`, `StalkerGameTest`, `GlowbulbGameTest`, pest and leech tests | Ian's build: #3155, #2346, #1060 |
 
 ## Waiting on
 
-- **Ian's calls:** #3158 (puzzle gate: yes or no), #1611 (keep the globe's Iris pipelines with a mixin, or keep portals
-  overworld-only; the delve window crosses dimensions, so it freezes 2-3 s under shaders like the teleport it replaces).
+- **Ian's calls:** #3158 (puzzle gate: yes or no).
 - **Ian's build:** #3155, #2346, #1060 (and the delve window's first look, #2344).
 - **Art (after Dec 15):** #3281 (gem crab, pest and power leech textures; the stalker's own model, it borrows the zombie frame with a dark placeholder skin).
 - **Antigravity:** #3240, #3241, #3242, #2391.

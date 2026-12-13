@@ -24,7 +24,9 @@ public final class ClientWindows {
 
     public static void open(Payloads.Open p) {
         close(p.window().id());
-        if (Minecraft.getInstance().level != null) WINDOWS.put(p.window().id(), new ClientWindow(p));
+        if (Minecraft.getInstance().level == null) return;
+        WINDOWS.put(p.window().id(), new ClientWindow(p));
+        IrisPipelines.warm(p.window());
     }
 
     public static void section(Payloads.Section s) {

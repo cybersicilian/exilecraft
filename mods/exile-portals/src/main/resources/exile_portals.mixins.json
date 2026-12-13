@@ -4,5 +4,6 @@
   "package": "com.cybersicilian.exile_portals.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["ServerLevelMixin"],
+  "client": ["IrisPipelineManagerMixin"],
   "injectors": { "defaultRequire": 1 }
 }
