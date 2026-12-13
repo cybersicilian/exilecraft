@@ -136,6 +136,20 @@ class FoundingRecordTest {
     }
 
     @Test
+    void theGroveBookTellsTheLedgersPlacesAndNothingElse() {
+        FoundingRecord.Result r = FoundingRecord.fromLedger(2027L, FIXTURE);
+        LoreBooks.Book grove = LoreBooks.grove(r).orElseThrow();
+        assertEquals(LoreBooks.GROVE_RECORD, grove.id());
+        assertEquals(null, grove.home(), "the Grove holds its copy from the day it is built; no shelf waits for it");
+        assertTrue(grove.text().contains("Bellmere Watch"), grove.text());
+        assertTrue(grove.text().contains("Razed in the autumn, 12 years before the Fall."), grove.text());
+        assertTrue(grove.text().contains(FALLEN_TOWER.lines().get(0)), "the Grove's book and the Chronicle tell the same fall");
+        assertEquals(List.of(), problems(grove, allFacts(FIXTURE)), grove.text());
+        assertFalse(grove.toJson().contains("\n"));
+        assertTrue(LoreBooks.grove(FoundingRecord.fromLedger(42L, List.of())).isEmpty(), "an empty ledger has nothing to tell");
+    }
+
+    @Test
     void authoredStarfallSpineIsChronologicalBeforeTheWake() {
         FoundingRecord.Result r = FoundingRecord.fromLedger(42L, List.of());
         assertEquals(4, r.events().size());

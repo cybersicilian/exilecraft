@@ -15619,3 +15619,13 @@ never in a slice. None of them is in the issue's lines.
 - **Fourteen new knacks act by a lever alone**: ten immunities by damage type or sickness and four by an attribute
   (a full block's step, digging under water, no blast knockback, fire that does not cling). They are knacks, not
   boons, so no background owns them.
+
+## The Grove of Einhar's per-world book (#2138, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One plain-words book, The Grove Record, by Einhar**, in the hearth barrel beside the Colliers' Reckoning: what
+  those who passed on the road told him. It tells up to six of the ledger's places (fallen ones first), each in the
+  ledger's words, with the Chronicle's last line there. The Grove's canon lines stay authored.
+- **No new registry**: the Grove is built holding a copy under a fixed id, and Exile Legends registers the text with
+  Core's world books once the Record is written. Without Legends, or before the Record, the copy reads as nothing.
+- **A world whose ledger has no fall and no Chronicle line gets no text**, rather than an invented one.
+- **Urun per-world texts are not written**: they need Urun composed at runtime (a Java port of tools/urun).

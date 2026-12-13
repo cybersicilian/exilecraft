@@ -63,7 +63,9 @@ public final class RecordJob {
                 .flatMap(p -> p.account().stream()).toList();
         CompletableFuture.supplyAsync(() -> {
             FoundingRecord.Result r = FoundingRecord.fromLedger(seed, accounts);
-            return new Done(r, LoreBooks.write(r));
+            List<LoreBooks.Book> books = new java.util.ArrayList<>(LoreBooks.write(r));
+            LoreBooks.grove(r).ifPresent(books::add);   // the Grove of Einhar's per-world book (#2138)
+            return new Done(r, books);
         }, Util.backgroundExecutor()).whenCompleteAsync((done, error) -> {
             running = false;
             if (error != null) {

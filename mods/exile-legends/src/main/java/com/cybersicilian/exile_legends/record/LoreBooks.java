@@ -74,6 +74,37 @@ public final class LoreBooks {
         return out;
     }
 
+    /** The Grove's own Record book: its id is fixed, since the Grove is built holding it before the Record is written. */
+    public static final String GROVE_RECORD = "exile_legends:record/0_grove_record";
+    /** How many places the Grove's book tells of. */
+    static final int GROVE_SITES = 6;
+
+    /**
+     * The Grove of Einhar's per-world book (#2138): what those who passed on the road told the last woodward, each
+     * place in the ledger's own words (who raised it and when, how it fell, the Chronicle's last line there). Empty
+     * when the ledger holds no place with a fall or a Chronicle line, so a world with nothing to tell has no book.
+     * The Grove's canon stays as authored: Einhar keeps the round and cuts the cant.
+     */
+    public static java.util.Optional<Book> grove(FoundingRecord.Result record) {
+        List<SiteAccount> told = new ArrayList<>();
+        for (SiteAccount a : record.accounts().values()) {
+            if (a.fell().isPresent() || !a.lines().isEmpty()) told.add(a);
+        }
+        if (told.isEmpty()) return java.util.Optional.empty();
+        // Places that fell first, then by ledger id, so the same world always tells the same six.
+        told.sort(Comparator.<SiteAccount>comparingInt(a -> a.fell().isPresent() ? 0 : 1).thenComparingInt(SiteAccount::site));
+        List<String> paragraphs = new ArrayList<>();
+        paragraphs.add("I keep the round. Those who pass on the road tell me what they have seen, and I set it down here "
+                + "as it was told.");
+        for (SiteAccount a : told.subList(0, Math.min(GROVE_SITES, told.size()))) {
+            paragraphs.add(a.name() + ", " + raised(a, "the Order") + "." + fell(a));
+            if (!a.lines().isEmpty()) paragraphs.add(a.lines().get(a.lines().size() - 1));
+        }
+        paragraphs.add("No one has come down the road this year. I cut the cant anyway.");
+        return java.util.Optional.of(new Book(GROVE_RECORD, "journal", "The Grove Record", "Einhar", 0,
+                String.join("\n\n", paragraphs), null));
+    }
+
     /** Convenience overload kept for callers passing templates; templates are no longer needed for ledger-backed books. */
     public static List<Book> write(FoundingRecord.Result record, Map<String, String> templates) {
         return write(record);
