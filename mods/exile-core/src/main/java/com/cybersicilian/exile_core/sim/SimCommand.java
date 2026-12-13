@@ -70,6 +70,11 @@ final class SimCommand {
     }
 
     private static int status(CommandSourceStack src) {
+        if (SimSetup.annalEnabled()) {
+            var s = com.cybersicilian.exile_core.api.ExileServices.sim().status();
+            say(src, "Local simulation " + s.state() + ", season " + s.turn() + " " + s.why());
+            return SimSetup.annal().isPresent() ? 1 : 0;
+        }
         Optional<SimSetup.Target> at = SimSetup.target();
         if (at.isEmpty()) {
             say(src, "Simulation: off. /exile sim setup gives this server its own database.");
@@ -101,6 +106,10 @@ final class SimCommand {
     }
 
     private static int setup(CommandSourceStack src) {
+        if (SimSetup.annalEnabled()) {
+            fail(src, "This server uses the local simulation. Hosted setup is disabled.");
+            return 0;
+        }
         byte[] wasm = module();
         if (wasm == null) {
             fail(src, "This Exile Core was built without the simulation module (no rustup cargo when it was built).");

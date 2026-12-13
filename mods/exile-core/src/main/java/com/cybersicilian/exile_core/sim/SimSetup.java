@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.sim;
 
+import com.cybersicilian.exile.rules.sim.AnnalWire;
 import com.cybersicilian.exile.rules.sim.SimClient;
+import net.minecraft.world.level.storage.LevelResource;
 import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile_core.ExileCore;
@@ -51,6 +53,16 @@ public final class SimSetup {
     }
 
     private static volatile SimClient live;
+    private static volatile AnnalWire local;
+
+    /** A launcher opt-in. Saves cannot select an executable or switch the hosted link on. */
+    public static boolean annalEnabled() {
+        return !System.getProperty("exile.annal", "").isBlank();
+    }
+
+    public static Optional<AnnalWire> annal() {
+        return Optional.ofNullable(local);
+    }
 
     private SimSetup() {
     }
@@ -77,6 +89,7 @@ public final class SimSetup {
 
     /** This server's world database, or none when the config names none. */
     public static Optional<Target> target() {
+        if (annalEnabled()) return Optional.empty();
         String url = URL.get().strip(), database = DATABASE.get().strip();
         return url.isEmpty() || database.isEmpty() ? Optional.empty() : Optional.of(new Target(url, database));
     }
@@ -120,9 +133,33 @@ public final class SimSetup {
 
     private static void start(MinecraftServer server) {
         stop();
+        if (annalEnabled()) {
+            SimData data = SimData.get(server);
+            String identity = data.last().token();
+            if (!identity.isEmpty() && !identity.equals(AnnalWire.ID)) {
+                throw new IllegalStateException("This save belongs to a hosted simulation. Open a fresh Annal world.");
+            }
+            Path program = Path.of(System.getProperty("exile.annal"));
+            if (!program.isAbsolute()) throw new IllegalArgumentException("exile.annal requires an absolute path");
+            Path folder = server.getWorldPath(LevelResource.ROOT).resolve("annal/record");
+            try {
+                AnnalWire wire = new AnnalWire(program, folder);
+                local = wire;
+                live = new SimClient(token -> wire, data.last(), ExileCore.LOGGER::warn, RETRY_MS, () -> "");
+                data.follow(live);
+                ExileServices.installSim(live);
+                ExileCore.LOGGER.info("Annal opened {} at saved turn {}", folder, data.last().taken());
+            } catch (IOException ex) {
+                throw new IllegalStateException("Cannot start local Annal", ex);
+            }
+            return;
+        }
         Target t = target().orElse(null);
         if (t == null) return;
         SimData data = SimData.get(server);
+        if (AnnalWire.ID.equals(data.last().token())) {
+            throw new IllegalStateException("This world needs its local Annal adapter");
+        }
         live = new SimClient(token -> new SpacetimeLink(t.url(), t.database(), token), data.last(), ExileCore.LOGGER::warn,
                 RETRY_MS, SimSetup::key);
         data.follow(live);
@@ -134,6 +171,9 @@ public final class SimSetup {
         SimClient old = live;
         live = null;
         ExileServices.installSim(SimService.NONE);
+        AnnalWire child = local;
+        local = null;
+        if (child != null) child.close();
         if (old != null) old.close();
     }
 }

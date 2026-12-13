@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-12 18:33 MST, by claude-code: Every wood (82) has the pack's chest and barrel: archwood, dreadwood and seven Twilight Forest woods joined the crate woods. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-12 18:44 MST, by codex-mcp-client: Local Annal passed seed 27 Flight twice. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-12 · [Local Annal](libs/annal/crates/annal-exile/README.md)** is opt-in. Disposable Wayworks Flight seed 27 generated 1,200 seasons and 575 sites. Reload retained the Chronicle and advanced the economy from checkpoint 81 to 87. Direct Java 21 overlays, no installation or hosted change.
+
 **2026-12-12 · [Wayworks living worlds](docs/wayworks.md)**. New normal worlds in source use `exile_wilderness:wayworks_living`. The earlier generator remains registered. Flight relief, karst, native drainage and cover, bridge shelters, 13 furnished market layouts, capital architecture and lower Nether and outer End shapes share the pack’s generation pipeline. Verified Java signatures against cached NeoForge, seed 27 probes and all 13 market files offline. The living preset has no Gradle build, install or client/server result yet. [#3445](https://github.com/cybersicilian/exilecraft/issues/3445).
 
 **2026-12-12 the pack's chest in every wood; other mods' chests folded (#3437 closed; 8be06ec9, unbuilt):** archwood, dreadwood and the Twilight Forest's seven woods joined the crate woods (`mods/exile-core/tools/gen_crates.py` `EXTRA_WOODS`), so all 82 woods have a crate, chest, barrel, specimen case and stump. Ars' archwood chest and the TF chests merge into their wood's pack chest. FramedBlocks' framed chest and secret storage are cut. No ledger row names the cut `minecraft:chest` any more, and no recipe hands one back (salvaging removed in `recipe_rules/pack_chests.json`). Structures keep vanilla stores in templates for LootHolds (`tools/structures/gen_ledger_swaps.py` `in_structures`).
@@ -88,6 +90,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **Waiting on Ian:** the perk-tree draft ([#547](https://github.com/cybersicilian/exilecraft/issues/547)); the sickness cures ([#80](https://github.com/cybersicilian/exilecraft/issues/80) item 2, board card c-ac62c3). The rest of #80 is on main: First Aid's config, its wounds key unbound, sprint blocking inside vanilla's check (`client/SprintGate`), hit location left to First Aid (DESIGN-CALLS § Body follow-ups, #80); its medicines go to Core draughts in [#1796](https://github.com/cybersicilian/exilecraft/issues/1796).
 
 ## Triage
+
+- Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Agents after build authorization [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Qualify the living preset on normal client and server worlds, check travel, markets, capital access, water, performance and persistence.
 
@@ -133,6 +137,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
 
 - [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
 
@@ -238,6 +244,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-12 17:04 MST** · codex-mcp-client · `h-910cd0` — Normal new Overworlds select exile_wilderness:wayworks. **Next:** Exilecraft #3440 tracks authorized build, normal client and server, reload, progression and legacy saves. **Issues:** opened #3440.
 - **2026-12-12 10:27 MST** · me · `h-558be0` — Tightened water electrolysis GameTest to select the water recipe and check oxygen; named the cell on hydrogen and oxygen framework ledger rows. **Next:** Implement molten salt sodium/chlorine and magnesium route, reconcile PEM recipes, run ChemLib GameTest and in-world tank check, then mark Act 3 built.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-12 18:44 MST** · codex-mcp-client · `h-51a105` — Local Annal passed seed 27 Flight twice. **Next:** #3444 recovery and town losses, #3166 dual-run before #3168 cutover. **Issues:** opened #3444.
 - **2026-12-11 21:57 MST** · codex-mcp-client · `h-24f80c` — Verified and installed optional exile/ambient on fg27-test-all. **Next:** Test with and without the jar (#1245, #1256, #1257, #3354).
 - **2026-12-11 12:56 MST** · me · `h-a2b8f5` — Enforce act gating for Arcana worktop decks (#1518) **Next:** Run DeckWorktopGameTest and verify worktop rendering and interactions in game; close #1518 after verification.
 - **2026-12-11 12:45 MST** · me · `h-0b1d1e` — Reviewed existing collier and bookbinder implementation (#1526) **Next:** Verify both jobs are chosen and shops sell stocked fuel and books in game; close #1526 after verification.

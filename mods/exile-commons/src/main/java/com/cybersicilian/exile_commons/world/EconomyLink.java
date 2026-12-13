@@ -99,7 +99,10 @@ public final class EconomyLink {
     @SubscribeEvent
     static void onTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
-        if (server.getTickCount() % EVERY != 0 || server instanceof GameTestServer) return;
+        if (server instanceof GameTestServer) return;
+        // Recover ownership promptly on reopen, then use the same cadence as the hosted link.
+        if (server.getTickCount() % EVERY != 0 && !(SimSetup.annalEnabled() && (server.getTickCount() == 1
+                || RUN.isEmpty() && server.getTickCount() % 100 == 0))) return;
         if (BUSY.get() || refused != null) return;   // last round still out: don't build a snapshot it can't send (#2261)
         if (idle) {
             recheck(server);
@@ -126,6 +129,7 @@ public final class EconomyLink {
 
     @SubscribeEvent
     static void onStopped(ServerStoppedEvent e) {
+        if (SimSetup.annalEnabled()) BUSY.set(false);
         SpacetimeLink l = link;
         link = null;
         settings = null;
@@ -147,6 +151,10 @@ public final class EconomyLink {
         SettlementData data = SettlementData.get(server);
         Map<UUID, EconomySync.Figures> captured = new HashMap<>();
         data.towns().forEach(t -> captured.put(t.settlement.id, EconomySync.Figures.of(t.settlement)));
+        if (SimSetup.annalEnabled()) {
+            localRound(server, data, snapshot, captured);
+            return;
+        }
         String deltas = EconomySync.deltas(captured, BASE).toString();
         String name = server.getWorldData().getLevelName();
         Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
@@ -185,6 +193,63 @@ public final class EconomyLink {
                 BUSY.set(false);
             }
         });
+    }
+
+    // A full capture includes local player trades. Replace the export's rounded stock with
+    // exact quantities, including tiny balances left out of the viewer.
+    private static void localRound(MinecraftServer server, SettlementData data, JsonObject snapshot,
+                                   Map<UUID, EconomySync.Figures> captured) {
+        var wire = SimSetup.annal().orElse(null);
+        if (wire == null || captured.isEmpty()) {
+            BUSY.set(false);
+            return;
+        }
+        long previous = data.annalCheckpoint;
+        OUT.execute(() -> {
+            try {
+                for (var element : snapshot.getAsJsonArray("towns")) {
+                    var town = element.getAsJsonObject();
+                    var stock = new HashMap<>(captured.get(UUID.fromString(town.get("id").getAsString())).stock());
+                    var market = town.getAsJsonArray("market");
+                    for (var entry : market) {
+                        var m = entry.getAsJsonObject();
+                        Double amount = stock.remove(m.get("good").getAsString());
+                        m.addProperty("stock", amount == null ? 0.0 : amount);
+                    }
+                    stock.forEach((id, amount) -> {
+                        JsonObject m = new JsonObject();
+                        m.addProperty("good", id);
+                        m.addProperty("stock", amount);
+                        market.add(m);
+                    });
+                }
+                var result = wire.towns(previous, snapshot.toString());
+                var figures = EconomySync.read(rows(result, "towns"), rows(result, "markets"), rows(result, "people"));
+                long time = EconomySync.num(result.get("time")).longValue();
+                long next = EconomySync.num(result.get("checkpoint")).longValue();
+                double level = EconomySync.num(result.get("level")).doubleValue();
+                server.execute(() -> {
+                    if (SimSetup.annal().orElse(null) != wire) return;
+                    try {
+                        take(server, data, new Read(figures, List.of(), level, Map.of(), time / 24000), captured);
+                        data.annalCheckpoint = next;
+                        ExileCommons.LOG.debug("Annal economy at {} ticks, {} towns, checkpoint {} -> {}",
+                                time, figures.size(), previous, next);
+                    } finally {
+                        BUSY.set(false);
+                    }
+                });
+            } catch (RuntimeException ex) {
+                if (SimSetup.annal().orElse(null) != wire) return;
+                ExileCommons.LOG.error("Annal economy round failed at checkpoint {}", previous, ex);
+                BUSY.set(false);
+            }
+        });
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> rows(Map<String, Object> response, String name) {
+        return (List<Map<String, Object>>) response.get(name);
     }
 
     /**
