@@ -403,7 +403,7 @@ minecraft,minecraft:enchanting_table,Enchanting Table,block,-,Cut: enchanting mo
 minecraft,minecraft:anvil,Anvil,block,1,Retired: the Anvil (Tinkers' anvil named for its metal) forges; repair and renaming are at the Tinkers tables; a placed one never opens,,,,cut,datapack,tconstruct:tinkers_anvil,"#2410 (Ian's card 2026-12-06); recipe off, hidden; tag exile_core:retired_anvils, rewritten to the Anvil in structures; Tinkers repair and rename cost no XP, so Resonance has nothing to pay here"
 minecraft,minecraft:chipped_anvil,Chipped Anvil,block,1,Retired with the anvil; a placed one never opens,,,,cut,datapack,tconstruct:tinkers_anvil,#2410
 minecraft,minecraft:damaged_anvil,Damaged Anvil,block,1,Retired with the anvil; a placed one never opens,,,,cut,datapack,tconstruct:tinkers_anvil,#2410
-minecraft,minecraft:bell,Bell,block,2,Gold (Act 2); hangs in villages,exile:forge,smithing,10,keep,none,,
+minecraft,minecraft:bell,Bell,block,2,Gold (Act 2); cast at the forge (no villages to take one from: #2698),exile:forge,smithing,10,keep,none,,
 minecraft,minecraft:jukebox,Jukebox,block,2,Planks and amethyst (recipe rewritten from diamond),exile:carpentry_bench,construction,10,recipe,datapack,,
 minecraft,minecraft:flower_pot,Flower Pot,block,0,Bricks,exile:masonry_table,construction,1,keep,none,,
 minecraft,minecraft:decorated_pot,Decorated Pot,block,0,Bricks or pottery sherds,exile:masonry_table,construction,1,keep,none,,
@@ -669,7 +669,7 @@ minecraft,mob:minecraft:rabbit,Rabbit,mob,0,"Spawns: plains, deserts, snow",,,,k
 minecraft,mob:minecraft:horse,Horse,mob,0,"Spawns: plains, savanna",,,,keep,none,,The Act 0-1 mount and cart puller
 minecraft,mob:minecraft:donkey,Donkey,mob,0,"Spawns: plains, savanna",,,,keep,none,,Pack animal
 minecraft,mob:minecraft:mule,Mule,mob,0,Spawns: bred,,,,keep,none,,
-minecraft,mob:minecraft:cat,Cat,mob,0,"Spawns: villages, swamp huts",,,,keep,none,,Morning gifts
+minecraft,mob:minecraft:cat,Cat,mob,0,"Spawns: swamp huts; a stray at a fed town's pet bed (Commons TownPets; villages are off, #2698)",,,,keep,none,,Morning gifts
 minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,loot,datapack,,"Tamed companion; wild, its fur (naturalist:fur, loot) lines cold-weather gear"
 minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,"verb: scavenged with a knife for bat wings (Miner's Delight's loot modifier), the cave kitchen's meat. Caged too (#supplementaries:cage_catchable); Critter: jar or cage (#314); no drop"
 minecraft,mob:minecraft:squid,Squid,mob,0,Spawns: oceans and rivers,,,,keep,none,,
@@ -695,7 +695,7 @@ minecraft,mob:minecraft:zombie_horse,Zombie Horse,mob,1,Spawns: unused in surviv
 minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring) and the Welkin's peaks above the clouds,,,,keep,none,,"verb: milked with a bucket, and sheds its horn when it rams a block. Kids are caged (#supplementaries:cage_baby_catchable); Horns"
 minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,"verb: critter: caged (#supplementaries:cage_catchable). Fed raw fish it comes to trust, and creepers keep away from it"
-minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount
+minecraft,mob:minecraft:camel,Camel,mob,3,"Spawns: deserts (the biome's own creature list, datapacks/exile-world; villages are off, #2698)",,,,keep,none,,Two-seat mount
 minecraft,mob:minecraft:panda,Panda,mob,5,Spawns: bamboo forests (Hardlands ring),,,,keep,none,,
 minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,loot,datapack,,"Fat (naturalist:fat) for the Hearthblood draught, fur (naturalist:fur) for cold-weather linings (loot); meat and hide by the food family's loot modifier (its duplicate row folded in here, #1403)"
 minecraft,mob:minecraft:mooshroom,Mooshroom,mob,7,Spawns: Foxfire Hollows (underground; the mushroom fields were retired 2026-11-30),,,,keep,none,,
@@ -736,9 +736,9 @@ minecraft,mob:minecraft:wither_skeleton,Wither Skeleton,mob,4,Spawns: Nether for
 minecraft,mob:minecraft:piglin_brute,Piglin Brute,mob,5,Spawns: bastions,,,,keep,none,,
 minecraft,mob:minecraft:shulker,Shulker,mob,8,Spawns: End cities,,,,keep,none,,
 minecraft,mob:minecraft:trader_llama,Trader Llama,mob,1,Spawns: with the wandering trader,,,,keep,none,,Never joins: road merchants travel between towns instead (see mob:minecraft:wandering_trader; #2504)
-minecraft,mob:minecraft:villager,Villager,mob,0,Villages; becomes Commons' townsperson,,,,keep,core-hook,,"verb: becomes a townsperson: every villager that joins a level is replaced by a Commons townsperson in its village's town; vanilla trades, cure discounts and bread-breeding go with it (exile_commons world/VillagerConversion; #25, #26, #2504)"
+minecraft,mob:minecraft:villager,Villager,mob,0,"No natural source (villages are off, #2698); any that joins a level becomes Commons' townsperson",,,,keep,core-hook,,"verb: becomes a townsperson: every villager that joins a level is replaced by a Commons townsperson in its village's town; vanilla trades, cure discounts and bread-breeding go with it (exile_commons world/VillagerConversion; #25, #26, #2504)"
 minecraft,mob:minecraft:wandering_trader,Wandering Trader,mob,1,Wanders in near players,,,,keep,core-hook,,"verb: replaced on the road: wandering traders and their llamas never join; road merchants travel between towns instead (exile_legends roads/MerchantCircuits; Commons world/Caravans; #29, #2504)"
-minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,keep,core-hook,,"verb: guards: a village's own golem becomes the town's first guard (exile_commons world/VillagerConversion); villagers never summon one (automata/NoVillagerGolems). Iron, the guard (docs/automata.md): with a charged Resonance cell each one in a town adds 5 Safety (25 at most), and any iron golem takes Command Post orders. (#25, #2504)"
+minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,"Player-built (vanilla pattern); none come with villages (off, #2698)",,,,keep,core-hook,,"verb: guards: a village's own golem becomes the town's first guard (exile_commons world/VillagerConversion); villagers never summon one (automata/NoVillagerGolems). Iron, the guard (docs/automata.md): with a charged Resonance cell each one in a town adds 5 Safety (25 at most), and any iron golem takes Command Post orders. (#25, #2504)"
 minecraft,mob:minecraft:elder_guardian,Elder Guardian,boss,3,Ocean monuments (three each),,,,keep,none,,The monument's mini-boss; wet sponges and the tide trim
 minecraft,structure:minecraft:village_plains,Village Plains,structure,0,Generation off (#2698); Commons settlements replace villages,,,,worldgen,datapack,,World generation's datapack
 minecraft,structure:minecraft:village_desert,Village Desert,structure,1,Generation off (#2698); Commons settlements replace villages,,,,worldgen,datapack,,World generation's datapack

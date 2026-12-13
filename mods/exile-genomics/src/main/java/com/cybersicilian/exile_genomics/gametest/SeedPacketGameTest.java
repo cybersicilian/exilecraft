@@ -129,6 +129,28 @@ public final class SeedPacketGameTest {
         });
     }
 
+    /** Seed Vault (#3036): a vaulted pin replants a broken crop from its line and pays no seed. */
+    @GameTest(template = "empty")
+    public static void aVaultedPinReplantsAndPaysNoSeed(GameTestHelper h) {
+        BlockPos crop = new BlockPos(1, 2, 1), post = new BlockPos(2, 2, 1);
+        h.setBlock(new BlockPos(1, 1, 1), Blocks.FARMLAND);
+        h.setBlock(post, Blocks.OAK_FENCE);
+        h.setBlock(post.above(), PinnedPackets.PIN.get());
+        if (!(h.getLevel().getBlockEntity(h.absolutePos(post.above())) instanceof PinnedPackets.Pin pin)) { h.fail("no pin block entity"); return; }
+        pin.set(packet(h, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 1), gold())));
+        pin.vault(true);
+        CropGenomicsGameTest.ripe(h, crop, Blocks.WHEAT, swift());
+        h.destroyBlock(crop);
+        h.runAfterDelay(2, () -> {
+            h.assertBlockPresent(Blocks.WHEAT, crop);
+            Optional<Genome> g = PlantedGenes.get(h.getLevel(), h.absolutePos(crop));
+            if (g.isEmpty() || !g.get().genes().equals(gold().genes())) { h.fail("the replanted wheat should be the pinned line, got " + g); return; }
+            int left = HolderItem.lines(pin.packet()).total();
+            if (left != 1) h.fail("a vaulted pin keeps its last seed, has " + left);
+            else h.succeed();
+        });
+    }
+
     /**
      * A hired farmhand's harvest (#2713), as Exile Command's field work does it through Core's crop service: the drops
      * are rolled (which queues the pin's own replant), the crop is cut, the farmhand takes the pinned line's seed and

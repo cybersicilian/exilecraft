@@ -377,13 +377,15 @@ card); "Watch again" closes the Ledger and plays the scene whole at the player t
 | W1 The Wake | `exile_frontier:wake` | Frontier's `CryoWake`, first wake only |
 | V act vistas | `exile_core:act_vista` (template), `act_vista_1` to `act_vista_10` | `ActCard`, before its card; V1 and V8 send stars over (`exile_frontier:star_streak`, `star_streak_long` events, `boss/BossScenes`) |
 | A arrival vistas | `exile_wilderness:arrival_<ns>_<path>`: the Nether, the End, Twilight, Aether, Undergarden, Welkin, Otherside, Moon | Wilderness's `world/places/Arrivals`, the first time a player enters the dimension; a Reach gets its vista by adding its file |
-| R reveals | `exile_frontier:<boss>_reveal` (12 bosses so far) | `FrontierBoss.reveal`; `revealFollows()` lets the boss say the scene's line |
+| R reveals | `exile_frontier:<boss>_reveal`, one for every Frontier boss (each Echo has its own; the 15 added for #3252 are written from the plans and rigs and not yet tuned in a dev world) | `FrontierBoss.reveal`; `revealFollows()` lets the boss say the scene's line |
 | F falls | `exile_frontier:<boss>_fall`, else the template `exile_frontier:boss_fall`; the Ring's own `tolling_ring_fall` | `FrontierBoss.die`, to everyone within 48 blocks; it replaces the kill cam's boss shot (`KillCams.replaced`); `afterFall` runs when it ends |
 | S2 The Seal Breaks | `exile_frontier:seal_breaks` | the Ender Dragon's death (`BossScenes`), in place of its kill cam |
 | S3 The Engine Wakes | `exile_frontier:engine_wakes` | the Harrier's, Leviathan's and Foreman's `preludeScene()`: it plays first and its end starts the reveal |
 | S5 The Sky Fills With Stars | `exile_frontier:hollow_star_fall` | the Hollow Star's fall; its end rolls the credits (`afterFall`) |
 | S6 The Twelfth Pod | `exile_frontier:archon_reveal` | the Archon's reveal (his wake clip opens the pod), 12 s rather than 20 so the clip carries it |
 | S7 The Archivist | `exile_frontier:archivist` | `ArchivistSighting` |
+| S1 Eleven Names | `exile_frontier:eleven_names` | Frontier's `foundry/ElevenNames`: using the Wake Hall's ledger, a lectern at the head of the Archive's nave (`FoundryArchive`), the first time; its end opens the page (`Cue.read`): the eleven pods in their row, woken sleepers by the name they woke under (`CryoData.sleepers`), shut pods marked sealed, the reader's own last with their Iteration. Later uses open the page at once (#3250, uncompiled) |
+| S4 The Cannon | `exile_frontier:the_cannon` | `boss/cannon/CannonScene`, from `CannonShot.fire`: the chargers, the bore's lights, the ash and the shot are the scene's world events, so the beam goes up at its 14th second; with nobody left to show it to, the beam goes up at once. `CannonScene.afterShot` is where the arrival in the Dark Realm registers (#3200) (#3251, uncompiled) |
 
 **Credits** (`exile_core/credits/`): `Credits.roll(group)` sends the group's part and the makers' to each of them, and
 the client's `CreditsScreen` scrolls it as one parchment sheet, then every mod it runs with its authors (Space or
@@ -392,9 +394,11 @@ the bosses they landed the last blow on (the Chronicle's `boss_slain` events), F
 (`CryoWake.credit`), Wilderness how many places they found first (`Discoveries.credit`). `/exile credits` rolls them
 for everyone online.
 
-Still to do: S1 (#3250) and S4 (#3251), whose triggers are not built; the other bosses' reveals and the glances
-(#3252); the title screen's Wake Hall panorama (#3253); the scenes' music cues once the tracks are registered, and
-S5's cut to the pods once the Dark Realm exists (#3254).
+No boss plan names a G glance yet, so none is built; the Hollow Star's Opening (moment 24) takes none, since attacks can
+land in it.
+
+Still to do: the title screen's Wake Hall panorama (#3253), which needs a capture in a running game; S4's arrival in
+the Dark Realm and S5's cut to the pods, which wait on the Dark Realm itself (#3200, #2296).
 
 ## Calls applied (defaults; Ian to confirm)
 

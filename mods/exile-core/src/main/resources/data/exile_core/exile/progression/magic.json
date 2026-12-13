@@ -205,6 +205,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:focus_lens",
+      "act": 2,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
       "id": "guideme:guide",
       "act": 0,
       "change": "hide"

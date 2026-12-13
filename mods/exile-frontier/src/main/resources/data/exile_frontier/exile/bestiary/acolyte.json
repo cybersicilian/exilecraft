@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:acolyte",
+  "kind": "creature",
+  "act": 10,
+  "level": 950,
+  "habitat": [
+    "exile_wilderness:stellar_cannon"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.acolyte",
+  "behaviour": "exile_frontier.bestiary.acolyte.behaviour"
+}

@@ -1909,6 +1909,12 @@
       "Galliformes",
       "Phasianidae"
     ],
+    "Mensor": [
+      "Machinae",
+      "Artificia",
+      "Volatiliformes",
+      "Mensoridae"
+    ],
     "Mephitis": [
       "Animalia",
       "Mammalia",
@@ -3958,6 +3964,7 @@
     "eternalnether:wither_skeleton_knight": "Ossarius eques niger",
     "eternalnether:wraither": "Ossarius obsessus",
     "exile_commons:townsperson": "Homo sapiens",
+    "exile_frontier:acolyte": "Necrosus expectans",
     "exile_frontier:airleech": "Hirudovacuus spiritivorus",
     "exile_frontier:amp_eel": "Electrophorus aestuans",
     "exile_frontier:caretaker": "Golemus aedituus",
@@ -3974,6 +3981,7 @@
     "exile_frontier:ooze_regent": "Gelatinosus regnans",
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:resident": "Homo sapiens",
+    "exile_frontier:revenant": "Necrosus custos",
     "exile_frontier:ringhorn": "Selenaries anulicornis",
     "exile_frontier:sand_swimmer": "Psammonectes insidians",
     "exile_frontier:selenarch": "Selenaries colossus",
@@ -3982,6 +3990,7 @@
     "exile_frontier:slag_regent": "Fusor regens",
     "exile_frontier:splinter_matriarch": "Vitraranea dissona",
     "exile_frontier:splinterling": "Vitraranea minuta",
+    "exile_frontier:surveyor": "Mensor sidereus",
     "exile_frontier:thrummother": "Apis horrisona",
     "exile_frontier:tidewraith": "Hirudovacuus aestuans",
     "exile_frontier:tolling_bell": "Campana fugitiva",

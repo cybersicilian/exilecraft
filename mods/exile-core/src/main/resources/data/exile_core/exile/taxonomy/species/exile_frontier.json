@@ -1,4 +1,5 @@
 {
+  "acolyte": "Necrosus expectans",
   "airleech": "Hirudovacuus spiritivorus",
   "amp_eel": "Electrophorus aestuans",
   "caretaker": "Golemus aedituus",
@@ -15,6 +16,7 @@
   "ooze_regent": "Gelatinosus regnans",
   "orrery_planet": "Planetula errans",
   "resident": "Homo sapiens",
+  "revenant": "Necrosus custos",
   "ringhorn": "Selenaries anulicornis",
   "sand_swimmer": "Psammonectes insidians",
   "selenarch": "Selenaries colossus",
@@ -23,6 +25,7 @@
   "slag_regent": "Fusor regens",
   "splinter_matriarch": "Vitraranea dissona",
   "splinterling": "Vitraranea minuta",
+  "surveyor": "Mensor sidereus",
   "thrummother": "Apis horrisona",
   "tidewraith": "Hirudovacuus aestuans",
   "tolling_bell": "Campana fugitiva",

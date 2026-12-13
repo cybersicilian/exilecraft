@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.Recurrence;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,8 +35,11 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   <li><b>Wake:</b> star matter used on the cradle wakes it; a light rises on each of the four grates at its foot.</li>
  *   <li><b>Load:</b> a Reach key used on a woken cradle is set in it; a light stands on the cradle. Sneak with an
  *       empty hand to take it back out. Four different keys in the four chargers charge the gun.</li>
+ *   <li><b>The Starseed:</b> once the Archon has fallen, a Starseed used on a woken, empty cradle is taken and the
+ *       Recurrence begins ({@link Recurrence#loadStarseed}, #1114).</li>
  * </ul>
- * Hint trigger {@value #HINT}, subjects {@code wake}, the key's word ({@code motion}, ...) and {@code charged}.
+ * Hint trigger {@value #HINT}, subjects {@code wake}, the key's word ({@code motion}, ...), {@code charged} and
+ * {@code starseed}.
  */
 public final class CannonChargers {
     public static final String HINT = "exile_frontier:cannon";
@@ -97,6 +101,10 @@ public final class CannonChargers {
             Cue.done(level, cradle);
             ExileHints.fire(player, HINT, "wake");
             return InteractionResult.SUCCESS;
+        }
+        if (Recurrence.isStarseed(held)) {
+            // After the Archon the slot that held a key takes the Starseed, and the Recurrence begins (#1114).
+            return Recurrence.loadStarseed(level, player, cradle, held);
         }
         Optional<CannonKey> key = CannonKey.of(held);
         if (key.isPresent()) {

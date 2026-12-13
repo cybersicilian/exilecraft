@@ -1,10 +1,18 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile_frontier.boss.archon.ArchonEntity;
+import com.cybersicilian.exile_frontier.boss.cannon.CannonChargers;
+import com.cybersicilian.exile_frontier.boss.cannon.CannonData;
+import com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity;
 import com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity;
 import com.cybersicilian.exile_frontier.boss.mossback.MossbackPiers;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.mojang.brigadier.CommandDispatcher;
 import java.util.ArrayList;
@@ -34,6 +42,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -41,7 +50,10 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -58,8 +70,11 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * group ends the run. A group that clears it learns <b>Recall</b>: {@code /recall} steps you back into your own
  * cryopod at will, from anywhere, once every {@link #RECALL_COOLDOWN} ticks. A new verb, not a number.
  *
- * <p>The design starts a run with the Archon's Key in the Wake Hall; until the Archon exists, an operator starts
- * one with {@code /recurrence start}, and the run's arena is where they stand (it wants open sky).
+ * <p>A run starts at the Stellar Cannon (#1114): once the Archon has fallen, a Starseed set in one of the crown's
+ * woken, empty chargers starts it, and the run is fought on the Kneeling Ring at the Cannon's foot, due east of the
+ * bore ({@link #loadStarseed}). A run that is lost, abandoned or stopped gives the Starseed back at the arena; a run
+ * that is won spends it, so a second Recurrence takes a second Starseed. An operator can still start one with
+ * {@code /recurrence start}, and that run's arena is where they stand (it wants open sky).
  *
  * <p>A rung whose verb needs its home ground brings it along (#2950): the Regent stamps its flues, the Mossback Engine
  * stands the shrine's four piers ({@link MossbackPiers}), and the Splinter Matriarch strings her web on crystal posts
@@ -72,6 +87,17 @@ public final class Recurrence extends SavedData {
     public static final String TAG = "exile_frontier.recurrence";
     /** The Recurrence's material reward (#3246): one Infinity Ingot per won run, cast into Endless Tinkers gear. */
     public static final ResourceLocation INFINITY_INGOT = ResourceLocation.fromNamespaceAndPath("avaritia", "infinity_ingot");
+    /**
+     * The Starseed (#1114): Re:Avaritia's Infinity Catalyst under the pack's name, fused from one singularity of
+     * every pack metal. By id, since Re:Avaritia is not a dependency of this mod.
+     */
+    public static final ResourceLocation STARSEED = ResourceLocation.fromNamespaceAndPath("avaritia", "infinity_catalyst");
+    /** The hint subject fired on {@link CannonChargers#HINT} when a Starseed is set in a charger. */
+    public static final String SEEDED = "starseed";
+    /** How far from the bore's axis the seeded run's arena lies: the middle of the Kneeling Ring (40 to 50 out). */
+    static final int KNEELING_RING = 45;
+    /** A seeded run gives its group this long to come down from the crown before the first shape gathers. */
+    static final int DESCENT = 400;
     private static final int MAX_DEATHS = 3;
     private static final int PAUSE = 100;
     private static final double GROUP_REACH = 32.0;
@@ -93,6 +119,8 @@ public final class Recurrence extends SavedData {
             FrontierRegistries.GALE_ORRERY);
 
     private boolean active;
+    /** Whether this run was started by a Starseed, which a run that ends short of the last rung gives back. */
+    private boolean seeded;
     private BlockPos arena = BlockPos.ZERO;
     private final Set<UUID> group = new HashSet<>();
     private int stage;
@@ -118,12 +146,18 @@ public final class Recurrence extends SavedData {
     // ---- the run ----------------------------------------------------------------------------------------------
 
     boolean start(ServerPlayer starter) {
+        return start(starter, starter.blockPosition());
+    }
+
+    /** Starts a run fought at {@code at}, for everyone standing near {@code starter}. */
+    boolean start(ServerPlayer starter, BlockPos at) {
         if (active) {
             return false;
         }
         ServerLevel level = starter.serverLevel();
         active = true;
-        arena = starter.blockPosition();
+        seeded = false;
+        arena = at;
         group.clear();
         for (ServerPlayer p : level.players()) {
             if (!p.isSpectator() && p.distanceTo(starter) <= GROUP_REACH) {
@@ -243,7 +277,88 @@ public final class Recurrence extends SavedData {
         setDirty();
     }
 
+    // ---- the Starseed ---------------------------------------------------------------------------------------------
+
+    public static boolean isStarseed(ItemStack stack) {
+        return !stack.isEmpty() && STARSEED.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+    }
+
+    /**
+     * The rule for a Starseed offered to a charger, apart from the world: what refuses it, if anything. The Archon
+     * must have fallen, the charger must be awake and hold no key, and no run may be under way.
+     */
+    public static Optional<Why> seedRefusal(boolean archonFell, boolean awake, boolean holdsKey, boolean running) {
+        if (!archonFell) return Optional.of(Why.TIME);
+        if (!awake) return Optional.of(Why.MISSING);
+        if (holdsKey) return Optional.of(Why.FULL);
+        if (running) return Optional.of(Why.BUSY);
+        return Optional.empty();
+    }
+
+    /**
+     * A player sets a Starseed in a charger's cradle on the Stellar Cannon's crown ({@link CannonChargers#use} has
+     * already found the cradle). The charger takes it and the Recurrence starts; a refusal is cued at the cradle.
+     */
+    public static InteractionResult loadStarseed(ServerLevel level, ServerPlayer player, BlockPos cradle, ItemStack held) {
+        if (level.dimension() != Level.OVERWORLD) {
+            return InteractionResult.PASS;
+        }
+        MinecraftServer server = level.getServer();
+        Recurrence r = get(server);
+        CannonData.Charger charger = CannonData.get(server).charger(cradle);
+        Optional<Why> refusal = seedRefusal(FoundryData.get(server).hasFlag(ArchonEntity.FLAG), charger.awake(),
+                charger.loaded(), r.active);
+        if (refusal.isPresent()) {
+            if (refusal.get() == Why.MISSING) {
+                Cue.want(player, cradle, Cue.of(CannonRegistry.STAR_MATTER));
+            } else {
+                Cue.no(player, cradle, refusal.get());
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (!r.start(player, seededArena(level, cradle))) {
+            Cue.no(player, cradle, Why.BUSY);
+            return InteractionResult.SUCCESS;
+        }
+        r.seeded = true;
+        r.pause = DESCENT;
+        r.setDirty();
+        held.consume(1, player);
+        level.playSound(null, cradle, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 2.0F, 0.5F);
+        level.sendParticles(ParticleTypes.END_ROD, cradle.getX() + 0.5, cradle.getY() + 1.2, cradle.getZ() + 0.5,
+                60, 0.6, 1.2, 0.6, 0.08);
+        Cue.done(level, cradle);
+        ExileHints.fire(player, CannonChargers.HINT, SEEDED);
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Where a seeded run is fought: the Kneeling Ring at the Cannon's foot, due east of the bore, on the ground that
+     * stands there. The crown itself is a ring round an open bore 180 blocks deep, so nothing is called onto it. The
+     * bore's axis is the centre of the Cannon's own bounds; with no Cannon found the cradle's own spot is used.
+     */
+    static BlockPos seededArena(ServerLevel level, BlockPos cradle) {
+        Optional<Structure> cannon = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                .getOptional(CannonChargers.STELLAR_CANNON);
+        if (cannon.isEmpty()) {
+            return cradle;
+        }
+        StructureStart start = level.structureManager().getStructureAt(cradle, cannon.get());
+        if (!start.isValid()) {
+            return cradle;
+        }
+        BlockPos axis = start.getBoundingBox().getCenter();
+        return ringSpot(level, axis.getX(), axis.getZ());
+    }
+
+    /** The spot on the Kneeling Ring due east of an axis, at the height of the ground there. */
+    static BlockPos ringSpot(ServerLevel level, int axisX, int axisZ) {
+        int x = axisX + KNEELING_RING;
+        return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, axisZ), axisZ);
+    }
+
     private void complete(MinecraftServer server) {
+        seeded = false; // a won run spends its Starseed
         recall.addAll(group);
         for (UUID id : group) {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
@@ -289,6 +404,11 @@ public final class Recurrence extends SavedData {
             }
         }
         takeDownProps(level);
+        if (seeded) {
+            // The run ended short of its last rung: the Cannon hands the Starseed back where the run was fought.
+            seeded = false;
+            dropReward(level, arena, STARSEED);
+        }
         active = false;
         boss = null;
         group.clear();
@@ -445,6 +565,7 @@ public final class Recurrence extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("Active", active);
+        tag.putBoolean("Seeded", seeded);
         tag.putLong("Arena", arena.asLong());
         tag.putInt("Stage", stage);
         tag.putInt("Deaths", deaths);
@@ -472,6 +593,7 @@ public final class Recurrence extends SavedData {
     private static Recurrence load(CompoundTag tag, HolderLookup.Provider registries) {
         Recurrence r = new Recurrence();
         r.active = tag.getBoolean("Active");
+        r.seeded = tag.getBoolean("Seeded");
         r.arena = BlockPos.of(tag.getLong("Arena"));
         r.stage = tag.getInt("Stage");
         r.deaths = tag.getInt("Deaths");

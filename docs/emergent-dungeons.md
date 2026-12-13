@@ -153,7 +153,9 @@ are). What they did well is how a delve's restless dead (#2346) fight now: `stor
 | Ominous trials, breezes | Not carried over: no ominous rising. The breeze keeps its homes in Dungeons and Taverns' Lone Citadel and combat shrines; wind charges and breeze rods also come from Goety's Hurricane and the Aether's wind dungeons |
 
 Mob levels come from Core's `MobLevels` as for any trial-spawner spawn (`MobSpawnType.TRIAL_SPAWNER`). The other road
-of #2346, laying the dead to rest without the fight, is still open. Our trial-chamber loot overrides stay in
+of #2346, laying the dead to rest without the fight, is `DelveQuests.layToRest` (the questline's rest road, #2391):
+sneak-use a risen dead with an empty hand, or use one as their kin, and every walking dead of the delve lies down, its
+burial rooms are laid for good and a Grave Key drops. Our trial-chamber loot overrides stay in
 `datapacks/exile-progression` (harmless with nothing placing them, and other structures' trial spawners may roll the
 spawner and equipment tables).
 
@@ -171,7 +173,32 @@ world). `story/delve/Halls` (pure) gives `DelveLayout.halls()`; Exile Legends `D
 | Pressure-plate traps | About one passage in two has a dart trap: a stone plate on the floor beside a dispenser in the wall with six arrows. Both are in plain sight |
 | The overlord at the end | The delve's lord (`Rising.lord`): the fiercest named dead of the deepest risen room rises 30% bigger, with triple health, armour, a harder hit and their name shown (`DelveLord`, draft numbers) |
 | The shortcut back | From a corner of the deepest room a ladder climbs through the ceiling to a tunnel over the whole delve, which drops to an iron hatch in the threshold's ceiling. Only the lever on the tunnel side opens it |
-| A puzzle door before the treasure | Not yet: [#3158](https://github.com/cybersicilian/exilecraft/issues/3158), Ian's call first |
+| A puzzle door before the treasure | The puzzle gate (below): bars in the hoard's doorway, three dials before it, the answer carved at the threshold |
+
+### The puzzle gate
+
+Ian, 2026-12-11: "Yes, a puzzle gate" ([#3158](https://github.com/cybersicilian/exilecraft/issues/3158)). A delve whose
+hoard lies down a passage has one gate (`Halls.Gate`, in `DelveLayout.halls().gate()`; none when the hoard is the
+threshold itself).
+
+- **The gate.** Iron bars stand in the hoard's doorway in place of its door, floor to lintel.
+- **The dials.** Three arrows in frames hang on the passage walls before the bars, nearest the gate first; where the
+  passage is too short they hang beside its doorway in the room it leaves. A player turns one as any framed thing is
+  turned, through eight bearings. The arrow cannot be knocked out of its frame. Every dial starts at bearing 0, and no
+  answer uses bearing 0.
+- **The answer.** Three arrows are carved in a row on a wall of the threshold (frames that neither turn nor come
+  away), read left to right: the bearing of each dial in the order the dials are walked past. It is seeded by the
+  world seed and the site, so every world and every delve has its own.
+- **Opening.** While anyone is in the delve, `DelveGate` looks at the dials twice a second. When they show the answer
+  the bars fall away for good. A wrong setting does nothing, and says nothing.
+- **Many roads** (rule 13). The bars can be broken and the wall dug round. The first block broken at a shut gate
+  (the bars or the masonry round them) tolls through the delve and wakes every restless room nobody has yet woken
+  (`DelveRising.rouse`), all at once. A delve whose dead lie still pays only the time iron takes. Draft, for play.
+
+No text is shown (no expository on-screen text): the signs are arrows and the feedback is iron. `StoryHallsTest`
+holds the rules (one gate a hoard, dials on walls nobody walks through, the answer seeded by world and site) and
+`DelveGateGameTest` builds a made-up tomb, sets one dial wrong (still shut) and then the answer (open). Neither has
+run: not compiled (2026-12-13). A plot built before the gate existed has no bars and stays as it is.
 
 Niches hold the nameless, never a ledger person, and traps and tunnels are masonry, so rule 4 (text states only what
 happened) holds. `DelveRisingGameTest` builds a made-up crypt in the delves dimension and checks the halls, the
@@ -234,7 +261,8 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
   see it in game.
 - [#3158](https://github.com/cybersicilian/exilecraft/issues/3158) A Skyrim-style puzzle gate before the hoard.
 - [#2346](https://github.com/cybersicilian/exilecraft/issues/2346) A delve with no beast is held by its own dead: the rising
-  is written (§ The rising); laying them to rest and a GameTest remain.
+  is written (§ The rising), with laying them to rest (`DelveQuests.layToRest`) and its GameTests
+  (`DelveRisingGameTest`, `DelveQuestGameTest`); closed 2026-12-13, its run and look are on the play-check list.
 - [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in
   place.
 - [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) Undertakings in play: objectives tested by the

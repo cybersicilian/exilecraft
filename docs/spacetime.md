@@ -63,7 +63,12 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 - **A season is one row**, its events as JSON. The view shows the last season turned, or the ones last asked for
   (`look`, at most 400), so a long Chronicle costs a turn nothing.
 - **Each world has its own identity**, made with it. Its token is kept in the world's save, so whoever has the save has
-  the world, and a copied save shares the original's ledger ([#1774](https://github.com/cybersicilian/exilecraft/issues/1774)).
+  the world. A copied save holds the same token, so it is not linked until an operator rules on it (#1774, not
+  compiled): the save also keeps the folder it was last linked from, and a save opened from another folder while that
+  one still holds its own simulation save is a copy. Its log, `/exile sim` and an operator's log-in say so, and
+  `/exile sim copy own` starts the copy on a ledger of its own (the original's is never touched), or
+  `/exile sim copy original` makes this folder the original. A save moved, renamed or restored over the original
+  links as before; a copy taken to another machine can't be told apart.
 - **Deeds and turns go through an outbox** saved with the world, each deed with its own id, and stay there until their
   season has come back. The module ignores an id or a turn it has had, so a call whose outcome is unknown is simply sent
   again. A deed it refuses is dropped with a line in the log.

@@ -32,6 +32,13 @@ public final class HydroponicTrays {
     public static final TagKey<Item> NUTRIENTS =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hydroponic_nutrients"));
 
+    /**
+     * {@code exile_core:hydroponic_plants}: plants that are not crops or stems but stand in a tray all the same
+     * (a berry bush, nether wart, #2632). Their growth asks the tray as a crop's does.
+     */
+    public static final TagKey<Block> PLANTS =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hydroponic_plants"));
+
     private HydroponicTrays() {}
 
     @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)

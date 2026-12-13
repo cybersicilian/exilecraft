@@ -115,9 +115,12 @@ public final class TrialNet {
         };
     }
 
-    /** A boss call's answer, on the action bar too: the screen closes on a call, so the fight starts at once. */
+    /**
+     * A boss call's answer, in the operator's chat too, as {@code /exile boss} gives it: the screen closes on a call,
+     * so the fight starts at once. Not the action bar, which the pack keeps empty ({@code mixin/ActionBarMixin}).
+     */
     private static TrialActions.Said shown(ServerPlayer p, TrialActions.Said said) {
-        if (!said.text().isEmpty()) p.displayClientMessage(net.minecraft.network.chat.Component.literal(said.text()), true);
+        if (!said.text().isEmpty()) p.sendSystemMessage(net.minecraft.network.chat.Component.literal(said.text()));
         return said;
     }
 }

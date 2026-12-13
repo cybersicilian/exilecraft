@@ -100,6 +100,18 @@ RELICS = [
      "A muzzle whose rounds throw the target back twice as far",
      "Make it fall farther.",
      [("always", "knockback", "multiply", 2.0)]),
+    # The Ooze Regent's verb is going inside (#3138): its rounds do, and come out the far side.
+    ("gape", "barrel", "exile_frontier:ooze_regent", "Gape %s",
+     "Rounds go in and out the far side: they pass through two; slower rounds",
+     "Strike it from within.",
+     [("always", "piercing", "add", 2), ("always", "bullet_speed", "multiply", 0.8)]),
+    # Kaplan is felled stroke on stroke (#3133). Double damage to what holds is Bellwood's Unpinning, so the relic
+    # takes the felling's rhythm, not a second copy of that verb.
+    ("fellshot", "barrel", "exile_frontier:kaplan", "Fellshot %s",
+     "Keep cutting: steady fire bites deeper and goes through one; kicks harder",
+     "Cut what holds him.",
+     [("sustained", "damage", "multiply", 1.6), ("sustained", "piercing", "add", 1),
+      ("always", "recoil", "multiply", 1.3)]),
 ]
 
 SALVAGE_MATERIALS = ["tconstruct:iron", "tconstruct:copper", "tconstruct:bronze", "tconstruct:steel",

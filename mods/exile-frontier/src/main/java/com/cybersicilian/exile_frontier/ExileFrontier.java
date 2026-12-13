@@ -60,6 +60,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
         com.cybersicilian.exile_frontier.ampeel.AmpEels.register(modBus); // Act 3 electric-draining sea mob (#3377)
         com.cybersicilian.exile_frontier.boss.kaplan.KeepGarrison.register(modBus); // Kaplan's Keep's colliers (#1944)
+        com.cybersicilian.exile_frontier.boss.cannon.VigilDead.register(modBus); // the Vigil's acolytes and revenants (#1961)
         com.cybersicilian.exile_frontier.boss.kaplan.KaplanDrops.register(modBus); // his parts' drops (#2835)
         com.cybersicilian.exile_frontier.sandswimmer.SandSwimmers.register(modBus); // the desert's sand-swimmer (#2183)
         com.cybersicilian.exile_frontier.dissonance.Shardlings.register(modBus); // the shardling and variant flags (#2182)
@@ -123,6 +124,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(Recurrence.class);
         com.cybersicilian.exile_frontier.boss.BossCallTable.register(); // /exile boss <id>, sky and all (#2695)
         com.cybersicilian.exile_frontier.boss.BossScenes.init(); // falls for kill cams, S2, the vistas' stars (#1257)
+        com.cybersicilian.exile_frontier.boss.cannon.CannonScene.init(); // S4 The Cannon's world events (#3251)
         com.cybersicilian.exile_core.credits.Credits.about(CryoWake::credit); // each player's Iteration in the credits
         // Observation's Weak Spot reads which part of a parted mob or boss breaks first (#2143).
         com.cybersicilian.exile_core.skills.ObservationPerks.weakSpots(e -> e instanceof com.cybersicilian.exile_frontier.boss.parts.Parted parted

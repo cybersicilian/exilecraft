@@ -447,7 +447,6 @@ public final class TownPlan {
      * or empty when they rise and fall more than {@link Sites#MAX_LEVEL} or the footprint is not {@link #dry}.
      */
     static Optional<Integer> level(Sites.Rect r, Ground ground) {
-        if (!dry(r, ground, 2)) return Optional.empty();
         int[] heights = new int[SAMPLES * SAMPLES];
         int n = 0, lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
         for (int i = 0; i < SAMPLES; i++) {
@@ -462,6 +461,8 @@ public final class TownPlan {
                 heights[n++] = y;
             }
         }
+        // The dry check last: it reads a hundred-odd columns, and on hills most tries fail the nine samples above first.
+        if (!dry(r, ground, 2)) return Optional.empty();
         Arrays.sort(heights, 0, n);
         return Optional.of(heights[n / 2]);
     }

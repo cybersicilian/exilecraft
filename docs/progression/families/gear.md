@@ -427,3 +427,44 @@ Read from the jars and the index. Nothing was booted.
 - **Five beetroots or two mushrooms still melt to a bowl.** With the bowl at 333 mB, Tinkers' melting yields are 67 mB a
   beetroot and 167 mB a mushroom (they were 50 and 125 for a 250 mB bowl); `smeltery/melting/slime/{beetroot_soup,
   mushroom_stew}` in the data pack.
+
+## Cut gear ideas from the weave pass: each built or declined (#623, 2026-12-13)
+
+The weave pass (2026-11-29) asked gear for Tinkers materials and modifiers to carry the cut gear's ideas. The ask was
+lean: a few, each with a verb of its own. Each item is ruled here. No new Tinkers material came of it: the pack has
+60, and none of these drops does a job one of them doesn't. Agent defaults under README rule 10; Ian may overrule.
+The three recipes written today are data only and not compiled.
+
+| Item | From | Ruling | Where, or why not |
+| --- | --- | --- | --- |
+| Heavyweight | Alex's Caves | **Built** (#347) | Wrecking: with a chain on a melee tool, a full hit shoves harder and a wall hurts (`WreckingModifier`) |
+| Shadow silk | Alex's Caves | **Built** (#347) | Shrouded: two on armour hide you from mobs in the dark (`Shrouded`) |
+| Corrodent teeth | Alex's Caves | **Built** (#347) | Burrowing: three on a bow or crossbow, its arrows bore five blocks (`BurrowingModifier`) |
+| Tough hide | Alex's Caves | **Built** (today) | No new material: one hide is a rawhide binding's worth at the part builder (`exile_tinkers` `recipe/tools/materials/rawhide_tough_hide.json`). It had no other use |
+| Sweet tooth | Alex's Caves | **Built** (today) | No new modifier: a tooth for Tinkers' Sharpness, worth three plain teeth (`tconstruct/recipe/tools/modifiers/fauna/sharpness_sweet_tooth.json`). The Sack of Sating's feeding is the backpack's feeding upgrade |
+| Heart of iron | Alex's Caves | **Declined** as a material; given a use (today) | Magnets are nickel's (#1386), so no Polarity trait. Eight iron ingots round it make eight magnets at the workbench (`tfmg/recipe/crafting/materials/magnet_heart_of_iron.json`), the Act 3 magnet without a neodymium ingot each |
+| Scarlet and azure neodymium | Alex's Caves | **Declined** | Ian, 2026-12-11: nickel owns magnets, and neodymium keeps Alex's Caves' own polarity. Seeking and Repelling would be a second magnet verb |
+| Tectonic shard | Alex's Caves | **Declined** | Extinction was the spear's own verb and left with the spear; the shard keeps the Tremorzilla egg |
+| Heavy bone | Alex's Caves | **Declined** | A stun on a heavy hit is the warhammer's Smash; the bone keeps bone meal and the ominous catalyst |
+| Telecore | Alex's Caves | **Declined** | It already makes tesla bulbs and holocoders |
+| Pure darkness | Alex's Caves | **Declined** | Shadow flight is flight before Act 9, whose metal is aluminium; it keeps shadow silk and the darkened apple |
+| Modifier ideas in the cut rows of `depths.csv` | Alex's Caves | **Declined**, beyond the three built | Each cut row names its replacement; the verbs worth keeping are the three above |
+| Hazmat set | Alex's Caves | **Built** (#828) | Lead Lining (`LeadLining`), reading Core's shielding hook |
+| Ghasted, Gravity, Outreach, Photosynthesis, Wax Wings, Antidote, Traveler | Dungeons and Taverns | **Declined**, all seven | Enchantments are hidden and their books are plain books. None is rebuilt as a modifier: reach is Tinkers' Reach, poison immunity is the Antidote Vessel and the Chrysocolla gem's ward, gravity is Terra Curio's Gravity Globe, wings are Exile Tinkers' wings, and the rest have no verb the pack lacks. The jar was not re-read for this ruling |
+| Kinetic core | Species | **Built** | Tinkers' Reflecting on a shield takes two with broken links (`tconstruct/recipe/tools/modifiers/fauna/reflecting_kinetic_core.json`) |
+| Werefang | Species | **Declined** | Quick Charge stays Tinkers' own recipe (fauna.md); werefang keeps bone meal, cranktraps and wicked treats |
+| Spectralibur | Species | **Built** | The Spectralibur ability on a Tinkers sword banks souls (`modifier/Spectralibur`) |
+| Iron's Arms hats | Iron's Arms | **Built** (#494) | Bandolier (the cowboy hat) and Opening Shot (the tricorne), helmet modifiers (`modifier/GunHats`) |
+| Trumpet and lute | Immersive Melodies | **Settled** on #576 | The Bard's Brass horn and lute are Exile Tinkers builds; Immersive Melodies' eleven stay pastime instruments (pastimes.md) |
+
+## The remaining Tinkers tools and modifiers (#935, 2026-12-13)
+
+The umbrella's five items, each built or settled. Agent defaults under README rule 10; Ian may overrule.
+
+| Item | Ruling | Where, or why |
+| --- | --- | --- |
+| Respirator | **Built** (2026-12-13, not compiled) | `exile_tinkers:respirator`: wool, two charcoal and leather set a filter in a Tinkers helmet at the worktable (one upgrade slot). The helmet then counts as `#exile_core:respirators` through Core's shielding hook, as lead lining does (`modifier/Respirator`, `RespiratorGameTest`). Only the helmet counts. Its icon is owed. CBC's gas mask stays until the modifier is seen to keep out CBC's own gas (vehicles.csv) |
+| Magnet boots | **Built** (#2647) | The Anchor on Tinkers boots (`modifier/AnchorBoots`), Cosmonautics' copper anchor boots' verb |
+| Magic foci | **Built** (#1123, cb0d2662) | A school's wand and staff are any Tinkers focus with its crystal (`exile_tinkers:focus_crystal`) |
+| Drill | **Settled, not built** | The sledge hammer is the drill (`create_sa:portable_drill` is cut to it). A pneumatic drill modifier would differ from the sledge only by speed (rule 2) |
+| Bee-proof | **Open** | The apiarist suit is cut to "Tinkers armour with a bee-proof modifier" (nature.csv). The modifier needs Complicated Bees' own test for the suit, read from its jar, which this checkout does not hold |

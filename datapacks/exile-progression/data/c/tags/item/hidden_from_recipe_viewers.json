@@ -40254,6 +40254,10 @@
       "required": false
     },
     {
+      "id": "lilis_pottery:kiln",
+      "required": false
+    },
+    {
       "id": "lootr:decorated_pot",
       "required": false
     },
@@ -65823,6 +65827,10 @@
     },
     {
       "id": "twilightforest:chipped_keepsake_casket",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cinder_furnace",
       "required": false
     },
     {

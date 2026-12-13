@@ -79,7 +79,7 @@ a tag or share naming an unregistered entity or item would fail to load):
 | Data | Lists now | Waits on |
 | --- | --- | --- |
 | `exile/boss_ladder/frontier.json` (Reckoning Board) | every ladder boss through Act 10, with the Act 9 trio as Sapper Leviathan, Crane Foreman, Iron Harrier (#2080) | nothing; unregistered rungs stay off the board |
-| `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr, Kaplan (wipe resets him, `boss_fights_reset`, #2078) | Wither and Dragon (kept out, DESIGN-CALLS #2078); the Selenarch, once its fight entity opts in; the trio and the rest as built |
+| `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr, Kaplan (wipe resets him, `boss_fights_reset`, #2078), the Selenarch (#3094: a wipe despawns it, its `remove` puts the Shelf back, and a new Air Lure calls it again) | Wither and Dragon (kept out, DESIGN-CALLS #2078); the trio and the rest as built |
 | `exile/boss_shares/` | Matriarch, Ring, Keeper, Regent, Orrery, Selenarch (Frontier); Slider, Sun Spirit, Valkyrie Queen (Aether pack) | Mossback, Vohr, Kaplan and the trio (cores renamed `leviathan_core`, `foreman_core`, `harrier_core`, unbuilt) |
 
 ## Cross-boss review
@@ -497,8 +497,8 @@ this fight) second timer to respawn. If all players are dead, then the boss desp
 
 Every boss, when its fight lands, also gets its **relic**: one boss-only gun part whose effect echoes the boss's
 signature verb and whose flavour line is its lesson in five words or fewer. Add a row to `RELICS` in
-`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). The built four have theirs:
-Last Toll, Quenchbore, Damper and Leeward (#729).
+`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). Seven have theirs: Last Toll, Quenchbore, Damper and
+Leeward (#729), Rimshot (the Selenarch), Gape (the Ooze Regent, #3138) and Fellshot (Kaplan, #3133).
 
 ## Open questions for Ian
 

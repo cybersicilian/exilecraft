@@ -713,6 +713,9 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     Default applied: Create superheated mixing, Act 5 (the Slag Regent's blaze tier), a bucket of water and 4 salt
     give back 2 salt and a 1 in 4 chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene
     stays Act 8 and gives lithium by the ore. The numbers are the ones to tune.
+    **Changed 2026-12-13 (#2694):** the mixer recipe is cut. Ian's card for the evaporation tower (#2341,
+    design-calls-processing.md call 22) has the tower take this route over: a lithium dust every four buckets of
+    brine boiled, still Act 5 and still slower than spodumene's bulk, so his "brine earlier and slower" holds.
 
 ## nature
 
@@ -11993,7 +11996,12 @@ Ian: "make sure these dungeons are skyrimesque and randomly generated". Defaults
    pack's bosses (memory: epic bosses are a set with their own material and silhouette).
 5. **The way back:** a ladder from the deepest room, a tunnel over the delve and an iron hatch into the threshold that
    only its lever (tunnel side) opens. Every deep test delve gets one.
-6. **Puzzle gate:** not built; filed as #3158 for Ian's call.
+6. **Puzzle gate:** not built; filed as #3158 for Ian's call. Ian, 2026-12-11: "Yes, a puzzle gate". Built
+   2026-12-13 (not compiled), with these agent defaults: the dials are arrows in frames with eight bearings (vanilla
+   pieces, nothing new to draw, and a framed thing already turns in the hand); the answer is three carved arrows on
+   the threshold's wall, not a lectern page, so nothing is read; bearing 0 is never in an answer; an open gate stays
+   open; forcing the bars or digging round them wakes every restless room not yet woken, once. docs/emergent-dungeons.md
+   § The puzzle gate.
 
 ## Annal replaces SpacetimeDB (2026-12-10, Ian's paper, #3163)
 
@@ -12775,6 +12783,15 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
    once per thing.
 3. **Steady is one flat amount.** Every finished apparatus craft makes 12 Backlash unless eight salt lines lie within
    3 blocks; no instability-by-tier table and no spoiled output until play shows the flat bill is too soft.
+4. **Backlash has two causes, not three (2026-12-13, agent default; Ian may overrule).** The draft's third cause,
+   "running Resonance machines hot", is cut: no Resonance machine in the pack has a hot state to read, and a machine
+   that should foul the air gets a row in the one emitter table (`tools/pollution/emitters.csv`), as Botania's
+   Endoflame has. Overreaching casts and unsteadied apparatus crafts stay.
+5. **The lens reads the place; no tap block, no tinted machines (2026-12-13, agent default; Ian may overrule).** The
+   Focus lens shows the chunk's foul air (Backlash and smoke are one number) as dark wisps, more the fouler it is, and
+   a seep's day as motes of light, none once its 1,000 mB are drawn (`Scan.place`). The brass tap block stays out (a
+   pump on the crater's sky stone is the tap), and crystal growing does not take its school from the nearest seep:
+   the doc called that an optional second step, and it would add a second rule to where machines stand.
 
 ## The end goal's default: the Star Brought Home (2026-12-11, #3226, agent default)
 
@@ -13609,3 +13626,176 @@ docs/warfare.md's table:
   - `grain`: Wheat porridge = `accdelight:pewen_porridge`; Barley/Rice `straw` = `farmersdelight:straw`, barley porridge = `farm_and_charm:barley_soup`, rice bread/porridge = `kaleidoscope_cookery:sticky_rice_cake` / `pamhc2foodextended:ricepuddingitem`; merged redundant raw grain flour/dough/barley bread back to `create:wheat_flour`, `create:dough`, and `minecraft:bread` (Rules 1, 2, 11).
   - `milk`: Standardized kept `farm_and_charm:butter`, `pamhc2foodcore:creamitem`, and `expandeddelight:cheese_wheel` across cow/goat/sheep/buffalo alongside `expandeddelight:goat_cheese_wheel` (Rules 1, 11).
   - `magic_school.blood`: Proved `wand` and `staff` from `exile_tinkers/tinkering/materials/stats/dead_kings_bone.json` (Dead King's Bone, Act 5, alongside Starheart, Act 10), leaving Act 2 shard-bath tuning on `#1123` and sentries on `#3398`.
+
+## Cut gear ideas carried to Tinkers: each built or declined (#623, 2026-12-13; agent defaults, Ian may overrule)
+
+The weave pass's list of Tinkers material and modifier candidates is ruled item by item in
+`docs/progression/families/gear.md` § "Cut gear ideas from the weave pass". In short:
+
+- **No new Tinkers material.** Heavyweight (Wrecking), shadow silk (Shrouded), corrodent teeth (Burrowing), the hazmat
+  set (Lead Lining), the Spectralibur ability, kinetic cores (Reflecting) and the two gun hats were built already.
+- **Three drops that had no use get one from a system we have**, as data: tough hide counts as rawhide for a binding;
+  the Gum Worm's sweet tooth is a tooth for Sharpness, worth three; eight iron ingots round the Magnetron's Heart of
+  Iron make eight magnets (the Act 3 magnet of Ian's 2026-12-12 call, without a neodymium ingot each).
+- **Declined:** neodymium as a material (nickel owns magnets, #1386), tectonic shard, heavy bone, telecore, pure
+  darkness, werefang for Quick Charge, and all seven Dungeons and Taverns player enchantments.
+
+Not compiled; the three recipes have not been seen at the part builder, the Tinker Station or the workbench.
+
+## The respirator is a filter in a Tinkers helmet; the drill is the sledge hammer (#935, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Respirator.** `exile_tinkers:respirator`, a worktable modifier on a Tinkers helmet: wool, two charcoal (the
+  filter) and leather, one upgrade slot. The helmet counts as `#exile_core:respirators` through Core's shielding hook,
+  so smoke, soot, ash air and sour rain read it as they read a mask item. Only the helmet counts. Charcoal makes it an
+  early modifier: lung exposure starts at the first charcoal pit. Not compiled.
+- **CBC's gas mask is not cut yet.** CBC tests for its own item against its gas, and that test was not read (no jar
+  here). The mask's row stays `hook` until the modifier is seen to keep that gas out, or a small hook makes it.
+- **No pneumatic drill modifier.** The sledge hammer already digs wide; a powered version would be the same verb
+  faster (rule 2).
+- **Bee-proof stays open on #935**: it needs Complicated Bees' test for the apiarist suit.
+
+## Jumping's Ledge Vault and Wall Kick: verbs of their own (#3334, 2026-12-13; Ian's call, the verbs are the agent's default)
+
+- **Ian (2026-12-11):** "Give the Jumping perks new verbs". Agility keeps ParCool's vault (hop low walls at a sprint)
+  and wall jump (kick away from a wall to change direction).
+- **Ledge Vault (Jumping 25):** a jump that meets a ledge one block up carries straight over its lip in one motion, with
+  no hang and no climb. Its verb is *clear the lip*.
+- **Wall Kick (Jumping 65):** at the top of a jump against a wall you face, one kick carries you a second jump's height
+  straight up it, once an airtime; crouching holds it back. Its verb is *gain height*; it never turns you away from the
+  wall. Both are Exile Core's own moves (`skills/MovePerks`), not ParCool actions, so `AgilityRules.PARCOOL_PERKS` is
+  unchanged. Uncompiled; the kick's height (0.55) is untuned.
+
+## needs-ian sweep of 2026-12-13 (agent defaults; Ian may overrule any line)
+
+The issues labelled needs-ian were checked against Ian's recorded answers. Where he had answered, the answer is cited;
+where the choice was not truly his (AGENTS.md: sensible defaults, ask only what is his), a default is applied and
+recorded here. Nothing was compiled or booted.
+
+1. **The Foundry's five named guardians are cut (#56).** Every Foundry verb is held by a pack mob (§ The Foundry's
+   guardians by verb), so the Slag Thrall, Rivet Sentry, Ledger Wraith, Cinder Acolyte and Deep Choir would each be a
+   second mob for a job that has one (rule 1), with five new rigs and skins. A roster change is one line in
+   `foundry_spawns/*.json`. To overrule: build the one wanted and swap it in for the pack mob holding its verb.
+2. **The Hollow Star is drawn the same at every act (#233).** A shader cannot read progression, and a per-act uniform
+   or texture swap is a client hook for one sky object. The star's hunger is told by what it does (Starfall nights, the
+   Second Starfall), not by its picture. The Reach folders of Exile Lantern point at the registered dimensions.
+3. **Oh My Meteors is not added (#871).** Ian's 30 Nov call held it until a hook switched its meteors on at the
+   Second Starfall. Since then the pack's own Starfall does that job: craters are AE2's one meteorite with a Starfall
+   core (#2490), stars fall on Starfall nights and after the Tolling Ring (#3276, `StarfallNights`, `StarStreak`). A
+   second meteor mod would be a second engine (rule 1). The meteor cat goes with the mod; overrule to bring both back.
+4. **Twilight Delight's 13 ice creams and milkshakes stay hidden (#1302).** Their recipes need Neapolitan, which the
+   pack lacks, and Trail&Tales Delight's ice bucket is the pack's one ice cream (rule 1).
+5. **A sea keeps one name per region (#1605).** The sea-basin layer was filed "only if Ian wants it after seeing the
+   mix of bays, straits and seas"; discovery, the bell and the map letter by region, and nothing in play has asked for
+   more. Not built.
+6. **Sewing gets a table of its own (#1809, #655).** 169 ledger rows name `exile:loom`, and Chipped's loom table has
+   no crafting surface, so the textile room gets a tray station as the kitchen and the study have (prep table, Arcana
+   bench): a sewing table, Tailoring by ingredient, owning the rows whose station is `exile:loom` (the paraglider at
+   Tailoring 5 among them). Building it is #1809's work; until it lands those rows craft where they do now.
+7. **Where Maserrinth is now stays open on purpose (#1964).** The acolytes' three books disagree (down the bore at the
+   breech, out over the ice, never left the bells) and none settles it. Ian can settle it later.
+8. **Vohr Ym Terat is an Act 9 side boss, her stage on the Vigil's shore (#2068).** The plan's Open questions 1 and 2
+   take (a), as written and as her level band (84) already assumes. The Masque Stage itself is still to build.
+9. **The hand-written Urun network stays frozen (#2149).** Urun's coverage grows in the general compiler
+   (`tools/conlang`); the first proof is not extended.
+10. **The progression canvas keeps its three-command round trip (#2249).** Modlab support is Composite's work, and
+    Ian called it not a priority; nothing in this repository waits on it.
+11. **Ice and Fire's caves and roosts keep the mod's own chances until a boot has counted them (#2497).** The rings
+    already hold each place to its act (#2497, 4b7f0bbb). Density is a number to tune from a count, not a design
+    question (don't block on balance): if a ring holds more than a few caves of an element, lower the chance in
+    `iaf-common.json`.
+12. **HarvestCraft 2 Fantasy stays out (#2520).** It has no NeoForge 1.21.1 build; a 1.21.0 jar is not tried. Add it
+    through packwiz if a 1.21.1 build appears.
+13. **Lithium from brine is the evaporation tower's (#2694).** Ian's card for the tower has it take over the mixer
+    route, so the mixer recipe is cut (call 21 above carries the note).
+14. **Discovery XP: the census's figures and a budget of 1.25 (#2975).** With the real count of places, 2 times level
+    99 paid the Wake's first region about 1,570 XP, outside #1734's 600 to 1,200. Of the three knobs (lower the
+    budget, raise ring growth, widen the band) the budget is the one neither of Ian's two statements fixes: everything
+    found once still passes level 99, and the Wake's first finds stay a few levels (about 980 XP).
+15. **Uranium enrichment stays in Oritech's centrifuge (#2762).** § HBM slice 1, call 1, stands: Oritech is the pack's
+    own fork and takes the recipes as data; CelesTech is All Rights Reserved with code-made separations.
+16. **An unformed RBMK still SCRAMs (#2777).** The fail-safe stays: breaking a shield block unforms the reactor and
+    drops the rods. The danger is in running it badly (heat, xenon, the lid), not in a wall knocked out by accident.
+17. **Thorium is kept (#2782).** Ian's 2026-12-08 card kept Nuclear Science's wet bench with thorium leached to
+    thorianite, and the Chemist's lab reduces it to the ingot (#3360). Beryllium (isolated from beryl at Act 8) and
+    zirconium (from zircon at Act 8, as rod cladding) keep the issue's defaults; their recipes are still to write.
+18. **Glass stays the glassblower's daily figure (#2807).** § Workshop fittings already says so; no glass station or
+    ladder is built for one trade.
+19. **Metallic sodium and potassium stay unmade (#2815).** Nothing uses them (rule 11: no material without a role),
+    and neither NaK coolant nor Deville's aluminium is a road the pack needs: the reactors cool with water and
+    aluminium has its road. The hydroactive rows stay for lithium and for whatever later makes the other two.
+20. **Create: SchematicChecker uploads nothing (#2834).** `pack/config/CSC/config.toml` ships `report = false`:
+    players' schematics do not leave the server.
+21. **Generated loot tables follow the roster (#2845).** Ice and Fire's 14 tables stay; YUNG's Better Strongholds'
+    ten are removed with its jar (cut 2026-12-01).
+22. **Autocrafters need no gate of their own for hidden results (#2854).** An owned mechanical crafter or molecular
+    assembler runs only patterns its owner has made by hand (#2570, #2575), and a hidden result cannot be made by hand.
+    `#exile_core:crafts_while_hidden` ships empty.
+23. **The Keeper's Hall is silent after the Keeper falls (#2857).** The silence is the cue; no cold-hall track and no
+    bell-metal face for the cold works.
+24. **Species keep their painted eyes (#2897).** Punchy! Moves gives a mod no per-player eye shape, and the only
+    road is a mixin into its face code; its default `open` already shows the eye the look kit paints on each skin.
+    The `exile_eyes_*` looks stay for clips and emotes. The species list is `tools/anim/living_clips.py`'s.
+25. **The beam cuts no gems and engraves no circuit blanks (#2903).** Gems are the lapidary wheel's, graded by the
+    hand that cuts them (#683), and a circuit blank would go round AE2's presses. The laser's own ruby rod cannot be
+    beam-only (it is the part the laser is made from). Beam work keeps its list until a part with a use needs it.
+26. **Kaplan stays off the Recurrence (#2950).** His fight needs the Great Span over a 41-deep pit; he is the Core's
+    optional front and is refought at his keep. The ladder is Ring, Matriarch, Mossback Engine, Keeper, Regent, Orrery.
+27. **Golem materials, one verb each (#2952; automata call 4).** Iron stays the plain baseline, its role everywhere
+    else. Brass keeps magic resistance and andesite alloy loses it (andesite is the cheap frame). Cardboard and
+    chocolate are hidden. The pack's metals take their Tinkers verbs: bellbronze tolls (its hits ring nearby enemies),
+    electrum carries Resonance (it takes a bolt unhurt), scorchsteel burns what it strikes, starsteel spends its
+    cell to hit harder. The material files and golem skins are still to make.
+28. **Expeditions are not a system of their own (#2976).** The survey map, the Ledger's places and discovery XP
+    already mark a far place and pay for reaching it; a prepared-route layer on top would be a second engine.
+29. **The prefab candidates stay cut (#3022).** Mowzie's boss gear, Alex's Caves' weapons and armour, Legendary
+    Monsters' gear, Naturalist's, Iron's Arms hats and the durian helmet stay cut under the gear cap (#2482: five
+    materials an act). Any one can come back as a prefab with one verb through #1470's pattern.
+30. **Burnt and Dynamic Trees (#3068):** add the Burnt Dynamic Trees addon if it has a NeoForge 1.21.1 build, since it
+    is the mod's own answer and clears its log-in line; otherwise silence the line and let branches burn as plain
+    flammables. Not applied: it needs the download and a boot.
+31. **Copper sheet surfaces stay bright fittings (#3232).** The 2026-12-10 default stands; no weathered twins are drawn.
+32. **Dusty's bovine, canine and equine skulls stay hidden (#667).** They have no recipe or drop in the mod, and a
+    hunt trophy would be a new loot rule for three decor blocks.
+33. **No paint pot, roller or purse item (#2721).** `exile_core:paint` is the pot (brush, roller and sprayer in one),
+    and the purse is the character's own, a screen and not an item. The paint card's steps are reworded.
+34. **The Cured Slime Binding keeps its slot (#2734).** Its verb is *bind one more upgrade*: it adds no stat, and
+    what the slot holds is the player's choice of verb.
+35. **A copied save is refused until an operator rules on it (#1774).** No `fork_world` reducer: the copy either
+    starts a ledger of its own or is named the original.
+36. **The Dwarf Fortress yardstick is written and waits for an export (#1665).** `tools/df-yardstick` runs without
+    Gradle; a run needs a legends export from a machine with the game, which is Ian's to make if he wants the
+    comparison. No gap issues are filed from an untested mapping, and the realm layer past diplomacy is frozen (#1418).
+37. **Carved Urun stays runes (#2156).** No hover text and no gloss on a sign: a reader learns the letters at Hodd's
+    board and the words from the books' word list. Numbers on the cant posts stay spelled as words;
+    `Script.URUN.figure` waits for a tally that needs it.
+38. **The sphere's sea share is held to Ian's later targets (#1673):** 65% land, the Wake mostly land, the Foundry on
+    land. The per-ring spread is accepted; `SeaShare` probes more heights so the lift reaches the real share.
+
+## The Starseed starts the Recurrence at the Stellar Cannon (#1114, 2026-12-13; agent defaults, Ian may overrule)
+
+Call 9 of `design-calls-singularities.md` is applied in Exile Frontier, not compiled. Once the Archon has fallen, a
+Starseed (Re:Avaritia's Infinity Catalyst) used on a woken, empty charger on the Cannon's crown is taken and the
+Recurrence begins. Defaults:
+
+- **Setting the Starseed is the firing.** The gun is not shot again and needs no lens or keys for it.
+- **The run is fought on the Kneeling Ring**, due east of the bore at the Cannon's foot, not on the crown: the crown
+  is a ring round an open bore 180 blocks deep. The first shape gathers after 20 seconds, time to come down the stair.
+- **Spent on a win, handed back otherwise** (option a): a run lost to three deaths, abandoned or stopped drops the
+  Starseed at the arena.
+- `/recurrence start` stays for operators.
+
+## Two relics: Gape (Ooze Regent) and Fellshot (Kaplan) (#3138, #3133, 2026-12-13; agent defaults, Ian may overrule)
+
+Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md § Relics). Two were owed.
+
+- **Gape** (barrel, the Ooze Regent). Its verb is going inside, so its rounds do: they pass through two targets and
+  fly slower. "Strike it from within." Always-on piercing is no house's and no other relic's (Endmark pierces on the
+  last round only).
+- **Fellshot** (barrel, Kaplan). The plan had it triple damage against a held thing (a key, a weak point, a shield).
+  That is Bellwood's Unpinning, the same boss's material, so the relic would have been a second copy of one verb
+  (rule: every material has its own role), and a gun form's conditions read the shooter, never the target. It takes
+  the felling instead: steady fire (four shots in two seconds) hits x1.6 and goes through one target, and it kicks
+  harder always. No fire-rate cut, which would stop steady fire from ever starting. "Cut what holds him."
+- **Both drop as every relic does**, 35% a kill from the relic loot modifier (`gun_relics`), not on the first kill
+  only as Kaplan's plan row said. To overrule: change the rows in `RELICS` (`mods/exile-tinkers/tools/gen_gun_forms.py`)
+  and re-run it. Data only; nothing was compiled or booted.

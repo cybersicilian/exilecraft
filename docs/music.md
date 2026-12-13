@@ -807,8 +807,18 @@ nothing and leaves vanilla's music alone. Gaps, beds, sections from cue sheets a
   biomes' tracks are their disc songs (`data/exile_core/jukebox_song/biome/`), so one file names a biome's track for
   both. A new place's track is a new rule. Beds (A) follow the ring and the time of day once the director plays a bed
   under the music (#1256).
-- **Towns, events, structures (T, S, A11).** Exile Core's AREA trigger (#1169), the room scanner's home and the event
-  code push a Place or Event layer (#3354, not wired yet). Starfall nights push O19 on the Event layer.
+- **Towns, events, structures (T, S, A11).** Wired (#3354, 2026-12-11): Exile Legends' `calendar/WorldScore` reads each
+  player's place and the running events once a second and pushes through a `MusicSource` per layer, popping when it
+  ends. Place: A11 inside a home the room scanner counts (`Houses.inHome`), S04 inside a Starwatch observatory
+  (structure bounds), T02 in a town at its festival (`HarvestHome.festive`), else T01 in a town by day. Event: T04
+  near a raid or an invasion, T05 for the Long Toll, T07 for the Wreckers. Exile Wilderness's
+  `world/places/PlaceDiscovery` pushes S01 at a Tuning Tower, S02 at a workshop ruin and T03 at a hollowed watch, by
+  the landmark the player stands in. T06 has nothing to push it yet: the Sour Moon night is not built (#1172), and its
+  push belongs in `WorldScore.event` when it is. Starfall nights push O19 on the Event layer.
+- **Scene cues (F, the vistas' O sections).** With the score installed, the client's `scene/client/AmbientScenes` adds
+  each scene's cue to its timeline when the sound exists: F04 at every fall (a Reach's own cut in its Reach), F05 on
+  S5, F07 on S2, F09 on S6, F10 on S1, and `music.o<04 + act>.vista` on the act vistas; F08 is stung by `WorldScore`
+  when the Cannon fires (S4). Arrival vistas take the dimension's ground track, which is already playing (#3254).
 - **The Foundry suite.** Exile Frontier knows the Foundry's levels (`FoundryData`: the Wake Hall, the stair and Archive,
   the Keeper's Hall, each labyrinth layer by its theme, the Descent's room) and pushes a Place layer by the level you
   stand on: F02, S03, S05, S06, S07 (both forge layers), S08, S09. The Keeper's fight pushes B06 over it. Once the

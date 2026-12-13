@@ -88,8 +88,7 @@
     ],
     "D": [
       "minecraft:oak_door",
-      "#minecraft:doors",
-      "air"
+      "#minecraft:doors"
     ],
     "V": [
       "minecraft:oak_trapdoor",

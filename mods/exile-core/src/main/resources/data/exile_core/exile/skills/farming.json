@@ -124,10 +124,10 @@
         {
           "id": "seed_vault",
           "name": "Seed Vault",
-          "text": "seeds kept in a seed vault never spoil and keep their line",
+          "text": "a seed packet you pin replants from its line and never spends a seed",
           "level": 65,
-          "needs": "a seed vault",
-          "how": "Keep seeds in a seed vault so they never spoil."
+          "needs": "a seed packet and a fence post",
+          "how": "Pin a seed packet on a fence post: it replants its line and keeps every seed."
         },
         {
           "id": "geneweaver",

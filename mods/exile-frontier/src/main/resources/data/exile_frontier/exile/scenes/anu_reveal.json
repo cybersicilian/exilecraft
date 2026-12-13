@@ -1,0 +1,19 @@
+{
+  "_doc": "R reveal of Anu (docs/score-and-scenes.md, R; docs/bosses/27-anu.md § Animations, rise). No theme of his own yet, so the clock is ticks: 110, his rise clip (AnuRig.RISE_TICKS = 100) and a breath. Anchored at his feet, z toward the players. Bandages rise out of the floor, then the beam, then he straightens and the pans swing (the soul-sand break plays from AnuEntity.onReveal): the camera starts at the floor among the bandages and climbs round his left to the pans; the chains of his scales at 2 s, his name at 3.2 s as he straightens; a hard cut at 5.5 s, where the fight starts. A seen reveal plays its first 3 s. Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "length": 110,
+  "letterbox": {"in": 9, "out": 5, "style": "intro"},
+  "seen": 60,
+  "track": [
+    {"t": 0, "pos": [2.5, 0.8, 16], "look": [0, 3.85, 0]},
+    {"t": 36.3, "pos": [-2.8, 1.36, 13.12], "look": [0, 3.85, 0], "fov": 0.95},
+    {"t": 73.7, "pos": [-7.68, 2.2, 8.32], "look": [0, 4.04, 0], "fov": 0.9},
+    {"t": 108, "pos": [-7.36, 2.34, 8.0], "look": [0, 4.04, 0], "fov": 0.88},
+    {"t": 110, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 12, "sound": "minecraft:block.wool.break", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5},
+    {"t": 40, "sound": "minecraft:block.chain.place", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5},
+    {"t": 64, "card": "entity.exile_frontier.anu", "under": "entity.exile_frontier.anu.epithet", "length": 40},
+    {"t": 64, "sound": "minecraft:block.bell.resonate", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5}
+  ]
+}

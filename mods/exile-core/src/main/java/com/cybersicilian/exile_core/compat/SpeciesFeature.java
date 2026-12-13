@@ -10,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -67,10 +69,48 @@ public final class SpeciesFeature extends Feature<SpeciesFeature.Config> {
     public boolean place(FeaturePlaceContext<Config> context) {
         Config c = context.config();
         if (crowded(context.level(), context.origin(), c.spacing())) return false;
+        // Dynamic Trees grows a tree as world generation, setting its leaves without telling clients (flag 16). In a
+        // live level (a /place feature, a function) clients would see bare branches until the chunk is resent (#3443).
+        Resend resend = context.level() instanceof ServerLevel live ? Resend.around(live, context.origin(), c.radius()) : null;
         Optional<Boolean> grown = Dt.generate(context.level(), c.species(), context.origin(), c.radius());
+        if (resend != null) resend.send();
         if (grown.isPresent()) return grown.get();
         return c.fallback().map(f -> f.value().place(context.level(), context.chunkGenerator(), context.random(),
                 context.origin())).orElse(false);
+    }
+
+    /**
+     * The blocks around a tree before it grows, so that clients are told whatever growing changed. The box covers
+     * Dynamic Trees' leaf map: the crown radius plus a margin for the leaf cluster each way from the trunk, and well
+     * above its 32-high map. Unloaded positions are skipped, so the snapshot never loads a chunk. Chunk generation
+     * (a {@code WorldGenRegion}) never comes here: its chunk is sent whole later.
+     */
+    record Resend(ServerLevel level, BoundingBox box, BlockState[] before) {
+        static final int MARGIN = 8;
+        static final int ABOVE = 64;
+
+        static Resend around(ServerLevel level, BlockPos origin, int radius) {
+            int r = radius + MARGIN;
+            BoundingBox box = new BoundingBox(origin.getX() - r, origin.getY() - 2, origin.getZ() - r,
+                    origin.getX() + r, origin.getY() + ABOVE, origin.getZ() + r);
+            BlockState[] before = new BlockState[box.getXSpan() * box.getYSpan() * box.getZSpan()];
+            int i = 0;
+            for (BlockPos p : positions(box)) before[i++] = level.isLoaded(p) ? level.getBlockState(p) : null;
+            return new Resend(level, box, before);
+        }
+
+        /** Marks every loaded position whose block changed since the snapshot for the next section update packet. */
+        void send() {
+            int i = 0;
+            for (BlockPos p : positions(box)) {
+                BlockState was = before[i++];
+                if (was != null && level.getBlockState(p) != was) level.getChunkSource().blockChanged(p.immutable());
+            }
+        }
+
+        private static Iterable<BlockPos> positions(BoundingBox b) {
+            return BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ());
+        }
     }
 
     /** A Dynamic Trees branch within {@code spacing} blocks across and twice that above {@code origin}. */

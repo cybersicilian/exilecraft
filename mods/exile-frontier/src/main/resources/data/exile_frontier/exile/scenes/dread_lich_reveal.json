@@ -1,0 +1,19 @@
+{
+  "_doc": "R reveal of the Dread Lich (docs/score-and-scenes.md, R; docs/bosses/28-dread-lich.md § Animations, rise). No theme of his own yet, so the clock is ticks: 100, his rise clip (DreadLichRig.RISE_TICKS = 80) and a breath. Anchored at the central tomb, z toward the players. The lid slides, he stands out of it, his linen unrolling (the stone break plays from DreadLichEntity.onReveal): the camera starts level with the lid looking along it, and climbs round his right as he stands; the lid's scrape at the start, his name at 2.8 s; a hard cut at 5 s, where the fight starts. A seen reveal plays its first 3 s. Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "length": 100,
+  "letterbox": {"in": 9, "out": 5, "style": "intro"},
+  "seen": 60,
+  "track": [
+    {"t": 0, "pos": [2.2, 1.2, 12], "look": [0, 2.75, 0]},
+    {"t": 33.0, "pos": [2.56, 1.6, 9.84], "look": [0, 2.75, 0], "fov": 0.95},
+    {"t": 67.0, "pos": [5.68, 2.2, 6.24], "look": [0, 2.89, 0], "fov": 0.9},
+    {"t": 98, "pos": [5.44, 2.3, 6.0], "look": [0, 2.89, 0], "fov": 0.88},
+    {"t": 100, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0, "sound": "minecraft:block.grindstone.use", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5},
+    {"t": 30, "sound": "minecraft:block.wool.break", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5},
+    {"t": 56, "card": "entity.exile_frontier.dread_lich", "under": "entity.exile_frontier.dread_lich.epithet", "length": 38},
+    {"t": 56, "sound": "minecraft:entity.skeleton.ambient", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5}
+  ]
+}

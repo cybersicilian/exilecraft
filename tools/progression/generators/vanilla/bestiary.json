@@ -65,12 +65,12 @@
   },
   "minecraft:cod": {
     "kind": "critter",
-    "lore": "A schooling fish of cooler seas.",
+    "habitat": ["exile_wilderness:kelp_forest", "exile_wilderness:shoals", "exile_wilderness:trench", "exile_wilderness:vent_field"], "lore": "A schooling fish of cooler seas.",
     "behaviour": "Swims in schools in temperate and cold oceans, can be scooped into a bucket, and flops to death on land. Gives fish for meals and bone meal for the soil; like every fish it follows the water's temperature."
   },
   "minecraft:salmon": {
     "kind": "critter",
-    "lore": "A fish that swims from the sea into rivers.",
+    "habitat": ["exile_wilderness:shoals", "exile_wilderness:ice_shelf"], "lore": "A fish that swims from the sea into rivers.",
     "behaviour": "Swims in small schools in rivers and cold oceans and can be scooped into a bucket. Gives fatty fish for meals and bone meal for the soil."
   },
   "minecraft:bee": {
@@ -101,13 +101,13 @@
   "minecraft:tropical_fish": {
     "kind": "critter",
     "job": "proposed",
-    "lore": "Brightly coloured reef fish.",
+    "habitat": ["exile_wilderness:vent_field", "exile_wilderness:sargasso"], "lore": "Brightly coloured reef fish.",
     "behaviour": "Swims in warm oceans, lush caves and mangrove swamps in thousands of colour patterns; one scooped into a bucket keeps in a tank as decor. Gives a poor raw meal and bone meal for the soil."
   },
   "minecraft:pufferfish": {
     "kind": "critter",
     "job": "proposed",
-    "lore": "A fish that swells with spines. It is poisonous to eat.",
+    "habitat": ["exile_wilderness:sargasso"], "lore": "A fish that swells with spines. It is poisonous to eat.",
     "behaviour": "Puffs up when a player or mob comes near and poisons whatever touches it; eaten, it brings poison, hunger and nausea. Gives bone meal for the soil."
   },
   "minecraft:dolphin": {
@@ -129,7 +129,7 @@
   },
   "minecraft:frog": {
     "kind": "critter",
-    "lore": "Eats small slimes and magma cubes.",
+    "habitat": ["exile_wilderness:salt_marsh"], "lore": "Eats small slimes and magma cubes.",
     "behaviour": "Its colour follows the climate it grew up in; it eats small slimes, which leave a slime ball, and small magma cubes, which leave a froglight in the frog's colour. Breeds on slime balls and lays frogspawn."
   },
   "minecraft:tadpole": {
@@ -201,7 +201,7 @@
   "minecraft:polar_bear": {
     "kind": "creature",
     "resistances": ["cold"],
-    "lore": "Peaceful alone, and hostile near its cubs.",
+    "habitat": ["exile_wilderness:ice_shelf"], "lore": "Peaceful alone, and hostile near its cubs.",
     "behaviour": "Neutral; it attacks when hurt or when a player comes near its cub, swims well, and does not freeze in powder snow. Drops raw cod or salmon, fat for the Hearthblood draught, and fur."
   },
   "minecraft:mooshroom": {

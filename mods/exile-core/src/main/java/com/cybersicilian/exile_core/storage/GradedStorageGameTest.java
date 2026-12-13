@@ -104,6 +104,38 @@ public final class GradedStorageGameTest {
         report(helper, faults);
     }
 
+    /**
+     * The small stores show their grade too (#3441): a basket, a hide sack and a bound chest made at each grade stand
+     * with that grade's fittings (their block state), and a store regraded where it stands changes its fittings.
+     */
+    @GameTest(template = "empty")
+    public static void smallStoresShowTheirGrade(GameTestHelper helper) {
+        List<String> faults = new ArrayList<>();
+        StorageBoxBlock[] stores = {StorageRegistry.BASKET.get(), StorageRegistry.HIDE_SACK.get(), StorageRegistry.BOUND_CHEST.get()};
+        for (StorageBoxBlock store : stores) {
+            if (!store.defaultBlockState().hasProperty(GradedBoxBlock.GRADE)) { faults.add(store + " has no grade to show"); continue; }
+            if (store.defaultBlockState().getValue(GradedBoxBlock.GRADE) != StorageGrade.DEFAULT.ordinal()) faults.add(store + " isn't Plain unmarked");
+            for (ForgeQuality g : ForgeQuality.values()) {
+                ItemStack made = new ItemStack(store);
+                StorageGrade.stamp(made, g);
+                helper.setBlock(AT, Blocks.AIR);   // a fresh store each time, as a placed item makes
+                helper.setBlock(AT, store.defaultBlockState().setValue(GradedBoxBlock.GRADE, StorageGrade.of(made).ordinal()));
+                if (!(helper.getBlockEntity(AT) instanceof StorageBoxBlockEntity box)) { faults.add(store + " has no store"); continue; }
+                box.applyComponentsFromItemStack(made);
+                if (box.grade() != g) faults.add("a placed " + g + " " + store + " is " + box.grade());
+                if (helper.getBlockState(AT).getValue(GradedBoxBlock.GRADE) != g.ordinal()) faults.add(g + " " + store + " shows another grade");
+                if (box.openSlots() != store.slots(g)) faults.add(g + " " + store + ": " + box.openSlots() + " slots");
+            }
+            // regraded where it stands (the last one stood is Masterwork): the fittings follow
+            if (helper.getBlockEntity(AT) instanceof StorageBoxBlockEntity box) {
+                box.setGrade(ForgeQuality.ROUGH);
+                if (helper.getBlockState(AT).getValue(GradedBoxBlock.GRADE) != ForgeQuality.ROUGH.ordinal()) faults.add(store + " kept its old fittings when regraded");
+            }
+        }
+        if (!StorageRegistry.HIDE_SACK.get().carried()) faults.add("the hide sack no longer carries its contents");
+        report(helper, faults);
+    }
+
     private static void report(GameTestHelper helper, List<String> faults) {
         if (faults.isEmpty()) {
             helper.succeed();

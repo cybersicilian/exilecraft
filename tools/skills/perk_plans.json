@@ -785,7 +785,7 @@
   "impl": "Ledger page reveal gated on the perk: one extra hidden mutation condition."
  },
  "farming.seed_vault": {
-  "impl": "Seed vault block entity stops seed decay and preserves the genes."
+  "impl": "A seed packet pinned by a holder is vaulted (PinnedPackets.Pin.vaulted): it replants from its line without paying a seed (#3036)."
  },
  "farming.shake_the_tree": {
   "impl": "LeftClickBlock on a fruiting trunk: drop all ripe fruit in the crown."
@@ -1351,14 +1351,8 @@
  "jumping.hop_to_it": {
   "impl": "Stamina.spend hook: free the jump action."
  },
- "jumping.ledge_vault": {
-  "impl": "Jump event: pull the player up onto a ledge within reach."
- },
  "jumping.pounce": {
   "impl": "LivingFallEvent on a mob below: apply knockdown to the target."
- },
- "jumping.wall_kick": {
-  "impl": "Jump input while facing a wall: apply a wall-kick launch."
  },
  "last_legs.bad_omen": {
   "impl": "Mob AI after a near-kill event: brief retreat goal."

@@ -21,6 +21,7 @@ public final class DelveInit {
     public static void init(IEventBus modBus) {
         RadiantPlaces.init();   // camps and delves for radiant errands (#2726)
         DelveRising.init();     // the dead rise when the living come in (#2346), the trial chambers folded in
+        DelveGate.init();       // the puzzle gate before the hoard opens when its dials show the answer (#3158)
         DelveQuests.init();     // each delve's Skald quest cast from its plan (#2391)
         DelveBeasts.init();     // live historical beasts at lairs and slaying records (#1694)
         modBus.addListener((RegisterGameTestsEvent e) -> {

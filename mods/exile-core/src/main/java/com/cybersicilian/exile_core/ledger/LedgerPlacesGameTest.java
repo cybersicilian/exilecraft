@@ -71,6 +71,20 @@ public final class LedgerPlacesGameTest {
             helper.fail("A place should keep its dimension, the overworld when it names none, got " + now);
             return;
         }
+        // A region's recommended levels (#2843): the record's lo and hi, through the page packet.
+        CompoundTag fell = player.getPersistentData().getCompound(LedgerPlaces.LAND).getCompound("region:0,0,0");
+        fell.putInt("lo", 50);
+        fell.putInt("hi", 200);
+        now = LedgerPlaces.of(player);
+        LedgerPlaces.Place region = now.stream().filter(p -> p.kind().equals("region/fells")).findFirst().orElseThrow();
+        if (!region.hasLevels() || region.lo() != 50 || region.hi() != 200 || !region.levels().equals("50\u2013200")) {
+            helper.fail("A region should carry its recommended levels, got " + region);
+            return;
+        }
+        if (now.stream().anyMatch(p -> p.kind().equals("observatory") && p.hasLevels())) {
+            helper.fail("An overworld place with no levels on its record should show none");
+            return;
+        }
         if (!LedgerPlaces.read(LedgerPlaces.write(player)).equals(now)) helper.fail("The page packet should carry each place's dimension");
         else helper.succeed();
     }

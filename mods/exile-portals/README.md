@@ -15,6 +15,7 @@ next step.
 | Crossing: eyes through the plane, speed and heading turned | `cross/Crossings` |
 | Messages (server to client) | `net/Payloads` |
 | Client: far box, per-section mesh, stencil draw, loading-screen skip | `client/` |
+| Iris: its pipelines kept across a crossing, the far world's compiled when its window opens (#1611) | `client/IrisPipelines`, `mixin/IrisPipelineManagerMixin` |
 | GameTests | `test/PortalsGameTest` |
 
 **Constraints that keep it cheap.** Windows are static, axis-aligned rectangles up to 8 x 8 with a far end and a Turn

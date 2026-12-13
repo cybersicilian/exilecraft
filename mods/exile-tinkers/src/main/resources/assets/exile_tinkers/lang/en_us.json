@@ -255,6 +255,9 @@
   "modifier.exile_tinkers.lead_lined": "Lead-lined",
   "modifier.exile_tinkers.lead_lined.flavor": "Heavy, and quiet inside",
   "modifier.exile_tinkers.lead_lined.description": "Shields Resonance: Arcana machines you work sicken you a tenth as fast.",
+  "modifier.exile_tinkers.respirator": "Respirator",
+  "modifier.exile_tinkers.respirator.flavor": "Charcoal between you and the air",
+  "modifier.exile_tinkers.respirator.description": "A filter over the face: smoke, soot, ash air and sour rain build little or no lung sickness while you wear this helmet.",
   "exile_tinkers.gun_form.exile_tinkers.lock.kickwell": "Kickwell",
   "exile_tinkers.gun_form.exile_tinkers.lock.kickwell.desc": "Kicks you back with every shot; hits hardest fired off the ground",
   "exile_tinkers.gun_form.exile_tinkers.lock.steadman": "Steadman",
@@ -1896,7 +1899,7 @@
   "modifier.exile_tinkers.steam_clock.description": "Chimes each hour of the day, higher as the day goes on. 1 mB of steam a chime.",
   "modifier.exile_tinkers.steam_jump": "Steam jump",
   "modifier.exile_tinkers.steam_jump.flavor": "A kick of steam",
-  "modifier.exile_tinkers.steam_jump.description": "Jumps go higher. 10 mB of steam a jump.",
+  "modifier.exile_tinkers.steam_jump.description": "Jump again in mid-air, once a flight. 10 mB of steam a jump.",
   "modifier.exile_tinkers.steam_jet": "Steam jet",
   "modifier.exile_tinkers.steam_jet.flavor": "Lands on a cushion of steam",
   "modifier.exile_tinkers.steam_jet.description": "A fall that would hurt is caught: no fall damage, for 2 mB of steam a block fallen.",
@@ -2760,5 +2763,13 @@
   "fluid.exile_tinkers.flowing_molten_prismium": "Flowing Molten Prismium",
   "block.exile_tinkers.molten_prismium_fluid": "Molten Prismium",
   "item.exile_tinkers.molten_prismium_bucket": "Molten Prismium Bucket",
-  "item.exile_tinkers.starsteel_nugget": "Starsteel Nugget"
+  "item.exile_tinkers.starsteel_nugget": "Starsteel Nugget",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape": "Gape",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape.desc": "Rounds go in and out the far side: they pass through two; slower rounds",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape.name": "Gape %s",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape.flavour": "Strike it from within.",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot": "Fellshot",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.desc": "Keep cutting: steady fire bites deeper and goes through one; kicks harder",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.name": "Fellshot %s",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.flavour": "Cut what holds him."
 }

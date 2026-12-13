@@ -60,7 +60,10 @@ The grade shows on the model and in the tooltip, never as floating text. Chests 
 fittings (section 2); the crate wears the same fittings over its own cube (`GradedBoxBlock.GRADE`, a multipart
 blockstate over `models/block/crate_fit_g*.json`): cordage lashing at Rough, bare at Plain, copper corners at Fine, iron
 corners and a band at Superior, brass corners and two bands at Masterwork. The basket, hide sack and bound chest show
-their grade only in the tooltip for now (#3441).
+theirs the same way, each in its own make (#3441; `<store>_fit_g*.json`, written by `gen_pack_chests.py`): the basket
+is mended with a cord lashing at Rough and gains a rolled rim, then a foot ring, then two handles; the sack wears a
+sewn patch at Rough and gains a drawstring, then stitched seams, then a brass toggle; the bound chest has cord in
+place of a band at Rough and gains a copper lid band, then iron round lid and body, then brass with capped corners.
 
 ## 2. The pack's own chest and barrel
 

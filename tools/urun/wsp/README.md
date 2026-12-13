@@ -99,10 +99,11 @@ rebuilt from the program on every run, and nothing is stored in the repository.
     after the weights were frozen.
 - **Results:** see the table under "Results" below. The weights' SHA-256 is printed by `--save`.
 
-## What it doesn't do (yet)
+## What it doesn't do
 
-These are outside the fragment the weights cover. Each is a weight-space edit of its own, tracked in
-[#2149](https://github.com/cybersicilian/exilecraft/issues/2149).
+These are outside the fragment the weights cover, and they stay outside it: this network is frozen as the first
+proof and is not extended (#2149 closed on that, 2026-12-13). Urun's coverage grows in the general compiler,
+`tools/conlang`, which already has complement clauses; a construction still missing there is the compiler's work.
 
 - "that"-clauses ("told him that the hall would open"), and clauses with two verbs and no conjunction.
 - "Here lies X" (subject after the verb), and apposition with commas ("Einhar, woodward of the order").
@@ -123,7 +124,7 @@ The held-out set's three misses sent round 2 back to the grammar:
 
 - **"in the dark wood"**: a word the lexicon also lists as a noun keeps its noun root, `mokan`.
 - **"went below and …"**: a preposition with no noun after it is an adverb, `hosa`.
-- **"left the hazel long"**: an adjective after its noun. This one is still open (#2149).
+- **"left the hazel long"**: an adjective after its noun. Left out of this frozen network; the general compiler's to take.
 
 Every difference left is a construction listed above under "What it doesn't do". Next held-out: write a fresh file
 before the next round of edits.

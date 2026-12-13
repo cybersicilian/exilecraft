@@ -112,6 +112,31 @@ public final class DelveRising {
     }
 
     /**
+     * A din in a delve (its puzzle gate forced, #3158): every restless room nobody has yet woken rises at once, before
+     * whoever is in the delve. How many rooms woke.
+     */
+    static int rouse(ServerLevel level, int site) {
+        MinecraftServer server = level.getServer();
+        Optional<DelvePlanned> planned = DelveData.get(server).delve(site);
+        if (planned.isEmpty()) return 0;
+        List<ServerPlayer> party = new ArrayList<>();
+        for (ServerPlayer p : level.players()) {
+            if (p.isSpectator() || p.isCreative()) continue;
+            OptionalInt in = DelvePlots.siteAt(level, p.blockPosition());
+            if (in.isPresent() && in.getAsInt() == site) party.add(p);
+        }
+        DelveRisings state = DelveRisings.get(server);
+        int woke = 0;
+        for (Rising.Wave w : Rising.waves(planned.get().risen())) {
+            DelveRisings.At at = new DelveRisings.At(site, w.room());
+            if (!state.untouched(at)) continue;
+            wake(level, state, at, party);
+            woke++;
+        }
+        return woke;
+    }
+
+    /**
      * Raises a room's dead in the plot at {@code origin} before a party of {@code party}: each named dead beside their
      * grave (the lord crowned), the nameless out of the passages' niches, then out of the earth. How many walk.
      */

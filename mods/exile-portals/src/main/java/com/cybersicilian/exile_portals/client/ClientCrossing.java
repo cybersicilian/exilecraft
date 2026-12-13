@@ -15,6 +15,9 @@ import org.jetbrains.annotations.Nullable;
  * respawn is ours: it cancels the "Loading terrain" screen and keeps drawing the window's far box, now at its own
  * coordinates, until the player's section is compiled. Same-level crossings (a window to elsewhere in one dimension)
  * need the same: the far chunks are not loaded here either.
+ *
+ * <p>Under a shader pack the level change would also make Iris recompile everything, freezing the frame the screen
+ * skip leaves up; {@link IrisPipelines} keeps its pipelines for this one change (#1611).
  */
 public final class ClientCrossing {
     private static final long TIMEOUT_NANOS = 15_000_000_000L;
@@ -37,6 +40,7 @@ public final class ClientCrossing {
         start = System.nanoTime();
         levelAtStart = mc.level;
         posAtStart = mc.player.position();
+        IrisPipelines.crossing(home.window);
         ExilePortals.LOG.debug("exile_portals: crossing {} begins ({} frames predicted)", id, predicted);
         predicted = 0;
     }
@@ -68,6 +72,7 @@ public final class ClientCrossing {
         if ((compiled && mc.levelRenderer.hasRenderedAllSections()) || System.nanoTime() - start > TIMEOUT_NANOS) {
             active = false;
             home = null;
+            IrisPipelines.settle();
             ClientWindows.dropForeign();
         }
     }

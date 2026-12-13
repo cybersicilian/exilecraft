@@ -9,7 +9,8 @@ multiblock that names it: Hearth for Acts 0-2, Mill 3-5, Foundry 6-7, Star 8-10,
 - a vanilla or other mod's texture (minecraft:block/*, create:*, a recolour of them);
 - a texture of the pack's formed sheets, but another era's.
 A model no multiblock names, or whose multiblock has no act, is reported as having no era (also a fault: give the
-multiblock its act). Texture references to another key of the model ("#log") are followed, not judged.
+multiblock its act). The era trims and upgrade brackets (trim_<era>, bracket_<era>, #2614) are named by no
+multiblock: FormedBodyRenderer picks them by the machine's grade, and their era is the one in their name. Texture references to another key of the model ("#log") are followed, not judged.
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ MULTIBLOCKS = RES / "data/exile_core/exile/multiblocks"
 FORMED = "exile_core:formed/"
 ERAS = (("hearth", range(0, 3)), ("mill", range(3, 6)), ("foundry", range(6, 8)), ("star", range(8, 11)))
 MODEL_REF = re.compile(r'"exile_core:formed/([a-z0-9_/]+)"')
+ERA_PART = re.compile(r"^(?:trim|bracket)_(hearth|mill|foundry|star)$")
 
 
 def era_of(act: int) -> str | None:
@@ -85,7 +87,8 @@ def main() -> None:
     eras = model_eras()
     bad = 0
     for model in sorted(MODELS.glob("*.json")):
-        era = eras.get(model.stem)
+        part = ERA_PART.match(model.stem)
+        era = part.group(1) if part else eras.get(model.stem)
         found = faults(model, era)
         bad += bool(found)
         if found or not args.check:

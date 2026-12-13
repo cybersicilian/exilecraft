@@ -81,7 +81,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.ArrowCatching.register();   // the Wooden prefab's caught arrows (#3018)
         com.cybersicilian.exile_tinkers.modifier.Spellward.register();   // the Robe prefab's fire on attackers (#3019)
         com.cybersicilian.exile_tinkers.modifier.SkeletonGuise.register();   // the Bone prefab's guise (#3019)
-        com.cybersicilian.exile_tinkers.modifier.SteamGadgets.register();   // the Steampunk prefab's gadgets (#3020)
+        com.cybersicilian.exile_tinkers.modifier.SteamGadgets.register(modBus);   // the Steampunk prefab's gadgets (#3020)
         com.cybersicilian.exile_tinkers.modifier.AfflictionGear.register();   // hunter prefabs + beast-form fur armour (#3310)
         com.cybersicilian.exile_tinkers.modifier.DraconicModifiers.register();   // Shielded, Undying, Linked from Draconic fusion (#3245)
         com.cybersicilian.exile_tinkers.station.Worktops.register();
@@ -102,9 +102,11 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.compat.TinkersWield.register();   // head material's act -> wield level (#241)
         com.cybersicilian.exile_tinkers.compat.BandolierThrow.register();   // knives thrown from the ammo slot (#2985)
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
+        com.cybersicilian.exile_tinkers.modifier.Respirator.register();   // a filter in the helmet (#935)
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
         com.cybersicilian.exile_tinkers.modifier.GoggleLens.register();   // goggles set in a helmet (#2503)
+        com.cybersicilian.exile_tinkers.modifier.Unbinding.register();   // leashed mobs, and Frontier's pegs (#2050)
     }
 
     public static ResourceLocation id(String path) {
