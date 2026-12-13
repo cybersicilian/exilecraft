@@ -18,6 +18,48 @@
       "flat": 96,
       "blend": 40,
       "town": "hub"
+    },
+    {
+      "set": "trek:overworld/rare",
+      "flat": 20,
+      "blend": 16,
+      "biomes": true
+    },
+    {
+      "set": "explorify:desert_shrines",
+      "flat": 10,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "nova_structures:shrines",
+      "flat": 10,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "create_ltab:jungle_structures",
+      "flat": 12,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "exile_frontier:mossback_shrine",
+      "flat": 12,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "exile_frontier:sepulchre",
+      "flat": 16,
+      "blend": 16,
+      "biomes": true
+    },
+    {
+      "set": "tlc:structure_lost_castle_set",
+      "flat": 40,
+      "blend": 24,
+      "biomes": true
     }
   ],
   "history": {
@@ -54,5 +96,6 @@
       20,
       16
     ]
-  }
+  },
+  "_biomes": "\"biomes\": true pads a start only where one of the set's structures may stand in the biome at its middle (other mods' sets, which have no quick word of their own). These are the surface sets with no terrain adaptation of their own; the rest are fitted by their beard."
 }

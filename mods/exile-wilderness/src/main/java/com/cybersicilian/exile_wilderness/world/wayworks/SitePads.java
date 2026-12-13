@@ -51,7 +51,8 @@ public final class SitePads {
     private static final String DATA = "/data/exile_wilderness/wayworks/graded_sites.json";
 
     /** One graded set: its placement, its structures' quick word, its pad's flat radius and blend, in blocks. */
-    private record Graded(RandomSpreadStructurePlacement placement, List<QuickSite> quick, int flat, int blend, String town) {
+    private record Graded(RandomSpreadStructurePlacement placement, List<QuickSite> quick, int flat, int blend, String town,
+                          @Nullable List<net.minecraft.core.HolderSet<net.minecraft.world.level.biome.Biome>> biomes) {
         int reach() {
             return flat + blend;
         }
@@ -161,8 +162,13 @@ public final class SitePads {
             for (StructureSet.StructureSelectionEntry entry : set.structures()) {
                 if (entry.structure().value() instanceof QuickSite q) quick.add(q);
             }
+            List<net.minecraft.core.HolderSet<net.minecraft.world.level.biome.Biome>> biomes = null;
+            if (o.has("biomes") && o.get("biomes").getAsBoolean()) {
+                biomes = new ArrayList<>();
+                for (StructureSet.StructureSelectionEntry entry : set.structures()) biomes.add(entry.structure().value().biomes());
+            }
             sets.add(new Graded(spread, quick, o.get("flat").getAsInt(), o.get("blend").getAsInt(),
-                    o.has("town") ? o.get("town").getAsString() : null));
+                    o.has("town") ? o.get("town").getAsString() : null, biomes));
         }
         Map<String, int[]> historySizes = new HashMap<>();
         if (data.has("history")) {
@@ -197,9 +203,11 @@ public final class SitePads {
      * {@code land} gives the ungraded offset at a column (Wayworks relief over the pack's own).
      */
     double grade(int x, int z, double offset, DoubleBinaryOperator land) {
+        // A pad's biome is read from the land as it lies: the read comes back through here, ungraded.
+        if (FINDING.get() != null) return offset;
         double best = 0, level = offset;
         Pad[] seated = history.getOrDefault(ChunkPos.asLong(x >> CELL_BITS, z >> CELL_BITS), NONE);
-        Pad[] starts = near(x, z);
+        Pad[] starts = near(x, z, land);
         for (int i = 0, n = seated.length + starts.length; i < n; i++) {
             Pad p = i < seated.length ? seated[i] : starts[i - seated.length];
             double d = Math.hypot(x - p.x, z - p.z);
@@ -231,7 +239,7 @@ public final class SitePads {
         java.util.Set<Pad> out = new java.util.LinkedHashSet<>();
         for (int cx = (x - radius) >> CELL_BITS; cx <= (x + radius) >> CELL_BITS; cx++) {
             for (int cz = (z - radius) >> CELL_BITS; cz <= (z + radius) >> CELL_BITS; cz++) {
-                for (Pad p : near(cx << CELL_BITS, cz << CELL_BITS)) {
+                for (Pad p : near(cx << CELL_BITS, cz << CELL_BITS, null)) {
                     if (p.town != null && p.mayLevel() && Math.hypot(p.x - x, p.z - z) <= radius) out.add(p);
                 }
             }
@@ -244,22 +252,32 @@ public final class SitePads {
         return t * t * (3 - 2 * t);
     }
 
-    private Pad[] near(int x, int z) {
+    private static final ThreadLocal<Boolean> FINDING = new ThreadLocal<>();
+
+    /** The pads reaching into the cell of x, z. Without {@code land} (the prefetch, off the worldgen threads) a cell not found yet gives its town pads alone, which need no biome read. */
+    private Pad[] near(int x, int z, @Nullable DoubleBinaryOperator land) {
         long key = ChunkPos.asLong(x >> CELL_BITS, z >> CELL_BITS);
         Pad[] found = cells.get(key);
         if (found != null) return found;
+        if (land == null) return find(x >> CELL_BITS, z >> CELL_BITS, null, true);
         if (cells.size() > MAX_CELLS) cells.clear();
-        found = find(x >> CELL_BITS, z >> CELL_BITS);
+        FINDING.set(Boolean.TRUE);
+        try {
+            found = find(x >> CELL_BITS, z >> CELL_BITS, land, false);
+        } finally {
+            FINDING.remove();
+        }
         cells.put(key, found);
         return found;
     }
 
     /** The pads that reach into cell cx, cz: each set's spread cells around it, their starts kept as generation keeps them. */
-    private Pad[] find(int cx, int cz) {
+    private Pad[] find(int cx, int cz, @Nullable DoubleBinaryOperator land, boolean townsOnly) {
         int bx0 = cx << CELL_BITS, bz0 = cz << CELL_BITS, bx1 = bx0 + (1 << CELL_BITS), bz1 = bz0 + (1 << CELL_BITS);
         long seed = state.getLevelSeed();
         List<Pad> out = new ArrayList<>();
         for (Graded g : sets) {
+            if (townsOnly && g.town() == null) continue;
             int spacing = g.placement().spacing(), r = g.reach();
             for (int i = Math.floorDiv((bx0 - r) >> 4, spacing); i <= Math.floorDiv((bx1 + r) >> 4, spacing); i++) {
                 for (int j = Math.floorDiv((bz0 - r) >> 4, spacing); j <= Math.floorDiv((bz1 + r) >> 4, spacing); j++) {
@@ -267,11 +285,21 @@ public final class SitePads {
                     int px = c.getMiddleBlockX(), pz = c.getMiddleBlockZ();
                     if (px + r < bx0 || px - r >= bx1 || pz + r < bz0 || pz - r >= bz1) continue;
                     if (!stands(g, px, pz) || !g.placement().isStructureChunk(state, c.x, c.z)) continue;
+                    if (g.biomes() != null && !pads.containsKey(c.toLong()) && !inBiome(g, px, pz, land)) continue;
                     out.add(pads.computeIfAbsent(c.toLong(), k -> new Pad(px, pz, g.flat(), g.blend(), g.town())));
                 }
             }
         }
         return out.isEmpty() ? NONE : out.toArray(Pad[]::new);
+    }
+
+    /** Whether one of the set's structures may stand in the biome on the ground at x, z. */
+    private boolean inBiome(Graded g, int x, int z, @Nullable DoubleBinaryOperator land) {
+        if (land == null || state.randomState() == null) return false;
+        int y = (int) Lift.height(land.applyAsDouble(x, z));
+        var biome = state.biomeSource.getNoiseBiome(x >> 2, y >> 2, z >> 2, state.randomState().sampler());
+        for (var set : g.biomes()) if (set.contains(biome)) return true;
+        return false;
     }
 
     private static boolean stands(Graded g, int x, int z) {
