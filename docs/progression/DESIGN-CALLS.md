@@ -11996,7 +11996,12 @@ Ian: "make sure these dungeons are skyrimesque and randomly generated". Defaults
    pack's bosses (memory: epic bosses are a set with their own material and silhouette).
 5. **The way back:** a ladder from the deepest room, a tunnel over the delve and an iron hatch into the threshold that
    only its lever (tunnel side) opens. Every deep test delve gets one.
-6. **Puzzle gate:** not built; filed as #3158 for Ian's call.
+6. **Puzzle gate:** not built; filed as #3158 for Ian's call. Ian, 2026-12-11: "Yes, a puzzle gate". Built
+   2026-12-13 (not compiled), with these agent defaults: the dials are arrows in frames with eight bearings (vanilla
+   pieces, nothing new to draw, and a framed thing already turns in the hand); the answer is three carved arrows on
+   the threshold's wall, not a lectern page, so nothing is read; bearing 0 is never in an answer; an open gate stays
+   open; forcing the bars or digging round them wakes every restless room not yet woken, once. docs/emergent-dungeons.md
+   § The puzzle gate.
 
 ## Annal replaces SpacetimeDB (2026-12-10, Ian's paper, #3163)
 
