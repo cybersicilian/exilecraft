@@ -4,5 +4,7 @@
   "story.page": "{line}",
   "story.survivor": "{line}",
   "story.witness": "{line}",
-  "story.heirloom": "{line}"
+  "story.heirloom": "{line}",
+  "story.ended": "{who} settled the matter {patron} had raised.",
+  "story.slain": "{who} killed {name}."
 }

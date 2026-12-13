@@ -276,6 +276,24 @@ history told.
   new lords, and the grown children of the war dead. Longer-lived houses (#1562) feed the feud hooks unchanged.
   Tombs, battlefields, vaults, ruins and lairs are now hooks too (§ Places in the story).
 
+**In play ([#1660](https://github.com/cybersicilian/exilecraft/issues/1660), Legends `story/`; not compiled or booted).**
+`RealmStory` keeps the ledger live (the records, this world's lands and towns, and every event of the history, read
+back from the simulation a page at a time when a world opens). After each season `Undertakings` plans for the
+characters awake (`Director.planFor`, each with their ties and what they have been told), runs `SeasonPass.run` with
+the parties counted by the realm each stands in, and saves the result in `StoryData` (the open questlines, each
+`StoryRun`, the pass's memory, and a sheet per character: ties, renown, what they were told, titles, standing). A
+questline is offered three ways: a town's talk tells its hook once and pins the patron's court; the notice board
+shows a card for each the town has word of; and the patron, standing at their court, asks. Taking it shares it with
+the party awake, and a member who wakes later joins. Once a second the open objectives are tested: a place reached
+or read, a figure spoken to, found or killed, an heirloom in hand, a paper or a blood price handed over, a charge
+walked to a town, a night's watch kept. When a step's choice or the endings open, a letter from the patron lists the
+roads, one line each; picking one sets its objectives. An ending's deeds go to the simulation
+(`WorldDeeds`, [#3135](https://github.com/cybersicilian/exilecraft/issues/3135)) and into each member's ties and
+renown ([#1716](https://github.com/cybersicilian/exilecraft/issues/1716)), and its rewards are paid. The Journal is
+the Ledger's Diary: a dated line for each thing that happened and a line for each objective still open; the atlas
+pins each open objective's place, and the quest tracker lists them. The ledger's figures stand at their courts as
+walkers in a noble's or a courtier's clothes (`StoryFigures`), this session's only.
+
 ### Places in the story
 
 **Built (#1680, `story` `SiteLeads`).** The director reads the site ledger (lore-generation § sites, #1633) and the

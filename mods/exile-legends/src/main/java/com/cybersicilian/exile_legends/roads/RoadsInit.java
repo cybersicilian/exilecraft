@@ -44,7 +44,7 @@ public final class RoadsInit {
         HoldUp.init();                                  // Highway Robbery's hold-ups (#1501)
     }
 
-    static EntityType<TravelerEntity> walkerType(Traveler.Role role) {
+    public static EntityType<TravelerEntity> walkerType(Traveler.Role role) {
         return role == Traveler.Role.PEDDLER ? PEDDLER.get() : WAYFARER.get();
     }
 }

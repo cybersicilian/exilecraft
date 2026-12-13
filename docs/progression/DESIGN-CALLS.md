@@ -14725,6 +14725,38 @@ The rest of the fight is written, not compiled. Choices made without asking:
   when they are in that tag.
 - **The audits' clip re-keys** (the stall and death jolts, the sinks) stay with the art pass.
 
+## Undertakings in play (#1660, #3135, #1716, #1732, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Journal is the Ledger's Diary.** No new page: a dated note for each thing that happened in a questline, and
+  a live line for each objective still open. The atlas pins open objectives as places of kind `undertaking`.
+- **One run a questline, shared.** Whoever takes a questline shares it with their party awake; a member who wakes
+  later joins it. A second party taking the same questline joins the same run: the world has one story, not a copy
+  each.
+- **Three ways in:** a town's talk tells the hook (once a character, the one least like what they were last told),
+  the notice board keeps a card for it, and the patron asks at their court. All three for questlines of the town's
+  own realm, or whose patron holds court within 3,000 blocks.
+- **Roads are picked from a letter.** When a choice opens the patron's letter lists each road with its first
+  objective; clicking a line picks it, and another may be picked until the road's last objective is met.
+- **The ledger's people stand at their court** (the town in their land, else the history's seat, else the land's
+  middle) as walkers, while a player is within 80 blocks; at most twelve at once; gone with the session. Killing one
+  is a death in the ledger from the next season, tallied as a deed (three make a Kinslayer) whether or not a
+  questline asked for it.
+- **What objectives ask in the world:** reach and read are being there (read opens the site's account); talk,
+  find and deliver are done to the figure's face; an heirloom is recovered from its delve's hoard, or lies in the
+  open where it was lost, or its holder hands it over (recover) or has it lifted while the player sneaks (take), or
+  drops it when killed; a proof is lifted by sneaking within twelve blocks of where it is kept; petitions, offers,
+  warnings, relief tallies and levy rolls are sealed papers the patron hands out; a blood price is ten topaz from
+  the purse; an escort's charge walks beside the party once spoken to; a town is defended by beating off a raid or
+  invasion there that day, or by a night's watch of seven and a half minutes.
+- **Rewards:** standing is ten a reward, kept per house on the character's sheet; a title is kept on the sheet; coin
+  is a tenth of the paying town's treasury, capped at twenty topaz and split among those awake; a place is an
+  Outpost Deed; an heirloom is the item.
+- **Epithets are data** (`data/exile_legends/legends/epithets/`), the rules' table as the default file. A figure
+  greets a named character by how their own traits take to the name.
+- **Openings by mood:** three lines a mood, drawn from a bag a character empties before it refills.
+- **Stand-in clothes:** nobles, courtiers, envoys, couriers, mourners, guards and exiles wear the merchants',
+  pilgrims' and refugees' outfits with a different hat. Their own outfits are art owed.
+
 ## The lapidary wheel (#683, agent defaults, 2026-12-13)
 
 Built to docs/gemcutting-and-jewelry.md; these are the choices that document left open. None compiled or booted.

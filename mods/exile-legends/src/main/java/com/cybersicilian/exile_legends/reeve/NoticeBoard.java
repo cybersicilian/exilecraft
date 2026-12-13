@@ -89,6 +89,12 @@ public final class NoticeBoard {
             ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
             return;
         }
+        if (m.id().startsWith(com.cybersicilian.exile_legends.story.Undertakings.BOARD)) {   // an undertaking taken up (#1660)
+            if (com.cybersicilian.exile_legends.story.Undertakings.pick(player, m.id())) Cue.took(level, pos);
+            else Cue.no(player, pos, Why.EMPTY);
+            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
+            return;
+        }
         if (m.id().startsWith(LairAsks.PREFIX)) {
             LairAsks.pick(level, pos, player, town.get(), m.id(), m.deliver());
             ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
@@ -139,6 +145,11 @@ public final class NoticeBoard {
         }
         if (ReeveRules.hasReeve(s)) rows.addAll(Bounties.rows(level, s, player, today, shift));
         if (ReeveRules.hasReeve(s)) rows.addAll(GreatHunts.rows(level, player));   // one per monster, by act (#1472)
+        // the undertakings the town has word of (#1660): a card each, taken up by picking it
+        for (com.cybersicilian.exile_legends.story.Undertakings.Card c
+                : com.cybersicilian.exile_legends.story.Undertakings.cards(player, town.center)) {
+            rows.add(new Row(c.id(), c.icon(), 0, false, c.line()));
+        }
         rows.addAll(LairAsks.rows(level, town, player));   // escaped raid leaders' camps (#2939); empty without a reeve
         List<Component> wanted = WantedNotices.lines(level, s.id);
         for (Component w : wanted.subList(Math.min(1, wanted.size()), wanted.size())) {   // the first is their heading

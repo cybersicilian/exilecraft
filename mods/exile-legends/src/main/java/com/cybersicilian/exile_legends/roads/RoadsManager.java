@@ -110,6 +110,10 @@ public final class RoadsManager {
             return;
         }
         if (!(event.getEntity() instanceof TravelerEntity t)) return;
+        if (t.actor().isPresent()) {   // one of the story's people (#1660): this session's only, as a walker is
+            if (!com.cybersicilian.exile_legends.story.StoryActors.known(t)) event.setCanceled(true);
+            return;
+        }
         UUID id = t.travelerId().orElse(null);
         boolean known = id != null && (t.getUUID().equals(WALKERS.get(id))
                 || FOLLOWERS.getOrDefault(id, List.of()).contains(t.getUUID()));
@@ -465,6 +469,7 @@ public final class RoadsManager {
                 case PEDDLER -> "message.exile_legends.peddler.talk";
                 case REFUGEE -> t.walker != null ? "message.exile_legends.walker.talk" : "message.exile_legends.refugees.talk";
                 case PILGRIM -> "message.exile_legends.pilgrims.talk";
+                case ENVOY -> "message.exile_legends.envoy.talk";
             };
             Cue.say(e, Component.translatable(key, t.fromName, t.toName, Coins.format(t.purse)));
         });
@@ -564,6 +569,7 @@ public final class RoadsManager {
             case PEDDLER -> "peddler_robbed";
             case REFUGEE -> "refugees_slain";
             case PILGRIM -> "pilgrims_slain";
+            case ENVOY -> "envoy_robbed";
         };
         if (t.merchant == null) record(level, kind, at, Map.of("who", Characters.name(killer), "from", t.fromName,
                 "to", t.toName, "count", String.valueOf(t.people)), List.of(killer.getUUID()), t.role != Traveler.Role.PEDDLER);

@@ -1,0 +1,158 @@
+{
+  "rules": [
+    {
+      "epithet": {
+        "key": "epithet.player.faithful",
+        "traits": [
+          "PIOUS"
+        ],
+        "weight": 30
+      },
+      "deeds": [
+        "ARTIFACT_RETURNED",
+        "ARTIFACT_LAID"
+      ],
+      "count": 3
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.beastslayer",
+        "traits": [
+          "PROUD"
+        ],
+        "weight": 30
+      },
+      "deeds": [
+        "BEAST_SLAIN"
+      ],
+      "count": 2
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.generous",
+        "traits": [
+          "GENEROUS"
+        ],
+        "weight": 30
+      },
+      "deeds": [
+        "TOWN_RELIEVED",
+        "TITHE_REMITTED"
+      ],
+      "count": 3
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.grasping",
+        "traits": [
+          "GREEDY"
+        ],
+        "weight": 35
+      },
+      "deeds": [
+        "ARTIFACT_KEPT",
+        "ARTIFACT_RANSOMED"
+      ],
+      "count": 2
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.peacemaker",
+        "traits": [
+          "HUMBLE"
+        ],
+        "weight": 35
+      },
+      "deeds": [
+        "PEACE_CARRIED",
+        "PACT_OFFERED"
+      ],
+      "count": 2
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.merciful",
+        "traits": [
+          "JUST",
+          "GENEROUS"
+        ],
+        "weight": 40
+      },
+      "deeds": [
+        "FIGURE_ATONED",
+        "WEREGILD_PAID"
+      ],
+      "count": 2
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.just",
+        "traits": [
+          "JUST"
+        ],
+        "weight": 45
+      },
+      "deeds": [
+        "BETRAYER_EXPOSED",
+        "CLAIM_PROVEN"
+      ],
+      "count": 2
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.sly",
+        "traits": [
+          "CRAFTY",
+          "GREEDY"
+        ],
+        "weight": 45
+      },
+      "deeds": [
+        "PROOF_BURIED",
+        "BARGAIN_KEPT"
+      ],
+      "count": 2
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.kingmaker",
+        "traits": [
+          "AMBITIOUS"
+        ],
+        "weight": 50
+      },
+      "deeds": [
+        "CLAIM_BACKED",
+        "CLAIM_PRESSED"
+      ],
+      "count": 3
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.kinslayer",
+        "traits": [
+          "CRUEL"
+        ],
+        "weight": 60
+      },
+      "deeds": [
+        "FIGURE_SLAIN"
+      ],
+      "count": 3
+    },
+    {
+      "epithet": {
+        "key": "epithet.player.oathbreaker",
+        "traits": [
+          "CRAFTY",
+          "CRUEL"
+        ],
+        "weight": 80
+      },
+      "deeds": [
+        "OATH_BROKEN"
+      ],
+      "count": 1
+    }
+  ]
+}

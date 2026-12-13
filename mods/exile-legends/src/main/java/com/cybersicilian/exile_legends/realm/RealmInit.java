@@ -26,6 +26,7 @@ public final class RealmInit {
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
         RealmSitesShown.init();   // the ledger's sites to worldgen: capitals on their seats (#1685)
         RealmSeasons.init();
+        RealmStory.init();    // the ledger as the story reads it, live (#1660)
         RealmHamlets.init();
         RealmHomes.init();    // the history's settlements as homes for new characters
         RealmTrade.init();

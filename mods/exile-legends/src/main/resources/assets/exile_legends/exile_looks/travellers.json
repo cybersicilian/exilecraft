@@ -131,6 +131,159 @@
      }
     ]
    }
+  },
+  "noble": {
+   "outfits": [
+    {
+     "part": "merchant"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/feathered_cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/feathered_cap.png",
+        "tint": "#5a2338"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/feathered_cap_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "courtier": {
+   "outfits": [
+    {
+     "part": "merchant"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/beret",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/beret.png",
+        "tint": "#2f4a6a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "envoy": {
+   "outfits": [
+    {
+     "part": "merchant"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/bicorne",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/bicorne.png",
+        "tint": "#2c3e5c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/bicorne_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "courier": {
+   "outfits": [
+    {
+     "part": "pilgrim"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/flat_cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/flat_cap.png",
+        "tint": "#6a5a3a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "mourner": {
+   "outfits": [
+    {
+     "part": "pilgrim"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/veil",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/veil.png",
+        "tint": "#22201f"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "guard": {
+   "outfits": [
+    {
+     "part": "refugee"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/coif",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/coif.png",
+        "tint": "#8a8a86"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile": {
+   "outfits": [
+    {
+     "part": "refugee"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/hood",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/hood.png",
+        "tint": "#5c5446"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }
