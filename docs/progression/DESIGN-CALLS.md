@@ -14362,3 +14362,16 @@ Built from docs/bosses/finishers.md, not compiled. Choices made in the build:
   step 3 and Ian's, so no `latitude_climate` block is in the ring data yet (docs/globe.md § Climate by latitude).
 - **A home ground is offered, not chosen.** `home_radius` and `home_fade` let the Wake keep the map's climate while
   "both poles cold" holds for the south. Ian said both poles cold, so this needs his word.
+
+## Lineage (#1175, agent defaults, 2026-12-13)
+
+Ian kept Lineage on 2026-11-30; the numbers and the way it is woken are defaults.
+
+- **Woken, not automatic.** Clamp the tool in the Starforge, lay an Echo Glass on it and strike. One glass, once.
+  This keeps it a Starforge verb and gives the Echo Glass a second use.
+- **Three rungs** are counted from the tool's own part materials against the trophy ladder, one keeper a rung.
+- **The echo is the tool's own strike** repeated on the same foe right after the blow, so every trophy part's verb
+  fires again without a per-verb table. Only a hand-to-hand blow echoes; the echo doesn't echo.
+- **Fading in turn:** the first keeper's echo lands half a blow, each later one three quarters of the one before,
+  never under a fifth, then the round starts again.
+- A Lineage tool can still take a Starforge transfer, and a transferred tool can still be woken.

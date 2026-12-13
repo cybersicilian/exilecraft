@@ -108,6 +108,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
         com.cybersicilian.exile_tinkers.modifier.GoggleLens.register();   // goggles set in a helmet (#2503)
+        com.cybersicilian.exile_tinkers.trophy.LineageTool.register();   // the Starforge's second verb (#1175)
         com.cybersicilian.exile_tinkers.modifier.Unbinding.register();   // leashed mobs, and Frontier's pegs (#2050)
         com.cybersicilian.exile_tinkers.modifier.Passkey.register();   // chiavellite turns locks (#3002)
     }

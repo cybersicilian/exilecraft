@@ -152,6 +152,13 @@ on a lash. It is the ladder's one hybrid step.
 vise upgrade on `vise/ViseBlockEntity`, item tags `#exile_tinkers:archetype/*`, modifier tags
 `tinkering/tags/modifiers/trophy/*`), tested by `trophy/StarforgeGameTest`.
 
+**Lineage, the Starforge's second verb (#1175, 2026-12-13, uncompiled).** A tool built with trophy parts from three or
+more rungs can be woken: clamp it in the Starforge, lay an Echo Glass on it and strike. From then on each hand-to-hand
+blow it lands is followed by an echo of the blow on the same foe, and since the echo is the tool's own strike, every
+trophy part's verb fires again in it. The keepers answer in turn, oldest rung first: the first echo lands half a blow,
+each after it three quarters of the one before (never under a fifth), then the round starts again. No new item; the
+mark is `exile_tinkers:lineage` in the tool's data. Rules `combat/Lineage`, mod `trophy/LineageTool`.
+
 ## Trophy parts by boss
 
 | Rung | Boss | Archetype | Trophy part |

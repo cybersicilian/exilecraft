@@ -67,6 +67,8 @@
   "exile_tinkers.verb.trophy_swap.done": "Done. Here is your %s.",
   "material.exile_tinkers.scorchsteel": "Scorchsteel",
   "material.exile_tinkers.scorchsteel.flavor": "The Keeper's metal, quenched in lava",
+  "exile_tinkers.lineage.woken": "Lineage: it remembers its keepers. Each blow is echoed by the next in turn.",
+  "exile_tinkers.lineage.sleeping": "Parts from %s keepers: an Echo Glass at the Starforge would wake its Lineage",
   "exile_tinkers.corrosion.rusts": "Rusts: wears twice as fast used wet. Oil it with fat (sneak-use, fat in the off hand).",
   "exile_tinkers.corrosion.oiled": "Oiled: the wet stays off it for now",
   "exile_tinkers.corrosion.patinas": "Patinas in the wet, at no cost",
