@@ -235,7 +235,7 @@ framedblocks,framedblocks:framed_lightning_rod,,block,0,Needs copper (Act 0),exi
 framedblocks,framedblocks:framed_target,,block,1,Needs redstone (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_bouncy_cube,,block,1,Needs slime (Act 1),exile:carpentry_bench,construction,5,gate,none,,paced: material-acts
 framedblocks,framedblocks:framed_one_way_window,,block,0,Not offered: Macaw's one-way glass does this job,,,,hide,datapack,mcwwindows:one_way_glass,"#594: Ian, 2026-11-29, picked Macaw's one-way glass and pane; recipe off"
-framedblocks,framedblocks:framed_chest,,block,0,Framed cubes; a chest with a look,exile:carpentry_bench,construction,1,keep,none,,Follows the storage family's chest ruling (same job as a chest)
+framedblocks,framedblocks:framed_chest,,block,1,Framed cubes; a pack chest with a look,exile:carpentry_bench,construction,5,keep,none,,"Stays as a framed look of the pack's chest (docs/plans/graded-storage-and-hearths.md s2, #3437): its recipe takes #c:chests/wooden, so it opens with the pack's chest at Act 1; items only"
 framedblocks,framedblocks:framed_secret_storage,,block,0,Framed cubes; a hidden chest,exile:carpentry_bench,construction,1,keep,none,,Follows the storage family's chest ruling
 framedblocks,framedblocks:framing_saw,,block,-,Cut,,,,cut,datapack,exile:carpentry_bench,Its own crafting menu; framed shapes are made from framed cubes at the carpentry bench
 framedblocks,framedblocks:powered_framing_saw,,block,-,Cut,,,,cut,datapack,exile:carpentry_bench,Menu plus free FE before Act 7

@@ -776,11 +776,8 @@
     },
     {
       "id": "ars_nouveau:archwood_chest",
-      "act": 2,
-      "change": "keep",
-      "skill": "logging",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "ars_nouveau:archwood_door",

@@ -104590,10 +104590,10 @@
     },
     {
       "id": "framedblocks:framed_chest",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
