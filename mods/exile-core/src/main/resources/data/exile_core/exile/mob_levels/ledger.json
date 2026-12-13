@@ -1325,6 +1325,13 @@
       ]
     },
     {
+      "entity": "exile_frontier:surveyor",
+      "levels": [
+        800,
+        880
+      ]
+    },
+    {
       "entity": "goety:apostle",
       "levels": [
         550,
