@@ -265,3 +265,13 @@ closed 3: 3144 3145 3146 (5a31c03b6f, 095dcdcc84+c74d627f90, 035d322b6f)
 LEFTOVER CODE NEEDING FOLLOW-UP ISSUES: Escapement (Dissonant Split Second, placed-block rule at lock start, Winding Key summon, choreography re-bake); Crucible Wyrm (last ride at 10%, Dissonant+Hollow, catwalks, Twin Breach lanes as body); Arc Tyrant (wiring stands in pairs, pools, causeways, parapet, black sky, Grounding band modifier, Dissonant+Hollow)
 ian: Tyrant wheel size (rec move to 24 when Spire Forest built); Wyrm damage gate (rec keep plan's); arena parts laid by boss (rec keep until structures)
 ```
+
+## Waves 4 and 5 (same day)
+
+- Wave 4 closed 23 issues, wave 5 closed 15; 235 open after both (107 labelled `antigravity`). Play checks for all of them are on #3450's two wave comments. Still nothing compiled.
+- Follow-up issues filed: #3459 (boss leftovers), #3461 (perk and feat verbs not in code), #3480 (Olsyippius as a living town), #3481 (Anu art and leftovers), #3482 (Rust story director behind Java's, plus Java rule tests failing on main), #3483 (boss collision counts and two unlanded rebakes), #3484 (delve shell templates).
+- Not on main, rerun on the Mac: `bosses.py --only iron_harrier` and `--only mossback_engine` (see #3483); Kaplan's 22 written clips were never baked (#2202, the bake runs over 35 minutes in the cloud).
+- `docs/progression/ladder.md` is stale and now split into parts; regenerate it with `check_ladder.py` and re-split on the Mac (the cloud has no `ej handoff split`).
+- Blocked on jars (label `claude` removed so a Mac session can take them): #2231, #2375, #3261, #3262. Blocked on Annal: #3353 (needs #3166), #3122 and #3123 (need #3182). Moved to `needs-ian`: #1386, #3372, #3380.
+- Lessons: agents must land shared files with `land.py --compose`; one generator run in write mode over hand-edited skill files had to be undone; the lead regenerates map, stage, census and budget outputs once per wave. `tools/stages/out` is gitignored but tracked (`git add -f`).
+- Stray files left alone in the cloud checkout: `loose_*.json` models in exile-core, `technology/act3|act4/materials.json`, six `cannon_walker.*` assets (the trio is retired; do not commit them).
