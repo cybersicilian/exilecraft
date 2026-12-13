@@ -357,6 +357,14 @@ def slide(m: Model, p: Posed, name: str, loop: bool) -> list[Finding]:
             if loop and b > n:  # the frames past the seam repeat its first: skip the duplicate frame
                 idx = [k for k in idx[: n - a]] + [k for k in range(1, b - n)]
             corner = int(np.argmin(pts[idx[0], :, 1]))
+            # The corner followed is one that bears: of those that stay on the floor the whole time, the stillest. The
+            # lowest corner of the first frame alone can be a shin's, which reaches the floor inside the boot and
+            # swings as the knee folds over a sole that never moves (#3151).
+            run = pts[idx]
+            down = np.nonzero(np.isfinite(run[..., 1]).all(0) & (run[..., 1] < m.floor + 0.5).all(0))[0]
+            if len(down):
+                moved = np.linalg.norm(run[:, down][..., [0, 2]] - run[0, down][:, [0, 2]], axis=2).max(0)
+                corner = int(down[int(np.argmin(moved))])
             path = pts[idx, corner][:, [0, 2]]
             if not np.isfinite(path).all():
                 continue
