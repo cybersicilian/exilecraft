@@ -78,8 +78,8 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         regrade();
         setChanged();
         BlockState st = getBlockState();
-        if (level != null && !level.isClientSide() && st.hasProperty(PackChestBlock.GRADE) && st.getValue(PackChestBlock.GRADE) != grade.ordinal()) {
-            level.setBlock(worldPosition, st.setValue(PackChestBlock.GRADE, grade.ordinal()), net.minecraft.world.level.block.Block.UPDATE_ALL);
+        if (level != null && !level.isClientSide() && st.hasProperty(GradedBoxBlock.GRADE) && st.getValue(GradedBoxBlock.GRADE) != grade.ordinal()) {
+            level.setBlock(worldPosition, st.setValue(GradedBoxBlock.GRADE, grade.ordinal()), net.minecraft.world.level.block.Block.UPDATE_ALL);
         }
     }
 
