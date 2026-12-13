@@ -165,7 +165,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
             Cue.no(player, worldPosition, Why.BUSY);   // under way, or a blank whose part the cast set (#301)
             return;
         }
-        List<ForgeTable.Part> parts = ForgeTable.partsFor(metal.get());
+        // the wheel shows the profiles this smith can draw (#2912); the straight part is always on it
+        List<ForgeTable.Part> parts = ForgeTable.partsFor(metal.get()).stream()
+                .filter(p -> Smith.canProfile(player, p.profile())).toList();
         if (parts.isEmpty()) {
             Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return;
@@ -357,7 +359,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
     }
 
     private Optional<ForgeTable.Part> firstFitting(ServerPlayer player, ForgeTable.Metal metal) {
-        return ForgeTable.partsFor(metal).stream().filter(p -> Smith.ingots(player, p) <= piece.getCount()).findFirst();
+        return ForgeTable.partsFor(metal).stream().filter(p -> Smith.canProfile(player, p.profile()))
+                .filter(p -> Smith.ingots(player, p) <= piece.getCount()).findFirst();
     }
 
     private void finish(ServerPlayer player, ForgeTable.Metal metal, ForgeTable.Part part, Work work,
@@ -373,7 +376,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         Optional<Temper> temper = metal.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();
         made.set(Forge.FORGED.get(), new Forged(grade, temper, Characters.name(player), metal.id())
-                .withFold(work.fold().filter(f -> Smith.damascus(player))));   // the fold's trait, with Damascus (#302)
+                .withFold(work.fold().filter(f -> Smith.damascus(player)))   // the fold's trait, with Damascus (#302)
+                .withProfile(part.profile()));   // the outline it was drawn out to (#2912)
         GunForms.stamp(made, "forging", part.id());
         Carved marks = work.marks();
         if (marks.marked()) {

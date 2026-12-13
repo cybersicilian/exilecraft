@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_tinkers.forge.client;
 
+import com.cybersicilian.exile.rules.forging.Profile;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Forge;
+import com.cybersicilian.exile_tinkers.forge.Forged;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -22,6 +24,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -32,6 +35,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -52,6 +56,11 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
  * only for a marked stack, rebuild the marked layers with {@link PixelQuads}, cached per resolved model and marks. A
  * part's marks are in its sprite's pixels; on a tool they are carried over to the part's layer there by fitting the
  * piece's bounding box to that layer's.
+ *
+ * <p>A part drawn out to a profile on the anvil (#2912, {@link Forged#profile}) shows that shape: its layer is redrawn
+ * to the profile's own sprite ({@code item/tool/parts/profile/<blade|plate>_<profile>}), which gives the outline and
+ * the shading, while each pixel keeps the material's texture, carried over by fitting the two outlines' bounding
+ * boxes. The anvil's marks are in the profile's pixels, so they land on it one for one.
  */
 @EventBusSubscriber(modid = ExileTinkers.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class MarkedModels {
@@ -117,10 +126,16 @@ public final class MarkedModels {
             }
             Carved part = stack.get(Forge.CARVED.get());
             Carved.Parts tool = stack.get(Forge.PART_MARKS.get());
-            if ((part == null || !part.marked()) && tool == null) {
+            Forged forged = stack.get(Forge.FORGED.get());
+            Profile profile = forged != null && stack.getItem() instanceof IMaterialItem && forged.shape().leans()
+                    && profileSprite(stack.getItem(), forged.shape()) != null ? forged.shape() : null;
+            if (part != null && !part.marked()) {
+                part = null;
+            }
+            if (part == null && tool == null && profile == null) {
                 return resolved;
             }
-            return cache.mark(resolved, stack.getItem(), part, part == null ? tool : null);
+            return cache.mark(resolved, stack.getItem(), part, part == null && profile == null ? tool : null, profile);
         }
     }
 
@@ -141,22 +156,24 @@ public final class MarkedModels {
             models.clear();
         }
 
-        synchronized BakedModel mark(BakedModel model, Item item, @Nullable Carved part, @Nullable Carved.Parts tool) {
-            MarkedKey key = new MarkedKey(model, item, part, tool);
+        synchronized BakedModel mark(BakedModel model, Item item, @Nullable Carved part, @Nullable Carved.Parts tool,
+                                     @Nullable Profile profile) {
+            MarkedKey key = new MarkedKey(model, item, part, tool, profile);
             return retired ? rebuild(key) : models.computeIfAbsent(key, this::rebuild);
         }
 
         private BakedModel rebuild(MarkedKey key) {
-            return new Rebuilt(key.model(), quads(key.model(), key.item(), key.part(), key.tool()),
-                    view -> mark(view, key.item(), key.part(), key.tool()));
+            return new Rebuilt(key.model(), quads(key.model(), key.item(), key.part(), key.tool(), key.profile()),
+                    view -> mark(view, key.item(), key.part(), key.tool(), key.profile()));
         }
     }
 
     /** Model and item select the geometry and layers. Identical mark data can share the result. */
-    private record MarkedKey(BakedModel model, Item item, @Nullable Carved part, @Nullable Carved.Parts tool) {
+    private record MarkedKey(BakedModel model, Item item, @Nullable Carved part, @Nullable Carved.Parts tool,
+                             @Nullable Profile profile) {
         @Override
         public boolean equals(Object other) {
-            return other instanceof MarkedKey key && model == key.model && item == key.item
+            return other instanceof MarkedKey key && model == key.model && item == key.item && profile == key.profile
                     && Objects.equals(part, key.part) && Objects.equals(tool, key.tool);
         }
 
@@ -164,13 +181,28 @@ public final class MarkedModels {
         public int hashCode() {
             int hash = 31 * System.identityHashCode(model) + System.identityHashCode(item);
             hash = 31 * hash + Objects.hashCode(part);
+            hash = 31 * hash + Objects.hashCode(profile);
             return 31 * hash + Objects.hashCode(tool);
         }
     }
 
     private static List<BakedQuad> quads(BakedModel resolved, Item item, @Nullable Carved part,
-                                         @Nullable Carved.Parts tool) {
+                                         @Nullable Carved.Parts tool, @Nullable Profile profile) {
         List<BakedQuad> quads = resolved.getQuads(null, null, RandomSource.create(42));
+        TextureAtlasSprite outline = profile == null ? null : profileSprite(item, profile);
+        if (outline != null) {
+            // a shaped part: every layer redrawn to the profile's outline, the anvil's marks on it one for one
+            List<TextureAtlasSprite> seen = new ArrayList<>();
+            for (BakedQuad q : quads) {
+                if (!seen.contains(q.getSprite())) {
+                    seen.add(q.getSprite());
+                }
+            }
+            for (TextureAtlasSprite layer : seen) {
+                quads = PixelQuads.reshape(quads, layer, shaped(layer, outline, part));
+            }
+            return List.copyOf(quads);
+        }
         Map<TextureAtlasSprite, Carved> layers = new LinkedHashMap<>();
         for (BakedQuad q : quads) {
             if (part != null) {
@@ -226,6 +258,103 @@ public final class MarkedModels {
             }
         }
         return new PixelQuads.Marks(drop, shade);
+    }
+
+    /** The profile's own sprite for a part: the blade set for a blade, the plate set for a plate; null with none. */
+    @Nullable
+    private static TextureAtlasSprite profileSprite(Item item, Profile profile) {
+        String path = BuiltInRegistries.ITEM.getKey(item).getPath();
+        String set = path.contains("blade") ? "blade" : path.contains("plate") ? "plate" : null;
+        if (set == null) {
+            return null;
+        }
+        TextureAtlasSprite sprite = Minecraft.getInstance().getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS)
+                .getSprite(ExileTinkers.id("item/tool/parts/profile/" + set + "_" + profile.id()));
+        return sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation()) ? null : sprite;
+    }
+
+    /**
+     * {@code layer} redrawn to {@code outline}: a cell is kept where the outline is drawn (and the anvil left metal),
+     * shaded by the outline's own light and dark (and darker where the metal was thinned), and textured from the
+     * layer's pixel at the same place in its bounding box, or the nearest drawn one.
+     */
+    private static PixelQuads.Shape shaped(TextureAtlasSprite layer, TextureAtlasSprite outline, @Nullable Carved marks) {
+        int n = outline.contents().width();
+        int w = layer.contents().width();
+        int h = layer.contents().height();
+        int[] ob = bounds(outline);
+        int[] lb = bounds(layer);
+        boolean[] kept = new boolean[n * n];
+        float[] shade = new float[n * n];
+        int[] srcX = new int[n * n];
+        int[] srcY = new int[n * n];
+        if (ob[2] < 0 || lb[2] < 0 || outline.contents().height() != n) {
+            return new PixelQuads.Shape(n, kept, shade, srcX, srcY);
+        }
+        int brightest = 1;
+        for (int y = ob[1]; y <= ob[3]; y++) {
+            for (int x = ob[0]; x <= ob[2]; x++) {
+                if (!outline.contents().isTransparent(0, x, y)) {
+                    brightest = Math.max(brightest, light(outline, x, y));
+                }
+            }
+        }
+        boolean oneForOne = marks != null && n == PixelMask.SIZE;
+        for (int y = ob[1]; y <= ob[3]; y++) {
+            for (int x = ob[0]; x <= ob[2]; x++) {
+                if (outline.contents().isTransparent(0, x, y) || (oneForOne && marks.missing().has(x, y))) {
+                    continue;
+                }
+                int i = y * n + x;
+                kept[i] = true;
+                float k = Math.max(0.55F, light(outline, x, y) / (float) brightest);
+                shade[i] = oneForOne && marks.rough().has(x, y) ? k * 0.6F : k;
+                int[] src = drawn(layer, fit(x, ob[0], ob[2], lb[0], lb[2]), fit(y, ob[1], ob[3], lb[1], lb[3]), w, h);
+                srcX[i] = src[0];
+                srcY[i] = src[1];
+            }
+        }
+        return new PixelQuads.Shape(n, kept, shade, srcX, srcY);
+    }
+
+    /** A sprite's drawn pixels' bounding box: {x0, y0, x1, y1}; x1 below 0 when it draws nothing. */
+    private static int[] bounds(TextureAtlasSprite sprite) {
+        int w = sprite.contents().width();
+        int h = sprite.contents().height();
+        int[] b = {w, h, -1, -1};
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                if (!sprite.contents().isTransparent(0, x, y)) {
+                    b = new int[]{Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)};
+                }
+            }
+        }
+        return b;
+    }
+
+    /** (x, y) when the sprite draws there, else its nearest drawn pixel. */
+    private static int[] drawn(TextureAtlasSprite sprite, int x, int y, int w, int h) {
+        if (x >= 0 && y >= 0 && x < w && y < h && !sprite.contents().isTransparent(0, x, y)) {
+            return new int[]{x, y};
+        }
+        int[] best = {Math.max(0, Math.min(w - 1, x)), Math.max(0, Math.min(h - 1, y))};
+        int near = Integer.MAX_VALUE;
+        for (int py = 0; py < h; py++) {
+            for (int px = 0; px < w; px++) {
+                int d = (px - x) * (px - x) + (py - y) * (py - y);
+                if (d < near && !sprite.contents().isTransparent(0, px, py)) {
+                    near = d;
+                    best = new int[]{px, py};
+                }
+            }
+        }
+        return best;
+    }
+
+    /** How light the sprite's pixel is, 0 to 255: the profile sprites are drawn grey, so any channel order serves. */
+    private static int light(TextureAtlasSprite sprite, int x, int y) {
+        int c = sprite.getPixelRGBA(0, x, y);
+        return ((c & 0xFF) + ((c >> 8) & 0xFF) + ((c >> 16) & 0xFF)) / 3;
     }
 
     private static int fit(int v, int from0, int from1, int to0, int to1) {

@@ -28,7 +28,7 @@ the last waves compiled or seen; the lapidary wheel and jewelry not built).
 | 6 | Gemcutting: rough stones and the lapidary wheel replace the Gem Cutting Table | Call defaulted to build (DESIGN-CALLS § "The lapidary wheel's rule"). Rule landed and unit-tested standalone (eebdbbab, `rules/gemcutting/LapGrid`). Left for an agent with a build to hand: the cut component, wheel block, renderer, upgrade, hiding the table, GameTest (#683) |
 | 7 | Jewelry: rings, pendants, circlets from Tinkers parts; gem staves | Not built; Antigravity's row (#684, #1515) |
 | 8 | Hot metal: tongs and burns | Ian: tongs needed. Built, not compiled: `forge/Tongs` (glowing metal bare-handed burns 2 s), `exile_tinkers:tongs` (copper and a stick), tag `#exile_tinkers:forging/tongs`, ledger row. Left: its own sprite (art lane, borrows shears) and a GameTest (#2851) |
-| 9 | Art: rough and cut gem sprites (#1508), 31 drawn trophy materials (#3236), blade profiles (#2912), rough citrine (#3260) | **Art lane**, after Dec 15 |
+| 9 | Art: rough and cut gem sprites (#1508), 31 drawn trophy materials (#3236), rough citrine (#3260) | **Art lane**, after Dec 15 |
 | 10 | Compiled and seen in game: Tinkers GameTests pass, a part forged, a gem found, cut and set | **Ian's build** (#2920, #1509, #1513, #3260, #3128) |
 
 ## Questions for Ian
@@ -38,6 +38,12 @@ All four answered 2026-12-11 (DESIGN-CALLS § Ian's calls of 2026-12-11, items 2
 
 ## Log
 
+- 2026-12-13: profiles (#2912): a blade or a plate drawn out curved, leaf or broad is a part-wheel row of its own
+  (`exile/forging/parts/<part>_<profile>.json`, its outline the drawn sprite's), stamped on `Forged`, shown on the
+  part (`MarkedModels` redraws the layer to the profile sprite, the material's texture carried over) and leaning the
+  tool by a data modifier (`profile_<id>`: curved quicker, leaf harder, broad longer-lived), re-leaned on a part swap
+  (`PartGrades`). Rule `rules/forging/Profile`, gate `Smith.canProfile` (the basic four from Smithing 1),
+  `ProfileGameTest`, `gen_forging.py --profiles`. Uncompiled.
 - 2026-12-12: Ian's two calls applied (DESIGN-CALLS § Ian's calls of 2026-12-12): an Act 3 magnet (`tfmg:magnet`, iron
   on a neodymium lodestone; four from nickel and iron at Act 7) back in the alternator and motor (#1386); the gear cap
   a target, `check_ladder.py` warns, cuts dropped, seven pillar moves kept, #3416 closed. Data only. Status after: about 57%.

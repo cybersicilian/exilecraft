@@ -2801,5 +2801,17 @@
   "exile_tinkers.gun_form.exile_tinkers.relic.tally": "Tally",
   "exile_tinkers.gun_form.exile_tinkers.relic.tally.desc": "The last round of each load hits far harder and shoves; quicker to reload",
   "exile_tinkers.gun_form.exile_tinkers.relic.tally.name": "Tally %s",
-  "exile_tinkers.gun_form.exile_tinkers.relic.tally.flavour": "Count the buzzes."
+  "exile_tinkers.gun_form.exile_tinkers.relic.tally.flavour": "Count the buzzes.",
+  "modifier.exile_tinkers.profile_curved": "Curved",
+  "modifier.exile_tinkers.profile_curved.flavor": "Draws as it cuts",
+  "modifier.exile_tinkers.profile_curved.description": "Drawn out to a curve: 10% more attack speed, 5% less durability.",
+  "exile_tinkers.forging.profile.curved": "Curved profile",
+  "modifier.exile_tinkers.profile_leaf": "Leaf",
+  "modifier.exile_tinkers.profile_leaf.flavor": "Weight to the point",
+  "modifier.exile_tinkers.profile_leaf.description": "Drawn out to a leaf: 8% more damage, 5% less attack speed.",
+  "exile_tinkers.forging.profile.leaf": "Leaf profile",
+  "modifier.exile_tinkers.profile_broad": "Broad",
+  "modifier.exile_tinkers.profile_broad.flavor": "Metal behind the edge",
+  "modifier.exile_tinkers.profile_broad.description": "Drawn out broad: 15% more durability, 5% less attack speed.",
+  "exile_tinkers.forging.profile.broad": "Broad profile"
 }

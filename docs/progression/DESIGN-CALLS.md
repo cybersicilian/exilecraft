@@ -14509,3 +14509,17 @@ The fight's second slice is written, not compiled. Choices made without asking:
 - **Plate lice and goad-hands** carry flat numbers until the first playtest. Goad-hands are only registered and
   drawn; the realm thread sends them.
 - **The audits' clip re-keys** (`dive`, `coil`, the sinks) stay with the art pass.
+
+## Forged profiles (#2912, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Three shaped rows a part, the straight part unstamped.** Curved, leaf and broad are part-wheel rows after the
+  small blade, the broad blade and the large plate. The plain row is the straight part and carries no stamp, so cast
+  and pressed parts are straight too. The drawn straight sprites stay unused: a straight part keeps Tinkers' sprite.
+- **Leans are small trades, in data.** Curved: +10% attack speed, -5% durability. Leaf: +8% damage, -5% attack speed.
+  Broad: +15% durability, -5% attack speed. The tool leans by its first shaped part; a part swap re-leans it.
+- **All four are Smithing 1** ("basic profiles" in skills/smithing.json). The gate is in code so a later profile can
+  sit higher.
+- **The part keeps its material's texture.** The profile sprite gives the outline and the shading; the pixels are the
+  material's own, so no per-material art is owed.
+- **Hubs and casts make straight parts.** A profile is a smith's choice at the anvil; a press whose die was learned
+  from a shaped part presses that shape.
