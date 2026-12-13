@@ -485,8 +485,10 @@ JUnit before anything touches the world.
    Built: irregular regions (8a8f658a), the Ledger's Realm page (#2318), the realms' arms on toll posts (#1914), and
    (2026-12-10, written, not compiled) the realms on the open atlas: Legends `realm/RealmMap` answers the atlas's ask
    with which realm holds each cell in view, and `realm/client/RealmMapLayer` washes each realm's land in its arms'
-   colour, inks its border a chunk wide and marks its seat with a banner named for the realm and its house. Left:
-   banners on seat halls, boundary stones on the roads, a Holdings page on the Census Board.
+   colour, inks its border a chunk wide and marks its seat with a banner named for the realm and its house. The
+   Census Board (2026-12-13, written, not compiled) stands the town's holdings up before its residents: its barony
+   and holder, each title it is sworn to, and the baronies sworn to it (Legends `realm/RealmHoldings`). Left:
+   banners on seat halls, boundary stones on the roads.
 3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) Built:
    the four peoples are data (`legends/realm/peoples/`), `/legends realm` shows who holds the land you stand on.
 4. **Trade commodities and town trade** (R3), then laws and mandates (R2). [#1422](https://github.com/cybersicilian/exilecraft/issues/1422)
