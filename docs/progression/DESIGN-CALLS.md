@@ -14380,6 +14380,9 @@ Built from docs/bosses/finishers.md, not compiled. Choices made in the build:
 
 ## Latitude climate: the mechanism lands switched off (#3372, 2026-12-13; agent defaults, Ian may overrule)
 
+**Overruled by Ian, 2026-12-13:** not off, and not full: latitude only tints. See "Ian's overrules of 2026-12-13:
+latitude only tints" at the end. The bullets below are the superseded agent defaults.
+
 - **Temperature only, by blending.** The climate map's temperature becomes its own noise blended toward the
   latitude's target; wetness and terrain stay. This is step 1 and the wiring of step 2.
 - **Off until the palettes are moved.** With it on, the Hardlands (7 to 50 south) read hot to temperate and their
@@ -16185,4 +16188,19 @@ plots at Olsyippius. This overrules the agent defaults of "The two wonders: foll
   laid city, not a Commons town. #3480 keeps only the designed templates and art.
 - **Kept from that commit:** both wonders' structures skipping the biome test and the dry-land rule, the cavern's
   density wrap, and all of Thanok's work (second ending, standing, rumours, the factor's counter).
+
+## Ian's overrules of 2026-12-13: latitude only tints (#3372, tracked on #3485)
+
+Ian, on the dashboard's Your calls: lower the weight so latitude only tints. This overrules "the mechanism lands
+switched off" above and settles the two choices it left him (move the Hardlands' snow act; a polar Wake or a home
+ground): neither is needed.
+
+- **On, at weight 0.15** (`latitude_climate` in `rings/overworld.json`; `LatitudeClimate.TINT`), equator 0.75 and
+  pole -0.75. With no noise a column leans 0.11 at the most, a third of a climate band: cooler at both poles, warmer
+  on the equator ring. The number is an agent default inside Ian's answer; he may move it.
+- **A tint is at most 0.16** (`LatitudeClimate.TINT_MAX`, `tints()`): up to there frozen ground is still found on the
+  equator and hot ground at a pole, so every band is at every latitude and no ring's guaranteed biome is lost.
+- **No palette moves and no home ground is set.** Step 3 of #3372 (moving an act's biomes) is not needed.
+- **A latitude block with no weight is a tint,** not the old 0.75 (`RingInstaller.latitude`).
+- Not compiled, not seen on a map; docs/globe.md § Climate by latitude has the per-ring table and what to look for.
 

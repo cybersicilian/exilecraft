@@ -331,3 +331,10 @@ toured like the first wave (biomes.md § Microbiomes). Two new shapes are needed
 
 After each wave, rerun `biome_audit.py --check` on a fresh export. A new biome that comes out a ghost needs a better
 `like`, a ring that fits it, or a cut.
+
+## Latitude tints the climate (Ian, 2026-12-13, #3372)
+
+The climate map's temperature leans toward the latitude's by a third of a band at the most (`latitude_climate` in
+`rings/overworld.json`, weight 0.15; docs/globe.md § Climate by latitude). It moves no palette: every ring keeps the
+biomes listed here, and slot sharing and the niches are learnt from the tinted climate, so they agree with what is
+laid. The measured shares in the table above were taken before the tint and need a fresh export to be re-read.
