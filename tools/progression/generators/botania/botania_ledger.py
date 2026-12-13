@@ -387,7 +387,7 @@ r("composite_lens", "Composite lens (two glued lenses)", "item", 6, "two lenses 
 cut("lens_clip", "Lens Clip", "item", TGEAR, notes="Only ever fitted to the cut Mana Blaster (ManaBlasterClipRecipe); lenses are glued with slime or honey, not this (#1403)")
 r("livingwood_twig", "Livingwood Twig", "item", 3, "livingwood", "keep")
 r("dreamwood_twig", "Dreamwood Twig", "item", 6, "dreamwood", "keep")
-r("flugel_tiara", "Flügel Tiara", "item", 9, "gaia spirits, prometheum (Act 9), feathers, pure ender essence", "recipe", skill="agility",
+r("flugel_tiara", "Flügel Tiara", "item", 9, "gaia spirits, aluminium (Act 9), feathers, pure ender essence", "recipe", skill="agility",
   notes="Flight waits for Act 9 (rule 6)")
 r("the_pinkinator", "The Pinkinator", "item", 8, "hard Gaia drop", "keep", notes="Turns a Wither pink")
 r("scathed_music_disc_*", "Gaia music discs", "item", 8, "Gaia Guardian drop", "keep")

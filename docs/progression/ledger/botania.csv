@@ -288,7 +288,7 @@ botania,botania:composite_lens,Composite lens (two glued lenses),item,6,two lens
 botania,botania:lens_clip,Lens Clip,item,-,removed,,,,cut,datapack,"Tinkers tools, weapons and armour (gear family); the metal stays as a material","Only ever fitted to the cut Mana Blaster (ManaBlasterClipRecipe); lenses are glued with slime or honey, not this (#1403)"
 botania,botania:livingwood_twig,Livingwood Twig,item,3,livingwood,,,,keep,datapack,,
 botania,botania:dreamwood_twig,Dreamwood Twig,item,6,dreamwood,,,,keep,datapack,,
-botania,botania:flugel_tiara,Flügel Tiara,item,9,"gaia spirits, prometheum (Act 9), feathers, pure ender essence",,agility,65,recipe,datapack,,Flight waits for Act 9 (rule 6)
+botania,botania:flugel_tiara,Flügel Tiara,item,9,"gaia spirits, aluminium (Act 9), feathers, pure ender essence",,agility,65,recipe,datapack,,Flight waits for Act 9 (rule 6)
 botania,botania:the_pinkinator,The Pinkinator,item,8,hard Gaia drop,,,,keep,datapack,,Turns a Wither pink
 botania,botania:scathed_music_disc_*,Gaia music discs,item,8,Gaia Guardian drop,,,,keep,datapack,,
 botania,botania:botania_banner_pattern,Botania banner pattern,item,6,"paper, lexicon, tiny potato, terrasteel",,,,keep,datapack,,

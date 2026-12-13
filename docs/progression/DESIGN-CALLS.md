@@ -15774,3 +15774,15 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   the script fails to build is told by `Arcs`' Java with a line in the log, so a fault in the script cannot cost a
   lead its story. If `SkaldRecoveryTest` fails on first compile, set the property until it passes.
 - Not compiled and not seen in play. The Curve statements of L4, L5, L7 to L10 and V10 are still owed (#1971).
+
+## Flight is aluminium's: the Flügel Tiara and Goety's flight focus (#1386, 2026-12-13; agent default, Ian may overrule)
+
+- **Both recipes take aluminium ingots where they took Prometheum** (`botania/recipe/flugel_tiara.json`, two ingots;
+  `goety/recipe/apparatus/focus/flying_focus.json`, one). Prometheum was only their Act 9 gate; its role is
+  non-locality. Aluminium is the Act 9 metal whose role is what flies (material-roles.md, C17), so free flight stays
+  at Act 9 and each metal keeps one job.
+- **What #1386 still holds, all Ian's:** the Bedrock Extractor's bit (C14: tungsten at Act 9, or diamond on the one
+  bit before carbide); the five locator eyes that take a ring's metal (a token per ring, or the ring is the gate);
+  the implants' crystal (C18) with duratium's verb; rose gold or silver for Luck. The apiary's silver waits for the
+  Shardglass window or the Royal Comb to exist as items.
+- Data only; the two recipes have not been seen in game.
