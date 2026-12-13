@@ -114,7 +114,7 @@ complicated_bees,complicated_bees:gyrofuge_*,Gyrofuge multiblock,block,-,"Nether
 complicated_bees,complicated_bees:honey_generator,Honey generator,block,-,Burns bee products for FE,,,,cut,datapack,"createaddition (rotation to FE, Act 3)",Free early FE; power is Create rotation then one FE network
 complicated_bees,recipe:complicated_bees:honey_generator/*,Honey generator fuels,recipe,-,Honey generator,,,,cut,datapack,The one fuel table,
 complicated_bees,complicated_bees:furnace_generator,Furnace generator,block,-,Burns fuel for FE,,,,cut,datapack,"createaddition (rotation to FE, Act 3)",
-complicated_bees,complicated_bees:apiarist_*,Apiarist's armor,item,-,Woven mesh,,,,cut,datapack,Tinkers armor (gear family: a bee-proof modifier),Rule 6
+complicated_bees,complicated_bees:apiarist_*,Apiarist's armor,item,-,Woven mesh,,,,cut,datapack,Tinkers armor with exile_tinkers:bee_proof on all four pieces,Rule 6; built on #935 (mixin/BeeProofMixin answers the mod's suit test)
 complicated_bees,complicated_bees:exp_drop,Experience droplet,item,-,Bee product,,,,cut,datapack,Exile Core skill XP and Resonance,Rule 8: no vanilla XP
 complicated_bees,complicated_bees:apiarist_guide,Apiarist's guide,item,-,Patchouli book,,,,cut,datapack,The Ledger,Recipe and first-join book removed
 complicated_bees,loot:complicated_bees:grant_book_on_first,First-join guide book,loot,-,Advancement reward,,,,cut,datapack,The Ledger,

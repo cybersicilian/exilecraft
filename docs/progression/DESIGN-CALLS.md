@@ -15712,3 +15712,17 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   the player's feet, dropping it as an item.
 - **"Placed" is read from the block**, since the game does not remember who set it: anything but soul sand, soul
   soil, bone block and wither-immune blocks. The hall's fight blocks will replace this when the hall is built.
+
+## Bee-proof is silk mesh on all four Tinkers armour pieces (#935, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The test, read from Complicated Bees 3.6.2's source:** `BeeEffect.hasApiaristArmorEquipped(Player)` is the mod's
+  only use of the apiarist suit. A queen's territory effect skips a player wearing all four of its pieces; there is no
+  tag, no partial cover and no sting to block elsewhere.
+- **`exile_tinkers:bee_proof`** is a worktable modifier on any Tinkers armour piece: three silk wisps (the mesh) and
+  one beeswax (the seal), one upgrade slot, single level. `mixin/BeeProofMixin` answers the mod's test for a player
+  whose four pieces all carry it, so the rule is the mod's own: the whole suit or nothing.
+- **Four slots is the price.** One upgrade slot on each piece, against lead lining or fur on the same slot. It was not
+  made a one-piece veil because the mod's suit is a full set and a single cheap modifier would make every hive safe.
+- **Silk and wax both come from the apiary** (Act 2, pressed combs and propolis), so the suit is earned by keeping
+  bees, as the mod's woven-mesh suit was. Woven mesh stays cut.
+- Not compiled, and the mixin has not met the mod at run time. The modifier's icon is owed.

@@ -224,6 +224,7 @@ public final class TinkersModifiers {
         event.registerExpected(LeadLining.LEAD_LINED);
         event.registerExpected(GroundingBand.GROUNDING_BAND);   // #3453
         event.registerExpected(Respirator.RESPIRATOR);   // #935
+        event.registerExpected(BeeProof.BEE_PROOF);   // #935: the apiarist's suit
         event.registerExpected(FurLining.FUR_LINED);
         event.registerExpected(ObsidianFacing.OBSIDIAN_FACED);   // #2986
         event.registerExpected(GunHats.BANDOLIER);
