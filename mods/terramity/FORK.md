@@ -77,8 +77,9 @@ has its own).
   can be repeated); effigies and sentries drop one 2 times in 15; the pack's datapack adds coins. Its Tinkers
   material is the Guardian's Eye (a focus crystal, Unstable, blood; `tools/progression/trophies.py`, #3264). The spire's chest table (`blocks/trial_spire_chest_loot`) lost its vanilla diamond armour, its
   XP bottles and its books' enchantments by hand (#3264, 2026-12-13) and is in keep.json `owned`, so the port leaves
-  it alone. It is a block's table, so `tools/progression/structure_loot.py` does not read it yet: the act's coin
-  pools and material swaps are still owed (S8).
+  it alone. It is a block's table, so `tools/progression/structure_loot.py` does not read it: the pack's
+  datapack overrides it by hand (`datapacks/exile-progression/data/terramity/loot_table/blocks/`, #3264) with gold
+  for its diamonds (Act 6) and a chest's coins by worth.
 - **The asset tool leaves owned paths alone.** keep.json `owned` lists resources another tool or a person keeps
   (chest loot, rebuilt by `tools/progression/structure_loot.py`; redrawn sprites); `port_assets.py` neither writes
   nor deletes them.
