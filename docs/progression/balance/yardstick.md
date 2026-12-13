@@ -113,7 +113,7 @@ Gap melee is the sword with its picks alone, gap bow the longbow alone: each cla
 | 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.19 | 1.11 | 0.66 |
 | 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.15 | 0.93 | 0.55 |
 
-Later gear: prefab plans opening by act 0: 5, 1: 23, 2: 23, 3: 24, 4: 8, 5: 22, 6: 9, 7: 4, 8: 31, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
+Later gear: prefab plans opening by act 0: 9, 1: 27, 2: 38, 3: 37, 4: 17, 5: 31, 6: 11, 7: 10, 8: 37, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
 
 ## Not counted yet
 
