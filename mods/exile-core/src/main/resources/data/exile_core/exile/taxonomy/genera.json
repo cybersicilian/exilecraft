@@ -1097,6 +1097,12 @@
     "Fabales",
     "Fabaceae"
   ],
+  "Cineraetus": [
+    "Animalia",
+    "Aves",
+    "Accipitriformes",
+    "Cineraetidae"
+  ],
   "Cinerianthus": [
     "Plantae",
     "Infernopsida",
@@ -3833,6 +3839,12 @@
     "Draconiformes",
     "Basiliscidae"
   ],
+  "Petrovespa": [
+    "Animalia",
+    "Insecta",
+    "Hymenoptera",
+    "Petrovespidae"
+  ],
   "Phagovacuus": [
     "Vacua",
     "Enderia",
@@ -4289,6 +4301,12 @@
     "Fagales",
     "Fagaceae"
   ],
+  "Radicipes": [
+    "Animalia",
+    "Mammalia",
+    "Eulipotyphla",
+    "Radicipedidae"
+  ],
   "Radiobranchus": [
     "Animalia",
     "Actinopterygii",
@@ -4498,6 +4516,12 @@
     "Magnoliopsida",
     "Saxifragales",
     "Saxifragaceae"
+  ],
+  "Scansordracus": [
+    "Animalia",
+    "Reptilia",
+    "Squamata",
+    "Scansordraconidae"
   ],
   "Scarabaeus": [
     "Animalia",
@@ -4774,6 +4798,12 @@
     "Magnoliopsida",
     "Caryophyllales",
     "Amaranthaceae"
+  ],
+  "Spinodorsum": [
+    "Animalia",
+    "Mammalia",
+    "Eulipotyphla",
+    "Spinodorsidae"
   ],
   "Spinosaurus": [
     "Animalia",

@@ -727,6 +727,12 @@
       "Carnivora",
       "Canidae"
     ],
+    "Cineraetus": [
+      "Animalia",
+      "Aves",
+      "Accipitriformes",
+      "Cineraetidae"
+    ],
     "Clausus": [
       "Vacua",
       "Enderia",
@@ -2539,6 +2545,12 @@
       "Draconiformes",
       "Basiliscidae"
     ],
+    "Petrovespa": [
+      "Animalia",
+      "Insecta",
+      "Hymenoptera",
+      "Petrovespidae"
+    ],
     "Phagovacuus": [
       "Vacua",
       "Enderia",
@@ -2779,6 +2791,12 @@
       "Pyrornithiformes",
       "Pyrornithidae"
     ],
+    "Radicipes": [
+      "Animalia",
+      "Mammalia",
+      "Eulipotyphla",
+      "Radicipedidae"
+    ],
     "Radiobranchus": [
       "Animalia",
       "Actinopterygii",
@@ -2898,6 +2916,12 @@
       "Mammalia",
       "Dasyuromorphia",
       "Dasyuridae"
+    ],
+    "Scansordracus": [
+      "Animalia",
+      "Reptilia",
+      "Squamata",
+      "Scansordraconidae"
     ],
     "Scarabaeus": [
       "Animalia",
@@ -3078,6 +3102,12 @@
       "Chondrichthyes",
       "Carcharhiniformes",
       "Sphyrnidae"
+    ],
+    "Spinodorsum": [
+      "Animalia",
+      "Mammalia",
+      "Eulipotyphla",
+      "Spinodorsidae"
     ],
     "Spinosaurus": [
       "Animalia",
@@ -4141,8 +4171,11 @@
     "exile_frontier:arc_stalker": "Fulgurisaltor aerius",
     "exile_frontier:arc_tyrant": "Fulgurotyrannus coronatus",
     "exile_frontier:archon": "Homo perpetuus",
+    "exile_frontier:ashpicker": "Cineraetus minor",
     "exile_frontier:bailey_clamp": "Focus carbonarius",
+    "exile_frontier:bonebreaker": "Cineraetus ossifragus",
     "exile_frontier:brass_drone": "Horologapis aenea",
+    "exile_frontier:canyon_leaper": "Scansordracus saltator",
     "exile_frontier:caretaker": "Golemus aedituus",
     "exile_frontier:coil_grazer": "Cupriovis placida",
     "exile_frontier:coilgnaw": "Cuprophagus exarmans",
@@ -4162,6 +4195,7 @@
     "exile_frontier:gleam_consort": "Gelatinosus stellifer",
     "exile_frontier:gleamlet": "Gelatinosus stellulus",
     "exile_frontier:glint_hunter": "Heliovenator crystallinus",
+    "exile_frontier:gloom_skink": "Scansordracus tenax",
     "exile_frontier:goad_hand": "Stimulator ancillaris",
     "exile_frontier:guard_drone": "Apis horrisona",
     "exile_frontier:hollow_star": "Cavastella esuriens",
@@ -4179,10 +4213,14 @@
     "exile_frontier:plate_louse": "Pediculus laminarum",
     "exile_frontier:prism_choir": "Campana prismatica",
     "exile_frontier:prism_grazer": "Prismoceros salinus",
+    "exile_frontier:pyre_kite": "Cineraetus flabellans",
+    "exile_frontier:quillcaster": "Spinodorsum jaculator",
     "exile_frontier:resident": "Homo sapiens",
     "exile_frontier:revenant": "Necrosus custos",
     "exile_frontier:rigger": "Funambulus nodator",
     "exile_frontier:ringhorn": "Selenaries anulicornis",
+    "exile_frontier:rootling": "Radicipes vulgaris",
+    "exile_frontier:rootling_mender": "Radicipes medicus",
     "exile_frontier:sand_swimmer": "Psammonectes insidians",
     "exile_frontier:sapper_leviathan": "Annulovermis cunicularius",
     "exile_frontier:selenarch": "Selenaries colossus",
@@ -4196,13 +4234,19 @@
     "exile_frontier:spire_raider": "Fulgurapax turricola",
     "exile_frontier:splinter_matriarch": "Vitraranea dissona",
     "exile_frontier:splinterling": "Vitraranea minuta",
+    "exile_frontier:stonewasp_grub": "Petrovespa larva",
+    "exile_frontier:stonewasp_spitter": "Petrovespa sputator",
+    "exile_frontier:stonewasp_warder": "Petrovespa custos",
     "exile_frontier:stormhound": "Fulgurocanis vector",
+    "exile_frontier:stump_brute": "Radicipes robustus",
     "exile_frontier:surveyor": "Mensor sidereus",
+    "exile_frontier:thornback": "Spinodorsum commune",
     "exile_frontier:thrummother": "Apis horrisona",
     "exile_frontier:tidewraith": "Hirudovacuus aestuans",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
     "exile_frontier:vohr_ym_terat": "Phantasma larvatum",
+    "exile_frontier:wall_skink": "Scansordracus viridis",
     "exile_legends:bounty_hunter": "Homo sapiens",
     "exile_legends:former_self": "Homo iteratus",
     "exile_legends:magpie": "Exsulus sepulcralis",
