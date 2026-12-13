@@ -776,8 +776,8 @@
     },
     {
       "id": "ars_nouveau:archwood_chest",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "ars_nouveau:archwood_door",

@@ -104590,11 +104590,8 @@
     },
     {
       "id": "framedblocks:framed_chest",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_chiseled_bookshelf",
@@ -105784,11 +105781,8 @@
     },
     {
       "id": "framedblocks:framed_secret_storage",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_sign",

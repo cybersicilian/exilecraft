@@ -85,8 +85,12 @@ as items-only stores; structures already turn theirs into finds or fixtures.
   (`#exile_core:finds/from`). Builders and town work that placed a vanilla barrel as a working store (a yard's barrel,
   the built-in cupboard perk) place the pack's barrel, and perks that read a chest or barrel read `#c:chests/wooden`
   and `#c:barrels/wooden`. Rooms count the pack's chests and barrels as storage and a hearth as a stove.
-- Other mods' chests follow (*not yet*): `ars_nouveau:archwood_chest` becomes the archwood wood of our chest; `framedblocks:framed_chest`
-  stays a framed look of it; Tinkers' part/cast chests keep their one-kind jobs. Listed in the ledger rows.
+- Other mods' chests (done, #3437): `ars_nouveau:archwood_chest` and the Twilight Forest's chests merge into their
+  wood's pack chest (archwood, dreadwood and the seven TF woods joined the crate woods for it); Goety's, the Aether's,
+  Quark's and Autumnity's chests point at the pack's. `framedblocks:framed_chest` and `framed_secret_storage` are cut
+  (a 27-slot Act 0 chest undoes graded storage; a look is not a second job). Tinkers' part/cast chests and AE2's sky
+  stone chest keep their one-kind jobs. Structures keep vanilla chests in templates so LootHolds makes them finds
+  (tools/structures/gen_ledger_swaps.py `in_structures`). DESIGN-CALLS has the calls.
 
 Art: block textures follow `tools/textures/README.md`; the item icons follow docs/sprite-style.md.
 

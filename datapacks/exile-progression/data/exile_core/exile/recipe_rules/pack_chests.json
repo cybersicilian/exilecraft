@@ -1,0 +1,20 @@
+{
+  "_note": "The pack's chest per wood (#3437, docs/plans/graded-storage-and-hearths.md section 2). Ars' archwood chest merges into exile_core:archwood_chest, so it loses its own recipe (an Act 0 ring of planks for a 27-slot chest); the ledger row in ars.csv says merge. Salvaging a chest boat, raft or minecart on the cutting board gave back a vanilla chest (27 slots, past graded storage): those recipes go; breaking the cart or boat still drops its parts.",
+  "remove": [
+    "farmersdelight:salvaging/acacia_chest_boat",
+    "farmersdelight:salvaging/bamboo_chest_raft",
+    "farmersdelight:salvaging/birch_chest_boat",
+    "farmersdelight:salvaging/cherry_chest_boat",
+    "farmersdelight:salvaging/chest_minecart",
+    "farmersdelight:salvaging/dark_oak_chest_boat",
+    "farmersdelight:salvaging/jungle_chest_boat",
+    "farmersdelight:salvaging/mangrove_chest_boat",
+    "farmersdelight:salvaging/oak_chest_boat",
+    "farmersdelight:salvaging/spruce_chest_boat",
+    "spawn:salvaging/date_chest_raft",
+    "spawn:salvaging/rotten_chest_boat"
+  ],
+  "remove_outputs": [
+    "ars_nouveau:archwood_chest"
+  ]
+}

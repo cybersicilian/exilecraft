@@ -9,7 +9,7 @@
       ],
       "entries": [
         {
-          "name": "minecraft:chest",
+          "name": "exile_core:mangrove_chest",
           "type": "minecraft:item"
         }
       ],

@@ -197,9 +197,18 @@ def issued_ids() -> set[str]:
     return set(re.findall(r'"([a-z0-9_]+)"', m.group(1))) if m else set()
 
 
+# Pack woods pack_woods() misses: Ars' archwood (its logs are blue_/red_/green_/purple_archwood_log, no archwood_log)
+# and the Twilight Forest's (pack_woods skips the namespace because TF makes its own drying racks). Each gets a crate,
+# and so the pack's chest, barrel and specimen case (#3437: their own chests merge into these).
+EXTRA_WOODS = [("ars_nouveau", "archwood")] + [("twilightforest", w) for w in (
+    "twilight_oak", "canopy", "mangrove", "dark", "time", "transformation", "mining", "sorting")]
+
+
 def crates(index: str, acts: dict) -> list[dict]:
     have = set(core_woods())
-    woods = [(ns, w) for ns, w in pack_woods(index) if not (ns == "exile_wilderness" and w in have)]  # redwood
+    found = pack_woods(index)
+    found += [w for w in EXTRA_WOODS if w not in found]
+    woods = [(ns, w) for ns, w in found if not (ns == "exile_wilderness" and w in have)]  # redwood
     woods = [(ns, w) for ns, w in woods if acts.get(f"{ns}:{w}_planks", (0, "keep"))[1] not in GONE]
     names = [w for _, w in woods] + sorted(have)
     issued = issued_ids()

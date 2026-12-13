@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "twilightforest:block/mining_log",
+    "end": "twilightforest:block/mining_log_top"
+  }
+}
