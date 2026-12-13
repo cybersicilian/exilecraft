@@ -41,7 +41,7 @@ public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
             Was last = SEEN.get(z);
             if (last != null && last.tick == z.tickCount) return last;
             Was now = new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> trade(z.getVillagerData())),
-                    village(z.getVillagerData()),
+                    ZombieFolkRenderer.village(z.getVillagerData()),
                     Risen.species(z.getUUID()).orElse(Looks.HUMAN), z.tickCount);
             SEEN.put(z, now);
             return now;

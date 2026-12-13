@@ -515,16 +515,6 @@ public final class DragonSeal extends LayerFight {
         go(State.CRASH);
     }
 
-    static boolean inLane(GroundLane lane, Vec3 at) {
-        Vec3 along = lane.to().subtract(lane.from());
-        double len = along.length();
-        if (len < 1.0E-3) return false;
-        Vec3 d = along.scale(1.0 / len);
-        Vec3 rel = at.subtract(lane.from());
-        double t = rel.x * d.x + rel.z * d.z;
-        return t >= 0 && t <= len && Math.abs(rel.x * d.z - rel.z * d.x) <= lane.halfWidth();
-    }
-
     void shove(ServerPlayer player, Vec3 from, double strength, long now) {
         if (director.inGrace(player.getUUID(), now)) return;
         player.knockback(strength, from.x - player.getX(), from.z - player.getZ());

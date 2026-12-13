@@ -45,7 +45,7 @@ import net.minecraft.world.item.ItemStack;
  * fetched in Hunger. Shown through Exile Core's {@link Asks}, like every other ask, and on the town's notice board
  * ({@link ErrandBoard}).
  */
-final class TownErrands {
+public final class TownErrands {
     /** How many of the worst shortages neighbours spread their asks over. */
     static final int SPREAD = 3;
     /** How far a nearby town may be for an ERRAND, in blocks from centre to centre. */
