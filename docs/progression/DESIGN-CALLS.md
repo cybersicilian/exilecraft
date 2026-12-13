@@ -15250,3 +15250,17 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   of the good the town is shortest of. Which two is theirs by who they are. It is the town's stock and coin at the
   town's prices: people still hold no goods of their own.
 
+## The Archon's Wakesteel, Rewake and the Pod Log (#3454, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Pod Log is the Wake Hall's lectern.** The story doc asks for a lectern in the Wake Hall that gains an entry
+  when a boss rung falls. The hall keeps its one lectern: the Wake Log's book gains the pages (`foundry/PodLog`,
+  the `entries` of `exile/wake_log/wake_hall.json`). Only the Archon's last entry is written; the other ten are a
+  data line and a lang string each.
+- **Wakesteel is forged, not melted,** as chiavellite is, and makes heads only. Put Back never moves a boss or a
+  player.
+- **Rewake measures the hit after armour** (the damage that would land), keeps a 60-tick trail of its wearer, and
+  restores place, facing, health and burning. Part health is not restored limb by limb.
+- **The vent lanes' frost is drawn by the client** from `VENT_MASK`; the server no longer sends the tell's
+  particles, and still sends an active lane's vapour.
+- **No 10,000-tick soak.** The plan's scheduler soak would hold a GameTest batch for minutes a phase; the
+  two-tells rule and the grace are tested directly with a mock player instead.

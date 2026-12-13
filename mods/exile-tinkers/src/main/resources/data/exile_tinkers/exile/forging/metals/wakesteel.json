@@ -1,0 +1,7 @@
+{
+  "tag": "c:ingots/wakesteel",
+  "material": "exile_tinkers:wakesteel",
+  "work_temp": 1600,
+  "anvil": 2,
+  "treatment": "hot_work"
+}

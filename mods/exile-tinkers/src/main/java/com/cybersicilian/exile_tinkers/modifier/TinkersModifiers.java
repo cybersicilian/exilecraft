@@ -95,6 +95,9 @@ public final class TinkersModifiers {
     public static final ModifierId INTERRED = new ModifierId(ExileTinkers.id("interred"));
     /** The Prism Choir's Dissonant-only drop (#3454): {@link ReturningModifier}, a shot that hits a block goes once more. */
     public static final ModifierId RETURNING = new ModifierId(ExileTinkers.id("returning"));
+    /** The Archon's (#3454): Wakesteel's trait {@link PutBackModifier} and his Dissonant-only drop {@link RewakeModifier}. */
+    public static final ModifierId PUT_BACK = new ModifierId(ExileTinkers.id("put_back"));
+    public static final ModifierId REWAKE = new ModifierId(ExileTinkers.id("rewake"));
     /** Cradling, the Gleam Consort's Dissonant-only drop (#3147): the chestplate that shares an ally's hit. */
     public static final ModifierId CRADLING = new ModifierId(ExileTinkers.id("cradling"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
@@ -163,6 +166,8 @@ public final class TinkersModifiers {
         event.registerStatic(HUSH, new HushModifier());
         event.registerStatic(INTERRED, new InterredModifier());
         event.registerStatic(RETURNING, new ReturningModifier());
+        event.registerStatic(PUT_BACK, new PutBackModifier());
+        event.registerStatic(REWAKE, new RewakeModifier());
         event.registerStatic(CRADLING, new CradlingModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {

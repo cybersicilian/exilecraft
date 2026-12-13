@@ -341,8 +341,8 @@ Dissonant's Over Again (phase 4 at 12%). The Count now lights over 60 ticks and 
 (the last five lamps always a second apiece). Hollow's retake and Counted Out's free are in. Stars, lanes and lines
 are particles from the server, not yet synced telegraph zones. **Drops** (`loot_table/entities/archon.json`): the
 Archon's Key (first kill, one), a Starforge Plate per player present (first kill), gems, 20 then 8 platinum; his
-trophy part (Archon's Edge) comes from Exile Tinkers' trophy table. Wakesteel, Rewake and the Pod Log's last entry are
-not built. The Seal Arc, the Spent Iterations, per-limb health and the fight's GameTests are part 3, below.
+trophy part (Archon's Edge) comes from Exile Tinkers' trophy table. Wakesteel, Rewake and the Pod Log's last entry
+came with #3454 (below). The Seal Arc, the Spent Iterations, per-limb health and the fight's GameTests are part 3, below.
 
 **Built, slice 2 part 3 (2026-12-13, #3112, not yet compiled, not played).** The rest of the issue's list:
 
@@ -368,8 +368,8 @@ not built. The Seal Arc, the Spent Iterations, per-limb health and the fight's G
   `WINGS`; the model turns them 70° on top of the clips) and each wall pod lights its panel with a sleeper's name from
   the Wake Hall ledger (`ColdRoom.namePods`; a vent's cycle keeps the name). The line "Iteration. Stand where I put
   you." is his bark at 65%.
-- **Synced `VENT_MASK`**: the lanes in tell or venting, a bit a pod. Nothing on the client reads it yet; the lanes
-  are still drawn by server particles.
+- **Synced `VENT_MASK`**: the lanes in tell or venting, a bit a pod. Each client reads it (#3454, below) and draws
+  the frost along those lanes' edges; the vapour of an active lane is still the server's particles.
 - **Sizes**: 1.75 × 4.0 in the shell, 1.0 × 2.75 out of it, changed with `SHELLED`.
 - **Wing stumps**: `left_wing_stump` and `right_wing_stump` (the snapped hinge post and hinges) in `archon_build.py`,
   written through `archon_assets.py write`; `boss_coverage.py --only archon` is whole.
@@ -377,13 +377,37 @@ not built. The Seal Arc, the Spent Iterations, per-limb health and the fight's G
   and `crumble`. Every `boss.archon.*` sound is still a vanilla stand-in; `count_tick`, `star_form`, `crater` and
   `vent` of the table above are played as `relay`, `star_fall`, particles and the pods' own sounds.
 - **GameTests** (`ArchonFightGameTest`): the seal's shape, its doorway round a pattern and the side it sets you back
-  on; the Spent Iterations' cap; a pattern's per-limb record; his size in the shell; the step back into phase 2. Not
-  written: the plan's scheduler soak against four mock targets, the put-back with a mock player, home-and-heal,
-  placed blocks at zero, Iteration One, phase 4 and the Hollow retake.
+  on; the Spent Iterations' cap; a pattern's per-limb record; his size in the shell; the step back into phase 2. The
+  rest are in `ArchonRulesGameTest` (#3454, below).
 
 Still not built: stars, circles and lines as synced telegraph zones (they are server particles); the Spent
 Iteration's own model and skin; a frost cast of his own pattern; `TwelfthPodBlock` and its renderer; his recorded
-sounds; Wakesteel, Rewake and the Pod Log's last entry (#182).
+sounds.
+
+**Built, the leftovers ([#3454](https://github.com/cybersicilian/exilecraft/issues/3454), 2026-12-13, not compiled,
+not played).**
+
+- **Wakesteel**: `exile_frontier:wakesteel_ingot` (6 on his first fall, 3 after; a Cinderite ingot's icon stands
+  in) is Exile Tinkers' `wakesteel`, a head material forged on the steel anvil, never melted. Its trait **Put Back**
+  (`PutBackModifier`): a creature struck is put back where it was struck 100 ticks later, once a creature each 300
+  ticks; bosses (`#c:bosses`) and players are not moved.
+- **Rewake** (`RewakeModifier`, a chestplate's crystal; Dissonant and Hollow: one on the first fall, 25% after):
+  once every 2400 ticks, a hit that would take the wearer under 20% of their health deals nothing and puts them
+  back where and as they were 60 ticks before (place, facing, health, burning), with 20 ticks in which nothing
+  lands. It keeps a 60-tick trail of each wearer and never crosses a dimension.
+- **The Pod Log's last entry**: the Pod Log is the Wake Hall's own lectern (`foundry/PodLog`). The Wake Log's book
+  lists `entries`, pages a world flag adds; his fall (`boss/archon`) adds two pages in his voice and lays the book
+  again. The other ten entries are data to write: one `{flag, page}` line and a lang string each.
+- **The client reads `VENT_MASK`**: `ArchonEntity.aiStep` on the client draws rime along the edges of each masked
+  lane every fourth tick, from the room's centre (synced as `CENTRE` when the mask changes). The server stopped
+  sending the tell's frost.
+- **GameTests** (`ArchonRulesGameTest`, mock players from `gametest/TestPlayers`): zero puts a player back and a
+  broken pattern keeps them; no third tell inside 20 ticks and the put-back's 20-tick grace; home-and-heal after 200
+  empty ticks; a placed block breaks at zero; Iteration One is untouchable for 140 ticks, clears the patterns and
+  takes the shell off; phase 4 only when Dissonant; the Hollow retake; the lanes a mask names; the Pod Log's
+  pages. The plan's 10,000-tick soak is not written: a GameTest that long holds its batch for minutes, so the
+  scheduler's rule is tested directly. Starfall's 65% of clear floor and the Twelve Vents' clear wedges have no
+  test.
 
 **Built, the Key and the Recurrence (2026-12-13, #3224, not yet compiled).** The Archon's Key (`ArchonKeyItem`) used
 on a Wake Hall pod sets the pods to the Recurrence (`recurrence/pods_set`; the key is spent). The Starseed keeps

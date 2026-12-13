@@ -17,6 +17,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -53,8 +54,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * operator's summon) the spot he woke on stands for the plinth, and the vents run without pods. The rest of slice 2
  * (#3112): the step back into phase 2 (60 ticks nothing lands on him while he walks to the plinth, the wings open
  * and the wall pods light with the sleepers' names), the Seal Arc ({@link ArchonSeals}), the Spent Iterations
- * ({@link SpentIterationEntity}), per-limb health in a pattern, the synced lanes ({@link #ventMask}) and his two
- * sizes: 1.75 by 4.0 in the shell, 1.0 by 2.75 out of it.
+ * ({@link SpentIterationEntity}), per-limb health in a pattern, the synced lanes ({@link #ventMask}, drawn by the
+ * client in {@link #aiStep}, #3454) and his two sizes: 1.75 by 4.0 in the shell, 1.0 by 2.75 out of it.
  */
 public class ArchonEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/archon";
@@ -73,6 +74,9 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     /** The lanes in tell or venting: bit {@code i} for the pod at place {@code i} of the room's clock. */
     private static final EntityDataAccessor<Integer> VENT_MASK =
             SynchedEntityData.defineId(ArchonEntity.class, EntityDataSerializers.INT);
+    /** The middle of his room on its floor, for the client: it draws the lanes of {@link #VENT_MASK} from here. */
+    private static final EntityDataAccessor<org.joml.Vector3f> CENTRE =
+            SynchedEntityData.defineId(ArchonEntity.class, EntityDataSerializers.VECTOR3);
     /** Ticks of the step back into phase 2, and his sizes in and out of the shell (the type's own is 1.2 by 2.75). */
     static final int STEP_BACK = 60;
     static final float TYPE_W = 1.2F, TYPE_H = 2.75F, SHELL_W = 1.75F, SHELL_H = 4.0F, BARE_W = 1.0F, BARE_H = 2.75F;
@@ -130,6 +134,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         builder.define(SHELLED, true);
         builder.define(WINGS, false);
         builder.define(VENT_MASK, 0);
+        builder.define(CENTRE, new org.joml.Vector3f());
     }
 
     /** Client and server: the wings stand open (he opened them stepping back into phase 2). */
@@ -143,7 +148,61 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     }
 
     void ventMask(int mask) {
-        if (mask != ventMask()) entityData.set(VENT_MASK, mask);
+        if (mask != ventMask()) {
+            entityData.set(CENTRE, centre().toVector3f()); // before the mask: a client draws from it at once
+            entityData.set(VENT_MASK, mask);
+        }
+    }
+
+    /** Client: the room's middle as last synced with the lanes. */
+    public Vec3 syncedCentre() {
+        return new Vec3(entityData.get(CENTRE));
+    }
+
+    /**
+     * The spots along one lane's two edges, from the plinth's lip to the wall: where the frost creeps while its pod
+     * is in tell or venting. Shared by the client's drawing and the tests.
+     */
+    static java.util.List<Vec3> laneEdges(Vec3 centre, int place, double step) {
+        java.util.List<Vec3> out = new java.util.ArrayList<>();
+        double[] u = ColdRoom.toward(place);
+        for (double r = ColdRoom.LANE_FROM; r <= ColdRoom.R; r += step) {
+            double x = centre.x + u[0] * r, z = centre.z + u[1] * r;
+            for (int side = -1; side <= 1; side += 2) {
+                out.add(new Vec3(x - u[1] * ColdRoom.LANE_HALF * side, centre.y + 0.1, z + u[0] * ColdRoom.LANE_HALF * side));
+            }
+        }
+        return out;
+    }
+
+    /** The places whose bit is set in a vent mask, in clock order. */
+    static java.util.List<Integer> ventPlaces(int mask) {
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        for (int i = 0; i < ColdRoom.PLACES; i++) {
+            if ((mask >> i & 1) != 0) out.add(i);
+        }
+        return out;
+    }
+
+    /**
+     * The client reads {@link #VENT_MASK} (#3454): every fourth tick it draws rime along the edges of each lane in
+     * tell or venting, from the synced centre. The server no longer sends the tell's particles; the vapour of an
+     * active lane is still the server's.
+     */
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide || tickCount % 4 != 0) return;
+        int mask = ventMask();
+        if (mask == 0) return;
+        Vec3 c = syncedCentre();
+        ParticleOptions rime = ArchonRig.fx(ArchonRig.P_RIME);
+        for (int place : ventPlaces(mask)) {
+            for (Vec3 at : laneEdges(c, place, 1.5)) {
+                level().addParticle(rime, at.x + (random.nextDouble() - 0.5) * 0.1, at.y, at.z + (random.nextDouble() - 0.5) * 0.1,
+                        0.0, 0.0, 0.0);
+            }
+        }
     }
 
     ArchonSeals seals() {
@@ -241,6 +300,13 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         entityData.set(COUNT, 0);
         countTick = 0;
         lighting = true;
+    }
+
+    /** For the GameTests: the Count stands at {@code lit} lamps, running down (at {@link ArchonRig#TAKE_AT} the Take is just made). */
+    void countForTest(int lit) {
+        entityData.set(COUNT, lit);
+        countTick = 0;
+        lighting = false;
     }
 
     /** Plays one of his clips everywhere: on every client by its event, and on his hitboxes here. */
@@ -451,6 +517,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
             SpentIterationEntity.crumbleAll(server, this);
             BossSound.play(server, position(), ArchonRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
+            com.cybersicilian.exile_frontier.foundry.PodLog.refresh(server.getServer()); // the Pod Log's last entry (#3454)
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.archon.defeated"), false);
