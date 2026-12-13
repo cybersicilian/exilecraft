@@ -47,6 +47,7 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.story.StoryInit.init();   // undertakings in play (docs/exile-ai.md, #1660)
         com.cybersicilian.exile_legends.realm.law.HunterInit.init(modBus);   // the courts' bounty hunters (docs/crime/realm.md)
         com.cybersicilian.exile_legends.realm.toll.TollInit.init(modBus);   // toll posts on the roads (#1914)
+        com.cybersicilian.exile_legends.thanok.ThanokInit.init(modBus);   // the Mines of Thanok: fee hearths, the rising (#2267)
         com.cybersicilian.exile_legends.vermin.VerminInit.init(modBus);
         com.cybersicilian.exile_legends.seep.SeepInit.init(modBus);
         com.cybersicilian.exile_legends.heat.HeatInit.init(modBus);

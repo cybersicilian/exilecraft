@@ -15582,3 +15582,28 @@ never in a slice. None of them is in the issue's lines.
   metal's ingot asks.
 - **Doors and trapdoors open by hand**, as copper's do, in every metal. Every block is as hard as copper's set.
 - **The textures are stand-ins drawn by rule**: one pattern a kind, told apart by the metal's ramp. The art pass is owed.
+
+## The two wonders: the Mines of Thanok and Olsyippius (#2267, #2265, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One of each per world, at a site chosen from the terrain** when the overworld loads, and saved: Thanok under the
+  best-covered ground of forty candidates in the Hardlands (5750 to 7450 out), Olsyippius in the deepest open water
+  of forty in the Frontier's ring (3300 to 5100 out). `docs/places/olsyippius.md` says the Boundary Seas; those are
+  only at the rim with the Stellar Cannon, far past Act 3 to 6, so the stack stands in a Frontier sea. Ian's to move.
+- **Thanok's cavern is terrain** (the overworld's density, as the Hearth's is the Core's), and its floor is at y -50,
+  not the page's -60: any open rock below y -54 fills with lava, which is how the channels hold magma for nothing.
+- **Both are code-laid**; no template was authored. Thanok is five structures on one plan because a start reaches
+  eight chunks. Olsyippius's heights are compressed to fit under the build limit with the crown in the Welkin:
+  quay 68, city 96 and 104, spire to 301. One city terrace, not two towns.
+- **The planned parts are quarters**: `exile/quarters/*.json`, the capitals' format and planner, loaded apart from
+  the capitals so nothing takes them for one. Olsyippius's seat is a reserved plot the Spire is raised on.
+- **The stair is never shut; the lifts stop under the cloud.** A Create contraption cannot cross to the Welkin, so
+  the last lift ends at y 251 and the stair carries on through. Without Create a lift's shaft has a ladder.
+- **Fee smithing is one verb at one block.** Use a forge-hall's hearth: forty copper from the purse opens it for a
+  day (blazing heat). Forty is a first number, not balanced. A Runehand character is refused, not attacked.
+- **The rising has one end.** Break a shackle post to unchain a gang (a Runehand's own counts twice); with three
+  gangs up, cut the winch in the Gilded Hall. Three and the six hands a gang are first numbers. There is no "sell
+  the rising to the overseers" ending and no core faction named thanok, so the order line carries no titles.
+- **The overseers are people in guard's clothes, the collared in miner's**, until their art. What the overseers are
+  (Kaplan's own, or Runehands bought into his service) is still Ian's.
+- **Stand-ins:** the hearth is chiselled nether brick (magma when open), the shackle post an iron bar, the winch a
+  grindstone.

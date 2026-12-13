@@ -33,6 +33,14 @@ final class CityGround {
     }
 
     static void lay(CityCanvas c, CityPlan plan) {
+        lay(c, plan, true);
+    }
+
+    /**
+     * {@code skirt}: whether the levelled ground eases back into the land past the wall. A city laid on ground made
+     * for it (a sea-stack's top, a cavern's floor; {@link Capitals#lay}) has none: the land there is not its to move.
+     */
+    static void lay(CityCanvas c, CityPlan plan, boolean skirt) {
         CityStyle s = plan.style();
         CityGrid g = plan.grid();
         Map<String, String> gr = s.ground();
@@ -63,7 +71,7 @@ final class CityGround {
                 byte v = g.get(x, z);
                 double out = s.dist(x, z) - s.wallRadius();
                 if (v == CityGrid.OUTSIDE) {
-                    if (out <= CapitalStructure.SKIRT + (s.radius() - s.wallRadius()) && Math.max(Math.abs(x), Math.abs(z)) <= reach) {
+                    if (skirt && out <= CapitalStructure.SKIRT + (s.radius() - s.wallRadius()) && Math.max(Math.abs(x), Math.abs(z)) <= reach) {
                         skirt(c, x, z, top[k], surf[k], cover[k], Math.min(1.0, out / (CapitalStructure.SKIRT + 2.0)), dirt);
                     }
                     continue;

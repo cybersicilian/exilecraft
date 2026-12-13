@@ -132,6 +132,8 @@ public final class RingInstaller {
             subs.subs().forEach(sb -> placed.add(sb.biome()));
             rings.setLike(likes(biomes, json, rings, placed));
             SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
+            // The wonders' sites are chosen from this terrain, and Thanok's cavern carved in it (#2267, #2265).
+            com.cybersicilian.exile_wilderness.world.wonder.WonderSites.install(level);
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
                     sphere,
                     intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list, sharing(json));

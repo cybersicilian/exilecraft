@@ -40,6 +40,12 @@ public final class Capitals extends SimpleJsonResourceReloadListener {
             PIECES.register("capital", () -> CapitalPiece::new);
 
     private static volatile Map<String, CityStyle> styles = Map.of();
+    /**
+     * Styles that are not capitals: a quarter another structure lays through {@link #lay}
+     * ({@code data/<ns>/exile/quarters/<id>.json}; Olsyippius's city, Thanok's warrens and Gilded Hall). The same
+     * format, kept apart so nothing that walks the capitals takes one for a capital.
+     */
+    private static volatile Map<String, CityStyle> quarters = Map.of();
     /** The few plans in use (a city's chunks generate near each other in time); least recently used goes first. */
     private static final Map<String, CityPlan> PLANS = new LinkedHashMap<>(8, 0.75f, true) {
         @Override
@@ -59,6 +65,31 @@ public final class Capitals extends SimpleJsonResourceReloadListener {
 
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new Capitals());
+        event.addListener(new Quarters());
+    }
+
+    /** Loads the quarters' styles ({@code exile/quarters}). */
+    private static final class Quarters extends SimpleJsonResourceReloadListener {
+        Quarters() {
+            super(new com.google.gson.Gson(), "exile/quarters");
+        }
+
+        @Override
+        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+            Map<String, CityStyle> out = new HashMap<>();
+            files.forEach((id, json) -> {
+                try {
+                    out.put(id.getPath(), CityStyle.parse(id.getPath(), json));
+                } catch (RuntimeException e) {
+                    LOG.error("Quarter style {} is malformed: {}", id, e.getMessage());
+                }
+            });
+            quarters = Map.copyOf(out);
+            synchronized (PLANS) {
+                PLANS.clear();
+            }
+            LOG.info("Loaded {} quarter styles", out.size());
+        }
     }
 
     @Override
@@ -80,7 +111,35 @@ public final class Capitals extends SimpleJsonResourceReloadListener {
 
     /** A style by id (the file name: settler, hollowed, starwatch), or null. */
     public static CityStyle style(String id) {
-        return styles.get(id);
+        CityStyle s = styles.get(id);
+        return s != null ? s : quarters.get(id);
+    }
+
+    /**
+     * Lays a style's city for another structure's piece (#2265, #2267): Olsyippius's terraces on its stack, Thanok's
+     * warrens and Gilded Hall in their cavern. The same ground, wall, buildings, rooms and people as a capital's, on
+     * ground the caller has made ({@code origin}: the city's middle, where you stand), clipped to {@code box}, with no
+     * skirt into the land and no designed templates. Nothing for an unknown style.
+     */
+    public static void lay(net.minecraft.world.level.WorldGenLevel level,
+                           net.minecraft.world.level.levelgen.structure.BoundingBox box,
+                           net.minecraft.core.BlockPos origin, String style, long seed) {
+        CityPlan plan = plan(style, seed);
+        if (plan == null) {
+            return;
+        }
+        CityCanvas canvas = new CityCanvas(level, box, origin, seed, null);
+        CityGround.lay(canvas, plan, false);
+        CityWalls.raise(canvas, plan);
+        plan.buildings().stream().filter(b -> !b.kind().templated())
+                .forEach(b -> new CityMason(canvas.lift(b.floorY()), plan).build(b));
+        plan.buildings().stream().filter(b -> !b.kind().templated())
+                .forEach(b -> new CityInterior(canvas.lift(b.floorY()), plan).furnish(b));
+    }
+
+    /** The plan {@link #lay} draws, for a caller that builds on it (the shaft under the Gilded Hall's winch). */
+    public static CityPlan planOf(String style, long seed) {
+        return plan(style, seed);
     }
 
     /** The city a style and seed make, planned once and shared by its chunks; null for an unknown style. */

@@ -95,6 +95,8 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
         // The Stellar Cannon's muzzle at the south pole and the Vigil round it (docs/stellar-cannon.md, #1576).
         com.cybersicilian.exile_wilderness.world.cannon.StellarCannon.register(modBus);
+        // The two wonders, one of each per world: the Mines of Thanok (#2267) and Olsyippius (#2265).
+        com.cybersicilian.exile_wilderness.world.wonder.Wonders.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)

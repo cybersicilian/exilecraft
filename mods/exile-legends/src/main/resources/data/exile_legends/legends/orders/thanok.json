@@ -1,0 +1,59 @@
+{
+  "_comment": "The rising of Thanok (docs/places/mines-of-thanok.md, #2267): the place's order line, played in the world by thanok/ThanokRising, which completes each beat as it happens. I the warrens (speak with a collared hand), II unchain (break a gang's shackle post), IV the rising (with gangs enough unchained, cut the winch over the Hearth shaft in the Gilded Hall: Thanok is free, the hearths open, the freed look for towns). The steps below are the line's shape for the story engine; no core faction is named thanok, so the beats carry no titles or standing. The crisis band is past the last beat: the rising has one end, won or not yet.",
+  "faction": "thanok",
+  "crisis_band": 5,
+  "beats": [
+    {
+      "band": 1,
+      "key": "warrens",
+      "cast": {
+        "PLACE": [
+          "far"
+        ],
+        "TARGET": [
+          "neighbour"
+        ]
+      },
+      "steps": [
+        {
+          "verb": "REACH",
+          "target": "PLACE"
+        },
+        {
+          "verb": "TALK",
+          "target": "TARGET"
+        }
+      ]
+    },
+    {
+      "band": 2,
+      "key": "unchain",
+      "cast": {
+        "PLACE": [
+          "far"
+        ]
+      },
+      "steps": [
+        {
+          "verb": "REACH",
+          "target": "PLACE"
+        }
+      ]
+    },
+    {
+      "band": 4,
+      "key": "rising",
+      "cast": {
+        "PLACE": [
+          "far"
+        ]
+      },
+      "steps": [
+        {
+          "verb": "REACH",
+          "target": "PLACE"
+        }
+      ]
+    }
+  ]
+}
