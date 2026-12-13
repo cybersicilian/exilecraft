@@ -46,6 +46,8 @@ neoForge {
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    // jarJar is not transitive by default (see dependencies): carry the SDK's whole runtime.
+    jarJar.transitive = true
 }
 
 repositories {
@@ -71,6 +73,8 @@ dependencies {
         exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-common'
     }
     implementation('com.anthropic:anthropic-java:3.21.0', sdkOnly)
+    // jarJar is not transitive by default: anthropic-java alone is an empty umbrella whose module needs
+    // anthropic-java-core and -client-okhttp, so without this the boot fails resolving com.anthropic.client.okhttp.
     jarJar('com.anthropic:anthropic-java:3.21.0', sdkOnly)
     additionalRuntimeClasspath('com.anthropic:anthropic-java:3.21.0', sdkOnly)
 }
