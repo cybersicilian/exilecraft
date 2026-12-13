@@ -84,6 +84,8 @@ ADDS = {"orrery_planet", "loose_storm", "tolling_bell", "egg_sac", "lay_brother"
 ADDS |= {"plate_louse", "goad_hand", "rigger", "merlin"}
 # The Thrummother's guard drones: small adds that die whole, with nothing to break off first (#3093).
 ADDS |= {"thrummother_drone"}
+# The Mossback's shed plate: a slab that lies where it fell, with nothing on it to break (#3096).
+ADDS |= {"mossback_plate"}
 # Overlap past what is allowed that still counts as none (a tenth of a pixel, unseen at any size): rounding, a graze.
 EPS = 0.1
 
