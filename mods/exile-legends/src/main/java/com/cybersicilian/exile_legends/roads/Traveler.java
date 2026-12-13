@@ -73,6 +73,14 @@ public final class Traveler {
      * null. A peddler on the road, but the database delivers its cargo; never saved, it is read back from the rows.
      */
     @javax.annotation.Nullable public Long caravan;
+    /**
+     * The character who took an envoy's gift to carry it in themselves (#1918, {@link RealmEnvoys}), or null. The
+     * envoy has gone home: no walker stands for the record, and it ends when the carrier reaches the court or the
+     * days run out.
+     */
+    @javax.annotation.Nullable public UUID carrier;
+    /** Whether an envoy's road between the two courts' towns was looked for; not saved. */
+    public boolean routeSought;
     /** Seconds each player has walked alongside, for escorts and guides. */
     public final Map<UUID, Integer> company = new HashMap<>();
     /**

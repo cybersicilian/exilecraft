@@ -219,7 +219,9 @@ fn send(x: &mut Ctx, a: HouseId, b: HouseId) {
 
 /// The gifts given in the world since the last turn (#1918): each pair of houses whose gifts together are noticed by
 /// the receiving seat is on better terms for `GOODWILL_TURNS` seasons; a gift given while goodwill lasts renews it.
-/// The coin moved in the game already.
+/// The coin moved in the game already. A gift of less than nothing is one that was sent and never came, its envoy
+/// robbed on the road: it counts for nothing, and when nothing the seat notices came beside it, the seat takes back
+/// the goodwill that stood between the two.
 fn given(x: &mut Ctx) {
     let ix = x.ix;
     let mut gifts: Vec<_> = ix.w.gifts.iter().collect();
@@ -234,9 +236,15 @@ fn given(x: &mut Ctx) {
         if g.from == g.to || !known(g.from) || !known(g.to) || ix.at_war(g.from, g.to) {
             continue;
         }
-        let copper: i64 = gifts.iter().filter(|o| o.from == g.from && o.to == g.to).map(|o| o.copper.max(0)).sum();
+        let pair = || gifts.iter().filter(|o| o.from == g.from && o.to == g.to);
+        let copper: i64 = pair().map(|o| o.copper.max(0)).sum();
         let Some(seat) = ix.realm(g.to).and_then(|r| ix.seat_town(r)) else { continue };
         if !diplomacy::noticed(copper, seat.income_copper) {
+            // The gift never came (its envoy was robbed), and nothing else did: the seat takes its goodwill back.
+            if pair().any(|o| o.copper < 0) && ix.pact(g.from, g.to, PactKind::Goodwill).is_some() {
+                let head = x.head(15, seat.land, &[], &[g.to.l(), g.from.l()]);
+                x.emit(head, Event::PactBroken { breaker: g.to, other: g.from, kind: PactKind::Goodwill });
+            }
             continue;
         }
         let pact = Pact::new(g.from, g.to, PactKind::Goodwill, x.turn + diplomacy::GOODWILL_TURNS, false);

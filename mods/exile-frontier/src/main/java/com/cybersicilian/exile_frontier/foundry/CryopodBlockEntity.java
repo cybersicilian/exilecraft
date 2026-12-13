@@ -124,6 +124,18 @@ public class CryopodBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    /**
+     * Lights the panel with a name and an Iteration and nobody inside (the Cold Room's wall pods in the Archon's
+     * second phase, docs/bosses/22-archon.md): no cycle runs and the door stays as it is.
+     */
+    void label(String name, int iteration) {
+        this.sleeper = null;
+        this.sleeperName = name;
+        this.iteration = iteration;
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
     /** A Heart Container was fitted here: the panel shows this sleeper, their Iteration and their hearts. */
     void fitted(ServerPlayer player) {
         this.sleeper = player.getUUID();

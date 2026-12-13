@@ -1845,6 +1845,12 @@
   "modifier.exile_tinkers.levied": "Levied",
   "modifier.exile_tinkers.levied.flavor": "Ridden down",
   "modifier.exile_tinkers.levied.description": "+20% damage to a foe that is mounted.",
+  "modifier.exile_tinkers.taproot": "Taproot",
+  "modifier.exile_tinkers.taproot.flavor": "Held where it stands",
+  "modifier.exile_tinkers.taproot.description": "A foe you strike is held to the ground for 2 seconds: it cannot jump, fly, climb or be knocked away.",
+  "material.exile_tinkers.gloamroot": "Gloamroot",
+  "material.exile_tinkers.gloamroot.flavor": "Heartwood of the Mother's root mass",
+  "item.exile_tinkers.gloamroot": "Gloamroot",
   "modifier.exile_tinkers.interred": "Interred",
   "modifier.exile_tinkers.interred.flavor": "Nowhere to stand",
   "modifier.exile_tinkers.interred.description": "+20% damage to a foe that stands in a pit or a doorway.",
@@ -2851,5 +2857,9 @@
   "exile_tinkers.lapidary.cut.brilliant": "brilliant",
   "exile_tinkers.lapidary.cut.drilled": "drilled",
   "exile_tinkers.lapidary.tooltip.cut": "%s %s",
-  "exile_tinkers.lapidary.tooltip.cut_by": "%s %s, cut by %s"
+  "exile_tinkers.lapidary.tooltip.cut_by": "%s %s, cut by %s",
+  "material.exile_tinkers.gnome_kings_gold": "Gnome King's Gold",
+  "material.exile_tinkers.gnome_kings_gold.flavor": "Gob's hoard-gold, hammered to an edge",
+  "material.exile_tinkers.guardians_eye": "Guardian's Eye",
+  "material.exile_tinkers.guardians_eye.flavor": "The Trial Guardian's eye, shut for good"
 }

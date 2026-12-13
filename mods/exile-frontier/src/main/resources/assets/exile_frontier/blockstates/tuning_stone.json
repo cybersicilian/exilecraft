@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lodged=false": {
+      "model": "exile_frontier:block/tuning_stone"
+    },
+    "lodged=true": {
+      "model": "exile_frontier:block/tuning_stone_lodged"
+    }
+  }
+}

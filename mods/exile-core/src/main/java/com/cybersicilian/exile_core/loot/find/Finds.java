@@ -34,7 +34,7 @@ public final class Finds {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ExileCore.MODID);
 
-    /** One block per look: {@code exile_core:find_crate}, {@code find_sack}, {@code find_urn}, {@code find_coffer}. */
+    /** One block per look: {@code exile_core:find_crate}, {@code find_sack}, {@code find_urn}, {@code find_coffer}, {@code find_spread}. */
     public static final Map<FindBlock.Look, DeferredBlock<FindBlock>> BLOCK = new EnumMap<>(FindBlock.Look.class);
 
     static {
@@ -79,5 +79,11 @@ public final class Finds {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         NeoForge.EVENT_BUS.addListener(Fixtures::onDrops);
+        // a chunk reached a player: their own view of every spread in it follows (what they have yet to take; #3324)
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.ChunkWatchEvent.Sent e) -> {
+            for (net.minecraft.world.level.block.entity.BlockEntity be : e.getChunk().getBlockEntities().values()) {
+                if (be instanceof FindBlockEntity find && find.spread()) find.show(e.getPlayer());
+            }
+        });
     }
 }

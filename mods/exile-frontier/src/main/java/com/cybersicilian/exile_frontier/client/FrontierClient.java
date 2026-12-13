@@ -43,7 +43,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), c -> new BossGeoRenderer<>(c, new TollingRingGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), c -> new BossGeoRenderer<>(c, new TollingBellGeoModel(), 0.35F));
         event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.StarStreak.TYPE.get(), NoopRenderer::new); // drawn as its particles
-        event.registerEntityRenderer(FrontierRegistries.ARCHON_PATTERN.get(), NoopRenderer::new); // rime particles until its frost model (#3112)
+        event.registerEntityRenderer(FrontierRegistries.ARCHON_PATTERN.get(), ArchonPatternRenderer::new); // a frost cast of its player (#3112)
         event.registerEntityRenderer(FrontierRegistries.CHORD_NOTE.get(), c -> new BossGeoRenderer<>(c,
                 new software.bernie.geckolib.model.DefaultedEntityGeoModel<com.cybersicilian.exile_frontier.boss.echoes.ChordNoteEntity>(
                         ExileFrontier.id("chord_note")), 0.0F));

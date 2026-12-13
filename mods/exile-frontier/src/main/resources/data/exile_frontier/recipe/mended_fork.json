@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PFP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "exile_frontier:prismium_ingot"
+    },
+    "F": {
+      "item": "exile_frontier:cracked_tuning_fork"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:mended_fork",
+    "count": 1
+  }
+}

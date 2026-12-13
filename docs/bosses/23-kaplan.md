@@ -525,6 +525,29 @@ tag and in the Ledger's Places).
 
 He is summoned only by command for now. A summoned Kaplan takes the spot he stands on as the middle of the King's Bay. The rest of the build plan below is still to come.
 
+**Built, the fight's slice 2 (2026-12-13, #1942, not compiled; its GameTests were never run):**
+- `KaplanHand`: the second actor, from phase 2, one black-shadow tell at a time. **Palm** (7 x 7, 25 ticks, 40%, keys
+  under it 25%), **Rake** (four lines 3 apart, 24 out, 20% and dragged his way), **Swat** from phase 3 (anyone 8 above
+  the deck within 24: 20 ticks, 30%, knocked down; it rides on the flier, so coming down dodges it) and **Ember Fan**
+  in phase 4 (60° cone 20 long, 30% and Burning; under him is safe).
+- **The trespasser:** `KaplanArena.dais()`. A player on the dais becomes his target for the Axe and the Hand, and he
+  strides toward the King's Bay every 15 ticks.
+- `KaplanSummons`: phase 4, every 1800 ticks. He plants toward the throne for 200 ticks while ten bands light, the Axe
+  and the Hand still. Brought low or dropped, a trespasser, or 6% of his health from head height breaks it; unbroken,
+  100 ticks later the Span is whole again with every key re-pegged.
+- `AshHoist`: a player 24 under the deck in the Pit is hauled to the landing over 100 ticks, unhittable and unable to
+  act, for 20% and Burning.
+- `KaplanGameTest`: a trespasser turns him; the hoist returns a fallen player; the Summons breaks on a trespasser and
+  its answer re-lays the Span; the Hand's shapes.
+
+**Still to come after slice 2** (each needs code): the Clamp (Vent, Coal Lob, Belch, Charcoal Rain, the smoke as the
+phase) and Stoked; the Hand's Grab (the shared Hold) and Cage Throw (the six fire cages); the Axe's Swath, Stamp,
+Double Fell, Bearded Hook, Felling Run and Cleave; Lava Spouts and the Ember Wake; the colliers' two jobs (peggers,
+stokers) and the Bailey clamps' hearts; placed blocks charring; the Last Fall as a scene (hanging from the dais lip);
+the keep seating him at the throne (he is still summoned by command); the AttackDirector's per-actor slots and the
+two-landings-in-30-ticks cap; the Fellshot relic row. The Summons' knee-down pose and the hoist's hook are art owed;
+the head lens reads the blow's height, not the mask's own hitbox.
+
 **His look ([#2067](https://github.com/cybersicilian/exilecraft/issues/2067))** follows the README's GeckoLib pipeline:
 the concept sheet redrawn at 38 blocks, the draft, a rig script, materials, choreography and effects for the three
 action controllers, bespoke particles (`boss_particles/kaplan.json`: ember, coal, cinder, ash, char flake, lava spark,

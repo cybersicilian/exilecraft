@@ -15,6 +15,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.folk.FolkHooks;
+import com.cybersicilian.exile_legends.realm.RealmStory;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -288,7 +289,16 @@ public final class RoadsManager {
         for (Traveler t : List.copyOf(data.travelers)) {
             ServerLevel level = level(server, t.dimension);
             if (level == null) continue;
-            if (t.route == null && !t.isStay()) t.route = RoadLinks.route(towns, t.from, t.to); // walk the town road
+            if (t.carrier != null) {   // an envoy's gift in a character's hands (#1918): no walker, no clock but its own
+                if (RealmEnvoys.carried(server, level, t, now)) dirty = true;
+                continue;
+            }
+            if (t.role == Traveler.Role.ENVOY) {   // its ends are courts, not towns: the road between their towns
+                if (t.route == null && !t.routeSought) {
+                    t.route = RealmEnvoys.route(server, towns, t);
+                    t.routeSought = RealmStory.world(server).isPresent();   // asked again once the ledger is whole
+                }
+            } else if (t.route == null && !t.isStay()) t.route = RoadLinks.route(towns, t.from, t.to); // walk the town road
             UUID walkerId = WALKERS.get(t.id);
             Entity walker = walkerId == null ? null : level.getEntity(walkerId);
             if (walker instanceof TravelerEntity w && w.isAlive()) {
@@ -448,6 +458,7 @@ public final class RoadsManager {
                     record(level, "pilgrims_arrived", at, Map.of("from", t.fromName, "place", t.toName), List.of(), false);
                 }
             }
+            case ENVOY -> RealmEnvoys.arrived(server, level, t, at, escorts, escortNames);
         }
         return Optional.empty();
     }
@@ -465,6 +476,7 @@ public final class RoadsManager {
                 return;
             }
             if (CaravanRoads.talk(e, t)) return;
+            if (t.role == Traveler.Role.ENVOY && RealmEnvoys.spoke(level, e, t, player)) return;
             String key = switch (t.role) {
                 case PEDDLER -> "message.exile_legends.peddler.talk";
                 case REFUGEE -> t.walker != null ? "message.exile_legends.walker.talk" : "message.exile_legends.refugees.talk";
@@ -546,6 +558,10 @@ public final class RoadsManager {
         RoadsData.get(server).setDirty();
         BlockPos at = e.blockPosition();
         ServerPlayer killer = source.getEntity() instanceof ServerPlayer p ? p : null;
+        if (t.role == Traveler.Role.ENVOY) {   // the gift never comes (#1918)
+            RealmEnvoys.fell(level, e, t, killer);
+            return;
+        }
         if (t.role == Traveler.Role.PEDDLER) {
             for (Map.Entry<String, Integer> c : t.cargo.entrySet()) {
                 RoadGoods.INSTANCE.item(c.getKey()).ifPresent(item -> e.spawnAtLocation(new ItemStack(item, Math.min(MAX_DROP, c.getValue()))));

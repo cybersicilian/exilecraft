@@ -167,8 +167,11 @@ event: a deal is a `Pact` (`PactMade`, `PactBroken`), coin is a `TitheMoved`. Th
 | Tribute (#1917) | A free realm three times a bordering one's power, of another people, may ask (1 in 20 a season). At standing -20 or better the weaker pays a tenth of its seat's income each season for twenty years and is defended as an ally; no war between them. Refused, or stopped (standing under -40, or the payer outgrows two thirds of its protector), the stronger holds a `TRIBUTE` claim on it | `Pact.tribute`, `Claim.Kind.TRIBUTE`, `step/Relate`, `step/Tithe`, `step/Wars` |
 | Gifts (#1918) | A gift the receiving seat notices (a tenth of its seasonal income, summed over the season) leaves goodwill: +10 standing for two years, renewed by another. Realms send their own (a twentieth of the seat's purse) to a stronger neighbour on cool terms. Players give ten topaz at a time from the Council Map Folio | `world/Gift`, `WorldView.gifts`, `Pact.Kind.GOODWILL`, the module's `Act::Gift`, Legends `RealmOrders.gift` |
 
-Not built: the envoy on the road (#1918), who would carry a realm's gift between seats to be escorted or robbed. The
-golden histories change (new pacts and coin moves) and are regenerated under Gradle: `EXILE_GOLDEN=write ./gradlew
+| Envoys (#1918) | A realm's own gift walks: an envoy sets out from the giver's court for the receiver's with the purse on its back (three on the roads at most). Walk with it and both courts' towns remember it; kill it and the gift never comes; a character with the Envoy title of either house stoops to it and carries the casket in themselves. A gift that never came (robbed, lost, or dropped by its carrier) is sent on as a gift of less than nothing, and the seat that waited takes its goodwill back the next season (`PactBroken`, no grudge) unless a gift it notices came beside it | `step/Relate` and `relate.rs` (`given`), Legends `roads/RealmEnvoys`, `Traveler.Role.ENVOY`, `chronicle/roads.json` |
+
+Not built: gifts of goods at their worth, and an envoy for a player house's own gift (the player hands it over at
+the Folio). The envoy and its rule are not compiled in Java and not seen in a boot; the Rust rule is tested
+(`cargo test --test diplomacy`). The golden histories change (new pacts and coin moves) and are regenerated under Gradle: `EXILE_GOLDEN=write ./gradlew
 :exile-rules:test --tests '*GoldenHistoryTest'`, then `cargo test --test golden` in `libs/exile-sim/rules`.
 
 ## Phases (riskiest first)

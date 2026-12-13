@@ -4,7 +4,8 @@
 //! price alike. [`trade`] runs a season of trade between towns nobody is near; [`season`] times the land's yield and
 //! the stores' spoilage by the town's month; [`price_level`] steps the world's price level at each dawn (#2323);
 //! [`links`] grows the links between towns, their builders laying them a day at a time (#2326); [`far`] runs a
-//! season of [`trade`] between the realm's far towns under the realms' law on the roads (#1920).
+//! season of [`trade`] between the realm's far towns under the realms' law on the roads (#1920); [`town`] is a town's
+//! day past its market: tier, needs and mood, arrivals, and who leaves for a happier town by [`migrate`] (#2324).
 
 pub mod far;
 pub mod life;
@@ -13,6 +14,7 @@ pub mod migrate;
 pub mod price_level;
 pub mod season;
 pub mod steps;
+pub mod town;
 pub mod trade;
 
 /// Exponent, floor and ceiling of the price curve, and the days of use a town wants in store.

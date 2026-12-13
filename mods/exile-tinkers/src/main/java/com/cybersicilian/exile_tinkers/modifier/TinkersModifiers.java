@@ -87,6 +87,8 @@ public final class TinkersModifiers {
      * Dissonant-only drop, Levied (a fifth more on a mounted foe). */
     public static final ModifierId HERALDRY = new ModifierId(ExileTinkers.id("heraldry"));
     public static final ModifierId LEVIED = new ModifierId(ExileTinkers.id("levied"));
+    /** The Mother's (#3161): Gloamroot's trait, Taproot (a struck foe is held to the ground for 2 seconds). */
+    public static final ModifierId TAPROOT = new ModifierId(ExileTinkers.id("taproot"));
     /** The Dread Lich's (#3201): Gravewax's trait, Hush (a struck foe cannot heal for 4 seconds), and his
      * Dissonant-only drop, Interred (a fifth more on a foe in a pit or a doorway). */
     public static final ModifierId HUSH = new ModifierId(ExileTinkers.id("hush"));
@@ -155,6 +157,7 @@ public final class TinkersModifiers {
         event.registerStatic(SMOTHER, new SmotherModifier());
         event.registerStatic(HERALDRY, new HeraldryModifier());
         event.registerStatic(LEVIED, new LeviedModifier());
+        event.registerStatic(TAPROOT, new TaprootModifier());
         event.registerStatic(HUSH, new HushModifier());
         event.registerStatic(INTERRED, new InterredModifier());
         event.registerStatic(CRADLING, new CradlingModifier());

@@ -82,6 +82,8 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.layer.LayerRegistry.register(modBus); // fights laid over mobs not ours, and their shots (#2292)
         com.cybersicilian.exile_frontier.boss.warden.WardenRegistry.register(modBus); // the Warden rework: bell, buds, drops (#2292)
         com.cybersicilian.exile_frontier.boss.wither.WitherRegistry.register(modBus); // the Wither rework: the Tithe Court, brands, drops (#2293)
+        com.cybersicilian.exile_frontier.boss.dragon.DragonRegistry.register(modBus); // the Ender Dragon rework: winches, the haul, drops (#2295)
+        com.cybersicilian.exile_frontier.boss.aether.KeeperRegistry.register(modBus); // the four Meridian Keepers, laid over Integrated Aether's tagged mobs (#734)
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {

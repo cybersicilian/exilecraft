@@ -87,6 +87,11 @@ public abstract class LayerFight {
     /** One tick of the fight, after the wind-ups. */
     protected abstract void run(ServerLevel level, Mob mob, long now);
 
+    /** Whether the layer shows its own boss bar (false for a mob that already has one, as the Ender Dragon does). */
+    protected boolean ownBar() {
+        return true;
+    }
+
     /** Ticks the arena may stand empty before {@link #emptied}. */
     protected int resetAfter() {
         return 200;
@@ -214,7 +219,7 @@ public abstract class LayerFight {
         age++;
         long now = level.getGameTime();
         List<ServerPlayer> in = fighters(level);
-        showBar(level, mob);
+        if (ownBar()) showBar(level, mob);
         boolean hollow = hollow(level);
         if (hollow && !in.isEmpty() && !(mob.getTarget() instanceof Player)) mob.setTarget(in.get(0));
         seal.anchorAt(centreVec());
@@ -249,6 +254,17 @@ public abstract class LayerFight {
             if (flat(p.position()) <= far) bar.addPlayer(p);
             else bar.removePlayer(p);
         }
+    }
+
+    /** Whether {@code at} stands in {@code lane}, seen from above: the drawn lane is the hitbox. */
+    public static boolean inLane(com.cybersicilian.exile_frontier.boss.GroundLane lane, Vec3 at) {
+        Vec3 along = lane.to().subtract(lane.from());
+        double len = Math.sqrt(along.x * along.x + along.z * along.z);
+        if (len < 1.0E-3) return false;
+        double dx = along.x / len, dz = along.z / len;
+        double rx = at.x - lane.from().x, rz = at.z - lane.from().z;
+        double t = rx * dx + rz * dz;
+        return t >= 0 && t <= len && Math.abs(rx * dz - rz * dx) <= lane.halfWidth();
     }
 
     /** The mob's share of health left, 0 to 1. */

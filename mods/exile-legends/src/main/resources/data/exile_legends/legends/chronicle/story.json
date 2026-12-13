@@ -6,5 +6,14 @@
   "story.witness": "{line}",
   "story.heirloom": "{line}",
   "story.ended": "{who} settled the matter {patron} had raised.",
-  "story.slain": "{who} killed {name}."
+  "story.slain": "{who} killed {name}.",
+  "story.epithet": "{who} is called {name} now.",
+  "story.scene.courier": "{who} took a letter from a courier on the road.",
+  "story.scene.procession": "{who} walked with the mourners of {about}.",
+  "story.scene.raided_caravan": "{who} saw a robbed carter of {about} safe on the road.",
+  "story.scene.fugitive": "{who} gave shelter to {about}, a ruler on the run.",
+  "story.scene.duel": "{who} stepped into a quarrel of the men of {about}.",
+  "story.scene.exiles": "{who} took in the last people of {about}.",
+  "story.scene.pilgrims": "{who} heard from pilgrims the way to {about}.",
+  "story.scene.beast_track": "{who} was shown the track of {about}."
 }

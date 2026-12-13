@@ -14989,3 +14989,199 @@ in the pack has. Defaults taken, none of them Ian's yet:
 - **Hollow's deep tail** counts burnouts per phase and brings the tail up on a hairpin or in the Coil.
 - **Tail Lamp's glow** is the game's own outline (white, seen by everyone) on hostile mobs only, refreshed twice a
   second. An amber outline seen only by the wearer's company waits for a client pass.
+
+## The Archon's seal, Spent Iterations and limbs (#3112, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Seal Arc is a rule, not blocks.** A player who touches the arc, or has come through it since the last tick, is
+  set a block clear of it on the side they came from and takes 5% (once a second at most); a shot that reaches it is
+  spent. Blocks of light would have to be placed, swept and never mined, and a put-back could land a player inside
+  one. The Archon and his Spent Iterations pass it.
+- **A pattern is the seal's doorway.** The wall is left open within 1.5 blocks of every unbroken pattern, checked each
+  tick, so the doorway shuts when the pattern is broken or spent. The plan's "never drawn within 1.5 blocks of a
+  pattern" read either way; this one keeps "let a pattern carry you over" true for Hollow's retaken patterns too.
+- **Seal Arc is phase 2 only,** as the plan tables it; with eight in the room a second stands behind him.
+- **Which blows name their limb.** With Exile Core's part health in play, a crater's burn and the Long Step's shock
+  land on the two legs, a seal's touch on the two arms, and a Spent Iteration's hug on the chest and arms, shared
+  evenly, by the blow's own damage type (so the death line is the blow's). Armour and toughness come off first and the
+  usual half second between hurts holds; enchantments and resistances that a plain hurt would count are not counted
+  on these four. The Tuning Stroke, the stars, the vents and the cold stay plain hurts that the body places by its own
+  rule: they are his heaviest blows, and placing 30 to 40% on one part would break it outright.
+- **The put-back restores every part, and never kills.** Each of the six parts goes back to what it was at the Take
+  (healed up or taken down); the chest is left with at least 1.
+- **A pattern shows its limbs.** The frost cast is the player's own model and skin, each limb darker the more it was
+  hurt at the Take, so the group reads what the put-back gives back. His own pattern stays rime particles.
+- **The pods' names come from the Wake Hall ledger in its own order,** going round again when there are fewer than
+  eleven sleepers, starting at the pod by the door. With an empty ledger, or outside the Cold Room, every place counts
+  as named so the Spent Iterations still walk.
+- **A Spent Iteration is two hits by a cap, not by counting.** It has 24 health and no single hit takes more than 12,
+  so an on-band hit is half of it and an off-band player needs more. It walks out 1.5 blocks in from its pod, stands a
+  second, and hugs everyone within 2.5 blocks when its arms close.
+- **Into phase 2 he walks to the plinth's lip for 60 ticks** and is set there if something stood in his way. Hazards
+  already in the room run on; he starts nothing for 20 ticks after.
+- **His box is 1.75 by 4.0 in the shell and 1.0 by 2.75 out of it,** as the plan reads (the entity type keeps 1.2 by
+  2.75 and is scaled). A wider box may catch on the casing; play will tell.
+- **A broken wing leaves its hinge post on the shell:** two snapped ends of the hinge-side post and the hinges, drawn
+  by `archon_build.py` (the stump tool reads a limb's own boxes, and a wing's hinge bone has none).
+
+
+## Terramity wiring (#3264, agent defaults, 2026-12-13)
+
+The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and docs; nothing compiled or booted.
+
+- **Side-boss materials (BRIEF rule 9), through `tools/progression/trophies.py`:** Gob drops a broad blade of
+  **Gnome King's Gold**, trait **Magnetic** (the hoarder draws the drops in), Act 3, melee. The Trial Guardian drops
+  a focus crystal of the **Guardian's Eye**, trait **Unstable**, taking the blood school, Act 5, magic. Both are
+  trophy materials (not craftable), dropped every kill as other mods' bosses are. Unstable is also the Echo of the
+  Chord's trait; a trait of the Guardian's own would need a new modifier, which this pass does not add.
+- **Recipes for the structure-only blocks,** from kept stock on the stump: a lamp is four moonstone (omen: a lantern;
+  accursed: a redstone torch) or four reinforced blackstone (soul: a soul lantern; chthonic: a chthonic crystal block)
+  round its light; four chthonic crystal blocks are four amethyst shards, four blackstone and a glowstone dust; four
+  one-way stones are four moonstone and a fairy dust; the permeable one is a one-way stone and a glass block.
+- **Systema:** a new genus *Gnomus* (Fae, Goblinoformes, Gnomidae) for the cave gnome (*G. cavernarum*), the royal
+  gnome (*G. regalis*) and Gob (*G. tyrannus*); the effigy and sentry are *Simulacrum carceris* and *S. vigil*, the
+  stygian soul *Phantasma stygium*, the Trial Guardian *Golemus custos*.
+- **Bands:** the gnomes and Gob are Act 3 (level band 200-280), the spire's mobs and the Guardian Act 5 (360-450),
+  after their blocks' ledger acts.
+- **Boss plans:** one file for both, `docs/bosses/terramity-side-bosses.md`, verdict (a) keep the mod's fight. It
+  lists where each still misses the brief (no grace window, the Guardian's Hexed chain, arrow immunity).
+- **The spire's chest table** is a block table, which `structure_loot.py` does not read, so the datapack overrides it
+  by hand: gold for its diamonds (Act 6 in an Act 5 place) and a chest's coins by worth (`coin_worth.chest_pools(5)`).
+- **Still owed, and not done here:** `:terramity:build` and a boot.
+
+## The Mother's pulse, lash and Gloamroot (#3161, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The 40-tick climb is the tell, not the window.** The pulse climbs to a remains for 40 ticks (it still takes a
+  quarter), then that remains draws for 120 ticks (80 once half her remains are gone) and takes full damage.
+- **The lever is weighed where the blow arrives:** a mixin on Vampirism's dummy `hurt`, by name, with the damage event
+  as the fallback for a build that names it otherwise. Exile Core still does not compile against Vampirism.
+- **Root lash:** every 100 ticks (60 once half are gone) at one player's feet, radius 2, 12% of the struck player's
+  health and a short toss. Creative players are never its target.
+- **Gloamroot is dropped in code,** 3 to 6 where her last remains was cut, and only with a player in the chamber (a
+  reset drops nothing). Vampirism's own loot is untouched. The item is `exile_tinkers:gloamroot`; without Exile
+  Tinkers nothing extra drops.
+- **Gloamroot is a full Tinkers material** (head, handle, binding; tier 3; Act 5 wield tag) drawn from Tinkers' wood
+  fallback sprites tinted heartwood red until the part-sprite generator runs. Its item icon is a vanilla stand-in.
+- **Taproot leaves a held foe its legs:** it can walk and strike; jumping, flying, climbing and knockback are what
+  go. Two seconds from the last hit, not stacking.
+- **Her particles are Exile Core's own types** (`exile_core:mother/pulse`, `/lash`), registered whether or not
+  Vampirism is loaded, with sprites pixeled from the blood and wood ramps by `tools/textures/mother_particles.py`.
+- **Her heartbeat and lash sounds are vanilla's** (the Warden's heartbeat, roots breaking): the issue asks for her
+  own particles, not sounds.
+
+## The Dragon's layer (#2295, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`DragonSeal` is a `LayerFight` on vanilla's `EnderDragon`**, begun for any dragon that joins the End. The dragon
+  flies in one phase of ours (`SealPhase`, made through an invoker mixin on `EnderDragonPhase.create`, on both sides),
+  so vanilla's holding pattern, strafes, landings and take-offs never run. Vanilla's flight carries it between our
+  targets; the coil, the crash, the grounding, the perch and a stoop's dive set its place by hand. No
+  `EndDragonFightMixin`: the gateway, the egg, the ritual and the End's own boss bar are vanilla's, untouched, and the
+  layer shows no second health bar (only the Haul bar).
+- **No call into YUNG's Better End Island** (its jar is not on the build machine). Pillars are read from vanilla's
+  `SpikeFeature.getSpikesForLevel`; if that mod moves them, the Sky Breaks topples the wrong columns: a play check.
+- **A Seal winch is one block** on a 3×3 obsidian foot, stood 38 blocks out on the four compass points at the wake,
+  not a 3×3×3 machine at a pillar's foot. An empty hand fires its harpoon; holding use on it is the crank (a hand
+  counts for eight ticks after its last use; two hands a winch). **Create drives are not wired** (Frontier has no
+  Create dependency).
+- **Crystals are removed at the wake**, with a column of light, rather than left as lights: nothing heals the dragon.
+- **Part hits come from a small mixin** (`EnderDragon.hurt(part, ...)`, `require = 0`): it notes the part, and the
+  layer undoes vanilla's quarter rule, then head ×1.5, tail ×0.6, wings toward their tears. Without the mixin the
+  fight still runs, on vanilla's part rule.
+- **The ridges lie across the way to the portal**, six blocks in from each fallen pillar, not fanned outward: a wall
+  that runs out from the portal hides nobody from a breath swept round it. The pillar's column is cleared (kept in
+  `FightBlocks`) and put back, with the ridges gone, on a wipe and at the fight's end.
+- **A wipe is 600 empty ticks**, not "every fighter dead at once"; the dead come back on the End's landing platform
+  (`PlayerRespawnEvent`), as the plan's default has it.
+- **Chains, the footprint shadow, the lattice and the sky's crack are particles** until `SealSkyRenderer`, the
+  harness layer and the tether renderer are drawn. The dragon's model is vanilla's.
+- **Coins are diamond beads** (6 a player on a first kill, 2 after), the top bead, standing in for "platinum".
+  Dragon membrane, the Seal Plumb and the Seal Shard are plain Frontier items until Exile Tinkers defines the material
+  (trait Wingbeat), the hammer-head part and the Anchorline modifier; Dissonant has no extra drop until then.
+
+## Envoys on the road (#1918, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Only a realm's own gift has an envoy.** A player house's gift is handed over at the Council Map Folio and needs
+  no one to carry it. An envoy is planned from the season's goodwill pact and the coin move that caused it.
+- **Robbing is killing.** There is no hold-up for an envoy (the peddler's "stand and deliver" stays the peddler's).
+  A robbed, lost or dropped gift takes the goodwill back: the game sends the simulation a gift of less than nothing,
+  and the seat that waited breaks the goodwill pact next season, without a grudge. A real gift in the same season
+  makes up for it.
+- **No coin is made.** What spills from a dead envoy is taken out of the receiving court's town treasury (else the
+  giving one's), at most 64 beads of each kind; where no town stands at either court, nothing spills.
+- **Carrying needs the Envoy title** of the giving or the receiving house (an undertaking's reward). The carrier
+  stoops to the envoy to take the casket; there is no casket item, the record is the gift. It is brought in by
+  standing within 64 blocks of the receiving court, within three times the envoy's own days on the road.
+- **At most three envoys** on the roads at once, one for a pair of houses.
+
+## The Prism Choir's fork, stone, Discord and wash (#3199, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Mended Fork is a Cracked Tuning Fork and four Prismium ingots, on the stump for now.** The plan names
+  CelesTech's assembler; that mod's recipe format is not on this machine, so the stump recipe stands in. The ledger's
+  older recipe (with the Occultor's Iris and a starlit crystal) gives way to the plan's two ingredients.
+- **The tuning stone stands on the Long Noon hall's dais** where the chiselled quartz stood, and the beacon over it
+  is gone: the Choir hangs there. A world whose hall is already built keeps its old dais until the hall is rebuilt.
+- **Called by the fork, the Belfry's floor is what the stone stands on,** whatever is built round it, and the Choir
+  hangs 4 over the stone's top.
+- **The stone rests by counting its own looks,** one every 100 ticks, seven of them: 600 to 700 ticks, not 600 flat.
+  A block can queue one scheduled tick, and the stone is already looking for its Choir while a fork is lodged.
+- **A lodged fork is never lost.** If the stone finds no Choir within 64 blocks (it was removed some other way), it
+  gives the fork back as a reset does.
+- **A placed block keeps its own look and is clouded with white breath;** it stops one beam and shatters, or goes
+  after 100 ticks. Shattering breaks it and drops it, as the Archon's room and Nullium do, so the shield costs time
+  and no blocks. Swapping it for a clouded block would lose what was placed.
+- **Discord is one body with three pools.** The split heart keeps one bar; its health is the three shards' together.
+  A blow lands on a lit shard if one is lit (the one with most left), else on the shard nearest whoever struck; what
+  it has past that shard's last is lost. Three separate bodies would need three models and targets; this keeps the
+  rule (light a shard, then hit it) with what is drawn now.
+- **The glaze is fight state, not a block state.** The rim mirrors' tints (rose, mint, sky, repeating) are kept by
+  the fight and drawn as tinted light on the panes, so the mirror's sixteen-bearing blockstate does not grow fourfold.
+- **Split, a returned Lighthouse beam lights its shard instead of taking the heart's 1%.** The pane is still pushed a
+  step off home and the heart still reels.
+- **The Flare's wash peaks at 92% white,** never opaque, so a tell's shape still shows through it; the server picks
+  who is washed and tells only them. A tinted lens as its answer is not built.
+
+
+## The spread find (#3324, agent defaults, 2026-12-13)
+
+- **Rolled for the place, not the player.** A spread's loot is one roll seeded by its position, so everyone sees the same things; each player takes their own copy. Luck and per-player loot modifiers (Rummaging, Jackpot) therefore don't touch a spread. Default kept because the brief asks for "rolled once per place".
+- **Replaces the barrel, never adds to it.** In the three landmarks that got a spread (inkmaker's bench, workshop ruin, cold camp) it took the barrel's place with the same table, so no landmark gives more than before.
+- **Sent as a block-entity data packet to one player**, not a new payload: the same way the cauldron's fogged map goes player by player (`alchemy/CauldronFog`).
+- **No fall, no rubble.** A spread stays when its table is broken and drops nothing of its own; sneaking breaks it as any find.
+
+## The Meridian Keepers' layers (#734, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Layers on the tagged mobs, not our own entities.** The plan's route (b) swaps `WindKeeperEntity extends Breeze`
+  and three more into the trial spawners' `spawn_data`; that is an edit to Integrated Aether's summit structure, whose
+  jar is not on the build machine, and `MeridianKeeperEntity extends AbstractValkyrie` needs the Aether's jar to
+  compile. So each fight is a `LayerFight` (`boss/aether/`) laid over the mob the spawner makes, found by its tag
+  (`integrated_aether.keeper_of_*`); Frontier names no Aether class. The spawner's eject, the mod's no-friendly-fire
+  rule and its advancements are untouched.
+- **The waking is split in code, not in the structure.** A Keeper is dormant in its cell (still, unhurt, no boss bar)
+  until its act is open and no other Keeper is awake in the hall: Winds, then Tides (Act 6); Suns, then the Meridian
+  (Act 7, once `boss/warden` is set). They wake one at a time when a player is in the hall. The jar still opens all
+  four cells when the three Hours are set; "each Hour opens its own cell" stays a structure edit for whoever has the
+  jar, and is no longer needed for the split Ian asked for.
+- **Sizes are the `scale` attribute** (Winds 2.0, Tides 1.8, Suns 2.0, the Meridian 1.6), so hitboxes grow with the
+  models and no renderer is replaced. The kit parts (hour ring, lantern, dial, meridian ring) are art owed.
+- **The hall is measured from where the Keeper leaves its cell** (27 × 27 about that spot), since the summit piece
+  cannot be read here. What a fight builds is placed only in open air and taken back at its end: Winds' perches
+  (waxed cut copper, 10 blocks out at 8, 16 and 24) and aercloud patches; Tides' water, one block deep, and four
+  prismarine plinths. **The tide is one block deep throughout** (the plan floods two and three deep).
+- **An updraft carries you** (the fight steers the rider to the perch for up to 50 ticks) instead of one launch, so
+  the landing does not depend on the dome's shape. Falls in the Winds fight are capped at 20% of health.
+- **Winds and Suns have vanilla's brain off** (`NoAI`), so no wind charge or small fireball of vanilla's is ever
+  thrown (#2065); the layer seats and hovers them. **Tides keeps its brain without its bow** (and without the cut
+  Neptune armour): it walks and strikes in melee, so a shove, a lift and the water act on it, and its arrows are the
+  fight's own. Its two phase-two bogged also come without bows. **The Meridian keeps the Aether's brain**; it is off
+  only while she darts a lane.
+- **The Suns' dazzle is Blindness for 40 ticks and the Meridian's false night is the Darkness effect**, until the
+  dazzle overlay and the dome's pane swaps (`DomeLight`) are drawn. The Suns hovers 2.5 blocks up, in reach, and
+  rises to 9 for a Glare.
+- **A snuffed ambrosium torch is removed** (spent), not swapped for a snuffed twin: Exile Compat's `Snuffed` is not
+  reachable from Frontier. The Hours' pools are the hall's `create:depot` blocks.
+- **Dissonant's wraiths are not mobs:** the Meridian's phase three dims one bearer's held torch every 200 ticks on a
+  40-tick flicker. The Dissonant modifiers (Windward, Undertow, Glare, Lampbearer) are owed in Exile Tinkers.
+- **The reward** (a gem a player and 3-5 coins) drops from the layer at the Keeper's death
+  (`exile_frontier:entities/keeper_reward`), not from the spawner's eject table, which is the jar's.
+- **The name and the clock (the plan's open questions 2 and 3): kept.** "Keeper of ..." stays: the jar's tags,
+  advancements and lang use it, and the Foundry Keeper is a different act and place. The stopped clock stays: the
+  Keepers never lock time, which is the Escapement's alone. Both are Ian's to overrule.

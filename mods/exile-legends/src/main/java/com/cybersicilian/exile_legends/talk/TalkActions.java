@@ -218,6 +218,7 @@ public final class TalkActions {
         // Word of dear grain in a town near comes next (#2241): it is what folk talk of when the stores are thin.
         // An undertaking the town has word of comes first (#1660): its hook, told once, with its patron's court pinned.
         Optional<Component> rumour = com.cybersicilian.exile_legends.story.Undertakings.rumour(c.player(), at)
+                .or(() -> com.cybersicilian.exile_legends.story.Undertakings.named(c.player()))   // the name their deeds earned (#1716)
                 .or(() -> RealmRumours.tell(c.player(), at, teller))
                 .or(() -> SeasonTalk.dearGrain(SettlementData.get(c.server()), c.found().town(), DailyTick.goods))
                 .or(() -> (teller & 1) == 0 ? RealmLore.talk(c.player(), at).or(() -> RealmRumours.story(c.player(), at, teller))

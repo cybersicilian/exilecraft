@@ -50,8 +50,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * phase (the lamps light over 60 ticks, then run down in 500, 420 and 360 ticks all told, the last five always a
  * second apiece); his attacks, the pods' vents, the room's rules and Dissonant's Over Again ({@link ArchonAttacks}).
  * In the Cold Room ({@link ColdRoom}) he knows its centre, lanes and pods ({@link #setRoom}); called anywhere else (an
- * operator's summon) the spot he woke on stands for the plinth, and the vents run without pods. Still to come (#3112):
- * the Seal Arc, the Spent Iterations and per-limb health in a pattern.
+ * operator's summon) the spot he woke on stands for the plinth, and the vents run without pods. The rest of slice 2
+ * (#3112): the step back into phase 2 (60 ticks nothing lands on him while he walks to the plinth, the wings open
+ * and the wall pods light with the sleepers' names), the Seal Arc ({@link ArchonSeals}), the Spent Iterations
+ * ({@link SpentIterationEntity}), per-limb health in a pattern, the synced lanes ({@link #ventMask}) and his two
+ * sizes: 1.75 by 4.0 in the shell, 1.0 by 2.75 out of it.
  */
 public class ArchonEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/archon";
@@ -64,6 +67,15 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
             SynchedEntityData.defineId(ArchonEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> SHELLED =
             SynchedEntityData.defineId(ArchonEntity.class, EntityDataSerializers.BOOLEAN);
+    /** The shell's glass wings stand open (from phase 2). */
+    private static final EntityDataAccessor<Boolean> WINGS =
+            SynchedEntityData.defineId(ArchonEntity.class, EntityDataSerializers.BOOLEAN);
+    /** The lanes in tell or venting: bit {@code i} for the pod at place {@code i} of the room's clock. */
+    private static final EntityDataAccessor<Integer> VENT_MASK =
+            SynchedEntityData.defineId(ArchonEntity.class, EntityDataSerializers.INT);
+    /** Ticks of the step back into phase 2, and his sizes in and out of the shell (the type's own is 1.2 by 2.75). */
+    static final int STEP_BACK = 60;
+    static final float TYPE_W = 1.2F, TYPE_H = 2.75F, SHELL_W = 1.75F, SHELL_H = 4.0F, BARE_W = 1.0F, BARE_H = 2.75F;
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int countTick;
@@ -71,6 +83,13 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     private boolean lighting;
     private final ArchonPatterns patterns = new ArchonPatterns(this);
     private final ArchonAttacks attacks = new ArchonAttacks(this);
+    private final ArchonSeals seals = new ArchonSeals(this);
+    /** Ticks left of the step back to the plinth. */
+    private int stepBack;
+    /** The wall pods whose panels bear a name (bit {@code i} for place {@code i}): a Spent Iteration walks out of these. */
+    private int named;
+    /** Mirrors {@link #SHELLED} for his size: read while the entity is still being built, before its synced data. */
+    private boolean shellOn = true;
     /** The Cold Room's centre (its floor block under the plinth), when he woke there. */
     private @Nullable BlockPos room;
     /** Where he woke, when not in the Cold Room: it stands for the plinth. */
@@ -80,6 +99,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
 
     public ArchonEntity(EntityType<? extends ArchonEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_12, SEAL);
+        refreshDimensions(); // the shell's box from the start: a new entity takes its type's size without asking
     }
 
     /** The Afterlight's last fight, level 100. */
@@ -108,6 +128,51 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         super.defineSynchedData(builder);
         builder.define(COUNT, ArchonRig.LAMPS);
         builder.define(SHELLED, true);
+        builder.define(WINGS, false);
+        builder.define(VENT_MASK, 0);
+    }
+
+    /** Client and server: the wings stand open (he opened them stepping back into phase 2). */
+    public boolean wingsOpen() {
+        return entityData.get(WINGS);
+    }
+
+    /** Client and server: the lanes in tell or venting, bit {@code i} for the pod at place {@code i}. */
+    public int ventMask() {
+        return entityData.get(VENT_MASK);
+    }
+
+    void ventMask(int mask) {
+        if (mask != ventMask()) entityData.set(VENT_MASK, mask);
+    }
+
+    ArchonSeals seals() {
+        return seals;
+    }
+
+    /** He is walking back to the plinth into phase 2: nothing lands on him and he starts nothing. */
+    boolean steppingBack() {
+        return stepBack > 0;
+    }
+
+    /** Whether the pod at place {@code i} bears a name on its panel (from phase 2). */
+    boolean named(int place) {
+        return (named >> place & 1) != 0;
+    }
+
+    /** His box: the shell's while he wears it, his own once Iteration One has taken it off; a knee still lowers it. */
+    @Override
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        return super.getDefaultDimensions(pose).scale((shellOn ? SHELL_W : BARE_W) / TYPE_W, (shellOn ? SHELL_H : BARE_H) / TYPE_H);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (SHELLED.equals(key)) {
+            shellOn = entityData.get(SHELLED);
+            refreshDimensions();
+        }
     }
 
     /** Client and server: the Count's lamps still lit (15 to 0). */
@@ -189,6 +254,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
         if (untouchable > 0) untouchable--;
+        if (stepBack > 0) walkBack(level);
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= PHASE_2) setPhase(2);
         else if (phase() < 3 && share <= PHASE_3) setPhase(3);
@@ -196,6 +262,23 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         if (!attacks.atHome()) count(level); // the Count rests while he is home
         patterns.tick(level);
         attacks.tick(level);
+        seals.tick(level);
+    }
+
+    /**
+     * The step back into phase 2: he walks to the plinth's lip (set there at the end if something was in his way) and
+     * turns to the door, while the pods light their panels.
+     */
+    private void walkBack(ServerLevel level) {
+        Vec3 home = threshold();
+        if (--stepBack > 0) {
+            if (position().distanceToSqr(home) > 1.0) getNavigation().moveTo(home.x, home.y, home.z, 1.4);
+            else getNavigation().stop();
+            return;
+        }
+        getNavigation().stop();
+        if (position().distanceToSqr(home) > 4.0) teleportTo(home.x, home.y, home.z);
+        level.sendParticles(ArchonRig.fx(ArchonRig.P_RIME), getX(), getY() + 2.0, getZ(), 30, 1.2, 1.0, 1.2, 0.05);
     }
 
     /**
@@ -299,10 +382,26 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
             windup(40, () -> {});
             return;
         }
+        if (to == 2) {
+            // He steps back to the plinth and opens the wings; each wall pod lights its panel with a sleeper's name.
+            stepBack = STEP_BACK;
+            untouchable = STEP_BACK;
+            dropBlows();
+            attacks.pause(STEP_BACK + 20);
+            entityData.set(WINGS, true);
+            // Called outside the Cold Room, or with nobody in the Wake Hall's ledger, every place stands for a named pod.
+            named = room != null ? ColdRoom.namePods(level, room) : 0;
+            if (named == 0) named = (1 << ColdRoom.PLACES) - 1 & ~(1 << ColdRoom.DOOR);
+            BossSound.play(level, position(), ArchonRig.S_WINGS, 3.0F, 1.0F);
+            return;
+        }
         if (to != 3) return;
         // Every pattern shatters without putting anyone back and all hazards end: the group's breather.
         patterns.clear();
         attacks.breather(level, ArchonRig.ITERATION_TICKS);
+        seals.clear();
+        SpentIterationEntity.crumbleAll(level, this); // the Spent Iterations crumble with the shell
+        stepBack = 0;
         untouchable = ArchonRig.ITERATION_TICKS;
         var speed = getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(0.30); // out of the shell he is quicker
@@ -346,8 +445,10 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         patterns.clear();
+        seals.clear();
         if (level() instanceof ServerLevel server) {
             attacks.clear(server);
+            SpentIterationEntity.crumbleAll(server, this);
             BossSound.play(server, position(), ArchonRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -378,6 +479,8 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         tag.putBoolean("Shelled", shelled());
         tag.putBoolean("Lighting", lighting);
         if (room != null) tag.putLong("Room", room.asLong());
+        tag.putBoolean("Wings", wingsOpen());
+        tag.putInt("Named", named);
     }
 
     @Override
@@ -387,6 +490,8 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         if (tag.contains("Shelled")) entityData.set(SHELLED, tag.getBoolean("Shelled"));
         lighting = tag.getBoolean("Lighting");
         room = tag.contains("Room") ? BlockPos.of(tag.getLong("Room")) : null;
+        entityData.set(WINGS, tag.getBoolean("Wings"));
+        named = tag.getInt("Named");
     }
 
     @Override

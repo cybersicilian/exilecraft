@@ -210,6 +210,15 @@ def build():
         r.add(f'wing_hinges_{side}', [box(8.5 if sign == 1 else -9.5, y, z - 1, 1, 2, 3)
                                      for y in (33, 56)],
               'brass', ('rivets',), wing, [9 * sign, 46, 6], cracks='glass')
+    # What a wing leaves on the shell when it cracks off (#3112): its hinges and the two ends of the hinge-side post,
+    # snapped short, with a jag of the cross rails. Beside the wing, not under it, so it stays when the wing hides;
+    # shown only once the wing is broken (BossWear). The right is the left mirrored (a texel off the right pane's
+    # own stagger in Z), so the two share one skin.
+    stub = [box(9, 31, 5.5, 1, 6, 2), box(9, 54, 5.5, 1, 6, 2), box(10, 32, 5.5, 1.5, 1, 2),
+            box(10, 57, 5.5, 1, 1, 2), box(8.5, 33, 5, 1, 2, 3), box(8.5, 56, 5, 1, 2, 3)]
+    r.add('left_wing_stump', stub, 'chrome', ('rivets', 'chipped'), 'shell', [9, 46, 6], rotation=[0, -90, 0])
+    r.add('right_wing_stump', mirrored(stub), 'chrome', ('rivets', 'chipped'), 'shell', [-9, 46, 6],
+          rotation=[0, 90, 0], same='left_wing_stump')
     r.add('count_frame', [box(12, 40, 1, 2, 22, 2), box(-14, 40, 1, 2, 22, 2),
                           box(-14, 62, 1, 28, 2, 2),
                           box(8, 40, 1, 4, 2, 2), box(-12, 40, 1, 4, 2, 2)],

@@ -55,6 +55,30 @@ other container with a loot table becomes a find; any other container placed emp
 and droppers, jukeboxes, crafters, lecterns). Trapped chests stay trapped chests (with loot, Lootr's; empty, a
 fixture).
 
+## Loot laid out: the spread
+
+Phase 2 ([#3324](https://github.com/cybersicilian/exilecraft/issues/3324); written 2026-12-13, not compiled or seen
+in a game). A fifth look, the **spread** (`exile_core:find_spread`), is loot you can see: things lying on a table
+top, a bench or the ground, with no box around them.
+
+- **Rolled once for the place.** Its table is rolled the first time a player's client receives its chunk, seeded by
+  the place and by no player, so everyone sees the same things lying there. (A crate's roll is each player's own.)
+  The roll carries no player, so luck and the per-player loot modifiers (Rummaging's extra finds, Jackpot) don't
+  apply to a spread.
+- **Taken per player.** The find keeps, for each player, which of the things they have taken. Each client is sent
+  only its own list of what is left (a block-entity data packet to that one player, when the chunk reaches them and
+  when they take something), so two players at one table each see what is still theirs.
+- **One thing a click.** No menu: a click takes the thing lying nearest where you aimed, into your hands. The first
+  thing taken counts as a rummage. With nothing of yours left, clicks pass through to the table.
+- **How it lies** (`loot/find/Spread`): nine spots, three by three, each nudged and turned by the block's position,
+  so server and client agree and no two spreads match. More than nine things stack: a spot shows the next thing as
+  the one on top is taken. Flat items lie flat; blocks stand small (`loot/find/client/SpreadRenderer`).
+- **Breaking** is as any find's: sneaking, the breaker's untaken things spill, and the spread is gone for everyone.
+  It has no collision and no rubble. It does not fall when the table under it goes.
+- **Placed by hand** with `Placer.spread(x, y, z, table, rnd)`, which falls back to a crate when there is nothing
+  under the spot to lie on. So far: the inkmaker's bench (Gall Oak Pasture), the workshop ruin's bench, and the cold
+  camp (on the ground by the bed). Each took the place of that landmark's barrel, with the same table.
+
 ## Where it runs
 
 One place covers every mod: the structure rewrite stage (`world/rewrite/StructureRewrites`, a return-value modifier on
@@ -79,9 +103,9 @@ Status (2026-12-11): written, not compiled or seen in a game ([#3322](https://gi
 
 ## Later
 
-- **Loot shown in the world.** Loot laid out on tables and shelves, in item frames and on display stands, rolled once
-  for the place and taken per player; bodies and caches placed by hand in our landmarks. Phase 2:
-  [#3324](https://github.com/cybersicilian/exilecraft/issues/3324).
+- **More loot shown in the world.** The spread (above) is laid by hand in three wayside landmarks so far. Still to
+  come: the structure rewrite turning a loot container that stands next to a table into a spread on it
+  (`PieceView.near`), item frames and display stands, and bodies and caches placed by hand in our landmarks.
 - **Find art.** The finds borrow the crate, hide sack and crock models for now; their own sprites by the style guide:
   [#3323](https://github.com/cybersicilian/exilecraft/issues/3323).
 - **Code-built pieces' chests** (`StructurePiece.createChest`: vanilla's Nether fortress, any mod's piece that calls

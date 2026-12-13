@@ -63,6 +63,10 @@
     {
       "id": "exile_tinkers:slider_stone",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:gloamroot",
+      "required": false
     }
   ]
 }

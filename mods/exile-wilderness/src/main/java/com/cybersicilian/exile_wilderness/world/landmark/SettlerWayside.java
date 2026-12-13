@@ -83,8 +83,7 @@ final class SettlerWayside {
             pl.set(5, 0, -3, Blocks.MOSSY_COBBLESTONE_WALL.defaultBlockState());
             pl.footing(5, 0, -3, Blocks.COBBLESTONE.defaultBlockState(), 3);
         }
-        pl.loot(-4, 0, 1, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), CAMP_LOOT,
-                RandomSource.create(piece.seed));
+        pl.spread(-4, 0, 1, CAMP_LOOT, RandomSource.create(piece.seed));   // a camper's things, left on the ground by the bed (#3324)
         Ruin.weather(pl, rnd, -5, -1, -4, 5, 3, 4, 0.03f, 0.05f, (x, z) -> x <= -3 && Math.abs(z) <= 2);
     }
 

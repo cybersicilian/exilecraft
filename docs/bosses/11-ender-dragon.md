@@ -1,7 +1,9 @@
 # The Ender Dragon
 
 **Rung / act / level band:** rung 8 / Act 8 / levels 65-75 (the dragon is level 72). **Fight:** 4 minutes, 2 phases
-(a third in Dissonant). **Status:** new (a rework of the vanilla Ender Dragon, on YUNG's Better End Island; #2295).
+(a third in Dissonant). **Status:** built 2026-12-13 as a layer on vanilla's dragon (#2295; not compiled, not played): `boss/dragon/` on
+`boss/layer/LayerFight`, DESIGN-CALLS "The Dragon's layer". Where this plan says `SealDragonFight`, read `DragonSeal`;
+the harness, the Seal's sky, the chains' renderer, the winch model and the bespoke sounds are art owed.
 **Signature verb:** haul it out of the sky: harpoon the dragon from the artificers' Seal winches and crank it down
 together, because it only takes full damage pinned to the ground.
 

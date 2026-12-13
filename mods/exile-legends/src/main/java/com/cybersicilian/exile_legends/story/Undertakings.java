@@ -144,6 +144,7 @@ public final class Undertakings {
         List<Reader> readers = new ArrayList<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             UUID c = Characters.id(p);
+            wed(data, now, c);
             readers.add(new Reader(c, data.sheet(c).ties(), data.memory(c)));
         }
         Map<Integer, Integer> parties = parties(server, now);
@@ -718,20 +719,22 @@ public final class Undertakings {
     private static void ended(MinecraftServer server, StoryWorld w, StoryData data, Questline q, StoryRun run,
                               Ending ending, List<ServerPlayer> awake) {
         List<Epithet.Rule> table = EpithetTable.INSTANCE.rules();
+        Map<UUID, List<Bond>> before = new HashMap<>();
         for (UUID c : run.members()) {
             StoryData.Sheet sheet = data.sheet(c);
+            before.put(c, sheet.ties());
             Bonds.Result after = Bonds.after(c, sheet.ties(), q.id(), ending, w);
             Renown renown = sheet.renown().after(after.deeds(), table);
             List<Circle.Done> done = after.deeds().stream().map(d -> new Circle.Done(d, w.turn())).toList();
             data.sheet(c, s -> s.ties(after.ties()).renown(renown).did(done));
-            if (!renown.epithet().equals(sheet.renown().epithet())) {
-                renown.epithet().ifPresent(e -> LedgerNotes.add(server, c, StoryText.BASE + "note.epithet",
-                        List.of(Component.translatable(e.key()))));
-            }
+            named(server, c, sheet.renown(), renown);
             LedgerNotes.add(server, c, StoryText.BASE + "note.ended", List.of(StoryText.title(q), StoryText.road(ending)));
         }
         Optional<HouseId> keeper = awake.stream().map(RealmOrders::playerHouse).flatMap(Optional::stream).findFirst();
-        send(server, data, ending.deeds(), w, keeper);
+        // What the ties made of it goes too: an oath broken is a deed of its own (Bonds.Result).
+        List<Deed> all = run.members().stream().findFirst()
+                .map(c -> Bonds.after(c, before.get(c), q.id(), ending, w).deeds()).orElse(ending.deeds());
+        send(server, data, all, w, keeper);
         reward(server, w, data, run, ending.rewards(), awake);
         if (StoryEvents.is(q)) {   // an event's road done: its diary closes it, and the Chronicle keeps to questlines
             StoryEvents.roadDone(server, w, data, q, run);
@@ -742,6 +745,53 @@ public final class Undertakings {
         ChronicleData.record(first.serverLevel(), "story.ended", first.blockPosition(),
                 Map.of("who", who, "patron", StoryText.patron(server, q)),
                 awake.stream().map(ServerPlayer::getUUID).toList(), true);
+    }
+
+    /** A name earned (#1716): the Journal says so, and the Chronicle where the character is awake to be seen. */
+    private static void named(MinecraftServer server, UUID c, Renown was, Renown now) {
+        if (now.epithet().isEmpty() || now.epithet().equals(was.epithet())) return;
+        Epithet e = now.epithet().get();
+        LedgerNotes.add(server, c, StoryText.BASE + "note.epithet", List.of(Component.translatable(e.key())));
+        ServerPlayer p = Characters.awake(server, c);
+        if (p == null) return;
+        String word = e.key().substring(e.key().lastIndexOf('.') + 1);
+        ChronicleData.record(p.serverLevel(), "story.epithet", p.blockPosition(), Map.of("who", Characters.name(p),
+                "name", "the " + Character.toUpperCase(word.charAt(0)) + word.substring(1)), List.of(p.getUUID()), true);
+    }
+
+    /** Days on which a character has been told their name already, so a town says it once a day. */
+    private static final Map<UUID, Long> NAMED = new HashMap<>();
+
+    /** What townsfolk say of a character who has a name (#1716): the name, once a day. */
+    public static Optional<Component> named(ServerPlayer player) {
+        UUID me = Characters.id(player);
+        Optional<Epithet> e = StoryData.get(player.server).sheet(me).renown().epithet();
+        long day = WorldCalendar.today(player.server);
+        if (e.isEmpty() || NAMED.getOrDefault(me, Long.MIN_VALUE) >= day) return Optional.empty();
+        NAMED.put(me, day);
+        return Optional.of(Component.translatable(StoryText.BASE + "rumour.named", Characters.name(player),
+                Component.translatable(e.get().key())));
+    }
+
+    /**
+     * A character seated in a house of the ledger is tied to whom they wed there (#1716): the couple's tie is the
+     * player's end of a family's marriage, and {@link Bonds#after} leaves it be until a deed wrongs them.
+     */
+    private static void wed(StoryData data, StoryWorld w, UUID character) {
+        String me = character.toString();
+        for (com.cybersicilian.exile.rules.realm.model.Seat seat : w.s.seats()) {
+            if (!seat.character().equals(me)) continue;
+            Optional<PersonId> spouse = w.person(seat.person()).flatMap(x -> x.spouse()).filter(x -> w.alive(x));
+            if (spouse.isEmpty()) continue;
+            data.sheet(character, sheet -> {
+                if (Bonds.with(sheet.ties(), spouse.get()).filter(b -> b.kind() == Bond.Kind.COUPLE).isPresent()) return sheet;
+                List<Bond> ties = new ArrayList<>(sheet.ties());
+                ties.removeIf(b -> b.other().equals(spouse.get()));
+                ties.add(new Bond(character, spouse.get(), Bond.Kind.COUPLE, "marriage", "wed", w.turn()));
+                ties.sort(java.util.Comparator.comparingInt(b -> b.other().v()));
+                return sheet.ties(ties);
+            });
+        }
     }
 
     /** Deeds done in play, to the simulation: each under an id of its own, so none counts twice. */
@@ -761,10 +811,7 @@ public final class Undertakings {
         Renown renown = sheet.renown().after(after.deeds(), EpithetTable.INSTANCE.rules());
         List<Circle.Done> done = after.deeds().stream().map(d -> new Circle.Done(d, w.turn())).toList();
         data.sheet(c, s -> s.ties(after.ties()).renown(renown).did(done));
-        if (!renown.epithet().equals(sheet.renown().epithet())) {
-            renown.epithet().ifPresent(e -> LedgerNotes.add(server, c, StoryText.BASE + "note.epithet",
-                    List.of(Component.translatable(e.key()))));
-        }
+        named(server, c, sheet.renown(), renown);
         send(server, data, after.deeds(), w, RealmOrders.playerHouse(p));
     }
 

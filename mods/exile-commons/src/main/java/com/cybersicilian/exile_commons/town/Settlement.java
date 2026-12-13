@@ -405,7 +405,7 @@ public final class Settlement {
     }
 
     private void updateNeeds(CommodityRegistry goods, double fed, int variety, double mealShare) {
-        double foodScore = fed * 60 + Math.min(variety, 4) / 4.0 * 25 + mealShare * 15;
+        double foodScore = foodScore(fed, variety, mealShare);
         double toolsDays = goods.get("tools").map(this::daysOfStock).orElse(Double.POSITIVE_INFINITY);
         boolean lent = RoomVerbs.lendsTools(this);   // a tool shed lends its rack's tools (#3198)
         double community = Needs.clamp(this.community + RoomVerbs.community(this));   // rest, music, worship (#3198)
@@ -424,7 +424,16 @@ public final class Settlement {
         }
     }
 
-    private static double smooth(double old, double now) {
+    /**
+     * The food need's score for a day: how fed, how varied (up to four foods), how much of it was cooked meals. The
+     * rules crate's {@code econ::town::food_score} is its twin (#2324); both read {@code economy/town.txt}.
+     */
+    public static double foodScore(double fed, int variety, double mealShare) {
+        return fed * 60 + Math.min(variety, 4) / 4.0 * 25 + mealShare * 15;
+    }
+
+    /** A day's need settles halfway from yesterday's toward today's score (twin: {@code econ::town::smooth}). */
+    public static double smooth(double old, double now) {
         return Needs.clamp(old * 0.5 + now * 0.5);
     }
 
@@ -527,7 +536,12 @@ public final class Settlement {
      * a lost raid's fear and a won one's confidence both wear off in about two weeks (#2937).
      */
     public void settleSafety() {
-        safety = safety > SAFETY_BASE ? Math.max(SAFETY_BASE, safety - SAFETY_SETTLE) : Math.min(SAFETY_BASE, safety + SAFETY_SETTLE);
+        safety = settled(safety);
+    }
+
+    /** A safety figure after a day's settling toward {@link #SAFETY_BASE} (twin: {@code econ::town::settle_safety}). */
+    public static double settled(double safety) {
+        return safety > SAFETY_BASE ? Math.max(SAFETY_BASE, safety - SAFETY_SETTLE) : Math.min(SAFETY_BASE, safety + SAFETY_SETTLE);
     }
 
     /** A townsperson died on the town's ground: the town feels less safe ({@link #SAFETY_PER_DEATH}, #2937). */

@@ -111,7 +111,11 @@ public final class ArchonRig {
             S_WAKE = "boss.archon.wake", S_DEATH = "boss.archon.death", S_COUNT_LIGHT = "boss.archon.count_light",
             S_FORK_HUM = "boss.archon.fork_hum", S_STROKE = "boss.archon.stroke", S_RING = "boss.archon.ring",
             S_STAR_FALL = "boss.archon.star_fall", S_STAR_IMPACT = "boss.archon.star_impact",
-            S_LONG_STEP = "boss.archon.long_step", S_WINCH = "boss.archon.cradle_winch";
+            S_LONG_STEP = "boss.archon.long_step", S_WINCH = "boss.archon.cradle_winch",
+            S_SEAL_DRAW = "boss.archon.seal_draw", S_SEAL_RISE = "boss.archon.seal_rise",
+            S_PATTERN_BREAK = "boss.archon.pattern_break", S_WINGS = "boss.archon.wings",
+            S_SPENT_STEP = "mob.spent_iteration.step", S_SPENT_HUG = "mob.spent_iteration.hug",
+            S_SPENT_CRUMBLE = "mob.spent_iteration.crumble";
 
     // ---- particles (boss_particles/archon.json) ----
 
