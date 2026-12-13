@@ -723,9 +723,15 @@ wired in.
    piece, one question a claim; `JevClaimsTest`), `AiSetup.forPlayer` puts one character's dialogue tags on a sheet,
    and the writer fills `Fleshing.Writer` (`ai/WrittenFacts`, from `RealmLore.flesh`): a site story's, a minor
    figure's and an heirloom epithet's sentence goes out as a sheet of its template and what each slot stands for, and
-   stops being asked for once the service is off, out of budget or twenty minutes in (`WrittenFactsTest`). Left: the
-   Claude adapter on `anthropic-java` (the Kotlin, OkHttp and Jackson check needs the pack's jars), questline text
-   through the service, and the live run with both keys.
+   stops being asked for once the service is off, out of budget or twenty minutes in (`WrittenFactsTest`). Questline
+   hooks go through the service too (#3466, 2026-12-13; the pure half run under `javac` and JUnit, Legends' wiring not
+   compiled): `ai/WrittenQuestlines` makes a sheet of the hook's rendered template, its cast by the ledger's names,
+   the patron's court and the wrong that started it with its calendar date, in the telling's mood; a text that passes
+   the check is kept in the story ledger (`StoryData`, beside the template it was written from) and `StoryText.hook`
+   tells it in the template's place. `StoryWriting` asks, one hook at a time, after each season's pass and once a
+   minute for any still unwritten, the home region's first (the patron's distance from spawn). A recast or renamed
+   hook tells its template until it is written anew (`WrittenQuestlinesTest`). Stage lines stay templates: an
+   objective's line is what the player must do, so it is not rewritten. Left: the live run with both keys.
 3. **Fleshing out the world**: figures' inner lives, site stories, minor figures as story facts, artifact epithets.
    Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658),
    rules and play wiring landed 2026-12-03 (§ Fleshing out the world, Built); a fresh world's check is left

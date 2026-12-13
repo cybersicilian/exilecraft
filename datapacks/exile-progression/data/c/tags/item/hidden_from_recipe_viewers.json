@@ -16374,6 +16374,10 @@
       "required": false
     },
     {
+      "id": "create_connected:crank_wheel",
+      "required": false
+    },
+    {
       "id": "create_connected:creative_fluid_vessel",
       "required": false
     },
@@ -16451,6 +16455,10 @@
     },
     {
       "id": "create_connected:green_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:large_crank_wheel",
       "required": false
     },
     {
@@ -18174,6 +18182,22 @@
       "required": false
     },
     {
+      "id": "createdeco:cracked_red_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_bricks",
+      "required": false
+    },
+    {
       "id": "createdeco:cyan_shipping_container",
       "required": false
     },
@@ -18247,6 +18271,22 @@
     },
     {
       "id": "createdeco:magenta_shipping_container",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_bricks",
       "required": false
     },
     {

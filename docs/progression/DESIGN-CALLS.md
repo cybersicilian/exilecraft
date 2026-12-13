@@ -15909,6 +15909,15 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   of the Messages API (the request carries the schema, effort and cache control; the reply parses into a `Piece`).
   All of libs/exile-rules compiles under plain `javac`, and the `ai` package's 20 JUnit tests (`ScribeTest`,
   `JevClaimsTest`, `WrittenFactsTest`, `WriterPromptTest`) pass on the console launcher. No Gradle build of Exile Core.
+- **A questline's hook is the writer's; its stage lines are not** (#3466). The hook is how townsfolk tell of the
+  wrong (talk's rumour, the board's card, a site's reading), so it is written prose once the check passes. An
+  objective's line is what the player must do and where, so it stays the template's plain words, which name the
+  target and the place exactly. The hook's sheet is its rendered template (the patron and court filled in), the cast
+  by the ledger's names, the wrong that started it with its date, and the telling's mood as the voice; no teller, so
+  the plain chronicle tells it. The kept text is stored with the questline beside the template it came from, so a
+  recast or renamed hook (or, on a single-player world, another client language) tells its template until it is
+  written anew. The asking runs after each season's pass and once a minute for what is left, the home region's first
+  (patron's court nearest spawn), one call at a time, so the day's budget goes to the hooks a new player meets first.
 
 ## Mob spans come from the places a mob lives; every monster has a role (#2487, 2026-12-13; agent defaults, Ian may overrule)
 
@@ -15936,3 +15945,21 @@ each act it is met (balance.md § Mobs: "a mob is not one tier", levels from the
   adds (the Chaos Guardian's withers, Kaplan's clamps, the Consort's gleamlets, the Harrier's merlins, the
   Leviathan's lice, the Foreman's riggers, spent iterations, Gob's guard, the Trial Guardian's souls). They keep
   their budgets, as the Orrery's planets do, but `apothic_hosts.py` skips them as Apotheosis elite hosts.
+
+## One job twice: crank wheels and weathered red bricks (#3467, 2026-12-13; agent defaults, Ian may overrule)
+
+Found settling the recipe clashes (#2231): two pairs did one job twice (rule 1). Both are cut, not kept as roads,
+because neither second copy has its own verb.
+
+- **One cog crank: G&N Kinetics'.** `create_connected:crank_wheel` and `large_crank_wheel` are cut for
+  `gnkinetics:cog_crank` and `large_cog_crank`. Both are a hand crank that meshes as a cogwheel; the ledger already
+  made G&N's the one when it cut Create Dreams & Desires' (Wave 3). G&N's keeps its hand crank and cogwheel recipe;
+  the andesite-alloy recipe #2231 gave Create Connected's is gone, and so are its Act 1 research unlock, machine XP
+  and Emporium stock. Structures that place a crank wheel get the cog crank.
+- **One set of weathered red bricks: Immersive Weathering's.** `createdeco:mossy_red_*` and `cracked_red_*`
+  (bricks, slab, stairs, wall) are cut for `immersive_weathering:mossy_brick*` and `cracked_brick*`. Both are vanilla
+  bricks gone mossy or cracked; Immersive Weathering's carry the verbs (moss spreads onto bricks and shears take it
+  off, bricks crack beside heat, mortar mends them), Create Deco's are a static palette. The #2231 split (furnace for
+  one, blast furnace for the other; moss block or vine for one, moss carpet for the other) is undone: bricks with moss
+  or vine, and bricks in the furnace, make Immersive Weathering's. Create Deco's other seven colours keep their mossy
+  and cracked bricks, since nothing else makes those.

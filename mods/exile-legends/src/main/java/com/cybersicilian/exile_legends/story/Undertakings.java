@@ -232,7 +232,10 @@ public final class Undertakings {
         List<Questline> now = new ArrayList<>(r.open());
         data.open().stream().filter(StoryEvents::is).forEach(now::add);
         data.passed(now, r.next(), turn);
-        RealmStory.world(server).ifPresent(w -> data.runs().forEach(run -> repin(server, w, data, run)));
+        RealmStory.world(server).ifPresent(w -> {
+            data.runs().forEach(run -> repin(server, w, data, run));
+            StoryWriting.ask(server, w, data);   // the writer writes the new hooks ahead of the players (#3466)
+        });
         ExileLegends.LOG.info("The season's story ({}): {} open, {} opened, {} closed", turn, r.open().size(),
                 r.opened().size(), r.closed().size());
     }
@@ -377,6 +380,7 @@ public final class Undertakings {
             StoryFigures.tend(server, w.get(), data);
             written(server, w.get(), data);
         }
+        if (server.getTickCount() % 1200 == 11) StoryWriting.ask(server, w.get(), data);   // the hooks unwritten (#3466)
     }
 
     /**

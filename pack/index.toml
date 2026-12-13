@@ -386,7 +386,7 @@ hash = "906d56603cbbe6d588cdd9b1032e9a4e1641fd6b57e6a5e856796f08a7c667b3"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "84e51d5da41887eaf4b68f741b2476121c9d17f28336a11cf1eee5fef21b6b37"
+hash = "f0e1e429a118d3f86ed6dcb871cf5955bd33eb862b2a74460467f62b42ca1c3f"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -730,7 +730,7 @@ hash = "4c8abdb9b1be5da22ca17babc1923b12b9ca503f540054d96a36e05c5d45528a"
 
 [[files]]
 file = "config/tide/tide_client.json"
-hash = "032fd1efa948adc57a7e6c13de0b0bad4a0c7539a87e8ef5b5ee9c09ce2aa3df"
+hash = "ee95b41251b41e92bd19f131f11bbe3276a9dcfa41e09c59747aa1cd6aff674f"
 
 [[files]]
 file = "config/tide/tide_server.json"
