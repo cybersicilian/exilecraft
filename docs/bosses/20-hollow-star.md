@@ -1,6 +1,6 @@
 # The Hollow Star
 
-**Rung / act / level band:** rung 10 / Act 10 (the final act), the Dark Realm / boss level 100 (band 85-100, platinum coin).
+**Rung / act / level band:** rung 10 / Act 10 (the final act), the Dark Realm / boss level 100 (band 85-100, diamond beads).
 **Fight:** 12-15 minutes (target 13.5 for four on-band players), 3 phases (4 in Dissonant). **Status:** new.
 **Signature verb:** carry the stars home. Weapons only crack its Nullium shell open. What lowers its bar is the
 group taking the hoarded stars that spill out and carrying them back to the rift against its pull, while the
@@ -314,7 +314,7 @@ No core: it ends the Ledger.
 | **Nullium** (Exile Tinkers head material). Trait **Unmake**: what it breaks is gone. Blocks it mines (up to its tier) break at dirt speed and leave no drop, item or XP. On a weapon, a swing deletes projectiles in its arc. Its one role is deletion, the last Build tool | 4 per player present | 2 per player |
 | **Ray blade** (trophy part: a Tinkers broad blade shaped like one of its rays, Nullium stats, glows blue-white) | 1 per player present | 10% each |
 | Apotheosis gems | One ancient gem per player present, plus one random gem at item level 100 | One random gem per player |
-| Exile Core coins | 40 platinum, split among those present | 20 platinum |
+| Exile Core coins | 40 diamond beads, split among those present | 20 diamond beads |
 | Drawing modifier | Dissonant and Hollow only, one | Dissonant and Hollow only, 25% |
 | The ending | The Ledger's last page (an objective), Pod Log entry 11, the overworld starfield, the twelfth pod opens (Afterlight, #182), the Dark Realm becomes the emptied Realm where the Echoes rise | none |
 

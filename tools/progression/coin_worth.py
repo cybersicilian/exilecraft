@@ -13,7 +13,10 @@ rate merchants pay (Ian, 2026-12-01), except in a block's own drops.
 
 Weight, quality, conditions and other functions are kept. An entry whose count can't be scaled (a binomial, an
 `add`, a conditional set_count) is left as it is and reported. Coin piles' own block tables stay item drops: a pile
-is one kind of coin, and so is a Create Deco coin stack (merged into the piles, #3459). With no PATH it rewrites every loot table in datapacks/exile-progression, our mods' resources
+is one kind of coin, and so is a Create Deco coin stack (merged into the piles, #3459). A boss fight's own reward
+names its beads too (Ian, 2026-12-13: "beads are correct"; there are no gold or platinum coin sizes, #3485): the
+Warden's, the Wither's, the Dragon's and the Keepers' tables in BOSS_REWARDS pay a count of diamond beads, whole, and
+are left alone. With no PATH it rewrites every loot table in datapacks/exile-progression, our mods' resources
 and the structure-loot bases; fixup_datapack.py runs it after every regeneration. --check writes nothing and exits 1
 when an entry is left to convert.
 """
@@ -27,7 +30,12 @@ WORTH = {"exile_commons:garnet_bead": 1, "exile_commons:topaz_bead": 100, "exile
 EMERALDS = {"minecraft:emerald": 100, "minecraft:emerald_block": 900, "minecraft:emerald_ore": 100,
             "minecraft:deepslate_emerald_ore": 100}
 ENTRY = "exile_commons:coins"
-KEEP = ("_bead_pile.json", "_coinstack.json")  # a pile's (or coin stack's) block table drops that pile's own beads
+# A boss's reward is a count of whole beads, named in its own table (Ian, 2026-12-13, #3485): never rolled as a worth,
+# which would pay a Warden's 10 to 16 diamond beads as some odd sum of all four.
+BOSS_REWARDS = tuple("exile_frontier/loot_table/entities/" + n + ".json"
+                     for n in ("warden", "the_wither", "ender_dragon", "keeper_reward"))
+# a pile's (or coin stack's) block table drops that pile's own beads; a boss's reward table names its beads
+KEEP = ("_bead_pile.json", "_coinstack.json") + BOSS_REWARDS
 GLOBS = ["datapacks/exile-progression/data/*/loot_table/**/*.json", "mods/*/src/main/resources/data/*/loot_table/**/*.json",
          "tools/progression/structure_loot_bases/**/*.json", "tools/progression/generators/bosses/structures/**/*.json",
          "tools/progression/generators/magic/boss_pools.json"]
@@ -153,6 +161,23 @@ def paths(args):
     return sorted(p for p in out if not p.endswith(KEEP))
 
 
+def boss_rewards():
+    """What is wrong with the boss reward tables: each must exist and pay at least one bead by name, none by worth."""
+    out = []
+    for suffix in BOSS_REWARDS:
+        found = glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data", suffix))
+        if not found:
+            out.append(f"boss reward table missing: {suffix}")
+        for p in found:
+            text = open(p, encoding="utf-8").read()
+            rel = os.path.relpath(p, ROOT)
+            if '"' + ENTRY + '"' in text:
+                out.append(f"boss reward pays by worth, not in beads: {rel}")
+            if not any('"' + bead + '"' in text for bead in WORTH):
+                out.append(f"boss reward pays no beads: {rel}")
+    return out
+
+
 def main(argv):
     check = "--check" in argv
     files, entries, stuck = 0, 0, []
@@ -173,7 +198,10 @@ def main(argv):
         print(f"left as a coin item (count can't be scaled): {os.path.relpath(p, ROOT)}: {json.dumps(e)}")
     verb = "would convert" if check else "converted"
     print(f"{verb} {entries} coin entries in {files} files")
-    return 1 if check and entries else 0
+    lost = boss_rewards() if check else []
+    for line in lost:
+        print(line)
+    return 1 if check and (entries or lost) else 0
 
 
 if __name__ == "__main__":

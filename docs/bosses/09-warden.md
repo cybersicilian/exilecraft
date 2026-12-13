@@ -274,7 +274,8 @@ cap's rim).
 - **Trophy part:** the Sculk Tine, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill. The
   Tendril Guard was merged into it (#3455).
 - **Gems:** one epic Apotheosis gem (level 52), with a 10% mythic chance.
-- **Coins:** 10-16 gold (sapphire beads' worth, paid through `exile_commons:coins`).
+- **Coins:** 10-16 diamond beads, named in its own table (Ian, 2026-12-13: "beads are correct"; there are no gold
+  or platinum coin sizes, #3485).
 - **Also:** 4-8 echo shards and 1 sculk catalyst (vanilla's). The `boss/warden` world flag and the
   `exile/warden_slain` advancement (the Twilight Forest's Act 6 cross-lock reads it).
 - **Moved, not added:** Deeper and Darker's `warden_heart_from_warden` loot modifier is conditioned to our entity

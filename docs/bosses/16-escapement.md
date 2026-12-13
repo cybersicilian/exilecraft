@@ -286,7 +286,7 @@ and the catch ring's lifts still run inside the seal.
 | **Pallet stone** (Tinkers head and bow-limb material). Trait **Stopwork**: shots loosed and blades thrown while crouching hang where they leave you, up to 3, and all fly at once when you stand. Its one role is to hold a volley and release it together | 6 | 3 |
 | **Anchor head** (trophy part: a pick or hammer head shaped like its anchor, with pallet stone stats) | 1 | 10% |
 | Apotheosis gems | One ancient gem, plus one random gem at item level 90 | One random gem |
-| Exile Core coins | 12 platinum, split among those present | 6 platinum |
+| Exile Core coins | 12 diamond beads, split among those present | 6 diamond beads |
 | Lockspring modifier | Dissonant and Hollow only, one | Dissonant and Hollow only, 25% |
 
 Death sets the world flag `boss/escapement` and calls `Resonance.bossFell`. The bestiary page fills as usual.

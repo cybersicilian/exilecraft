@@ -132,7 +132,9 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
   belongs to an act, opens anything or prices anything as "the act's bead": a payment is a worth, and the beads it
   comes in fall out of how much it is. Loot names money by worth with `exile_commons:coins` (a value in garnets, paid
   as the fewest beads; `tools/progression/coin_worth.py` converts a bead item entry, and regeneration runs it), mob
-  drops split their worth the same way, and fees name one bead for every act. How much a source pays may still grow
+  drops split their worth the same way, and fees name one bead for every act. A boss fight's own reward is the
+  one loot that names its beads (Ian, 2026-12-13: "beads are correct"; there are no gold or platinum coin sizes, #3485):
+  the Warden, Wither, Dragon and Keeper tables pay a count of diamond beads, and `coin_worth.py` leaves them alone. How much a source pays may still grow
   with its danger (a deeper ring's chest, a later boss), never which bead it pays. An emerald in loot pays 100
   garnets (a topaz bead) at every act, what a merchant pays for one.
 - **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint, setting or trade turns materials (mined or cut gems and glass included) into money beads, and none breaks them back. Money enters the world only from loot, mob drops, townsfolk trade and bounties, and leaves through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359). **One exception, Ian's (2026-12-11, #2928):** a kill made with a gilt-oil-coated weapon drops extra coin; nothing else mints.

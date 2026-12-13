@@ -462,7 +462,7 @@ In Hollow the colliers come from phase 1.
 | Trophy | **Kaplan's Beard**, the axe's bearded edge (trophy part) | 25%, or certain if the beard was broken that fight |
 | Relic | **Fellshot** (barrel, built #3133, `RELICS` in `gen_gun_forms.py`): steady fire bites deeper (x1.6 damage and through one target after four shots in two seconds); it kicks harder always. "Cut what holds him." Double damage to a held thing stays Bellwood's Unpinning alone | 35%, as every relic (the relic loot modifier) | 35% |
 | Gems | 1 to 2 perfect Apotheosis gems (`entities/kaplan_gems`, #3133) | 1 to 2 perfect |
-| Coins | Platinum | Platinum |
+| Coins | Diamond beads | Diamond beads |
 
 **He comes back** (Ian, by card). Seven days after a kill the lavafalls run again, the colliers have re-laid the Span
 and relit the colossi's clamps, and he kneels again. The throne stays fallen after the first kill, and he kneels before

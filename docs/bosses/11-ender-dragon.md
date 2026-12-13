@@ -309,7 +309,7 @@ also makes the curtain solid until the fight ends.
 | **The Perch Crystal** (the trophy ladder's focus crystal, #2984; the Seal Plumb was merged into it, #3455) | one | none |
 | Dragon egg (vanilla trophy) | one | none (vanilla) |
 | Apotheosis gems (level 72) | one mythic per player | one epic per player; 25% mythic |
-| Coins (`exile_commons:coins`, a diamond bead is one platinum) | 6 platinum per player | 2 platinum per player |
+| Coins (diamond beads, named in its own table; Ian, 2026-12-13: "beads are correct", #3485) | 6 diamond beads per player | 2 diamond beads per player |
 | Anchorline (Dissonant only) | one | one |
 
 **Dragon membrane's trait: Wingbeat.** While gliding, jump once to beat: up 6 blocks and 2 forward; regained on

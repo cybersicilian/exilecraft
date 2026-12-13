@@ -241,7 +241,7 @@ quarry for one sortie. Same tells, marked red.
 | The three engines' Tinkers materials (carbide teeth, nethersteel plate, chiavellite) | Half of each engine's first-kill count | A third of each engine's repeat count |
 | Trophy part: **the coupling ring**, a Tinkers shield frame with its own model | One | Never |
 | Apotheosis gem at the boss's level (mythic-eligible) | One per player, epic or better | One, rolled |
-| Exile Core coins | 3 platinum per player | 1 platinum |
+| Exile Core coins | 3 diamond beads per player | 1 diamond bead |
 | Concord modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
 No core (the three engines' cores already go into the Stellar Cannon's frame), no finished gear and no new material:

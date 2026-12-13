@@ -306,7 +306,7 @@ the vanilla Wither never spawns in this pack anyway; ours drops from `exile_fron
 - **Trophy part: the Starheart**, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill. The
   Tithe Jaw was merged into it (#3455).
 - **Gems:** one mythic Apotheosis gem (mythic starts at 55), repeat kills at 25%.
-- **Coins:** 8-12 gold (sapphire beads' worth, paid through `exile_commons:coins`).
+- **Coins:** 8-12 diamond beads, named in its own table (Ian, 2026-12-13: "beads are correct", #3485).
 - **Wither roses:** 4-8, the only source (Create: Ultimate Factory's recipe is cut for this).
 - Sets the `boss/wither` progression flag and calls `Resonance.bossFell`. Recurrence runs drop nothing.
 

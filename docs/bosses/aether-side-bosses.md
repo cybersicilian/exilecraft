@@ -59,11 +59,11 @@ So each plan only says what is its own.
   testable. New Keeper entities live in Exile Frontier (`boss/aether/`) and use FrontierBoss. Both routes use the
   README's primitives (Telegraph and GroundMarks, AttackDirector, FightBlocks, HollowCounter).
 - **Drops** keep each dungeon's key and reward chest (zanite at Act 5, enchanted gravitite at 6, ambrosium blocks at
-  7, plus gold coins). Each fight adds one Apotheosis gem per player (epic below level 55, mythic from 55) and a
+  7, plus sapphire beads). Each fight adds one Apotheosis gem per player (epic below level 55, mythic from 55) and a
   Dissonant modifier. No new Tinkers materials: the act's materials already have their roles.
   **Gems landed (#739):** the three dungeon bosses roll `exile_core:boss_shares/aether_gem_{normal,flawless}` per
   player through Exile Core's boss shares (`data/aether/exile/boss_shares/`); the Keepers' eject tables carry the gem
-  and 3-5 gold coins. Purities and the shared Keeper table: DESIGN-CALLS bosses 10.
+  and 3-5 diamond beads. Purities and the shared Keeper table: DESIGN-CALLS bosses 10.
 
 ## Verb check
 
@@ -221,7 +221,7 @@ None. The room is the add.
 
 ### Drops
 
-- **Kept:** the Bronze Key (opens the treasure chest: zanite 4-8, gold coins, golden amber) and 7-9 carved stone.
+- **Kept:** the Bronze Key (opens the treasure chest: zanite 4-8, sapphire beads, golden amber) and 7-9 carved stone.
 - **Changed:** `minecraft:arrow` leaves the bronze reward table (cut gear).
 - **Added:** the trophy part **Slider's Seam**, a Tinkers sledge hammer head shaped like the seam, with zanite stats.
   One epic Apotheosis gem per player (level 40). First kill sets `aether:exile/slider_slain` for the bestiary.
@@ -398,7 +398,7 @@ None in Standard. Her valkyries are the dungeon's (the jar's spawners); their me
 
 ### Drops
 
-- **Kept:** the Silver Key (the silver reward chest: enchanted gravitite 2-4, gold coins, golden amber, zanite).
+- **Kept:** the Silver Key (the silver reward chest: enchanted gravitite 2-4, sapphire beads, golden amber, zanite).
 - **Added:** the trophy part **Queen's Lance-tip**, a Tinkers sword blade drawn from the lance, with gravitite stats.
   One epic Apotheosis gem per player (level 50). First kill sets `aether:exile/queen_slain`.
 
@@ -571,7 +571,7 @@ and burn; they die to anything. In the Last Cold, none spawn.
 
 ### Drops
 
-- **Kept:** the Gold Key (the gold reward chest: ambrosium blocks 2-4, enchanted gravitite, healing stone, gold coins).
+- **Kept:** the Gold Key (the gold reward chest: ambrosium blocks 2-4, enchanted gravitite, healing stone, sapphire beads).
 - **Added:** the trophy part **Corona**, a Tinkers shield plate drawn as its corona, with gravitite stats. One mythic
   Apotheosis gem per player (level 60). First kill sets `aether:exile/sun_spirit_slain`.
 
@@ -648,8 +648,8 @@ a plan says `WindKeeperEntity`, `TideKeeperEntity`, `SunKeeperEntity` or `Meridi
   keeps the tag `integrated_aether.keeper_of_*`, so Integrated Aether's no-friendly-fire rule and its advancements
   still work.
 - **Drops (all four).** The trial spawner's eject stays (one per player present, vanilla's trial rule): 1-2 Victory
-  Medals for Winds, Tides and Suns; the Meridian Key for the Meridian. Add one Apotheosis gem per player and 3-5 gold
-  coins to each eject table. No trophy parts: the Hours and the key are the trophies.
+  Medals for Winds, Tides and Suns; the Meridian Key for the Meridian. Add one Apotheosis gem per player and 3-5 diamond
+  beads to each eject table (named in the table; Ian, 2026-12-13: "beads are correct", #3485). No trophy parts: the Hours and the key are the trophies.
 - **Name.** "Keeper" is also the rung-4 Foundry Keeper. See the open question after the Meridian.
 
 ### The Keeper of Winds

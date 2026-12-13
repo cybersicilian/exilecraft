@@ -245,7 +245,7 @@ the bait.
 | Carbide teeth: tungsten's form (DESIGN-CALLS C8, drill carbide folded into tungsten) | 10 to 14 | 4 to 6 |
 | Trophy part: **Sapper's jaw**, a three-pronged pickaxe head cut from its maw, with its own model | One | Never |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
-| Exile Core coins | 2 platinum per player | 1 platinum |
+| Exile Core coins | 2 diamond beads per player | 1 diamond bead |
 | Overreach modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
 No finished gear. The feed chute takes a new gorging cask for a repeat.

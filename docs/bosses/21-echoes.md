@@ -41,7 +41,7 @@ the finale: drifting rubble, Nullium unmaking placed blocks after 100 ticks, win
 shards drift 150 to 250 blocks from the old arena's centre, each with a well of pale light at its middle.
 
 **Summon.** A **Starwatch chart**, sold by the Astronomer once `boss/hollow_star` is set (one kind per Echo, 5
-platinum each): the Starwatch's record of where that star was rung from. Use it standing in the matching well. The
+diamond beads each): the Starwatch's record of where that star was rung from. Use it standing in the matching well. The
 chart unrolls, the well rings for 60 ticks, and the Echo rises out of it over 100 ticks, untargetable. Its first
 attack waits 40 ticks after it stands. The chart is spent only on a kill; a reset returns it (the Prism Choir's
 fork rule). One Echo fight at a time per shard.
@@ -428,7 +428,7 @@ Exile Core's Adrenaline (its burst dodge through attacks) is on in Dissonant and
 | **Echo glass** (see Open questions) | 3, the Starforge's fuel: one transfer costs one | 2 |
 | **Echo focus** (trophy, Magic): your echo casts the same spell again a beat later | To each Magic-main player present, by the trophy rule | 10% |
 | Apotheosis gems | One ancient gem, plus one random gem at item level 100 | One random gem at item level 100 |
-| Exile Core coins | 15 platinum, split among those present | 8 platinum |
+| Exile Core coins | 15 diamond beads, split among those present | 8 diamond beads |
 | Dissonant modifier (that Echo's own) | Dissonant and Hollow only, one | 25% |
 
 Death sets `boss/echo_fall`, `boss/echo_chord` or `boss/echo_voice`, calls `Resonance.bossFell`, and adds the star
@@ -505,7 +505,7 @@ the sound off.
     well for 40 ticks carries a player back to the Landing. The Star Tomb's chamber chest holds a Starwatch chart
     page (a written book of two pages).
   - **Drops** (`loot_table/entities/remembered_fall.json`, `broken_chord.json`, `first_voice.json`): Echo glass 3
-    then 2, two gems then one, 15 then 8 platinum, and in Dissonant that Echo's crystal (one, then 25%). No Echo
+    then 2, two gems then one, 15 then 8 diamond beads, and in Dissonant that Echo's crystal (one, then 25%). No Echo
     Core: the Archon's plate makes the Starforge. Exile Tinkers' trophy tables now key to these tables.
   - **The three Dissonant modifiers** (Exile Tinkers, a chestplate's crystal each): `AfterimageModifier`,
     `CloseOrderModifier`, `ThrownVoiceModifier`, as the Resonance modes above describe them.

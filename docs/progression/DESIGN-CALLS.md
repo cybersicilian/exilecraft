@@ -15310,7 +15310,9 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **The fifth harness is the Seal Harness** (`exile_frontier:seal_harness`): a Seal Shard, 2 dragon membrane, 3
   leather and 2 enderite ingots. Used once, it is spent and opens one accessory slot for that character for good
   (the pool still stops at six); a second is refused. The Keeper's Crucible's fourth harness is not built.
-- **Boss coins are paid by worth**, through `exile_commons:coins`, not as diamond beads: a plan's "gold" is a
+- **Overruled by Ian, 2026-12-13 (#3485): boss rewards pay in beads, and there are no gold or platinum coin
+  sizes; see "Ian's overrules of 2026-12-13: bosses and their drops".** The default was: boss coins are paid by
+  worth, through `exile_commons:coins`, not as diamond beads: a plan's "gold" is a
   sapphire bead (10,000) and its "platinum" a diamond bead (1,000,000). Warden 10-16 gold, Wither 8-12 gold, Dragon
   6 platinum a fighter on the first kill and 2 after; the Keepers' shared chest 3-5 gold.
 - **The Crane Foreman drops nethersteel** (`createbigcannons:nethersteel_ingot`), as its plan and C8 say; the
@@ -16204,3 +16206,16 @@ ground): neither is needed.
 - **A latitude block with no weight is a tint,** not the old 0.75 (`RingInstaller.latitude`).
 - Not compiled, not seen on a map; docs/globe.md § Climate by latitude has the per-ring table and what to look for.
 
+## Ian's overrules of 2026-12-13: bosses and their drops (section A, tracked on #3485)
+
+Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an agent default taken earlier that day; the older entries are marked where they stand. None of this was compiled or seen in play.
+
+- **Boss rewards pay in beads; there are no gold or platinum coin sizes** (#3455; Ian: "beads are correct" for the
+  Warden, Wither and Dragon). The plans' "gold" and "platinum" were never coin sizes: money is the four gem beads
+  (README, "Money is four gem beads"), and a boss's reward is a count of whole diamond beads named in its own table.
+  The Warden pays 10-16, the Wither 8-12, the Dragon 6 a fighter on the first kill and 2 after, the Keepers' shared
+  reward 3-5 (`exile_frontier:entities/warden`, `the_wither`, `ender_dragon`, `keeper_reward`), as they did before
+  #3455 turned them into worths. `tools/progression/coin_worth.py` keeps those four tables (`BOSS_REWARDS`) and its
+  `--check` fails if one of them pays by worth or pays no bead. Every boss plan's coin line now counts in beads
+  ("N platinum" reads "N diamond beads", the Slag Regent's "gold" reads sapphire beads). The other bosses' tables
+  still pay whole millions through `exile_commons:coins`, which comes out as the same diamond beads.

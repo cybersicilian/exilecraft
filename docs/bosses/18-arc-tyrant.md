@@ -306,7 +306,7 @@ gets that lineman killed. Rotate linemen, and let the last one move off after ea
 | Fulgurium ingots: Tinkers head, binding and armor metal. Its one role is **lossless**: energy-weapon modifiers on it spend no FE on a miss, and its charge never drains while carried | 8 | 3 |
 | Tyrant's coil (trophy gun lock, Ranged): a gun charged under lightning or at a spire fires a beam that jumps along metal | 1 | by the shared trophy rule |
 | Apotheosis gems | 1 ancient, 1 mythic | 1 mythic |
-| Platinum coins | 20 | 12-16 |
+| Diamond beads | 20 | 12-16 |
 | Stormwire fuses (the Reach's token) | 4 | 2 |
 | Return Stroke modifier | Dissonant only | Dissonant only |
 
