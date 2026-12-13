@@ -181,10 +181,22 @@ stands in for ground tracks, is not ducked.
 **Sections.** A looping track is cut into section files by a cue sheet: `intro`, `loop` (or `phase1` to `phase3`
 for a boss), `end`. The sheet sits beside the track at `assets/<mod>/exile_music/<track>.json`: bpm, beats per bar
 and each section's start and end. `tools/music/cut.py` cuts the Suno export into OGG sections from the sheet and
-normalises them to vanilla's music loudness. The boss's synced PHASE picks the section.
+normalises them to vanilla's music loudness. The boss's synced PHASE picks the section. Built (#1256): the client
+reads every sheet (`music/client/CueSheets`); a boss's track whose sheet names `intro` and `phase1` opens on the
+first and loops the second; while a fight's track with a sheet plays, a phase's section or anything pushed over it
+starts on that track's next bar line (one bar at most), and a phase change crossfades over one beat. A hard stop
+never waits.
 
 **Silence rules from the story.** The night after the Warden falls has no music and no bed. The Dark Realm has only
-D12. The first night in the pack is silent, beds included.
+D12. The first night in the pack is silent, beds included. Built (#1256): `music/StorySilence` owes everyone in the
+world that night when a Warden dies (at once where it is night over them, else from their next dusk, to their
+dawn), held as `ExileMusic.SILENCE` on the Event layer and kept on the player; the first night is
+`music/client/AmbientScore`'s; the Dark Realm's rule is `exile/ground_music/dimensions.json`. A death fades all
+music over 2 s, plays nothing while the player is down, and leaves a 60 s breath once they stand.
+
+**Trace.** The director writes every hand-over as one log line (`[music] t<tick> GROUND exile_core:music.o01 ->
+BOSS exile_core:music.b06: out over 20 ticks`; INFO with `-Dexile.music.trace=true`, else DEBUG) and keeps the last
+64 (`MusicDirector.traced()`), which is how the hand-over table above is checked in a client.
 
 **Consistency.** How the tracks are made to sound like one score (house tails, anchors, the take log, one mastering
 chain) is [music.md](music.md) "Keeping it consistent".
