@@ -15185,3 +15185,17 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **The name and the clock (the plan's open questions 2 and 3): kept.** "Keeper of ..." stays: the jar's tags,
   advancements and lang use it, and the Foundry Keeper is a different act and place. The stopped clock stays: the
   Keepers never lock time, which is the Escapement's alone. Both are Ian's to overrule.
+
+## Story and realm leftovers (#3456, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A death in turn 0** is written under turn 1 (Java `Person.died`, Rust `died_in`), since `diedTurn` 0 means
+  living. The golden histories shift with it; they were stale already and wait for a regeneration.
+- **The saga's tenor is led** (V5): `Director.Config.sagaLeads`, on in play (`Config.inPlay()`), off in the defaults
+  the golden plans were printed with. Flip the default when the goldens are regenerated.
+- **A trade taught makes the mentor's tie.** A ledger figure's craft is their first leaning's (greedy trade,
+  generous cooking, ambitious warrior, content farming, proud sentinel, humble husbandry, just exploration, cruel
+  hunting, pious warding, crafty alchemy; no leanings: hunting, trade, warrior or farming by id). Their level is 15
+  at fourteen and two more a year, to 80. Stoop to a figure who asks nothing for a lesson. The figure charges a
+  town lesson's price, which goes to the treasury of the town at their court; a character teaches for nothing. One
+  lesson a figure a day. The first lesson makes the tie only where there was none; a friend who teaches stays a
+  friend.

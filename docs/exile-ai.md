@@ -424,6 +424,13 @@ A player's ties form from deeds, as townsfolk ties form from days together: carr
 friend; slaying their kin, exposing them or taking their title makes a rival. Each tie remembers the deed that made
 it, and its other end acts on it every season.
 
+**A trade taught** ([#3456](https://github.com/cybersicilian/exilecraft/issues/3456), `story.Tutelage`, Legends `StoryFigures.lesson`; not compiled or booted). A figure
+knows one craft, their first leaning's (greedy: trade, pious: warding, crafty: alchemy...), two levels for every
+year past fourteen up to 80. Stooping to a figure at their court who asks nothing asks for a lesson: whoever is five
+levels the better teaches, the figure for a town lesson's price (paid to the treasury of the town at their court),
+the character for nothing, once a day. The first lesson between two with no tie makes the figure the character's
+mentor, or their apprentice; the Ledger notes it and the figure greets them so. A rival teaches nothing.
+
 Townsfolk pass word of a character's deeds to their kin and friends, who warm or cool by a share and say what they
 heard (built 2026-12-02, [townsfolk-and-merchants.md](townsfolk-and-merchants.md) § Word gets around). The rest of the
 townsfolk work (age, wants, gatherings) is [plans/npc-deepening.md](plans/npc-deepening.md).
