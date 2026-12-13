@@ -44,7 +44,8 @@ cell's own dust from the server, the frame drawing in, the model dropping and se
 it backwards when a master leaves the world (not when its chunk unloads); working and hot glow; working moves the
 signature part and plays the machine's loop; hot smokes; stopped is still with its why-mark over the machine; each
 counted upgrade gets a bracket of trim where it meets the frame; the plinth band's material follows the grade's era
-(plain blocks until `formed/trim_<era>` models exist). Per machine, two keys of the `form` block (`FormLook`):
+(`formed/trim_<era>`: a rope lashing, an iron hoop, hazard paint, a glowing seam; brackets are
+`formed/bracket_<era>`: a pegged joint, a brass fitting, a bolted flange, a gilt corner; #2614). Per machine, two keys of the `form` block (`FormLook`):
 
 ```json
 "signature": { "part": "hammer", "model": "exile_core:formed/trip_hammer_forge_arm", "pivot": [8, 13.5, 9],

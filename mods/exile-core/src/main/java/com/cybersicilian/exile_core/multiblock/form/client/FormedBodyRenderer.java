@@ -44,7 +44,8 @@ import org.joml.Vector3f;
  *       loop ({@link FormLook.Working}), hot smokes, stopped stands still with its why-mark over the machine.</li>
  *   <li>Upgrades: each one that counts is bolted on with a bracket of the machine's trim, between it and the frame.</li>
  *   <li>Grade: the trim (a plinth band round the frame's lowest cells) is the material of the era its cores lift it
- *       to. A model {@code <ns>:formed/trim_<era>} replaces the plain block once it is drawn.</li>
+ *       to: the model {@code exile_core:formed/trim_<era>}, and {@code formed/bracket_<era>} for the brackets
+ *       (#2614). A plain block stands in only where a model is missing.</li>
  * </ul>
  */
 public final class FormedBodyRenderer {
@@ -55,7 +56,8 @@ public final class FormedBodyRenderer {
     private static final float BRACKET = 0.22f, BAND = 2 / 16f;
     /**
      * The trim's plain block per era (docs/multiblock-look-and-panels.md § The four eras: timber lashings, brass and
-     * copper fittings, steel plate, gilt), a stand-in until each era's {@code formed/trim_<era>} model is drawn.
+     * copper fittings, steel plate, gilt), the fallback where an era's {@code formed/trim_<era>} or
+     * {@code formed/bracket_<era>} model is missing (a resource pack that drops them).
      */
     private static final Map<MachinePanel.Era, BlockState> TRIM = new EnumMap<>(Map.of(
             MachinePanel.Era.HEARTH, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState(),
@@ -119,10 +121,12 @@ public final class FormedBodyRenderer {
         Level level = be.getLevel();
         if (level == null) return;
         FormedBody body = be.body();
-        BlockState trim = TRIM.get(MachinePanel.Era.ofAct(body.grade()));
-        BakedModel trimModel = FormedMasterRenderer.model("exile_core:formed/trim_" + MachinePanel.Era.ofAct(body.grade()).id());
+        MachinePanel.Era era = MachinePanel.Era.ofAct(body.grade());
+        BlockState trim = TRIM.get(era);
+        BakedModel trimModel = FormedMasterRenderer.model("exile_core:formed/trim_" + era.id());
+        BakedModel bracketModel = FormedMasterRenderer.model("exile_core:formed/bracket_" + era.id());
         trim(be, blocks, pose, buffers, light, trim, trimModel);
-        for (BlockPos up : body.fitted()) bracket(be, blocks, pose, buffers, light, trim, up);
+        for (BlockPos up : body.fitted()) bracket(be, blocks, pose, buffers, light, trim, bracketModel, up);
         if (body.why() != null && forming(body, level, partial) >= 1f) mark(be, pose, buffers, body.why());
         sounds(be, level, partial);
     }
@@ -149,7 +153,7 @@ public final class FormedBodyRenderer {
 
     /** A bracket of trim on the face between a counted upgrade and the frame cell it stands against. */
     private static void bracket(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, PoseStack pose, MultiBufferSource buffers,
-                                int light, BlockState trim, BlockPos up) {
+                                int light, BlockState trim, @Nullable BakedModel model, BlockPos up) {
         for (Direction d : Direction.values()) {
             BlockPos frame = up.relative(d);
             if (!be.originals().containsKey(frame)) continue;
@@ -157,7 +161,12 @@ public final class FormedBodyRenderer {
             pose.pushPose();
             pose.translate(x - BRACKET / 2, y - BRACKET / 2, z - BRACKET / 2);
             pose.scale(BRACKET, BRACKET, BRACKET);
-            blocks.renderSingleBlock(trim, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+            if (model != null) {
+                blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                        1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
+            } else {
+                blocks.renderSingleBlock(trim, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+            }
             pose.popPose();
             return;
         }

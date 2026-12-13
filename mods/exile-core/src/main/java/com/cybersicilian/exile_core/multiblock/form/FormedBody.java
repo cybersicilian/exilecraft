@@ -37,6 +37,9 @@ public final class FormedBody {
     @Nullable private Why why;
     private long formedAt = Long.MIN_VALUE;
     private List<BlockPos> fitted = List.of();
+    /** Server only: the last upgrade search ({@link #read}); null until the first. Not saved or sent. */
+    @Nullable
+    private UpgradeSearch.Result upgrades;
     private int grade;
     /** Client only: the forming's clank has sounded; the last tick the working loop played. */
     boolean settled;
@@ -53,6 +56,14 @@ public final class FormedBody {
     public long formedAt() { return formedAt; }
 
     public List<BlockPos> fitted() { return fitted; }
+
+    /**
+     * The upgrades against the frame as this body last read them (every {@link #UPGRADE_TICKS}), or null before the
+     * first read. A behaviour that wants the upgrades' stats takes them from here, so one search serves the body
+     * and the machine (#2614).
+     */
+    @Nullable
+    public UpgradeSearch.Result upgrades() { return upgrades; }
 
     public int grade() { return grade; }
 
@@ -102,7 +113,8 @@ public final class FormedBody {
         if (!upgrades) return changed;
         BlockPos c = master.controllerPos();
         List<BlockPos> now = new ArrayList<>();
-        for (UpgradeSearch.Found f : MachinePanels.upgrades(master).found()) now.add(new BlockPos(f.pos().x() - c.getX(), f.pos().y() - c.getY(), f.pos().z() - c.getZ()));
+        upgrades = MachinePanels.upgrades(master);
+        for (UpgradeSearch.Found f : upgrades.found()) now.add(new BlockPos(f.pos().x() - c.getX(), f.pos().y() - c.getY(), f.pos().z() - c.getZ()));
         if (!now.equals(fitted)) {
             fitted = List.copyOf(now);
             changed = true;
