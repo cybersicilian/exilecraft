@@ -56,12 +56,8 @@ pub fn seal(prev: Hash, rows: &[Row]) -> Res<Vec<u8>> {
 
 const BAD: StoreError = StoreError::Corrupt("segment");
 
-fn col<'a>(r: &mut Reader<'a>) -> Res<Reader<'a>> {
-    Ok(Reader::new(r.blob()?))
-}
-
-/// A place in a segment's columns: the next row to read from each.
-struct Walk<'a> {
+/// A place in a segment's columns: the next row to read from each. `marks` starts one beside any row.
+pub(crate) struct Walk<'a> {
     kinds: Reader<'a>,
     times: Reader<'a>,
     precisions: Reader<'a>,
@@ -71,13 +67,26 @@ struct Walk<'a> {
     causes: Reader<'a>,
     payload_lens: Reader<'a>,
     payloads: Reader<'a>,
-    last_time: i64,
+    pub(crate) last_time: i64,
 }
 
-impl Walk<'_> {
+impl<'a> Walk<'a> {
+    /// A walk over the nine columns (or stretches of them, each starting at a row's first byte), with the time of
+    /// the row before.
+    pub(crate) fn new(cols: [&'a [u8]; 9], last_time: i64) -> Walk<'a> {
+        let [kinds, times, precisions, role_counts, roles, cause_counts, causes, payload_lens, payloads] = cols.map(Reader::new);
+        Walk { kinds, times, precisions, role_counts, roles, cause_counts, causes, payload_lens, payloads, last_time }
+    }
+
+    /// Where the walk stands in each column.
+    pub(crate) fn places(&self) -> [u64; 9] {
+        [&self.kinds, &self.times, &self.precisions, &self.role_counts, &self.roles, &self.cause_counts, &self.causes, &self.payload_lens, &self.payloads]
+            .map(|r| r.pos() as u64)
+    }
+
     /// Reads the next row, which has number `seq`. With `keep` it is built and checked; without, it is stepped
     /// over and nothing is allocated for it.
-    fn row(&mut self, seq: u64, keep: bool) -> Res<Option<Row>> {
+    pub(crate) fn row(&mut self, seq: u64, keep: bool) -> Res<Option<Row>> {
         self.last_time += unzigzag(self.times.varint()?);
         let time = u32::try_from(self.last_time).map_err(|_| BAD)?;
         let (kind, precision) = (self.kinds.varint_u32()?, self.precisions.u8()?);
@@ -107,9 +116,20 @@ impl Walk<'_> {
     }
 }
 
-/// A segment's header (the hash before it, its first row's number, its count of rows), a walk at its first row,
-/// and whatever follows its columns.
-fn begin(bytes: &[u8]) -> Res<(Hash, u64, usize, Walk<'_>, Reader<'_>)> {
+/// A segment's header and where its columns lie: everything a reader needs before its first row.
+pub(crate) struct Head<'a> {
+    pub(crate) prev: Hash,
+    pub(crate) first: u64,
+    pub(crate) count: usize,
+    /// A walk at the first row.
+    pub(crate) walk: Walk<'a>,
+    /// Each column's (start in the file, length).
+    pub(crate) cols: [(u64, u64); 9],
+    /// Whatever follows the columns.
+    pub(crate) rest: Reader<'a>,
+}
+
+pub(crate) fn begin(bytes: &[u8]) -> Res<Head<'_>> {
     let mut r = Reader::new(bytes);
     if r.bytes(8)? != MAGIC {
         return Err(BAD);
@@ -120,16 +140,18 @@ fn begin(bytes: &[u8]) -> Res<(Hash, u64, usize, Walk<'_>, Reader<'_>)> {
     if count == 0 || count > crate::limits::MAX_SEGMENT_ROWS {
         return Err(BAD);
     }
-    let (kinds, times, precisions) = (col(&mut r)?, col(&mut r)?, col(&mut r)?);
-    let (role_counts, roles) = (col(&mut r)?, col(&mut r)?);
-    let (cause_counts, causes) = (col(&mut r)?, col(&mut r)?);
-    let (payload_lens, payloads) = (col(&mut r)?, col(&mut r)?);
-    Ok((prev, first, count, Walk { kinds, times, precisions, role_counts, roles, cause_counts, causes, payload_lens, payloads, last_time: 0 }, r))
+    let mut cols = [(0u64, 0u64); 9];
+    let mut slices: [&[u8]; 9] = [&[]; 9];
+    for (c, slice) in slices.iter_mut().enumerate() {
+        *slice = r.blob()?;
+        cols[c] = ((r.pos() - slice.len()) as u64, slice.len() as u64);
+    }
+    Ok(Head { prev, first, count, walk: Walk::new(slices, 0), cols, rest: r })
 }
 
 /// Reads a segment back, refusing bytes `seal` would not have written.
 pub fn open(bytes: &[u8]) -> Res<Segment> {
-    let (prev, first, count, mut walk, r) = begin(bytes)?;
+    let Head { prev, first, count, mut walk, rest: r, .. } = begin(bytes)?;
     let mut rows = Vec::with_capacity(count);
     for i in 0..count {
         rows.extend(walk.row(first.checked_add(i as u64).ok_or(BAD)?, true)?);
@@ -147,7 +169,7 @@ pub fn open(bytes: &[u8]) -> Res<Segment> {
 /// already on the log's chain, whose bytes the audit vouches for; `open` is the one that refuses anything `seal`
 /// would not have written.
 pub fn pick(bytes: &[u8], places: &[u64]) -> Res<Vec<Row>> {
-    let (_, first, count, mut walk, _) = begin(bytes)?;
+    let Head { first, count, mut walk, .. } = begin(bytes)?;
     let mut rows = Vec::with_capacity(places.len());
     let mut at = 0u64;
     for &place in places {
