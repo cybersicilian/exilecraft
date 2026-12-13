@@ -66,6 +66,9 @@ public final class LightBeam {
                     Vec3 centre = Vec3.atBottomCenterOf(mirrorPos).add(0.0, PANE_UP, 0.0);
                     points.add(centre);
                     panes.add(mirrorPos);
+                    if (mirror.getValue(ChoirMirrorBlock.FOGGED)) { // an echo bell's fog: the pane drinks the beam
+                        return new Trace(points, End.STOPPED, null, panes);
+                    }
                     if (flat(dir).dot(face) >= 0.0 || leg == MOST_REFLECTIONS) {
                         return new Trace(points, leg == MOST_REFLECTIONS ? End.SPENT : End.STOPPED, null, panes);
                     }

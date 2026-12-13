@@ -336,6 +336,13 @@ particles rather than a block entity renderer, and the Flare's white wash is bli
 Deferred to [#3199](https://github.com/cybersicilian/exilecraft/issues/3199): the echo bells and their
 toll, the Dissonant split, fogged panes, the Mended Fork and tuning stone's reset, and the mirrors' own textures (art).
 
+**Built, #3199 part 1 (2026-12-13, not compiled):** the echo bells (`EchoBellEntity`: one every 200 ticks in phase
+2, cap 1, 3 or 5, a 40-tick drift to a named mirror, a radius-4 toll every 60 ticks told 20 ticks ahead, 8%, grounded
+players only; all drop off at the Octave, the leash and its death) and fogged panes (`ChoirMirrorBlock.FOGGED`: the
+tracer stops a beam at a fogged pane, and no hymn or Duet half sings at one). The bell is drawn as a small block of
+glass until the Tolling Ring's bell model is lent to it. Still deferred: the Dissonant split, the placed block's
+clouding, the Mended Fork and tuning stone's reset, the Flare overlay and the mirrors' textures.
+
 **Classes** (Exile Frontier, `boss/prism/`; every file under 600 lines, no `any`-style raw types):
 - `PrismChoirEntity` (`exile_frontier:prism_choir`, extends `Monster`): phases, synced data, the damage-taken rule,
   lifecycle, drops, flag. Base health 3600 before Exile Core's level scaling and the group formula. Armour 12,

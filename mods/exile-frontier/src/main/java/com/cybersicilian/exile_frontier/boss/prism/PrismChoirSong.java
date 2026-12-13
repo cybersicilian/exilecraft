@@ -45,6 +45,9 @@ final class PrismChoirSong {
     private final List<Vec3> marks = new ArrayList<>();
     private int hymnIn = 60, facetIn = 130, soloIn = SOLO_EVERY, facetTell, chordTell, unvoicedLeft;
     private int focusTell;
+    /** Ticks to the next echo bell (phase 2). */
+    static final int BELL_EVERY = 200;
+    private int bellIn = BELL_EVERY;
     private @Nullable Player focused;
     private boolean firstHymn = true, firstSolo = true;
     private final PrismChoirOctave octave;
@@ -82,6 +85,7 @@ final class PrismChoirSong {
         fliers(level, fighters);
         tickFacets(level, fighters);
         tickChord(level, fighters);
+        echoBells(level, fighters);
         if (choir.windingUp() || choir.unvoiced() || chordTell > 0) return;
         if (--hymnIn <= 0 && !beams.any()) {
             hymnIn = HYMN_EVERY;
@@ -98,6 +102,28 @@ final class PrismChoirSong {
                     .orElse(null);
             if (p != null) solo(level, p);
         }
+    }
+
+    // ---- the bronze rhyme: echo bells (#3199) ----
+
+    /** Phase 2 only: one echo bell every {@link #BELL_EVERY} ticks, up to the cap for this many fighters, each to a
+     * mirror no beam is on and no bell is bound for. */
+    private void echoBells(ServerLevel level, List<Player> fighters) {
+        if (choir.phase() != 2 || fighters.isEmpty() || --bellIn > 0) return;
+        bellIn = BELL_EVERY;
+        List<EchoBellEntity> out = EchoBellEntity.near(level, choir.position(), PrismChoirEntity.FIGHT + 8.0);
+        if (out.size() >= bellCap(fighters.size())) return;
+        List<BlockPos> free = belfry.mirrors().stream().filter(m -> !beams.onMirror(m)
+                && out.stream().noneMatch(b -> m.equals(b.mirror()))).toList();
+        if (free.isEmpty()) return;
+        BlockPos mirror = free.get(random.nextInt(free.size()));
+        Vec3 dome = choir.position().add((random.nextDouble() - 0.5) * 6.0, 7.0, (random.nextDouble() - 0.5) * 6.0);
+        EchoBellEntity.fall(level, dome, mirror);
+    }
+
+    /** The plan's cap: 1 for one player, 3 for four, 5 for eight. */
+    static int bellCap(int fighters) {
+        return fighters >= 7 ? 5 : fighters >= 3 ? 3 : 1;
     }
 
     // ---- the beams ----
@@ -129,7 +155,7 @@ final class PrismChoirSong {
     private void duet(ServerLevel level, List<Player> fighters) {
         BlockPos a = pickMirror(belfry.inner(), fighters, false);
         BlockPos b = a == null ? null : belfry.rimAcross(a);
-        if (a == null || b == null) {
+        if (a == null || b == null || PrismBelfry.fogged(level, b)) { // a fogged rim pane returns nothing: one hymn
             hymn(level, fighters);
             return;
         }
@@ -160,7 +186,8 @@ final class PrismChoirSong {
     /** A mirror no beam is on, which a hymn may sing at: the one farthest from everyone for the first hymn (its path
      * runs into the wall before it costs anyone), else any. */
     private @Nullable BlockPos pickMirror(List<BlockPos> from, List<Player> fighters, boolean safest) {
-        List<BlockPos> free = from.stream().filter(m -> !beams.onMirror(m)).toList();
+        List<BlockPos> free = from.stream().filter(m -> !beams.onMirror(m)
+                && !(choir.level() instanceof ServerLevel sl && PrismBelfry.fogged(sl, m))).toList();
         if (free.isEmpty()) return null;
         if (!safest || fighters.isEmpty()) return free.get(random.nextInt(free.size()));
         return free.stream().max(Comparator.comparingDouble(m -> fighters.stream()

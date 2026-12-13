@@ -760,6 +760,8 @@
   "death.attack.exile_frontier.prism_choir_beam": "%1$s stood in %2$s's light",
   "death.attack.exile_frontier.prism_choir_chord": "%1$s was thrown by %2$s's rising chord",
   "death.attack.exile_frontier.prism_choir_facet": "%1$s was cut down by a falling facet of %2$s's dome",
+  "death.attack.exile_frontier.prism_choir_echo": "%1$s stood under the toll of an %2$s",
+  "entity.exile_frontier.echo_bell": "Echo Bell",
   "death.attack.exile_frontier.prism_choir_focus": "%1$s flew too near %2$s's dome",
   "block.exile_frontier.choir_mirror": "Choir Mirror",
   "block.exile_frontier.prism_shard": "Prism Shard",

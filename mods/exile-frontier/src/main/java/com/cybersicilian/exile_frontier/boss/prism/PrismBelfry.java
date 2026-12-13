@@ -120,6 +120,20 @@ final class PrismBelfry {
         }
     }
 
+    /** Fogs or clears mirror {@code pos} (an echo bell clings to it, or lets go). */
+    static void fog(ServerLevel level, BlockPos pos, boolean on) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ChoirMirrorBlock && state.getValue(ChoirMirrorBlock.FOGGED) != on) {
+            level.setBlock(pos, state.setValue(ChoirMirrorBlock.FOGGED, on), 3);
+        }
+    }
+
+    /** Whether mirror {@code pos} is fogged: it returns nothing, so no hymn sings at it. */
+    static boolean fogged(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getBlock() instanceof ChoirMirrorBlock && state.getValue(ChoirMirrorBlock.FOGGED);
+    }
+
     /** Where a beam meets mirror {@code pos}: its pane's centre. */
     Vec3 pane(BlockPos pos) {
         return Vec3.atBottomCenterOf(pos).add(0.0, LightBeam.PANE_UP, 0.0);

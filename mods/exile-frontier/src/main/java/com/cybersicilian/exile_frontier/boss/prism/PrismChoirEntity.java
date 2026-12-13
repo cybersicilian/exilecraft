@@ -214,6 +214,7 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         alone = near ? 0 : alone + 1;
         if (alone < ALONE_TICKS) return false;
         beams.stopAll(level);
+        EchoBellEntity.dropAll(level, position());
         belfry.lower(level);
         BossSound.play(level, position(), PrismChoirRig.S_DESCEND, 3.0F, 1.4F);
         discard();
@@ -276,6 +277,7 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
             belfry.raiseRim(level); // the rim mirrors grind up and every shard shatters
             return;
         }
+        EchoBellEntity.dropAll(level, position()); // the clinging echo bells drop off as the Octave begins
         song.octave().start(level); // the Octave: its cascade breaks the hoop (breakHoop)
     }
 
@@ -328,6 +330,7 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         if (level() instanceof ServerLevel server) {
             beams.stopAll(server);
+            EchoBellEntity.dropAll(server, position());
             belfry.lower(server);
             BossSound.play(server, position(), PrismChoirRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
