@@ -303,10 +303,11 @@ the vanilla Wither never spawns in this pack anyway; ours drops from `exile_fron
 - **Tinkers material: Tithebone** (the Wither's ribs; armor only, built #3455). Trait **Denying**: what strikes you
   cannot heal for 60 ticks. Its one role is denying an attacker its healing from the worn side; the weapon's half is
   Gravewax's Hush, so Tithebone makes no binding. First kill 6, repeat 3.
-- **Trophy part: the Starheart**, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill. The
-  Tithe Jaw was merged into it (#3455).
+- **Trophy part: the Starheart**, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill, for a
+  fighter trained in magic. **Second trophy: the Tithe Jaw** (Ian, 2026-12-13, #3485), a broad axe head shaped from
+  the centre jaw (`exile_tinkers:tithe_jaw`, trait Withering) for a fighter trained in melee; same odds.
 - **Gems:** one mythic Apotheosis gem (mythic starts at 55), repeat kills at 25%.
-- **Coins:** 8-12 gold (sapphire beads' worth, paid through `exile_commons:coins`).
+- **Coins:** 8-12 diamond beads, named in its own table (Ian, 2026-12-13: "beads are correct", #3485).
 - **Wither roses:** 4-8, the only source (Create: Ultimate Factory's recipe is cut for this).
 - Sets the `boss/wither` progression flag and calls `Resonance.bossFell`. Recurrence runs drop nothing.
 

@@ -2946,5 +2946,11 @@
   "material.exile_tinkers.gnome_kings_gold": "Gnome King's Gold",
   "material.exile_tinkers.gnome_kings_gold.flavor": "Gob's hoard-gold, hammered to an edge",
   "material.exile_tinkers.guardians_eye": "Guardian's Eye",
-  "material.exile_tinkers.guardians_eye.flavor": "The Trial Guardian's eye, shut for good"
+  "material.exile_tinkers.guardians_eye.flavor": "The Trial Guardian's eye, shut for good",
+  "material.exile_tinkers.tendril_guard": "Tendril Guard",
+  "material.exile_tinkers.tendril_guard.flavor": "A guard grown from the Warden's tendrils",
+  "material.exile_tinkers.tithe_jaw": "Tithe Jaw",
+  "material.exile_tinkers.tithe_jaw.flavor": "The Wither's centre jaw, still hinged",
+  "material.exile_tinkers.seal_plumb": "Seal Plumb",
+  "material.exile_tinkers.seal_plumb.flavor": "The plumb that hung from the Dragon's tail"
 }

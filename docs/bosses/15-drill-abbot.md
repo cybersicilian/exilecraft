@@ -305,7 +305,7 @@ floor the spoil is a map of where digging no longer works.
 - **Trophy part:** the **crown bit**, a Tinkers pickaxe head cast in drill carbide with the Abbot's stepped-cone look
   (first kill only).
 - **Apotheosis gems:** one mythic gem; 25% for an ancient gem instead (rarity ancient starts at 75).
-- **Coins:** Exile Core platinum, 6 on the first kill, 3 after.
+- **Coins:** 6 diamond beads on the first kill, 3 after.
 - Recurrence kills drop nothing, as for every boss.
 
 ## Sound

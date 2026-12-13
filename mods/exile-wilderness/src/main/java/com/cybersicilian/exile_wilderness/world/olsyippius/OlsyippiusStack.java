@@ -6,10 +6,8 @@ import com.cybersicilian.exile_wilderness.world.keep.KeepCanvas;
 import com.cybersicilian.exile_wilderness.world.wonder.WonderBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
@@ -40,17 +38,6 @@ final class OlsyippiusStack {
     private static final int CX0 = 6, CX1 = 14, CZ0 = 72, CZ1 = 80;
     /** The undercroft's vaults, either side of the sea gate's tunnel. */
     private static final int VAULT_NEAR = 4, VAULT_FAR = 14, VAULT_Z0 = 24, VAULT_Z1 = 40;
-
-    /**
-     * The gate toll (#3460): Exile Legends' toll post in the sea gate's west wall, {@link #TOLL_Z} south of the axis,
-     * its boom across the tunnel's five open cells. The harbour council's law is fixed on it ({@code fixed}, the
-     * post's own data): {@link #TOLL_PERMILLE} of what the goods you carry are worth, nothing for one who carries
-     * none, as the toll ledger in the customs house says. The lift it guards is the quick way up; the four ramps are
-     * the long one, and the stair is never shut.
-     */
-    static final String TOLL_POST = "exile_legends:toll_post[facing=east]";
-    static final int TOLL_Z = DRUM - 5;
-    static final int TOLL_PERMILLE = 50;
 
     private OlsyippiusStack() {
     }
@@ -186,27 +173,6 @@ final class OlsyippiusStack {
             for (int y = QUAY; y < QUAY + 2; y++) {
                 c.set(side * 3, y, mid, KeepCanvas.AIR);
             }
-        }
-        toll(level, box, origin);
-    }
-
-    /**
-     * Stands the toll post in the tunnel's west wall with the council's share fixed on it; the post lays its own
-     * boom once its chunk is live. Without Exile Legends there is no post and the gate stands open.
-     */
-    private static void toll(WorldGenLevel level, BoundingBox box, BlockPos origin) {
-        BlockPos at = origin.offset(-3, QUAY, TOLL_Z);
-        BlockState post = WonderBlocks.state(TOLL_POST, KeepCanvas.AIR);
-        if (!box.isInside(at) || post.isAir()) {
-            return;
-        }
-        level.setBlock(at, post, 2);
-        level.setBlock(at.above(), KeepCanvas.AIR, 2); // the post and its board stand taller than one block
-        if (level.getBlockEntity(at) instanceof BlockEntity be) {
-            CompoundTag law = new CompoundTag();
-            law.putInt("fixed", TOLL_PERMILLE);
-            be.loadCustomOnly(law, level.registryAccess());
-            be.setChanged();
         }
     }
 }

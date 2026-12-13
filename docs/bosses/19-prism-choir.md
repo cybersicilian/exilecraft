@@ -295,7 +295,7 @@ a group of four can do. The curtain seals the door.
 - **Trophy:** the **Choir prism**, the Healer's trophy focus: a healing cast splits across every ally its light
   reaches (`docs/progression/combat-classes.md`).
 - **Gems:** 2 Apotheosis gems at item level 90. The first kill guarantees one ancient.
-- **Coins:** 6 platinum on the first kill and 3 on repeats, plus the Prism's own currency drop.
+- **Coins:** 6 diamond beads on the first kill and 3 on repeats, plus the Prism's own currency drop.
 - **Dissonant:** the *Returning* modifier.
 - Its death sets the `boss/prism_choir` flag and calls `Resonance.bossFell`.
 

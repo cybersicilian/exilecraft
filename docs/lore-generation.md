@@ -109,8 +109,15 @@ generates for any of them:
 - **Vents**: the lava plan's vents, `VOLCANIC` tagged `vent`.
 - **Structure starts**: candidate chunks of every random-spread set spaced 12 chunks or more that pass placement,
   radius band and biome (`SpreadFinder.inCell`), surface structures only. `exile_frontier:starfall_crater` is a
-  `CRATER`; another mod's structure a `STRUCTURE` tagged with its id (the nearest four in a region); the pack's own
-  `exile_*` places are left out, having their stories already. A start the ground refuses is still listed.
+  `CRATER`; every other structure a `STRUCTURE` tagged with its id. Other mods' are the nearest four in a region.
+  **The pack's own `exile_*` structures are adopted too** (Ian, 2026-12-13, overruling the default that left them
+  out), from an allowance of their own: four a region, the rarest set first (a Sepulchre before a hay rick), then
+  the nearest. Only `exile_command:settlement_*` is left out, being a living town the game founds. A start the
+  ground refuses is still listed.
+- **Wonders**: Olsyippius and the Mines of Thanok's pithead, each a `STRUCTURE` in the region its site lies in
+  (`WonderSites`), once the site search has stood them.
+- **Not read: the landmark sets** (`exile_wilderness:landmark`). They run the other way and stand on the history's
+  own sites (`HistorySeats`), so the survey the history is made from can't read them.
 
 Not read: confluences of the rivers the biomes draw (they are no graph; the drainage plan's joins are the
 confluences), and the caves the noise router and carvers cut (no plan holds them; the landforms above are the cave

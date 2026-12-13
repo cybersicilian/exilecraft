@@ -53,6 +53,7 @@ KINGDOMS = {
     "Sculcata": "The sculk and what grows in the deep dark.",
     "Fae": "Pixies, sprites and the small folk of magic.",
     "Machinae": "Built things that walk: golems and engines.",
+    "Automata": "The Artificers' wardens: clockwork wound for one office, cold until a cell wakes it.",
     "Protozoa": "Slimes and other single great cells.",
 }
 FOREIGN = {"cut", "hide", "merge"}

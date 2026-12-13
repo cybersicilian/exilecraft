@@ -5,16 +5,16 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/route_reactor",
+  "parent": "exile_frontier:above_the_sky/route_carbide",
   "display": {
     "icon": {
       "id": "oritech:deep_drill_block"
     },
     "title": {
-      "translate": "exile_frontier.adv.ender_dragon.route_drill"
+      "translate": "exile_frontier.adv.above_the_sky.route_drill"
     },
     "description": {
-      "translate": "exile_frontier.adv.ender_dragon.route_drill.desc"
+      "translate": "exile_frontier.adv.above_the_sky.route_drill.desc"
     },
     "frame": "task",
     "show_toast": true,
@@ -26,7 +26,16 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:ender_dragon/deep_drill"
+          "exile_frontier:above_the_sky/deep_drill"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/route_reactor"
         ],
         "any": false
       }
@@ -35,6 +44,9 @@
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

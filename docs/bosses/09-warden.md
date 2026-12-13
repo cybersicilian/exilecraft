@@ -271,10 +271,12 @@ cap's rim).
 - **Warden carapace** (Exile Tinkers material, #347; built #3455): armour and binding. Trait **Listening**: sneak
   still for 20 ticks and every mob within 16 blocks that is hunting you glows through walls for 60 ticks. Its one
   role is knowing what has heard you (sculk bone's Echolocation already shows what moves). 8-12 per kill.
-- **Trophy part:** the Sculk Tine, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill. The
-  Tendril Guard was merged into it (#3455).
+- **Trophy part:** the Sculk Tine, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill, for a
+  fighter trained in summoning. **Second trophy: the Tendril Guard** (Ian, 2026-12-13, #3485), a large plate of its
+  own material (`exile_tinkers:tendril_guard`, trait Afterring) for a fighter trained in melee; same odds.
 - **Gems:** one epic Apotheosis gem (level 52), with a 10% mythic chance.
-- **Coins:** 10-16 gold (sapphire beads' worth, paid through `exile_commons:coins`).
+- **Coins:** 10-16 diamond beads, named in its own table (Ian, 2026-12-13: "beads are correct"; there are no gold
+  or platinum coin sizes, #3485).
 - **Also:** 4-8 echo shards and 1 sculk catalyst (vanilla's). The `boss/warden` world flag and the
   `exile/warden_slain` advancement (the Twilight Forest's Act 6 cross-lock reads it).
 - **Moved, not added:** Deeper and Darker's `warden_heart_from_warden` loot modifier is conditioned to our entity

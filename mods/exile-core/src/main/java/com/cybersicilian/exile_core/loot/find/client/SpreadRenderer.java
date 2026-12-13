@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Draws a spread find (#3324): what this player has yet to take, laid flat on the table top where {@link Spread}
+ * Draws a spread find (#3324): what this player has yet to take of their own roll, laid flat on the table top where {@link Spread}
  * puts it. The other finds have models of their own and draw nothing here. The server sends each player only their
  * own list ({@link FindBlockEntity#shown}), so two players at one table each see what is still theirs.
  */

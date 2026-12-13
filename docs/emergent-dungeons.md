@@ -161,9 +161,21 @@ compiled.
   masonry cracked; a place only left stands open and grows moss. The ground is never touched, nor is anything that
   holds something or bears words. The mouth is a hatch at the town's gate and the story stone, carved with the
   loudest line of the telling, stands at its square. Every choice is a hash of site and block, so a ruin laid over
-  several sittings is the same ruin. The town's record and its people stay with Exile Commons.
+  several sittings is the same ruin. It is laid over the ground the town had when it fell, not the hamlet its
+  emptied roll shrinks to.
+- **Legends rewrites the town's record** (`DelveFallen`; Ian, 2026-12-13, overruling the default that left the
+  record with Commons). As the ruin starts, once: by the scar a share of the people die there (sacked 5 in 10, burnt
+  4, star-struck 6, plague 6, flood 3; left or cleared, none), told and grieved as any death, their coffins on the
+  town's ground. The rest take the road as refugees to the nearest towns with a bedroom free, while the roads have
+  room; those nobody has room for go off the ledger. A hand a player hired, or someone away on a Calling, is spared.
+  A sacked town loses its stores and coin, a burnt, star-struck or drowned one its stores; players' accounts are
+  never touched. Safety falls to nothing and the town takes nobody in for 30 days (`Settlement.SHUT`, a Commons hook
+  Legends answers: no newcomer, no settler, and the room survey counts no bedroom free), after which it may be
+  settled again over the ruin. The fall is kept on the town (`lastDay` `fell`, `fell_ground`) and told in the
+  Chronicle (`town_fell`, `town_emptied`, `town_fell_empty`).
 - **Tested** by `DelveFallGameTest`: a crypt that gains a grave grows by one headstone with a broken one left
-  broken, and a burnt hut on a founded town's ground chars, goes dark, keeps its chest, and gets its hatch and stone.
+  broken, and a burnt hut on a founded town's ground chars, goes dark, keeps its chest, and gets its hatch and stone. A
+  third test holds the record: each scar's toll, a left town's roll emptied but for its hired hand, and the shut spell.
 
 ## The rising: trial chambers folded in
 

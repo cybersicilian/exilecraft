@@ -54,9 +54,9 @@ public class FindBlock extends BaseEntityBlock implements Tell.Source {
         /** A low iron-bound coffer: shulker boxes, crypt chests and vaults of dressed stone. */
         COFFER("coffer", MapColor.COLOR_GRAY, SoundType.WOOD, Block.box(1, 0, 2, 15, 10, 14), SoundEvents.CHEST_OPEN),
         /**
-         * Things laid out on a table or a shelf top (phase 2, #3324): no box at all. The loot is rolled once for the
-         * place and drawn lying there ({@code client/SpreadRenderer}); a click takes the one thing aimed at, and each
-         * player takes their own.
+         * Things laid out on a table or a shelf top (phase 2, #3324): no box at all. Each player's loot is
+         * their own roll, drawn lying there for them alone ({@code client/SpreadRenderer}); a click takes the one
+         * thing aimed at.
          */
         SPREAD("spread", MapColor.NONE, SoundType.WOOL, Block.box(1, 0, 1, 15, 1.5, 15), SoundEvents.ITEM_PICKUP);
 

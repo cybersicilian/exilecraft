@@ -1,4 +1,69 @@
 {
- "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb (#3374); a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. Built and dropped from here: the regolith skippers, Moon rams, vacuum drifters and the Mare Lurker (exile_frontier.moon, #2654); Arc hounds (sparkcur, stormhound) and Coilgnaw (exile_frontier.reach, #3299). Wall skinks, rootlings, thornbacks, stonewasps and ash kites, 14 forms (exile_frontier.wilds, #2487; stand-in models and skins from tools/textures/wild_fauna.py).",
- "families": []
+ "_note": "Our own mob families, designed before they are built (#2487). Each family is one silhouette whose forms each add one behaviour verb (#3374); a form is one hostile mob, met over its acts span in its places, in one role (swarm, common, skirmisher, bruiser). The census (tools/progression/content_census.py) lists these as planned, never as met: a form counts as met only once its entity and bestiary page exist. Built and dropped from here: the regolith skippers, Moon rams, vacuum drifters and the Mare Lurker (exile_frontier.moon, #2654); Arc hounds (sparkcur, stormhound) and Coilgnaw (exile_frontier.reach, #3299). Wall skinks, rootlings, thornbacks, stonewasps and ash kites, 14 forms (exile_frontier.wilds, #2487; stand-in models and skins from tools/textures/wild_fauna.py). Designed 2026-12-13 after Ian's call that automata are a Systema kingdom of their own (#3485): the Artificer automata, four forms for Acts 7-8.",
+ "families": [
+  {
+   "id": "artificer_automaton",
+   "name": "Artificer automata",
+   "place": "the old Artificer order's ruins, vaults and clean rooms (Acts 7-8; P5 dormant clusters: a cluster sits cold in plain sight until a charged cell near it is taken or power reaches it, so the player picks the time, #2487)",
+   "habitat": [],
+   "genus": {
+    "genus": "Vigilator",
+    "kingdom": "Automata",
+    "class": "Elaterata",
+    "order": "Vigilatoriformes",
+    "family": "Vigilatoridae"
+   },
+   "account": "Brass and glass wardens the Artificers left standing in their halls, each wound for one office and none for thought. They keep no watch while cold and no mercy once running. Surveyors agree that the kingdom is rightly separate from the golems, since a golem may be reasoned with by its maker and these have outlived theirs.",
+   "forms": [
+    {
+     "id": "winder",
+     "name": "Winder",
+     "taxon": "Vigilator clavicularius",
+     "acts": [
+      7,
+      8
+     ],
+     "role": "swarm",
+     "verb": "Wind: ignores the player and runs for the nearest cold automaton to wind it awake; each one stopped on the way is a warden that never rises.",
+     "behaviour": "Knee high, a brass key turning in its back. Ticks faster as it nears a sleeper; struck on the key, it runs down where it stands."
+    },
+    {
+     "id": "watchlamp",
+     "name": "Watchlamp",
+     "taxon": "Vigilator lucernarius",
+     "acts": [
+      7,
+      8
+     ],
+     "role": "skirmisher",
+     "verb": "Fix: holds its lamp on one target, the light narrowing for a breath before it burns; break the line of sight or strike the lamp and the count starts over.",
+     "behaviour": "A tall tripod with one glass eye. The eye whines and brightens while it fixes; with the lens cracked it can only walk at you."
+    },
+    {
+     "id": "usher",
+     "name": "Usher",
+     "taxon": "Vigilator ostiarius",
+     "acts": [
+      7,
+      8
+     ],
+     "role": "common",
+     "verb": "Eject: takes hold of whoever stands in its room and carries them out through the door; a blow to the gripping arm makes it let go.",
+     "behaviour": "Two long arms and a bell. Rings once before it reaches; it never strikes, and it returns to its post when the room is empty."
+    },
+    {
+     "id": "doorward",
+     "name": "Doorward",
+     "taxon": "Vigilator portarius",
+     "acts": [
+      8,
+      8
+     ],
+     "role": "bruiser",
+     "verb": "Bar: plants itself in a doorway behind a plated front that turns blows; the cell on its back is the answer, and with the cell pulled it goes cold.",
+     "behaviour": "As broad as the door it keeps. Its plates grind shut before it braces; it turns slowly, so two can get behind it."
+    }
+   ]
+  }
+ ]
 }

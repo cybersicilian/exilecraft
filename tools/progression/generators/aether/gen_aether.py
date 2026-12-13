@@ -67,7 +67,7 @@ GEM_TABLE = "exile_core:boss_shares/aether_gem_{}"
 GEM_SHARES = {"slider": "normal", "valkyrie_queen": "normal", "sun_spirit": "flawless"}
 # The four Keepers' trial-spawner ejects are already one per player present (vanilla's trial rule): the gem and
 # 3-5 gold coins go into the eject table. Winds, Tides and Suns share one table, so it pays the Act 6 grade; the
-# Keepers of Suns' mythic gem waits on its own table (#734).
+# Hand of Suns' mythic gem waits on its own table (#734).
 EJECT = {"spawners/meridian/keeper": "normal", "spawners/meridian/meridian_keeper": "flawless"}
 
 

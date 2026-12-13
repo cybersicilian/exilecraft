@@ -5,16 +5,16 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/root",
+  "parent": "exile_frontier:above_the_sky/carbide",
   "display": {
     "icon": {
       "id": "oritech:deep_drill_block"
     },
     "title": {
-      "translate": "exile_frontier.adv.ender_dragon.deep_drill"
+      "translate": "exile_frontier.adv.above_the_sky.deep_drill"
     },
     "description": {
-      "translate": "exile_frontier.adv.ender_dragon.deep_drill.desc"
+      "translate": "exile_frontier.adv.above_the_sky.deep_drill.desc"
     },
     "frame": "task",
     "show_toast": true,
@@ -29,23 +29,11 @@
         "match": "oritech:deep_drill_block",
         "count": 1
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/nether_star"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

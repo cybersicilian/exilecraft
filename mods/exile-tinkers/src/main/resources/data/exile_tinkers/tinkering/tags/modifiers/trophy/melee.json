@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_tinkers:afterring",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:denting",
       "required": false
     },

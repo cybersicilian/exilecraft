@@ -136,8 +136,9 @@ ACT8 = ["platinum", "uranium", "plutonium", "reactor", "accelerator", "particle_
         "machine_core_6", "unstable_container", "black_hole", "shrinker", "strange_matter", "unholy_intelligence",
         "dubios_container", "flux_gate", "superconductor", "large_storage_block", "big_solar_panel_block",
         "bio_generator_block", "ion_thruster", "silicon_wafer", "endstone_platinum", "machine_ultimate_addon",
-        "advanced_battery", "reinforced_carbon_sheet", "deep_drill_block"]
-ACT9 = ["prometheum", "machine_core_7"]
+        "advanced_battery", "reinforced_carbon_sheet"]
+# The Bedrock Extractor is Act 9: its bit is tungsten carbide (Ian, 2026-12-13, #1386).
+ACT9 = ["prometheum", "machine_core_7", "deep_drill_block"]
 
 def ori_act(p):
     if any(p.startswith(a) or a in p for a in ACT9):
@@ -250,9 +251,9 @@ for i in oids:
             row(O, i, "-", "none", "cut", nm, "block", mechanism="datapack", replaced_by="oritech:endstone_platinum_ore (platinum is End-only, Act 8)",
                 notes="Removed from the Overworld rare node list; platinum is Sperrylite in the End.")
         else:
-            row(O, i, 8, "Deep drill (Act 8) over a bedrock node", "worldgen", nm, "block", station="oritech:deep_drill_block",
-                skill="mining", level=55, mechanism="datapack",
-                notes="Audit: the deep drill is Act 7 infinite ore. Node boulders no longer carry free ore blocks (configured features overridden).")
+            row(O, i, 9, "Deep drill (Act 9) over a bedrock node", "worldgen", nm, "block", station="oritech:deep_drill_block",
+                skill="mining", level=65, mechanism="datapack",
+                notes="The deep drill is Act 9 infinite ore: its bit is tungsten carbide (Ian, 2026-12-13, #1386). Node boulders no longer carry free ore blocks (configured features overridden).")
     elif p in ("nickel_ore", "deepslate_nickel_ore"):
         row(O, i, 7, "Mining 46; Act 7 tool tier", "worldgen", nm, "block", skill="mining", level=46, mechanism="datapack",
             notes="Placed by exile-ores (exile_ores:nickel); Oritech's ore_nickel is off (#937).")
@@ -297,9 +298,9 @@ for i in oids:
                 notes="Act set by its inputs (platinum, uranium, duratium or the flux gate = Act 8; prometheum = Act 9).")
 
 # mechanics and loot
-row(O, "mechanic:oritech:deep_drill", 8, "Engineering 55; the deep drill (duratium, overcharged crystal) over a bedrock node", "gate", "Deep drill (infinite ore)", "mechanic",
-    station="oritech:deep_drill_block", skill="engineering", level=55, mechanism="datapack",
-    notes="Audit gates it to Act 7 at the earliest; its own recipe (duratium, Heisenberg compensator) lands it at Act 8, with Ore Excavation's endless veins (Hardmode). Emerald and Overworld platinum nodes removed. Overlaps Create: Ore Excavation (design call).")
+row(O, "mechanic:oritech:deep_drill", 9, "Engineering 65; the deep drill (an overcharged crystal, an osmium pivot, a tungsten carbide bit) over a bedrock node", "gate", "Deep drill (infinite ore)", "mechanic",
+    station="oritech:deep_drill_block", skill="engineering", level=65, mechanism="datapack",
+    notes="Ian, 2026-12-13 (#1386): the bit is tungsten carbide, so the drill and its bedrock nodes are Act 9, after Ore Excavation's endless veins (Act 8, Hardmode). Emerald and Overworld platinum nodes removed. Overlaps Create: Ore Excavation (design call).")
 row(O, "mechanic:oritech:ore_chain", 7, "Engineering 46", "hook", "Oritech ore chain (third tier)", "mechanic", mechanism="fork",
     replaced_by="the pack's five steps: crush, wash, roast, reduce, refine",
     notes="Pulverizer = crush, fragment forge = wash, foundry = reduce, centrifuge = refine. Data keeps one recipe per step (dry centrifuge, sheol refining, atomic-forge dusts, Create compat mixing/crushing/washing removed). The fork renames the steps and adds SO2 capture (#8).")

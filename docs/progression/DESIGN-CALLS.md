@@ -10093,7 +10093,8 @@ defaults (keep, verb named):
   touching every switch over the areas.
 - **The beast shape is drawn as vanilla's wolf, angry, at 1.6x**, in place of the player model, for everyone who can
   see them (`BeastSync` sends who is in beast shape; `forms/client/BeastLook`). It's a stand-in until the beast gets
-  its own drawn GeckoLib model (creature remodels), which needs art. The vampire's pale-skin layer waits for the same.
+  its own drawn GeckoLib model (creature remodels), which needs art. In the pack this is no longer what a player sees:
+  Werewolves draws the forms and they follow the species (§ "Afflictions use full beast forms", #3059). The vampire's pale-skin layer waits for the same.
 
 ## Small holes settled (#1368)
 
@@ -13872,7 +13873,8 @@ compounds still failed it, each needing a choice, not a declaration. Defaults ta
 4. **Sodium hydroxide cooks kraft pulp.** Four sawdust (`#c:dusts/wood`), one sodium hydroxide and water, heated in a
    Create mixer, give four pulp (`exile_core:mixing/kraft_pulp`), so the sawmills' sawdust becomes paper and the
    electrolysis cell's caustic has work outside the lab. Other roads: soap, the Castner sodium route.
-5. **Ethylene keeps one use**, the polyethylene sheet: a feedstock with one product, as cracking made it for. It
+5. **Ethylene keeps one use** (overruled by Ian, 2026-12-13: ethylene is also a fuel gas; § "Ethylene is a fuel gas"
+   below), the polyethylene sheet: a feedstock with one product, as cracking made it for. It
    passes with one consumer system (`one_system`). Other road: ripening fruit in the larder.
 
 ## The sewing table is built (#1809, 2026-12-13; agent default on the 2026-12-12 call, Ian may overrule)
@@ -14253,7 +14255,8 @@ one verb a form:
   stonewasp, not borer, because Twilight Forest has a towerwood borer (one name a thing).
 - **Ash kites** (Acts 6-8, burnt ground): Ashpicker (swarm, Scavenge: only on the weakened), Pyre Kite (skirmisher,
   Fan: drives fire down a lane), Bonebreaker (bruiser, Drop: a boulder, with its shadow).
-- No Artificer automata family yet: the Systema has no kingdom for machines, and that naming call is Ian's.
+- No Artificer automata family yet: the Systema has no kingdom for machines, and that naming call is Ian's. *Overruled by
+  Ian 2026-12-13:* automata are a new Systema kingdom (§ "Automata are a Systema kingdom of their own").
 - Drops are not set here (no new material is implied); each family's build issue settles them against the
   material-roles table.
 - To overrule: edit or delete the family in `roster.json` and rerun `tools/progression/content_census.py`.
@@ -14379,6 +14382,9 @@ Built from docs/bosses/finishers.md, not compiled. Choices made in the build:
 - To overrule: `ThrumFinisher.BREAKS`, `RING`, `RING_FORWARD`.
 
 ## Latitude climate: the mechanism lands switched off (#3372, 2026-12-13; agent defaults, Ian may overrule)
+
+**Overruled by Ian, 2026-12-13:** not off, and not full: latitude only tints. See "Ian's overrules of 2026-12-13:
+latitude only tints" at the end. The bullets below are the superseded agent defaults.
 
 - **Temperature only, by blending.** The climate map's temperature becomes its own noise blended toward the
   latitude's target; wetness and terrain stay. This is step 1 and the wiring of step 2.
@@ -15165,9 +15171,58 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   who is washed and tells only them. A tinted lens as its answer is not built.
 
 
+## Automata are a Systema kingdom of their own (Ian, 2026-12-13, #2487, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
+
+- **Ian's answer: a new Systema kingdom**, not "outside the Systema with a maker's mark" (the sweep's recommended
+  default) and not "no automata". The kingdom is **Automata**: the Artificers' self-acting wardens, wound for one
+  office and cold until a cell wakes them. It is in `tools/bestiary/genera.csv` with its first genus (*Vigilator*:
+  Automata, Elaterata, Vigilatoriformes, Vigilatoridae), in docs/bestiary.md's tree and in the encyclopedia's kingdom
+  table.
+- **The family it was asked for is designed, not built:** the Artificer automata in
+  `docs/progression/balance/roster.json`, four forms for Acts 7-8 (Winder, swarm; Watchlamp, skirmisher; Usher,
+  common; Doorward, bruiser, Act 8 only), a dormant cluster that wakes when a cell is taken or power reaches it.
+  Building them is [#3486](https://github.com/cybersicilian/exilecraft/issues/3486). Their names and pages land
+  with the entities (§ "Bestiary pages wait for their creatures").
+- Agent defaults, Ian may overrule:
+  - **Machinae stays as it is.** The earlier note that "the Systema has no kingdom for machines" was wrong:
+    Machinae already holds the golems and the old order's engines (27 genera, the Foundry Keeper and the Stillwork's
+    brass fauna among them). Nothing was moved out of it; moving its class Artificia into Automata is a rename of
+    about 20 genera, their kingdom-rank anatomy notes and a test, and is not done.
+  - **Automata take lightning and turn blades** (the kingdom rule in `gen_fauna.py`; Machinae take blunt).
+  - The forms' names, verbs and roles are first drafts in the roster.
+
+## Afflictions use full beast forms (Ian, 2026-12-13, #3059, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
+
+- **Ian's answer: full beast forms**, not fangs and eyes alone. A werewolf of any species turns into Werewolves'
+  beast and four-legged forms wearing that species: the fur is the look's coat colour (`LookKit.coat`: the hair's,
+  else the skin's), its ears and horns stand on the beast's head and its tail on the hip, and the wolf's own ears or
+  tail give way (`forms/client/BeastCoat`, `mixin/compat/werewolves/client/BeastCoatMixin`, bff8b076eb; not
+  compiled, not seen in a client). Vampires keep the fangs, pale skin and red irises of 27f006f672.
+- *Overruled by Ian 2026-12-13:* the sweep's recommended default was fangs and eyes as `Wearer` parts only, with the
+  beast forms deferred.
+- **Agent defaults that stand until seen:** the whole white skin is multiplied by the coat colour, teeth and mouth
+  included; the head fits at 7/8 scale. Outside the pack (no Werewolves) the native beast is still vanilla's wolf at
+  1.6x; a drawn model for it is art.
+
+## Bestiary pages wait for their creatures (Ian, 2026-12-13, #3457, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
+
+- **Ian's rule: hold a bestiary page until its creature exists.** A page written ahead of its creature is held in
+  `tools/bestiary/held/` (`tools/bestiary/held.py hold|release`), outside the mods' resources; its Latin name,
+  account and anatomy notes stay in the tables and are left out of what ships (docs/bestiary.md § "Held pages").
+- **"Exists" is read as a registered entity type** for our own mods (agent default: the `entity.<namespace>.<path>`
+  lang line, which is what `gen_systema.py` already used). `gen_systema.py --check` fails on a shipped page of ours
+  with no registered entity, and on a held page whose entity is registered.
+- **Nothing is held, and the 25 pages of d19fb7f79a stay.** The question put to Ian called their creatures "not yet
+  built (Anu, the Arc Tyrant and others)". That wording was wrong: all 25 (the Act 9 and 10 bosses and their adds,
+  Anu, Kaplan's garrison, the Archon and seven Terramity port mobs) were registered entities with classes, fights,
+  models and trophies before the pages were written. They are uncompiled and unseen in play, not unbuilt. If Ian
+  meant "until seen in a boot", `held.py hold` takes them out in one command.
+- *Overruled by Ian 2026-12-13:* the agent default was to keep pages and names whether or not the creature existed.
+
 ## The spread find (#3324, agent defaults, 2026-12-13)
 
-- **Rolled for the place, not the player.** A spread's loot is one roll seeded by its position, so everyone sees the same things; each player takes their own copy. Luck and per-player loot modifiers (Rummaging, Jackpot) therefore don't touch a spread. Default kept because the brief asks for "rolled once per place".
+- **Rolled per player (Ian, 2026-12-13, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485)).** A spread's things are each player's own roll of the table, seeded by the place and the player as a crate's is, with their luck and their loot modifiers (Rummaging, Jackpot). Two players at one table may see different things. The roll is the player's share (`FindBlockEntity.laid(player)`), made the first time their client is shown the spread; which of it they have taken is a bit mask beside it.
+  - *Overruled by Ian 2026-12-13:* the agent default was one roll for the place, seeded by position, so everyone saw the same things and luck and modifiers did not apply.
 - **Replaces the barrel, never adds to it.** In the three landmarks that got a spread (inkmaker's bench, workshop ruin, cold camp) it took the barrel's place with the same table, so no landmark gives more than before.
 - **Sent as a block-entity data packet to one player**, not a new payload: the same way the cauldron's fogged map goes player by player (`alchemy/CauldronFog`).
 - **No fall, no rubble.** A spread stays when its table is broken and drops nothing of its own; sneaking breaks it as any find.
@@ -15207,7 +15262,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   40-tick flicker. The Dissonant modifiers (Windward, Undertow, Glare, Lampbearer) are owed in Exile Tinkers.
 - **The reward** (a gem a player and 3-5 coins) drops from the layer at the Keeper's death
   (`exile_frontier:entities/keeper_reward`), not from the spawner's eject table, which is the jar's.
-- **The name and the clock (the plan's open questions 2 and 3): kept.** "Keeper of ..." stays: the jar's tags,
+- **The name is overruled by Ian, 2026-12-13 (#3485): they are the Hands ("Hand of ..."); the clock stands.** The
+  default was: the name and the clock (the plan's open questions 2 and 3): kept. "Keeper of ..." stays: the jar's tags,
   advancements and lang use it, and the Foundry Keeper is a different act and place. The stopped clock stays: the
   Keepers never lock time, which is the Escapement's alone. Both are Ian's to overrule.
 
@@ -15289,7 +15345,9 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   for 60 ticks. No binding.
 - **Dragon membrane is a lining.** It makes maille only, and Wingbeat works from any worn piece while gliding
   (jump once: up 6, forward 2; regained on landing), so it serves whatever wings the player flies.
-- **The Tendril Guard, the Tithe Jaw and the Seal Plumb are merged away.** The trophy ladder (#2984) already gives
+- **Overruled by Ian, 2026-12-13 (#3485): the three are restored as second trophies; see "Ian's overrules of
+  2026-12-13: bosses and their drops". The loot modifiers riding the fights' own tables stay.** The default was:
+  the Tendril Guard, the Tithe Jaw and the Seal Plumb are merged away. The trophy ladder (#2984) already gives
   the Warden the Sculk Tine, the Wither the Starheart and the Dragon the Perch Crystal; a second trophy each has no
   job. The three items are removed, and the ladder's loot modifiers for these three now ride on the fights' own
   tables (`exile_frontier:entities/warden`, `the_wither`, `ender_dragon`) with a first-kill flag, so a shrieker's
@@ -15306,7 +15364,9 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **The fifth harness is the Seal Harness** (`exile_frontier:seal_harness`): a Seal Shard, 2 dragon membrane, 3
   leather and 2 enderite ingots. Used once, it is spent and opens one accessory slot for that character for good
   (the pool still stops at six); a second is refused. The Keeper's Crucible's fourth harness is not built.
-- **Boss coins are paid by worth**, through `exile_commons:coins`, not as diamond beads: a plan's "gold" is a
+- **Overruled by Ian, 2026-12-13 (#3485): boss rewards pay in beads, and there are no gold or platinum coin
+  sizes; see "Ian's overrules of 2026-12-13: bosses and their drops".** The default was: boss coins are paid by
+  worth, through `exile_commons:coins`, not as diamond beads: a plan's "gold" is a
   sapphire bead (10,000) and its "platinum" a diamond bead (1,000,000). Warden 10-16 gold, Wither 8-12 gold, Dragon
   6 platinum a fighter on the first kill and 2 after; the Keepers' shared chest 3-5 gold.
 - **The Crane Foreman drops nethersteel** (`createbigcannons:nethersteel_ingot`), as its plan and C8 say; the
@@ -15356,6 +15416,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 
 ## A town that falls in play (#2328, 2026-12-13; agent defaults, Ian may overrule)
 
+- **Overruled by Ian, 2026-12-13: Legends rewrites the town record.** The next entry was the agent default; see
+  "Ian's overrules of 2026-12-13: a fallen town's record" at the end.
 - **The ruin touches blocks only.** A Commons town over a site that gains its first delve is charred, breached or
   left open by the delve's scar and decay; its record, its people and its growth stay with Exile Commons, so
   survivors remain and may build over the ruin. Emptying or ending the town is Ian's call.
@@ -15567,6 +15629,8 @@ never in a slice. None of them is in the issue's lines.
 - **Cave mouths are landforms, not carver caves.** A sinkhole, a sea cave and a painted shelter are the `CAVE`
   features; a cinder cone, a fumarole field, mud pots and the lava plan's vents are `VOLCANIC`. They are placed by
   the seed's plan in place of a rarity roll, at the same odds, so the history and the world agree.
+- **Overruled by Ian, 2026-12-13: lore features adopt the pack's own structures too.** The next entry was the agent
+  default; see "Ian's overrules of 2026-12-13: the pack's own structures are adopted" at the end.
 - **The pack's own structures are not adopted.** Only other mods' surface structures in sets spaced 12 chunks or
   more become `STRUCTURE` features, the nearest four in a region; `exile_frontier:starfall_crater` is the `CRATER`.
 - **A structure start and a named lake each give a free site**, as a ford or an ore body does.
@@ -15637,6 +15701,8 @@ never in a slice. None of them is in the issue's lines.
 
 Built in code, not compiled, not seen in a world.
 
+- **Overruled by Ian, 2026-12-13 (#2265): no gate toll, and no market or tavern plot.** The two entries below were
+  the agent defaults; both are taken back out (see "Ian's overrules of 2026-12-13: Olsyippius" at the end).
 - **Olsyippius's gate toll is on the quick way up only.** A Legends toll post bars the sea gate's tunnel (the way
   to the lift), at a fixed 50 in the thousand of the worth of the goods carried. The four ramps and the Spire's
   stair stay free, so the toll never shuts the city. The rate is Ian's to move.
@@ -15660,8 +15726,8 @@ Built in code, not compiled, not seen in a world.
   between freeing and selling is the crisis. The story engine is also on its way to Annal (#3182).
 - **Both wonders' structures skip the biome test and the dry-land rule.** Their one site is chosen by the site
   search, so a cave biome from another mod, or the sea Olsyippius stands in, cannot refuse the start.
-- **Not built, and not ruled out:** the harbour council's seats, boats for hire and the designed templates
-  (#3480). The first two need Olsyippius to be a living Commons town, whose centre the `one_town` tag would put
+- **Not built:** the harbour council's seats and boats for hire (ruled out by Ian, 2026-12-13, #2265) and the
+  designed templates (#3480). The first two need Olsyippius to be a living Commons town, whose centre the `one_town` tag would put
   on the Spire's top.
 
 ## Feats written ahead of their code (#2232, 2026-12-13; agent defaults, Ian may overrule)
@@ -15856,7 +15922,9 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   non-locality. Aluminium is the Act 9 metal whose role is what flies (material-roles.md, C17), so free flight stays
   at Act 9 and each metal keeps one job.
 - **What #1386 still holds, all Ian's:** the Bedrock Extractor's bit (C14: tungsten at Act 9, or diamond on the one
-  bit before carbide); the five locator eyes that take a ring's metal (a token per ring, or the ring is the gate);
+  bit before carbide; **answered by Ian 2026-12-13: tungsten carbide at Act 9**, see § "The Bedrock Extractor's bit
+  is tungsten carbide" below);
+  the five locator eyes that take a ring's metal (a token per ring, or the ring is the gate);
   the implants' crystal (C18) with duratium's verb; rose gold or silver for Luck. The apiary's silver waits for the
   Shardglass window or the Royal Comb to exist as items.
 - Data only; the two recipes have not been seen in game.
@@ -16168,3 +16236,139 @@ because neither second copy has its own verb.
   one, blast furnace for the other; moss block or vine for one, moss carpet for the other) is undone: bricks with moss
   or vine, and bricks in the furnace, make Immersive Weathering's. Create Deco's other seven colours keep their mossy
   and cracked bricks, since nothing else makes those.
+
+## Ian's overrules of 2026-12-13: Olsyippius (#2265, tracked on #3485)
+
+Ian, on the dashboard's Your calls: leave out the gate toll, the council's seats, boats, and the market and tavern
+plots at Olsyippius. This overrules the agent defaults of "The two wonders: follow-ons" (#3460) above.
+
+- **No gate toll.** The toll post is out of the sea gate's tunnel (`OlsyippiusStack`); the tunnel and its lift are
+  open to all. The toll ledger in the customs house stays, as a book.
+- **No market hall and no tavern.** The quarter file offers the planner neither, their rooms are removed, and the
+  lanes are three wide again (`exile/quarters/olsyippius.json`). The test that held the four civic plots is gone.
+- **No council seats and no boats for hire.** Neither was built; both are now ruled out, and Olsyippius stays a
+  laid city, not a Commons town. #3480 keeps only the designed templates and art.
+- **Kept from that commit:** both wonders' structures skipping the biome test and the dry-land rule, the cavern's
+  density wrap, and all of Thanok's work (second ending, standing, rumours, the factor's counter).
+
+## Ian's overrules of 2026-12-13: latitude only tints (#3372, tracked on #3485)
+
+Ian, on the dashboard's Your calls: lower the weight so latitude only tints. This overrules "the mechanism lands
+switched off" above and settles the two choices it left him (move the Hardlands' snow act; a polar Wake or a home
+ground): neither is needed.
+
+- **On, at weight 0.15** (`latitude_climate` in `rings/overworld.json`; `LatitudeClimate.TINT`), equator 0.75 and
+  pole -0.75. With no noise a column leans 0.11 at the most, a third of a climate band: cooler at both poles, warmer
+  on the equator ring. The number is an agent default inside Ian's answer; he may move it.
+- **A tint is at most 0.16** (`LatitudeClimate.TINT_MAX`, `tints()`): up to there frozen ground is still found on the
+  equator and hot ground at a pole, so every band is at every latitude and no ring's guaranteed biome is lost.
+- **No palette moves and no home ground is set.** Step 3 of #3372 (moving an act's biomes) is not needed.
+- **A latitude block with no weight is a tint,** not the old 0.75 (`RingInstaller.latitude`).
+- Not compiled, not seen on a map; docs/globe.md § Climate by latitude has the per-ring table and what to look for.
+
+## Ian's overrules of 2026-12-13: bosses and their drops (section A, tracked on #3485)
+
+Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an agent default taken earlier that day; the older entries are marked where they stand. None of this was compiled or seen in play.
+
+- **Boss rewards pay in beads; there are no gold or platinum coin sizes** (#3455; Ian: "beads are correct" for the
+  Warden, Wither and Dragon). The plans' "gold" and "platinum" were never coin sizes: money is the four gem beads
+  (README, "Money is four gem beads"), and a boss's reward is a count of whole diamond beads named in its own table.
+  The Warden pays 10-16, the Wither 8-12, the Dragon 6 a fighter on the first kill and 2 after, the Keepers' shared
+  reward 3-5 (`exile_frontier:entities/warden`, `the_wither`, `ender_dragon`, `keeper_reward`), as they did before
+  #3455 turned them into worths. `tools/progression/coin_worth.py` keeps those four tables (`BOSS_REWARDS`) and its
+  `--check` fails if one of them pays by worth or pays no bead. Every boss plan's coin line now counts in beads
+  ("N platinum" reads "N diamond beads", the Slag Regent's "gold" reads sapphire beads). The other bosses' tables
+  still pay whole millions through `exile_commons:coins`, which comes out as the same diamond beads.
+- **The Tendril Guard, the Tithe Jaw and the Seal Plumb are back, as second trophies** (#3455). Each is a real
+  trophy part on the ladder (#2984), written by `tools/progression/trophies.py` beside the boss's first: the Tendril
+  Guard is a large plate (`exile_tinkers:tendril_guard`), the Tithe Jaw a broad axe head (`tithe_jaw`), the Seal
+  Plumb a hammer head (`seal_plumb`). Agent defaults inside Ian's answer: all three are **melee** trophies, so each
+  of the three vanilla-boss fights pays a caster (Sculk Tine, Starheart, Perch Crystal) and a fighter; the verbs are
+  existing modifiers, **Afterring** (the Guard: a hit lands again 0.8 seconds later), **Withering** (the Jaw) and
+  **Smash** (the Plumb: a blow after a fall). The plan called the Guard a crossguard, a part Tinkers does not have;
+  a large plate is its nearest. They ride the fights' own tables with the first-kill flag like the first trophies
+  (first kill always, repeats 10%), and are not the plain Frontier items #3455 removed. Their look is a recolour.
+- **The Meridian Keepers are the Hands** (#734): the Hand of Winds, the Hand of Tides, the Hand of Suns and the Hand
+  of the Meridian; together, the Meridian Hands. This overrules the default in "The Meridian Keepers' layers" (keep
+  "Keeper of ..."), so Keeper is the Foundry Keeper's word alone. The jar's lang cannot be edited here, so the fight
+  names the mob itself as it lays over it (`KeeperFight.begin` sets a translatable custom name,
+  `entity.exile_frontier.hand.<kind>`), which the boss bar and death lines read. The jar's tag
+  (`integrated_aether.keeper_of_*`), our class names, fight kinds, sound ids and loot table ids keep "keeper": no
+  player reads them, and renaming saved kinds would orphan a fight in progress.
+
+## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
+
+Ian's answer on the dashboard: "the Bedrock Extractor's bit uses tungsten carbide at Act 9, not diamond". It overrules
+the agents' default of 2026-12-13 (keep the diamond on the one bit that comes before carbide; § "Flight is
+aluminium's", material-roles.md C14).
+
+- **The recipe ends in a cemented carbide ingot** (`superbwarfare:cemented_carbide_ingot`, the pack's tungsten
+  carbide) where it ended in a diamond (`tools/progression/big_recipes/oritech.json`; both written recipes).
+- **The extractor is Act 9, Engineering 65**, with its bedrock nodes (Mining 65): ledger `late-tech.csv`, matrix
+  `oritech:deep_drill` (it takes the dissolving plant's tungsten, and the Act 8 reactor no longer leans on it for
+  uranium), ladder Make 9.
+- **Its core-route step moved with it.** "Ore from the bedrock" left The Ender Dragon's route (23 steps now) for Above
+  the Sky's (26), after "Tungsten carbide" and Act 8's "Fission". "A hull for the sky" no longer waits on it.
+- **Ian's other #1386 calls took the defaults**, so they are applied as written there:
+  - Duratium is late machine frames only: the 22 tier I implants that took a duratium ingot take a platinum ingot
+    (the inert metal a body tolerates, Act 8), and the extractor's derrick is steel.
+  - Overcharged crystal is the implants' one crystal. No tier II or III recipe takes a starlight crystal today
+    (0 of 79), so nothing moved.
+  - The ring is the five locator eyes' gate (no token per ring), silver keeps the Luck modifier and rose gold the
+    trait. Nothing moved.
+- Still waiting, not a call: the apiary's silver, until the Shardglass window or the Royal Comb exists as an item.
+- Data only, not seen in game. To check: the extractor's recipe at the grand assembly table shows the carbide ingot,
+  and the Act 9 tab shows the step under "Harder Than the Rock".
+
+## Ethylene is a fuel gas (#3120, #3485; Ian, 2026-12-13)
+
+Ian's answer on the dashboard: "add ethylene as a fuel gas". It overrules call 5 of § "Chemistry weave: the last eight
+gaps" (ethylene keeps one use, the polyethylene sheet).
+
+- **Ethylene burns in Diesel Generators' engines**, as methane does: `#c:ethylene` has a fuel type of its own
+  (`data/exile_core/createdieselgenerators/fuel_type/ethylene.json`, methane's engine figures: 96 rpm, 2048, 3072 and
+  6144 su) and a row in the one fuel table (`exile/fuel/fluids.json`).
+- **14 MJ a bucket** (agent default, Ian may change the figure): above biogas (methane 9) and ethanol (12), below
+  biodiesel (18) and diesel (24), so burning the cracker's gas is worth doing but never beats refining the liquid.
+- **Vented raw it fouls the air like methane; flared or burnt it smokes a little** (`air_mixes.json` gases:
+  four parts carbon dioxide to one of soot, an ethylene flame being a sooty one).
+- **The Chart's weave:** ethylene now has consumers in three systems (crafting, fuel, pollution), so it left
+  `chemistry-weave.json` `one_system`; `check_chemistry_weave.py --check` passes.
+- Data only; not seen in game. To check: a Diesel Generators engine fed ethylene from the steam cracker runs, and a
+  bucket lasts about half again as long as a bucket of methane in the same engine.
+
+## Ian's overrules of 2026-12-13: a fallen town's record (#2328, tracked on #3485)
+
+Ian, on the dashboard's Your calls: Legends rewrites the town record when a town falls into a delve. This overrules
+"the ruin touches blocks only" in "A town that falls in play" above. Built as `DelveFallen` (Exile Legends), not
+compiled. The numbers below are agent defaults inside his answer; he may move them.
+
+- **When:** once, as the ruin starts: the first look with no player on the town's ground.
+- **The people:** by the delve's worst scar a share die there (sacked 5 in 10, burnt 4, star-struck 6, plague 6,
+  flood 3; a place left or cleared, none). Who dies is a hash of the site and the person. Each death is a real one:
+  Chronicle line, grief, a coffin on the town's ground. The rest walk out as refugees to the nearest towns with a
+  bedroom free, up to the roads' limit; those nobody has room for are scattered and leave the ledger.
+- **Spared:** a hand a player has hired, and anyone away on a Calling. A player's staff is never taken silently.
+- **Stores and coin:** a sacked town loses both; a burnt, star-struck or drowned one its stores; a town left,
+  cleared or emptied by plague keeps what lay in it. Players' accounts with the town are never touched.
+- **Shut for 30 days.** Safety is nothing, no bedroom counts as free, and nobody arrives, is settled or lodges
+  (`Settlement.SHUT`, a Commons hook Legends answers). After that the town may be settled again over the ruin; it is
+  not ended or taken off the books, so its name, charter and districts stay.
+- **The ruin keeps the town's old ground** (`lastDay` `fell_ground`): the roll empties, the tier falls to hamlet, and
+  the ruin is still laid over the whole town that stood.
+
+## Ian's overrules of 2026-12-13: the pack's own structures are adopted (#1674, tracked on #3485)
+
+Ian, on the dashboard's Your calls: lore features adopt the pack's own structures too. This overrules "the pack's
+own structures are not adopted" in "Seed-time lore sources" above. Built in `SeedSources` (Exile Wilderness), not
+compiled. The limits below are agent defaults inside his answer.
+
+- **Every `exile_*` surface structure in a spread set spaced 12 chunks or more is a `STRUCTURE` feature,** tagged
+  with its id, as another mod's is.
+- **An allowance of their own: four a region, the rarest set first, then the nearest.** The pack has some fifty
+  wayside sets; without this they would crowd out other mods' structures and the pack's great places alike.
+- **The wonders are adopted:** Olsyippius and Thanok's pithead, where the site search stood them.
+- **Left out: Command's settlements** (`exile_command:settlement_*`), which are living towns the game founds, and
+  **the landmark sets**, which already stand on the history's own sites (`HistorySeats`); reading them into the
+  survey the history is made from would turn in a circle.
+

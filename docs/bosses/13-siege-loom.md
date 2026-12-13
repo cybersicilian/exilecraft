@@ -339,7 +339,7 @@ present, so a blank is always possible.
   back along the same line. First kill only. Repeat kills drop it at 10%.
 - **Apotheosis gems:** two per kill, rolled at mythic. On the first kill, one is ancient (ancient rarity starts at
   level 75).
-- **Exile Core coins:** 3 to 5 platinum (Act 9's coin).
+- **Exile Core coins:** 3 to 5 diamond beads.
 - **Dissonant:** the Jamming modifier item, once per world per player.
 - Bosses called by the Recurrence drop nothing (`Recurrence.TAG`).
 

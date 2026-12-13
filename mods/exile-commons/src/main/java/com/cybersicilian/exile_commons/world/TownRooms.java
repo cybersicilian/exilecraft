@@ -233,7 +233,8 @@ public final class TownRooms {
             placed.set(bedrooms.get(i).placed(), new SettlementData.Town.PlacedRoom(room.type(), room.min(), room.max(),
                     places > 0, owner[i]));
         }
-        town.settlement.freeBedrooms = free;
+        // A town that takes nobody in (Settlement.SHUT: one that fell, #2328) offers no bedroom, whatever stands.
+        town.settlement.freeBedrooms = com.cybersicilian.exile_commons.town.Settlement.SHUT.test(town.settlement) ? 0 : free;
         ownWorkrooms(town, placed, bedrooms);
         int beds = bedrooms.stream().mapToInt(Bedroom::beds).sum();
         int idle = (int) town.settlement.people.stream().filter(p -> p.post == null).count();

@@ -101,10 +101,10 @@ with their fight, from this table.
 | The Slider | **Ground Down** | It slides over the pinned player and back. | Its verb: mine the seam that trails it. |
 | The Valkyrie Queen | **Judgement** | She lifts the player on her spear. | Her verb: block her flash (any player with a shield before her) and she is thrown off balance. |
 | The Sun Spirit | **Scorched** | It draws the player into its heart. | Its verb: drive the ice crystal into it. |
-| The Keeper of Winds | **Thrown** | Its updraft throws the player to its perch and off. | Its verb: ride its blast up after them and strike it on the perch. |
-| The Keeper of Tides | **Drowned** | It holds the player under its water. | Its verb: strand it (lift it, shove it, or catch the ebb). |
-| The Keeper of Suns | **Stared Down** | It turns the player's face to its full flare. | Strike it from behind while it flares (the rest look away). |
-| The Keeper of the Meridian | **Snuffed** | It puts out every light round the player and takes them in the dark. | Its verb: keep a light on her. |
+| The Hand of Winds | **Thrown** | Its updraft throws the player to its perch and off. | Its verb: ride its blast up after them and strike it on the perch. |
+| The Hand of Tides | **Drowned** | It holds the player under its water. | Its verb: strand it (lift it, shove it, or catch the ebb). |
+| The Hand of Suns | **Stared Down** | It turns the player's face to its full flare. | Strike it from behind while it flares (the rest look away). |
+| The Hand of the Meridian | **Snuffed** | It puts out every light round the player and takes them in the dark. | Its verb: keep a light on her. |
 
 ## Verb check
 

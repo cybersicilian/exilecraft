@@ -49,8 +49,9 @@ import net.neoforged.neoforge.common.Tags;
  * holds something or bears words (a block entity other than a bed), so what the townsfolk left lies where it lay. The
  * delve's mouth is set at the town's gate, the threshold, and its story stone at the town's square, carved with the
  * loudest line its story room tells. Every choice is a hash of the site and the block, so a ruin laid in two sittings
- * is the ruin it would have been in one. The town's record and its people are left to Exile Commons: survivors stay,
- * and growth may build over the ruin.
+ * is the ruin it would have been in one. The town's record is rewritten as the ruin starts ({@link DelveFallen}; Ian,
+ * 2026-12-13): its people die or take the road, its stores go, and it takes nobody in for a spell. The ruin is laid
+ * over the ground the town had when it fell ({@link DelveFallen#ground}), not the hamlet its emptied roll shrinks to.
  */
 final class DelveRuins {
     /** Ticks between looks at the towns still to ruin, and the chunks laid in one look at most. */
@@ -86,6 +87,7 @@ final class DelveRuins {
                 continue;
             }
             if (occupied(overworld, town.get())) continue;   // never while a player is inside its bounds
+            DelveFallen.record(overworld.getServer(), town.get(), planned.get());   // once: the ledger falls with the walls
             if (lay(overworld, town.get(), planned.get(), CHUNKS)) {
                 data.ruinDone(site);
                 ExileLegends.LOG.info("The town over site {} lies in ruin", site);
@@ -95,7 +97,9 @@ final class DelveRuins {
 
     private static boolean occupied(ServerLevel level, SettlementData.Town town) {
         for (ServerPlayer p : level.players()) {
-            if (!p.isSpectator() && town.contains(level, p.blockPosition())) return true;
+            if (p.isSpectator() || !level.dimension().location().toString().equals(town.dimension)) continue;
+            if (TownGround.inColumn(town.center.getX(), town.center.getZ(), p.blockPosition().getX(), p.blockPosition().getZ(),
+                    DelveFallen.ground(town))) return true;
         }
         return false;
     }
@@ -108,7 +112,7 @@ final class DelveRuins {
         DelveData data = DelveData.get(level.getServer());
         int site = planned.site();
         Set<Long> done = data.ruined(site);
-        int r = town.radius(), cx = town.center.getX(), cz = town.center.getZ();
+        int r = DelveFallen.ground(town), cx = town.center.getX(), cz = town.center.getZ();
         BlockPos gate = town.gate(), square = town.square();
         boolean whole = true;
         int laid = 0;
@@ -134,7 +138,7 @@ final class DelveRuins {
 
     /** One chunk of the town's ground: every column on it, from its top down to the ground. */
     private static void chunk(ServerLevel level, SettlementData.Town town, DelvePlanned planned, int chunkX, int chunkZ) {
-        int cx = town.center.getX(), cz = town.center.getZ(), r = town.radius();
+        int cx = town.center.getX(), cz = town.center.getZ(), r = DelveFallen.ground(town);
         for (int x = chunkX << 4; x < (chunkX << 4) + 16; x++) {
             for (int z = chunkZ << 4; z < (chunkZ << 4) + 16; z++) {
                 if (TownGround.inColumn(cx, cz, x, z, r)) column(level, planned, x, z);

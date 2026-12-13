@@ -9,14 +9,18 @@ import com.cybersicilian.exile.rules.story.delve.Delve;
 import com.cybersicilian.exile.rules.story.delve.DelveChange;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile.rules.story.delve.Layouts;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.dead.DeadInit;
 import com.cybersicilian.exile_legends.memorial.MemorialBlockEntity;
 import com.cybersicilian.exile_legends.memorial.MemorialInit;
+import com.cybersicilian.exile_legends.roads.RoadsData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -30,7 +34,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * A place that falls in play (#2328): a crypt that gains a grave grows by that one burial and nothing else of it
  * changes, and a town the live turn burnt reads as its delve where it stands: charred, its lights out, the hatch at
- * its gate and its story on a stone at its square.
+ * its gate and its story on a stone at its square. Its record is rewritten with it (Ian, 2026-12-13): the people go
+ * off its roll, a sacked town's stores and coin go, and it takes nobody in for a spell.
  */
 @GameTestHolder(ExileLegends.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -166,6 +171,75 @@ public final class DelveFallGameTest {
             if (!plannedBefore && data.delves().isEmpty()) data.unplanned();
         }
         h.succeed();
+    }
+
+    /**
+     * The fallen town's record (Ian, 2026-12-13): what each scar costs, and a town that was left has its roll emptied
+     * and is shut to newcomers, while one who was away when it fell stays on it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void aFallenTownsRecordIsRewritten(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        MinecraftServer server = level.getServer();
+        BlockPos center = h.absolutePos(new BlockPos(3, 2, 3));
+
+        // What a fall costs, by its scar.
+        DelveFallen.Toll burnt = DelveFallen.toll(burnt(center.getX(), center.getZ()).delve());
+        h.assertTrue(burnt.dead() == 0.4 && burnt.stores() && !burnt.coin(), "a burnt town loses four in ten and its stores: " + burnt);
+        DelveFallen.Toll sacked = DelveFallen.toll(scarred(Delve.Wound.RAVAGED, 0, 0).delve());
+        h.assertTrue(sacked.dead() == 0.5 && sacked.stores() && sacked.coin(), "a sacked town loses half, its stores and its coin: " + sacked);
+        DelveFallen.Toll left = DelveFallen.toll(scarred(Delve.Wound.ABANDONED, 0, 0).delve());
+        h.assertTrue(left.dead() == 0 && !left.stores() && !left.coin(), "a town only left loses nobody and nothing: " + left);
+        Settlement purse = new Settlement(UUID.randomUUID(), "Purse", 500);
+        purse.market.setStock("grain", 40);
+        DelveFallen.plunder(purse, sacked);
+        h.assertTrue(purse.market.stock("grain") == 0 && purse.market.treasury() == 0, "the sack takes the stores and the coin");
+
+        SettlementData towns = SettlementData.get(server);
+        RoadsData roads = RoadsData.get(server);
+        SettlementData.Town town = towns.found(level, center, "Marrow Ford");
+        DelvePlanned planned = scarred(Delve.Wound.ABANDONED, center.getX(), center.getZ());
+        try {
+            Settlement s = town.settlement;
+            List<Townsperson> folk = new ArrayList<>();
+            for (int i = 0; i < 4; i++) {
+                Townsperson p = new Townsperson(UUID.randomUUID(), null);
+                folk.add(p);
+                s.people.add(p);
+            }
+            Townsperson hired = folk.get(3);
+            s.hire(hired, center.asLong(), town.dimension, UUID.randomUUID(), s.day);
+            s.market.setStock("grain", 12);
+            s.freeBedrooms = 2;
+            int ground = town.radius();
+
+            h.assertTrue(!DelveFallen.fallen(town) && !DelveFallen.shut(town), "a standing town is not shut");
+            h.assertTrue(DelveFallen.record(server, town, planned), "the record is rewritten");
+            h.assertTrue(!DelveFallen.record(server, town, planned), "and only once");
+            h.assertTrue(s.population() == 1 && s.person(hired.id).isPresent(), "everyone at home is gone; the hired hand, away, is spared: " + s.population());
+            h.assertTrue(s.market.stock("grain") == 12, "a town only left keeps what lay in it");
+            h.assertTrue(DelveFallen.fallen(town) && DelveFallen.shut(town) && DelveFallen.shut(s), "it is shut");
+            h.assertTrue(s.freeBedrooms == 0 && s.safety == 0, "no bedroom is offered and nobody feels safe there");
+            h.assertTrue(DelveFallen.ground(town) >= ground, "the ruin keeps the ground the town had");
+            s.freeBedrooms = 1;
+            h.assertTrue(!s.settle(new Townsperson(UUID.randomUUID(), null)), "nobody is settled in a shut town");
+            s.day += DelveFallen.SHUT_DAYS;
+            h.assertTrue(!DelveFallen.shut(town), "after its spell it may be settled again");
+        } finally {
+            roads.travelers.removeIf(t -> town.settlement.id.equals(t.from));   // its refugees, if a town had room
+            roads.setDirty();
+            towns.forget(town.settlement.id);
+        }
+        h.succeed();
+    }
+
+    /** A hamlet with one scar at its threshold and nothing else. */
+    private static DelvePlanned scarred(Delve.Wound wound, int x, int z) {
+        List<Delve.Room> rooms = List.of(new Delve.Room(0, Delve.Room.Kind.THRESHOLD, 0, Delve.Room.Size.MEDIUM,
+                List.of(new Delve.Content.Scar(wound, 7L))));
+        Delve d = new Delve(new Ref.SiteRef(new Ids.SiteId(TOWN)), Site.Kind.HAMLET, Delve.Shell.VILLAGE,
+                new Ids.CultureId("hollowed"), Delve.Decay.FRESH, 1, new ActBand(1, 3), rooms, List.of());
+        return new DelvePlanned(d, x, z, Map.of(), Map.of(), List.of(), List.of());
     }
 
     /** A crypt: a threshold, and below it a burial room of one dead, or of two. */

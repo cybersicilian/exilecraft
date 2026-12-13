@@ -1,7 +1,7 @@
 # The Gleam Consort
 
 **Rung / act / level band:** Act 9 (hardmode, after the Ender Dragon's Second Starfall; beside the second wave),
-levels 75 to 85, platinum coin. **Fight:** 4:00 target (3 to 5 min), 2 phases (Dissonant adds a third at 25%).
+levels 75 to 85, diamond beads. **Fight:** 4:00 target (3 to 5 min), 2 phases (Dissonant adds a third at 25%).
 **Status:** drafted (#55; acts and islands settled in its comment of 28 Nov 2026).
 **Signature verb:** cut your friend out. It swallows one of you whole, and the rest carve the captive out of its
 glaze before it digests them; cut them out fast and the Consort cracks open.
@@ -275,7 +275,7 @@ Each participant in the arena rolls their own drops.
 - **Trophy part:** the **veil plate**, first kill only, a trophy Tinkers part with the Consort's enamel-and-crack
   look, on the same terms as the Tolling trophy hammer head.
 - **Gems:** one epic Apotheosis gem from the End pool on the first kill, then a 40% chance of a rare one.
-- **Coins:** 3 platinum on the first kill, 1 platinum after.
+- **Coins:** 3 diamond beads on the first kill, 1 diamond bead after.
 - **Dissonant:** the *Cradling* modifier (above).
 
 ## Sound
@@ -403,7 +403,7 @@ own `gleam_rim` and `gleam_glaze` blocks are art owed; the rules are whole). A g
 The three items wear vanilla sprites. Every sound is a vanilla event. The starfall has no clip of its own (it holds
 its idle for 20 ticks), and the falling star is drawn in particles, not as a `FallingStarEntity`. The Pair is the
 same model at half scale (`Attributes.SCALE`); whether its monster parts follow the scale is a play check. The
-gems from Apotheosis' End pool and the platinum-coin split are not in its loot table: it pays the ladder's coin roll.
+gems from Apotheosis' End pool and the diamond-bead split are not in its loot table: it pays the ladder's coin roll.
 
 ## Open questions
 

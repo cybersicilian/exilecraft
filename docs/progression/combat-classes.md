@@ -170,9 +170,9 @@ mark is `exile_tinkers:lineage` in the tool's data. Rules `combat/Lineage`, mod 
 | 5 | The Slag Regent | Melee | Slag maw |
 | 5 | The Gale Orrery | Ranged | Gale limb |
 | 5 | Mowzie's bosses | Melee, Magic | Their cut gear as modifiers (design call 2) |
-| 6 | The Warden | Bard | Sculk tine |
-| 7 | The Wither | Healer | Starheart focus |
-| 8 | The Ender Dragon | Summoning | Perch crystal |
+| 6 | The Warden | Bard; Melee | Sculk tine; Tendril Guard (second trophy, #3485) |
+| 7 | The Wither | Healer; Melee | Starheart focus; Tithe Jaw (second trophy, #3485) |
+| 8 | The Ender Dragon | Summoning; Melee | Perch crystal; Seal Plumb (second trophy, #3485) |
 | 9 | Sapper Leviathan, Crane Foreman, Iron Harrier | Sentinel, Ranged, Melee (to re-set) | Sapper's jaw, Wrecking ball, Harrier's talon |
 | 10 | Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir | Sentinel, Summoning, Ranged, Healer | Escapement plate, Wyrm core, Tyrant's coil, Choir prism |
 | 11 | The Echoes | Magic | Echo focus |
@@ -199,6 +199,11 @@ Tolling hammer head (`exile_tinkers:tolling_bell`, Tolling, mended with bell sha
 (made from his core, #3045) and, from one table (`tools/progression/trophies.py`), every other boss above: its
 material, ladder rung and a trophy loot table a loot modifier adds to the boss's own. Their verbs are in
 DESIGN-CALLS § Trophy verbs. Their look is a recolour of Tinkers' sprites until each is drawn.
+
+**Second trophies (Ian, 2026-12-13, #3485).** The Warden, the Wither and the Dragon each drop a second trophy, for
+melee, from the same table: the Tendril Guard (large plate, Afterring), the Tithe Jaw (broad axe head, Withering) and
+the Seal Plumb (hammer head, Smash). A fighter still takes one part, the one for their most-trained archetype; a tie
+takes both. Each sits on its rung of the swap ladder like any other trophy.
 
 ## Findings
 

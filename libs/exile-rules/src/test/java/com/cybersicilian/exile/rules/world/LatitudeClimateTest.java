@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 class LatitudeClimateTest {
     private static final double R = 3189;
     private static final LatitudeClimate FULL = new LatitudeClimate(0.75, 0.75, -0.75, 1200, 1800);
+    /** The pack's rule (rings/overworld.json): latitude only tints (Ian, 2026-12-13). */
+    private static final LatitudeClimate TINT = new LatitudeClimate(LatitudeClimate.TINT, 0.75, -0.75, 0, 0);
 
     @Test
     void latitudeRunsFromTheNorthPoleAtTheCentreToTheSouthPoleAtTheRim() {
@@ -40,5 +42,26 @@ class LatitudeClimateTest {
         assertTrue(FULL.temperature(-0.6, equator, R) > 0.4);
         assertTrue(FULL.temperature(0.6, south, R) < -0.3);
         assertEquals(-0.6, new LatitudeClimate(0, 0.75, -0.75, 0, 0).temperature(-0.6, equator, R), 1e-9);
+    }
+
+    @Test
+    void aTintLeansTheMapAndLosesNoBand() {
+        double north = 0, equator = Math.PI * R / 2, south = Math.PI * R;
+        assertTrue(TINT.tints());
+        assertFalse(FULL.tints());
+        // With no noise the lean is a third of a band at the most, cooler at both poles and warmer at the equator.
+        assertEquals(-0.1125, TINT.temperature(0, north, R), 1e-9);
+        assertEquals(-0.1125, TINT.temperature(0, south, R), 1e-9);
+        assertEquals(0.1125, TINT.temperature(0, equator, R), 1e-9);
+        // Snow is still found on the equator ring and hot ground at the poles: no ring's palette has to move.
+        assertTrue(TINT.temperature(-0.7, equator, R) < LatitudeClimate.FROZEN_BELOW);
+        assertTrue(TINT.temperature(0.8, north, R) > LatitudeClimate.HOT_ABOVE);
+        assertTrue(TINT.temperature(0.8, south, R) > LatitudeClimate.HOT_ABOVE);
+        LatitudeClimate most = new LatitudeClimate(LatitudeClimate.TINT_MAX, 0.75, -0.75, 0, 0);
+        assertTrue(most.temperature(-0.7, equator, R) < LatitudeClimate.FROZEN_BELOW);
+        assertTrue(most.temperature(0.8, north, R) > LatitudeClimate.HOT_ABOVE);
+        // The same noise reads warmer on the equator than at either pole, which is all a tint does.
+        assertTrue(TINT.temperature(0.2, equator, R) > TINT.temperature(0.2, north, R));
+        assertTrue(TINT.temperature(0.2, equator, R) > TINT.temperature(0.2, south, R));
     }
 }

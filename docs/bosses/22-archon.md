@@ -283,7 +283,7 @@ works, and breaking early no longer does. The rime gate seals the door at his fi
 | **Wakesteel** (Tinkers head material). Trait **Put Back**: a creature you strike is put back where it was struck 100 ticks later (once per creature per 300 ticks; bosses and players are immune). Its one role is to send a creature back to a place | 6 | 3 |
 | **Long Fork tines** (trophy part, Bard: an instrument head). Its song takes each listener's pattern and puts them back 100 ticks later, as they were (sneak to break your own) | 1 | 10% |
 | Apotheosis gems | One mythic gem, plus one random gem at item level 100 | One random gem |
-| Exile Core coins | 20 platinum, split among those present | 8 platinum |
+| Exile Core coins | 20 diamond beads, split among those present | 8 diamond beads |
 | Rewake modifier | Dissonant and Hollow only, one | Dissonant and Hollow only, 25% |
 
 Death sets `boss/archon`, calls `Resonance.bossFell`, unlocks the Pod Log's last entry and turns the Cold Room's
@@ -340,7 +340,7 @@ placed blocks put back at zero, the two-tells-in-20-ticks rule and the 20-tick g
 Dissonant's Over Again (phase 4 at 12%). The Count now lights over 60 ticks and runs 500, 420 and 360 ticks by phase
 (the last five lamps always a second apiece). Hollow's retake and Counted Out's free are in. Stars, lanes and lines
 are particles from the server, not yet synced telegraph zones. **Drops** (`loot_table/entities/archon.json`): the
-Archon's Key (first kill, one), a Starforge Plate per player present (first kill), gems, 20 then 8 platinum; his
+Archon's Key (first kill, one), a Starforge Plate per player present (first kill), gems, 20 then 8 diamond beads; his
 trophy part (Archon's Edge) comes from Exile Tinkers' trophy table. Wakesteel, Rewake and the Pod Log's last entry
 came with #3454 (below). The Seal Arc, the Spent Iterations, per-limb health and the fight's GameTests are part 3, below.
 

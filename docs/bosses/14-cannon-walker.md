@@ -299,7 +299,7 @@ cover (destroying it) to hit the full 40 / 45% behind it. Same timings as a norm
 | Gunmetal ingots (Tinkers armour material, trait **Mantlet**: blast and shrapnel damage from within 60° of where you face is cut by 8% per piece, 32% for a full set; no other material blocks by direction) | 14 to 18 | 6 to 8 |
 | Trophy part: **Walker's spade foot**, a gunmetal sledge-hammer head with its own model | One | Never |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
-| Exile Core coins | 2 platinum per player | 1 platinum |
+| Exile Core coins | 2 diamond beads per player | 1 diamond bead |
 | Ranging modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
 No finished gear. The firing table keeps its charge slot for repeat summons (one new ranging charge each).
