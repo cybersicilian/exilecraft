@@ -98,6 +98,35 @@
    {"t": 2.5, "sound": "minecraft:block.bell.use", "volume": 2.5, "pitch": 0.6, "note": "it flares out at the far end"},
    {"t": 2.5, "particle": "exile_frontier:tolling_ring/peal", "from": "mouths", "count": 3, "dir": [0, -1, 0], "speed": 0.3},
    {"t": [2.9, 4.2], "every": 0.4, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 1, "spread": 0.4, "speed": 0.02}
+  ],
+  "finisher_mark": [
+   {"t": 0.0, "sound": "minecraft:block.chain.step", "volume": 2.0, "pitch": 0.5, "note": "the chains take the weight as it draws back"},
+   {"t": [0.1, 0.5], "every": 0.1, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 2, "spread": 0.2, "speed": 0.02, "note": "charge gathers in the drawn-back mouths"},
+   {"t": 0.45, "sound": "minecraft:block.amethyst_block.resonate", "volume": 2.0, "pitch": 0.5}
+  ],
+  "finisher_seize": [
+   {"t": [0.5, 0.5], "every": 0.1, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 2, "spread": 0.2, "speed": 0.02, "note": "charge gathers in the drawn-back mouths"},
+   {"t": 1.0, "particle": "exile_frontier:tolling_ring/peal", "from": "mouths", "count": 4, "dir": [0, -1, 0], "speed": 0.35, "note": "the stroke's shock off every lip"},
+   {"t": 1.0, "particle": "exile_frontier:tolling_ring/peal", "bone": "tenor_clapper", "ground": 1, "ring": 2.5, "count": 36, "speed": 0.55, "note": "and along the ground"},
+   {"t": 1.0, "particle": "exile_frontier:tolling_ring/flake", "bone": "tenor_clapper", "ground": 1, "ring": 1.6, "count": 20, "speed": 0.2},
+   {"t": 1.0, "sound": "minecraft:block.bell.resonate", "volume": 3.0, "pitch": 0.7}
+  ],
+  "finisher_kill": [
+   {"t": 0.0, "sound": "minecraft:block.chain.step", "volume": 2.0, "pitch": 0.5, "note": "the chains take the weight as it draws back"},
+   {"t": [0.1, 0.5], "every": 0.1, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 2, "spread": 0.2, "speed": 0.02, "note": "charge gathers in the drawn-back mouths"},
+   {"t": 0.45, "sound": "minecraft:block.amethyst_block.resonate", "volume": 2.0, "pitch": 0.5},
+   {"t": 1.0, "particle": "exile_frontier:tolling_ring/peal", "from": "mouths", "count": 4, "dir": [0, -1, 0], "speed": 0.35, "note": "the stroke's shock off every lip"},
+   {"t": 1.0, "particle": "exile_frontier:tolling_ring/peal", "bone": "tenor_clapper", "ground": 1, "ring": 2.5, "count": 36, "speed": 0.55, "note": "and along the ground"},
+   {"t": 1.0, "particle": "exile_frontier:tolling_ring/flake", "bone": "tenor_clapper", "ground": 1, "ring": 1.6, "count": 20, "speed": 0.2},
+   {"t": 1.0, "sound": "minecraft:block.bell.resonate", "volume": 3.0, "pitch": 0.7},
+   {"t": [1.1, 1.5], "every": 0.2, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 1, "spread": 0.3, "speed": 0.05}
+  ],
+  "finisher_break": [
+   {"t": 0.0, "particle": "exile_frontier:tolling_ring/peal", "from": "mouths", "count": 4, "dir": [0, -1, 0], "speed": 0.35, "note": "the stroke's shock off every lip"},
+   {"t": 0.0, "particle": "exile_frontier:tolling_ring/peal", "bone": "tenor_clapper", "ground": 1, "ring": 2.5, "count": 36, "speed": 0.55, "note": "and along the ground"},
+   {"t": 0.0, "particle": "exile_frontier:tolling_ring/flake", "bone": "tenor_clapper", "ground": 1, "ring": 1.6, "count": 20, "speed": 0.2},
+   {"t": 0.0, "sound": "minecraft:block.bell.resonate", "volume": 3.0, "pitch": 0.7},
+   {"t": [0.1, 0.3], "every": 0.2, "particle": "exile_frontier:tolling_ring/spark", "from": "mouths", "count": 1, "spread": 0.3, "speed": 0.05}
   ]
  }
 }
