@@ -15394,6 +15394,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 
 ## A town that falls in play (#2328, 2026-12-13; agent defaults, Ian may overrule)
 
+- **Overruled by Ian, 2026-12-13: Legends rewrites the town record.** The next entry was the agent default; see
+  "Ian's overrules of 2026-12-13: a fallen town's record" at the end.
 - **The ruin touches blocks only.** A Commons town over a site that gains its first delve is charred, breached or
   left open by the delve's scar and decay; its record, its people and its growth stay with Exile Commons, so
   survivors remain and may build over the ruin. Emptying or ending the town is Ian's call.
@@ -16303,3 +16305,24 @@ gaps" (ethylene keeps one use, the polyethylene sheet).
   `chemistry-weave.json` `one_system`; `check_chemistry_weave.py --check` passes.
 - Data only; not seen in game. To check: a Diesel Generators engine fed ethylene from the steam cracker runs, and a
   bucket lasts about half again as long as a bucket of methane in the same engine.
+
+## Ian's overrules of 2026-12-13: a fallen town's record (#2328, tracked on #3485)
+
+Ian, on the dashboard's Your calls: Legends rewrites the town record when a town falls into a delve. This overrules
+"the ruin touches blocks only" in "A town that falls in play" above. Built as `DelveFallen` (Exile Legends), not
+compiled. The numbers below are agent defaults inside his answer; he may move them.
+
+- **When:** once, as the ruin starts: the first look with no player on the town's ground.
+- **The people:** by the delve's worst scar a share die there (sacked 5 in 10, burnt 4, star-struck 6, plague 6,
+  flood 3; a place left or cleared, none). Who dies is a hash of the site and the person. Each death is a real one:
+  Chronicle line, grief, a coffin on the town's ground. The rest walk out as refugees to the nearest towns with a
+  bedroom free, up to the roads' limit; those nobody has room for are scattered and leave the ledger.
+- **Spared:** a hand a player has hired, and anyone away on a Calling. A player's staff is never taken silently.
+- **Stores and coin:** a sacked town loses both; a burnt, star-struck or drowned one its stores; a town left,
+  cleared or emptied by plague keeps what lay in it. Players' accounts with the town are never touched.
+- **Shut for 30 days.** Safety is nothing, no bedroom counts as free, and nobody arrives, is settled or lodges
+  (`Settlement.SHUT`, a Commons hook Legends answers). After that the town may be settled again over the ruin; it is
+  not ended or taken off the books, so its name, charter and districts stay.
+- **The ruin keeps the town's old ground** (`lastDay` `fell_ground`): the roll empties, the tier falls to hamlet, and
+  the ruin is still laid over the whole town that stood.
+
