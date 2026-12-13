@@ -74,6 +74,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.AfterringModifier.register();   // the Dissonant boss drops (#1019)
         com.cybersicilian.exile_tinkers.modifier.BrittleCastModifier.register();
         com.cybersicilian.exile_tinkers.modifier.OverreachModifier.register();   // the Sapper Leviathan's Dissonant drop (#2999)
+        com.cybersicilian.exile_tinkers.modifier.WindwardModifier.register();    // the Iron Harrier's Dissonant drop (#3001)
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.HeraldryModifier.register();   // Dreadvelvet's trait, the Dread Queen's drop (#3113)

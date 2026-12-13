@@ -14686,3 +14686,24 @@ Slice 2 is written, not compiled. Choices made without asking:
 - **The Twin Breach's second and third lanes are bursts of glass,** not a second body: one head, one boarding window.
 - **A shell raft is brown stained glass, the slagback borrows the slagshell's body,** until each has its own.
 - **Not built: the last ride at 10%,** Dissonant and Hollow. The fight ends where its health does.
+
+## The Iron Harrier's Eyrie, lamps, nets and merlins (#3001, 2026-12-13; agent defaults, Ian may overrule)
+
+The rest of the fight is written, not compiled. Choices made without asking:
+
+- **One Eyrie, in the Hardlands.** `exile_frontier:harrier_eyrie` is a landmark set: one copy between 3,500 and
+  6,500 blocks out, steered up to 2,000 blocks toward the Tusk Steppe, its iris flush with the land.
+- **The way in is an open stair** from the land to the third gallery. Only the side room is behind a Cast Lock: the
+  fight is not gated twice.
+- **The iris and the nets are given back on a kill or a discard, not on a reset.** After a wipe in phase two the
+  Harrier roosts on the mast with the shaft still open; the plan's own reset says so.
+- **The nets are a block nothing collides with;** the Eyrie catches whoever falls to their layer and sets them on
+  the third gallery, with no fall damage.
+- **Merlins:** two in the air, three with eight fighting (the plan's cap 3), one launched every 100 ticks; flat
+  numbers until the first playtest.
+- **Mast Rake** joins phase two's rotation only in the Eyrie and only while someone is on the mast.
+- **Stand-in faces:** the lamps wear the redstone lamp's, the net a cobweb's, the post is a pillar with an arm.
+- **Windward** asks only whether its wearer is rising through the air for more than half a second (or gliding),
+  whatever lifts them; it adds a quarter to the climb, on the wearer's own client. It fits chestplates; wings count
+  when they are in that tag.
+- **The audits' clip re-keys** (the stall and death jolts, the sinks) stay with the art pass.

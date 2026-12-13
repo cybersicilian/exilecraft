@@ -76,6 +76,8 @@ public final class TinkersModifiers {
     public static final ModifierId BRITTLE_CAST = new ModifierId(ExileTinkers.id("brittle_cast"));
     /** The Sapper Leviathan's Dissonant drop (#2999). */
     public static final ModifierId OVERREACH = new ModifierId(ExileTinkers.id("overreach"));
+    /** The Iron Harrier's Dissonant-only drop (#3001): {@link WindwardModifier}. */
+    public static final ModifierId WINDWARD = new ModifierId(ExileTinkers.id("windward"));
     public static final ModifierId SMOTHER = new ModifierId(ExileTinkers.id("smother"));
     /** The Dread Queen's (#3113): Dreadvelvet's trait, Heraldry (a mark an ally's next blow pays off), and her
      * Dissonant-only drop, Levied (a fifth more on a mounted foe). */
@@ -137,6 +139,7 @@ public final class TinkersModifiers {
         event.registerStatic(AFTERRING, new AfterringModifier());
         event.registerStatic(BRITTLE_CAST, new BrittleCastModifier());
         event.registerStatic(OVERREACH, new OverreachModifier());
+        event.registerStatic(WINDWARD, new WindwardModifier());
         event.registerStatic(SMOTHER, new SmotherModifier());
         event.registerStatic(HERALDRY, new HeraldryModifier());
         event.registerStatic(LEVIED, new LeviedModifier());

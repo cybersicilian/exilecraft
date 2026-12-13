@@ -7,10 +7,12 @@ import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -22,8 +24,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * lasts 100 / 80 / 60 by phase and 140 alone; the eye takes blows only floored and the bay only open; Hollow's spent
  * perch; and its parts fit the 32 zones a parted mob may have.
  *
- * <p>Left for the Eyrie's slice: the galleries' rails and ladders, the nets, the iris as blocks and its restore on
- * reset, which want the shaft built round it.
+ * <p>The Eyrie's slice: the Eyrie read off its falconer's post whichever way it is turned (sixty-four lamps in the
+ * wall, the beacon over the mast, the shaft and the rim as the fight's ground), the beacon as the open-sky line, the
+ * Mast Rake's band, and the merlins' cap. The iris opening, the nets and their restore want the template placed
+ * round the post: a play check.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -108,5 +112,57 @@ public final class HarrierGameTest {
             rocket.discard();
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40, batch = "harrier_eyrie")
+    public static void theEyrieIsReadOffItsPost(GameTestHelper helper) {
+        Arena.whenLoaded(helper, new BlockPos(-1, 0, -1), new BlockPos(4, 0, 4), () -> {
+            BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+            helper.assertTrue(HarrierEyrie.at(helper.getLevel(), at) == null, "bare air read as an Eyrie");
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                helper.getLevel().setBlockAndUpdate(at, HarrierRegistry.FALCONERS_POST.get().defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+                HarrierEyrie eyrie = HarrierEyrie.at(helper.getLevel(), at);
+                helper.assertTrue(eyrie != null, "no Eyrie at a post facing " + facing);
+                Set<BlockPos> lamps = new HashSet<>();
+                for (int row = 0; row < HarrierEyrie.ROWS.length; row++) {
+                    for (int k = 0; k < HarrierEyrie.LAMPS; k++) {
+                        BlockPos lamp = eyrie.lamp(row, k);
+                        lamps.add(lamp);
+                        helper.assertTrue(lamp.getY() - at.getY() == HarrierEyrie.ROWS[row], "a lamp stood off its row");
+                    }
+                }
+                helper.assertTrue(lamps.size() == HarrierEyrie.ROWS.length * HarrierEyrie.LAMPS, "two lamps shared a cell");
+                BlockPos beacon = eyrie.beacon();
+                helper.assertTrue(beacon.equals(at.relative(facing, HarrierEyrie.MAST_X).above((int) HarrierEyrie.BEACON)),
+                        "the beacon is not over the mast, toward the post's facing");
+                Vec3 deck = eyrie.deck();
+                helper.assertTrue(eyrie.inFight(deck.add(HarrierEyrie.R - 1.0, 12.0, 0.0), 1), "a gallery is out of the fight");
+                Vec3 rim = deck.add(HarrierEyrie.RIM - 2.0, HarrierEyrie.DEEP + 1.0, 0.0);
+                helper.assertFalse(eyrie.inFight(rim, 1), "the rim was in the fight before the iris broke");
+                helper.assertTrue(eyrie.inFight(rim, 2), "the rim is out of the fight in open sky");
+                Vec3 nest = eyrie.mastFoot().add(0.0, HarrierEyrie.NEST, 0.0);
+                helper.assertTrue(eyrie.onMast(nest) && !eyrie.onMast(deck), "the mast is not where its ladder is");
+            }
+            helper.getLevel().removeBlock(at, false);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "harrier_eyrie")
+    public static void theBeaconIsTheOpenSkyLine(GameTestHelper helper) {
+        double open = HarrierEyrie.BEACON;
+        helper.assertTrue(HarrierFlight.lineAbove(2, 0, open) == open, "the open-sky line is not the beacon");
+        helper.assertTrue(HarrierFlight.lineAbove(2, 1, open) == open - HarrierFlight.OPEN_STEP,
+                "a torn wing lowered the beacon's line other than one step");
+        helper.assertTrue(HarrierFlight.lineAbove(1, 0, open) == 30.0, "the beacon moved the shaft's rows");
+        helper.assertTrue(HarrierFlight.lineAbove(3, 0, open) == open + HarrierFlight.BURN_RISE, "the burn did not raise it");
+        helper.assertTrue(HarrierEyrie.rowAt(30.0) == 0 && HarrierEyrie.rowAt(12.0) == 3 && HarrierEyrie.rowAt(open) == -1,
+                "the lamp rows are off");
+        helper.assertTrue(HarrierEyrie.inBand(20.0, 22.5) && !HarrierEyrie.inBand(20.0, 24.0),
+                "the Mast Rake's band is off: a climber out of it was raked, or one in it was not");
+        helper.assertTrue(MerlinEntity.cap(1) == 2 && MerlinEntity.cap(7) == 2 && MerlinEntity.cap(8) == 3,
+                "the merlins' cap is off");
+        helper.succeed();
     }
 }
