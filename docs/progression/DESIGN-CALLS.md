@@ -14042,3 +14042,20 @@ and left its source, verb and stats to the agents. Built, not compiled:
    lock are not built yet (the Act 9 plot's Explore row).
 6. To overrule: the trait is `tinkering/materials/traits/chiavellite.json`; the key's recipe is
    `exile_frontier:recipe/hangar_key.json`.
+
+## The Hundredcar's path and cut rules as pure code (#3078, 2026-12-13; agent defaults, Ian may overrule)
+
+`libs/exile-rules` `boss/TrainPath` and `boss/TrainRules` hold plan 30's path buffer and its cut rules, unit-tested,
+not compiled. Numbers the plan left open, set here:
+
+- **A coupling stands open past a 10° bend** (a turn of about 8.5 blocks' radius or tighter). The Hairpin (6 wide)
+  bends each coupling about 29° and a Breach's crest more; a straight is 0°. A whole train's Coil ring bends a
+  coupling only 3.6°, so the Coil opens every coupling by rule, as the plan says, not by its bend.
+- **Pins stop growing past four players**: 3% of the bar a group of four would face, as the plan's "Eight" row says.
+- **The Coil's ring is the train's own length bent into a circle** (24 blocks for 100 cars, 14 for 60, never under
+  6), so the head ends just behind its amber tail; it circles once at its ground speed, then draws in to radius 4
+  over 400 ticks.
+- **Lens Fire lights** two lenses alone, three for two to four players, four for five or six, five for seven or eight.
+- The path is resampled every quarter block of head travel, so a hundred cars cost a hundred lookups and about 600
+  kept points, whatever the head's speed.
+- To overrule: the constants at the top of `TrainRules` and `TrainPath`.

@@ -89,6 +89,13 @@ read from the buffer, so the bend wave travels down the train with no physics. A
 piece's lead car becomes a head (if it can) and starts its own. Hitboxes exist only for cars within 32 blocks of a
 player and not inside solid ground; the rest are positions. Cars inside opaque ground are not drawn.
 
+**Built (2026-12-13, not compiled):** the buffer and the cut rules as pure code with unit tests, in
+`libs/exile-rules` `boss/TrainPath` (the head's path resampled every quarter block; `car`, `coupling`, `facing`,
+`bend`, `splitAfter`) and `boss/TrainRules` (a piece under 12 cars stalls, a longer one turns out; the amber stretch;
+a coupling stands open past a 10° bend, or anywhere in the Coil; pins at 3% of the bar, not growing past four
+players; burnout at 1% a car, 1.25% alone; the Coil's ring from the train's own length and its head path,
+`TrainRules.Coil`). The entity reads both; nothing in the mod calls them yet.
+
 ## Animations
 
 | Name | Trigger | Ticks | What moves |
@@ -282,10 +289,11 @@ train it is pouring from: the train lurches and the head drops short.
 
 Build issue: [#3078](https://github.com/cybersicilian/exilecraft/issues/3078). Planning only until Ian schedules it.
 
-1. The path buffer and the cars as positions, hitboxes and drawn models; the head's steering; swimming through
+1. The path buffer (**built** as `TrainPath`, see § The path buffer) and the cars as positions, hitboxes and drawn models; the head's steering; swimming through
    `#exile_frontier:hundredcar_swims` with the crest. (The riskiest piece: a 150-block entity's server and render
    cost, checked against the 8 GB heap.)
-2. Couplings, bend reading, the cut rule, stall, burnout, turn-out, and the shared bar.
+2. Couplings, bend reading, the cut rule, stall, burnout, turn-out, and the shared bar. (The rules are **built** as
+   `TrainRules`; the entity's couplings as hitzones and the bar are not.)
 3. Phase 1 attacks, the amber lamps, the Sounding Charge and the leash.
 4. The Coil and phase 2.
 5. Model, rig and skins by the README pipeline (ChatGPT drafts fitted to the box grid).
