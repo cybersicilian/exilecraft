@@ -79,8 +79,9 @@ class W:
 
 
 def natural(colour: str) -> str:
-    """The tint that lands cloth on a garment material: its lightest shade, for cloth's grey is light."""
-    return "#" + RAMPS[colour][5]
+    """The tint that lands cloth on a garment material: its lightest shade, for cloth's grey is light. A colour
+    written "#rrggbb" is the tint itself (a traveller's own cloth, off the garment ramps)."""
+    return colour if colour.startswith("#") else "#" + RAMPS[colour][5]
 
 
 @cache
@@ -145,7 +146,12 @@ WEARS: dict[str, list[W]] = {
     "collier": [W("cap", "soot")], "bookbinder": [W("spectacles")],
 }
 TRAVELLER_WEARS = {"merchant": [W("wide_brim", "dark_leather")], "refugee": [W("hood", "brown")], "pilgrim": [W("hood", "wool")],
-                   "bounty_hunter": [W("kettle")]}
+                   "bounty_hunter": [W("kettle")],
+                   # the story's people (Exile Legends): each known by a hat in a cloth of its own
+                   "magpie": [W("hood", "#2c303a")], "former_self": [W("hood", "#6a828a")],
+                   "noble": [W("feathered_cap", "#5a2338")], "courtier": [W("beret", "#2f4a6a")],
+                   "envoy": [W("bicorne", "#2c3e5c")], "courier": [W("flat_cap", "#6a5a3a")],
+                   "mourner": [W("veil", "#22201f")], "guard": [W("coif", "#8a8a86")], "exile": [W("hood", "#5c5446")]}
 
 # village type -> what its people wear where their role leaves them bare; plains and swamp villages have none
 ACCENTS = {"desert": [W("headscarf", "cream")], "snow": [W("fur_mantle", "white")], "taiga": [W("fur_mantle", "brown")],
