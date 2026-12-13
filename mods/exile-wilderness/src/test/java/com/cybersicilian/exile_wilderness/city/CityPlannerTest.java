@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-/** The three capitals as data plans them (docs/capitals.md), on flat ground, for two seeds; and a terraced layout. */
+/** The four capitals as data plans them (docs/capitals.md), on flat ground, for two seeds; and a terraced layout. */
 class CityPlannerTest {
     static final Path DATA = Path.of("src/main/resources/data/exile_wilderness/exile");
     static final long[] SEEDS = {2027L, 4049L};
@@ -42,7 +42,12 @@ class CityPlannerTest {
 
     @Test
     void everyCapitalIsACity() {
-        assertEquals(3 * SEEDS.length, plans.size());
+        Set<String> capitals = Set.of("adherent", "hollowed", "settler", "starwatch");
+        assertEquals(capitals.size() * SEEDS.length, plans.size());
+        for (int start = 0; start < plans.size(); start += capitals.size()) {
+            assertEquals(capitals, plans.subList(start, start + capitals.size()).stream()
+                    .map(p -> p.style().id()).collect(Collectors.toSet()));
+        }
         for (CityPlan p : plans) {
             String id = p.style().id();
             assertTrue(p.buildings().size() >= 40, id + " has only " + p.buildings().size() + " buildings");
