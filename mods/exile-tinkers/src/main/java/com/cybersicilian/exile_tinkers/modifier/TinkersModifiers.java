@@ -74,6 +74,8 @@ public final class TinkersModifiers {
      * Updraft. */
     public static final ModifierId AFTERRING = new ModifierId(ExileTinkers.id("afterring"));
     public static final ModifierId BRITTLE_CAST = new ModifierId(ExileTinkers.id("brittle_cast"));
+    /** The Sapper Leviathan's Dissonant drop (#2999). */
+    public static final ModifierId OVERREACH = new ModifierId(ExileTinkers.id("overreach"));
     public static final ModifierId SMOTHER = new ModifierId(ExileTinkers.id("smother"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
     /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
@@ -130,6 +132,7 @@ public final class TinkersModifiers {
         event.registerStatic(GUMMED, new GummedModifier());
         event.registerStatic(AFTERRING, new AfterringModifier());
         event.registerStatic(BRITTLE_CAST, new BrittleCastModifier());
+        event.registerStatic(OVERREACH, new OverreachModifier());
         event.registerStatic(SMOTHER, new SmotherModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {

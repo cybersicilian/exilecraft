@@ -73,6 +73,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
         com.cybersicilian.exile_tinkers.modifier.AfterringModifier.register();   // the Dissonant boss drops (#1019)
         com.cybersicilian.exile_tinkers.modifier.BrittleCastModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.OverreachModifier.register();   // the Sapper Leviathan's Dissonant drop (#2999)
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.SunfedModifier.register();   // verdigris alloy plating in daylight (#934)

@@ -14486,3 +14486,26 @@ Commons `world/TownHaggle`; not compiled).
 - **A fallen segment takes the floor's top layer** through the boss's wreck: mended on a wipe, kept as a scar on a
   win. A floor no boss may break stays, and shoves you back onto the dial instead.
 - **Dissonant's Split Second is not built.** It was outside slice 2's list; it needs its own pass.
+
+## The Sapper Leviathan's Stall, spoil and lice (#2999, 2026-12-13; agent defaults, Ian may overrule)
+
+The fight's second slice is written, not compiled. Choices made without asking:
+
+- **One Stall, in the Outlands.** `exile_frontier:leviathan_stall` is a landmark set: one copy between 6,000 and
+  9,500 blocks out, steered up to 2,000 blocks toward the Stonewood Barrens, its stair's head on the land and the
+  vault 5 blocks under it. A hangar's Cast Lock shuts the way in at the gallery.
+- **The vault is 41 wide, not 40,** so the anchor and the feed chute share a middle column.
+- **Stand-in blocks.** Spoil is coarse dirt, the gouge ring a dirt path across it and cobbled Foundry stone across the
+  walkway, hangar plate is Foundry stone, the anchor bellbronze, the lamps copper bulbs. The feed chute is a new block
+  with a stand-in face.
+- **Any hole in the spoil fills 300 ticks after it is seen,** whoever dug it; one that someone stands in waits.
+- **The coil's gap** opens 100 degrees wide at its tail end and closes evenly over the tell. The ring itself turns
+  back whoever presses on it, unhurt.
+- **The wall slab is put back on a reset** as well as on a kill, though the chain stays broken (the plan's
+  "restored on reset or death").
+- **The spine path needs no packet:** each side draws it from the collar's own place.
+- **Overreach's "landing or missing"** is read as: the target's blow reached anything in the last second, or its arm
+  is still in its swing.
+- **Plate lice and goad-hands** carry flat numbers until the first playtest. Goad-hands are only registered and
+  drawn; the realm thread sends them.
+- **The audits' clip re-keys** (`dive`, `coil`, the sinks) stay with the art pass.

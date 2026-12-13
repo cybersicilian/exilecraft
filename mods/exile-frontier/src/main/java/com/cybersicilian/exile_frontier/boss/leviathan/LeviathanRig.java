@@ -33,10 +33,10 @@ import software.bernie.geckolib.animation.RawAnimation;
  * {@link #PLATE_SHARE} and leaves its flesh bare at ×{@link #BARE} for the rest of the fight; each seam ×{@link #SEAM_HIT}
  * while open and nothing while shut (its hitbox refuses the blow, {@code SapperLeviathanEntity.hurtPart}); the maw
  * ×{@link #MAW_HIT}; the goad-seat on its own pool of {@link #GOAD_SHARE}; the three tooth clusters as one zone; the
- * tail's flesh. The plan's per-segment spine path ({@code SpinePath}) is the next slice's: here the body bends by its
- * clips, the hitboxes with it.
+ * tail's flesh. While it crawls, lunges or swims its rings ride the shared {@code SpinePath} ({@link #arcOf}),
+ * the hitboxes with them (the spec's solver); a clip that poses the whole body takes over while it plays.
  */
-final class LeviathanRig {
+public final class LeviathanRig {
     private LeviathanRig() {
     }
 
@@ -68,6 +68,23 @@ final class LeviathanRig {
         }
     }
 
+    /** Blocks between two ring segments, and from the collar back to the first. */
+    public static final double SEGMENT = 2.5, NECK = 2.5;
+
+    /**
+     * How far behind the collar a body bone rides on the spine path: plate {@code i} at {@code NECK + i} segments, the
+     * seam behind it half a segment on, the tail past the last plate. -1 for a bone the path does not carry (the head).
+     */
+    public static double arcOf(String bone) {
+        try {
+            if (bone.startsWith("plate_") || bone.startsWith("seg_")) return NECK + SEGMENT * Integer.parseInt(bone.substring(bone.indexOf('_') + 1));
+            if (bone.startsWith("seam_")) return NECK + SEGMENT * (Integer.parseInt(bone.substring(5)) + 0.5);
+        } catch (NumberFormatException e) {
+            return -1.0;
+        }
+        return bone.equals(TAIL) ? NECK + SEGMENT * PLATES : -1.0;
+    }
+
     // ---- zones ----
     static final String MAW = "maw", TEETH = "teeth";
     static final float PLATE_HIT = 0.2F, PLATE_SHARE = 0.04F, BARE = 1.0F, SEAM_HIT = 2.5F, MAW_HIT = 1.2F,
@@ -96,7 +113,8 @@ final class LeviathanRig {
         boxes.add(BossParts.Hitbox.of(TAIL));
         zones.add(BossParts.Zone.breaks(TAIL, 1.0F, 0.0F, 1.0F));
         return new BossParts.Spec(ExileFrontier.id(MODEL), SCALE, List.copyOf(boxes), List.copyOf(zones),
-                Blocks.COARSE_DIRT.defaultBlockState(), SoundEvents.COPPER_HIT, SoundEvents.COPPER_BREAK);
+                Blocks.COARSE_DIRT.defaultBlockState(), SoundEvents.COPPER_HIT, SoundEvents.COPPER_BREAK,
+                (boss, bone, posed) -> boss instanceof SapperLeviathanEntity worm ? worm.ride(bone, posed) : posed);
     }
 
     // ---- clips (animation.sapper_leviathan.<clip>) and their ticks (the plan's table) ----
