@@ -15671,3 +15671,23 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   than the three frames it measures over; the feet as posed cover 38 px/s against the body's 40.6.
 - **The tail's brass is shell, not a limb** (`boss_checks.NOT_LIMBS`), as the earlier call on its tail said.
 - **Head and tail meet as a joint** when it curls (`geo_unclip.CLOSES`), so their touch is not a collision.
+
+## The Slag Regent's wave cut and plan 07 built (#3095, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The damper is its own wheel.** Cranking is a held use on the crimson trapdoor on the stack; the plan's damper
+  wheel block is owed. Sneak-use passes through so a block can still be laid on a stack, and anything solid over the
+  vent still chokes it at once.
+- **The tap run lies on the floor**, the Regent's own slag kept molten, not a sunk channel with a sump; it burns as
+  that slag does (4 a touch) rather than the plan's 20% a second.
+- **Bridges are polished blackstone, at z −9, 0 and 9**, and rise once the front has passed (not while the Regent
+  stands on the spot). They and the burst plug are put back when the Regent dies or is sent away.
+- **Tap Surge comes every 400 ticks** (the plan gives no period); what spilled crusts over when it draws back.
+- **Away from its court** (an egg, the Recurrence) there is no Tapping and no run: the crust sheds at half health.
+- **Its health floors hold from the phase's start** (45% through phase 1 in the court, 20% through phase 2 in a
+  Dissonant world), so a burst before the scene starts can't skip it either.
+- **The Overpour's surge is taken standing**, not by climbing into the furnace.
+- **Ladle Fling in phase 1 comes every 7 s**; the breath every 8 s when someone stands within 7 blocks before it.
+- **A plate or limb breaking off staggers it** (the new `stagger` clip, 12 ticks), unless a blow, a scene or a gutter
+  already has it. The plan's `emerge` and `plate_shatter` clips are not drawn: the summon and the stagger stand for them.
+- **Solo pacing is the plan's** (Stoke every 400 ticks banked, 300 tapped); the eight-player Fling at two crankers is
+  not built.
