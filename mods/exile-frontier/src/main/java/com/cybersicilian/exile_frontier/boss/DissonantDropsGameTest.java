@@ -40,6 +40,7 @@ public final class DissonantDropsGameTest {
             new Drop("foundry_keeper", FoundryKeeperEntity.FLAG, "exile_tinkers:brittle_cast", false),
             new Drop("slag_regent", SlagRegentEntity.FLAG, "exile_tinkers:smother", true),
             new Drop("gale_orrery", GaleOrreryEntity.FLAG, "exile_tinkers:gale_step", false),
+            new Drop("kaplan", "boss/kaplan", "exile_tinkers:smoulder", false), // #1942, Ian 2026-12-13; not compiled
             new Drop("vohr_ym_terat", com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.FLAG,
                     "exile_tinkers:encore", false));
     /** Repeat kills rolled to see a one-in-five drop at least once (all miss about once in 70,000). */

@@ -94,6 +94,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.WingbeatModifier.register(modBus);   // dragon membrane's trait, the Dragon's drop (#3455)
         com.cybersicilian.exile_tinkers.modifier.TithingModifier.register();    // the Wither's Dissonant drop (#3455)
         com.cybersicilian.exile_tinkers.modifier.AnchorlineModifier.register(); // the Ender Dragon's Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.SmoulderModifier.register();   // Kaplan's Dissonant drop (#1942)
         com.cybersicilian.exile_tinkers.modifier.CrosswindModifier.register();  // the Keeper of Winds' Dissonant drop (#3455)
         com.cybersicilian.exile_tinkers.modifier.UndertowModifier.register();   // the Keeper of Tides' Dissonant drop (#3455)
         com.cybersicilian.exile_tinkers.modifier.GlareModifier.register();      // the Keeper of Suns' Dissonant drop (#3455)

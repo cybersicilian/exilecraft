@@ -15401,8 +15401,10 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 
 ## Kaplan's fight, the rest (#1942, 2026-12-13; agent defaults, Ian may overrule)
 
-- **The Dissonant Kiln is left out.** Real fire would burn the oak Span, so a burning bay needs its own show and its
-  own way to be put out; that and the Smoulder modifier it drops wait for Ian. Dissonant still runs the Summons
+- **Overruled by Ian, 2026-12-13 (#3485): the Kiln is built with real fire and the Span is fireproof during the
+  fight; see "Ian's overrules of 2026-12-13: bosses and their drops".** The default was: the Dissonant Kiln is left
+  out. Real fire would burn the oak Span, so a burning bay needs its own show and its own way to be put out; that
+  and the Smoulder modifier it drops wait for Ian. Dissonant still runs the Summons
   every 1200 ticks.
 - **The Hand's, the Clamp's and the arena's tells don't hold his facing.** A `FrontierBoss` windup freezes his yaw, so
   only the Axe uses one; the others run on `KaplanTells`.
@@ -16340,6 +16342,19 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   (no transfer, no Lineage) until all three are in (`ViseBlockEntity.lit`); a Starforge short of a core shows the
   one it wants. Echo glass stays the fuel. The plate still drops one a fighter, so a second Starforge costs a
   second set of cores, which is the plan's "25% (a second Starforge)". Sprites are Echo Glass's until drawn.
+- **The Dissonant Kiln uses real fire, and the Span is fireproof during the fight** (#1942), which unblocks the
+  Smoulder drop. Agent defaults inside the answer: in Dissonant and Hollow, from phase 4, the bay a foot comes down
+  on catches (six fire blocks on its deck, `KaplanKiln`); a burning bay loses a key every 200 ticks, never the
+  King's Bay while it is pinned hard for the Last Fall; breaking every fire on the bay puts it out, and the char
+  rule lets a fire block be broken. Fireproof means that while his fight is on no fire block on the fight floor
+  ticks (`FireBlockMixin`), so no fire there spreads, burns timber or burns out, the Kiln's or a player's; a reset or
+  his death puts the Kiln's fires out. If the mixin is ever missing the Kiln sees it within 60 ticks and stays dark
+  rather than burn the keep. Peggers hammer burnt keys back as they do pulled ones.
+- **Smoulder** (`exile_tinkers:smoulder`, melee weapons, one upgrade slot, from its crystal): a hit on a burning
+  target stacks, stacks fade 5 s after the last hit, and at five the target's fire can't be put out for 5 s (water
+  and rain are undone each tick and the burn is dealt all the same). It lights nothing itself. Kaplan pays the
+  crystal on the first Dissonant or Hollow kill in a world and one time in five after; his death now sets
+  `boss/kaplan/dissonant`.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 

@@ -112,6 +112,8 @@ public final class TinkersModifiers {
      * {@link AnchorlineModifier}. */
     public static final ModifierId TITHING = new ModifierId(ExileTinkers.id("tithing"));
     public static final ModifierId ANCHORLINE = new ModifierId(ExileTinkers.id("anchorline"));
+    /** Kaplan's Dissonant-only drop (#1942, Ian 2026-12-13): {@link SmoulderModifier}. */
+    public static final ModifierId SMOULDER = new ModifierId(ExileTinkers.id("smoulder"));
     /** The four Meridian Keepers' Dissonant-only drops (#3455): Winds' {@link CrosswindModifier} (the plan's
      * "Windward", a name the Harrier's drop holds), Tides' {@link UndertowModifier}, Suns' {@link GlareModifier} and
      * the Meridian's {@link LampbearerModifier}. */
@@ -203,6 +205,7 @@ public final class TinkersModifiers {
         event.registerStatic(WINGBEAT, new WingbeatModifier());
         event.registerStatic(TITHING, new TithingModifier());
         event.registerStatic(ANCHORLINE, new AnchorlineModifier());
+        event.registerStatic(SMOULDER, new SmoulderModifier());
         event.registerStatic(CROSSWIND, new CrosswindModifier());
         event.registerStatic(UNDERTOW, new UndertowModifier());
         event.registerStatic(GLARE, new GlareModifier());

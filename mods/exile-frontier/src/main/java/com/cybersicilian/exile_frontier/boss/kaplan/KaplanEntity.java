@@ -465,6 +465,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (mode() != Mode.STAND) return;
         // The Ember Wake, from phase 3: his footprints burn. Don't follow in his steps.
         if (phase() >= 3) actors.embers.footprint(level, new Vec3(x, at.walkY(), z));
+        actors.kiln.footfall(level, at.bayAt(z)); // Dissonant's Kiln, phase 4: the bay he treads catches
         actors.axe.footfall(level, foot); // a Felling Run's footfall lands, and may tear a bay out under it
     }
 
@@ -634,7 +635,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         actors.reset(level, false); // the colliers leave; the cages hang again, dark
         last.fell(level); // the lip set back, and the keep's fire out with him
         if (KeepSeat.keeps(this)) KeepSeat.fell(level); // the keep seats him again in seven days
-        com.cybersicilian.exile_frontier.boss.Resonance.bossFell(level.getServer());
+        // With his flag, so the Smoulder crystal tells his first Dissonant kill from a repeat.
+        com.cybersicilian.exile_frontier.boss.Resonance.bossFell(level.getServer(), "boss/kaplan");
     }
 
     /** Let go of the lip, his death is the fall itself: the drop, the lava's column, the throne toppling after him. */

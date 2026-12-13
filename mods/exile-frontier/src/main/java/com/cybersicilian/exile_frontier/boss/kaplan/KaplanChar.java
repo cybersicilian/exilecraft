@@ -40,6 +40,8 @@ final class KaplanChar {
     static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = event.getPos();
+        // A fire is always beaten out at a touch: the Dissonant Kiln's answer (KaplanKiln).
+        if (event.getState().getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock) return;
         for (KaplanEntity him : level.getEntitiesOfClass(KaplanEntity.class, new AABB(pos).inflate(REACH),
                 k -> k.isAlive() && k.fighting())) {
             if (!him.arena().chars(pos)) continue;
