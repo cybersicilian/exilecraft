@@ -21,6 +21,11 @@ final class FrontierCompat {
                 (level, pos, state) -> FoundryBarrierBlock.open(level, pos, state.getBlock()));
     }
 
+    /** A helmet with the tinted lens set in keeps the Prism Choir's Flare off its wearer (#3454). */
+    static void registerTintedLens() {
+        com.cybersicilian.exile_frontier.boss.prism.TintedLensItem.wornBy(com.cybersicilian.exile_tinkers.modifier.TintedLens::wears);
+    }
+
     /** The Matriarch's strand pegs aren't living, so Frontier asks Tinkers which tools unbind (#2050). */
     static void registerUnbinder() {
         Tethers.registerUnbinder(Unbinding::on);

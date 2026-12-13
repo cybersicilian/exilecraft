@@ -13,7 +13,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Phase 3, the Heart (docs/bosses/19-prism-choir.md, #3101): the bare heart's Lighthouse, a beam 2 blocks up that turns
  * 3° a tick for one turn (two, opposite, from 10%: the Twin); its Keynote on an inner mirror between sweeps, which
- * returned reels it; its Flare, a white wash for anyone facing it; and a Solo from each bell that survived the Octave,
+ * returned reels it; its Flare, a white wash for anyone facing it without a tinted lens ({@link TintedLensItem});
+ * and a Solo from each bell that survived the Octave,
  * one every {@link #SOLO_EVERY} ticks. A Lighthouse beam that passes a home-facing pane is returned: the heart loses
  * {@link #RETURN_SHARE} of its health and reels 20 ticks, and the light pushes that pane a step off home.
  *
@@ -60,12 +61,7 @@ public final class PrismChoirHeart {
     }
 
     void tick(ServerLevel level, List<Player> fighters) {
-        beams.tick(level, b -> {
-            if (b.kind == ChoirBeams.Kind.KEYNOTE && b.returned) {
-                choir.act(PrismChoirRig.Act.KEYNOTE_REEL);
-                choir.reelFor(KEYNOTE_REEL);
-            }
-        });
+        beams.tick(level, this::ended);
         discord.tick(level);
         tickSweep(level, fighters);
         tickFlare(level, fighters);
@@ -93,6 +89,14 @@ public final class PrismChoirHeart {
             Player p = fighters.get(choir.getRandom().nextInt(fighters.size()));
             beams.start(new ChoirBeams.Beam(ChoirBeams.Kind.SOLO, bell, PrismBelfry.TINTS[bell], null, p,
                     PrismChoirSong.SOLO, PrismChoirSong.SOLO_TELL, PrismChoirSong.SOLO_HOLD, 0, p.position()));
+        }
+    }
+
+    /** A beam of the Heart's ended: a returned Keynote reels it {@link #KEYNOTE_REEL} ticks (it takes 150%). */
+    void ended(ChoirBeams.Beam b) {
+        if (b.kind == ChoirBeams.Kind.KEYNOTE && b.returned) {
+            choir.act(PrismChoirRig.Act.KEYNOTE_REEL);
+            choir.reelFor(KEYNOTE_REEL);
         }
     }
 
@@ -184,6 +188,7 @@ public final class PrismChoirHeart {
         for (Player p : fighters) {
             Vec3 to = heart.subtract(p.getEyePosition()).normalize();
             if (p.getViewVector(1.0F).dot(to) < FLARE_CONE || behindPane(level, p.getEyePosition(), heart)) continue;
+            if (TintedLensItem.shaded(p)) continue; // a tinted lens over the eyes: the Flare is only bright (#3454)
             // A white wash over their screen, fading over 60 ticks (client/PrismFlareOverlay).
             if (p instanceof net.minecraft.server.level.ServerPlayer sp) choir.wash(sp);
         }

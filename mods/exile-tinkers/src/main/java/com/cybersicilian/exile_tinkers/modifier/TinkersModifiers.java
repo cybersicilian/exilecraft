@@ -93,6 +93,8 @@ public final class TinkersModifiers {
      * Dissonant-only drop, Interred (a fifth more on a foe in a pit or a doorway). */
     public static final ModifierId HUSH = new ModifierId(ExileTinkers.id("hush"));
     public static final ModifierId INTERRED = new ModifierId(ExileTinkers.id("interred"));
+    /** The Prism Choir's Dissonant-only drop (#3454): {@link ReturningModifier}, a shot that hits a block goes once more. */
+    public static final ModifierId RETURNING = new ModifierId(ExileTinkers.id("returning"));
     /** Cradling, the Gleam Consort's Dissonant-only drop (#3147): the chestplate that shares an ally's hit. */
     public static final ModifierId CRADLING = new ModifierId(ExileTinkers.id("cradling"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
@@ -160,6 +162,7 @@ public final class TinkersModifiers {
         event.registerStatic(TAPROOT, new TaprootModifier());
         event.registerStatic(HUSH, new HushModifier());
         event.registerStatic(INTERRED, new InterredModifier());
+        event.registerStatic(RETURNING, new ReturningModifier());
         event.registerStatic(CRADLING, new CradlingModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {

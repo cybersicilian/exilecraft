@@ -15212,3 +15212,25 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   of worth (8 at most), is a theft to both courts' towns and to the watch of the giving court's town, and takes the
   goodwill back as a killing does.
 
+## The Prism Choir's hall, lens and Hollow, and the Star Tomb's dig (#3454, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Long Noon's hall is the Belfry's size.** The plan's Belfry is a round floor of radius 24 under a dome 22
+  high; the hall was 25 by 25. The hall was enlarged (`reach/LongNoonHall`), not the Belfry shrunk, so the mirror
+  rings (11 and 20) and the columns keep the plan's numbers. A world whose old hall stands gets the new one laid
+  over it the first time the fork is used there, and its Lens-grinder moves to the new alcove.
+- **The tinted lens is set in a helmet.** `exile_frontier:tinted_lens` (Prismium ringed by tinted glass) goes into a
+  Tinkers helmet as the slotless `tinted` modifier; carried in a pocket it does nothing. A wearer is not washed by
+  the Choir's Flare, and it counts as a lens against the Hollow Star's dazzle.
+- **Returning is one return a shot.** The Choir's Dissonant crystal: an arrow or bolt that strikes a block turns
+  once toward the nearest Enemy within 8 blocks it has a clear line to, at 70% of its speed.
+- **A burst roll passes through a beam.** While the Adrenaline burst's roll lasts the beam goes through the player
+  to whatever is behind, where the plan only said the burst dodges it.
+- **The Hollow Choir sings to the mirror nobody is near.** After three returns camped (a player within 3 blocks of
+  the mirror when the beam began) the Hollow sings to the mirror farthest from every player; ties go to the first in
+  bearing order. Its Octave gives 3, 2 then 1 steps of slack by thirds of the fight.
+- **`/exile boss prism_choir`** lodges the call at the nearest ready tuning stone within 24 blocks, else over the
+  caller.
+- **A pane returns a beam only when it faces home.** `LightBeam.backInto` normalised the home vector, so any pane
+  under 90 degrees off home returned the beam; it now measures the slack in blocks, as the plan says.
+- **The robbers' dig in the Star Tomb** skips the first three traps and holds no loot; the seal still stands, so
+  the chamber is not opened by it.

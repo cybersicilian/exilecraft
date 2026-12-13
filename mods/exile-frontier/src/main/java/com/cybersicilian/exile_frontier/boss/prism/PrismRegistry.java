@@ -21,7 +21,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Prism Choir's own registers (#3101, #3199): the Belfry's mirrors and the Facet Fall's shards (fight blocks: no
- * items, no drops), the tuning stone its summon is used on, and the Mended Fork that calls it.
+ * items, no drops), the tuning stone its summon is used on, the Mended Fork that calls it, and the tinted lens that
+ * answers its Flare (#3454).
  */
 public final class PrismRegistry {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileFrontier.MOD_ID);
@@ -53,6 +54,10 @@ public final class PrismRegistry {
     public static final DeferredItem<MendedForkItem> MENDED_FORK = ITEMS.registerItem("mended_fork", MendedForkItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
+    /** The tinted lens (#3454): set in a helmet, it keeps the Flare's wash off its wearer. */
+    public static final DeferredItem<TintedLensItem> TINTED_LENS = ITEMS.registerItem("tinted_lens", TintedLensItem::new,
+            new Item.Properties().stacksTo(16));
+
     private PrismRegistry() {
     }
 
@@ -66,6 +71,7 @@ public final class PrismRegistry {
     private static void tab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(MENDED_FORK.get());
+        event.accept(TINTED_LENS.get());
         event.accept(TUNING_STONE_ITEM.get());
     }
 }

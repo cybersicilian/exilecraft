@@ -181,6 +181,8 @@
   "item.exile_frontier.mended_fork": "Mended Fork",
   "item.exile_frontier.mended_fork.lore": "Rings only in the tuning stone, at the Belfry's centre.",
   "block.exile_frontier.tuning_stone": "Tuning Stone",
+  "item.exile_frontier.tinted_lens": "Tinted Lens",
+  "item.exile_frontier.tinted_lens.lore": "Prismium ground thin and smoked dark. Set it in a helmet at the worktable; it does nothing in a pocket.",
   "subtitles.exile_frontier.boss.hollow_star.turn": "Hollow Star turns",
   "subtitles.exile_frontier.boss.hollow_star.lance_draw": "Hollow Star draws a Lance",
   "subtitles.exile_frontier.boss.hollow_star.star_free": "A star comes loose",
