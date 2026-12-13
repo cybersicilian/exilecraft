@@ -150,6 +150,7 @@ public final class TinkersModifiers {
         event.registerExpected(MOONWOVEN);
         event.registerExpected(SonicWard.SONIC_WARD);
         event.registerExpected(LeadLining.LEAD_LINED);
+        event.registerExpected(Respirator.RESPIRATOR);   // #935
         event.registerExpected(FurLining.FUR_LINED);
         event.registerExpected(ObsidianFacing.OBSIDIAN_FACED);   // #2986
         event.registerExpected(GunHats.BANDOLIER);

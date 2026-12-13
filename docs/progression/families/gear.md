@@ -456,3 +456,15 @@ The three recipes written today are data only and not compiled.
 | Spectralibur | Species | **Built** | The Spectralibur ability on a Tinkers sword banks souls (`modifier/Spectralibur`) |
 | Iron's Arms hats | Iron's Arms | **Built** (#494) | Bandolier (the cowboy hat) and Opening Shot (the tricorne), helmet modifiers (`modifier/GunHats`) |
 | Trumpet and lute | Immersive Melodies | **Settled** on #576 | The Bard's Brass horn and lute are Exile Tinkers builds; Immersive Melodies' eleven stay pastime instruments (pastimes.md) |
+
+## The remaining Tinkers tools and modifiers (#935, 2026-12-13)
+
+The umbrella's five items, each built or settled. Agent defaults under README rule 10; Ian may overrule.
+
+| Item | Ruling | Where, or why |
+| --- | --- | --- |
+| Respirator | **Built** (2026-12-13, not compiled) | `exile_tinkers:respirator`: wool, two charcoal and leather set a filter in a Tinkers helmet at the worktable (one upgrade slot). The helmet then counts as `#exile_core:respirators` through Core's shielding hook, as lead lining does (`modifier/Respirator`, `RespiratorGameTest`). Only the helmet counts. Its icon is owed. CBC's gas mask stays until the modifier is seen to keep out CBC's own gas (vehicles.csv) |
+| Magnet boots | **Built** (#2647) | The Anchor on Tinkers boots (`modifier/AnchorBoots`), Cosmonautics' copper anchor boots' verb |
+| Magic foci | **Built** (#1123, cb0d2662) | A school's wand and staff are any Tinkers focus with its crystal (`exile_tinkers:focus_crystal`) |
+| Drill | **Settled, not built** | The sledge hammer is the drill (`create_sa:portable_drill` is cut to it). A pneumatic drill modifier would differ from the sledge only by speed (rule 2) |
+| Bee-proof | **Open** | The apiarist suit is cut to "Tinkers armour with a bee-proof modifier" (nature.csv). The modifier needs Complicated Bees' own test for the suit, read from its jar, which this checkout does not hold |

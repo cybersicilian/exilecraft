@@ -738,7 +738,7 @@ create_sa,create_sa:blazing_cleaver,Blazing Cleaver,item,-,Non-Tinkers weapon,,,
 create_sa,create_sa:slime_*,Slime helmet and boots,item,-,Non-Tinkers armor,,,,cut,datapack,tconstruct:slime_boots,
 create_sa,create_sa:*_jetpack_chestplate,Jetpacks,item,-,"Jetpacks are vehicles, not gear",,,,cut,datapack,create_jetpack:jetpack (vehicles family),
 create_sa,create_sa:*_exoskeleton_chestplate,Exoskeletons,item,-,Non-Tinkers armor,,,,cut,datapack,tconstruct:plate_chestplate (exoskeleton modifier: hook #6),
-create_sa,create_sa:portable_drill,Portable Drill,item,-,Becomes a Tinkers modifier,,,,cut,datapack,tconstruct:sledge_hammer; a pneumatic drill modifier is a hook (#6),
+create_sa,create_sa:portable_drill,Portable Drill,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:sledge_hammer,"Settled (#935): the sledge hammer is the drill. No pneumatic drill modifier: a powered dig would differ from the sledge only by speed (rule 2)"
 create_sa,create_sa:brass_drill_head,Brass Drill Head,item,-,Drill part,,,,cut,,tconstruct:hammer_head,
 create_sa,create_sa:flamethrower*,Flamethrower,item,-,Non-Tinkers weapon,,,,cut,datapack,tconstruct fiery modifier; createbigcannons for contraption weapons,
 create_sa,create_sa:grapplin_whisk,Grapplin' Whisk,item,-,Second grappling hook,,,,cut,datapack,parcool:grappling_hook,

@@ -13617,3 +13617,15 @@ The weave pass's list of Tinkers material and modifier candidates is ruled item 
   darkness, werefang for Quick Charge, and all seven Dungeons and Taverns player enchantments.
 
 Not compiled; the three recipes have not been seen at the part builder, the Tinker Station or the workbench.
+
+## The respirator is a filter in a Tinkers helmet; the drill is the sledge hammer (#935, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Respirator.** `exile_tinkers:respirator`, a worktable modifier on a Tinkers helmet: wool, two charcoal (the
+  filter) and leather, one upgrade slot. The helmet counts as `#exile_core:respirators` through Core's shielding hook,
+  so smoke, soot, ash air and sour rain read it as they read a mask item. Only the helmet counts. Charcoal makes it an
+  early modifier: lung exposure starts at the first charcoal pit. Not compiled.
+- **CBC's gas mask is not cut yet.** CBC tests for its own item against its gas, and that test was not read (no jar
+  here). The mask's row stays `hook` until the modifier is seen to keep that gas out, or a small hook makes it.
+- **No pneumatic drill modifier.** The sledge hammer already digs wide; a powered version would be the same verb
+  faster (rule 2).
+- **Bee-proof stays open on #935**: it needs Complicated Bees' test for the apiarist suit.
