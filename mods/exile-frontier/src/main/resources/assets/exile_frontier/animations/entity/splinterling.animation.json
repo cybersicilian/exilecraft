@@ -1374,6 +1374,28 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.0500": {
+     "effect": "exile_frontier:splinter_matriarch/glint",
+     "locator": "crystal",
+     "pre_effect_script": "v.count = 1; v.spread = 0.05; v.speed = 0;"
+    },
+    "0.2700": {
+     "effect": "exile_frontier:splinter_matriarch/sliver",
+     "locator": "head",
+     "pre_effect_script": "v.count = 3; v.spread = 0.08; v.speed = 0.06; v.oz = -2;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:splinter_matriarch/glitter",
+     "locator": "head",
+     "pre_effect_script": "v.count = 2; v.spread = 0.1; v.speed = 0.02; v.oz = -2;"
+    }
+   },
+   "sound_effects": {
+    "0.2700": {
+     "effect": "minecraft:block.amethyst_block.chime|0.6|1.9"
+    }
    }
   }
  }

@@ -13867,3 +13867,18 @@ Call 6 of the needs-ian sweep gave sewing a table of its own. Built, not compile
   bench beside Let's Do's sewing kit, so one room serves both.
 - To overrule: delete `exile/stations/sewing_table.json` and the rows go back to where they craft today; option (b)
   of the issue (the loom and the stump cover sewing) is then a wording change in `tailoring.json`.
+
+## The End restyled: a feature over Nullscape's terrain, eight blocks with one job each (#2380, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A feature, not a Nullscape override.** The restyle is Exile Frontier's `outside_end` feature, run last in each
+  outer End chunk. It changes End stone only (skin, three blocks of flesh, undersides), so Nullscape's noise settings
+  and biome files stay as shipped and a Nullscape update cannot break it. The End stone core stays for mining.
+- **The eight faces are eight blocks with a job each** (every material has its own role): bone stone builds and cuts
+  into bone bricks and repeat tile; bruised stone holds hanging roots; slick stone slides; the cyan vein lights; the
+  hanging root grows back downward; the eye stone gives redstone while a player looks at it. No stairs, slabs or walls
+  yet: logical completion would ask them of bone bricks, and they wait for a builder to want them.
+- **Columns with anything standing on them are skipped,** because chorus plants need End stone under them.
+- **The central island is not restyled.** `minecraft:the_end` is outside `#exile_frontier:outer_end`; the Dragon
+  rework (#2295) owns its look. To overrule: add the biome to the tag.
+- **Rates are first drafts** (don't block on balance): a hanging bell in one chunk of three, a repeat stack in one of
+  ten, a lone eye in one of six; constants in `OutsideEndFeature`.

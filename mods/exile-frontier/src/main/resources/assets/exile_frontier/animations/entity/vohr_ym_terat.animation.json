@@ -107687,6 +107687,87 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.5000": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.5001": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.6001": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.7001": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.8000": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.8001": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.9001": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:vohr_ym_terat/reap",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 5; v.spread = 0.8; v.ox = -17; v.oy = -9;"
+    },
+    "1.0001": {
+     "effect": "exile_frontier:vohr_ym_terat/reap",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 5; v.spread = 0.8; v.ox = -19; v.oy = -33;"
+    },
+    "1.0002": {
+     "effect": "exile_frontier:vohr_ym_terat/pall",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 14; v.speed = 0.25; v.ring = 1.4; v.ground = 1; v.ox = -19; v.oy = -33;"
+    }
+   },
+   "sound_effects": {
+    "0.1000": {
+     "effect": "exile_frontier:entity.vohr_ym_terat.creak|1.4|0.5"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:entity.vohr_ym_terat.sweep|2|0.5"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:entity.vohr_ym_terat.stomp|1.6|0.6"
+    },
+    "1.5000": {
+     "effect": "exile_frontier:entity.vohr_ym_terat.creak|1|0.6"
+    }
    }
   },
   "animation.vohr_ym_terat.kneel_left": {
@@ -123264,6 +123345,106 @@
        6.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.6000": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.6001": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.6700": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.6701": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.7400": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.7401": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.8100": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.8101": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.8800": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.8801": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "0.9500": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -17; v.oy = -9;"
+    },
+    "0.9501": {
+     "effect": "exile_frontier:vohr_ym_terat/glint",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.ox = -19; v.oy = -33;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:vohr_ym_terat/reap",
+     "locator": "blade_edge",
+     "pre_effect_script": "v.count = 6; v.spread = 1.2; v.ox = -17; v.oy = -9;"
+    },
+    "1.0001": {
+     "effect": "exile_frontier:vohr_ym_terat/reap",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 6; v.spread = 1.2; v.ox = -19; v.oy = -33;"
+    },
+    "1.0002": {
+     "effect": "exile_frontier:vohr_ym_terat/ash",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.ground = 1; v.ox = -19; v.oy = -33;"
+    },
+    "1.1000": {
+     "effect": "exile_frontier:vohr_ym_terat/ash",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.ground = 1; v.ox = -19; v.oy = -33;"
+    },
+    "1.2000": {
+     "effect": "exile_frontier:vohr_ym_terat/ash",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.ground = 1; v.ox = -19; v.oy = -33;"
+    },
+    "1.3000": {
+     "effect": "exile_frontier:vohr_ym_terat/ash",
+     "locator": "blade",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.ground = 1; v.ox = -19; v.oy = -33;"
+    }
+   },
+   "sound_effects": {
+    "0.3000": {
+     "effect": "exile_frontier:entity.vohr_ym_terat.creak|1.2|0.45"
+    },
+    "0.9200": {
+     "effect": "exile_frontier:entity.vohr_ym_terat.sweep|2|0.55"
     }
    }
   }

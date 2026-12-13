@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_frontier:bone_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:repeat_tile",
+    "count": 4
+  }
+}

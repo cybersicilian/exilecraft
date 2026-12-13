@@ -123,6 +123,31 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.1200": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.02; v.ground = 1;"
+    },
+    "0.2500": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.02; v.ground = 1;"
+    },
+    "0.3800": {
+     "effect": "exile_frontier:mossback_engine/moss",
+     "locator": "plate",
+     "pre_effect_script": "v.count = 2; v.spread = 0.6; v.speed = 0.03;"
+    }
+   },
+   "sound_effects": {
+    "0.0000": {
+     "effect": "minecraft:block.copper.step|1.2|0.6"
+    },
+    "0.2500": {
+     "effect": "minecraft:block.copper.step|1.2|0.7"
+    }
    }
   },
   "animation.mossback_plate.roll": {
@@ -361,6 +386,56 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.0000": {
+     "effect": "exile_frontier:mossback_engine/moss",
+     "locator": "plate",
+     "pre_effect_script": "v.count = 1; v.spread = 0.8; v.speed = 0.03;"
+    },
+    "0.0500": {
+     "effect": "exile_frontier:mossback_engine/moss",
+     "locator": "plate",
+     "pre_effect_script": "v.count = 1; v.spread = 0.8; v.speed = 0.03;"
+    },
+    "0.1000": {
+     "effect": "exile_frontier:mossback_engine/moss",
+     "locator": "plate",
+     "pre_effect_script": "v.count = 1; v.spread = 0.8; v.speed = 0.03;"
+    },
+    "0.1500": {
+     "effect": "exile_frontier:mossback_engine/moss",
+     "locator": "plate",
+     "pre_effect_script": "v.count = 1; v.spread = 0.8; v.speed = 0.03;"
+    },
+    "0.2000": {
+     "effect": "exile_frontier:mossback_engine/moss",
+     "locator": "plate",
+     "pre_effect_script": "v.count = 1; v.spread = 0.8; v.speed = 0.03;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 18; v.speed = 0.14; v.up = 0.03; v.ring = 1.6; v.ground = 1;"
+    },
+    "0.3001": {
+     "effect": "exile_frontier:mossback_engine/chips",
+     "locator": "plate",
+     "pre_effect_script": "v.count = 6; v.spread = 1.2; v.speed = 0.12; v.up = 0.08;"
+    },
+    "0.4500": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 8; v.speed = 0.05; v.ring = 1.9; v.ground = 1;"
+    }
+   },
+   "sound_effects": {
+    "0.3000": {
+     "effect": "minecraft:block.anvil.land|0.7|0.5"
+    },
+    "0.4500": {
+     "effect": "minecraft:block.copper.hit|0.8|0.6"
+    }
    }
   },
   "animation.mossback_plate.crack": {
@@ -546,6 +621,28 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.0800": {
+     "effect": "exile_frontier:mossback_engine/spark",
+     "locator": "plate_seam",
+     "pre_effect_script": "v.count = 10; v.spread = 0.9; v.speed = 0.15; v.up = 0.1;"
+    },
+    "0.1600": {
+     "effect": "exile_frontier:mossback_engine/swarf",
+     "locator": "plate_seam",
+     "pre_effect_script": "v.count = 6; v.spread = 1; v.speed = 0.08; v.up = 0.06;"
+    },
+    "0.1601": {
+     "effect": "exile_frontier:mossback_engine/chips",
+     "locator": "plate_seam",
+     "pre_effect_script": "v.count = 5; v.spread = 1; v.speed = 0.1; v.up = 0.1;"
+    }
+   },
+   "sound_effects": {
+    "0.0800": {
+     "effect": "minecraft:block.copper.break|1.4|0.6"
     }
    }
   },
@@ -1049,6 +1146,56 @@
        0.2
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.1500": {
+     "effect": "exile_frontier:mossback_engine/chips",
+     "locator": "plate_seam",
+     "pre_effect_script": "v.count = 10; v.spread = 1; v.speed = 0.16; v.up = 0.12;"
+    },
+    "0.1501": {
+     "effect": "exile_frontier:mossback_engine/steam",
+     "locator": "plate_seam",
+     "pre_effect_script": "v.count = 6; v.spread = 0.8; v.speed = 0.02; v.up = 0.06;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 6; v.speed = 0.04; v.ring = 1.7; v.ground = 1;"
+    },
+    "0.4500": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 6; v.speed = 0.04; v.ring = 1.7; v.ground = 1;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 6; v.speed = 0.04; v.ring = 1.7; v.ground = 1;"
+    },
+    "0.6001": {
+     "effect": "exile_frontier:mossback_engine/clod",
+     "locator": "root",
+     "pre_effect_script": "v.count = 8; v.spread = 1.4; v.speed = 0.06; v.up = 0.05; v.ground = 1;"
+    },
+    "0.7500": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 6; v.speed = 0.04; v.ring = 1.7; v.ground = 1;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:mossback_engine/dust",
+     "locator": "root",
+     "pre_effect_script": "v.count = 6; v.speed = 0.04; v.ring = 1.7; v.ground = 1;"
+    }
+   },
+   "sound_effects": {
+    "0.1500": {
+     "effect": "minecraft:block.copper.break|1.6|0.45"
+    },
+    "0.6000": {
+     "effect": "minecraft:block.rooted_dirt.break|1.2|0.6"
     }
    }
   }
