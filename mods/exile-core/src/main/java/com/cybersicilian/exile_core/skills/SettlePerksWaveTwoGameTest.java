@@ -74,7 +74,6 @@ public final class SettlePerksWaveTwoGameTest {
         BlockPos found = ForagePerks.findRarestHerb(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)));
         h.assertTrue(h.absolutePos(flower).equals(found), "Rare Find should locate the lily of the valley");
 
-        h.assertFalse(FarmPerks.vaulted(new ItemStack(Items.WHEAT_SEEDS)), "Unvaulted seeds are not vaulted");
         ServerPlayer smudgeFarmer = FishingPerksGameTest.angler(h, "smudge_farmer", FarmPerks.SMUDGE_POTS);
         BlockPos pot = new BlockPos(2, 2, 2);
         h.setBlock(pot, Blocks.CAMPFIRE);

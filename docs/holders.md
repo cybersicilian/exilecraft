@@ -82,6 +82,8 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
   the seed the harvester took back drops beside it.
 - **A broken crop:** the pinned line's seed is planted in the empty farmland.
 - **Taking it back:** right-click the pin with an empty hand; breaking the pin drops the packet.
+- **Seed Vault** (Farming 65, `farming.seed_vault`; Ian's re-aim, #3036): a packet pinned by a farmer with the perk is
+  vaulted. It replants from its line and pays no seed, so the pinned line never runs out.
 - **A hired farmhand** (Exile Command's field work, #2713): the pin pays the seed of its line for the cell it
   harvested and the farmhand plants it; every drop goes to the field's out crate. Command reaches it through Core's
   `CropTraits.pinnedSeed` and `planted` (Genomics installs them), so seed sown from the field's stock keeps its genes

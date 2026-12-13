@@ -1456,8 +1456,8 @@
   "how": "Harvest a ripe crop by hand: one seed it drops copies the highest-yield plant in its row."
  },
  "farming.seed_vault": {
-  "needs": "a seed vault",
-  "how": "Keep seeds in a seed vault so they never spoil."
+  "needs": "a seed packet and a fence post",
+  "how": "Pin a seed packet on a fence post: it replants its line and keeps every seed."
  },
  "farming.shake_the_tree": {
   "needs": "",

@@ -30,7 +30,8 @@ room's LIT, SEALED and FILTERED tests, food-late.md).
 | 8 | Docs current: this page, food-systems.md, food-late.md, the hint-trigger table in progression/advancements.md | Done 2026-12-11 |
 
 Open calls for Ian that touch food but sit outside the rows: #2739 (cellar courier refills a started ferment), #1302
-(Twilight Delight's ice creams), #3036 (Seed Vault perk and seed spoilage, the farming lane's row).
+(Twilight Delight's ice creams). #3036 is settled: the Seed Vault perk is re-aimed onto pinned seed packets, with no
+seed spoilage.
 
 ## GameTests to run (outcome 6)
 
