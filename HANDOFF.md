@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-13 · recipe clashes settled ([#2231](https://github.com/cybersicilian/exilecraft/issues/2231) closed; data only, not boot-tested):** `python3 -I tools/progression/check_duplicate_recipes.py --check` reports no conflict and `duplicates.json`'s `known_conflicts` is empty. The last 42 same-input pairs were reshaped as `exile_core:dedupe/<ns>/<path>` (or cut); every change is in DESIGN-CALLS § Duplicate and clashing grid recipes, point 7. A new clash now fails `regen.sh --check`. Two pairs that do one job twice are on [#3467](https://github.com/cybersicilian/exilecraft/issues/3467). Already failing and not from this work: `check_roles.py --check` (the `supplementaries:notice_board` pattern in `ingredient_roles/writing_surfaces.json` names a recipe the ledger cut), and `recipe_rules.py check` (an unfolded `apotheosis:gem_cutting_table` removal file).
+
 **2026-12-13 · issue sweep (unbuilt)** Open issues 562 to 259 in three ten-agent waves from a cloud checkout; about 250 commits of Java landed without a compiler, so the next authorized build is the first compile of all of it. Play checks on [#3450](https://github.com/cybersicilian/exilecraft/issues/3450); leftovers on #3453-#3457; label `claude` marks Claude-held issues (Antigravity sweeps the rest oldest first). Compile risks, jar-blocked issues, work that exists only on Ian's Mac and the per-lane notes: [docs/handoff/issue-sweep-2026-12-13.md](docs/handoff/issue-sweep-2026-12-13.md).
 
 **2026-12-12 · [Local Annal](libs/annal/crates/annal-exile/README.md)** is opt-in. Disposable Wayworks Flight seed 27 generated 1,200 seasons and 575 sites. Reload retained the Chronicle and advanced the economy from checkpoint 81 to 87. Direct Java 21 overlays, no installation or hosted change.
@@ -139,6 +141,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#3467](https://github.com/cybersicilian/exilecraft/issues/3467) · One job twice: Create Connected crank wheels vs G&N cog cranks, and Create Deco vs Immersive Weathering weathered bricks; settle each pair in the ledger.
 
 - [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
 
@@ -224,6 +228,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
+
+- 2026-12-13 · [#2231](https://github.com/cybersicilian/exilecraft/issues/2231) · When two mods' recipes take the same items, the shape a family shares keeps it and the odd one out moves. Generator-written recipes are replaced through `exile_core:dedupe/` (generators never write there), so a regen cannot bring the clash back.
 
 - 2026-12-12 · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Preserve the pack's unrelated entries and the former jar. Use a throwaway instance for camera controls and edit markers to protect player saves.
 
