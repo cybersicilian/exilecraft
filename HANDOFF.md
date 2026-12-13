@@ -69,6 +69,8 @@ Detail moved to [docs/handoff/current-state-2026-12-12.md](docs/handoff/current-
 
 Main’s later updates are preserved in [current state, 13 December](docs/handoff/current-state-2026-12-13-merge.md).
 
+**Wayworks owns structure siting (2026-12-13, [#3488](https://github.com/cybersicilian/exilecraft/issues/3488)):** settlements are whole Wayworks towns on pads Wayworks levels before chunks are built (`SitePads`, `graded_sites.json`); the host's Wayworks helper plans each town on the fly (`LiveTowns`, wayworks `flight/town_worker.py`), with a 39-town library as fallback; the history's sites (seats, hamlets, shrines, towers, crypts) are padded; 34 other-mod house, farm, well and camp sets are off (`structure_spread.py` WAYWORKS). Built and installed in fg27-test-all, not booted. Left on #3488: capitals on Wayworks city plans, the non-history landmark sets, a verifying boot.
+
 ## Triage
 
 - Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
