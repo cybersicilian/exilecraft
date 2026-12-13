@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "D ",
+    "DG"
+  ],
+  "key": {
+    "D": {
+      "item": "exile_core:pyrrhium_dust"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:starfire_lure",
+    "count": 1
+  }
+}

@@ -18,11 +18,12 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * The Great Dial's placed-block rule (docs/bosses/16-escapement.md § Arena rule; #3453): "the stopped moment holds only
  * the clock's own parts". Every block a player places on the dial while the clock lives is noted, and when a lock
  * starts each one breaks and drops as an item, so a pillar or a wall lasts one cycle at most. The dial is the clock's
- * leash seen from above, from {@link #BELOW} under its floor to {@link #ABOVE} over it.
+ * leash seen from above, from {@link #BELOW} under its floor to {@link #ABOVE} over it. The same class keeps the
+ * dial's plate from being dug out while the clock lives ({@link #onBreak}).
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID)
 public final class EscapementPlaced {
-    static final double BELOW = 16.0, ABOVE = 30.0;
+    static final double BELOW = 16.0, ABOVE = 30.0, PLATE = 3.0;
     /** Most blocks it keeps count of: past this the oldest breaks at once, so the note never grows without end. */
     static final int MOST = 512;
 
@@ -43,6 +44,31 @@ public final class EscapementPlaced {
                 new AABB(pos).inflate(EscapementEntity.LEASH + 2.0, ABOVE, EscapementEntity.LEASH + 2.0),
                 EscapementEntity::isAlive)) {
             if (onDial(clock.home(), pos)) clock.placed().note(level, pos.immutable());
+        }
+    }
+
+    /** Whether the block at {@code pos} is the dial's own plate: its floor, down to {@link #PLATE} under the arbor's foot. */
+    static boolean plate(Vec3 centre, BlockPos pos) {
+        double dx = pos.getX() + 0.5 - centre.x, dz = pos.getZ() + 0.5 - centre.z, dy = pos.getY() - centre.y;
+        return dx * dx + dz * dz <= EscapementEntity.LEASH * EscapementEntity.LEASH && dy < 0.0 && dy >= -PLATE;
+    }
+
+    /**
+     * Digging in (§ Arena rule; #3459): clockwork plate does not break while the clock lives. A player in the fight
+     * cannot dig the dial's floor out from under it; creative hands still can, and the mainspring's snap is the
+     * clock's own.
+     */
+    @SubscribeEvent
+    public static void onBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || event.getPlayer().isCreative()) return;
+        BlockPos pos = event.getPos();
+        for (EscapementEntity clock : level.getEntitiesOfClass(EscapementEntity.class,
+                new AABB(pos).inflate(EscapementEntity.LEASH + 2.0, ABOVE, EscapementEntity.LEASH + 2.0),
+                EscapementEntity::isAlive)) {
+            if (plate(clock.home(), pos)) {
+                event.setCanceled(true);
+                return;
+            }
         }
     }
 

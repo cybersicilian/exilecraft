@@ -421,8 +421,26 @@ on the built dial and on any floor it is called onto:
   foot no longer reaches the floor early and reads as a skate; the standing clips pin both feet in the
   self-collision pass (`bosses.py` `PINS`), so an arm or the case is turned clear and never a leg.
 
-Not built: the Great Dial as a structure, and Dissonant's modifier drop (Lockspring). Art owed: the keyhole's and the
-key's own sheets (both are vanilla stand-ins), the hands' and the Winder's models, and the sounds.
+**Built, the last leftovers (#3459, not compiled).**
+
+- **The Great Dial as a place** (`reach/StillworkDial`): the Stillwork's keeper hall is now the dial, built once per
+  world and once over an older world's first 25 by 25 court. A round face of radius 24 in three rings of plate with a
+  chased seam between them, twelve hour marks of gold at the rim (twelve north and doubled), the arbor hub a
+  half-step high on its Tensium dais with the keyhole at its middle, twelve lamps flush in the middle ring, a dome of
+  eighteen ribs (about 8 apart at the rim) up to an open ring 30 over the face, and the Horologist's alcove moved out
+  past the rim, due north. It stands on the Stillwork's ground, not in open sky: the clock's own catch still carries
+  back whoever falls where the outer ring has gone. An open arbor defers the rebuild.
+- **Digging in** (`EscapementPlaced.onBreak`): the dial's plate, three deep under the arbor's foot, cannot be dug out
+  while the clock lives (creative hands still can).
+- **Lockspring** (`exile_tinkers:lockspring`, `LockspringModifier`), Dissonant's drop: on any armour piece, once a
+  minute a hit that would take more than two fifths of your health is held 40 ticks, a dial ticking over your head,
+  then lands at half (measured after armour, and landed as exactly that). The loot table pays its crystal on the
+  first Dissonant or Hollow kill and one time in four after (`boss/escapement/dissonant`).
+- The hall's centre is now found by its dais, not by the heightmap, so a later visit lands on the block the first
+  one built round (`ReachHalls.settled`).
+
+Art owed: the keyhole's and the key's own sheets (both are vanilla stand-ins), clockwork plate and its numerals (cut
+copper and gold stand in), the hands' and the Winder's models, Lockspring's icon, and the sounds.
 
 ## Open questions
 

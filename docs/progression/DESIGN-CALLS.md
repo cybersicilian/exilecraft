@@ -15815,3 +15815,36 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   world's rules (#1601). An unshaded far image composited after an arbitrary pack is not built: it is a render pass
   per pack pipeline for packs the pack does not ship.
 - Not compiled or booted.
+
+## Boss leftovers after the fourth sweep wave: the Reach bosses' calls and drops (#3459, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Where the four boss materials sit on the ladder.** Tithebone (Denying) and Drawsteel (Disjoint) are Fight 7
+  sidegrades: a guard and a blow. Warden carapace (Listening) is a sense, so it sits on Explore 6 beside sculk bone;
+  Dragon membrane (Wingbeat) is a way to move, so it sits on Move 8. That is the gear cap's own rule (#2482): a
+  material whose verb is not a blow or a guard goes to its own pillar.
+- **Create Deco's coin stacks keep their beads.** They merged into the coin piles, and a pile is one kind of coin, so
+  `coin_worth.py` leaves `*_coinstack.json` alone as it does `*_bead_pile.json`. The other eleven raw entries now pay
+  through `exile_commons:coins`. The Crane Foreman's coins already match its plan (2 platinum a fighter, 1 on a repeat).
+- **Lockspring, the Gaff and Return Stroke take one upgrade slot and one level,** from their own crystals: Lockspring
+  and Return Stroke on any armour piece, the Gaff on a melee weapon. Lockspring measures the hit after armour and
+  lands exactly half of it later. The Gaff reads "moving away" from where the foe stood a tick before, and knockback
+  resistance scales the pull, so a boss is not dragged. Return Stroke keeps the largest shock in its window, not the sum.
+- **How often they drop.** Lockspring: the first Dissonant or Hollow kill, then 25% (its plan's table). The Gaff: the
+  first, then one in five (the ladder's shared rule, DESIGN-CALLS bosses 11; its plan gives no figure). Return Stroke:
+  every Dissonant kill (its plan's table).
+- **Electric damage is `#exile_core:resists/lightning`,** and the Arc Tyrant's eleven arc damage types join it (not
+  its swat, which is a blow). Lightning resistance now answers the Tyrant, as it answers the Orrery's bolts.
+- **The Great Dial is built on the ground, in the hall's place,** not floating over a catch ring: the Reach's hall
+  sits where the landing puts it, and the clock's own catch already carries back whoever falls. Plate is waxed cut
+  copper and the numerals are gold hour marks until clockwork plate has its own block. The hub is a half-step, not a
+  full block, so the clock and its targets walk onto it.
+- **The Master Switch takes a Fulgurium fuse plate** (two Fulgurium over two copper), not the Capacitor's Plate: the
+  citadel mid-boss that dropped it was cut with the lean Reach redraft (#2286, #3303). The throne's foot is the block
+  behind the switch.
+- **The Starfire lure is two Pyrrhium dust and a glass block.** Kiln glass, the Pyrrhium hook and the Annealer's Lehr
+  key are not items (the mid-boss was cut). The Casting Stone keeps the rod; the lure is all a caller carries.
+- **The Tyrant's placed-block rule uses this wheel's parapet (radius 15),** half the plan's 30 like every other
+  radius of the built wheel.
+- **A hall's centre is found by its dais.** The heightmap answered the top of the keyhole, the tuning stone or the
+  plinth's rod on a later visit, one or two blocks over the block the hall was built round.
+- Not compiled; GameTests written, not run.

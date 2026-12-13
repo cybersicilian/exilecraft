@@ -108,6 +108,8 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     private final TyrantWheel wheel = new TyrantWheel(this);
     private final TyrantCrown crown = new TyrantCrown(this);
     private final TyrantFault fault = new TyrantFault(this);
+    /** What players have placed inside the parapet since the wheel went up: it crackles, then pops (#3459). */
+    private final TyrantPlaced.Note placed = new TyrantPlaced.Note();
     /** Hollow: the lineman it hunts, and the game time it stops. */
     private @Nullable UUID lineman;
     private long linemanUntil;
@@ -227,6 +229,10 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
 
     TyrantWheel wheel() {
         return wheel;
+    }
+
+    TyrantPlaced.Note placed() {
+        return placed;
     }
 
     TyrantCrown crown() {
@@ -411,6 +417,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         if (resetIfEmpty()) return;
         if (!wheel.raised() && !players(PRESENT).isEmpty()) wheel.raise(level);
         wheel.tick(level);
+        placed.tick(level);
         if (!windingUp() && !earthed() && !riding() && !crown.active() && !fault.active()) phases();
         setDeltaMovement(Vec3.ZERO);
         crown.tick(level);
@@ -473,6 +480,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
             fault.cancel();
             lineman = null;
             wheel.clear(level);
+            placed.clear();
             attacks.rideHome();
         }
         if (earthed() || riding()) attacks.rideHome();
@@ -512,9 +520,10 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
             attacks.clear(server);
             crown.cancel(server);
             wheel.clear(server);
+            placed.clear();
             TyrantRig.sound(server, position(), TyrantRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
-            Resonance.bossFell(server.getServer());
+            Resonance.bossFell(server.getServer(), FLAG);
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.arc_tyrant.defeated"), false);
         }
@@ -552,6 +561,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         arena.save(tag);
         tag.putInt("Spire", spire);
         wheel.save(tag);
+        placed.save(tag);
         crown.save(tag);
         fault.save(tag);
     }
@@ -562,6 +572,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         arena.load(tag);
         spire = tag.getInt("Spire");
         wheel.load(tag);
+        placed.load(tag);
         crown.load(tag);
         fault.load(tag);
     }

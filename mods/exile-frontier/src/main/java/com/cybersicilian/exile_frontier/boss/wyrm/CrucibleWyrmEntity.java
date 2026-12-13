@@ -574,7 +574,7 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
             endFight(server);
             WyrmRig.sound(server, position(), WyrmRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
-            Resonance.bossFell(server.getServer());
+            Resonance.bossFell(server.getServer(), FLAG);
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.crucible_wyrm.defeated"), false);
         }

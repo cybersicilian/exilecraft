@@ -445,8 +445,23 @@ lash.
 Also fixed: a roll that threw the last rider no longer leaves the Wyrm waiting on a dive that never comes
 (`WyrmRide.tick`).
 
-Not built: Dissonant's modifier drop (the Gaff), and the Starfire lure (it is still called by command). Art owed: the
-wake's glow on the glass, the slagback's own body, the lugs' glow overlay, the shelf's and the catwalk's own blocks
+**Built, the last leftovers (#3459, not compiled).**
+
+- **The Starfire lure and the Casting Stone** (`StarfireLureItem`, `CastingStoneBlock`, `WyrmRegistry`). The lure is
+  two Pyrrhium dust and a glass block (kiln glass and the Pyrrhium hook are not items yet). Use it on the Casting
+  Stone and the stone's rod casts it 27 blocks out the way the stone faces: the Wyrm rises where it lands, looking at
+  the pier, with the basin centred there, so the stone stands on the Strand's edge. One lure is spent a call, and a
+  repeat kill drops the next (`lure_repeat`). The stone is at the end of a basalt pier three wide, run south from the
+  Glassmelt hall's rim (`ReachHalls.buildCastingPier`), so a cast lands on the hall's hearth; an older world gets the
+  pier on its next visit. `/exile boss crucible_wyrm` still calls it ahead of the caller.
+- **The Gaff** (`exile_tinkers:gaff`, `GaffModifier`), Dissonant's drop: on a melee weapon, a hit on a foe that is
+  moving away pulls it about a block and a half back toward you, once every 40 ticks a foe; knockback resistance
+  scales it. The loot table pays its crystal on the first Dissonant kill and one time in five after
+  (`boss/crucible_wyrm/dissonant`).
+
+Known gap: the Glassblower's seat is ten blocks north of the hearth, inside the basin a cast centres there; the seat
+wants moving out past the Strand when the basin is built as a place. Art owed: the lure's and the stone's own
+sheets (vanilla stand-ins), the Gaff's icon, the wake's glow on the glass, the slagback's own body, the lugs' glow overlay, the shelf's and the catwalk's own blocks
 (black glass and dark oak planks stand in), and the real sounds.
 
 ## Open questions

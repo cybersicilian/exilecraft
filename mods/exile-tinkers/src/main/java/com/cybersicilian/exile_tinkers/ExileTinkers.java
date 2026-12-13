@@ -98,6 +98,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.UndertowModifier.register();   // the Keeper of Tides' Dissonant drop (#3455)
         com.cybersicilian.exile_tinkers.modifier.GlareModifier.register();      // the Keeper of Suns' Dissonant drop (#3455)
         com.cybersicilian.exile_tinkers.modifier.LampbearerModifier.register(); // the Keeper of the Meridian's Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.LockspringModifier.register(); // the Escapement's Dissonant drop (#3459)
+        com.cybersicilian.exile_tinkers.modifier.ReturnStrokeModifier.register(); // the Arc Tyrant's Dissonant drop (#3459)
         com.cybersicilian.exile_tinkers.modifier.SunfedModifier.register();   // verdigris alloy plating in daylight (#934)
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
