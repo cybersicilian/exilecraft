@@ -96,9 +96,6 @@ Gradle assembled Wilderness. Three tests lacked game classes. Direct JUnit with 
 
 - Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
-- Agents [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) (M) · Clear the obstructed street and north approach after terrain decoration.
-- Agents [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Verify capital access, progression, crossings, cave wetness and old save continuity.
-- Agents on next authorized build [#3447](https://github.com/cybersicilian/exilecraft/issues/3447) (S) · Check that Gradle runs the atlas and landmark tests with game libraries.
 
 - Agents (Ian's build, game slot): [#3411](https://github.com/cybersicilian/exilecraft/issues/3411) small-medium: compile `:exile-wilderness` and `:exile-tinkers`, run `CavernBiomesGameTest`, export worldmap for `tools/worldgen/cave_volume.py`, and inspect Larvikite Caverns & Marble Galleries, 3D furniture, room scan and the 4 guardians in a dev client; done when all pass.
 - Agents (Ian's build, one client): [#3322](https://github.com/cybersicilian/exilecraft/issues/3322) small: compile Core, Frontier, Wilderness and Legends; run `ZigguratGameTest`, `EinharsGroveGameTest` and `WaysideGameTest`; in a client, check that a village, a YUNG's dungeon and a landmark show finds with no chests, finds take nothing in, and a broken find drops rubble. Done when all of that holds.
