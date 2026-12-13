@@ -298,6 +298,22 @@ each not yet caught. The fish picked stands on the right in the Bestiary's ink (
 its Bestiary page shows the taxon, its best length against Tide's record, the Tide Reader's hours, weather and moon, and a
 link that opens its Bestiary page. It is not a fourth Specimen book: the fish already have Bestiary pages.
 
+## Held pages
+
+Ian, 2026-12-13 ([#3457](https://github.com/cybersicilian/exilecraft/issues/3457)): a page ships only once its
+creature exists. For our own mods, "exists" is read as a registered entity type (its `entity.<namespace>.<path>`
+lang line). A page written ahead of its creature is **held**: `tools/bestiary/held.py hold <entity>` moves it to
+`tools/bestiary/held/<mod>/<namespace>/<path>.json`, outside the mods' resources, and `release` moves it back.
+
+- A held creature keeps its rows in `species.csv`, `accounts.csv` and `anatomy.csv`. `gen_systema.py` writes no name
+  for it and `gen_accounts.py` no account, nor the notes filed under it alone, so nothing of it ships.
+- `gen_systema.py --check` fails on a shipped page of ours whose entity is not registered ("hold it"), and on a held
+  page whose entity is registered ("release it").
+- Every other tool reads only the pages in the mods, so a held creature is in no census, budget or span. After a
+  hold or a release, rerun both generators, then the census, budgets, spans and master list.
+
+Nothing is held today: the 25 pages #3457 added are for entities that were already registered.
+
 ## Checklist for a new mob
 
 1. Register the entity and its attributes, renderer and loot table.

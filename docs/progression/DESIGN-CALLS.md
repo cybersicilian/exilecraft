@@ -15168,6 +15168,21 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   who is washed and tells only them. A tinted lens as its answer is not built.
 
 
+## Bestiary pages wait for their creatures (Ian, 2026-12-13, #3457, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
+
+- **Ian's rule: hold a bestiary page until its creature exists.** A page written ahead of its creature is held in
+  `tools/bestiary/held/` (`tools/bestiary/held.py hold|release`), outside the mods' resources; its Latin name,
+  account and anatomy notes stay in the tables and are left out of what ships (docs/bestiary.md § "Held pages").
+- **"Exists" is read as a registered entity type** for our own mods (agent default: the `entity.<namespace>.<path>`
+  lang line, which is what `gen_systema.py` already used). `gen_systema.py --check` fails on a shipped page of ours
+  with no registered entity, and on a held page whose entity is registered.
+- **Nothing is held, and the 25 pages of d19fb7f79a stay.** The question put to Ian called their creatures "not yet
+  built (Anu, the Arc Tyrant and others)". That wording was wrong: all 25 (the Act 9 and 10 bosses and their adds,
+  Anu, Kaplan's garrison, the Archon and seven Terramity port mobs) were registered entities with classes, fights,
+  models and trophies before the pages were written. They are uncompiled and unseen in play, not unbuilt. If Ian
+  meant "until seen in a boot", `held.py hold` takes them out in one command.
+- *Overruled by Ian 2026-12-13:* the agent default was to keep pages and names whether or not the creature existed.
+
 ## The spread find (#3324, agent defaults, 2026-12-13)
 
 - **Rolled per player (Ian, 2026-12-13, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485)).** A spread's things are each player's own roll of the table, seeded by the place and the player as a crate's is, with their luck and their loot modifiers (Rummaging, Jackpot). Two players at one table may see different things. The roll is the player's share (`FindBlockEntity.laid(player)`), made the first time their client is shown the spread; which of it they have taken is a bit mask beside it.
