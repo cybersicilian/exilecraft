@@ -19,6 +19,14 @@ pub struct Legend {
 
 /// The legend of `entity` from the rows before `as_of`. With no `claims` kind, claims are left as plain events.
 pub fn legend<D: Dir>(log: &Log<D>, index: &Index, schema: &Schema, claims: Option<&ClaimKind>, entity: u64, as_of: u64) -> Result<Legend, ModelError> {
+    legend_page(log, index, schema, claims, entity, as_of, 0, usize::MAX).map(|(page, _)| page)
+}
+
+/// One page of a legend: the entity's events `from..from + len`, oldest first, with the claims among them, and how
+/// many events it has in all. An entity with thousands of events is read a page at a time, and a page reads only the
+/// segments its own events are in.
+#[allow(clippy::too_many_arguments)]
+pub fn legend_page<D: Dir>(log: &Log<D>, index: &Index, schema: &Schema, claims: Option<&ClaimKind>, entity: u64, as_of: u64, from: usize, len: usize) -> Result<(Legend, usize), ModelError> {
     let mut seqs: Vec<u64> = Vec::new();
     let mut roles: Vec<Vec<u32>> = Vec::new();
     for (seq, role) in index.of_entity(log.dir(), entity, as_of)? {
@@ -29,7 +37,10 @@ pub fn legend<D: Dir>(log: &Log<D>, index: &Index, schema: &Schema, claims: Opti
             roles.push(vec![role]);
         }
     }
-    let rows = log.rows_at(&seqs)?;
+    let total = seqs.len();
+    let (start, end) = (from.min(total), from.saturating_add(len).min(total));
+    let (seqs, roles) = (&seqs[start..end], roles[start..end].to_vec());
+    let rows = log.rows_at(seqs)?;
     let about = match claims {
         Some(kind) => {
             let subject: Vec<Row> = rows.iter().zip(&roles).filter(|(_, r)| r.contains(&kind.subject)).map(|(row, _)| row.clone()).collect();
@@ -37,7 +48,7 @@ pub fn legend<D: Dir>(log: &Log<D>, index: &Index, schema: &Schema, claims: Opti
         }
         None => Vec::new(),
     };
-    Ok(Legend { entity, events: rows.into_iter().zip(roles).collect(), claims: about })
+    Ok((Legend { entity, events: rows.into_iter().zip(roles).collect(), claims: about }, total))
 }
 
 #[cfg(test)]
