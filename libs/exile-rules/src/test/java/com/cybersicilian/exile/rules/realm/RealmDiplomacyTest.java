@@ -278,10 +278,13 @@ class RealmDiplomacyTest {
             HouseId payer = h.houses.get(1).id();
             HouseId protector = h.houses.get(0).id();
             Holding realm = h.index().realm(payer).orElseThrow();
-            List<RealmEvent> ev = WorldTurn.run(h.state(), h.world(), h.config).events();
+            TurnResult r = WorldTurn.run(h.state(), h.world(), h.config);
+            List<RealmEvent> ev = r.events();
             List<PactBroken> off = broken(ev, Pact.Kind.TRIBUTE);
             assertEquals(1, off.size());
             assertEquals(payer, off.get(0).breaker());
+            assertTrue(r.next().pacts().stream().noneMatch(p -> p.kind() == Pact.Kind.TRIBUTE),
+                    "the broken tribute leaves the ledger (#3471)");
             assertTrue(ev.stream().anyMatch(e -> e instanceof ClaimGained c && c.claim().kind() == Claim.Kind.TRIBUTE
                     && c.claim().house().equals(protector) && c.claim().on().equals(realm.id())),
                     "the protector holds a claim for it");
