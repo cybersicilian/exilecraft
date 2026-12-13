@@ -43,10 +43,26 @@
       "name": "Pistoleer",
       "nodes": [
         {
+          "id": "pistol_whip",
+          "name": "Pistol Whip",
+          "text": "strike with an empty pistol and the blow shoves a foe back a step",
+          "level": 5,
+          "needs": "an empty pistol",
+          "how": "Hit a foe with a pistol that has no round loaded."
+        },
+        {
+          "id": "tap_and_rack",
+          "name": "Tap and Rack",
+          "text": "a misfired gun clears when you slap it with your empty hand, with no reload",
+          "level": 10,
+          "needs": "a misfired gun",
+          "how": "With the misfired gun in one hand, use your empty other hand."
+        },
+        {
           "id": "snap_shot",
           "name": "Snap Shot",
           "text": "fire the instant you draw a pistol from the hotbar",
-          "level": 5,
+          "level": 15,
           "needs": "a pistol on the hotbar",
           "how": "Draw a pistol from the hotbar and it fires at once."
         },
@@ -89,10 +105,26 @@
       "name": "Long gun",
       "nodes": [
         {
+          "id": "sight_in",
+          "name": "Sight In",
+          "text": "fire three rounds at one mark and the gun is sighted to that range: at that distance your round no longer drops",
+          "level": 5,
+          "needs": "a long gun",
+          "how": "Fire three rounds at the same block from where you stand."
+        },
+        {
+          "id": "sling",
+          "name": "Sling",
+          "text": "a long gun on your back swings into your hands when you start to aim, and goes back when you stop",
+          "level": 10,
+          "needs": "a long gun in the back slot",
+          "how": "Hold aim with empty hands while a long gun is on your back."
+        },
+        {
           "id": "rest",
           "name": "Rest",
           "text": "rest the barrel on a block for no sway and no recoil",
-          "level": 5,
+          "level": 15,
           "needs": "a gun and a block to rest on",
           "how": "Crouch against a block with a gun to rest the barrel for no sway and no recoil."
         },
@@ -135,10 +167,26 @@
       "name": "Heavy",
       "nodes": [
         {
+          "id": "dig_in",
+          "name": "Dig In",
+          "text": "crouch two seconds with a heavy gun on soft ground and you scrape up a low bank of earth to fire over",
+          "level": 5,
+          "needs": "a heavy gun, on dirt, sand or gravel",
+          "how": "Crouch still for two seconds on soft ground."
+        },
+        {
+          "id": "tracers",
+          "name": "Tracers",
+          "text": "every fifth round you fire glows, and your group sees where your fire is going",
+          "level": 10,
+          "needs": "",
+          "how": "Works by itself with any gun that fires in bursts."
+        },
+        {
           "id": "hip_brace",
           "name": "Hip Brace",
           "text": "heavy guns fired while walking or sprinting keep standing aim, not 8 degrees of stray",
-          "level": 5,
+          "level": 15,
           "needs": "a heavy gun: gatling, launcher, ballistazooka or blazegun",
           "how": "Works by itself: fire a heavy gun on the move and it aims as if you stood still. Without it, each shot on the move strays about 8 degrees."
         },

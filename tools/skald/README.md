@@ -3,7 +3,7 @@
 The quest language: quests, triggers, conditions, cues and patches. The design is in
 [docs/quest-script.md](../../docs/quest-script.md); the epic is [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
 
-## What is here (P0, #1723)
+## What is here (P0, #1723; P1, #1970)
 
 | Path | What |
 | --- | --- |
@@ -12,9 +12,11 @@ The quest language: quests, triggers, conditions, cues and patches. The design i
 | `curve/PROOF.curve` | Their proofs |
 | `curve/skald.mjs`, `skald.d.mts`, `receipt.json` | The module Curve emits from the proofs, its types and the receipt that ties them to the sources |
 | `src/core/` | The compiler, which knows no game: `lex` (lines and indentation), `parse` (LL(1)), `syntax` (the tree), `lower` (IR tables, stable paths, content hash), `ir`, `check` (asks the Curve module), `compile` |
-| `src/vocab/realm.ts` | `exile.realm`, exilecraft's vocabulary: a stub until P1 |
+| `src/core/vocabulary.ts` | The vocabulary file format (`skald.vocabulary/0`) and its reader: a game's events, role sources, verbs, cues, deeds, rewards, tones, tenors and facts as data |
+| `vocab/exile.realm.json` | `exile.realm`, exilecraft's vocabulary, as data. `SkaldVocabularyTest` (JUnit, `libs/exile-rules`) and `bun test` hold it to the Java enums (`Verb`, `Deed.Kind`, `Reward`, `Role`, `Mood`, `Tenor`, `Hook.Kind`, `Title.Rank`) |
+| `src/vocab/realm.ts` | Loads that file and supplies the one rule code must: the `player.tag` gate |
 | `src/cli.ts` | `bun src/cli.ts check <file>...` and `bun src/cli.ts build <file> [-o out.json]` |
-| `samples/` | The sample from the design (`heirlooms.skald`), its frostmarch patch, and the same quest as S-expressions and JSON |
+| `samples/` | The sample from the design (`heirlooms.skald`), its frostmarch patch, the delve quest, and the same quest as S-expressions and JSON. `*.ir.json` is each sample's IR as `skald build` writes it: `SkaldIr` (Java, `libs/exile-rules/.../rules/skald`) reads them and writes them back equal (`SkaldIrTest`), and `bun test` fails when one is stale |
 | `bench/` | The syntax comparison: `syntax.ts` (parse time, same IR), `tokens.py` (token counts) |
 | `receipt.py` | CI's check that the module still matches its sources (Python, no Curve or Bun) |
 
@@ -26,6 +28,7 @@ bun install                        # typescript and bun-types
 bun test                           # the sample compiles, its IR passes the Curve checks, each check fails on a bad sample
 bun run typecheck                  # tsc --strict, no emit
 bun src/cli.ts check samples/heirlooms.skald
+bun src/cli.ts build samples/heirlooms.skald -o samples/heirlooms.ir.json   # after changing a sample: its IR file, which Java reads
 python3 receipt.py --check         # the module matches curve/receipt.json (CI runs this and --self-test)
 ```
 

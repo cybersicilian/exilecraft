@@ -100742,10 +100742,7 @@
     {
       "id": "dustydecorations:burlap",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:burlap_awning",
@@ -100763,10 +100760,10 @@
     {
       "id": "dustydecorations:burlap_carpet",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
+      "change": "recipe",
+      "skill": "construction",
       "level": 1,
-      "station": "exile:loom"
+      "station": "chipped:loom_table"
     },
     {
       "id": "dustydecorations:burlap_sack",

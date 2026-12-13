@@ -77,7 +77,9 @@ tokenizer may shift the ratios but is unlikely to reorder them.
 The sample follows `Arcs.recovery` (goals, deeds, rewards and endings as the Java has them), with two things Skald adds
 (the letter cue and the lapse) and two it leaves out (the shape's reversal, and skipping `reach` in the site's own
 land). It is `tools/skald/samples/heirlooms.skald`, and the P0 compiler reads and checks it (`bun test` in `tools/skald`).
-The facts and events in `bad_harvest` are placeholders for the vocabulary (P1).
+The facts and events in `bad_harvest` are `exile.realm`'s own since P1 (#1970): `season.turn` is the world turn and
+`town.fed` and `town.player` read the town's ledger (`TownView`). That edit moved each form's size by one byte; the
+tokens in the table above were not measured again.
 
 ```
 package exile.heirlooms 1.0
@@ -138,8 +140,8 @@ quest taken_heirloom on lead HEIRLOOM_TAKEN
   lapse after 12d
 
 trigger bad_harvest on season.turn
-  when unrest town >= 60
-  when harvest_failed town is no
+  when town.fed town < 600
+  when town.player town is no
   limit town 1 per year
   cue rumour town rumour.bad_harvest town
 ```
@@ -162,9 +164,15 @@ Every road is an ending. Its goals come first, and its last goal is the ending's
 - **Vocabulary.** A vocabulary file declares the facts, triggers, verbs, cues, roles, deeds and rewards a package may
   use, with their types. The pack's is `exile.realm`, checked against the Java enums by a test, so the language core
   knows nothing about exilecraft and can serve another game or project.
-  Until P1 a vocabulary checks only the facts it names: `exile.realm` has `player.tag <gate>` (#2121), yes when
-  the character passes a dialogue-tag gate (`soldier`, `mage|zealot !notorious`; `CharacterTags.test`), and an
-  unknown tag is a compile error.
+  The file is JSON (`skald.vocabulary/0`; read by `tools/skald/src/core/vocabulary.ts`): `events` (one may take a
+  word from a named table, as `lead` takes one of `leads`), `roles`, `roleSources`, `verbs` (with approach and
+  target), `cues`, `deeds`, `rewards` (the word, the reward type it makes, and its arguments), `ranks`, `tones`,
+  `tenors` (each with its tones) and `facts` (the first word, its subjects, and whether it answers yes or no, a
+  number, or through a gate rule the host supplies). `exile.realm` is `tools/skald/vocab/exile.realm.json`. The
+  compiler resolves every such word a package writes and reports a miss at its line (P1, #1970); `cast <role>` is
+  the language's own fact. Its gate fact is `player.tag <gate>` (#2121), yes when the character passes a
+  dialogue-tag gate (`soldier`, `mage|zealot !notorious`; `CharacterTags.test`); an unknown tag is a compile error.
+  A fact's error is reported at the first line of its `when` group.
 
 ## Patches: localized modifications
 
@@ -340,7 +348,7 @@ Riskiest first. Each names how it is checked.
 | Phase | What lands | Done when |
 | --- | --- | --- |
 | P0 (done 2026-12-03, #1723) | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
-| P1 | Vocabulary `exile.realm` (tones and tenors with it) and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
+| P1 (written 2026-12-13, #1970; the Java half not compiled) | Vocabulary `exile.realm` as data (tones and tenors with it), resolved by the compiler; its parity test against the Java enums (`SkaldVocabularyTest`); `Tree` codec for IR in Java (`rules/skald/SkaldIr`, `SkaldIrTest`) | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java. `bun test` (32) and `tsc --strict` pass; the two JUnit classes wait for `:exile-rules:test` |
 | P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10); the near-duplicate check and the coverage report (§ Variety, V10) | Laws proven; a seeded sample fails each check with a readable message |
 | P3 | Java emitter and interpreter with the vector corpus | Compiled Java, the Java interpreter and Curve agree on the corpus |
 | P4 | TypeScript emitter, `simulate()`, `explain` | A quest plays through in `sim`; types need no hand-written declarations |

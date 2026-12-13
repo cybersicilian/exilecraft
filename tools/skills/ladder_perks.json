@@ -200,5 +200,328 @@
       {"id": "remelt", "name": "Remelt", "text": "a flawed casting melts back down with nothing lost"},
       "lost_wax_casting", "alloy_lore", "twin_cast", "slag_glass", "bell_founding"
     ]
+  },
+  "alchemy": {
+    "steersman": [
+      {"id": "taste_the_spoon", "name": "Taste the Spoon", "text": "dip a spoon in a brew and taste it: the node the marker stands nearest shows on the cauldron chart"},
+      {"id": "chalk_mark", "name": "Chalk Mark", "text": "chalk where the marker stands on the cauldron chart, and the mark is still there for your next brew"},
+      "steady_paddle", "counter_stir", "salt_sense", "curdle_ward", "dead_centre"
+    ],
+    "brewer": [
+      {"id": "skim_the_scum", "name": "Skim the Scum", "text": "skim a brew with an empty bottle to take its weakest effect out of it"},
+      {"id": "decant", "name": "Decant", "text": "pour one draught into an empty vial to make two half doses"},
+      "mother_liquor", "compound_lore", "cask_ageing", "essences", "grand_alchemist"
+    ],
+    "finisher": [
+      {"id": "spill", "name": "Spill", "text": "empty a vial on the ground to leave a puddle; the first creature to step in it takes the draught"},
+      {"id": "underarm_lob", "name": "Underarm Lob", "text": "crouch as you throw a splash brew and it drops in a short soft arc, landing where you look"},
+      "infusion", "bottle_traps", "fumigation", "volatile_mastery", "fourth_finish"
+    ]
+  },
+  "archery": {
+    "marksman": [
+      {"id": "range_stake", "name": "Range Stake", "text": "an arrow you stick in the ground shows how far it stands from you whenever you draw"},
+      {"id": "quiet_loose", "name": "Quiet Loose", "text": "a half-drawn arrow makes no sound when it flies or lands, and wakes nothing"},
+      "hold_breath", "weak_spot", "arc_shot", "piercing", "deadeye"
+    ],
+    "volley": [
+      {"id": "pick_the_shaft", "name": "Pick the Shaft", "text": "scroll while you draw to choose which kind of arrow in your pack you loose"},
+      {"id": "pull_arrows", "name": "Pull Arrows", "text": "pull your arrows back out of what you have killed, every one at once"},
+      "quick_draw", "split_shot", "rain", "barrage", "stormfront"
+    ],
+    "trapper": [
+      {"id": "whistler", "name": "Whistler", "text": "an arrow with a reed tied on shrieks as it flies, and every hostile that hears it goes to where it lands"},
+      {"id": "line_arrow", "name": "Line Arrow", "text": "an arrow tied to string trails a line, and pulling it drags back the item or small creature it struck"},
+      "snare_arrows", "tripwire", "smoke_arrows", "net_arrows", "hunter_s_mark"
+    ]
+  },
+  "architect": {
+    "mastery": [
+      {"id": "string_line", "name": "String Line", "text": "crouch with a block in your hand and the row you are laying shows ahead of you as far as you can reach"},
+      {"id": "free_hand", "name": "Free Hand", "text": "standing on scaffolding, you can set a block in the open air where you look"},
+      "builders_reach",
+      {"id": "swap_out", "name": "Swap Out", "text": "use a block on one already set in your home and the two change places, the old one going to your pack"},
+      "taken_down_whole",
+      {"id": "course_by_course", "name": "Course by Course", "text": "crouch and use a block on a finished row of the same block to lay the whole next row above it from your pack"},
+      "built_to_last"
+    ]
+  },
+  "chemistry": {
+    "assayer": [
+      {"id": "litmus_paper", "name": "Litmus Paper", "text": "dip paper in any liquid to see whether it is acid, lye or neither"},
+      {"id": "scratch_test", "name": "Scratch Test", "text": "scratch stone or ore with a nugget to learn whether the pick in your pack can cut it"},
+      "quick_leach",
+      {"id": "waft", "name": "Waft", "text": "stand by a tank or pipe end and waft: you know which gas it holds without opening it"},
+      "streak_reader",
+      {"id": "second_wash", "name": "Second Wash", "text": "pour a leaching tub's spent ash into a second tub and leach it again for what the first pass left"},
+      "nose_for_it"
+    ],
+    "refiner": [
+      {"id": "skim_the_dross", "name": "Skim the Dross", "text": "draw a rod across a melt to take its slag off the top before you pour"},
+      {"id": "seed_crystal", "name": "Seed Crystal", "text": "drop a crystal into a cooling solution and a larger one grows on it"},
+      "clean_cupel",
+      {"id": "banked_fire", "name": "Banked Fire", "text": "bank a retort's fire with ash and it holds its heat long enough to finish the batch after the fuel is gone"},
+      "double_distil",
+      {"id": "reclaim_the_lead", "name": "Reclaim the Lead", "text": "break up a spent cupel and wash it to get back the lead it drank"},
+      "assay_grade"
+    ],
+    "pyrochemist": [
+      {"id": "slow_match", "name": "Slow Match", "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint"},
+      {"id": "coloured_flame", "name": "Coloured Flame", "text": "throw a pinch of a metal salt on any fire and it burns in that metal's colour for a while"},
+      "draught_hood",
+      {"id": "corned_powder", "name": "Corned Powder", "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp"},
+      "true_ratio",
+      {"id": "sand_bucket", "name": "Sand Bucket", "text": "sand you throw on a fire or a lit fuse smothers it at once"},
+      "flash_test"
+    ]
+  },
+  "cooking": {
+    "hearth": [
+      {"id": "laid_ready", "name": "Laid Ready", "text": "lay a recipe's ingredients out beside the pot and each goes in by itself, in order, as you stir"},
+      {"id": "render", "name": "Render", "text": "melt fat trimmings in a pan into dripping, which fries a dish with no oil"},
+      "butchery", "seasoning", "signature_dish", "remedy_cook", "master_chef"
+    ],
+    "cellar": [
+      {"id": "wax_seal", "name": "Wax Seal", "text": "seal a crock or jar with wax and what is in it stops ageing until someone breaks the seal"},
+      {"id": "salt_down", "name": "Salt Down", "text": "rub salt into raw meat by hand, with no rack, and it keeps for a few days more"},
+      "curing_chamber", "clamp_storage", "live_cultures", "canner", "larder_lord"
+    ],
+    "feast": [
+      {"id": "dinner_bell", "name": "Dinner Bell", "text": "ring a bell by a laid table and everyone in your group sees where the meal is"},
+      {"id": "stock_pot", "name": "Stock Pot", "text": "boil bones and scraps into stock, and a soup begun on stock starts with one ingredient already in"},
+      "trail_rations", "big_pot", "tavern_keeper", "banquet", "feastmaker"
+    ]
+  },
+  "enchanting": {
+    "enchanter": [
+      {"id": "ring_test", "name": "Ring Test", "text": "tap an item on the enchanting table and it rings once for each enchantment it can still hold"},
+      {"id": "makers_seal", "name": "Maker's Seal", "text": "sign an item as you enchant it; it carries your seal, and no one else can strip what you laid on it"},
+      "eterna_sense", "bridgework", "lift", "arcane_mending", "runesmith"
+    ],
+    "hexer": [
+      {"id": "salt_ring", "name": "Salt Ring", "text": "pour salt round a cursed item lying on the ground and nothing picks it up by accident: not you, a hopper or a mob"},
+      {"id": "bury_the_curse", "name": "Bury the Curse", "text": "bury a cursed item under earth and leave it; after a full turn of the moon the curse has gone into the ground"},
+      "read_curse", "break_curse", "turn_curse", "hex_ward", "curse_forge"
+    ],
+    "librarian": [
+      {"id": "read_the_spines", "name": "Read the Spines", "text": "look at a shelf and see which enchanted books it holds without opening it"},
+      {"id": "dog_ear", "name": "Dog-Ear", "text": "fold a page in an enchanted book, and the next table you use offers that book's enchantment first"},
+      "catalogue", "reroll", "mirror_shelf", "index", "grand_library"
+    ]
+  },
+  "exploration": {
+    "surveyor": [
+      {"id": "pace_count", "name": "Pace Count", "text": "crouch and walk a line, and its length shows at your feet when you stop"},
+      {"id": "cairn", "name": "Cairn", "text": "stack three stones into a cairn that shows on your map and can be seen from far off"},
+      "triangulate", "contour", "core_samples", "star_reader", "cartographer_royal"
+    ],
+    "scholar": [
+      {"id": "rubbing", "name": "Rubbing", "text": "press paper to a carved or ruined stone to take a rubbing, which the Ledger keeps"},
+      {"id": "by_ear", "name": "By Ear", "text": "stand still and the creatures you have studied are named by their calls as you hear them"},
+      "field_sketch", "field_notes", "naturalist", "monster_lore", "calls_and_lures"
+    ],
+    "pathfinder": [
+      {"id": "sound_the_ford", "name": "Sound the Ford", "text": "prod water with a stick to see how deep it runs ahead of you"},
+      {"id": "way_to_camp", "name": "Way to Camp", "text": "with no map in hand, a look at the sun or stars tells you which way your last camp lies"},
+      "blaze_trail", "map_sense", "echo_runner", "atlas_keeper", "worldwalker"
+    ]
+  },
+  "farming": {
+    "grower": [
+      {"id": "dibble", "name": "Dibble", "text": "crouch as you plant and the seed goes into every tilled block in the row ahead of you"},
+      {"id": "mulch", "name": "Mulch", "text": "lay straw or leaves over planted soil and it holds its water through a dry spell"},
+      "companion_planting", "cover_crops", "seed_saving", "hot_compost", "terracing"
+    ],
+    "breeder": [
+      {"id": "line_tag", "name": "Line Tag", "text": "tie a tag on a plant to name its line, and the seeds it gives carry that name"},
+      {"id": "sprout_test", "name": "Sprout Test", "text": "wet a seed on cloth and watch it sprout to read its traits before you plant the rest"},
+      "backcross", "hand_pollination", "mutation_sense", "seed_vault", "geneweaver"
+    ],
+    "orchardist": [
+      {"id": "winter_pruning", "name": "Winter Pruning", "text": "cut back a fruit tree while it sleeps in winter and it sets more fruit when its season comes"},
+      {"id": "picking_ladder", "name": "Picking Ladder", "text": "from a ladder set against a trunk you pick the whole crown without climbing into it"},
+      "tree_sense", "shake_the_tree", "smudge_pots", "topworking", "twin_graft"
+    ]
+  },
+  "foraging": {
+    "gatherer": [
+      {"id": "leave_the_root", "name": "Leave the Root", "text": "crouch as you pick a wild plant and you leave its root, so it is back in days and not seasons"},
+      {"id": "nibble_test", "name": "Nibble Test", "text": "nibble a wild plant you don't know to learn whether it is food, medicine or poison, without the sickness"},
+      "season_sense", "forage_patch", "wild_cutting", "wild_seed", "rare_find"
+    ],
+    "bug_catcher": [
+      {"id": "turn_a_stone", "name": "Turn a Stone", "text": "flip a loose stone or a fallen log to find the critters under it"},
+      {"id": "cupped_hands", "name": "Cupped Hands", "text": "catch a critter in your bare hands and carry it a minute without a jar"},
+      "net_sweep", "critter_lure", "terrarium", "glowkeeper", "collector"
+    ],
+    "wildcrafter": [
+      {"id": "bark_cup", "name": "Bark Cup", "text": "fold a strip of bark into a cup that carries one drink of water"},
+      {"id": "pitch_glue", "name": "Pitch Glue", "text": "cut a conifer's bark and come back for the resin, which mends a wooden tool a little"},
+      "bark_tan", "wild_fibre", "poultice", "tinder", "off_the_land"
+    ]
+  },
+  "gunnery": {
+    "pistoleer": [
+      {"id": "pistol_whip", "name": "Pistol Whip", "text": "strike with an empty pistol and the blow shoves a foe back a step"},
+      {"id": "tap_and_rack", "name": "Tap and Rack", "text": "a misfired gun clears when you slap it with your empty hand, with no reload"},
+      "snap_shot", "fan_the_hammer", "two_guns", "point_blank", "last_round"
+    ],
+    "long_gun": [
+      {"id": "sight_in", "name": "Sight In", "text": "fire three rounds at one mark and the gun is sighted to that range: at that distance your round no longer drops"},
+      {"id": "sling", "name": "Sling", "text": "a long gun on your back swings into your hands when you start to aim, and goes back when you stop"},
+      "rest", "windage", "crippling_shot", "through_and_through", "one_shot"
+    ],
+    "heavy": [
+      {"id": "dig_in", "name": "Dig In", "text": "crouch two seconds with a heavy gun on soft ground and you scrape up a low bank of earth to fire over"},
+      {"id": "tracers", "name": "Tracers", "text": "every fifth round you fire glows, and your group sees where your fire is going"},
+      "hip_brace", "spin_up", "suppress", "shell_shock", "backblast"
+    ]
+  },
+  "gunsmithing": {
+    "bore": [
+      {"id": "sight_the_bore", "name": "Sight the Bore", "text": "look down a barrel against the light to see how worn it is before it fails"},
+      {"id": "lap_the_bore", "name": "Lap the Bore", "text": "work sand and oil through a fouled barrel at the vise to clear it without spending a part"},
+      "choke_bore", "swivel_mount", "twin_barrel", "suppressor", "hand_cannon"
+    ],
+    "action": [
+      {"id": "dry_fire", "name": "Dry Fire", "text": "cock and click an empty gun to test its lock; a lock that will misfire shows itself before you load"},
+      {"id": "half_cock", "name": "Half Cock", "text": "set a gun's lock to half cock and it cannot go off when you fall or are struck"},
+      "percussion_lock", "clockwork_feed", "safety_catch", "field_strip", "many_lock"
+    ],
+    "powder": [
+      {"id": "pull_the_ball", "name": "Pull the Ball", "text": "unload a loaded gun and get its round and powder back whole"},
+      {"id": "wadding", "name": "Wadding", "text": "ram cloth down on a load, and the ball stays put when the muzzle points at the ground"},
+      "paper_cartridges", "metal_rounds", "loads", "coated_rounds", "resonant_rounds"
+    ]
+  },
+  "hunting": {
+    "tracker": [
+      {"id": "read_the_scat", "name": "Read the Scat", "text": "droppings tell you what an animal ate and how long ago it passed"},
+      {"id": "flushed_birds", "name": "Flushed Birds", "text": "birds that take off near you fly away from the large animal that startled them"},
+      "spoor", "blood_trail", "bedding_grounds", "quarry_sign", "legendary_game"
+    ],
+    "stalker": [
+      {"id": "mud_up", "name": "Mud Up", "text": "smear mud on yourself and game cannot smell you until you swim or it rains on you"},
+      {"id": "bait_pile", "name": "Bait Pile", "text": "leave food on the ground and game comes to it at dusk"},
+      "wind_sense", "hide", "still_hunt", "clean_kill", "apex"
+    ],
+    "trophy_hunter": [
+      {"id": "carry_pole", "name": "Carry Pole", "text": "sling a kill on a pole and carry it home whole, to dress it there"},
+      {"id": "sheds", "name": "Sheds", "text": "where a herd has wintered you find the antlers it shed"},
+      "field_dressing", "mount", "trophy_score", "hunting_lodge", "bounty"
+    ]
+  },
+  "husbandry": {
+    "herder": [
+      {"id": "feed_bucket", "name": "Feed Bucket", "text": "rattle a bucket of feed and your animals come to you from across the field"},
+      {"id": "knee_halter", "name": "Knee Halter", "text": "tie an animal's foreleg to its halter with cord and it grazes where it stands and does not wander"},
+      "gentle_touch", "milking_parlour", "rotational_grazing", "training", "drover"
+    ],
+    "apiarist": [
+      {"id": "bee_line", "name": "Bee Line", "text": "watch a bee leave a flower and its flight home shows to you, all the way to its hive"},
+      {"id": "bait_hive", "name": "Bait Hive", "text": "rub an empty hive with wax and set it out, and a wild swarm moves into it in spring"},
+      "smoker", "swarm_calling", "hive_reading", "pollination_routes", "true_queen"
+    ],
+    "stockbreeder": [
+      {"id": "check_the_teeth", "name": "Check the Teeth", "text": "look in an animal's mouth to read its age and how many breeding years it has left"},
+      {"id": "ear_notch", "name": "Ear Notch", "text": "notch the ear of your stock: a notched animal shows its line and its owner to anyone who looks"},
+      "pedigree", "crossbreed", "draft_line", "hardy_line", "wild_blood"
+    ]
+  },
+  "naturalist": {
+    "mastery": [
+      {"id": "open_hand", "name": "Open Hand", "text": "hold out food it likes and a wild animal walks up and eats from your hand"},
+      {"id": "weather_sign", "name": "Weather Sign", "text": "look at any animal and its manner tells you whether rain or storm comes within the hour"},
+      "soft_hooves",
+      {"id": "foster", "name": "Foster", "text": "give an orphaned young to a grown animal of its kind and she raises it as her own"},
+      "mend_beast",
+      {"id": "messenger_bird", "name": "Messenger Bird", "text": "send a bird you have tamed to anyone in your group with one item tied to its leg"},
+      "rise_up"
+    ]
+  },
+  "siegecraft": {
+    "gunner": [
+      {"id": "sponge_the_bore", "name": "Sponge the Bore", "text": "swab a fired cannon with a wet sponge and the next charge you load cannot go off early"},
+      {"id": "lay_the_gun", "name": "Lay the Gun", "text": "sight along a cannon's barrel and the line of its shot shows before you fire"},
+      "ranging_shot", "crew_call", "clear_squib", "counter_battery", "broadside"
+    ],
+    "sapper": [
+      {"id": "tamping", "name": "Tamping", "text": "pack earth over a charge and its blast goes all one way, away from the earth"},
+      {"id": "ear_to_the_ground", "name": "Ear to the Ground", "text": "put your ear to the ground and you hear digging and footsteps beneath you"},
+      "breaching_charge", "fuse_lore", "mines", "defuse", "undermine"
+    ],
+    "fortifier": [
+      {"id": "gabions", "name": "Gabions", "text": "fill a basket with earth for a quick wall that soaks up a blast instead of breaking"},
+      {"id": "stakes", "name": "Stakes", "text": "plant sharpened stakes in a row, and a charging raider or beast is stopped on them"},
+      "field_of_fire", "ammo_chain", "priority", "patch", "killzone"
+    ]
+  },
+  "summoning": {
+    "conductor": [
+      {"id": "roll_call", "name": "Roll Call", "text": "clap, and each of your constructs answers: for a moment you see where every one stands, through walls"},
+      {"id": "heel", "name": "Heel", "text": "a construct told to heel walks in your own footsteps, through your doors and over your bridges"},
+      "whistle", "formation", "baton_mark", "swap", "orchestra"
+    ],
+    "artificer": [
+      {"id": "wind_the_key", "name": "Wind the Key", "text": "wind a construct by hand to give it more time before it runs down"},
+      {"id": "on_loan", "name": "On Loan", "text": "hand a construct to an ally and it takes their orders for one fight, then comes back to you"},
+      "rewind", "custom_chassis", "spotter", "salvage", "familiar"
+    ],
+    "keeper": [
+      {"id": "face_about", "name": "Face About", "text": "turn a placed sentry to face where you look without picking it up"},
+      {"id": "hold_fire", "name": "Hold Fire", "text": "tap a sentry and it holds its fire until you tap it again"},
+      "pack_up", "tripline", "relay", "carried_post", "standing_guard"
+    ]
+  },
+  "tailoring": {
+    "weaver": [
+      {"id": "unpick", "name": "Unpick", "text": "pick old cloth apart at the seams and wind it back into thread"},
+      {"id": "darn", "name": "Darn", "text": "mend a torn garment with needle and thread wherever you stand, with no bench"},
+      "patterns", "upholstery", "tapestry", "dye_vats", "resonant_weave"
+    ],
+    "leatherworker": [
+      {"id": "flesh_the_hide", "name": "Flesh the Hide", "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning"},
+      {"id": "cut_thong", "name": "Cut Thong", "text": "cut a scrap of leather round and round into one cord as long as a lead"},
+      "tanning_pits", "tooling", "quivers", "saddler", "hidebound"
+    ],
+    "outfitter": [
+      {"id": "waxed_cloth", "name": "Waxed Cloth", "text": "rub wax into a cloak or coat and rain no longer wets you through it"},
+      {"id": "take_it_in", "name": "Take It In", "text": "refit a garment cut for another body so that it sits right on yours"},
+      "bedroll", "tents", "pouches", "glider", "expedition_kit"
+    ]
+  },
+  "trade": {
+    "haggler": [
+      {"id": "walk_away", "name": "Walk Away", "text": "turn your back on a deal and the merchant calls one better price after you"},
+      {"id": "job_lot", "name": "Job Lot", "text": "offer several goods together as one lot, for one price and one haggle"},
+      "sharp_eye", "barter", "hard_bargain", "fence", "master_trader"
+    ],
+    "diplomat": [
+      {"id": "ask_after", "name": "Ask After", "text": "ask one townsperson about another and learn what that one likes"},
+      {"id": "stand_a_round", "name": "Stand a Round", "text": "buy a drink for a whole tavern, and everyone in it warms to you for the day"},
+      "warm_greeting", "persuade", "patron", "mediator", "beloved"
+    ],
+    "merchant": [
+      {"id": "pitch_a_stall", "name": "Pitch a Stall", "text": "lay your goods out on a table and townsfolk buy from it while you stand by"},
+      {"id": "tally_stick", "name": "Tally Stick", "text": "split a tally stick with a merchant to buy now and pay when you next come"},
+      "ledger_keeping", "caravans", "investor", "guild_ties", "guild_founder"
+    ]
+  },
+  "warding": {
+    "mender": [
+      {"id": "laying_on", "name": "Laying On", "text": "hold an ally still under your hands and they mend slowly, with no spell and no focus"},
+      {"id": "bedside_watch", "name": "Bedside Watch", "text": "sit by an ally who is resting and they heal as if in a better bed"},
+      "radiance", "soothe", "triage", "lifeline", "rekindle"
+    ],
+    "aegis": [
+      {"id": "chalk_line", "name": "Chalk Line", "text": "draw a chalk line that crawling things will not cross: spiders, silverfish and their kind"},
+      {"id": "keepsake", "name": "Keepsake", "text": "give an ally a keepsake; if they fall while they carry it, you know at once, and which way"},
+      "aegis_ward", "threshold", "spell_ward", "warded_rest", "sanctuary"
+    ],
+    "surgeon": [
+      {"id": "clean_the_wound", "name": "Clean the Wound", "text": "wash a wound with clean water or spirits and it cannot fester"},
+      {"id": "shoulder_carry", "name": "Shoulder Carry", "text": "lift a downed ally onto your shoulders and carry them out"},
+      "tourniquet", "splint_self", "second_breath", "field_surgeon", "last_stand"
+    ]
   }
 }

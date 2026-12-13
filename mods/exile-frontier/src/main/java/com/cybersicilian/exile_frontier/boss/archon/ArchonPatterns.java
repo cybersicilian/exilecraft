@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
@@ -21,8 +22,10 @@ import org.jetbrains.annotations.Nullable;
  * death is never undone. In phase 2 he takes his own as well, put back to the health he had then unless it takes 6 hits
  * (3 solo, 8 for eight) first.
  *
- * <p>Not yet: per-limb health (Exile Core's limbs), Ring Down's circles on patterns, Seal Arc's gap round them, and the
- * Hollow retake; they are #3112's remainder.
+ * <p>Hollow: once a Count, 40 ticks after a player's pattern is broken, a hiss at their feet marks a fresh Take where
+ * they then stand, if 40 or more ticks remain before zero. Breaking late still works; breaking early no longer does.
+ *
+ * <p>Not yet: per-limb health (Exile Core's limbs) and the Seal Arc's gap round a pattern; they are #3112's remainder.
  */
 final class ArchonPatterns {
     /** What a pattern holds of its owner. */
@@ -36,6 +39,10 @@ final class ArchonPatterns {
     private final ArchonEntity archon;
     private final Map<UUID, Held> held = new HashMap<>();
     private @Nullable Held his;
+    /** Hollow's retake: the game tick each broken pattern's owner is taken again, and who has been this Count. */
+    private final Map<UUID, Long> retakeAt = new HashMap<>();
+    private final java.util.Set<UUID> retaken = new java.util.HashSet<>();
+    static final int RETAKE = 40;
 
     ArchonPatterns(ArchonEntity archon) {
         this.archon = archon;
@@ -45,11 +52,7 @@ final class ArchonPatterns {
     void take(ServerLevel level, boolean self) {
         clear();
         List<Player> players = archon.players();
-        for (Player p : players) {
-            held.put(p.getUUID(), new Held(ArchonPattern.of(level, p, 1), p.position(), p.getYRot(), p.getXRot(), p.getHealth(),
-                    p.getRemainingFireTicks(), p.getTicksFrozen()));
-            level.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 1.0, p.getZ(), 12, 0.3, 0.6, 0.3, 0.02);
-        }
+        for (Player p : players) takeOf(level, p);
         if (self) {
             int hits = players.size() <= 1 ? HIS_HITS_SOLO : players.size() >= 8 ? HIS_HITS_CROWD : HIS_HITS;
             his = new Held(ArchonPattern.of(level, archon, hits), archon.position(), archon.getYRot(), archon.getXRot(),
@@ -57,15 +60,52 @@ final class ArchonPatterns {
         }
     }
 
-    /** Each tick: a dead owner's pattern shatters with them. */
+    private void takeOf(ServerLevel level, Player p) {
+        held.put(p.getUUID(), new Held(ArchonPattern.of(level, p, 1), p.position(), p.getYRot(), p.getXRot(), p.getHealth(),
+                p.getRemainingFireTicks(), p.getTicksFrozen()));
+        level.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 1.0, p.getZ(), 12, 0.3, 0.6, 0.3, 0.02);
+    }
+
+    /** Each tick: a dead owner's pattern shatters with them; in a Hollow world a broken one is taken again, once. */
     void tick(ServerLevel level) {
+        long now = level.getGameTime();
+        boolean hollow = com.cybersicilian.exile_frontier.boss.Resonance.hollow(level.getServer());
         held.entrySet().removeIf(e -> {
             Player p = level.getPlayerByUUID(e.getKey());
-            if (p != null && p.isAlive()) return e.getValue().pattern().broken();
+            if (p != null && p.isAlive()) {
+                boolean broken = e.getValue().pattern().broken();
+                if (broken && hollow && retaken.add(e.getKey())) retakeAt.put(e.getKey(), now + RETAKE);
+                return broken;
+            }
             e.getValue().pattern().shatter();
             return true;
         });
         if (his != null && his.pattern().broken()) his = null;
+        retakeAt.entrySet().removeIf(e -> {
+            if (e.getValue() > now) return false;
+            Player p = level.getPlayerByUUID(e.getKey());
+            if (p != null && p.isAlive() && archon.toZero() >= RETAKE && archon.players().contains(p)) {
+                level.playSound(null, p.blockPosition(), com.cybersicilian.exile_frontier.registry.FrontierRegistries.CRYOPOD_HISS.get(),
+                        SoundSource.HOSTILE, 1.0F, 1.4F);
+                takeOf(level, p);
+            }
+            return true;
+        });
+    }
+
+    /** Where each unbroken player's pattern stands: where Ring Down draws its circles in a Count's last 100 ticks. */
+    List<Vec3> spots() {
+        List<Vec3> out = new ArrayList<>();
+        for (Held h : held.values()) {
+            if (!h.pattern().broken()) out.add(h.at());
+        }
+        return out;
+    }
+
+    /** A player's own mark, where their unbroken pattern will put them back; null with none. */
+    @Nullable Vec3 markOf(UUID player) {
+        Held h = held.get(player);
+        return h == null || h.pattern().broken() ? null : h.at();
     }
 
     /** Zero: every unbroken pattern puts its owner back, and shatters. */
@@ -82,6 +122,7 @@ final class ArchonPatterns {
             p.setRemainingFireTicks(h.fire());
             p.setTicksFrozen(h.frozen());
             p.fallDistance = 0.0F;
+            archon.attacks().putBack(p); // 20 ticks in which nothing of his lands
             h.pattern().shatter();
         }
         held.clear();
@@ -125,6 +166,8 @@ final class ArchonPatterns {
         held.clear();
         if (his != null) his.pattern().shatter();
         his = null;
+        retakeAt.clear();
+        retaken.clear();
     }
 
     boolean holds(UUID player) {

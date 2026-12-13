@@ -810,6 +810,56 @@
     "spread": 0.3,
     "speed": 0.05
    }
+  ],
+  "stagger": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.break",
+    "volume": 2.5,
+    "pitch": 0.7,
+    "note": "something of hers snapped: glass under strain"
+   },
+   {
+    "t": 0.05,
+    "sound": "minecraft:entity.spider.hurt",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:splinter_matriarch/shard",
+    "bone": "thorax",
+    "count": 10,
+    "spread": 0.5,
+    "speed": 0.12
+   },
+   {
+    "t": 0.12,
+    "particle": "exile_frontier:splinter_matriarch/glint",
+    "from": "spires",
+    "count": 2,
+    "spread": 0.2,
+    "note": "the spires whip back"
+   },
+   {
+    "t": [
+     0.2,
+     0.6
+    ],
+    "every": 0.2,
+    "particle": "exile_frontier:splinter_matriarch/sputter",
+    "bone": "core",
+    "count": 1,
+    "spread": 0.25,
+    "speed": 0.04
+   },
+   {
+    "t": 0.45,
+    "sound": "minecraft:entity.spider.step",
+    "volume": 1.4,
+    "pitch": 0.8,
+    "note": "her feet find the ground again"
+   }
   ]
  }
 }

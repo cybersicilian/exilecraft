@@ -73,11 +73,7 @@ final class ReliquaryBuilder {
                 continue;
             }
             if (rnd.nextFloat() < 0.4f) {
-                pl.set(x, -3, z, Blocks.SUSPICIOUS_SAND.defaultBlockState());
-                BlockPos p = pl.world(x, -3, z);
-                if (pl.inside(p) && pl.level.getBlockEntity(p) instanceof BrushableBlockEntity be) {
-                    be.setLootTable(BuiltInLootTables.DESERT_PYRAMID_ARCHAEOLOGY, piece.seed ^ p.asLong());
-                }
+                Archaeology.brushable(pl, piece, x, -3, z, Blocks.SUSPICIOUS_SAND); // its region's finds (#1478)
             } else {
                 pl.set(x, -3, z, Blocks.SAND.defaultBlockState());
             }

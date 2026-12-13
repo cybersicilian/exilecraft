@@ -2646,5 +2646,353 @@
  },
  "werewolf.wolf_kin": {
   "impl": "Wolf target filter for the player, plus a follow goal while near."
+ },
+ "alchemy.taste_the_spoon": {
+  "impl": "Cauldron use with a spoon: send the nearest chart node to the client to pulse."
+ },
+ "alchemy.chalk_mark": {
+  "impl": "Per-player per-cauldron stored chart point, drawn by the chart overlay."
+ },
+ "alchemy.skim_the_scum": {
+  "impl": "Cauldron use with a glass bottle before finishing: drop the lowest-strength effect from the brew state."
+ },
+ "alchemy.decant": {
+  "impl": "Off-hand vial plus main-hand draught: split into two stacks with half duration each."
+ },
+ "alchemy.spill": {
+  "impl": "Place a short-lived puddle marker entity that applies the draught's effects to the first living thing that enters."
+ },
+ "alchemy.underarm_lob": {
+  "impl": "On thrown-potion spawn while crouched: set velocity to land at the looked-at block within 6 blocks."
+ },
+ "archery.range_stake": {
+  "impl": "Planted-arrow marker; client draws distance labels over the player's own stakes while a bow is drawn."
+ },
+ "archery.quiet_loose": {
+  "impl": "On arrow loose under half draw: mark the arrow silent and skip the vibration and hearing events it would raise."
+ },
+ "archery.pick_the_shaft": {
+  "impl": "Client scroll while using a bow sends the chosen ammo slot; the projectile lookup reads it."
+ },
+ "archery.pull_arrows": {
+  "impl": "Arrows that hit a creature are kept on a per-corpse list and returned on use; stuck arrows of the same owner within 4 blocks come with them."
+ },
+ "archery.whistler": {
+  "impl": "New arrow variant by component; on landing, set nearby hostiles' walk target to the landing spot for a few seconds."
+ },
+ "archery.line_arrow": {
+  "impl": "Arrow variant that remembers its target or nearby item; second use pulls it toward the shooter."
+ },
+ "architect.string_line": {
+  "impl": "Client ghost outline along the axis of the last two placed blocks, out to reach."
+ },
+ "architect.free_hand": {
+  "impl": "Allow placement against air at the look point while the player stands on a scaffolding block."
+ },
+ "architect.swap_out": {
+  "impl": "In-home crouch-use: replace the target block with the held one and give back the old block's drop."
+ },
+ "architect.course_by_course": {
+  "impl": "Find the contiguous straight run of the same block and place a copy one above each, spending items."
+ },
+ "chemistry.litmus_paper": {
+  "impl": "Use paper on a fluid block or tub: read the fluid's tag (acid, alkali) and tint a returned paper item."
+ },
+ "chemistry.scratch_test": {
+  "impl": "Compare the block's required tool tier with the best pick carried; answer with a scratch mark or a skid sound."
+ },
+ "chemistry.waft": {
+  "impl": "Read the fluid capability of the looked-at block and name its gas by smell cue."
+ },
+ "chemistry.second_wash": {
+  "impl": "Spent-ash by-product item from the leaching tub with a recipe giving a smaller second yield."
+ },
+ "chemistry.skim_the_dross": {
+  "impl": "Crucible use with a rod: remove the slag share from the melt as a slag item."
+ },
+ "chemistry.seed_crystal": {
+  "impl": "Tub recipe variant keyed by the seed item; output is the next crystal size."
+ },
+ "chemistry.banked_fire": {
+  "impl": "Flag the heat source as banked: the retort treats it as lit until its current batch completes."
+ },
+ "chemistry.reclaim_the_lead": {
+  "impl": "Spent-cupel item from the cupel hearth; leaching recipe returning lead dust."
+ },
+ "chemistry.slow_match": {
+  "impl": "New lighter-behaviour item with a burn-down durability; counts as an ignition source for fuses and matchlocks."
+ },
+ "chemistry.coloured_flame": {
+  "impl": "Block-attached timed tint read by the flame particle and light colour hooks, keyed by the dust's element."
+ },
+ "chemistry.corned_powder": {
+  "impl": "Powder item component 'corned'; the damp-spoil check skips corned powder."
+ },
+ "chemistry.sand_bucket": {
+  "impl": "Use sand on fire, lit TNT or a fuse block: extinguish or defuse, spend one sand."
+ },
+ "cooking.laid_ready": {
+  "impl": "On stir: pull the next needed ingredient from item frames, plates or dropped stacks adjacent to the pot."
+ },
+ "cooking.render": {
+  "impl": "Pan recipe to a dripping item tagged as cooking fat for frying recipes."
+ },
+ "cooking.wax_seal": {
+  "impl": "Sealed flag on the vessel: its contents' freshness clock is frozen until first opened."
+ },
+ "cooking.salt_down": {
+  "impl": "Off-hand salt on raw meat: stamp a short preservation extension component, spend salt."
+ },
+ "cooking.dinner_bell": {
+  "impl": "Bell-ring event near a served table: send a waypoint cue to group members."
+ },
+ "cooking.stock_pot": {
+  "impl": "Stock fluid or item from a bones-only pot; counts as one filled ingredient slot of any soup recipe."
+ },
+ "enchanting.ring_test": {
+  "impl": "Count remaining enchant or modifier capacity and play that many chimes."
+ },
+ "enchanting.makers_seal": {
+  "impl": "Owner component stamped at enchant time; disenchant and grindstone paths refuse other players."
+ },
+ "enchanting.salt_ring": {
+  "impl": "Tag the item entity as ringed: pickup is refused unless the player crouches; hoppers and mobs skip it."
+ },
+ "enchanting.bury_the_curse": {
+  "impl": "Buried-item block entity with a timestamp; on dig after eight days, strip curses and blight the block."
+ },
+ "enchanting.read_the_spines": {
+  "impl": "Client overlay listing the stored books of the looked-at shelf block entity."
+ },
+ "enchanting.dog_ear": {
+  "impl": "Player attachment remembering one enchantment; the next table roll puts it in the first offer when legal."
+ },
+ "exploration.pace_count": {
+  "impl": "Track crouch-walk start and end; show the block distance as a ground cue."
+ },
+ "exploration.cairn": {
+  "impl": "Cairn block from stacking stones; registers a map marker and renders at long distance."
+ },
+ "exploration.rubbing": {
+  "impl": "Use paper on chiseled, carved or structure blocks: record the structure in the Ledger library, return a rubbing item."
+ },
+ "exploration.by_ear": {
+  "impl": "Client: on a mob sound from a studied species while stationary, show its name at the sound's direction."
+ },
+ "exploration.sound_the_ford": {
+  "impl": "Scan water depth along the look direction for 8 blocks and show depth marks."
+ },
+ "exploration.way_to_camp": {
+  "impl": "When pitch is skyward under open sky: show a ground arrow toward the last bed or campfire used."
+ },
+ "farming.dibble": {
+  "impl": "On crouched seed placement: repeat along the facing row of farmland while seeds last."
+ },
+ "farming.mulch": {
+  "impl": "Mulched flag on the farmland's soil record: moisture decay is skipped until harvest."
+ },
+ "farming.line_tag": {
+  "impl": "Crop genome record gains a line name copied to harvested seed stacks."
+ },
+ "farming.sprout_test": {
+  "impl": "Consume one seed: reveal the stack's hidden genes on its tooltip."
+ },
+ "farming.winter_pruning": {
+  "impl": "Per-tree pruned-year flag raising the next fruiting roll; only settable in winter."
+ },
+ "farming.picking_ladder": {
+  "impl": "While on a ladder adjacent to a trunk, a pick collects every ripe fruit in that tree's crown."
+ },
+ "foraging.leave_the_root": {
+  "impl": "Crouch-harvest: replace with a regrowing stub block on a short timer instead of removing the plant."
+ },
+ "foraging.nibble_test": {
+  "impl": "Reveal the item's forage class in the Ledger without applying its effects."
+ },
+ "foraging.turn_a_stone": {
+  "impl": "Rationed per block: spawn one biome critter from the critter table."
+ },
+ "foraging.cupped_hands": {
+  "impl": "Hold the critter as a temporary item with a one-minute timer, then release it."
+ },
+ "foraging.bark_cup": {
+  "impl": "Bark-cup item filled on use; one drink, then it is spent."
+ },
+ "foraging.pitch_glue": {
+  "impl": "Scarred-log state that yields a resin item after a day; resin is a repair material for wooden tools."
+ },
+ "gunnery.pistol_whip": {
+  "impl": "Melee with an unloaded handgun: add knockback and a short stagger."
+ },
+ "gunnery.tap_and_rack": {
+  "impl": "On misfire state plus empty off-hand use: clear the jam and chamber the next round."
+ },
+ "gunnery.sight_in": {
+  "impl": "Gun component storing a zero distance; the ballistics hook cancels drop at that range."
+ },
+ "gunnery.sling": {
+  "impl": "Back-slot weapon swap on aim start and end, client keybind state to server."
+ },
+ "gunnery.dig_in": {
+  "impl": "Place a path-height earth slab in front of the player; counts as a rest for heavy guns."
+ },
+ "gunnery.tracers": {
+  "impl": "Every fifth projectile from one gun gets a glowing trail synced to group members."
+ },
+ "gunsmithing.sight_the_bore": {
+  "impl": "Show barrel wear as rings on the tooltip and a brief cue; needs light level 12 at the eye."
+ },
+ "gunsmithing.lap_the_bore": {
+  "impl": "Vise step sequence that resets fouling on the barrel part."
+ },
+ "gunsmithing.dry_fire": {
+  "impl": "On trigger with no round: roll the lock's misfire state now and reveal it with a dull click."
+ },
+ "gunsmithing.half_cock": {
+  "impl": "Gun component 'half_cock' blocking accidental-discharge events until lifted."
+ },
+ "gunsmithing.pull_the_ball": {
+  "impl": "Return the chambered round's items and empty the gun."
+ },
+ "gunsmithing.wadding": {
+  "impl": "Loaded-gun flag 'wadded'; the roll-out check when aiming below the horizon is skipped."
+ },
+ "hunting.read_the_scat": {
+  "impl": "Track-sign block or entity carrying species and timestamp; reading names both."
+ },
+ "hunting.flushed_birds": {
+  "impl": "Ambient bird particles spawned with a velocity pointing away from the nearest large animal within 48 blocks."
+ },
+ "hunting.mud_up": {
+  "impl": "Player flag cleared by water or rain contact; scent checks read it."
+ },
+ "hunting.bait_pile": {
+  "impl": "Bait marker; at dusk nearby wild animals that eat that food path to it."
+ },
+ "hunting.carry_pole": {
+  "impl": "Carried-carcass state replacing drops until set down at a block."
+ },
+ "hunting.sheds": {
+  "impl": "Rationed spring spawn of a shed-antler item near herd bedding chunks."
+ },
+ "husbandry.feed_bucket": {
+  "impl": "Call owned or penned livestock within 32 blocks to path to the player."
+ },
+ "husbandry.knee_halter": {
+  "impl": "Entity flag limiting wander radius to 3 blocks around the tie point."
+ },
+ "husbandry.bee_line": {
+  "impl": "Client trail along the bee's hive position, to the player who looked at it while it carried nectar."
+ },
+ "husbandry.bait_hive": {
+  "impl": "Baited-hive flag; in spring a rationed roll fills it with a wild-line colony."
+ },
+ "husbandry.check_the_teeth": {
+  "impl": "Read the animal's age and fertility record and show them."
+ },
+ "husbandry.ear_notch": {
+  "impl": "Owner and line stamped as entity data, shown by the look-at readout."
+ },
+ "naturalist.open_hand": {
+  "impl": "Tempt goal for wild, non-hostile animals toward a still player holding their food; eats from the stack."
+ },
+ "naturalist.weather_sign": {
+  "impl": "Look-at readout driven by the weather engine's forecast for the next 1,000 ticks."
+ },
+ "naturalist.foster": {
+  "impl": "Set the young's follow-parent to the adult and mark it fostered for growth bonuses."
+ },
+ "naturalist.messenger_bird": {
+  "impl": "Tamed-bird courier task: carry one stack to a chosen group member, then return."
+ },
+ "siegecraft.sponge_the_bore": {
+  "impl": "Clears the cannon's ember flag, which otherwise gives a chance of premature fire on loading."
+ },
+ "siegecraft.lay_the_gun": {
+  "impl": "Client arc preview from the cannon's current pitch, yaw and charge."
+ },
+ "siegecraft.tamping": {
+  "impl": "Explosion shape hook: sides covered by soft blocks direct the blast to the open faces."
+ },
+ "siegecraft.ear_to_the_ground": {
+  "impl": "Reveal block-break and step sounds below the player within 16 blocks as directional cues."
+ },
+ "siegecraft.gabions": {
+  "impl": "Gabion block with high blast resistance that degrades in three stages."
+ },
+ "siegecraft.stakes": {
+  "impl": "Stake block: stops and wounds sprinting or charging mobs that enter from its front."
+ },
+ "summoning.roll_call": {
+  "impl": "Glow outline of the player's own constructs for three seconds, private to them."
+ },
+ "summoning.heel": {
+  "impl": "Follow mode that replays the owner's recorded path points instead of pathfinding."
+ },
+ "summoning.wind_the_key": {
+  "impl": "Hold-to-wind adds lifetime ticks up to the construct's cap."
+ },
+ "summoning.on_loan": {
+  "impl": "Temporary owner swap with a combat-end timer."
+ },
+ "summoning.face_about": {
+  "impl": "Set the sentry's facing to the player's look direction."
+ },
+ "summoning.hold_fire": {
+  "impl": "Sentry flag that suppresses casting; shown by its lowered head."
+ },
+ "tailoring.unpick": {
+  "impl": "Recipe-less salvage: cloth items return a share of their thread."
+ },
+ "tailoring.darn": {
+  "impl": "Repair cloth armour and garments in hand by a small amount per thread."
+ },
+ "tailoring.flesh_the_hide": {
+  "impl": "Hide gains a fleshed component that stops its rot timer."
+ },
+ "tailoring.cut_thong": {
+  "impl": "Leather scrap to a lead-length cord item."
+ },
+ "tailoring.waxed_cloth": {
+  "impl": "Garment component 'waxed' read by the wetness check."
+ },
+ "tailoring.take_it_in": {
+  "impl": "Rewrite the garment's fit component to the wearer's species and build."
+ },
+ "trade.walk_away": {
+  "impl": "After a refused haggle, a one-time improved offer bubble when the player walks off."
+ },
+ "trade.job_lot": {
+  "impl": "Trade screen bundles selected stacks into a single priced lot."
+ },
+ "trade.ask_after": {
+  "impl": "Dialogue option revealing another resident's liked gifts and goods."
+ },
+ "trade.stand_a_round": {
+  "impl": "Tavern-room action: spend coin per patron for a day-long regard step with each."
+ },
+ "trade.pitch_a_stall": {
+  "impl": "Table marked as a stall: residents path to it and buy at the town's price while the owner is within 8 blocks."
+ },
+ "trade.tally_stick": {
+  "impl": "Debt record per merchant with a due visit; unpaid debt lowers regard."
+ },
+ "warding.laying_on": {
+  "impl": "Channelled touch heal while both stay still; no Resonance cost."
+ },
+ "warding.bedside_watch": {
+  "impl": "Rest-quality step up for sleepers with a seated warder adjacent."
+ },
+ "warding.chalk_line": {
+  "impl": "Chalk-line block that arthropod pathfinding treats as blocked."
+ },
+ "warding.keepsake": {
+  "impl": "Item component binding giver and bearer; on the bearer going down, cue the giver with a direction."
+ },
+ "warding.clean_the_wound": {
+  "impl": "Clears the infection chance on the limb's wound record."
+ },
+ "warding.shoulder_carry": {
+  "impl": "Downed player rides the carrier; the carrier is slowed."
  }
 }

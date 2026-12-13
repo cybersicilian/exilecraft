@@ -1,0 +1,529 @@
+{
+  "$": "package",
+  "schema": "skald.ir/0",
+  "name": "exile.delves",
+  "version": "1.0",
+  "uses": [
+    "exile.realm"
+  ],
+  "facts": [
+    {
+      "id": 0,
+      "words": [
+        "player.tag",
+        "undying|faithful"
+      ],
+      "cmp": null,
+      "value": null
+    },
+    {
+      "id": 1,
+      "words": [
+        "cast",
+        "kin"
+      ],
+      "cmp": null,
+      "value": null
+    },
+    {
+      "id": 2,
+      "words": [
+        "cast",
+        "prize"
+      ],
+      "cmp": null,
+      "value": null
+    }
+  ],
+  "conds": [
+    {
+      "id": 0,
+      "cond": {
+        "$": "Fact",
+        "id": 0
+      },
+      "line": 21
+    },
+    {
+      "id": 1,
+      "cond": {
+        "$": "Fact",
+        "id": 1
+      },
+      "line": 27
+    },
+    {
+      "id": 2,
+      "cond": {
+        "$": "Fact",
+        "id": 1
+      },
+      "line": 28
+    },
+    {
+      "id": 3,
+      "cond": {
+        "$": "Fact",
+        "id": 2
+      },
+      "line": 31
+    },
+    {
+      "id": 4,
+      "cond": {
+        "$": "Fact",
+        "id": 2
+      },
+      "line": 34
+    },
+    {
+      "id": 5,
+      "cond": {
+        "$": "Fact",
+        "id": 1
+      },
+      "line": 35
+    }
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "path": "restless_dead/threshold/scene",
+      "kind": "cue",
+      "args": [
+        "scene",
+        "place",
+        "delve.scar.scene",
+        "fallen",
+        "place"
+      ],
+      "when": null,
+      "line": 14
+    },
+    {
+      "id": 1,
+      "path": "restless_dead/threshold/reach",
+      "kind": "goal",
+      "args": [
+        "reach",
+        "place"
+      ],
+      "when": null,
+      "line": 15
+    },
+    {
+      "id": 2,
+      "path": "restless_dead/story/journal",
+      "kind": "cue",
+      "args": [
+        "journal",
+        "player",
+        "delve.story.told",
+        "keeper",
+        "fallen"
+      ],
+      "when": null,
+      "line": 17
+    },
+    {
+      "id": 3,
+      "path": "restless_dead/story/read",
+      "kind": "goal",
+      "args": [
+        "read",
+        "place"
+      ],
+      "when": null,
+      "line": 18
+    },
+    {
+      "id": 4,
+      "path": "restless_dead/burial/talk",
+      "kind": "cue",
+      "args": [
+        "talk",
+        "dead",
+        "delve.risen.wrath",
+        "dead",
+        "fallen"
+      ],
+      "when": null,
+      "line": 20
+    },
+    {
+      "id": 5,
+      "path": "restless_dead/burial/talk.2",
+      "kind": "cue",
+      "args": [
+        "talk",
+        "dead",
+        "delve.risen.kinship",
+        "dead"
+      ],
+      "when": 0,
+      "line": 21
+    },
+    {
+      "id": 6,
+      "path": "restless_dead/burial/find",
+      "kind": "goal",
+      "args": [
+        "find",
+        "dead"
+      ],
+      "when": null,
+      "line": 22
+    },
+    {
+      "id": 7,
+      "path": "restless_dead/rest/talk",
+      "kind": "goal",
+      "args": [
+        "talk",
+        "dead"
+      ],
+      "when": null,
+      "line": 25
+    },
+    {
+      "id": 8,
+      "path": "restless_dead/rest/deed",
+      "kind": "deed",
+      "args": [
+        "DEAD_LAID",
+        "dead",
+        "place"
+      ],
+      "when": null,
+      "line": 26
+    },
+    {
+      "id": 9,
+      "path": "restless_dead/rest/gain",
+      "kind": "gain",
+      "args": [
+        "kin.house"
+      ],
+      "when": 1,
+      "line": 27
+    },
+    {
+      "id": 10,
+      "path": "restless_dead/rest/title",
+      "kind": "title",
+      "args": [
+        "CHAMPION",
+        "kin.house"
+      ],
+      "when": 2,
+      "line": 28
+    },
+    {
+      "id": 11,
+      "path": "restless_dead/plunder/slay",
+      "kind": "goal",
+      "args": [
+        "slay",
+        "dead"
+      ],
+      "when": null,
+      "line": 30
+    },
+    {
+      "id": 12,
+      "path": "restless_dead/plunder/recover",
+      "kind": "goal",
+      "args": [
+        "recover",
+        "prize"
+      ],
+      "when": 3,
+      "line": 31
+    },
+    {
+      "id": 13,
+      "path": "restless_dead/plunder/take",
+      "kind": "goal",
+      "args": [
+        "take",
+        "place"
+      ],
+      "when": null,
+      "line": 32
+    },
+    {
+      "id": 14,
+      "path": "restless_dead/plunder/deed",
+      "kind": "deed",
+      "args": [
+        "SITE_PLUNDERED",
+        "place"
+      ],
+      "when": null,
+      "line": 33
+    },
+    {
+      "id": 15,
+      "path": "restless_dead/plunder/heirloom",
+      "kind": "heirloom",
+      "args": [
+        "prize"
+      ],
+      "when": 4,
+      "line": 34
+    },
+    {
+      "id": 16,
+      "path": "restless_dead/plunder/loss",
+      "kind": "loss",
+      "args": [
+        "kin.house"
+      ],
+      "when": 5,
+      "line": 35
+    }
+  ],
+  "beats": [
+    {
+      "id": 0,
+      "path": "restless_dead/threshold",
+      "name": "threshold",
+      "steps": [
+        0,
+        1
+      ],
+      "line": 13
+    },
+    {
+      "id": 1,
+      "path": "restless_dead/story",
+      "name": "story",
+      "steps": [
+        2,
+        3
+      ],
+      "line": 16
+    },
+    {
+      "id": 2,
+      "path": "restless_dead/burial",
+      "name": "burial",
+      "steps": [
+        4,
+        5,
+        6
+      ],
+      "line": 19
+    }
+  ],
+  "endings": [
+    {
+      "id": 0,
+      "path": "restless_dead/rest",
+      "name": "rest",
+      "tenors": [],
+      "steps": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "line": 24
+    },
+    {
+      "id": 1,
+      "path": "restless_dead/plunder",
+      "name": "plunder",
+      "tenors": [],
+      "steps": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "line": 29
+    }
+  ],
+  "quests": [
+    {
+      "id": 0,
+      "path": "restless_dead",
+      "name": "restless_dead",
+      "on": [
+        "delve.entered"
+      ],
+      "tones": [
+        "grim"
+      ],
+      "tenors": [],
+      "cast": [
+        {
+          "name": "place",
+          "source": "delve.site",
+          "optional": false
+        },
+        {
+          "name": "keeper",
+          "source": "delve.story",
+          "optional": false
+        },
+        {
+          "name": "fallen",
+          "source": "delve.scar.event",
+          "optional": false
+        },
+        {
+          "name": "dead",
+          "source": "delve.risen",
+          "optional": false
+        },
+        {
+          "name": "prize",
+          "source": "delve.hoard.lost",
+          "optional": true
+        },
+        {
+          "name": "kin",
+          "source": "dead.house.living",
+          "optional": true
+        }
+      ],
+      "beats": [
+        0,
+        1,
+        2
+      ],
+      "endings": [
+        0,
+        1
+      ],
+      "lapseDays": 30,
+      "flow": {
+        "$": "Beat",
+        "id": 0,
+        "next": {
+          "$": "Beat",
+          "id": 1,
+          "next": {
+            "$": "Beat",
+            "id": 2,
+            "next": {
+              "$": "Choice",
+              "left": {
+                "$": "Ending",
+                "id": 0
+              },
+              "right": {
+                "$": "Ending",
+                "id": 1
+              }
+            }
+          }
+        }
+      },
+      "line": 4
+    }
+  ],
+  "triggers": [],
+  "parts": {
+    "restless_dead": {
+      "table": "quests",
+      "id": 0
+    },
+    "restless_dead/threshold": {
+      "table": "beats",
+      "id": 0
+    },
+    "restless_dead/threshold/scene": {
+      "table": "steps",
+      "id": 0
+    },
+    "restless_dead/threshold/reach": {
+      "table": "steps",
+      "id": 1
+    },
+    "restless_dead/story": {
+      "table": "beats",
+      "id": 1
+    },
+    "restless_dead/story/journal": {
+      "table": "steps",
+      "id": 2
+    },
+    "restless_dead/story/read": {
+      "table": "steps",
+      "id": 3
+    },
+    "restless_dead/burial": {
+      "table": "beats",
+      "id": 2
+    },
+    "restless_dead/burial/talk": {
+      "table": "steps",
+      "id": 4
+    },
+    "restless_dead/burial/talk.2": {
+      "table": "steps",
+      "id": 5
+    },
+    "restless_dead/burial/find": {
+      "table": "steps",
+      "id": 6
+    },
+    "restless_dead/rest": {
+      "table": "endings",
+      "id": 0
+    },
+    "restless_dead/rest/talk": {
+      "table": "steps",
+      "id": 7
+    },
+    "restless_dead/rest/deed": {
+      "table": "steps",
+      "id": 8
+    },
+    "restless_dead/rest/gain": {
+      "table": "steps",
+      "id": 9
+    },
+    "restless_dead/rest/title": {
+      "table": "steps",
+      "id": 10
+    },
+    "restless_dead/plunder": {
+      "table": "endings",
+      "id": 1
+    },
+    "restless_dead/plunder/slay": {
+      "table": "steps",
+      "id": 11
+    },
+    "restless_dead/plunder/recover": {
+      "table": "steps",
+      "id": 12
+    },
+    "restless_dead/plunder/take": {
+      "table": "steps",
+      "id": 13
+    },
+    "restless_dead/plunder/deed": {
+      "table": "steps",
+      "id": 14
+    },
+    "restless_dead/plunder/heirloom": {
+      "table": "steps",
+      "id": 15
+    },
+    "restless_dead/plunder/loss": {
+      "table": "steps",
+      "id": 16
+    },
+    "restless_dead/lapse": {
+      "table": "quests",
+      "id": 0
+    }
+  },
+  "hash": "4811b780a8f3c0f2d19e00e0b3ace239f712f6a17da18840f258413ea7e542be"
+}

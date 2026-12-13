@@ -52,10 +52,26 @@
       "name": "Tracker",
       "nodes": [
         {
+          "id": "read_the_scat",
+          "name": "Read the Scat",
+          "text": "droppings tell you what an animal ate and how long ago it passed",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on droppings."
+        },
+        {
+          "id": "flushed_birds",
+          "name": "Flushed Birds",
+          "text": "birds that take off near you fly away from the large animal that startled them",
+          "level": 10,
+          "needs": "",
+          "how": "Works by itself: watch which way the birds go."
+        },
+        {
           "id": "spoor",
           "name": "Spoor",
           "text": "game leaves tracks you can follow on any ground",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: game leaves tracks you can follow on any ground."
         },
@@ -98,10 +114,26 @@
       "name": "Stalker",
       "nodes": [
         {
+          "id": "mud_up",
+          "name": "Mud Up",
+          "text": "smear mud on yourself and game cannot smell you until you swim or it rains on you",
+          "level": 5,
+          "needs": "mud",
+          "how": "Use mud on yourself."
+        },
+        {
+          "id": "bait_pile",
+          "name": "Bait Pile",
+          "text": "leave food on the ground and game comes to it at dusk",
+          "level": 10,
+          "needs": "food an animal eats",
+          "how": "Crouch and use food on the ground where you want the game to come."
+        },
+        {
           "id": "wind_sense",
           "name": "Wind Sense",
           "text": "see the wind; game you are downwind of can't smell you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: outdoors you see the wind drift past, and game you approach from downwind can't smell you."
         },
@@ -144,10 +176,26 @@
       "name": "Trophy Hunter",
       "nodes": [
         {
+          "id": "carry_pole",
+          "name": "Carry Pole",
+          "text": "sling a kill on a pole and carry it home whole, to dress it there",
+          "level": 5,
+          "needs": "a pole or a long stick",
+          "how": "Use a pole on a fresh kill; walk it home and set it down."
+        },
+        {
+          "id": "sheds",
+          "name": "Sheds",
+          "text": "where a herd has wintered you find the antlers it shed",
+          "level": 10,
+          "needs": "",
+          "how": "Works by itself: look over ground where deer or elk stood through winter."
+        },
+        {
           "id": "field_dressing",
           "name": "Field Dressing",
           "text": "dress a kill on the spot for a better hide",
-          "level": 5,
+          "level": 15,
           "needs": "a knife",
           "how": "Kill game with a knife in hand to dress it on the spot: its pelt always comes away."
         },

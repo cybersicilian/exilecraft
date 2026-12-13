@@ -384,18 +384,18 @@
           {
             "$": "test",
             "words": [
-              "unrest",
+              "town.fed",
               "town"
             ],
-            "cmp": ">=",
-            "value": "60"
+            "cmp": "<",
+            "value": "600"
           },
           {
             "$": "not",
             "c": {
               "$": "test",
               "words": [
-                "harvest_failed",
+                "town.player",
                 "town"
               ],
               "cmp": null,

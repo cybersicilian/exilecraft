@@ -24226,6 +24226,10 @@
       "required": false
     },
     {
+      "id": "dustydecorations:burlap",
+      "required": false
+    },
+    {
       "id": "dustydecorations:burlap_awning",
       "required": false
     },

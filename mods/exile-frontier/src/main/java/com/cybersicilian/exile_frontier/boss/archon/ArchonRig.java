@@ -48,6 +48,8 @@ public final class ArchonRig {
     public static final int WAKE_TICKS = 80, ITERATION_TICKS = 140, DEATH_TICKS = 120, COUNTED_SEIZE = 20, COUNTED_KILL = 58;
     /** The Count: a lamp goes out every {@link #COUNT_STEP} ticks; the Take at {@link #TAKE_AT} lamps, the Put back at 0. */
     static final int COUNT_STEP = 20, TAKE_AT = 5;
+    /** The lamps light one every {@link #LIGHT_STEP} ticks (60 in all) before the Count runs down again. */
+    static final int LIGHT_STEP = 4;
 
     /** His clips by entity event (70 on, in the plan's order; 82 the wake, 83 the finisher, 84 his hurt flinch, 85
      * the fork's ring from his knees once a shin is gone). */
@@ -106,7 +108,10 @@ public final class ArchonRig {
     // ---- sounds (exile_frontier:boss.archon.<name>; vanilla stand-ins until his own are recorded) ----
 
     static final String S_RELAY = "boss.archon.relay", S_TAKE = "boss.archon.take", S_PUT_BACK = "boss.archon.put_back",
-            S_WAKE = "boss.archon.wake", S_DEATH = "boss.archon.death";
+            S_WAKE = "boss.archon.wake", S_DEATH = "boss.archon.death", S_COUNT_LIGHT = "boss.archon.count_light",
+            S_FORK_HUM = "boss.archon.fork_hum", S_STROKE = "boss.archon.stroke", S_RING = "boss.archon.ring",
+            S_STAR_FALL = "boss.archon.star_fall", S_STAR_IMPACT = "boss.archon.star_impact",
+            S_LONG_STEP = "boss.archon.long_step", S_WINCH = "boss.archon.cradle_winch";
 
     // ---- particles (boss_particles/archon.json) ----
 

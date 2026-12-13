@@ -1683,6 +1683,14 @@
    "status": "designed (#2537)"
   },
   {
+   "material": "Chiavellite",
+   "act": 9,
+   "acts": "9",
+   "role": "Passkey: the key that fits every lock. The tool used on an iron door or trapdoor swings it, and on a Cast Lock or hangar lock opens it with no key spent (25 durability a lock). The Iron Harrier's drop (`docs/bosses/15-iron-harrier.md`), the order's key metal; two ingots press hot into a hangar key. Never melted: no smeltery fluid, forged at a seething blaze. Not cinderite's Slagcutter (cuts the stone round a lock) or Unbinding (cuts tethers)",
+   "where": "gear",
+   "status": "ok (#3002)"
+  },
+  {
    "material": "Moonhorn",
    "act": 9,
    "acts": "9",
@@ -33392,15 +33400,15 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26598,
+   "rows": 26601,
    "byChange": {
-    "keep": 13506,
+    "keep": 13505,
     "loot": 532,
     "cut": 5586,
-    "hide": 2641,
-    "merge": 1234,
+    "hide": 2642,
+    "merge": 1235,
     "retag": 52,
-    "recipe": 1739,
+    "recipe": 1741,
     "config": 100,
     "gate": 924,
     "hook": 97,
@@ -33477,13 +33485,13 @@
     },
     "0": {
      "hide": 1160,
-     "keep": 4044,
-     "merge": 476,
+     "keep": 4042,
+     "merge": 477,
      "loot": 53,
      "config": 31,
      "retag": 14,
      "hook": 3,
-     "recipe": 419,
+     "recipe": 420,
      "cut": 19,
      "gate": 8,
      "worldgen": 28
@@ -33529,9 +33537,9 @@
     },
     "9": {
      "hook": 14,
-     "keep": 283,
-     "recipe": 51,
-     "hide": 78,
+     "keep": 284,
+     "recipe": 52,
+     "hide": 79,
      "gate": 167,
      "config": 3,
      "retag": 1,
@@ -33604,7 +33612,7 @@
      "8": 45,
      "2": 88,
      "7": 25,
-     "9": 21,
+     "9": 24,
      "10": 37
     },
     "botania": {

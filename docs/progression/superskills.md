@@ -91,7 +91,7 @@ Superskills hold seven perks too (Ian, 2026-12-04), on the perk ladder of 5, 10,
 | **Socialite** | **Catch!**: throw a thing to someone you are looking at within 16 blocks and they catch it | **Make Peace**: use an empty hand on an angry wolf, bear, golem or bee and it calms down | **Ceasefire**: Make Peace calms every one of its kind within 16 blocks |
 | **Criminal** | **Soft Latch**: doors, gates and containers you open or shut make no vibration | **Cut and Run**: train a Criminal skill and you are off at a run for 6 seconds | **Nobody Saw a Thing**: train a Criminal skill while you sneak and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute |
 
-The ladder's new four, highest-importance superskills first (their verbs are #2233):
+The ladder's new four, highest-importance superskills first (the first four rows' verbs landed with #2233; Architect's and Naturalist's are written but not in code yet, #2223):
 
 | Superskill | 5 | 10 | 25 | 65 |
 |---|---|---|---|---|
@@ -99,6 +99,8 @@ The ladder's new four, highest-importance superskills first (their verbs are #22
 | **Combat** | **Hot Swap**: switching weapons in a fight doesn't cost you your swing | **Shake It Off**: switch weapons and a stagger or daze on you ends at once | **Scrapper**: a fist, a tool or a thrown thing counts as a kind of weapon for Change of Hands, Rout and Master at Arms | **Reprisal**: block, dodge or parry a blow and your next blow with another kind of weapon can't be blocked or dodged |
 | **Magic** | **Prickle**: your skin prickles when a spell is cast within 16 blocks, and you know which way | **Fine Print**: you see what a brew, scroll or enchantment does, and its catch, before you use it | **Shed**: sneak a moment on bare ground and one bad effect on you drains into it, once a minute | **Counterspell**: strike a caster while it readies a spell and the spell fizzles |
 | **Industrialist** | **Grinding Gears**: you hear a machine within 32 blocks grind to a stop, and which way it is | **Lockout**: tag a machine and it stops for everyone but you until you take the tag off | **Spoil Heap**: stone and dirt you dig never fill your pack; they pile in a heap where you stand | **Tailings**: what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements |
+| **Architect** | **String Line**: crouch with a block in your hand and the row you are laying shows ahead of you as far as you can reach | **Free Hand**: standing on scaffolding, you can set a block in the open air where you look | **Swap Out**: use a block on one already set in your home and the two change places, the old one going to your pack | **Course by Course**: crouch and use a block on a finished row of the same block to lay the whole next row above it from your pack |
+| **Naturalist** | **Open Hand**: hold out food it likes and a wild animal walks up and eats from your hand | **Weather Sign**: look at any animal and its manner tells you whether rain or storm comes within the hour | **Foster**: give an orphaned young to a grown animal of its kind and she raises it as her own | **Messenger Bird**: send a bird you have tamed to anyone in your group with one item tied to its leg |
 
 "Loses you" is a truce (`superskill/Truce`): every mob within range but a boss drops you, and none takes you up again for
 5 seconds or until you strike. Magic's and Survivor's perks lift only an effect that milk would, so never a curse or a

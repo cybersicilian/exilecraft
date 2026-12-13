@@ -319,6 +319,37 @@ it shatters. A dead owner's pattern shatters with them. In phase 2 he takes his 
 Patterns are drawn as rime particles until the frost-tinted player model exists. Still to come: per-limb health, the
 pods and vents, his attacks and scheduler, Over Again, the Hollow retake, and Counted Out's free.
 
+**Built, the room and the hatch (2026-12-13, #3221, not yet compiled).** `foundry/ColdRoom` builds the Cold Room, the
+Archon's Stair and the sealed hatch with the Foundry, and fits an older world on its next start (flag
+`wake_hall/cold_room`). The plan's own numbers did not meet (a stair that drops 28 going north ends 28 blocks north of
+the hatch, not 8), so the built ones are: hatch x −1..1, z −5..−7 (three long, so the third step clears the hall's
+floor); 28 steps north to the door at z −34; the room's centre at z −55, floor 28 under the hall's, radius 20, walls 16,
+dome 20. The twelfth pod is a real cryopod in a copper casing on the plinth, facing the door; the eleven prototypes
+stand in the wall at 30° steps with a lane of ice-glass each (light blue glass as a stand-in: ice would slide).
+Archon's stone is a rule, not a block: nothing of the stair's shell breaks before the hatch opens (`wake_hall/hatch`),
+nothing of the room's own before `boss/archon`. With `boss/hollow_star` set and a player in the hall the hatch frosts
+for 100 ticks and drops away. A player crossing the door runs the twelfth pod's cycle, and he steps out at its end
+(`ColdRoom.wake`), again whenever he has not fallen and is not there. Not built: the twelfth pod lying under the hatch
+glass (it wants a lying pod model), `TwelfthPodBlock` and its renderer (the shell hung in the casing, the cradle arms),
+and the pods' panels lighting with the sleepers' names in phase 2. GameTests: `ColdRoomGameTest`.
+
+**Built, slice 2 part 2 (2026-12-13, #3112, #3223, not yet compiled).** `ArchonAttacks`: Tuning Stroke and its
+Return, Ring Down (on the patterns inside a Count's last 100 ticks), Pod Vent, Breathing Vents and Twelve Vents (the
+real pods run their cycle), Long Step, Starfall, Cradle Pull, the cold coming in, the leash (17) and home-and-heal,
+placed blocks put back at zero, the two-tells-in-20-ticks rule and the 20-tick grace after a put-back, and
+Dissonant's Over Again (phase 4 at 12%). The Count now lights over 60 ticks and runs 500, 420 and 360 ticks by phase
+(the last five lamps always a second apiece). Hollow's retake and Counted Out's free are in. Stars, lanes and lines
+are particles from the server, not yet synced telegraph zones. **Drops** (`loot_table/entities/archon.json`): the
+Archon's Key (first kill, one), a Starforge Plate per player present (first kill), gems, 20 then 8 platinum; his
+trophy part (Archon's Edge) comes from Exile Tinkers' trophy table. Wakesteel, Rewake and the Pod Log's last entry are
+not built. Still to come: the Seal Arc, the Spent Iterations, per-limb health in a pattern, a GameTest of the fight.
+
+**Built, the Key and the Recurrence (2026-12-13, #3224, not yet compiled).** The Archon's Key (`ArchonKeyItem`) used
+on a Wake Hall pod sets the pods to the Recurrence (`recurrence/pods_set`; the key is spent). The Starseed keeps
+starting the run at the Stellar Cannon (#1114), and the chargers now ask for the pods to be set first. The Archon is
+`Recurrence.LADDER`'s last rung: the group wakes in the Cold Room's wall pods with no Iteration added, he steps out
+again, and the run is won, lost and rewarded there. GameTest: `ArchonKeyGameTest`.
+
 **Classes** (Exile Frontier, `boss/archon/`, each under 600 lines):
 - `ArchonEntity`: phases as synced data, the attack scheduler, transitions (Iteration One), the leash, drops and
   Resonance hooks.

@@ -63,10 +63,26 @@
       "name": "Surveyor",
       "nodes": [
         {
+          "id": "pace_count",
+          "name": "Pace Count",
+          "text": "crouch and walk a line, and its length shows at your feet when you stop",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch, walk the line you want measured, then stand."
+        },
+        {
+          "id": "cairn",
+          "name": "Cairn",
+          "text": "stack three stones into a cairn that shows on your map and can be seen from far off",
+          "level": 10,
+          "needs": "three loose stones",
+          "how": "Use loose stones on the same spot three times."
+        },
+        {
           "id": "triangulate",
           "name": "Triangulate",
           "text": "sight a far landmark and pin it on the map without walking there",
-          "level": 5,
+          "level": 15,
           "needs": "a map and a spyglass",
           "how": "Hold a map in your other hand and sight a far landmark through the spyglass for a second; lower it to pin the spot on the map."
         },
@@ -112,10 +128,26 @@
       "name": "Scholar",
       "nodes": [
         {
+          "id": "rubbing",
+          "name": "Rubbing",
+          "text": "press paper to a carved or ruined stone to take a rubbing, which the Ledger keeps",
+          "level": 5,
+          "needs": "paper and charcoal",
+          "how": "Hold charcoal in your other hand and use paper on carved stone."
+        },
+        {
+          "id": "by_ear",
+          "name": "By Ear",
+          "text": "stand still and the creatures you have studied are named by their calls as you hear them",
+          "level": 10,
+          "needs": "",
+          "how": "Works by itself while you stand still."
+        },
+        {
           "id": "field_sketch",
           "name": "Field Sketch",
           "text": "sketch a creature from a distance without it noticing",
-          "level": 5,
+          "level": 15,
           "needs": "a sketching kit",
           "how": "Works by itself: your sketching kit reaches twice as far, so you sketch a creature before it notices you."
         },
@@ -158,10 +190,26 @@
       "name": "Pathfinder",
       "nodes": [
         {
+          "id": "sound_the_ford",
+          "name": "Sound the Ford",
+          "text": "prod water with a stick to see how deep it runs ahead of you",
+          "level": 5,
+          "needs": "a stick",
+          "how": "Use a stick on water."
+        },
+        {
+          "id": "way_to_camp",
+          "name": "Way to Camp",
+          "text": "with no map in hand, a look at the sun or stars tells you which way your last camp lies",
+          "level": 10,
+          "needs": "a clear sky",
+          "how": "Look up at the sun or the night sky with empty hands."
+        },
+        {
           "id": "blaze_trail",
           "name": "Blaze Trail",
           "text": "mark trees and stones into a trail that shows on everyone's map",
-          "level": 5,
+          "level": 15,
           "needs": "a blade or chalk",
           "how": "Mark a tree or stone to lay a trail that everyone sees on their map."
         },

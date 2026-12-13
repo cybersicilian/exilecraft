@@ -45,7 +45,7 @@ public final class RecurrenceRewardGameTest {
     @GameTest(template = "empty")
     public static void theStarseedWaitsOnTheArchonAWokenEmptyChargerAndAQuietRecurrence(GameTestHelper h) {
         h.assertTrue(Recurrence.seedRefusal(false, true, false, false).equals(Optional.of(Why.TIME)),
-                "before the Archon falls it is not yet time");
+                "before the Archon's Key sets the pods it is not yet time");
         h.assertTrue(Recurrence.seedRefusal(true, false, false, false).equals(Optional.of(Why.MISSING)),
                 "a dormant charger wants star matter first");
         h.assertTrue(Recurrence.seedRefusal(true, true, true, false).equals(Optional.of(Why.FULL)),
@@ -53,7 +53,7 @@ public final class RecurrenceRewardGameTest {
         h.assertTrue(Recurrence.seedRefusal(true, true, false, true).equals(Optional.of(Why.BUSY)),
                 "one Recurrence at a time");
         h.assertTrue(Recurrence.seedRefusal(true, true, false, false).isEmpty(),
-                "after the Archon, a woken empty charger takes it");
+                "once the pods are set, a woken empty charger takes it");
         h.assertTrue(!Recurrence.isStarseed(net.minecraft.world.item.ItemStack.EMPTY), "an empty hand holds no Starseed");
         h.succeed();
     }

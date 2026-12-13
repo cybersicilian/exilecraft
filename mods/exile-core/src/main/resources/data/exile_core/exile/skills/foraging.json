@@ -52,10 +52,26 @@
       "name": "Gatherer",
       "nodes": [
         {
+          "id": "leave_the_root",
+          "name": "Leave the Root",
+          "text": "crouch as you pick a wild plant and you leave its root, so it is back in days and not seasons",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch while picking a wild plant."
+        },
+        {
+          "id": "nibble_test",
+          "name": "Nibble Test",
+          "text": "nibble a wild plant you don't know to learn whether it is food, medicine or poison, without the sickness",
+          "level": 10,
+          "needs": "an unknown wild plant",
+          "how": "Crouch and use the plant in your hand."
+        },
+        {
           "id": "season_sense",
           "name": "Season Sense",
           "text": "the Ledger shows which wild plants are in season, and where",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Open the Ledger to see which wild plants are in season, and where."
         },
@@ -98,10 +114,26 @@
       "name": "Bug Catcher",
       "nodes": [
         {
+          "id": "turn_a_stone",
+          "name": "Turn a Stone",
+          "text": "flip a loose stone or a fallen log to find the critters under it",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a loose stone or log on the ground."
+        },
+        {
+          "id": "cupped_hands",
+          "name": "Cupped Hands",
+          "text": "catch a critter in your bare hands and carry it a minute without a jar",
+          "level": 10,
+          "needs": "empty hands",
+          "how": "Use both empty hands on a critter."
+        },
+        {
           "id": "net_sweep",
           "name": "Net Sweep",
           "text": "one swing of the net catches every critter in a small arc",
-          "level": 5,
+          "level": 15,
           "needs": "a bug net",
           "how": "Net a critter with spare empty nets in your pack: every critter within 3 blocks in front is caught too."
         },
@@ -144,10 +176,26 @@
       "name": "Wildcrafter",
       "nodes": [
         {
+          "id": "bark_cup",
+          "name": "Bark Cup",
+          "text": "fold a strip of bark into a cup that carries one drink of water",
+          "level": 5,
+          "needs": "a strip of bark",
+          "how": "Crouch and use a bark strip on water."
+        },
+        {
+          "id": "pitch_glue",
+          "name": "Pitch Glue",
+          "text": "cut a conifer's bark and come back for the resin, which mends a wooden tool a little",
+          "level": 10,
+          "needs": "a knife and a conifer",
+          "how": "Use a knife on a spruce or pine trunk, then gather the resin next day."
+        },
+        {
           "id": "bark_tan",
           "name": "Bark Tan",
           "text": "strip bark from wild trees to tan hides at the tanning rack, without alum",
-          "level": 5,
+          "level": 15,
           "needs": "a tanning rack",
           "how": "Strip bark from wild trees and use it at the tanning rack instead of alum."
         },

@@ -4819,5 +4819,469 @@
  "werewolf.wolf_kin": {
   "needs": "",
   "how": "Works by itself: wild wolves never turn on you and follow you a while."
+ },
+ "alchemy.taste_the_spoon": {
+  "needs": "a wooden spoon",
+  "how": "Use a wooden spoon on a cauldron with a brew in it; the nearest node lights on the chart."
+ },
+ "alchemy.chalk_mark": {
+  "needs": "chalk",
+  "how": "Use chalk on a cauldron mid-brew; the spot stays marked on its chart until you chalk another."
+ },
+ "alchemy.skim_the_scum": {
+  "needs": "an empty bottle",
+  "how": "Use an empty bottle on a cauldron before the brew is finished; the weakest effect leaves with the scum."
+ },
+ "alchemy.decant": {
+  "needs": "a draught and an empty vial",
+  "how": "Hold a draught in one hand and an empty vial in the other, crouch and use."
+ },
+ "alchemy.spill": {
+  "needs": "a draught",
+  "how": "Crouch and use a draught on the ground."
+ },
+ "alchemy.underarm_lob": {
+  "needs": "a splash brew",
+  "how": "Crouch and throw a splash brew at a spot within a few blocks."
+ },
+ "archery.range_stake": {
+  "needs": "an arrow",
+  "how": "Crouch and use an arrow on the ground to plant it; draw a bow and its distance shows above it."
+ },
+ "archery.quiet_loose": {
+  "needs": "a bow",
+  "how": "Loose before the bow is fully drawn."
+ },
+ "archery.pick_the_shaft": {
+  "needs": "a bow and more than one kind of arrow",
+  "how": "Scroll while holding a draw to step through the arrows you carry."
+ },
+ "archery.pull_arrows": {
+  "needs": "",
+  "how": "Use an empty hand on a creature your arrows killed, or on one of your arrows stuck in a block."
+ },
+ "archery.whistler": {
+  "needs": "an arrow and a reed",
+  "how": "Craft a reed onto an arrow, then loose it."
+ },
+ "archery.line_arrow": {
+  "needs": "an arrow and string",
+  "how": "Craft string onto an arrow; after it strikes, use the bow again to haul the line in."
+ },
+ "architect.string_line": {
+  "needs": "a block in your hand",
+  "how": "Crouch while holding a block and look along the row you are building."
+ },
+ "architect.free_hand": {
+  "needs": "scaffolding under your feet and a block in your hand",
+  "how": "Stand on scaffolding and use a block on empty air within reach."
+ },
+ "architect.swap_out": {
+  "needs": "a block in your hand, inside your home",
+  "how": "Crouch and use a block on a block already set in your home."
+ },
+ "architect.course_by_course": {
+  "needs": "enough of that block in your pack",
+  "how": "Crouch and use the block on a straight row of the same block."
+ },
+ "chemistry.litmus_paper": {
+  "needs": "paper",
+  "how": "Use paper on a liquid in the world or in a tub."
+ },
+ "chemistry.scratch_test": {
+  "needs": "a metal nugget",
+  "how": "Use a nugget on a block."
+ },
+ "chemistry.waft": {
+  "needs": "",
+  "how": "Crouch beside a tank or an open pipe end with an empty hand and use it."
+ },
+ "chemistry.second_wash": {
+  "needs": "two leaching tubs",
+  "how": "Take the spent ash from a finished tub and use it on another tub."
+ },
+ "chemistry.skim_the_dross": {
+  "needs": "an iron rod and a crucible with a melt",
+  "how": "Use an iron rod on a crucible holding molten metal."
+ },
+ "chemistry.seed_crystal": {
+  "needs": "a crystal and a tub of its solution",
+  "how": "Use a crystal on a tub of the solution it came from and leave it to cool."
+ },
+ "chemistry.banked_fire": {
+  "needs": "wood ash",
+  "how": "Use wood ash on the fire under a working retort."
+ },
+ "chemistry.reclaim_the_lead": {
+  "needs": "a spent cupel and a leaching tub",
+  "how": "Use a spent cupel on a leaching tub."
+ },
+ "chemistry.slow_match": {
+  "needs": "cord and saltpetre",
+  "how": "Craft cord with saltpetre; hold the match and use it on what you want lit."
+ },
+ "chemistry.coloured_flame": {
+  "needs": "a metal dust or salt",
+  "how": "Use a metal dust on a campfire, torch or brazier."
+ },
+ "chemistry.corned_powder": {
+  "needs": "black powder, water and a sieve",
+  "how": "Work wet powder through a sieve at the bench."
+ },
+ "chemistry.sand_bucket": {
+  "needs": "sand",
+  "how": "Use sand on a fire, or on a lit fuse or charge."
+ },
+ "cooking.laid_ready": {
+  "needs": "a pot, and the ingredients set on the blocks beside it",
+  "how": "Set the ingredients down next to the pot, then stir."
+ },
+ "cooking.render": {
+  "needs": "fat trimmings and a pan",
+  "how": "Cook trimmings in a pan over a fire."
+ },
+ "cooking.wax_seal": {
+  "needs": "wax and a filled crock or jar",
+  "how": "Use wax on a filled crock or jar."
+ },
+ "cooking.salt_down": {
+  "needs": "salt and raw meat",
+  "how": "Hold salt in one hand and raw meat in the other, crouch and use."
+ },
+ "cooking.dinner_bell": {
+  "needs": "a bell near a table with food on it",
+  "how": "Ring a bell within a few blocks of a table that has a dish on it."
+ },
+ "cooking.stock_pot": {
+  "needs": "bones or scraps and a pot of water",
+  "how": "Cook bones or scraps alone in a pot of water."
+ },
+ "enchanting.ring_test": {
+  "needs": "an enchanting table",
+  "how": "Crouch and use an item on an enchanting table."
+ },
+ "enchanting.makers_seal": {
+  "needs": "a book and quill",
+  "how": "Hold a book and quill in your other hand while you enchant."
+ },
+ "enchanting.salt_ring": {
+  "needs": "salt",
+  "how": "Use salt on the ground beside a dropped cursed item."
+ },
+ "enchanting.bury_the_curse": {
+  "needs": "a cursed item and a shovel",
+  "how": "Crouch and use the cursed item on dirt to bury it; dig it up after eight days."
+ },
+ "enchanting.read_the_spines": {
+  "needs": "",
+  "how": "Works by itself: look closely at a shelf of books."
+ },
+ "enchanting.dog_ear": {
+  "needs": "an enchanted book",
+  "how": "Crouch and use an enchanted book in your hand."
+ },
+ "exploration.pace_count": {
+  "needs": "",
+  "how": "Crouch, walk the line you want measured, then stand."
+ },
+ "exploration.cairn": {
+  "needs": "three loose stones",
+  "how": "Use loose stones on the same spot three times."
+ },
+ "exploration.rubbing": {
+  "needs": "paper and charcoal",
+  "how": "Hold charcoal in your other hand and use paper on carved stone."
+ },
+ "exploration.by_ear": {
+  "needs": "",
+  "how": "Works by itself while you stand still."
+ },
+ "exploration.sound_the_ford": {
+  "needs": "a stick",
+  "how": "Use a stick on water."
+ },
+ "exploration.way_to_camp": {
+  "needs": "a clear sky",
+  "how": "Look up at the sun or the night sky with empty hands."
+ },
+ "farming.dibble": {
+  "needs": "seeds",
+  "how": "Crouch and plant on tilled soil."
+ },
+ "farming.mulch": {
+  "needs": "straw or leaves",
+  "how": "Use straw or leaves on planted farmland."
+ },
+ "farming.line_tag": {
+  "needs": "a name tag or paper and string",
+  "how": "Use a tag on a growing crop."
+ },
+ "farming.sprout_test": {
+  "needs": "a seed, cloth and water",
+  "how": "Use a seed on wet cloth and come back in a minute."
+ },
+ "farming.winter_pruning": {
+  "needs": "shears, in winter",
+  "how": "Use shears on a fruit tree's branches in winter."
+ },
+ "farming.picking_ladder": {
+  "needs": "a ladder against a fruit tree",
+  "how": "Stand on a ladder set against the trunk and pick."
+ },
+ "foraging.leave_the_root": {
+  "needs": "",
+  "how": "Crouch while picking a wild plant."
+ },
+ "foraging.nibble_test": {
+  "needs": "an unknown wild plant",
+  "how": "Crouch and use the plant in your hand."
+ },
+ "foraging.turn_a_stone": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a loose stone or log on the ground."
+ },
+ "foraging.cupped_hands": {
+  "needs": "empty hands",
+  "how": "Use both empty hands on a critter."
+ },
+ "foraging.bark_cup": {
+  "needs": "a strip of bark",
+  "how": "Crouch and use a bark strip on water."
+ },
+ "foraging.pitch_glue": {
+  "needs": "a knife and a conifer",
+  "how": "Use a knife on a spruce or pine trunk, then gather the resin next day."
+ },
+ "gunnery.pistol_whip": {
+  "needs": "an empty pistol",
+  "how": "Hit a foe with a pistol that has no round loaded."
+ },
+ "gunnery.tap_and_rack": {
+  "needs": "a misfired gun",
+  "how": "With the misfired gun in one hand, use your empty other hand."
+ },
+ "gunnery.sight_in": {
+  "needs": "a long gun",
+  "how": "Fire three rounds at the same block from where you stand."
+ },
+ "gunnery.sling": {
+  "needs": "a long gun in the back slot",
+  "how": "Hold aim with empty hands while a long gun is on your back."
+ },
+ "gunnery.dig_in": {
+  "needs": "a heavy gun, on dirt, sand or gravel",
+  "how": "Crouch still for two seconds on soft ground."
+ },
+ "gunnery.tracers": {
+  "needs": "",
+  "how": "Works by itself with any gun that fires in bursts."
+ },
+ "gunsmithing.sight_the_bore": {
+  "needs": "a gun or a barrel",
+  "how": "Crouch and use a gun while looking at the sky or a light."
+ },
+ "gunsmithing.lap_the_bore": {
+  "needs": "sand, oil and a vise",
+  "how": "Set the gun in the vise and use sand, then oil, on it."
+ },
+ "gunsmithing.dry_fire": {
+  "needs": "an unloaded gun",
+  "how": "Use an unloaded gun."
+ },
+ "gunsmithing.half_cock": {
+  "needs": "a gun",
+  "how": "Crouch and use a loaded gun to set or lift the half cock."
+ },
+ "gunsmithing.pull_the_ball": {
+  "needs": "a loaded gun and a ramrod",
+  "how": "Use a ramrod on a loaded gun."
+ },
+ "gunsmithing.wadding": {
+  "needs": "a scrap of cloth",
+  "how": "Use cloth on a freshly loaded muzzle-loader."
+ },
+ "hunting.read_the_scat": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on droppings."
+ },
+ "hunting.flushed_birds": {
+  "needs": "",
+  "how": "Works by itself: watch which way the birds go."
+ },
+ "hunting.mud_up": {
+  "needs": "mud",
+  "how": "Use mud on yourself."
+ },
+ "hunting.bait_pile": {
+  "needs": "food an animal eats",
+  "how": "Crouch and use food on the ground where you want the game to come."
+ },
+ "hunting.carry_pole": {
+  "needs": "a pole or a long stick",
+  "how": "Use a pole on a fresh kill; walk it home and set it down."
+ },
+ "hunting.sheds": {
+  "needs": "",
+  "how": "Works by itself: look over ground where deer or elk stood through winter."
+ },
+ "husbandry.feed_bucket": {
+  "needs": "a bucket and grain",
+  "how": "Use a bucket of feed in the open."
+ },
+ "husbandry.knee_halter": {
+  "needs": "cord",
+  "how": "Use cord on an animal; use it again with an empty hand to untie."
+ },
+ "husbandry.bee_line": {
+  "needs": "",
+  "how": "Look at a bee that has just fed on a flower."
+ },
+ "husbandry.bait_hive": {
+  "needs": "an empty hive and wax",
+  "how": "Use wax on an empty hive you have placed."
+ },
+ "husbandry.check_the_teeth": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a calm animal's head."
+ },
+ "husbandry.ear_notch": {
+  "needs": "shears",
+  "how": "Crouch and use shears on your own animal."
+ },
+ "naturalist.open_hand": {
+  "needs": "food the animal eats",
+  "how": "Stand still holding the food and wait."
+ },
+ "naturalist.weather_sign": {
+  "needs": "",
+  "how": "Works by itself: watch an animal for a moment."
+ },
+ "naturalist.foster": {
+  "needs": "",
+  "how": "Lead or carry the young to the adult and use an empty hand on the adult."
+ },
+ "naturalist.messenger_bird": {
+  "needs": "a tamed bird and the item to send",
+  "how": "Use the item on your tamed bird, then choose who it flies to."
+ },
+ "siegecraft.sponge_the_bore": {
+  "needs": "a wet sponge",
+  "how": "Use a wet sponge on a cannon you have just fired."
+ },
+ "siegecraft.lay_the_gun": {
+  "needs": "",
+  "how": "Crouch behind a cannon's breech and look along it."
+ },
+ "siegecraft.tamping": {
+  "needs": "dirt, sand or gravel",
+  "how": "Place earth against a set charge on the side you want shielded."
+ },
+ "siegecraft.ear_to_the_ground": {
+  "needs": "",
+  "how": "Crouch and look straight down for two seconds."
+ },
+ "siegecraft.gabions": {
+  "needs": "a basket and dirt",
+  "how": "Use dirt on a placed basket."
+ },
+ "siegecraft.stakes": {
+  "needs": "sharpened sticks",
+  "how": "Use sharpened sticks on the ground, pointing where the charge will come from."
+ },
+ "summoning.roll_call": {
+  "needs": "",
+  "how": "Crouch and use both empty hands."
+ },
+ "summoning.heel": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a construct."
+ },
+ "summoning.wind_the_key": {
+  "needs": "",
+  "how": "Hold use on your construct with an empty hand."
+ },
+ "summoning.on_loan": {
+  "needs": "an ally beside you",
+  "how": "Crouch and use an ally while your construct is at your side."
+ },
+ "summoning.face_about": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on the sentry."
+ },
+ "summoning.hold_fire": {
+  "needs": "",
+  "how": "Use an empty hand on the sentry."
+ },
+ "tailoring.unpick": {
+  "needs": "shears",
+  "how": "Crouch and use shears on cloth or a cloth garment in your other hand."
+ },
+ "tailoring.darn": {
+  "needs": "a needle and thread",
+  "how": "Hold needle and thread and use them on the garment you wear or hold."
+ },
+ "tailoring.flesh_the_hide": {
+  "needs": "a knife and a log",
+  "how": "Lay the hide on a log and use a knife on it."
+ },
+ "tailoring.cut_thong": {
+  "needs": "a knife and a leather scrap",
+  "how": "Hold a knife and use it on a leather scrap in your other hand."
+ },
+ "tailoring.waxed_cloth": {
+  "needs": "wax",
+  "how": "Use wax on a cloth garment."
+ },
+ "tailoring.take_it_in": {
+  "needs": "a needle and thread",
+  "how": "Use needle and thread on a garment made for another species or build."
+ },
+ "trade.walk_away": {
+  "needs": "",
+  "how": "Close a haggle and take three steps away."
+ },
+ "trade.job_lot": {
+  "needs": "more than one kind of goods",
+  "how": "Put the goods in the offer together."
+ },
+ "trade.ask_after": {
+  "needs": "",
+  "how": "Talk to a townsperson and choose who to ask about."
+ },
+ "trade.stand_a_round": {
+  "needs": "coin, in a tavern",
+  "how": "Pay the keeper for the room."
+ },
+ "trade.pitch_a_stall": {
+  "needs": "a table and goods",
+  "how": "Set goods on a table in a town and stay near."
+ },
+ "trade.tally_stick": {
+  "needs": "a stick",
+  "how": "Offer a stick in place of coin."
+ },
+ "warding.laying_on": {
+  "needs": "empty hands",
+  "how": "Hold use on an ally who is standing still."
+ },
+ "warding.bedside_watch": {
+  "needs": "",
+  "how": "Sit within two blocks of a sleeping or resting ally."
+ },
+ "warding.chalk_line": {
+  "needs": "chalk",
+  "how": "Use chalk along the ground."
+ },
+ "warding.keepsake": {
+  "needs": "any small item to give",
+  "how": "Crouch and give an item to an ally."
+ },
+ "warding.clean_the_wound": {
+  "needs": "clean water or spirits",
+  "how": "Use clean water or spirits on a wounded limb."
+ },
+ "warding.shoulder_carry": {
+  "needs": "empty hands",
+  "how": "Crouch and use both empty hands on a downed ally."
  }
 }

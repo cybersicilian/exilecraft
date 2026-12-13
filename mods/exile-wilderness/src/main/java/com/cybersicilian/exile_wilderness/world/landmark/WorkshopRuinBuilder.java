@@ -64,6 +64,16 @@ final class WorkshopRuinBuilder {
             }
         }
         Ruin.weather(pl, rnd, -RX - 1, -1, -RZ - 1, RX + 1, 6, RZ + 1, 0.12f, 0.10f, (x, z) -> false);
+        // Two spots of the broken floor, silted over things worth brushing: the region's finds (#1478). Workshop
+        // ruins stand in every ring, so every region has a place to dig. Drawn from their own source, after the rest.
+        RandomSource digs = RandomSource.create(piece.seed ^ 0xD165L);
+        for (int i = 0; i < 2; i++) {
+            int x = digs.nextInt(2 * RX - 1) - RX + 1;
+            int z = 1 + digs.nextInt(RZ - 1);
+            if (pl.inside(pl.world(x, -1, z)) && pl.get(x, 0, z).isAir()) {
+                Archaeology.brushable(pl, piece, x, -1, z, Blocks.SUSPICIOUS_GRAVEL);
+            }
+        }
     }
 
     /** The walls, broken to stumps: the corners stand highest, the back wall holds the great cog's axle. */

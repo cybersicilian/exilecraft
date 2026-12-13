@@ -14104,3 +14104,131 @@ nothing read) are removed. Written, not compiled, not seen in play. Open to Ian'
 GameTests: `CrimePerksGameTest` (the trail's line, an heirloom read in a grave), `CampCrimesGameTest` (takes counted by
 character and force, a camp's banner marked and kept on the item). The empty camp, the captain riding out, the halved
 draw and Barrow King need a town, a raid leader, dusk or a built delve: play checks.
+
+## Livestock shelter, water, space and manure (2026-12-13, agent defaults, #316)
+
+The last husbandry pieces of #316, each a hook on what is there rather than a new system. Written, not compiled.
+
+- **Shelter:** a roof over an animal (it cannot see the sky) spares it the cold: tender stock in a byre yields in full
+  where it would lose a quarter in the open. No walls are detected, as with the pen.
+- **Water:** water within 6 blocks spares it the dry in the same way. Feed is the trough (#2357).
+- **Space:** a pen has room for eight grown livestock within the trough's 8-block reach. Over that, a pair that
+  breeds by itself (trough or machine) does not; hand breeding is never refused. This caps a self-running herd by
+  ground, not by a number on a screen.
+- **Manure** was already built and stays as it is: fed livestock leave night soil (`LivestockNightSoil`), and
+  Rotational Grazing manures the ground. No second fertiliser.
+- **Coat** stays read-only until skins are drawn (art); the genome attachment is synced to the client with them.
+
+## Splinter Matriarch: phase three, omen and stagger (#2049, #3130, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/03-splinter-matriarch.md § Phase three, not compiled. Choices made in the build:
+
+- **The scene plays where she stands.** The plan has her scream at the knot. In phase two she moves only by
+  shattering, so a trip to the knot would be one more run; she fires the two strands from her web, a wall or the floor.
+- **The harp run plays itself.** Once struck up, the strands light and fall on their own clock while she goes on
+  fighting, which is what makes the plan's hardest combination (a converge during a harp run) possible. A strand
+  snapped before its turn never falls, so her verb answers it.
+- **The reform burst starts on the floor under her** when she reforms hanging, so "knee height" holds wherever she is.
+- **The plan's `crawl` and `crack` clips are `walk` and `burst`**, which is what was baked; the table now says so.
+- **`stagger`** is new: a limb snapped off or her finisher broken. It never plays over a blow that is winding.
+- To overrule: the constants in `MatriarchDiscord`, `MatriarchStrands` (`HARP_*`) and `MatriarchSwarm` (`BURST_*`, `TRAIL`).
+
+## The Concord Engine re-planned for the new trio (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+Plan 25 is rewritten for the Sapper Leviathan, the Crane Foreman and the Iron Harrier, from the coupling sketches at
+the ends of plans 13 to 15 (the worm is the body, the crane rides its collar in the goad-seat's place, the Harrier
+perches on the mast and is the last to fly). Ian's three open points stand as before (an optional Act 9 capstone,
+opening nothing, the name). Design only: nothing is built, and the model in the mod is still the old three's.
+
+- **The verb stays "uncouple it", built from the three new verbs.** Three couplings: the **perch** (sprung by
+  stalling the Harrier on a sortie), the **reins** (sprung by knotting two booms), the **bedplate** (sprung by an
+  overreach that bares its bolts). Each uses its engine's own lever unchanged.
+- **New: each locked coupling is cover for another engine.** The Harrier's lamp marks steer the worm's lunges (bait
+  no longer draws it); the crane's reins stop every lunge at 80% of reach (it can't be stretched); the worm carries
+  the crane so its booms reach the whole yard. So the bedplate can't spring while the reins hold, and a first group
+  works perch, reins, bedplate. The simpler alternative (no cover, any order, as the old plan) is open question 4.
+- **Couplings as drops:** yoke pin (Leviathan), slew ring (Foreman), jess shackle (Harrier), one each on every kill.
+  No Resonant motes in the call (motes were dropped, #533 call 2).
+- **No core and no new material:** the three engines' cores already go into the Stellar Cannon's frame; it drops
+  shares of their three materials, the coupling ring trophy, a gem and coins.
+- **Finisher: Fed to the Worm** (`finishers.md`), freed by springing any one coupling.
+- **Retire** the old `concord_engine`, `siege_loom`, `cannon_walker` and `drill_abbot` models when the re-grafted one
+  is baked (the 2026-12-09 audit's recommendation).
+
+## Burlap is canvas (#667, 2026-12-13; agent default)
+
+The last open bullet of #667 (rule 11: burlap and Farmer's Delight canvas are one material). Data only:
+
+- **`#c:canvas`** holds both. Dusty's burlap item is merged into `farmersdelight:canvas`: nothing makes it
+  (`recipe_rules/burlap_canvas.json`), it is hidden, and recipes that asked for it take canvas
+  (`ingredient_swaps/merges.json`), so the burlap block, slab, stairs and sack are made from canvas.
+- **The burlap carpet is a look of the canvas rug**: Chipped group `chipped:exile/canvas_rug`, its own recipe off.
+- The skulls stay hidden (call 32 of the 2026-12-12 sweep above), so #667 has nothing left.
+- To overrule: delete the recipe rule and the swap line and burlap is its own cloth again.
+
+## Skald P1: the vocabulary as data (2026-12-13, agent defaults, #1970)
+
+`bun test` (32) and `tsc --strict` pass; the Java (`SkaldIr`, `SkaldIrTest`, `SkaldVocabularyTest`) is not compiled.
+
+1. **The vocabulary file is JSON** (`tools/skald/vocab/exile.realm.json`, schema `skald.vocabulary/0`), read by the
+   compiler and by the JUnit parity test, so one file serves both.
+2. **Cast role names stay the author's.** `roles` mirrors `Role` for parity, and a `lead.<role>` source must name
+   one, but a quest may call its roles what it likes (the delve quest has `keeper`, `dead`, `kin`).
+3. **`bad_harvest` reads the town ledger:** `town.fed town < 600` and `town.player town is no`, on `season.turn`.
+   Town facts are `TownView`'s fields; a number fact must be compared with a whole number, a yes-or-no fact must not.
+4. **`place` is a reward word**, since `Reward.Place` exists and parity wants every reward reachable.
+5. **A `lead` event takes a `Hook.Kind`**; an unknown one is a compile error.
+6. **The IR codec lives in `rules/skald`**, outside `story`, so retiring the Java story rules (#3182) does not take
+   it. It keeps `parts` in path order, not file order (the content hash sorts keys anyway).
+
+## The Afterlight chain: the Cold Room, the Archon's Key and the Recurrence (#3221, #3223, #3224, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Cold Room's numbers** are the built ones, not the plan's, which did not meet: the hatch is three cells long
+  (x -1..1, z -5..-7), the stair drops 28 going north to a door at z -34, and the room's centre is at z -55, 28 under
+  the hall's floor (`foundry/ColdRoom`, docs/bosses/22-archon.md § Build plan).
+- **Archon's stone is a rule, not a new block.** The room is plain Foundry stone, and breaking any of it is refused
+  until `boss/archon` (the stair's shell until the hatch opens). No new block, texture or conversion pass.
+- **The Key and the Starseed both stand.** The plan had the Key start the Recurrence at a pod; #1114 since gave that to
+  the Starseed at the Stellar Cannon. Now the Key, used on a Wake Hall pod, sets the pods to the Recurrence and is
+  spent, and the Cannon's chargers refuse a Starseed until the pods are set. One key a world, so it is a step, not a
+  cost. To overrule: pass `hasFlag(ArchonEntity.FLAG)` to `Recurrence.seedRefusal` again.
+- **The Archon is the Recurrence's last rung, in his own room.** The group wakes in the Cold Room's wall pods (no
+  Iteration added) and the reward, or the Starseed handed back, drops there. An operator's run in a world where he has
+  not fallen leaves the rung out.
+- **A pattern's put-back keeps position and health both ways** (the plan's default a), and his blows weigh a quarter
+  of an on-band player's health per `ATTACK_DAMAGE`, as the other late bosses' do.
+
+## Archaeology by region: one sherd set a ring, in the pack's own ruins (#1478, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A region is a ring here.** The five rings each have four of vanilla's sherds as their set (Wake: Shelter, Sheaf,
+  Plenty, Friend; Settling: Angler, Explorer, Miner, Brewer; Frontier: Archer, Prize, Arms Up, Scrape; Hardlands:
+  Blade, Burn, Danger, Snort; Outlands: Mourner, Skull, Heartbreak, Howl). Every named region's atlas entry shows its
+  ring's set. A set per named region would need hundreds of sherds.
+- **Placed by our landmark builders, not by structure processors.** The pack's ruins are built in code, so the
+  builders set the suspicious blocks (workshop ruins in every ring; the reliquary, drowned quarter and ash-buried
+  village already had them). Other mods' structures keep their own archaeology tables.
+- **Relics are plain household things** (clay, bricks, bottles, chain, shells), never gear, XP, emeralds or a gated
+  material. The Outlands' rare one is the Relic music disc.
+- **40 Exploration XP a find,** paid when the find comes out, first draft (don't block on balance).
+- To overrule: the sets are the five tables in `exile_wilderness/loot_table/archaeology/` and the lang lines
+  `screen.exile_wilderness.gazetteer.sherds.*`; the XP is in `exile/skill_xp/vanilla.json`.
+
+## Four planned mob families for Acts 0 and 5 to 8 (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+`docs/progression/balance/roster.json` gains four families, eleven forms, designed but not built (the census counts
+them as Planned, never as met). They follow the shapes in `docs/inspiration/2026-12-06-mobs-for-scaling.md` § 2 and
+one verb a form:
+
+- **Rootlings** (Acts 0-2, woodland): Rootling (swarm, Mob), Rootling Mender (skirmisher, Mend: kill it first),
+  Stump Brute (bruiser, Uproot). Felling near a den wakes the band. Gives Act 0 its missing swarm.
+- **Thornbacks** (Acts 0-3, meadow and scrub): Thornback (common, Bristle: blows on the curled ball prick the
+  striker), Quillcaster (skirmisher, Volley).
+- **Stonewasps** (Acts 5-8, deep rock): Stonewasp Grub (swarm, Spill from jelly cells), Stonewasp Warder (bruiser,
+  Plate: armoured front, soft back), Stonewasp Spitter (skirmisher, Gum). Deep drilling wakes the hive. Named
+  stonewasp, not borer, because Twilight Forest has a towerwood borer (one name a thing).
+- **Ash kites** (Acts 6-8, burnt ground): Ashpicker (swarm, Scavenge: only on the weakened), Pyre Kite (skirmisher,
+  Fan: drives fire down a lane), Bonebreaker (bruiser, Drop: a boulder, with its shadow).
+- No Artificer automata family yet: the Systema has no kingdom for machines, and that naming call is Ian's.
+- Drops are not set here (no new material is implied); each family's build issue settles them against the
+  material-roles table.
+- To overrule: edit or delete the family in `roster.json` and rerun `tools/progression/content_census.py`.

@@ -82,7 +82,7 @@ final class BossFinishers {
                     }),
             // Spun Up: her web shot binds them in silk under her and she bites; snapping any of her pegs lets go.
             "splinter_matriarch", new Spec("splinter_matriarch", Rung.EARLY, 3.0, 0.0, Grip.at(1.4, -1.2),
-                    new Clips(null, "web_shot", 21, "bite", 6, null),
+                    new Clips(null, "web_shot", 21, "bite", 6, "stagger"),
                     List.of(),
                     (level, at) -> {
                         level.sendParticles(fx("splinter_matriarch", "silk"),
