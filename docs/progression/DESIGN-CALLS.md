@@ -14019,3 +14019,26 @@ Not compiled and not seen in a client.
 - **A template's front is its south side**, the model pipeline's rule; the planner turns it to the building's front.
 - To overrule: scale the model down in `tools/structures/mesh_to_blocks.py` (`--scale`), set the kind's `width`,
   `depth` and `height` to the new size, and put `radius` and `rings` back in `exile/capitals/adherent.json`.
+
+## Chiavellite: its source, verb and stats (#3002, 2026-12-13; agent defaults on Ian's 2026-12-11 call)
+
+Ian's call 31 of 2026-12-11 named chiavellite as both the hangar key's metal and the Iron Harrier's Tinkers material,
+and left its source, verb and stats to the agents. Built, not compiled:
+
+1. **Source: the Iron Harrier.** 8 ingots (`exile_frontier:chiavellite_ingot`) on the first kill, 3-5 after. The
+   Harrier is called by the lure under open sky, so the first chiavellite never waits behind a lock it is needed for;
+   the Eyrie's side-tunnel lock guards the hangar's rooms, not the fight.
+2. **Verb: Passkey, the key that fits every lock** ("chiave" is a key). A tool with a chiavellite part, used on a
+   block of `#exile_tinkers:passkey_locks`, turns it: an iron door or trapdoor swings, and a Cast Lock or hangar lock
+   opens with no key spent. Each lock costs the tool 25 durability. A Keeper's Seal is no lock and stays shut. Other
+   roads considered: a lockpick for locked chests (the pack has none), a trait that opens loot vaults twice.
+3. **Stats:** head, handle and binding; tier 4; head 1350 durability, 12 attack, 8 mining speed, netherite tier
+   (between enderite and moonhorn; don't block on balance).
+4. **Never melted.** No smeltery fluid and no casts: it is forged at a seething blaze on the steel anvil (1500 °C,
+   hot work), as cinderite is. That keeps the addition lean (no fluid, bucket or cast set).
+5. **The hangar key is "cast" in a press.** Two ingots in a heated basin under a Create mechanical press give one
+   `exile_frontier:hangar_key`, the way the lure itself is pressed. It opens `exile_frontier:hangar_lock`, the Cast
+   Lock's block under its own id, so a Foundry Cast Key does not open a hangar. The hangar structures that place the
+   lock are not built yet (the Act 9 plot's Explore row).
+6. To overrule: the trait is `tinkering/materials/traits/chiavellite.json`; the key's recipe is
+   `exile_frontier:recipe/hangar_key.json`.
