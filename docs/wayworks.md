@@ -14,4 +14,4 @@ Wayworks shapes inland banks, channels and hills. Exile Wilderness pins the Flig
 
 Run `python3 tools/worldgen/tests/test_wayworks.py` with Java 21. Compare the embedded model from Wayworks with `.venv/bin/python -m flight.exile_export --check ../exilecraft/mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/world/wayworks`.
 
-[Full pack acceptance](https://github.com/cybersicilian/exilecraft/issues/3440) requires the next authorized build and a guarded disposable run. Use normal creation with seed 27, inspect the saved generator and rings, visit spawn, an inhabited settlement and a Sealed Gate, and compare terrain and a player edit after reload. Check the server default, a second seed and a legacy save too.
+[Full pack acceptance](https://github.com/cybersicilian/exilecraft/issues/3440) requires a guarded disposable run. Use normal creation with seed 27, inspect the saved generator and rings, visit spawn, an inhabited settlement and a Sealed Gate, and compare terrain and a player edit after reload. Check the server default, a second seed and a legacy save too.

@@ -85,6 +85,7 @@ dependencies {
     // (exile_core.naming.PeopleNames) names the landmarks' people.
     compileOnly project(':exile-core')
     localRuntime project(':exile-core')
+    testImplementation project(':exile-core') // HistorySeatsTest uses the RealmSites API.
     // TerraBlender places the redwood grove. Optional at runtime: the mod checks ModList before touching it.
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
