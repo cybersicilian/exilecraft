@@ -14574,3 +14574,30 @@ The fight's second slice is written, not compiled. Choices made without asking:
   the dais gives way to her own and comes back on a reset, with the seal on the seat.
 - **Dreadvelvet stays a plain item** with Heraldry built as `exile_tinkers:heraldry`; its Tinkers parts wait on the
   part-sprite generator, which needs the Tinkers jar.
+
+## The vanilla reworks are layers (#2292, #2293, #2295, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The route, for all three: a layer on vanilla's entity, not our own entity.** The Warden, the Wither and the Ender
+  Dragon stay `minecraft:warden`, `minecraft:wither` and `minecraft:ender_dragon`; each fight is a `LayerFight`
+  (`boss/layer/`) kept by the level under the mob's id and driven from NeoForge events, with a mixin only where no
+  event reaches (the Wither's summon pattern, the Dragon's part hits). This is #562's hooking spike settled: gateways,
+  the egg, the respawn ritual, advancements, the boss ladder's flags, Wither: Reincarnated and other mods' hooks keep
+  working. The Wither was already settled so by Ian's card (#2372); the Warden's plan said "extends Monster" and is
+  superseded.
+- **A layer's blows are a share of the struck player's own health** (as the Valkyrie Queen's layer does it): a vanilla
+  mob has no attack attribute scaled to its act. Group health stays Exile Core's party scaling.
+- **The Warden's own brain is off for the fight** (`NoAI`): no anger, no Darkness, no digging away. `WardenFight` walks
+  it and sets vanilla's poses, so vanilla's emerge, roar, sniff, dig, attack and sonic-boom animations play unchanged.
+  Its size is the `scale` attribute at 1.25, so the hitbox grows with the model and no renderer is replaced.
+- **Listener buds are blocks, not mobs** (`exile_frontier:listener_bud`): they never move and have no blow, and "one
+  hit" is a block break. Breaking one is the plan's +12 noise.
+- **The shrieker's Warden keeps no heart, in code:** `LivingDropsEvent` takes Deeper and Darker's Heart of the Deep
+  out of every Warden's drops, and the bell's Warden pays it from `exile_frontier:entities/warden`. No override of the
+  jar's loot modifier is needed.
+- **After the fight the arena is put back at once** (sculk, lanterns, shriekers, buds, placed blocks), not over the
+  plan's 600 ticks: the fight object ends with its mob.
+- **Spells' +10 noise is not wired** (no cast event is shared by the pack's magic mods); a spell that hits it is heard
+  as a shot (+8). The Hushed modifier reaches the fight through `WardenRegistry.registerSilencer`.
+- **Projectiles of the layers** (soul skull, ash skull, breath bolt, harpoon, falling star, gust bolt, bog arrow, sun
+  ember) are each their own entity type on one body, `LayerShot`, drawn as a server-sent particle trail until each
+  gets its model (#2065).

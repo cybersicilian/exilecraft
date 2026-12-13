@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EBE",
+    "ESE",
+    " B "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "B": {
+      "item": "exile_frontier:bellbronze_ingot"
+    },
+    "S": {
+      "item": "minecraft:sculk_shrieker"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:sculk_tuning_bell",
+    "count": 1
+  }
+}

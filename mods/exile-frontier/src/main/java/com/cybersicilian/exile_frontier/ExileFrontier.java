@@ -76,6 +76,8 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.starwake.StarwakeGround.register(modBus); // Act 8's alien counter-biome (#2288)
         com.cybersicilian.exile_frontier.eldritch.OutsideStone.register(modBus); // the End's outside palette and restyle (#2380)
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
+        com.cybersicilian.exile_frontier.boss.layer.LayerRegistry.register(modBus); // fights laid over mobs not ours, and their shots (#2292)
+        com.cybersicilian.exile_frontier.boss.warden.WardenRegistry.register(modBus); // the Warden rework: bell, buds, drops (#2292)
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
