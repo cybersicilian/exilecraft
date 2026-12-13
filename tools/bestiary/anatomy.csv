@@ -3254,7 +3254,7 @@ Stimulator ancillaris,belly,Tarred apron,"against the bile"
 Machinaquila stridens,wing,Sail wings,"four, canvas on brass ribs; a rent one loses the air sooner"
 Machinaquila stridens,eye,Shuttered eye,"Resonance glass behind brass; the shutter opens only when it is on its back"
 Machinaquila stridens,foot,Talons,"hooked iron scythes on a folding leg"
-Machinaquila stridens,belly,Bomb bay,"two doors; what it does not drop, it launches"
+Machinaquila stridens,belly,Bomb bay,"two doors; what it does not let fall, it launches"
 Machinaquila pusilla,wing,Tin wings,"they rattle; you hear a merlin before you see it"
 Machinaquila pusilla,mouth,Beak,"a brass punch"
 Machinaquila pusilla,eye,Lens,"one, and it is always on you"
@@ -3265,3 +3265,105 @@ Geranos pentabrachius,belly,Furnace,"shut while it crawls, open once it stands"
 Funambulus nodator,arm,Splicing hands,"two fids and a marlinspike"
 Funambulus nodator,leg,Clamp feet,"they hold a boom better than they hold the ground"
 Funambulus nodator,eye,Lamp,"a small copy of the Foreman's"
+Saurischia,mouth,Teeth,replaced through life; the animal has never met a dentist and it shows
+Saurischia,arm,Forelimb,of less use the larger the animal; nobody has told the animal
+Saurischia,tail,Tail,held out stiff behind as a counterweight to the appetite
+Ornithischia,mouth,Beak,for cropping plants; it is otherwise a mild animal
+Ornithischia,back,Armour,grown in the hide and worn at all hours
+Ornithischia,tail,Tail,the argument of last resort
+Futabasaurus,neck,Neck,half the animal; the head arrives well before the rest
+Futabasaurus,arm,Paddle,four of them; it flies through the water
+Futabasaurus,mouth,Teeth,long and meshing; a cage for fish
+Mosasaurus,mouth,Jaw,hinged twice; a second row of teeth waits on the palate
+Mosasaurus,tail,Fluke,drives the whole length of the animal
+Mosasaurus,eye,Eye,looks up; most of what it eats is seen from below
+Pteranodon,head,Crest,longer than the skull; steers or shows off and is good at both
+Pteranodon,wing,Wing,skin stretched from one very long finger
+Pteranodon,mouth,Beak,toothless; fish are swallowed whole and head first
+Dimetrodon,back,Sail,warmed in the morning sun before anything else is attempted
+Dimetrodon,mouth,Teeth,two sizes; the first animal to bother
+Dimetrodon,leg,Legs,sprawled; it gets about and no more
+Nautilus,head,Hood,shuts the door of the shell
+Nautilus,arm,Tentacles,ninety or so and no suckers on any
+Nautilus,back,Shell,chambered; it lives in the newest room
+Smilodon,mouth,Sabre,seven inches; the jaw opens very wide to clear it
+Smilodon,arm,Foreleg,heavier than a lion's; it holds before it bites
+Smilodon,tail,Tail,a bob; it was never a runner
+Auditoria,head,Head,eyeless; turns toward a footfall
+Auditoria,back,Hide,dark and speckled with small lights
+Auditoria,foot,Foot,set down softly; it expects the same of others
+Umbrae,head,Head,where a face is remembered
+Umbrae,arm,Reach,cold; goes through a wall and a coat alike
+Umbrae,foot,Feet,not in use
+Nosferatus,mouth,Fang,two; hollow and never idle for long
+Nosferatus,eye,Eye,red by candlelight; avoids the sun and mirrors
+Nosferatus,back,Cloak,a matter of taste; the old ones wear it high
+Desmodus,eye,Eye,small; it goes for yours
+Desmodus,wing,Wing,leather; one of a great many
+Desmodus,mouth,Teeth,very fine; the bite is not felt till later
+Lycanthropus,mouth,Jaw,the bite carries the curse
+Lycanthropus,arm,Claw,a hand yesterday
+Lycanthropus,back,Pelt,grows in at moonrise and itches by all accounts
+Umbrasequax,eye,Eye,none on record; it knows when it is watched
+Umbrasequax,arm,Arm,long; one stroke and then it waits
+Umbrasequax,foot,Tread,silent; keeps to unlit ground
+Fulguriformes,back,Coat,bristles at the approach of a storm
+Fulguriformes,foot,Foot,well earthed
+Fulguriformes,eye,Eye,sees a charge before it sees you
+Horologiformes,back,Key,wound by nobody that has been seen
+Horologiformes,belly,Movement,brass; it can be heard from the next field
+Horologiformes,leg,Stride,regular to a fault
+Prismatiformes,head,Crystal,clear and faceted; grows toward the sun
+Prismatiformes,eye,Eye,narrow; it has never known dusk
+Prismatiformes,back,Hide,pale; throws the light off
+Scoriiformes,back,Crust,cooled slag; flakes off and is swept up
+Scoriiformes,belly,Core,still molten; keep water by you
+Scoriiformes,foot,Tread,leaves the glass soft behind it
+Concordia,back,Couplings,three; each answers to its own engine
+Concordia,arm,Booms,the Foreman's; five and all at work
+Concordia,eye,Lamp,the Harrier's; it does the seeing for all three
+Cavastella,back,Shell,closed it may be stood upon
+Cavastella,mouth,Maw,the whole of the inside
+Cavastella,belly,Hollow,where four stars were to go
+Focus,belly,Fire,banked under turf and burning slow
+Focus,back,Mound,stacked cordwood sealed with earth
+Focus,head,Vent,smokes blue when the burn is going well
+Gorgo,head,Vipers,small and bronze; each has its own opinion
+Gorgo,eye,Gaze,do not meet it
+Gorgo,tail,Coils,she rears on them before she looks
+Feldspatha,back,Plates,four; they circle and on a blow they shut
+Feldspatha,belly,Core,shimmers blue; the part that is awake
+Feldspatha,eye,Schiller,a flash along the cleavage; it may be looking
+Revenantia,head,Skull,vacated; still in use
+Revenantia,arm,Grip,outlasted the hand's owner
+Revenantia,foot,Tread,heard on the stair after everyone is in bed
+Drakon,wing,Wing,the span is the first thing travellers get wrong
+Drakon,mouth,Breath,varies with the species; none of it is welcome
+Drakon,tail,Tail,arrives after the rest and settles what the rest began
+Gelatinosus,belly,Body,all of it; dinner may be watched in progress
+Gelatinosus,eye,Eye,a darker patch that turns to follow
+Gelatinosus,foot,Foot,the underside; it serves
+Golemata,head,Head,set on last and it shows
+Golemata,arm,Arm,heavier than the work requires
+Golemata,belly,Core,what was put in to make it go
+Homo,head,Head,holds opinions
+Homo,arm,Hand,the clever part; also the part that gets into things
+Homo,foot,Foot,two; an arrangement the species is still getting used to
+Exsulus,head,Brow,one long eyebrow doing the work of two
+Exsulus,arm,Arms,folded when idle
+Exsulus,mouth,Voice,a grunt; it covers most occasions
+Gnomus,head,Hat,red and pointed; not for sale except that it is
+Gnomus,mouth,Beard,combed daily; counts as clothing
+Gnomus,foot,Boot,small; leaves a track like a child's and walks like a landlord
+Campana,head,Crown,where it hangs from
+Campana,mouth,Lip,the rim; it speaks from there
+Campana,belly,Clapper,gone astray in the present specimen
+Cuprophagus,mouth,Incisors,green at the edge; they have been at the lightning rod
+Cuprophagus,belly,Gut,lined with verdigris
+Cuprophagus,foot,Claws,for digging under a fence post
+Psammonectes,mouth,Maw,open on arrival
+Psammonectes,back,Fin,the part of it seen first and often last
+Psammonectes,belly,Belly,pale; shown only when stranded
+Mensor,eye,Lens,counts what it sees
+Mensor,head,Mast,cut it and the report goes unsent
+Mensor,belly,Hull,riveted; still carries the Starwatch's mark
