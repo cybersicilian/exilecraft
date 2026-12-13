@@ -15360,3 +15360,20 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   a player's account and stay in the game.
 - **Standing between towns** (Legends' ties, which make a friendly town a likelier destination) does not reach the
   database yet: it counts every pair at 0.
+
+## Cyberspace as AE2's store and network view (#2375, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One tiny block is one stack of one kind.** A Cyberspace Store's goods stand on a floor in its owner's Cyberspace
+  as quarter-scale item displays: 64 of a thing is one tiny block, a store takes 63 kinds, and a kind holds 64
+  stacks. Proposal, not Ian's word: the numbers are his to change (`cyber/StoreLedger`).
+- **The goods are the owner's, not the cell's.** A store used in the hand becomes its holder's; what a network puts
+  in it is saved with the world under that player, so a lost or broken store loses nothing and a second store of
+  the same owner opens the same floor.
+- **Jack in with a Neural Jack in the Curios head slot** (a helmet slot where Curios is absent): sneak with an empty
+  hand on an ME terminal. Taking the jack off comes back to where you stood.
+- **The network is shown as light, never text**: a ring of its devices, a ring of its channels in use, a column of
+  its stored power, sparks when goods move.
+- **Both are Act 7 Engineering 46** at the engineering bench, made of Cyberspace's carbon and core on AE2's cell
+  housing, 16k component, wireless receivers and fluix cable.
+- **Left for Ian**: whether Spatial IO at Act 9 is replaced by moving a build into Cyberspace (needs the Cyberspace
+  mod's plot layout, not on this machine).
