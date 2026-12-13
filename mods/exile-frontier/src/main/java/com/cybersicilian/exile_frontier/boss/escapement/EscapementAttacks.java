@@ -71,7 +71,9 @@ final class EscapementAttacks {
         if (clock.busy() || !lunges.isEmpty()) return;
         LivingEntity target = clock.getTarget();
         if (target == null || !target.isAlive()) return;
-        if (--lockIn <= 0 && windLock(level)) {
+        if (clock.split().shelters(target)) return; // the Split Second: no blow at a mark in the stopped half
+        // Its own locks do not come while the second is split (Dissonant): one half of the dial is always stopped.
+        if (!clock.split().active() && --lockIn <= 0 && windLock(level)) {
             lockIn = switch (clock.phase()) { case 1 -> LOCK_EVERY; case 2 -> LOCK_EVERY_2; default -> LOCK_EVERY_3; };
             return;
         }

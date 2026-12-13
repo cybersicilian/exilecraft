@@ -1,12 +1,12 @@
 package com.hbm.ntm.missile;
 
 import com.hbm.ntm.HbmNtm;
+import com.hbm.ntm.Signal;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -119,8 +119,11 @@ public final class AbmBattery extends MissileMachine {
             if (level.isClientSide) return ItemInteractionResult.SUCCESS;
             if (stack.isEmpty()) {
                 if (player.isShiftKeyDown()) b.empty(player);
-                else player.displayClientMessage(Component.translatable(b.sees(level) ? "hbm.abm.status" : "hbm.abm.blind",
-                        b.items.get(0).getCount(), b.energy.getEnergyStored() / 1000), true);
+                // An empty hand reads it: blind (no radar in reach) is refused; watching, the lamps are how full its
+                // rack of interceptors is. No words: the pack shows no action-bar text.
+                else if (!b.sees(level)) Signal.no((ServerLevel) level, pos);
+                else Signal.gauge((ServerLevel) level, pos,
+                        b.items.get(0).getCount() / (double) Math.max(1, b.items.get(0).getMaxStackSize()));
                 return ItemInteractionResult.CONSUME;
             }
             return b.offer(player, stack) ? ItemInteractionResult.CONSUME : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

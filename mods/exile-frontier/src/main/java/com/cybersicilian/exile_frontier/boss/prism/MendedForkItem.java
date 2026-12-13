@@ -48,6 +48,10 @@ public class MendedForkItem extends Item {
         if (!(level instanceof ServerLevel server) || !(context.getPlayer() instanceof ServerPlayer player)) {
             return InteractionResult.SUCCESS;
         }
+        // An older world's Long Noon hall is the first, small one: it takes the Belfry's size before the fight (#3454).
+        if (com.cybersicilian.exile_frontier.reach.Reach.of(server).orElse(null) == com.cybersicilian.exile_frontier.reach.Reach.LONG_NOON) {
+            com.cybersicilian.exile_frontier.reach.LongNoonHall.ensure(server, pos.below());
+        }
         if (!TuningStoneBlock.ready(server.getBlockState(pos))
                 || !server.getEntitiesOfClass(PrismChoirEntity.class, new AABB(pos).inflate(ONE_NEAR)).isEmpty()) {
             // Resting after a reset, or a fork is lodged and the Choir is here already.
@@ -81,6 +85,34 @@ public class MendedForkItem extends Item {
         server.addFreshEntity(choir);
         choir.reveal(); // its reveal scene and theme, cut to its descend clip
         server.playSound(null, stone, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, 1.2F);
+        return choir;
+    }
+
+    /** How far {@code /exile boss prism_choir} looks for a tuning stone, across and up or down. */
+    static final int STONE_REACH = 24, STONE_RISE = 6;
+
+    /**
+     * The Choir for {@code /exile boss} (#3454): over the nearest ready tuning stone within {@link #STONE_REACH}
+     * blocks, as a lodged fork calls it (the stone is lodged, so a reset gives a fork back); with no stone near, over
+     * where the caller stands, the Belfry's mirrors rising round that spot on whatever floor is there.
+     */
+    public static @Nullable PrismChoirEntity callNear(ServerLevel server, ServerPlayer player) {
+        BlockPos from = player.blockPosition(), stone = null;
+        for (BlockPos p : BlockPos.betweenClosed(from.offset(-STONE_REACH, -STONE_RISE, -STONE_REACH),
+                from.offset(STONE_REACH, STONE_RISE, STONE_REACH))) {
+            if (TuningStoneBlock.ready(server.getBlockState(p)) && (stone == null || p.distSqr(from) < stone.distSqr(from))) {
+                stone = p.immutable();
+            }
+        }
+        if (stone != null) return call(server, player, stone);
+        PrismChoirEntity choir = FrontierRegistries.PRISM_CHOIR.get().create(server);
+        if (choir == null) return null;
+        choir.moveTo(from.getX() + 0.5, from.getY() + OVER, from.getZ() + 0.5, 0.0F, 0.0F);
+        choir.setTarget(player);
+        choir.setPersistenceRequired();
+        server.addFreshEntity(choir);
+        choir.reveal();
+        server.playSound(null, from, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, 1.2F);
         return choir;
     }
 

@@ -15,8 +15,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Archon's own registers (docs/bosses/22-archon.md § Drops, § Adds; #3223, #3112): the key he drops and his
- * Spent Iterations. His entity and its pattern stay in the Frontier's main registry, where slice 1 put them;
+ * The Archon's own registers (docs/bosses/22-archon.md § Drops, § Adds; #3223, #3112, #3454): the key and the
+ * Wakesteel he drops and his Spent Iterations. His entity and its pattern stay in the Frontier's main registry, where slice 1 put them;
  * {@code ExileFrontier} calls {@link #register}.
  */
 public final class ArchonRegistry {
@@ -25,6 +25,11 @@ public final class ArchonRegistry {
     /** The Archon's Key, one per world, on his first fall: used on a Wake Hall pod it sets the pods to the Recurrence. */
     public static final DeferredItem<ArchonKeyItem> ARCHON_KEY = ITEMS.registerItem("archon_key", ArchonKeyItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+
+    /** Wakesteel, the metal of the twelfth pod's shell: 6 on his first fall, 3 after. Exile Tinkers makes it a head
+     * material ({@code exile_tinkers:wakesteel}, the Put Back trait) (#3454). */
+    public static final DeferredItem<Item> WAKESTEEL_INGOT = ITEMS.registerSimpleItem("wakesteel_ingot",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
 
     static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ExileFrontier.MOD_ID);
 
@@ -52,5 +57,6 @@ public final class ArchonRegistry {
     private static void tab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(ARCHON_KEY.get());
+        event.accept(WAKESTEEL_INGOT.get());
     }
 }

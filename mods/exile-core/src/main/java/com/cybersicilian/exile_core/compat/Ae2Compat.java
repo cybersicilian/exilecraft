@@ -16,6 +16,9 @@ import net.neoforged.bus.api.IEventBus;
  *
  * <p>Wireless resupply (#543): a carried or worn wireless terminal in range refills empty ammo slots from its network
  * ({@code compat/ae2/WirelessResupply}).
+ *
+ * <p>Cyberspace (#2375): the Cyberspace store is a cell whose goods stand as tiny blocks in its owner's Cyberspace
+ * ({@code compat/ae2/CyberStores}, {@code CyberFloor}); a worn neural jack jacks in at a terminal ({@code CyberJack}).
  */
 final class Ae2Compat {
     private Ae2Compat() {}
@@ -24,5 +27,7 @@ final class Ae2Compat {
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
         com.cybersicilian.exile_core.compat.ae2.Ae2Beams.init(game);
         com.cybersicilian.exile_core.compat.ae2.WirelessResupply.init(game);
+        com.cybersicilian.exile_core.compat.ae2.CyberStores.init(game);
+        com.cybersicilian.exile_core.compat.ae2.CyberJack.init(game);
     }
 }

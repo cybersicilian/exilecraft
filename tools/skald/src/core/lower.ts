@@ -75,14 +75,14 @@ function lowerPackage(file: PackageFile): IrPackage {
     const endings = (q.choose?.roads ?? []).map((r) => {
       const eid = ir.endings.length;
       const epath = part(`${path}/${r.name}`, "endings", eid, r.line);
-      ir.endings.push({ id: eid, path: epath, name: r.name, tenors: r.tenors, steps: [], line: r.line });
+      ir.endings.push({ id: eid, path: epath, name: r.name, tenors: r.tenors, when: cond(r.when), steps: [], line: r.line });
       const ending = ir.endings[eid];
       if (ending !== undefined) ending.steps = steps(epath, r.steps);
       return eid;
     });
     if (q.lapse !== null) part(`${path}/lapse`, "quests", id, q.lapse.line);
     ir.quests.push({
-      id, path, name: q.name, on: q.on, tones: q.tones, tenors: q.tenors,
+      id, path, name: q.name, on: q.on, tones: q.tones, tenors: q.tenors, variantOf: q.variantOf,
       cast: q.cast.map(({ name, source, optional }) => ({ name, source, optional })),
       beats, endings, lapseDays: q.lapse?.days ?? null, flow: flowOf(beats, endings), line: q.line,
     });

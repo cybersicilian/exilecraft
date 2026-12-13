@@ -59,7 +59,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * ring and catch ({@link GreatDial}), the two transitions as scenes (the Stopped Moment at 65%, the mainspring's snap
  * at 30%: each a lock in which nothing reaches it), the Winders ({@link EscapementWinders}), the mounted third phase
  * with its hands ({@link EscapementHands}) and the Striking Hour at 15% ({@link EscapementHour}), and Hollow's mark on
- * whoever banked the most. Dissonant's Split Second is not built.
+ * whoever banked the most.
+ *
+ * <p>The leftovers (#3453, not compiled): Dissonant's fourth phase, the Split Second at 12% ({@link EscapementSplit});
+ * the placed-block rule at a lock's start ({@link EscapementPlaced}); and its summon, the Winding Key wound in the
+ * dial's keyhole ({@link WindingKeyItem}, {@link DialKeyholeBlock}).
  */
 public class EscapementEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/escapement";
@@ -113,6 +117,8 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
     private final EscapementHands hands = new EscapementHands(this);
     private final EscapementHour hour = new EscapementHour(this);
     private final EscapementWinders winders = new EscapementWinders(this);
+    private final EscapementSplit split = new EscapementSplit(this);
+    private final EscapementPlaced.Note placed = new EscapementPlaced.Note();
     /** What each player banked in this lock; who banked the most in the last one (Hollow's mark, the Stopped Moment). */
     private final Map<UUID, Float> bankBy = new HashMap<>();
     private @Nullable UUID lastTop;
@@ -223,6 +229,16 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         return scene;
     }
 
+    /** Dissonant's Split Second: one half of the dial stopped, the other running. */
+    EscapementSplit split() {
+        return split;
+    }
+
+    /** What players have placed on its dial since it was wound: all of it breaks when a lock starts. */
+    EscapementPlaced.Note placed() {
+        return placed;
+    }
+
     /** Client: whether tooth {@code i} is still on its wheel. */
     public boolean hasTooth(int i) {
         return (entityData.get(TEETH) & (1 << i)) != 0;
@@ -330,6 +346,7 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         bankBy.clear();
         entityData.set(LOCK, (byte) (moving ? 2 : 1));
         if (level() instanceof ServerLevel server) {
+            placed.breakAll(server); // the stopped moment holds only the clock's own parts
             TimeStop.stop(server, this, home(), LEASH + 2.0, ticks, EscapementRig.fx(EscapementRig.P_TRACE));
         }
         boolean marks = scene == STOPPED_MOMENT || Resonance.hollow(level().getServer());
@@ -429,8 +446,10 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         setPieces.tickFall(level);
         hour.tickCascade(level);
         dial.tick(level, this);
-        hands.tick(level, mounted() && locked == 0);
+        hands.tick(level, mounted() && locked == 0 && !split.active());
         winders.tick(level);
+        split.resume(level);
+        split.tick(level);
         markTop(level);
         if (mounted() && scene != SNAP) pin();
         if (locked > 0) {
@@ -493,6 +512,9 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= STRIKING_AT) setPhase(2);
         else if (phase() < 3 && share <= OVERWOUND_AT) setPhase(3);
+        // Dissonant: the Split Second, once the Striking Hour has been (it comes at 15%, this at 12%).
+        else if (phase() == 3 && mounted() && struckHour && share <= EscapementSplit.AT
+                && Resonance.dissonant(level().getServer())) setPhase(4);
     }
 
     /**
@@ -510,6 +532,16 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level)) return;
         dropBlows();
         attacks.cancel();
+        if (to == 4) { // Dissonant: its wheel comes away and turns the other way, and the second splits
+            act(Act.SPLIT_SECOND);
+            EscapementRig.sound(level, position(), EscapementRig.S_TOOTH_WHIR, 4.0F, 0.7F);
+            windup(EscapementSplit.TELL, null, () -> {
+                act(Act.LOCK_CLUNK);
+                EscapementRig.sound(level, position(), EscapementRig.S_LOCK, 4.0F, 0.8F);
+                split.begin(level);
+            });
+            return;
+        }
         if (to == 2) {
             act(Act.LOCK_WINDUP);
             windup(EscapementRig.LOCK_TELL, null, () -> {
@@ -595,6 +627,8 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         setPieces.clear();
         hour.clear();
         dial.clear();
+        split.clear();
+        placed.clear();
         scene = NO_SCENE;
         setDial(TURNING, false);
         if (level() instanceof ServerLevel server) {
@@ -643,6 +677,8 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         tag.putBoolean("StruckHour", struckHour);
         dial.save(tag);
         hands.save(tag);
+        split.save(tag);
+        placed.save(tag);
     }
 
     @Override
@@ -655,6 +691,8 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         struckHour = tag.getBoolean("StruckHour");
         dial.load(tag);
         hands.load(tag);
+        split.load(tag);
+        placed.load(tag);
         // A save from before the dial was built, or one cut short mid-scene: the phase says what the dial has done.
         if (phase() == 2) setDial(TURNING, true);
         if (phase() >= 3) {

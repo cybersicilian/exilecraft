@@ -87,6 +87,10 @@
     {
       "id": "exile_tinkers:chiavellite",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:wakesteel",
+      "required": false
     }
   ]
 }

@@ -103,6 +103,10 @@ public final class BossCallTable {
                     t.setCentre(at);
                     t.setPersistenceRequired();
                 })));
+        // The Prism Choir comes down over the nearest tuning stone, as a lodged fork calls it, or over the caller (#3454).
+        add(FrontierRegistries.PRISM_CHOIR, "prism_choir", "the Prism Choir", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.prism.MendedForkItem.callNear(level, p)));
         // Anu rises through the floor ahead of the caller until the Weighing Hall's summon lands (#3099).
         add(FrontierRegistries.ANU, "anu", "Anu", Set.of(), null, AnuEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.ANU, 12.0, (a, at) -> {

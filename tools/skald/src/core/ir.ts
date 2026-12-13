@@ -43,6 +43,8 @@ export interface IrEnding {
   path: string;
   name: string;
   tenors: string[];
+  /** A row of the conditions table: the road is offered only where it is yes. Null: always offered. */
+  when: number | null;
   steps: number[];
   line: number;
 }
@@ -60,6 +62,8 @@ export interface IrQuest {
   on: string[];
   tones: string[];
   tenors: string[];
+  /** The quest this one says it is a `variant of`, or null (V10). */
+  variantOf: string | null;
   cast: IrRole[];
   beats: number[];
   endings: number[];
@@ -112,3 +116,20 @@ export interface IrPatch {
 }
 
 export type IrFile = IrPackage | IrPatch;
+
+/** A cue's words by what they are. A letter names who writes it before who reads it; every other cue names one. */
+export interface CueParts {
+  kind: string;
+  from: string | null;
+  to: string;
+  key: string;
+  roles: string[];
+  /** Where `to` and `key` sit in the step's arguments, for patches. */
+  at: { to: number; key: number };
+}
+
+export function cueParts(args: readonly string[]): CueParts {
+  const kind = args[0] ?? "";
+  const o = kind === "letter" ? 1 : 0;
+  return { kind, from: o === 1 ? (args[1] ?? "") : null, to: args[1 + o] ?? "", key: args[2 + o] ?? "", roles: args.slice(3 + o), at: { to: 1 + o, key: 2 + o } };
+}

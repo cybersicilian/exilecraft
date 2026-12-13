@@ -110,6 +110,110 @@
           }
         }
       ]
+    },
+    {
+      "name": "wakesteel_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/archon"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:wakesteel_ingot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wakesteel_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/archon"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:wakesteel_ingot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rewake_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/archon"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:rewake\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rewake_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/archon"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:rewake\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

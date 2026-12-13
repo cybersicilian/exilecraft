@@ -19,20 +19,21 @@
   "roleSources": [
     "lead.patron", "lead.prize", "lead.place", "lead.home", "lead.site", "lead.rival", "lead.beast",
     "lead.claim", "lead.town", "lead.figure", "lead.house", "delve.site", "delve.story",
-    "delve.scar.event", "delve.risen", "delve.hoard.lost", "dead.house.living"
+    "delve.scar.event", "delve.risen", "delve.hoard.lost", "dead.house.living", "heirloom.rest"
   ],
   "verbs": [
     { "name": "reach", "approach": "SEEK", "target": "LAND" },
     { "name": "talk", "approach": "WORD", "target": "LIVING" },
     { "name": "recover", "approach": "SEEK", "target": "ARTIFACT" },
-    { "name": "deliver", "approach": "WORD", "target": "LIVING" },
+    { "name": "deliver", "approach": "WORD", "target": "LIVING", "carry": "required" },
     { "name": "defend", "approach": "FORCE", "target": "TOWN" },
-    { "name": "escort", "approach": "FORCE", "target": "TOWN" },
+    { "name": "escort", "approach": "FORCE", "target": "TOWN", "carry": "required" },
     { "name": "slay", "approach": "FORCE", "target": "LIVING" },
     { "name": "find", "approach": "SEEK", "target": "LIVING" },
     { "name": "read", "approach": "SEEK", "target": "LAND" },
-    { "name": "take", "approach": "STEALTH", "target": "ARTIFACT_OR_PROOF" }
+    { "name": "take", "approach": "STEALTH", "target": "ARTIFACT_OR_PROOF", "carry": "optional" }
   ],
+  "carries": ["HEIRLOOM", "PERSON", "PETITION", "ENVOY_OFFER", "WEREGILD", "RELIEF", "LEVY", "PROOF", "WARNING"],
   "cues": [
     { "name": "letter", "doc": "A sealed letter delivered to its reader." },
     { "name": "talk", "doc": "A line the named speaker says when spoken to." },
@@ -80,6 +81,7 @@
     { "name": "town.walls", "subjects": ["town"], "answer": "number", "source": "TownView.walls", "doc": "The town's walls, 0 to 3." },
     { "name": "town.stock_days", "subjects": ["town"], "answer": "number", "source": "TownView.stockDays", "doc": "Days of food in store." },
     { "name": "town.player", "subjects": ["town"], "answer": "yesno", "source": "TownView.player", "doc": "Yes for a town a player founded." },
-    { "name": "town.near_players", "subjects": ["town"], "answer": "yesno", "source": "TownView.nearPlayers", "doc": "Yes while players are near enough to see it." }
+    { "name": "town.near_players", "subjects": ["town"], "answer": "yesno", "source": "TownView.nearPlayers", "doc": "Yes while players are near enough to see it." },
+    { "name": "same.land", "subjects": ["role", "role"], "answer": "yesno", "doc": "Yes when both roles are cast and lie in one land; no when either is not cast or they lie apart (Arcs.recovery's skip of a second journey)." }
   ]
 }

@@ -523,6 +523,26 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }
         if (level() instanceof ServerLevel server) watch.tick(server);
+        if (tickCount % 200 == 37 && level() instanceof ServerLevel server) followLedger(server);
+    }
+
+    /**
+     * A body whose ledger says they live in another town sets out for it (#2324): the economy's database moved them at
+     * its dawn, while nobody was near. Only for a town whose day the database runs, in this dimension; someone bound,
+     * keeping a post or already on the way stays as they are.
+     */
+    private void followLedger(ServerLevel server) {
+        if (bound || keepsPost || isMigrating() || home == null) return;
+        SettlementData data = SettlementData.get(server.getServer());
+        for (SettlementData.Town town : data.towns()) {
+            if (town.settlement.person(getUUID()).isEmpty()) continue;
+            if (com.cybersicilian.exile_commons.town.Settlement.DAY_RUN.test(town.settlement)
+                    && server.dimension().location().toString().equals(town.dimension)
+                    && !town.contains(server, home) && !town.contains(server, blockPosition())) {
+                migrateTo(town.settlement.id);
+            }
+            return;
+        }
     }
 
     @Override public boolean removeWhenFarAway(double distance) { return false; }

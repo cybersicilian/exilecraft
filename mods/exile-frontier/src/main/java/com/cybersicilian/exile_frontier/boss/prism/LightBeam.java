@@ -14,7 +14,8 @@ import org.jetbrains.annotations.Nullable;
  * The beam rules of the Prism (docs/bosses/19-prism-choir.md, "Beam rules"), as a pure trace over the level: a 1-block
  * ray from its source toward a point; a pane met front-on sends it along the pane's facing (Prism mirrors aim, they
  * don't bounce), at the pane's centre height; a pane's back, a pedestal, a shard or any solid block stops it; it
- * reflects {@link #MOST_REFLECTIONS} times at most; it stops at the first player it meets. A reflection by a pane that
+ * reflects {@link #MOST_REFLECTIONS} times at most; it stops at the first player it meets (a player in Adrenaline's
+ * burst roll is passed through, #3454). A reflection by a pane that
  * faces the beam's source sends it back into the source: <b>returned</b>.
  *
  * <p>No state: the Choir traces every tick it holds a beam, and to draw a mirror's path through a tell.
@@ -109,7 +110,9 @@ public final class LightBeam {
 
     /** Whether a beam leaving {@code centre} along {@code face} runs back into {@code home}. */
     static boolean backInto(Vec3 centre, Vec3 face, Vec3 home) {
-        Vec3 to = flat(home.subtract(centre));
+        // In blocks, not as a direction: the slack is a distance off the reflected line (#3454: it was measured on a
+        // unit vector, so any pane turned less than a quarter off home returned the beam).
+        Vec3 to = new Vec3(home.x - centre.x, 0.0, home.z - centre.z);
         double along = to.dot(face);
         if (along <= 0.0) return false;
         Vec3 off = to.subtract(face.scale(along));
@@ -123,8 +126,9 @@ public final class LightBeam {
 
     private static @Nullable Player playerAt(Level level, Vec3 p) {
         AABB box = new AABB(p, p).inflate(0.5);
+        // A player in Adrenaline's burst roll is not there for the light: the beam passes through them (#3454).
         for (Player player : level.getEntitiesOfClass(Player.class, box, pl -> !pl.isSpectator() && !pl.isCreative()
-                && pl.isAlive())) {
+                && pl.isAlive() && !com.cybersicilian.exile_core.adrenaline.Adrenaline.bursting(pl))) {
             return player;
         }
         return null;

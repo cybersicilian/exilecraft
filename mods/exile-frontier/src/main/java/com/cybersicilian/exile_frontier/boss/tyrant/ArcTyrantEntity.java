@@ -59,8 +59,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * breaker stands with their switches and lamps, the Ring Main's live spokes, Live Water), so it is earthed by a thrown
  * breaker and picks only live spires; Backfeed when none is left, the Forked Leader, a crown segment lost to each
  * phase-three earthing ({@link TyrantAttacks}); the Ring Main's closing at 70% and the Crown Charge with its Trips, the
- * Grand Earthing and the Crown Discharge ({@link TyrantCrown}). Still to come: wiring stands in pairs, Dissonant and
- * Hollow, the Grounding band.
+ * Grand Earthing and the Crown Discharge ({@link TyrantCrown}).
+ *
+ * <p>The leftovers (#3453, not compiled): the wheel's pools, causeways and parapet, and stands wired in pairs with
+ * Fulgurium wire ({@link TyrantWheel}, {@link FulguriumWireBlock}); the black sky of the Crown Charge
+ * ({@link TyrantSky}, {@link #dark}); the Grounding band (Exile Core's {@code Grounding}, worn as Exile Tinkers'
+ * modifier), which halves Live Water and keeps its wearer out of Charged Air; Dissonant's third fork, fourth Trip and
+ * Ground Fault at 12% ({@link TyrantFault}); Hollow's hunted lineman ({@link #linemanEarthed}) and sealed parapet.
  */
 public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/arc_tyrant";
@@ -75,6 +80,8 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     static final float EARTHED_TAKES = 1.5F;
     /** Ticks a hit counts toward who it hunts. */
     static final int HUNT_MEMORY = 200;
+    /** Hollow: ticks the player who threw the breaker that earthed it is hunted, over the damage rule. */
+    static final int LINEMAN_HUNT = 400;
 
     /** Its blows, each its own damage type ({@code exile_frontier:arc_tyrant_<name>}), for the death message. */
     enum Blow {
@@ -91,11 +98,19 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     private static final EntityDataAccessor<Byte> SPIN =
             SynchedEntityData.defineId(ArcTyrantEntity.class, EntityDataSerializers.BYTE);
 
+    /** The Crown Charge runs: the sky is black on every client near it. */
+    private static final EntityDataAccessor<Boolean> DARK =
+            SynchedEntityData.defineId(ArcTyrantEntity.class, EntityDataSerializers.BOOLEAN);
+
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final TyrantAttacks attacks = new TyrantAttacks(this);
     private final TyrantWheel wheel = new TyrantWheel(this);
     private final TyrantCrown crown = new TyrantCrown(this);
+    private final TyrantFault fault = new TyrantFault(this);
+    /** Hollow: the lineman it hunts, and the game time it stops. */
+    private @Nullable UUID lineman;
+    private long linemanUntil;
     /** Game time the Ring Main's closing ends: until then nothing hurts it. */
     private long closingUntil;
     /** Damage each player dealt it lately, with when: the most of it is hunted. */
@@ -140,6 +155,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         super.defineSynchedData(builder);
         builder.define(STATE, (byte) 0);
         builder.define(SPIN, TyrantRig.SPIN_REST);
+        builder.define(DARK, false);
     }
 
     // ---- what its parts ask ----
@@ -156,6 +172,37 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     /** Client: the crown's turn (degrees) at {@code partial} of this tick. */
     public float crownTurn(float partial) {
         return Mth.lerp(partial, crownTurnO, crownTurn);
+    }
+
+    /** The Crown Charge runs: the sky is black (client: {@code TyrantSkyClient}). */
+    public boolean dark() {
+        return entityData.get(DARK);
+    }
+
+    void setDark(boolean dark) {
+        entityData.set(DARK, dark);
+    }
+
+    TyrantFault fault() {
+        return fault;
+    }
+
+    /** Whether the player who threw an earthing breaker is hunted for it: Hollow only. */
+    static boolean huntsLineman(boolean hollow, @Nullable UUID thrower) {
+        return hollow && thrower != null;
+    }
+
+    /**
+     * It was earthed at spire {@code at}. In Hollow the player who threw that breaker is the hunted for the next
+     * {@link #LINEMAN_HUNT} ticks, over the damage rule: its next jump and lash come their way.
+     */
+    void linemanEarthed(ServerLevel level, int at) {
+        UUID by = wheel.thrower(at);
+        if (!huntsLineman(Resonance.hollow(level.getServer()), by)) return;
+        lineman = by;
+        linemanUntil = level.getGameTime() + LINEMAN_HUNT;
+        Player p = level.getPlayerByUUID(by);
+        if (p != null) TyrantRig.sound(level, p.position(), TyrantRig.S_HUNTED, 2.0F, 0.7F);
     }
 
     void setState(int state) {
@@ -191,10 +238,15 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
      * thrown (it only picks live spires as a leader starts). -1 when every other spire is grounded: Backfeed.
      */
     int liveSpireNear(Vec3 at, int except) {
+        return liveSpireNear(at, except, -1);
+    }
+
+    /** The same, never {@code except} nor {@code alsoExcept}: Dissonant's third fork. */
+    int liveSpireNear(Vec3 at, int except, int alsoExcept) {
         int best = -1;
         double bestD = Double.MAX_VALUE;
         for (int i = 0; i < SPIRES; i++) {
-            if (i == spire || i == except || wheel.grounded(i)) continue;
+            if (i == spire || i == except || i == alsoExcept || wheel.grounded(i)) continue;
             double d = foot(i).distanceToSqr(at.x, foot(i).y, at.z);
             if (d < bestD) {
                 bestD = d;
@@ -261,6 +313,10 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     /** Who it hunts: the player who dealt it the most in the last {@link #HUNT_MEMORY} ticks, else its target. */
     @Nullable Player hunted() {
         long now = level().getGameTime();
+        if (lineman != null) { // Hollow: the lineman who earthed it, over the damage rule
+            if (now >= linemanUntil) lineman = null;
+            else for (Player p : players(PRESENT)) if (p.getUUID().equals(lineman)) return p;
+        }
         Player best = null;
         float most = 0.0F;
         for (Player p : players(PRESENT)) {
@@ -328,7 +384,13 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
     public boolean hurt(DamageSource source, float amount) {
         if ((riding() || level().getGameTime() < closingUntil)
                 && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (fault.running() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         float taken = !earthed() ? amount : amount * (crown.grand() ? TyrantCrown.GRAND_TAKES : EARTHED_TAKES);
+        // the Ground Fault ends on its third earthing and nothing sooner: it keeps its last point of health till then
+        if (fault.spared() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            taken = Math.min(taken, getHealth() - 1.0F);
+            if (taken <= 0.0F) return false;
+        }
         boolean hit = super.hurt(source, taken);
         if (hit && !level().isClientSide && source.getEntity() instanceof Player p) {
             float[] d = dealt.computeIfAbsent(p.getUUID(), k -> new float[2]);
@@ -349,9 +411,10 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         if (resetIfEmpty()) return;
         if (!wheel.raised() && !players(PRESENT).isEmpty()) wheel.raise(level);
         wheel.tick(level);
-        if (!windingUp() && !earthed() && !riding() && !crown.active()) phases();
+        if (!windingUp() && !earthed() && !riding() && !crown.active() && !fault.active()) phases();
         setDeltaMovement(Vec3.ZERO);
         crown.tick(level);
+        fault.tick(level);
         attacks.tick(level);
     }
 
@@ -359,6 +422,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= RING_MAIN_AT) setPhase(2);
         else if (phase() < 3 && share <= CROWN_AT) setPhase(3);
+        else if (phase() == 3 && share <= TyrantFault.AT && Resonance.dissonant(getServer())) setPhase(4); // the Ground Fault
     }
 
     /** Ticks the Ring Main takes to close at 70%, when nothing hurts it. */
@@ -373,6 +437,11 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level)) return;
         dropBlows();
         attacks.cancel();
+        if (to >= 4) {
+            crown.cancel(level);
+            fault.begin(level);
+            return;
+        }
         if (to >= 3) {
             crown.start(level);
             return;
@@ -401,6 +470,8 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
             dropBlows();
             attacks.cancel();
             crown.cancel(level);
+            fault.cancel();
+            lineman = null;
             wheel.clear(level);
             attacks.rideHome();
         }
@@ -482,6 +553,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         tag.putInt("Spire", spire);
         wheel.save(tag);
         crown.save(tag);
+        fault.save(tag);
     }
 
     @Override
@@ -491,6 +563,7 @@ public class ArcTyrantEntity extends PartedBoss implements GeoEntity {
         spire = tag.getInt("Spire");
         wheel.load(tag);
         crown.load(tag);
+        fault.load(tag);
     }
 
     @Override

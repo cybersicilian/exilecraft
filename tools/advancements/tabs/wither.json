@@ -51,6 +51,37 @@
       ],
       "required": false
     },
+    "tithe_court": {
+      "pillar": "explore",
+      "after": [
+        "heart_of_the_deep"
+      ],
+      "frame": "goal",
+      "icon": "minecraft:nether_bricks",
+      "title": "The Tithe Court",
+      "description": "Some Nether fortresses carry a round court on a bridge junction, floored in tithe brick, with a steel-rimmed dais at its centre. The Wither can be called nowhere else.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "exile_frontier:tithe_court"
+                  }
+                }
+              }
+            ]
+          },
+          "say": "Find a Tithe Court"
+        }
+      ],
+      "required": false
+    },
     "three_skulls": {
       "pillar": "fight",
       "after": [
@@ -377,7 +408,7 @@
       "frame": "challenge",
       "icon": "minecraft:wither_skeleton_skull",
       "title": "The Wither",
-      "description": "Set 4 soul sand in a T and the 3 skulls on top to call the Wither. It breaks stone and withers what it hits. Kill it.",
+      "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",
       "criteria": [
         {
           "kind": "kill",
@@ -388,6 +419,7 @@
       "after": [
         "heart_of_the_deep",
         "otherside",
+        "tithe_court",
         "three_skulls",
         "certus",
         "fluix",
@@ -439,6 +471,31 @@
           "kind": "have",
           "match": "ae2:item_storage_cell_1k",
           "say": "A 1k storage cell"
+        }
+      ]
+    },
+    "jack_in": {
+      "pillar": "store",
+      "parent": "drive",
+      "required": false,
+      "exists": [
+        "exile_core:cyberspace_store",
+        "cyberspace:quantum_core"
+      ],
+      "frame": "goal",
+      "icon": "exile_core:neural_jack",
+      "title": "Jack In",
+      "description": "A Cyberspace Store in a drive keeps its goods as tiny blocks on a floor in your own Cyberspace. Wear a Neural Jack and sneak on a terminal with an empty hand to walk among them; take the jack off to come back.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:cyberspace_store",
+          "say": "A Cyberspace Store"
+        },
+        {
+          "kind": "have",
+          "match": "exile_core:neural_jack",
+          "say": "A Neural Jack"
         }
       ]
     },
@@ -620,6 +677,23 @@
           "trigger": "exile_core:room",
           "match": "clean_room",
           "say": "Make a clean room"
+        }
+      ]
+    },
+    "smog_night": {
+      "pillar": "fight",
+      "parent": "wither_falls",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:coal",
+      "title": "Smog Night",
+      "description": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:smog_night",
+          "say": "Survive Smog Night"
         }
       ]
     },
@@ -991,25 +1065,20 @@
       "parent": "route_castle"
     },
     "route_court": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:nether_bricks",
       "title": "Find the Tithe Court",
       "frame": "task",
-      "description": "Core step 23 of 25, not in the pack yet: Tithe Court (#2293).",
+      "description": "Core step 23 of 25. Any one way does it: The Tithe Court (The Wither).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:wither/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:wither/tithe_court",
+          "say": "Any way: The Tithe Court"
         }
       ],
-      "exists": [
-        "exile_core:route_7_court_pending"
-      ],
-      "after": [
-        "route_otherside"
-      ]
+      "parent": "route_otherside"
     },
     "route_skulls": {
       "pillar": "fight",
@@ -1025,9 +1094,7 @@
           "say": "Any way: Three Skulls"
         }
       ],
-      "after": [
-        "route_court"
-      ]
+      "parent": "route_court"
     },
     "route_wither": {
       "pillar": "fight",
@@ -1044,23 +1111,6 @@
         }
       ],
       "parent": "route_skulls"
-    },
-    "smog_night": {
-      "pillar": "fight",
-      "parent": "wither_falls",
-      "frame": "challenge",
-      "required": false,
-      "icon": "minecraft:coal",
-      "title": "Smog Night",
-      "description": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:event_survived",
-          "match": "exile_legends:smog_night",
-          "say": "Survive Smog Night"
-        }
-      ]
     }
   }
 }

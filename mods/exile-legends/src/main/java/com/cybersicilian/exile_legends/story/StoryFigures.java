@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.story;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
@@ -13,6 +14,7 @@ import com.cybersicilian.exile.rules.story.Questline;
 import com.cybersicilian.exile.rules.story.Ref;
 import com.cybersicilian.exile.rules.story.Role;
 import com.cybersicilian.exile.rules.story.StoryWorld;
+import com.cybersicilian.exile.rules.story.Tutelage;
 import com.cybersicilian.exile.rules.story.Variety;
 import com.cybersicilian.exile.rules.story.Verb;
 import com.cybersicilian.exile_core.ask.Asks;
@@ -20,12 +22,19 @@ import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.ledger.LedgerNotes;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.delve.DelveGoods;
 import com.cybersicilian.exile_legends.realm.RealmStory;
 import com.cybersicilian.exile_legends.roads.TravelerEntity;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -48,7 +57,8 @@ import net.minecraft.world.item.Items;
  * charge stands at their court while a player is near, as a walker in a noble's or a courtier's clothes
  * ({@link StoryActors}). Speaking to one does what the open objective asks of them (a word, a thing handed over, an
  * heirloom yielded or lifted, a charge who sets out beside the party); a patron with something to ask offers it; and
- * anyone else greets the player as their ties, their standing and the name their deeds earned them have it (#1716).
+ * anyone else greets the player as their ties, their standing and the name their deeds earned them have it (#1716),
+ * or, stooped to, teaches them their craft or is taught it (the mentor's and the apprentice's tie).
  * A figure a player kills is dead in the ledger from the next season.
  */
 public final class StoryFigures {
@@ -247,7 +257,62 @@ public final class StoryFigures {
             Undertakings.take(by, q.id());
             return;
         }
+        if (by.isShiftKeyDown() && lesson(server, w, data, body, id, by)) return;
         greet(server, w, data, body, id, by);
+    }
+
+    /** Who has had a lesson with which figure today: character, then figure, to the day. In memory; a restart forgives it. */
+    private static final Map<UUID, Map<Integer, Long>> TAUGHT = new HashMap<>();
+
+    /**
+     * A trade taught (#1716 step 6, #3456): stooping to a figure who asks nothing is asking for a lesson in their craft.
+     * The better of the two teaches ({@link Tutelage}): the figure for a town lesson's price, paid into the treasury
+     * of the town at their court; the character for nothing. One lesson a figure a day. The first between two with no
+     * tie makes the figure the character's mentor, or their apprentice. False when there is no lesson to have, so the
+     * figure greets them instead.
+     */
+    private static boolean lesson(MinecraftServer server, StoryWorld w, StoryData data, TravelerEntity body, PersonId id,
+                                  ServerPlayer by) {
+        Optional<Person> figure = w.person(id).filter(Person::alive);
+        if (figure.isEmpty()) return false;
+        UUID me = Characters.id(by);
+        Optional<Skill> skill = Skill.byId(Tutelage.craft(figure.get()));
+        if (skill.isEmpty()) return false;
+        Tutelage.Offer offer = Tutelage.offer(figure.get(), w.turn(), ExileSkills.level(by, skill.get()),
+                Bonds.with(data.sheet(me).ties(), id), Market.priceLevel());
+        if (offer.way() == Tutelage.Way.NEITHER) return false;
+        long day = WorldCalendar.today(server);
+        Component craft = Component.translatable("exile_core.skill." + skill.get().id());
+        if (TAUGHT.getOrDefault(me, Map.of()).getOrDefault(id.v(), Long.MIN_VALUE) >= day) {
+            Cue.say(body, Component.translatable(StoryText.BASE + "say.lesson.tomorrow", Characters.name(by)));
+            return true;
+        }
+        if (offer.way() == Tutelage.Way.FIGURE_TEACHES) {
+            long price = offer.lesson().price();
+            if (!Purse.pay(by, price)) {
+                Cue.no(by, body, Why.EMPTY);
+                Cue.say(body, Component.translatable(StoryText.BASE + "say.lesson.short", craft));
+                return true;
+            }
+            // The coin stays in the world: the court's town banks it. A court with no town standing keeps none.
+            w.houseOf(id).flatMap(h -> StoryPlaces.town(server, w.home(h))).ifPresent(t -> {
+                t.settlement.market.addTreasury(price);
+                SettlementData.get(server).setDirty();
+            });
+            ExileXp.award(by, skill.get(), offer.lesson().xp());
+            Cue.say(body, Component.translatable(StoryText.BASE + "say.lesson.teach", Characters.name(by), craft));
+        } else {
+            Cue.say(body, Component.translatable(StoryText.BASE + "say.lesson.learn", Characters.name(by), craft));
+        }
+        TAUGHT.computeIfAbsent(me, k -> new HashMap<>()).put(id.v(), day);
+        data.sheet(me, sheet -> {
+            List<Bond> ties = Tutelage.after(me, sheet.ties(), id, offer.way(), offer.skill(), w.turn());
+            if (ties == sheet.ties()) return sheet;
+            LedgerNotes.add(server, me, StoryText.BASE + "note." + (offer.way() == Tutelage.Way.FIGURE_TEACHES
+                    ? "mentor" : "apprentice"), List.of(StoryText.named(server, Ref.of(id)), craft));
+            return sheet.ties(ties);
+        });
+        return true;
     }
 
     /** How a figure greets someone they ask nothing of: by their tie, the name the player's deeds earned, their standing. */

@@ -80,14 +80,15 @@ public final class SkaldIr {
     }
 
     /** A road out of the choice. */
-    public record EndingRow(int id, String path, String name, List<String> tenors, List<Integer> steps, int line) {
+    public record EndingRow(int id, String path, String name, List<String> tenors, Optional<Integer> when,
+                            List<Integer> steps, int line) {
     }
 
     public record Role(String name, String source, boolean optional) {
     }
 
     public record Quest(int id, String path, String name, List<String> on, List<String> tones, List<String> tenors,
-                        List<Role> cast, List<Integer> beats, List<Integer> endings, Optional<Integer> lapseDays,
+                        Optional<String> variantOf, List<Role> cast, List<Integer> beats, List<Integer> endings, Optional<Integer> lapseDays,
                         Flow flow, int line) {
     }
 

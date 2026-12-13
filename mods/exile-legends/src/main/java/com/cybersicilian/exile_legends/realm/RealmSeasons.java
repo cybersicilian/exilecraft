@@ -171,6 +171,7 @@ final class RealmSeasons {
         RealmBeastRaids.onSeason(server, s.turn());   // on-screen beast raids on player-near towns (#1694)
         RealmLetters.onSeason(server, s);   // signed plot warnings & forged-claim letters (#2310)
         RealmStory.season(server, s);   // the story's ledger takes the season in, and the director's pass runs (#1660, #3135)
+        com.cybersicilian.exile_legends.story.SkaldPlay.onSeason(server, s.turn());   // Skald's `season.turn` triggers (#1722)
         ExileLegends.LOG.info("A season of the realms turned ({}): {} events, {} told, {} hamlets to raise", s.turn(),
                 s.events().size(), lines.size(), data.hamlets().size());
     }

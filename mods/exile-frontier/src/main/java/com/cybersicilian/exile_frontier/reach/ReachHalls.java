@@ -26,6 +26,8 @@ public final class ReachHalls {
         level.getChunk(cx >> 4, cz >> 4);
         int gy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz) - 1;
         BlockPos center = new BlockPos(cx, Math.max(60, gy), cz);
+        // The Long Noon's hall is the Glass Belfry: larger, its seat past the rim, and rebuilt once over the first (#3454).
+        if (reach == Reach.LONG_NOON) return LongNoonHall.ensure(level, center);
 
         FoundryData data = FoundryData.get(level.getServer());
         String flag = "reach/" + reach.id + "/hall_built";
@@ -66,8 +68,9 @@ public final class ReachHalls {
                 level.setBlock(center.offset(dx, 0, dz), ReachRegistry.TENSIUM_ORE.get().defaultBlockState(), flags);
             }
         }
-        level.setBlock(center.offset(0, 1, 0), Blocks.CHISELED_COPPER.defaultBlockState(), flags);
-        level.setBlock(center.offset(0, 2, 0), Blocks.GOLD_BLOCK.defaultBlockState(), flags);
+        // The arbor's keyhole: the Winding Key is wound in it and the Escapement climbs out where it stands (#3453).
+        level.setBlock(center.offset(0, 1, 0),
+                com.cybersicilian.exile_frontier.boss.escapement.EscapementRegistry.DIAL_KEYHOLE.get().defaultBlockState(), flags);
 
         // Eight pendulum pillars around the perimeter
         int[][] pillars = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};
@@ -149,59 +152,12 @@ public final class ReachHalls {
     }
 
     /**
-     * Builds the Prism Choir's Keeper Hall in the Long Noon (#3300): a 25x25 quartz and calcite mirror court ringed
-     * by eight glass-and-end-rod reflector columns, a central Prismium Ore choir dais with the tuning stone, and a shaded north alcove
-     * seating the Lens-grinder.
+     * Builds the Prism Choir's Keeper Hall in the Long Noon (#3300), at the Glass Belfry's size (#3454): a round floor
+     * of radius 24 with the tuning stone on its Prismium dais, eight reflector columns and a glass lattice at the rim,
+     * and the Lens-grinder's alcove north of it. See {@link LongNoonHall}.
      */
     public static void buildLongNoonHall(ServerLevel level, BlockPos center) {
-        int flags = Block.UPDATE_CLIENTS;
-        for (int dx = -12; dx <= 12; dx++) {
-            for (int dz = -12; dz <= 12; dz++) {
-                boolean rim = Math.abs(dx) == 12 || Math.abs(dz) == 12;
-                boolean innerRing = Math.abs(dx) <= 3 && Math.abs(dz) <= 3;
-                Block floor = rim ? Blocks.QUARTZ_BRICKS
-                        : (innerRing ? Blocks.SMOOTH_QUARTZ : Blocks.CALCITE);
-                level.setBlock(center.offset(dx, 0, dz), floor.defaultBlockState(), flags);
-                for (int dy = 1; dy <= 10; dy++) {
-                    level.setBlock(center.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), flags);
-                }
-            }
-        }
-        // Central Prismium Ore choir dais holding the tuning stone
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                level.setBlock(center.offset(dx, 0, dz), ReachRegistry.PRISMIUM_ORE.get().defaultBlockState(), flags);
-            }
-        }
-        // The tuning stone (#3199): a Mended Fork used on it calls the Prism Choir, which hangs over it. Nothing
-        // stands on the stone: the Choir comes down where the beacon reflector stood.
-        level.setBlock(center.offset(0, 1, 0),
-                com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.TUNING_STONE.get().defaultBlockState(), flags);
-
-        // Eight reflector columns around the perimeter
-        int[][] cols = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};
-        for (int[] c : cols) {
-            int sx = c[0], sz = c[1];
-            for (int dy = 1; dy <= 5; dy++) {
-                Block b = (dy % 2 == 0) ? Blocks.GLASS : Blocks.QUARTZ_PILLAR;
-                level.setBlock(center.offset(sx, dy, sz), b.defaultBlockState(), flags);
-            }
-            level.setBlock(center.offset(sx, 6, sz), Blocks.END_ROD.defaultBlockState(), flags);
-        }
-
-        // Shaded north alcove for the Lens-grinder
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -12; dz <= -9; dz++) {
-                level.setBlock(center.offset(dx, 4, dz), Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState(), flags);
-            }
-            level.setBlock(center.offset(dx, 1, -12), Blocks.QUARTZ_BRICKS.defaultBlockState(), flags);
-            level.setBlock(center.offset(dx, 2, -12), Blocks.QUARTZ_BRICKS.defaultBlockState(), flags);
-            level.setBlock(center.offset(dx, 3, -12), Blocks.QUARTZ_BRICKS.defaultBlockState(), flags);
-        }
-        level.setBlock(center.offset(-2, 1, -9), Blocks.WHITE_STAINED_GLASS.defaultBlockState(), flags);
-        level.setBlock(center.offset(2, 1, -9), Blocks.WHITE_STAINED_GLASS.defaultBlockState(), flags);
-        level.setBlock(center.offset(-2, 2, -9), Blocks.END_ROD.defaultBlockState(), flags);
-        level.setBlock(center.offset(2, 2, -9), Blocks.END_ROD.defaultBlockState(), flags);
+        LongNoonHall.build(level, center);
     }
 
     /**

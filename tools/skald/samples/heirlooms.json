@@ -14,6 +14,7 @@
       ],
       "tones": [],
       "tenors": [],
+      "variantOf": null,
       "cast": [
         {
           "name": "patron",
@@ -110,6 +111,7 @@
           {
             "name": "return",
             "tenors": [],
+            "when": null,
             "steps": [
               {
                 "kind": "goal",
@@ -165,6 +167,7 @@
           {
             "name": "keep",
             "tenors": [],
+            "when": null,
             "steps": [
               {
                 "kind": "goal",
@@ -213,6 +216,7 @@
       ],
       "tones": [],
       "tenors": [],
+      "variantOf": null,
       "cast": [
         {
           "name": "patron",
@@ -268,6 +272,7 @@
           {
             "name": "steal",
             "tenors": [],
+            "when": null,
             "steps": [
               {
                 "kind": "goal",
@@ -321,6 +326,7 @@
           {
             "name": "ransom",
             "tenors": [],
+            "when": null,
             "steps": [
               {
                 "kind": "goal",

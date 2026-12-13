@@ -563,11 +563,11 @@ public final class ArchonAttacks {
         for (Iterator<Vent> it = vents.iterator(); it.hasNext();) {
             Vent v = it.next();
             if (v.tell > 0) {
-                if (v.tell % 4 == 0) lanes(level, v, false);
+                // The tell's frost along the lane's edges is the client's, read from the synced mask (#3454).
                 if (--v.tell == 0 && v.atActive != null) next.add(v.atActive);
                 continue;
             }
-            if (v.active % 3 == 0) lanes(level, v, true);
+            if (v.active % 3 == 0) lanes(level, v);
             for (Player p : players) {
                 if (!vented(v, p.position())) {
                     v.inside.remove(p.getUUID());
@@ -622,21 +622,13 @@ public final class ArchonAttacks {
         SpentIterationEntity.walkOut(level, archon, new Vec3(c.x + u[0] * (ColdRoom.R - 1.5), c.y, c.z + u[1] * (ColdRoom.R - 1.5)));
     }
 
-    /** A vent's lanes drawn: frost creeping along their edges in the tell, vapour over them once they go. */
-    private void lanes(ServerLevel level, Vent v, boolean active) {
+    /** An active vent's vapour over its lanes. The frost along their edges is drawn by each client (#3454). */
+    private void lanes(ServerLevel level, Vent v) {
         Vec3 c = archon.centre();
         for (int i : v.places) {
             double[] u = ColdRoom.toward(i);
-            for (double r = ColdRoom.LANE_FROM; r <= ColdRoom.R; r += active ? 2.0 : 1.5) {
-                double x = c.x + u[0] * r, z = c.z + u[1] * r;
-                if (active) {
-                    level.sendParticles(ParticleTypes.CLOUD, x, c.y + 0.4, z, 1, 0.7, 0.4, 0.7, 0.01);
-                } else {
-                    for (int side = -1; side <= 1; side += 2) {
-                        level.sendParticles(ArchonRig.fx(ArchonRig.P_RIME), x - u[1] * ColdRoom.LANE_HALF * side, c.y + 0.1,
-                                z + u[0] * ColdRoom.LANE_HALF * side, 1, 0.05, 0.02, 0.05, 0.0);
-                    }
-                }
+            for (double r = ColdRoom.LANE_FROM; r <= ColdRoom.R; r += 2.0) {
+                level.sendParticles(ParticleTypes.CLOUD, c.x + u[0] * r, c.y + 0.4, c.z + u[1] * r, 1, 0.7, 0.4, 0.7, 0.01);
             }
         }
     }

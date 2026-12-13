@@ -166,6 +166,15 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         return song;
     }
 
+    PrismChoirHeart heart() {
+        return heart;
+    }
+
+    /** Ticks it still reels: it starts nothing and takes 150%. */
+    int reelLeft() {
+        return reelLeft;
+    }
+
     /** The fight ends without a kill: every beam stops, the echo bells drop off and the Belfry lowers. */
     void endFight(ServerLevel level) {
         beams.stopAll(level);

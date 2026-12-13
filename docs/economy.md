@@ -113,6 +113,9 @@ the loss up as players' trades. Now:
   (`Settlement.bringStockInTrade`), so a new town's shops open with goods on the first day.
 - A keeper with nothing to trade says why: out of their goods, no coin in the treasury to buy, no shop room of their own
   (docs/townsfolk-talk.md).
+- **The jobless hawk from a basket** (#2280, #3456; not compiled). A grown townsperson with no trade, post or calling
+  sells a small lot (8 at most) of two goods the town has to spare and buys one small lot of the good it is shortest
+  of, one lot of each a visit, at the town's prices (`TownShop.basket`; `TownShopGameTest.theJoblessSellFromABasket`).
 
 ## Prices, and the shopkeeper's reserve
 
@@ -208,6 +211,8 @@ redraws as their rows change, every five seconds while the clock runs.
   - `econ_driver`, `econ_road`, `econ_caravan` (on the road, and arrived today);
   - `econ_price`: 60 days of prices for the lines over time;
   - `econ_gone`: townsfolk the realm's season killed (#2321), until the game has buried them.
+  - `econ_move`: townsfolk the dawn moved to a happier town (#2324), until the game has read the move and pushes
+    them there; `econ_person` also carries each person's five needs as the dawn settled them.
 
   Only the identity that pushed a world shapes it; only the clock runs it. That identity is the world's one identity,
   the realm's history's too (#2320): Exile Core's `SimSetup.identity()` hands its token to the economy and the factory
@@ -307,7 +312,7 @@ the module keeps the rows and the clock.
 | Every town, loaded or not | Its shape: buildings, people, levels, moods, appetites, roads; players' trades as deltas | Its life: each person's day and work steps, wages, buying, eating, stores, treasury, purses, caravans |
 | Far realm towns | Nothing | A season of trade along realm roads under the law (`econ::trade::season`, #1920) |
 | Prices | `PriceCurve`, `DemandCurve` in `libs/exile-rules` | `econ::price_multiplier`, `econ::demand_share`: the same curves, one shared fixture (`libs/exile-rules/src/test/resources/economy/curves.txt`) |
-| Tier, needs, mood, arrivals, migration | `Tier`, `Needs`, `Mood`, `Settlement.step`, `DailyTick.migrate` in Commons (the game steps them today) | `econ::town`, the same rules, one shared fixture (`economy/town.txt`); not yet called by the dawn (#2324) |
+| Tier, needs, mood, arrivals, migration | `Tier`, `Needs`, `Mood`, `Settlement.step`, `DailyTick.migrate` in Commons (the game steps them today) | `econ::town`, the same rules, one shared fixture (`economy/town.txt`), run on the dawn by `econ::dawn` for a game that sends each town's `census` and each person's `home` (#2324): the database owns the five needs, whose bedroom is their own and where a migrant lives; the game reads them back, walks the body, and still decides who arrives |
 | Players see | Counters, boards, talk, slips, from figures read back each half minute | The web page, live |
 
 ## Ian's calls

@@ -1,11 +1,16 @@
 package com.hbm.ntm.missile;
 
+import com.hbm.ntm.Signal;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -52,16 +57,18 @@ public final class Designator extends Item {
         if (level.isClientSide) return InteractionResultHolder.success(stack);
         if (player.isShiftKeyDown()) {
             mark(stack, null);
-            player.displayClientMessage(Component.translatable("hbm.designator.cleared"), true);
+            // Cleared: a low click in the hand. The tooltip says "No mark"; the pack shows no action-bar text.
+            level.playSound(null, player.blockPosition(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.8f, 0.6f);
             return InteractionResultHolder.consume(stack);
         }
         HitResult hit = player.pick(BEAM, 0f, false);
         if (hit instanceof BlockHitResult b && hit.getType() == HitResult.Type.BLOCK) {
             BlockPos pos = b.getBlockPos();
             mark(stack, pos);
-            player.displayClientMessage(Component.translatable("hbm.designator.marked", pos.getX(), pos.getY(), pos.getZ()), true);
-        } else {
-            player.displayClientMessage(Component.translatable("hbm.designator.nothing", BEAM), true);
+            // Marked: a red flare on the spot, seen from here, and a ping in the hand; the tooltip keeps the figures.
+            if (level instanceof ServerLevel sl && player instanceof ServerPlayer sp) Signal.mark(sl, sp, pos);
+        } else if (level instanceof ServerLevel sl) {
+            Signal.no(sl, player.getEyePosition().add(player.getLookAngle())); // the beam met nothing in reach
         }
         return InteractionResultHolder.consume(stack);
     }

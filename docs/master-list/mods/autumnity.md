@@ -99,7 +99,8 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `autumnity:*ender_jack_o_lantern*` Ender jack o'lanterns | block | 1 | Endergetic's torch only (not in the pack) |  | none | Absent from the Ledger and search; nothing yields it. |
 | `autumnity:foul_berry_bush_pips` Foul berry pips (block) | block | 1 | Lang key and model only |  | none; technical block | Absent from the Ledger and search; nothing yields it. |
 | `autumnity:*maple_leaf_carpet` Maple leaf carpets | block | 1 | Lang key only: Autumnity 6.0.1 registers no leaf carpet |  | none; Not a block in this version | Absent from the Ledger and search; nothing yields it. |
-| `autumnity:maple_chest` Maple chest, `autumnity:trapped_maple_chest` Trapped maple chest, `autumnity:*maple_bookshelf` Maple bookshelves, `autumnity:maple_ladder` Maple ladder, `autumnity:maple_beehive` Maple beehive, `autumnity:maple_boards` Maple boards | block | 1 | Woodworks' recipe only (Woodworks dropped in #608) |  | none | Absent from the Ledger and search; nothing yields it. |
+| `autumnity:*maple_bookshelf` Maple bookshelves, `autumnity:maple_ladder` Maple ladder, `autumnity:maple_beehive` Maple beehive, `autumnity:maple_boards` Maple boards | block | 1 | Woodworks' recipe only (Woodworks dropped in #608) |  | none | Absent from the Ledger and search; nothing yields it. |
+| `autumnity:maple_chest` Maple chest, `autumnity:trapped_maple_chest` Trapped maple chest | block | 1 | Woodworks' recipe only (Woodworks dropped in #608) |  | none; → exile_core:maple_chest; No recipe (Woodworks dropped in #608); the pack's maple chest is the chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack ch… | Absent from the Ledger and search; nothing yields it. |
 
 ### cut (13)
 

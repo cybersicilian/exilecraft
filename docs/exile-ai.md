@@ -130,7 +130,8 @@ disputed heir), a usurper's line, or a beast that still raids, the weightiest fi
 it has stood, up to a century. Its beats are the conflict's own salient ledger events (those its cast figures in, and
 its hook), oldest to newest, one to each ring's act band as it opens (three to five), each citing the event it tells
 (`Fact.Told`) and the part it is about. Text keys `story.saga.<kind>` and `story.saga.<kind>.<n>`. It gates nothing.
-`StorySagaTest` prints the sagas of three seeds. Not yet: Legends tells each beat as its band opens (#1660).
+`StorySagaTest` prints the sagas of three seeds. The Rust rules have the same saga (`story/saga.rs`), and in play its
+tenor is kept from the order lines (quest-script.md § Variety, V5). Not yet: Legends tells each beat as its band opens.
 
 ## RimWorld's part: the pace, and the small stories
 
@@ -423,6 +424,13 @@ A player's ties form from deeds, as townsfolk ties form from days together: carr
 friend; slaying their kin, exposing them or taking their title makes a rival. Each tie remembers the deed that made
 it, and its other end acts on it every season.
 
+**A trade taught** ([#3456](https://github.com/cybersicilian/exilecraft/issues/3456), `story.Tutelage`, Legends `StoryFigures.lesson`; not compiled or booted). A figure
+knows one craft, their first leaning's (greedy: trade, pious: warding, crafty: alchemy...), two levels for every
+year past fourteen up to 80. Stooping to a figure at their court who asks nothing asks for a lesson: whoever is five
+levels the better teaches, the figure for a town lesson's price (paid to the treasury of the town at their court),
+the character for nothing, once a day. The first lesson between two with no tie makes the figure the character's
+mentor, or their apprentice; the Ledger notes it and the figure greets them so. A rival teaches nothing.
+
 Townsfolk pass word of a character's deeds to their kin and friends, who warm or cool by a share and say what they
 heard (built 2026-12-02, [townsfolk-and-merchants.md](townsfolk-and-merchants.md) § Word gets around). The rest of the
 townsfolk work (age, wants, gatherings) is [plans/npc-deepening.md](plans/npc-deepening.md).
@@ -563,8 +571,15 @@ with a road becomes a small undertaking of the reader's own, tracked as any othe
 or closes after two seasons. The town's own doings (couples, quarrels, rivals, mentors) reach the storyteller from
 the Chronicle entries Legends' folk already write. After each season `Storyteller.season` drops the replies the
 dead can no longer take. Gatherings: the season's weddings, and a court day each season of the house whose realm
-the town lies in. Not built: feasts (#1641), strikes as fights in the world (a strike is a letter with its
-replies), and a favour's everyday errand (`Errands.promise`).
+the town lies in, and the calendar's next feast when it is two days off or nearer, kept by that same house. A
+strike answered with steel brings three of the land's raiders at the reader where they stand.
+
+**More hooks ([#3456](https://github.com/cybersicilian/exilecraft/issues/3456), Legends `story/`; not compiled or booted).** Word of an open questline also reaches a
+character (`Undertakings.tell`: told once, the patron's court pinned, a line in the Journal): from a lore book that
+tells a storied place's account, wherever it is read (Core `LoreBooks.onSiteRead`); at a feast attended, the host
+house's matter; after a strike met with steel or a guard, the matter held against the plotter; and a townsperson
+thanked for an errand adds the town's word of one (Commons `TownErrands.word`). An ending that pays no coin,
+heirloom or place gives each member awake a treatise of the questline's acts that they have not read.
 
 **Road scenes in play ([#1699](https://github.com/cybersicilian/exilecraft/issues/1699), Legends `story/RoadScenes`; not compiled or
 booted).** Once a day a character walking a road between two towns (within ten blocks of a link's route) meets the

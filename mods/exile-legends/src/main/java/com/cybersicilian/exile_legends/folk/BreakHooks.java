@@ -53,6 +53,8 @@ public final class BreakHooks {
         game.addListener(BreakHooks::onServerTick);
         game.addListener(BreakHooks::onAttack);
         Migration.clock = BreakHooks::clock;
+        // The database's dawn leaves anyone Legends knows where they are too (#2324): they walk out in their own time.
+        Migration.known = (s, p) -> Towns.server().map(sv -> FolkData.get(sv).folk.containsKey(p.id)).orElse(false);
     }
 
     /** Commons' clock would move its unhappiest on: Legends answers for anyone it knows ({@link Breaks#clock}). */

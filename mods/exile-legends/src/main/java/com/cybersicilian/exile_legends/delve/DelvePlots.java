@@ -94,24 +94,37 @@ public final class DelvePlots {
         if (now.isEmpty() || interior == null || layout.isEmpty()) return false;
         if (!DelveChange.mayLay(data.built(site), occupied(server, site))) return false;
         BlockPos origin = origin(data.plot(site).getAsInt());
-        DelveChange change = DelveChange.between(was.map(DelvePlanned::delve), now.get().delve());
         DelveLayout old = Layouts.lay(was.get().delve(), server.overworld().getSeed(), SetPieceTable.all(), 0, Set.of());
-        if (change.kind() == DelveChange.Kind.GREW && sameRooms(was.get().delve(), now.get().delve(), old, layout.get())) {
+        bring(interior, origin, was.get(), old, now.get(), layout.get());
+        data.caughtUp(site);
+        return true;
+    }
+
+    /**
+     * Brings a plot built from {@code was} (laid out as {@code old}) to {@code now} (laid out as {@code layout}):
+     * true when it grew in place, only its added rooms and contents laid; false when it was laid again whole, or
+     * nothing had changed.
+     */
+    static boolean bring(ServerLevel interior, BlockPos origin, DelvePlanned was, DelveLayout old, DelvePlanned now,
+                         DelveLayout layout) {
+        DelveChange change = DelveChange.between(Optional.of(was.delve()), now.delve());
+        if (change.kind() == DelveChange.Kind.GREW && sameRooms(was.delve(), now.delve(), old, layout)) {
             Set<Integer> rooms = new java.util.HashSet<>();
             for (Delve.Room r : change.rooms()) rooms.add(r.id());
             java.util.List<DelveLayout.Thing> added = new java.util.ArrayList<>();
             for (DelveChange.Added a : change.contents()) {
-                Optional<Delve.Room> room = now.get().delve().room(a.room());
+                Optional<Delve.Room> room = now.delve().room(a.room());
                 int i = room.map(r -> r.contents().indexOf(a.content())).orElse(-1);
-                for (DelveLayout.Thing t : layout.get().things()) if (t.room() == a.room() && t.index() == i) added.add(t);
+                for (DelveLayout.Thing t : layout.things()) if (t.room() == a.room() && t.index() == i) added.add(t);
             }
-            DelveBuilder.grow(interior, origin, now.get(), layout.get(), rooms, added);
-        } else if (change.kind() != DelveChange.Kind.NONE) {
-            clear(interior, origin, old);
-            DelveBuilder.build(interior, origin, now.get(), layout.get());
+            DelveBuilder.grow(interior, origin, now, layout, rooms, added);
+            return true;
         }
-        data.caughtUp(site);
-        return true;
+        if (change.kind() != DelveChange.Kind.NONE) {
+            clear(interior, origin, old);
+            DelveBuilder.build(interior, origin, now, layout);
+        }
+        return false;
     }
 
     /** Whether every room of the old plan stands in the same box in the new layout (rooms matched by kind, in order). */

@@ -3496,11 +3496,6 @@
      "what": "rotation it carries on (its recipes carry feature conditions the checker cannot read)"
     },
     {
-     "to": "exile_frontier:reach_gates",
-     "via": "gate",
-     "what": "the Great Flywheel's kinetic gate (the Gearward)"
-    },
-    {
      "to": "manifold:engine",
      "via": "hook",
      "what": "adapters (#1144): a Create, Oritech, IE or Crafts & Additions line behind a container or grid interface is counted while loaded and replays its measured rates unloaded"
@@ -19592,11 +19587,6 @@
    ],
    "feeds": [
     {
-     "to": "exile_frontier:reach_gates",
-     "via": "gate",
-     "what": "the Mega Foundry's foundry gate (the Kiln)"
-    },
-    {
      "to": "exile_tinkers:molten",
      "via": "gate",
      "what": "melted and cast in the smeltery at Tinkers' temperatures and units (90, 10 and 810 mB)"
@@ -29306,6 +29296,11 @@
      "what": "an Enderic Laser's charge on the laser port to light it"
     },
     {
+     "to": "exile_frontier:reach_gates",
+     "via": "power",
+     "what": "an Enderic Laser's beam on the stabilizer's port: a minute of one laser a crossing"
+    },
+    {
      "to": "minetorio:capsules",
      "via": "material",
      "what": "plastic in the destroyer"
@@ -29472,11 +29467,6 @@
      "to": "exile_core:daylight_breeder",
      "via": "material",
      "what": "lithium, from the advanced battery's road"
-    },
-    {
-     "to": "exile_frontier:reach_gates",
-     "via": "gate",
-     "what": "the Discharge Tower's FE gate (the Stormwire)"
     },
     {
      "to": "manifold:grid_interface",
@@ -30730,11 +30720,6 @@
    ],
    "feeds": [
     {
-     "to": "exile_frontier:reach_gates",
-     "via": "power",
-     "what": "star power runs the four mega multiblocks"
-    },
-    {
      "to": "exile_frontier:dark_realm",
      "via": "gate",
      "what": "the Stellar Cannon fires the keys"
@@ -31271,37 +31256,16 @@
    "family": "exile",
    "mod": "exile_frontier",
    "modName": "Exile Frontier",
-   "name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array",
+   "name": "The Reach doors: a rift held open by the Rift Stabilizer",
    "pillar": "power",
    "act": 10,
-   "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Stellar Cannon is charged by its own four chargers, not by the gates (#1962).",
-   "gap": "#2286: designed, not built; frozen until the Reaches are redrafted",
+   "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962).",
+   "gap": "#3450: landed, never compiled or seen in play",
    "takes": [
     {
-     "from": "celestech:stellar",
+     "from": "oritech:machines",
      "via": "power",
-     "what": "star power runs the four mega multiblocks",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:kinetics",
-     "via": "gate",
-     "what": "the Great Flywheel's kinetic gate (the Gearward)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "tconstruct:smeltery",
-     "via": "gate",
-     "what": "the Mega Foundry's foundry gate (the Kiln)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:power",
-     "via": "gate",
-     "what": "the Discharge Tower's FE gate (the Stormwire)",
+     "what": "an Enderic Laser's beam on the stabilizer's port: a minute of one laser a crossing",
      "known": true,
      "optional": false
     }
@@ -31310,7 +31274,7 @@
     {
      "to": "exile_frontier:reaches",
      "via": "gate",
-     "what": "each Reach opens on its tech gate"
+     "what": "each Reach opens on a stabilized rift"
     }
    ]
   },
@@ -31319,16 +31283,16 @@
    "family": "exile",
    "mod": "exile_frontier",
    "modName": "Exile Frontier",
-   "name": "The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism",
+   "name": "The four Reaches: the Stillwork, the Glassmelt, the Strikefields and the Long Noon",
    "pillar": "explore",
    "act": 10,
-   "role": "Four Nether-sized dimensions played in any order, each with its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a boss that drops a key.",
-   "gap": "#434: the dimensions are not built yet; their gates are #461-#464",
+   "role": "Four flat, bounded dimensions played in any order, each with one rule for how a base works, its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a keeper that drops a key (acts/act-10-reaches.md).",
+   "gap": "#3450: landed, never compiled or seen in play",
    "takes": [
     {
      "from": "exile_frontier:reach_gates",
      "via": "gate",
-     "what": "each Reach opens on its tech gate",
+     "what": "each Reach opens on a stabilized rift",
      "known": true,
      "optional": false
     },
@@ -31717,7 +31681,7 @@
     "also": null
    },
    "5": {
-    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, and sea serpent scale plating breathes and swims in the deep. Netherite is an upgrade, never a tier.",
+    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, sea serpent scale plating breathes and swims in the deep, and the Mother's gloamroot pins what it strikes to the ground (Taproot). Netherite is an upgrade, never a tier.",
     "materials": [
      "cobalt",
      "manyullyn",
@@ -31731,7 +31695,8 @@
      "nethersteel",
      "dragon bone",
      "dragon scale",
-     "sea serpent scale"
+     "sea serpent scale",
+     "gloamroot"
     ],
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
@@ -31817,11 +31782,12 @@
     ]
    },
    "9": {
-    "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms.",
+    "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth, the Foreman's blued booms, and the Harrier's chiavellite, the key that fits every lock (Passkey).",
     "materials": [
      "engine bronze",
      "gunmetal",
-     "drill carbide"
+     "drill carbide",
+     "chiavellite"
     ],
     "gate": "the Second Starfall; Smithing 65",
     "status": "designed",
@@ -32610,7 +32576,7 @@
     "materials": [
      "pyrrhium"
     ],
-    "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Glassmelt",
+    "gate": "A stabilized rift to the Glassmelt (exile_frontier:rift_stabilizer); Pyrrhium is mined there",
     "status": "built",
     "issue": null,
     "also": null
@@ -33442,13 +33408,13 @@
  "stats": {
   "matrix": {
    "subsystems": 530,
-   "links": 1817,
+   "links": 1814,
    "mods": 265
   },
   "ledger": {
-   "rows": 26701,
+   "rows": 26702,
    "byChange": {
-    "keep": 13587,
+    "keep": 13588,
     "loot": 534,
     "cut": 5587,
     "hide": 2647,
@@ -33556,7 +33522,7 @@
      "retag": 10
     },
     "6": {
-     "keep": 450,
+     "keep": 451,
      "retag": 1,
      "loot": 31,
      "recipe": 46,
@@ -33965,7 +33931,7 @@
      "2": 1
     },
     "the-sift": {
-     "6": 57,
+     "6": 58,
      "0": 5,
      "8": 1
     },

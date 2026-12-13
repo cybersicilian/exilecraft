@@ -409,11 +409,23 @@ def effects() -> dict:
 
 def upright_fork(choreo: dict) -> dict:
     """kneel.py poses only his arms: in its kneel strike the Long Fork is turned in his fist to stay upright (tines up)
-    as the arm lifts it and drives the pommel down, as in his ring_down."""
-    for k in choreo["clips"]["kneel_strike"]["keys"]:
+    as the arm lifts it and drives the pommel down, as in his ring_down. It is carried ``CARRY`` px up in the fist
+    whenever the arm moves it and let down only for the blow, and the arm comes back through a lifted key of its own,
+    so the pommel is set down where it rests and never dragged back along the floor (#3151)."""
+    clip = choreo["clips"]["kneel_strike"]
+    keys = clip["keys"]
+    lands = clip["marks"]["ring"][0]
+    for k in keys:
         pose = k["pose"]
         if pose:
-            pose["fork"] = [-(pose["right_arm"][0] + pose["right_forearm"][0]), 0, 0]
+            pose["fork"] = {"rotation": [-(pose["right_arm"][0] + pose["right_forearm"][0]), 0, 0],
+                            "position": [0, CARRY if k["t"] < lands else 0, 0]}
+    struck, last = keys[-2], keys[-1]
+    back = {bone: [v / 2 for v in (turn_["rotation"] if isinstance(turn_, dict) else turn_)]
+            for bone, turn_ in struck["pose"].items()}
+    back["fork"] = {"rotation": back["fork"], "position": [0, CARRY, 0]}
+    last["ease"] = "out"
+    keys.insert(len(keys) - 1, {"t": round((struck["t"] + last["t"]) / 2, 3), "ease": "in", "pose": back})
     return choreo
 
 

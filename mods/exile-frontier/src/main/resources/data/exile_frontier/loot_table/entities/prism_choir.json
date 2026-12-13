@@ -18,6 +18,27 @@
           "name": "exile_frontier:key_of_light"
         }
       ]
+    },
+    {
+      "name": "returning",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:returning\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

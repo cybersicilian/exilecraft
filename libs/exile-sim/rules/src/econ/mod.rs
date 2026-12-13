@@ -7,7 +7,9 @@
 //! season of [`trade`] between the realm's far towns under the realms' law on the roads (#1920); [`town`] is a town's
 //! day past its market: tier, needs and mood, arrivals, and who leaves for a happier town by [`migrate`] (#2324).
 
+pub mod dawn;
 pub mod far;
+pub mod keeping;
 pub mod life;
 pub mod links;
 pub mod migrate;

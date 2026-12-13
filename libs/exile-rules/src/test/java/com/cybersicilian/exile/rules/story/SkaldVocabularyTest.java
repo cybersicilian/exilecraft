@@ -100,6 +100,18 @@ class SkaldVocabularyTest {
         }
     }
 
+    /** What a goal may carry is every {@link Objective.Carry} but {@code NONE}, which a goal says by naming nothing. */
+    @Test
+    void everyCarryHasAnEntry() {
+        List<String> carries = new ArrayList<>();
+        for (Objective.Carry c : Objective.Carry.values()) if (c != Objective.Carry.NONE) carries.add(c.name());
+        assertEquals(carries, words("carries"), "carries");
+        Map<String, Map<String, Object>> verbs = rows("verbs", "name");
+        assertEquals("required", verbs.get("deliver").get("carry"), "deliver names what it carries");
+        assertEquals("required", verbs.get("escort").get("carry"), "escort names what it brings");
+        assertEquals("optional", verbs.get("take").get("carry"), "take may lift a proof");
+    }
+
     @Test
     void everyDeedKindHasAnEntry() {
         parity("Deed.Kind", Deed.Kind.values(), words("deeds"), Enum::name);

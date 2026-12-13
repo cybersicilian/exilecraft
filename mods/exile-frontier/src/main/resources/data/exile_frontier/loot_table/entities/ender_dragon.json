@@ -87,22 +87,6 @@
       ]
     },
     {
-      "name": "trophy_first",
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "exile_frontier:first_kill",
-          "flag": "boss/ender_dragon"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "exile_frontier:seal_plumb"
-        }
-      ]
-    },
-    {
       "name": "gem_first",
       "rolls": {
         "type": "exile_frontier:fighters",
@@ -180,14 +164,11 @@
       ],
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:diamond_bead",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 6
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:constant",
+            "value": 6000000
+          }
         }
       ]
     },
@@ -208,12 +189,30 @@
       ],
       "entries": [
         {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:constant",
+            "value": 2000000
+          }
+        }
+      ]
+    },
+    {
+      "name": "anchorline",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        }
+      ],
+      "entries": [
+        {
           "type": "minecraft:item",
-          "name": "exile_commons:diamond_bead",
+          "name": "tconstruct:modifier_crystal",
           "functions": [
             {
-              "function": "minecraft:set_count",
-              "count": 2
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:anchorline\"}"
             }
           ]
         }

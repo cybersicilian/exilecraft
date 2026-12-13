@@ -22,6 +22,7 @@
   "envoy_escorted": "{who} walked the envoy of {from} safe to the court of {to}.",
   "envoy_carried": "{who} carried the gift of {from} into the court of {to}.",
   "envoy_robbed": "{who} killed the envoy of {from} on the road to {to}, and the gift never came.",
+  "envoy_held_up": "{who} held up the envoy of {from} on the road to {to} and took the gift.",
   "envoy_lost": "the envoy of {from} was lost on the road to {to}, and the gift with it.",
   "envoy_failed": "the gift {from} sent to {to} was taken up on the road and never brought in."
 }

@@ -209,6 +209,7 @@ def sleeper_kit() -> dict[Path, bytes]:
     table["forms"] = forms(kit.parts)
     kit.files[CORE / "exile_appearance/sleepers.json"] = (json.dumps(table, indent=1) + "\n").encode()
     kit.files[CORE / "exile_shapes/sleepers.json"] = shapes_file(kit.shapes)
-    travellers = {"parts": [outfit(n, "exile_legends") for n in D.TRAVELLERS]}
+    # the outfits travellers wear, not their roles: a bounty hunter wears the refugee's
+    travellers = {"parts": [outfit(n, "exile_legends") for n in dict.fromkeys(n for e in D.TRAVELLERS.values() for n, _ in e)]}
     kit.files[LEGENDS / "exile_appearance/travellers.json"] = (json.dumps(travellers, indent=1) + "\n").encode()
     return kit.files

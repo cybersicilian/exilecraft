@@ -420,9 +420,34 @@ lash.
 - GameTests: `CrucibleWyrmGameTest` (ride lengths and crest, the catch's footing, the decks' places, the coil, slop,
   lanes and crab cap, the beads' places).
 
-Still to come: the last ride at 10% (the shelves, the sea gate, the paired rolls), Dissonant and Hollow, the catwalks
-between decks, the wake's glow on the glass, the slagback's own body, the lugs' glow overlay, and the real sounds. The
-second and third lanes of a Twin Breach are bursts of glass, not a body.
+**Built, the leftovers (#3453, not compiled).**
+
+- **Catwalks** (`WyrmBasin.catwalk`): five plank spans hung with the decks, one between each pair of neighbours and
+  one from each end deck out to the Strand, on the decks' ring (outside the lap). A span drops when a deck it hangs
+  from goes under.
+- **A Twin Breach is a body**: the second and third lanes are queued with their tells, and the Wyrm leaps each in turn
+  (`WyrmAttacks.twinLanes`); the boarding window opens after the last.
+- **The last ride at 10%** (`WyrmLastRide`, `WyrmRide.openLast`): it lunges onto the Strand and lies boardable for 60
+  ticks, then runs for the sea gate (about 216 ticks at this basin's size) with rolls every 50 ticks, paired 10 ticks
+  apart in Dissonant, and no crabs. A rider who stays on to the gate rams it shut on the Wyrm's head (the head takes
+  the blow; through the run only the head can be hurt). Missed, it turns for home and tries again after 600 ticks.
+  Glass shelves set beside its path as it runs and hold 400 ticks. On its death the body sets as a monument of tinted
+  glass that crumbles over 6,000 ticks (`WyrmMonument`, kept by the level so it outlives the Wyrm).
+- **Dissonant** (`WyrmModes`): from 25% the tide comes in, one row of the Strand every 1,200 ticks to six rows, with
+  a bell 200 ticks before each; the shallows burn anyone not in Pyrrhium boots. In phase three it rains cullet every
+  400 ticks: twelve marked shards after a 40-tick tell.
+- **Hollow** (`WyrmModes`): anyone who stands on the Strand for 60 seconds running is beached on: the next breach
+  comes up under them there.
+- Sounds: the new events have vanilla stand-ins in `sounds.json`.
+- GameTests: the catwalks' places against the lap, the last ride's length and shelves, the tide, the watch and the
+  twin lanes.
+
+Also fixed: a roll that threw the last rider no longer leaves the Wyrm waiting on a dive that never comes
+(`WyrmRide.tick`).
+
+Not built: Dissonant's modifier drop (the Gaff), and the Starfire lure (it is still called by command). Art owed: the
+wake's glow on the glass, the slagback's own body, the lugs' glow overlay, the shelf's and the catwalk's own blocks
+(black glass and dark oak planks stand in), and the real sounds.
 
 ## Open questions
 

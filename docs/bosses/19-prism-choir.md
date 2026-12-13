@@ -361,15 +361,37 @@ glass until the Tolling Ring's bell model is lent to it.
   peak, half gone at tick 20, gone at 60. Blindness is no longer used.
 - **GameTests** (`PrismChoirGameTest`, batch `prism_choir`): phases at 65% and 30%, the 10 ticks between blows, the
   reset (fork back, mirrors sunk, the stone resting), a kill's spend, a placed block's clouding and shatter, the
-  Discord's rules and the wash's curve. Not written: both Octave branches, the skyward Solo, the Keynote's reel and
-  Hollow's far-mirror targeting.
+  Discord's rules and the wash's curve. The rest are in `PrismChoirRulesGameTest` (#3454, below).
 
-Still not built: the tinted lens as the Flare's answer, Adrenaline's burst dodge through a beam and the *Returning*
-modifier (Exile Tinkers), CelesTech's assembler recipe, and the art: the mirror pane, pedestal and shard textures, a
-fogged and a glazed pane's look, the echo bell's model, the tuning stone and the Mended Fork's icon (chiselled
-quartz and the Cracked Tuning Fork's icon stand in). The Long Noon's hall is 25 by 25, smaller than the Belfry the
-fight lays (inner mirrors at 11 meet its columns, rim mirrors at 20 stand outside it): the hall needs the Belfry's
-size before the fight is played there.
+**Built, the leftovers ([#3454](https://github.com/cybersicilian/exilecraft/issues/3454), 2026-12-13, not compiled,
+not played):**
+
+- **The hall is the Belfry's size** (`reach/LongNoonHall`): a round floor of radius 24, the dais and tuning stone at
+  its centre, sixteen floor lamps, eight reflector columns at radius 23 behind the rim mirrors' sites, a lattice of
+  glass ribs up to an open oculus 22 over the floor, and the Lens-grinder's alcove moved north of the rim. A world
+  with the first 25 by 25 hall gets this one the next time a Mended Fork is used on its stone.
+- **The tinted lens** (`TintedLensItem`, `exile_frontier:tinted_lens`: a Prismium ingot ringed by tinted glass): set
+  in a Tinkers helmet at the worktable (Exile Tinkers' slotless `tinted` modifier), its wearer is not washed by the
+  Flare, and the Hollow Star's dazzle clears in 20 ticks. It does nothing carried.
+- **Returning** (Exile Tinkers `ReturningModifier`, on launchers): a shot that hits a block goes once more toward the
+  nearest enemy within 8 blocks it has a clear line to, at 70% damage. The Choir drops its crystal in Dissonant.
+- **The burst dodge passes through a beam:** `LightBeam` does not stop at a player inside Adrenaline's burst roll
+  (`Adrenaline.bursting`), so the light goes on behind them.
+- **Hollow** (`PrismChoirSong.singsFar`): a hymn is camped when a player stood within 3 blocks of its mirror as its
+  tell began; after three camped returns every hymn and Duet half sings at the free mirror farthest from any player
+  (ties clockwise), and the Octave knocks the far third of the mirrors three steps, the middle two, the near one.
+- **`/exile boss prism_choir`** (`BossCallTable`, `MendedForkItem.callNear`): over the nearest ready tuning stone
+  within 24 blocks, as a fork calls it; with none, over the caller.
+- **A beam is returned only by a pane that faces its singer:** `LightBeam.backInto` measured its slack on a unit
+  vector, so a pane up to a quarter turn off home still returned the beam. It is measured in blocks now.
+- **GameTests** (`PrismChoirRulesGameTest`, batch `prism_choir_rules`): both Octave branches, the skyward Solo (and a
+  centre-facing pane returning a Solo), the Keynote's reel, Hollow's far mirror, the burst roll through a beam;
+  `LongNoonGameTest` checks the hall's plan against the mirror sites.
+
+Still not built: CelesTech's assembler recipe for the fork, and the art: the mirror pane, pedestal and shard textures,
+a fogged and a glazed pane's look, the echo bell's model, the tuning stone, the Mended Fork's and the Tinted Lens's
+icons (chiselled quartz, the Cracked Tuning Fork's and the Starlit Lens's icons stand in), a modifier icon each for
+Returning and Tinted.
 
 **Classes** (Exile Frontier, `boss/prism/`; every file under 600 lines, no `any`-style raw types):
 - `PrismChoirEntity` (`exile_frontier:prism_choir`, extends `Monster`): phases, synced data, the damage-taken rule,

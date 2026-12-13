@@ -216,7 +216,8 @@ dissolve outcomes.
   in by its lid.
 - **Drops:** the Register, shut (core), 3 to 6 Gravewax, the Sexton's Hood, coins, and Interred in Dissonant
   (`loot_table/entities/dread_lich.json`, `boss_shares`, a bestiary page). **Hush** and **Interred** are built in
-  Exile Tinkers; Gravewax's Tinkers parts wait on the part-sprite generator.
+  Exile Tinkers; Gravewax is a Tinkers material (head and binding, tier 4, #3455) and its part sprites wait on the
+  part-sprite generator.
 - **His own sound events** (`entity.dread_lich.*`, twenty, vanilla stand-ins), each lid creaking at its own pitch.
 - He re-forms beside a grave's mouth and is lifted out of a pit, so an open grave never holds him.
 - A third GameTest, `pushedLidSlidesShut`.

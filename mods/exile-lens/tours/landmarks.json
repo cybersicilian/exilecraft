@@ -1,5 +1,5 @@
 {
-  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement. star_tomb-inside builds one in place and looks down its first trap run and into the star chamber; star_tomb-chart looks up at the star chart in that tomb's hall ceiling and star_tomb-seal along the three levers, hatches and floor dart traps at the stair's foot (#3429); old_workings-inside looks at the pit head and down a gallery from the shaft's foot; hushed_city-inside (built on the surface, its cavern carved round it) looks at the keeper's trapped door and the listening frame (the camera's height is read off the ground 24 blocks east, so it is near, not exact). gilded_hold-0 goes to the Nether first; its camera height (80) is near the hold's floor, not exact (it stands on the floor under the roof).",
+  "_comment": "Landmarks (Exile Wilderness), the observatory and the rebuilt vanilla structures: fly to each copy of each landmark type, frame it from 30 blocks off, by day and at night. Uses /exile_wilderness goto, which knows the ring placement. star_tomb-inside builds one in place and looks down its first trap run and into the star chamber; star_tomb-chart looks up at the star chart in that tomb's hall ceiling and star_tomb-seal along the three levers, hatches and floor dart traps at the stair's foot (#3429); star_tomb-dig looks along that tomb's west face at the Hollowed robbers' hole, spoil and banner on the first ledge (#3454; near, not exact); old_workings-inside looks at the pit head and down a gallery from the shaft's foot; hushed_city-inside (built on the surface, its cavern carved round it) looks at the keeper's trapped door and the listening frame (the camera's height is read off the ground 24 blocks east, so it is near, not exact). gilded_hold-0 goes to the Nether first; its camera height (80) is near the hold's floor, not exact (it stands on the floor under the roof).",
   "render_distance": 16,
   "wait_ticks": 240,
   "setup": [
@@ -432,6 +432,23 @@
         {
           "commands": [
             "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-27 ~-23 ~-15 facing ~-31 ~-26 ~-13.5"
+          ],
+          "wait_ticks": 60
+        }
+      ]
+    },
+    {
+      "name": "star_tomb-dig",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4204 200 304"
+          ],
+          "wait_ticks": 10
+        },
+        {
+          "commands": [
+            "execute positioned ~24 ~ ~ positioned over motion_blocking_no_leaves run tp @s ~-46 ~5 ~4 facing ~-41 ~1 ~-1"
           ],
           "wait_ticks": 60
         }

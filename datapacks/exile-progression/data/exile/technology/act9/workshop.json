@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 9 workshop (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 9 workshop (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act8/workshop"
   ],
@@ -14,6 +14,7 @@
   "count": 91,
   "time": 45,
   "unlocks": [
+    "exile_core:carbide_drill_head",
     "exile_core:lumen_lens",
     "exile_core:space_ration",
     "minetorio:spidertron_remote"

@@ -58,7 +58,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * ({@link SpinePath}: hitboxes by the rig's solver, bones by its model), the damage gate (in the glass it takes
  * nothing, in the air a fifth, ridden or boardable all of it), the basin's working parts ({@link WyrmBasin}: forge
  * decks, bells, rafts, the Strand), the Coil and the Wake slop ({@link WyrmCoil}, {@link WyrmWake}), the Twin Breach
- * and the slagback crabs ({@link WyrmCrabs}). Still to come: the last ride at 10%, Dissonant and Hollow.
+ * and the slagback crabs ({@link WyrmCrabs}).
+ *
+ * <p>The leftovers (#3453, not compiled): the last ride at 10% ({@link WyrmLastRide}: the beach, the run for the sea
+ * gate between setting shelves, the ram, and the body set as the Kiln's monument, {@link WyrmMonument}); Dissonant's
+ * tide and cullet rain and Hollow's beaching ({@link WyrmModes}); the catwalks between the decks ({@link WyrmBasin});
+ * and a Twin Breach whose every lane is the Wyrm's own body ({@link WyrmAttacks}).
  */
 public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, WalkableBody {
     public static final String FLAG = "boss/crucible_wyrm";
@@ -98,6 +103,8 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
     private final WyrmCrabs crabs = new WyrmCrabs(this);
     private final WyrmCoil coil = new WyrmCoil(this);
     private final WyrmWake wake = new WyrmWake(this);
+    private final WyrmLastRide lastRide = new WyrmLastRide(this);
+    private final WyrmModes modes = new WyrmModes(this);
     /** The path its head has swum, kept on both sides from its own position; its beads trail it. */
     private final SpinePath spine = new SpinePath(0.5, BODY + 2.0);
     private int empty;
@@ -172,6 +179,16 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
 
     WyrmCoil coil() {
         return coil;
+    }
+
+    /** The last ride at 10%: the beach, the run for the sea gate, the ram, the set. */
+    WyrmLastRide lastRide() {
+        return lastRide;
+    }
+
+    /** Dissonant's tide and cullet rain, Hollow's beaching. */
+    WyrmModes modes() {
+        return modes;
     }
 
     /** The path its head has swum (both sides). */
@@ -343,6 +360,12 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
     @Override
     public boolean hurtPart(net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity<?> part, DamageSource source,
             float amount) {
+        // On the last ride only the head can still be hurt: the beads are dark, run them up the chain to it.
+        if (lastRide.headOnly() && part instanceof com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?> bead
+                && !bead.bone().equals(WyrmRig.HEAD)) {
+            if (level() instanceof ServerLevel level) WyrmRig.sound(level, part.position(), WyrmRig.S_HISS, 1.5F, 1.4F);
+            return false;
+        }
         if (part instanceof com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?> box && crabs.clamps(box.bone())) {
             if (level() instanceof ServerLevel level) WyrmRig.sound(level, part.position(), WyrmRig.S_CLACK, 1.5F, 1.6F);
             return false;
@@ -405,8 +428,11 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
         if (!basin.raised() && !players(PRESENT).isEmpty()) basin.raise(level, home());
         if (draining > 0) draining--;
         if (!windingUp()) phases();
+        if (lastRide.due(level)) lastRide.begin(level);
         coil.tick(level);
-        if (!attacks.leaping()) swim(speed());
+        if (!attacks.leaping() && !lastRide.steering() && !modes.rising()) swim(speed());
+        lastRide.tick(level);
+        modes.tick(level);
         ride.tick(level);
         crabs.tick(level);
         wake.tick(level);
@@ -458,6 +484,8 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
         attacks.cancel();
         coil.end();
         ride.throwAll(level); // nobody is taken under: each rider is caught onto footing
+        lastRide.end();
+        modes.cancel();
         crabs.clear(level);
         if (to >= 3) {
             basin.beachRafts(level, home());
@@ -492,6 +520,8 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
             attacks.cancel();
             coil.end();
             ride.end();
+            lastRide.end();
+            modes.reset();
             crabs.clear(level);
             wake.clear();
             basin.clear(level);
@@ -538,6 +568,9 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
         under = 0;
         if (level() instanceof ServerLevel server) {
             attacks.clear(server);
+            modes.cancel();
+            lastRide.set(server); // it stops dead and the glass sets round it: its body and shelves, the monument
+            ride.end(); // whoever rode it stands on the set body now: nobody is thrown to the Strand
             endFight(server);
             WyrmRig.sound(server, position(), WyrmRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
@@ -551,6 +584,8 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
     public void remove(RemovalReason reason) {
         if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
             attacks.clear(server);
+            modes.cancel();
+            lastRide.end();
             endFight(server);
         }
         super.remove(reason);
@@ -586,6 +621,8 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         basin.save(tag);
+        lastRide.save(tag);
+        modes.save(tag);
         tag.putInt("Draining", draining);
     }
 
@@ -594,6 +631,8 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         basin.load(tag);
+        lastRide.load(tag);
+        modes.load(tag);
         draining = tag.getInt("Draining");
     }
 

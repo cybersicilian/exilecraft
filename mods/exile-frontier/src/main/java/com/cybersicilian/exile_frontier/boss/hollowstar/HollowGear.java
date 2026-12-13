@@ -62,7 +62,8 @@ final class HollowGear {
     /** A Prismium lens worn or carried: the dazzle lasts 20 ticks, not 60. */
     static boolean lens(Player p) {
         ItemStack head = p.getItemBySlot(EquipmentSlot.HEAD);
-        return head.is(GLARE_LENS) || named(head, "prismium") || carries(p, GLARE_LENS, "prismium", "lens");
+        return head.is(GLARE_LENS) || named(head, "prismium") || carries(p, GLARE_LENS, "prismium", "lens")
+                || com.cybersicilian.exile_frontier.boss.prism.TintedLensItem.shaded(p); // the Long Noon's lens, set in a helmet (#3454)
     }
 
     private static boolean carries(Player p, TagKey<Item> tag, String... words) {

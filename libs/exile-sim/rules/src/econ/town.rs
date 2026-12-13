@@ -103,6 +103,7 @@ impl Default for Weights {
 
 /// A townsperson's five needs, each 0 to 100, and the offset other rules add (Commons `Needs`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Needs {
     pub food: f64,
     pub home: f64,

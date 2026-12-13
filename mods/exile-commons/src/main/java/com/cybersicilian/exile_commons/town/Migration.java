@@ -39,6 +39,13 @@ public final class Migration {
     /** Set by Exile Legends; without it the clock moves anyone. */
     public static volatile Clock clock = (town, person) -> false;
 
+    /**
+     * Whether someone answers for a person, asked without asking them anything (the clock's {@link Clock#answers} may
+     * have them say they are leaving). The economy's database is told, so its dawn leaves them where they are (#2324).
+     * Set by Exile Legends; without it nobody is answered for.
+     */
+    public static volatile java.util.function.BiPredicate<Settlement, Townsperson> known = (town, person) -> false;
+
     /** A settlement as migration sees it: where it is and how life is there. */
     public record Place(UUID id, double x, double z, double mood, int freeBedrooms) {
     }

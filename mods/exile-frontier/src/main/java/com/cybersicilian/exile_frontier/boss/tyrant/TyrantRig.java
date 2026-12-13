@@ -128,6 +128,8 @@ final class TyrantRig {
             S_BREAKER_CLICK = "breaker_click", S_SPOKE_RISE = "spoke_rise", S_WATER_FIZZ = "water_fizz",
             S_BACKFEED = "backfeed_whine", S_CROWN_RING = "crown_ring", S_TRIP = "trip_crackle",
             S_GRAND_EARTH = "grand_earth", S_DISCHARGE = "crown_discharge", S_CHARGE_BUZZ = "charge_buzz";
+    /** The leftovers (#3453): a wire burning through, Dissonant's ground fault, the sky going black. */
+    static final String S_WIRE_BURN = "wire_burn", S_FAULT = "ground_fault", S_SKY = "sky_black";
 
     /** Plays {@code exile_frontier:entity.arc_tyrant.<name>} at {@code at}. */
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {

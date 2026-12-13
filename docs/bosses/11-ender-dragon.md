@@ -304,16 +304,16 @@ also makes the curtain solid until the fight ends.
 
 | Drop | First kill | Repeat (respawn ritual) |
 | --- | --- | --- |
-| **Seal Shard** (core): Hardmode; sets `boss/ender_dragon`, starts the Second Starfall, and is the key part of the fifth accessory harness | one per player in the fight | one |
-| **Dragon membrane** (Tinkers armor material for wings) | 4, +1 per torn wing stage (up to 8) | 2, +1 per stage |
-| **The Seal Plumb** (trophy hammer head, on-band stats, the tail plumb's shape) | one | none |
+| **Seal Shard** (core): Hardmode; sets `boss/ender_dragon`, starts the Second Starfall, and is the key part of the fifth accessory harness (the Seal Harness: the shard, 2 membrane, 3 leather and 2 enderite; used once, it opens one accessory slot for good, #3455) | one per player in the fight | one |
+| **Dragon membrane** (Tinkers armor material, maille only: the lining of a worn piece) | 4, +1 per torn wing stage (up to 8) | 2, +1 per stage |
+| **The Perch Crystal** (the trophy ladder's focus crystal, #2984; the Seal Plumb was merged into it, #3455) | one | none |
 | Dragon egg (vanilla trophy) | one | none (vanilla) |
 | Apotheosis gems (level 72) | one mythic per player | one epic per player; 25% mythic |
-| Exile Core coins | 6 platinum per player | 2 platinum per player |
+| Coins (`exile_commons:coins`, a diamond bead is one platinum) | 6 platinum per player | 2 platinum per player |
 | Anchorline (Dissonant only) | one | one |
 
 **Dragon membrane's trait: Wingbeat.** While gliding, jump once to beat: up 6 blocks and 2 forward; regained on
-landing. The Orrery Gimbal's wings only glide; this one climbs. Dragon's breath is still bottled from pools (vanilla).
+landing. It works from any worn piece lined with membrane, whatever the wings are. The Orrery Gimbal's wings only glide; this one climbs. Dragon's breath is still bottled from pools (vanilla).
 Vanilla's 12,000 XP is suppressed (Exile Core gives character XP on boss kills), and vanilla's gateway still opens to
 the outer End on each kill.
 

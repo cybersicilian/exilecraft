@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_6_bell_pending"
-    }
-  ],
-  "parent": "exile_frontier:warden/root",
+  "parent": "exile_frontier:warden/route_echo",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "exile_frontier:sculk_tuning_bell"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.route_bell"
@@ -26,7 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/root"
+          "exile_frontier:warden/tuning_bell"
         ],
         "any": false
       }
@@ -35,7 +29,6 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/route_echo",
           "exile_frontier:warden/route_radar"
         ],
         "any": false

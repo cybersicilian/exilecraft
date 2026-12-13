@@ -3,7 +3,7 @@
 The quest language: quests, triggers, conditions, cues and patches. The design is in
 [docs/quest-script.md](../../docs/quest-script.md); the epic is [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
 
-## What is here (P0, #1723; P1, #1970)
+## What is here (P0 #1723, P1 #1970, P2 to P7 #1722)
 
 | Path | What |
 | --- | --- |
@@ -11,26 +11,46 @@ The quest language: quests, triggers, conditions, cues and patches. The design i
 | `curve/LAWS.curve` | The laws. **Ian owns this file.** L1 to L6 and L10 are drafted in its header; the formal ones are `neg_neg`, `de_morgan` (L3), `learn_keeps` (L2) and `commute` (L6, per key) |
 | `curve/PROOF.curve` | Their proofs |
 | `curve/skald.mjs`, `skald.d.mts`, `receipt.json` | The module Curve emits from the proofs, its types and the receipt that ties them to the sources |
-| `src/core/` | The compiler, which knows no game: `lex` (lines and indentation), `parse` (LL(1)), `syntax` (the tree), `lower` (IR tables, stable paths, content hash), `ir`, `check` (asks the Curve module), `compile` |
-| `src/core/vocabulary.ts` | The vocabulary file format (`skald.vocabulary/0`) and its reader: a game's events, role sources, verbs, cues, deeds, rewards, tones, tenors and facts as data |
-| `vocab/exile.realm.json` | `exile.realm`, exilecraft's vocabulary, as data. `SkaldVocabularyTest` (JUnit, `libs/exile-rules`) and `bun test` hold it to the Java enums (`Verb`, `Deed.Kind`, `Reward`, `Role`, `Mood`, `Tenor`, `Hook.Kind`, `Title.Rank`) |
-| `src/vocab/realm.ts` | Loads that file and supplies the one rule code must: the `player.tag` gate |
-| `src/cli.ts` | `bun src/cli.ts check <file>...` and `bun src/cli.ts build <file> [-o out.json]` |
-| `samples/` | The sample from the design (`heirlooms.skald`), its frostmarch patch, the delve quest, and the same quest as S-expressions and JSON. `*.ir.json` is each sample's IR as `skald build` writes it: `SkaldIr` (Java, `libs/exile-rules/.../rules/skald`) reads them and writes them back equal (`SkaldIrTest`), and `bun test` fails when one is stale |
+| `src/core/` | The compiler, which knows no game: `lex`, `parse` (LL(1)), `syntax`, `lower` (IR tables, stable paths, content hash), `ir`, `check` (the gates, asked of the Curve module), `laws` (P2: L4, L5, L10, the static `Checks`, V10 and the coverage report), `patch` (P5: contexts, conflicts, `ir:patch_ask` picks each value), `sim` (P4: the interpreter), `explain`, `fmt`, `compile` |
+| `src/core/vocabulary.ts` | The vocabulary file format (`skald.vocabulary/0`) and its reader |
+| `vocab/exile.realm.json` | `exile.realm`, exilecraft's vocabulary, as data, held to the Java enums by `SkaldVocabularyTest` and `bun test` |
+| `src/vocab/realm.ts` | Loads that file and supplies the `player.tag` gate rule |
+| `src/emit/java.ts`, `src/emit/ts.ts` | The emitters (P3, P4): a package as a Java class of typed IR constants and compiled conditions, and as a TypeScript module with a typed `simulate()` |
+| `src/vectors.ts` | The vector corpus (P3): conditions, flows, overlays, plays, firings and patches, answered by the Curve module and the interpreter, for JUnit to run against Java |
+| `src/project.ts` | What this repository builds: the packages, the samples, the fixtures the corpus plays, and where each generated file goes |
+| `src/cli.ts` | `check [--coverage]`, `build`, `fmt [--check]`, `explain`, `sim`, `patch apply|diff`, `pack`, `gen [--check]` |
+| `packages/` | The pack's own packages: `recovery.skald` (P6: the Recovery archetype, equal to `Arcs.recovery`) and `seasons.skald` (the `bad_harvest` rumour). Each has its IR file beside it |
+| `gen/` | Generated TypeScript modules of the packages |
+| `samples/` | The sample from the design, three patches on it, the delve quest, a file of conditions for the vectors, and the syntax comparison's other spellings. `*.ir.json` is each one's IR |
 | `bench/` | The syntax comparison: `syntax.ts` (parse time, same IR), `tokens.py` (token counts) |
-| `receipt.py` | CI's check that the module still matches its sources (Python, no Curve or Bun) |
+| `receipt.py` | CI's check that the Curve module still matches its sources (Python, no Curve or Bun) |
+
+Generated outside this folder: `libs/exile-rules/src/main/java/.../rules/skald/gen/` (a class a package and `Packages`, the index) and `libs/exile-rules/src/test/resources/skald_vectors.json`. The Java beside them is hand-written: `SkaldIr` (records and codec), `SkaldEval` (conditions, flows, overlays), `SkaldRun` (the interpreter), `SkaldPatches`, and `story/SkaldArcs` (a script built into the questline `Arcs` builds). In play: `mods/exile-legends/.../story/SkaldPlay.java`.
 
 ## Run and test
 
 ```sh
 cd tools/skald
 bun install                        # typescript and bun-types
-bun test                           # the sample compiles, its IR passes the Curve checks, each check fails on a bad sample
+bun test                           # 63 tests: the samples compile, every law fails on a seeded sample, plays, patches, fmt, and the generated files are current
 bun run typecheck                  # tsc --strict, no emit
-bun src/cli.ts check samples/heirlooms.skald
-bun src/cli.ts build samples/heirlooms.skald -o samples/heirlooms.ir.json   # after changing a sample: its IR file, which Java reads
+bun src/cli.ts check --coverage packages/recovery.skald
+bun src/cli.ts gen                 # after changing a package, a sample, the emitters or the fixtures: every generated file
+bun src/cli.ts gen --check         # lists what is stale; exit 1
+bun src/cli.ts sim packages/recovery.skald fixture.json      # { "quest", "world": { "cast", "tenor", "facts" }, "script": [{ "do", "target" } | { "wait" }] }
+bun src/cli.ts explain samples/conds.skald world.json nested
+bun src/cli.ts patch diff samples/heirlooms.skald samples/frostmarch.patch.skald --for culture=frostmarch
+bun src/cli.ts pack packages/seasons.skald -o out            # out/data/exile/skald/seasons.json, for a datapack
 python3 receipt.py --check         # the module matches curve/receipt.json (CI runs this and --self-test)
 ```
+
+The Java half (`:exile-rules:test`: `SkaldIrTest`, `SkaldVectorsTest`, `SkaldRecoveryTest`, `SkaldVocabularyTest`) has not been compiled or run: no Gradle on the machine that wrote it (2026-12-13).
+
+## What is not done
+
+- **The new laws are not proven in Curve.** `laws.ts` and `patch.ts` decide L4, L5, L7 to L10 and V10 by asking the proven functions (`ir:eval`, `ir:ends`, `ir:patch_ask`) and sweeping; the laws themselves stay comments in `LAWS.curve` (Ian's file) until they are stated and proven with `curve`, which was not on the machine.
+- **`keybinds.py` still has its own `disjoint`** (it is Python in CI, with no Bun). `laws.ts`'s `disjoint` is the one L10 is about.
+- **Play side:** `season.turn` fires and rumour, journal and letter cues play; `talk`, `scene`, `pin` and `sound` cues, the `delve.entered` event and ring, culture, realm and house patch contexts are not wired. Recovery is told from the script only with `-Dexile.skald.recovery=true`.
 
 ## Changing the Curve sources
 

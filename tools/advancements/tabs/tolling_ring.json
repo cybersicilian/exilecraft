@@ -427,7 +427,7 @@
       "pillar": "explore",
       "required": false,
       "hidden": true,
-      "icon": "minecraft:barrel",
+      "icon": "exile_core:oak_barrel",
       "title": "A Tavern",
       "description": "Taverns stand alone in the wilds, with a fire and a keeper. Walk into one.",
       "criteria": [

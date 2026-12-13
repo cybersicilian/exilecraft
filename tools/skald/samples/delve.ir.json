@@ -322,6 +322,7 @@
       "path": "restless_dead/rest",
       "name": "rest",
       "tenors": [],
+      "when": null,
       "steps": [
         7,
         8,
@@ -335,6 +336,7 @@
       "path": "restless_dead/plunder",
       "name": "plunder",
       "tenors": [],
+      "when": null,
       "steps": [
         11,
         12,
@@ -358,6 +360,7 @@
         "grim"
       ],
       "tenors": [],
+      "variantOf": null,
       "cast": [
         {
           "name": "place",
@@ -525,5 +528,5 @@
       "id": 0
     }
   },
-  "hash": "4811b780a8f3c0f2d19e00e0b3ace239f712f6a17da18840f258413ea7e542be"
+  "hash": "7ee9e21bcaec55e8ff648012c8aa6562703185e340dab44244ddafddb922eda6"
 }

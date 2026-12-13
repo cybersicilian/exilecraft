@@ -268,12 +268,13 @@ cap's rim).
 - **Echo Heart** (Deeper and Darker's Heart of the Deep, renamed in the style pass): the rung 6 core. It opens echo
   resonators (Apotheosis enchanting tiers, Ars tier) and lights the Otherside portal. First kill: one per player
   present; repeat kills: one.
-- **Warden carapace** (Exile Tinkers material, #347): armour and binding. Trait **Listening**: sneak still for 20
-  ticks and every mob moving within 16 blocks glows teal through walls for 60 ticks. Its one role is sensing movement.
-  8-12 per kill.
-- **Trophy part:** the Tendril Guard, a Tinkers crossguard drawn from its tendrils.
+- **Warden carapace** (Exile Tinkers material, #347; built #3455): armour and binding. Trait **Listening**: sneak
+  still for 20 ticks and every mob within 16 blocks that is hunting you glows through walls for 60 ticks. Its one
+  role is knowing what has heard you (sculk bone's Echolocation already shows what moves). 8-12 per kill.
+- **Trophy part:** the Sculk Tine, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill. The
+  Tendril Guard was merged into it (#3455).
 - **Gems:** one epic Apotheosis gem (level 52), with a 10% mythic chance.
-- **Coins:** 10-16 gold (Exile Core).
+- **Coins:** 10-16 gold (sapphire beads' worth, paid through `exile_commons:coins`).
 - **Also:** 4-8 echo shards and 1 sculk catalyst (vanilla's). The `boss/warden` world flag and the
   `exile/warden_slain` advancement (the Twilight Forest's Act 6 cross-lock reads it).
 - **Moved, not added:** Deeper and Darker's `warden_heart_from_warden` loot modifier is conditioned to our entity

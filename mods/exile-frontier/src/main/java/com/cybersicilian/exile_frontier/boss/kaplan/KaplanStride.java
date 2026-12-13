@@ -90,6 +90,36 @@ final class KaplanStride {
         return true;
     }
 
+    /**
+     * The bay his next footfall {@code north} or south would come down on, striding as {@link #stride} does, or -1 past
+     * the Span's end. Planted or straddling, it is the bay beyond his leading foot.
+     */
+    int next(boolean north) {
+        int to = north ? Math.max(bay[0], bay[1]) + 1 : Math.min(bay[0], bay[1]) - 1;
+        return to < 0 || to > KaplanArena.KINGS_BAY ? -1 : to;
+    }
+
+    /**
+     * One footfall of a run ({@link KaplanAxe}'s Felling Run): the back foot past the front one onto the next bay
+     * {@code north} or south, over {@code ticks}, if that bay stands. Returns whether he set off.
+     */
+    boolean step(SpanBays bays, boolean north, int ticks) {
+        int to = next(north);
+        if (stepping() || to < 0 || !bays.standing(to)) return false;
+        int lo = Math.min(bay[0], bay[1]), hi = Math.max(bay[0], bay[1]);
+        int foot = planted() ? 0 : (north ? (bay[0] == lo ? 0 : 1) : (bay[0] == hi ? 0 : 1));
+        lift(foot, to, ticks);
+        return true;
+    }
+
+    /** As {@link #plant}, over {@code ticks}: a run's last footfall. Returns whether a foot moved. */
+    boolean plant(boolean south, int ticks) {
+        if (planted() || stepping()) return false;
+        int front = south ? Math.min(bay[0], bay[1]) : Math.max(bay[0], bay[1]);
+        lift(bay[0] == front ? 1 : 0, front, ticks);
+        return true;
+    }
+
     /** Draws the back foot up beside the front one; the front is the bay toward the south if {@code south}. */
     void plant(boolean south) {
         if (planted() || stepping()) return;

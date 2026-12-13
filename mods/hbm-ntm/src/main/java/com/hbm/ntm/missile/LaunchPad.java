@@ -1,6 +1,7 @@
 package com.hbm.ntm.missile;
 
 import com.hbm.ntm.HbmNtm;
+import com.hbm.ntm.Signal;
 import com.hbm.ntm.api.FlightPath;
 import com.hbm.ntm.api.StrikeGuard;
 import com.mojang.serialization.MapCodec;
@@ -118,7 +119,8 @@ public final class LaunchPad extends MissileMachine {
 
     static void serverTick(Level level, BlockPos pos, BlockState state, LaunchPad pad) {
         boolean signal = level.hasNeighborSignal(pos);
-        if (signal && !pad.powered && level instanceof ServerLevel sl) pad.launch(sl);
+        // A signal that fires nothing is answered at the pad (a missing stage, no mark, no power, forbidden ground).
+        if (signal && !pad.powered && level instanceof ServerLevel sl && pad.launch(sl) != Result.LAUNCHED) Signal.no(sl, pos);
         pad.powered = signal;
     }
 
@@ -166,15 +168,17 @@ public final class LaunchPad extends MissileMachine {
             if (stack.getItem() instanceof Designator) {
                 BlockPos to = Designator.target(stack);
                 pad.aim(to, player.getUUID());
-                player.displayClientMessage(to == null ? Component.translatable("hbm.launch_pad.no_mark")
-                        : Component.translatable("hbm.launch_pad.aimed", to.getX(), to.getZ(),
-                        (int) FlightPath.get().length(pad.start(), Vec3.atBottomCenterOf(to)), pad.range()), true);
+                // No mark on the designator: refused. Else the lamps show how much of the way the loaded fuel reaches
+                // (all green: it gets there), since the pack shows no action-bar text.
+                if (to == null) Signal.no((ServerLevel) level, pos);
+                else Signal.gauge((ServerLevel) level, pos,
+                        pad.range() / Math.max(1.0, FlightPath.get().length(pad.start(), Vec3.atBottomCenterOf(to))));
                 return ItemInteractionResult.CONSUME;
             }
             if (stack.isEmpty()) {
                 if (player.isShiftKeyDown()) pad.empty(player);
-                else player.displayClientMessage(Component.translatable("hbm.launch_pad.status", pad.range(),
-                        pad.energy.getEnergyStored() / 1000, LAUNCH_FE / 1000), true);
+                // An empty hand reads the charge: the lamps are the share of one launch's power it holds.
+                else Signal.gauge((ServerLevel) level, pos, pad.energy.getEnergyStored() / (double) LAUNCH_FE);
                 return ItemInteractionResult.CONSUME;
             }
             return pad.offer(player, stack) ? ItemInteractionResult.CONSUME : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

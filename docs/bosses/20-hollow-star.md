@@ -391,10 +391,30 @@ compiled or played):**
 - **Also set right from slice 2:** a faller stays the fight's until the Underdraw catches them, a plate or emblem
   worn through by hits gives its star, the most-cracked plate pops first, and the petals stay through the death.
 
-Stand-ins and departures: the arena is laid in code around the summoned Star (there is no Dark Realm dimension yet;
-the arrival by the Cannon's shot, the rift and the pods is not built),
+Stand-ins and departures: the arena is laid in code around the Star wherever it is summoned
+(in the Dark Realm it hangs 68 south of the Landing; the arrival is below),
 its Yaw is pinned north, Nullium wears vanilla blackstone textures and the lamps are vanilla lights until their art
-is drawn, the mote is drawn as particles, and the hitboxes are not solid to walk on.
+is drawn, the mote is drawn as particles.
+
+**Built, the arrival ([#3454](https://github.com/cybersicilian/exilecraft/issues/3454), 2026-12-13, not compiled,
+not played).**
+
+- **The Dark Realm** is a dimension, `exile_frontier:dark_realm`: empty, black, no skylight (data only). The
+  Landing's middle is at 0, 100, 0.
+- **The rift** (`HollowRift`): the Cannon's shot (`StellarCannonFiredEvent`) opens it in the gun's mouth for one
+  night. Whoever steps off the crown into the bore, within 13 blocks of its middle, comes out on the Landing, and
+  those who watched S4 are carried there when the scene ends (`CannonScene.afterShot`). The first arrival brings the
+  Star, which lays its arena. The approach across drifting rubble is not built.
+- **The way back**: before the fight starts, or after a reset, sneak at the Landing's middle for 40 ticks while the
+  rift is open, and you stand on the crown again.
+- **The pods**: when the Star falls, everyone in the Realm wakes in their own pod in the Wake Hall with no Iteration
+  added (`CryoWake.recall`): at the end of S5 for those who watched it, 300 ticks after its death for the rest.
+  The Wake Hall's roof does not open.
+- **After the first fall** a shot brings no Star: the Realm is the emptied one, where the Starwatch charts raise the
+  Echoes (`21-echoes.md`). The Star's repeat fights are the Recurrence's.
+- **The closed Star is solid underfoot** (`WalkableBody`): its plates can be stood on until it opens.
+- **GameTests** (`HollowRiftGameTest`): the rift's night, the mouth, where arrivals stand, the solid shell, the
+  Echoes' wells and sky stars. Nothing in them crosses a dimension.
 
 **Classes** (Exile Frontier, `boss/hollowstar/`, each under 600 lines):
 - `HollowStarEntity`: synced state, the hoard and spills, phases and thresholds, Resonance hooks, drops.

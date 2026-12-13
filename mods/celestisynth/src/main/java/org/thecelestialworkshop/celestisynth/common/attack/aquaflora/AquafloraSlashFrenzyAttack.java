@@ -13,7 +13,6 @@ import org.thecelestialworkshop.celestisynth.common.registry.CSSoundEvents;
 import org.thecelestialworkshop.celestisynth.common.registry.CSVisualTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetCameraPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -81,7 +80,6 @@ public class AquafloraSlashFrenzyAttack extends AquafloraAttack {
             LivingEntity target = !entities.isEmpty() ? entities.get(level.random.nextInt(entities.size())) : null;
 
             if (target == player || target == null) {
-                player.displayClientMessage(Component.translatable("item.celestisynth.aquaflora.skill_3.notice"), true);
                 player.playSound(CSSoundEvents.BLING.get(), 0.25F, 1.5F);
                 CSEffectEntity.createInstance(player, null, CSVisualTypes.AQUAFLORA_DASH.get(), 0, 0.55, 0);
                 this.baseStop();

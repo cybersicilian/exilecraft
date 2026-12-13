@@ -1,14 +1,19 @@
 {
-  "_comment": "Act 1 materials (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 materials (#1145): its 8 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 11,
+  "count": 12,
   "time": 5,
   "unlocks": [
+    "exile_core:cast_iron_gear",
+    "exile_core:copper_gear",
+    "exile_core:iron_gear",
+    "exile_core:tin_gear",
+    "exile_core:zinc_gear",
     "molten_metals:ingot_mold",
     "tfmg:coke_oven",
     "tfmg:industrial_pipe"

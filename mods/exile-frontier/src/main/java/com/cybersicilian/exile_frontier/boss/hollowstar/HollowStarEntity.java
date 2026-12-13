@@ -59,7 +59,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * and the fight's start off the Landing; phase 3's dark, the stars home and the Sky Fills ({@link HollowDark}); the
  * Hollow motes ({@link HollowMoteEntity.Swarm}); Dissonant's Starless (phase 4, the hoard at a tenth).
  */
-public class HollowStarEntity extends PartedBoss implements GeoEntity {
+public class HollowStarEntity extends PartedBoss implements GeoEntity, com.cybersicilian.exile_frontier.boss.parts.WalkableBody {
     public static final String FLAG = "boss/hollow_star";
     /** Hoard shares where its phases begin: the Cracking (24 of 40) and the Opening (12 of 40). */
     static final float CRACKING = 24.0F / 40.0F, OPENING = 12.0F / 40.0F;
@@ -265,6 +265,13 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity {
     AABB shellBox() {
         Vec3 c = centre();
         return new AABB(c.x - 12, c.y - 12, c.z - 12, c.x + 12, c.y + 12, c.z + 12);
+    }
+
+    /** Its closed shell can be stood on (#3454): the plates are solid underfoot until it opens and its faces lie as
+     * Nullium. Read off the synced {@link #open}, so both sides agree. */
+    @Override
+    public boolean walkable() {
+        return isAlive() && open() == 0;
     }
 
     /** From the Star toward the Landing (the awake face looks this way; Motion faces north at rest). */
@@ -685,6 +692,7 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity {
             boolean firstKill = !data.hasFlag(FLAG);
             data.setFlag(FLAG);
             Resonance.bossFell(server.getServer());
+            HollowRift.fell(server.getServer()); // everyone in the Realm wakes in their pod (#3454)
             if (firstKill) {
                 List<net.minecraft.server.level.ServerPlayer> party = server.players().isEmpty()
                         ? server.getServer().getPlayerList().getPlayers()
@@ -730,6 +738,7 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void afterFall(ServerLevel level, List<net.minecraft.server.level.ServerPlayer> audience) {
         com.cybersicilian.exile_core.credits.Credits.roll(audience);
+        HollowRift.home(audience); // the scene hands each of them on to their own pod in the Wake Hall (#3454)
     }
 
     @Override

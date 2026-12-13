@@ -139,6 +139,30 @@ public final class TownShopGameTest {
     }
 
     /**
+     * #2280 part 1 (#3456): someone with no trade hawks a small lot of what the town has to spare, one lot a visit;
+     * a child keeps no basket. A batch of its own, since it counts on the town's meat.
+     */
+    @GameTest(template = "empty", batch = "town_shop_basket")
+    public static void theJoblessSellFromABasket(GameTestHelper helper) {
+        Shop1 s = shop(helper, "butcher");
+        s.person().profession = null;
+        Item meat = goods("meat");
+        MerchantOffers offers = TownShop.open(helper.getLevel(), s.person().id).offers();
+        int at = find(offers, meat, null);
+        if (at < 0) helper.fail("A jobless townsperson in a town with meat to spare should hawk some");
+        MerchantOffer o = offers.get(at);
+        if (o.getResult().getCount() > TownShop.BASKET_UNITS) helper.fail("A basket holds a small lot, not " + o.getResult().getCount());
+        if (o.getMaxUses() != 1) helper.fail("A basket holds one lot of a good, not " + o.getMaxUses());
+        if (!TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("One with a basket keeps a shop");
+        if (offers.size() > TownShop.BASKET_KINDS + 1) {
+            helper.fail("A basket sells " + TownShop.BASKET_KINDS + " kinds and asks for one, not " + offers.size() + " things");
+        }
+        s.person().grownOn = s.town().settlement.day + 1;
+        if (!TownShop.open(helper.getLevel(), s.person().id).offers().isEmpty()) helper.fail("A child keeps no basket");
+        helper.succeed();
+    }
+
+    /**
      * The town's books are its stock (2026-12-11, "NPCs never have shops with stock"): with no meat in any stockpile,
      * a butcher still sells the meat the ledger holds, and pricing the shop against empty stores never lowers it.
      * Same batch as the sold-out test, since it empties the town's ground of meat.
@@ -298,10 +322,10 @@ public final class TownShopGameTest {
         return copper;
     }
 
+    /** The jobless hawk from a basket now (#2280, {@link #theJoblessSellFromABasket}); a guard has a post, and no shop. */
     @GameTest(template = "empty")
-    public static void theJoblessAndGuardsKeepNoShop(GameTestHelper helper) {
-        if (!shop(helper, null).entity().getOffers().isEmpty()) helper.fail("The jobless keep no shop");
-        else if (!shop(helper, "guard").entity().getOffers().isEmpty()) helper.fail("Guards keep no shop");
+    public static void guardsKeepNoShop(GameTestHelper helper) {
+        if (!shop(helper, "guard").entity().getOffers().isEmpty()) helper.fail("Guards keep no shop");
         else helper.succeed();
     }
 

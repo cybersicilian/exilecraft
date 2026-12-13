@@ -1,9 +1,11 @@
 // The front end in one call: source text to IR and diagnostics. It knows no game; vocabularies are passed in.
 import { check, factsOf, type Diagnostic } from "./check.ts";
+import { checkLaws } from "./laws.ts";
 import type { IrFact, IrFile, IrPackage } from "./ir.ts";
 import { SkaldError } from "./lex.ts";
 import { lower } from "./lower.ts";
 import { parseSource } from "./parse.ts";
+import { resolve, type Context, type PatchFile, type Resolved } from "./patch.ts";
 import type { FactRule, RewardDecl, Vocabulary } from "./vocabulary.ts";
 
 export type { FactRule, Vocabulary } from "./vocabulary.ts";
@@ -19,18 +21,38 @@ export function compile(source: string, vocabularies: readonly Vocabulary[]): Co
     const file = parseSource(source, rewards);
     const ir = lower(file);
     if (ir.$ === "patch") return { ir, diagnostics: [] };
-    const byName = new Map(vocabularies.map((v) => [v.name, v]));
-    const diagnostics: Diagnostic[] = ir.uses
-      .filter((u) => !byName.has(u))
-      .map((u) => ({ severity: "error", line: file.line, message: `no vocabulary \`${u}\` is known` }));
-    const used = ir.uses.map((u) => byName.get(u)).filter((v): v is Vocabulary => v !== undefined);
-    diagnostics.push(...check(ir), ...checkFacts(ir, used), ...checkVocabulary(ir, used));
-    diagnostics.sort((a, b) => a.line - b.line);
+    const diagnostics = diagnose(ir, vocabularies, file.line);
     return { ir, diagnostics };
   } catch (e) {
     if (e instanceof SkaldError) return { ir: null, diagnostics: [{ severity: "error", line: e.line, message: e.message.replace(/^line \d+: /, "") }] };
     throw e;
   }
+}
+
+/** Every check on a package's IR: the gates, the laws, its facts and its words. The same for a base and for a patched result (L7). */
+export function diagnose(ir: IrPackage, vocabularies: readonly Vocabulary[], line = 1): Diagnostic[] {
+  const byName = new Map(vocabularies.map((v) => [v.name, v]));
+  const diagnostics: Diagnostic[] = ir.uses
+    .filter((u) => !byName.has(u))
+    .map((u) => ({ severity: "error", line, message: `no vocabulary \`${u}\` is known` }));
+  const used = ir.uses.map((u) => byName.get(u)).filter((v): v is Vocabulary => v !== undefined);
+  diagnostics.push(...check(ir), ...checkLaws(ir, used), ...checkFacts(ir, used), ...checkVocabulary(ir, used));
+  diagnostics.sort((a, b) => a.line - b.line);
+  return diagnostics;
+}
+
+/**
+ * Patches applied for a context, then the result held to every check the base passed (L7): a patch cannot leave a
+ * quest with one road or a verb with no target. A failed check is a problem at the base's line, said to be the
+ * patches' doing.
+ */
+export function resolveChecked(base: IrPackage, patches: readonly PatchFile[], context: Context, vocabularies: readonly Vocabulary[]): Resolved {
+  const r = resolve(base, patches, context);
+  if (r.ir === null) return r;
+  const errors = diagnose(r.ir, vocabularies).filter((d) => d.severity === "error");
+  if (errors.length === 0) return r;
+  const by = r.applied.join(", ") || "no patch";
+  return { ir: null, applied: [], problems: errors.map((d) => ({ file: base.name, line: d.line, message: `after ${by}: ${d.message}` })) };
 }
 
 /**
@@ -85,7 +107,7 @@ function checkVocabulary(ir: IrPackage, vocabularies: readonly Vocabulary[]): Di
       if (!verbs.has(first)) err(s.line, `unknown goal verb \`${first}\``);
     } else if (s.kind === "cue") {
       if (!cues.has(first)) err(s.line, `unknown cue \`${first}\`; a cue is one of: ${[...cues].join(", ")}`);
-      else if (s.args.length < 3) err(s.line, `write \`cue ${first} <to> <text key> [roles...]\``);
+      else if (s.args.length < (first === "letter" ? 4 : 3)) err(s.line, first === "letter" ? "write `cue letter <from> <to> <text key> [roles...]`" : `write \`cue ${first} <to> <text key> [roles...]\``);
     } else if (s.kind === "deed") {
       if (!deeds.has(first)) err(s.line, `unknown deed \`${first}\``);
       else if (s.args.length < 2 || s.args.length > 3) err(s.line, `write \`deed ${first} <subject> [object]\``);

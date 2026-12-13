@@ -23,6 +23,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * every wedge but the hour hand's, in clock order after it; after every Set Strike of a lock is laid, everyone still
  * has a way out; the Winders' cap is 2, 4 and 6.
  *
+ * <p>The leftovers (#3453): a placed block breaks at the next lock; the Split Second's halves and their swap, and a
+ * stop over half a sphere; the Winding Key's clicks and sweep, and the arbor that opens and shuts.
+ *
  * <p>Left for a live fight: banking at release, the scenes at 65% and 30%, the falling ring and the catch, the Winders'
  * winding, Hollow's mark.
  */
@@ -140,5 +143,73 @@ public final class EscapementGameTest {
         helper.assertTrue(!EscapementSetPieces.wayOut(new Vec3(4.0, 64.0, 0.0),
                 List.of(new Piece(new Vec3(0.0, 64.0, 0.0), new Vec3(1.0, 0.0, 0.0))), 0.5), "a strip's middle is a way out");
         helper.succeed();
+    }
+
+    /** #3453: a block placed on the dial breaks when the next lock starts; one off the dial is not the clock's to break. */
+    @GameTest(template = "empty", batch = "escapement_placed")
+    public static void aPlacedBlockBreaksAtTheNextLock(GameTestHelper helper) {
+        BlockPos rel = new BlockPos(2, 2, 2);
+        BlockPos abs = helper.absolutePos(rel);
+        Vec3 centre = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
+        helper.assertTrue(EscapementPlaced.onDial(centre, abs), "a block beside the arbor is not on the dial");
+        helper.assertTrue(!EscapementPlaced.onDial(centre, abs.offset(40, 0, 0)), "a block 40 out is on the dial");
+        helper.assertTrue(!EscapementPlaced.onDial(centre, abs.above(40)), "a block 40 over the dial is on the dial");
+        EscapementPlaced.Note note = new EscapementPlaced.Note();
+        helper.setBlock(rel, net.minecraft.world.level.block.Blocks.COBBLESTONE);
+        note.note(helper.getLevel(), abs);
+        helper.assertTrue(note.size() == 1, "the placed block was not noted");
+        helper.assertTrue(note.breakAll(helper.getLevel()) == 1, "the lock's start did not break the placed block");
+        helper.assertBlockNotPresent(net.minecraft.world.level.block.Blocks.COBBLESTONE, rel);
+        helper.assertItemEntityPresent(net.minecraft.world.item.Items.COBBLESTONE, rel, 2.0);
+        helper.assertTrue(note.size() == 0 && note.breakAll(helper.getLevel()) == 0, "a broken block was kept on the note");
+        helper.succeed();
+    }
+
+    /** #3453: Dissonant's Split Second stops one half of the dial at a time, and a stop over a half holds only it. */
+    @GameTest(template = "empty", timeoutTicks = 40, batch = "escapement_split")
+    public static void theSplitSecondStopsOneHalfAtATime(GameTestHelper helper) {
+        helper.assertTrue(EscapementSplit.east(0.5) && !EscapementSplit.east(-0.5), "east of the arbor is not the east half");
+        helper.assertTrue(EscapementSplit.eastLockedAt(0) && EscapementSplit.eastLockedAt(EscapementSplit.SWAP - 1),
+                "the east half is not the first stopped");
+        helper.assertTrue(!EscapementSplit.eastLockedAt(EscapementSplit.SWAP) && EscapementSplit.eastLockedAt(2 * EscapementSplit.SWAP),
+                "the halves do not swap every " + EscapementSplit.SWAP + " ticks");
+        helper.assertTrue(EscapementSplit.untilSwap(EscapementSplit.SWAP - 20) == 20, "the first tock is not 20 ticks before a swap");
+        helper.assertTrue(EscapementSplit.teeth(1) == 3 && EscapementSplit.teeth(4) == 6 && EscapementSplit.teeth(12) == 8,
+                "a swap's teeth are not players + 2, from 3 to 8");
+        ArmorStand owner = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(2, 2, 2));
+        ArmorStand east = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(4, 2, 2));
+        ArmorStand west = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(0, 2, 2));
+        Vec3 centre = owner.position();
+        TimeStop.stop(helper.getLevel(), owner, centre, 8.0, 200, null, at -> EscapementSplit.east(at.x - centre.x));
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(TimeStop.stopped(east), "what stands in the stopped half was not stopped");
+            helper.assertTrue(!TimeStop.stopped(west), "what stands in the running half was stopped");
+            TimeStop.release(owner);
+            helper.succeed();
+        });
+    }
+
+    /** #3453: the Winding Key winds for 100 ticks, clicks five times, and its hand sweeps from 12 back to 12. */
+    @GameTest(template = "empty", batch = "escapement_key")
+    public static void theWindingKeyClicksFiveTimesAndSweepsOnce(GameTestHelper helper) {
+        int clicks = 0;
+        for (int left = WindingKeyItem.WIND; left >= 0; left--) if (WindingKeyItem.clicks(left)) clicks++;
+        helper.assertTrue(clicks == 5, "a full wind clicked " + clicks + " times, not 5");
+        helper.assertTrue(WindingKeyItem.swept(WindingKeyItem.WIND) == 0.0 && WindingKeyItem.swept(0) == 1.0
+                && Math.abs(WindingKeyItem.swept(WindingKeyItem.WIND / 2) - 0.5) < 1.0E-9, "the hand does not sweep once in a wind");
+        BlockPos rel = new BlockPos(1, 2, 1);
+        helper.setBlock(rel, EscapementRegistry.DIAL_KEYHOLE.get());
+        BlockPos abs = helper.absolutePos(rel);
+        helper.assertTrue(!helper.getLevel().getBlockState(abs).getCollisionShape(helper.getLevel(), abs).isEmpty(),
+                "a shut keyhole is not solid");
+        DialKeyholeBlock.open(helper.getLevel(), abs);
+        helper.assertTrue(helper.getLevel().getBlockState(abs).getValue(DialKeyholeBlock.OPEN), "the arbor did not open");
+        helper.assertTrue(helper.getLevel().getBlockState(abs).getCollisionShape(helper.getLevel(), abs).isEmpty(),
+                "an open arbor still blocks the clock");
+        helper.runAfterDelay(DialKeyholeBlock.LOOK + 2, () -> { // no clock stands near: it shuts again
+            helper.assertTrue(!helper.getLevel().getBlockState(abs).getValue(DialKeyholeBlock.OPEN),
+                    "an arbor with no clock near stayed open");
+            helper.succeed();
+        });
     }
 }

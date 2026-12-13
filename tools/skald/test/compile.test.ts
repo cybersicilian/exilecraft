@@ -214,7 +214,7 @@ describe("exile.realm vocabulary (#2391)", () => {
     expect(errors(delve.replace("goal talk dead", "goal dance dead"))).toEqual(["25: unknown goal verb `dance`"]);
     expect(errors(delve.replace("deed DEAD_LAID dead place", "deed DEAD_FORGOTTEN dead place"))).toEqual(["26: unknown deed `DEAD_FORGOTTEN`"]);
     expect(errors(delve.replace("on delve.entered", "on delve.vanished"))).toEqual(["4: unknown event `delve.vanished` in quest `restless_dead`"]);
-    expect(errors(delve.replace("role dead    delve.risen", "role dead    delve.ghost"))).toEqual(["4: unknown role source `delve.ghost` for role `dead`"]);
+    expect(errors(delve.replace("role dead   delve.risen", "role dead   delve.ghost"))).toEqual(["4: unknown role source `delve.ghost` for role `dead`"]);
   });
 });
 

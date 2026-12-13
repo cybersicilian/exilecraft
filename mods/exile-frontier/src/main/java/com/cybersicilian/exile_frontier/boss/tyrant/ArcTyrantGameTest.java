@@ -14,8 +14,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * phase; a forked stroke earths only with both spires grounded and else lands on the live one; the crown's rings light
  * one every 40 ticks and only six grounded breakers earth it.
  *
+ * <p>The leftovers (#3453): the pools keep every spoke, causeway, stand and island dry; wire pairs stands and never
+ * three; Dissonant's forks, Trips and Ground Fault; Hollow's hunted lineman.
+ *
  * <p>Left for a live fight: throwing a switch and its spring, Backfeed, the spokes' sting, Live Water, the Trips, the
- * Grand Earthing and the Discharge.
+ * Grand Earthing and the Discharge, the pools' digging and draining, a wire's burning through, the black sky, the
+ * sealed parapet and the Ground Fault's runs.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -104,6 +108,96 @@ public final class ArcTyrantGameTest {
             helper.assertTrue(trip + TyrantCrown.TRIP_TELL < 360, "a trip lands after tick 360: " + trip);
         }
         helper.assertTrue(TyrantCrown.earths(6) && !TyrantCrown.earths(5) && !TyrantCrown.earths(0), "only all six grounded earths the charge");
+        helper.succeed();
+    }
+
+    // ---- the leftovers (#3453) ----
+
+    /** The pools lie in the band between the spokes; every spoke, causeway, stand and island is dry, and so are the plate and the walk. */
+    @GameTest(template = "empty", batch = "arc_tyrant_wheel")
+    public static void thePoolsLeaveADryWayToEveryStand(GameTestHelper helper) {
+        int wet = 0;
+        for (int dx = -16; dx <= 16; dx++) {
+            for (int dz = -16; dz <= 16; dz++) {
+                double r = Math.hypot(dx, dz);
+                boolean pool = TyrantWheel.pool(dx, dz);
+                if (pool) wet++;
+                if (pool && (r < TyrantWheel.POOL_FROM || r > TyrantWheel.POOL_TO)) helper.fail("a pool cell lies off the band at " + dx + ", " + dz);
+                if (pool && TyrantWheel.parapet(dx, dz)) helper.fail("the parapet stands in a pool");
+            }
+        }
+        if (wet < 60) helper.fail("the wedges hold only " + wet + " cells of water");
+        for (int i = 0; i < TyrantWheel.SPIRES; i++) {
+            Vec3 stand = TyrantWheel.stand(Vec3.ZERO, i);
+            // walk the causeway from the centre plate to the stand: every step of it is dry
+            for (double t = 0.0; t <= 1.0; t += 0.02) {
+                if (TyrantWheel.pool(stand.x * t, stand.z * t)) helper.fail("stand " + i + "'s causeway is under water at " + t);
+            }
+            if (TyrantWheel.pool(Math.round(stand.x), Math.round(stand.z))) helper.fail("stand " + i + " stands in a pool");
+            // the spoke's busbar
+            double a = TyrantWheel.bearing(i);
+            for (double r = TyrantWheel.SPOKE_FROM; r <= ArcTyrantEntity.SPIRE_RING - 1.0; r += 0.5) {
+                if (TyrantWheel.pool(Math.cos(a) * r, Math.sin(a) * r)) helper.fail("spoke " + i + " runs under water at " + r);
+            }
+            for (int n = 0; n < TyrantWheel.ISLANDS; n++) {
+                Vec3 isle = TyrantWheel.island(i, n);
+                if (TyrantWheel.pool(isle.x, isle.z)) helper.fail("island " + n + " of wedge " + i + " is under water");
+                if (TyrantWheel.wedgeOf(Vec3.ZERO, isle) != i) helper.fail("island " + n + " of wedge " + i + " lies in another wedge");
+                double r = Math.hypot(isle.x, isle.z);
+                if (r < TyrantWheel.POOL_FROM + 1.0 || r > TyrantWheel.POOL_TO - 1.0) helper.fail("island " + n + " of wedge " + i + " is not in the water");
+            }
+        }
+        if (TyrantWheel.PARAPET <= ArcTyrantEntity.SPIRE_RING + 2.0) helper.fail("the parapet crowds the spires");
+        helper.succeed();
+    }
+
+    /** A stand has one terminal: wire pairs stands, never three, and a pair is mutual. */
+    @GameTest(template = "empty", batch = "arc_tyrant_wheel")
+    public static void wiredStandsLinkInPairsAtMost(GameTestHelper helper) {
+        boolean[][] joined = new boolean[TyrantWheel.SPIRES][TyrantWheel.SPIRES];
+        joined[0][1] = true; // one run joins 0, 1 and 2; another joins 4 and 5
+        joined[0][2] = true;
+        joined[1][2] = true;
+        joined[5][4] = true;
+        int[] with = TyrantWheel.pairs(joined);
+        if (with[0] != 1 || with[1] != 0) helper.fail("stands 0 and 1 did not pair");
+        if (with[2] != -1) helper.fail("stand 2 took a second terminal: it paired with " + with[2]);
+        if (with[3] != -1) helper.fail("an unwired stand paired");
+        if (with[4] != 5 || with[5] != 4) helper.fail("stands 4 and 5 did not pair");
+        for (int i = 0; i < with.length; i++) {
+            if (with[i] >= 0 && with[with[i]] != i) helper.fail("stand " + i + "'s pair is not mutual");
+        }
+        helper.succeed();
+    }
+
+    /** Dissonant: three forks in phase three, four Trips, and the Ground Fault ends on its third earthing. Hollow hunts the lineman. */
+    @GameTest(template = "empty", batch = "arc_tyrant_wheel")
+    public static void theModesForkTripAndHunt(GameTestHelper helper) {
+        if (TyrantAttacks.forks(2, true) != 1 || TyrantAttacks.forks(3, false) != 2 || TyrantAttacks.forks(3, true) != 3
+                || TyrantAttacks.forks(4, true) != 3) {
+            helper.fail("the leader forks to the wrong number of spires");
+        }
+        if (TyrantAttacks.landsOn(new int[]{1, 2, 3}, new boolean[]{true, true, true}) != TyrantAttacks.EARTHED) {
+            helper.fail("a three-fork stroke was not earthed with all three grounded");
+        }
+        if (TyrantAttacks.landsOn(new int[]{1, 2, 3}, new boolean[]{true, true, false}) != 3) {
+            helper.fail("a three-fork stroke did not land on its one live spire");
+        }
+        if (TyrantCrown.trips(false).length != 3 || TyrantCrown.trips(true).length != 4 || TyrantCrown.trips(true)[3] != 320) {
+            helper.fail("the Crown Charge trips at the wrong ticks");
+        }
+        for (int when : TyrantCrown.trips(true)) {
+            if (when + TyrantCrown.TRIP_TELL >= TyrantCrown.LENGTH) helper.fail("a Trip at " + when + " lands after the tenth ring");
+        }
+        if (TyrantFault.finishes(2) || !TyrantFault.finishes(3)) helper.fail("the Ground Fault ends on the wrong earthing");
+        if (TyrantFault.runTicks() != 24) helper.fail("a run to a spire takes " + TyrantFault.runTicks() + " ticks, not 24");
+        if (TyrantFault.TELL < 20) helper.fail("the next spoke glows too briefly to reach a breaker");
+        if (TyrantFault.next(new int[]{2, 3, 1, 4, 0, 5}, 2) != 3) helper.fail("it ran the same spoke twice running");
+        if (TyrantFault.next(new int[]{2, 3, 1, 4, 0, 5}, -1) != 2) helper.fail("its first run was not to the nearest spire");
+        java.util.UUID lineman = java.util.UUID.randomUUID();
+        if (!ArcTyrantEntity.huntsLineman(true, lineman)) helper.fail("Hollow did not hunt the lineman");
+        if (ArcTyrantEntity.huntsLineman(false, lineman)) helper.fail("it hunted the lineman outside Hollow");
+        if (ArcTyrantEntity.huntsLineman(true, null)) helper.fail("it hunted nobody");
         helper.succeed();
     }
 }
