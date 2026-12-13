@@ -61,7 +61,10 @@ NOT_LIMBS: dict[str, dict[str, str]] = {
     "arc_tyrant": {"left_arm_bolts": "trim on the upper arm, which stays when the forearm breaks off at the elbow", "left_arm_patina": "trim on the upper arm, which stays when the forearm breaks off at the elbow", "right_arm_bolts": "trim on the upper arm, which stays when the forearm breaks off at the elbow",
                    "right_arm_patina": "trim on the upper arm, which stays when the forearm breaks off at the elbow",
                    "tail_collar": "a copper collar on its tail of lightning, which no blade cuts"},
-    "mossback_engine": {"tail_shell": "the brass over its tail, part of the shell zone: it carries the whistles its burrow shows by, and no move could lose it"},
+    "mossback_engine": {"tail_shell": "the brass over its tail, part of the shell zone: it carries the whistles its burrow shows by, and no move could lose it",
+                        # #2062: the woodlouse's own last segment under that brass, back and underside
+                        "tail_carapace": "the animal's last segment under the tail's brass: body, not a limb; it wounds where the casing cracks",
+                        "tail_belly": "the soft underside of the animal's last segment: body, not a limb"},
     "escapement": {"left_thigh_train": "a gear train on the thigh, which stays when the shin breaks off at the knee", "right_thigh_train": "a gear train on the thigh, which stays when the shin breaks off at the knee"},
     # #2094: what the check named as limbs on the built models, each read against its plan.
     "foundry_keeper": {"crucible_foot": "the foot ring of the crucible it carries, a pot's foot and no limb of its own",
