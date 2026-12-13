@@ -79,6 +79,12 @@ public final class Traveler {
      * days run out.
      */
     @javax.annotation.Nullable public UUID carrier;
+    /**
+     * A player house's own gift on an envoy's back (#3456): its whole worth in copper, coin and goods together. The
+     * simulation has not heard of it: it is told when the gift comes in ({@link RealmEnvoys}), and never if it is
+     * lost. 0 for a realm's own gift, which the simulation reckoned on when it sent it.
+     */
+    public long owed;
     /** Whether an envoy's road between the two courts' towns was looked for; not saved. */
     public boolean routeSought;
     /** Seconds each player has walked alongside, for escorts and guides. */

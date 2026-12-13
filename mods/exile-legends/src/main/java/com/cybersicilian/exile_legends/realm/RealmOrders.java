@@ -21,6 +21,8 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_legends.roads.RealmEnvoys;
+import com.cybersicilian.exile_legends.roads.RoadGoods;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -43,6 +45,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -144,10 +147,12 @@ public final class RealmOrders {
 
     /** Locally queued orders for {@code house} this season. */
     /**
-     * Gives the realm whose top holding is {@code realm} a purse of {@link #GIFT_COPPER} from the player's own coin
-     * (#1918). The coin leaves the player now; the realm reads the gift next season, and one its seat notices leaves
-     * goodwill between the two houses. Refused, with nothing taken, when the player has no house, the realm is their
-     * own or unheld, or the purse is short.
+     * Gives the realm whose top holding is {@code realm} a gift (#1918, #3456): the stack of trade goods in the
+     * player's hand at its worth, else a purse of {@link #GIFT_COPPER} from their own coin. It leaves the player now
+     * and sets out with an envoy from their court ({@link RealmEnvoys#send}); the realm reads the gift the season
+     * after it comes in, and one its seat notices leaves goodwill between the two houses. A gift lost on the road is
+     * lost. Where no envoy can walk it is handed over at once, as before. Refused, with nothing taken, when the
+     * player has no house, the realm is their own or unheld, or there are no goods in hand and the purse is short.
      */
     public static boolean gift(ServerPlayer player, int realm) {
         Optional<HouseId> mine = playerHouse(player);
@@ -156,13 +161,25 @@ public final class RealmOrders {
             Cue.no(player, Why.MISSING);
             return false;
         }
-        if (!Purse.pay(player, GIFT_COPPER)) {
-            Cue.no(player, Why.MISSING);
-            return false;
+        // Goods in hand are the gift, at their worth (#3456); else a purse of coin.
+        ItemStack held = player.getMainHandItem();
+        Optional<String> good = held.isEmpty() ? Optional.empty() : RoadGoods.INSTANCE.commodity(held.getItem());
+        Map<String, Integer> goods = good.map(g -> Map.of(g, held.getCount())).orElse(Map.of());
+        long copper = goods.isEmpty() ? GIFT_COPPER : 0;
+        if (goods.isEmpty()) {
+            if (!Purse.pay(player, GIFT_COPPER)) {
+                Cue.no(player, Why.MISSING);
+                return false;
+            }
+        } else {
+            held.setCount(0);
         }
-        String deedId = "gift:" + ExileServices.sim().turn() + ":" + mine.get().v() + ":" + theirs.get().v() + ":"
-                + player.serverLevel().getGameTime();
-        ExileServices.sim().deed(deedId, new Gift(mine.get(), theirs.get(), GIFT_COPPER));
+        // An envoy walks it there and the realm hears of it when it comes in; with no envoy to send, it is handed over.
+        if (!RealmEnvoys.send(player.server, mine.get(), theirs.get(), copper, goods)) {
+            String deedId = "gift:" + ExileServices.sim().turn() + ":" + mine.get().v() + ":" + theirs.get().v() + ":"
+                    + player.serverLevel().getGameTime();
+            ExileServices.sim().deed(deedId, new Gift(mine.get(), theirs.get(), copper + RealmEnvoys.worth(goods)));
+        }
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.9F, 0.85F);
         Cue.done(player.serverLevel(), player.blockPosition());
         return true;

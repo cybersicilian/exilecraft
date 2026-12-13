@@ -15199,3 +15199,16 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   town lesson's price, which goes to the treasury of the town at their court; a character teaches for nothing. One
   lesson a figure a day. The first lesson makes the tie only where there was none; a friend who teaches stays a
   friend.
+- **Envoy goods** (supersedes "Only a realm's own gift has an envoy" and "Robbing is killing" in § Envoys on the
+  road). A realm's envoy carries up to half its gift as goods: what the town at the giving court holds above its
+  target, most plentiful first, three kinds and a stack of each at most, each unit at base value times the price
+  level. They leave that town's stores and join the receiving town's.
+- **A player house's gift walks too.** The Folio's gift is the stack of trade goods in the main hand at its worth,
+  else ten topaz, and it sets out with an envoy from the player's court. The simulation is told when it comes in,
+  never if it is lost; a robbed player's purse spills as the coin they paid. With no court or with three envoys
+  out, it is handed over at once as before.
+- **An envoy can be held up.** The peddler's hold-up (weapon drawn, three seconds, gang against escort) works on
+  an envoy with a gift: it gives up the whole casket and goes home alive. It trains Highway Robbery a level a topaz
+  of worth (8 at most), is a theft to both courts' towns and to the watch of the giving court's town, and takes the
+  goodwill back as a killing does.
+
