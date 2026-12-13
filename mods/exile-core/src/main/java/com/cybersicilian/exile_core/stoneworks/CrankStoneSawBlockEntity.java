@@ -57,7 +57,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * all it gives. Turns in progress, the grit, the water and the cut are saved.
  */
 @KeepsState.Exempt("Its stone, sand and tray spill when broken; its grit and water are a moment's refill, its cut a click.")
-public final class CrankStoneSawBlockEntity extends BlockEntity implements Workable.Station, Tell {
+public final class CrankStoneSawBlockEntity extends BlockEntity implements Workable.Station, Tell, com.cybersicilian.exile_core.part.Moves {
     static final int BED = 0, SAND = 1, TRAY_FROM = 2, TRAY_SLOTS = 4;
     /** Calories a block costs a player at the crank, as a log at the crank sawmill. */
     static final double CALORIES = 2;
@@ -100,6 +100,15 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             return slot < TRAY_FROM ? ItemStack.EMPTY : items.extractItem(slot, amount, simulate);
         }
     };
+
+    /** The crank and the blade (#2339): each turn of the crank swings them once, for every client that sees the block. */
+    public static final int WORK = 0;
+    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
+
+    @Override public com.cybersicilian.exile_core.part.PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
 
     public CrankStoneSawBlockEntity(BlockPos pos, BlockState state) {
         super(StoneRegistry.CRANK_STONE_SAW_BE.get(), pos, state);
@@ -237,6 +246,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             return false;
         }
         turns++;
+        parts.pulse(this, WORK);
         Beats.beat(who, WorkBeat.CRANK, "masonry");   // the body's beat (#2884)
         setChanged();
         ItemStack made = product();
