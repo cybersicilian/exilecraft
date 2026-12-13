@@ -174,8 +174,6 @@ chemlib,chemlib:beta_carotene,,item,0,no recipe makes it in this pack,,,,hide,da
 chemlib,chemlib:beta_carotene_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:carbon_dioxide,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:carbon_dioxide_bucket,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
-chemlib,chemlib:carbon_monoxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:carbon_monoxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:potassium_carbonate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_carbonate_dust,,item,0,Leaching tub: wood ash in water over a fire (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Potash (#1120); soil K, glass flux, lye"
 chemlib,chemlib:sodium_carbonate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula

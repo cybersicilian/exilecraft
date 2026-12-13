@@ -13825,3 +13825,27 @@ Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md
   are out of `blocks/trial_spire_chest_loot`, and its books are plain.
 - To overrule: the hats and drops are in `mods/terramity/FORK.md` § Gnomes and Gob and § The Trial Spire; the coins
   are the bosses' rows in the progression datapack.
+
+## Chemistry weave: the last eight gaps (#3120, 2026-12-13; agent defaults, Ian may overrule)
+
+The Chart's rule is a source and consumers in two systems (`tools/progression/check_chemistry_weave.py`). Eight
+compounds still failed it, each needing a choice, not a declaration. Defaults taken (Java not compiled):
+
+1. **The four nutrients need only the body.** Starch, protein, fat and beta carotene are what food is made of; the
+   diet is their use, and a glue, soap or dye made from a nutrient would be a second job for the kitchen's goods
+   (rule 1). They pass with one consumer system (`chemistry-weave.json` `one_system`). Other road: starch size, hide
+   glue, tallow soap and a carotene dye, each a new recipe family.
+2. **Carbon dioxide feeds lamp-lit grow rooms.** A crop that grows in a closed, lamp-lit room where the chunk's air
+   holds carbon dioxide may grow a second step at once, and that step takes some of it out of the air
+   (`GrowRoom.carbonFeed`, `PollutionEvents.onCropGrown`, `exile/grow_room/grow_room.json` `carbon_dioxide`). A burner
+   beside the house earns its smoke; its soot still slows the crops until the house is sealed and filtered. Its
+   second system was already in the game and is now declared: the deep mine's blackdamp is carbon dioxide (canary,
+   Davy lamp). Other roads: carbonated drinks, dry ice.
+3. **Carbon monoxide is cut from the Chart.** Nothing made it and nothing used it; the blast furnace's reduction stays
+   inside the furnace. Its ChemLib ids fall back under the hidden `chemlib:*` row. Other road: a furnace gas the
+   bloomery line pipes on.
+4. **Sodium hydroxide cooks kraft pulp.** Four sawdust (`#c:dusts/wood`), one sodium hydroxide and water, heated in a
+   Create mixer, give four pulp (`exile_core:mixing/kraft_pulp`), so the sawmills' sawdust becomes paper and the
+   electrolysis cell's caustic has work outside the lab. Other roads: soap, the Castner sodium route.
+5. **Ethylene keeps one use**, the polyethylene sheet: a feedstock with one product, as cracking made it for. It
+   passes with one consumer system (`one_system`). Other road: ripening fruit in the larder.

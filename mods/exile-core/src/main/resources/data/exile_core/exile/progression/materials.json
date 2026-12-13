@@ -1629,12 +1629,12 @@
     },
     {
       "id": "chemlib:carbon_monoxide",
-      "act": 1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "chemlib:carbon_monoxide_bucket",
-      "act": 1,
+      "act": 0,
       "change": "hide"
     },
     {

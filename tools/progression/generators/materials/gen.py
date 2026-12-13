@@ -148,7 +148,6 @@ COMPOUNDS = OrderedDict([
     ("triglyceride", (0, "fat (nutrition)")),
     ("beta_carotene", (0, "vitamin (nutrition)")),
     ("carbon_dioxide", (0, "CO2, burning; pollution")),
-    ("carbon_monoxide", (1, "CO, reducing iron with coke")),
     ("potassium_carbonate", (1, "potash")),
     ("potassium_hydroxide", (1, "lye")),
     ("potassium_nitrate", (0, "saltpeter, leached from night soil and potash (#1651)")),
@@ -199,7 +198,7 @@ CANON = {"water": "minecraft:water_bucket", "carbon": "minecraft:coal", "copper"
 chem_ids = set(i for i in J["chemlib"]["items"] + J["chemlib"]["blocks"])
 R("chemlib", "chemlib:*", "ChemLib elements and compounds outside the Chemist's Chart set", "item", 0,
   "not obtainable: hidden so the chart never shows a dead square", "hide",
-  repl="", notes="About 750 of 814 ids; the chart keeps 32 elements and 35 compounds (families/materials.md)")
+  repl="", notes="About 750 of 814 ids; the chart keeps 32 elements and 34 compounds (families/materials.md)")
 keep_chem = []
 for name, (act, why) in list(ELEMENTS.items()) + list(COMPOUNDS.items()):
     for f in FORMS:
