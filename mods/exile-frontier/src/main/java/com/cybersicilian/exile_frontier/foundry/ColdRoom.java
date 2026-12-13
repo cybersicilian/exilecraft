@@ -393,7 +393,33 @@ public final class ColdRoom {
 
     /** Runs the cycle of the prototype pod at place {@code i} (a vent): hiss, frost, unseal. False if it is busy. */
     public static boolean ventPod(ServerLevel level, BlockPos centre, int i) {
-        return i != DOOR && cycle(level, pod(centre, i), "", 0);
+        if (i == DOOR) return false;
+        // The name its panel bears (namePods) stays through the vent.
+        CryopodBlockEntity pod = level.getBlockEntity(pod(centre, i)) instanceof CryopodBlockEntity p ? p : null;
+        return cycle(level, pod(centre, i), pod == null ? "" : pod.sleeperName(), pod == null ? 0 : pod.iteration());
+    }
+
+    /**
+     * The Archon's second phase: each prototype pod lights its panel with a sleeper's name from the Wake Hall ledger
+     * ({@link CryoData#sleepers}), in the ledger's order from the pod by the door round the clock, the names coming
+     * round again when there are fewer than eleven. Gives the places named as a mask (bit {@code i} for place
+     * {@code i}); 0 when the ledger is empty or the pods are gone.
+     */
+    public static int namePods(ServerLevel level, BlockPos centre) {
+        List<CryoData.Sleeper> sleepers = new ArrayList<>();
+        for (CryoData.Sleeper s : CryoData.get(level.getServer()).sleepers()) {
+            if (!s.name().isEmpty()) sleepers.add(s);
+        }
+        if (sleepers.isEmpty()) return 0;
+        int mask = 0, n = 0;
+        for (int step = 1; step < PLACES; step++) {
+            int i = (DOOR + step) % PLACES;
+            if (!(level.getBlockEntity(pod(centre, i)) instanceof CryopodBlockEntity pod)) continue;
+            CryoData.Sleeper s = sleepers.get(n++ % sleepers.size());
+            pod.label(s.name(), Math.max(1, s.iteration()));
+            mask |= 1 << i;
+        }
+        return mask;
     }
 
     /** Shuts the prototype pod at place {@code i} again once its vent ends. */

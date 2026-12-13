@@ -14990,6 +14990,40 @@ in the pack has. Defaults taken, none of them Ian's yet:
 - **Tail Lamp's glow** is the game's own outline (white, seen by everyone) on hostile mobs only, refreshed twice a
   second. An amber outline seen only by the wearer's company waits for a client pass.
 
+## The Archon's seal, Spent Iterations and limbs (#3112, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Seal Arc is a rule, not blocks.** A player who touches the arc, or has come through it since the last tick, is
+  set a block clear of it on the side they came from and takes 5% (once a second at most); a shot that reaches it is
+  spent. Blocks of light would have to be placed, swept and never mined, and a put-back could land a player inside
+  one. The Archon and his Spent Iterations pass it.
+- **A pattern is the seal's doorway.** The wall is left open within 1.5 blocks of every unbroken pattern, checked each
+  tick, so the doorway shuts when the pattern is broken or spent. The plan's "never drawn within 1.5 blocks of a
+  pattern" read either way; this one keeps "let a pattern carry you over" true for Hollow's retaken patterns too.
+- **Seal Arc is phase 2 only,** as the plan tables it; with eight in the room a second stands behind him.
+- **Which blows name their limb.** With Exile Core's part health in play, a crater's burn and the Long Step's shock
+  land on the two legs, a seal's touch on the two arms, and a Spent Iteration's hug on the chest and arms, shared
+  evenly, by the blow's own damage type (so the death line is the blow's). Armour and toughness come off first and the
+  usual half second between hurts holds; enchantments and resistances that a plain hurt would count are not counted
+  on these four. The Tuning Stroke, the stars, the vents and the cold stay plain hurts that the body places by its own
+  rule: they are his heaviest blows, and placing 30 to 40% on one part would break it outright.
+- **The put-back restores every part, and never kills.** Each of the six parts goes back to what it was at the Take
+  (healed up or taken down); the chest is left with at least 1.
+- **A pattern shows its limbs.** The frost cast is the player's own model and skin, each limb darker the more it was
+  hurt at the Take, so the group reads what the put-back gives back. His own pattern stays rime particles.
+- **The pods' names come from the Wake Hall ledger in its own order,** going round again when there are fewer than
+  eleven sleepers, starting at the pod by the door. With an empty ledger, or outside the Cold Room, every place counts
+  as named so the Spent Iterations still walk.
+- **A Spent Iteration is two hits by a cap, not by counting.** It has 24 health and no single hit takes more than 12,
+  so an on-band hit is half of it and an off-band player needs more. It walks out 1.5 blocks in from its pod, stands a
+  second, and hugs everyone within 2.5 blocks when its arms close.
+- **Into phase 2 he walks to the plinth's lip for 60 ticks** and is set there if something stood in his way. Hazards
+  already in the room run on; he starts nothing for 20 ticks after.
+- **His box is 1.75 by 4.0 in the shell and 1.0 by 2.75 out of it,** as the plan reads (the entity type keeps 1.2 by
+  2.75 and is scaled). A wider box may catch on the casing; play will tell.
+- **A broken wing leaves its hinge post on the shell:** two snapped ends of the hinge-side post and the hinges, drawn
+  by `archon_build.py` (the stump tool reads a limb's own boxes, and a wing's hinge bone has none).
+
+
 ## Terramity wiring (#3264, agent defaults, 2026-12-13)
 
 The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and docs; nothing compiled or booted.

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.archon;
 
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundArc;
@@ -22,6 +24,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.CombatRules;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -60,18 +64,29 @@ import org.jetbrains.annotations.Nullable;
  * block at each zero, to radius 14. <b>Dissonant's Over Again</b> (phase 4): at each zero, what landed in the last 100
  * ticks lands again over the next 100, and while it does he only swings.
  *
- * <p>Still to come (#3112): the Seal Arc, the Spent Iterations, per-limb health in a pattern, the lanes and circles as
- * synced telegraph zones (they are particles now), and his own sounds.
+ * <p><b>Seal Arc</b> (phase 2; {@link ArchonSeals}): his hand traces the seal for 30 ticks and a wall of sigil light
+ * stands on a 120° arc 9 blocks from him, toward the player he looks at, for 160. <b>Spent Iterations</b> (phases 2 and
+ * 3; {@link SpentIterationEntity}): when a vent ends, one named pod of it lets one out, up to the cap. <b>The limb
+ * struck</b>: with Exile Core's part health in play, a crater's burn and the Long Step's shock land on the legs, a
+ * seal's touch on the arms and a Spent Iteration's hug on the chest and arms, each by its own named damage; his other
+ * blows are placed by the body's own rule. The lanes in tell or venting are synced ({@link ArchonEntity#ventMask}).
  */
 public final class ArchonAttacks {
     /** His named blows: {@code exile_frontier:archon_<name>}. */
     enum Blow {
-        STROKE, STAR, CRATER, VENT, STEP, FROST;
+        STROKE, STAR, CRATER(BodyPart.LEFT_LEG, BodyPart.RIGHT_LEG), VENT, STEP(BodyPart.LEFT_LEG, BodyPart.RIGHT_LEG), FROST,
+        SEAL(BodyPart.LEFT_ARM, BodyPart.RIGHT_ARM), HUG(BodyPart.TORSO, BodyPart.LEFT_ARM, BodyPart.RIGHT_ARM);
 
         final String id = "archon_" + name().toLowerCase(Locale.ROOT);
+        /** The parts it lands on, shared evenly, where the body keeps parts; none: the body places it by its own rule. */
+        final BodyPart[] limbs;
+
+        Blow(BodyPart... limbs) {
+            this.limbs = limbs;
+        }
     }
 
-    private enum Kind { STROKE, RING, VENT, STEP, STARFALL, PULL }
+    private enum Kind { STROKE, RING, VENT, STEP, STARFALL, PULL, SEAL }
 
     /** His attack damage is a quarter of an on-band player's health: a blow's share times this is its weight. */
     static final float PER_SHARE = 4.0F;
@@ -164,6 +179,7 @@ public final class ArchonAttacks {
         hazards(level);
         List<Player> players = archon.players();
         if (homing(level, players)) return;
+        if (archon.steppingBack()) return; // into phase 2 he walks to the plinth and starts nothing
         if (archon.windingUp()) return;
         Player target = archon.getTarget() instanceof Player p && p.isAlive() ? p : players.isEmpty() ? null : players.get(0);
         if (target == null) return;
@@ -231,6 +247,7 @@ public final class ArchonAttacks {
         // Solo, the vault always picks the one player: half as often.
         if (archon.can(Act.LONG_STEP)) add(bag, Kind.STEP, phase == 1 && players.size() > 1 ? 2 : 1);
         if (phase == 3 && ventsSettled()) add(bag, Kind.PULL, 2);
+        if (phase == 2 && archon.seals().none() && archon.can(Act.SEAL_DRAW)) add(bag, Kind.SEAL, 2);
         bag.removeIf(k -> k == last && k != Kind.STROKE);
         if (!archon.can(Act.TUNING_STROKE)) bag.removeIf(k -> k == Kind.STROKE || k == Kind.RING || k == Kind.STARFALL || k == Kind.PULL);
         return bag.isEmpty() ? null : bag.get(archon.getRandom().nextInt(bag.size()));
@@ -263,6 +280,7 @@ public final class ArchonAttacks {
             case STEP -> longStep(level, players, now);
             case STARFALL -> archon.director().admit(null, now, 30 + STAR_TELL) && starfall(level);
             case PULL -> archon.director().admit(target.getUUID(), now, PULL_TELL) && cradlePull(level, players);
+            case SEAL -> archon.director().admit(null, now, ArchonSeals.TELL) && sealArc(level, target, players);
         };
         if (began) last = kind;
         return began;
@@ -423,6 +441,29 @@ public final class ArchonAttacks {
         }
     }
 
+    /**
+     * Seal Arc: his left hand traces the seal, and the wall stands on an arc toward the player he looks at. With
+     * eight in the room a second stands behind him, at 180°.
+     */
+    private boolean sealArc(ServerLevel level, Player target, List<Player> players) {
+        float yaw = archon.face(target.position());
+        Vec3 c = floor(archon.position());
+        boolean pair = players.size() >= 8;
+        archon.act(Act.SEAL_DRAW);
+        BossSound.play(level, c, ArchonRig.S_SEAL_DRAW, 2.0F, 1.0F);
+        archon.windUp(ArchonSeals.TELL, archon.seals().tell(c, yaw, pair), () -> {
+            archon.seals().raise(level, c, yaw);
+            if (pair) archon.seals().raise(level, c, yaw + 180.0F);
+        });
+        rest = ArchonSeals.TELL + gap();
+        return true;
+    }
+
+    /** He starts nothing for {@code ticks} (the step back into phase 2); what is in the room runs on. */
+    void pause(int ticks) {
+        rest = Math.max(rest, ticks);
+    }
+
     // ---- the pods ----------------------------------------------------------------------------------------------
 
     /** Pod Vent in phase 1, Breathing Vents in phase 2, Twelve Vents in phase 3. */
@@ -542,9 +583,15 @@ public final class ArchonAttacks {
                 if (room != null) {
                     for (int i : v.places) ColdRoom.sealPod(level, room, i);
                 }
+                spent(level, v, players.size());
             }
         }
         next.forEach(Runnable::run);
+        int mask = 0;
+        for (Vent v : vents) {
+            for (int i : v.places) mask |= 1 << i;
+        }
+        archon.ventMask(mask); // the lanes in tell or venting, for every client
         cold(level, players);
         if (replaying && level.getGameTime() >= replayUntil) replaying = false;
         if (archon.tickCount % 100 == 0) {
@@ -552,6 +599,27 @@ public final class ArchonAttacks {
             landed.removeIf(l -> l.at() < old);
             graceUntil.values().removeIf(t -> t < old);
         }
+    }
+
+    /** How many Spent Iterations may walk the room: 1 solo, 2 for a group (3 in phase 3), 4 for eight (5). */
+    static int spentCap(int players, int phase) {
+        if (players <= 1) return 1;
+        return (players >= 8 ? 4 : 2) + (phase >= 3 ? 1 : 0);
+    }
+
+    /** A vent has ended: in phases 2 and 3, if the cap allows, one of its pods whose panel bears a name lets one out. */
+    private void spent(ServerLevel level, Vent v, int players) {
+        int phase = archon.phase();
+        if (phase < 2 || players == 0 || SpentIterationEntity.count(level, archon) >= spentCap(players, phase)) return;
+        List<Integer> open = new ArrayList<>();
+        for (int i : v.places) {
+            if (archon.named(i)) open.add(i);
+        }
+        if (open.isEmpty()) return;
+        int place = open.get(archon.getRandom().nextInt(open.size()));
+        Vec3 c = archon.centre();
+        double[] u = ColdRoom.toward(place);
+        SpentIterationEntity.walkOut(level, archon, new Vec3(c.x + u[0] * (ColdRoom.R - 1.5), c.y, c.z + u[1] * (ColdRoom.R - 1.5)));
     }
 
     /** A vent's lanes drawn: frost creeping along their edges in the tell, vapour over them once they go. */
@@ -650,13 +718,13 @@ public final class ArchonAttacks {
      * One of his blows on a player: {@code share} of an on-band player's health. A {@code tell} counts against the
      * two a player may take in 20 ticks; what burns or chills on (a crater, a lane, the cold) does not.
      */
-    private boolean hit(ServerLevel level, Player p, Blow blow, float share, boolean tell, @Nullable Vec3 from, double back) {
+    boolean hit(ServerLevel level, Player p, Blow blow, float share, boolean tell, @Nullable Vec3 from, double back) {
         long now = level.getGameTime();
         if (graceUntil.getOrDefault(p.getUUID(), Long.MIN_VALUE) > now) return false;
         long[] two = lastTells.computeIfAbsent(p.getUUID(), k -> new long[] {Long.MIN_VALUE / 2, Long.MIN_VALUE / 2});
         if (tell && now - two[0] < 20 && now - two[1] < 20) return false;
         float damage = (float) archon.getAttributeValue(Attributes.ATTACK_DAMAGE) * share * PER_SHARE;
-        if (!p.hurt(BossDamage.blow(archon, blow.id), damage)) return false;
+        if (!land(level, p, blow, damage)) return false;
         if (tell) {
             two[0] = two[1];
             two[1] = now;
@@ -668,6 +736,26 @@ public final class ArchonAttacks {
                 p.hurtMarked = true;
             }
         }
+        return true;
+    }
+
+    /**
+     * The blow itself. One that names its limbs lands on them where the body keeps parts (Exile Core's): armour comes
+     * off first as a plain hurt's would, the same half-second between hurts holds, and a death by it reads as the
+     * blow's own. Any other, or with no part health, is a plain hurt by the blow's damage type.
+     */
+    private boolean land(ServerLevel level, Player p, Blow blow, float damage) {
+        DamageSource source = BossDamage.blow(archon, blow.id);
+        if (blow.limbs.length == 0 || !(p instanceof ServerPlayer sp) || !ExileBody.present()) return p.hurt(source, damage);
+        if (sp.isInvulnerableTo(source) || sp.invulnerableTime > 10) return false;
+        float through = CombatRules.getDamageAfterAbsorb(sp, damage, source, sp.getArmorValue(),
+                (float) sp.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
+        for (BodyPart part : blow.limbs) ExileBody.hurt(sp, part, through / blow.limbs.length, source);
+        sp.invulnerableTime = 20;
+        sp.hurtDuration = 10;
+        sp.hurtTime = sp.hurtDuration;
+        sp.setLastHurtByMob(archon);
+        level.broadcastDamageEvent(sp, source);
         return true;
     }
 
@@ -687,6 +775,9 @@ public final class ArchonAttacks {
             }
         }
         vents.clear();
+        archon.ventMask(0);
+        archon.seals().clear();
+        SpentIterationEntity.crumbleAll(level, archon);
         archon.director().clear();
     }
 

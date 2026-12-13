@@ -25,11 +25,14 @@ import org.jetbrains.annotations.Nullable;
  * <p>Hollow: once a Count, 40 ticks after a player's pattern is broken, a hiss at their feet marks a fresh Take where
  * they then stand, if 40 or more ticks remain before zero. Breaking late still works; breaking early no longer does.
  *
- * <p>Not yet: per-limb health (Exile Core's limbs) and the Seal Arc's gap round a pattern; they are #3112's remainder.
+ * <p>With Exile Core's part health in play ({@code ExileBody}) a pattern holds each of its owner's six parts, and
+ * the put-back sets every part to what it was: a limb broken since is whole again, one mended since is hurt again.
+ * Without it the hearts alone are held. The Seal Arc leaves its gap round every unbroken pattern ({@link #spots}).
  */
 final class ArchonPatterns {
     /** What a pattern holds of its owner. */
-    private record Held(ArchonPattern pattern, Vec3 at, float yaw, float pitch, float health, int fire, int frozen) {
+    private record Held(ArchonPattern pattern, Vec3 at, float yaw, float pitch, float health, int fire, int frozen,
+                        @Nullable com.cybersicilian.exile.rules.body.BodyHealth body) {
     }
 
     static final int STREAK = 6, HIS_HITS = 6, HIS_HITS_SOLO = 3, HIS_HITS_CROWD = 8;
@@ -56,13 +59,19 @@ final class ArchonPatterns {
         if (self) {
             int hits = players.size() <= 1 ? HIS_HITS_SOLO : players.size() >= 8 ? HIS_HITS_CROWD : HIS_HITS;
             his = new Held(ArchonPattern.of(level, archon, hits), archon.position(), archon.getYRot(), archon.getXRot(),
-                    archon.getHealth(), 0, 0);
+                    archon.getHealth(), 0, 0, null);
         }
     }
 
     private void takeOf(ServerLevel level, Player p) {
-        held.put(p.getUUID(), new Held(ArchonPattern.of(level, p, 1), p.position(), p.getYRot(), p.getXRot(), p.getHealth(),
-                p.getRemainingFireTicks(), p.getTicksFrozen()));
+        // The six parts as they are now, copied: the store's own object goes on changing under the fight.
+        com.cybersicilian.exile.rules.body.BodyHealth body = p instanceof ServerPlayer sp
+                ? com.cybersicilian.exile_core.body.ExileBody.health(sp) : null;
+        if (body != null) body = body.copy();
+        ArchonPattern pattern = ArchonPattern.of(level, p, 1);
+        pattern.limbs(body, p.getHealth() / Math.max(1.0F, p.getMaxHealth()));
+        held.put(p.getUUID(), new Held(pattern, p.position(), p.getYRot(), p.getXRot(), p.getHealth(),
+                p.getRemainingFireTicks(), p.getTicksFrozen(), body));
         level.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 1.0, p.getZ(), 12, 0.3, 0.6, 0.3, 0.02);
     }
 
@@ -118,7 +127,11 @@ final class ArchonPatterns {
             streak(level, p.position(), to);
             if (p instanceof ServerPlayer sp) sp.teleportTo(level, to.x, to.y, to.z, h.yaw(), h.pitch());
             else p.teleportTo(to.x, to.y, to.z);
-            p.setHealth(Math.min(h.health(), p.getMaxHealth()));
+            // Part by part where the body keeps parts (the hearts then follow them); the hearts alone where it doesn't.
+            if (!(p instanceof ServerPlayer body && com.cybersicilian.exile_core.body.ExileBody.restore(body, h.body()))) {
+                p.setHealth(Math.min(h.health(), p.getMaxHealth()));
+            }
+            archon.seals().forget(p.getUUID()); // a put-back may carry you over a seal
             p.setRemainingFireTicks(h.fire());
             p.setTicksFrozen(h.frozen());
             p.fallDistance = 0.0F;
