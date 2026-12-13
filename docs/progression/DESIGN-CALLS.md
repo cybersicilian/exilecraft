@@ -14476,3 +14476,13 @@ Commons `world/TownHaggle`; not compiled).
 - **Three blocks keep their own renderers.** The crucible (it sits into its fire and its melt rises), the clay
   forming board (every voxel, each press and pinch tweened) and the gear rack (what hangs on it) already show
   their state; a model made of parts would show less.
+
+## The Escapement's dial without Create (#3144, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The rings carry by the clock's own rule, not a Create bearing.** The plan named this as its fallback. No Create
+  jar is on the build machine, and the boss is still called onto any floor, so the carry, the falling outer ring and
+  the catch are kept about its centre. On the built dial the same rules run.
+- **The hands are drawn in brass dust** and the Winders borrow the brass drone's body, until each has a model.
+- **A fallen segment takes the floor's top layer** through the boss's wreck: mended on a wipe, kept as a scar on a
+  win. A floor no boss may break stays, and shoves you back onto the dial instead.
+- **Dissonant's Split Second is not built.** It was outside slice 2's list; it needs its own pass.

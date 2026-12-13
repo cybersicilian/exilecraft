@@ -17,6 +17,8 @@
   "death.attack.exile_frontier.escapement_step": "%1$s was trampled by %2$s",
   "death.attack.exile_frontier.escapement_set": "%1$s stood where %2$s had set its strike",
   "death.attack.exile_frontier.escapement_rain": "%1$s was under a tooth %2$s threw into stopped time",
+  "death.attack.exile_frontier.escapement_hand": "%1$s was swept off the dial by a hand of %2$s",
+  "death.attack.exile_frontier.escapement_hour": "%1$s stood in a lit wedge when %2$s struck the hour",
   "death.attack.exile_frontier.crucible_wyrm_breach": "%1$s was run down by %2$s",
   "death.attack.exile_frontier.crucible_wyrm_glob": "%1$s was glazed by %2$s",
   "death.attack.exile_frontier.crucible_wyrm_lash": "%1$s was lashed by the tail of %2$s",
