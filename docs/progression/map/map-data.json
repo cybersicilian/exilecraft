@@ -359,9 +359,9 @@
    "act": 9,
    "side": true,
    "boss": "The Concord Engine",
-   "status": "to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's",
-   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card)",
-   "model": "The Walker, the Abbot and the Loom coupled, 12.3 blocks"
+   "status": "re-planned for the new trio (2026-12-13, #2074); not built, and the model in the mod is still the old three's",
+   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the Harrier, knot the booms, make the worm overreach)",
+   "model": "The Leviathan carrying the Foreman on its collar and the Harrier on the crane's mast, about 14 blocks"
   },
   {
    "rung": "10 Reach",
@@ -33400,10 +33400,10 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26601,
+   "rows": 26603,
    "byChange": {
-    "keep": 13505,
-    "loot": 532,
+    "keep": 13506,
+    "loot": 533,
     "cut": 5586,
     "hide": 2642,
     "merge": 1235,
@@ -33416,7 +33416,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2720,
+     "keep": 2721,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33549,6 +33549,7 @@
     "10": {
      "keep": 132,
      "hook": 18,
+     "loot": 1,
      "gate": 59,
      "recipe": 21,
      "config": 2,
@@ -33613,7 +33614,7 @@
      "2": 88,
      "7": 25,
      "9": 24,
-     "10": 37
+     "10": 38
     },
     "botania": {
      "3": 83,
@@ -33762,7 +33763,7 @@
      "5": 6
     },
     "gear": {
-     "1": 324,
+     "1": 325,
      "0": 337,
      "4": 166,
      "8": 99,

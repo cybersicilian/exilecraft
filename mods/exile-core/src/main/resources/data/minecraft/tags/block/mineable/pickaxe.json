@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "exile_core:find_urn",
+    "exile_core:quern",
     "exile_core:crystal_nest",
     "#exile_core:machine_upgrades",
     "exile_core:cauldron",
