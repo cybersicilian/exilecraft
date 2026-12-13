@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 materials (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 materials (#1145): its 14 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/materials"
   ],
@@ -11,12 +11,23 @@
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 21,
+  "count": 24,
   "time": 10,
   "unlocks": [
+    "exile_core:gold_chain",
     "exile_core:gold_gear",
+    "exile_core:gold_lantern",
+    "exile_core:lead_chain",
+    "exile_core:lead_door",
     "exile_core:lead_gear",
-    "exile_core:silver_gear"
+    "exile_core:lead_lantern",
+    "exile_core:lead_trapdoor",
+    "exile_core:silver_bars",
+    "exile_core:silver_chain",
+    "exile_core:silver_door",
+    "exile_core:silver_gear",
+    "exile_core:silver_lantern",
+    "exile_core:silver_trapdoor"
   ],
   "order": 219
 }

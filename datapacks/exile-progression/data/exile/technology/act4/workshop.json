@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 4 workshop (#1145): its 11 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 4 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/workshop"
   ],
@@ -19,7 +19,6 @@
     "clay:horse/soul_sand",
     "create_enchantment_industry:blaze_enchanter",
     "exile_core:magma_bomb",
-    "exile_core:steel_gear",
     "exile_core:steel_lock",
     "immersive_weathering:steel_wool",
     "irons_spellbooks:brazier_soul",
