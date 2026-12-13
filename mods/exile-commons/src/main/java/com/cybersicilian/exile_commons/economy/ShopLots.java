@@ -113,6 +113,15 @@ public final class ShopLots {
         return new Lot(lot.side(), lot.commodity(), lot.units(), off(lot.copper(), percent), lot.uses());
     }
 
+    /**
+     * A lot that costs at least {@code copper} (an import is never cheaper than where it was made plus the road,
+     * #2281), in whole coins rounded up.
+     */
+    public static Lot atLeast(Lot lot, long copper) {
+        long floor = value(cost(Math.max(1, copper)));
+        return floor <= lot.copper() ? lot : new Lot(lot.side(), lot.commodity(), lot.units(), floor, lot.uses());
+    }
+
     /** One lot changing hands: the town's stock and treasury move by exactly the lot. */
     public static void apply(Market market, Lot lot) {
         boolean sold = lot.side() == Side.SELLS;

@@ -14435,6 +14435,34 @@ Commons `world/TownHaggle`; not compiled).
   town: each holds what their trade makes, they swap, and the one whose goods are worth less pays the difference
   from their own purse. No town stock moves.
 
+## Shops by place: rosters, imports, odd lots, keepers (#2281, 2026-12-13; agent defaults, Ian may overrule)
+
+Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); not compiled.
+
+- **A roster shop is kept by a townsperson on top of their trade**, and sells out of the town's stock like any shop.
+  No new buildings or people: one mod per job, the town's market stays the one stock. A shop goes first to someone
+  whose trade makes a good in its line (the fisher keeps the fishmonger's).
+- **Roster size by tier:** hamlet 0 (only its working folk's own shops), village 2, town 4, city 6; a capital 2 more
+  and every specialist whatever its size.
+- **Nineteen kinds.** Eleven follow the land's staples (fishmonger, chandler, smelter, gem dealer, sawyer, mason,
+  corn factor, greengrocer, draper, tanner, collier); seven specialists come with size (victualler, ironmonger,
+  glazier, joiner, stationer, apothecary, armourer); an importer wherever a trade link reaches the town.
+- **Two towns of one size differ** by land first, then by the specialist their people favour (seeded by the town's
+  home tongue), then by an order seeded by the town.
+- **An import** is a good in a shop's line that the town's land does not give and a linked town's does. It costs at
+  least its price in that town times 1.1, plus a quarter per 512 blocks of road, to at most three times. The stack
+  carries a "from <town>" line, so imported goods don't stack with local ones. Option not taken: showing the origin
+  only in the shop window.
+- **Odd lots:** one per shop (two in a city or capital), out of whatever else the town holds, moving on every two
+  days.
+- **Running out:** a line the town can't spare a lot of is not offered, and the keeper says when more is due:
+  tomorrow for what the town makes, a day per 384 blocks of road for an import.
+- **Shop hours:** a townsperson's shop is open through their working day and the market hour by the town's own sun
+  (`DayPlan` WORK and MARKET), shut before and after. This holds for every townsperson's shop, specialists too.
+- **The sign** is the trade window's title: the shop's name, the word in the town's script where its tongue has one,
+  then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
+- **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
+
 ## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
 
 - **The hive is passed by.** The bore runs Core, Nether, Undergarden, then the overworld's muzzle. A section in the

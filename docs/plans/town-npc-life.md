@@ -53,6 +53,11 @@ This push builds on systems that exist; it does not start new ones beside them.
   a trader's give in four equal shares: their mood, their goodwill, the buyer's Bartering, and the tongue (whole only
   in the trader's own). One counter, then refusal; a push past what the temper bears costs 10 goodwill for 3 days.
 
+- Shops by place are built (2026-12-13, #2281, not compiled): a town's roster of shops by size, land, people and
+  links (`economy/trade/ShopRoster`, `world/TownShops`; `/commons shops` reads it out), imports dearer the farther
+  with their origin on the stack, odd lots that change every two days, a keeper's word on what they are out of,
+  shop hours by the town's sun, the sign in the town's script. Defaults in DESIGN-CALLS.
+
 ## Questions for Ian (not blocking)
 
 - Should some remote towns speak **no** common at all (only an interpreter or study gets you in), or does every town

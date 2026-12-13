@@ -320,6 +320,17 @@ public final class SettlementData extends SavedData {
         return java.util.Collections.unmodifiableCollection(links.values());
     }
 
+    /** Puts a link on the books as it stands: for GameTests that need two towns joined without a day's survey. Never called in play. */
+    void link(com.cybersicilian.exile_commons.town.Transport.Link link) {
+        links.put(TownLinks.key(link.a, link.b), link);
+        setDirty();
+    }
+
+    /** Takes a link off the books (a GameTest's own, with {@link #link}). */
+    void unlink(java.util.UUID a, java.util.UUID b) {
+        if (links.remove(TownLinks.key(a, b)) != null) setDirty();
+    }
+
     /** The daily link step (open, plan, build), from {@link DailyTick}. */
     void stepLinks() {
         stepLinks(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer());
