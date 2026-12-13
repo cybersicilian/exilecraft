@@ -410,6 +410,9 @@ on the built dial and on any floor it is called onto:
   five ratchet clicks and one brass sweep of the dial, then the keyhole opens as its arbor (no collision), the clock
   rises through it with that block as its centre, and the key is used up. The keyhole closes again once no clock is
   within 64 blocks. `/exile boss escapement` still calls it ahead of the caller.
+  **Moved (Ian, 2026-12-13, #3485):** the keyhole is the Great Dial's alone. The first court no longer holds one, and
+  the key turns only in the keyhole at the Dial's hub (`StillworkDial.arbor`: this world's dial stands, the keyhole
+  sits in the hub's half-step on the Tensium dais); anywhere else the key is refused and nothing is spent.
 - **The placed-block rule** (`EscapementPlaced`): a block a player places on the dial while the clock stands is noted
   (512 at most), and every noted block breaks and drops at the start of the next lock.
 - **Dissonant's Split Second** (`EscapementSplit`), at 12%, mounted, after the striking hour: the hands part to 12 and

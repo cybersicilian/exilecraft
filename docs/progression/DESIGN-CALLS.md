@@ -15487,7 +15487,8 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 **The Escapement.**
 
-- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the keyhole is the Great Dial's alone.** The default was: the keyhole is a block in the
+  Stillwork's hall floor, where the hall's copper column stood, since the Great
   Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
   clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
 - **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
@@ -15512,13 +15513,15 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 - **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
   half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
-- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the pools are built into the Spire Forest only.** The default was: the pools are dug by the
+  wheel and put back, as the wheel's spires are, so the fight works on any floor. A cell
   that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
 - **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
   Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
   wheel goes up, so it must be laid before the call.
 - **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
-- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the band costs more.** The default was: the Grounding band is two Fulgurium ingots and a
+  chain for one upgrade slot, one level. It also counts as
   grounding against the Strikefields' sky strikes.
 - **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
   health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
@@ -15580,7 +15583,8 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 **The Escapement.**
 
-- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the keyhole is the Great Dial's alone.** The default was: the keyhole is a block in the
+  Stillwork's hall floor, where the hall's copper column stood, since the Great
   Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
   clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
 - **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
@@ -15605,13 +15609,15 @@ All of it is landed unbuilt (not compiled, not seen in play).
 
 - **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
   half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
-- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the pools are built into the Spire Forest only.** The default was: the pools are dug by the
+  wheel and put back, as the wheel's spires are, so the fight works on any floor. A cell
   that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
 - **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
   Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
   wheel goes up, so it must be laid before the call.
 - **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
-- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+- **Overruled by Ian, 2026-12-13 (#3485; see "Ian's overrules of 2026-12-13: bosses and their drops"): the band costs more.** The default was: the Grounding band is two Fulgurium ingots and a
+  chain for one upgrade slot, one level. It also counts as
   grounding against the Strikefields' sky strikes.
 - **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
   health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
@@ -16295,6 +16301,17 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   `entity.exile_frontier.hand.<kind>`), which the boss bar and death lines read. The jar's tag
   (`integrated_aether.keeper_of_*`), our class names, fight kinds, sound ids and loot table ids keep "keeper": no
   player reads them, and renaming saved kinds would orphan a fight in progress.
+- **The Escapement's keyhole is the Great Dial's alone** (#3453). The Dial stands now (#3459, `reach/StillworkDial`)
+  with the keyhole at its hub, so the first court no longer holds one (`ReachHalls.buildStillworkHall`), and the
+  Winding Key turns only in the Dial's own arbor (`StillworkDial.arbor`: the world's dial is built, the keyhole sits
+  in the hub's half-step on the Tensium dais). A keyhole anywhere else refuses the key and spends nothing.
+- **The Arc Tyrant's pools are the Spire Forest's, not the wheel's** (#3453). The wheel no longer digs and refills a
+  floor: `boss/tyrant/SpireForestPools` floods the same cells once into the Strikefields hall's floor, which is the
+  Spire Forest's floor (the Master Switch stands on its plinth), and they stay. Agent defaults inside the answer: the
+  hall is the Spire Forest until a larger one is built (the wheel still stands at ring 12); the Lineman's alcove is
+  kept dry; a Tyrant called anywhere else (the command) fights on a dry wheel, where Live Water finds nothing.
+- **The Grounding band is four Fulgurium ingots and a chain** (#3453), not two: twice the Fulgurium, and five inputs
+  means the Tinker's Anvil, not the station. Still one upgrade slot, one level.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 

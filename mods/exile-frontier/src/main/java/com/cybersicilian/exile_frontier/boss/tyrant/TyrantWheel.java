@@ -34,7 +34,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The wheel the Arc Tyrant's current runs on (docs/bosses/18-arc-tyrant.md § Summon and arena; #3146), kept by the
  * Tyrant about its centre and laid when the fight begins, so it stands in the built Spire Forest and on any floor it is
- * called onto. Everything it lays goes when the fight ends ({@link FightBlocks.Laid}).
+ * called onto. The pools are the one thing it does not lay: they are the Spire Forest's own ({@link SpireForestPools};
+ * Ian, 2026-12-13, #3453), so a Tyrant called onto another floor fights on a dry wheel. Everything it lays goes when the fight ends ({@link FightBlocks.Laid}).
  * <ul>
  *   <li><b>Spires</b>: six columns of lightning rod on its ring, each under a 3 × 3 copper cap where it perches, and
  *   the throne spire at the centre, taller.</li>
@@ -49,10 +50,10 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>Live Water</b> (every 300, 260, 240 ticks by phase): the wedge clockwise of its spire glows and ripples
  *   ({@link #WATER_TELL}), then whatever water lies in it is live for {@link #WATER_TICKS}: 8% a second to anyone in
  *   the water, doubled beside a live spoke. Two opposite wedges in phase 3. A Grounding band halves it.</li>
- *   <li><b>Pools, causeways and the parapet</b> (#3453): each wedge's floor between radius {@link #POOL_FROM} and
- *   {@link #POOL_TO} is dug one deep and flooded, but for the spokes' busbars, a dry causeway one wide from the centre
+ *   <li><b>Pools, causeways and the parapet</b> (#3453): in the Spire Forest each wedge's floor between radius
+ *   {@link #POOL_FROM} and {@link #POOL_TO} stands one deep in water, built so ({@link SpireForestPools}), but for the spokes' busbars, a dry causeway one wide from the centre
  *   plate to each stand, and three 2 × 2 islands a wedge; a copper parapet {@link #PARAPET_UP} high rings it at radius
- *   {@link #PARAPET}. The floor it dug is put back as it was when the fight ends. Nothing it laid can be dug out while
+ *   {@link #PARAPET}. Nothing it laid can be dug out while
  *   it stands ({@link TyrantGuard}). In Hollow the parapet is sealed: arcs run its top, and touching it takes 20% and
  *   throws you back in.</li>
  *   <li><b>Wiring</b> (#3453): a run of Fulgurium wire laid before the call from beside one stand to beside another
@@ -90,8 +91,6 @@ final class TyrantWheel {
     private final boolean[] latched = new boolean[SPIRES];
     private final Map<UUID, Long> stung = new HashMap<>();
     private boolean raised, latching, dead;
-    /** The floor the pools dug, as it was. */
-    private final Map<BlockPos, BlockState> floor = new HashMap<>();
     /** Wiring: each stand's partner (-1, none), who threw it last, the linked runs' cells by their pair (its lower
      *  stand), the cells a blow crossed, and ticks each pair's run still sparks before it burns through. */
     private final int[] partner = {-1, -1, -1, -1, -1, -1};
@@ -345,62 +344,7 @@ final class TyrantWheel {
                 for (int y = 0; y < PARAPET_UP; y++) put(level, mid.offset(dx, y, dz), Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState());
             }
         }
-        flood(level, mid);
         link(level);
-    }
-
-    // ---- the pools ----
-
-    /** A cell holds water beside it: a whole block. */
-    private static boolean wall(ServerLevel level, BlockPos pos) {
-        return level.getBlockState(pos).isCollisionShapeFullBlock(level, pos);
-    }
-
-    /**
-     * Digs the pools one deep and floods them. A cell is dug only where the floor is a plain whole block with open
-     * air over it and a whole block under it, and only if the pool about it holds its water: any cell with an open
-     * side is left dry, and its neighbours after it, until what is left is tight.
-     */
-    private void flood(ServerLevel level, BlockPos mid) {
-        Set<BlockPos> cells = new HashSet<>();
-        int reach = (int) POOL_TO + 1;
-        for (int dx = -reach; dx <= reach; dx++) {
-            for (int dz = -reach; dz <= reach; dz++) {
-                if (!pool(dx, dz)) continue;
-                BlockPos p = mid.offset(dx, -1, dz);
-                if (!level.isLoaded(p)) continue;
-                BlockState state = level.getBlockState(p);
-                if (wall(level, p) && !state.hasBlockEntity() && state.getDestroySpeed(level, p) >= 0.0F
-                        && wall(level, p.below()) && level.getBlockState(p.above()).isAir()) cells.add(p.immutable());
-            }
-        }
-        boolean changed = true;
-        while (changed) {
-            changed = false;
-            for (Iterator<BlockPos> it = cells.iterator(); it.hasNext(); ) {
-                BlockPos p = it.next();
-                for (Direction side : Direction.Plane.HORIZONTAL) {
-                    BlockPos n = p.relative(side);
-                    if (cells.contains(n) || wall(level, n)) continue;
-                    it.remove();
-                    changed = true;
-                    break;
-                }
-            }
-        }
-        for (BlockPos p : cells) {
-            floor.put(p, level.getBlockState(p));
-            level.setBlock(p, Blocks.WATER.defaultBlockState(), 2);
-        }
-    }
-
-    /** The fight ends: the floor the pools dug is put back as it was. */
-    private void drain(ServerLevel level) {
-        for (Map.Entry<BlockPos, BlockState> e : floor.entrySet()) {
-            BlockState now = level.getBlockState(e.getKey());
-            if (now.is(Blocks.WATER) || now.isAir()) level.setBlock(e.getKey(), e.getValue(), 2 | 16);
-        }
-        floor.clear();
     }
 
     // ---- the wiring ----
@@ -670,7 +614,6 @@ final class TyrantWheel {
 
     void clear(ServerLevel level) {
         laid.undoAll(level);
-        drain(level);
         wires.clear();
         burnt.clear();
         for (int i = 0; i < SPIRES; i++) {
@@ -695,26 +638,11 @@ final class TyrantWheel {
     void save(CompoundTag tag) {
         laid.save(tag, "Wheel");
         tag.putBoolean("WheelRaised", raised);
-        ListTag dug = new ListTag();
-        for (Map.Entry<BlockPos, BlockState> e : floor.entrySet()) {
-            CompoundTag cell = new CompoundTag();
-            cell.putLong("Pos", e.getKey().asLong());
-            cell.put("Was", NbtUtils.writeBlockState(e.getValue()));
-            dug.add(cell);
-        }
-        tag.put("WheelFloor", dug);
     }
 
     void load(CompoundTag tag) {
         laid.load(tag, "Wheel");
         raised = tag.getBoolean("WheelRaised");
-        floor.clear();
-        ListTag dug = tag.getList("WheelFloor", Tag.TAG_COMPOUND);
-        for (int i = 0; i < dug.size(); i++) {
-            CompoundTag cell = dug.getCompound(i);
-            floor.put(BlockPos.of(cell.getLong("Pos")),
-                    NbtUtils.readBlockState(tyrant.level().holderLookup(Registries.BLOCK), cell.getCompound("Was")));
-        }
         relinkOnTick = raised;
     }
 

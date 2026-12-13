@@ -54,6 +54,20 @@ public final class StillworkDial {
         return new int[]{(int) Math.floor(0.5 + Math.sin(a) * radius), (int) Math.floor(0.5 - Math.cos(a) * radius)};
     }
 
+    /**
+     * Whether {@code keyhole} is the Great Dial's own (Ian, 2026-12-13, #3453: the keyhole is the Dial's, and the
+     * Winding Key turns nowhere else): this world's dial stands, and the keyhole sits in the hub's half-step of plate
+     * on the Tensium dais. A keyhole set down anywhere else, or left in an older world's first court, is not.
+     */
+    public static boolean arbor(ServerLevel level, BlockPos keyhole) {
+        if (!FoundryData.get(level.getServer()).hasFlag(FLAG)) return false;
+        if (!level.getBlockState(keyhole.below()).is(ReachRegistry.TENSIUM_ORE.get())) return false;
+        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            if (!level.getBlockState(keyhole.relative(side)).is(Blocks.WAXED_CUT_COPPER_SLAB)) return false;
+        }
+        return true;
+    }
+
     /** The seat of the Horologist, in the alcove north of the rim. */
     public static BlockPos seat(BlockPos center) {
         return center.offset(0, 1, -(FACE + 3));

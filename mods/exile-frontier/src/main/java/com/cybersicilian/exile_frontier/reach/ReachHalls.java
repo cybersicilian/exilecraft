@@ -49,6 +49,12 @@ public final class ReachHalls {
             if (reach == Reach.GLASSMELT) buildCastingPier(level, center);
             data.setFlag(call);
         }
+        // The Spire Forest's pools (Ian, 2026-12-13, #3453): part of the Strikefields hall, not dug by the Tyrant's wheel.
+        if (reach == Reach.STRIKEFIELDS
+                && !data.hasFlag(com.cybersicilian.exile_frontier.boss.tyrant.SpireForestPools.FLAG)) {
+            com.cybersicilian.exile_frontier.boss.tyrant.SpireForestPools.lay(level, center);
+            data.setFlag(com.cybersicilian.exile_frontier.boss.tyrant.SpireForestPools.FLAG);
+        }
         return center.offset(0, 1, -10);
     }
 
@@ -140,9 +146,7 @@ public final class ReachHalls {
                 level.setBlock(center.offset(dx, 0, dz), ReachRegistry.TENSIUM_ORE.get().defaultBlockState(), flags);
             }
         }
-        // The arbor's keyhole: the Winding Key is wound in it and the Escapement climbs out where it stands (#3453).
-        level.setBlock(center.offset(0, 1, 0),
-                com.cybersicilian.exile_frontier.boss.escapement.EscapementRegistry.DIAL_KEYHOLE.get().defaultBlockState(), flags);
+        // No keyhole here: the arbor's keyhole is the Great Dial's alone (Ian, 2026-12-13, #3453; StillworkDial.build).
 
         // Eight pendulum pillars around the perimeter
         int[][] pillars = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};

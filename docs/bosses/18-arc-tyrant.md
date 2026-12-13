@@ -424,6 +424,10 @@ Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs be
 
 **Built, the leftovers (#3453, not compiled).**
 
+- **The pools are the Spire Forest's own (Ian, 2026-12-13, #3485).** The wheel no longer digs them: they are built
+  once into the Strikefields hall's floor (`SpireForestPools`, the same cells, the Lineman's alcove kept dry), where
+  the Master Switch calls the Tyrant, and stay. A Tyrant called onto any other floor fights on a dry wheel. The next
+  bullet is the wheel as first built.
 - **Pools, causeways and parapet** (`TyrantWheel`), laid with the wheel and taken up with it. Every radius is the
   plan's against this wheel's ring of 12 (the plan's is 24): each wedge's floor from radius 4.5 to 10.5 is dug one
   deep and flooded, but for the spokes' busbars, a dry causeway one wide from the centre plate to each stand, and
@@ -437,8 +441,8 @@ Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs be
   the call, it is never noted by the placed-block rule (below); laid once the wheel is up, it pops like any block.
 - **The black sky** (`TyrantSky`, `client/TyrantSkyClient`): through a Crown Charge the players in the fight are sent
   a full storm of their own and the fog fades to black; both come back when the charge ends.
-- **The Grounding band** (`exile_tinkers:grounding_band`, an armour modifier: two Fulgurium ingots and a chain, one
-  upgrade slot). It answers Exile Core's `Grounding`: Live Water does half, Charged Air never charges the wearer (no
+- **The Grounding band** (`exile_tinkers:grounding_band`, an armour modifier: four Fulgurium ingots and a chain, one
+  upgrade slot; dearer by Ian's answer of 2026-12-13, #3485: five inputs, so it is fitted at the Tinker's Anvil). It answers Exile Core's `Grounding`: Live Water does half, Charged Air never charges the wearer (no
   link to them or through them), and a Strikefields sky strike fizzles. Its icon is the lead lining's until it has
   its own.
 - **Dissonant**: phase 3 forks to three spires; the Crown Charge trips at 80, 160, 240 and 320; at 12% the **Ground

@@ -4,6 +4,8 @@
   "inputs": [
     { "tag": "c:ingots/fulgurium" },
     { "tag": "c:ingots/fulgurium" },
+    { "tag": "c:ingots/fulgurium" },
+    { "tag": "c:ingots/fulgurium" },
     { "item": "minecraft:chain" }
   ],
   "level": {
