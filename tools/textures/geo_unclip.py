@@ -43,6 +43,10 @@ MOST = 40.0  # degrees a joint may be turned off its clip at most
 COST = 0.0005
 HOLD = 4 * COST  # what moving off the eased turn costs when a frame is solved again: its fix stays near its neighbours'
 PASSES = 4  # easing passes, each solving again the frames it left short, before the last
+# Bones that meet as a joint without being parent and child: the two ends of a body that closes into a ring. They are
+# left out of the pairs, as a bone and the bone it hangs from are (the Mossback's head on its tail, the seventh joint
+# of its wheel, where the keels cross exactly as they do at the six joints the spine has, #3096).
+CLOSES = {"mossback_engine": [("head", "tail")]}
 CLEAR = 20.0  # in the whole-clip solve, what a pixel of sinking in costs against the turns' smoothness: clearing comes first
 SMOOTH = 0.002  # model pixels one squared degree of a joint's added-turn second difference (its jerk) costs
 WIDTHS = ((9, 4), (5, 2), (3, 1), (1, 1))  # the nudges of the whole-clip solve: frames a nudge spans, frames between
@@ -132,6 +136,8 @@ class Body:
                 p = self.parent[p]
             carrier[n] = p
         joined = {frozenset((a, b)) for a, b in carrier.items() if b is not None}
+        ident = str(geo.get("description", {}).get("identifier", "")).rsplit(".", 1)[-1]
+        joined |= {frozenset(pair) for pair in CLOSES.get(ident, ())}
         rest = self.matrices({})
         c0, h0 = self.place(rest)
         meets = set()  # bone pairs meeting at a joint: one's pivot on or in the other's cubes at rest
@@ -200,6 +206,8 @@ class Body:
         rb = np.abs(np.einsum("pkx,pax->pak", h[j], axes)).sum(axis=2)
         overlap = ra + rb - np.abs(np.einsum("px,pax->pa", d, axes))
         out[near] = np.maximum(np.where(valid, overlap, np.inf).min(axis=1), 0.0)
+        gone = np.linalg.norm(h, axis=(1, 2)) < 1e-6  # scaled away to nothing in this pose: a point, not a part
+        out[gone[ii] | gone[jj]] = 0.0
         return out
 
     def excess(self, mats: dict[str, np.ndarray], pick: np.ndarray | None = None) -> np.ndarray:

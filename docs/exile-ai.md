@@ -650,7 +650,10 @@ The same seed gives the same skeletons. Only the words differ between a world ma
 | Rough cost | Cents a day | About $25-40 per world over a long campaign (some 400 calls), most of it the first acts' write-ahead |
 
 The official `anthropic-java` SDK goes into Exile Core as jar-in-jar. Phase 2 first checks it against the pack's
-other users of Kotlin, OkHttp and Jackson.
+other users of Kotlin, OkHttp and Jackson. Checked 2026-12-13 (3.21.0): no pack jar carries OkHttp, Okio or Jackson,
+and Kotlin for Forge's Kotlin 2.4.21 is above the SDK's 1.9.0 floor; slf4j-api and error_prone_annotations are left
+out of the jar, since NeoForge's server already has them. It adds about 60 MB to `exile_core.jar` (DESIGN-CALLS
+§ "The writer service").
 
 ## Checks
 
@@ -701,8 +704,15 @@ wired in.
    a run without keys is clean. [#1656](https://github.com/cybersicilian/exilecraft/issues/1656)
    The pure half landed 2026-12-13, not compiled: `ai/` holds `Sheet`, `Piece`, `Writer`, `ClaimJudge`, `FactCheck`
    (code pass, then every claim "supports" at 0.8), `Requests.hash`, `Budget`, `Answers` and `Scribe` (store, write,
-   rewrite once, template), with `ScribeTest`. The Claude adapter, Jev's claim judge, the world-save store, the
-   `[ai]` config and `ExileServices.ai()` are left.
+   rewrite once, template), with `ScribeTest`. Exile Core's half (`ExileServices.ai()`, `ai/AiSetup`, the `[ai]`
+   config, `ai/AiStore` in the world save) followed the same day. Then, also 2026-12-13 and not compiled: Jev is the
+   claim judge (`ai/JevClaims` over `JudgeService.askScored`, which gives each choice's confidence; one request a
+   piece, one question a claim; `JevClaimsTest`), `AiSetup.forPlayer` puts one character's dialogue tags on a sheet,
+   and the writer fills `Fleshing.Writer` (`ai/WrittenFacts`, from `RealmLore.flesh`): a site story's, a minor
+   figure's and an heirloom epithet's sentence goes out as a sheet of its template and what each slot stands for, and
+   stops being asked for once the service is off, out of budget or twenty minutes in (`WrittenFactsTest`). Left: the
+   Claude adapter on `anthropic-java` (the Kotlin, OkHttp and Jackson check needs the pack's jars), questline text
+   through the service, and the live run with both keys.
 3. **Fleshing out the world**: figures' inner lives, site stories, minor figures as story facts, artifact epithets.
    Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658),
    rules and play wiring landed 2026-12-03 (§ Fleshing out the world, Built); a fresh world's check is left

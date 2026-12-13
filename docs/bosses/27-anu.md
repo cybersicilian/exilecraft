@@ -40,6 +40,10 @@ back. Ledger margin: "He was found wanting once. Help the scales along."
     (the shared rule).
   - *Height:* he floats, and rises to 10 blocks to follow a player on a tower; a tower over 4 blocks is struck by Sun
     Bolt until it falls (placed blocks only).
+    **Built (#3099, `AnuHeight`; not compiled):** he rises to stand level with a target more than 1.5 blocks over the
+    floor, up to 10, and drifts toward them while aloft; every 50 ticks a Sun Bolt with its usual tell breaks the block
+    under a player standing over 4 up. Until the hall and its fight blocks exist, "placed" reads as anything but soul
+    sand, soul soil, bone block and what a wither can't break.
   - *Placed blocks* are fight blocks (`FightBlocks`): they crumble to soul sand 400 ticks after placement. The pillars
     and floor are protected.
   - *Creativity is allowed:* revived animals, servants, turrets and siege engines all tip the beam (the lever).

@@ -172,6 +172,7 @@ states come from one synced `STATE` int.
 | --- | --- | --- | --- |
 | idle | client loop | 40 | Wings fold and twitch; the abdomen pumps (segment 2 slides 0.5 px); the antennae sweep ±10° |
 | walk | limb swing | - | Legs in tripod gait (front and hind of one side with the middle of the other); the abdomen drags with a ±4° sway |
+| stagger | event 81 | 12 | A leg breaks off at the knee: she flinches down onto the side that gave, wings flaring (#3093) |
 | fly | `STATE` = FLYING or CHARGING | loop | Wings blur: zRot ±40° every 2 ticks; legs tuck 30° |
 | dance_turn | event 70 | 10 (P2: 8) | The body yaws to the dance spoke; the antennae point down it |
 | buzz | event 71, once per buzz | 8 (P2: 6) | The abdomen chain swings left then right (±25° at segment 4); the stripes flash; wings shiver |

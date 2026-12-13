@@ -1,0 +1,9 @@
+{
+  "_doc": "Stand-in (#3459): the same case, its lamp lit while the blade is down.",
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "minecraft:block/copper_block",
+    "front": "minecraft:block/copper_bulb_lit",
+    "side": "minecraft:block/cut_copper"
+  }
+}

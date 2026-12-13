@@ -237,7 +237,7 @@ carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts
 | Netherite | The upgrade on a thing you already have | | 2 (bulk cell, sightshelf) |
 | Tungsten | Bits: whatever bites rock (carbide) | | 0: no recipe yet; the Bedrock Extractor is C14's open move |
 | Titanium | What takes rocket exhaust: nozzles | Hull plates, tier gates | 1: the titanium nozzle. The magnetic stabilizer keeps its own titanium casing; its two loose plates went to iron (C17) |
-| Aluminium | Light airframes and rocket hulls: what flies | | 3: the spidertron, its remote and the sputnik; the flight tiara and focus are C17's open move |
+| Aluminium | Light airframes and rocket hulls: what flies | | 5: the spidertron, its remote and the sputnik; the Flügel Tiara and Goety's flight focus (C17) |
 
 **Shared roles, on purpose (#1631).** A metal owns its part role alone. A few everyday jobs are the other way round:
 several materials fill one job, each from a different road (rule 13's lens), so a player can do the job the way
@@ -550,7 +550,9 @@ or kept from the mods' defaults. Each move keeps the recipe's act on another ing
     (cobalt, Act 5). Silver and the biome's token would drop each to Act 2 or 4: jungle, snow and magma items are
     Act 0-1 and soul sand is Act 4. They need a token per ring, or a ruling that the ring is the gate.
   - The Flügel Tiara and Goety's flight focus (Prometheum, Act 9). Elementium or gaia with feathers puts free
-    flight at Act 8. The Act 9 metal whose role is flight is aluminium.
+    flight at Act 8. The Act 9 metal whose role is flight is aluminium. **Moved (2026-12-13):** both take aluminium
+    ingots where they took Prometheum (`botania/recipe/flugel_tiara.json`,
+    `goety/recipe/apparatus/focus/flying_focus.json`); Act 9 holds, and Prometheum keeps non-locality alone.
   - MineTorio's dimension gate (nickel, Act 7). Closed 2026-12-03: the gate is cut, and the biter dimension is
     reached down the Outlands' burrows (#1952).
   - The apiary (silver, Act 2). Its own Act 2 part is the Shardglass window or the Royal Comb, and neither has an

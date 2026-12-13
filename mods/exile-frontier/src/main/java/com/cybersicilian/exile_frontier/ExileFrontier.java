@@ -61,6 +61,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarRegistry.register(modBus); // the Hundredcar and its Sounding Charge (#3078)
         com.cybersicilian.exile_frontier.boss.escapement.EscapementRegistry.register(modBus); // the Winding Key and its keyhole (#3453)
         com.cybersicilian.exile_frontier.boss.tyrant.TyrantRegistry.register(modBus); // Fulgurium wire, for the breaker stands (#3453)
+        com.cybersicilian.exile_frontier.boss.wyrm.WyrmRegistry.register(modBus); // the Starfire lure and its Casting Stone (#3459)
         com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);

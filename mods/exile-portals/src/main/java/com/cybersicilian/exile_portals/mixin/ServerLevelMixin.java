@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class ServerLevelMixin {
     @Inject(method = "sendBlockUpdated", at = @At("HEAD"))
     private void exilePortals$delta(BlockPos pos, BlockState oldState, BlockState newState, int flags, CallbackInfo ci) {
-        FarViewers.blockChanged((ServerLevel) (Object) this, pos, newState);
+        FarViewers.blockChanged((ServerLevel) (Object) this, pos, oldState, newState);
     }
 }

@@ -123,7 +123,9 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`).
      2026-12-02: the trial-chamber and Dungeons and Taverns mob-equipment tables are no longer emptied; the vanilla
      tables stand and `tools/progression/scrub_gear_loot.py` rebuilds their swords and armour as Tinkers builds, as
-     for every other table. Open: the Eterna/Quanta mapping (#1836).
+     for every other table. The Eterna/Quanta mapping is settled as not built (#1836, DESIGN-CALLS "Enchanting gaps",
+     2026-12-07): Eterna and Quanta stay Apothic's, and reach a Tinkers tool through the book. A book enchanted at a
+     stronger table holds a higher level, and the worktable turns that level into the crystal's modifier level.
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
@@ -467,4 +469,4 @@ The umbrella's five items, each built or settled. Agent defaults under README ru
 | Magnet boots | **Built** (#2647) | The Anchor on Tinkers boots (`modifier/AnchorBoots`), Cosmonautics' copper anchor boots' verb |
 | Magic foci | **Built** (#1123, cb0d2662) | A school's wand and staff are any Tinkers focus with its crystal (`exile_tinkers:focus_crystal`) |
 | Drill | **Settled, not built** | The sledge hammer is the drill (`create_sa:portable_drill` is cut to it). A pneumatic drill modifier would differ from the sledge only by speed (rule 2) |
-| Bee-proof | **Open** | The apiarist suit is cut to "Tinkers armour with a bee-proof modifier" (nature.csv). The modifier needs Complicated Bees' own test for the suit, read from its jar, which this checkout does not hold |
+| Bee-proof | **Built** (2026-12-13, not compiled) | `exile_tinkers:bee_proof`: three silk wisps and beeswax mesh a Tinkers armour piece at the worktable (one upgrade slot). Complicated Bees 3.6.2 spares a player a queen's effects only in all four of its own apiarist pieces (`BeeEffect.hasApiaristArmorEquipped`, read from its source), so a suit is all four pieces meshed; `mixin/BeeProofMixin` answers that test (`modifier/BeeProof`, `BeeProofGameTest`). Its icon is owed |

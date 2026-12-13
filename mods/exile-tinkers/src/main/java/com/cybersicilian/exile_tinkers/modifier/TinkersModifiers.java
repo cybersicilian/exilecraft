@@ -119,6 +119,11 @@ public final class TinkersModifiers {
     public static final ModifierId UNDERTOW = new ModifierId(ExileTinkers.id("undertow"));
     public static final ModifierId GLARE = new ModifierId(ExileTinkers.id("glare"));
     public static final ModifierId LAMPBEARER = new ModifierId(ExileTinkers.id("lampbearer"));
+    /** The three Reach bosses' Dissonant-only drops (#3459): the Escapement's {@link LockspringModifier}, the Crucible
+     * Wyrm's {@link GaffModifier} and the Arc Tyrant's {@link ReturnStrokeModifier}. */
+    public static final ModifierId LOCKSPRING = new ModifierId(ExileTinkers.id("lockspring"));
+    public static final ModifierId GAFF = new ModifierId(ExileTinkers.id("gaff"));
+    public static final ModifierId RETURN_STROKE = new ModifierId(ExileTinkers.id("return_stroke"));
     /** Cradling, the Gleam Consort's Dissonant-only drop (#3147): the chestplate that shares an ally's hit. */
     public static final ModifierId CRADLING = new ModifierId(ExileTinkers.id("cradling"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
@@ -202,6 +207,9 @@ public final class TinkersModifiers {
         event.registerStatic(UNDERTOW, new UndertowModifier());
         event.registerStatic(GLARE, new GlareModifier());
         event.registerStatic(LAMPBEARER, new LampbearerModifier());
+        event.registerStatic(LOCKSPRING, new LockspringModifier());
+        event.registerStatic(GAFF, new GaffModifier());
+        event.registerStatic(RETURN_STROKE, new ReturnStrokeModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
@@ -224,6 +232,7 @@ public final class TinkersModifiers {
         event.registerExpected(LeadLining.LEAD_LINED);
         event.registerExpected(GroundingBand.GROUNDING_BAND);   // #3453
         event.registerExpected(Respirator.RESPIRATOR);   // #935
+        event.registerExpected(BeeProof.BEE_PROOF);   // #935: the apiarist's suit
         event.registerExpected(FurLining.FUR_LINED);
         event.registerExpected(ObsidianFacing.OBSIDIAN_FACED);   // #2986
         event.registerExpected(GunHats.BANDOLIER);

@@ -25,9 +25,11 @@ public final class ReachHalls {
         int cz = landing.getZ();
         level.getChunk(cx >> 4, cz >> 4);
         int gy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz) - 1;
-        BlockPos center = new BlockPos(cx, Math.max(60, gy), cz);
+        BlockPos center = settled(level, reach, new BlockPos(cx, Math.max(60, gy), cz));
         // The Long Noon's hall is the Glass Belfry: larger, its seat past the rim, and rebuilt once over the first (#3454).
         if (reach == Reach.LONG_NOON) return LongNoonHall.ensure(level, center);
+        // The Stillwork's hall is the Great Dial: the clock's own size, rebuilt once over the first (#3459).
+        if (reach == Reach.STILLWORK) return StillworkDial.ensure(level, center);
 
         FoundryData data = FoundryData.get(level.getServer());
         String flag = "reach/" + reach.id + "/hall_built";
@@ -36,15 +38,85 @@ public final class ReachHalls {
                 case STRIKEFIELDS -> buildStrikefieldsHall(level, center);
                 case LONG_NOON -> buildLongNoonHall(level, center);
                 case GLASSMELT -> buildGlassmeltHall(level, center);
-                case STILLWORK -> buildStillworkHall(level, center);
+                case STILLWORK -> StillworkDial.build(level, center);
             }
             data.setFlag(flag);
+        }
+        // The keeper's call (#3459): set once, in a new hall and in one an older world already built.
+        String call = "reach/" + reach.id + "/call_set";
+        if (!data.hasFlag(call)) {
+            if (reach == Reach.STRIKEFIELDS) setMasterSwitch(level, center);
+            if (reach == Reach.GLASSMELT) buildCastingPier(level, center);
+            data.setFlag(call);
         }
         return center.offset(0, 1, -10);
     }
 
     /**
-     * Builds the Escapement's Keeper Hall in the Stillwork (#3302): a 25x25 deepslate and waxed-copper horology court
+     * A built hall's centre is its dais's middle block, in the floor. The heightmap finds the top of whatever stands
+     * on the dais (a keyhole, a tuning stone, a plinth and its rod), so once a hall is built its centre is looked for
+     * down that column by the dais's ore, and a later visit lands on the same block the first one built round (#3459).
+     */
+    static BlockPos settled(ServerLevel level, Reach reach, BlockPos top) {
+        if (!FoundryData.get(level.getServer()).hasFlag("reach/" + reach.id + "/hall_built")) return top;
+        Block dais = switch (reach) {
+            case STRIKEFIELDS -> ReachRegistry.FULGURIUM_ORE.get();
+            case LONG_NOON -> ReachRegistry.PRISMIUM_ORE.get();
+            case GLASSMELT -> ReachRegistry.PYRRHIUM_ORE.get();
+            case STILLWORK -> ReachRegistry.TENSIUM_ORE.get();
+        };
+        for (int down = 0; down <= DAIS_DEPTH; down++) {
+            if (level.getBlockState(top.below(down)).is(dais)) return top.below(down);
+        }
+        return top;
+    }
+
+    /** How far under the top of a hall's centre column its dais may lie: under the Arc Tyrant's raised throne at most. */
+    static final int DAIS_DEPTH = 64;
+
+    /** How far south of the Glassmelt hall's hearth the Casting Stone stands: the Wyrm's basin is centred on the hearth. */
+    public static final int PIER = com.cybersicilian.exile_frontier.boss.wyrm.CastingStoneBlock.CAST;
+
+    /**
+     * The Arc Tyrant's call (#3459; docs/bosses/18-arc-tyrant.md § Summon and arena): the Master Switch against the
+     * south face of the Strikefields hall's discharge plinth, which is the throne's foot.
+     */
+    public static void setMasterSwitch(ServerLevel level, BlockPos center) {
+        level.setBlock(center.offset(0, 1, 1),
+                com.cybersicilian.exile_frontier.boss.tyrant.TyrantRegistry.MASTER_SWITCH.get().defaultBlockState()
+                        .setValue(com.cybersicilian.exile_frontier.boss.tyrant.MasterSwitchBlock.FACING,
+                                net.minecraft.core.Direction.SOUTH), Block.UPDATE_CLIENTS);
+    }
+
+    /**
+     * The Crucible Wyrm's call (#3459; docs/bosses/17-crucible-wyrm.md § Summon and arena): a basalt pier three wide
+     * from the Glassmelt hall's south rim out to the Strand's edge, {@link #PIER} blocks from the hearth, with the
+     * Casting Stone at its end facing back over the hearth and the stone's rod (a chain on a post) beside it. A lure
+     * cast from the stone lands on the hearth, so the basin is centred there.
+     */
+    public static void buildCastingPier(ServerLevel level, BlockPos center) {
+        int flags = Block.UPDATE_CLIENTS;
+        for (int dz = 13; dz <= PIER + 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                level.setBlock(center.offset(dx, 0, dz), (dx == 0 ? Blocks.POLISHED_BASALT : Blocks.SMOOTH_BASALT).defaultBlockState(), flags);
+                for (int dy = 1; dy <= 4; dy++) level.setBlock(center.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), flags);
+            }
+        }
+        // The way out of the hall onto the pier: the south column and the rim behind it make way.
+        for (int dy = 1; dy <= 7; dy++) level.setBlock(center.offset(0, dy, 11), Blocks.AIR.defaultBlockState(), flags);
+        level.setBlock(center.offset(0, 1, PIER),
+                com.cybersicilian.exile_frontier.boss.wyrm.WyrmRegistry.CASTING_STONE.get().defaultBlockState()
+                        .setValue(com.cybersicilian.exile_frontier.boss.wyrm.CastingStoneBlock.FACING,
+                                net.minecraft.core.Direction.NORTH), flags);
+        level.setBlock(center.offset(1, 1, PIER), Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState(), flags);
+        level.setBlock(center.offset(1, 2, PIER), Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState(), flags);
+        level.setBlock(center.offset(1, 3, PIER), Blocks.CHAIN.defaultBlockState(), flags);
+        level.setBlock(center.offset(-1, 1, PIER), Blocks.SHROOMLIGHT.defaultBlockState(), flags);
+    }
+
+    /**
+     * Builds the Escapement's first Keeper Hall in the Stillwork (#3302; the Great Dial, {@link StillworkDial}, is
+     * built over it now, #3459): a 25x25 deepslate and waxed-copper horology court
      * ringed by eight brass-and-gold pendulum columns, a central Tensium Ore escapement dais, and a quiet north
      * workshop alcove seating the Horologist.
      */

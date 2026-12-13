@@ -1707,6 +1707,14 @@
    "status": "built (#3455, not compiled); default, Ian may overrule"
   },
   {
+   "material": "Drawsteel",
+   "act": 7,
+   "acts": "7",
+   "role": "Disjoint: a blow on a foe's breakable part (a limb, a plate, a coupling, a crown petal) counts half again toward breaking it; the body takes no more. The Hundredcar's drop, its lesson as a trait (`docs/bosses/30-hundredcar.md`). Not knightmetal's Valiant (armoured targets), Moonhorn's Unmoored (anything airborne), Feathergold's Weighing (the side struck) or adamant's Hardbite (blocks). A head material: never melted, forged at a seething blaze on the steel anvil",
+   "where": "gear",
+   "status": "ok (#3078)"
+  },
+  {
    "material": "Dragon membrane",
    "act": 8,
    "acts": "8",
@@ -33436,12 +33444,12 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26795,
+   "rows": 26814,
    "byChange": {
-    "keep": 13674,
+    "keep": 13692,
     "loot": 534,
     "cut": 5587,
-    "hide": 2647,
+    "hide": 2648,
     "merge": 1235,
     "retag": 52,
     "recipe": 1757,
@@ -33452,7 +33460,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2772,
+     "keep": 2774,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33467,7 +33475,7 @@
     "2": {
      "loot": 70,
      "merge": 108,
-     "keep": 1385,
+     "keep": 1386,
      "hook": 7,
      "worldgen": 25,
      "recipe": 127,
@@ -33492,7 +33500,7 @@
     },
     "5": {
      "loot": 84,
-     "keep": 884,
+     "keep": 886,
      "hide": 184,
      "retag": 3,
      "recipe": 92,
@@ -33520,8 +33528,8 @@
      "cut": 5524
     },
     "0": {
-     "hide": 1161,
-     "keep": 4051,
+     "hide": 1162,
+     "keep": 4054,
      "merge": 477,
      "loot": 53,
      "config": 31,
@@ -33533,7 +33541,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1322,
+     "keep": 1323,
      "merge": 72,
      "recipe": 183,
      "gate": 116,
@@ -33546,7 +33554,7 @@
      "retag": 10
     },
     "6": {
-     "keep": 452,
+     "keep": 455,
      "retag": 1,
      "loot": 31,
      "recipe": 46,
@@ -33559,7 +33567,7 @@
      "config": 1
     },
     "7": {
-     "keep": 499,
+     "keep": 505,
      "loot": 35,
      "hide": 137,
      "recipe": 101,
@@ -33641,14 +33649,14 @@
     },
     "bosses": {
      "5": 127,
-     "0": 123,
+     "0": 124,
      "3": 122,
      "1": 121,
      "6": 32,
      "4": 55,
      "8": 50,
      "2": 88,
-     "7": 31,
+     "7": 35,
      "9": 48,
      "10": 52
     },
@@ -33754,16 +33762,17 @@
      "2": 2
     },
     "fauna": {
-     "0": 298,
-     "1": 151,
+     "0": 301,
+     "1": 153,
      "4": 15,
-     "5": 43,
-     "3": 154,
+     "5": 45,
+     "3": 155,
      "8": 13,
-     "2": 76,
-     "6": 5,
+     "2": 77,
+     "6": 8,
      "9": 2,
-     "10": 3
+     "10": 3,
+     "7": 2
     },
     "fishing": {
      "0": 195,

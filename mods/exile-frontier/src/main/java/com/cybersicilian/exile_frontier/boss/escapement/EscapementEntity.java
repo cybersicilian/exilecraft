@@ -636,7 +636,7 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
             winders.clear(server);
             EscapementRig.sound(server, position(), EscapementRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
-            Resonance.bossFell(server.getServer());
+            Resonance.bossFell(server.getServer(), FLAG);
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.escapement.defeated"), false);
         }

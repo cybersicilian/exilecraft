@@ -49,8 +49,30 @@ The Java half (`:exile-rules:test`: `SkaldIrTest`, `SkaldVectorsTest`, `SkaldRec
 ## What is not done
 
 - **The new laws are not proven in Curve.** `laws.ts` and `patch.ts` decide L4, L5, L7 to L10 and V10 by asking the proven functions (`ir:eval`, `ir:ends`, `ir:patch_ask`) and sweeping; the laws themselves stay comments in `LAWS.curve` (Ian's file) until they are stated and proven with `curve`, which was not on the machine.
-- **`keybinds.py` still has its own `disjoint`** (it is Python in CI, with no Bun). `laws.ts`'s `disjoint` is the one L10 is about.
-- **Play side:** `season.turn` fires and rumour, journal and letter cues play; `talk`, `scene`, `pin` and `sound` cues, the `delve.entered` event and ring, culture, realm and house patch contexts are not wired. Recovery is told from the script only with `-Dexile.skald.recovery=true`.
+- **Not compiled, not seen in play.** The Java (`rules/skald`, `SkaldArcs`, Legends' `SkaldPlay`) has not met a
+  compiler; `SkaldVectorsTest`, `SkaldRecoveryTest`, `SkaldIrTest` and `SkaldVocabularyTest` wait for
+  `:exile-rules:test`.
+- **Quests on `delve.entered` are not walked by the interpreter in play.** The event fires its triggers; the
+  delve's own quest (`samples/delve.skald`) is still played by `DelveQuests`' Java.
+
+## Key rules (L10)
+
+`skald keys` reads Exile Core's `exile_keys/*.json`, lowers each rule's `when` into the IR's conditions
+(`src/keys.ts`) and writes `pack/tools/keybinds/disjoint.json`: every pair of rules that can never apply at once,
+decided by sweeping `ir:eval` over the moments a player can be in (a hand, a slot and a saddle hold one thing; a
+thing that matches a pattern matches every wider one; nobody falls with their feet on the ground).
+`pack/tools/keybinds/keybinds.py` reads the table and proves nothing itself; the table carries the rule files'
+hash, so after editing a rule run `bun src/cli.ts keys` here, or both `keybinds.py` and `bun test` fail.
+
+## Play side
+
+Legends' `story/SkaldPlay` fires `season.turn` for each town and `delve.entered` the first time a player enters a
+delve, and plays every cue kind: `rumour` (a town's folk tell it), `talk` (the speaker says it when next spoken
+to: a town's folk, a delve's dead), `journal`, `letter`, `scene` and `sound` (the key is the scene's or sound's
+id, `exile_legends:` unless it names a namespace) and `pin` (a mark on the reader's atlas). Patches are resolved
+where the trigger fires, for `world`, `server`, `datapack`, and the place's `ring`, `culture`, `house` and `realm`
+(a house is its name in one lower-case word). Recovery is told from `packages/recovery.skald` unless the server
+runs with `-Dexile.skald.recovery=false`; a lead the script fails on falls back to `Arcs`.
 
 ## Changing the Curve sources
 

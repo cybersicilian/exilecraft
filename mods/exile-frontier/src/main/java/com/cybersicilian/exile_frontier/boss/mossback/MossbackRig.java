@@ -75,7 +75,8 @@ final class MossbackRig {
      * side it lost them on, sinking ({@code Sag}); with {@link #BELLY_LEGS} gone it lies on its belly and drags itself.
      */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
-            .legs(LEG_SLOW, LEGS.toArray(String[]::new))
+            // named one by one (they are LEGS), so tools/textures/boss_checks.py can read which zones the fight answers
+            .legs(LEG_SLOW, "leg_l2", "leg_r2", "leg_l3", "leg_r3", "leg_l4", "leg_r4")
             .build());
 
     /** On its belly: {@link #BELLY_LEGS} legs or more are stumps. It still burrows, tosses cogs, vents and rolls. */

@@ -61,7 +61,7 @@ import java.util.UUID;
  */
 public final class DelveRising {
     /** Persistent int array {site, room} on a risen dead. */
-    static final String TAG = "exile_legends:delve_rising";
+    public static final String TAG = "exile_legends:delve_rising";
     /** Custom-data key on a grave key: the site whose strongbox it opens. */
     static final String KEY = "exile_grave_key";
     private static final int EVERY = 10;

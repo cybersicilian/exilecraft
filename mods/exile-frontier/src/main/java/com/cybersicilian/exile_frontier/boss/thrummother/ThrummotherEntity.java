@@ -510,6 +510,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
             return true;
         }
         setHealth(getMaxHealth());
+        ThrumRig.LIMBS.regrow(this, parts()); // her legs grow back with her health
         setPhase(1);
         Vec3 c = centre();
         setPos(c.x, c.y, c.z);
@@ -522,6 +523,8 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
         if (level() instanceof ServerLevel level) {
             level.sendParticles(ThrumRig.fx(ThrumRig.P_WAX), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.1);
             reel(10);
+            // A leg off while she stands on the comb with nothing else playing: she flinches onto the stump.
+            if (ThrumRig.LIMBS.loss(zone) != null && canFinish()) act(Act.STAGGER);
         }
     }
 

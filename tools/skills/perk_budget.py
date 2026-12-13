@@ -11,6 +11,12 @@ Each level past the first deals one offer of two picks: 998 x 2 = 1,996. What pe
 The aim (STATS, Ian) is not met yet: the pool is short (tools/skills/check_pool.py; the plan is in
 docs/master-list/systems/character.md section 4), so --check holds the figures as they stand today (NOW, 2026-12-06,
 #2252). Lower NOW whenever perks land; the check fails if it is ever beaten the wrong way (perks removed).
+
+State on 2026-12-13 (#3461), for Ian to call, not settled here: the sum is 7 under nought (the pool, 2,003, passed the
+1,996 picks), so --strict cannot pass. The rules moved under this tool: the 240 cap went on 2026-12-04, and since
+2026-12-09 a level gives one card and no stat raise (Draft.STATS = 0, PICKS = 1, #3107), so a character has 998
+picks by 999 and no stat raises to count; "Keep them all" (2026-12-11, #2232) sends the pool past twice 999
+(check_pool.py). The "owed" list below is the older every-odd-job-to-ten plan, which the written feats replaced.
 """
 
 import json

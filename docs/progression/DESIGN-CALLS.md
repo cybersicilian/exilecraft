@@ -15685,3 +15685,227 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **No boss share row**: it has no core (the plan's default), and a share row names a core.
 - **Stand-ins:** the charge's faces, the crown's and the lens's sprites, ten sounds; Drawsteel's tool parts tint
   the grey metal sprite until `gen_material_parts.py` is run against a Tinkers jar.
+
+## The Mossback's clips: what the curl hides, and its walk (#3096, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Curled, its legs, drill mount, scoop, uropods and heart are drawn in, not folded.** The ring of plates has no room
+  for them, so they shrink to nothing over the first half of the curl (`mossback_engine_clips.folded`), the bellies and
+  bands thin, and the whistle stacks squash down rather than sink through the tail. Nothing is hidden while it stands.
+- **It patters.** The walk is five quick leg cycles a second with a short reach (`STEP`, `REACH`): a wider swing puts
+  each thigh through the cog beside it. The audit still reads the walk as skating, because a foot is planted for less
+  than the three frames it measures over; the feet as posed cover 38 px/s against the body's 40.6.
+- **The tail's brass is shell, not a limb** (`boss_checks.NOT_LIMBS`), as the earlier call on its tail said.
+- **Head and tail meet as a joint** when it curls (`geo_unclip.CLOSES`), so their touch is not a collision.
+
+## The Slag Regent's wave cut and plan 07 built (#3095, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The damper is its own wheel.** Cranking is a held use on the crimson trapdoor on the stack; the plan's damper
+  wheel block is owed. Sneak-use passes through so a block can still be laid on a stack, and anything solid over the
+  vent still chokes it at once.
+- **The tap run lies on the floor**, the Regent's own slag kept molten, not a sunk channel with a sump; it burns as
+  that slag does (4 a touch) rather than the plan's 20% a second.
+- **Bridges are polished blackstone, at z −9, 0 and 9**, and rise once the front has passed (not while the Regent
+  stands on the spot). They and the burst plug are put back when the Regent dies or is sent away.
+- **Tap Surge comes every 400 ticks** (the plan gives no period); what spilled crusts over when it draws back.
+- **Away from its court** (an egg, the Recurrence) there is no Tapping and no run: the crust sheds at half health.
+- **Its health floors hold from the phase's start** (45% through phase 1 in the court, 20% through phase 2 in a
+  Dissonant world), so a burst before the scene starts can't skip it either.
+- **The Overpour's surge is taken standing**, not by climbing into the furnace.
+- **Ladle Fling in phase 1 comes every 7 s**; the breath every 8 s when someone stands within 7 blocks before it.
+- **A plate or limb breaking off staggers it** (the new `stagger` clip, 12 ticks), unless a blow, a scene or a gutter
+  already has it. The plan's `emerge` and `plate_shatter` clips are not drawn: the summon and the stagger stand for them.
+- **Solo pacing is the plan's** (Stoke every 400 ticks banked, 300 tapped); the eight-player Fling at two crankers is
+  not built.
+
+## The Thrummother's legs (#3093, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Each of her six legs breaks off at the knee** (`ThrumRig.LEGS`, the tibia; the femur keeps a stump), 3% of her
+  health apiece, taking blows whole. Each one lost slows her walk a tenth.
+- **With three gone she can't Thrum.** The Thrum is her legs drumming the comb, so a lamed queen has no answer to
+  whoever camps her; her dance is flown and her charge is on the wing, so both stay. A reset grows her legs back.
+- **Her wings and abdomen stay unbreakable**: the wings have no hitbox (the bestiary says so) and the abdomen is a
+  weak zone, not a limb.
+- **Her guard drones break nowhere** (`boss_checks.ADDS`): they die whole.
+- **Heat Ball keeps borrowing** `pipe`, `launch`, `buzz_fast` and `dance_turn`; she has no finisher clips of her own.
+- **Clip effects are not written**: her particles and sounds are thrown by the fight code (`ThrumRig.fx`, `sound`).
+
+## Anu's height rule (#3099, 2026-12-13; agent defaults, Ian may overrule)
+
+- **He rises to stand level with his target**, not over them, once they are more than 1.5 blocks above the floor he
+  last stood on, at 0.12 blocks a tick up to 10 blocks; a ceiling stops him. Aloft he drifts at 2 blocks a second.
+- **The tower bolt comes every 50 ticks** with the Sun Bolt's own 20-tick tell and breaks one block, the one under
+  the player's feet, dropping it as an item.
+- **"Placed" is read from the block**, since the game does not remember who set it: anything but soul sand, soul
+  soil, bone block and wither-immune blocks. The hall's fight blocks will replace this when the hall is built.
+
+## Bee-proof is silk mesh on all four Tinkers armour pieces (#935, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The test, read from Complicated Bees 3.6.2's source:** `BeeEffect.hasApiaristArmorEquipped(Player)` is the mod's
+  only use of the apiarist suit. A queen's territory effect skips a player wearing all four of its pieces; there is no
+  tag, no partial cover and no sting to block elsewhere.
+- **`exile_tinkers:bee_proof`** is a worktable modifier on any Tinkers armour piece: three silk wisps (the mesh) and
+  one beeswax (the seal), one upgrade slot, single level. `mixin/BeeProofMixin` answers the mod's test for a player
+  whose four pieces all carry it, so the rule is the mod's own: the whole suit or nothing.
+- **Four slots is the price.** One upgrade slot on each piece, against lead lining or fur on the same slot. It was not
+  made a one-piece veil because the mod's suit is a full set and a single cheap modifier would make every hive safe.
+- **Silk and wax both come from the apiary** (Act 2, pressed combs and propolis), so the suit is earned by keeping
+  bees, as the mod's woven-mesh suit was. Woven mesh stays cut.
+- Not compiled, and the mixin has not met the mod at run time. The modifier's icon is owed.
+
+## The fishing fight is shown on the water (#3433, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The bar goes; the game stays.** Tide's catch minigame was a 60x7 px bar over the crosshair, against the no-HUD
+  rule (docs/feedback.md). With `minigame.worldCues` on (pack/config/tide/tide_client.json; Tide fork change 21,
+  `client/FightCues`) the same marker, window and 80-tick clock are read off the water instead: the hooked fish runs
+  the bobber from side to side across the line, a ring of ripples marks the catch window, the bobber goes under at
+  dead centre (the perfect catch), and the reel clicks as it comes into the ring. Strike while it is inside the ring.
+- **Difficulty is untouched** (fish strength is still the ring's width, speed the run's pace), so nothing is rebalanced.
+- **Only the angler sees the run**; others see the taut line (change 20). The rod does not bend: the Tinkers rod is a
+  flat item model, and a bend needs a model of its own.
+- Not compiled and not seen in a client. If the ring reads badly in play, turn `worldCues` off to get the bar back.
+
+## Fitted implants show on the body as their own items (#2967, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The implant's item is its worn look**, at a fifth of an item's size just off the skin, until worn models are
+  drawn: an optic over an eye, a core on the chest, a servo down the outside of its limb; up to four a part
+  (`implant/client/ImplantWornLayer`). It is the belt holders' convention (`HolderBelt`).
+- **Armour hides them.** They sit under the armour layer, so a covered part shows nothing; an implant is in the body,
+  not on the kit.
+- **CelesTech's implants show too**, on the Core part their zone maps to; an arms or legs implant shows on both sides,
+  since CelesTech has one zone for the pair.
+- **The frame shows nothing** of its own: it is one more slot in every part, and what fills the slots shows.
+- **Everyone who sees you sees them** (`ImplantSync`, once a second on change), so a chromed player reads as one.
+- Not compiled and not seen in a client; the spots are set by the player model's numbers, not by eye.
+
+## Skald: the key proof, the play side's last cues, Recovery from its script (#1722, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`keybinds.py` proves nothing now.** Skald's L10 decides which key rules can never apply at once
+  (`tools/skald/src/keys.ts`: each rule's `when` lowered into the IR's conditions and swept with `ir:eval`) and
+  writes `pack/tools/keybinds/disjoint.json`; the Python reads it. A table, not a call to Bun, so the Python check
+  still runs where Bun is not installed; the table carries the rule files' hash and a stale one fails. On today's 52
+  rules the sweep and the old hand proof agree on all 242 pairs. Java's `KeyCondition.disjoint` stays (the game's
+  Controls screen uses it at run time).
+- **A talk cue is said when its speaker is next spoken to**, once to each listener: a town's folk for a town's
+  trigger, the delve's dead for `delve.entered`. Nothing is pushed at the player.
+- **A scene's and a sound's key is its id** (`exile_legends:` unless the key names a namespace); a pin goes on the
+  atlas under the undertakings' pin kind, at the town, or at the mouth the player went in by.
+- **`delve.entered` fires once for each player and site**, after the delve's quest is cast, so the script's roles
+  (`place`, `keeper`, `fallen`, `dead`, `kin`) carry the names the ledger holds. The delve's own quest is still
+  played by `DelveQuests`' Java.
+- **Patch contexts are read where the trigger fires**: `ring` from the globe's rings, `culture` from the land's
+  barony, `house` from whoever holds it, `realm` from the house at the head of its lieges. A house is written as its
+  name in one lower-case word.
+- **Recovery is told from `exile.recovery` by default.** `-Dexile.skald.recovery=false` turns it off, and a lead
+  the script fails to build is told by `Arcs`' Java with a line in the log, so a fault in the script cannot cost a
+  lead its story. If `SkaldRecoveryTest` fails on first compile, set the property until it passes.
+- Not compiled and not seen in play. The Curve statements of L4, L5, L7 to L10 and V10 are still owed (#1971).
+
+## Flight is aluminium's: the Flügel Tiara and Goety's flight focus (#1386, 2026-12-13; agent default, Ian may overrule)
+
+- **Both recipes take aluminium ingots where they took Prometheum** (`botania/recipe/flugel_tiara.json`, two ingots;
+  `goety/recipe/apparatus/focus/flying_focus.json`, one). Prometheum was only their Act 9 gate; its role is
+  non-locality. Aluminium is the Act 9 metal whose role is what flies (material-roles.md, C17), so free flight stays
+  at Act 9 and each metal keeps one job.
+- **What #1386 still holds, all Ian's:** the Bedrock Extractor's bit (C14: tungsten at Act 9, or diamond on the one
+  bit before carbide); the five locator eyes that take a ring's metal (a token per ring, or the ring is the gate);
+  the implants' crystal (C18) with duratium's verb; rose gold or silver for Luck. The apiary's silver waits for the
+  Shardglass window or the Royal Comb to exist as items.
+- Data only; the two recipes have not been seen in game.
+
+## The perk budget against the 240 rule: the state, for Ian to call (#3461, 2026-12-13; nothing decided)
+
+- **What `tools/skills/perk_budget.py` counts:** two picks a level, 1,996 by level 999, with whatever perks and feats
+  do not take going to stat raises, aimed at 240 (Ian, 2 Dec; § level 999, call 5). Today: 1,617 perks and 386 feats
+  and knacks, 2,003 in all, so the sum is 7 under nought. `--check` passes (it holds that figure); `--strict` (240,
+  give or take 10) cannot.
+- **What changed under it:** the 240 cap went on 2026-12-04; since 2026-12-09 a level gives one card and no stat
+  raise (`Draft.STATS = 0`, `PICKS = 1`, § Pools from things, #3107), which makes 998 picks by 999; and "Keep them
+  all" (2026-12-11, #2232) sends the pool past twice 999, which `check_pool.py --strict` now passes.
+- **So the two rules cannot both hold.** The 240 aim needs 1,756 perks and feats; the pool rule needs more than
+  1,998. The pool is 247 over the first and 5 over the second, and about twice what one character can take.
+- **The call is Ian's.** (a) Retire the 240 aim and the tool's `--strict`, since the stat raises it counted no longer
+  exist; the pool rule stands alone. (b) Keep 240 as a cap on something else that still grows a stat (vessels and
+  crystals now cap at 20 a pool). (c) Bring stat cards back to the level-up. An agent would take (a); none was taken.
+
+## Exile Portals follow-ups (#2993, 2026-12-13; agent defaults, Ian may overrule)
+
+- **What carries across a crossing is what belongs to you, not to the place.** Music, ambience, voices and the
+  player's own sounds play on; block, creature, weather and jukebox sounds stop, because they would go on playing at
+  the same coordinates of another world.
+- **Far light is resent four ticks after a change** that gives off or blocks light, for the changed section and the
+  26 round it that lie in the far box. Changes that move no light (stone for deepslate) resend nothing.
+- **A pool's way back is the pool's own columns** when the far end sits on the block grid; off the grid it stays the
+  bounding rectangle, since half columns cannot be cut.
+- **Other shader packs keep the flat glow.** The pack ships Exile Lantern, which lights the far side by the far
+  world's rules (#1601). An unshaded far image composited after an arbitrary pack is not built: it is a render pass
+  per pack pipeline for packs the pack does not ship.
+- Not compiled or booted.
+
+## Boss leftovers after the fourth sweep wave: the Reach bosses' calls and drops (#3459, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Where the four boss materials sit on the ladder.** Tithebone (Denying) and Drawsteel (Disjoint) are Fight 7
+  sidegrades: a guard and a blow. Warden carapace (Listening) is a sense, so it sits on Explore 6 beside sculk bone;
+  Dragon membrane (Wingbeat) is a way to move, so it sits on Move 8. That is the gear cap's own rule (#2482): a
+  material whose verb is not a blow or a guard goes to its own pillar.
+- **Create Deco's coin stacks keep their beads.** They merged into the coin piles, and a pile is one kind of coin, so
+  `coin_worth.py` leaves `*_coinstack.json` alone as it does `*_bead_pile.json`. The other eleven raw entries now pay
+  through `exile_commons:coins`. The Crane Foreman's coins already match its plan (2 platinum a fighter, 1 on a repeat).
+- **Lockspring, the Gaff and Return Stroke take one upgrade slot and one level,** from their own crystals: Lockspring
+  and Return Stroke on any armour piece, the Gaff on a melee weapon. Lockspring measures the hit after armour and
+  lands exactly half of it later. The Gaff reads "moving away" from where the foe stood a tick before, and knockback
+  resistance scales the pull, so a boss is not dragged. Return Stroke keeps the largest shock in its window, not the sum.
+- **How often they drop.** Lockspring: the first Dissonant or Hollow kill, then 25% (its plan's table). The Gaff: the
+  first, then one in five (the ladder's shared rule, DESIGN-CALLS bosses 11; its plan gives no figure). Return Stroke:
+  every Dissonant kill (its plan's table).
+- **Electric damage is `#exile_core:resists/lightning`,** and the Arc Tyrant's eleven arc damage types join it (not
+  its swat, which is a blow). Lightning resistance now answers the Tyrant, as it answers the Orrery's bolts.
+- **The Great Dial is built on the ground, in the hall's place,** not floating over a catch ring: the Reach's hall
+  sits where the landing puts it, and the clock's own catch already carries back whoever falls. Plate is waxed cut
+  copper and the numerals are gold hour marks until clockwork plate has its own block. The hub is a half-step, not a
+  full block, so the clock and its targets walk onto it.
+- **The Master Switch takes a Fulgurium fuse plate** (two Fulgurium over two copper), not the Capacitor's Plate: the
+  citadel mid-boss that dropped it was cut with the lean Reach redraft (#2286, #3303). The throne's foot is the block
+  behind the switch.
+- **The Starfire lure is two Pyrrhium dust and a glass block.** Kiln glass, the Pyrrhium hook and the Annealer's Lehr
+  key are not items (the mid-boss was cut). The Casting Stone keeps the rod; the lure is all a caller carries.
+- **The Tyrant's placed-block rule uses this wheel's parapet (radius 15),** half the plan's 30 like every other
+  radius of the built wheel.
+- **A hall's centre is found by its dais.** The heightmap answered the top of the keyhole, the tuning stone or the
+  plinth's rod on a later visit, one or two blocks over the block the hall was built round.
+- Not compiled; GameTests written, not run.
+
+## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's
+  confidence; a judge that does not say answers at 0, which the 0.8 bar never passes. Jev's `min_confidence` config
+  does not apply to it (the fact check has its own bar), it is not cached (the world save keeps the decided text),
+  and each piece's check takes one call from Jev's daily budget.
+- **The first text the writer writes is the story facts' sentences** (site stories, minor figures, heirloom
+  epithets): they already have the slot, the template and the code check (#1658). Inner lives are not asked for,
+  since nothing reads their sentence. A sentence keeps its names as slots, so the writer is given the template and
+  what each slot stands for.
+- **Fleshing never waits on the writer for long.** It asks in the order Fleshing runs, stops at the first answer
+  that says off or out of budget, and stops after twenty minutes whatever happens; the rest keep their templates.
+  With the default 40 calls a day only the first few dozen stories of a world get written text. Raising
+  `calls_per_day` for a world's first day, or the Batch API, is the way to more.
+- **The Claude adapter is `ai/ClaudeWriter`, on `anthropic-java` 3.21.0, jar-in-jar in Exile Core** (2026-12-13).
+  The check against the pack's jars (`pack-run/server`): no pack jar carries OkHttp, Okio or Jackson; Kotlin for Forge
+  brings kotlin-stdlib and kotlin-reflect 2.4.21, above the SDK's 1.9.0 floor, and JarJar loads the highest version
+  asked for; slf4j-api 2.0.9 and error_prone_annotations 2.18.0 are already NeoForge server libraries, so the jar
+  leaves them out (and two jars with no classes). **Cost to flag: the SDK and its libraries add about 60 MB to
+  `exile_core.jar`** (anthropic-java-core alone is 54 MB), on clients too, though only the server calls it. If that
+  is too much, the way out is a server-only companion jar; that is Ian's call.
+- **The request:** the house rules (`WriterPrompt.RULES`, written to what `FactCheck` enforces) as a cached system
+  prefix, the sheet and brief as the user turn, the answer to a schema derived from a `Reply(text, claims)` record
+  (`output_config.format`). Adaptive thinking (always on for Claude Opus 5.5), `writer_effort = "high"` in `[ai]`,
+  16,000 max tokens, two SDK retries, the `timeout_ms` per request. A refusal, a cut-off answer or one that won't
+  parse is an empty answer, so the template stands; no refusal fallback to another model, since the template is the
+  fallback and a second model would write the world in two hands.
+- **Two parts of the design wait for a caller**, each with its issue: the **world bible** (peoples, realms, saga)
+  after the house rules in the cached prefix (the rules alone are under the size the API caches, so nothing is
+  cached until the bible is there), and the **Batch API** for non-urgent catch-up (every caller today waits for one
+  piece at a time, so there is nothing to batch until a caller hands over many sheets at once).
+- Compiled only by `javac` against the SDK jars (`ClaudeWriter` and the `ai` contract) and run against a local stub
+  of the Messages API (the request carries the schema, effort and cache control; the reply parses into a `Piece`).
+  All of libs/exile-rules compiles under plain `javac`, and the `ai` package's 20 JUnit tests (`ScribeTest`,
+  `JevClaimsTest`, `WrittenFactsTest`, `WriterPromptTest`) pass on the console launcher. No Gradle build of Exile Core.

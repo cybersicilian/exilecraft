@@ -7,6 +7,7 @@
 // skald patch apply|diff <base.skald> <patch.skald>... [--for kind=value]... [-o out]
 // skald pack <file.skald>... -o <dir>             write each file's IR under <dir>/data/<namespace>/skald/
 // skald gen [--check]                             the repository's generated Java, TypeScript, IR files and vectors
+// skald keys [--check]                            which key rules can never apply at once (pack/tools/keybinds/disjoint.json)
 import { compile, formatDiagnostics, hasErrors, resolveChecked } from "./core/compile.ts";
 import { explain } from "./core/explain.ts";
 import { format, hasComments } from "./core/fmt.ts";
@@ -17,6 +18,7 @@ import { diff, type Context, type PatchFile } from "./core/patch.ts";
 import { fire, simulate, type Action, type Fired, type World } from "./core/sim.ts";
 import { SkaldError } from "./core/lex.ts";
 import { generate, VOCABULARIES } from "./project.ts";
+import { TABLE, writeTable } from "./keys.ts";
 
 const USAGE = `usage:
   skald check [--coverage] <file.skald>...
@@ -26,7 +28,8 @@ const USAGE = `usage:
   skald sim <file.skald> <fixture.json>
   skald patch apply|diff <base.skald> <patch.skald>... [--for kind=value]... [-o <out.json>]
   skald pack <file.skald>... -o <dir>
-  skald gen [--check]`;
+  skald gen [--check]
+  skald keys [--check]`;
 
 const REWARDS = new Set(VOCABULARIES.flatMap((v) => v.rewards.map((r) => r.word)));
 
@@ -173,6 +176,11 @@ async function main(argv: string[]): Promise<number> {
     const stale = await generate(flags.has("--check"));
     for (const path of stale) console.error(`${flags.has("--check") ? "stale" : "wrote"}: ${path}`);
     return flags.has("--check") && stale.length > 0 ? 1 : 0;
+  }
+  if (command === "keys" && rest.length === 0) {
+    const same = await writeTable(flags.has("--check"));
+    if (!same) console.error(`${flags.has("--check") ? "stale" : "wrote"}: ${TABLE}`);
+    return flags.has("--check") && !same ? 1 : 0;
   }
   console.error(USAGE);
   return 2;

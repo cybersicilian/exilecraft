@@ -198,4 +198,19 @@ public final class CrucibleWyrmGameTest {
                 "a twin lane's tell does not end as the body's run before it does");
         helper.succeed();
     }
+
+    /** A lure cast from the Casting Stone lands the basin's centre where the stone stands on the Strand's edge (#3459). */
+    @GameTest(template = "empty", batch = "crucible_wyrm_ride")
+    public static void theCastingStoneStandsOnTheStrand(GameTestHelper helper) {
+        net.minecraft.core.BlockPos stone = new net.minecraft.core.BlockPos(0, 64, 0);
+        net.minecraft.world.level.block.state.BlockState facing = WyrmRegistry.CASTING_STONE.get().defaultBlockState()
+                .setValue(CastingStoneBlock.FACING, net.minecraft.core.Direction.NORTH);
+        net.minecraft.core.BlockPos lands = CastingStoneBlock.lands(stone, facing);
+        helper.assertTrue(lands.equals(stone.north(CastingStoneBlock.CAST)), "a north-facing stone casts to " + lands);
+        Vec3 centre = Vec3.atBottomCenterOf(lands), at = Vec3.atBottomCenterOf(stone);
+        helper.assertTrue(WyrmBasin.onStrand(centre, at), "the stone is not on the Strand of the basin it casts");
+        helper.assertTrue(at.distanceTo(centre) > CrucibleWyrmEntity.LAP + 2.0, "the stone stands inside the Wyrm's lap");
+        helper.assertTrue(at.distanceTo(centre) < CrucibleWyrmEntity.PRESENT, "whoever casts is not in the fight");
+        helper.succeed();
+    }
 }

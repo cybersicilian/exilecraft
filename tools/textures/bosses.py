@@ -111,9 +111,11 @@ CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
 CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade", "left_forearm", "left_shin", "right_shin"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
 # The Selenarch's eight fleece plates (a fall breaks one) and two horns crack by their own hits; its hide, wounded.
 CRACKS["selenarch"] = {"zones": ["plate_1", "plate_2", "plate_3", "plate_4", "plate_5", "plate_6", "plate_7", "plate_8", "horn_l", "horn_r"], "origins": ["body", "neck", "leg_fl", "leg_br"]}
-# The Thrummother's comb shard breaks by its own hits (ThrumRig.PARTS); her body and abdomen, weak zones of no bone of
-# their own, wound from the bones their hitboxes ride (boss_coverage.py, 2026-12-09).
-CRACKS["thrummother"] = {"zones": ["shard"], "origins": ["thorax", "abdomen_2", "head", "abdomen_3"]}
+# The Thrummother's comb shard breaks by its own hits (ThrumRig.PARTS), and each of her six legs breaks off at the knee
+# (the tibia and tarsus fall, the femur keeps a stump; ThrumRig.LIMBS, #3093); her body and abdomen, weak zones of no
+# bone of their own, wound from the bones their hitboxes ride (boss_coverage.py, 2026-12-09).
+CRACKS["thrummother"] = {"zones": ["shard"] + [f"tibia_{k}_{s}" for k in ("front", "mid", "hind") for s in "lr"],
+                         "origins": ["thorax", "abdomen_2", "head", "abdomen_3"]}
 # Anu's gold mask and tusks crack by their own hits, his arms tear at the shoulder; his wrappings with his health.
 CRACKS["anu"] = {"zones": ["mask", "tusk_l", "tusk_r", "arm_l", "arm_r"], "origins": ["body", "shroud", "neck"]}
 # The Dread Lich's iron ribs crack off in phase 2, his staff and lantern break by their own hits, his arms tear (the
@@ -227,6 +229,11 @@ UNCLIP_SKIP.setdefault("escapement", set()).update(
     f"{c}_{s}" for c in ("kneel", "hobble", "brace", "crutch") for s in ("left", "right"))
 # Its lock crosses both anchors behind the hood into the wheel by design: turning them clear undoes the lock's pose.
 UNCLIP_SKIP["escapement"].update({"lock_windup", "lock_clunk", "lock_release"})
+# Standing, both its feet are planted: the self-collision pass turns an arm or the case clear, never a leg, which
+# slid the planted feet under it (anim_audit's shin drift, #3453).
+PINS["escapement"] = {c: {"left_foot", "right_foot"} for c in (
+    "idle", "pallet_strike", "tooth_fan", "tooth_rain", "set_strike", "striking_hour", "split_second", "stop",
+    "swing_through", "stagger", "finisher_mark", "finisher_seize", "finisher_kill", "finisher_break")}
 SHOTS["escapement"] = ["escapement_tooth"]
 SHOTS["mossback_engine"] = ["mossback_cog"]  # its tossed cogwheel (mossback_cog_rig.py, #2648)
 # The Crucible Wyrm (docs/bosses/17-crucible-wyrm.md, #3104): each of its eighteen bead shells cracks and shatters by

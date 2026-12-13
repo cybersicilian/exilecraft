@@ -433,8 +433,8 @@ Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs be
 - **Wiring in pairs** (`FulguriumWireBlock`, `exile_frontier:fulgurium_wire`, three Fulgurium ingots for twelve): a
   run laid on the floor before the call from beside one stand to beside another links the two when the wheel goes up.
   A stand has one terminal, so stands pair at most. A linked pair throws, springs back and trips as one. A Busbar Lash
-  lane or a Landfall across the run sparks it 20 ticks and burns it through at the cells it crossed. The plan's
-  placed-block rule is not built for this fight, so there is nothing for the wire to be exempt from yet.
+  lane or a Landfall across the run sparks it 20 ticks and burns it through at the cells it crossed. Laid before
+  the call, it is never noted by the placed-block rule (below); laid once the wheel is up, it pops like any block.
 - **The black sky** (`TyrantSky`, `client/TyrantSkyClient`): through a Crown Charge the players in the fight are sent
   a full storm of their own and the fog fades to black; both come back when the charge ends.
 - **The Grounding band** (`exile_tinkers:grounding_band`, an armour modifier: two Fulgurium ingots and a chain, one
@@ -452,9 +452,25 @@ Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs be
 - Sounds: the new events have vanilla stand-ins. GameTests: the pools against every spoke, causeway, stand and
   island; wire pairing; the modes' forks, Trips, Ground Fault and hunted lineman.
 
-Not built: Dissonant's modifier drop (Return Stroke), the Master Switch (it is still called by command), and the
-placed-block rule. Art owed: the wire's and the breaker's own blocks and models, the Grounding band's icon, and the
-real sounds.
+**Built, the last leftovers (#3459, not compiled).**
+
+- **The Master Switch and the fuse plate** (`MasterSwitchBlock`, `FusePlateItem`, `TyrantRegistry`). The plate is two
+  Fulgurium ingots over two copper. Hold use with it on the switch for 40 ticks (sparks jump the closing gap): the
+  switch closes, a bolt that burns nothing hits the throne, and the Tyrant arrives on it in its reveal, the wheel
+  centred on the throne's foot, which is the block behind the switch. One plate is spent a call; let go early and
+  nothing is. The switch springs open once no Tyrant is within 64 blocks. It stands against the south face of the
+  Strikefields hall's plinth (`ReachHalls.setMasterSwitch`); an older world gets it on its next visit.
+  `/exile boss arc_tyrant` still calls it ahead of the caller.
+- **The placed-block rule** (`TyrantPlaced`): a block a player places inside the parapet (this wheel's radius 15, the
+  plan's 30) while the wheel stands crackles for 60 ticks, then pops and drops as an item (512 noted at most, kept
+  with the Tyrant across a reload).
+- **Return Stroke** (`exile_tinkers:return_stroke`, `ReturnStrokeModifier`), Dissonant's drop: on any armour piece,
+  the next hit you land within 60 ticks of taking electric damage adds that damage back, up to a fifth of your full
+  health. Electric is `#exile_core:resists/lightning`, which now holds the Tyrant's own arcs (all but its swat). The
+  loot table pays its crystal on every Dissonant kill, as the drops table has it.
+
+Art owed: the switch's and the plate's own sheets (vanilla stand-ins), the wire's and the breaker's own blocks and
+models, the Grounding band's and Return Stroke's icons, and the real sounds.
 
 ## Open questions
 

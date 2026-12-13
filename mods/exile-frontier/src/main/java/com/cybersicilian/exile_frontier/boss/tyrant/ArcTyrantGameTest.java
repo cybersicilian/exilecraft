@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_frontier.boss.tyrant;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -198,6 +201,23 @@ public final class ArcTyrantGameTest {
         if (!ArcTyrantEntity.huntsLineman(true, lineman)) helper.fail("Hollow did not hunt the lineman");
         if (ArcTyrantEntity.huntsLineman(false, lineman)) helper.fail("it hunted the lineman outside Hollow");
         if (ArcTyrantEntity.huntsLineman(true, null)) helper.fail("it hunted nobody");
+        helper.succeed();
+    }
+
+    /** The placed-block rule holds inside the parapet and pops at 60 ticks; the Master Switch's back is to the throne (#3459). */
+    @GameTest(template = "empty", batch = "arc_tyrant_wheel")
+    public static void placedBlocksPopAndTheSwitchFacesOut(GameTestHelper helper) {
+        Vec3 centre = new Vec3(0.5, 64.0, 0.5);
+        if (!TyrantPlaced.inside(centre, new BlockPos(0, 64, 14))) helper.fail("a block inside the parapet is not under the rule");
+        if (TyrantPlaced.inside(centre, new BlockPos(0, 64, 16))) helper.fail("a block outside the parapet is under the rule");
+        if (TyrantPlaced.inside(centre, new BlockPos(0, 64 + 31, 0))) helper.fail("the rule reaches over 30 blocks up");
+        if (TyrantPlaced.pops(100L, 159L) || !TyrantPlaced.pops(100L, 160L)) helper.fail("a placed block does not pop at 60 ticks");
+        BlockPos at = helper.absolutePos(new BlockPos(2, 2, 2));
+        BlockState thrown = TyrantRegistry.MASTER_SWITCH.get().defaultBlockState()
+                .setValue(MasterSwitchBlock.FACING, Direction.SOUTH);
+        if (!MasterSwitchBlock.throne(at, thrown).equals(at.north())) helper.fail("the throne's foot is not behind the switch");
+        if (thrown.getValue(MasterSwitchBlock.CLOSED)) helper.fail("a new switch stands closed");
+        if (FusePlateItem.thrown(FusePlateItem.CLOSE) != 0.0 || FusePlateItem.thrown(0) != 1.0) helper.fail("the blade's throw does not run 0 to 1");
         helper.succeed();
     }
 }

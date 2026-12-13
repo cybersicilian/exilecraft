@@ -132,9 +132,9 @@ def idle() -> dict:
         spin("gale_ring", 2, length), spin("orbit_spin", 6, length), spin("orbit_spin_b", -4, length),
         spin("planet_a", -8, length), spin("planet_b", 8, length), spin("pearl", 6, length),
         spin("storm", -2, length),
-        wave("gimbal", 0, 35, 12, length), spin("gimbal_spin", -1, length),
+        wave("gimbal", 0, 30, 12, length), spin("gimbal_spin", -1, length),
         wave("core", 1, 1.5, 6, length, "position"), wave("vane", 0, 3, 3, length),
-        wave("bob", 2, 6, 4, length),
+        wave("bob", 2, 4, 4, length),
     ]
     for n, p in enumerate(PUFFS):
         layers.append(wave(p, 1, 0.8, 3, length, "position", phase=n))
@@ -243,8 +243,11 @@ def death() -> dict:
             th = math.radians(22.5 + 45 * i)
             # Torn outward as they fall, the top ones furthest, so none drops through the arms in the middle.
             out_by = 6 + 20 * max(0.0, math.sin(th)) ** 2 * min(1.0, depth / 12)
-            pos = r3((out_by * math.copysign(1, math.cos(th)) if math.sin(th) > 0 else 6 * math.cos(th),
-                      -depth - 4 * (i % 3) - 8 * math.sin(th) ** 2, 3 * ((i % 2) * 2 - 1)))
+            # The lower ones part round the bob that swings down between them, and neighbours fall a slab's
+            # thickness apart front to back, so none lies through another or through the weight (#2161).
+            pos = r3((out_by * math.copysign(1, math.cos(th)) if math.sin(th) > 0
+                      else (6 + 10 * min(1.0, depth / 12)) * math.copysign(1, math.cos(th)),
+                      -depth - 4 * (i % 3) - 8 * math.sin(th) ** 2, 12 * ((i % 2) * 2 - 1) * min(1.0, depth / 10)))
             rot = r3((spin_by * (1 if i % 2 else -1), spin_by * 0.5, spin_by * (0.7 if i % 3 else -0.7)))
             out[seg] = {"position": pos, "rotation": rot}
             out[edge] = {"position": pos, "rotation": rot}
@@ -260,7 +263,8 @@ def death() -> dict:
     keys += [key(1.5, merge(body((4, 0, 7), (0, -2, 0)), flare(2.2), puffs(-0.6)), "in_out"),
              key(2.4, sagged, "in_out"),
              key(2.5, sagged, "linear"),
-             key(3.6, merge(body((40, 0, -50), (0, -6, 0)), flare(3.0, -2.0), slump, puffs(-0.8)), "in_quad"),
+             key(3.6, merge(body((40, 0, -50), (0, -6, 0)), flare(3.0, -2.0), slump, puffs(-0.8),
+                            {"bob": {"rotation": [0, 0, 0]}}), "in_quad"),  # the bob hangs true until the slabs part
              key(3.75, merge(fallen(10, 80), slump, body((55, 0, -70), (0, -8, 0)), puffs(-0.9)), "in_cubic"),
              key(4.1, merge(fallen(14, 140), slump, body((50, 0, -66), (0, -9, 0)), puffs(-0.9)), "out_back"),
              key(5.0, merge(fallen(16, 150), slump, body((52, 0, -68), (0, -9, 0)), puffs(-0.9)), "out")]
