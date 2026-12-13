@@ -183,6 +183,7 @@ public final class EconomyView {
                 f.addProperty("needsMet", round(c.needs(), 3));
                 if (c.hasWants()) f.addProperty("wantsMet", round(c.wants(), 3));
             }
+            f.add("home", home(s, p));
             people.add(f);
             purses += p.purse;
             wages += wage;
@@ -196,7 +197,58 @@ public final class EconomyView {
                 .filter(trade -> Settlement.REAL_WORK.test(s, trade)).forEach(real::add);
         o.add("realWork", real);
         if (verbs.size() > 0) o.add("roomVerbs", verbs);   // keep, yield, make and coin for the database (#3305)
+        o.add("census", census(s, goods));   // what the database's town day needs (#2324)
         return o;
+    }
+
+    /**
+     * What the database's town day needs of a town that its rows don't hold (#2324, the rules crate's
+     * {@code econ::dawn::Census}): the bedrooms, safety and community the game counts, and the last meal's variety.
+     */
+    static JsonObject census(Settlement s, CommodityRegistry goods) {
+        JsonObject c = new JsonObject();
+        c.addProperty("day", s.day);
+        c.addProperty("freeBedrooms", s.freeBedrooms);
+        c.addProperty("safety", round(s.safety, 3));
+        c.addProperty("guards", s.guards);
+        c.addProperty("postsManned", s.postsManned);
+        c.addProperty("community", round(s.community, 3));
+        c.addProperty("roomSafety", round(RoomVerbs.safety(s), 3));
+        c.addProperty("roomCommunity", round(RoomVerbs.community(s), 3));
+        c.addProperty("tools", goods.get("tools").map(s::daysOfStock).orElse(Double.POSITIVE_INFINITY) >= 1
+                || RoomVerbs.lendsTools(s));
+        c.addProperty("variety", s.mealVariety);
+        c.addProperty("mealShare", round(s.mealShare, 3));
+        return c;
+    }
+
+    /**
+     * A person for the database's town day ({@code econ::dawn::Home}): their needs as they stand (the database keeps
+     * its own once it has seen them, and takes the modifier and weights from here), their home, and whether they stay.
+     */
+    static JsonObject home(Settlement s, Townsperson p) {
+        JsonObject h = new JsonObject(), n = new JsonObject(), w = new JsonObject();
+        n.addProperty("food", round(p.needs.food, 3));
+        n.addProperty("home", round(p.needs.home, 3));
+        n.addProperty("work", round(p.needs.work, 3));
+        n.addProperty("safety", round(p.needs.safety, 3));
+        n.addProperty("community", round(p.needs.community, 3));
+        n.addProperty("modifier", round(p.needs.modifier, 3));
+        w.addProperty("food", p.needs.weights.food());
+        w.addProperty("home", p.needs.weights.home());
+        w.addProperty("work", p.needs.weights.work());
+        w.addProperty("safety", p.needs.weights.safety());
+        w.addProperty("community", p.needs.weights.community());
+        n.add("weights", w);
+        h.add("needs", n);
+        h.addProperty("housed", p.housed);
+        h.addProperty("homeValue", round(p.homeValue, 3));
+        h.addProperty("grownOn", p.grownOn);
+        h.addProperty("ownsBedroom", p.ownsBedroom);
+        h.addProperty("working", p.isSpecialist() || p.profession != null);
+        h.addProperty("keepsRole", p.keepsRole() || p.post != null);   // a post is kept
+        h.addProperty("stays", com.cybersicilian.exile_commons.town.Migration.known.test(s, p));
+        return h;
     }
 
     /**

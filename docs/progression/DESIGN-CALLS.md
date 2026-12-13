@@ -15341,3 +15341,22 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   until the pack has a charred timber of its own.
 - **A grown delve whose rooms moved is laid again whole.** `Layouts` gives no promise that an old room keeps its box
   when a room is added; only growth that keeps every box is laid in place.
+
+## The town day on the economy's dawn (#2324, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Who owns what.** Once the database has seen a person, their five needs, whether their bedroom is their own and
+  (for a migrant) the town they live in are the database's, settled at its dawn with no body loaded. The game keeps
+  what it alone can count: free bedrooms, safety's events, guards, rooms, community, what other mods add to a mood,
+  and each person's home. It sends those as a town's `census` and a person's `home` with every push.
+- **Arrivals stay the game's.** A newcomer needs a body, a name and (for a specialist) a condition only the game can
+  read, so a database day brings nobody new; the game's `Settlement.grow` runs as before.
+- **Anyone Legends knows stays.** The game's clock already leaves the unhappiest to Legends, who has them walk out in
+  their own time. The database is told the same (`Migration.known`), so its mood migration moves only folk Legends does
+  not answer for; a grown child with no bedroom of their own moves either way, as in the game.
+- **The body walks.** A move is read back as a ledger move at once (told as a setting out and a leaving); the body
+  sets out for the new town when it is next awake, by the walk migrants already make. No teleport.
+- **A town pays for its own ground at the database's dawn**, the sunk half of the fee, when its treasury covers the
+  whole fee; the game then only checks the fee against the treasury for its chunk tickets. Outpost deeds are paid from
+  a player's account and stay in the game.
+- **Standing between towns** (Legends' ties, which make a friendly town a likelier destination) does not reach the
+  database yet: it counts every pair at 0.

@@ -1,7 +1,7 @@
 //! Where an unhappy townsperson goes (#2324): the best nearby town with a free bedroom and a better life. The twin of
 //! Commons' `town/Migration.destination`, so the choice can be made on the economy's dawn for towns no player is near;
-//! the game keeps the bodies. [`super::town::migrate_all`] moves a day's migrants by it; the database's dawn does not
-//! call that yet, since it does not own who lives where.
+//! the game keeps the bodies. [`super::town::migrate_all`] moves a day's migrants by it, and the database's dawn
+//! calls that through [`super::dawn::run`].
 
 /// Towns this close (blocks) swap people by road.
 pub const ROAD_RANGE: f64 = 512.0;

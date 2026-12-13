@@ -209,6 +209,18 @@ public final class Settlement {
     public double simFed = Double.NaN;
 
     /**
+     * Whether the database runs the town's day past its market too (#2324, the rules crate's {@code econ::dawn}): its
+     * people's five needs settle there and are read back, a grown child takes a bedroom there, and its migrants are
+     * picked and moved there, with no body loaded. Here the step then only refreshes what the game owns of a mood (the
+     * modifier and the weights), and still decides who arrives. Set by the world's economy link.
+     */
+    public static java.util.function.Predicate<Settlement> DAY_RUN = s -> false;
+
+    /** The last meal's foods and the share of it that was cooked meals, for the database's food need (not saved). */
+    public int mealVariety;
+    public double mealShare;
+
+    /**
      * Whether the town works a trade in the world (#2453, docs/plans/districts.md § 9): its district is worked by real
      * hands, whose goods reach the stores as items, so the trade makes no abstract figure. Exile Command answers it;
      * without Command every trade keeps its figure.
@@ -249,16 +261,19 @@ public final class Settlement {
         }
         // Run there, the town's fed share is the database's; the local meal above only gives its variety and meals.
         double fed = simulated && !Double.isNaN(simFed) ? simFed : food[0];
-        updateNeeds(goods, fed, (int) food[1], food[2]);
+        boolean dayRun = simulated && DAY_RUN.test(this);
+        mealVariety = (int) food[1];
+        mealShare = food[2];
+        updateNeeds(goods, fed, (int) food[1], food[2], dayRun);
         chooseJobs(goods, professions);
         keepWatch();
         keepLamps();
         drift();
         settleSafety();
-        comeOfAge();
+        if (!dayRun) comeOfAge();   // the database gives a grown child their room, and the link reads it back
         rebuilding.workDay(this);
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
-        Optional<UUID> migrant = pickMigrant();
+        Optional<UUID> migrant = dayRun ? Optional.empty() : pickMigrant();   // its dawn picks and moves them
         Tier before = tier;
         tier = Tier.of(population(), features);
         newcomer.flatMap(this::person).ifPresent(p -> TownEvents.arrived(this, p));
@@ -404,13 +419,16 @@ public final class Settlement {
         com.cybersicilian.exile_commons.economy.TownWants.use(this, goods);
     }
 
-    private void updateNeeds(CommodityRegistry goods, double fed, int variety, double mealShare) {
+    private void updateNeeds(CommodityRegistry goods, double fed, int variety, double mealShare, boolean dayRun) {
         double foodScore = foodScore(fed, variety, mealShare);
         double toolsDays = goods.get("tools").map(this::daysOfStock).orElse(Double.POSITIVE_INFINITY);
         boolean lent = RoomVerbs.lendsTools(this);   // a tool shed lends its rack's tools (#3198)
         double community = Needs.clamp(this.community + RoomVerbs.community(this));   // rest, music, worship (#3198)
         for (Townsperson p : people) {
             p.foodVariety = variety;
+            p.needs.modifier = MoodModifiers.total(this, p);
+            p.needs.weights = Needs.weightsOf.apply(p.specialist);
+            if (dayRun) continue;   // the five needs settle in the database (#2324)
             double home = p.housed ? Needs.clamp(p.homeValue) : 0;
             double work = p.isChild(day) ? 80 // children play; no job is no hardship yet
                     : p.isSpecialist() || p.profession != null ? (toolsDays >= 1 || lent ? 80 : 50) : 20;
@@ -419,8 +437,6 @@ public final class Settlement {
             p.needs.work = smooth(p.needs.work, work);
             p.needs.safety = smooth(p.needs.safety, safetyWithGuards());
             p.needs.community = smooth(p.needs.community, community);
-            p.needs.modifier = MoodModifiers.total(this, p);
-            p.needs.weights = Needs.weightsOf.apply(p.specialist);
         }
     }
 

@@ -81,6 +81,8 @@ pub struct Town {
     pub features: Vec<String>,
     /// What its open rooms do in the database (`keep`, `yield`, `make`, `coin`, #3305); none from an older game.
     pub room_verbs: Option<exile_sim_rules::econ::life::RoomVerbs>,
+    /// What the town day needs that the rows don't hold (#2324); none from a game that runs the town day itself.
+    pub census: Option<exile_sim_rules::econ::dawn::Census>,
 }
 
 #[derive(Deserialize, Default)]
@@ -125,6 +127,8 @@ pub struct Person {
     pub mood: f64,
     pub needs_met: Option<f64>,
     pub wants_met: Option<f64>,
+    /// Their needs, home and standing in town for the town day (#2324); none from a game that runs it itself.
+    pub home: Option<exile_sim_rules::econ::dawn::Home>,
 }
 
 #[derive(Deserialize, Default)]
