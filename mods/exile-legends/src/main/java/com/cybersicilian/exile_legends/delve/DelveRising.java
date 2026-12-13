@@ -65,6 +65,8 @@ public final class DelveRising {
     /** Custom-data key on a grave key: the site whose strongbox it opens. */
     static final String KEY = "exile_grave_key";
     private static final int EVERY = 10;
+    /** Grave Robbing's level for Barrow King. */
+    static final int BARROW_KING = 99;
     private static final double OPENS = 4.0, CLOSES = 4.5;   // vanilla vault ranges
 
     private DelveRising() {
@@ -107,8 +109,31 @@ public final class DelveRising {
         Optional<BlockPos> origin = DelvePlots.origin(server, at.site());
         if (planned.isEmpty() || layout.isEmpty() || origin.isEmpty()) return;
         if (Rising.wave(planned.get().risen(), at.room()).isEmpty()) return;
+        if (barrowKing(level, state, at, planned.get(), party)) return;
         int walking = raise(level, origin.get(), planned.get(), layout.get(), at, party.size());
         state.rose(at, walking, party.stream().map(ServerPlayer::getUUID).toList());
+    }
+
+    /**
+     * Barrow King (Grave Robbing 99, #1553): the lord's room, the delve's master tomb, opens without waking its dead
+     * when everyone in the delve is a Barrow King. The room is laid as if its dead had been put down: each of the
+     * party gets the grave key the fight would have paid, dropped where they stand. True when it lay still.
+     */
+    private static boolean barrowKing(ServerLevel level, DelveRisings state, DelveRisings.At at, DelvePlanned planned,
+                                      List<ServerPlayer> party) {
+        Optional<Restless.Risen> lord = Rising.lord(planned.delve(), planned.risen());
+        if (lord.isEmpty() || lord.get().room() != at.room() || party.isEmpty()) return false;
+        for (ServerPlayer p : party) {
+            if (com.cybersicilian.exile_core.event.CrimeActs.level(p, "grave_robbing") < BARROW_KING) return false;
+        }
+        state.rose(at, 0, party.stream().map(ServerPlayer::getUUID).toList());
+        for (ServerPlayer p : party) {
+            ItemEntity drop = new ItemEntity(level, p.getX(), p.getY() + 0.5, p.getZ(), key(at.site()));
+            drop.setDefaultPickUpDelay();
+            level.addFreshEntity(drop);
+        }
+        level.playSound(null, party.get(0).blockPosition(), SoundEvents.TRIAL_SPAWNER_EJECT_ITEM, SoundSource.BLOCKS, 1.0F, 0.6F);
+        return true;
     }
 
     /**

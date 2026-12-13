@@ -460,8 +460,8 @@
   "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
  },
  "bounty_hunting.stakeout": {
-  "needs": "a camp's road",
-  "how": "Wait by a camp's road at dusk; its captain rides out."
+  "needs": "a raid leader's camp",
+  "how": "Crouch 16 to 48 blocks from a raid leader's camp at dusk for ten seconds; its captain leaves its guards and comes to you."
  },
  "bravery.don_t_look_away": {
   "needs": "a weapon",
@@ -3231,8 +3231,8 @@
   "how": "Take plunder from a store beside your chest boat, chest minecart or pack animal."
  },
  "plundering.trophy": {
-  "needs": "a banner",
-  "how": "Take a camp's or ship's banner and hang it in your hall to cut that faction's raids."
+  "needs": "a camp's banner",
+  "how": "Break the banner standing at a raid leader's camp and hang it inside your town; that faction comes half as often."
  },
  "pottery.cool_pot": {
   "needs": "a clay pot of water",

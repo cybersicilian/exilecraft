@@ -404,25 +404,13 @@ public final class OddJobsWaveFivePerks {
         ExileXp.awardFirst(p, Skill.named("carousing"), 4.0, "last_standing:" + (level.getDayTime() / 24000L));
     }
 
-    /** Stakeout (dusk ambush sense for raiders/captains) and Hoard Glare (hostiles dazzled by your hoard). */
+    /** Hoard Glare (hostiles dazzled by your hoard). */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 80 != 19 || !p.isAlive() || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
 
-        // Stakeout: crouching at dusk highlights nearby raiders/captains and sharpens ambush readiness
-        long tod = level.getDayTime() % 24000L;
-        if (p.isCrouching() && tod >= 11500L && tod <= 14500L && ExileSkills.has(p, STAKEOUT)) {
-            boolean found = false;
-            for (Monster m : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(32.0),
-                    x -> x instanceof Raider || x.hasCustomName())) {
-                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
-                found = true;
-            }
-            if (found) {
-                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 200, 0, true, false, false));
-                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, 0, true, false, true));
-            }
-        }
+        // Stakeout is Exile Legends': a camp's captain rides out to a hunter who waits by it at dusk
+        // (raids/CampCrimes, #1553).
 
         // Hoard Glare: carrying a glittering hoard dazzles nearby hostiles
         if (ExileSkills.has(p, HOARD_GLARE) && hoardValue(p) >= 16) {

@@ -14059,3 +14059,48 @@ not compiled. Numbers the plan left open, set here:
 - The path is resampled every quarter block of head travel, so a hundred cars cost a hundred lookups and about 600
   kept points, whatever the head's speed.
 - To overrule: the constants at the top of `TrainRules` and `TrainPath`.
+
+## Crime perks on Legends, settled (2026-12-13, agent defaults, #1553)
+
+This replaces the two #1553 entries of 2026-12-10 ("Crime perks that waited on Legends" and its acceptance audit). Each
+of the eight perks is now built on a system Legends has, or re-scoped to one, and the stand-ins in Core's
+`OddJobsWaveFourPerks` and `OddJobsWaveFivePerks` (a glow at dusk, iron nuggets from fleeing raiders, a banner list
+nothing read) are removed. Written, not compiled, not seen in play. Open to Ian's overrule.
+
+1. **A camp's faction is its raid leader's force** (`RaidForce`). No new faction system: a leader's camp is the only
+   camp Legends makes, and its force is already what `Factions` and the war banners key on.
+2. **Trophy (Plundering 70):** a force's camp flies a black banner marked with the force (`CampCrimes.raise`). Broken,
+   it comes away marked. Hung inside a town by a plunderer who holds the perk, that force is drawn against the town
+   half as often (`ForceHabits.choose`). "Your hall" is the town: there is no hall to test for. A nameless band flies no
+   banner. The other choice was to stop the force outright, which is the war banner's verb (#1909) and would make two
+   banners do one job.
+3. **Dread Name (Plundering 90):** first takes from stores in a force's camps are counted per character
+   (`CampCrimes`, saved). At three, with the perk, the next camp of that force the plunderer finds stands empty: fire
+   lit, store full, no leader, no guards. The leader is still at large and leads again.
+4. **First Pick (Plundering 99), re-scoped:** "when your side wins a siege you fought in, you take the town's best
+   stack" needs players on the attacking side of a siege, which nothing builds (#1424 and #1426 are closed not planned;
+   realm sieges are played as defences). It now reads: when a raid leader has fallen, the store in its camp holds one
+   find more for you (`Stores.moreFinds`, `CampCrimes.inFallenCamp`).
+5. **Heirloom (Grave Robbing 45), re-scoped:** the realm's lost artifacts already lie in delves' graves and hoards for
+   anyone to take (R9, #1425), and the Recovery questline depends on that, so the unlock cannot be what puts them
+   there. It is knowing where: opening a grave in a tomb shows, over the grave or hoard that holds it, each lost
+   heirloom within 32 blocks (`Graves.heirlooms`).
+6. **A delve is a crypt to Grave Robbing** (`CrimeActs.provideTombs`). Before, only structure-tagged crypts counted,
+   so the pack's own tombs trained nothing. A robbed delve grave can wake its dead as any crypt grave does.
+7. **Barrow King (Grave Robbing 99):** the master tomb is the delve lord's room. When everyone in the delve is a
+   Barrow King, that room does not rise: it is laid at once and each of them is dropped the grave key the fight would
+   have paid (`DelveRising.barrowKing`). A party with one member short of 99 wakes the lord as usual. The Wake Hall
+   (#1522) is not used.
+8. **Description (Bounty Hunting 15):** a named foe within 48 blocks is marked only when the hunter has line of sight
+   to it. "Named foe" stays any hostile with a custom name.
+9. **Trail (Bounty Hunting 70):** a puff every 8 blocks along the first 64 blocks of the way to the camp, shown to the
+   hunter who last hit the foe; it gives the heading, not the camp. It runs for a leader who slips away and for one
+   whose band faded round it, since both go to ground. One hunter, and only if online and in that world: a trail
+   nobody is there to see goes cold.
+10. **Stakeout (Bounty Hunting 50):** camps have no road, so the hunter waits by the camp: crouched 16 to 48 blocks
+    from a built camp at dusk for ten seconds. The captain leaves its guards and walks to where the hunter waited,
+    and belongs to the camp again after two minutes.
+
+GameTests: `CrimePerksGameTest` (the trail's line, an heirloom read in a grave), `CampCrimesGameTest` (takes counted by
+character and force, a camp's banner marked and kept on the item). The empty camp, the captain riding out, the halved
+draw and Barrow King need a town, a raid leader, dusk or a built delve: play checks.

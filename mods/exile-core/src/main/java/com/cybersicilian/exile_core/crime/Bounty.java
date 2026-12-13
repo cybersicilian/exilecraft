@@ -22,8 +22,13 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  *   <li>Bonus: {@value #NAMED_FOE_DAMAGE} takes that share off a named foe's damage to you.</li>
  *   <li>No Escape: a named foe you've hit in the last minute can't slip away (Legends' leaders flee at dawn or when
  *       their band breaks; a pinned one fights on).</li>
+ *   <li>Description: a named foe you can see, within {@value #SIGHT} blocks, is marked for you alone (#1553).</li>
+ *   <li>70 Trail: a named foe that flees you leaves a trail: a puff every {@value #TRAIL_STEP} blocks along the first
+ *       {@value #TRAIL_LENGTH} blocks of its way back to its camp, shown to the hunter who last hit it. It gives the
+ *       heading, not the camp; a hunter who is away when it flees finds the trail cold (#1553).</li>
  * </ul>
- * The poster unlocks, Bring Them In, Manacles, Retainer and the bounty coin wait on the law's board (#1427); Stakeout on Legends' camps (#1553).
+ * Stakeout is Exile Legends' ({@code raids/CampCrimes}): the captain of a camp rides out to a hunter who waits at dusk.
+ * The poster unlocks, Bring Them In, Manacles, Retainer and the bounty coin wait on the law's board (#1427).
  */
 public final class Bounty {
     public static final String NO_ESCAPE = "bounty_hunting.no_escape", NAMED_FOE_DAMAGE = "bounty_hunting.damage_named_foes";
@@ -33,6 +38,7 @@ public final class Bounty {
     public static final String DESCRIPTION = "bounty_hunting.description";
     public static final int TRAIL = 70;
     static final double SIGHT = 48;
+    static final int TRAIL_STEP = 8, TRAIL_LENGTH = 64;
     /** On a named foe: the last real player who hit it (Trail follows it after an escape). */
     static final String HUNTER = "exile_hunter";
 
@@ -56,21 +62,43 @@ public final class Bounty {
         }
     }
 
-    /** Description: every two seconds, a named foe within sight is marked for a hunter who knows it on sight. */
+    /** Description: every two seconds, a named foe the hunter can see is marked for a hunter who knows it on sight. */
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0 || !ExileSkills.has(p, DESCRIPTION)) return;
         for (Entity foe : p.level().getEntities(p, new AABB(p.blockPosition()).inflate(SIGHT), Bounty::namedFoe)) {
-            Cue.mark(p, foe.blockPosition());
+            if (p.hasLineOfSight(foe)) Cue.mark(p, foe.blockPosition());
         }
     }
 
-    /** Trail: a named foe fled from a hunter (Bounty Hunting 70) who hit it: that hunter is shown its camp. */
+    /**
+     * Trail: a named foe fled from a hunter (Bounty Hunting 70) who hit it, whether it slipped away or its band
+     * faded round it: that hunter, if in the same world, is shown the first stretch of its way to {@code camp}.
+     */
     public static void escaped(Entity foe, BlockPos camp) {
         if (!(foe.level() instanceof ServerLevel level) || !foe.getPersistentData().hasUUID(HUNTER)) return;
         if (level.getServer().getPlayerList().getPlayer(foe.getPersistentData().getUUID(HUNTER)) instanceof ServerPlayer p
-                && CrimeActs.level(p, "bounty_hunting") >= TRAIL) {
-            Cue.mark(p, camp);
+                && p.level() == level && CrimeActs.level(p, "bounty_hunting") >= TRAIL) {
+            for (BlockPos step : trail(foe.blockPosition(), camp)) {
+                if (!level.hasChunkAt(step)) break;
+                int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, step.getX(), step.getZ());
+                Cue.mark(p, new BlockPos(step.getX(), y, step.getZ()));
+            }
         }
+    }
+
+    /**
+     * The trail's puffs: one every {@link #TRAIL_STEP} blocks on the straight line from {@code from} toward
+     * {@code camp}, for {@link #TRAIL_LENGTH} blocks or as far as the camp if it is nearer; heights are {@code from}'s.
+     */
+    public static java.util.List<BlockPos> trail(BlockPos from, BlockPos camp) {
+        double dx = camp.getX() - from.getX(), dz = camp.getZ() - from.getZ();
+        double far = Math.sqrt(dx * dx + dz * dz);
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        if (far < 1) return out;
+        for (int d = TRAIL_STEP; d <= Math.min(TRAIL_LENGTH, far); d += TRAIL_STEP) {
+            out.add(new BlockPos(from.getX() + (int) Math.round(dx / far * d), from.getY(), from.getZ() + (int) Math.round(dz / far * d)));
+        }
+        return out;
     }
 }
