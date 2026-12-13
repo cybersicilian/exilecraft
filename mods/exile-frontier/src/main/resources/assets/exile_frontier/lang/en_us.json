@@ -254,6 +254,8 @@
   "block.exile_frontier.descent_gate": "Descent Gate",
   "block.exile_frontier.ascent_gate": "Ascent Gate",
   "block.exile_frontier.keepers_crucible": "Keeper's Crucible",
+  "item.exile_frontier.crucible_harness": "Crucible Harness",
+  "item.exile_frontier.crucible_harness.lore": "Straps buckled in scorchsteel, fitted against a Keeper's Crucible. Use it to buckle it on for good: one more accessory slot.",
   "item.exile_frontier.scorchsteel_ingot": "Scorchsteel Ingot",
   "item.exile_frontier.foundry_keeper_spawn_egg": "Foundry Keeper Spawn Egg",
   "entity.exile_frontier.foundry_keeper": "Foundry Keeper",

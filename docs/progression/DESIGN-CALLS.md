@@ -15916,6 +15916,14 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   recorded in `mods/monster-expansion/FORK.md`): the trait scales the damage a hit does to their parts, not to the
   monster.
 
+### The Keeper's Crucible's fourth harness (#3459, same day; not compiled)
+
+- **The Crucible Harness** (`exile_frontier:crucible_harness`): 3 scorchsteel ingots and 3 leather round a Keeper's
+  Crucible. The Crucible is a vessel and the grid hands it back, so the harness never costs the smeltery its core.
+  Used once, it is spent and opens one accessory slot for that character for good (the pool still stops at six); a
+  second is refused. It is the Seal Harness's twin under its own source (`crucible_harness`), so the two stack.
+  Chosen over spending the Crucible: a solo player has one, and it is what lets the smeltery alloy.
+
 ## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
 
 - **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's
