@@ -118,8 +118,9 @@ engines' zones are their own.
 while sprung or cold; the hoists show only in `summon`, `couple` and `split`; the sheared bolts are hidden; the whole
 of it is hidden while the engines are apart. The Harrier needs no hiding: it is always its own entity.
 
-**Retire still owed:** the old `siege_loom`, `cannon_walker` and `drill_abbot` models, sheets and `bosses.BOSSES`
-entries (the audit's recommendation, 2026-12-09). The old `concord_engine` model is replaced by the hardware above.
+**Retired (#3459):** the old `siege_loom`, `cannon_walker` and `drill_abbot` models (and the Abbot's `lay_brother`),
+their sheets, particles, drafts and `bosses.BOSSES` entries are removed; no code named them. Plans 13 to 15 of the old
+trio keep their history. The old `concord_engine` model is replaced by the hardware above.
 
 ## Animations
 
