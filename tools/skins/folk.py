@@ -246,6 +246,8 @@ def outfit_image(name: str, slim: bool = False) -> Image.Image:
     with build("slim" if slim else "wide"):
         if name in special:
             list(D.SPECIALISTS.values())[special[name]](L, SEED + 900 + special[name] * 17)
+        elif name in D.LATER_OUTFITS:
+            D.LATER_OUTFITS[name](L, SEED + 300 + (len(D.OUTFITS) + list(D.LATER_OUTFITS).index(name)) * 13)
         else:
             D.OUTFITS[name](L, SEED + 300 + sorted(D.OUTFITS).index(name) * 13)
     return L.render(RAMPS)

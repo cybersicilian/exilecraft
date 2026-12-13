@@ -334,6 +334,20 @@ def refugee(L: Layer, s: int):
     grime(L, s + 4, amount=8)
 
 
+def bounty_hunter(L: Layer, s: int):
+    """A hunter of people off the road (Ian, 2026-12-13: an outfit of their own): a long dark coat over a quilted
+    jack, a bandolier, gloves and tall boots, road dust on all of it. Worn under the kettle helm (folk.TRAVELLER_WEARS)."""
+    trousers(L, "slate", s)
+    shirt(L, "wool", s + 1, sleeves="long", collar="round")
+    quilt(L, BODY)
+    coat(L, "dark_leather", s + 2, skirts=8, trim="iron")
+    strap(L, "leather")  # the bandolier
+    belt(L, "dark_leather", row=8, pouches="leather", buckle="iron")
+    gloves(L, "dark_leather", s + 3, rows=3)
+    boots(L, "dark_leather", s + 4, height=6, cuff="leather")
+    grime(L, s + 5, amount=5)
+
+
 def pilgrim(L: Layer, s: int):
     trousers(L, "cream", s)
     shirt(L, "cream", s + 1, sleeves="long")
@@ -521,7 +535,8 @@ TOWNSFOLK = {
 }
 # role -> [(outfit, weights)], Legends
 TRAVELLERS = {**{r: [(r, BOTH)] for r in ("merchant", "refugee", "pilgrim")},
-              "bounty_hunter": [("refugee", BOTH)],  # road-worn, under a kettle helm (folk.TRAVELLER_WEARS, #1427)
+              # an outfit of their own under the kettle helm (Ian, 2026-12-13, overruling #2235's refugee outfit; #1427)
+              "bounty_hunter": [("bounty_hunter", BOTH)],
               # the story's people wear the three road outfits; their hats tell them apart (folk.TRAVELLER_WEARS)
               "magpie": [("refugee", BOTH)], "former_self": [("pilgrim", BOTH)], "noble": [("merchant", BOTH)],
               "courtier": [("merchant", BOTH)], "envoy": [("merchant", BOTH)], "courier": [("pilgrim", BOTH)],
@@ -532,6 +547,8 @@ OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerk
                                    scribe, shepherd, butcher, tailor, cartographer, cleric, fletcher, toolsmith, armorer,
                                    weaponsmith, mason, woodcutter, gardener, hunter, salter, dyer, glassblower,
                                    brewer, collier, bookbinder, guard, guard_mail, merchant, refugee, pilgrim)}
+# Outfits added since: seeded after OUTFITS, so a new one leaves every older outfit's pixels as they were.
+LATER_OUTFITS = {f.__name__: f for f in (bounty_hunter,)}
 
 # specialist id -> outfit, Frontier
 SPECIALISTS = {"mender": mender, "mechanist": mechanist, "peddler": shopkeeper, "wayfinder": wayfinder,

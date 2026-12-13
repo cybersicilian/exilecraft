@@ -16636,3 +16636,15 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
   (its first user's, as the store's does); what happens to a player standing in a volume that is swapped out.
 - **The spine already names it**: step `spatial` ("A room in a cell", `above_the_sky/spatial`) and the steps that
   need it stay; the node's text should say the room stands in Cyberspace once this is built.
+
+## The bounty hunter has an outfit of their own (#1427; Ian, 2026-12-13, overruling #2235)
+
+- **Ian, 2026-12-13**, asked whether to drop a bounty hunter outfit entry that pointed at a missing texture: "Can we
+  populate that texture". #2235 had settled that the bounty hunter wears the refugee outfit under the kettle helm;
+  now they wear their own.
+- **The look**: a long dark leather coat with iron trim over a quilted jack, slate trousers, a bandolier, a belt with
+  pouches, gloves and tall cuffed boots, road dust over it, still under the kettle helm
+  (`tools/skins/folk_designs.py` `bounty_hunter`, drawn by `tools/skins/build.py`).
+- **Seeding**: it is the first of `LATER_OUTFITS`, seeded after every outfit in `OUTFITS`, so adding it repainted no
+  other outfit. Outfits added later go there too.
+
