@@ -114,6 +114,18 @@ final class JeiLibrary implements RecipeBook.Library {
     }
 
     @Override
+    public java.util.Iterator<Thing> everythingIterator() {
+        return jei.getIngredientManager().getRegisteredIngredientTypes().stream()
+                .flatMap(this::visibleThings).iterator();
+    }
+
+    private <T> Stream<Thing> visibleThings(IIngredientType<T> type) {
+        return jei.getIngredientManager().getAllTypedIngredients(type).stream()
+                .filter(typed -> jei.getJeiHelpers().getIngredientVisibility().isIngredientVisible(typed))
+                .map(this::thing);
+    }
+
+    @Override
     public Thing byKey(String key) {
         return jei.getIngredientManager().getRegisteredIngredientTypes().stream().filter(t -> key.startsWith(t.getUid() + ":"))
                 .findFirst().flatMap(t -> jei.getIngredientManager().getTypedIngredientByUid(t, key.substring(t.getUid().length() + 1)))
