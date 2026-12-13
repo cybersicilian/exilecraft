@@ -68,8 +68,11 @@ than the plain part across the board (rule 2). The verbs are the houses' and the
 | Damper | stock | Slag Regent | Hurt: barely kicks, reloads in half the time, often spares the round | Choke the draught, and breathe. |
 | Leeward | lock | Gale Orrery | Rounds barely drop and throw you back; in the air they split and seek | Find the lee. |
 | Rimshot | barrel | Selenarch | Rounds throw the target back twice as far | Make it fall farther. |
+| Gape | barrel | Ooze Regent | Rounds pass through two targets; slower rounds | Strike it from within. |
+| Fellshot | barrel | Kaplan | Steady fire: x1.6 damage and through one target; kicks harder always | Cut what holds him. |
 
-Every relic echoes its boss's signature verb (jump the toll and stay down; quench it; choke the draught; find the lee).
+Every relic echoes its boss's signature verb (jump the toll and stay down; quench it; choke the draught; find the lee;
+go inside; fell him stroke on stroke).
 Later bosses get theirs as they are built ([#729](https://github.com/cybersicilian/exilecraft/issues/729)).
 
 ## Where it lives

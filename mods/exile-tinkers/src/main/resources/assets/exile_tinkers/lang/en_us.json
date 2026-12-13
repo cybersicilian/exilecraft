@@ -2763,5 +2763,13 @@
   "fluid.exile_tinkers.flowing_molten_prismium": "Flowing Molten Prismium",
   "block.exile_tinkers.molten_prismium_fluid": "Molten Prismium",
   "item.exile_tinkers.molten_prismium_bucket": "Molten Prismium Bucket",
-  "item.exile_tinkers.starsteel_nugget": "Starsteel Nugget"
+  "item.exile_tinkers.starsteel_nugget": "Starsteel Nugget",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape": "Gape",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape.desc": "Rounds go in and out the far side: they pass through two; slower rounds",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape.name": "Gape %s",
+  "exile_tinkers.gun_form.exile_tinkers.relic.gape.flavour": "Strike it from within.",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot": "Fellshot",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.desc": "Keep cutting: steady fire bites deeper and goes through one; kicks harder",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.name": "Fellshot %s",
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.flavour": "Cut what holds him."
 }

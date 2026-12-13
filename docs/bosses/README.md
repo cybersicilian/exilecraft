@@ -497,8 +497,8 @@ this fight) second timer to respawn. If all players are dead, then the boss desp
 
 Every boss, when its fight lands, also gets its **relic**: one boss-only gun part whose effect echoes the boss's
 signature verb and whose flavour line is its lesson in five words or fewer. Add a row to `RELICS` in
-`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). The built four have theirs:
-Last Toll, Quenchbore, Damper and Leeward (#729).
+`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). Seven have theirs: Last Toll, Quenchbore, Damper and
+Leeward (#729), Rimshot (the Selenarch), Gape (the Ooze Regent, #3138) and Fellshot (Kaplan, #3133).
 
 ## Open questions for Ian
 

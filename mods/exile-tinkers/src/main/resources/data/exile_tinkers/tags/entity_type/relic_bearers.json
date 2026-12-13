@@ -19,6 +19,14 @@
     {
       "id": "exile_frontier:selenarch",
       "required": false
+    },
+    {
+      "id": "exile_frontier:ooze_regent",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:kaplan",
+      "required": false
     }
   ]
 }

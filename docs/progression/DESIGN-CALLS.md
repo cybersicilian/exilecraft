@@ -13773,3 +13773,19 @@ Recurrence begins. Defaults:
 - **Spent on a win, handed back otherwise** (option a): a run lost to three deaths, abandoned or stopped drops the
   Starseed at the arena.
 - `/recurrence start` stays for operators.
+
+## Two relics: Gape (Ooze Regent) and Fellshot (Kaplan) (#3138, #3133, 2026-12-13; agent defaults, Ian may overrule)
+
+Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md § Relics). Two were owed.
+
+- **Gape** (barrel, the Ooze Regent). Its verb is going inside, so its rounds do: they pass through two targets and
+  fly slower. "Strike it from within." Always-on piercing is no house's and no other relic's (Endmark pierces on the
+  last round only).
+- **Fellshot** (barrel, Kaplan). The plan had it triple damage against a held thing (a key, a weak point, a shield).
+  That is Bellwood's Unpinning, the same boss's material, so the relic would have been a second copy of one verb
+  (rule: every material has its own role), and a gun form's conditions read the shooter, never the target. It takes
+  the felling instead: steady fire (four shots in two seconds) hits x1.6 and goes through one target, and it kicks
+  harder always. No fire-rate cut, which would stop steady fire from ever starting. "Cut what holds him."
+- **Both drop as every relic does**, 35% a kill from the relic loot modifier (`gun_relics`), not on the first kill
+  only as Kaplan's plan row said. To overrule: change the rows in `RELICS` (`mods/exile-tinkers/tools/gen_gun_forms.py`)
+  and re-run it. Data only; nothing was compiled or booted.
