@@ -15691,3 +15691,15 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   already has it. The plan's `emerge` and `plate_shatter` clips are not drawn: the summon and the stagger stand for them.
 - **Solo pacing is the plan's** (Stoke every 400 ticks banked, 300 tapped); the eight-player Fling at two crankers is
   not built.
+
+## The Thrummother's legs (#3093, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Each of her six legs breaks off at the knee** (`ThrumRig.LEGS`, the tibia; the femur keeps a stump), 3% of her
+  health apiece, taking blows whole. Each one lost slows her walk a tenth.
+- **With three gone she can't Thrum.** The Thrum is her legs drumming the comb, so a lamed queen has no answer to
+  whoever camps her; her dance is flown and her charge is on the wing, so both stay. A reset grows her legs back.
+- **Her wings and abdomen stay unbreakable**: the wings have no hitbox (the bestiary says so) and the abdomen is a
+  weak zone, not a limb.
+- **Her guard drones break nowhere** (`boss_checks.ADDS`): they die whole.
+- **Heat Ball keeps borrowing** `pipe`, `launch`, `buzz_fast` and `dance_turn`; she has no finisher clips of her own.
+- **Clip effects are not written**: her particles and sounds are thrown by the fight code (`ThrumRig.fx`, `sound`).

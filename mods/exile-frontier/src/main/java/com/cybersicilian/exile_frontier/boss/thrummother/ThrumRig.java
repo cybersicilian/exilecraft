@@ -4,7 +4,9 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,7 +32,9 @@ import software.bernie.geckolib.animation.RawAnimation;
  *
  * <p>Parts follow the abdomen chain, so a blow lands on the segment drawn where it swings, not on empty air (the plan's
  * three {@code PartEntity} boxes, done as the shared monster parts). Her glassy wings have no box (said in the
- * bestiary); the shard in her comb is a weak point that cracks off.
+ * bestiary); the shard in her comb is a weak point that cracks off. Her six legs break off at the knee, each to its
+ * stump ({@link #LEGS}, the rig's {@code tibia_*_stump}), and the fight answers them ({@link #LIMBS}, {@link #lame},
+ * #3093).
  */
 final class ThrumRig {
     private ThrumRig() {
@@ -48,27 +52,59 @@ final class ThrumRig {
     // ---- clips (animation.thrummother.<clip>) ----
     static final String IDLE = "idle", WALK = "walk", FLY = "fly", SUMMON = "summon", DANCE_TURN = "dance_turn",
             BUZZ = "buzz", BUZZ_FAST = "buzz_fast", LAUNCH = "launch", CHARGE_WINDUP = "charge_windup",
-            CHARGE_TURN = "charge_turn", THRUM = "thrum", PIPE = "pipe", FAN = "fan", SWARMING = "swarming", DEATH = "death";
+            CHARGE_TURN = "charge_turn", THRUM = "thrum", PIPE = "pipe", FAN = "fan", SWARMING = "swarming", DEATH = "death",
+            STAGGER = "stagger";
     static final int SUMMON_TICKS = 40, DEATH_TICKS = 60;
 
     // ---- zones ----
     static final String BODY_ZONE = "body", ABDOMEN_ZONE = "abdomen", SHARD_ZONE = "shard";
     static final float BODY_HIT = 1.0F, ABDOMEN_HIT = 1.0F, SHARD_HIT = 1.5F;
+    /** Her legs: each a tibia that breaks off at the knee, a zone of its own (tools/textures/bosses.py CRACKS). */
+    static final List<String> LEGS = List.of("tibia_front_l", "tibia_front_r", "tibia_mid_l", "tibia_mid_r",
+            "tibia_hind_l", "tibia_hind_r");
+    /** A leg takes blows whole, holds this share of her health, and its loss slows her walk this much. */
+    static final float LEG_HIT = 1.0F, LEG_SHARE = 0.03F, LEG_SLOW = 0.1F;
+    /** With this many legs gone she can't drum the comb: no Thrum ({@link #lame}). */
+    static final int LAME_LEGS = 3;
 
-    static final BossParts.Spec PARTS = new BossParts.Spec(ExileFrontier.id(MODEL), SCALE,
-            List.of(BossParts.Hitbox.of(THORAX, BODY_ZONE), BossParts.Hitbox.of(HEAD, BODY_ZONE),
-                    BossParts.Hitbox.of(ABDOMEN_2, ABDOMEN_ZONE), BossParts.Hitbox.of(ABDOMEN_3, ABDOMEN_ZONE),
-                    BossParts.Hitbox.of(SHARD, SHARD_ZONE)),
-            List.of(BossParts.Zone.weak(BODY_ZONE, BODY_HIT), BossParts.Zone.weak(ABDOMEN_ZONE, ABDOMEN_HIT),
-                    BossParts.Zone.breaks(SHARD_ZONE, SHARD_HIT, 0.1F, BODY_HIT).chips(Blocks.HONEYCOMB_BLOCK.defaultBlockState())),
-            Blocks.HONEYCOMB_BLOCK.defaultBlockState(), SoundEvents.BEEHIVE_WORK, SoundEvents.BEEHIVE_SHEAR);
+    static final BossParts.Spec PARTS = parts();
+
+    private static BossParts.Spec parts() {
+        List<BossParts.Hitbox> boxes = new ArrayList<>(List.of(BossParts.Hitbox.of(THORAX, BODY_ZONE),
+                BossParts.Hitbox.of(HEAD, BODY_ZONE), BossParts.Hitbox.of(ABDOMEN_2, ABDOMEN_ZONE),
+                BossParts.Hitbox.of(ABDOMEN_3, ABDOMEN_ZONE), BossParts.Hitbox.of(SHARD, SHARD_ZONE)));
+        List<BossParts.Zone> zones = new ArrayList<>(List.of(BossParts.Zone.weak(BODY_ZONE, BODY_HIT),
+                BossParts.Zone.weak(ABDOMEN_ZONE, ABDOMEN_HIT),
+                BossParts.Zone.breaks(SHARD_ZONE, SHARD_HIT, 0.1F, BODY_HIT).chips(Blocks.HONEYCOMB_BLOCK.defaultBlockState())));
+        for (String leg : LEGS) {
+            boxes.add(BossParts.Hitbox.of(leg, leg));
+            zones.add(BossParts.Zone.breaks(leg, LEG_HIT, LEG_SHARE, 0.0F).chips(Blocks.HONEYCOMB_BLOCK.defaultBlockState()));
+        }
+        return new BossParts.Spec(ExileFrontier.id(MODEL), SCALE, List.copyOf(boxes), List.copyOf(zones),
+                Blocks.HONEYCOMB_BLOCK.defaultBlockState(), SoundEvents.BEEHIVE_WORK, SoundEvents.BEEHIVE_SHEAR);
+    }
+
+    /**
+     * What her legs cost her (#3093): each one lost slows her walk by {@link #LEG_SLOW} and she lists toward the side
+     * she lost it on; with {@link #LAME_LEGS} gone she can't drum the comb, so she has no Thrum to throw off whoever
+     * camps her. Her dance is flown and her charge is on the wing, so both stay.
+     */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            // named one by one (they are LEGS), so tools/textures/boss_checks.py can read which zones the fight answers
+            .legs(LEG_SLOW, "tibia_front_l", "tibia_front_r", "tibia_mid_l", "tibia_mid_r", "tibia_hind_l", "tibia_hind_r")
+            .build());
+
+    /** Whether she has lost too many legs to Thrum. */
+    static boolean lame(BossParts parts) {
+        return LIMBS.lost(parts, Limbs.Kind.LEG) >= LAME_LEGS;
+    }
 
     /** Clips on the "action" controller by entity event (70 on, the plan's numbering). */
     enum Act {
         DANCE_TURN(ThrumRig.DANCE_TURN, 70), BUZZ(ThrumRig.BUZZ, 71), LAUNCH(ThrumRig.LAUNCH, 72),
         CHARGE_WINDUP(ThrumRig.CHARGE_WINDUP, 73), CHARGE_TURN(ThrumRig.CHARGE_TURN, 74), THRUM(ThrumRig.THRUM, 75),
         PIPE(ThrumRig.PIPE, 76), FAN(ThrumRig.FAN, 77), SWARMING(ThrumRig.SWARMING, 78), SUMMON(ThrumRig.SUMMON, 79),
-        BUZZ_FAST(ThrumRig.BUZZ_FAST, 80);
+        BUZZ_FAST(ThrumRig.BUZZ_FAST, 80), STAGGER(ThrumRig.STAGGER, 81);
 
         final String clip;
         final byte event;
