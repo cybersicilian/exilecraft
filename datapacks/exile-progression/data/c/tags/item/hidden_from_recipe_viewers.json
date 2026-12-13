@@ -4478,6 +4478,10 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:archwood_chest",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:battlemage_boots",
       "required": false
     },
@@ -30670,11 +30674,19 @@
       "required": false
     },
     {
+      "id": "framedblocks:framed_chest",
+      "required": false
+    },
+    {
       "id": "framedblocks:framed_hopper",
       "required": false
     },
     {
       "id": "framedblocks:framed_one_way_window",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_secret_storage",
       "required": false
     },
     {

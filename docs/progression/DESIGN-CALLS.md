@@ -13585,6 +13585,16 @@ docs/warfare.md's table:
   chest; pit kiln must sit in a dug pit; ovens and stoves become hearths with a flue; the smoking station needs a hood;
   Lili's kiln retired into the built kiln; campfire and crucible exempt (Ian may overrule).
   docs/plans/graded-storage-and-hearths.md.
+- **Other mods' chests (#3437, agent default, Ian may overrule):** every chest folds into the pack's chest of its wood.
+  Ars' archwood, Ice and Fire's dreadwood and the Twilight Forest's seven woods had no crate (the wood finder missed
+  colour-named logs and skipped TF), so they get the crate, chest, barrel, specimen case and stump like every other
+  wood (logical completion). Ars' archwood chest and the TF chests merge into their wood's pack chest (a placed one
+  drops it); Goety's pine chests go to Meadow's pine chest, Aether skyroot to the skyroot chest, Quark's and
+  Autumnity's to the pack's. **FramedBlocks' framed chest and secret storage are cut**, not kept as a framed look:
+  a 27-slot chest at Act 0 beside graded storage (Rough 9 to Masterwork 17) undoes "storage is a premium", and a
+  look is not a second job. Cutting-board salvaging of chest boats and minecarts no longer hands back a vanilla chest.
+  Structures still place vanilla chests in templates (LootHolds makes them finds and keeps trapped chests' traps).
+  Tinkers' part and cast chests and AE2's sky stone chest keep their one-kind jobs.
 
 ## Wave 4–6 cohesion, family completions, and full custom mod coverage (2026-12-12; agent defaults, Ian may overrule)
 
