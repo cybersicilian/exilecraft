@@ -15167,7 +15167,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 
 ## The spread find (#3324, agent defaults, 2026-12-13)
 
-- **Rolled for the place, not the player.** A spread's loot is one roll seeded by its position, so everyone sees the same things; each player takes their own copy. Luck and per-player loot modifiers (Rummaging, Jackpot) therefore don't touch a spread. Default kept because the brief asks for "rolled once per place".
+- **Rolled per player (Ian, 2026-12-13, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485)).** A spread's things are each player's own roll of the table, seeded by the place and the player as a crate's is, with their luck and their loot modifiers (Rummaging, Jackpot). Two players at one table may see different things. The roll is the player's share (`FindBlockEntity.laid(player)`), made the first time their client is shown the spread; which of it they have taken is a bit mask beside it.
+  - *Overruled by Ian 2026-12-13:* the agent default was one roll for the place, seeded by position, so everyone saw the same things and luck and modifiers did not apply.
 - **Replaces the barrel, never adds to it.** In the three landmarks that got a spread (inkmaker's bench, workshop ruin, cold camp) it took the barrel's place with the same table, so no landmark gives more than before.
 - **Sent as a block-entity data packet to one player**, not a new payload: the same way the cauldron's fogged map goes player by player (`alchemy/CauldronFog`).
 - **No fall, no rubble.** A spread stays when its table is broken and drops nothing of its own; sneaking breaks it as any find.

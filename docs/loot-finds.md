@@ -61,12 +61,12 @@ Phase 2 ([#3324](https://github.com/cybersicilian/exilecraft/issues/3324); writt
 in a game). A fifth look, the **spread** (`exile_core:find_spread`), is loot you can see: things lying on a table
 top, a bench or the ground, with no box around them.
 
-- **Rolled once for the place.** Its table is rolled the first time a player's client receives its chunk, seeded by
-  the place and by no player, so everyone sees the same things lying there. (A crate's roll is each player's own.)
-  The roll carries no player, so luck and the per-player loot modifiers (Rummaging's extra finds, Jackpot) don't
-  apply to a spread.
-- **Taken per player.** The find keeps, for each player, which of the things they have taken. Each client is sent
-  only its own list of what is left (a block-entity data packet to that one player, when the chunk reaches them and
+- **Rolled per player** (Ian, 2026-12-13, overruling the first build's one roll for the place). Each player's
+  things are their own roll of the table, as at a crate: rolled the first time their client receives the chunk,
+  seeded by the place and the player, with their luck and their loot modifiers (Rummaging's extra finds, Jackpot).
+  Two players at one table may see different things lying there.
+- **Taken per player.** The find keeps each player's roll and which of its things they have taken. Each client is
+  sent only its own list of what is left (a block-entity data packet to that one player, when the chunk reaches them and
   when they take something), so two players at one table each see what is still theirs.
 - **One thing a click.** No menu: a click takes the thing lying nearest where you aimed, into your hands. The first
   thing taken counts as a rummage. With nothing of yours left, clicks pass through to the table.
