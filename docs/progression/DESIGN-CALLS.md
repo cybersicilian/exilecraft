@@ -15328,3 +15328,16 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   land.
 - **The keep relights 7 days after a kill**, and seats him again then.
 - **No new sounds.** His new attacks reuse the Kaplan sound events slice 1 and 2 registered.
+
+## A town that falls in play (#2328, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The ruin touches blocks only.** A Commons town over a site that gains its first delve is charred, breached or
+  left open by the delve's scar and decay; its record, its people and its growth stay with Exile Commons, so
+  survivors remain and may build over the ruin. Emptying or ending the town is Ian's call.
+- **Never with a player on the town's ground**, and never the ground itself or anything that holds things or words.
+- **The mouth is at the town's gate and the story stone at its square.** The hatch is the same spruce trapdoor as
+  any other mouth.
+- **A burnt place chars to blackstone and coal blocks**, with a little obsidian after a starfall: vanilla stand-ins
+  until the pack has a charred timber of its own.
+- **A grown delve whose rooms moved is laid again whole.** `Layouts` gives no promise that an old room keeps its box
+  when a room is added; only growth that keeps every box is laid in place.

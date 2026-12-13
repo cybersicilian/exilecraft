@@ -186,6 +186,16 @@ public final class RealmStory {
         return world(server).map(w -> names);
     }
 
+    /** What the history was made from (its lands, config and quotas), once the ledger {@link #world} returns is whole. */
+    public static Optional<SimService.Spec> spec(MinecraftServer server) {
+        return world(server).map(w -> spec);
+    }
+
+    /** The history's ages (its years before the Fall, what it tells), as the data packs give them. */
+    public static Optional<Prehistory.Ages> ages() {
+        return RealmPeoples.INSTANCE.ages();
+    }
+
     /** The lands as they were surveyed, with where each and its sites are; empty in a world made without a history. */
     public static Optional<LandSurvey> survey(MinecraftServer server) {
         return RealmData.get(server).made().map(RealmData.Made::survey);

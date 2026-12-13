@@ -135,6 +135,31 @@ left, 16 razed by one, 2 asked for by a friend's letter):
   Exile Portals nothing is raised. The shell template round the arch is still #2344's. Crossing between dimensions
   under shaders still costs Iris's pipeline rebuild (#1611). Ops have `/legends delve list|info|enter|leave`.
 
+## A place that falls in play (#2328)
+
+The world turn keeps writing sites after their chunks generated. The history's events are in hand only while the
+story's ledger holds them (`RealmStory`), so the delves follow the turn season by season. Written 2026-12-13, not
+compiled.
+
+- **Planned again each season** (`DelveSeasons`, a `RealmStory` listener). Every site one of the season's events
+  touched (where it happened, a site that fell or was made, a lair a beast took) is planned again from the ledger
+  (`Delves.plan(world, config, sites)`). A plan that changed (`DelveChange`: RAISED, GREW or REMADE) is resolved as
+  at creation (`DelvePlans.planned`) and kept with `DelveData.replan`. Only the Chronicle's lines for newly told
+  events need the history heard again; that runs off the server's thread on a copy of the events.
+- **The plot follows on the next entry.** `DelvePlots.catchUp` brings a built plot to the new plan
+  (`DelvePlots.bring`): a plan that grew has only its added rooms and contents laid, when every old room keeps its
+  box; anything else is cleared and laid again whole. Never with a player inside.
+- **A town that fell is ruined where it stands** (`DelveRuins`). A site that gains its first delve under a Commons
+  town is marked; every 40 ticks, while no player stands on the town's ground, up to eight of its loaded chunks are
+  laid. Every wound takes doors, shutters, glass, beds, cloth and lights, more with the decay; a burnt or
+  star-struck place loses what burns and is charred (blackstone, some coal); a ravaged one has timber breached and
+  masonry cracked; a place only left stands open and grows moss. The ground is never touched, nor is anything that
+  holds something or bears words. The mouth is a hatch at the town's gate and the story stone, carved with the
+  loudest line of the telling, stands at its square. Every choice is a hash of site and block, so a ruin laid over
+  several sittings is the same ruin. The town's record and its people stay with Exile Commons.
+- **Tested** by `DelveFallGameTest`: a crypt that gains a grave grows by one headstone with a broken one left
+  broken, and a burnt hut on a founded town's ground chars, goes dark, keeps its chest, and gets its hatch and stone.
+
 ## The rising: trial chambers folded in
 
 Ian, 2026-12-10 ([#3155](https://github.com/cybersicilian/exilecraft/issues/3155)): "let's get rid of trial chambers altogether and work it into our dungeon system". Vanilla trial
@@ -264,12 +289,8 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
   is written (§ The rising), with laying them to rest (`DelveQuests.layToRest`) and its GameTests
   (`DelveRisingGameTest`, `DelveQuestGameTest`); closed 2026-12-13, its run and look are on the play-check list.
 - [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in
-  place.
-  **Rule written 2026-12-13** (`story/delve/DelveChange`, `DelveChangeTest` 5): the change between two plans of one
-  site is RAISED (no delve before: every room is new), GREW (only the added rooms and contents are laid), REMADE
-  (the shell changed or something is gone: lay it again) or NONE; rooms match by kind in plan order, a newer telling
-  or scar replaces the older, and a built place is never changed with a player inside. Not yet used in the game:
-  Legends has no sink for the live turn's result, and `DelveData` keeps its plans once.
+  place: written 2026-12-13 (§ A place that falls in play), not compiled; its run and look are on the play-check
+  list. Left: `Layouts` is not growth-stable, so a grown plan whose rooms moved is laid again whole.
 - [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) Undertakings in play: objectives tested by the
   anchored room's bounds, the Journal, atlas pins.
 - [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Live beasts at their lairs: the den's beast.
