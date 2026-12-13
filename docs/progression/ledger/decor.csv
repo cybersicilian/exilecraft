@@ -2564,6 +2564,7 @@ exile_legends,exile_legends:toll_bar,Toll Bar,block,1,"Checkpoint gate bar spann
 exile_core,exile_core:find_coffer,Iron-Bound Coffer,block,0,"Generated worldgen chest/coffer loot container (#3322)",,,,keep,none,,"verb: lootable cavern and shrine coffer holding specimens and supplies (#3322)"
 exile_core,exile_core:find_crate,Nailed Crate,block,0,"Generated worldgen crate loot container (#3322)",,,,keep,none,,"verb: lootable ruin crate holding early tools and materials (#3322)"
 exile_core,exile_core:find_sack,Tied Sack,block,0,"Generated worldgen sack loot container (#3322)",,,,keep,none,,"verb: lootable camp sack holding forage and provisions (#3322)"
+exile_core,exile_core:find_spread,Laid-Out Goods,block,0,"Generated worldgen loot laid out on a table top (#3324)",,,,keep,none,,"verb: loot seen lying on a table or shelf, taken one thing a click (#3324)"
 exile_core,exile_core:find_urn,Sealed Urn,block,0,"Generated worldgen ceramic urn container (#3322)",,,,keep,none,,"verb: breakable or unsealed gallery urn holding relics and bronze (#3322)"
 exile_core,exile_core:formed_master,Formed Machine,block,0,"Technical formed-multiblock master proxy block",,,,hide,none,,"Runtime FormedBlock master; hidden structural block, never a player item"
 exile_core,exile_core:formed_part,Formed Machine Part,block,0,"Technical formed-multiblock slave proxy block",,,,hide,none,,"Runtime FormedBlock proxy part; hidden structural block, never a player item"

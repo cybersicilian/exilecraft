@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -47,10 +46,9 @@ final class WorkshopRuinBuilder {
         walls(pl, rnd);
         kiln(pl, rnd);
         gearwork(pl);
-        // The log, the barrel, a chair pushed back from the bench, a pot by the door.
+        // The log, the work left lying on the bench (#3324), a chair pushed back from it, a pot by the door.
         Ruin.lectern(pl, 0, 0, -RZ + 1, Direction.SOUTH, WaysideLore.workshopLog(piece, RandomSource.create(piece.seed)));
-        pl.loot(RX - 1, 0, RZ - 1, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), LOOT,
-                RandomSource.create(piece.seed ^ 0x3047L));
+        pl.spread(3, 1, -RZ + 1, LOOT, RandomSource.create(piece.seed ^ 0x3047L));   // the bench's free end (gearwork)
         // Furnishing draws only in the chunk that holds it, so it has its own random source.
         pl.furnish(DecorStyles.RUSTIC, "chair", 2, 0, -RZ + 2, Direction.NORTH, RandomSource.create(piece.seed ^ 0xC4A1L));
         pl.furnish(DecorStyles.RUIN, "pot", -RX + 1, 0, RZ - 1, Direction.SOUTH, RandomSource.create(piece.seed ^ 0x9071L));

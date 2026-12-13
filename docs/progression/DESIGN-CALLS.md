@@ -15111,3 +15111,10 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   stoops to the envoy to take the casket; there is no casket item, the record is the gift. It is brought in by
   standing within 64 blocks of the receiving court, within three times the envoy's own days on the road.
 - **At most three envoys** on the roads at once, one for a pair of houses.
+
+## The spread find (#3324, agent defaults, 2026-12-13)
+
+- **Rolled for the place, not the player.** A spread's loot is one roll seeded by its position, so everyone sees the same things; each player takes their own copy. Luck and per-player loot modifiers (Rummaging, Jackpot) therefore don't touch a spread. Default kept because the brief asks for "rolled once per place".
+- **Replaces the barrel, never adds to it.** In the three landmarks that got a spread (inkmaker's bench, workshop ruin, cold camp) it took the barrel's place with the same table, so no landmark gives more than before.
+- **Sent as a block-entity data packet to one player**, not a new payload: the same way the cauldron's fogged map goes player by player (`alchemy/CauldronFog`).
+- **No fall, no rubble.** A spread stays when its table is broken and drops nothing of its own; sneaking breaks it as any find.

@@ -11038,5 +11038,6 @@
   "item.exile_core.cast_iron_dust": "Cast Iron Dust",
   "item.exile_core.cast_iron_rod": "Cast Iron Rod",
   "item.exile_core.cast_iron_wire": "Cast Iron Wire",
-  "item.exile_core.cast_iron_gear": "Cast Iron Gear"
+  "item.exile_core.cast_iron_gear": "Cast Iron Gear",
+  "block.exile_core.find_spread": "Laid-Out Goods"
 }

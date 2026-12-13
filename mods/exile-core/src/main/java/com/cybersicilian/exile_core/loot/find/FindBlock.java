@@ -43,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
 public class FindBlock extends BaseEntityBlock implements Tell.Source {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
-    /** The four looks: what a find is made of, its shape and its sounds. */
+    /** The looks: what a find is made of, its shape and its sounds. */
     public enum Look {
         /** A battered crate of weathered planks, nailed shut: chests and barrels, by default. */
         CRATE("crate", MapColor.WOOD, SoundType.WOOD, Block.box(0, 0, 0, 16, 16, 16), SoundEvents.BARREL_OPEN),
@@ -52,7 +52,13 @@ public class FindBlock extends BaseEntityBlock implements Tell.Source {
         /** A sealed clay urn: urns, amphorae and pots. */
         URN("urn", MapColor.TERRACOTTA_ORANGE, SoundType.DECORATED_POT, Block.box(3, 0, 3, 13, 12, 13), SoundEvents.DECORATED_POT_HIT),
         /** A low iron-bound coffer: shulker boxes, crypt chests and vaults of dressed stone. */
-        COFFER("coffer", MapColor.COLOR_GRAY, SoundType.WOOD, Block.box(1, 0, 2, 15, 10, 14), SoundEvents.CHEST_OPEN);
+        COFFER("coffer", MapColor.COLOR_GRAY, SoundType.WOOD, Block.box(1, 0, 2, 15, 10, 14), SoundEvents.CHEST_OPEN),
+        /**
+         * Things laid out on a table or a shelf top (phase 2, #3324): no box at all. The loot is rolled once for the
+         * place and drawn lying there ({@code client/SpreadRenderer}); a click takes the one thing aimed at, and each
+         * player takes their own.
+         */
+        SPREAD("spread", MapColor.NONE, SoundType.WOOL, Block.box(1, 0, 1, 15, 1.5, 15), SoundEvents.ITEM_PICKUP);
 
         public final String id;
         final MapColor color;
@@ -116,9 +122,16 @@ public class FindBlock extends BaseEntityBlock implements Tell.Source {
         return state.getValue(FACING).getAxis() == Direction.Axis.X ? look.turned : look.shape;
     }
 
+    /** A spread is only the things on it: nothing to bump into. */
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return look == Look.SPREAD ? net.minecraft.world.phys.shapes.Shapes.empty() : super.getCollisionShape(state, level, pos, ctx);
+    }
+
+    /** A spread has no model: its renderer lays out what the player has yet to take. */
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return look == Look.SPREAD ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Override
@@ -128,6 +141,9 @@ public class FindBlock extends BaseEntityBlock implements Tell.Source {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (look == Look.SPREAD) {
+            return takeOne(level, pos, player, hit);
+        }
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
@@ -139,6 +155,31 @@ public class FindBlock extends BaseEntityBlock implements Tell.Source {
             find.open(sp, getName());
             level.playSound(null, pos, look.open, SoundSource.BLOCKS, 0.7f, 0.9f + level.random.nextFloat() * 0.2f);
         }
+        return InteractionResult.CONSUME;
+    }
+
+    /**
+     * A spread gives one thing a click: the one lying nearest where the player aimed. With nothing of theirs left on
+     * it the click passes through, so a bare table top is a table top again.
+     */
+    private InteractionResult takeOne(Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof FindBlockEntity find)) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide) {
+            return find.shown().stream().anyMatch(s -> !s.isEmpty()) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        }
+        if (!(player instanceof ServerPlayer sp)) {
+            return InteractionResult.PASS;
+        }
+        ItemStack got = find.takeNearest(sp, hit.getLocation().x - pos.getX(), hit.getLocation().z - pos.getZ());
+        if (got.isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        if (!sp.getInventory().add(got)) {
+            sp.drop(got, false);
+        }
+        level.playSound(null, pos, look.open, SoundSource.PLAYERS, 0.3f, 1.2f + level.random.nextFloat() * 0.4f);
         return InteractionResult.CONSUME;
     }
 
@@ -162,7 +203,7 @@ public class FindBlock extends BaseEntityBlock implements Tell.Source {
     /** Read at rest (cue/Tell): a find always says it can be searched, with the TAKE mark and no dial. */
     @Override
     public @Nullable Tell tellAt(ServerLevel level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof FindBlockEntity find && find.holdsAnything()
-                ? Tell.Reading.of(null, new Step.Take(ItemStack.EMPTY)) : null;
+        return look != Look.SPREAD && level.getBlockEntity(pos) instanceof FindBlockEntity find && find.holdsAnything()
+                ? Tell.Reading.of(null, new Step.Take(ItemStack.EMPTY)) : null;   // a spread shows what it holds
     }
 }
