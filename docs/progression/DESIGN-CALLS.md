@@ -14212,3 +14212,23 @@ The last open bullet of #667 (rule 11: burlap and Farmer's Delight canvas are on
 - **40 Exploration XP a find,** paid when the find comes out, first draft (don't block on balance).
 - To overrule: the sets are the five tables in `exile_wilderness/loot_table/archaeology/` and the lang lines
   `screen.exile_wilderness.gazetteer.sherds.*`; the XP is in `exile/skill_xp/vanilla.json`.
+
+## Four planned mob families for Acts 0 and 5 to 8 (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+`docs/progression/balance/roster.json` gains four families, eleven forms, designed but not built (the census counts
+them as Planned, never as met). They follow the shapes in `docs/inspiration/2026-12-06-mobs-for-scaling.md` § 2 and
+one verb a form:
+
+- **Rootlings** (Acts 0-2, woodland): Rootling (swarm, Mob), Rootling Mender (skirmisher, Mend: kill it first),
+  Stump Brute (bruiser, Uproot). Felling near a den wakes the band. Gives Act 0 its missing swarm.
+- **Thornbacks** (Acts 0-3, meadow and scrub): Thornback (common, Bristle: blows on the curled ball prick the
+  striker), Quillcaster (skirmisher, Volley).
+- **Stonewasps** (Acts 5-8, deep rock): Stonewasp Grub (swarm, Spill from jelly cells), Stonewasp Warder (bruiser,
+  Plate: armoured front, soft back), Stonewasp Spitter (skirmisher, Gum). Deep drilling wakes the hive. Named
+  stonewasp, not borer, because Twilight Forest has a towerwood borer (one name a thing).
+- **Ash kites** (Acts 6-8, burnt ground): Ashpicker (swarm, Scavenge: only on the weakened), Pyre Kite (skirmisher,
+  Fan: drives fire down a lane), Bonebreaker (bruiser, Drop: a boulder, with its shadow).
+- No Artificer automata family yet: the Systema has no kingdom for machines, and that naming call is Ian's.
+- Drops are not set here (no new material is implied); each family's build issue settles them against the
+  material-roles table.
+- To overrule: edit or delete the family in `roster.json` and rerun `tools/progression/content_census.py`.

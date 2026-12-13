@@ -42,8 +42,12 @@
         "swarm"
       ],
       "native": 0,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 3,
+      "planned_roles": [
+        "common",
+        "skirmisher",
+        "swarm"
+      ],
       "sources": {
         "minecraft": 7,
         "creeperoverhaul": 2,
@@ -68,9 +72,12 @@
         "bruiser"
       ],
       "native": 4,
-      "planned": 1,
+      "planned": 5,
       "planned_roles": [
-        "common"
+        "bruiser",
+        "common",
+        "skirmisher",
+        "swarm"
       ],
       "sources": {
         "minecraft": 7,
@@ -96,9 +103,11 @@
       },
       "missing_roles": [],
       "native": 7,
-      "planned": 1,
+      "planned": 4,
       "planned_roles": [
-        "common"
+        "bruiser",
+        "common",
+        "skirmisher"
       ],
       "sources": {
         "minecraft": 4,
@@ -110,21 +119,22 @@
     },
     {
       "act": 3,
-      "hostile": 76,
+      "hostile": 78,
       "target": 40,
       "short": 0,
-      "spanning": 0,
+      "spanning": 1,
       "bosses": 8,
       "roles": {
         "bruiser": 7,
         "common": 45,
-        "skirmisher": 18,
+        "skirmisher": 19,
         "swarm": 3,
+        "tank": 1,
         "unrecorded": 3
       },
       "missing_roles": [],
-      "native": 5,
-      "planned": 1,
+      "native": 7,
+      "planned": 2,
       "planned_roles": [
         "skirmisher"
       ],
@@ -138,19 +148,20 @@
     },
     {
       "act": 4,
-      "hostile": 49,
+      "hostile": 50,
       "target": 40,
       "short": 0,
-      "spanning": 0,
+      "spanning": 1,
       "bosses": 10,
       "roles": {
         "common": 29,
         "skirmisher": 15,
+        "tank": 1,
         "bruiser": 2,
         "swarm": 3
       },
       "missing_roles": [],
-      "native": 0,
+      "native": 1,
       "planned": 1,
       "planned_roles": [
         "skirmisher"
@@ -165,21 +176,22 @@
     },
     {
       "act": 5,
-      "hostile": 89,
+      "hostile": 90,
       "target": 40,
       "short": 0,
-      "spanning": 0,
+      "spanning": 1,
       "bosses": 24,
       "roles": {
         "skirmisher": 36,
         "bruiser": 7,
         "common": 42,
+        "tank": 1,
         "swarm": 1,
         "unrecorded": 3
       },
       "missing_roles": [],
-      "native": 2,
-      "planned": 1,
+      "native": 3,
+      "planned": 2,
       "planned_roles": [
         "bruiser"
       ],
@@ -193,23 +205,26 @@
     },
     {
       "act": 6,
-      "hostile": 38,
+      "hostile": 39,
       "target": 40,
-      "short": 2,
-      "spanning": 0,
+      "short": 1,
+      "spanning": 1,
       "bosses": 16,
       "roles": {
         "common": 19,
         "skirmisher": 6,
         "swarm": 4,
         "bruiser": 6,
+        "tank": 1,
         "unrecorded": 3
       },
       "missing_roles": [],
-      "native": 0,
-      "planned": 1,
+      "native": 1,
+      "planned": 5,
       "planned_roles": [
-        "bruiser"
+        "bruiser",
+        "skirmisher",
+        "swarm"
       ],
       "sources": {
         "twilightforest": 11,
@@ -221,21 +236,26 @@
     },
     {
       "act": 7,
-      "hostile": 24,
+      "hostile": 25,
       "target": 40,
-      "short": 16,
-      "spanning": 0,
+      "short": 15,
+      "spanning": 1,
       "bosses": 9,
       "roles": {
         "common": 7,
         "skirmisher": 8,
+        "tank": 1,
         "swarm": 3,
         "bruiser": 6
       },
       "missing_roles": [],
-      "native": 0,
-      "planned": 0,
-      "planned_roles": [],
+      "native": 1,
+      "planned": 6,
+      "planned_roles": [
+        "bruiser",
+        "skirmisher",
+        "swarm"
+      ],
       "sources": {
         "neovitae": 11,
         "minetorio": 4,
@@ -246,21 +266,26 @@
     },
     {
       "act": 8,
-      "hostile": 19,
+      "hostile": 20,
       "target": 40,
-      "short": 21,
-      "spanning": 1,
+      "short": 20,
+      "spanning": 2,
       "bosses": 10,
       "roles": {
         "skirmisher": 8,
         "swarm": 2,
         "common": 8,
+        "tank": 1,
         "bruiser": 1
       },
       "missing_roles": [],
-      "native": 1,
-      "planned": 0,
-      "planned_roles": [],
+      "native": 2,
+      "planned": 4,
+      "planned_roles": [
+        "bruiser",
+        "skirmisher",
+        "swarm"
+      ],
       "sources": {
         "legendary_monsters": 5,
         "goety": 4,
@@ -271,46 +296,50 @@
     },
     {
       "act": 9,
-      "hostile": 8,
+      "hostile": 10,
       "target": 40,
-      "short": 32,
-      "spanning": 7,
+      "short": 30,
+      "spanning": 8,
       "bosses": 3,
       "roles": {
-        "unrecorded": 1,
+        "unrecorded": 2,
         "skirmisher": 2,
         "swarm": 1,
         "bruiser": 2,
-        "common": 2
+        "common": 2,
+        "tank": 1
       },
       "missing_roles": [],
-      "native": 7,
+      "native": 9,
       "planned": 0,
       "planned_roles": [],
       "sources": {
-        "exile_frontier": 7,
-        "draconicevolution": 1
+        "exile_frontier": 8,
+        "draconicevolution": 1,
+        "exile_legends": 1
       }
     },
     {
       "act": 10,
-      "hostile": 18,
+      "hostile": 19,
       "target": 40,
-      "short": 22,
-      "spanning": 7,
+      "short": 21,
+      "spanning": 8,
       "bosses": 1,
       "roles": {
         "skirmisher": 6,
         "bruiser": 4,
         "swarm": 2,
-        "common": 6
+        "common": 6,
+        "tank": 1
       },
       "missing_roles": [],
-      "native": 18,
+      "native": 19,
       "planned": 0,
       "planned_roles": [],
       "sources": {
-        "exile_frontier": 18
+        "exile_frontier": 18,
+        "exile_legends": 1
       }
     }
   ],
@@ -512,6 +541,7 @@
     {
       "act": 9,
       "weapon_materials": [
+        "chiavellite",
         "invar",
         "moonhorn"
       ],
@@ -938,9 +968,9 @@
     }
   },
   "totals": {
-    "hostile": 399,
-    "hostile_short_of_total": 1,
-    "presence_short": 127,
+    "hostile": 402,
+    "hostile_short_of_total": 0,
+    "presence_short": 121,
     "artefacts_short": 0,
     "acts_without_weapon_material": [
       10
