@@ -3138,6 +3138,7 @@
   "exile_core.ledger.places.designator_pick": "Click to mark strike target (%s, %s)",
   "exile_core.ledger.place_at": "Found at %s",
   "exile_core.ledger.place_in": "In %s",
+  "exile_core.ledger.place_levels": "Meant for levels %s",
   "exile_core.ledger.place_here": "here",
   "exile_core.ledger.place_far": "another dimension",
   "exile_core.ledger.place_way": "%s %s",
