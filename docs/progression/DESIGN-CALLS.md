@@ -14013,6 +14013,9 @@ Built and tested in `libs/annal` (`cargo test`, 168 passed); no game code. Defau
 
 ## Formed machines get cuboid models from their own patterns (#2550, 2026-12-13; agent defaults, Ian may overrule)
 
+_Overruled by Ian, 2026-12-13: redo the formed machines now in Blender. The cuboid models below stand only until each
+machine is sculpted; see § "The formed machines are redone in Blender" further down._
+
 Every formed machine had to stop drawing its frame blocks back (#2550, #2596, #2628, #2634, #2693, #2727, #3118,
 #3210, #2632, #2773). The look kit's pipeline is a ChatGPT concept sculpted in Blender per machine; nobody could draw
 or sculpt thirty of them in this pass, and the era sheets (#2546) were already drawn. Defaults taken:
@@ -15561,7 +15564,8 @@ never in a slice. None of them is in the issue's lines.
 - **Both are Act 7 Engineering 46** at the engineering bench, made of Cyberspace's carbon and core on AE2's cell
   housing, 16k component, wireless receivers and fluix cable.
 - **Left for Ian**: whether Spatial IO at Act 9 is replaced by moving a build into Cyberspace (needs the Cyberspace
-  mod's plot layout, not on this machine).
+  mod's plot layout, not on this machine). _Answered by Ian, 2026-12-13: yes; see § "Spatial IO is replaced by moving a build
+  into Cyberspace" further down._
 
 ## The arrival in the Dark Realm, the Starwatch charts and the Echoes' drops (#3454, 2026-12-13; agent defaults, Ian may overrule)
 
@@ -16567,3 +16571,49 @@ unbuilt for want of a registered item and a use. Not compiled, not booted.
 - **No pane, no stained forms, no radiation shielding**: lead lining already shields, and the block has one job.
 - **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
   source, so purple keeps its dye).
+
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; not built yet)
+
+Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
+in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
+kit's own pipeline is what he wants, now and not later.
+
+**Not built.** The sweep's machine has no Blender (no `blender` binary, no `bpy`), so nothing was sculpted. What the
+next session on a machine with Blender builds:
+
+- **Every definition with a `form` block gets a sculpt**: 68 definitions in `exile/multiblocks/` today, about thirty
+  machines once the sizes are counted as one (kiln, bloomery, greenhouse, grain silo, evaporation tower, field gantry
+  and RBMK come in sizes). The list is whatever `tools/multiblocks/look_check.py` reads.
+- **The pipeline is the look doc's** (`docs/multiblock-look-and-panels.md` § Part 1, "Pipeline"): a ChatGPT concept
+  per machine, modelled in Blender, exported as one baked JSON body, GeckoLib only for the moving parts, a texture
+  sheet fitted to 16 px a block in the machine's era (Hearth, Mill, Foundry, Star). The trip-hammer forge is first, as
+  the proof; then the rest by act.
+- **A sculpted machine leaves `tools/multiblocks/formed_models.py`**, so the tool stops writing its cuboid model. The
+  form block's keys (`body`, the signature part, `dress`, the control plate) and `FormLook` stay as they are: the
+  sculpt replaces model files, not the framework. A sized machine needs a body per size that still fits its frame.
+- **The cuboid models stay in the game until their sculpt lands**, so no machine goes back to drawing its frame.
+- **Each machine's loop and particles** (rule 7) are owed with its sculpt.
+- #2550 is reopened to carry this. The per-machine issues the cuboid pass closed (#2596, #2628, #2634, #2693, #2727,
+  #3118, #3210, #2632, #2773) name the machines.
+
+## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; not built yet)
+
+Ian, on the dashboard's Your calls: replace AE2's Spatial IO with moving a build into Cyberspace. This answers the
+item left for him in § "Cyberspace as AE2's store and network view".
+
+**Not built.** It needs the Cyberspace mod's plot layout (how it places each player's plot in its dimension) and
+AE2's spatial classes, and neither jar is on the sweep's machine. What the next session with the jars builds:
+
+- **AE2's spatial dimension goes.** `dimension:ae2:spatial_storage` is cut with `replaced_by` Cyberspace, and nothing
+  sends a build there. Cyberspace stays the pack's one pocket world (rule 1).
+- **The verb is kept, at Act 9**: a build is taken out of the world and set down again. The Spatial IO Port's ledger
+  row (`storage.csv`: `ae2:spatial_io_port`, Act 9, Engineering 65, grand assembly table, prometheum) and the spatial
+  pylons and cells keep their act and gate; what changes is where the captured blocks stand. They are set down in the
+  owner's Cyberspace, beside the Cyberspace Store's floor, at full size, and can be walked through by jacking in.
+- **Swapping back works as Spatial IO's does**: the port trades the pylons' volume in the world for the cell's volume
+  in Cyberspace.
+- **To settle when it is written** (agent defaults to take, not questions): where on the plot captures stand so they
+  never meet the store's floor or each other (one bay a cell, sized by the cell); whose Cyberspace a cell belongs to
+  (its first user's, as the store's does); what happens to a player standing in a volume that is swapped out.
+- **The spine already names it**: step `spatial` ("A room in a cell", `above_the_sky/spatial`) and the steps that
+  need it stay; the node's text should say the room stands in Cyberspace once this is built.
