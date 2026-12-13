@@ -391,7 +391,7 @@ create_connected,create_connected:brass_encased_cross_connector,Brass Encased Cr
 create_connected,create_connected:centrifugal_clutch,Centrifugal Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:charged_kinetic_battery,Charged Kinetic Battery,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:control_chip,Control Chip,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
-create_connected,create_connected:crank_wheel,Crank Wheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_connected,create_connected:crank_wheel,Crank Wheel,item,-,Cut: gnkinetics:cog_crank,,,,cut,datapack,gnkinetics:cog_crank,"One job twice (#3467): a hand crank that meshes as a cogwheel; G&N Kinetics' cog crank is the one, as for Create Dreams & Desires' (Wave 3)"
 create_connected,create_connected:cross_connector,Cross Connector,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_connected,create_connected:dashboard,Dashboard,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:empty_fan_catalyst,Empty Fan Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
@@ -430,7 +430,7 @@ create_connected,create_connected:kinetic_battery_level_4,,item,2,Engineering 10
 create_connected,create_connected:kinetic_battery_level_5,,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:kinetic_bridge,Kinetic Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:kinetic_bridge_destination,Kinetic Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create_connected,create_connected:large_crank_wheel,Large Crank Wheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_connected,create_connected:large_crank_wheel,Large Crank Wheel,item,-,Cut: gnkinetics:large_cog_crank,,,,cut,datapack,gnkinetics:large_cog_crank,"One job twice (#3467): a hand crank that meshes as a cogwheel; G&N Kinetics' cog crank is the one, as for Create Dreams & Desires' (Wave 3)"
 create_connected,create_connected:linked_acacia_button,Linked Acacia Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
 create_connected,create_connected:linked_analog_lever,Linked Analog Lever,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,
 create_connected,create_connected:linked_bamboo_button,Linked Bamboo Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:workbench,engineering,22,keep,none,,

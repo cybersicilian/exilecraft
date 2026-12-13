@@ -121,8 +121,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#2487](https://github.com/cybersicilian/exilecraft/issues/2487) · Mob roster epic: 414 hostile, spans and roles on every page; left: Act 0 and Act 10 floors ([#3468](https://github.com/cybersicilian/exilecraft/issues/3468)), building the planned forms ([#3469](https://github.com/cybersicilian/exilecraft/issues/3469)), the ports, the stale content index ([#3470](https://github.com/cybersicilian/exilecraft/issues/3470)).
 
-- [#3467](https://github.com/cybersicilian/exilecraft/issues/3467) · One job twice: Create Connected crank wheels vs G&N cog cranks, and Create Deco vs Immersive Weathering weathered bricks; settle each pair in the ledger.
-
 - [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
 
 - [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
@@ -211,6 +209,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - 2026-12-13 · [#2487](https://github.com/cybersicilian/exilecraft/issues/2487) · A mob's span: first is its page's act (places never pull it earlier), last is as far as its habitat reaches (overworld to Act 9, a dimension its own act). Boss-fight adds keep budgets but are not Apotheosis elite hosts. DESIGN-CALLS § "Mob spans come from the places a mob lives".
 
 - 2026-12-13 · [#2231](https://github.com/cybersicilian/exilecraft/issues/2231) · When two mods' recipes take the same items, the shape a family shares keeps it and the odd one out moves. Generator-written recipes are replaced through `exile_core:dedupe/` (generators never write there), so a regen cannot bring the clash back.
+- 2026-12-13 · [#3467](https://github.com/cybersicilian/exilecraft/issues/3467) · One job twice, settled by cutting: Create Connected's crank wheels go for G&N's cog cranks (as D&D's did), Create Deco's mossy and cracked red bricks (16 blocks) for Immersive Weathering's, which carry the weathering verbs; Create Deco's other colours stay. Generated files were patched with only this ledger delta, because `build.py --write` against the partial `pack-run` content index (#3070) drops about 1,746 hidden-tag entries `main` has. [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md).
 
 - 2026-12-12 · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Preserve the pack's unrelated entries and the former jar. Use a throwaway instance for camera controls and edit markers to protect player saves.
 
