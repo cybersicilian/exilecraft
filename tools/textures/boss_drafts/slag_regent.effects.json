@@ -12,7 +12,8 @@
   "tuyeres": {"tuyere_left_1_heat": [0, 0, -2], "tuyere_left_2_heat": [0, 0, -2], "tuyere_right_1_heat": [0, 0, -2],
               "tuyere_right_2_heat": [0, 0, -2]},
   "core": {"core": [0, 0, -1.5]},
-  "body": {"torso": [0, 14, 0]}
+  "body": {"torso": [0, 14, 0]},
+  "fists": {"left_forearm": [0, -15, 0], "right_forearm": [0, -15, 0]}
  },
  "clips": {
   "maul_slam": [
@@ -184,6 +185,24 @@
    {"t": [2.34, 5.34], "every": 3.0, "sound": "minecraft:block.lava.pop", "volume": 0.4, "pitch": 0.8, "note": "one quiet pop every three seconds, not one a bubble"},
    {"t": [2.2, 5.2], "every": 3.0, "particle": "exile_frontier:slag_regent/drip", "bone": "slag_drip_1", "at": [-0.5, -4, -5.5], "count": 1, "note": "the drips let go and keep falling"},
    {"t": [0.9, 4.9], "every": 2.0, "particle": "exile_frontier:slag_regent/drip", "bone": "slag_drip_2", "at": [0.5, -2, 3.5], "count": 1}
+  ],
+  "kneel_strike": [
+   {"t": 0.1, "sound": "minecraft:block.grindstone.use", "volume": 1.2, "pitch": 0.5, "note": "on its knees it draws both fists up"},
+   {"t": [0.3, 0.9], "every": 0.1, "particle": "exile_frontier:slag_regent/cinder", "from": "fists", "count": 2, "spread": 0.25, "up": 0.02},
+   {"t": 0.85, "sound": "minecraft:entity.player.attack.sweep", "volume": 2.0, "pitch": 0.5},
+   {"t": 1.0, "particle": "exile_frontier:slag_regent/clinker", "from": "fists", "ground": 1, "ring": 1.2, "count": 28, "speed": 0.22, "up": 0.1, "note": "both fists into the floor before its knees (Kneel.TELL 20)"},
+   {"t": 1.0, "particle": "exile_frontier:slag_regent/soot", "from": "fists", "ground": 1, "ring": 1.6, "count": 8, "speed": 0.05},
+   {"t": 1.0, "particle": "exile_frontier:slag_regent/spatter", "from": "fists", "ground": 1, "count": 4, "spread": 0.4},
+   {"t": 1.0, "sound": "minecraft:item.mace.smash_ground", "volume": 2.0, "pitch": 0.5}
+  ],
+  "prone_strike": [
+   {"t": 0.1, "sound": "minecraft:block.grindstone.use", "volume": 1.2, "pitch": 0.45, "note": "fallen, it drags the maul up off the floor"},
+   {"t": [0.2, 0.9], "every": 0.1, "particle": "exile_frontier:slag_regent/cinder", "from": "maul", "count": 2, "spread": 0.25, "up": 0.02},
+   {"t": 0.85, "sound": "minecraft:entity.player.attack.sweep", "volume": 2.2, "pitch": 0.45},
+   {"t": 1.0, "particle": "exile_frontier:slag_regent/slagfire", "from": "maul", "count": 6, "spread": 0.5, "note": "the maul comes down ahead of it (Gait.STRIKE_TELL 20)"},
+   {"t": 1.0, "particle": "exile_frontier:slag_regent/clinker", "from": "maul", "ground": 1, "ring": 1.2, "count": 28, "speed": 0.22, "up": 0.1},
+   {"t": 1.0, "particle": "exile_frontier:slag_regent/soot", "from": "maul", "ground": 1, "ring": 1.6, "count": 8, "speed": 0.05},
+   {"t": 1.0, "sound": "minecraft:item.mace.smash_ground_heavy", "volume": 2.0, "pitch": 0.55}
   ]
  }
 }
