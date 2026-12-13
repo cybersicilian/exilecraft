@@ -150,6 +150,11 @@ public final class BossCallTable {
                         new com.cybersicilian.exile_frontier.boss.concord.ConcordYard(
                                 net.minecraft.world.phys.Vec3.atBottomCenterOf(p.blockPosition().relative(p.getDirection(), 20)),
                                 p.getDirection()))));
+        // The Hundredcar comes up round the caller as if a Sounding Charge were struck at their feet (#3078).
+        add(com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarRegistry.HUNDREDCAR, "hundredcar",
+                "the Hundredcar", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarEntity.call(level, p.blockPosition())));
         add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 

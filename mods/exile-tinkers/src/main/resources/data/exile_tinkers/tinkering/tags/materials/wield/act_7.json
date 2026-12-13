@@ -7,6 +7,10 @@
     {
       "id": "exile_tinkers:adamant",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:drawsteel",
+      "required": false
     }
   ]
 }

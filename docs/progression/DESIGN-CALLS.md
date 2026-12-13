@@ -15629,3 +15629,34 @@ never in a slice. None of them is in the issue's lines.
   Core's world books once the Record is written. Without Legends, or before the Record, the copy reads as nothing.
 - **A world whose ledger has no fall and no Chronicle line gets no text**, rather than an invented one.
 - **Urun per-world texts are not written**: they need Urun composed at runtime (a Java port of tools/urun).
+
+## The Hundredcar as built (#3078, 2026-12-13; agent defaults, Ian may overrule)
+
+The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never booted). The choices made on the way:
+
+- **One entity owns the train.** The head is the boss; every car is a place on its piece's path. A car within 32
+  blocks of a player and out of the ground gets a box to strike, and so does the coupling behind it; nothing else
+  has an entity. Clients are told each piece's head a tick and run the same paths, with a whole layout every two
+  seconds and at every cut.
+- **A second train's head is a car.** Only the first train carries the crown model, its petals, maw and eye; a cut
+  piece's lead car turns its cutter out and steers, and is struck as plating. If the first train burns out, the head
+  moves to the longest train left.
+- **The bar is not struck through the pins.** A blow on an open coupling goes to its pins only; the bar falls by
+  plating (a quarter), by the head's zones, and by burnouts.
+- **"Placed blocks" is read as "not the ground".** The game does not remember who set a block, so its body breaks
+  whatever is not in `#exile_frontier:hundredcar_swims` and is not leaves, logs, a plant or a fluid. A lens's beam
+  breaks one such block.
+- **Its blows land on whatever lives and is not a monster**: players, their beasts and servants.
+- **Dissonant's re-coupling starts with its third phase** (a quarter of the bar), not from the first cut.
+- **The pieces are not saved.** A Hundredcar loaded from disk comes back as one train as long as what is left of its
+  bar, under its charge.
+- **The charge is refused near a claim by asking the ground** (`StrikeGround`) every 32 blocks out to 128. A command
+  call skips the night and the roof.
+- **The charge is a plain crafting recipe** (five steel, a fluix crystal, gunpowder); the Act 7 bench gate is owed.
+- **Disjoint reads the tool in the striker's main hand** as the blow lands, and only on the pack's own parts
+  (`BossParts`, the Hundredcar's pins). Monster Expansion's own creatures do not answer it yet. A swing's charge is
+  not asked: any blow counts.
+- **The crown is an item**, not yet a wall block, and the ruby lens has no recipe that takes it yet.
+- **No boss share row**: it has no core (the plan's default), and a share row names a core.
+- **Stand-ins:** the charge's faces, the crown's and the lens's sprites, ten sounds; Drawsteel's tool parts tint
+  the grey metal sprite until `gen_material_parts.py` is run against a Tinkers jar.

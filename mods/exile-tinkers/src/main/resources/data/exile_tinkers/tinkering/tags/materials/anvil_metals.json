@@ -89,6 +89,10 @@
       "required": false
     },
     {
+      "id": "exile_tinkers:drawsteel",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:wakesteel",
       "required": false
     }

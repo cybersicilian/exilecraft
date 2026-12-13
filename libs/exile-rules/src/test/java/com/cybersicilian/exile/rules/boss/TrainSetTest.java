@@ -122,4 +122,27 @@ class TrainSetTest {
         set.phase();
         assertFalse(set.deepTail());
     }
+
+    @Test
+    void aCrawledPieceCouplesBackOnAndCanBeCutAgain() {
+        TrainSet set = whole(false, false);
+        set.recouples(true);
+        Piece train = set.pieces().get(0);
+        set.cut(train, 88);
+        Piece tail = set.pieces().get(1);
+        run(set, TrainSet.STALL_TICKS, 4);
+        assertEquals(Doing.CRAWLS, tail.doing(), "re-coupling on: a stalled piece crawls for a tail");
+        List<Event> done = List.of();
+        for (int i = 0; i < TrainSet.CRAWL_TICKS && done.isEmpty(); i++) done = set.tick(4);
+        assertEquals(Event.Kind.RECOUPLED, done.get(0).kind());
+        assertEquals(89, set.cars());
+        assertTrue(set.join(train, done.get(0).cars()));
+        assertEquals(100, train.cars());
+        assertEquals(0.0, set.drain(), 1.0E-12, "a piece that coupled back on takes nothing off the bar");
+        assertFalse(set.join(tail, 3), "a piece that left the set takes no cars");
+        assertFalse(set.cut(train, 88).isEmpty(), "the rejoined tail can be cut again");
+        set.recouples(false);
+        run(set, TrainSet.STALL_TICKS, 4);
+        assertEquals(Doing.BURNS, set.pieces().get(1).doing(), "re-coupling off: it burns");
+    }
 }

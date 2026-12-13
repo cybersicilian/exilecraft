@@ -80,6 +80,10 @@ METALS = {
     # a seething blaze on the steel anvil, and pressed hot into hangar keys.
     "chiavellite": dict(tag="c:ingots/chiavellite", material="exile_tinkers:chiavellite", work_temp=1500, anvil=2,
                         treatment="hot_work"),
+    # Drawsteel (#3078), Act 7: the Hundredcar's drawbar steel. Never melted (no smeltery fluid): hot-worked at a
+    # seething blaze on the steel anvil.
+    "drawsteel": dict(tag="c:ingots/drawsteel", material="exile_tinkers:drawsteel", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
 }
 # Materials-tab metals with no row, and why (#305).
 NO_ROW = {
@@ -92,7 +96,8 @@ NO_ROW = {
 }
 # Ingot tags the pack's own metals need (Frontier makes the ingots; Tinkers tags its own).
 INGOT_TAGS = {"bellbronze": "exile_frontier:bellbronze_ingot", "scorchsteel": "exile_frontier:scorchsteel_ingot",
-              "cinderite": "exile_frontier:cinderite_ingot", "chiavellite": "exile_frontier:chiavellite_ingot"}
+              "cinderite": "exile_frontier:cinderite_ingot", "chiavellite": "exile_frontier:chiavellite_ingot",
+              "drawsteel": "exile_frontier:drawsteel_ingot"}
 
 # The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
 # head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409);

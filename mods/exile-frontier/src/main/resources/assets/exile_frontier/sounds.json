@@ -1351,6 +1351,46 @@
     "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
     "sounds": [{"name": "minecraft:entity.iron_golem.death", "type": "event", "pitch": 0.4, "volume": 1.0}]
   },
+  "boss.hundredcar.thump": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.warden.heartbeat", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.hundredcar.rumble": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.warden.emerge", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.hundredcar.grind": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.hundredcar.clatter": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.minecart.riding", "type": "event", "pitch": 1.0, "volume": 1.0}]
+  },
+  "boss.hundredcar.hum": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 0.7, "volume": 1.0}]
+  },
+  "boss.hundredcar.whine": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 1.6, "volume": 1.0}]
+  },
+  "boss.hundredcar.crack": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.lightning_bolt.impact", "type": "event", "pitch": 1.4, "volume": 1.0}]
+  },
+  "boss.hundredcar.lid": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.iron_trapdoor.open", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.hundredcar.shriek": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.anvil.destroy", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.hundredcar.clang": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 1.4, "volume": 1.0}]
+  },
   "boss.concord_engine.muster": {
     "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
     "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 0.6, "volume": 1.0}]
