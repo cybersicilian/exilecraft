@@ -5,7 +5,9 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -16,14 +18,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WaterlilyBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -32,6 +32,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The sea and coast biomes' own blocks (docs/biome-expansion.md § 3c, #1667): black sand (#3351), glasswort (#3350),
@@ -57,7 +58,7 @@ public final class SeaBlocks {
                     .pushReaction(PushReaction.DESTROY)));
 
     /**
-     * Kelp Forest (#3348): tall waterlogged columns rising off rocky shoals; dried in furnace, smoker or campfire into
+     * Kelp Forest (#3348): stalks standing from the rocky floor to the surface; dried in furnace, smoker or campfire into
      * dried kelp for the Chemist's iodine leach ({@code exile_core:lab/iodine}).
      */
     public static final DeferredBlock<GiantKelpBlock> GIANT_KELP = WildBlocks.BLOCKS.register("giant_kelp",
@@ -121,36 +122,30 @@ public final class SeaBlocks {
         }
     }
 
-    public static final class GiantKelpBlock extends Block implements SimpleWaterloggedBlock {
-        public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    /**
+     * A giant kelp stalk: always full of water, like vanilla seagrass and kelp, so no bucket drains it dry. It stands on
+     * a sturdy floor or on another stalk, and a cut stalk lets every stalk above it go, leaving their water.
+     */
+    public static final class GiantKelpBlock extends Block implements LiquidBlockContainer {
         private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
 
         public GiantKelpBlock(Properties properties) {
             super(properties);
-            registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, Boolean.FALSE));
         }
 
         @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            builder.add(WATERLOGGED);
-        }
-
-        @Override
-        public BlockState getStateForPlacement(BlockPlaceContext context) {
+        public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
             FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
-            return defaultBlockState().setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
+            return fluid.is(FluidTags.WATER) && fluid.getAmount() == 8 ? super.getStateForPlacement(context) : null;
         }
 
         @Override
         protected FluidState getFluidState(BlockState state) {
-            return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+            return Fluids.WATER.getSource(false);
         }
 
         @Override
         protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-            if (!state.getValue(WATERLOGGED)) {
-                return false;
-            }
             BlockPos belowPos = pos.below();
             BlockState below = level.getBlockState(belowPos);
             return below.is(this) || below.isFaceSturdy(level, belowPos, Direction.UP);
@@ -159,13 +154,22 @@ public final class SeaBlocks {
         @Override
         protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
                 LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            if (state.getValue(WATERLOGGED)) {
-                level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-            }
             if (!canSurvive(state, level, pos)) {
-                return state.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+                return Blocks.WATER.defaultBlockState();
             }
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
             return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        }
+
+        @Override
+        public boolean canPlaceLiquid(@Nullable Player player, BlockGetter level, BlockPos pos, BlockState state,
+                Fluid fluid) {
+            return false;
+        }
+
+        @Override
+        public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
+            return false;
         }
 
         @Override
