@@ -10093,7 +10093,8 @@ defaults (keep, verb named):
   touching every switch over the areas.
 - **The beast shape is drawn as vanilla's wolf, angry, at 1.6x**, in place of the player model, for everyone who can
   see them (`BeastSync` sends who is in beast shape; `forms/client/BeastLook`). It's a stand-in until the beast gets
-  its own drawn GeckoLib model (creature remodels), which needs art. The vampire's pale-skin layer waits for the same.
+  its own drawn GeckoLib model (creature remodels), which needs art. In the pack this is no longer what a player sees:
+  Werewolves draws the forms and they follow the species (§ "Afflictions use full beast forms", #3059). The vampire's pale-skin layer waits for the same.
 
 ## Small holes settled (#1368)
 
@@ -15167,6 +15168,19 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **The Flare's wash peaks at 92% white,** never opaque, so a tell's shape still shows through it; the server picks
   who is washed and tells only them. A tinted lens as its answer is not built.
 
+
+## Afflictions use full beast forms (Ian, 2026-12-13, #3059, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
+
+- **Ian's answer: full beast forms**, not fangs and eyes alone. A werewolf of any species turns into Werewolves'
+  beast and four-legged forms wearing that species: the fur is the look's coat colour (`LookKit.coat`: the hair's,
+  else the skin's), its ears and horns stand on the beast's head and its tail on the hip, and the wolf's own ears or
+  tail give way (`forms/client/BeastCoat`, `mixin/compat/werewolves/client/BeastCoatMixin`, bff8b076eb; not
+  compiled, not seen in a client). Vampires keep the fangs, pale skin and red irises of 27f006f672.
+- *Overruled by Ian 2026-12-13:* the sweep's recommended default was fangs and eyes as `Wearer` parts only, with the
+  beast forms deferred.
+- **Agent defaults that stand until seen:** the whole white skin is multiplied by the coat colour, teeth and mouth
+  included; the head fits at 7/8 scale. Outside the pack (no Werewolves) the native beast is still vanilla's wolf at
+  1.6x; a drawn model for it is art.
 
 ## Bestiary pages wait for their creatures (Ian, 2026-12-13, #3457, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
 
