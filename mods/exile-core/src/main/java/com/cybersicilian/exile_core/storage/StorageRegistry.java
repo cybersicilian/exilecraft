@@ -161,7 +161,7 @@ public final class StorageRegistry {
         for (String wood : Stream.concat(WOODS.stream(), PackWoodCrates.IDS.stream()).toList()) {
             BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD);
             if (!NETHER_WOODS.contains(wood)) props = props.ignitedByLava();
-            DeferredBlock<StorageBoxBlock> crate = BLOCKS.registerBlock(wood + "_crate", p -> new StorageBoxBlock(1, 6, false, p), props);
+            DeferredBlock<StorageBoxBlock> crate = BLOCKS.registerBlock(wood + "_crate", p -> new GradedBoxBlock(1, 6, p), props);   // its fittings show its grade (#3436)
             crates.put(wood, crate);
             items.put(wood, ITEMS.registerSimpleBlockItem(crate));
         }

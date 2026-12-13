@@ -25,9 +25,14 @@ handful of **single-block furnaces** remain (section 3).
 
 Every pack container is made at a bench, and the bench's station ladder already grades the work Rough, Plain, Fine,
 Superior or Masterwork (`ForgeQuality`, `workshop/Batch.grade`, `crafting/tier/StationTiers`; docs/crafting-stations.md).
-The grade now rides on the container's item (a data component, `exile_core:grade`) and on its block entity, kept by
+The grade now rides on the container's item (a data component, `exile_core:storage_grade`) and on its block entity, kept by
 `KeepsState` when it is broken and placed again. Containers made by hand without a ladder (basket, hide sack, crate at
-the stump) are Plain, or Rough when the maker's Construction is under the recipe's level.
+the stump) are Plain, or Rough when the maker's Construction is under the recipe's level. The levels are data:
+the chest and barrel recipes ask Construction 5 (`exile/recipe_skills/pack_storage.json`, written by
+`tools/gen_pack_chests.py`; soft, so below it a craft may also botch), and below a recipe's level the work is one grade
+rougher (`StorageGrade.made`). At a bench the joinery ladder (`exile/station_ladders/joinery.json`: workbench Plain,
+workroom Fine, engineering bench Superior, grand assembly Masterwork) sets the grade, one lower for each ten levels
+short of the tier.
 
 Each grade adds a **small size step and one trait**, cumulative:
 
@@ -51,7 +56,11 @@ storehouses, drawers (Act 3) and cells (Act 7), as before.
 that adds room also adds a trait you can see or use. That keeps the rule's spirit: a Masterwork chest is a chest you
 can carry full, not only a bigger one.
 
-The grade shows on the model (section 2) and in the tooltip, never as floating text.
+The grade shows on the model and in the tooltip, never as floating text. Chests and barrels show it in their
+fittings (section 2); the crate wears the same fittings over its own cube (`GradedBoxBlock.GRADE`, a multipart
+blockstate over `models/block/crate_fit_g*.json`): cordage lashing at Rough, bare at Plain, copper corners at Fine, iron
+corners and a band at Superior, brass corners and two bands at Masterwork. The basket, hide sack and bound chest show
+their grade only in the tooltip for now (#3441).
 
 ## 2. The pack's own chest and barrel
 

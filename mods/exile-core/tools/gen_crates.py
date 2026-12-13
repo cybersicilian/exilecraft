@@ -235,7 +235,9 @@ def draw_crate(cid: str, img) -> None:
 def write_files(c: dict) -> None:
     cid = c["id"] + "_crate"
     rid = "exile_core:" + cid
-    write_json(os.path.join(A, "blockstates", cid + ".json"), {"variants": {"": {"model": f"exile_core:block/{cid}"}}})
+    # its cube, and its grade's fittings over it (#3436; gen_pack_chests.py writes the crate_fit_g* models)
+    write_json(os.path.join(A, "blockstates", cid + ".json"), {"multipart": [{"apply": {"model": f"exile_core:block/{cid}"}}] + [
+        {"when": {"grade": str(g)}, "apply": {"model": f"exile_core:block/crate_fit_g{g}"}} for g in (0, 2, 3, 4)]})
     write_json(os.path.join(A, "models/item", cid + ".json"), {"parent": f"exile_core:block/{cid}"})
     write_json(os.path.join(D, "loot_table/blocks", cid + ".json"), {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": rid}],

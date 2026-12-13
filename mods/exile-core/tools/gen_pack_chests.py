@@ -14,10 +14,12 @@ textures), so no new wood textures are made; their fittings show the grade (Stor
     grade 4 Masterwork  brass fittings and hasp   (exile_core:block/works/brass)
 
 Writes, under mods/exile-core/src/main/resources: five chest body templates, the lid and item templates, five barrel
-templates; per wood the blockstates, body models (one per grade), the chest's lid (a moving part,
+templates, the crate's fittings per grade (models/block/crate_fit_g*.json, over each crate's cube in a multipart
+blockstate); per wood the blockstates, body models (one per grade), the chest's lid (a moving part,
 models/block/works/<wood>_chest_lid.json, drawn by part/client CoreWorks), item models, loot tables, recipes (behind the
 crate recipe's own neoforge conditions), lang names, and the tags exile_core:pack_chests / pack_barrels (block and
-item), c:chests/wooden, c:barrels/wooden, minecraft:mineable/axe. Idempotent.
+item), c:chests/wooden, c:barrels/wooden, minecraft:mineable/axe, and exile/recipe_skills/pack_storage.json (the
+chest and barrel recipes at Construction 5). Idempotent.
 """
 from __future__ import annotations
 
@@ -100,6 +102,25 @@ def barrel(grade: int) -> dict:
     return {"parent": "minecraft:block/block", "textures": {"particle": "#side"}, "elements": els}
 
 
+def crate_fit(grade: int) -> dict | None:
+    """The crate's fittings at a grade, drawn over its own cube model (a multipart blockstate); Plain has none."""
+    if not FIT[grade]:
+        return None
+    fit = "#fit"
+    lo, hi = -0.1, 16.1
+    if grade == 0:  # cordage lashed round twice
+        els = [ring(3, 4, lo, hi, fit), ring(12, 13, lo, hi, fit)]
+    else:  # metal corner posts, banded from Superior, two bands at Masterwork
+        els = [box((x, 0, z), (x + 1.6, 16, z + 1.6), fit, SIDES + ("up", "down"))
+               for x, z in ((lo, lo), (hi - 1.6, lo), (lo, hi - 1.6), (hi - 1.6, hi - 1.6))]
+        bands = {3: [(7.5, 8.5)], 4: [(4, 5), (11, 12)]}.get(grade, [])
+        els += [ring(a, b, lo, hi, fit) for a, b in bands]
+    for el in els:  # the hair proud of the cube stays inside the texture
+        for face in el["faces"].values():
+            face["uv"] = [min(16, max(0, v)) for v in face["uv"]]
+    return {"parent": "minecraft:block/block", "textures": {"particle": FIT[grade], "fit": FIT[grade]}, "elements": els}
+
+
 def crate_woods() -> list[str]:
     out = []
     for name in sorted(os.listdir(os.path.join(A, "blockstates"))):
@@ -121,14 +142,24 @@ def main() -> None:
     item["elements"] = item["elements"] + LID
     write(os.path.join(A, "models/block/pack_chest_item.json"), item)
 
+    for g in range(5):
+        fit = crate_fit(g)
+        if fit:
+            write(os.path.join(A, f"models/block/crate_fit_g{g}.json"), fit)
+
     woods = crate_woods()
     tags = {"chest": [], "barrel": []}
+    skilled = []  # recipes that ask Construction 5 (exile/recipe_skills/pack_storage.json): rougher below it
     new_lang = {}
     for w in woods:
         crate = json.load(open(os.path.join(A, f"models/block/{w}_crate.json")))
         side, top = crate["textures"]["side"], crate["textures"]["top"]
         recipe_path = os.path.join(D, NS, "recipe", f"{w}_crate.json")
         crate_recipe = json.load(open(recipe_path)) if os.path.exists(recipe_path) else None
+        # the crate's grade shows on it (#3436): its own cube, and the grade's fittings over it
+        parts = [{"apply": {"model": f"{NS}:block/{w}_crate"}}]
+        parts += [{"when": {"grade": str(g)}, "apply": {"model": f"{NS}:block/crate_fit_g{g}"}} for g in range(5) if FIT[g]]
+        write(os.path.join(A, f"blockstates/{w}_crate.json"), {"multipart": parts})
         for kind in ("chest", "barrel"):
             block = f"{w}_{kind}"
             tags[kind].append(f"{NS}:{block}")
@@ -166,6 +197,7 @@ def main() -> None:
                           "pattern": pattern, "key": {"P": planks, "I": {"tag": "c:ingots/copper"}},
                           "result": {"id": f"{NS}:{block}", "count": 1}})
                 write(os.path.join(D, NS, "recipe", f"{block}.json"), r)
+                skilled.append(f"{NS}:{block}")
             crate_name = lang.get(f"block.{NS}.{w}_crate")
             if crate_name:
                 new_lang[f"block.{NS}.{block}"] = re.sub(r"Crate$", kind.capitalize(), crate_name)
@@ -177,6 +209,13 @@ def main() -> None:
                   {"replace": False, "values": [f"#{NS}:pack_{kind}s"]})
             write(os.path.join(D, "c", f"tags/{reg}/{kind}s.json"),
                   {"replace": False, "values": [f"#c:{kind}s/wooden"]})
+
+    write(os.path.join(D, NS, "exile/recipe_skills/pack_storage.json"), {
+        "_note": "The pack's chest and barrel ask Construction 5 (Act 1, docs/plans/graded-storage-and-hearths.md): "
+                 "soft, so below it a craft may botch, and one that comes out is a grade rougher (StorageGrade.made, "
+                 "#3436). Their grade otherwise comes from the bench's ladder (exile/station_ladders/joinery.json). "
+                 "Written by mods/exile-core/tools/gen_pack_chests.py.",
+        "skill": "construction", "level": 5, "recipes": sorted(skilled)})
 
     axe_path = os.path.join(D, "minecraft/tags/block/mineable/axe.json")
     axe = json.load(open(axe_path))
