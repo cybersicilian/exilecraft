@@ -322,10 +322,10 @@ public final class TownShopGameTest {
         return copper;
     }
 
+    /** The jobless hawk from a basket now (#2280, {@link #theJoblessSellFromABasket}); a guard has a post, and no shop. */
     @GameTest(template = "empty")
-    public static void theJoblessAndGuardsKeepNoShop(GameTestHelper helper) {
-        if (!shop(helper, null).entity().getOffers().isEmpty()) helper.fail("The jobless keep no shop");
-        else if (!shop(helper, "guard").entity().getOffers().isEmpty()) helper.fail("Guards keep no shop");
+    public static void guardsKeepNoShop(GameTestHelper helper) {
+        if (!shop(helper, "guard").entity().getOffers().isEmpty()) helper.fail("Guards keep no shop");
         else helper.succeed();
     }
 
