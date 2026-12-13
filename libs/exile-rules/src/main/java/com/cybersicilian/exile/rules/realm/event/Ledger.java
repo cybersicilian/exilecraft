@@ -134,7 +134,10 @@ public final class Ledger {
             case Revolted r -> holding(r.rebel(), x -> x.withLiege(r.newLiege(), 0, r.rate()));
             case SworeFealty f -> holding(f.vassal(), x -> x.withLiege(Optional.of(f.liege()), f.opinion(), f.rate()));
             case PactMade p -> pacts.put(p.pact(), p.pact());
-            case PactBroken p -> pacts.remove(new Pact(p.breaker(), p.other(), p.kind(), 0, false));
+            // The key is the two houses and the kind; a tribute's must name a payer to be a pact at all.
+            case PactBroken p -> pacts.remove(p.kind() == Pact.Kind.TRIBUTE
+                    ? Pact.tribute(p.breaker(), p.other(), 0)
+                    : new Pact(p.breaker(), p.other(), p.kind(), 0, false));
             case WarDeclared w -> {
                 wars.put(w.war().id().v(), w.war());
                 bump(w.war().id().v());

@@ -16037,3 +16037,18 @@ blow, one breakable part that takes the verb away). Not compiled, not seen in pl
 - **It casts as one shared fake player**, "[Sentry]", so its kills and hits are nobody's.
 - Not compiled. `BasicSpellTurret.shootSpell(ServerLevel, BlockPos)` is from memory; the mixin is not required, so a
   wrong name leaves Ars' cast in place and the GameTest `aSentryFiresAHolyCard` fails.
+
+## Realm history tuning (#1562, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A reeve is raised with a family**: the founder, a spouse and a child aged one to eleven (`Succession.raise`, and
+  the Rust `succession::raise`). Over ten 300-year fixture histories house endings fell from 668 to 508, and houses
+  that end within thirty years of being raised from 153 to 2. Most of what still ends is a landless house dying out.
+- **A coined artifact name takes its second middle and tail only within nine letters**: Halesric and Galirion stay,
+  Halesricithast does not. This renames heirlooms in worlds made before it (names are coined from the seed when read).
+- **A settled grudge is told with its houses and its cause**: "House Ashholt laid down its grudge against House
+  Greymantle over a sacked town".
+- **Tried and taken out, a ruler's hand**: a duke keeping three baronies and a king five, granting the farthest of
+  the rest to a reeve each spring, left every seed with 2 to 18 realms and 20 or more living houses. But each new house
+  digs its crypt in a cave, so beasts ran out of dens and the bounty, gift and den tests lost their subjects. The floor
+  on surviving realms stays open until beasts' dens are settled with it.
+

@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.DeJure;
+import com.cybersicilian.exile.rules.realm.model.Grudge;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
 import com.cybersicilian.exile.rules.realm.model.Ids.*;
@@ -40,6 +41,7 @@ public final class Annals {
     private final Map<Integer, String> holdings = new HashMap<>();
     private final Map<Integer, String> lands = new HashMap<>();
     private final Map<Integer, War> wars = new HashMap<>();
+    private final Map<Integer, Grudge> grudges = new HashMap<>();
     private final Map<Integer, Integer> held = new HashMap<>();
     private final Map<Integer, LandId> siegedAt = new HashMap<>();
     private final Map<Integer, String> heirlooms = new HashMap<>();
@@ -73,6 +75,7 @@ public final class Annals {
                 + lands.get(dj.duchies().get(ds.get(0)).get(0).v())));
         if (genesis.turn() > 0) genesis.holdings().forEach(this::name);   // titles raised since, in their people's words
         genesis.wars().forEach(w -> wars.put(w.id().v(), w));
+        genesis.grudges().forEach(g -> grudges.put(g.id().v(), g));
         genesis.beasts().forEach(b -> beasts.put(b.id().v(), b.kind().replace('_', ' ')));
         genesis.artifacts().forEach(this::keep);
     }
@@ -295,7 +298,7 @@ public final class Annals {
             case GrudgeSworn g -> styled(g.grudge().holder()) + " swore a grudge ("
                     + g.grudge().tag().name().toLowerCase().replace('_', ' ') + ") against "
                     + styled(g.grudge().against());
-            case GrudgeSettled g -> "an old grudge was settled";
+            case GrudgeSettled g -> settled(grudges.get(g.grudge().v()));
             case PactMade p -> switch (p.pact().kind()) {
                 case TRADE -> styled(p.pact().a()) + " and " + styled(p.pact().b()) + " opened their roads to each other";
                 case TRIBUTE -> styled(p.pact().payer().get()) + " paid tribute to " + styled(p.pact().protector().get())
@@ -435,6 +438,19 @@ public final class Annals {
         profiles.put(m.artifact().v(), ArtifactProfile.of(updated));
     }
 
+    /** A grudge laid down, with its two houses and what it was over (#1562); one sworn before the telling began is unnamed. */
+    private String settled(Grudge g) {
+        if (g == null) return "an old grudge was settled";
+        return styled(g.holder()) + " laid down its grudge against " + styled(g.against()) + " over " + switch (g.tag()) {
+            case TAXED -> "a hard tithe";
+            case BLED_IN_WAR -> "the blood spilt in its wars";
+            case DISPUTED_HEIR -> "a disputed heir";
+            case SACKED -> "a sacked town";
+            case BETRAYED -> "a betrayal";
+            case KIN_SLAIN -> "slain kin";
+        };
+    }
+
     private void learn(RealmEvent e) {
         switch (e) {
             case PersonBorn b -> people.put(b.person().id().v(), b.person());
@@ -446,6 +462,7 @@ public final class Annals {
             case Usurped u -> name(u.title());
             case Elevated el -> el.created().ifPresent(this::name);
             case WarDeclared w -> wars.put(w.war().id().v(), w.war());
+            case GrudgeSworn g -> grudges.put(g.grudge().id().v(), g.grudge());
             case BeastWoke w -> beasts.put(w.beast().id().v(), w.beast().kind().replace('_', ' '));
             case EpithetEarned ep -> people.computeIfPresent(ep.person().v(), (k, p) -> p.withEpithet(ep.epithet()));
             case ArtifactMade a -> keepMade(a);
