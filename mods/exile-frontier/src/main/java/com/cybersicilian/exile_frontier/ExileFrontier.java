@@ -50,6 +50,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRegistry.register(modBus); // the Sapper Leviathan (#2999)
+        com.cybersicilian.exile_frontier.boss.archon.ArchonRegistry.register(modBus); // the Archon's Key (#3223)
         com.cybersicilian.exile_frontier.boss.foreman.ForemanRegistry.register(modBus); // the Crane Foreman (#3000)
         com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.register(modBus); // the Belfry's mirrors (#3101)
         com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.register(modBus); // the Iron Harrier (#3001)
@@ -113,6 +114,8 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.VerdigrisScrape.class); // scrape verdigris off the Wilds' patina boulders (#3395)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.RoadElitePatrols.class); // night elites on Via Romana (#3378)
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.foundry.ColdRoom.class); // the hatch, the Archon's wake, his room's stone (#3221)
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.archon.ArchonAttacks.class); // blocks placed in his room go back at the Count's zero (#3112)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.RegentCourt.class); // the Regent's Forge on the Nether's axis (#1594)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);
         NeoForge.EVENT_BUS.register(DescentDrop.class);

@@ -46,7 +46,7 @@ public final class CryoData extends SavedData {
         setDirty();
     }
 
-    List<Pod> pods() {
+    public List<Pod> pods() {
         return pods;
     }
 

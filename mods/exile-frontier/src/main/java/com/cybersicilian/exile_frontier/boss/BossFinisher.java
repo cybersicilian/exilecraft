@@ -182,6 +182,11 @@ public final class BossFinisher {
         return victim;
     }
 
+    /** Who it has marked or holds, for a boss whose verb frees them from somewhere else (the Archon's Count). */
+    public @Nullable ServerPlayer held() {
+        return state == State.MARK || state == State.HOLD ? victim : null;
+    }
+
     Vec3 gripAt() {
         return boss.position().add(gripOffset);
     }

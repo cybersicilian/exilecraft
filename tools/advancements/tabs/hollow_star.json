@@ -1067,7 +1067,7 @@
       ],
       "icon": "minecraft:recovery_compass",
       "title": "The Recurrence",
-      "description": "After the Archon, set a Starseed in a charger on the Stellar Cannon's crown. Every boss returns in order on the Kneeling Ring below; the third death ends the run and hands the Starseed back. Clear it to learn Recall.",
+      "description": "Turn the Archon's Key in a Wake Hall pod, then set a Starseed in a charger on the Stellar Cannon's crown. Every boss returns in order on the Kneeling Ring below, and the Archon last, in the Cold Room; the third death ends the run and hands the Starseed back. Clear it to learn Recall.",
       "criteria": [
         {
           "kind": "hint",

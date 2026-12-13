@@ -1,17 +1,23 @@
 package com.cybersicilian.exile_frontier.boss.archon;
 
+import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.archon.ArchonRig.Act;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.foundry.ColdRoom;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -40,12 +46,16 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * 30%; Iteration One takes the shell off), his wake as summon and omen, his death and flag, and his finisher (Counted
  * Out, {@link ArchonFinisher}), his limbs ({@link ArchonRig#LIMBS}: the left forearm and the Long Fork break, a shin
  * brought down at the knee keeps him on it). Slice 2 so far: the patterns and the put-back ({@link ArchonPatterns},
- * {@link ArchonPattern}), his own pattern in phase 2. Still to come (#3112): the pods and their vents, the attacks and
- * their scheduler, and Dissonant's Over Again; they call {@link #act}.
+ * {@link ArchonPattern}), his own pattern in phase 2, Hollow's retake and Counted Out's free; the Count's periods by
+ * phase (the lamps light over 60 ticks, then run down in 500, 420 and 360 ticks all told, the last five always a
+ * second apiece); his attacks, the pods' vents, the room's rules and Dissonant's Over Again ({@link ArchonAttacks}).
+ * In the Cold Room ({@link ColdRoom}) he knows its centre, lanes and pods ({@link #setRoom}); called anywhere else (an
+ * operator's summon) the spot he woke on stands for the plinth, and the vents run without pods. Still to come (#3112):
+ * the Seal Arc, the Spent Iterations and per-limb health in a pattern.
  */
 public class ArchonEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/archon";
-    static final float PHASE_2 = 0.65F, PHASE_3 = 0.30F;
+    static final float PHASE_2 = 0.65F, PHASE_3 = 0.30F, PHASE_4 = 0.12F;
     static final double SEAL = 28.0;
     /** How far round him the Count takes players: the room. */
     static final double ROOM = 32.0;
@@ -57,7 +67,16 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int countTick;
+    /** The lamps are lighting, one every {@link ArchonRig#LIGHT_STEP} ticks, before the Count runs down again. */
+    private boolean lighting;
     private final ArchonPatterns patterns = new ArchonPatterns(this);
+    private final ArchonAttacks attacks = new ArchonAttacks(this);
+    /** The Cold Room's centre (its floor block under the plinth), when he woke there. */
+    private @Nullable BlockPos room;
+    /** Where he woke, when not in the Cold Room: it stands for the plinth. */
+    private @Nullable Vec3 anchor;
+    /** Ticks nothing can hurt him: Iteration One. */
+    private int untouchable;
 
     public ArchonEntity(EntityType<? extends ArchonEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_12, SEAL);
@@ -101,6 +120,64 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         return entityData.get(SHELLED);
     }
 
+    /** He woke in the Cold Room whose centre block is {@code centre}: its lanes and pods are his. */
+    public void setRoom(BlockPos centre) {
+        room = centre;
+    }
+
+    @Nullable BlockPos room() {
+        return room;
+    }
+
+    /** The middle of his room, on its floor: the plinth, or where he woke. */
+    Vec3 centre() {
+        if (room != null) return new Vec3(room.getX() + 0.5, room.getY() + 1.0, room.getZ() + 0.5);
+        if (anchor == null) anchor = position();
+        return anchor;
+    }
+
+    /** Where he stands at home: in front of his casing. */
+    Vec3 threshold() {
+        return room != null ? ColdRoom.threshold(room) : centre();
+    }
+
+    ArchonAttacks attacks() {
+        return attacks;
+    }
+
+    /** Whether he still has the limb a clip is made with ({@link ArchonRig#LIMBS}). */
+    boolean can(Act act) {
+        return ArchonRig.LIMBS.can(parts(), act.clip);
+    }
+
+    /** Turns him to face a spot at once, body and head, and gives the yaw: a blow is aimed from it. */
+    float face(Vec3 at) {
+        float yaw = (float) (Mth.atan2(at.z - getZ(), at.x - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        yRotO = yaw;
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+        return yaw;
+    }
+
+    /** A fair blow of his ({@link #windup}), for his attacks. */
+    void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        windup(ticks, mark, land);
+    }
+
+    /** Ticks to the Count's zero once the Take has been made (100 at most), or -1 before the Take. */
+    int toZero() {
+        int lit = count();
+        return lighting || lit > ArchonRig.TAKE_AT || lit <= 0 ? -1 : lit * ArchonRig.COUNT_STEP - countTick;
+    }
+
+    /** The Count starts over: the lamps go dark and light again. */
+    void resetCount() {
+        entityData.set(COUNT, 0);
+        countTick = 0;
+        lighting = true;
+    }
+
     /** Plays one of his clips everywhere: on every client by its event, and on his hitboxes here. */
     void act(Act act) {
         level().broadcastEntityEvent(this, act.event);
@@ -111,29 +188,68 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (untouchable > 0) untouchable--;
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= PHASE_2) setPhase(2);
         else if (phase() < 3 && share <= PHASE_3) setPhase(3);
-        count(level);
+        else if (phase() == 3 && share <= PHASE_4 && Resonance.dissonant(level.getServer())) setPhase(4);
+        if (!attacks.atHome()) count(level); // the Count rests while he is home
         patterns.tick(level);
+        attacks.tick(level);
     }
 
-    /** The players in his room (within the seal's reach), who the Count takes. */
+    /**
+     * The players in his room, who the Count takes: anywhere inside the Cold Room, or within the seal's reach of him
+     * when he was called somewhere else.
+     */
     java.util.List<Player> players() {
-        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(ROOM, 12.0, ROOM),
-                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+        if (room == null) {
+            return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(ROOM, 12.0, ROOM),
+                    p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+        }
+        Vec3 c = centre();
+        double reach = ColdRoom.R + 0.5;
+        return level().getEntitiesOfClass(Player.class,
+                new AABB(c.x - reach, c.y - 1.0, c.z - reach, c.x + reach, c.y + ColdRoom.DOME_H + 2.0, c.z + reach),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative()
+                        && (p.getX() - c.x) * (p.getX() - c.x) + (p.getZ() - c.z) * (p.getZ() - c.z) <= reach * reach);
     }
 
     ArchonPatterns patterns() {
         return patterns;
     }
 
-    /** The Count: one lamp out a second; the Take at five lays the patterns ({@link ArchonPatterns}), zero puts back. */
+    /**
+     * Ticks between two lamps going out. From the Take on it is always a second, so the put-back comes 100 ticks after
+     * it; before the Take the lamps run slower in the early phases, for a Count of 500, 420 and 360 ticks with its
+     * lighting.
+     */
+    private int countStep() {
+        if (count() <= ArchonRig.TAKE_AT) return ArchonRig.COUNT_STEP;
+        return switch (Math.min(3, phase())) {
+            case 1 -> 34;
+            case 2 -> 26;
+            default -> ArchonRig.COUNT_STEP;
+        };
+    }
+
+    /**
+     * The Count: the lamps light, then go out one by one; the Take at five lays the patterns ({@link ArchonPatterns}),
+     * zero puts back, and the room's rules run at zero ({@link ArchonAttacks#zero}).
+     */
     private void count(ServerLevel level) {
-        if (++countTick < ArchonRig.COUNT_STEP) return;
+        if (lighting) {
+            if (++countTick < ArchonRig.LIGHT_STEP) return;
+            countTick = 0;
+            int lit = Math.min(ArchonRig.LAMPS, count() + 1);
+            entityData.set(COUNT, lit);
+            BossSound.play(level, position(), ArchonRig.S_COUNT_LIGHT, 1.5F, 0.8F + 0.05F * lit);
+            if (lit >= ArchonRig.LAMPS) lighting = false;
+            return;
+        }
+        if (++countTick < countStep()) return;
         countTick = 0;
-        int lit = count() - 1;
-        if (lit < 0) lit = ArchonRig.LAMPS;
+        int lit = Math.max(0, count() - 1);
         entityData.set(COUNT, lit);
         BossSound.play(level, position(), ArchonRig.S_RELAY, 2.0F, 0.8F + 0.04F * lit);
         if (lit == ArchonRig.TAKE_AT) {
@@ -141,16 +257,55 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
             BossSound.play(level, position(), ArchonRig.S_TAKE, 3.0F, 1.0F);
             patterns.take(level, phase() == 2); // phase 2: his own pattern too
         } else if (lit == 0) {
+            freeCountedOut();
             act(Act.PUT_BACK);
             BossSound.play(level, position(), ArchonRig.S_PUT_BACK, 3.0F, 1.0F);
             patterns.putBack(level);
+            attacks.zero(level);
+            lighting = true;
         }
+    }
+
+    /**
+     * Counted Out's free (docs/bosses/finishers.md, row 22): someone standing on the held player's own mark when the
+     * Count ends frees them, and the Count puts them back there instead.
+     */
+    private void freeCountedOut() {
+        ServerPlayer held = finisher().held();
+        Vec3 mark = held == null ? null : patterns.markOf(held.getUUID());
+        if (mark == null) return;
+        for (Player p : players()) {
+            if (p != held && p.position().distanceToSqr(mark) <= 1.5 * 1.5) {
+                finisher().free();
+                return;
+            }
+        }
+    }
+
+    /** Nothing lands on him through Iteration One. */
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (untouchable > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        return super.hurt(source, amount);
     }
 
     /** Phase 3, Iteration One: he falls, the cradle takes him in, and he steps out without the shell. */
     @Override
     protected void phaseBeat(int from, int to) {
-        if (to != 3 || !(level() instanceof ServerLevel)) return;
+        if (!(level() instanceof ServerLevel level)) return;
+        if (to == 4) {
+            // Dissonant's Over Again: the casing's lamps run backward once.
+            act(Act.OVER_AGAIN);
+            windup(40, () -> {});
+            return;
+        }
+        if (to != 3) return;
+        // Every pattern shatters without putting anyone back and all hazards end: the group's breather.
+        patterns.clear();
+        attacks.breather(level, ArchonRig.ITERATION_TICKS);
+        untouchable = ArchonRig.ITERATION_TICKS;
+        var speed = getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed != null) speed.setBaseValue(0.30); // out of the shell he is quicker
         act(Act.ITERATION_ONE);
         windup(ArchonRig.ITERATION_TICKS, () -> {
             entityData.set(SHELLED, false);
@@ -170,6 +325,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void onReveal(int ticks) {
         act(Act.WAKE);
+        resetCount(); // the fifteen lamps light one by one once he has stepped out
         if (level() instanceof ServerLevel level) BossSound.play(level, position(), ArchonRig.S_WAKE, 3.0F, 1.0F);
         if (ticks < ArchonRig.WAKE_TICKS) windup(ArchonRig.WAKE_TICKS, () -> {});
     }
@@ -191,6 +347,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         patterns.clear();
         if (level() instanceof ServerLevel server) {
+            attacks.clear(server);
             BossSound.play(server, position(), ArchonRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -219,6 +376,8 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         tag.putInt("Count", count());
         tag.putBoolean("Shelled", shelled());
+        tag.putBoolean("Lighting", lighting);
+        if (room != null) tag.putLong("Room", room.asLong());
     }
 
     @Override
@@ -226,6 +385,8 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Count")) entityData.set(COUNT, tag.getInt("Count"));
         if (tag.contains("Shelled")) entityData.set(SHELLED, tag.getBoolean("Shelled"));
+        lighting = tag.getBoolean("Lighting");
+        room = tag.contains("Room") ? BlockPos.of(tag.getLong("Room")) : null;
     }
 
     @Override

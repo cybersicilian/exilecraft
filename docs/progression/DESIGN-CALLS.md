@@ -14180,3 +14180,20 @@ The last open bullet of #667 (rule 11: burlap and Farmer's Delight canvas are on
 5. **A `lead` event takes a `Hook.Kind`**; an unknown one is a compile error.
 6. **The IR codec lives in `rules/skald`**, outside `story`, so retiring the Java story rules (#3182) does not take
    it. It keeps `parts` in path order, not file order (the content hash sorts keys anyway).
+
+## The Afterlight chain: the Cold Room, the Archon's Key and the Recurrence (#3221, #3223, #3224, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Cold Room's numbers** are the built ones, not the plan's, which did not meet: the hatch is three cells long
+  (x -1..1, z -5..-7), the stair drops 28 going north to a door at z -34, and the room's centre is at z -55, 28 under
+  the hall's floor (`foundry/ColdRoom`, docs/bosses/22-archon.md § Build plan).
+- **Archon's stone is a rule, not a new block.** The room is plain Foundry stone, and breaking any of it is refused
+  until `boss/archon` (the stair's shell until the hatch opens). No new block, texture or conversion pass.
+- **The Key and the Starseed both stand.** The plan had the Key start the Recurrence at a pod; #1114 since gave that to
+  the Starseed at the Stellar Cannon. Now the Key, used on a Wake Hall pod, sets the pods to the Recurrence and is
+  spent, and the Cannon's chargers refuse a Starseed until the pods are set. One key a world, so it is a step, not a
+  cost. To overrule: pass `hasFlag(ArchonEntity.FLAG)` to `Recurrence.seedRefusal` again.
+- **The Archon is the Recurrence's last rung, in his own room.** The group wakes in the Cold Room's wall pods (no
+  Iteration added) and the reward, or the Starseed handed back, drops there. An operator's run in a world where he has
+  not fallen leaves the rung out.
+- **A pattern's put-back keeps position and health both ways** (the plan's default a), and his blows weigh a quarter
+  of an on-band player's health per `ATTACK_DAMAGE`, as the other late bosses' do.

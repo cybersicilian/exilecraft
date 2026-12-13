@@ -106,6 +106,24 @@ public class CryopodBlockEntity extends BlockEntity {
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
+    /**
+     * Runs the wake cycle with nobody inside (the Cold Room's pods, docs/bosses/22-archon.md): shut, hiss, frost,
+     * unseal, the door swings open. The panel reads {@code name} and {@code iteration}.
+     */
+    void cycleEmpty(String name, int iteration) {
+        this.sleeper = null;
+        this.sleeperName = name;
+        this.iteration = iteration;
+        this.hearts = 0;
+        this.lastDeath = com.cybersicilian.exile_core.bestiary.LastIteration.EMPTY;
+        this.cycle = 0;
+        if (level != null) {
+            CryopodBlock.setOpen(level, worldPosition, false);
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+        setChanged();
+    }
+
     /** A Heart Container was fitted here: the panel shows this sleeper, their Iteration and their hearts. */
     void fitted(ServerPlayer player) {
         this.sleeper = player.getUUID();
