@@ -1,0 +1,47 @@
+package com.cybersicilian.exile_wilderness.world.wayworks;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.world.level.levelgen.DensityFunction;
+
+/** A two-dimensional terrain offset. Visitors still reach all the pack fields below it. */
+record WayworksOffset(DensityFunction argument, WayworksTerrain terrain) implements DensityFunction {
+    static final MapCodec<WayworksOffset> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
+            DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(WayworksOffset::argument),
+            Codec.LONG.fieldOf("seed").forGetter(o -> o.terrain.seed()),
+            Codec.INT.fieldOf("shore").forGetter(o -> o.terrain.shore())
+    ).apply(i, (argument, seed, shore) -> new WayworksOffset(argument, new WayworksTerrain(seed, shore))));
+    private static final KeyDispatchDataCodec<WayworksOffset> CODEC = KeyDispatchDataCodec.of(DATA);
+
+    @Override
+    public double compute(FunctionContext ctx) {
+        return terrain.offset(ctx.blockX(), ctx.blockZ(), argument.compute(ctx));
+    }
+
+    @Override
+    public void fillArray(double[] array, ContextProvider provider) {
+        provider.fillAllDirectly(array, this);
+    }
+
+    @Override
+    public DensityFunction mapAll(Visitor visitor) {
+        return visitor.apply(new WayworksOffset(argument.mapAll(visitor), terrain));
+    }
+
+    @Override
+    public double minValue() {
+        return argument.minValue() - 20.0 / 128;
+    }
+
+    @Override
+    public double maxValue() {
+        return argument.maxValue() + 12.0 / 128;
+    }
+
+    @Override
+    public KeyDispatchDataCodec<WayworksOffset> codec() {
+        return CODEC;
+    }
+}

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.mixin.RandomStateAccessor;
 import com.cybersicilian.exile_wilderness.world.noise.NoiseRewiring;
+import com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.UnaryOperator;
@@ -42,7 +43,7 @@ public final class SkyWiring {
 
     /**
      * The wraps for the overworld's wiring: the offset lifted, the top fade off. Marks the overworld wired, so
-     * {@link #installOverworld} doesn't wire it again. Empty when the Welkin is off.
+     * {@link #installOverworld} doesn't wire it again. Wayworks relief runs before uplift, even with the Welkin off.
      */
     public static Map<ResourceKey<DensityFunction>, UnaryOperator<DensityFunction>> overworldWraps(ServerLevel level) {
         if (level.dimension() != Level.OVERWORLD) {
@@ -52,22 +53,32 @@ public final class SkyWiring {
         config = cfg;
         wired = true;
         Map<ResourceKey<DensityFunction>, UnaryOperator<DensityFunction>> wraps = new LinkedHashMap<>();
-        if (!cfg.on()) {
+        var generator = level.getChunkSource().getGenerator();
+        if (!cfg.on() && !(generator instanceof WayworksGenerator)) {
             return wraps;
         }
         Registry<DensityFunction> functions = level.registryAccess().registryOrThrow(Registries.DENSITY_FUNCTION);
-        ResourceKey<DensityFunction> offset = NoiseRewiring.firstPresent(functions, cfg.offset());
+        var targets = generator instanceof WayworksGenerator && cfg.offset().isEmpty()
+                ? SkyConfig.DEFAULT.offset() : cfg.offset();
+        ResourceKey<DensityFunction> offset = NoiseRewiring.firstPresent(functions, targets);
         if (offset != null) {
+            UnaryOperator<DensityFunction> relief = generator instanceof WayworksGenerator wayworks
+                    ? wayworks.relief(level.getSeed()) : UnaryOperator.identity();
             wraps.put(offset, inner -> {
-                natural = inner;
-                Uplift up = new Uplift(inner, cfg.uplift());
+                DensityFunction ground = relief.apply(inner);
+                if (!cfg.on()) return ground;
+                natural = ground;
+                Uplift up = new Uplift(ground, cfg.uplift());
                 lifted = up;
                 return up;
             });
+        } else if (generator instanceof WayworksGenerator) {
+            ExileWilderness.LOGGER.error("No terrain offset found in {}. Wayworks relief and Welkin uplift are unavailable.", targets);
         } else {
             ExileWilderness.LOGGER.error("The Welkin: none of {} is a density function here, so no mountain reaches the "
                     + "clouds (the Welkin is an empty sea of cloud).", cfg.offset());
         }
+        if (!cfg.on()) return wraps;
         ResourceKey<DensityFunction> ceiling = NoiseRewiring.firstPresent(functions, cfg.ceiling());
         if (ceiling != null) {
             wraps.put(ceiling, inner -> DensityFunctions.constant(1.0));

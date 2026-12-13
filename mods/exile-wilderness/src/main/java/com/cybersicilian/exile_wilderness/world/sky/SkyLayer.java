@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.sky;
 
+import com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
@@ -16,6 +17,7 @@ public final class SkyLayer {
     public static void register(IEventBus modBus) {
         Uplift.register(modBus);
         WelkinGenerator.register(modBus);
+        WayworksGenerator.register(modBus);
         // After RingInstaller, whose Boundary Seas pass wires the lift in with the coast when the sea is on.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, SkyLayer::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(SkyCrossing::onPlayerTick);
