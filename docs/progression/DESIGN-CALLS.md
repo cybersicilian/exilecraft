@@ -14375,3 +14375,18 @@ Ian kept Lineage on 2026-11-30; the numbers and the way it is woken are defaults
 - **Fading in turn:** the first keeper's echo lands half a blow, each later one three quarters of the one before,
   never under a fifth, then the round starts again.
 - A Lineage tool can still take a Starforge transfer, and a transferred tool can still be woken.
+
+## Boss passives, the second cut (#2717, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/wreck-and-passives.md § The roster, not compiled. Choices made in the build:
+
+- **The Ooze's gel slows, and only that.** Slowness I while you stand on a slick cell, gone a second after you step
+  off; the trail is as wide as the Regent and dries in 100 ticks. It hurts nobody and changes no block.
+- **The Matriarch's clusters are hers.** Small amethyst buds laid through her wreck, so a wipe takes them away; 16 a
+  fight at most, one try every 100 ticks, never within two blocks of a peg or the knot. A bud drops nothing by hand.
+- **A campfire the Orrery blows out stays out.** It holds a block entity, which the wreck never notes, so it is not
+  relit on a wipe. A flint relights it.
+- **The Thrummother stays put at rest.** The row says the drones patch the comb, so the hive's chore shows at four
+  posts in turn and she doesn't walk a round. The Foundry Keeper does walk one, bench to basin.
+- **Vohr's applause is look and sound only**: gilt and her own clap along the tiers, on a reap that takes someone.
+- To overrule: `GelTrail.LASTS`; `PassiveRows.CLUSTERS`, `CLUSTER_EVERY`, `GUST_REACH`, `SEATS_FROM`, `SEATS_TO`.

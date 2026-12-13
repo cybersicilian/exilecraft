@@ -604,8 +604,17 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     }
 
     /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    /** The hive's round at rest (#2717): four posts on the comb, {@value #ROUND} blocks out from the dial's centre. */
+    private static final int ROUND = 5;
+
+    private List<BlockPos> combPosts() {
+        BlockPos c = arena.centre();
+        if (c.equals(BlockPos.ZERO)) return List.of();
+        return List.of(c.offset(ROUND, 0, 0), c.offset(0, 0, ROUND), c.offset(-ROUND, 0, 0), c.offset(0, 0, -ROUND));
+    }
+
     @Override
     protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
-        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.thrummother(this);
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.thrummother(this, this::combPosts);
     }
 }

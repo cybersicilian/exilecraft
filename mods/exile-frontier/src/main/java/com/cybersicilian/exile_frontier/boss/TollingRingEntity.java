@@ -642,6 +642,6 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
     @Override
     protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
-        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.tollingRing(this);
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.tollingRing(this, notes::struck);
     }
 }
