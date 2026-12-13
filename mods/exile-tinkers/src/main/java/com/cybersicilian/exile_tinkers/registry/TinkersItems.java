@@ -100,6 +100,35 @@ public final class TinkersItems {
     public static final DeferredItem<Item> ECHO_GLASS = ITEMS.registerSimpleItem("echo_glass");
 
     /**
+     * The Echo Cores (Act 11; docs/bosses/21-echoes.md § Drops; Ian, 2026-12-13, #3454: "add an Echo Core"): one from
+     * each Echo, the Remembered Fall, the Broken Chord and the First Voice, on its first kill in a world. The Starforge
+     * takes all three: a vise with the Archon's plate lifts nothing until one of each is set in it.
+     */
+    public static final DeferredItem<Item> ECHO_CORE_FALL = ITEMS.registerSimpleItem("echo_core_fall",
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    public static final DeferredItem<Item> ECHO_CORE_CHORD = ITEMS.registerSimpleItem("echo_core_chord",
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    public static final DeferredItem<Item> ECHO_CORE_VOICE = ITEMS.registerSimpleItem("echo_core_voice",
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    /** How many Echo Cores there are, and so how many the Starforge takes. */
+    public static final int ECHO_CORES = 3;
+
+    /** Echo Core {@code i} (0 the Fall, 1 the Chord, 2 the Voice). */
+    public static Item echoCore(int i) {
+        return switch (i) {
+            case 0 -> ECHO_CORE_FALL.get();
+            case 1 -> ECHO_CORE_CHORD.get();
+            default -> ECHO_CORE_VOICE.get();
+        };
+    }
+
+    /** Which Echo Core {@code stack} is (0 to 2), or -1. */
+    public static int echoCoreOf(net.minecraft.world.item.ItemStack stack) {
+        for (int i = 0; i < ECHO_CORES; i++) if (stack.is(echoCore(i))) return i;
+        return -1;
+    }
+
+    /**
      * Fused Draconic modifier matrices (#3245): fused at Wyvern (Act 8), Draconic (Act 9) and Chaotic (Act 10)
      * fusion injectors to apply Shielded, Undying and Linked onto Tinkers gear.
      */
@@ -125,6 +154,9 @@ public final class TinkersItems {
                 out.accept(STARSTEEL_NUGGET.get());
                 out.accept(STARFORGE_PLATE.get());
                 out.accept(ECHO_GLASS.get());
+                out.accept(ECHO_CORE_FALL.get());
+                out.accept(ECHO_CORE_CHORD.get());
+                out.accept(ECHO_CORE_VOICE.get());
                 out.accept(WYVERN_SHIELD_MATRIX.get());
                 out.accept(DRACONIC_SHIELD_MATRIX.get());
                 out.accept(CHAOTIC_SHIELD_MATRIX.get());

@@ -15572,8 +15572,9 @@ never in a slice. None of them is in the issue's lines.
   there to its Echo's shard 200 blocks out (west, north, east), and sneaking at a shard's well carries a player
   back. The chart is spent when the Echo rises; an Echo left alive rests at its well, so nothing is returned.
 - **The Star Tomb's chart page** is a written book in the chamber's chest (lore; it opens nothing).
-- **The Echoes drop Echo glass (3, then 2)**, the Starforge's fuel, which is the Afterlight's material; no Echo
-  Core, since the Archon's plate makes the Starforge. Their three Dissonant crystals are Afterimage, Close Order
+- **Overruled in part by Ian, 2026-12-13 (#3485): there is an Echo Core; see "Ian's overrules of 2026-12-13:
+  bosses and their drops". Echo glass stays.** The default was: the Echoes drop Echo glass (3, then 2), the
+  Starforge's fuel, which is the Afterlight's material; no Echo Core, since the Archon's plate makes the Starforge. Their three Dissonant crystals are Afterimage, Close Order
   and Thrown Voice. Their trophy tables were keyed to loot tables that did not exist (`entities/echo_fall`); they
   now key to the entities' own (`remembered_fall`, `broken_chord`, `first_voice`).
 - **A set Echo is one large fixed star,** drawn by the mod in the Dark Realm and in the overworld's night; shader
@@ -16321,6 +16322,13 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   stands inside the court's walls, with vanilla's own charge-up and blast, and the fight starts again from phase
   one; a second empty spell changes nothing; it never despawns while resting (it is persistent, as any Wither).
   It still stays out of `#exile_core:boss_fights` (#2078's respawn waits), which is unchanged.
+- **There is an Echo Core** (#3454), as the Echoes' plan drew it: one from each Echo on its first kill in a world,
+  25% after, and the Starforge takes all three. Agent defaults inside the answer: they are three items, one per
+  Echo (`exile_tinkers:echo_core_fall`, `echo_core_chord`, `echo_core_voice`), so "one from each" cannot be met by
+  farming one Echo; they are set into the vise after the Archon's Starforge Plate, and the Starforge does nothing
+  (no transfer, no Lineage) until all three are in (`ViseBlockEntity.lit`); a Starforge short of a core shows the
+  one it wants. Echo glass stays the fuel. The plate still drops one a fighter, so a second Starforge costs a
+  second set of cores, which is the plan's "25% (a second Starforge)". Sprites are Echo Glass's until drawn.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 

@@ -424,7 +424,7 @@ Exile Core's Adrenaline (its burst dodge through attacks) is on in Dissonant and
 
 | Drop | First kill (per Echo, per world) | Repeat kill |
 | --- | --- | --- |
-| **Echo Core** | One. The Starforge (top Tinkers tier) takes all three, one from each Echo | 25% (a second Starforge) |
+| **Echo Core** (built: Ian, 2026-12-13, #3485; `exile_tinkers:echo_core_fall`, `_chord`, `_voice`) | One. The Starforge (top Tinkers tier) takes all three, one from each Echo: a vise with the Archon's plate lifts nothing until each is set in it | 25% (a second Starforge) |
 | **Echo glass** (see Open questions) | 3, the Starforge's fuel: one transfer costs one | 2 |
 | **Echo focus** (trophy, Magic): your echo casts the same spell again a beat later | To each Magic-main player present, by the trophy rule | 10% |
 | Apotheosis gems | One ancient gem, plus one random gem at item level 100 | One random gem at item level 100 |
@@ -505,8 +505,14 @@ the sound off.
     well for 40 ticks carries a player back to the Landing. The Star Tomb's chamber chest holds a Starwatch chart
     page (a written book of two pages).
   - **Drops** (`loot_table/entities/remembered_fall.json`, `broken_chord.json`, `first_voice.json`): Echo glass 3
-    then 2, two gems then one, 15 then 8 diamond beads, and in Dissonant that Echo's crystal (one, then 25%). No Echo
-    Core: the Archon's plate makes the Starforge. Exile Tinkers' trophy tables now key to these tables.
+    then 2, two gems then one, 15 then 8 diamond beads, and in Dissonant that Echo's crystal (one, then 25%). Exile
+    Tinkers' trophy tables now key to these tables.
+  - **The Echo Cores** (Ian, 2026-12-13, #3485: "add an Echo Core"; this overrules the first build's "no Echo
+    Core"): each Echo drops its own core on its first kill in a world and at 25% after (`echo_core_first`,
+    `echo_core_repeat`). They are Exile Tinkers items beside Echo Glass. The Archon's plate still makes a vise the
+    Starforge, but it is dark until one core from each Echo is set in it (`ViseBlockEntity.setCore`, `lit`): a
+    trophy part or an Echo Glass offered before then shows the core it still wants. A core is spent into the vise,
+    a second of the same Echo is refused, and breaking the vise gives plate and cores back.
   - **The three Dissonant modifiers** (Exile Tinkers, a chestplate's crystal each): `AfterimageModifier`,
     `CloseOrderModifier`, `ThrownVoiceModifier`, as the Resonance modes above describe them.
   - **The sky star**: each Echo's fall syncs a mask (`HollowNet.EchoStars`) and every client draws one large fixed
