@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/stone_bricks",
-    "stone": "minecraft:block/stone_bricks",
-    "base": "minecraft:block/cobblestone"
+    "particle": "exile_legends:block/headstone_stone",
+    "stone": "exile_legends:block/headstone_stone",
+    "base": "exile_legends:block/headstone_base"
   },
   "elements": [
     {
