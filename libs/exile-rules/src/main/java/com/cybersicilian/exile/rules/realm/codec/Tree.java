@@ -16,8 +16,8 @@ import java.util.*;
  * carry). Optional is a value or null; enums are names; maps are lists of [key, value] pairs; a record that
  * implements a sealed interface carries an {@code "@type"} with its simple name. Decoding is driven by the declared
  * generic types, so it needs no schema of its own; a generic record ({@code Pick<Want>}) takes its components' types
- * from the declared arguments. A component marked {@link Sparse} is left out while it is an empty list and reads as
- * empty when absent, so records that gained it still read and write as they did before.
+ * from the declared arguments. A component marked {@link Sparse} is left out while it is an empty list (or an empty
+ * {@code Optional}) and reads as empty when absent, so records that gained it still read and write as they did before.
  */
 public final class Tree {
     static final String TYPE = "@type";
@@ -25,7 +25,10 @@ public final class Tree {
     private Tree() {
     }
 
-    /** A list component written only when it holds something (players' companies and seats: most records have none). */
+    /**
+     * A list or {@code Optional} component written only when it holds something (players' companies and seats, a
+     * pact's payer: most records have none).
+     */
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.RECORD_COMPONENT)
     public @interface Sparse {
@@ -52,7 +55,8 @@ public final class Tree {
             try {
                 for (RecordComponent rc : o.getClass().getRecordComponents()) {
                     Object v = rc.getAccessor().invoke(o);
-                    if (rc.isAnnotationPresent(Sparse.class) && v instanceof Collection<?> c && c.isEmpty()) continue;
+                    if (rc.isAnnotationPresent(Sparse.class) && (v instanceof Collection<?> c && c.isEmpty()
+                            || v instanceof Optional<?> opt && opt.isEmpty())) continue;
                     out.put(rc.getName(), encode(v));
                 }
             } catch (ReflectiveOperationException ex) {
@@ -121,7 +125,8 @@ public final class Tree {
             Type t = rc[i].getGenericType();
             if (t instanceof TypeVariable<?> tv && bind.containsKey(tv.getName())) t = bind.get(tv.getName());
             Object v = m.get(rc[i].getName());
-            args[i] = v == null && rc[i].isAnnotationPresent(Sparse.class) ? List.of() : decode(v, t);
+            args[i] = v == null && rc[i].isAnnotationPresent(Sparse.class) && rc[i].getType() != Optional.class
+                    ? List.of() : decode(v, t);
         }
         try {
             Constructor<?> ctor = c.getDeclaredConstructor(types);

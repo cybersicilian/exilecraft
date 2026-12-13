@@ -14302,3 +14302,25 @@ Built unbuilt (not compiled): `exile_commons` `law/Forgery`, numbers in `rules/c
   within 2 blocks instead of dropping. Every dye has other sources, so a winter without flower dye leaves no hole.
 - **In the deep tropics a flower holds one stage all year** (the local month never moves there): summer flowers
   bloom, spring bulbs stand in seed.
+
+## The realms' diplomacy: trade pacts, tribute and gifts (#1916, #1917, #1918, 2026-12-13; agent defaults, Ian may overrule)
+
+Built under Ian's "Ship diplomacy only" (2026-12-11). Not compiled in Java; the Rust twin is tested.
+
+- **No new event and no new tuning field.** A trade pact, a tribute and the goodwill of a gift are each a `Pact`
+  (`TRADE`, `TRIBUTE` with its payer, `GOODWILL`), made and broken by the events there already; tribute and a realm's
+  own gift move coin as a `TitheMoved`. The numbers are constants in `calc/Diplomacy`, so old saves and configs read
+  as before. Option not taken: `TributePaid` and `GiftGiven` events with their own Annals lines.
+- **Trade pact:** standing 40 between bordering realms at peace, ten years, no toll and +10 standing; broken off by
+  the stronger under 10, with no grudge. A player house is bound only by its own `TREAT` order, taken at 20.
+- **A war shuts roads on both sides' allies.** Declaring breaks every trade pact between one side (leader, allies,
+  those who join) and the other's leader, and `TradeLaw` shuts those roads (`ALLY_AT_WAR`) while the war lasts.
+- **Tribute is between peoples.** Three times the power, different culture (one people's baronies swear fealty
+  instead), asked 1 season in 20; a tenth of the seat's seasonal income, twenty years; the protector defends as an
+  ally and neither wars on the other. Refusing or stopping gives the stronger a `TRIBUTE` claim (strength 1, forgotten
+  like a lost title's). A player house is never asked: that is phase 8 (#1919), frozen.
+- **Gifts:** noticed at a tenth of the receiving seat's seasonal income, summed over the season; +10 standing for two
+  years. A player's gift is ten topaz from their purse at the Council Map Folio, as often as they like. Only coin for
+  now; goods at their worth and the envoy who carries a gift on the road are what is left of #1918.
+- **Townsfolk wants (#1899):** a room given to a townsperson does not credit the giver's regard, because a room's
+  owner is the townsperson who sleeps there, not the player who built it; only a gift in hand names its giver.

@@ -272,7 +272,7 @@ pub fn world(lands: &Arc<Vec<Land>>, s: &RealmState, c: &TurnConfig) -> WorldVie
     });
     let towns = towns.collect();
     let (ties, fought, shocks, orders) = (vec![], vec![], vec![], vec![]);
-    let mut w = WorldView { lands: lands.clone(), towns, ties, fought, shocks, orders, companies: vec![] };
+    let mut w = WorldView { lands: lands.clone(), towns, ties, fought, shocks, orders, companies: vec![], deeds: vec![], gifts: vec![] };
     w.ties = towns::ties(&[], &w, s, c, &geo, -1);
     w
 }
