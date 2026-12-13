@@ -15898,6 +15898,24 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   plinth's rod on a later visit, one or two blocks over the block the hall was built round.
 - Not compiled; GameTests written, not run.
 
+### The Hundredcar's gaps (#3459, same day; not compiled)
+
+- **The crown is a wall block with six petal states.** The head stamps the crown it drops with which petals were
+  whole (the item's block-state component), the block shows them, and its loot table copies them back. Chosen over a
+  block entity: six booleans fit a block state, and a state needs no renderer. Stand-in cuboids until it is drawn.
+- **The ruby lens crafts 1:1 into `exile_core:ruby_rod`**, by hand. The plan calls it "a laser emitter's gain rod
+  without the lapidary wheel", so it is the same rod, and no second laser recipe is needed. Once per first kill, so
+  it skips one cutting, not the wheel.
+- **The Sounding Charge is five wide** (twelve steel, two gunpowder, a fluix crystal; `exile_core:shaped`), which puts
+  it on the engineering bench, and Engineering 46 by a `recipe_skills` rule (soft). Chosen over a stage lock: the
+  bench ring is how Act 5 to 7 crafts are gated everywhere else.
+- **A saved fight keeps its pieces, not its pins.** The head saves each piece's cars, state, clock, head point and
+  heading; on load the train is rebuilt as straight lengths behind each head and bends form again as it runs. Broken
+  pins part-way through are forgotten (a pin is a few hits). Chosen over saving every path point of 100 cars.
+- **Disjoint reaches Monster Expansion's monsters** through one new field on its pre-damage event (`partScale`,
+  recorded in `mods/monster-expansion/FORK.md`): the trait scales the damage a hit does to their parts, not to the
+  monster.
+
 ## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
 
 - **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's

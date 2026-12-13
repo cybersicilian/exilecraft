@@ -5,12 +5,12 @@
       "modid": "ae2"
     }
   ],
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "pattern": [
-    " S ",
-    "SFS",
-    "SGS"
+    "SSSSS",
+    "SGFGS",
+    "SSSSS"
   ],
   "key": {
     "S": {

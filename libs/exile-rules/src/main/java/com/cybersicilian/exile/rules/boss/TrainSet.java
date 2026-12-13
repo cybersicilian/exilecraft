@@ -61,6 +61,11 @@ public final class TrainSet {
             return doing;
         }
 
+        /** Ticks left of what it is doing (a stall, a turn-out, a crawl, a burn), for a save. */
+        public int ticks() {
+            return ticks;
+        }
+
         public int cars() {
             return path.cars();
         }
@@ -87,6 +92,26 @@ public final class TrainSet {
         this.dissonant = dissonant;
         this.hollow = hollow;
         pieces.add(new Piece(path, Doing.RUNS, 0));
+    }
+
+    private TrainSet(boolean dissonant, boolean hollow) {
+        this.dissonant = dissonant;
+        this.hollow = hollow;
+    }
+
+    /**
+     * A saved train coming back (#3459): a set with no pieces yet, for {@link #restore} to fill one piece at a time.
+     * What a save does not keep starts again: the blows its pins had taken, a crawler's hits, Hollow's burnout count.
+     */
+    public static TrainSet restored(boolean dissonant, boolean hollow) {
+        return new TrainSet(dissonant, hollow);
+    }
+
+    /** Puts one saved piece back on {@code path}, doing what it was doing with {@code ticks} of that left. */
+    public Piece restore(TrainPath path, Doing doing, int ticks) {
+        Piece piece = new Piece(path, doing, Math.max(0, ticks));
+        pieces.add(piece);
+        return piece;
     }
 
     public List<Piece> pieces() {

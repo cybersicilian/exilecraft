@@ -61,8 +61,12 @@ public final class HundredcarRegistry {
     /** Drawsteel: the drawbar steel the cars are coupled with, drawn and work-hardened. Its kill gives it. */
     public static final DeferredItem<Item> DRAWSTEEL_INGOT = ITEMS.registerSimpleItem("drawsteel_ingot",
             new Item.Properties().fireResistant());
-    /** Its crown, six petals: the trophy. An item for now; it hangs on a wall once its block is drawn. */
-    public static final DeferredItem<Item> HUNDREDCAR_CROWN = ITEMS.registerSimpleItem("hundredcar_crown",
+    /** Its crown, six petals: the trophy. It hangs on a wall, its petals as they were at the kill (#3459). */
+    public static final DeferredBlock<HundredcarCrownBlock> HUNDREDCAR_CROWN_BLOCK = BLOCKS.registerBlock("hundredcar_crown",
+            HundredcarCrownBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 1200.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY));
+    public static final DeferredItem<BlockItem> HUNDREDCAR_CROWN = ITEMS.registerItem("hundredcar_crown",
+            p -> new BlockItem(HUNDREDCAR_CROWN_BLOCK.get(), p),
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     /** A car's ruby lens, whole: a laser's gain rod that needed no lapidary wheel. Once, on the first kill. */
     public static final DeferredItem<Item> RUBY_LENS = ITEMS.registerSimpleItem("hundredcar_ruby_lens",
