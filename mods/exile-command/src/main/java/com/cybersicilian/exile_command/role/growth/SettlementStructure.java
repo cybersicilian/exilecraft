@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -42,8 +43,13 @@ public final class SettlementStructure extends Structure implements com.cybersic
             Codec.INT.optionalFieldOf("act", 1).forGetter(s -> s.act),
             Settlements.Site.CODEC.optionalFieldOf("site", Settlements.Site.SURFACE).forGetter(s -> s.site),
             CavernSite.Settings.CODEC.optionalFieldOf("cavern", CavernSite.Settings.DEFAULT).forGetter(s -> s.cavern),
-            SurfaceSite.Settings.CODEC.optionalFieldOf("surface", SurfaceSite.Settings.DEFAULT).forGetter(s -> s.surface)
+            SurfaceSite.Settings.CODEC.optionalFieldOf("surface", SurfaceSite.Settings.DEFAULT).forGetter(s -> s.surface),
+            Codec.BOOL.optionalFieldOf("wayworks", false).forGetter(s -> s.wayworks)
     ).apply(i, SettlementStructure::new));
+
+    /** The building traditions Wayworks compiled a town of each size in (wayworks_town/<size>/<tradition>). */
+    static final String[] TRADITIONS = {"crown", "hearth", "forge", "root", "tide", "watch", "warren", "cinder", "sun",
+            "hollow", "fen", "fell", "light"};
 
     /** A layer with a roof of its own keeps this much of the world's top whole: its bedrock roof (#2662). */
     static final int CEILING = 8;
@@ -54,10 +60,14 @@ public final class SettlementStructure extends Structure implements com.cybersic
     final Settlements.Site site;
     final CavernSite.Settings cavern;
     final SurfaceSite.Settings surface;
+    /** A whole Wayworks town on ground Wayworks levelled (#3488), in place of the planned town where it did. */
+    final boolean wayworks;
 
     public SettlementStructure(StructureSettings settings, Settlements.Size size, String culture, int minRadius, int maxRadius,
-                               int act, Settlements.Site site, CavernSite.Settings cavern, SurfaceSite.Settings surface) {
+                               int act, Settlements.Site site, CavernSite.Settings cavern, SurfaceSite.Settings surface,
+                               boolean wayworks) {
         super(settings);
+        this.wayworks = wayworks;
         this.size = size;
         this.culture = culture;
         this.minRadius = minRadius;
@@ -88,6 +98,10 @@ public final class SettlementStructure extends Structure implements com.cybersic
         if (above.is(BiomeTags.IS_OCEAN) || above.is(BiomeTags.IS_RIVER) || above.is(BiomeTags.IS_BEACH)) return Optional.empty();
         long seed = ctx.seed() ^ chunk.toLong() * 0x9E3779B97F4A7C15L;
         boolean cavern = site == Settlements.Site.CAVERN;
+        // On ground Wayworks levelled, a whole Wayworks town; elsewhere (a saved world, the shore, the peaks) the planned one.
+        if (wayworks && !cavern && com.cybersicilian.exile_core.world.gen.GradedSites.graded(gen, mx, mz)) {
+            return wayworksTown(ctx, mx, mz, y + 1);
+        }
         // The world's history (Annal, #3194): a seat needs one size less, a ruin of history shelters like a ruin structure.
         SiteHistory.Mark history = SiteHistory.current().at(ctx.seed(), mx, mz);
         Settlements.Size needs = SiteScore.needsFor(size, history);
@@ -159,6 +173,26 @@ public final class SettlementStructure extends Structure implements com.cybersic
             buildings.forEach(builder::addPiece);
             streets.ifPresent(builder::addPiece);
         }));
+    }
+
+    /**
+     * A Wayworks town on the ground Wayworks levelled for this start, its tradition the region's (one per 512-block
+     * cell, from the seed), turned at random.
+     */
+    private Optional<GenerationStub> wayworksTown(GenerationContext ctx, int x, int z, int floor) {
+        long region = ctx.seed() ^ (x >> 9) * 0x9E3779B97F4A7C15L ^ (z >> 9) * 0xC2B2AE3D27D4EB4FL;
+        region ^= region >>> 31;
+        String tradition = TRADITIONS[(int) Math.floorMod(region * 0xBF58476D1CE4E5B9L >>> 33, (long) TRADITIONS.length)];
+        var id = WayworksTownPiece.template(size, tradition);
+        var templates = ctx.structureTemplateManager();
+        var template = templates.get(id).orElse(null);
+        if (template == null) return Optional.empty();
+        // The template's ground is dirt under grass at its base: the grass sits where the land's top block was.
+        BlockPos centre = new BlockPos(x, floor - 2, z);
+        BlockPos pos = com.cybersicilian.exile_core.world.gen.ClearedTemplatePiece.origin(template.getSize(), centre);
+        var rotation = net.minecraft.world.level.block.Rotation.getRandom(ctx.random());
+        return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(
+                new WayworksTownPiece(templates, id, pos, rotation, size))));
     }
 
     /**

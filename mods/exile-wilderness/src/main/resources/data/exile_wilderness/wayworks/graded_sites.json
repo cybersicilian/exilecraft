@@ -8,12 +8,12 @@
     },
     {
       "set": "exile_command:settlement_hamlets",
-      "flat": 48,
+      "flat": 72,
       "blend": 32
     },
     {
       "set": "exile_command:settlement_hubs",
-      "flat": 80,
+      "flat": 96,
       "blend": 40
     },
     {
