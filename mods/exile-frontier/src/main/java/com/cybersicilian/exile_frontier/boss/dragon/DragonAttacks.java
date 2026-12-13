@@ -233,7 +233,10 @@ final class DragonAttacks {
         });
     }
 
-    /** The thrash: every latched winch whose crank is held loses 25 haul and jerks its hands; one let go loses 8. */
+    /**
+     * The thrash: every latched winch whose crank is held loses 25 haul and jerks its hands; one let go loses 8, and
+     * so does one only a shaft was turning.
+     */
     private void thrash(ServerLevel level, EnderDragon dragon, long now) {
         BossSound.play(level, dragon.position(), "boss.dragon.thrash_roar", 8.0F, 1.0F);
         f.windup(20, (lvl, progress) -> {
@@ -255,6 +258,7 @@ final class DragonAttacks {
                 }
                 f.haul.thrash(held);
                 w.hands.clear();
+                w.clutchUntil = at + DragonSeal.CLUTCH; // a Thrash throws a drive's clutch: the shaft counts as let go
             }
         });
     }

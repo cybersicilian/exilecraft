@@ -15120,7 +15120,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   layer shows no second health bar (only the Haul bar).
 - **No call into YUNG's Better End Island** (its jar is not on the build machine). Pillars are read from vanilla's
   `SpikeFeature.getSpikesForLevel`; if that mod moves them, the Sky Breaks topples the wrong columns: a play check.
-- **A Seal winch is one block** on a 3×3 obsidian foot, stood 38 blocks out on the four compass points at the wake,
+- **Overruled by Ian, 2026-12-13 (#3485): the winch is 3×3×3 with a Create shaft input; see "Ian's overrules of
+  2026-12-13: bosses and their drops".** The default was: a Seal winch is one block on a 3×3 obsidian foot, stood 38 blocks out on the four compass points at the wake,
   not a 3×3×3 machine at a pillar's foot. An empty hand fires its harpoon; holding use on it is the crank (a hand
   counts for eight ticks after its last use; two hands a winch). **Create drives are not wired** (Frontier has no
   Create dependency).
@@ -16359,6 +16360,14 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   and rain are undone each tick and the burn is dealt all the same). It lights nothing itself. Kaplan pays the
   crystal on the first Dissonant or Hollow kill in a world and one time in five after; his death now sets
   `boss/kaplan/dissonant`.
+- **The Seal winch is 3×3×3 with a Create shaft input** (#2295). Agent defaults inside the answer: it is built of
+  the one `seal_winch` block in four looks (`part`: frame, drum, crank, launcher), 27 blocks on the old 3×3 obsidian
+  foot, the crank toward the portal; a hand on any of its blocks fires the harpoon or turns the crank, as the one
+  block did. The shaft stands against the middle of the back face with its axis into it; at 128 RPM or more it is
+  one of the winch's two hands (never a third), and a Thrash throws its clutch for 100 ticks, during which the winch
+  counts as let go. The speed is read through Exile Core's `KineticSpeed`, so Frontier takes no Create dependency
+  and the drive is simply absent without Create. The shaft draws no stress. A winch from before (one block) is
+  rebuilt in place at the next wake. The four looks are vanilla stand-ins until the winch's model is drawn.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 

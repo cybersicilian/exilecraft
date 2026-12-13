@@ -58,6 +58,30 @@ public final class DragonGameTest {
         helper.succeed();
     }
 
+    /**
+     * The winch is 3 by 3 and 3 tall with a shaft into its drum's back face (Ian, 2026-12-13, #3485; not compiled or
+     * run): a turning shaft is one of a winch's two hands and never a third, the crank faces the portal, the drum runs
+     * through to the back, the launcher is on top, and the shaft stands against the back face's middle.
+     */
+    @GameTest(template = "empty", batch = "dragon")
+    public static void aWinchIsThreeCoursesAndAShaftIsOneOfItsTwoHands(GameTestHelper helper) {
+        helper.assertTrue(Haul.hands(0, true) == 1 && Haul.hands(1, true) == 2 && Haul.hands(2, true) == 2 && Haul.hands(3, false) == 2
+                && Haul.hands(0, false) == 0, "a shaft is not one cranker of two");
+        DragonSeal.Winch w = new DragonSeal.Winch();
+        w.pos = new net.minecraft.core.BlockPos(10, 60, -38);
+        w.inner = net.minecraft.core.Direction.SOUTH;
+        helper.assertTrue(DragonSeal.part(w, w.pos.above(2)) == SealWinchBlock.Part.LAUNCHER, "no launcher on top");
+        helper.assertTrue(DragonSeal.part(w, w.pos.above().south()) == SealWinchBlock.Part.CRANK, "no crank toward the portal");
+        helper.assertTrue(DragonSeal.part(w, w.pos.above()) == SealWinchBlock.Part.DRUM
+                && DragonSeal.part(w, w.pos.above().north()) == SealWinchBlock.Part.DRUM, "the drum does not run to the back face");
+        helper.assertTrue(DragonSeal.part(w, w.pos.above().east()) == SealWinchBlock.Part.FRAME
+                && DragonSeal.part(w, w.pos) == SealWinchBlock.Part.FRAME, "the frame is not frame");
+        helper.assertTrue(w.shaft().equals(w.pos.above().north(2)), "the shaft does not stand against the back face");
+        helper.assertTrue(w.holds(w.pos.offset(1, 2, -1)) && !w.holds(w.pos.above(3)) && !w.holds(w.shaft()) && !w.holds(w.pos.below()),
+                "the winch is not 3 by 3 and 3 tall");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "dragon")
     public static void theShadowIsTheHitbox(GameTestHelper helper) {
         GroundLane shadow = new GroundLane(new Vec3(0, 0, 0), new Vec3(15, 0, 0), 3.0, ParticleTypes.END_ROD);
