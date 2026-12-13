@@ -45,6 +45,20 @@ public final class PestGameTest {
     }
 
     @GameTest(template = "specimen_cell")
+    public static void rallyDoesNotRelayBeyondItsRange(GameTestHelper h) {
+        floor(h);
+        Zombie prey = h.spawn(EntityType.ZOMBIE, new Vec3(1.5, 1, 2.5));
+        prey.setNoAi(true);
+        PestEntity caller = h.spawn(ScpRegistry.PEST.get(), new Vec3(0.5, 1, 0.5));
+        PestEntity neighbor = h.spawn(ScpRegistry.PEST.get(), new Vec3(10.5, 1, 0.5));
+        PestEntity distant = h.spawn(ScpRegistry.PEST.get(), new Vec3(20.5, 1, 0.5));
+        caller.setTarget(prey);
+        if (neighbor.getTarget() != prey) h.fail("a nearby pest should join the swarm");
+        else if (distant.getTarget() != null) h.fail("the rally should not relay beyond the caller's range");
+        else h.succeed();
+    }
+
+    @GameTest(template = "specimen_cell")
     public static void aVolatilePestBurstsWithoutBreakingBlocks(GameTestHelper h) {
         floor(h);
         Mutation volatileForm = Mutations.get("exile_scp:volatile");
