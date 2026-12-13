@@ -15669,6 +15669,9 @@ never in a slice. None of them is in the issue's lines.
 
 ## Metal family, the decor set and the cut members (#1826, 2026-12-13; agent defaults, Ian may overrule)
 
+_Overruled in part by Ian, 2026-12-13: the full ore set is kept and silver ore is in the ore table. The first two
+points below (silver's and tin's cut members) no longer hold; see § "The full ore set" further down._
+
 - **Silver has no ore, deepslate ore, raw or raw block.** Silver is not in the ore table (`datapacks/exile-ores`), so
   it is not mined in the overworld; the four members are cut in the manifest. Superb Warfare's silver ore stays hidden.
 - **Tin's raw form is tin oxide dust**, what cassiterite ore drops. Its deepslate ore is cut (cassiterite forms in
@@ -16420,3 +16423,28 @@ recommended default had been to cut all of it; nothing was built for either. Bui
 - **Ring floor: the Frontier** for all eight (Act 3, where the revival chain starts). Agent default.
 - **Not done here (jar needed):** thinning the sets on the ball, their chest loot, landmark names.
 
+
+## The full ore set: silver ore in the ore table, deepslate tin stone, a block of cassiterite (#1826, #3485; Ian, 2026-12-13)
+
+Ian's answer on the dashboard: "keep the full ore set and undo the cuts; add silver ore to the ore table". It overrules
+the six members cut in § "Metal family, the decor set and the cut members" (silver's ore, deepslate ore, raw and raw
+block; tin's deepslate ore and raw block). No member of the metal family is cut now (`metal_family.py` `CUTS` is empty).
+
+- **Silver ore is Immersive Engineering's** (`immersiveengineering:ore_silver`, `deepslate_ore_silver`, `raw_silver`,
+  `raw_block_silver`), uncut and unhidden: four mods in the pack carry a silver ore and none was placed, and IE's is
+  the one whose raw forms the ledger already named as the pack's tags. Agent default; the other three stay merged.
+- **Where it is** (`datapacks/tools/gen_ores.py`, agent defaults): Act 2, y -48 to 40, veins of 7, three tries a
+  chunk, with rich deposits in andesite and limestone country. Its top is below the surface samples' reach, so it
+  has no loose sample, like gold. The mineral is silver glance (acanthite, Ag2S), with a Lapidary page.
+- **Two roads to silver, on purpose.** The cupel hearth still parts silver from lead (#1125): galena hides silver, and
+  that is its page's point. The ore is the plain road; the cupel is the chemist's.
+- **Raw silver smelts or blasts to the pack's silver ingot** (`exile_core:smelting/silver_ingot_from_raw` and three
+  beside it), since the rules had removed IE's own. Nine raw silver press to IE's raw block in a heated basin.
+- **Tin's deepslate ore is Deepslate Tin Stone** (`exile_wilderness:deepslate_cassiterite_ore`): the tin row places it
+  where a vein runs below the stone, y -16 to 8. Same loot, its own item; drawn as deepslate under the tin overlay.
+- **Tin's raw block is the Block of Cassiterite** (`exile_core:raw_tin_block`): nine cassiterite dust pressed cold in
+  a basin, broken back by hand. Its texture is a stand-in drawn by rule.
+- **Left for the build session** (pack files, with a content index): `tools/progression/unload.py` (IE's four ids
+  leave `pack/config/exile_compat/unload.json`'s cut list; no namespace is enabled, so it is inert today),
+  `pressing.py` (IE's grid recipe for the raw block) and `build.py --write`.
+- Java not compiled (one block in `WildOres`, one in `MetalFamily`); nothing seen in game.

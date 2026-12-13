@@ -48,6 +48,7 @@
     "minecraft:nether_quartz_ore": {"streak": "scratch"},
     "minecraft:ancient_debris": {"streak": "sooty_brown"},
     "exile_wilderness:cassiterite_ore": {"streak": "pale_grey"},
+    "exile_wilderness:deepslate_cassiterite_ore": {"streak": "pale_grey"},
     "exile_wilderness:echo_ore": {"streak": "sea_green"},
     "exile_wilderness:enderite_ore": {"streak": "violet"},
     "create:zinc_ore": {"streak": "pale_brown"},
@@ -64,6 +65,8 @@
     "oritech:deepslate_uranium_ore": {"streak": "brown_black"},
     "tconstruct:cobalt_ore": {"streak": "grey_black"},
     "tfmg:lead_ore": {"streak": "lead_grey"},
-    "tfmg:deepslate_lead_ore": {"streak": "lead_grey"}
+    "tfmg:deepslate_lead_ore": {"streak": "lead_grey"},
+    "immersiveengineering:ore_silver": {"streak": "lead_grey"},
+    "immersiveengineering:deepslate_ore_silver": {"streak": "lead_grey"}
   }
 }

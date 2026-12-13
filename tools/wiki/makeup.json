@@ -3,6 +3,7 @@
   "_minerals": "Each ore block's mineral and formula (design doc, Materials: Ores and minerals; one row per ore in its table), shown as the first chemistry line of its tooltip and on its wiki page. Ores the table doesn't name have none. An Apotheosis gem is keyed by its gem id (apotheosis:core/breach), as every cut gem is the one item apotheosis:gem (#1510).",
   "minerals": {
     "exile_wilderness:cassiterite_ore": "Cassiterite SnO₂",
+    "exile_wilderness:deepslate_cassiterite_ore": "Cassiterite SnO₂",
     "exile_wilderness:echo_ore": "Echo crystal in sculk-veined deepslate",
     "exile_wilderness:enderite_ore": "Enderite in end stone",
     "exile_core:pyrite_cube": "Pyrite FeS₂",
@@ -28,6 +29,8 @@
     "minecraft:nether_gold_ore": "Native gold Au, with Ag",
     "tfmg:lead_ore": "Galena PbS",
     "tfmg:deepslate_lead_ore": "Galena PbS",
+    "immersiveengineering:ore_silver": "Silver glance Ag₂S",
+    "immersiveengineering:deepslate_ore_silver": "Silver glance Ag₂S",
     "minecraft:lapis_ore": "Lazurite (Na,Ca)₈(AlSiO₄)₆(S,SO₄)",
     "minecraft:deepslate_lapis_ore": "Lazurite (Na,Ca)₈(AlSiO₄)₆(S,SO₄)",
     "minecraft:nether_quartz_ore": "Quartz SiO₂",

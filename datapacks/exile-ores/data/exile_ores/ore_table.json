@@ -75,6 +75,7 @@
       "act": 1,
       "blocks": [
         "exile_wilderness:cassiterite_ore",
+        "exile_wilderness:deepslate_cassiterite_ore",
         "exile_wilderness:granite_cassiterite_ore",
         "exile_wilderness:diorite_cassiterite_ore",
         "exile_wilderness:andesite_cassiterite_ore"
@@ -98,6 +99,19 @@
       "size": 9,
       "count": 4,
       "requires_mod": null
+    },
+    {
+      "name": "silver",
+      "act": 2,
+      "blocks": [
+        "immersiveengineering:ore_silver",
+        "immersiveengineering:deepslate_ore_silver"
+      ],
+      "min_y": -48,
+      "max_y": 40,
+      "size": 7,
+      "count": 3,
+      "requires_mod": "immersiveengineering"
     },
     {
       "name": "lapis",
@@ -539,7 +553,8 @@
       "act": 1,
       "ring": "frontier",
       "blocks": [
-        "exile_wilderness:cassiterite_ore"
+        "exile_wilderness:cassiterite_ore",
+        "exile_wilderness:deepslate_cassiterite_ore"
       ],
       "min_y": -16,
       "max_y": 80,
@@ -566,6 +581,23 @@
         "bloomingnature:cragstone"
       ],
       "requires_mod": null
+    },
+    {
+      "name": "silver",
+      "act": 2,
+      "ring": "frontier",
+      "blocks": [
+        "immersiveengineering:ore_silver",
+        "immersiveengineering:deepslate_ore_silver"
+      ],
+      "min_y": -48,
+      "max_y": 40,
+      "rarity": 15,
+      "rocks": [
+        "minecraft:andesite",
+        "create:limestone"
+      ],
+      "requires_mod": "immersiveengineering"
     },
     {
       "name": "lapis",

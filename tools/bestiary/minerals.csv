@@ -85,9 +85,10 @@ hematite_ore,ore,Iron ore (hematite),Fe2O3,oxide,iron,6,1,minecraft:iron_ore min
 magnetite,ore,Magnetite,Fe3O4,oxide,spinel,6,1,minecraft:deepslate_iron_ore deeperdarker:gloomslate_iron_ore alexscaves:galena_iron_ore,"Overworld deepslate, below y 8"
 sphalerite,ore,Sphalerite,ZnS,sulfide,sphalerite,3.5,1,create:zinc_ore create:deepslate_zinc_ore create:raw_zinc,"Overworld, y -16 to 64"
 cinnabar,ore,Cinnabar,HgS,sulfide,cinnabar,2.5,1,minecraft:redstone_ore minecraft:deepslate_redstone_ore minecraft:redstone alexscaves:guanostone_redstone_ore,"Overworld, below y 16"
-cassiterite,ore,Cassiterite,SnO2,oxide,rutile,6.5,1,exile_wilderness:cassiterite_ore,"Overworld stone, y -16 to 80"
+cassiterite,ore,Cassiterite,SnO2,oxide,rutile,6.5,1,exile_wilderness:cassiterite_ore exile_wilderness:deepslate_cassiterite_ore,"Overworld, y -16 to 80"
 native_gold,ore,Native gold,Au with Ag,native,gold,2.5,2,minecraft:gold_ore minecraft:deepslate_gold_ore minecraft:nether_gold_ore minecraft:raw_gold bloomingnature:cragstone_gold_ore undergarden:depthrock_gold_ore,"Overworld, below y 32; the Nether"
 galena,ore,Galena,PbS,sulfide,galena,2.5,2,tfmg:lead_ore tfmg:deepslate_lead_ore tfmg:raw_lead,"Overworld deposits, y -16 to 64"
+acanthite,ore,Silver glance,Ag2S,sulfide,acanthite,2.5,2,immersiveengineering:ore_silver immersiveengineering:deepslate_ore_silver immersiveengineering:raw_silver,"Overworld, y -48 to 40"
 nether_quartz,ore,Nether quartz,SiO2,silicate,quartz,7,4,minecraft:nether_quartz_ore minecraft:quartz minecraft:quartz_block,The Nether
 cobaltite,ore,Cobaltite,CoAsS,sulfide,cobaltite,5.5,5,tconstruct:cobalt_ore tconstruct:raw_cobalt,The Nether
 ancient_debris,ore,Ancient debris,Netherite scrap,native,netherite,9,5,minecraft:ancient_debris minecraft:netherite_scrap,"The Nether, y 8 to 24"

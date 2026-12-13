@@ -35874,10 +35874,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:deepslate_ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:deepslate_ore_uranium",
       "required": false
     },
@@ -36406,10 +36402,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:ore_uranium",
       "required": false
     },
@@ -36526,10 +36518,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:raw_block_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:raw_block_uranium",
       "required": false
     },
@@ -36539,10 +36527,6 @@
     },
     {
       "id": "immersiveengineering:raw_nickel",
-      "required": false
-    },
-    {
-      "id": "immersiveengineering:raw_silver",
       "required": false
     },
     {

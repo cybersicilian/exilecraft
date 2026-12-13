@@ -14,9 +14,14 @@ ORES = [
  ("iron",     1, "minecraft:iron_ore",     "minecraft:deepslate_iron_ore",   -24,  72,  9, 10, 0.0, None),
  ("zinc",     1, "create:zinc_ore",        "create:deepslate_zinc_ore",      -16,  64,  9,  6, 0.0, "create"),
  ("redstone", 1, "minecraft:redstone_ore", "minecraft:deepslate_redstone_ore",-64, 16,  8,  5, 0.0, None),
- # Tin stone (cassiterite, SnO2), Exile Wilderness's block (#7): the Act 1 tin, in stone above the deepslate.
- ("tin",      1, "exile_wilderness:cassiterite_ore", None,                -16,  80,  9,  7, 0.0, "exile_wilderness"),
+ # Tin stone (cassiterite, SnO2), Exile Wilderness's block (#7): the Act 1 tin, mostly in stone above the deepslate;
+ # where a vein runs down into the deepslate it is deepslate tin stone (the full ore set: Ian, 2026-12-13, #3485).
+ ("tin",      1, "exile_wilderness:cassiterite_ore", "exile_wilderness:deepslate_cassiterite_ore", -16,  80,  9,  7, 0.0, "exile_wilderness"),
  ("gold",     2, "minecraft:gold_ore",     "minecraft:deepslate_gold_ore",   -64,  32,  9,  4, 0.3, None),
+ # Silver (Ian, 2026-12-13, #3485: "add silver ore to the ore table"): Immersive Engineering's ore, its own placement
+ # off, the Act 2 silver beside the cupel's (#1125). Deeper and scarcer than gold's upper reach, and below the surface
+ # samples' reach (no loose sample).
+ ("silver",   2, "immersiveengineering:ore_silver", "immersiveengineering:deepslate_ore_silver", -48, 40, 7, 3, 0.0, "immersiveengineering"),
  ("lapis",    3, "minecraft:lapis_ore",    "minecraft:deepslate_lapis_ore",  -64,  32,  7,  2, 0.0, None),
  ("diamond",  6, None,                     "minecraft:deepslate_diamond_ore",-64, -40,  8,  3, 0.5, None),
  # Echo-bearing deepslate, Exile Wilderness's block (#782): the Act 6 echo shards, deepest deepslate, rare.
@@ -312,7 +317,7 @@ DEPOSIT_FROM = "frontier"   # never nearer spawn than this
 DEPOSIT_RARITY = 64         # one try per 64 chunks for each ore (Ian, 2026-11-30: "Deposits commoner"; was 128)
 DEPOSIT_VEINS = {"type": "minecraft:uniform", "min_inclusive": 4, "max_inclusive": 6}
 DEPOSIT_SIZE, DEPOSIT_SPREAD = 24, 6
-DEPOSIT_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "lapis", "diamond", "nickel"]
+DEPOSIT_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "silver", "lapis", "diamond", "nickel"]
 # Lead is TFMG's own placement (not in ORES), Act 2; its depths are TFMG's band.
 DEPOSIT_EXTRA = [("lead", 2, "tfmg:lead_ore", "tfmg:deepslate_lead_ore", -16, 64, "tfmg")]
 # The rocks each deposit forms in (#1775): the region's country rock hints at what lies under it. Weights and rocks are
@@ -326,6 +331,7 @@ DEPOSIT_ROCKS = {
  "redstone": ["minecraft:tuff", "minecraft:andesite"],
  "tin": ["minecraft:granite"],
  "gold": ["minecraft:granite", "minecraft:diorite", "bloomingnature:cragstone"],
+ "silver": ["minecraft:andesite", "create:limestone"],
  "lapis": ["create:limestone", "bloomingnature:cragstone"],
  "diamond": ["minecraft:tuff", "minecraft:smooth_basalt"],
  "nickel": ["minecraft:smooth_basalt", "minecraft:diorite"],

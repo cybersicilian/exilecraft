@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:deepslate_cassiterite_ore"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "id": "create:crushed_raw_tin"
+    },
+    {
+      "chance": 0.25,
+      "id": "create:crushed_raw_tin"
+    },
+    {
+      "chance": 0.125,
+      "id": "minecraft:cobbled_deepslate"
+    },
+    {
+      "chance": 0.25,
+      "id": "exile_core:tailings"
+    }
+  ]
+}

@@ -1481,6 +1481,9 @@ native_gold,face,Lustre,has never needed polishing
 galena,edge,Cube,"cubes, all the way down"
 galena,face,Leaden mirror,"bright for a day, then lead"
 galena,vein,Hidden silver,"some silver, neither shown nor denied"
+acanthite,face,Glance,"bright where cut, black by morning"
+acanthite,edge,Sectile,cuts like lead and curls off the knife
+acanthite,vein,Wire silver,hairs of the metal grown out of the ore
 nether_quartz,face,Crystal,never given room for a point
 nether_quartz,heart,Bubble,"holds a gas, contents unannounced"
 nether_quartz,vein,Vein,clouded by water that was never there

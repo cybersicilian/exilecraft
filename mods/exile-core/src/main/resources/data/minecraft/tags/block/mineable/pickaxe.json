@@ -132,6 +132,7 @@
     "exile_core:cast_iron_chain",
     "exile_core:cast_iron_door",
     "exile_core:cast_iron_trapdoor",
-    "exile_core:cast_iron_lantern"
+    "exile_core:cast_iron_lantern",
+    "exile_core:raw_tin_block"
   ]
 }

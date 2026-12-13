@@ -11164,5 +11164,6 @@
   "exile_core.bestiary.terramity.dungeon_effigy.behaviour": "Stands still in the rooms of a Trial Spire and wakes when someone comes near.",
   "exile_core.bestiary.terramity.dungeon_sentry.behaviour": "A fixed turret in the Trial Spire. Shoots along its corridor; keep out of the line.",
   "exile_core.bestiary.terramity.stygian_soul.behaviour": "Called by the Trial Guardian, and risen from pooled stygian blood. Gone when the Guardian falls.",
-  "exile_core.bestiary.terramity.trial_guardian.behaviour": "Kept behind a Guardian's Padlock at the top of a Trial Spire; a Spire Key opens it. Calls stygian souls to its side. A side fight; it bars no road."
+  "exile_core.bestiary.terramity.trial_guardian.behaviour": "Kept behind a Guardian's Padlock at the top of a Trial Spire; a Spire Key opens it. Calls stygian souls to its side. A side fight; it bars no road.",
+  "block.exile_core.raw_tin_block": "Block of Cassiterite"
 }
