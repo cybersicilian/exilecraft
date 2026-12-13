@@ -44,6 +44,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.trophy.TrophyParts.register();   // bosses' trophy parts and the Tinker-Smith's swap (#2984)
         com.cybersicilian.exile_tinkers.resist.MaterialResists.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
+        com.cybersicilian.exile_tinkers.chem.ToolCorrosion.register(modBus);   // rust from makeup, and oiling (#982)
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
         com.cybersicilian.exile_tinkers.bridge.Hollowing.register(modBus);   // irreversible Hollowing gamble at Haunt hearts (#3244)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);

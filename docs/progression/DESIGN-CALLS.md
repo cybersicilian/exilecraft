@@ -14232,3 +14232,19 @@ one verb a form:
 - Drops are not set here (no new material is implied); each family's build issue settles them against the
   material-roles table.
 - To overrule: edit or delete the family in `roster.json` and rerun `tools/progression/content_census.py`.
+
+## Corrosion from makeup (#982, agent defaults, 2026-12-13)
+
+Built unbuilt (not compiled). Defaults taken, all easy to change in `rules/chemistry/Corrosion`:
+
+- **Kind from the main element.** Fe rusts unless the makeup also has Cr or Ni (stainless resists). Cu with Sn or Zn
+  resists (bronze, brass); Cu alone patinas at no cost. Tin as makeup counts for nothing by itself (material-roles C16:
+  tin is a plating, and nothing is plated yet). Everything else is inert.
+- **Material to metal** goes through the forging metals table to the ingot's `makeup.json` row, so nothing is assigned
+  by hand and no per-material trait file exists. The tooltip line is how the player sees it.
+- **A tool rusts** when more than half of its metal parts rust. The cost is double wear while its holder is in water
+  or rain. No stat changes.
+- **Oiling:** sneak-use the tool with `#exile_tinkers:tool_oils` (the pack's fat) in the off hand; one fat, one day.
+- **Tools only for now.** Armour and plain (non-Tinkers) iron items don't rust; say so if they should.
+- The wear hook is a mixin with `require = 0`: if Tinkers' damage method differs, rust is silently off, so check it
+  in play.

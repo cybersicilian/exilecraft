@@ -20,7 +20,8 @@
     "CastBlankMixin",
     "WieldToolStackMixin",
     "WieldModifierUtilMixin",
-    "WieldAffixMixin"
+    "WieldAffixMixin",
+    "ToolRustMixin"
   ],
   "client": [
     "client.ArmorLookLayerMixin",

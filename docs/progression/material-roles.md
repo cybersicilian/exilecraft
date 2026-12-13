@@ -283,7 +283,7 @@ applied the same day; the four calls it left to Ian are listed after them.
 - Recommend (a). The stats ladder breaks rule 2.
 - **Applied (default, 2026-11-30):** (a), with one departure. Leather keeps Tanned. Bronze trades Maintained for
   Weatherproof (`exile_tinkers:weatherproof`: no wear while you stand in water or rain), the gear side of "never
-  corrodes"; #982's makeup-wide corrosion stays its own issue. Hepatizon keeps Tinkers' Recurrent (a hit taken raises
+  corrodes"; makeup-wide corrosion is its own rule (#982, below C16). Hepatizon keeps Tinkers' Recurrent (a hit taken raises
   protection) and Momentum instead of "projectiles glance off", because iron armor already carries Tinkers'
   projectile protection. Cast iron makes no armor (C1). Duratium is machine frames only and leaves hook 2. Netherite
   is C7.
@@ -503,14 +503,20 @@ storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second sou
   four Act 3 hand batteries into the pack with no cell metal at all, and is removed
   (`recipe_rules/collapse_materials.json`).
 
-**C16. Two metals that keep rust off: tin and bronze.** #982's corrosion trait (not built yet) lists both as resisting.
+**C16. Two metals that keep rust off: tin and bronze.** #982's corrosion trait listed both as resisting.
 - Options:
   - (a) Tin is plating: it protects only as a coat on another metal (tinplate, the tin can), so tin in a tool's
     makeup gives nothing by itself. Bronze resists in its own right (Weatherproof, and the wet parts).
   - (b) Both resist as makeup, and the pair differ by a number.
 - Recommend (a).
 - **Applied (default, 2026-12-01, #1386):** (a), in the table. No recipe changes: nothing is tin-plated yet. #982
-  should read tin as a plating when it is built.
+  reads tin as a plating: tin as makeup counts for nothing by itself.
+- **Corrosion, built (2026-12-13, #982, not compiled):** the kind comes from the metal's makeup, main element first
+  (`rules/chemistry/Corrosion`). Iron rusts (iron, cast iron, steel, pig iron): a tool made mostly of rusting metal
+  wears twice as fast used in water or rain, unless it was oiled (sneak-use with fat in the off hand; an oiling lasts a
+  day). Chromium or nickel in the iron (stainless) resists; copper with tin or zinc (bronze, brass) resists; copper
+  alone patinas at no cost. The tool's tooltip says which. Nothing is assigned by hand: a new metal gets its kind from
+  its `makeup.json` row. Bronze's Weatherproof stays, as the stronger half (no wear at all in the wet).
 
 **C17. More ingredients picked for their act (the #1386 list).** The same fault as C10, in recipes we wrote later
 or kept from the mods' defaults. Each move keeps the recipe's act on another ingredient that belongs there.
