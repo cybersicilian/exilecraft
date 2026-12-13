@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.ledger;
 import com.cybersicilian.exile.rules.annals.Event;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -27,8 +28,8 @@ public final class LastPage extends SavedData {
     private static final String NAME = "exile_core_last_page";
 
     /** Immutable snapshot sent to the client inside {@link LedgerView}. */
-    public record Snapshot(boolean written, long day, List<String> party, int bossesFelled) {
-        public static final Snapshot EMPTY = new Snapshot(false, LedgerNotes.UNDATED, List.of(), 0);
+    public record Snapshot(boolean written, long day, String epigraph, List<String> party, int bossesFelled) {
+        public static final Snapshot EMPTY = new Snapshot(false, LedgerNotes.UNDATED, "", List.of(), 0);
 
         public Snapshot {
             party = List.copyOf(party);
@@ -38,7 +39,9 @@ public final class LastPage extends SavedData {
     /** Client: the Last Page from the latest Ledger packet sent by the server. */
     public static Snapshot latest = Snapshot.EMPTY;
 
+    private static final String EPIGRAPH = "exile_core.ledger.last_page.epigraph";
     private boolean written;
+    private String epigraph = EPIGRAPH;
     private long day = LedgerNotes.UNDATED;
     private final List<String> party = new ArrayList<>();
     private int bossesFelled;
@@ -76,15 +79,15 @@ public final class LastPage extends SavedData {
         page.party.addAll(names);
         page.bossesFelled = bosses;
         page.setDirty();
-        for (ServerPlayer p : group) {
-            LedgerNotes.add(server, p.getUUID(), "exile_core.ledger.last_page.note");
+        for (ServerPlayer p : new LinkedHashSet<>(group)) {
+            LedgerNotes.add(server, Characters.id(p), "exile_core.ledger.last_page.note");
             Ledger.noted(p);
         }
         return true;
     }
 
     public Snapshot snapshot() {
-        return written ? new Snapshot(true, day, party, bossesFelled) : Snapshot.EMPTY;
+        return written ? new Snapshot(true, day, epigraph, party, bossesFelled) : Snapshot.EMPTY;
     }
 
     public static CompoundTag write(ServerPlayer player) {
@@ -100,7 +103,7 @@ public final class LastPage extends SavedData {
             String s = list.getString(i);
             if (!s.isEmpty()) names.add(s);
         }
-        return new Snapshot(true, d, names, tag.getInt("bosses"));
+        return new Snapshot(true, d, tag.contains("epigraph") ? tag.getString("epigraph") : EPIGRAPH, names, tag.getInt("bosses"));
     }
 
     private CompoundTag toTag() {
@@ -108,6 +111,7 @@ public final class LastPage extends SavedData {
         t.putBoolean("written", written);
         if (!written) return t;
         if (day != LedgerNotes.UNDATED) t.putLong("day", day);
+        t.putString("epigraph", epigraph);
         t.putInt("bosses", bossesFelled);
         ListTag list = new ListTag();
         for (String name : party) list.add(StringTag.valueOf(name));
@@ -120,6 +124,7 @@ public final class LastPage extends SavedData {
         Snapshot s = read(tag);
         page.written = s.written();
         page.day = s.day();
+        page.epigraph = s.epigraph();
         page.party.addAll(s.party());
         page.bossesFelled = s.bossesFelled();
         return page;
