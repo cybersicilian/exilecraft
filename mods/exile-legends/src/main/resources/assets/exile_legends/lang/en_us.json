@@ -1114,5 +1114,6 @@
   "exile_legends.story.scene.beast_track.hail": "It came this way. %s. The tracks go on from here.",
   "exile_legends.story.scene.beast_track.note": "Was shown the track of %s.",
   "exile_legends.story.scene.beast_track.fight": "Then follow the track, %1$s, and may you come back down it.",
-  "exile_legends.story.scene.done": "We have said what we had to say."
+  "exile_legends.story.scene.done": "We have said what we had to say.",
+  "exile_legends.story.rumour.named": "%1$s? %2$s, they call you. Word walks faster than you do."
 }

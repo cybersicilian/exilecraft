@@ -451,6 +451,17 @@ another, each of 20 rulers, as a friend, is the witness in every open investigat
 the ties and names the epithet in
 [#1716](https://github.com/cybersicilian/exilecraft/issues/1716).
 
+**In play ([#1716](https://github.com/cybersicilian/exilecraft/issues/1716), with #1660's story ledger; not compiled or booted).**
+Each character's ties and renown are on their sheet in the story ledger, keyed by `Characters.id`. When an ending
+lands, `Bonds.after` and `Renown.after` run for every member, and the deeds the ties made of it (an oath broken) go
+on to the simulation with the ending's own. An event's reply, a road scene's choice and a figure killed outside any
+questline are tallied the same way. The epithet table is data (`data/exile_legends/legends/epithets/*.json`, an
+`Epithet.Rule` each; the rules' own table when there is no file). A name earned is written in the Diary and the
+Chronicle; a figure greets a named character by how their own traits take to the name (`Epithet.regard`), a tied
+one by the tie, and townsfolk say the name once a day. A character seated in a house of the ledger holds the couple
+tie with whom they wed there. The season's pass plans for each character awake with `Director.planFor`. Not built:
+mentor and apprentice ties from a trade taught (nothing in play teaches a ledger figure a trade).
+
 ### Events
 
 An event is typed, cites the facts it rests on, and offers one choice by a verb the pack has.

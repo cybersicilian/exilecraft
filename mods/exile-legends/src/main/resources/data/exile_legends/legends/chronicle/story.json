@@ -7,6 +7,7 @@
   "story.heirloom": "{line}",
   "story.ended": "{who} settled the matter {patron} had raised.",
   "story.slain": "{who} killed {name}.",
+  "story.epithet": "{who} is called {name} now.",
   "story.scene.courier": "{who} took a letter from a courier on the road.",
   "story.scene.procession": "{who} walked with the mourners of {about}.",
   "story.scene.raided_caravan": "{who} saw a robbed carter of {about} safe on the road.",
