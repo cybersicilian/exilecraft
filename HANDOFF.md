@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-13 05:41 MST, by claude-code: #3471 fixed (ad0e44a0): Ledger.apply removes a broken pact by houses and kind (removeIf), not by a payer-less Pact key, so broken tributes no longer throw. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-13 06:20 MST, by claude-code: #3419 review (e3bbd0e8): periodic home rescans run again on a reused walk, cached room readings are time-bounded, quiet block changes and hung decor handled in ChunkStamps; uncompiled. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,7 @@ Main’s later updates are preserved in [current state, 13 December](docs/handof
 - Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
 
+- Agents (Ian's build, game slot): [#3419](https://github.com/cybersicilian/exilecraft/issues/3419) small: compile `:exile-core` and `:exile-commons` (e3bbd0e8 is unbuilt), then in a generated hub read `Buildings`/`RoomCards`/`TownRooms` `cacheHits()`/`cacheMisses()` and `TownRooms.lastScanNanos()` over a few minutes; done when hits dominate in an untouched hub and a placed block, a hung painting or a new animal in a stable shows on the room card within its bound (30 s).
 - Agents (Ian's build, game slot): [#3411](https://github.com/cybersicilian/exilecraft/issues/3411) small-medium: compile `:exile-wilderness` and `:exile-tinkers`, run `CavernBiomesGameTest`, export worldmap for `tools/worldgen/cave_volume.py`, and inspect Larvikite Caverns & Marble Galleries, 3D furniture, room scan and the 4 guardians in a dev client; done when all pass.
 - Agents (Ian's build, one client): [#3322](https://github.com/cybersicilian/exilecraft/issues/3322) small: compile Core, Frontier, Wilderness and Legends; run `ZigguratGameTest`, `EinharsGroveGameTest` and `WaysideGameTest`; in a client, check that a village, a YUNG's dungeon and a landmark show finds with no chests, finds take nothing in, and a broken find drops rubble. Done when all of that holds.
 - Agents (Ian's build, game slot): [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) small: build exile-tinkers, run `GemDataGameTest` and `GemBonusesGameTest`, then `/apotheosis gem` in a dev world lists the 56 and a spell gem shows its bonus only in electrum; done when that holds.
@@ -205,6 +206,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
+
+- 2026-12-13 · [#3419](https://github.com/cybersicilian/exilecraft/issues/3419) · Room and house caches hold the walk (the flood fill, decided by blocks and hung decor) for as long as its chunks are clean, but a room's reading (animals, kept creatures, the season's cold) is bounded by time: RoomCards 30 s, Buildings 60 s, a town survey 5 min, a home's reading every rescan. Same-block changes no scan sees (doors swinging, growth, power) don't stamp, or a lived-in town would never hit.
 
 - 2026-12-13 · [#3464](https://github.com/cybersicilian/exilecraft/issues/3464) · The writer's world bible is kept once per world in `exile_core_ai.dat` and never replaced, so the cached prefix stays the same bytes for the world's life. It is background, not facts to cite: the sheet still governs names. It is not in `Requests.hash`, so answers written against an older bible stay (rule 5). Details in docs/exile-ai.md § Cost and budgets.
 
