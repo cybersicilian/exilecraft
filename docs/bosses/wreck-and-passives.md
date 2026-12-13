@@ -75,7 +75,7 @@ Abbot carry none.
 | The Crane Foreman | light: knocks scaffolding and placed blocks down; girders and frames spared | In its bay, swings girders from rack to rack | A white tally chalked on the sand where a blow landed, never a head's glyph |
 | The Iron Harrier | none: eyrie stone; nets, ladders and rails spared | Roosts at the shaft's top, preening, rust drifting down | Its downwash rings dust off the deck; its shadow runs ahead of each stoop |
 | The Selenarch | light: its charges break placed blocks; the Shelf is protected | Stands as a statue on the crater floor, dust sloughing from it | Each step throws up regolith dust that hangs in the low gravity; no dents |
-| The Concord Engine | heavy: craters the yard, tramples placed blocks; cover, gantry and trenches spared | Its three engines idle in their cradles, pistons ticking | Its couplings vent steam as they strain |
+| The Concord Engine | heavy: the worm and the crane's feet trample placed blocks and the Wrecking Swing breaks them; stacks, frames, galleries, the cradle and trenches spared | Its three engines idle in their bays: plates rasping, the lamp sweeping, a wing preened | Its couplings vent steam as they strain |
 | Vohr Ym Terat | none (lights-out is an attack, not wreck) | Rehearses a routine alone on her stage | The seats of the dead applaud a reap that takes someone, and stay silent at one that misses |
 | The Escapement | none | Ticks: clocks near it keep its time | Falling sand and water within 6 hang still |
 | The Crucible Wyrm | heavy (its plan's breaches and phase-two decks) | Coiled under the glass at the basin's centre, glow pulsing | Its wake glows: the glass it swam through boils bright for 60 ticks, never solid |

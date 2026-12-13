@@ -14132,3 +14132,25 @@ Built from docs/bosses/03-splinter-matriarch.md § Phase three, not compiled. Ch
 - **The plan's `crawl` and `crack` clips are `walk` and `burst`**, which is what was baked; the table now says so.
 - **`stagger`** is new: a limb snapped off or her finisher broken. It never plays over a blow that is winding.
 - To overrule: the constants in `MatriarchDiscord`, `MatriarchStrands` (`HARP_*`) and `MatriarchSwarm` (`BURST_*`, `TRAIL`).
+
+## The Concord Engine re-planned for the new trio (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+Plan 25 is rewritten for the Sapper Leviathan, the Crane Foreman and the Iron Harrier, from the coupling sketches at
+the ends of plans 13 to 15 (the worm is the body, the crane rides its collar in the goad-seat's place, the Harrier
+perches on the mast and is the last to fly). Ian's three open points stand as before (an optional Act 9 capstone,
+opening nothing, the name). Design only: nothing is built, and the model in the mod is still the old three's.
+
+- **The verb stays "uncouple it", built from the three new verbs.** Three couplings: the **perch** (sprung by
+  stalling the Harrier on a sortie), the **reins** (sprung by knotting two booms), the **bedplate** (sprung by an
+  overreach that bares its bolts). Each uses its engine's own lever unchanged.
+- **New: each locked coupling is cover for another engine.** The Harrier's lamp marks steer the worm's lunges (bait
+  no longer draws it); the crane's reins stop every lunge at 80% of reach (it can't be stretched); the worm carries
+  the crane so its booms reach the whole yard. So the bedplate can't spring while the reins hold, and a first group
+  works perch, reins, bedplate. The simpler alternative (no cover, any order, as the old plan) is open question 4.
+- **Couplings as drops:** yoke pin (Leviathan), slew ring (Foreman), jess shackle (Harrier), one each on every kill.
+  No Resonant motes in the call (motes were dropped, #533 call 2).
+- **No core and no new material:** the three engines' cores already go into the Stellar Cannon's frame; it drops
+  shares of their three materials, the coupling ring trophy, a gem and coins.
+- **Finisher: Fed to the Worm** (`finishers.md`), freed by springing any one coupling.
+- **Retire** the old `concord_engine`, `siege_loom`, `cannon_walker` and `drill_abbot` models when the re-grafted one
+  is baked (the 2026-12-09 audit's recommendation).
