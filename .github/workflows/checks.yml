@@ -70,6 +70,10 @@ jobs:
           else
             echo "no pack-run at $run: static_trees.py skipped"
           fi
+      - name: Skills hold seven perks a branch, every perk guided or deferred, the pool past twice level 999 (#2223, #2232)
+        run: |
+          python3 tools/skills/ladder.py --check && python3 tools/skills/gen_skills_niche.py --check
+          python3 tools/skills/check_perks.py && python3 tools/skills/check_pool.py --strict
       - name: Every pillar has a verb at every act, every material a job (tier ladder)
         run: python3 tools/progression/check_ladder.py --check
       - name: Ponder scenes are current (frames, rooms, skills, schematics and their lang lines) (docs/systems/ponder.md)

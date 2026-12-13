@@ -86,6 +86,10 @@ Part of the [master list](../README.md). RULES, CORE and COREDATA as in [progres
   rest by superskill), since the draft rewards a wide roster; (3) raise `perk_budget.py`'s `NOW` as each lands. The
   other rule, Ian's 2 Dec "up to 240 stat increases", is the narrower one: the sum needs 1,756 perks and feats,
   so the pool target is the binding one. `check_pool --strict` stays red until (2) is written.
+  **2026-12-13:** (1) is written (231 of 231 branches hold seven, 1,617 perks) and the rest was closed with feats and
+  knacks instead of new odd jobs: 14 knacks that act by a lever alone and 314 feats in `exile/feats/written.json`,
+  each marked `deferred` and not loaded until its verb is in code. `check_pool --strict` passes at 2,003; 423 perks
+  and those 314 feats are written but not in play (#2223, #2232).
 - **Checks:** JUnit `DraftTest` (13), `ProgressTest.focusPicksGrowTheOneBar`. **Gaps:** no GameTest for the Growth page
   or a draft round trip; `check_pool --strict` would fail; `perk_budget.py --check` now holds today's
   figures (745 stat increases left over, 1,194 perks, 57 feats) and `--strict` asserts the 240 aim.
