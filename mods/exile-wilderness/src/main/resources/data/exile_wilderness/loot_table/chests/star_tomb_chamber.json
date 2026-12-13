@@ -39,6 +39,35 @@
           "name": "paraglider:spirit_orb"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_book_cover",
+              "title": "Starwatch Chart",
+              "author": "The Starwatch",
+              "generation": 1
+            },
+            {
+              "function": "minecraft:set_written_book_pages",
+              "mode": "replace_all",
+              "pages": [
+                {
+                  "translate": "exile_wilderness.star_tomb.chart.1"
+                },
+                {
+                  "translate": "exile_wilderness.star_tomb.chart.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "exile_wilderness:chests/star_tomb_chamber"

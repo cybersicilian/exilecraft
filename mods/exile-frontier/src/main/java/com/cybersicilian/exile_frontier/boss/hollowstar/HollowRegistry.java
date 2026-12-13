@@ -41,6 +41,9 @@ public final class HollowRegistry {
                     .sized(0.6F, 0.6F).fireImmune().noSave().clientTrackingRange(10).updateInterval(2)
                     .build(ExileFrontier.MOD_ID + ":hollow_mote"));
 
+    /** The Dark Realm's dimension id, for the client (which must not load {@link HollowRift}'s server classes). */
+    public static final net.minecraft.resources.ResourceLocation DARK_REALM = ExileFrontier.id("dark_realm");
+
     private HollowRegistry() {
     }
 
@@ -52,5 +55,6 @@ public final class HollowRegistry {
         NeoForge.EVENT_BUS.addListener(DarkRealmArena::onDetonate);
         NeoForge.EVENT_BUS.addListener(HollowKeys::onServerTick);
         NeoForge.EVENT_BUS.addListener(HollowNet::loggedIn);
+        HollowRift.register(); // the Cannon's rift, the arrival on the Landing and the way home (#3454)
     }
 }

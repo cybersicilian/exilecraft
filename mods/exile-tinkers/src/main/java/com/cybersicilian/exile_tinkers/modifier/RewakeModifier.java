@@ -44,7 +44,11 @@ public final class RewakeModifier extends NoLevelsModifier {
     public static void register() {
         NeoForge.EVENT_BUS.addListener(RewakeModifier::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(RewakeModifier::onDamage);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> TRAIL.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener(RewakeModifier::onLogout);
+    }
+
+    static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        TRAIL.remove(event.getEntity().getUUID());
     }
 
     static boolean wears(Player p) {

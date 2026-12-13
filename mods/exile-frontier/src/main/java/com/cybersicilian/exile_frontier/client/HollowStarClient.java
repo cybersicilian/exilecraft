@@ -71,6 +71,13 @@ public final class HollowStarClient {
     private static @Nullable ResourceKey<Level> filled;
     private static float fill;
     private static final float[][] SKY = sky();
+    /** The Echoes set in the sky (bit 0 the Fall, 1 the Chord, 2 the Voice), and where each one's fixed star hangs:
+     * direction, then red, green, blue. They do not wheel with the night. */
+    private static volatile int echoStars;
+    private static final float[][] ECHO_SKY = {
+            {-0.62F, 0.74F, 0.26F, 1.0F, 0.78F, 0.55F},   // the Remembered Fall: ember
+            {0.0F, 0.86F, -0.51F, 0.72F, 0.86F, 1.0F},    // the Broken Chord: blue-white
+            {0.62F, 0.74F, 0.26F, 1.0F, 1.0F, 0.86F}};    // the First Voice: pale gold
 
     private HollowStarClient() {
     }
@@ -86,6 +93,8 @@ public final class HollowStarClient {
         NeoForge.EVENT_BUS.addListener(HollowStarClient::fog);
         NeoForge.EVENT_BUS.addListener(HollowStarClient::fogColour);
         NeoForge.EVENT_BUS.addListener(HollowStarClient::renderSky);
+        HollowNet.onEchoStars = s -> echoStars = s.mask();
+        NeoForge.EVENT_BUS.addListener(HollowStarClient::renderEchoStars);
     }
 
     @SubscribeEvent
@@ -199,6 +208,53 @@ public final class HollowStarClient {
                     0.18F + r.nextFloat() * r.nextFloat() * 0.5F, r.nextFloat(), r.nextFloat() * 6.28F};
         }
         return out;
+    }
+
+    /**
+     * The Echoes' stars (#3454): one large fixed star for each Echo set in the sky, always in the Dark Realm's black
+     * sky and by night over the overworld. Each is a four-pointed star of two crossed quads.
+     */
+    private static void renderEchoStars(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY || echoStars == 0) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        float amount;
+        if (mc.level.dimension().location().equals(HollowRegistry.DARK_REALM)) amount = 1.0F;
+        else if (mc.level.dimension() == Level.OVERWORLD) {
+            amount = Math.min(1.0F, mc.level.getStarBrightness(partial) * 2.0F * (1.0F - mc.level.getRainLevel(partial)));
+        } else return;
+        if (amount <= 0.01F) return;
+        float time = mc.level.getGameTime() + partial;
+        Matrix4f pose = new Matrix4f(event.getModelViewMatrix());
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.depthMask(false);
+        RenderSystem.disableCull();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        BufferBuilder buf = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        Vector3f d = new Vector3f(), u = new Vector3f(), v = new Vector3f();
+        for (int i = 0; i < ECHO_SKY.length; i++) {
+            if ((echoStars >> i & 1) == 0) continue;
+            float[] s = ECHO_SKY[i];
+            d.set(s[0], s[1], s[2]).normalize();
+            u.set(0.0F, 1.0F, 0.0F).cross(d).normalize();
+            v.set(d).cross(u).normalize();
+            float a = amount * (0.85F + 0.15F * Mth.sin(time * 0.05F + i * 2.1F));
+            float x = d.x * 90.0F, y = d.y * 90.0F, z = d.z * 90.0F;
+            // Two thin crossed quads: a long arm along u, a long arm along v.
+            for (int arm = 0; arm < 2; arm++) {
+                float lu = arm == 0 ? 2.6F : 0.5F, lv = arm == 0 ? 0.5F : 2.6F;
+                buf.addVertex(pose, x - u.x * lu - v.x * lv, y - u.y * lu - v.y * lv, z - u.z * lu - v.z * lv).setColor(s[3], s[4], s[5], a);
+                buf.addVertex(pose, x + u.x * lu - v.x * lv, y + u.y * lu - v.y * lv, z + u.z * lu - v.z * lv).setColor(s[3], s[4], s[5], a);
+                buf.addVertex(pose, x + u.x * lu + v.x * lv, y + u.y * lu + v.y * lv, z + u.z * lu + v.z * lv).setColor(s[3], s[4], s[5], a);
+                buf.addVertex(pose, x - u.x * lu + v.x * lv, y - u.y * lu + v.y * lv, z - u.z * lu + v.z * lv).setColor(s[3], s[4], s[5], a);
+            }
+        }
+        BufferUploader.drawWithShader(buf.buildOrThrow());
+        RenderSystem.enableCull();
+        RenderSystem.depthMask(true);
+        RenderSystem.disableBlend();
     }
 
     private static void renderSky(RenderLevelStageEvent event) {

@@ -285,6 +285,7 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
             shard.mend(server); // the shard is whole again, and stays
             BossSound.play(server, position(), echo.sound("set_in_sky"), 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(flag());
+            com.cybersicilian.exile_frontier.boss.hollowstar.HollowNet.echoStars(server.getServer()); // its star, in every sky (#3454)
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(Component.translatable(echo.defeated()), false);
         }

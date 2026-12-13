@@ -52,6 +52,37 @@ public final class HollowNet {
         }
     }
 
+    /** Which Echoes are set in the sky (#3454): bit 0 the Fall, 1 the Chord, 2 the Voice; a fixed star each. */
+    public record EchoStars(int mask) implements CustomPacketPayload {
+        public static final Type<EchoStars> TYPE = new Type<>(ExileFrontier.id("echo_stars"));
+        public static final StreamCodec<ByteBuf, EchoStars> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, EchoStars::mask, EchoStars::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** The world flags of the three Echoes, in the mask's bit order. */
+    public static final String[] ECHO_FLAGS = {"boss/echo_remembered_fall", "boss/echo_broken_chord", "boss/echo_first_voice"};
+
+    /** The mask of the Echoes whose flag {@code set} holds. */
+    public static int echoMask(java.util.function.Predicate<String> set) {
+        int mask = 0;
+        for (int i = 0; i < ECHO_FLAGS.length; i++) {
+            if (set.test(ECHO_FLAGS[i])) mask |= 1 << i;
+        }
+        return mask;
+    }
+
+    /** Tells every player which Echoes are set in the sky (one just was). */
+    public static void echoStars(MinecraftServer server) {
+        PacketDistributor.sendToAllPlayers(new EchoStars(echoMask(FoundryData.get(server)::hasFlag)));
+    }
+
+    public static volatile Consumer<EchoStars> onEchoStars = s -> {};
+
     /** Set by the client's startup; a server never sets them. */
     public static volatile Consumer<Dazzle> onDazzle = d -> {};
     public static volatile Consumer<Stars> onStars = s -> {};
@@ -60,7 +91,8 @@ public final class HollowNet {
     static void register(RegisterPayloadHandlersEvent e) {
         e.registrar("1")
                 .playToClient(Dazzle.TYPE, Dazzle.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onDazzle.accept(msg)))
-                .playToClient(Stars.TYPE, Stars.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onStars.accept(msg)));
+                .playToClient(Stars.TYPE, Stars.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onStars.accept(msg)))
+                .playToClient(EchoStars.TYPE, EchoStars.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onEchoStars.accept(msg)));
     }
 
     /** Tells one player's screen of the Glare. */
@@ -77,6 +109,7 @@ public final class HollowNet {
     static void loggedIn(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && p.getServer() != null) {
             PacketDistributor.sendToPlayer(p, new Stars(FoundryData.get(p.getServer()).hasFlag(HollowStarEntity.FLAG)));
+            PacketDistributor.sendToPlayer(p, new EchoStars(echoMask(FoundryData.get(p.getServer())::hasFlag)));
         }
     }
 }

@@ -496,8 +496,22 @@ the sound off.
 - **GameTests** (`EchoesGameTest`): the shards' shapes, the boards, the craters' bands, `SafeCell`, the Chord's counts,
   the Voice's wedge and line, the arena's reach. They ask the rules and spawn nothing. The plan's tests that need a
   mock player in a fight (2, 4, 5, 7 to 10 below) are not written.
-- **Not built here**: the Starwatch chart, the Astronomer's trades, drops, the sky's stars and the Recurrence entry
-  (#182); the slab's 1-block dish; the dimmed light in the two scenes. Sounds are vanilla stand-ins in `sounds.json`.
+- **Built with #3454** (2026-12-13, not compiled, not played):
+  - **The Starwatch charts** (`StarwatchChartItem`, three items): paper, Nullium dust and blaze powder (the Fall), an
+    amethyst shard (the Chord) or an echo shard (the Voice). No Astronomer sells them. Unrolled on the Landing in the
+    Dark Realm once `boss/hollow_star` is set, a chart carries everyone on the Landing to its Echo's shard, 200
+    blocks out (the Fall west, the Chord north, the Voice east), and the Echo rises there. The chart is spent when
+    the Echo rises; while that Echo lives a chart is not spent and only carries the group. Sneaking at a shard's
+    well for 40 ticks carries a player back to the Landing. The Star Tomb's chamber chest holds a Starwatch chart
+    page (a written book of two pages).
+  - **Drops** (`loot_table/entities/remembered_fall.json`, `broken_chord.json`, `first_voice.json`): Echo glass 3
+    then 2, two gems then one, 15 then 8 platinum, and in Dissonant that Echo's crystal (one, then 25%). No Echo
+    Core: the Archon's plate makes the Starforge. Exile Tinkers' trophy tables now key to these tables.
+  - **The three Dissonant modifiers** (Exile Tinkers, a chestplate's crystal each): `AfterimageModifier`,
+    `CloseOrderModifier`, `ThrownVoiceModifier`, as the Resonance modes above describe them.
+  - **The sky star**: each Echo's fall syncs a mask (`HollowNet.EchoStars`) and every client draws one large fixed
+    star for it (ember, blue-white, pale gold) in the Dark Realm and in the overworld's night.
+- **Not built here**: the Astronomer's trades and the Recurrence entry (#182); the slab's 1-block dish; the dimmed light in the two scenes. Sounds are vanilla stand-ins in `sounds.json`.
   The shard stone and the boards use polished blackstone's texture until theirs is drawn.
 
 **Classes as first planned** (the built ones are named above; every file under 600 lines):

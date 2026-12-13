@@ -15377,3 +15377,29 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   housing, 16k component, wireless receivers and fluix cable.
 - **Left for Ian**: whether Spatial IO at Act 9 is replaced by moving a build into Cyberspace (needs the Cyberspace
   mod's plot layout, not on this machine).
+
+## The arrival in the Dark Realm, the Starwatch charts and the Echoes' drops (#3454, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Dark Realm is a dimension now** (`exile_frontier:dark_realm`, data only: empty, black, no skylight). The
+  shaders, the lantern window, the score and the ground music already named it. The Landing's middle is at 0, 100, 0
+  and the Star hangs 68 south; its arena lays the same ground there as anywhere it is summoned.
+- **The rift is the gun's mouth.** For one night after a shot, whoever steps off the crown into the bore (within 13
+  of its middle) comes out on the Landing; those who watched S4 are carried when it ends. The plan's approach
+  across drifting rubble is not built.
+- **The way back** before the fight (or after a reset) is sneaking for two seconds at the Landing's middle, while
+  the rift is open. A fall wakes everyone in their own pod (the Recall's wake, no Iteration added); the Wake Hall's
+  roof does not open.
+- **A shot after the Star has fallen brings no Star.** The Realm is then the emptied one where the Echoes rise; the
+  Star's repeat fights are the Recurrence's.
+- **The closed Star is solid underfoot** (`WalkableBody`) until it opens and its faces lie as Nullium.
+- **A Starwatch chart is drawn, not bought.** No Astronomer trader exists, so each chart is paper, Nullium dust and
+  one more thing (blaze powder, an amethyst shard, an echo shard). Unrolled on the Landing it carries everyone
+  there to its Echo's shard 200 blocks out (west, north, east), and sneaking at a shard's well carries a player
+  back. The chart is spent when the Echo rises; an Echo left alive rests at its well, so nothing is returned.
+- **The Star Tomb's chart page** is a written book in the chamber's chest (lore; it opens nothing).
+- **The Echoes drop Echo glass (3, then 2)**, the Starforge's fuel, which is the Afterlight's material; no Echo
+  Core, since the Archon's plate makes the Starforge. Their three Dissonant crystals are Afterimage, Close Order
+  and Thrown Voice. Their trophy tables were keyed to loot tables that did not exist (`entities/echo_fall`); they
+  now key to the entities' own (`remembered_fall`, `broken_chord`, `first_voice`).
+- **A set Echo is one large fixed star,** drawn by the mod in the Dark Realm and in the overworld's night; shader
+  packs do not draw it yet.

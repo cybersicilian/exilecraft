@@ -98,6 +98,11 @@ public final class TinkersModifiers {
     /** The Archon's (#3454): Wakesteel's trait {@link PutBackModifier} and his Dissonant-only drop {@link RewakeModifier}. */
     public static final ModifierId PUT_BACK = new ModifierId(ExileTinkers.id("put_back"));
     public static final ModifierId REWAKE = new ModifierId(ExileTinkers.id("rewake"));
+    /** The three Echoes' Dissonant-only drops (#3454): {@link AfterimageModifier}, {@link CloseOrderModifier},
+     * {@link ThrownVoiceModifier}. */
+    public static final ModifierId AFTERIMAGE = new ModifierId(ExileTinkers.id("afterimage"));
+    public static final ModifierId CLOSE_ORDER = new ModifierId(ExileTinkers.id("close_order"));
+    public static final ModifierId THROWN_VOICE = new ModifierId(ExileTinkers.id("thrown_voice"));
     /** The boss materials' traits (#3455): Warden carapace's Listening (what hunts you glows while you sneak still),
      * Tithebone's Denying (what strikes the wearer cannot heal) and dragon membrane's Wingbeat (one beat a glide). */
     public static final ModifierId LISTENING = new ModifierId(ExileTinkers.id("listening"));
@@ -184,6 +189,9 @@ public final class TinkersModifiers {
         event.registerStatic(RETURNING, new ReturningModifier());
         event.registerStatic(PUT_BACK, new PutBackModifier());
         event.registerStatic(REWAKE, new RewakeModifier());
+        event.registerStatic(AFTERIMAGE, new AfterimageModifier());
+        event.registerStatic(CLOSE_ORDER, new CloseOrderModifier());
+        event.registerStatic(THROWN_VOICE, new ThrownVoiceModifier());
         event.registerStatic(CRADLING, new CradlingModifier());
         event.registerStatic(LISTENING, new ListeningModifier());
         event.registerStatic(DENYING, new DenyingModifier());
