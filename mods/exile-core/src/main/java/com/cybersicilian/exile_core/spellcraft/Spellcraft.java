@@ -63,7 +63,10 @@ public final class Spellcraft {
         Scan.init(modBus);   // a lens reads what a block is made of (#2507); the Focus lens is the first (#3344)
         Seeps.init(modBus);   // Starfall craters give Liquid Resonance to a pump (#2507)
         ModList mods = ModList.get();
-        if (mods.isLoaded("irons_spellbooks")) com.cybersicilian.exile_core.compat.irons.IronsSpellcraft.init();
+        if (mods.isLoaded("irons_spellbooks")) {
+            com.cybersicilian.exile_core.compat.irons.IronsSpellcraft.init();
+            com.cybersicilian.exile_core.compat.irons.IronsTomes.register(modBus);   // tomes hold cards as pages (#735)
+        }
         if (mods.isLoaded("ars_nouveau")) com.cybersicilian.exile_core.compat.ars.ArsSpellcraft.init();
         if (mods.isLoaded("neovitae")) com.cybersicilian.exile_core.compat.vitae.SigilConcentration.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {

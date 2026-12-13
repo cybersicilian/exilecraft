@@ -15867,3 +15867,19 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   SDK jar-in-jar after checking its Kotlin, OkHttp and Jackson against the pack's jars, which are not on the cloud
   machine. Until it is in, the service is off and every text is its template.
 - Not compiled; `JevClaimsTest` and `WrittenFactsTest` have not been run.
+
+## Tomes hold cards as pages (#735, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A card page is a stand-in Iron's spell**, `exile_core:page_1` to `page_9`, one per page place (a spellbook holds
+  each spell once), not a wheel hook: Iron's wheel, spell bar and cast key then work on it untouched.
+- **Nine card pages at most** (the Codex's count), and never more than the book has pages: a card page takes one of
+  the book's own.
+- **Set at the Arcana bench, with no menu**: the tome lies on a cell, the card is used on it; sneak-use empty-handed
+  takes the last one back. Setting a page is not gated by Arcana (the parchment was already written under that gate);
+  casting it is gated by Channeling on the card's own circle.
+- **Only payload cards of other mods are pages.** Deck and logic cards are refused (a tome is a choice, not a deck),
+  and an Iron's scroll is inscribed at Iron's table as before.
+- **The stand-in costs nothing itself**; the card's mod charges the one bar. It has a one-second cooldown.
+- **A card page torn out at Iron's table is put back** the next time the tome is on the bench, so a card is never
+  stranded on a tome.
+- Not compiled. Iron's registry key, mutable container and `Utils.getPlayerSpellbookStack` are written from memory.

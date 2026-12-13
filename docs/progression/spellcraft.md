@@ -269,6 +269,15 @@ Built (#2403): `exile_tinkers_wand` and `_staff` affix loot entries (all five wo
 | Sentry | A short deck | Ars' spell turret, reskinned: plays its deck on its own (the Magic tab's sentries) |
 | Construct core | One card | The construct casts it (the Magic tab: "the core decides what the construct does") |
 
+Built (#735, not compiled): **tomes hold cards as pages.** An Iron's spellbook is the tome; Iron's spells are its
+pages as before, and a card Iron's cannot hold (an Ars sentence card) takes a page too. Lay the tome on a cell of the
+Arcana bench, use the parchment on it to set it on the next free page, sneak-use with an empty hand to take the last
+card page back (`spellcraft/deck/Tomes`). In Iron's own page list the page is a stand-in spell, `exile_core:page_1`
+to `page_9` (`compat/irons/PageSpell`, `IronsTomes`), so the spell wheel turns to it and the cast key casts it; the
+card on it goes off through `DeckRuntime.page` and its own mod charges the one bar. The circle gate reads the card,
+not the stand-in. The tome's tooltip lists its card pages. The stand-ins' wheel icons are placeholder pages with
+pips (`tools/art/` has no generator for them yet; art owed).
+
 *Cost:* the largest build. Two tool types and five material stats in Exile Tinkers, the bench worktop, and Apotheosis
 loot entries (`tools/gen_apotheosis_loot.py` plus a loot function that rolls a deck). Check against the jars first:
 Ars' parchment and caster component, Iron's spell-container component, and whether a Tinkers tool can carry both.
@@ -436,7 +445,7 @@ Each slice is checked by itself and can be cut without breaking the others. The 
    learned-spell list, and Tinkers' material stat registry are all public. Iron's projectiles post NeoForge's impact
    event, so any mod's projectile can carry a Trigger (checked 2026-11-29, #552).
 2. Circles (rules, then Core checks). Built (#552).
-3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are #735.
+3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are written (#735).
 4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736). Wands and staves are built
    (2026-12-05): see Status. Staff charge landed (#2399; Ars cards take no Empowered yet). Left: material traits (#2401), found wands (#2403), cast metal
    parts (#2395). The bench worktop is built (#1518).
