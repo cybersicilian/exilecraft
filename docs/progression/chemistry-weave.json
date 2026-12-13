@@ -330,6 +330,9 @@
     "zinc_sulfide": {
       "minerals": [
         "Sphalerite"
+      ],
+      "carriers": [
+        "#c:raw_materials/zinc"
       ]
     },
     "tin_oxide": {
@@ -340,16 +343,25 @@
     "lead_sulfide": {
       "minerals": [
         "Galena"
+      ],
+      "carriers": [
+        "#c:raw_materials/lead"
       ]
     },
     "arsenic_sulfide": {
       "minerals": [
         "Cobaltite"
+      ],
+      "carriers": [
+        "#c:raw_materials/cobalt"
       ]
     },
     "nickel_sulfide": {
       "minerals": [
         "Pentlandite"
+      ],
+      "carriers": [
+        "#c:raw_materials/nickel"
       ]
     },
     "ethanol": {
@@ -382,6 +394,25 @@
       "carriers": [
         "#c:dusts/sodium_hydroxide"
       ]
+    },
+    "hydrochloric_acid": {
+      "carriers": [
+        "#c:hydrochloric_acid"
+      ],
+      "consumers": [
+        {
+          "system": "industry",
+          "what": "the gas-wash plant at its Act 7 grade washes raw ore with the acid for four ingots a raw ore, and the dissolving plant leaches the Moon's ores with it",
+          "file": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/chemistry/gaswash/GasWashPlant.java",
+          "needle": "\"hydrochloric_acid\""
+        }
+      ]
+    },
+    "ethylene": {
+      "carriers": [
+        "chemlib:ethylene_fluid",
+        "#c:ethylene"
+      ]
     }
   },
   "known_gaps": {
@@ -391,12 +422,7 @@
     "beta_carotene": "#3120",
     "carbon_dioxide": "#3120",
     "carbon_monoxide": "#3120",
-    "zinc_sulfide": "#3120",
-    "lead_sulfide": "#3120",
     "sodium_hydroxide": "#3120",
-    "arsenic_sulfide": "#3120",
-    "nickel_sulfide": "#3120",
-    "hydrochloric_acid": "#3120",
     "ethylene": "#3120"
   }
 }
