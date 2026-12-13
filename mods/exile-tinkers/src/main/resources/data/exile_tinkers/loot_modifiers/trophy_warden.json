@@ -9,7 +9,7 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:entities/warden"
+      "loot_table_id": "exile_frontier:entities/warden"
     }
   ],
   "table": "exile_tinkers:trophies/warden"

@@ -251,7 +251,8 @@ fall on the dais. It uses the shared tell. **Freed by** unseating any rider (her
   keeps its seat, track, pillars, stable doors and chest.
 
 **Still owed:** her own `.ogg` sounds; item sprites for the Seal, the cracked Seal, Dreadvelvet and the Crown (vanilla
-stand-ins now); Dreadvelvet's Tinkers part sprites and material data (`gen_material_parts.py` needs the Tinkers jar);
+stand-ins now); Dreadvelvet's Tinkers part sprites (`gen_material_parts.py` needs the Tinkers jar; the material data is built, #3455:
+binding, maille and plating, tier 4, trait Heraldry);
 the trophy's wall mount; a first compile and a play check.
 
 Entity `exile_frontier:dread_queen` (replacing `iceandfire:dread_queen` in the Hall of Standards), a `FrontierBoss` with

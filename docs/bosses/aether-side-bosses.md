@@ -74,7 +74,7 @@ Each verb against the README ladder (and against the side bosses the pack alread
 | Slider | Mine it on the move: only picks bite, and only on the seam that trails its slide | Mossback (lead its roll into a pier), Drill Abbot (dig in), Mowzie's Wroughtnaut (hit its back) | Distinct. The Slider is never lured into anything (no crash-into-pillar payoff, which is the Mossback's). The seam moves with every slide, so it is a chase, not a fixed back. |
 | Valkyrie Queen | Parry her lunge: block on her flash and she is thrown off balance | Warden (pass the noise) | Distinct. Nobody on the ladder parries. She challenges each player in turn by a shown rotation, not by who is loudest or hit hardest, so the group never hands her attention around (that would be the Warden's). |
 | Sun Spirit | Rally the cold: keep the ice crystal in the air from player to player until it is cold enough, then drive it in | Prism Choir (return the song), Foundry Keeper (quench), Twilight's Lich (hit its bolts back) | Near, fixed. A single return is the Lich's and the Choir's ending. Here the verb is the **pass**: one strike does nothing, three touches between players do. Cooling the boss to open it rhymes with the Keeper's quench, but the Keeper is lured under water; nothing is lured here. |
-| Keeper of Winds | Ride its blast: step into its updraft charge to be thrown up to the perch it hides on | Gale Orrery (find the lee), Arc Tyrant (spires), Tolling Ring (off the ground on the beat) | Distinct. The Orrery teaches sheltering from wind; this teaches using it. The Orrery's Updraft modifier is not reused (its drop is Windward). |
+| Keeper of Winds | Ride its blast: step into its updraft charge to be thrown up to the perch it hides on | Gale Orrery (find the lee), Arc Tyrant (spires), Tolling Ring (off the ground on the beat) | Distinct. The Orrery teaches sheltering from wind; this teaches using it. The Orrery's Updraft modifier is not reused (its drop is Crosswind). |
 | Keeper of Tides | Strand it: it can't be hurt while it stands in water, so lift it, shove it or catch the ebb | Foundry Keeper (quench: lure it under a sluice), Ooze Regent (go inside) | Near, kept. The mirror of the quench (take it out of water, not put it in), and the means differ: Uplift, knockback or the tide clock, never a lure. Diving is only a dodge here, never the way in. |
 | Keeper of Suns | Look away when it flares: its glare burns whoever is facing it | Warden (blind), Gale Orrery (lee) | Distinct. Walls do not stop the glare, so it is never a cover check. Only facing matters. |
 | Keeper of the Meridian | Keep a light on her: in the dome's false night she can be struck only inside ambrosium light, and she snuffs any light that stands still | Hollow Star (carry the stars home) | Distinct. No delivery: the light is held on her, not carried somewhere. Nothing else on the ladder fights in the dark (the Warden plan chose not to). |
@@ -721,8 +721,8 @@ Clinging down the glass.
   too; it reaches the top perch.
 - **Adds:** none.
 - **Dissonant, phase 3 (25%; the climb happens at 10% instead):** each perch crumbles after one visit and regrows in
-  200 ticks; gust bolts come in threes. **Drop:** the modifier **Windward** (chestplate): while you sprint, a projectile
-  that hits you is turned aside, once per 60 ticks.
+  200 ticks; gust bolts come in threes. **Drop:** the modifier **Crosswind** (chestplate; the plan's Windward, renamed because the Iron Harrier's
+  modifier holds that name, #3455): while you sprint, a projectile that hits you is turned aside, once per 60 ticks.
 - **Hollow:** **"ride to the same perch twice and it shoots the perch."** Its next gust bolt lands on that perch as you
   arrive, with the perch's own vane spinning 25 ticks before.
 

@@ -32,8 +32,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Warden rework's own registers (docs/bosses/09-warden.md; #2292): the Sculk Tuning Bell, the listener bud, its
- * carapace and its trophy, and the listeners that carry thrown things and shots to its {@link WardenFight}.
+ * The Warden rework's own registers (docs/bosses/09-warden.md; #2292): the Sculk Tuning Bell, the listener bud and
+ * its carapace, and the listeners that carry thrown things and shots to its {@link WardenFight}. Its trophy is Exile
+ * Tinkers' Sculk Tine, which rides on the fight's loot table (#3455).
  * {@code ExileFrontier} calls {@link #register}.
  */
 public final class WardenRegistry {
@@ -53,12 +54,9 @@ public final class WardenRegistry {
     public static final DeferredBlock<Block> LISTENER_BUD = BLOCKS.registerSimpleBlock("listener_bud",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instabreak().noLootTable().noOcclusion()
                     .sound(SoundType.SCULK_SENSOR).lightLevel(s -> 4).pushReaction(PushReaction.DESTROY));
-    /** Warden carapace: Act 6's boss material (binding and armour; its Tinkers material is Exile Tinkers'). */
+    /** Warden carapace: Act 6's boss material (armour and bindings; Exile Tinkers' material of the same name, trait Listening). */
     public static final DeferredItem<Item> WARDEN_CARAPACE = ITEMS.registerSimpleItem("warden_carapace",
             new Item.Properties().rarity(Rarity.RARE));
-    /** The Tendril Guard: its trophy, a crossguard drawn from its tendrils. */
-    public static final DeferredItem<Item> TENDRIL_GUARD = ITEMS.registerSimpleItem("tendril_guard",
-            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     private static final ResourceLocation HEART = ResourceLocation.fromNamespaceAndPath("deeperdarker", "heart_of_the_deep");
     private static volatile Predicate<Player> silencer = p -> false;
@@ -91,7 +89,6 @@ public final class WardenRegistry {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(SCULK_TUNING_BELL_ITEM.get());
         event.accept(WARDEN_CARAPACE.get());
-        event.accept(TENDRIL_GUARD.get());
     }
 
     /** A bow or crossbow loosed, a thing thrown: five noise to whoever loosed it in a Warden's plaza. */

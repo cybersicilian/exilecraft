@@ -1,7 +1,0 @@
-{
-  "_comment": "Stand-in: vanilla textures until its own art is drawn (docs/sprite-style.md; #2293).",
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/netherite_scrap"
-  }
-}

@@ -1138,8 +1138,8 @@
         "5a1040"
       ],
       "source": [],
-      "boss": "iceandfire:dread_queen",
-      "drop": "iceandfire:entities/dread_queen",
+      "boss": "exile_frontier:dread_queen",
+      "drop": "exile_frontier:entities/dread_queen",
       "act": 6,
       "look": "a dark wine velvet, heavy and deep"
     },

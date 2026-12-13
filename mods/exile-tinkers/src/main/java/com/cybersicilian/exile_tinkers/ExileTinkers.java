@@ -78,6 +78,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.WindwardModifier.register();    // the Iron Harrier's Dissonant drop (#3001)
         com.cybersicilian.exile_tinkers.modifier.PincerModifier.register();      // the Crane Foreman's Dissonant drop (#3000)
         com.cybersicilian.exile_tinkers.modifier.TailLampModifier.register();    // the Hundredcar's Dissonant drop (#3078)
+        com.cybersicilian.exile_tinkers.modifier.ConcordModifier.register(modBus);   // the Concord Engine's Dissonant drop (#2074)
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.HeraldryModifier.register();   // Dreadvelvet's trait, the Dread Queen's drop (#3113)
@@ -86,6 +87,14 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.CradlingModifier.register();   // the Gleam Consort's Dissonant drop (#3147)
         com.cybersicilian.exile_tinkers.modifier.PutBackModifier.register();    // Wakesteel's trait, the Archon's drop (#3454)
         com.cybersicilian.exile_tinkers.modifier.RewakeModifier.register();     // the Archon's Dissonant drop (#3454)
+        com.cybersicilian.exile_tinkers.modifier.DenyingModifier.register();    // Tithebone's trait, the Wither's drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.WingbeatModifier.register(modBus);   // dragon membrane's trait, the Dragon's drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.TithingModifier.register();    // the Wither's Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.AnchorlineModifier.register(); // the Ender Dragon's Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.CrosswindModifier.register();  // the Keeper of Winds' Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.UndertowModifier.register();   // the Keeper of Tides' Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.GlareModifier.register();      // the Keeper of Suns' Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.LampbearerModifier.register(); // the Keeper of the Meridian's Dissonant drop (#3455)
         com.cybersicilian.exile_tinkers.modifier.SunfedModifier.register();   // verdigris alloy plating in daylight (#934)
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
@@ -115,6 +124,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.compat.TinkersWield.register();   // head material's act -> wield level (#241)
         com.cybersicilian.exile_tinkers.compat.BandolierThrow.register();   // knives thrown from the ammo slot (#2985)
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
+        com.cybersicilian.exile_tinkers.modifier.GroundingBand.register();   // worn earth against the Stormwire (#3453)
         com.cybersicilian.exile_tinkers.modifier.Respirator.register();   // a filter in the helmet (#935)
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();

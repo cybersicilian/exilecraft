@@ -300,12 +300,13 @@ the vanilla Wither never spawns in this pack anyway; ours drops from `exile_fron
 
 - **Core: the Nether Star.** First kill: one per player who took part (up to four), since AE2, Oritech power and the
   endless well each want one. Repeat kills: one per kill.
-- **Tinkers material: Tithebone** (the Wither's ribs; binding and armor). Trait **Denying**: what you hit cannot heal
-  for 60 ticks. Its one role is shutting off healing (regenerating mobs, healers, the Hollow Star's adds). First kill
-  6, repeat 3.
-- **Trophy part: the Tithe Jaw**, a Tinkers axe head shaped from the center jaw. First kill guaranteed, repeat 10%.
+- **Tinkers material: Tithebone** (the Wither's ribs; armor only, built #3455). Trait **Denying**: what strikes you
+  cannot heal for 60 ticks. Its one role is denying an attacker its healing from the worn side; the weapon's half is
+  Gravewax's Hush, so Tithebone makes no binding. First kill 6, repeat 3.
+- **Trophy part: the Starheart**, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill. The
+  Tithe Jaw was merged into it (#3455).
 - **Gems:** one mythic Apotheosis gem (mythic starts at 55), repeat kills at 25%.
-- **Coins:** Exile Core gold coins, 8-12.
+- **Coins:** 8-12 gold (sapphire beads' worth, paid through `exile_commons:coins`).
 - **Wither roses:** 4-8, the only source (Create: Ultimate Factory's recipe is cut for this).
 - Sets the `boss/wither` progression flag and calls `Resonance.bossFell`. Recurrence runs drop nothing.
 
@@ -392,7 +393,7 @@ the Collection brands the four who have gone longest without one, while the rest
 
 - Summon: the vanilla pattern on the Tithe Court dais.
 - Nether Stars: one per player present, up to four (ladder-wide).
-- Act 7 material: Tithebone stays (Denying: no healing for 60 ticks).
+- Act 7 material: Tithebone stays (Denying: what strikes the wearer cannot heal for 60 ticks).
 
 The questions as the planning pass left them:
 

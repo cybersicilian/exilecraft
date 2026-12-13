@@ -29,15 +29,17 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Ender Dragon rework's own registers (docs/bosses/11-ender-dragon.md; #2295): the Seal winch, the Seal Shard,
- * dragon membrane and the Seal Plumb, the dragon phase the fight flies it in, and the listeners that lay
- * {@link DragonSeal} over the End's dragon, keep its body from breaking the island, keep endermen out, drop no
- * experience and bring the fallen back on the landing platform. {@code ExileFrontier} calls {@link #register}.
+ * dragon membrane and the Seal harness made of them (#3455), the dragon phase the fight flies it in, and the
+ * listeners that lay {@link DragonSeal} over the End's dragon, keep its body from breaking the island, keep endermen
+ * out, drop no experience and bring the fallen back on the landing platform. Its trophy is Exile Tinkers' Perch
+ * Crystal, which rides on the fight's loot table. {@code ExileFrontier} calls {@link #register}.
  */
 public final class DragonRegistry {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileFrontier.MOD_ID);
@@ -52,10 +54,10 @@ public final class DragonRegistry {
     public static final DeferredItem<BlockItem> SEAL_WINCH_ITEM = ITEMS.registerSimpleBlockItem("seal_winch", SEAL_WINCH);
     /** The Seal Shard: the core. Hardmode's key (the boss ladder sets the flag on the kill). */
     public static final DeferredItem<Item> SEAL_SHARD = ITEMS.registerSimpleItem("seal_shard", new Item.Properties().rarity(Rarity.EPIC));
-    /** Dragon membrane: Act 8's boss material (wings; its Tinkers material and the Wingbeat trait are Exile Tinkers'). */
+    /** Dragon membrane: Act 8's boss material (maille; Exile Tinkers' material of the same name, trait Wingbeat). */
     public static final DeferredItem<Item> DRAGON_MEMBRANE = ITEMS.registerSimpleItem("dragon_membrane", new Item.Properties().rarity(Rarity.RARE));
-    /** The Seal Plumb: its trophy, a hammer head in the tail plumb's shape. */
-    public static final DeferredItem<Item> SEAL_PLUMB = ITEMS.registerSimpleItem("seal_plumb",
+    /** The Seal harness: a Seal Shard strapped in dragon membrane; buckled on, it opens a place in the accessory pool. */
+    public static final DeferredItem<SealHarnessItem> SEAL_HARNESS = ITEMS.registerItem("seal_harness", SealHarnessItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     private DragonRegistry() {
@@ -74,7 +76,7 @@ public final class DragonRegistry {
         event.accept(SEAL_WINCH_ITEM.get());
         event.accept(SEAL_SHARD.get());
         event.accept(DRAGON_MEMBRANE.get());
-        event.accept(SEAL_PLUMB.get());
+        event.accept(SEAL_HARNESS.get());
     }
 
     /** The End's dragon, new or read from disk with no fight kept for it, gets the Seal's fight; endermen stay out. */
@@ -91,6 +93,12 @@ public final class DragonRegistry {
                 }
             }
         }
+    }
+
+    /** A fitted Seal harness's pool slot is a transient modifier: set again once a second, and so after login and death. */
+    @SubscribeEvent
+    public static void harnessed(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 0) SealHarnessItem.pool(player);
     }
 
     /** Its body breaks only what players placed in the cylinder. */

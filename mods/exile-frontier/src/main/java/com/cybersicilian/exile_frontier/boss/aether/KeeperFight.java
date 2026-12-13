@@ -215,8 +215,11 @@ public abstract class KeeperFight extends LayerFight {
 
     @Override
     public void bossDied(ServerLevel level, Mob mob, DamageSource source) {
-        // The spawner ejects the medals or the key; the fight adds a gem a player and the coins.
-        drop(level, mob, source, REWARD, new Vec3(mob.getX(), Math.max(mob.getY(), floor()), mob.getZ()));
+        // The spawner ejects the medals or the key; the fight adds a gem a player and the coins, and then the
+        // Keeper's own table (entities/<kind>): its Dissonant-only modifier crystal (#3455).
+        Vec3 at = new Vec3(mob.getX(), Math.max(mob.getY(), floor()), mob.getZ());
+        drop(level, mob, source, REWARD, at);
+        drop(level, mob, source, ExileFrontier.id("entities/" + kind()), at);
     }
 
     @Override

@@ -15250,6 +15250,47 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   of the good the town is shortest of. Which two is theirs by who they are. It is the town's stock and coin at the
   town's prices: people still hold no goods of their own.
 
+
+## Boss materials and wiring outside Frontier (#3455, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The five boss materials are Tinkers materials now**, each uncraftable (dropped only), tier 4, with one trait:
+  Warden carapace (binding, maille, plating; Listening), Tithebone (maille, plating; Denying), Dragon membrane
+  (maille only; Wingbeat), Gravewax (head and binding; Hush) and Dreadvelvet (binding, maille, plating; Heraldry).
+  Gravewax is the only one with a head, so it alone sits in a wield tag (Act 6).
+- **Listening lights what hunts you**, not what moves. The plan's "every mob moving within 16 blocks glows" is sculk
+  bone's Echolocation; sneaking still for 20 ticks now lights, for 60, each mob within 16 whose target is the wearer.
+- **Denying is the worn half.** The plan's Denying (what you hit cannot heal for 60 ticks) is Gravewax's Hush under
+  another name, so Tithebone is armour only and its trait reads the other way: what strikes the wearer cannot heal
+  for 60 ticks. No binding.
+- **Dragon membrane is a lining.** It makes maille only, and Wingbeat works from any worn piece while gliding
+  (jump once: up 6, forward 2; regained on landing), so it serves whatever wings the player flies.
+- **The Tendril Guard, the Tithe Jaw and the Seal Plumb are merged away.** The trophy ladder (#2984) already gives
+  the Warden the Sculk Tine, the Wither the Starheart and the Dragon the Perch Crystal; a second trophy each has no
+  job. The three items are removed, and the ladder's loot modifiers for these three now ride on the fights' own
+  tables (`exile_frontier:entities/warden`, `the_wither`, `ender_dragon`) with a first-kill flag, so a shrieker's
+  Warden drops no trophy. `boss_drops.py` counts what a loot modifier adds to the fight's own table.
+- **The Dissonant modifiers**, each a slotless modifier crystal from the boss's Dissonant kill:
+  Tithing (melee: a struck foe is marked for 8 seconds and pays its striker a quarter of the damage it deals),
+  Anchorline (ranged: a foe hit in the air is hauled down for a second), Crosswind (chestplate: while sprinting,
+  one projectile is turned aside per 60 ticks), Undertow (melee: a full-charge blow on a foe in water drags it a
+  block toward you and holds it under for 2 seconds), Glare (shield: a block under open daylight dazzles the
+  attacker for 2 seconds) and Lampbearer (helmet: with an ambrosium torch in hand, nothing hostile spawns within 4
+  blocks).
+- **Windward is Crosswind.** The Keeper of Winds' modifier is renamed: `exile_tinkers:windward` is the Iron
+  Harrier's, built and different.
+- **The fifth harness is the Seal Harness** (`exile_frontier:seal_harness`): a Seal Shard, 2 dragon membrane, 3
+  leather and 2 enderite ingots. Used once, it is spent and opens one accessory slot for that character for good
+  (the pool still stops at six); a second is refused. The Keeper's Crucible's fourth harness is not built.
+- **Boss coins are paid by worth**, through `exile_commons:coins`, not as diamond beads: a plan's "gold" is a
+  sapphire bead (10,000) and its "platinum" a diamond bead (1,000,000). Warden 10-16 gold, Wither 8-12 gold, Dragon
+  6 platinum a fighter on the first kill and 2 after; the Keepers' shared chest 3-5 gold.
+- **The Crane Foreman drops nethersteel** (`createbigcannons:nethersteel_ingot`), as its plan and C8 say; the
+  table's tungsten was left from before gunmetal merged into nethersteel.
+- **Queen's Velvet rides the Dread Queen's own fight** (`exile_frontier:entities/dread_queen`), as Sexton's Pall
+  does the Lich's.
+- **The Keepers drop their Dissonant crystal from a table of their own** (`exile_frontier:entities/keeper_of_*`),
+  rolled beside the shared Keeper reward.
+
 ## The Archon's Wakesteel, Rewake and the Pod Log (#3454, 2026-12-13; agent defaults, Ian may overrule)
 
 - **The Pod Log is the Wake Hall's lectern.** The story doc asks for a lectern in the Wake Hall that gains an entry

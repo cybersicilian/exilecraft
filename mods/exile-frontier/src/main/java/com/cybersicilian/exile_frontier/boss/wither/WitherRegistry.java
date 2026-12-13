@@ -35,9 +35,9 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * The Wither rework's own registers (docs/bosses/10-wither.md; #2293): the Tithe Court's blocks and its structure,
- * Tithebone and the Tithe Jaw, and the listeners that lay {@link WitherTithe} over a Wither called on a court's dais,
- * keep the court whole against its blasts, and hold a denied player's healing. {@code ExileFrontier} calls
- * {@link #register}.
+ * Tithebone, and the listeners that lay {@link WitherTithe} over a Wither called on a court's dais, keep the court
+ * whole against its blasts, and hold a denied player's healing. Its trophy is Exile Tinkers' Starheart, which rides on
+ * the fight's loot table (#3455). {@code ExileFrontier} calls {@link #register}.
  */
 public final class WitherRegistry {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileFrontier.MOD_ID);
@@ -64,11 +64,8 @@ public final class WitherRegistry {
     public static final DeferredItem<BlockItem> TITHE_SOIL_ITEM = ITEMS.registerSimpleBlockItem("tithe_soil", TITHE_SOIL);
     public static final DeferredItem<BlockItem> TITHE_DAIS_ITEM = ITEMS.registerSimpleBlockItem("tithe_dais", TITHE_DAIS);
     public static final DeferredItem<BlockItem> TITHE_POST_ITEM = ITEMS.registerSimpleBlockItem("tithe_post", TITHE_POST);
-    /** Tithebone, the Wither's ribs: Act 7's boss material (binding and armour; its Tinkers material is Exile Tinkers'). */
+    /** Tithebone, the Wither's ribs: Act 7's boss material (armour; Exile Tinkers' material of the same name, trait Denying). */
     public static final DeferredItem<Item> TITHEBONE = ITEMS.registerSimpleItem("tithebone", new Item.Properties().rarity(Rarity.RARE));
-    /** The Tithe Jaw: its trophy, an axe head shaped from the centre jaw. */
-    public static final DeferredItem<Item> TITHE_JAW = ITEMS.registerSimpleItem("tithe_jaw",
-            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
     private WitherRegistry() {
     }
@@ -89,7 +86,6 @@ public final class WitherRegistry {
         event.accept(TITHE_DAIS_ITEM.get());
         event.accept(TITHE_POST_ITEM.get());
         event.accept(TITHEBONE.get());
-        event.accept(TITHE_JAW.get());
     }
 
     /** The dais block a frame at {@code skull} stands over (the T's foot is one block above it), or null. */

@@ -60,45 +60,6 @@
       ]
     },
     {
-      "name": "trophy_first",
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "exile_frontier:first_kill",
-          "flag": "boss/warden"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "exile_frontier:tendril_guard"
-        }
-      ]
-    },
-    {
-      "name": "trophy_repeat",
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:inverted",
-          "term": {
-            "condition": "exile_frontier:first_kill",
-            "flag": "boss/warden"
-          }
-        },
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "exile_frontier:tendril_guard"
-        }
-      ]
-    },
-    {
       "name": "gem",
       "rolls": 1,
       "entries": [
@@ -133,18 +94,12 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:diamond_bead",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 10,
-                "max": 16
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100000,
+            "max": 160000
+          }
         }
       ]
     },
