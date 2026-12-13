@@ -36,7 +36,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 final class RoomOffers {
     static final String OFFER = "offer_room";
     /** A room worth less than this share of the one they have is turned down. */
-    static final double WORSE = 0.9;
+    static final double WORSE = HomeScore.WORSE_ROOM;
 
     /** A free bed in the room the player stands in, and what that room would be worth to them. */
     private record Offer(BlockPos bed, double value) {}
@@ -77,7 +77,7 @@ final class RoomOffers {
      * room of their own; anyone else refuses a room worth less than {@link #WORSE} of the one they have.
      */
     static boolean turnsDown(boolean atHome, boolean housed, boolean hasBed, double offered, double current) {
-        return !atHome && housed && hasBed && offered < current * WORSE;
+        return HomeScore.turnsDown(atHome, housed, hasBed, offered, current);
     }
 
     private static Optional<Offer> offer(ServerPlayer player, TownspersonEntity e) {

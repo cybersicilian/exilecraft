@@ -312,9 +312,7 @@ public final class TownRooms {
      * owner's home need; a neighbour's fine bedroom does nothing for them.
      */
     static double ownValue(List<HomeScore.HouseRoom> rooms, int j) {
-        List<HomeScore.HouseRoom> mine = new ArrayList<>();
-        for (int k = 0; k < rooms.size(); k++) if (k == j || !rooms.get(k).bed()) mine.add(rooms.get(k));
-        return HomeScore.houseScore(mine);
+        return HomeScore.ownValue(rooms, j);   // pure, in the rules library, so plain JUnit can test it
     }
 
     private static int find(List<Bedroom> bedrooms, BlockPos bed) {

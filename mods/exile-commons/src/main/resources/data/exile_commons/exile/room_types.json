@@ -2453,6 +2453,12 @@
         "furniture": {
           "trophy": 3
         }
+      },
+      {
+        "need": "weapon_rack",
+        "furniture": {
+          "weapon_rack": 1
+        }
       }
     ],
     "forbids": {
@@ -2475,7 +2481,7 @@
         "verb": "Dress The Trophy",
         "does": "yield",
         "good": "pelt",
-        "amount": 0.25
+        "amount": 1.25
       }
     ]
   }
