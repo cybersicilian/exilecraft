@@ -80,6 +80,11 @@ IDLE_LEN = 6.0
 # the cycle, 37.5 px/s, as far as legs of 16 px can stride; the swinging one lifts at once into a LIFT px arc. The hips
 # ride as high as the planted leg reaches (the clip is grounded on its legs); the boots stay level.
 THIGH, SHIN, ANKLE, STEP_LEN, LIFT, WALK_LEN = 10.0, 6.0, 4.0, 15.0, 3.0, 0.8
+# How far the hips come down in a full kneel on planted feet (``crouch``): the knees end low before them, their plates clear of the floor.
+KNELT = 8.5
+# The Long Fork slid this far up in his fist whenever the arm moves it: its pommel rests on the floor in the idle, and
+# an arm that turned with the pommel still down dragged it across the floor (#3151).
+CARRY = 4.0
 
 
 def idle(t: float) -> dict:
@@ -129,6 +134,19 @@ def walk(t: float) -> dict:
             **wings(0, 1.5 * math.sin(4 * math.pi * u))}
 
 
+def crouch(k: float) -> dict:
+    """Down over his own planted feet by ``k`` (0 standing, 1 knelt, the knees on the floor before them): the legs
+    solved as the walk's are, the ankles kept where they stood under the hips, the boots level (#3151: ``kneel`` folds
+    the shins back and carries the feet off their marks). The hips' drop comes with it, as ``root``'s move, so a clip
+    that uses this is not grounded again."""
+    hip = ANKLE + THIGH + SHIN - KNELT * k
+    thigh, knee = leg_ik(0.0, ANKLE, hip)
+    legs = {f"{side}_{bone}": turn(x=a) for side in ("left", "right")
+            for bone, a in (("leg", thigh), ("shin", knee), ("boot", -thigh - knee))}
+    # The coat's tail (14 px of cloth from the hips) is laid out behind him as he comes down, not driven into the floor.
+    return {**legs, "body": turn(x=8 * k), "coat_tail": turn(x=60 * k), "root": turn(move=[0, -KNELT * k, 0])}
+
+
 def stroke(direction: float):
     """Draw the fork across to one shoulder (the tines brighten, 0.9 s of wind-up), sweep 210 degrees flat at the
     waist, carry through past the line, settle."""
@@ -139,7 +157,7 @@ def stroke(direction: float):
         back = ramp(t, 1.25, 1.7)
         yaw = direction * ((-60 * draw + 210 * sweep) * (1 - back) + 12 * carry)
         return {**hold(80 * draw * (1 - back), ARM_OUT + direction * 30 * draw * (1 - sweep), 0),
-                "body": turn(y=yaw * 0.35), "fork": turn(z=direction * 90 * draw * (1 - back)),
+                "body": turn(y=yaw * 0.35), "fork": turn(z=direction * 90 * draw * (1 - back), move=[0, CARRY, 0]),
                 "left_arm": turn(x=20 * draw * (1 - back), z=-direction * 20 * sweep * (1 - back)),
                 "fork_tines": turn(scale=1.0 + 0.15 * draw * (1 - back)), **wings(10 * sweep * (1 - back)),
                 "left_leg": turn(x=-8 * draw * (1 - back)), "right_leg": turn(x=8 * draw * (1 - back))}
@@ -155,7 +173,8 @@ def ring_down(t: float) -> dict:
     arm = 110 * up * (1 - strike) + 25 * strike * (1 - rec)
     elbow = 40 * up * (1 - strike) + 10 * strike * (1 - rec)
     return {**hold(arm, ARM_OUT, elbow), "body": turn(x=-8 * up * (1 - strike) + 10 * strike * (1 - rec)),
-            "fork": turn(x=arm + elbow, z=4 * math.sin(60 * t) * strike * (1 - rec)),
+            "fork": turn(x=arm + elbow, z=4 * math.sin(60 * t) * strike * (1 - rec),
+                         move=[0, CARRY * (1 - ramp(t, 1.0, 1.2) * (1 - ramp(t, 1.45, 1.6))), 0]),
             "root": turn(move=[0, -2 * blip(t, 1.22, 0.1), 0])}
 
 
@@ -188,15 +207,18 @@ def seal_draw(t: float) -> dict:
 def long_step(t: float) -> dict:
     """Crouch on the planted fork with the wings flared (0.7 s), a ballistic vault (0.6 s in the air, so a
     1.5-block arc, as a body falls), land into a deep knee, rise."""
-    crouch = ramp(t, 0.0, 0.7) * (1 - ramp(t, 0.66, 0.72))
+    crouch_ = ramp(t, 0.0, 0.7) * (1 - ramp(t, 0.66, 0.72))
     u = (t - 0.7) / 0.6
     h = 24 * 4 * u * (1 - u) if 0 < u < 1 else 0.0
     land = ramp(t, 1.28, 1.42) * (1 - ramp(t, 1.45, 1.85))
     tuck = math.sin(math.pi * u) if 0 < u < 1 else 0.0
-    pose = {**hold(40 * crouch + 20 * tuck, ARM_OUT), **wings(80 * ramp(t, 0.2, 0.7) * (1 - ramp(t, 1.3, 1.7))),
-            **kneel(0.45 * crouch + 0.2 * tuck + 0.5 * land)}
-    # Not grounded (he leaves the floor on purpose): the crouch's drop is measured on the model, the arc added to it.
-    return {**pose, "root": turn(move=[0, h + REST_LOW - extent(GEO, pose)[0], 0])}
+    pose = {**hold(40 * crouch_ + 20 * tuck, ARM_OUT), **wings(80 * ramp(t, 0.2, 0.7) * (1 - ramp(t, 1.3, 1.7))),
+            "fork": turn(move=[0, CARRY, 0])}
+    # Not grounded (he leaves the floor on purpose): he crouches and lands over his planted feet, the arc added to
+    # the hips' drop; in the air the shins tuck back.
+    down = crouch(0.45 * crouch_ + 0.5 * land)
+    air = {f"{side}_shin": turn(x=down["left_shin"]["rotation"][0] + 40 * tuck) for side in ("left", "right")}
+    return {**pose, **down, **air, "root": turn(move=[0, h + down["root"]["position"][1], 0])}
 
 
 def point_cradle(t: float) -> dict:
@@ -206,14 +228,23 @@ def point_cradle(t: float) -> dict:
             "right_leg": turn(x=10 * u), "left_leg": turn(x=-10 * u)}
 
 
+TAKEN = 3.0
+
+
 def iteration_one(t: float) -> dict:
     """Falls to his knees and drops the fork; the cradle takes him in; the pod cycles; he steps out without the shell."""
     k = ramp(t, 0.0, 0.8) * (1 - ramp(t, 5.0, 6.0))
     gone = ramp(t, 2.0, 3.0) * (1 - ramp(t, 5.0, 6.0))
     shell = 1 - ramp(t, 3.5, 4.5)
-    return {"root": turn(scale=max(0.01, 1 - 0.99 * gone)),
-            "fork": turn(z=-80 * ramp(t, 0.6, 1.0) * (1 - ramp(t, 5.0, 6.0))),
-            "shell": turn(scale=max(0.01, shell)), **hold(20 * k, ARM_OUT), **kneel(k)}
+    # The cradle lifts him off the floor before it takes him in and sets him down after (TAKEN px): he shrinks and
+    # grows about his root, which would slide feet that were still down. The fork leans out of his hand as he sinks,
+    # so its pommel is never driven into the floor.
+    taken = ramp(t, 1.4, 1.9) * (1 - ramp(t, 6.0, 6.4))
+    down = crouch(k)
+    return {**hold(20 * k, ARM_OUT), **down,
+            "root": turn(move=[0, down["root"]["position"][1] + TAKEN * taken, 0], scale=max(0.01, 1 - 0.99 * gone)),
+            "fork": turn(z=-80 * ramp(t, 0.0, 0.5) * (1 - ramp(t, 5.0, 6.0)), move=[0, CARRY, 0]),
+            "shell": turn(scale=max(0.01, shell))}
 
 
 def starfall(t: float) -> dict:
@@ -232,9 +263,40 @@ def over_again(t: float) -> dict:
     return out
 
 
+WAKE_OUT = 24.0
+
+
 def wake(t: float) -> dict:
+    """Out of the pod in four steps (he used to glide the 24 px with both feet down, #3151): the body goes on as
+    before; each foot in turn swings past the other while the other stays where it was set, and both end side by side
+    under him. The fork is carried, its pommel off the floor, till he stands."""
     u = ramp(t, 0.5, 3.0)
-    return {"root": turn(move=[0, 0, 24 * (1 - u)]), **wings(60 * (1 - ramp(t, 2.5, 3.5))), **hold(10 * (1 - u), ARM_OUT),
+    gone = WAKE_OUT * u  # px the body has come
+    # (from, to) of the body's travel in which a foot swings, and where it stands before and after, as px come.
+    steps = {"left": [(0.0, 6.0, 0.0, 12.0), (12.0, 18.0, 12.0, 24.0)],
+             "right": [(6.0, 12.0, 0.0, 18.0), (18.0, 24.0, 18.0, 24.0)]}
+    feet = {}
+    for side, swings in steps.items():
+        at, up = swings[-1][3], 0.0
+        for a, b, start, end in swings:
+            if gone < a:
+                at = start
+                break
+            if gone < b:
+                v = (gone - a) / (b - a)
+                at, up = start + (end - start) * v * v * (3 - 2 * v), LIFT * math.sin(math.pi * v)
+                break
+        feet[side] = (gone - at, ANKLE + up, up > 0.0)  # how far back of the hips, how high, swinging
+    reach = (THIGH + SHIN) * 0.995
+    hip = ANKLE + math.sqrt(reach ** 2 - max(abs(z) for z, _, _ in feet.values()) ** 2)
+    pose: dict = {}
+    for side, (z, y, _) in feet.items():
+        thigh, knee = leg_ik(z, y, hip)
+        pose[f"{side}_leg"], pose[f"{side}_shin"] = turn(x=thigh), turn(x=knee)
+        pose[f"{side}_boot"] = turn(x=-thigh - knee)
+    return {**pose, "root": turn(move=[0, hip - (ANKLE + THIGH + SHIN), WAKE_OUT * (1 - u)]),
+            **wings(60 * (1 - ramp(t, 2.5, 3.5))), **hold(10 * (1 - u), ARM_OUT),
+            "fork": turn(move=[0, CARRY * (1 - ramp(t, 3.1, 3.5)), 0]),
             "head": turn(x=20 * (1 - ramp(t, 3.0, 3.6))), "visor": turn(scale=0.2 + 0.8 * ramp(t, 3.0, 3.3))}
 
 
@@ -277,7 +339,7 @@ def clips() -> dict:
         "long_step": s(2.0, long_step,
                        marks=[{"t": 1.3, "note": "he lands"}]),
         "point_cradle": s(1.6, point_cradle, ground=True),
-        "iteration_one": s(7.0, iteration_one, ground=True, marks=[{"t": 6.0, "note": "he steps out without the shell"}]),
+        "iteration_one": s(7.0, iteration_one, marks=[{"t": 6.0, "note": "he steps out without the shell"}]),
         "starfall": s(2.2, starfall), "over_again": s(2.0, over_again),
         "flinch": s(0.9, flinch, into=0.08, ground=True),
         "counted_out": s(3.2, counted_out, marks=[{"t": 1.0, "note": "seized (COUNTED_SEIZE 20)"},
