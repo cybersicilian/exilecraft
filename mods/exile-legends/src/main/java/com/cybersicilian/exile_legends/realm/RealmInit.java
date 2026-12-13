@@ -33,6 +33,7 @@ public final class RealmInit {
         RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)
         RealmPages.init();    // the Ledger's Realm page (#2318)
         RealmOrders.init();   // map-table folio & letter-reply realm orders (#2310)
+        Archive.init(modBus);     // the Archive room's lectern: the Chronicle as bound volumes (#1428)
         RealmMap.init(modBus);    // the realms' borders and seats on the atlas (#1420)
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RealmOrdersGameTest.class));
         if (FMLEnvironment.dist == Dist.CLIENT) RealmMapLayer.register();

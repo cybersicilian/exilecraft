@@ -14463,6 +14463,23 @@ Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); no
   then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
 - **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
 
+## The Archive: the Chronicle as bound volumes (#1428, 2026-12-13; agent defaults, Ian may overrule)
+
+Commons `RoomType.ARCHIVE` (data `room_types.json`), Exile Legends `realm/Archive`; not compiled.
+
+- **The room is a library with a lectern:** a lectern among six shelves, no bed or stove, from Act 3. It counts as a
+  Library and a Study, and lifts Community by 1 (Keep The Chronicle). No new block: the lectern is the fixture.
+- **Only a town keeps one:** the lectern opens the volumes in a settlement of tier town or higher; in a smaller one
+  it says so. A lectern holding a book, or a book in the hand, behaves as vanilla.
+- **Five volumes, read as vanilla books:** the houses and their figures, the sites, the realms, the heirlooms, the
+  wars. A name is an underlined cross-reference; touching it closes the book and opens the volume it names. There is
+  no menu screen. Option not taken: a custom browser screen.
+- **Places go on the atlas from the page:** a site, a realm's seat, a lost heirloom's land and each war line of the
+  Chronicle has a mark link, pinned as a rumoured place.
+- **Wars that have ended are the Chronicle's own lines** (declared, sieges, peace, revolts, usurpations); the records
+  keep only wars still fought, so only those have a page of their own.
+- **A world without a history** opens one volume, the Chronicle's newest lines.
+
 ## Great hunts: a bounty per monster, a fresh quarry (#1472, 2026-12-13; agent defaults, Ian may overrule)
 
 Exile Legends `reeve/GreatHunts`, data `exile/hunts` (Monster Expansion's five are in its own data); not compiled.

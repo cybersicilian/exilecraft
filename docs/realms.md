@@ -509,7 +509,10 @@ JUnit before anything touches the world.
 9. **Crime and law** (R10): the law in Commons, once stealth's `Sight` and the first crime verb land. [#1427](https://github.com/cybersicilian/exilecraft/issues/1427)
    The crime verbs run beside it now: stealth [#1429](https://github.com/cybersicilian/exilecraft/issues/1429), pickpocketing [#1430](https://github.com/cybersicilian/exilecraft/issues/1430), lockpicking
    [#1431](https://github.com/cybersicilian/exilecraft/issues/1431).
-10. **The Archive** (R6). [#1428](https://github.com/cybersicilian/exilecraft/issues/1428)
+10. **The Archive** (R6). [#1428](https://github.com/cybersicilian/exilecraft/issues/1428) Built
+    (2026-12-13, not compiled): Commons' Archive room (a lectern among six shelves) in a town; the bare lectern opens
+    five volumes (houses and figures, sites, realms, heirlooms, wars) as vanilla books whose names are
+    cross-references, and a site, seat or war line is marked on the atlas from its page (Legends `realm/Archive`).
 11. **The player house** (R8): rising to barony, duchy and crown; the council, the map table and court days. [#1441](https://github.com/cybersicilian/exilecraft/issues/1441)
 12. **The simulation on SpacetimeDB** (R4, [spacetime.md](spacetime.md)), before 3 and 5, which build on it. [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)
 

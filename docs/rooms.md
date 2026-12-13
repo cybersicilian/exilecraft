@@ -2,7 +2,7 @@
 
 Ian, 2026-12-10: "We need a long list of rooms to flesh out room options." Towns are freeform; the rules name each
 room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms the rules already weighed in code and
-56 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
+57 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
 `room/RoomCatalog` and scored by `RoomTypeRules` beside the rest.
 
 ## How a data room is judged
@@ -149,6 +149,7 @@ whose fixture the pack already has as a block of its own.
 | --- | --- | --- | --- | --- | --- |
 | Bell Tower | 0 |  | a bell | bed, stove, bar | **Ring The Hours** (Town): the hours rung over town lift Community |
 | Scriptorium | 3 | Study | a scribe's table (Ars Nouveau) | bed, stove | **Copy Books** (Scribe): scribes copy the town's paper into books |
+| Archive | 3 | Library | a lectern, six bookshelves | bed, stove | **Keep The Chronicle** (Town): in a town, the lectern opens the Chronicle as bound volumes (Exile Legends' Archive, #1428); lifts Community |
 | Press House | 1 | Farmhouse | a fruit or olive press (Vinery's apple press) | bed, stove | **Press Fruit** (Gardener): the gardener's produce is pressed into drink |
 
 Ian's pick from the rest (2026-12-11, #3217): the mess hall, the fisher's hut and the bathhouse as a hamam or onsen.
@@ -259,6 +260,7 @@ Per-room kinds count at most three rooms of a kind. A town the economy's databas
 | Prison block | **Hold Prisoners** (watch) | `counts_as` | worked through its parent (a Cell to the watch) |
 | Bell tower | **Ring The Hours** (town) | `community` | Community need +2 |
 | Scriptorium | **Copy Books** (scribe) | `make` | each scribe (two a room) makes 0.25 books a day from 2 paper a unit |
+| Archive | **Keep The Chronicle** (town) | `community` | Community need +1 |
 | Press house | **Press Fruit** (gardener) | `make` | each gardener (two a room) makes 0.5 drink a day from 1 produce a unit |
 | Mess hall | **Cook For The Hands** (cook) | `make` | each cook (two a room) makes 1 meals a day from 0.5 grain and 0.25 meat a unit |
 | Fisher's hut | **Hang The Catch** (fisher) | `keep` | fish spoils at 0.5 of its rate |
