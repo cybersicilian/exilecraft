@@ -22701,7 +22701,7 @@
 ["nature","exile_wilderness:windspar_leaves","Windspar Needles","block",3,"The windspar's crown","keep","","","",""],
 ["nature","exile_wilderness:black_sand","Black Sand","block",0,"Black Sand Coast beach ground (gen_sea_biomes.py)","keep","","","",""],
 ["nature","exile_wilderness:glasswort","Glasswort","block",0,"Salt Marsh coastal ground (gen_sea_biomes.py)","keep","","","",""],
-["nature","exile_wilderness:giant_kelp","Giant Kelp","block",0,"Kelp Forest ocean floor columns (gen_sea_biomes.py)","keep","","","",""],
+["nature","exile_wilderness:giant_kelp","Giant Kelp","block",0,"Kelp Forest stalks from the floor to the surface (gen_sea_biomes.py)","keep","","","",""],
 ["nature","exile_wilderness:manganese_nodule","Manganese Nodule","block",0,"Trench floor nodules (gen_sea_biomes.py)","keep","","","",""],
 ["nature","exile_wilderness:sargassum","Sargassum","block",0,"Sargasso surface weed mats (gen_sea_biomes.py)","keep","","","",""],
 ["nature","structure:exile_wilderness:bell_tower","Drowned Bell Tower","structure",1,"Half-drowned settler bell towers in swamp shallows (#exile_wilderness:has_structure/bell_tower)","keep","","","",""],

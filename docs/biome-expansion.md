@@ -175,8 +175,8 @@ deep lukewarm ocean, Sargasso on lukewarm ocean, Salt Marsh and Tidal Flats on b
 Features and spawns start from that water's own; sea floors are disks of their own ground, the Vent Field has tuff and
 basalt smokers crowned with magma and the fumarole in its floor, the Ice Shelf freezes solid with fishing holes cut
 after the freeze. Tide's saltwater fish bite in all nine by Tide's tags. Stand-ins until their issues land: each
-biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese nodules, sargassum and a deeper Trench
-#3349, glasswort and soda ash #3350, black sand and iron sand #3351. Lens tour `sea-biomes`.
+biome's own catch and owed rows #3347, manganese nodules, sargassum and a deeper Trench
+#3349, glasswort and soda ash #3350, black sand and iron sand #3351. The Kelp Forest grows its own giant kelp, dried for the Chemist's iodine (#3348). Lens tour `sea-biomes`.
 
 | Biome | Where | The one thing it gives | Plugs into | New blocks |
 |---|---|---|---|---|
