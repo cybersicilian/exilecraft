@@ -12056,6 +12056,8 @@ Its 26 decisions are recorded in [docs/annal.md](../annal.md) § Decision regist
    wait for his word (AGENTS.md, Monolith § 2).
 
 All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U0 (#3164) is first.
+**Ian accepted the kernel's K1 to K8 on 2026-12-13** (see "Ian's overrules of 2026-12-13: Annal's laws K1 to K8 are
+accepted" at the end).
 
 ## Crime perks that waited on Legends (2026-12-10, agent defaults, #1553)
 
@@ -16463,4 +16465,17 @@ knows stays" in "The town day on the economy's dawn" above. Not compiled.
 - **The game's own clock is unchanged** for a town the database does not run: Legends is still asked first there, and
   its folk walk out in their own time.
 - **The `stays` flag is kept** in the rules crate and the module for a mod that must hold someone; nothing sets it.
+
+## Ian's overrules of 2026-12-13: Annal's laws K1 to K8 are accepted (#3164, tracked on #3485)
+
+Ian, on the dashboard's Your calls: accept all Annal draft laws K1 to K8. The sweep had recommended accepting K2
+only (the one proven in Curve) and left all eight as drafts.
+
+- **K1 to K8 are accepted as written** in `libs/annal/laws/T1/LAWS.curve`: append-only, state is the fold, the hash
+  chain, injective encoding, exact share splitting, the torn tail, references point backward, same seed same bytes.
+  The file's head says so; changing one now needs his word.
+- **K9 to K16 and tiers 2 and 3 stay drafts.** His answer names K1 to K8 only.
+- **The receipt must be renewed on a machine with Curve** (`cd libs/annal/laws/T1 && curve PROOF.curve`):
+  `receipt.json` pins `LAWS.curve`'s hash, and the acceptance changed its head comment. No law or proof changed. The
+  receipt was not edited by hand.
 
