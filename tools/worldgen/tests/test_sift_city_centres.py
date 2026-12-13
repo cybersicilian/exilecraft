@@ -37,10 +37,12 @@ def frame(low):
             if dx in (0, 4) or dy in (0, 3)}
 
 
-def sift_centre(low=(2, 1, 3), consoles=9):
+def sift_centre(low=(2, 1, 3), consoles=8, seats=False):
     cells = frame(low)
     for i in range(consoles):   # a row of consoles on the floor in front of the frame
         cells[(low[0] - 2 + i, low[1] - 1, low[2] + 2)] = state(scc.CONSOLE, lit="false")
+        if seats:
+            cells[(low[0] - 2 + i, low[1] - 2, low[2] + 2)] = state("minecraft:deepslate_bricks")
     cells[(0, 0, 0)] = state("minecraft:deepslate_tiles")
     return template((12, 8, 8), cells)
 
@@ -72,9 +74,9 @@ class MergeTest(unittest.TestCase):
         base, sift = dnt_centre(), sift_centre()
         before = len(base["blocks"][1][1])
         placed = scc.merge(base, sift)
-        self.assertEqual(len(placed), 9)
+        self.assertEqual(len(placed), 8)
         # the Sift's row starts two west of the frame, on the floor under it, two south: the same against the base's
-        self.assertEqual(sorted(placed), [(4 + i, 2, 7) for i in range(9)])
+        self.assertEqual(sorted(placed), [(4 + i, 2, 7) for i in range(8)])
         self.assertEqual(scc.problems(base, "merged"), [])
         self.assertEqual(len(base["blocks"][1][1]), before)   # floor cells were replaced, none added
         console = [s for s in base["palette"][1][1] if s["Name"][1] == scc.CONSOLE]
@@ -95,6 +97,22 @@ class MergeTest(unittest.TestCase):
         scc.merge(base, sift)
         self.assertEqual(scc.write_nbt("", base), once)
 
+    def test_a_console_on_a_candle_or_in_the_air_is_seated(self):
+        base, sift = dnt_centre(), sift_centre(seats=True)
+        cells = {(4, 1, 7): state("minecraft:candle", lit="false"), (5, 1, 7): state("minecraft:deepslate_tile_stairs"),
+                 (6, 1, 7): state("minecraft:deepslate_tiles")}   # (7..11, 1, 7) are left out: open
+        palette = base["palette"][1][1]
+        for pos, st in cells.items():
+            palette.append(st)
+            base["blocks"][1][1].append({"pos": (LIST, (INT, list(pos))), "state": (INT, len(palette) - 1)})
+        scc.merge(base, sift)
+        under = {tuple(b["pos"][1][1]): palette[b["state"][1]]["Name"][1] for b in base["blocks"][1][1]
+                 if b["pos"][1][1][1] == 1 and b["pos"][1][1][2] == 7}
+        self.assertEqual(under.pop((6, 1, 7)), "minecraft:deepslate_tiles")   # a whole block stays the overhaul's
+        self.assertEqual(sorted(under), [(x, 1, 7) for x in range(4, 12) if x != 6])
+        self.assertEqual(set(under.values()), {"minecraft:deepslate_bricks"})
+        self.assertEqual(scc.problems(base, "merged"), [])
+
     def test_every_palette_learns_the_console(self):
         base, sift = dnt_centre(), sift_centre()
         one = base.pop("palette")[1][1]
@@ -108,8 +126,8 @@ class MergeTest(unittest.TestCase):
             wide = dnt_centre()
             wide["blocks"][1][1].append({"pos": (LIST, (INT, [19, 9, 11])), "state": (INT, 0)})
             scc.merge(wide, sift_centre())
-        with self.assertRaisesRegex(scc.Refused, "8 consoles"):
-            scc.merge(dnt_centre(), sift_centre(consoles=8))
+        with self.assertRaisesRegex(scc.Refused, "9 consoles"):
+            scc.merge(dnt_centre(), sift_centre(consoles=9))
         with self.assertRaisesRegex(scc.Refused, "outside the centre"):
             scc.merge(dnt_centre(low=(1, 3, 5)), sift_centre())
         with self.assertRaisesRegex(scc.Refused, "no minecraft:reinforced_deepslate frame"):
