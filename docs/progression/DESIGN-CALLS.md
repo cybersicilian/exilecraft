@@ -15453,3 +15453,13 @@ All of it is landed unbuilt (not compiled, not seen in play).
 not fight pieces, and belong with the boss materials outside Frontier (#3455's kind of work). The Great Dial, the
 Starfire lure and the Master Switch are summons that wait on their structures; the Tyrant's placed-block rule was
 never in a slice. None of them is in the issue's lines.
+
+## Seed-time lore sources (#1674, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Cave mouths are landforms, not carver caves.** A sinkhole, a sea cave and a painted shelter are the `CAVE`
+  features; a cinder cone, a fumarole field, mud pots and the lava plan's vents are `VOLCANIC`. They are placed by
+  the seed's plan in place of a rarity roll, at the same odds, so the history and the world agree.
+- **The pack's own structures are not adopted.** Only other mods' surface structures in sets spaced 12 chunks or
+  more become `STRUCTURE` features, the nearest four in a region; `exile_frontier:starfall_crater` is the `CRATER`.
+- **A structure start and a named lake each give a free site**, as a ford or an ore body does.
+- **Biome-river confluences are not read**: the drainage plan's joins are the confluences.

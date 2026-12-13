@@ -20,10 +20,12 @@ import java.util.Set;
  * A region's own features are FeatureReader's; its borders add a pass or a ford where it meets a neighbour that way
  * (RegionCrossings), listed in both regions, so a link can point at the feature it crosses at.
  *
- * <p>Not read, for want of a pure source: ore bodies (rich deposits are rolled per chunk by a rarity filter, which
- * needs Minecraft's decoration seed and feature order), caves (the noise router's caves and carvers), craters and
- * volcanic ground (no plan holds them; the Starfall's craters are the history's to make), other mods' structure starts
- * (structure sets and the biome source), confluences of biome rivers, and lakes.
+ * <p>What the terrain's plan does not hold comes from the {@link SeedSource}s given (#1674): ore bodies and the
+ * landforms read as cave mouths and volcanic ground from the ore plan ({@link OreBodies}), and in game the lava plan's
+ * vents and other generators' structure starts, the Starfall's craters among them (world/places/SeedSources). Their
+ * features follow the region's own and come before what its borders add. Not read: confluences of the rivers the
+ * biomes draw (they are no graph; the drainage plan's joins are the confluences), and the caves the noise router and
+ * the carvers cut, which have no plan.
  *
  * <p>Make one once the drainage plan stands (its rivers are read when this is made); then everything is a pure function
  * of the seed. Results are cached, so the history can ask freely. Off the main thread: the first read of a stretch of
@@ -57,12 +59,24 @@ public final class RegionFeatures {
     private final Memo<Pair, Optional<RegionCrossings.Draft>> crossed = new Memo<>();
     private final Memo<Pair, Optional<Crossing>> met = new Memo<>();
     private final Memo<Region.Key, Reading> readings = new Memo<>();
+    private final Memo<Region.Key, List<Feature>> extras = new Memo<>();
+    private final List<SeedSource> sources;
 
     public RegionFeatures(Geography geography) {
         this(geography, FeatureTuning.DEFAULT);
     }
 
     public RegionFeatures(Geography geography, FeatureTuning tuning) {
+        this(geography, tuning, List.of());
+    }
+
+    /** With what else the world plan knows of a region at seed time: ore bodies, cave mouths, structure starts. */
+    public RegionFeatures(Geography geography, List<SeedSource> sources) {
+        this(geography, FeatureTuning.DEFAULT, sources);
+    }
+
+    public RegionFeatures(Geography geography, FeatureTuning tuning, List<SeedSource> sources) {
+        this.sources = List.copyOf(sources);
         this.geo = geography;
         this.ball = Ball.of(geography.regions().cells());
         PlannedRivers rivers = PlannedRivers.of(geography);
@@ -79,6 +93,7 @@ public final class RegionFeatures {
      */
     public void prepare(Region.Key key) {
         draft(key).waterPoints().forEach(p -> ahead.warm(p.x(), p.z()));
+        extra(key);
         for (Region.Key other : outline(key).neighbours()) {
             crossingDraft(Pair.of(key, other)).filter(RegionCrossings.Draft::asksWater)
                     .ifPresent(c -> ahead.warm(c.x(), c.z()));
@@ -86,8 +101,9 @@ public final class RegionFeatures {
     }
 
     /**
-     * The region's features in a fixed order: its peak, rivers, fords, confluences, floodplain, coast and harbour, marsh,
-     * then what its borders add, neighbour by neighbour: passes, fords, and a border river it holds no point of.
+     * The region's features in a fixed order: its peak, rivers, fords, confluences, floodplain, coast and harbour, marsh
+     * and lakes, then what the seed sources add (ore bodies, cave mouths, volcanic ground, structure starts), then what
+     * its borders add, neighbour by neighbour: passes, fords, bridges, and a border river it holds no point of.
      * Positions are blocks on the map.
      */
     public List<Feature> features(Region.Key key) {
@@ -164,9 +180,24 @@ public final class RegionFeatures {
         return drafts.get(key, k -> reader.draft(outline(k)));
     }
 
+    /** What the seed sources hold of the region, each source's features in its own order. */
+    private List<Feature> extra(Region.Key key) {
+        return extras.get(key, k -> {
+            List<Feature> out = new ArrayList<>();
+            RegionOutline outline = outline(k);
+            for (SeedSource s : sources) {
+                out.addAll(s.in(outline));
+            }
+            return List.copyOf(out);
+        });
+    }
+
     private Reading read(Region.Key key) {
         RegionOutline outline = outline(key);
         List<Found> found = new ArrayList<>(reader.finish(draft(key), ahead));
+        for (Feature f : extra(key)) {
+            found.add(new Found(f, List.of(new Point(f.x(), f.z())), OptionalLong.empty()));
+        }
         List<RegionLink> links = new ArrayList<>();
         for (Region.Key other : outline.neighbours()) {
             Optional<Crossing> c = crossing(key, other);
@@ -180,7 +211,10 @@ public final class RegionFeatures {
                     river(found, at);
                     yield Optional.of(mark(found, Kind.FORD, at));
                 }
-                case BRIDGE -> river(found, at);
+                case BRIDGE -> {
+                    river(found, at);
+                    yield Optional.of(mark(found, Kind.BRIDGE, at));
+                }
                 case SEA -> landing(found, at);
                 case OPEN -> Optional.empty();
             };
@@ -213,7 +247,8 @@ public final class RegionFeatures {
                 return i;
             }
         }
-        found.add(Found.at(kind, "", new Point(at.x(), at.z()), id(at)));
+        String river = at.river().map(WaterBody::name).orElse("");   // a ford's and a bridge's tag: the river crossed
+        found.add(Found.at(kind, "", kind == Kind.PASS ? "" : river, new Point(at.x(), at.z()), id(at)));
         return found.size() - 1;
     }
 

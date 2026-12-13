@@ -210,6 +210,11 @@ MODS = {"tar_pit": "oritech", "bird_cliff": "alexscaves", "quicksand_flat": "blo
 # are anchored there rather than at the chunk's centre.
 PLAN = {"spring_head": {"site": "spring"}, "warm_spring": {"site": "spring"},
         "kettle_pond": {"site": "lake", "max_cells": 4}, "crater_lake": {"site": "lake", "max_cells": 9}}
+# Landforms the realm history reads at seed time (#1674): tried where the seed's plan says (exile_wilderness:ore_plan,
+# the same one-in-N odds, thinned on the ball from the seed), not by a rarity roll nothing outside chunk generation
+# can know, so the land survey lists each as a cave mouth or as volcanic ground where the game then builds it.
+LORE = {"sinkhole": "cave", "sea_cave": "cave", "painted_shelter": "cave",
+        "cinder_cone": "volcanic", "fumarole_field": "volcanic", "mud_pots": "volcanic"}
 # In a cave, under a ceiling of this rock, between these heights; tries per chunk that passes the rarity.
 CAVE = {"flowstone": ("limestone_cave", 8, 90, 24)}
 
@@ -295,14 +300,17 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
             **cond, "type": "neoforge:add_features", "biomes": f"#{NS}:has_microbiome/{name}",
             "features": f"{NS}:{name}", "step": step})
         continue
-    if name in PLAN:
+    planned = name in LORE and rarity and name not in PLAN
+    if planned:
+        placement = [{"type": f"{NS}:ore_plan", "ore": name, "chance": rarity, "reads_as": LORE[name], "globe": True}]
+    elif name in PLAN:
         # The plan's own sites, one per spring or lake (the plan is read on the ball, so no thinning either).
         placement.append({"type": f"{NS}:plan_water", **PLAN[name]})
     elif name not in UNNAMED:
         # A named place is a counted find: kept with probability k, so it stands as thick per area of ball from the
         # Wake to the Outlands (#1617). A fallen log is decoration, per column like trees.
         placement.append({"type": f"{NS}:globe_density"})
-    if name not in PLAN:
+    if name not in PLAN and not planned:
         placement.append({"type": "minecraft:in_square"})
     placement += [{"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
                   {"type": "minecraft:surface_water_depth_filter", "max_water_depth": WET.get(name, 0)},
