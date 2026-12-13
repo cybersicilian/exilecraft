@@ -213,9 +213,10 @@ character when a town's talk tells its hook, when what is written at its site is
 (every party member awake, and one who joins later). The season's pass plans for each character awake with
 `Director.planFor(w, cfg, choices, ties, memory)`; the hook a town tells, and the one a patron asks first, come
 from `Variety.offer` (V3). V8: three openings a mood (`exile_legends.story.opening.<mood>.<n>`), drawn from a bag
-a character empties before it refills. An heirloom laid to rest reaches the world turn as `PlayerDeed.LAID`. V5:
-the saga's leading tenor (the first its conflict allows) is taken before any order line picks one
-(`Director.planFor`, `Variety.leads`); that line of the rules has not been run against `StoryVarietyTest`.
+a character empties before it refills. An heirloom laid to rest reaches the world turn as `PlayerDeed.LAID`. Not
+built: the saga in V5. The saga has no telling of its own yet and no twin in the Rust rules
+(`libs/exile-sim/rules/src/story`), so giving it a leading tenor in the director would part the Java plan from the
+Rust one and from the shared fixtures; it needs both sides changed and their tests run together.
 
 **What repeated before.** The director used each fact once, capped an archetype at four and picked the arc's shape by
 dice. Seed 2027's 17 questlines had 13 patterns of steps and roads: three Recoveries shared hook, shape and roads, and
