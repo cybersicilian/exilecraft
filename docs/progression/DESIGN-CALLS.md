@@ -14290,3 +14290,15 @@ Built unbuilt (not compiled): `exile_commons` `law/Forgery`, numbers in `rules/c
 - **The selenite gem's pockets moved** from the Saltcrust Flats to the Selenite Caves (y -56 to 0). Celestine stays
   on the flats.
 - Both new things wear placeholder art (calcite's face, bone meal's icon) until drawn.
+
+## Seasonal bloom: what picking a flower out of bloom gives (#1781, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Twelve flowers, the ones with drawn art.** The ten small vanilla dye flowers, the cornflower and the lily of the
+  valley. Windows are in code (`world/bloom/Blooms`), spring bulbs first and the blue orchid last.
+- **Three stages, no dormant fourth.** Bloom for the window, seed head for three months after, bud the rest of the
+  year (winter included).
+- **Bud drops nothing, seed head sows, shears lift whole.** The issue says dye from blooms and seed from seed heads,
+  and the flower item carries no stage, so the drop is where the rule can live. A seed head sows up to two plants
+  within 2 blocks instead of dropping. Every dye has other sources, so a winter without flower dye leaves no hole.
+- **In the deep tropics a flower holds one stage all year** (the local month never moves there): summer flowers
+  bloom, spring bulbs stand in seed.
