@@ -32,10 +32,10 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `ubesdelight:garlic_crate` Garlic Crate, `ubesdelight:ginger_crate` Ginger Crate, `ubesdelight:lemongrass_crate` Lemongrass Crate, `ubesdelight:ube_crate` Ube Crate | item | 0 | Nine of its crop at the workbench | exile:workbench | none; storage block of its crop | Obtainable from Act 0 at exile:workbench; made of pack materials, no vanilla gear. |
 | `ubesdelight:garlic`, `ubesdelight:garlic_crop`, `ubesdelight:ginger`, `ubesdelight:ginger_crop`, `ubesdelight:lemongrass`, `ubesdelight:lemongrass_crop`, `ubesdelight:lemongrass_leaf_crop`, `ubesdelight:lemongrass_seeds`, `ubesdelight:lemongrass_stalk_crop`, `ubesdelight:poisonous_ube`, `ubesdelight:ube`, `ubesdelight:ube_crop`, `ubesdelight:wild_garlic`, `ubesdelight:wild_ginger`, `ubesdelight:wild_lemongrass`, `ubesdelight:wild_ube` | block, item | 0 | Wild patches; planted on farmland | farming 1 | none; climate band #21; herbarium row (tools/bestiary/flora.csv) #598 | Obtainable from Act 0 with Farming 1; made of pack materials, no vanilla gear. |
 | `ubesdelight:baking_mat_bamboo` Bamboo Baking Mat, `ubesdelight:baking_mat_kelp`, `ubesdelight:rolling_pin_wood` Wood Rolling Pin | item | 1 | Act 1 workbench | exile:workbench, cooking 5 | none | Obtainable from Act 1 at exile:workbench with Cooking 5; made of pack materials, no vanilla gear. |
 | `ubesdelight:*`, `ubesdelight:*_stage?` | item | 1 | Fallback: Act 1 kitchen, Cooking 5 | exile:kitchen, cooking 5 | none | Obtainable from Act 1 at exile:kitchen with Cooking 5; made of pack materials, no vanilla gear. |
+| `ubesdelight:garlic_crate` Garlic Crate, `ubesdelight:ginger_crate` Ginger Crate, `ubesdelight:lemongrass_crate` Lemongrass Crate, `ubesdelight:ube_crate` Ube Crate | item | 1 | Nine of its crop at the workbench; Mechanical Press + Basin (cold, Act 1) | create:mechanical_press | none; storage block of its crop | Obtainable from Act 1 at create:mechanical_press; made of pack materials, no vanilla gear. |
 
 ### cut (5)
 

@@ -34,10 +34,9 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 |---|---|---|---|---|---|---|
 | `incubation:hay_nest` Hay Nest | item | 0 | Act 0 workbench | exile:workbench, farming 1 | none; kept: the nesting verb: birds lay into it (#599) | Obtainable from Act 0 at exile:workbench with Farming 1; made of pack materials, no vanilla gear. |
 | `incubation:hay_chicken_nest` Hay Chicken Nest, `incubation:hay_duck_nest` Hay Duck Nest, `incubation:hay_turkey_nest` Hay Turkey Nest, `incubation:twig_chicken_nest` Twig Chicken Nest, `incubation:twig_duck_nest` Twig Duck Nest, `incubation:twig_turkey_nest` Twig Turkey Nest | block | 0 | Filled by a bird laying into an empty nest |  | none; block state of a nest (#599) | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `incubation:chicken_egg_crate` Crate of Chicken Eggs | item | 0 | Nine of its crop at the workbench | exile:workbench | none; storage block of its crop | Obtainable from Act 0 at exile:workbench; made of pack materials, no vanilla gear. |
 | `incubation:twig_nest` Twig Nest | item | 1 | Act 1 workbench | exile:workbench, farming 5 | none; kept: the nesting verb, wild (#599) | Obtainable from Act 1 at exile:workbench with Farming 5; made of pack materials, no vanilla gear. |
 | `incubation:*` | item | 1 | Fallback: Act 1 kitchen, Cooking 5 | exile:kitchen, cooking 5 | none; Fallback for every Incubation id. Keep: nests birds lay into (#599), egg crates and egg dishes; nutrition in exile/foods/incubation.json (#598) | Obtainable from Act 1 at exile:kitchen with Cooking 5; made of pack materials, no vanilla gear. |
-| `incubation:turtle_egg_crate` Crate of Turtle Eggs | item | 1 | Nine of its crop at the workbench | exile:workbench | none; storage block of its crop; paced: material-acts | Obtainable from Act 1 at exile:workbench; made of pack materials, no vanilla gear. |
+| `incubation:chicken_egg_crate` Crate of Chicken Eggs, `incubation:turtle_egg_crate` Crate of Turtle Eggs | item | 1 | Nine of its crop at the workbench; Mechanical Press + Basin (cold, Act 1) | create:mechanical_press | none | Obtainable from Act 1 at create:mechanical_press; made of pack materials, no vanilla gear. |
 
 ### merge (1)
 

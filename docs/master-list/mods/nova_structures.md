@@ -73,7 +73,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `enchantment:nova_structures:*` D&T enchantments (ghasted, gravity, out… | enchantment | 3 | only from D&T loot and mobs |  | datapack; their loot books are now plain books and the pack's replace:true enchantment tags drop them; mob-only ones (boss_behaviour, shulker_boss, wither_coated) still work; gear family asked for Tinkers modifiers | Absent from the Ledger and search; nothing yields it. |
+| `enchantment:nova_structures:*` D&T enchantments (ghasted, gravity, out… | enchantment | 3 | only from D&T loot and mobs |  | datapack; their loot books are now plain books and the pack's replace:true enchantment tags drop them; mob-only ones (boss_behaviour, shulker_boss, wither_coated) still work; the seven player ones are declined as Tinker… | Absent from the Ledger and search; nothing yields it. |
 
 ### cut (11)
 
