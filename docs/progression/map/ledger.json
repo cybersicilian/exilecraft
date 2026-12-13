@@ -23663,6 +23663,7 @@
 ["storage","exile_core:listening_shelf","Listening Shelf","block",6,"Planks, two echo shards, sculk and a sculk sensor (the Warden, Act 6)","keep","","","",""],
 ["the-sift","the_sift:*","The Sift blocks and items (anything not listed)","item",6,"The Sift: the Ancient City song (Act 6)","keep","","","",""],
 ["the-sift","mechanic:the_sift_dimension","The Sift (dimension)","mechanic",6,"Blow a goat horn in an Ancient City centre: a Singer comes; play its song on the Sonorous Deepslate console and the reinforced-deepslate frame opens","keep","","","",""],
+["the-sift","dimension:the_sift:*","The Sift","dimension",6,"the Sift: sung open at an Ancient City's Sonorous Deepslate console, or through a Sift Rift (Act 6)","keep","","","",""],
 ["the-sift","mechanic:the_sift_city_centre","Sonorous console in the Ancient City centre","mechanic",6,"As the mod has it","hook","","","",""],
 ["the-sift","mechanic:the_sift_natural_rifts","Natural rifts","mechanic",0,"As the mod has it","config","","","","exile_scp breach (the Quiet)"],
 ["the-sift","mechanic:the_sift_tides","Tides and sleep (Flow, Thrive, Endure)","mechanic",6,"In the Sift","keep","","","",""],

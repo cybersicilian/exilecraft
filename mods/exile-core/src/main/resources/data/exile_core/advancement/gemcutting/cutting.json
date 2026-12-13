@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "apotheosis"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
     }
   ],
   "parent": "exile_core:gemcutting/rough",
