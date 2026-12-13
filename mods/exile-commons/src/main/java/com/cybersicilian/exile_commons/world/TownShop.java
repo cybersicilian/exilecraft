@@ -259,7 +259,7 @@ public final class TownShop {
                 return Optional.of(Component.translatable("exile_commons.talk.wont_trade"));
             }
             Optional<SettlementData.Town> home = e.talkTown(level);
-            Optional<Townsperson> keeper = home.flatMap(t -> t.settlement.person(e.getUUID()));
+            Optional<Townsperson> shopkeeper = home.flatMap(t -> t.settlement.person(e.getUUID()));
             if (home.isPresent() && !TownShops.open(level, home.get(), e.getUUID())) {
                 return Optional.of(TownShops.shut(level, home.get(), e.getUUID()));   // shop hours, by the town's sun (#2281)
             }
@@ -268,16 +268,16 @@ public final class TownShop {
                 e.setTradingPlayer(null);
                 // Why there is nothing: out of their goods, no coin to buy, no shop room of their own (2026-12-11);
                 // a roster shop's keeper says when they expect more (#2281).
-                return Optional.of(keeper.map(p -> {
+                return Optional.of(shopkeeper.map(p -> {
                     net.minecraft.network.chat.MutableComponent why = TownChatter.whyEmpty(home.get(), p, e.getRandom()).copy();
                     TownShops.expects(level, home.get(), p).ifPresent(more -> why.append(" ").append(more));
                     return (Component) why;
                 }).orElseGet(() -> Component.translatable("exile_commons.talk.sold_out")));
             }
             // The sign over the door, and a word from the keeper: what they are out of, else their patter (#2281).
-            e.openTradingScreen(player, keeper.map(p -> TownShops.sign(level, home.get(), p, e.getDisplayName()))
+            e.openTradingScreen(player, shopkeeper.map(p -> TownShops.sign(level, home.get(), p, e.getDisplayName()))
                     .orElseGet(e::getDisplayName), 1);
-            keeper.ifPresent(p -> com.cybersicilian.exile_core.cue.Cue.say(e,
+            shopkeeper.ifPresent(p -> com.cybersicilian.exile_core.cue.Cue.say(e,
                     TownShops.expects(level, home.get(), p).orElseGet(() -> TownShops.patter(p, e.getRandom()))));
             TownHaggle.met(player, e);   // how their people trade, once (#2280)
             return Optional.empty();
