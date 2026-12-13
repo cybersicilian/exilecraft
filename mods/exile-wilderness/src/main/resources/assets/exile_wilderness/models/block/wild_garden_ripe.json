@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "minecraft:block/sweet_berry_bush_stage3"
+    "cross": "exile_wilderness:block/wild_garden_ripe"
   }
 }

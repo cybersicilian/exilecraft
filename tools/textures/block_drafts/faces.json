@@ -1542,5 +1542,612 @@
     }
    }
   ]
+ },
+ "finds_traps": {
+  "grid": [
+   5,
+   4
+  ],
+  "cells": [
+   {
+    "exile_core:block/find_crate_side": {
+     "ramps": [
+      "slag",
+      "rat_belly"
+     ]
+    }
+   },
+   {
+    "exile_core:block/find_crate_top": {
+     "ramps": [
+      "slag",
+      "rat_belly"
+     ]
+    }
+   },
+   {
+    "exile_core:block/find_coffer_side": {
+     "ramps": [
+      "soot_rag",
+      "hedgehog_dark_spines",
+      "elementium"
+     ]
+    }
+   },
+   {
+    "exile_core:block/find_coffer_top": {
+     "ramps": [
+      "soot_rag",
+      "hedgehog_dark_spines",
+      "elementium"
+     ]
+    }
+   },
+   {
+    "exile_core:block/find_coffer_band": {
+     "ramps": [
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_core:block/find_sack_side": {
+     "ramps": [
+      "wood"
+     ]
+    }
+   },
+   {
+    "exile_core:block/find_sack_inside": {
+     "ramps": [
+      "wood",
+      "lizard_gecko_spots"
+     ]
+    }
+   },
+   {
+    "exile_core:block/find_urn_clay": {
+     "ramps": [
+      "mummy_hide",
+      "prometheum",
+      "mantle_rock"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/dart_trap_front": {
+     "ramps": [
+      "deepslate",
+      "biomass"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/dart_trap_front_disarmed": {
+     "ramps": [
+      "deepslate",
+      "biomass",
+      "wood"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/dart_trap_side": {
+     "ramps": [
+      "funeral_linen",
+      "biomass",
+      "stone"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/dart_trap_top": {
+     "ramps": [
+      "anorthosite",
+      "biomass",
+      "cast_iron"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/warding_eye_front": {
+     "ramps": [
+      "cast_iron",
+      "sandstone",
+      "soot_rag",
+      "bone"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/warding_eye_front_shut": {
+     "ramps": [
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/warding_eye_front_lit": {
+     "ramps": [
+      "hedgehog_dark_fur",
+      "amber_lamp",
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/warding_eye_side": {
+     "ramps": [
+      "soot_rag"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/trap/warding_eye_back": {
+     "ramps": [
+      "soot_rag"
+     ]
+    }
+   }
+  ]
+ },
+ "orchard_leaves": {
+  "grid": [
+   5,
+   4
+  ],
+  "cells": [
+   {
+    "exile_wilderness:block/apricot_leaves": {
+     "ramps": [
+      "lizard_coat",
+      "tiger_fur"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/breadfruit_leaves": {
+     "ramps": [
+      "sulfuric_acid"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/candlenut_leaves": {
+     "ramps": [
+      "silicon_wash",
+      "plutonium",
+      "uranium"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/gooseberry_leaves": {
+     "ramps": [
+      "sulfuric_acid",
+      "sandstone"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/grapefruit_leaves": {
+     "ramps": [
+      "earth_slime",
+      "caterpillar_green",
+      "salt"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/guava_leaves": {
+     "ramps": [
+      "lizard_coat",
+      "firefly_lantern"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/jackfruit_leaves": {
+     "ramps": [
+      "sulfuric_acid",
+      "earth_slime",
+      "gravebell"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/lime_leaves": {
+     "ramps": [
+      "caterpillar_green",
+      "flickerroot"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/nutmeg_leaves": {
+     "ramps": [
+      "earth_slime",
+      "tint_lemon",
+      "foliage"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/olive_leaves": {
+     "ramps": [
+      "knightmetal",
+      "pyrite",
+      "silicon_wash",
+      "plutonium"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/papaya_leaves": {
+     "ramps": [
+      "caterpillar_green",
+      "firefly_lantern"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/pawpaw_leaves": {
+     "ramps": [
+      "sulfuric_acid"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/plum_leaves": {
+     "ramps": [
+      "uranium",
+      "circuit"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/rambutan_leaves": {
+     "ramps": [
+      "sulfuric_acid",
+      "pyrite"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/soursop_leaves": {
+     "ramps": [
+      "sulfuric_acid",
+      "uranium"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/starfruit_leaves": {
+     "ramps": [
+      "caterpillar_green",
+      "diesel"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/tamarind_leaves": {
+     "ramps": [
+      "caterpillar_green",
+      "diesel"
+     ],
+     "cut": true
+    }
+   }
+  ]
+ },
+ "orchard_vines": {
+  "grid": [
+   5,
+   3
+  ],
+  "cells": [
+   {
+    "exile_wilderness:block/pepper_vine_stage0": {
+     "ramps": [
+      "court_ochre",
+      "caterpillar_green",
+      "hide_glue"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/pepper_vine_stage1": {
+     "ramps": [
+      "diesel",
+      "bellbronze",
+      "caterpillar_green"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/pepper_vine_stage2": {
+     "ramps": [
+      "lizard_coat",
+      "bellbronze",
+      "caterpillar_green",
+      "lizard_marks"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/pepper_vine_stage3": {
+     "ramps": [
+      "diesel",
+      "ant_shell",
+      "caterpillar_green"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/vanilla_vine_stage0": {
+     "ramps": [
+      "court_ochre",
+      "caterpillar_green",
+      "force_brass",
+      "bellbronze"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/vanilla_vine_stage1": {
+     "ramps": [
+      "diesel",
+      "bellbronze",
+      "caterpillar_green"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/vanilla_vine_stage2": {
+     "ramps": [
+      "lizard_coat",
+      "lizard_brown_marks",
+      "caterpillar_green"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/vanilla_vine_stage3": {
+     "ramps": [
+      "lizard_coat",
+      "bellbronze",
+      "caterpillar_green",
+      "lizard_marks"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/passion_fruit_vine_stage0": {
+     "ramps": [
+      "force_brass",
+      "caterpillar_green",
+      "bellbronze"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/passion_fruit_vine_stage1": {
+     "ramps": [
+      "diesel",
+      "caterpillar_green",
+      "bellbronze"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/passion_fruit_vine_stage2": {
+     "ramps": [
+      "lizard_coat",
+      "caterpillar_green",
+      "bellbronze",
+      "strange_matter"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/passion_fruit_vine_stage3": {
+     "ramps": [
+      "flickerroot",
+      "enderite",
+      "caterpillar_green",
+      "bellbronze"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/dragonfruit_fruit": {
+     "ramps": [
+      "ant_shell",
+      "caterpillar_yellow"
+     ]
+    }
+   }
+  ]
+ },
+ "legends_blocks": {
+  "grid": [
+   5,
+   4
+  ],
+  "cells": [
+   {
+    "exile_legends:block/census_board_side": {
+     "ramps": [
+      "bronze",
+      "parchment",
+      "leather"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/census_board_end": {
+     "ramps": [
+      "cassiterite",
+      "court_ochre",
+      "hedgehog_spines"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/coffin_wood": {
+     "ramps": [
+      "hedgehog_dark_spines",
+      "garnet",
+      "deepslate",
+      "elementium"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/coffin_lid": {
+     "ramps": [
+      "wood",
+      "lizard_brown_coat"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/headstone_stone": {
+     "ramps": [
+      "ash",
+      "biomass"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/headstone_base": {
+     "ramps": [
+      "cast_iron",
+      "biomass",
+      "ash"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/notice_board_post": {
+     "ramps": [
+      "cassiterite",
+      "cast_iron",
+      "bee_chitin"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/notice_board_post_top": {
+     "ramps": [
+      "leather",
+      "hedgehog_spines"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/notice_board_cap": {
+     "ramps": [
+      "hedgehog_spines",
+      "hedgehog_fur",
+      "peat",
+      "rat_skin"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/rat_trap": {
+     "ramps": [
+      "wood",
+      "anorthosite",
+      "lizard_brown_coat"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/snare_twine": {
+     "ramps": [
+      "wood",
+      "lizard_tan_throat",
+      "mole_skin"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_legends:block/snare_peg": {
+     "ramps": [
+      "wood",
+      "horn",
+      "lizard_brown_coat"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/seep": {
+     "ramps": [
+      "ash",
+      "starsteel",
+      "butterfly_body"
+     ]
+    }
+   },
+   {
+    "exile_legends:block/wet_stone": {
+     "ramps": [
+      "soot_rag",
+      "duratium"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/wild_garden": {
+     "ramps": [
+      "biomass",
+      "flickerroot",
+      "mole_skin"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/wild_garden_ripe": {
+     "ramps": [
+      "biomass",
+      "cinderbloom",
+      "flickerroot"
+     ],
+     "cut": true
+    }
+   }
+  ]
  }
 }

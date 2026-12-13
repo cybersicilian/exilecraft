@@ -1,0 +1,22 @@
+Finds and structure traps (#3323, #3391): the four loot finds (nailed crate, coffer, tied sack, sealed urn) and the dart trap and warding eye that replace dispensers and observers in ruins.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 4 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 weathered grey oak planks nailed shut with two crossed battens and rusty nail heads
+2 weathered grey oak boards with one rusty nailed batten across
+3 dark walnut boards with a small riveted iron lock plate and keyhole in the middle
+4 dark walnut lid boards crossed by two riveted iron straps
+5 plain dark riveted iron strap metal
+6 coarse patched brown burlap with a darker stitched patch and a cord binding
+7 gathered burlap seen from above with a tight rope knot at the neck in the middle
+8 weathered grey-green glazed clay with faint crazing and a small red wax seal
+9 mossy cobbled stone face with a dark narrow horizontal dart slot, a steel dart tip glinting in it
+10 the same mossy stone face, its dart slot jammed with a wooden wedge
+11 old mossy cut stone blocks
+12 old cut stone top with a square pressure seam
+13 carved dark stone face with a large open staring eye, pale gold iris and black pupil
+14 the same carved stone face, the eye closed under heavy stone lids
+15 the same carved face, the eye glowing bright amber
+16 dark carved stone with thin runic grooves
+17 dark carved stone back with a small round dark hole

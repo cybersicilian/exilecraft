@@ -5,9 +5,9 @@
     "particle": "exile_legends:block/notice_board_back",
     "face": "exile_legends:block/notice_board_face",
     "back": "exile_legends:block/notice_board_back",
-    "post": "minecraft:block/spruce_log",
-    "post_top": "minecraft:block/spruce_log_top",
-    "cap": "minecraft:block/spruce_planks"
+    "post": "exile_legends:block/notice_board_post",
+    "post_top": "exile_legends:block/notice_board_post_top",
+    "cap": "exile_legends:block/notice_board_cap"
   },
   "elements": [
     {
