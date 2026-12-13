@@ -46,9 +46,12 @@ public final class SkyLayer {
         }
         if (level.dimension() == Level.OVERWORLD) {
             SkyWiring.installOverworld(level);
+            com.cybersicilian.exile_wilderness.world.wayworks.SpanDensity.install(level);
             if (SkyWiring.config().on()) {
                 CloudLine.install(level); // the snow line is the cloud line (#1888)
             }
+        } else if (level.dimension() == Level.NETHER || level.dimension() == Level.END) {
+            com.cybersicilian.exile_wilderness.world.wayworks.SpanDensity.install(level);
         } else if (Welkin.is(level)) {
             SkyWiring.installWelkin(level);
         }

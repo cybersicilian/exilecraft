@@ -106,6 +106,9 @@ repositories {
 }
 
 tasks.named('test') {
+    // Atlas codecs and landmark rules load game types even in plain JUnit (#3447).
+    // Reuse ModDev's mapped classes and libraries without starting a game.
+    classpath += sourceSets.main.compileClasspath
     // Wall-clock budgets fail on a loaded machine, not on a regression (#2954): they run in timingTest, outside build.
     useJUnitPlatform { excludeTags 'timing' }
 }

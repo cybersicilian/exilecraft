@@ -11,8 +11,9 @@ record WayworksOffset(DensityFunction argument, WayworksTerrain terrain) impleme
     static final MapCodec<WayworksOffset> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(WayworksOffset::argument),
             Codec.LONG.fieldOf("seed").forGetter(o -> o.terrain.seed()),
-            Codec.INT.fieldOf("shore").forGetter(o -> o.terrain.shore())
-    ).apply(i, (argument, seed, shore) -> new WayworksOffset(argument, new WayworksTerrain(seed, shore))));
+            Codec.INT.fieldOf("shore").forGetter(o -> o.terrain.shore()),
+            Codec.BOOL.optionalFieldOf("living", false).forGetter(o -> o.terrain.living())
+    ).apply(i, (argument, seed, shore, living) -> new WayworksOffset(argument, new WayworksTerrain(seed, shore, living))));
     private static final KeyDispatchDataCodec<WayworksOffset> CODEC = KeyDispatchDataCodec.of(DATA);
 
     @Override
@@ -32,12 +33,12 @@ record WayworksOffset(DensityFunction argument, WayworksTerrain terrain) impleme
 
     @Override
     public double minValue() {
-        return argument.minValue() - 20.0 / 128;
+        return argument.minValue() - (terrain.living() ? 64.0 : 20.0) / 128;
     }
 
     @Override
     public double maxValue() {
-        return argument.maxValue() + 12.0 / 128;
+        return argument.maxValue() + (terrain.living() ? 136.0 : 12.0) / 128;
     }
 
     @Override

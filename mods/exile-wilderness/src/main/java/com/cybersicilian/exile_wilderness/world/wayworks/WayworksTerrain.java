@@ -15,11 +15,21 @@ final class WayworksTerrain {
     private final Relief model;
     private final long seed;
     private final int shore;
+    private final Karst karst;
 
     WayworksTerrain(long seed, int shore) {
+        this(seed, shore, false);
+    }
+
+    WayworksTerrain(long seed, int shore, boolean living) {
         this.seed = seed;
         this.shore = shore;
         this.model = Relief.forSeed(seed);
+        karst = living ? new Karst(model, (x,z) -> BASE + model.height(x,z)) : null;
+    }
+
+    boolean living() {
+        return karst != null;
     }
 
     long seed() {
@@ -44,7 +54,13 @@ final class WayworksTerrain {
                 * ease((height - 63) / 12) * ease((224 - height) / 80);
         // At street elevation the full Flight profile is recovered. Carry the same
         // variations up the foothills without levelling the ranges or raising sea beds.
-        double delta = BASE + model.height(x, z) - STREET;
+        int h = BASE + model.height(x, z);
+        double delta = h - STREET;
+        if (living()) {
+            // Leave the pack's continental profile and cloud threshold in charge.
+            double local = karst.surface(x, z, h) - h;
+            delta += Math.min(local, Math.min(124, 224 - height - delta));
+        }
         return original + weight * delta / Lift.BLOCKS_PER_OFFSET;
     }
 }

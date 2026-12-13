@@ -54,7 +54,8 @@ public final class CapitalPiece extends StructurePiece {
         if (plan == null) {
             return;
         }
-        CityCanvas canvas = new CityCanvas(level, chunkBox, origin, seed);
+        CityCanvas canvas = new CityCanvas(level, chunkBox, origin, seed,
+                com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator.living(generator) ? CityRoofs.local(style, seed) : null);
         CityGround.lay(canvas, plan);
         CityWalls.raise(canvas, plan);
         // Each building stands on its own terrace's ground (floorY; 0 in a city on one level).

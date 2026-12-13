@@ -203,6 +203,7 @@ laws it must tag. Tick boxes as you land work.
 
 ### U4 Cut-over; delete SpacetimeDB ([#3168](https://github.com/cybersicilian/exilecraft/issues/3168), H, 2 weeks)
 - [x] The schedule function (`libs/annal/crates/annal-sim`, tier 3: `clock.rs`, `schedule.rs`): `due(attended, from, to)` gives the slices in order. For seven real days after the last attendance: the economy every in-game hour and a season every 42 in-game days, fine; after: seasons only, coarse (Ian: "Keep the switch"). Cutting the stretch anywhere gives the same slices. Draft laws S1-S3 in `laws/T3/LAWS.curve`.
+- [x] [Local adapter](../../../libs/annal/crates/annal-exile/README.md) for disposable worlds. The launcher selects a private per-save process with `-Dexile.annal=/absolute/path/to/annal-exile`. It runs the existing pure realm and economy rules, saves season pages and ledgers to the Annal log and commits the market sequence alongside the town balances. The game calendar owns time in this mode. Compatibility pipes and JSON are temporary until [#3189](https://github.com/cybersicilian/exilecraft/issues/3189).
 - [ ] The runtime that runs the due slices (the realm from `libs/exile-sim/rules/src/simcore`, factory lines from `manifold-core`), and what coarse means for towns and factories (F3).
 - [ ] Catch-up on open equals a daemon that ran live; checkpoint restore equals re-running.
 - [ ] Migration step 3: the game's simulation service switches to the socket client; hosted side read-only 30 days.
@@ -362,6 +363,7 @@ campaign runs with no Exilecraft content.
 
 ## Triage
 
+- Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Restore a saved realm branch and apply seasonal losses exactly once. The local game adapter can run independently of hosted migration.
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: the Create belt adapter, fluid and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), small-medium; the belt itself landed), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
 - Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): loopback TCP, sidecar start and stop, identity. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
@@ -373,6 +375,8 @@ campaign runs with no Exilecraft content.
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
+
+- 2026-12-12 · #3168 Local game adapter built and tested. Rust release restart passed, Java 17/17 including seeds 27, 11, 2027. Seed 27 Wayworks Flight, 8 GiB, disposable Core/Commons overlays on the 74c9dcf1 pack, adapter SHA-256 `18456cfbc461cb0f183489ff2294979c7e4350a2181ef9aabc9be0a92786d589`. Generated 124 lands, 1,200 seasons, 845 realm lines, 575 sites. Reload preserved all 1,339 dated Chronicle lines, including 845 realm lines, and all 575 site accounts. Saved economy checkpoint 81 reopened with the same balances and advanced to 87. Audit passed on 88 rows across three segments. No hosted dual-run, wall-clock catch-up or Gradle build.
 
 - 2026-12-10: #3184: the kernel's retention, limits and upcasters were in; added a 3,000-year soak archive test (`annal-history/tests/soak_archive.rs`: 291k rows compacted 61 to 5 segments, audit clean, fold over kept rows unchanged, fixity holds), the `annal-audit <folder>` command (fixity, chain, references, limits; fails on a changed byte), and archives from `--example generate` now carry `ARCHIVE-decode.wasm` when it is built. Draft laws K12, K13 and K15 cite them (drafts, for Ian).
 - 2026-12-10: #3187: manifold-core gains links (fluid segments and power networks levelling by capacity, with a throughput cap) and the adapter record a game fills in by its own names (`Record::line`, `Record::read`); conservation tests for each, twenty link vectors (`vectors/links.txt`). Belts were already in. `libs/exile-sim/rules/src/factory*.rs` can now be retired.

@@ -13,7 +13,11 @@ final class ReliefSeed {
     private ReliefSeed() {}
 
     static int key(long seed) {
-        byte[] label = (seed + "/relief").getBytes(StandardCharsets.US_ASCII);
+        return key(seed, "relief");
+    }
+
+    static int key(long seed, String field) {
+        byte[] label = (seed + "/" + field).getBytes(StandardCharsets.US_ASCII);
         byte[] digest;
         try {
             digest = MessageDigest.getInstance("SHA-512").digest(label);

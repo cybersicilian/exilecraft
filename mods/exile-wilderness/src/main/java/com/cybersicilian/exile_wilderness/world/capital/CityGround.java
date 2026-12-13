@@ -79,6 +79,9 @@ final class CityGround {
                     c.set(x, y, z, ledge != null ? ledge : y < h - 4 ? stone : dirt);
                 }
                 Side up = CityGrid.street(v) ? Terraces.ascent(g, x, z) : null;
+                // A course of contrasting pavers echoes the interval between merlons.
+                if (c.section != null && v == CityGrid.AVENUE && up == null && ledge == null
+                        && Math.floorMod(x + z, 2*c.section.spacing) == 0) v = CityGrid.PLAZA;
                 c.set(x, h - 1, z, ledge != null ? ledge : up != null ? CityCanvas.facing(stair(gr), up) : paving(s, gr, v, x, z, out > 0));
                 if (ledge != null) {
                     c.set(x, h, z, CityCanvas.first(gr.get("wall_top"), Blocks.COBBLESTONE_WALL.defaultBlockState()));

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-12 18:33 MST, by claude-code: Every wood (82) has the pack's chest and barrel: archwood, dreadwood and seven Twilight Forest woods joined the crate woods. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-12 18:44 MST, by codex-mcp-client: Local Annal passed seed 27 Flight twice. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,9 +65,14 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-12 · [Local Annal](libs/annal/crates/annal-exile/README.md)** is opt-in. Disposable Wayworks Flight seed 27 generated 1,200 seasons and 575 sites. Reload retained the Chronicle and advanced the economy from checkpoint 81 to 87. Direct Java 21 overlays, no installation or hosted change.
+
+**2026-12-12 · [Wayworks living worlds](docs/wayworks.md)** [#3445](https://github.com/cybersicilian/exilecraft/issues/3445). Installed 52 Wayworks entries from 07cf4661 in fg27-test-all, keeping 7,567 other entries. Backup in `backups/wayworks-07cf4661-20261212-190818`. New Normal seed 27 saved `exile_wilderness:wayworks_living`. The Creative camera found a forge market (-840, 664), Sealed Gate (-5392, -2976) and active SpanDensity in the Nether and End. First run used equivalent javac bytecode. The installed jar retained a magenta marker at (-839, 85, 664) across save and reload. The Settler capital lookup missed. Legends history needs contract 3 while the connected database serves 2. Dedicated Normal seed 314 located a market (-864, 656) and Sealed Gate (6288, -1200). Three capital searches missed and Adherent returned a command error. Wait for the Sunken Foundry to finish before editing spawn. A marker set before construction vanished, the same edit after startup was persisted. All four processes exited 0. Receipts on Ian’s Mac in `../wayworks/generated/wayworks-playtest-07cf4661/`.
+
+Gradle assembled Wilderness. Three tests lacked game classes. Direct JUnit with mapped game libraries passed 290 tests plus the optional drainage replay on the saved seed 27 data. The Gradle test classpath change awaits the next authorized build under [#3447](https://github.com/cybersicilian/exilecraft/issues/3447).
+
 **2026-12-12 the pack's chest in every wood; other mods' chests folded (#3437 closed; 8be06ec9, unbuilt):** archwood, dreadwood and the Twilight Forest's seven woods joined the crate woods (`mods/exile-core/tools/gen_crates.py` `EXTRA_WOODS`), so all 82 woods have a crate, chest, barrel, specimen case and stump. Ars' archwood chest and the TF chests merge into their wood's pack chest. FramedBlocks' framed chest and secret storage are cut. No ledger row names the cut `minecraft:chest` any more, and no recipe hands one back (salvaging removed in `recipe_rules/pack_chests.json`). Structures keep vanilla stores in templates for LootHolds (`tools/structures/gen_ledger_swaps.py` `in_structures`).
 
-**2026-12-12 · [Wayworks default Overworld](docs/wayworks.md)** installed on `fg27-test-all` (normal new worlds only). Verified the seven compiled classes and preset from `d033cd4a` over the existing Wilderness jar, retaining 7,575 other entries including the Starwatch Dome. Backup in `backups/wayworks-d033cd4a-20261212-172323`. Gradle assembled the jar but stopped at test compilation. Added Core to the test classpath and verified HistorySeatsTest directly. Recheck Gradle on the next authorized pass. Full acceptance remains under [#3440](https://github.com/cybersicilian/exilecraft/issues/3440).
 
 **2026-12-12 pack-wide content cohesion (Waves 1-7, antigravity; Java uncompiled):** pack metals, the Windspar WoodSet, GunPerk icons, family slots, 10-mod ledger coverage: [docs/handoff/notes-2026-12-12.md](docs/handoff/notes-2026-12-12.md).
 
@@ -87,7 +92,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
-- Human playtest (fg27-test-all) [#3440](https://github.com/cybersicilian/exilecraft/issues/3440) (M) · Verify normal creation, terrain, progression and reload against seed 27, a second seed and a legacy save.
+- Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
+
+- Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.
+- Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
+
 - Agents (Ian's build, game slot): [#3411](https://github.com/cybersicilian/exilecraft/issues/3411) small-medium: compile `:exile-wilderness` and `:exile-tinkers`, run `CavernBiomesGameTest`, export worldmap for `tools/worldgen/cave_volume.py`, and inspect Larvikite Caverns & Marble Galleries, 3D furniture, room scan and the 4 guardians in a dev client; done when all pass.
 - Agents (Ian's build, one client): [#3322](https://github.com/cybersicilian/exilecraft/issues/3322) small: compile Core, Frontier, Wilderness and Legends; run `ZigguratGameTest`, `EinharsGroveGameTest` and `WaysideGameTest`; in a client, check that a village, a YUNG's dungeon and a landmark show finds with no chests, finds take nothing in, and a broken find drops rubble. Done when all of that holds.
 - Agents (Ian's build, game slot): [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) small: build exile-tinkers, run `GemDataGameTest` and `GemBonusesGameTest`, then `/apotheosis gem` in a dev world lists the 56 and a spell gem shows its bonus only in electrum; done when that holds.
@@ -130,7 +139,14 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3440](https://github.com/cybersicilian/exilecraft/issues/3440) · Qualify [Wayworks](docs/wayworks.md) on normal client and server creation with the full pack.
+- [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
+
+- [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
+
+- [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) · Restore reliable capital discovery on seeds 27 and 314.
+- [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check north street at X −840, Z 631 and the silt intrusion around X −841, Z 680 on seed 27.
+- [#3447](https://github.com/cybersicilian/exilecraft/issues/3447) · Verify the Wilderness JUnit runtime fix under Gradle.
+- [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) · Recheck wind, settlement generation and shutdown from the seed 27 market.
 - [#3436](https://github.com/cybersicilian/exilecraft/issues/3436), [#3438](https://github.com/cybersicilian/exilecraft/issues/3438) — Graded storage (bench grade adds slots plus one trait) and every furnace a multiblock (dug pit kiln, hearth, smokehouse); the pack's own chest and barrel ([#3437](https://github.com/cybersicilian/exilecraft/issues/3437), closed: done in data, other mods' chests folded) ride on the same compile: design in [docs/plans/graded-storage-and-hearths.md](docs/plans/graded-storage-and-hearths.md) (Ian, 2026-12-12). Written unbuilt in b73ccba8 and 8be06ec9; #3436 rounded out unbuilt on 2026-12-12 (crates show their grade in fittings via `GradedBoxBlock`, chest and barrel recipes ask Construction 5 in `exile/recipe_skills/pack_storage.json` with Rough below it, `GradedStorageGameTest.madeCrateCarriesItsGrade`): compile Core, Commons and Command (`PackWoodCrates` and `PackWoodStumps` gained archwood, dreadwood and seven Twilight Forest woods), run `GradedStorageGameTest` and `SpecimenCaseGameTest`, then look at a crate and a chest of each grade and a stove's chimney breast in a client. Basket, sack and bound chest grade models: [#3441](https://github.com/cybersicilian/exilecraft/issues/3441).
 - [#3434](https://github.com/cybersicilian/exilecraft/issues/3434) — Rebuilt bridges (Abridged stone, tuff, sandstone arches; oak/spruce/birch/jungle trestles; `tools/structures/bridges.py`) and the `Weathering` stage for other mods' monotone ruins (`exile/weathering`, template ids via `TemplateIds`): compile, then see them in game (written unbuilt).
 - [#3426](https://github.com/cybersicilian/exilecraft/issues/3426) — The Welkin's first wave (#3393): compile, windspar crates and stumps (needs the Mac content index), windspar and starheath art, play-check in a client (written unbuilt).
@@ -207,6 +223,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-12 · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Preserve the pack's unrelated entries and the former jar. Use a throwaway instance for camera controls and edit markers to protect player saves.
+
+- 2026-12-12 · Freeze the terrain-only generator for old saves. Compile Flight market plans and shared functions offline so normal play needs no Python. Keep the pack’s biome, water, settlement progression and realm generators.
+
 - 2026-12-13 (needs-ian sweep): 38 agent defaults on the issues that waited on Ian, each recorded in docs/progression/DESIGN-CALLS.md § "needs-ian sweep of 2026-12-13" and open to his overrule. Among them: the Hollow Star is drawn the same at every act ([#233](https://github.com/cybersicilian/exilecraft/issues/233)); the Foundry's five named guardians are cut (#56); Oh My Meteors is not added (#871); discovery XP takes the census's densities with a budget of 1.25 times level 99 (#2975); lithium from brine is the evaporation tower's alone (#2694, Ian's card); a copied save is not linked to the simulation until an operator rules on it (#1774); sewing gets a tray station of its own, still to build (#1809). Left for Ian: the Claude Doc sync (#780) and the Skald laws (#1971).
 - 2026-12-12 · [#3437](https://github.com/cybersicilian/exilecraft/issues/3437) · Other mods' chests fold into the pack's chest of their wood. FramedBlocks' framed chest and secret storage are cut rather than kept as a framed look: a 27-slot Act 0 chest undoes graded storage (DESIGN-CALLS). Structures keep vanilla chests in templates, because LootHolds reads their loot from the vanilla block entity and judges trapped chests by their traps.
 - 2026-12-12 · [#3440](https://github.com/cybersicilian/exilecraft/issues/3440) · Bind the Flight relief model to the saved normal Overworld generator before uplift so terrain surveys, rivers and chunks agree. Preserve the Foundry reserve, coast, biome rings, inhabited settlements and dimension pipeline.
@@ -231,6 +251,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-12 17:04 MST** · codex-mcp-client · `h-910cd0` — Normal new Overworlds select exile_wilderness:wayworks. **Next:** Exilecraft #3440 tracks authorized build, normal client and server, reload, progression and legacy saves. **Issues:** opened #3440.
 - **2026-12-12 10:27 MST** · me · `h-558be0` — Tightened water electrolysis GameTest to select the water recipe and check oxygen; named the cell on hydrogen and oxygen framework ledger rows. **Next:** Implement molten salt sodium/chlorine and magnesium route, reconcile PEM recipes, run ChemLib GameTest and in-world tank check, then mark Act 3 built.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-12 18:44 MST** · codex-mcp-client · `h-51a105` — Local Annal passed seed 27 Flight twice. **Next:** #3444 recovery and town losses, #3166 dual-run before #3168 cutover. **Issues:** opened #3444.
 - **2026-12-11 21:57 MST** · codex-mcp-client · `h-24f80c` — Verified and installed optional exile/ambient on fg27-test-all. **Next:** Test with and without the jar (#1245, #1256, #1257, #3354).
 - **2026-12-11 12:56 MST** · me · `h-a2b8f5` — Enforce act gating for Arcana worktop decks (#1518) **Next:** Run DeckWorktopGameTest and verify worktop rendering and interactions in game; close #1518 after verification.
 - **2026-12-11 12:45 MST** · me · `h-0b1d1e` — Reviewed existing collier and bookbinder implementation (#1526) **Next:** Verify both jobs are chosen and shops sell stocked fuel and books in game; close #1526 after verification.

@@ -1,17 +1,25 @@
 # Wayworks in Exilecraft
 
-New normal worlds use `exile_wilderness:wayworks` for the Overworld. The client and dedicated server use the same `minecraft:normal` preset. Existing worlds keep their serialized generator. Explicit flat, amplified, large biome and single biome presets retain their definitions.
+The new normal preset selects `exile_wilderness:wayworks_living`. This is a source change. The earlier test installation used `exile_wilderness:wayworks`. Both IDs remain registered. Only the new ID enables the extra layers. Flat, amplified, large biome and single biome presets keep their definitions. Existing saves retain the generator they serialized.
 
-Wayworks shapes inland banks, channels and hills. Exile Wilderness pins the Flight relief model inside the mod. It needs no Python installation, external atlas, Flight jar or launcher flags. The native pack keeps its inhabited settlements, act gates and loot. Flight's showcase towns, Creative player setup and fixed tour destinations are separate.
+## What to look for
 
-## How the layers fit
+- Outside the Foundry reserve, Flight's ridges and arches rise over Exilecraft's continents. Karst adds connected passages to the final density. The pack still chooses aquifers, ores, surface blocks, biome rings and the Welkin uplift. Uplift from Wayworks fades near sea level, the outer shore and high peaks. The first 512 blocks retain the original terrain offset. Karst cuts begin beyond 704.
+- The existing drainage plan supplies streams, pools, falls and dams. Its final pass surveys both banks of a straight channel for an unobstructed sheltered crossing contained in one chunk. The Flight cover fields select plants along actual banks and gentle slopes. Local precipitation, temperature, ground and survival rules still apply.
+- Try `/locate structure exile_wilderness:wayworks_market`. A new market contains four connected 32-block parcels with streets and furnished buildings. The thirteen compiled plans use the Act 0 palette with no inventory rewards. They depend on the pack's Chipped, Handcrafted, Lili's Pottery and Exile Core blocks. The regional building tradition also supplies nearby bridge profiles. Markets are physical structures. They do not register new Town Ledgers or spawn an extra population.
+- The inhabited capitals keep their own residents, floor plans, shop roles, room furnishings, stairs and loot. Ordinary gables, tower roofs, merlons and avenue courses pick up the local or occupational tradition. Existing town upgrades and road builders keep their authority.
+- In the Nether the model opens lower vaults above Y 24 outside radius 128. In the End it adds shelves beyond radius 1,088. Native dimensions, spawn rules, structures, high Nether passages and the central arena remain in the pack's pipeline. The Flight launcher and its Creative mode are separate.
 
-- `SkyWiring` applies the seeded model to the terrain offset before Welkin uplift in the same pass as Boundary Seas. The 512-block Foundry reserve, offshore ground, outer shore and cloud peaks keep their original offset. The model fades in over 192 blocks and follows the altitude of the pack's continents. At a base elevation of 77 the full local offset matches Flight. Caves, jaggedness, structures and surface rules still affect the finished blocks.
-- The normal preset keeps the multi-noise source and Overworld settings. TerraBlender, Lithostitched, biome rings, drainage, feature placement, ore, structure exclusions and progression surveys still use the pack pipeline. The Nether and End retain their settings. Additional dimension stems still come from the pack.
-- The saved generator ID identifies this terrain version. Freeze its weights and seed conversion. Introduce a new version for any future terrain change that would leave seams on existing saves.
+## Implementation and replay
 
-## Checks
+The saved Overworld generator selects a terrain version. `WayworksTerrain` adjusts the land before Welkin uplift. `SpanDensity` wraps the seeded router after sphere wiring so base columns and generated blocks use the same spans. `Waterside` runs at world generation, after drainage. `MarketQuarter` hands off to the native template piece after surveying the site. `CityRoofs` draws inside the capital's normal chunk clip. Freeze inputs for published generator versions to avoid seams across chunk boundaries.
 
-Run `python3 tools/worldgen/tests/test_wayworks.py` with Java 21. Compare the embedded model from Wayworks with `.venv/bin/python -m flight.exile_export --check ../exilecraft/mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/world/wayworks`.
+From Exilecraft run `python3 tools/worldgen/tests/test_wayworks.py` using Java 21. From the Wayworks repository compare the pinned Java kernels and the uncompressed market data with the following commands. Omit the check flag only when deliberately regenerating a new version.
 
-[Full pack acceptance](https://github.com/cybersicilian/exilecraft/issues/3440) requires a guarded disposable run. Use normal creation with seed 27, inspect the saved generator and rings, visit spawn, an inhabited settlement and a Sealed Gate, and compare terrain and a player edit after reload. Check the server default, a second seed and a legacy save too.
+```sh
+root=../exilecraft/mods/exile-wilderness/src/main
+.venv/bin/python -B -m flight.living_export --check "$root/java/com/cybersicilian/exile_wilderness/world/wayworks"
+.venv/bin/python -B -m flight.quarter_export --check "$root/resources/data/exile_wilderness/structure/wayworks"
+```
+
+[Normal creation and legacy saves](https://github.com/cybersicilian/exilecraft/issues/3440) and [living world acceptance](https://github.com/cybersicilian/exilecraft/issues/3445) require a guarded client and dedicated server check after an authorized build. Use seed 27 and a second seed. Check dry approaches, structure collisions, cave wetness, capital access, Sealed Gates, dimension travel, generation time and persistence after editing a block and reloading. Offline tests exercise arithmetic and templates only.

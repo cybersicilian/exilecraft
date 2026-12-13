@@ -22,10 +22,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * decoration on that one router, including the pack's biome source after RingInstaller runs.
  */
 public final class WayworksGenerator extends NoiseBasedChunkGenerator {
-    private static final MapCodec<WayworksGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+    private final boolean living;
+    private static final MapCodec<WayworksGenerator> CODEC = version(false);
+    private static final MapCodec<WayworksGenerator> LIVING = version(true);
+
+    private static MapCodec<WayworksGenerator> version(boolean living) {
+        return RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource),
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoiseBasedChunkGenerator::generatorSettings)
-    ).apply(i, WayworksGenerator::new));
+    ).apply(i, (source, settings) -> new WayworksGenerator(source, settings, living)));
+    }
 
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> GENERATORS =
             DeferredRegister.create(Registries.CHUNK_GENERATOR, ExileWilderness.MODID);
@@ -34,24 +40,42 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
 
     public static void register(IEventBus bus) {
         GENERATORS.register("wayworks", () -> CODEC);
+        GENERATORS.register("wayworks_living", () -> LIVING);
+        FUNCTIONS.register("wayworks_spans", () -> SpanDensity.DATA);
         FUNCTIONS.register("wayworks_offset", () -> WayworksOffset.DATA);
         GENERATORS.register(bus);
         FUNCTIONS.register(bus);
     }
 
-    private WayworksGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings) {
+    private WayworksGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, boolean living) {
         super(biomes, settings);
+        this.living = living;
+    }
+
+    public static boolean living(ChunkGenerator generator) {
+        return generator instanceof WayworksGenerator w && w.living;
+    }
+
+    private volatile Waterside waterside;
+
+    public int finish(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.ChunkPos chunk,
+                      com.cybersicilian.exile_wilderness.geo.drainage.Channel.Columns channels) {
+        if (!living) return 0;
+        if (waterside == null) synchronized (this) {
+            if (waterside == null) waterside = new Waterside(level.getSeed());
+        }
+        return waterside.finish(level,chunk,channels);
     }
 
     public UnaryOperator<DensityFunction> relief(long seed) {
         var sea = RingInstaller.sea();
         int shore = sea.on() ? sea.radius() - sea.shore() : Integer.MAX_VALUE;
-        WayworksTerrain terrain = new WayworksTerrain(seed, shore);
+        WayworksTerrain terrain = new WayworksTerrain(seed, shore, living);
         return inner -> DensityFunctions.flatCache(new WayworksOffset(inner, terrain));
     }
 
     @Override
     protected MapCodec<? extends ChunkGenerator> codec() {
-        return CODEC;
+        return living ? LIVING : CODEC;
     }
 }

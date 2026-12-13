@@ -165,6 +165,8 @@ public final class SettlementData extends SavedData {
     /** Claim id to the dimension its chunks are in. */
     private final Map<UUID, String> claimDimensions = new HashMap<>();
     private long lastDay = -1;
+    // Committed with the balances, never advanced by an unfinished asynchronous round.
+    long annalCheckpoint;
     /** Progression flags Commons keeps itself, such as "killed/goety" ({@link BossKills}). */
     private final java.util.Set<String> flags = new java.util.TreeSet<>();
     /** Links between towns, by {@link TownLinks#key} (#171). */
@@ -395,6 +397,7 @@ public final class SettlementData extends SavedData {
         tag.put("claims", cl);
         tag.put("links", TownLinks.write(links));
         tag.putLong("lastDay", lastDay);
+        if (annalCheckpoint > 0) tag.putLong("annalCheckpoint", annalCheckpoint);
         ListTag flagList = new ListTag();
         flags.forEach(f -> flagList.add(StringTag.valueOf(f)));
         tag.put("flags", flagList);
@@ -426,6 +429,7 @@ public final class SettlementData extends SavedData {
         }
         TownLinks.read(tag.getList("links", Tag.TAG_COMPOUND), d.links);
         d.lastDay = tag.getLong("lastDay");
+        d.annalCheckpoint = tag.getLong("annalCheckpoint");
         for (Tag f : tag.getList("flags", Tag.TAG_STRING)) d.flags.add(f.getAsString());
         readEconomy(tag.getCompound("economy"), d.economy);
         return d;

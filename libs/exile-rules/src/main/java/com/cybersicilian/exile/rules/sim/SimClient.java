@@ -196,6 +196,8 @@ public final class SimClient implements SimService, AutoCloseable {
 
     @Override
     public synchronized boolean clock(EconomyReport r, Calendar c) {
+        // The local adapter takes its turns from the game calendar, including skips.
+        if (AnnalWire.ID.equals(token)) return false;
         Map<String, Object> reckoning = new LinkedHashMap<>();
         reckoning.put("months", c.months());
         reckoning.put("days_per_month", c.daysPerMonth());
