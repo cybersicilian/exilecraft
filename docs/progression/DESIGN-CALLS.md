@@ -15439,6 +15439,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   and each person's home. It sends those as a town's `census` and a person's `home` with every push.
 - **Arrivals stay the game's.** A newcomer needs a body, a name and (for a specialist) a condition only the game can
   read, so a database day brings nobody new; the game's `Settlement.grow` runs as before.
+- **Overruled by Ian, 2026-12-13: the database may move people Legends knows too.** The next entry was the agent
+  default; see "Ian's overrules of 2026-12-13: the database moves Legends' folk too" at the end.
 - **Anyone Legends knows stays.** The game's clock already leaves the unhappiest to Legends, who has them walk out in
   their own time. The database is told the same (`Migration.known`), so its mood migration moves only folk Legends does
   not answer for; a grown child with no bedroom of their own moves either way, as in the game.
@@ -16448,3 +16450,17 @@ block; tin's deepslate ore and raw block). No member of the metal family is cut 
   leave `pack/config/exile_compat/unload.json`'s cut list; no namespace is enabled, so it is inert today),
   `pressing.py` (IE's grid recipe for the raw block) and `build.py --write`.
 - Java not compiled (one block in `WildOres`, one in `MetalFamily`); nothing seen in game.
+
+## Ian's overrules of 2026-12-13: the database moves Legends' folk too (#2324, tracked on #3485)
+
+Ian, on the dashboard's Your calls: the database may move people Legends knows too. This overrules "anyone Legends
+knows stays" in "The town day on the economy's dawn" above. Not compiled.
+
+- **Legends holds nobody back.** It no longer sets `Migration.known`, so the game sends `stays: false` for everyone
+  and the database's mood migration picks among all of a town's adults who keep no role.
+- **The move is still told.** It is read back as a setting out (`FolkHooks.setsOut`): the letter on the Census Board
+  gives their reason, the Chronicle has its line, and their Folk record goes with them to the new town.
+- **The game's own clock is unchanged** for a town the database does not run: Legends is still asked first there, and
+  its folk walk out in their own time.
+- **The `stays` flag is kept** in the rules crate and the module for a mod that must hold someone; nothing sets it.
+
