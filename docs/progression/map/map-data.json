@@ -862,7 +862,7 @@
    "material": "Lead",
    "act": 2,
    "acts": "2",
-   "role": "Mass (Tinkers' Heavy), and what stands still: counterweights, the lead sheath on energy wire, lead lining against radiation, and the lead-acid battery, storage that stays where it is built (C15)",
+   "role": "Mass (Tinkers' Heavy), and what stands still: counterweights, the lead sheath on energy wire, lead lining against radiation, and the lead-acid battery, storage that stays where it is built (C15). Litharge in the glass batch makes lead glass, the dense glass that is the Beam Face's lens (Act 7, #984; Ian, 2026-12-13)",
    "where": "gear, world",
    "status": "ok (C1, C15 applied)"
   },
@@ -1336,7 +1336,7 @@
    "acts": "6",
    "role": "Precise cuts: the abrasive and cutting edge (gem cutting, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7. Bits are tungsten's (C14)",
    "where": "machine",
-   "status": "ok (C9, C14 applied; the Bedrock Extractor's bit is C14's open move)"
+   "status": "ok (C9, C14 applied: the Bedrock Extractor's bit is carbide since 2026-12-13)"
   },
   {
    "material": "Emerald",
@@ -1552,7 +1552,7 @@
    "acts": "8",
    "role": "Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel",
    "where": "machine",
-   "status": "kept (Ian's 2026-12-08 card: Nuclear Science's wet bench leaches thorium to thorianite; the Chemist's lab reduces it, #3360). Raw thorium's source to confirm on #2782"
+   "status": "kept (Ian's 2026-12-08 card: Nuclear Science's wet bench leaches thorium to thorianite; the Chemist's lab reduces it, #3360). Two sources (Ian, 2026-12-13, #2782): monazite ore, scattered seldom (one chunk in six, Act 8), and thorianite as a byproduct of the uranium leach at the Chemist's lab"
   },
   {
    "material": "Beryllium",
@@ -1574,7 +1574,7 @@
    "material": "Duratium",
    "act": 8,
    "acts": "8",
-   "role": "Late machine frames only: no armor, no Tinkers row",
+   "role": "Late machine frames only: no armor, no Tinkers row. Not an implant part and not the Bedrock Extractor's gate since 2026-12-13 (#1386)",
    "where": "machine",
    "status": "ok (C2 applied)"
   },
@@ -1614,7 +1614,7 @@
    "material": "Tungsten",
    "act": 9,
    "acts": "9",
-   "role": "Carbide: every bit that bites rock, drill and quarry alike. Drill carbide is its form (Superb Warfare's cemented carbide). No recipe takes it yet (C14)",
+   "role": "Carbide: every bit that bites rock, drill and quarry alike. Drill carbide is its form (Superb Warfare's cemented carbide): the carbide drill head and the Bedrock Extractor's bit take it (C14)",
    "where": "machine",
    "status": "ok (C8, C14 applied)"
   },
@@ -5376,7 +5376,7 @@
     {
      "to": "oritech:deep_drill",
      "via": "gate",
-     "what": "endless ore waits for Act 8"
+     "what": "endless ore from the bedrock waits for Act 9"
     },
     {
      "to": "create_diamond_factory:diamonds",
@@ -30400,7 +30400,7 @@
     {
      "to": "oritech:deep_drill",
      "via": "part",
-     "what": "duratium and an overcharged crystal in the drill"
+     "what": "an overcharged crystal in the drill"
     },
     {
      "to": "celestech:implants",
@@ -30421,47 +30421,6 @@
      "to": "storagedrawers:drawers",
      "via": "material",
      "what": "prometheum in the top storage upgrade, by its non-locality role (C10e)"
-    }
-   ]
-  },
-  {
-   "id": "oritech:deep_drill",
-   "family": "late-tech",
-   "mod": "oritech",
-   "modName": "Oritech",
-   "name": "Deep drill on bedrock resource nodes",
-   "pillar": "make",
-   "act": 8,
-   "role": "Drills endless ore from bedrock resource nodes (iron, copper, gold, nickel, uranium and more); its nodes carry no surface ore before Act 8.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "oritech:atomic",
-     "via": "part",
-     "what": "duratium and an overcharged crystal in the drill",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:power",
-     "via": "power",
-     "what": "FE",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:finite",
-     "via": "gate",
-     "what": "endless ore waits for Act 8",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "oritech:reactor",
-     "via": "material",
-     "what": "endless uranium from a bedrock node"
     }
    ]
   },
@@ -30487,13 +30446,6 @@
      "from": "oritech:atomic",
      "via": "part",
      "what": "duratium in the better pellets and the reactor parts",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:deep_drill",
-     "via": "material",
-     "what": "endless uranium from a bedrock node",
      "known": true,
      "optional": false
     },
@@ -30826,7 +30778,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "oritech:deep_drill",
+     "via": "material",
+     "what": "the bit is tungsten carbide, sintered from the Moon's tungsten"
+    }
+   ]
   },
   {
    "id": "exile_core:factories",
@@ -31011,6 +30969,48 @@
      "from": "exile_core:skills",
      "via": "gate",
      "what": "Farming 65",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "oritech:deep_drill",
+   "family": "late-tech",
+   "mod": "oritech",
+   "modName": "Oritech",
+   "name": "Deep drill on bedrock resource nodes",
+   "pillar": "make",
+   "act": 9,
+   "role": "Drills endless ore from bedrock resource nodes (iron, copper, gold, nickel, uranium and more); its nodes carry no surface ore. Act 9: its bit is tungsten carbide (Ian, 2026-12-13, #1386).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:atomic",
+     "via": "part",
+     "what": "an overcharged crystal in the drill",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:dissolving_plant",
+     "via": "material",
+     "what": "the bit is tungsten carbide, sintered from the Moon's tungsten",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:power",
+     "via": "power",
+     "what": "FE",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:finite",
+     "via": "gate",
+     "what": "endless ore from the bedrock waits for Act 9",
      "known": true,
      "optional": false
     }
@@ -32280,18 +32280,6 @@
     "issue": null,
     "also": [
      {
-      "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
-      "materials": [
-       "duratium",
-       "osmium"
-      ],
-      "gate": "Act 8",
-      "by": [
-       "oritech:deep_drill"
-      ],
-      "status": "built"
-     },
-     {
       "verb": "Overcharge: spend a crystal that holds more charge than a cell to force a change: two make Prometheum at the atomic forge, one seeds a budding amethyst in the assembler.",
       "materials": [
        "overcharged crystal"
@@ -32301,7 +32289,7 @@
        "oritech:atomic"
       ],
       "status": "built",
-      "notes": "Tier I implants and the Bedrock Extractor still take it as Act 8's gate (C18)."
+      "notes": "Tier I implants still take it as Act 8's gate (C18); the Bedrock Extractor takes one too, at Act 9."
      }
     ]
    },
@@ -32314,7 +32302,20 @@
     "gate": "Second Starfall (Act 9): the Moon; Engineering 65",
     "status": "built",
     "issue": "#1080",
-    "also": null
+    "also": [
+     {
+      "verb": "Mine a bedrock node: the deep drill, a steel string on an osmium pivot ending in a tungsten carbide bit, draws an endless ore from a bedrock resource node.",
+      "materials": [
+       "tungsten",
+       "osmium"
+      ],
+      "gate": "Act 9: a cemented carbide ingot for the bit (Ian, 2026-12-13, #1386); Engineering 65",
+      "by": [
+       "oritech:deep_drill"
+      ],
+      "status": "built"
+     }
+    ]
    },
    "10": {
     "verb": "Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens.",
@@ -33491,23 +33492,23 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26836,
+   "rows": 26858,
    "byChange": {
-    "keep": 13703,
+    "keep": 13725,
     "loot": 534,
-    "cut": 5597,
+    "cut": 5598,
     "hide": 2648,
-    "merge": 1235,
+    "merge": 1233,
     "retag": 52,
     "recipe": 1758,
     "config": 100,
     "gate": 924,
-    "hook": 97,
-    "worldgen": 188
+    "hook": 96,
+    "worldgen": 190
    },
    "byActChange": {
     "1": {
-     "keep": 2772,
+     "keep": 2774,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33521,8 +33522,8 @@
     },
     "2": {
      "loot": 70,
-     "merge": 108,
-     "keep": 1386,
+     "merge": 106,
+     "keep": 1390,
      "hook": 7,
      "worldgen": 25,
      "recipe": 127,
@@ -33560,11 +33561,11 @@
     },
     "8": {
      "loot": 25,
-     "keep": 719,
+     "keep": 721,
      "recipe": 56,
-     "gate": 162,
+     "gate": 160,
      "hide": 158,
-     "worldgen": 25,
+     "worldgen": 17,
      "hook": 8,
      "config": 6,
      "merge": 87,
@@ -33572,7 +33573,7 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5534
+     "cut": 5535
     },
     "0": {
      "hide": 1162,
@@ -33588,7 +33589,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1323,
+     "keep": 1331,
      "merge": 72,
      "recipe": 183,
      "gate": 116,
@@ -33614,7 +33615,7 @@
      "config": 1
     },
     "7": {
-     "keep": 505,
+     "keep": 506,
      "loot": 35,
      "hide": 137,
      "recipe": 101,
@@ -33627,18 +33628,19 @@
      "retag": 4
     },
     "9": {
-     "hook": 14,
-     "keep": 308,
+     "hook": 13,
+     "keep": 309,
      "recipe": 52,
      "hide": 79,
-     "gate": 167,
+     "gate": 169,
      "config": 3,
      "retag": 1,
      "merge": 23,
+     "worldgen": 10,
      "cut": 5
     },
     "10": {
-     "keep": 146,
+     "keep": 150,
      "hook": 18,
      "recipe": 26,
      "hide": 21,
@@ -33705,7 +33707,7 @@
      "2": 88,
      "7": 35,
      "9": 48,
-     "10": 59
+     "10": 60
     },
     "botania": {
      "3": 83,
@@ -33813,7 +33815,7 @@
      "1": 153,
      "4": 15,
      "5": 45,
-     "3": 155,
+     "3": 163,
      "8": 13,
      "2": 77,
      "6": 8,
@@ -33863,7 +33865,7 @@
      "5": 109,
      "2": 106,
      "3": 118,
-     "10": 22,
+     "10": 25,
      "7": 50,
      "9": 47
     },
@@ -33902,14 +33904,14 @@
      "3": 58,
      "6": 22,
      "1": 21,
-     "2": 27,
+     "2": 29,
      "7": 10,
      "8": 9
     },
     "late-tech": {
-     "7": 153,
-     "8": 246,
-     "9": 206,
+     "7": 154,
+     "8": 234,
+     "9": 218,
      "0": 1,
      "3": 2,
      "10": 56,
@@ -33946,7 +33948,7 @@
      "9": 55,
      "7": 65,
      "8": 42,
-     "1": 183,
+     "1": 184,
      "5": 52,
      "2": 86,
      "4": 51,
@@ -33956,7 +33958,7 @@
     "nature": {
      "0": 636,
      "4": 72,
-     "1": 169,
+     "1": 170,
      "8": 225,
      "2": 84,
      "3": 56,
@@ -33971,7 +33973,7 @@
      "5": 4
     },
     "nuclear": {
-     "8": 71,
+     "8": 75,
      "0": 8,
      "4": 1
     },

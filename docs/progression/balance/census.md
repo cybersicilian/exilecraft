@@ -21,8 +21,8 @@ roster forms not built yet ([roster.json](roster.json), #2487); they are not met
 | 4 | 213 | 0 | 178 | 18 | 0 | 10 |  | minecraft 30, alexsmobs 16, creeperoverhaul 16, twilightforest 13, endermanoverhaul 12 |
 | 5 | 271 | 0 | 233 | 21 | 0 | 26 |  | goety 33, minecraft 25, alexsmobs 22, endermanoverhaul 18, creeperoverhaul 16 |
 | 6 | 274 | 0 | 250 | 24 | 0 | 18 |  | goety 34, minecraft 24, alexsmobs 18, alexscaves 17, creeperoverhaul 16 |
-| 7 | 275 | 0 | 254 | 25 | 0 | 10 |  | goety 36, minecraft 24, alexsmobs 18, alexscaves 17, creeperoverhaul 16 |
-| 8 | 271 | 0 | 259 | 24 | 0 | 10 |  | goety 38, minecraft 25, alexscaves 20, alexsmobs 20, creeperoverhaul 16 |
+| 7 | 275 | 0 | 254 | 25 | 3 | 10 |  | goety 36, minecraft 24, alexsmobs 18, alexscaves 17, creeperoverhaul 16 |
+| 8 | 271 | 0 | 259 | 24 | 4 | 10 |  | goety 38, minecraft 25, alexscaves 20, alexsmobs 20, creeperoverhaul 16 |
 | 9 | 268 | 0 | 261 | 32 | 0 | 8 |  | goety 34, minecraft 24, alexscaves 20, exile_frontier 20, alexsmobs 18 |
 | 10 | 22 | 18 | 8 | 22 | 0 | 7 |  | exile_frontier 21, exile_legends 1 |
 

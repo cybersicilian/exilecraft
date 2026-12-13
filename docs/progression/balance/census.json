@@ -216,8 +216,12 @@
       },
       "missing_roles": [],
       "native": 25,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 3,
+      "planned_roles": [
+        "common",
+        "skirmisher",
+        "swarm"
+      ],
       "sources": {
         "goety": 36,
         "minecraft": 24,
@@ -241,8 +245,13 @@
       },
       "missing_roles": [],
       "native": 24,
-      "planned": 0,
-      "planned_roles": [],
+      "planned": 4,
+      "planned_roles": [
+        "bruiser",
+        "common",
+        "skirmisher",
+        "swarm"
+      ],
       "sources": {
         "goety": 38,
         "minecraft": 25,

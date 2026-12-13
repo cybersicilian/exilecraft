@@ -380,18 +380,6 @@
    ]
   },
   {
-   "key": "8/drill",
-   "step": "Act 8, core step 15: Ore from the bedrock",
-   "needs": [
-    [
-     "exile_frontier:ender_dragon/reactor"
-    ]
-   ],
-   "items": [
-    "oritech:deep_drill_block"
-   ]
-  },
-  {
    "key": "9/radar",
    "step": "Act 9, core step 13: Listen to the stars",
    "needs": [
@@ -401,6 +389,21 @@
    ],
    "items": [
     "celestech:star_radar"
+   ]
+  },
+  {
+   "key": "9/drill",
+   "step": "Act 9, core step 18: Ore from the bedrock",
+   "needs": [
+    [
+     "exile_frontier:above_the_sky/carbide"
+    ],
+    [
+     "exile_frontier:ender_dragon/reactor"
+    ]
+   ],
+   "items": [
+    "oritech:deep_drill_block"
    ]
   }
  ]
