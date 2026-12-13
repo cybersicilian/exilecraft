@@ -135,6 +135,9 @@ final class WyrmRig {
     static final String S_BOARDABLE = "boardable", S_RIDE = "ride", S_ROLL_TELL = "roll_tell", S_SHRUG = "shrug",
             S_DIVE = "dive", S_HISS = "hiss", S_SET = "set", S_FORGE_BELL = "forge_bell", S_CHAIN_SNAP = "chain_snap",
             S_COIL_TELL = "coil_tell", S_WAKE_TELL = "wake_tell", S_SLOP = "slop", S_CLACK = "crab_clack";
+    /** The leftovers (#3453): the last ride's gate and set, the lunge's tell, Dissonant's cullet rain. */
+    static final String S_LUNGE_TELL = "lunge_tell", S_GATE_RAM_TELL = "gate_ram_tell", S_GATE_RAM = "gate_ram",
+            S_FINAL_SET = "final_set", S_CULLET = "cullet";
 
     /** Plays {@code exile_frontier:entity.crucible_wyrm.<name>} at {@code at}. */
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {

@@ -103,4 +103,99 @@ public final class CrucibleWyrmGameTest {
         helper.assertTrue(tail > last && tail <= CrucibleWyrmEntity.BODY, "the tail is not at the chain's end: " + tail);
         helper.succeed();
     }
+
+    /** #3453: the catwalks ring the decks outside the Wyrm's lap, reach the Strand at both ends, and hang from their decks. */
+    @GameTest(template = "empty", batch = "crucible_wyrm_catwalks")
+    public static void catwalksRingTheDecksOutsideTheLap(GameTestHelper helper) {
+        Vec3 centre = new Vec3(0.5, 64.0, 0.5);
+        for (int span = 0; span < WyrmBasin.SPANS; span++) {
+            java.util.List<net.minecraft.core.BlockPos> cells = WyrmBasin.catwalk(centre, span);
+            helper.assertTrue(cells.size() >= 4, "catwalk " + span + " is only " + cells.size() + " planks long");
+            for (net.minecraft.core.BlockPos cell : cells) {
+                Vec3 at = Vec3.atBottomCenterOf(cell);
+                double r = Math.hypot(at.x - centre.x, at.z - centre.z);
+                helper.assertTrue(r > CrucibleWyrmEntity.LAP + 3.0, "catwalk " + span + " crosses the Wyrm's lap at " + cell);
+                helper.assertTrue(cell.getY() == 64, "catwalk " + span + " is not at the decks' floor");
+                for (int deck = 0; deck < WyrmBasin.DECKS; deck++) {
+                    helper.assertTrue(WyrmBasin.ringOf(centre, deck, at) < 0, "catwalk " + span + " lays planks on a deck");
+                }
+            }
+        }
+        java.util.List<net.minecraft.core.BlockPos> toShore = WyrmBasin.catwalk(centre, 0);
+        Vec3 shoreEnd = Vec3.atBottomCenterOf(toShore.get(0));
+        helper.assertTrue(WyrmBasin.onStrand(centre, shoreEnd), "the west catwalk does not reach the Strand: " + shoreEnd);
+        helper.assertTrue(WyrmBasin.hangsFrom(0, WyrmBasin.WEST) && WyrmBasin.hangsFrom(1, WyrmBasin.WEST)
+                && !WyrmBasin.hangsFrom(2, WyrmBasin.WEST), "the west deck's catwalks are not the Strand's and the north-west's");
+        helper.assertTrue(WyrmBasin.hangsFrom(4, WyrmBasin.EAST) && WyrmBasin.hangsFrom(3, WyrmBasin.EAST),
+                "the east deck's catwalks are not the Strand's and the north-east's");
+        helper.succeed();
+    }
+
+    /** #3453: the last ride runs from the Strand's edge to the sea gate, a shelf two wide on each side of its path. */
+    @GameTest(template = "empty", batch = "crucible_wyrm_last_ride")
+    public static void theLastRideRunsShelvedToTheGate(GameTestHelper helper) {
+        Vec3 centre = new Vec3(0.5, 64.0, 0.5);
+        Vec3 head = WyrmLastRide.beachHead(centre), gate = WyrmLastRide.gate(centre);
+        helper.assertTrue(head.z > centre.z + CrucibleWyrmEntity.LAP && gate.z < centre.z - CrucibleWyrmEntity.LAP,
+                "the beach is not south of the lap and the gate north of it");
+        helper.assertTrue(WyrmBasin.onStrand(centre, centre.add(0.0, 0.0, WyrmLastRide.BEACH_Z + 2.0)),
+                "it does not beach along the Strand's seaward edge");
+        int ticks = WyrmLastRide.rideTicks(centre);
+        helper.assertTrue(ticks >= 200 && ticks <= 240, "the last ride lasts " + ticks + " ticks, not the plan's 200 or so");
+        Vec3 way = gate.subtract(head).normalize();
+        java.util.Set<Long> shelf = new java.util.HashSet<>();
+        for (int t = 0; t <= ticks; t++) {
+            Vec3 at = head.add(way.scale(Math.min(t * CrucibleWyrmEntity.SWIM, head.distanceTo(gate))));
+            for (Vec3 cell : WyrmLastRide.shelfBeside(at, way)) {
+                helper.assertTrue(Math.abs((cell.x - at.x) * way.z - (cell.z - at.z) * way.x) >= 1.9,
+                        "a shelf cell lies under the body");
+                shelf.add(net.minecraft.core.BlockPos.asLong((int) Math.floor(cell.x), 64, (int) Math.floor(cell.z)));
+            }
+        }
+        // unbroken: every block of the path has shelf beside it on each side
+        Vec3 side = new Vec3(-way.z, 0.0, way.x);
+        for (double d = 0.0; d <= head.distanceTo(gate); d += 1.0) {
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 on = head.add(way.scale(d)).add(side.scale(2.5 * s));
+                boolean near = false;
+                for (int dx = -1; dx <= 1 && !near; dx++) {
+                    for (int dz = -1; dz <= 1 && !near; dz++) {
+                        near = shelf.contains(net.minecraft.core.BlockPos.asLong((int) Math.floor(on.x) + dx, 64, (int) Math.floor(on.z) + dz));
+                    }
+                }
+                helper.assertTrue(near, "the shelf is broken " + d + " blocks along the run");
+            }
+        }
+        helper.assertTrue(WyrmRide.rollEvery(true) == 50 && WyrmRide.rollEvery(false) == WyrmRide.ROLL_EVERY,
+                "the last ride does not roll every 50 ticks");
+        helper.succeed();
+    }
+
+    /** #3453: Dissonant's tide, Hollow's watch of the Strand, and a Twin Breach's lanes timed to the body's runs. */
+    @GameTest(template = "empty", batch = "crucible_wyrm_modes")
+    public static void theTideTheWatchAndTheTwinLanes(GameTestHelper helper) {
+        helper.assertTrue(WyrmModes.tideRuns(true, 3, 0.25F) && !WyrmModes.tideRuns(true, 3, 0.26F)
+                && !WyrmModes.tideRuns(false, 3, 0.1F) && !WyrmModes.tideRuns(true, 2, 0.1F),
+                "the tide does not run in Dissonant's phase three from a quarter health");
+        WyrmBasin basin = WyrmBasin.standing(null);
+        Vec3 centre = new Vec3(0.5, 64.0, 0.5), edge = centre.add(0.0, 0.0, WyrmBasin.STRAND_FROM + 0.5);
+        helper.assertTrue(!basin.inShallows(centre, edge) && basin.onDryStrand(centre, edge), "the Strand's edge is shallows before the tide");
+        int rows = 0;
+        while (basin.tideIn()) rows++;
+        helper.assertTrue(rows == WyrmBasin.TIDE_MOST && basin.tide() == 6, "the tide took " + rows + " rows, not 6");
+        helper.assertTrue(basin.inShallows(centre, edge) && !basin.onDryStrand(centre, edge), "the tide left the edge dry");
+        Vec3 caught = basin.footing(centre, edge, 0L);
+        helper.assertTrue(!basin.inShallows(centre, caught), "the catch set a rider down in the shallows: " + caught);
+        int[] on = new int[WyrmModes.WATCH], all = new int[WyrmModes.WATCH];
+        java.util.Arrays.fill(all, 4);
+        java.util.Arrays.fill(on, 2);
+        helper.assertTrue(!WyrmModes.strandBound(on, all), "half the group's time on the Strand already beaches it");
+        on[0] = 3;
+        helper.assertTrue(WyrmModes.strandBound(on, all), "more than half the group's time on the Strand does not beach it");
+        helper.assertTrue(!WyrmModes.strandBound(new int[WyrmModes.WATCH], new int[WyrmModes.WATCH]), "an empty basin beaches it");
+        helper.assertTrue(WyrmAttacks.twinTell(1) - WyrmRig.BREACH_TELL == WyrmRig.BREACH_RUN
+                && WyrmAttacks.twinTell(2) - WyrmAttacks.twinTell(1) == WyrmRig.BREACH_RUN,
+                "a twin lane's tell does not end as the body's run before it does");
+        helper.succeed();
+    }
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -34,11 +35,15 @@ public final class TimeStop {
     /** Ticks of travel a hanging thing's trace shows, and how often it is drawn. */
     public static final int TRACE_TICKS = 20, TRACE_EVERY = 4;
 
-    /** One stop: whose, where, how wide, until when (game time), and the trace particle (null, none). */
+    /**
+     * One stop: whose, where, how wide, until when (game time), the trace particle (null, none), and the part of the
+     * sphere it holds (null, all of it: the Split Second stops one half of the dial).
+     */
     private record Zone(ResourceKey<Level> dimension, UUID owner, Vec3 centre, double radius, long until,
-            @Nullable ParticleOptions trace) {
+            @Nullable ParticleOptions trace, @Nullable Predicate<Vec3> where) {
         boolean holds(Entity e) {
-            return e.level().dimension() == dimension && e.position().distanceToSqr(centre) <= radius * radius;
+            return e.level().dimension() == dimension && e.position().distanceToSqr(centre) <= radius * radius
+                    && (where == null || where.test(e.position()));
         }
     }
 
@@ -50,8 +55,17 @@ public final class TimeStop {
     /** Stops time within {@code radius} of {@code centre} for {@code ticks}, until {@link #release} or the time runs out. */
     public static void stop(ServerLevel level, Entity owner, Vec3 centre, double radius, int ticks,
             @Nullable ParticleOptions trace) {
+        stop(level, owner, centre, radius, ticks, trace, null);
+    }
+
+    /**
+     * {@link #stop(ServerLevel, Entity, Vec3, double, int, ParticleOptions) Stops time} only where {@code where} holds
+     * inside the sphere (the Escapement's Split Second: one half of the dial). What flies into that part hangs there.
+     */
+    public static void stop(ServerLevel level, Entity owner, Vec3 centre, double radius, int ticks,
+            @Nullable ParticleOptions trace, @Nullable Predicate<Vec3> where) {
         ZONES.put(owner.getUUID(), new Zone(level.dimension(), owner.getUUID(), centre, radius,
-                level.getGameTime() + ticks, trace));
+                level.getGameTime() + ticks, trace, where));
     }
 
     /** Lets go of {@code owner}'s stop, if it has one. */

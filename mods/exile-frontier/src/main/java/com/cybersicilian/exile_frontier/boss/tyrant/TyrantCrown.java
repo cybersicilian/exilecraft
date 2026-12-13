@@ -29,11 +29,19 @@ final class TyrantCrown {
     static final int RINGS = 10, RING_EVERY = 40, LENGTH = RINGS * RING_EVERY, EVERY = 1200, RETRY = 900, TRIP_TELL = 30,
             GRAND_TICKS = 300;
     static final int[] TRIPS = {100, 200, 300};
+    /** Dissonant (#3453): four Trips, closer together. */
+    static final int[] TRIPS_DISSONANT = {80, 160, 240, 320};
+
+    /** When a charge's Trips come, by mode. */
+    static int[] trips(boolean dissonant) {
+        return dissonant ? TRIPS_DISSONANT : TRIPS;
+    }
     /** Against the Landfall's 25%: the Trip's 20%, the Discharge's 40%. */
     static final float TRIP = 0.8F, DISCHARGE = 1.6F;
     static final float GRAND_TAKES = 2.0F;
 
     private final ArcTyrantEntity tyrant;
+    private final TyrantSky sky = new TyrantSky();
     /** Ticks to the next charge (phase 3), ticks into the running one (-1, none), the stand a Trip points at and its
      *  tell, and ticks it still lies after a Grand Earthing. */
     private int in = EVERY, at = -1, tripStand = -1, tripTell, grand;
@@ -83,6 +91,8 @@ final class TyrantCrown {
         tyrant.act(Act.CROWN_CHARGE);
         tyrant.wheel().dead(true);
         tyrant.wheel().latching(level, true);
+        tyrant.setDark(true); // the sky goes black
+        TyrantRig.sound(level, top, TyrantRig.S_SKY, 6.0F, 1.0F);
         TyrantRig.sound(level, top, TyrantRig.S_CROWN_RING, 6.0F, 0.5F);
     }
 
@@ -92,10 +102,12 @@ final class TyrantCrown {
             return;
         }
         if (!active()) {
-            if (tyrant.phase() >= 3 && !tyrant.earthed() && !tyrant.riding() && !tyrant.windingUp() && --in <= 0) start(level);
+            if (tyrant.phase() >= 3 && !tyrant.fault().active() && !tyrant.earthed() && !tyrant.riding()
+                    && !tyrant.windingUp() && --in <= 0) start(level);
             return;
         }
         at++;
+        if (at % 10 == 1) sky.black(tyrant.players(ArcTyrantEntity.PRESENT));
         Vec3 c = tyrant.centre();
         if (at % RING_EVERY == 0) {
             int lit = rings(at);
@@ -113,6 +125,7 @@ final class TyrantCrown {
         trips(level, c);
         if (at < LENGTH) return;
         at = -1;
+        light(level);
         if (earths(tyrant.wheel().groundedCount())) grandEarthing(level, c);
         else discharge(level, c);
     }
@@ -124,15 +137,17 @@ final class TyrantCrown {
             level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), s.x, s.y + 1.5, s.z, 3, 0.6, 0.4, 0.6, 0.05);
             if (--tripTell > 0) return;
             if (wheel.grounded(tripStand)) {
+                int with = wheel.partner(tripStand); // a wired pair trips together
                 for (Player p : tyrant.players(ArcTyrantEntity.PRESENT)) {
                     if (wheel.onStand(c, tripStand, p)) tyrant.strike(p, Blow.TRIP, TRIP, s, 3.0);
+                    else if (with >= 0 && wheel.onStand(c, with, p)) tyrant.strike(p, Blow.TRIP, TRIP, TyrantWheel.stand(c, with), 3.0);
                 }
                 wheel.kick(level, tripStand);
             }
             tripStand = -1;
             return;
         }
-        for (int when : TRIPS) {
+        for (int when : trips(com.cybersicilian.exile_frontier.boss.Resonance.dissonant(level.getServer()))) {
             if (at != when) continue;
             List<Integer> latched = new ArrayList<>();
             for (int i = 0; i < TyrantWheel.SPIRES; i++) if (wheel.grounded(i)) latched.add(i);
@@ -192,8 +207,15 @@ final class TyrantCrown {
         tyrant.attacks().rideHome();
     }
 
+    /** The charge is over, either way: the sky comes back. */
+    private void light(ServerLevel level) {
+        tyrant.setDark(false);
+        sky.lift(level);
+    }
+
     /** The fight is over or reset: no charge runs. */
     void cancel(ServerLevel level) {
+        light(level);
         if (active() || grand > 0) {
             tyrant.wheel().latching(level, false);
             tyrant.wheel().dead(false);

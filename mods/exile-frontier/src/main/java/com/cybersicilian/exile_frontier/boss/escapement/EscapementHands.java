@@ -32,6 +32,8 @@ final class EscapementHands {
     /** Each hand's bearing, radians clockwise from 12 o'clock. */
     private double minute, hour;
     private boolean risen;
+    /** The Split Second: the hands stand at 12 and 6 for good, the curtain's foot. */
+    private boolean parted;
 
     EscapementHands(EscapementEntity clock) {
         this.clock = clock;
@@ -46,6 +48,18 @@ final class EscapementHands {
         risen = true;
         minute = 0.0;
         hour = 0.0;
+    }
+
+    /** Dissonant's Split Second: the minute hand swings to 12 and the hour hand to 6, and they stop there. */
+    void part() {
+        risen = true;
+        parted = true;
+        minute = 0.0;
+        hour = Math.PI;
+    }
+
+    boolean parted() {
+        return parted;
     }
 
     /** The hour wedge the hour hand points into. */
@@ -77,7 +91,7 @@ final class EscapementHands {
             if (clock.tickCount % 40 == 0) {
                 EscapementRig.sound(level, centre.add(GreatDial.along(minute).scale(MINUTE)), EscapementRig.S_HAND_SWEEP, 2.0F, 1.0F);
             }
-        } else if (clock.tickCount % 4 == 0) {
+        } else if (clock.tickCount % 4 == 0 && !parted) {
             arc(level, centre, minute, MINUTE, Math.PI * 2.0 / MINUTE_TURN * ARC_TICKS);
             arc(level, centre, hour, HOUR, Math.PI * 2.0 / HOUR_TURN * ARC_TICKS);
         }
@@ -125,12 +139,14 @@ final class EscapementHands {
 
     void save(CompoundTag tag) {
         tag.putBoolean("HandsRisen", risen);
+        tag.putBoolean("HandsParted", parted);
         tag.putDouble("MinuteHand", minute);
         tag.putDouble("HourHand", hour);
     }
 
     void load(CompoundTag tag) {
         risen = tag.getBoolean("HandsRisen");
+        parted = tag.getBoolean("HandsParted");
         minute = tag.getDouble("MinuteHand");
         hour = tag.getDouble("HourHand");
     }

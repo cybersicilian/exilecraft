@@ -401,9 +401,28 @@ on the built dial and on any floor it is called onto:
 - **Hollow's mark:** a ticking dial hangs over whoever banked the most, and the next lock's first piece is theirs.
 - **Sounds:** every event the fight plays is in `sounds.json` as a vanilla stand-in.
 
-Not built: Dissonant's Split Second, the placed-block rule at a lock's start, the Winding Key and its keyhole (it is
-still called ahead of the caller), and the Great Dial as a structure. Art owed: the hands' and the Winder's models,
-and the sounds.
+**Built, the leftovers (#3453, not compiled).**
+
+- **The Winding Key and its keyhole** (`WindingKeyItem`, `DialKeyholeBlock`, `EscapementRegistry`). The key is four
+  spring steel and two precision mechanisms at a mechanical crafter (the Governor's Arbor is not an item yet, so it is
+  not in the recipe). The keyhole is an unbreakable block at the centre of the Stillwork's hall floor
+  (`ReachHalls.buildStillworkHall`), where the hall's copper column stood. Hold use on it with the key for 100 ticks:
+  five ratchet clicks and one brass sweep of the dial, then the keyhole opens as its arbor (no collision), the clock
+  rises through it with that block as its centre, and the key is used up. The keyhole closes again once no clock is
+  within 64 blocks. `/exile boss escapement` still calls it ahead of the caller.
+- **The placed-block rule** (`EscapementPlaced`): a block a player places on the dial while the clock stands is noted
+  (512 at most), and every noted block breaks and drops at the start of the next lock.
+- **Dissonant's Split Second** (`EscapementSplit`), at 12%, mounted, after the striking hour: the hands part to 12 and
+  6 and hold there (no arcs), a 40-tick tell, then the east half of the dial is stopped (`TimeStop` over a half
+  disc) while the west runs, and they swap every 120 ticks with a 40-tick hang between. Tooth rain goes on, laid
+  every 5 ticks; a drop counts down only while its half runs, so the stopped half's rain hangs. A player in the
+  stopped half is not struck by the clock's own blows, and no lock starts while it runs.
+- **Choreography** (`tools/textures/boss_drafts/escapement_moves.py`, re-baked): the walk's swinging leg leads, so its
+  foot no longer reaches the floor early and reads as a skate; the standing clips pin both feet in the
+  self-collision pass (`bosses.py` `PINS`), so an arm or the case is turned clear and never a leg.
+
+Not built: the Great Dial as a structure, and Dissonant's modifier drop (Lockspring). Art owed: the keyhole's and the
+key's own sheets (both are vanilla stand-ins), the hands' and the Winder's models, and the sounds.
 
 ## Open questions
 

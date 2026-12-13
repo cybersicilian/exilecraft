@@ -26,11 +26,17 @@ import net.minecraft.world.phys.Vec3;
  *   <li><b>The catch.</b> Anyone still aboard when it goes under, or standing through a roll, is flicked up onto the
  *   nearest footing ({@link WyrmBasin#footing}: never the glass, never a ringing deck) for 10%, with the grace
  *   window. A ride with nobody left aboard ends at once.</li>
+ *   <li><b>The last ride</b> (#3453, {@link WyrmLastRide}): opened by {@link #openLast}. It lies still for the whole
+ *   window so everyone can board, then the ride runs the time its swim to the sea gate takes; it rolls every
+ *   {@link #LAST_ROLL} ticks (in Dissonant in pairs, the second tell {@link #PAIR_GAP} ticks after the first), no
+ *   crabs board, and when the ride runs out it is the gate's ram that follows, not a dive.</li>
  * </ul>
  */
 final class WyrmRide {
     static final int WINDOW = 40, RIDE_1 = 160, RIDE_2 = 120, RIDE_3 = 100, RIDE_COIL = 200, ROLL_EVERY = 80,
             ROLL_TELL = 20, MAX_WAIT = 80, UNDER_AFTER = 40;
+    /** The last ride: ticks between rolls, and between a Dissonant pair's two tells. */
+    static final int LAST_ROLL = 50, PAIR_GAP = 10;
     static final double REACH = 2.2, HOLD = 2.8, ALONGSIDE = 7.0;
     /** The catch against the Breach's 30%: 10%. */
     static final float CATCH = 0.33F;
@@ -41,6 +47,9 @@ final class WyrmRide {
      *  dive's tell and sinking, and ticks swum past the crest looking for footing. */
     private int window, left, total, rollIn, rollTell, diveTell, sinking, waited;
     private boolean fromCoil;
+    /** The last ride: its length; and a paired roll's second tell, ticks until it starts and ticks of it left. */
+    private boolean last;
+    private int lastTicks, pairIn, pairTell;
 
     WyrmRide(CrucibleWyrmEntity wyrm) {
         this.wyrm = wyrm;
@@ -113,6 +122,23 @@ final class WyrmRide {
         wyrm.syncRide();
     }
 
+    /** The last ride's window: every lug lit for {@code ticks}; the ride that follows lasts {@code rideTicks}. */
+    void openLast(ServerLevel level, int ticks, int rideTicks) {
+        last = true;
+        lastTicks = rideTicks;
+        open(level, ticks, false);
+    }
+
+    /** This ride is the last ride (to the sea gate). */
+    boolean last() {
+        return last;
+    }
+
+    /** How often it rolls on this ride. */
+    static int rollEvery(boolean last) {
+        return last ? LAST_ROLL : ROLL_EVERY;
+    }
+
     void tick(ServerLevel level) {
         if (window > 0) {
             window--;
@@ -138,6 +164,7 @@ final class WyrmRide {
             }
             return;
         }
+        if (last && window > 0) return; // it lies still until the lugs go out: everyone may board
         int was = crest(left, total);
         left--;
         if (crest(left, total) < was) wyrm.syncRide();
@@ -145,12 +172,26 @@ final class WyrmRide {
         if (rollTell > 0) {
             if (--rollTell == 0) roll(level);
         } else if (--rollIn <= 0 && left > ROLL_TELL + 30) {
-            rollIn = ROLL_EVERY;
+            rollIn = rollEvery(last);
             rollTell = ROLL_TELL;
             wyrm.act(Act.ROLL);
             WyrmRig.sound(level, wyrm.position(), WyrmRig.S_ROLL_TELL, 3.0F, 1.0F);
+            // Dissonant's last ride: rolls come in pairs, the same tell twice
+            if (last && com.cybersicilian.exile_frontier.boss.Resonance.dissonant(level.getServer())) pairIn = PAIR_GAP;
         }
+        if (pairIn > 0 && --pairIn == 0) {
+            pairTell = ROLL_TELL;
+            wyrm.act(Act.ROLL);
+            WyrmRig.sound(level, wyrm.position(), WyrmRig.S_ROLL_TELL, 3.0F, 1.15F);
+        } else if (pairTell > 0 && --pairTell == 0) {
+            roll(level);
+        }
+        if (riders.isEmpty()) return; // a roll threw the last rider: the ride is over (end() has run), no dive tell
         if (left > 0) return;
+        if (last) { // the gate: its ram, then the dive if the head still stands (WyrmLastRide)
+            wyrm.lastRide().atGate(level);
+            return;
+        }
         // The crest is out. The dive tell starts only alongside footing: it swims on to find some.
         Vec3 mid = wyrm.spine().at(CrucibleWyrmEntity.BODY / 2.0);
         if (wyrm.basin().alongside(wyrm.home(), mid, ALONGSIDE, level.getGameTime()) || ++waited >= MAX_WAIT) dive(level);
@@ -161,6 +202,8 @@ final class WyrmRide {
         if (diving()) return;
         diveTell = WyrmRig.DIVE_TELL_TICKS;
         rollTell = 0;
+        pairIn = 0;
+        pairTell = 0;
         wyrm.act(Act.DIVE_TELL);
         WyrmRig.sound(level, wyrm.position(), WyrmRig.S_DIVE_TELL, 4.0F, 1.0F);
     }
@@ -187,6 +230,9 @@ final class WyrmRide {
         diveTell = 0;
         sinking = 0;
         waited = 0;
+        last = false;
+        pairIn = 0;
+        pairTell = 0;
         wyrm.syncRide();
     }
 
@@ -196,10 +242,10 @@ final class WyrmRide {
             if (riders.contains(p.getUUID()) || wyrm.director().inGrace(p.getUUID(), level.getGameTime())) continue;
             if (wyrm.offSpine(p.position()) > REACH || p.getY() < wyrm.getY() - 1.0) continue;
             if (riders.isEmpty()) {
-                total = left = length(wyrm.phase(), fromCoil);
-                rollIn = ROLL_EVERY / 2;
+                total = left = last ? lastTicks : length(wyrm.phase(), fromCoil);
+                rollIn = last ? LAST_ROLL : ROLL_EVERY / 2;
                 waited = 0;
-                wyrm.crabs().afterBoarding(level);
+                if (!last) wyrm.crabs().afterBoarding(level); // nothing else attacks on the last ride
             }
             riders.add(p.getUUID());
             wyrm.syncRide();
@@ -218,7 +264,7 @@ final class WyrmRide {
     }
 
     /** It rolls: crouching riders hold on, anyone standing is shrugged off. */
-    private void roll(ServerLevel level) {
+    void roll(ServerLevel level) {
         for (Player p : riders(level)) {
             if (!p.isCrouching()) shrug(level, p);
         }

@@ -28,6 +28,14 @@ import org.jetbrains.annotations.Nullable;
  *   of set glass that holds {@link #RAFT_TICKS} ticks. At phase three every raft drifts ashore and stands up on the
  *   Strand as a slab, cover from the Kiln Breath.</li>
  *   <li><b>The Strand</b>: the south crescent from radius {@link #STRAND_FROM} out, never sunk.</li>
+ *   <li><b>Catwalks</b> (#3453): the ring path between the decks, one plank wide at deck height: Strand to west deck,
+ *   west to north-west, north-west to north-east, north-east to east, east to Strand ({@link #catwalk}). They run
+ *   round the basin at the decks' radius, outside the Wyrm's lap, and go down with the first ring of either deck
+ *   they hang from.</li>
+ *   <li><b>The tide</b> (Dissonant, #3453): the Strand's seaward edge goes to shallow glass a row at a time
+ *   ({@link #tide}); the Strand and its footing start that much further out.</li>
+ *   <li><b>Shelves</b> (the last ride, #3453): dark glass set beside the Wyrm's path to the sea gate ({@link #shelf}),
+ *   footing one step to the side of every bead.</li>
  *   <li><b>Footing</b> ({@link #footing}): where the catch sets a shrugged rider down: the nearest standing deck whose
  *   bell is not ringing, raft, or stretch of the Strand. Never the glass.</li>
  * </ul>
@@ -41,12 +49,24 @@ final class WyrmBasin {
     private static final double[] BEARINGS = {270.0, 315.0, 45.0, 90.0};
     private static final long FOR_THE_FIGHT = Long.MAX_VALUE;
 
+    /** The catwalks' planks and the last ride's shelves (dark glass), as blocks. */
+    static final net.minecraft.world.level.block.Block CATWALK = Blocks.DARK_OAK_PLANKS, SHELF = Blocks.BLACK_STAINED_GLASS;
+    /** The five catwalk spans, and how many rows the tide may take of the Strand at most (12 deep to 6). */
+    static final int SPANS = 5, TIDE_MOST = 6;
+    /** Each span's two ends: a deck, or {@link #SHORE} for the Strand. */
+    static final int SHORE = -1;
+    private static final int[][] SPAN_ENDS = {{SHORE, WEST}, {WEST, NORTH_WEST}, {NORTH_WEST, NORTH_EAST},
+            {NORTH_EAST, EAST}, {EAST, SHORE}};
+    /** Where a span leaves the decks' ring for the Strand's edge: 35 degrees round from its deck. */
+    private static final double SHORE_TURN = 35.0;
+
     /** A raft of set glass: its middle, and the game time it goes. */
     private record Raft(BlockPos at, long until) {}
 
     private final FightBlocks.Laid laid = new FightBlocks.Laid((level, pos, early) -> {
         BlockState now = level.getBlockState(pos);
-        if (now.is(Blocks.SMOOTH_BASALT) || now.is(Blocks.POLISHED_BASALT) || now.is(Blocks.BROWN_STAINED_GLASS)) {
+        if (now.is(Blocks.SMOOTH_BASALT) || now.is(Blocks.POLISHED_BASALT) || now.is(Blocks.BROWN_STAINED_GLASS)
+                || now.is(CATWALK) || now.is(SHELF)) {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         }
     });
@@ -55,6 +75,10 @@ final class WyrmBasin {
     private final int[] bell = {-1, -1, -1, -1}, awash = new int[DECKS];
     private boolean raised;
     private int boiling;
+    /** Rows of the Strand's seaward edge the tide has taken (Dissonant). */
+    private int tide;
+    /** The last ride's shelves: a spot on each every couple of blocks, for the catch. */
+    private final List<BlockPos> shelves = new ArrayList<>();
 
     // ---- geometry ----
 
@@ -88,7 +112,60 @@ final class WyrmBasin {
         return centre.add(Math.sin(off) * STRAND_AT, 0.0, Math.cos(off) * STRAND_AT);
     }
 
+    /**
+     * Catwalk {@code span}'s cells, at the decks' floor height: round the basin at the decks' radius from one deck's
+     * bearing to the next, and for the two that reach the Strand, swinging out to its edge. Cells under a deck are
+     * left out (the deck is the path there).
+     */
+    static List<BlockPos> catwalk(Vec3 centre, int span) {
+        int a = SPAN_ENDS[span][0], b = SPAN_ENDS[span][1];
+        double from = a == SHORE ? BEARINGS[b] - SHORE_TURN : BEARINGS[a];
+        double to = b == SHORE ? BEARINGS[a] + SHORE_TURN : BEARINGS[b];
+        if (to < from) to += 360.0;
+        int y = Mth.floor(centre.y);
+        java.util.LinkedHashSet<BlockPos> cells = new java.util.LinkedHashSet<>();
+        int steps = (int) Math.ceil((to - from) * Math.PI / 180.0 * (STRAND_FROM + 1.0) * 2.0);
+        for (int k = 0; k <= steps; k++) {
+            double u = k / (double) steps, bearing = from + (to - from) * u;
+            double shore = a == SHORE ? 1.0 - u : b == SHORE ? u : 0.0; // how far along toward the Strand's edge
+            double r = DECK_R + (STRAND_FROM + 1.0 - DECK_R) * shore;
+            Vec3 at = centre.add(along(bearing).scale(r));
+            boolean onDeck = false;
+            for (int i = 0; i < DECKS; i++) onDeck |= ringOf(centre, i, at) >= 0;
+            if (!onDeck) cells.add(new BlockPos(Mth.floor(at.x), y, Mth.floor(at.z)));
+        }
+        return new ArrayList<>(cells);
+    }
+
+    /** Whether catwalk {@code span} hangs from deck {@code deck}. */
+    static boolean hangsFrom(int span, int deck) {
+        return SPAN_ENDS[span][0] == deck || SPAN_ENDS[span][1] == deck;
+    }
+
     // ---- state ----
+
+    /** Rows of the Strand the tide has taken. */
+    int tide() {
+        return tide;
+    }
+
+    /** The tide takes another row of the Strand's seaward edge; false once it has taken {@link #TIDE_MOST}. */
+    boolean tideIn() {
+        if (tide >= TIDE_MOST) return false;
+        tide++;
+        return true;
+    }
+
+    /** Whether {@code at} stands in the rows the tide has taken: shallow glass now. */
+    boolean inShallows(Vec3 centre, Vec3 at) {
+        double r = Math.hypot(at.x - centre.x, at.z - centre.z);
+        return tide > 0 && onStrand(centre, at) && r < STRAND_FROM + tide;
+    }
+
+    /** Whether {@code at} is on what is left of the Strand. */
+    boolean onDryStrand(Vec3 centre, Vec3 at) {
+        return onStrand(centre, at) && !inShallows(centre, at);
+    }
 
     boolean raised() {
         return raised;
@@ -135,7 +212,18 @@ final class WyrmBasin {
      */
     Vec3 footing(Vec3 centre, Vec3 from, long now) {
         Vec3 best = strand(centre, from);
+        if (tide > 0) { // the Strand starts further out
+            Vec3 out = best.subtract(centre).multiply(1.0, 0.0, 1.0).normalize();
+            best = best.add(out.scale(tide));
+        }
         double bestD = horizontal(best, from);
+        for (BlockPos shelf : shelves) {
+            Vec3 on = Vec3.atBottomCenterOf(shelf.above());
+            if (horizontal(on, from) < bestD) {
+                bestD = horizontal(on, from);
+                best = on;
+            }
+        }
         for (int i = 0; i < DECKS; i++) {
             if (!sound(i)) continue;
             Vec3 mid = deck(centre, i), off = from.subtract(mid).multiply(1.0, 0.0, 1.0);
@@ -183,6 +271,66 @@ final class WyrmBasin {
                 }
             }
         }
+        hang(level, centre);
+    }
+
+    /** The catwalks, hung between the decks that still stand sound. */
+    private void hang(ServerLevel level, Vec3 centre) {
+        for (int span = 0; span < SPANS; span++) {
+            boolean sound = true;
+            for (int end : SPAN_ENDS[span]) sound &= end == SHORE || sound(end);
+            if (!sound) continue;
+            for (BlockPos cell : catwalk(centre, span)) put(level, cell, CATWALK.defaultBlockState(), FOR_THE_FIGHT);
+        }
+    }
+
+    /** Deck {@code deck} is going under: the catwalks hung from it go down with it. */
+    private void drop(ServerLevel level, Vec3 centre, int deck) {
+        for (int span = 0; span < SPANS; span++) {
+            if (!hangsFrom(span, deck)) continue;
+            for (BlockPos cell : catwalk(centre, span)) laid.undo(level, cell);
+        }
+        WyrmRig.sound(level, deck(centre, deck), WyrmRig.S_CHAIN_SNAP, 4.0F, 0.8F);
+    }
+
+    /**
+     * The last ride: dark glass sets at {@code at}, a shelf beside the Wyrm's path, until {@code until}. Every other
+     * cell laid is kept as a spot the catch may set a rider down on.
+     */
+    void shelf(ServerLevel level, Vec3 centre, Vec3 at, long until) {
+        BlockPos pos = new BlockPos(Mth.floor(at.x), Mth.floor(centre.y), Mth.floor(at.z));
+        if (laid.has(pos)) return;
+        put(level, pos, SHELF.defaultBlockState(), until);
+        if (!laid.has(pos)) return;
+        shelfAll.add(pos);
+        if (Math.floorMod(pos.getX() + pos.getZ(), 2) == 0) shelves.add(pos);
+    }
+
+    /** The last ride failed: every shelf crumbles at {@code until} (the walk home). */
+    void shelvesUntil(long until) {
+        for (BlockPos pos : shelfAll) laid.lay(pos, until);
+        crumble = until;
+    }
+
+    /** Game time the shelves go (0, none set to go). */
+    private long crumble;
+
+    /** Every cell of every shelf. */
+    private final java.util.LinkedHashSet<BlockPos> shelfAll = new java.util.LinkedHashSet<>();
+
+    int shelfCells() {
+        return shelfAll.size();
+    }
+
+    /** The Wyrm has set: its shelves are the monument's now, not the fight's to take up. Returns their cells. */
+    List<BlockPos> keepShelves(ServerLevel level) {
+        List<BlockPos> cells = new ArrayList<>(shelfAll);
+        cells.removeIf(pos -> !level.getBlockState(pos).is(SHELF));
+        for (BlockPos pos : cells) laid.forget(pos);
+        shelves.clear();
+        shelfAll.clear();
+        crumble = 0L;
+        return cells;
     }
 
     private void put(ServerLevel level, BlockPos pos, BlockState state, long until) {
@@ -234,6 +382,11 @@ final class WyrmBasin {
         laid.tick(level);
         long now = level.getGameTime();
         rafts.removeIf(r -> r.until() <= now);
+        if (crumble > 0L && now >= crumble) { // the shelves of a failed last ride have gone
+            shelves.clear();
+            shelfAll.clear();
+            crumble = 0L;
+        }
         if (!raised) return;
         if (phase == 2) {
             boiling++;
@@ -269,6 +422,7 @@ final class WyrmBasin {
 
     /** The glass takes deck {@code i}'s outermost ring left, and its forge with the last. */
     private void take(ServerLevel level, Vec3 centre, int deck) {
+        if (awash[deck] == 0) drop(level, centre, deck); // its catwalks go down with its first ring
         int ring = HALF - awash[deck]; // the ring's distance from the middle, in cells
         BlockPos mid = BlockPos.containing(deck(centre, deck)).below();
         for (int dx = -ring; dx <= ring; dx++) {
@@ -287,6 +441,10 @@ final class WyrmBasin {
     void clear(ServerLevel level) {
         laid.undoAll(level);
         rafts.clear();
+        shelves.clear();
+        shelfAll.clear();
+        crumble = 0L;
+        tide = 0;
         raised = false;
         boiling = 0;
         for (int i = 0; i < DECKS; i++) {
@@ -306,6 +464,9 @@ final class WyrmBasin {
             at[i] = rafts.get(i).at().asLong();
             until[i] = rafts.get(i).until();
         }
+        tag.putInt("BasinTide", tide);
+        tag.putLong("BasinCrumble", crumble);
+        tag.putLongArray("BasinShelves", shelfAll.stream().mapToLong(BlockPos::asLong).toArray());
         tag.putLongArray("BasinRafts", at);
         tag.putLongArray("BasinRaftsUntil", until);
     }
@@ -316,6 +477,15 @@ final class WyrmBasin {
         boiling = tag.getInt("BasinBoiling");
         copy(tag.getIntArray("BasinBells"), bell);
         copy(tag.getIntArray("BasinAwash"), awash);
+        tide = Mth.clamp(tag.getInt("BasinTide"), 0, TIDE_MOST);
+        crumble = tag.getLong("BasinCrumble");
+        shelves.clear();
+        shelfAll.clear();
+        for (long cell : tag.getLongArray("BasinShelves")) {
+            BlockPos pos = BlockPos.of(cell);
+            shelfAll.add(pos);
+            if (Math.floorMod(pos.getX() + pos.getZ(), 2) == 0) shelves.add(pos);
+        }
         rafts.clear();
         long[] at = tag.getLongArray("BasinRafts"), until = tag.getLongArray("BasinRaftsUntil");
         for (int i = 0; i < Math.min(at.length, until.length); i++) rafts.add(new Raft(BlockPos.of(at[i]), until[i]));

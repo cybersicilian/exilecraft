@@ -15403,3 +15403,53 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   now key to the entities' own (`remembered_fall`, `broken_chord`, `first_voice`).
 - **A set Echo is one large fixed star,** drawn by the mod in the Dark Realm and in the overworld's night; shader
   packs do not draw it yet.
+
+## Boss leftovers: the Escapement, the Crucible Wyrm and the Arc Tyrant (#3453, 2026-12-13; agent defaults, Ian may overrule)
+
+All of it is landed unbuilt (not compiled, not seen in play).
+
+**The Escapement.**
+
+- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+  Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
+  clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
+- **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
+  precision mechanisms at a mechanical crafter. Add the Arbor when the Governor drops one.
+- **Placed blocks: 512 noted at most**, each broken with its drops at the next lock's start. Past the cap a block is
+  not noted and stays.
+- **The Split Second's rain**: a drop counts down only while its half of the dial runs. The plan says the rain goes
+  on in both halves; this is how a stopped half's rain hangs without a second rule.
+- **Choreography**: the standing clips pin both feet in the self-collision pass. Where an arm cannot clear the case
+  alone the overlap stays and `boss_checks.py` reports it; a planted foot that slides reads worse than a brushed case.
+
+**The Crucible Wyrm.**
+
+- **The last ride is this basin's size**: about 216 ticks from the Strand to the gate, against the plan's 300.
+- **The monument is kept by the level** (`WyrmMonument`), not the Wyrm, and is tinted glass with the shelves' black
+  glass, crumbling over 6,000 ticks at eight cells a tick.
+- **Cullet and the shallows reuse the glob's and the slop's damage types**, so there is no new death message.
+- **Hollow's beaching** comes up under the watched player on the Strand's first rows, not past them.
+- **Catwalks and shelves are vanilla blocks** (dark oak planks, black stained glass) until they have their own.
+
+**The Arc Tyrant.**
+
+- **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
+  half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
+- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+  that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
+- **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
+  Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
+  wheel goes up, so it must be laid before the call.
+- **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
+- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+  grounding against the Strikefields' sky strikes.
+- **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
+  health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
+  strong group skip the verb.
+- **Hollow's lineman is the player nearest the breaker as it is thrown** (within 6 blocks). A wired partner's
+  thrower is the same player.
+
+**Ruled out of #3453**: the three Dissonant-only Tinkers modifiers (Lockspring, the Gaff, Return Stroke) are drops,
+not fight pieces, and belong with the boss materials outside Frontier (#3455's kind of work). The Great Dial, the
+Starfire lure and the Master Switch are summons that wait on their structures; the Tyrant's placed-block rule was
+never in a slice. None of them is in the issue's lines.

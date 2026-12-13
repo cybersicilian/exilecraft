@@ -422,9 +422,39 @@ Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs be
 - GameTests: `ArcTyrantGameTest` (the stands' places against the chords and spokes, the spoke pairs, the wedges, the
   leader by phase, where a forked stroke lands, the crown's rings and its end).
 
-Still to come: wiring stands in pairs with Fulgurium wire, the pools, causeways and parapet (the Spire Forest's own
-build), the black sky of the Crown Charge, the Grounding band, Dissonant's Ground Fault and Hollow, the breaker's own
-block and model, and the real sounds.
+**Built, the leftovers (#3453, not compiled).**
+
+- **Pools, causeways and parapet** (`TyrantWheel`), laid with the wheel and taken up with it. Every radius is the
+  plan's against this wheel's ring of 12 (the plan's is 24): each wedge's floor from radius 4.5 to 10.5 is dug one
+  deep and flooded, but for the spokes' busbars, a dry causeway one wide from the centre plate to each stand, and
+  three 2 × 2 islands a wedge; a copper parapet 3 high rings it at radius 15. A cell is dug only where the floor is a
+  plain whole block and the pool about it holds its water, and the floor is put back as it was when the fight ends.
+  Nothing the wheel laid can be dug out by a player while it stands (`TyrantGuard`).
+- **Wiring in pairs** (`FulguriumWireBlock`, `exile_frontier:fulgurium_wire`, three Fulgurium ingots for twelve): a
+  run laid on the floor before the call from beside one stand to beside another links the two when the wheel goes up.
+  A stand has one terminal, so stands pair at most. A linked pair throws, springs back and trips as one. A Busbar Lash
+  lane or a Landfall across the run sparks it 20 ticks and burns it through at the cells it crossed. The plan's
+  placed-block rule is not built for this fight, so there is nothing for the wire to be exempt from yet.
+- **The black sky** (`TyrantSky`, `client/TyrantSkyClient`): through a Crown Charge the players in the fight are sent
+  a full storm of their own and the fog fades to black; both come back when the charge ends.
+- **The Grounding band** (`exile_tinkers:grounding_band`, an armour modifier: two Fulgurium ingots and a chain, one
+  upgrade slot). It answers Exile Core's `Grounding`: Live Water does half, Charged Air never charges the wearer (no
+  link to them or through them), and a Strikefields sky strike fizzles. Its icon is the lead lining's until it has
+  its own.
+- **Dissonant**: phase 3 forks to three spires; the Crown Charge trips at 80, 160, 240 and 320; at 12% the **Ground
+  Fault** (`TyrantFault`): it comes down the throne and runs a spoke at 0.5 blocks a tick, the spoke glowing 25 ticks
+  first, out to the spire's foot. Grounded as it arrives, it lies earthed 100 ticks; live, Landfall, and it runs
+  back. It cannot be hurt while it runs, keeps its last point of health while earthed, and the third earthing
+  finishes it (the kill is the lineman's). Touching the arc as it runs is a live spoke's 20%.
+- **Hollow**: the player nearest a breaker as it is thrown is its lineman; when that breaker earths the Tyrant they
+  are hunted for 400 ticks over the damage rule. The parapet is sealed: arcs run its top, and coming within 1.2 blocks
+  of it takes 20% and throws you back in.
+- Sounds: the new events have vanilla stand-ins. GameTests: the pools against every spoke, causeway, stand and
+  island; wire pairing; the modes' forks, Trips, Ground Fault and hunted lineman.
+
+Not built: Dissonant's modifier drop (Return Stroke), the Master Switch (it is still called by command), and the
+placed-block rule. Art owed: the wire's and the breaker's own blocks and models, the Grounding band's icon, and the
+real sounds.
 
 ## Open questions
 

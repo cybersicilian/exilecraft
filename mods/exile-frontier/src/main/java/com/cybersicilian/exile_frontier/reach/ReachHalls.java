@@ -68,8 +68,9 @@ public final class ReachHalls {
                 level.setBlock(center.offset(dx, 0, dz), ReachRegistry.TENSIUM_ORE.get().defaultBlockState(), flags);
             }
         }
-        level.setBlock(center.offset(0, 1, 0), Blocks.CHISELED_COPPER.defaultBlockState(), flags);
-        level.setBlock(center.offset(0, 2, 0), Blocks.GOLD_BLOCK.defaultBlockState(), flags);
+        // The arbor's keyhole: the Winding Key is wound in it and the Escapement climbs out where it stands (#3453).
+        level.setBlock(center.offset(0, 1, 0),
+                com.cybersicilian.exile_frontier.boss.escapement.EscapementRegistry.DIAL_KEYHOLE.get().defaultBlockState(), flags);
 
         // Eight pendulum pillars around the perimeter
         int[][] pillars = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};
