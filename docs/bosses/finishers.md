@@ -92,7 +92,7 @@ with their fight, from this table.
 
 | Boss | Finisher | What happens | What frees them |
 | --- | --- | --- | --- |
-| 24 Vohr Ym Terat | **Curtain Call** | She lifts the player on her golden spike and reaps along her shadow, over them. | Her verb: move the light and throw her shadow off them; the reap takes nobody and she staggers. |
+| 24 Vohr Ym Terat (**built**) | **Curtain Call** | She draws her golden spike up out of her shadow, lifts the player on it and reaps along her shadow, over them. She reaches only for someone her shadow lies over, and never once the spike or her throwing hand is broken or in the Dissonant encore. Death: "took their curtain call with" | Her verb: move the light. Once her shadow lies off the held player for 5 ticks the reap takes nobody, she lets go and hangs Unpaid. Snapping the spike frees too. |
 | 27 Anu | **Weighed** | He sets a spent player in his heavy pan and the beam brings it down on them, grinding them into the hall floor. Death: "was weighed by" | His verb: tip the scale; a blow to the feather side swings the beam up and the pan off them. |
 | 28 The Dread Lich | **Entomb** | He points the staff and the nearest open lid drags a spent player under and shuts. Death: "was entombed by" | His verb: shut a *different* lid; the held player is thrown out of the grave. |
 | 29 The Dread Queen | **Knighted** | She holds a spent player in the air on her sword as the court bows, then lets them fall on the dais. Death: "was knighted by" | Her verb: unseat any rider and the held player is dropped. |

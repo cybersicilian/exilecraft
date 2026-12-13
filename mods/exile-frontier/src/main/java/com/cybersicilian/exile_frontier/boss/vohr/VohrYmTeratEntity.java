@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.vohr;
 
+import com.cybersicilian.exile_frontier.boss.BossFinisher;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
@@ -13,6 +14,7 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -54,6 +56,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * walks, so a reap that takes someone leaves its lane on the floor as a hazard ({@link VohrAttacks}). In Hollow she
  * <b>learns your light</b>: after her first Unpaid, at the start of every reap's tell she snuffs the key light if it
  * stands placed ({@link VohrShadow#snuffKey}), so the group needs a second light ready, or carries one.
+ *
+ * <p>Her finisher is the <b>Curtain Call</b> ({@link VohrFinisher}): a spent player her shadow lies over is lifted on
+ * the spike and reaped along it; moving the light so her shadow falls off them lets them go ({@link #curtain}).
  *
  * <p>Until the Masque Stage at the Vigil's shore is built she is called by Charon's Obol at night
  * ({@link CharonsObolItem}), her egg or {@code /summon}, and plays wherever she stands.
@@ -103,6 +108,8 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     private int unpaid;
     /** She has hung Unpaid once: in Hollow she has learned the group's light. */
     private boolean learned;
+    /** Curtain Call: ticks her shadow has lain off the player she holds on the spike. */
+    private int shadowOff;
     /** A long step in the air: where from and to, how many ticks it takes, and how far through. */
     private @Nullable Vec3 strideFrom, strideTo;
     private int strideTicks, strideAt;
@@ -230,6 +237,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level) || revealing()) return;
         shadow.tick(level);
         if (unpaid > 0) unpaid--;
+        curtain(level);
         if (strideFrom != null && strideTo != null) {
             Vec3 at = strideFrom.lerp(strideTo, Math.min(1.0, ++strideAt / (double) strideTicks));
             setPos(at.x, at.y, at.z);
@@ -254,6 +262,52 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
             getLookControl().setLookAt(target, 30.0F, 30.0F);
         }
         attacks.tick(level);
+    }
+
+    /** The Curtain Call needs the spike she lifts them on, and a player her shadow lies over to reap along it. */
+    @Override
+    protected boolean canFinish() {
+        if (unpaid > 0 || strideFrom != null || !VohrBody.canPierce(this)
+                || !(level() instanceof ServerLevel level)) return false;
+        VohrShadow.Lane lane = shadow.lanes(level, 1, getTarget()).get(0);
+        double reach = VohrFinisher.RING + VohrFinisher.RING_FORWARD;
+        return !level.getPlayers(p -> p.isAlive() && !p.isSpectator() && p.distanceToSqr(this) <= reach * reach
+                && lane.contains(p.position())).isEmpty();
+    }
+
+    /**
+     * The Curtain Call's way out, her verb: while she holds a player on the spike, her shadow must lie over them for
+     * the reap to take them. Once the light is moved and it lies off them {@link VohrFinisher#OFF} ticks running, she
+     * lets go; the reap has taken no one, so she hangs Unpaid.
+     */
+    private void curtain(ServerLevel level) {
+        if (!finisher().busy()) {
+            shadowOff = 0;
+            return;
+        }
+        ServerPlayer held = null;
+        for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) <= 64.0 && BossFinisher.pinned(p))) held = p;
+        if (held == null) {
+            shadowOff = 0;
+            return;
+        }
+        Vec3 under = new Vec3(held.getX(), getY(), held.getZ());
+        if (shadow.lanes(level, 1, held).get(0).contains(under)) {
+            shadowOff = 0;
+        } else if (++shadowOff >= VohrFinisher.OFF) {
+            shadowOff = 0;
+            finisher().free();
+            unpaidFrom(level);
+        }
+    }
+
+    /** A Curtain Call thrown off: the hang's count and its half-again, under the finisher's own stagger and clip. */
+    private void unpaidFrom(ServerLevel level) {
+        attacks.cut();
+        learned = true;
+        unpaid = UNPAID_TICKS;
+        windup(UNPAID_TICKS, null, () -> {});
+        BossSound.play(level, position(), "entity.vohr_ym_terat.unpaid", 2.5F, 0.6F);
     }
 
     /** Lights out, at half health: the second act begins in the dark. */
@@ -308,7 +362,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         attacks.clear();
         if (level() instanceof ServerLevel server) {
             FoundryData.get(server.getServer()).setFlag(FLAG);
-            Resonance.bossFell(server.getServer());
+            Resonance.bossFell(server.getServer(), FLAG); // and her first Dissonant kill, for Encore's crystal
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.vohr_ym_terat.defeated"), false);
         }
@@ -322,6 +376,8 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void handleEntityEvent(byte id) {
+        if (id == BossFinisher.SEIZE) pierceAt = tickCount; // Curtain Call: the spike is drawn, as in Pierce
+        if (id == BossFinisher.BREAK) unpaidAt = tickCount; // thrown off, she hangs as after any empty reap
         if (!VohrBody.play(this, id)) super.handleEntityEvent(id);
     }
 

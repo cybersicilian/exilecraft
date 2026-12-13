@@ -27,6 +27,18 @@
     {
       "id": "exile_frontier:kaplan",
       "required": false
+    },
+    {
+      "id": "exile_frontier:vohr_ym_terat",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mossback_engine",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:thrummother",
+      "required": false
     }
   ]
 }

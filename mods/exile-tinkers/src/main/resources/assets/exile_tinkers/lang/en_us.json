@@ -1809,6 +1809,9 @@
   "modifier.exile_tinkers.brittle_cast": "Brittle Cast",
   "modifier.exile_tinkers.brittle_cast.flavor": "Quenched, it cracks",
   "modifier.exile_tinkers.brittle_cast.description": "A hit on a wet target makes it brittle for 3 seconds; the next hit on it deals 4 more.",
+  "modifier.exile_tinkers.encore": "Encore",
+  "modifier.exile_tinkers.encore.flavor": "Your shadow takes the bow",
+  "modifier.exile_tinkers.encore.description": "A blow that would kill you is taken by your shadow instead, and leaves you standing on one heart. Once a minute.",
   "modifier.exile_tinkers.smother": "Smother",
   "modifier.exile_tinkers.smother.flavor": "Fire into force",
   "modifier.exile_tinkers.smother.description": "A hit on a burning target puts the fire out and deals 1.5 more for each second it had left (up to 10).",
@@ -2771,5 +2774,17 @@
   "exile_tinkers.gun_form.exile_tinkers.relic.fellshot": "Fellshot",
   "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.desc": "Keep cutting: steady fire bites deeper and goes through one; kicks harder",
   "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.name": "Fellshot %s",
-  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.flavour": "Cut what holds him."
+  "exile_tinkers.gun_form.exile_tinkers.relic.fellshot.flavour": "Cut what holds him.",
+  "exile_tinkers.gun_form.exile_tinkers.relic.footlight": "Footlight",
+  "exile_tinkers.gun_form.exile_tinkers.relic.footlight.desc": "Fired on the run it hits harder and holds true",
+  "exile_tinkers.gun_form.exile_tinkers.relic.footlight.name": "Footlight %s",
+  "exile_tinkers.gun_form.exile_tinkers.relic.footlight.flavour": "Move the light.",
+  "exile_tinkers.gun_form.exile_tinkers.relic.ploughshare": "Ploughshare",
+  "exile_tinkers.gun_form.exile_tinkers.relic.ploughshare.desc": "Braced, rounds plough through two and shove hard; slower to fire",
+  "exile_tinkers.gun_form.exile_tinkers.relic.ploughshare.name": "Ploughshare %s",
+  "exile_tinkers.gun_form.exile_tinkers.relic.ploughshare.flavour": "Lead it into the pier.",
+  "exile_tinkers.gun_form.exile_tinkers.relic.tally": "Tally",
+  "exile_tinkers.gun_form.exile_tinkers.relic.tally.desc": "The last round of each load hits far harder and shoves; quicker to reload",
+  "exile_tinkers.gun_form.exile_tinkers.relic.tally.name": "Tally %s",
+  "exile_tinkers.gun_form.exile_tinkers.relic.tally.flavour": "Count the buzzes."
 }

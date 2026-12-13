@@ -13911,3 +13911,19 @@ head in the off hand (`compat/drill/CarbideHeads`). Choices made in the build:
 - **Not built:** Dissonant fish biting on the night (world-and-events thin spot 8 names it; the pack has no such fish).
 - To overrule: the numbers are constants in Frontier `dissonance/SourMoon` and Core's `lunar/event_probability/sour_moon.json`;
   deleting the two overrides in `datapacks/exile-progression/.../lunar/event_probability/` brings the blood moon back.
+
+## Vohr Ym Terat: Curtain Call, Encore and Footlight (#2069, 2026-12-13; agent defaults, Ian may overrule)
+
+Built as the plan and docs/bosses/finishers.md name them, not compiled. Choices made in the build:
+
+- **Curtain Call needs her shadow over the player.** She reaches only for a spent player her shadow lies over, and
+  lets go once it has lain off the held player for 5 ticks (the light moved, placed or carried). Thrown off, she hangs
+  Unpaid as after any empty reap. Breaking the spike frees too. She has no finisher in the Dissonant encore or with the
+  spike or her throwing hand broken, since the spike is what lifts them.
+- **Encore is an armour upgrade** from its modifier crystal (first Dissonant kill, then one in five). It leaves the
+  wearer on one heart, once a minute. It takes a boss's finisher (finishers.md: a cancelled death still saves) but not
+  the void or `/kill`. One piece is enough.
+- **Relics for three bosses** (docs/gun-forms.md): Footlight (Vohr, a lock: on the run, x1.4 damage and a tighter
+  spread), Ploughshare (the Mossback Engine, a barrel: braced, through two and a shove; slower to fire) and Tally (the
+  Thrummother, a stock: the last round of a load x2.2 and a shove; quicker reload). First-draft numbers.
+- To overrule: the rows in `gen_gun_forms.RELICS`, `VohrFinisher.OFF`, `Encore.COOLDOWN` and `Encore.LEFT`.
