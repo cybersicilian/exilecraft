@@ -63,6 +63,30 @@ class IrrigationTest {
     }
 
     @Test
+    void anOllaSipsAndADryOneLeavesTheRestToBeFound() {
+        assertEquals(10, Irrigation.ollaDraw(25), "an olla draws 40% of a stage");
+        assertEquals(15, Irrigation.ollaDraw(38), "and of a hot stage");
+        assertEquals(1, Irrigation.ollaDraw(1), "never nothing while the stage draws");
+        assertEquals(0, Irrigation.ollaDraw(0));
+        assertEquals(new Irrigation.Paid(10, 0), Irrigation.payFromWaterer(25, 10, 600), "a full olla pays the stage");
+        assertEquals(new Irrigation.Paid(5, 13), Irrigation.payFromWaterer(25, 10, 5), "half its share leaves half the draw");
+        assertEquals(new Irrigation.Paid(0, 25), Irrigation.payFromWaterer(25, 10, 0), "an empty olla pays nothing");
+        assertEquals(new Irrigation.Paid(25, 0), Irrigation.payFromWaterer(25, 25, 1000), "a drip line pays the whole draw");
+    }
+
+    @Test
+    void fertigationSpreadsOneAmendmentOverSixteenStages() {
+        SoilNutrients hand = new SoilNutrients(0.32, 0.16, 0.0);
+        SoilNutrients dose = Irrigation.fertigationDose(hand, 1);
+        assertEquals(0.02, dose.nitrogen(), 1e-9);
+        assertEquals(0.01, dose.phosphorus(), 1e-9);
+        assertEquals(0.0, dose.potassium(), 1e-9);
+        // An amendment that covers nine soils by hand carries nine soils' worth through the line.
+        assertEquals(0.18, Irrigation.fertigationDose(hand, 9).nitrogen(), 1e-9);
+        assertEquals(1.0, Irrigation.fertigationDose(new SoilNutrients(1, 1, 1), 400).nitrogen(), "capped at 1");
+    }
+
+    @Test
     void tuningIsClamped() {
         Tuning t = new Tuning(2, -5, -1, 0);
         assertEquals(1.0, t.parchedGrowth());

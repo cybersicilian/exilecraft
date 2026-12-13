@@ -53,6 +53,8 @@ public final class FiniteWorld {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ProvocationGameTest.class));
         FieldWater.init();
         com.cybersicilian.exile_core.world.capture.WaterCaptureBlocks.init(modBus);   // cistern, dew cairn, well (#475)
+        com.cybersicilian.exile_core.world.irrigation.Irrigators.init(modBus);   // ditch, olla, drip line (#475)
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(IrrigatorsGameTest.class));
         com.cybersicilian.exile_core.measure.Measures.init(modBus);
         DrySpawners.init();
         NeverSpawns.init();

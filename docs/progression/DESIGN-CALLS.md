@@ -14265,3 +14265,18 @@ Built unbuilt (not compiled): `exile_commons` `law/Forgery`, numbers in `rules/c
 - **Seen through:** the guard keeps the paper, takes no second one at that stop, and it is FRAUD worth 100 copper a
   step of severity.
 - The icon is vanilla paper until one is drawn.
+
+## Ditch, olla and drip line (#475 steps 3 and 4, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Three waterers, three verbs.** The ditch moves a store's water to a field (free, and it pays the whole draw);
+  the olla is the hand-filled garden pot (40% of the draw); the drip line is the piped one that also feeds the soil.
+- **A ditch is dug, not crafted.** A shovel on dirt beside a store or a ditch makes one in place of a path; it has no
+  item and breaks to dirt. Its heads are any fluid handler beside its run, so a Create tank works as a cistern does.
+- **Ollas and drip lines give no water back.** They take a bucket or a pipe and only the field drinks them, so
+  neither is a cheap tank. Ditches don't draw from them.
+- **Recipes.** Olla: seven terracotta for two (clay, fired). Drip line: three bronze plates over three dirt for three
+  (bronze faces water), Act 3. No pit-kiln recipe type exists for blocks yet, so the olla is a bench recipe from
+  fired clay.
+- **Fertigation keeps the amendment's total.** One amendment dissolved is 16 doses, each to the soil of one crop the
+  line waters; the sum equals what the item gives spread by hand over its radius. pH (lime) is not carried.
+- **Stand-in art.** Vanilla dirt, mud, terracotta and cut copper until the blocks are drawn.
