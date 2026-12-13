@@ -21,6 +21,9 @@ public final class LayerRegistry {
     public static final Supplier<EntityType<LayerShot>> SOUL_SKULL = shot("soul_skull", 0.75F);
     /** The Wither's ash skull, in the volleys the layer fires itself (the Collection, the leading volley). */
     public static final Supplier<EntityType<LayerShot>> ASH_SKULL = shot("ash_skull", 0.5F);
+    /** The Wither's side heads torn free in Dissonant's Last Count: each hovers and fires until it is shot down. */
+    public static final Supplier<EntityType<LayerShot>> SEVERED_ASH_HEAD = shot("severed_ash_head", 0.7F);
+    public static final Supplier<EntityType<LayerShot>> SEVERED_SOUL_HEAD = shot("severed_soul_head", 0.7F);
     /** The Dragon's breath bolt. */
     public static final Supplier<EntityType<LayerShot>> BREATH_BOLT = shot("breath_bolt", 0.9F);
     /** A Seal winch's harpoon. */

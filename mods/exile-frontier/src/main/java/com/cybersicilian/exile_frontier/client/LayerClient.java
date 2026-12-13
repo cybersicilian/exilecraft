@@ -21,6 +21,8 @@ public final class LayerClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(LayerRegistry.SOUL_SKULL.get(), NoopRenderer::new);
         event.registerEntityRenderer(LayerRegistry.ASH_SKULL.get(), NoopRenderer::new);
+        event.registerEntityRenderer(LayerRegistry.SEVERED_ASH_HEAD.get(), NoopRenderer::new);
+        event.registerEntityRenderer(LayerRegistry.SEVERED_SOUL_HEAD.get(), NoopRenderer::new);
         event.registerEntityRenderer(LayerRegistry.BREATH_BOLT.get(), NoopRenderer::new);
         event.registerEntityRenderer(LayerRegistry.SEAL_HARPOON.get(), NoopRenderer::new);
         event.registerEntityRenderer(LayerRegistry.FALLING_STAR.get(), NoopRenderer::new);

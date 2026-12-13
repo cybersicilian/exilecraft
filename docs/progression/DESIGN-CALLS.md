@@ -14856,3 +14856,31 @@ open, the code takes these readings:
 - **Hanging open** counts from the moment the third coupling springs, and the early Split needs the bar under 70%.
 - **The couplings drop from every kill** of their engines, in a pool of their own, before the Concord can be called.
   They have nothing to do until the dais is built; their lore says what they are for.
+
+## The Wither's layer (#2293, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`WitherTithe` is a `LayerFight` on vanilla's `WitherBoss`, with no call into Wither: Reincarnated.** Its jar is
+  not on the build machine, so its goals, renderer and config keys were not read. The layer uses only vanilla's class
+  and NeoForge events, so it holds with or without that mod. Vanilla's brain (and W:R's goals on it) runs between our
+  set pieces and is switched off (`NoAI`) while we move it: the leash's flight home, the Collection, the pin, the
+  dive and its grounding. Which of W:R's moves to turn off in `witherreincarnated-common.toml` (its laser against our
+  gaze, its charge against our dive) is a play check with the jar in hand.
+- **The Tithe Court stands on its own in the Nether** (`exile_frontier:tithe_court`, laid in code like the Hall of
+  Standards; `minecraft:random_spread`, spacing 28, dais at y 45), not as a piece on a Better Fortresses bridge: that
+  mod's pool cannot be read here. "One within 1,000 blocks of the Descent's landing" is the spread's job for now.
+- **The court is its own blocks.** Tithe brick, tithe soil (furrows and plates), the dais block, the post and the grate
+  cannot be mined (bedrock's hardness) and are in `wither_immune` and `dragon_immune`; during a fight a blast or the
+  Wither's body takes only what players placed. The walls are tithe brick, with nether brick fence on top.
+- **The summon is vanilla's, gated by a mixin:** `WitherSkullBlock.checkSpawn` is cancelled unless a `tithe_dais`
+  block lies under the frame; anywhere else the skull sits and the nearest player gets `Cue.no` (wrong place), not a
+  ghost of the dais (`Cue.want` needs a shape we have not drawn).
+- **A second mixin turns off vanilla's arrow armour** (`WitherBoss.isPowered`, server side) while the layer runs, so
+  the cracked cage is a weak point for range all phase two, as planned. The shimmer the client draws stays.
+- **A wipe loses the skulls:** the court empty for 600 ticks discards the Wither; the frame is raised again.
+- **Phase one's plain ash volley is the Wither's own skulls** (vanilla's, as W:R tunes them). The layer fires its own
+  ash skulls only in the Collection, the leading volley and from Dissonant's severed heads.
+- **The severed heads are `LayerShot` bodies** shot down in eight hits each, not mobs with 6% of its health.
+- **Chains, the brand's column and motes, and the gaze are particles**, not block displays or a screen vignette.
+- **Nether Stars:** vanilla's Wither drops one itself; on a first kill the layer adds one per further player, up to
+  four in all. Tithebone and the Tithe Jaw are plain Frontier items until Exile Tinkers defines the material (trait
+  Denying), the axe-head part and the Tithing modifier; Dissonant has no extra drop until then.

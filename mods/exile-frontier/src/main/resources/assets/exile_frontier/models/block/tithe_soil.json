@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in: vanilla textures until its own art is drawn (docs/sprite-style.md; #2293).",
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/soul_soil"
+  }
+}

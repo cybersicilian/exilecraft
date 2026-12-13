@@ -98,6 +98,11 @@ public class LayerShot extends Entity {
         return this;
     }
 
+    /** Sets its course anew: a body the fight flies itself (the Wither's severed heads). */
+    public void steer(Vec3 velocity) {
+        this.velocity = velocity;
+    }
+
     public Vec3 velocity() {
         return velocity;
     }
