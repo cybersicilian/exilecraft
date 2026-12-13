@@ -619,6 +619,12 @@ The Aether's (`aether:entity.sun_spirit.*` interact, activate, shoot fire, shoot
 
 Four fights in one place. The plans share this frame; each Keeper then has its own plan.
 
+**Status:** built 2026-12-13 as layers on Integrated Aether's tagged mobs (#734; not compiled, not played):
+`boss/aether/` on `boss/layer/LayerFight`, DESIGN-CALLS "The Meridian Keepers' layers". The waking is split in code
+(a Keeper sleeps in its cell until its act is open and no other is awake); the structure edit below is not made. Where
+a plan says `WindKeeperEntity`, `TideKeeperEntity`, `SunKeeperEntity` or `MeridianKeeperEntity`, read `WindKeeper`,
+`TideKeeper`, `SunKeeper` and `MeridianKeeper`. The kit models, the dazzle overlay and the dome's panes are art owed.
+
 ### The frame: the Stopped Clock
 
 - **Where.** The observatory's summit hall (`meridian_observatory_summit_5`): about 27 by 27 blocks of open floor under

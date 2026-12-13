@@ -256,6 +256,17 @@ public abstract class LayerFight {
         }
     }
 
+    /** Whether {@code at} stands in {@code lane}, seen from above: the drawn lane is the hitbox. */
+    public static boolean inLane(com.cybersicilian.exile_frontier.boss.GroundLane lane, Vec3 at) {
+        Vec3 along = lane.to().subtract(lane.from());
+        double len = Math.sqrt(along.x * along.x + along.z * along.z);
+        if (len < 1.0E-3) return false;
+        double dx = along.x / len, dz = along.z / len;
+        double rx = at.x - lane.from().x, rz = at.z - lane.from().z;
+        double t = rx * dx + rz * dz;
+        return t >= 0 && t <= len && Math.abs(rx * dz - rz * dx) <= lane.halfWidth();
+    }
+
     /** The mob's share of health left, 0 to 1. */
     public static float health(Mob mob) {
         return mob.getHealth() / mob.getMaxHealth();

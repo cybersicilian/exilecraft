@@ -15146,3 +15146,42 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **Replaces the barrel, never adds to it.** In the three landmarks that got a spread (inkmaker's bench, workshop ruin, cold camp) it took the barrel's place with the same table, so no landmark gives more than before.
 - **Sent as a block-entity data packet to one player**, not a new payload: the same way the cauldron's fogged map goes player by player (`alchemy/CauldronFog`).
 - **No fall, no rubble.** A spread stays when its table is broken and drops nothing of its own; sneaking breaks it as any find.
+
+## The Meridian Keepers' layers (#734, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Layers on the tagged mobs, not our own entities.** The plan's route (b) swaps `WindKeeperEntity extends Breeze`
+  and three more into the trial spawners' `spawn_data`; that is an edit to Integrated Aether's summit structure, whose
+  jar is not on the build machine, and `MeridianKeeperEntity extends AbstractValkyrie` needs the Aether's jar to
+  compile. So each fight is a `LayerFight` (`boss/aether/`) laid over the mob the spawner makes, found by its tag
+  (`integrated_aether.keeper_of_*`); Frontier names no Aether class. The spawner's eject, the mod's no-friendly-fire
+  rule and its advancements are untouched.
+- **The waking is split in code, not in the structure.** A Keeper is dormant in its cell (still, unhurt, no boss bar)
+  until its act is open and no other Keeper is awake in the hall: Winds, then Tides (Act 6); Suns, then the Meridian
+  (Act 7, once `boss/warden` is set). They wake one at a time when a player is in the hall. The jar still opens all
+  four cells when the three Hours are set; "each Hour opens its own cell" stays a structure edit for whoever has the
+  jar, and is no longer needed for the split Ian asked for.
+- **Sizes are the `scale` attribute** (Winds 2.0, Tides 1.8, Suns 2.0, the Meridian 1.6), so hitboxes grow with the
+  models and no renderer is replaced. The kit parts (hour ring, lantern, dial, meridian ring) are art owed.
+- **The hall is measured from where the Keeper leaves its cell** (27 × 27 about that spot), since the summit piece
+  cannot be read here. What a fight builds is placed only in open air and taken back at its end: Winds' perches
+  (waxed cut copper, 10 blocks out at 8, 16 and 24) and aercloud patches; Tides' water, one block deep, and four
+  prismarine plinths. **The tide is one block deep throughout** (the plan floods two and three deep).
+- **An updraft carries you** (the fight steers the rider to the perch for up to 50 ticks) instead of one launch, so
+  the landing does not depend on the dome's shape. Falls in the Winds fight are capped at 20% of health.
+- **Winds and Suns have vanilla's brain off** (`NoAI`), so no wind charge or small fireball of vanilla's is ever
+  thrown (#2065); the layer seats and hovers them. **Tides keeps its brain without its bow** (and without the cut
+  Neptune armour): it walks and strikes in melee, so a shove, a lift and the water act on it, and its arrows are the
+  fight's own. Its two phase-two bogged also come without bows. **The Meridian keeps the Aether's brain**; it is off
+  only while she darts a lane.
+- **The Suns' dazzle is Blindness for 40 ticks and the Meridian's false night is the Darkness effect**, until the
+  dazzle overlay and the dome's pane swaps (`DomeLight`) are drawn. The Suns hovers 2.5 blocks up, in reach, and
+  rises to 9 for a Glare.
+- **A snuffed ambrosium torch is removed** (spent), not swapped for a snuffed twin: Exile Compat's `Snuffed` is not
+  reachable from Frontier. The Hours' pools are the hall's `create:depot` blocks.
+- **Dissonant's wraiths are not mobs:** the Meridian's phase three dims one bearer's held torch every 200 ticks on a
+  40-tick flicker. The Dissonant modifiers (Windward, Undertow, Glare, Lampbearer) are owed in Exile Tinkers.
+- **The reward** (a gem a player and 3-5 coins) drops from the layer at the Keeper's death
+  (`exile_frontier:entities/keeper_reward`), not from the spawner's eject table, which is the jar's.
+- **The name and the clock (the plan's open questions 2 and 3): kept.** "Keeper of ..." stays: the jar's tags,
+  advancements and lang use it, and the Foundry Keeper is a different act and place. The stopped clock stays: the
+  Keepers never lock time, which is the Escapement's alone. Both are Ian's to overrule.
