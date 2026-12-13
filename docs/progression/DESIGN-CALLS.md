@@ -14197,3 +14197,18 @@ The last open bullet of #667 (rule 11: burlap and Farmer's Delight canvas are on
   not fallen leaves the rung out.
 - **A pattern's put-back keeps position and health both ways** (the plan's default a), and his blows weigh a quarter
   of an on-band player's health per `ATTACK_DAMAGE`, as the other late bosses' do.
+
+## Archaeology by region: one sherd set a ring, in the pack's own ruins (#1478, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A region is a ring here.** The five rings each have four of vanilla's sherds as their set (Wake: Shelter, Sheaf,
+  Plenty, Friend; Settling: Angler, Explorer, Miner, Brewer; Frontier: Archer, Prize, Arms Up, Scrape; Hardlands:
+  Blade, Burn, Danger, Snort; Outlands: Mourner, Skull, Heartbreak, Howl). Every named region's atlas entry shows its
+  ring's set. A set per named region would need hundreds of sherds.
+- **Placed by our landmark builders, not by structure processors.** The pack's ruins are built in code, so the
+  builders set the suspicious blocks (workshop ruins in every ring; the reliquary, drowned quarter and ash-buried
+  village already had them). Other mods' structures keep their own archaeology tables.
+- **Relics are plain household things** (clay, bricks, bottles, chain, shells), never gear, XP, emeralds or a gated
+  material. The Outlands' rare one is the Relic music disc.
+- **40 Exploration XP a find,** paid when the find comes out, first draft (don't block on balance).
+- To overrule: the sets are the five tables in `exile_wilderness/loot_table/archaeology/` and the lang lines
+  `screen.exile_wilderness.gazetteer.sherds.*`; the XP is in `exile/skill_xp/vanilla.json`.
