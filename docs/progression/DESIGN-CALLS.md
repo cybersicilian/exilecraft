@@ -15713,6 +15713,24 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **"Placed" is read from the block**, since the game does not remember who set it: anything but soul sand, soul
   soil, bone block and wither-immune blocks. The hall's fight blocks will replace this when the hall is built.
 
+## The Weighing Hall as built (#3099, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Built in code, not from a Blender model.** Plan 27 routes the hall through the structure pipeline (a concept
+  sheet, then a model). It is laid by `tools/structures/weighing_hall.py` in vanilla blackstone, bone and soul soil,
+  as the Eyrie is, so the fight has its ground now; a modelled hall can replace the template under the same altar.
+- **One to a Nether region** reads as a 48-chunk grid (768 blocks), 24 chunks apart at least, in Soul Sand Valleys
+  only, with the floor at y 38.
+- **Fight blocks crumble away**, in a spill of soul sand, as the Selenarch's crumble to dust. The plan's "crumble to
+  soul sand" would leave a soul sand tower standing, which his bolt does not strike.
+- **After a reset the heart rests in the altar's pan** and a bare hand on the altar presses it down again. The
+  heart is never handed back as an item.
+- **The Last Weighing lights all forty-two Assessors** over its 200 ticks, the last as the count runs out, from the
+  door up the west wall, behind the altar, and back down the east wall.
+- **One heart fragment a hall**, in the sarcophagus of the outer tomb. A second fight needs a second hall.
+- **His kill drops the stilled heart only** (one a fighter on the first kill, one on a repeat). Feathergold and his
+  mask are not built, so they are not in the table.
+- **The embalmed and the raptor keep their stand-ins** (zombified piglins, a skeleton) until their models are drawn.
+
 ## Bee-proof is silk mesh on all four Tinkers armour pieces (#935, 2026-12-13; agent defaults, Ian may overrule)
 
 - **The test, read from Complicated Bees 3.6.2's source:** `BeeEffect.hasApiaristArmorEquipped(Player)` is the mod's

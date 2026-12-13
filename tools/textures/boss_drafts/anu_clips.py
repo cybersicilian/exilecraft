@@ -10,7 +10,7 @@ His shroud's tail and his lappets trail on springs.
 
 Impact frames are the server's (``AnuRig``): the Sun Bolt leaves the disc at 1.0 s (BOLT_TELL 20), Gore lands at 0.8 s
 (GORE_TELL 16), the Ankh Sweep at 1.1 s (SWEEP_TELL 22), the first ring of Ash of Ages rises at 1.2 s (ASH_TELL 24,
-then every 0.6 s), the swap turns the beam over 1.5 s (SWAP_TICKS 30), the ground clip's pan meets the floor at 0.9 s
+then every 0.6 s; Call the Embalmed and Bone Revival land on the same 1.2 s), the swap turns the beam over 1.5 s (SWAP_TICKS 30), the ground clip's pan meets the floor at 0.9 s
 (the finisher's GROUND_IMPACT 18). The ground, spill and Last Weighing clips hold their last frame until the next clip.
 
 Axes are GeckoLib's degrees as ``geo_preview.rot`` draws them: +X swings a hanging limb back (and bows the body), -X
@@ -125,6 +125,32 @@ CLIPS: dict[str, dict] = {
         key(2.4, "in_out")],
         "marks": [{"t": 1.2, "note": "the first ring rises", "ring": [0, 3.5]},
                   {"t": 1.8, "note": "the second ring", "ring": [0, 7.5]}]},
+    # Call the Embalmed (#3099): both hands sweep low and out toward the walls, then lift, palms up, and the embalmed
+    # climb out of the floor there at 1.2 s (ASH_TELL 24, as the ash's first ring).
+    "call": {"length": 2.2, "loop": False, "keys": [
+        key(0.0),
+        key(0.7, "in_out", arm_l=[18, 0, -64], arm_r=[18, 0, 64], forearm_l=[-12, 0, 0], forearm_r=[-12, 0, 0],
+            body=[14, 0, 0], neck=[6, 0, 0], head=[10, 0, 0], root=at(position=[0, -5, 0])),
+        key(1.2, "in_cubic", arm_l=[-58, 0, -70], arm_r=[-58, 0, 70], forearm_l=[-34, 0, 0], forearm_r=[-34, 0, 0],
+            body=[-8, 0, 0], head=[-14, 0, 0], root=at(position=[0, 3, 0])),
+        key(1.7, "out", arm_l=[-50, 0, -66], arm_r=[-50, 0, 66], forearm_l=[-30, 0, 0], forearm_r=[-30, 0, 0],
+            body=[-6, 0, 0], head=[-10, 0, 0], root=at(position=[0, 2, 0])),
+        key(2.2, "in_out")],
+        "marks": [{"t": 1.2, "note": "the embalmed climb out at the walls"}]},
+    # Bone Revival (#3099): his right hand reaches for a rib pillar, closes, and hauls the fossil up out of it at
+    # 1.2 s. The right arm, because the left is torn off in phase three.
+    "revive": {"length": 2.0, "loop": False, "keys": [
+        key(0.0),
+        key(0.6, "in_out", arm_r=[-78, -14, 22], forearm_r=[-8, 0, 0], body=[4, -16, 0], head=[2, -12, 0],
+            arm_l=[10, 0, -16]),
+        key(0.95, "in_out", arm_r=[-70, -14, 20], forearm_r=[-52, 0, 0], body=[8, -16, 0], head=[6, -12, 0],
+            arm_l=[10, 0, -16]),
+        key(1.2, "in_cubic", arm_r=[-142, -8, 14], forearm_r=[-20, 0, 0], body=[-10, -8, 0], head=[-16, -6, 0],
+            arm_l=[14, 0, -20], root=at(position=[0, 4, 0])),
+        key(1.6, "out", arm_r=[-130, -8, 14], forearm_r=[-18, 0, 0], body=[-8, -8, 0], head=[-12, -6, 0],
+            root=at(position=[0, 3, 0])),
+        key(2.0, "in_out")],
+        "marks": [{"t": 1.2, "note": "the fossil stands"}]},
     "weigh": {"length": 1.4, "loop": False, "keys": [
         key(0.0),
         key(0.5, "in_out", arm_r=[-92, -10, 4], forearm_r=[-6, 0, 0], head=[-4, -10, 0], body=[0, -12, 0]),
@@ -267,6 +293,19 @@ EFFECTS = {
             ash(1.2, bone="root", ground=1, ring=3.0, count=30, speed=0.08, up=0.12),
             ash(1.8, bone="root", ground=1, ring=7.0, count=40, speed=0.08, up=0.12),
             ash(2.4, bone="root", ground=1, ring=11.0, count=50, speed=0.08, up=0.12)],
+        "call": [
+            {"t": 0.2, "sound": "minecraft:particle.soul_escape", "volume": 2.5, "pitch": 0.4},
+            {"t": [0.7, 1.2], "every": 0.1, "particle": P + "soul_ash", "from": "hands", "count": 3,
+             "spread": 0.3, "up": 0.06},
+            {"t": 1.2, "sound": "minecraft:block.rooted_dirt.break", "volume": 2.5, "pitch": 0.5},
+            {"t": [1.2, 1.7], "every": 0.1, "particle": P + "resin_thread", "from": "hands", "count": 2,
+             "spread": 0.3, "up": 0.03}],
+        "revive": [
+            {"t": 0.2, "sound": "minecraft:particle.soul_escape", "volume": 2.5, "pitch": 0.6},
+            {"t": [0.6, 1.2], "every": 0.1, "particle": P + "resin_thread", "from": "hand_r", "count": 2,
+             "spread": 0.2, "speed": 0.02},
+            {"t": 1.2, "sound": "minecraft:block.bone_block.break", "volume": 2.5, "pitch": 0.5},
+            {"t": 1.2, "particle": P + "soul_ash", "from": "hand_r", "count": 14, "spread": 0.4, "speed": 0.08}],
         "weigh": [
             {"t": 0.5, "sound": "minecraft:block.amethyst_block.chime", "volume": 2.0, "pitch": 0.5},
             {"t": 0.5, "particle": P + "feather_down", "from": "hand_r", "count": 4, "spread": 0.2, "speed": 0.02}],
