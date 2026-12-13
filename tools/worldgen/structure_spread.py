@@ -137,7 +137,7 @@ SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED
                 "minecraft:buried_treasures": REBUILT, "minecraft:trail_ruins": REBUILT,
                 "minecraft:mineshafts": REBUILT, "bettermineshafts:mineshafts": REBUILT,
                 "minecraft:ocean_monuments": REBUILT, "betteroceanmonuments:ocean_monument": REBUILT,
-                "minecraft:ancient_cities": REBUILT,
+                "minecraft:ancient_cities": REBUILT, "minecraft:end_cities": REBUILT,
                 "additionalstructures:villager_structures": STRAY, "explorify:dark_forest_settlements": STRAY,
                 "minecraft:trial_chambers": DELVED, "butterflies:liangshanbo_grave": LOVERS}
 SPREAD_FIELDS = {"type", "salt", "spacing", "separation", "spread_type", "config", "min_distance_from_world_origin",

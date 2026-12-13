@@ -1,0 +1,16 @@
+{
+  "_comment": "Rebuilt vanilla structure (#157, #3431): mooring_spire, in place of the End city, whose set datapacks/exile-world's minecraft:end_cities switches off (frequency 0); docs/worldgen.md, 'Vanilla structures, rebuilt'. Nullscape's End-city spacing, kept (#618).",
+  "structures": [
+    {
+      "structure": "exile_wilderness:mooring_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular",
+    "spacing": 26,
+    "separation": 18,
+    "salt": 1701405877
+  }
+}

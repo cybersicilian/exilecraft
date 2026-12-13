@@ -14428,3 +14428,14 @@ Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter do
 - **Both ways once opened.** The dais refuses from above until someone has come up through it (a locked knock, no
   words). After that the dais and each section's floor plate go down on a sneak, so the Rising is also a way home.
 - **A ladder stands in for the rifling's ledge** in the lower sections; the look is owed.
+
+## The End city rebuilt, the fortress kept (#3431, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The fortress stays YUNG's Better Fortresses.** It holds the Wither's altar (#2293). A rebuild would have to
+  carry the altar across for no new verb, so the fortress is settled as keep and #157's last kind is the End city.
+- **The End city is the Mooring Spire** (Starwatch names): one purpur spire and one moored ship, smaller than
+  vanilla's jigsaw city. Shulkers, `end_city_treasure`, and the ship's stern chest on `lootr:chests/elytra` (#936).
+  No traps.
+- **Spacing kept** (26/18, Nullscape's, #618); `minecraft:end_cities` is frequency 0. The file was switched off by
+  hand, since the script needs the pack's jars; rerun `tools/worldgen/structure_spread.py` to put it in its form.
+- **Landmarks never stand on the void**: a site whose ground is the bottom of the world is refused.
