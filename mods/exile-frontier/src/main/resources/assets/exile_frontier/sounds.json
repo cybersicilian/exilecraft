@@ -11,6 +11,61 @@
     "subtitle": "subtitles.exile_frontier.block.discord_heart.call",
     "sounds": ["exile_frontier:block/discord_heart/call_1"]
   },
+  "entity.dread_queen.rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.rise",
+    "sounds": [{"name": "minecraft:block.deepslate.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_queen.sweep": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.sweep",
+    "sounds": [{"name": "minecraft:entity.player.attack.sweep", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_queen.bolt": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.bolt",
+    "sounds": [{"name": "minecraft:entity.evoker.cast_spell", "type": "event", "pitch": 0.7}]
+  },
+  "entity.dread_queen.command": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.command",
+    "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_queen.horn": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.horn",
+    "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 1.0}]
+  },
+  "entity.dread_queen.charge": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.charge",
+    "sounds": [{"name": "minecraft:block.note_block.basedrum", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_queen.unseat": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.unseat",
+    "sounds": [{"name": "minecraft:entity.skeleton_horse.death", "type": "event", "pitch": 0.8}]
+  },
+  "entity.dread_queen.cloth": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.cloth",
+    "sounds": [{"name": "minecraft:block.wool.break", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_queen.colours": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.colours",
+    "sounds": [{"name": "minecraft:block.wool.place", "type": "event", "pitch": 1.0}]
+  },
+  "entity.dread_queen.review": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.review",
+    "sounds": [{"name": "minecraft:block.note_block.basedrum", "type": "event", "pitch": 0.4}]
+  },
+  "entity.dread_queen.death": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.death",
+    "sounds": [{"name": "minecraft:block.chain.fall", "type": "event", "pitch": 0.5}]
+  },
   "entity.ooze_regent.squelch": {
     "subtitle": "subtitles.exile_frontier.entity.ooze_regent.squelch",
     "sounds": ["exile_frontier:entity/ooze_regent/squelch_1", "exile_frontier:entity/ooze_regent/squelch_2"]

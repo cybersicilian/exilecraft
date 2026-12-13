@@ -813,6 +813,19 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> DREAD_QUEEN_SPAWN_EGG = ITEMS.registerItem("dread_queen_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(DREAD_QUEEN, 0x9fb2c2, 0x6b1420, p),
             new Item.Properties());
+    // The Dread Queen's seal and drops (29-dread-queen.md § Summon and arena, § Drops; #3113).
+    /** The Seal of the Seneschal: pressed into the seat of the empty throne in the Hall of Standards, it calls her. */
+    public static final DeferredItem<Item> SEAL_OF_THE_SENESCHAL = ITEMS.registerItem("seal_of_the_seneschal",
+            com.cybersicilian.exile_frontier.boss.dreadqueen.SealOfTheSeneschalItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** The Seal, cracked: her core, for her bestiary page and the Recurrence. */
+    public static final DeferredItem<Item> CRACKED_SEAL = ITEMS.registerItem("cracked_seal", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** Dreadvelvet, the cloth of her standards. Exile Tinkers turns it into plating and bindings, Heraldry; until then it is plain. */
+    public static final DeferredItem<Item> DREADVELVET = ITEMS.registerItem("dreadvelvet", LoreItem::new, new Item.Properties());
+    /** The Seneschal's Crown, iron spikes on a cracked band (her trophy). */
+    public static final DeferredItem<Item> SENESCHALS_CROWN = ITEMS.registerItem("seneschals_crown", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
@@ -832,7 +845,7 @@ public final class FrontierRegistries {
                 List.of(AIR_LURE, LODESTAR, MOONHORN, RINGED_HORN, SELENARCH_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 out.accept(ANU_SPAWN_EGG.get());
                 out.accept(DREAD_LICH_SPAWN_EGG.get());
-                out.accept(DREAD_QUEEN_SPAWN_EGG.get());
+                List.of(SEAL_OF_THE_SENESCHAL, CRACKED_SEAL, DREADVELVET, SENESCHALS_CROWN, DREAD_QUEEN_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
                 List.of(TOLLING_RING, OOZE_REGENT, THRUMMOTHER, FOUNDRY_KEEPER, MOSSBACK_ENGINE, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH, ANU, DREAD_LICH, DREAD_QUEEN)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));

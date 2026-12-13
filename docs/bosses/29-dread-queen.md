@@ -13,6 +13,8 @@ staggers her. Knock a bearer out of the saddle and his standard falls.
 the ground. Any way of unseating counts: a blow with knockback, a grapple's pull (Tinkers' grapple), a thrown net, a
 blast, a placed block in the horse's path, killing the horse. It never asks who did it. A struck standard lies for 12
 seconds; a knight raises it again unless a player **takes the colours** (a hand hold, 2 seconds), which ends it.
+Riding in pairs, a standard is struck only when both its seats are empty at once: a lone knight on foot climbs back
+after his 12 seconds and nothing is struck.
 
 ## Who she is
 
@@ -207,11 +209,50 @@ fall on the dais. It uses the shared tell. **Freed by** unseating any rider (her
 
 ## Build plan
 
-**Built, slice 2 part 1 (2026-12-10, #3113, not yet compiled).** Command: she points (24 ticks) and two dread
-thralls climb out at the walls, on the players' side, up to six standing. They are Ice and Fire's `dread_thrall` when
-that mod is loaded, and zombies otherwise. Their blows on her count for nothing, and they go when she falls or resets.
-The thralls come from `boss/RaisedAdds`, a shared helper for marked and capped adds that other raising bosses can use
-(the Lich's `ShallowDead` is a candidate). The rest of #3113 is still to do.
+**Built, slice 2 (2026-12-10 and 2026-12-13, #3113, not compiled).** In `boss/dreadqueen/`:
+
+- **Command** (`DreadThralls`): she points (24 ticks) and two dread thralls climb out at the walls, on the players'
+  side, up to six standing: Ice and Fire's `dread_thrall` when that mod is loaded, zombies otherwise. Their blows on
+  her count for nothing. They come from `boss/RaisedAdds`, the shared helper for marked and capped adds.
+- **The courts** (`DreadCourts`): four colours (crimson, azure, gold, green), each rider's cloth glowing in its dye.
+  A standard flies while any of its riders is in the saddle and is struck when its last seat empties; only then does
+  she stagger. The unseated knight fights on foot (Ice and Fire's `dread_knight`, a wither skeleton otherwise) for 12
+  seconds (16 solo), then climbs back. **Taking the colours** is a hand hold: stand at the fallen cloth for 2 seconds
+  and the standard is gone for good, knight and horse with it. **Call the Banners** (phase 2 on): the nearest thrall
+  makes for the cloth and the riders are back up when it gets there. **The Levy** (the phase 2 beat) calls every court
+  out afresh, two to a standard unless one player fights alone; eight players get the pairs and the second lane from
+  the start.
+- **The Charge** rides two lanes from the Levy on. Only a block a player set during the fight throws the horse; the
+  hall's own stone (a pillar, the wall) just stops it, so the pillars are cover and not a free unseating.
+- **The Review** (`DreadReview`), once, at 15% in the Last Stand: every standard flies, a fifth in white; the file
+  forms over two beats and rides the track under seven hoofbeats 20 ticks apart; each rider down in the pass is 100
+  ticks of her helpless after it.
+- **Dissonant's Four Courts** (phase 4): the horn calls one colour at a time, one to four blasts, the dais and that
+  court wreathed in its dye. Only that court charges and only its fall staggers her; another colour unhorsed is back
+  up at once. **Hollow's counter:** the first time all four standards are down at once, a fifth rider comes out under
+  white and she is Commanding again.
+- **Placed blocks** (`DreadPlaced`): a block a player sets in the hall crumbles after 400 ticks, 600 in the track.
+  **Height:** a player on a tower of set blocks is the Crown Bolt's mark, and the block under them crumbles at each
+  bolt until the tower is down.
+- **The arena:** the Hall of Standards is built in code (`HallOfStandards`, one block rule for the world's structure
+  piece `DreadHalls`, tests and operators), placed in snowy and taiga biomes one per region. **The Seal of the
+  Seneschal** lies in its treasury and is pressed into the seat of the empty throne (`SealOfTheSeneschalItem`). The
+  leash sets her back on the dais at once and heals 1% a second for 5 seconds. A hall empty 300 ticks resets: riders
+  stabled, set blocks crumbled, the empty throne and the seal back on the dais.
+- **Knighted standing:** her finisher's four clips have `_standing` twins cut from `knight_standing`
+  (`FrontierBoss.finisherClip`).
+- **The horses' wounded gait:** a horse with a broken foreleg hobbles on three legs (`hobble_left`, `hobble_right`)
+  at half pace once its knight is up, is not sent to charge, and mends 200 ticks later.
+- **Drops and data:** the Seal, cracked (core), Dreadvelvet, the Seneschal's Crown, coins, and Levied in Dissonant
+  (`exile_tinkers:levied`); Heraldry is `exile_tinkers:heraldry`. Her bestiary page, boss share row and
+  `entity.dread_queen.*` sounds (vanilla stand-ins in `sounds.json`).
+- **GameTests** (`DreadQueenGameTest`): an unseating frees Knighted and staggers her; a hand on the cloth takes the
+  colours; a set block throws the horse and stone only stops it; the Review reckons each rider down; the hall's plan
+  keeps its seat, track, pillars, stable doors and chest.
+
+**Still owed:** her own `.ogg` sounds; item sprites for the Seal, the cracked Seal, Dreadvelvet and the Crown (vanilla
+stand-ins now); Dreadvelvet's Tinkers part sprites and material data (`gen_material_parts.py` needs the Tinkers jar);
+the trophy's wall mount; a first compile and a play check.
 
 Entity `exile_frontier:dread_queen` (replacing `iceandfire:dread_queen` in the Hall of Standards), a `FrontierBoss` with
 a `Standards` set (four riders, four poles, each state), reuse of `AttackDirector`, `GroundMark` and `FightBlocks`;

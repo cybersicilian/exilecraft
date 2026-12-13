@@ -72,6 +72,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.dissonance.SourMoon.register(); // the Sour Moon's push and door-trying shardlings (#1172)
         com.cybersicilian.exile_frontier.dissonance.SourVeins.register(modBus); // the chasms' blood-ruby lining and the hive crust below
         com.cybersicilian.exile_frontier.dissonance.SourChasms.register(modBus); // the deep chasms and their arteries (structure)
+        com.cybersicilian.exile_frontier.boss.dreadqueen.DreadHalls.register(modBus); // the Hall of Standards (structure, #3113)
         com.cybersicilian.exile_frontier.starwake.StarwakeGround.register(modBus); // Act 8's alien counter-biome (#2288)
         com.cybersicilian.exile_frontier.eldritch.OutsideStone.register(modBus); // the End's outside palette and restyle (#2380)
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight

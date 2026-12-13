@@ -14551,3 +14551,26 @@ The fight's second slice is written, not compiled. Choices made without asking:
   material's own, so no per-material art is owed.
 - **Hubs and casts make straight parts.** A profile is a smith's choice at the anvil; a press whose die was learned
   from a shaped part presses that shape.
+
+## The Dread Queen's courts, hall and seal (#3113, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Taking the colours is a hand hold, not an item.** The plan says "a hand hold, 2 seconds"; the issue said "a pickup
+  item". Standing at the fallen cloth for 40 ticks takes it; letting go slips back twice as fast. No item, no slot.
+- **A taken standard is gone for good, knight and horse with it,** until the Levy (the phase 2 beat) calls every court
+  out afresh. Taking all four in phase 1 leaves her uncommanded to 65%: the reward for the harder play.
+- **Pairs: a standard is struck only with both seats empty at once.** A lone knight on foot climbs back after his 12
+  seconds and she does not stagger. Any unseating still frees Knighted.
+- **Only a block a player set throws a horse.** The hall's own stone (a pillar, the wall) stops the Charge without an
+  unseating, so the pillars are cover and not a free lever. An egg-called fight in open country reads the same.
+- **The knight on foot** is Ice and Fire's `dread_knight` when loaded, a wither skeleton otherwise; killing it early
+  does not stop the remount (they are the dead), only the colours do.
+- **Dissonant's horn** calls a colour by count: one blast crimson, two azure, three gold, four green, with the dais
+  and that court wreathed in its dye. A wrong colour unhorsed is back up at once and nothing staggers.
+- **The Review's helplessness comes after the drum,** all at once (100 ticks a rider down), so the pass is spent
+  unseating and the window is spent hitting.
+- **The Hall of Standards stands in snowy and taiga biomes** (`#exile_frontier:has_hall_of_standards`), 96 chunks
+  apart on the globe spread, until the Dread Land has a biome of its own (the plan's open question 1).
+- **The Seal is pressed into the dais's seat stone** (chiselled deepslate ringed by flagstones); the block throne on
+  the dais gives way to her own and comes back on a reset, with the seal on the seat.
+- **Dreadvelvet stays a plain item** with Heraldry built as `exile_tinkers:heraldry`; its Tinkers parts wait on the
+  part-sprite generator, which needs the Tinkers jar.

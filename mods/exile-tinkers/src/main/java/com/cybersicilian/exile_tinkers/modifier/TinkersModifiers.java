@@ -77,6 +77,10 @@ public final class TinkersModifiers {
     /** The Sapper Leviathan's Dissonant drop (#2999). */
     public static final ModifierId OVERREACH = new ModifierId(ExileTinkers.id("overreach"));
     public static final ModifierId SMOTHER = new ModifierId(ExileTinkers.id("smother"));
+    /** The Dread Queen's (#3113): Dreadvelvet's trait, Heraldry (a mark an ally's next blow pays off), and her
+     * Dissonant-only drop, Levied (a fifth more on a mounted foe). */
+    public static final ModifierId HERALDRY = new ModifierId(ExileTinkers.id("heraldry"));
+    public static final ModifierId LEVIED = new ModifierId(ExileTinkers.id("levied"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
     /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
     public static final ModifierId CURED_BINDING = new ModifierId(ExileTinkers.id("cured_binding"));
@@ -134,6 +138,8 @@ public final class TinkersModifiers {
         event.registerStatic(BRITTLE_CAST, new BrittleCastModifier());
         event.registerStatic(OVERREACH, new OverreachModifier());
         event.registerStatic(SMOTHER, new SmotherModifier());
+        event.registerStatic(HERALDRY, new HeraldryModifier());
+        event.registerStatic(LEVIED, new LeviedModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);

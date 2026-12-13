@@ -204,6 +204,14 @@ public abstract class FrontierBoss extends Monster {
         return true;
     }
 
+    /**
+     * The clip a finisher's beat plays: {@code clip} as its spec names it ({@link BossFinisher.Clips}), or the boss's
+     * own twin of it for the stance it is in (the Dread Queen's standing clips, #3113). Read on both sides.
+     */
+    protected @Nullable String finisherClip(@Nullable String clip) {
+        return clip;
+    }
+
     /** A finisher turned it to its mark: it keeps that facing, as through a wind-up. */
     void faceFor(float yaw) {
         if (windups.isEmpty()) windupYaw = yaw;
