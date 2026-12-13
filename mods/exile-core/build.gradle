@@ -99,8 +99,6 @@ repositories {
         forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' } }
         filter { includeGroup 'vazkii.botania' }
     }
-    // Maven Central, for the anthropic-java SDK and its libraries (the writer, ai/ClaudeWriter, #1656).
-    mavenCentral()
 }
 
 // Sodium's NeoForge jar keeps its classes in META-INF/jarjar; client/perf compiles against the inner jar.
@@ -157,20 +155,8 @@ tasks.register('sodiumFrapi', Copy) {
 }
 
 dependencies {
-    // The writer's Claude adapter (ai/ClaudeWriter, #1656, docs/exile-ai.md § Cost and budgets): the official
-    // anthropic-java SDK (MIT), carried jar-in-jar with what it needs. Checked against the pack on 2026-12-13: no pack
-    // jar carries OkHttp, Okio or Jackson; Kotlin for Forge brings kotlin-stdlib and kotlin-reflect 2.4.21, above the
-    // SDK's 1.9.0 floor, and JarJar loads the highest version asked for. slf4j-api and error_prone_annotations are
-    // already server libraries (NeoForge), so they are left out, as are two jars with no classes at run time.
-    def sdkOnly = {
-        exclude group: 'org.slf4j'
-        exclude group: 'com.google.errorprone'
-        exclude group: 'org.jetbrains', module: 'annotations'
-        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-common'
-    }
-    implementation('com.anthropic:anthropic-java:3.21.0', sdkOnly)
-    jarJar('com.anthropic:anthropic-java:3.21.0', sdkOnly)
-    additionalRuntimeClasspath('com.anthropic:anthropic-java:3.21.0', sdkOnly)
+    // The writer's Claude adapter and the anthropic-java SDK are not in this jar: they ship in Exile Writer
+    // (mods/exile-writer), host-only, so player installs don't carry its ~60 MB (#3465; Ian, 2026-12-13).
 
     // Incubation 5.0.2 (project A4Xrv60A) and Blueprint 8.2.0 (VsM5EDoI), as pinned: every bird nests (#599,
     // compat/incubation). In the dev run only with -PwithIncubation (runs BirdNestGameTest).

@@ -19,6 +19,10 @@ TIDE_TARGET = "1.21.1-neoforge"
 TIDE_DEFAULT = "1.21.1-fabric"
 OWNED = ".exile-ours"
 JAR_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.+-]*\.jar")
+# Jars only the machine that runs the world needs (a dedicated server, or the player who hosts over e4mc). Exile
+# Writer carries the anthropic-java SDK (~60 MB) for the writer, which only the server calls (#3465).
+HOST_ONLY = frozenset({"exile-writer"})
+JAR_SETS = ("all", "shared", "host")
 
 
 def one_value(path: Path, pattern: str) -> str:
@@ -28,7 +32,8 @@ def one_value(path: Path, pattern: str) -> str:
     return matches[0]
 
 
-def packaged_jars(root: Path) -> list[Path]:
+def packaged_jars(root: Path, jars: str = "all") -> list[Path]:
+    """Our jars: "all", "shared" (every install) or "host" (HOST_ONLY: only the world's host)."""
     projects = re.findall(r"^mod\('([a-z0-9-]+)'\)", (root / "settings.gradle").read_text(), re.MULTILINE)
     if not projects:
         raise ValueError("no mod projects found in settings.gradle")
@@ -36,9 +41,13 @@ def packaged_jars(root: Path) -> list[Path]:
     for project in projects:
         if project == "exile-lens":
             continue
+        if (jars == "shared" and project in HOST_ONLY) or (jars == "host" and project not in HOST_ONLY):
+            continue
         mod = root / "mods" / project
         mod_id = one_value(mod / "gradle.properties", r"^mod_id\s*=\s*([a-z0-9_]+)\s*$")
         paths.append(mod / "dist" / f"{mod_id}.jar")
+    if jars == "host":
+        return sorted(paths, key=lambda jar: jar.name)
     tide = root / "mods/tide"
     version = one_value(tide / "build.gradle.kts", r'^\s*modVersion = "([a-zA-Z0-9_.+-]+)"\s*$')
     paths.append(tide / "versions" / TIDE_TARGET / "build/libs" / f"tide-neoforge-1.21.1-{version}.jar")
@@ -52,9 +61,10 @@ def usable_jar(path: Path) -> bool:
     return path.is_file() and path.stat().st_size > minimum and is_zipfile(path)
 
 
-def stage(root: Path, destination: Path, profile: str, track: bool) -> list[str]:
+def stage(root: Path, destination: Path, profile: str, track: bool, jars: str = "all") -> list[str]:
     """Copy all sources before changing installed files. Track only our own basenames."""
-    jars = [] if profile == "none" else packaged_jars(root)
+    selected = jars
+    jars = [] if profile == "none" else packaged_jars(root, selected)
     missing = [jar for jar in jars if not usable_jar(jar)]
     if missing:
         message = "missing or invalid pack JARs:\n  " + "\n  ".join(str(jar.relative_to(root)) for jar in missing)
@@ -151,6 +161,8 @@ def main() -> int:
     staging.add_argument("--profile", choices=("full", "partial", "none", "boot"), default="full")
     staging.add_argument("--datapacks", type=Path, help="sync tracked datapacks to this installation path")
     staging.add_argument("--track", action="store_true", help="persist ownership for an existing instance")
+    staging.add_argument("--jars", choices=JAR_SETS, default="all",
+                         help="all our jars (servers, boots), shared (every player) or host (host-only, e.g. Exile Writer)")
     args = parser.parse_args()
     try:
         if args.command == "build":
@@ -158,7 +170,7 @@ def main() -> int:
             result = subprocess.run([sys.executable, queue, "buildMods"], cwd=ROOT, check=False)
             return result.returncode or build_tide(ROOT / "mods/tide")
         profile = boot_profile() if args.profile == "boot" else args.profile
-        names = stage(ROOT, args.destination, profile, args.track)
+        names = stage(ROOT, args.destination, profile, args.track, args.jars)
         if args.datapacks is not None:
             sync_datapacks(ROOT, args.datapacks)
         print(f"Pack JARs ({profile}): {' '.join(names) if names else '(none)'}")

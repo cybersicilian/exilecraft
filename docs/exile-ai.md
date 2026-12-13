@@ -649,11 +649,16 @@ The same seed gives the same skeletons. Only the words differ between a world ma
 | Budget | Its own story budget, beside the room judge's 50 calls a day | Per-day and per-world caps in `exile_core-server.toml` `[ai]`; past them, templates |
 | Rough cost | Cents a day | About $25-40 per world over a long campaign (some 400 calls), most of it the first acts' write-ahead |
 
-The official `anthropic-java` SDK goes into Exile Core as jar-in-jar. Phase 2 first checks it against the pack's
+The official `anthropic-java` SDK goes into **Exile Writer** (`mods/exile-writer`, `exile_writer`) as jar-in-jar, beside
+`ClaudeWriter`, not into Exile Core (#3465; Ian, 2026-12-13): only the machine that runs the world calls the API, so the
+jar is host-only. The .mrpack carries it in `server-overrides` (dedicated servers), and a player who hosts over e4mc
+installs it with `EXILE_HOST=1 pack/tools/install-instance.sh`; every other player's install leaves it out. It adds no
+registries or network channels, so clients without it join a host that has it. As it loads it installs Claude as Exile
+Core's writer adapter (`AiSetup.installWriter`); without it the writer is off and every piece is its template. Phase 2 first checks it against the pack's
 other users of Kotlin, OkHttp and Jackson. Checked 2026-12-13 (3.21.0): no pack jar carries OkHttp, Okio or Jackson,
 and Kotlin for Forge's Kotlin 2.4.21 is above the SDK's 1.9.0 floor; slf4j-api and error_prone_annotations are left
-out of the jar, since NeoForge's server already has them. It adds about 60 MB to `exile_core.jar` (DESIGN-CALLS
-§ "The writer service").
+out of the jar, since NeoForge's server already has them. Its ~60 MB are in `exile_writer.jar`, off players' installs
+(DESIGN-CALLS § "The writer service").
 
 **The world bible (built, [#3464](https://github.com/cybersicilian/exilecraft/issues/3464); not compiled in the mods
 or booted).** `ai/WorldBible` (rules) renders a world's standing facts from its ledger: a header saying it is

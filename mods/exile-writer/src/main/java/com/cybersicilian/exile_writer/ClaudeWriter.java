@@ -1,4 +1,4 @@
-package com.cybersicilian.exile_core.ai;
+package com.cybersicilian.exile_writer;
 
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
@@ -16,7 +16,6 @@ import com.cybersicilian.exile.rules.ai.Piece;
 import com.cybersicilian.exile.rules.ai.Sheet;
 import com.cybersicilian.exile.rules.ai.Writer;
 import com.cybersicilian.exile.rules.ai.WriterPrompt;
-import com.cybersicilian.exile_core.ExileCore;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
@@ -25,7 +24,8 @@ import java.util.function.Supplier;
 
 /**
  * The writer on Claude (docs/exile-ai.md § Cost and budgets, #1656): one Messages call a piece through the official
- * {@code anthropic-java} SDK, carried jar-in-jar. The house rules ({@link WriterPrompt#RULES}) open every request's
+ * {@code anthropic-java} SDK, carried jar-in-jar in Exile Writer, the host-only jar (#3465), so players' installs don't
+ * carry it. {@link ExileWriter} hands it to Exile Core's {@code AiSetup} as the writer adapter. The house rules ({@link WriterPrompt#RULES}) open every request's
  * system prompt, then the world's bible ({@code WorldBible}, #3464) when the world has one, with the cache breakpoint
  * on the last of them: the rules alone are under the smallest prefix the API caches, the two together are not. The
  * sheet, brief and rewrite note follow as the user turn. The answer comes back to a JSON
@@ -105,7 +105,7 @@ public final class ClaudeWriter implements Writer, AutoCloseable {
 
     /** One line a call: what it cost, and whether the rules and bible were read from the cache (#3464). */
     private static void tokens(Usage u) {
-        ExileCore.LOGGER.info("Writer call: {} input tokens, {} read from the cache, {} written to it, {} output",
+        ExileWriter.LOGGER.info("Writer call: {} input tokens, {} read from the cache, {} written to it, {} output",
                 u.inputTokens(), u.cacheReadInputTokens().orElse(0L), u.cacheCreationInputTokens().orElse(0L),
                 u.outputTokens());
     }
