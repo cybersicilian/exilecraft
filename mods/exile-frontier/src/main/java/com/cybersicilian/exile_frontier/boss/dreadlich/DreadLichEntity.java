@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichRig.Act;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -18,8 +19,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -54,8 +53,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * Roll Call at {@link #ROLL_CALL}); Dissonant's fourth at {@link #DISSONANT}. Attacks in {@link DreadLichAttacks}; his
  * rig in {@link DreadLichRig}; his finisher, Entomb ({@link DreadLichFinisher}), is freed by shutting any lid.
  *
- * <p>Slice 1 (#2536): the boss call or a spawn egg brings him where it is used and he digs his nine graves there. The
- * Sepulchre, the Sexton's Register, Raise the Shallow's dead and Borrowed Lids are the next slice (#3106).
+ * <p>The Sexton's Register laid open on the Sepulchre's lectern calls him ({@link Sepulchre#call}) and he reads the
+ * court's own nine lids ({@link GraveLidBlock}); the boss call or a spawn egg brings him where it is used, and there he
+ * digs his graves and lids them himself. The Roll Call's wraiths are {@link DreadWraithEntity}.
  */
 public class DreadLichEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/dread_lich";
@@ -104,6 +104,14 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     /** The Roll Call running: ticks into it, or -1. */
     private int rollCall = -1;
     private boolean rollCallDone;
+    private final List<DreadWraithEntity> wraiths = new ArrayList<>();
+    /** The lectern the Register lies open on, when the Sepulchre called him; a kill spends the book. */
+    private @Nullable BlockPos lectern;
+    /** A lid's slide: quick in the Register, 1.5 seconds from the Roll, 1 second with {@link #CROWD} players. */
+    static final int LID_REGISTER = 10, LID_ROLL = 30, LID_CROWD = 20;
+    static final String S_RISE = "entity.dread_lich.rise", S_DISSOLVE = "entity.dread_lich.dissolve",
+            S_REFORM = "entity.dread_lich.reform", S_UNMADE = "entity.dread_lich.unmade", S_PAGE = "entity.dread_lich.page",
+            S_ROLLCALL = "entity.dread_lich.rollcall", S_CRACK = "entity.dread_lich.crack", S_DEATH = "entity.dread_lich.death";
 
     public DreadLichEntity(EntityType<? extends DreadLichEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -202,6 +210,17 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         arena.setCentre(centre);
     }
 
+    /** The Sepulchre's lectern called him: the Register lies open there until he falls. */
+    void calledAt(BlockPos lectern) {
+        this.lectern = lectern;
+    }
+
+    /** Ticks a lid takes to slide shut now (plan § Phase 2, § Difficulty). */
+    int lidTicks() {
+        if (phase() < 2) return LID_REGISTER;
+        return players(PRESENT).size() >= CROWD ? LID_CROWD : LID_ROLL;
+    }
+
     // ---- blows on him ----
 
     @Override
@@ -222,6 +241,10 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level) || revealing()) return;
         if (!graves.placed()) graves.dig(level, arena.centre().equals(BlockPos.ZERO) ? blockPosition() : arena.centre());
         graves.read(level, shut -> lidShut(level, shut));
+        if (dissolve < 0 && tickCount % 10 == 0 && graves.inPit(blockPosition())) { // an open mouth never holds him
+            Vec3 out = graves.beside(graves.nearest(position()));
+            teleportTo(out.x, out.y, out.z);
+        }
         attacks.tickHazards(level);
         if (unmade > 0 && --unmade == 0) act(Act.REFORM);
         if (dissolve >= 0) {
@@ -296,12 +319,10 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         borrowed = -1;
         if (phase() >= 4 && lastShut >= 0 && !graves.open(lastShut)) { // Borrowed Lids: the last lid shut opens itself
             borrowed = lastShut;
-            graves.unseal(level, borrowed);
-            Vec3 at = graves.at(borrowed);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.HOSTILE, 2.5F, 0.4F);
+            graves.unseal(level, borrowed); // it slides open with its own creak
         }
         act(Act.DISSOLVE);
-        level.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
+        BossSound.play(level, position(), S_DISSOLVE, 3.0F, 1.0F);
     }
 
     /**
@@ -353,7 +374,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         int at = borrowed >= 0 ? borrowed : lit.isEmpty() ? graves.nearest(position()) : lit.get(lit.size() - 1);
         borrowed = -1;
         if (at >= 0) {
-            Vec3 to = graves.at(at);
+            Vec3 to = graves.beside(at); // he stands out of it, onto the floor beside its mouth
             teleportTo(to.x, to.y, to.z);
         }
         boolean allShut = !lit.isEmpty();
@@ -363,18 +384,18 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         else {
             act(Act.REFORM);
             heal(getMaxHealth() * REFORM_HEAL);
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_AMBIENT, SoundSource.HOSTILE, 3.0F, 0.5F);
+            BossSound.play(level, position(), S_REFORM, 3.0F, 1.0F);
         }
     }
 
     private void unmake(ServerLevel level) {
         act(Act.UNMADE);
         unmade = DreadLichRig.UNMADE_TICKS;
-        level.playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_DEATH, SoundSource.HOSTILE, 3.0F, 0.5F);
+        BossSound.play(level, position(), S_UNMADE, 3.0F, 1.0F);
         BossImpact.shake(level, position(), 20.0, 0.5F, 14);
         if (++unmadeThisPhase >= HOLLOW_COUNTER_AT && !registerRead && Resonance.hollow(level.getServer())) {
             registerRead = true; // the Hollow counter: he reads, and the lids stop binding him this phase
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 3.0F, 0.4F);
+            BossSound.play(level, position(), S_PAGE, 3.0F, 0.8F);
             com.cybersicilian.exile_core.cue.Cue.say(this, net.minecraft.network.chat.Component.translatable(
                     "exile_frontier.boss.dread_lich.register_read"));
         }
@@ -384,15 +405,28 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
 
     /**
      * The Roll Call, once, at {@link #ROLL_CALL}: he reads, and on each of nine drum beats a lid slams open and a wraith
-     * drifts to him. The drum is the tell. At the end each grave still open heals him {@link #WRAITH_HEAL}; with
-     * {@link #UNMADE_CLOSED} or more shut he is Unmade.
+     * ({@link DreadWraithEntity}) pours out and drifts to him. The drum is the tell. A wraith that reaches him heals
+     * him {@link #WRAITH_HEAL}; shut its lid and it is drawn back in. When the reading ends the wraiths still out reach
+     * him at once, and with {@link #UNMADE_CLOSED} or more lids shut he is Unmade.
      */
     private void beginRollCall(ServerLevel level) {
         rollCallDone = true;
         dropBlows();
         rollCall = 0;
         act(Act.ROLLCALL);
-        level.playSound(null, getX(), getY(), getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 3.0F, 0.5F);
+        BossSound.play(level, position(), S_PAGE, 3.0F, 1.0F);
+    }
+
+    /** A wraith reached him: 1% back. */
+    void wraithHome(ServerLevel level, DreadWraithEntity wraith) {
+        wraiths.remove(wraith);
+        heal(getMaxHealth() * WRAITH_HEAL);
+        level.sendParticles(DreadLichRig.fx(DreadLichRig.P_WISP), getX(), getY() + 2.5, getZ(), 12, 0.4, 0.6, 0.4, 0.02);
+    }
+
+    private void clearWraiths() {
+        wraiths.forEach(DreadWraithEntity::discard);
+        wraiths.clear();
     }
 
     private void tickRollCall(ServerLevel level) {
@@ -400,25 +434,19 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         int t = rollCall - DreadLichRig.ROLL_FIRST;
         if (t >= 0 && t % DreadLichRig.ROLL_BEAT == 0 && t / DreadLichRig.ROLL_BEAT < Math.min(DreadLichRig.ROLL_BEATS, graves.size())) {
             int g = t / DreadLichRig.ROLL_BEAT;
-            graves.unseal(level, g);
-            Vec3 at = graves.at(g);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.HOSTILE, 2.0F, 0.5F);
-        }
-        if (rollCall % 3 == 0) { // the wraiths drifting from each open grave to him
-            for (int g = 0; g < graves.size(); g++) {
-                if (!graves.open(g)) continue;
-                Vec3 from = graves.at(g), to = position().add(0.0, 2.5, 0.0);
-                Vec3 p = from.lerp(to, (rollCall % 40) / 40.0);
-                level.sendParticles(DreadLichRig.fx(DreadLichRig.P_WISP), p.x, p.y + 0.5, p.z, 1, 0.1, 0.1, 0.1, 0.0);
-            }
+            graves.unseal(level, g); // the lid slams open with its own creak
+            BossSound.play(level, position(), S_ROLLCALL, 4.0F, 1.0F); // the drum
+            wraiths.add(DreadWraithEntity.pour(level, this, g, graves.at(g)));
         }
         int end = DreadLichRig.ROLL_FIRST + DreadLichRig.ROLL_BEAT * DreadLichRig.ROLL_BEATS + 40;
         if (rollCall < end) return;
         rollCall = -1;
-        int closed = graves.closedCount();
-        if (closed >= UNMADE_CLOSED) unmake(level);
-        else heal(getMaxHealth() * WRAITH_HEAL * (graves.size() - closed));
+        for (DreadWraithEntity w : List.copyOf(wraiths)) { // the reading is over: those still out reach him
+            if (w.isAlive()) wraithHome(level, w);
+            w.discard();
+        }
+        wraiths.clear();
+        if (graves.closedCount() >= UNMADE_CLOSED) unmake(level);
     }
 
     /** A lid shut: whoever Entomb holds is thrown out of their grave (any lid will do but the one they are under). */
@@ -426,6 +454,11 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         finisher().free();
         lastShut = grave;
         shallow.lidShut(level, grave);
+        for (DreadWraithEntity w : List.copyOf(wraiths)) { // its wraith is drawn back in
+            if (w.grave() != grave) continue;
+            wraiths.remove(w);
+            if (w.isAlive()) w.drawBack(level, graves.at(grave));
+        }
         Vec3 at = graves.at(grave);
         level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y + 0.1, at.z, 10, 0.4, 0.1, 0.4, 0.03);
     }
@@ -436,7 +469,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         graves.fill(level);
         attacks.reset();
         shallow.clear(level);
-        discard();
+        clearWraiths();
+        discard(); // the Register stays open on the lectern: a bare hand there calls him again
         return true;
     }
 
@@ -450,11 +484,10 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
             reel(DreadLichRig.STAGGER_TICKS);
         }
         if (DreadLichRig.STAFF.equals(zone)) shallow.clear(level); // the staff broken, Raise the Shallow is gone
-        switch (zone) {
-            case DreadLichRig.RIBS, DreadLichRig.STAFF -> level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK,
-                    SoundSource.HOSTILE, 2.5F, 0.6F);
-            case DreadLichRig.ARM_R -> level.playSound(null, at.x, at.y, at.z, SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 2.5F, 0.5F);
-            default -> level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOL_BREAK, SoundSource.HOSTILE, 2.0F, 0.6F);
+        switch (zone) { // iron rings low, bone in the middle, linen high
+            case DreadLichRig.RIBS, DreadLichRig.STAFF -> BossSound.play(level, at, S_CRACK, 2.5F, 0.6F);
+            case DreadLichRig.ARM_R -> BossSound.play(level, at, S_CRACK, 2.5F, 1.0F);
+            default -> BossSound.play(level, at, S_CRACK, 2.0F, 1.5F);
         }
     }
 
@@ -462,9 +495,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void onReveal(int ticks) {
         act(Act.RISE);
-        if (level() instanceof ServerLevel level) {
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 3.0F, 0.4F);
-        }
+        if (level() instanceof ServerLevel level) BossSound.play(level, position(), S_RISE, 3.0F, 1.0F);
         if (ticks < DreadLichRig.RISE_TICKS) windup(DreadLichRig.RISE_TICKS, null, () -> {});
     }
 
@@ -479,7 +510,10 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         if (level() instanceof ServerLevel server) {
             shallow.clear(server);
+            clearWraiths();
             graves.fill(server);
+            if (lectern != null) SextonsLecternBlock.spend(server, lectern); // a kill spends the Register
+            BossSound.play(server, position(), S_DEATH, 3.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(
@@ -512,6 +546,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         tag.putInt("LichLastShut", lastShut);
         tag.putInt("LichUnmadeThisPhase", unmadeThisPhase);
         tag.putBoolean("LichRegisterRead", registerRead);
+        if (lectern != null) tag.put("LichLectern", net.minecraft.nbt.NbtUtils.writeBlockPos(lectern));
     }
 
     @Override
@@ -524,6 +559,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         lastShut = tag.contains("LichLastShut") ? tag.getInt("LichLastShut") : -1;
         unmadeThisPhase = tag.getInt("LichUnmadeThisPhase");
         registerRead = tag.getBoolean("LichRegisterRead");
+        lectern = net.minecraft.nbt.NbtUtils.readBlockPos(tag, "LichLectern").orElse(null);
     }
 
     // ---- GameTests ----

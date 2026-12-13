@@ -85,6 +85,10 @@ public final class TinkersModifiers {
      * Dissonant-only drop, Levied (a fifth more on a mounted foe). */
     public static final ModifierId HERALDRY = new ModifierId(ExileTinkers.id("heraldry"));
     public static final ModifierId LEVIED = new ModifierId(ExileTinkers.id("levied"));
+    /** The Dread Lich's (#3201): Gravewax's trait, Hush (a struck foe cannot heal for 4 seconds), and his
+     * Dissonant-only drop, Interred (a fifth more on a foe in a pit or a doorway). */
+    public static final ModifierId HUSH = new ModifierId(ExileTinkers.id("hush"));
+    public static final ModifierId INTERRED = new ModifierId(ExileTinkers.id("interred"));
     /** Cradling, the Gleam Consort's Dissonant-only drop (#3147): the chestplate that shares an ally's hit. */
     public static final ModifierId CRADLING = new ModifierId(ExileTinkers.id("cradling"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
@@ -148,6 +152,8 @@ public final class TinkersModifiers {
         event.registerStatic(SMOTHER, new SmotherModifier());
         event.registerStatic(HERALDRY, new HeraldryModifier());
         event.registerStatic(LEVIED, new LeviedModifier());
+        event.registerStatic(HUSH, new HushModifier());
+        event.registerStatic(INTERRED, new InterredModifier());
         event.registerStatic(CRADLING, new CradlingModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {

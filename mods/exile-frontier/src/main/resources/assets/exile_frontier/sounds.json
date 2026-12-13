@@ -166,6 +166,106 @@
     "subtitle": "subtitles.exile_frontier.entity.dread_queen.death",
     "sounds": [{"name": "minecraft:block.chain.fall", "type": "event", "pitch": 0.5}]
   },
+  "entity.dread_lich.rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.rise",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.skull": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.skull",
+    "sounds": [{"name": "minecraft:entity.wither.shoot", "type": "event", "pitch": 1.4}]
+  },
+  "entity.dread_lich.skull_break": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.skull_break",
+    "sounds": [{"name": "minecraft:entity.skeleton.hurt", "type": "event", "pitch": 1.6}]
+  },
+  "entity.dread_lich.chill": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.chill",
+    "sounds": [{"name": "minecraft:entity.breeze.inhale", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.raise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.raise",
+    "sounds": [{"name": "minecraft:particle.soul_escape", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.shallow": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.shallow",
+    "sounds": [{"name": "minecraft:entity.skeleton.ambient", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.ossuary": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.ossuary",
+    "sounds": [{"name": "minecraft:block.bone_block.break", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.wail": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.wail",
+    "sounds": [{"name": "minecraft:entity.ghast.warn", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.dissolve": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.dissolve",
+    "sounds": [{"name": "minecraft:block.sand.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.reform": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.reform",
+    "sounds": [{"name": "minecraft:entity.skeleton.step", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.unmade": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.unmade",
+    "sounds": [{"name": "minecraft:entity.skeleton.death", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.page": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.page",
+    "sounds": [{"name": "minecraft:item.book.page_turn", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.rollcall": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.rollcall",
+    "sounds": [{"name": "minecraft:block.note_block.basedrum", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.wraith": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.wraith",
+    "sounds": [{"name": "minecraft:entity.vex.ambient", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.crack": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.crack",
+    "sounds": [{"name": "minecraft:block.chain.break", "type": "event", "pitch": 0.8}]
+  },
+  "entity.dread_lich.entomb": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.entomb",
+    "sounds": [{"name": "minecraft:block.gravel.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.death": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.death",
+    "sounds": [{"name": "minecraft:block.candle.extinguish", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.lid_creak": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.lid_creak",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.8}]
+  },
+  "entity.dread_lich.lid_slam": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.lid_slam",
+    "sounds": [{"name": "minecraft:block.stone.place", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.lid_open": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.lid_open",
+    "sounds": [{"name": "minecraft:block.piston.contract", "type": "event", "pitch": 0.5}]
+  },
   "entity.ooze_regent.squelch": {
     "subtitle": "subtitles.exile_frontier.entity.ooze_regent.squelch",
     "sounds": ["exile_frontier:entity/ooze_regent/squelch_1", "exile_frontier:entity/ooze_regent/squelch_2"]

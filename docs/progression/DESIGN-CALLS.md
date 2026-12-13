@@ -14938,3 +14938,24 @@ in the pack has. Defaults taken, none of them Ian's yet:
 - **The icons are drawn by rule** (bar, coil, eight-tooth cog, heap), one shape for every metal, told apart by ramp.
 - **Raw tin and raw silver wait for their ores**: a raw form with no ore that drops it would be a hole.
 
+## The Dread Lich's Sepulchre, lids and Register (#3201, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A lid is pushed, not held.** The plan's lever says "hold use for 2 seconds"; one use starts the lid sliding and the
+  slide is the wait: 10 ticks in the Register, 30 from the Roll (the plan's 1.5 seconds), 20 with eight players. A
+  thrown item that lands on an open lid pushes it as a hand does, and a block set in an open lid's place shuts the
+  grave at once. Pistons can't move a lid (it is court work, unbreakable).
+- **The Sepulchre stands in snowy and taiga biomes** (`#exile_frontier:has_sepulchre`), 96 chunks apart on the globe
+  spread, as the Hall of Standards does, until the Dread Land has a biome of its own. Its floor is deepslate tile:
+  dread stone is Ice and Fire's, and the template must place without it.
+- **The Register is found in Ice and Fire's mausoleum chests,** one chest in four, added as a pool in code
+  (`LootTableLoadEvent` on `iceandfire:chest/mausoleum_chest`) so the pack's own copy of that table is left alone.
+- **The Register stays on the lectern while he stands.** A court left empty for 300 ticks puts him back under with the
+  book still open there, and a bare hand on the lectern calls him again; only a kill spends it.
+- **He re-forms beside the grave, not over it,** a block toward the court's middle, and is lifted out if he ever
+  stands in a pit: an open mouth is 2 deep and would hold him. The shallow dead climb out the same way.
+- **The Roll Call's wraiths have no blow and take none.** Each heals him 1% when it reaches him, and those still out
+  when the reading ends reach him at once; shutting its lid is the only answer. They are drawn as cold wisps until
+  their box model is made.
+- **Interred's "pit or doorway"** is a full block on two opposite sides of the foe's feet.
+- **The Hollow counter stays as provisionally built** (shut lids stop binding him after his second Unmaking in a
+  phase); Ian's ruling is still open.
