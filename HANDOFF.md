@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-13 06:38 MST, by me: Partially addressed #3074: catalogue enumerates JEI ingredients and effects incrementally on the client thread; unbuilt. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-13 07:30 MST, by me: #3417: corrected Last Page character notes, persisted epigraph and strengthened NBT/idempotence GameTest; unbuilt. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -238,11 +238,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-13 07:30 MST** · me · `h-5620c6` — #3417: corrected Last Page character notes, persisted epigraph and strengthened NBT/idempotence GameTest; unbuilt. **Next:** Issue #3417 remains open: compile Core and Frontier, run LastPageGameTest and verify the Diary spread and chime in game.
 - **2026-12-13 06:38 MST** · me · `h-683369` — Partially addressed #3074: catalogue enumerates JEI ingredients and effects incrementally on the client thread; unbuilt. **Next:** Finish slicing recipe source leaves and writer/index work, audit filter counts and first consumers, then run the requested 8 GiB FrameWatch UI tour, result and retained-heap checks.
 - **2026-12-13 06:06 MST** · claude-code · `h-e7a74c` — #3288 closed (bacfcd1a). **Next:** #3479 (HouseTest open room), #3475, #3474, #3476. **Issues:** opened #3479; closed #3288.
 - **2026-12-13 05:45 MST** · claude-code · `h-2848cd` — #3059 written unbuilt (bff8b076): Werewolves' beast and four-legged forms take the look's coat colour (LookKit.coat, hair else skin, over Werewolves' white fur via BeastCoatMixin) and wear the species' ears, horns and tail (forms/client/BeastCoat); Vampirism'… **Next:** Compile Core and Commons, then look in a client with Werewolves and Vampirism: beast/survivalist on Human with hair, Mosskin, Grimalkin, a horned species; a Vampirism vampire and hunter. **Issues:** opened #3478.
 - **2026-12-13 05:41 MST** · claude-code · `h-9bf05f` — #3471 fixed (ad0e44a0): Ledger.apply removes a broken pact by houses and kind (removeIf), not by a payer-less Pact key, so broken tributes no longer throw. **Next:** #3475, then #3474 (decide whether the diplomacy change was meant to move histories; rewrite the goldens and the Rust port), then #3476. **Issues:** opened #3474, #3475, #3476; closed #3471.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-13 05:26 MST** · me · `h-1ba14f` — Fixed #3287 affix serialization against the installed Apotheosis API and generic heirloom fallback item. **Next:** Issue #3287 remains open: compile and run ArtifactAdapterGameTest and RegaliaVerbsGameTest, then verify found items, materials and equip effects in game.
 - **2026-12-13 05:06 MST** · claude-code · `h-e5a336` — #3348 follow-up on Antigravity's landing. **Next:** When Ian builds: compile exile-wilderness, then in a client check that the Kelp Forest stalks reach the surface, render with cutout and leave water when broken, and that giant kelp dries to dried kel…
 - **2026-12-13 05:03 MST** · claude-code (after codex-mcp-client, me) · `h-12d143` — Annal U5's check passed: a default-world legends page (seed 2027, 770,558 rows in 13 segments) takes p99 1.41 ms, the busiest page 2.35 ms and the slowest of 200 pages 3.31 ms (db87af4c, arm64, load ~35); it was 26.4 ms at p99. **Next:** Ian: merge PR #3473 (it closes #3169), or allow the local fast-forward of main to 4c5f7d8c. **Issues:** opened #3472; closed #3169.
@@ -253,7 +254,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-12 18:44 MST** · codex-mcp-client · `h-0632c7` — Integrated Wayworks living worlds in local main 07cf466101. **Next:** After build authorization use the shared build and game slot to qualify normal client, server and legacy worlds under #3445 and #3440. **Issues:** opened #3445.
 - **2026-12-12 18:33 MST** · claude-code · `h-64b486` — Every wood (82) has the pack's chest and barrel: archwood, dreadwood and seven Twilight Forest woods joined the crate woods. **Next:** Compile Core (PackWoodCrates/PackWoodStumps grew); run GradedStorageGameTest and SpecimenCaseGameTest; look at a chest of each grade in a client (#3436). **Issues:** closed #3437.
 - **2026-12-12 17:26 MST** · codex-mcp-client · `h-c619cc` — Installed Wayworks d033cd4a on fg27-test-all with verified backup. **Next:** Ian to try fresh normal seed 27 after the separate Flight client exits.
-- **2026-12-12 17:04 MST** · codex-mcp-client · `h-910cd0` — Normal new Overworlds select exile_wilderness:wayworks. **Next:** Exilecraft #3440 tracks authorized build, normal client and server, reload, progression and legacy saves. **Issues:** opened #3440.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

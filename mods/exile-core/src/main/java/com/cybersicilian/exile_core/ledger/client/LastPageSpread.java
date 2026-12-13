@@ -33,7 +33,7 @@ final class LastPageSpread {
             c.text(when, c.lx(), y, RED_INK);
             y += 14;
         }
-        y = c.wrap(tr("last_page.epigraph"), c.lx(), y, INK) + 8;
+        y = c.wrap(Component.translatable(snap.epigraph()), c.lx(), y, INK) + 8;
         y = c.wrap(tr("last_page.sky"), c.lx(), y, FADED) + 10;
         if (snap.bossesFelled() > 0) {
             c.wrap(tr("last_page.tally", snap.bossesFelled()), c.lx(), y, FADED);
