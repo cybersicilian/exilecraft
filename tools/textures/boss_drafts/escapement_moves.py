@@ -130,14 +130,21 @@ STRIDE = 60.0  # px a planted foot travels back in a step: 3.75 blocks in 20 tic
 def walk() -> dict:
     """Two seconds a stride pair, sampled every 2.5 ticks so no foot slides: a planted foot goes back at the walk's
     own speed (the thigh at asin of the foot's offset over the leg), the other swings through with its knee lifting
-    45; the case sways 3 over the planted foot, the arms swing against the legs, the pendulum with the step."""
+    45; the case sways 3 over the planted foot, the arms swing against the legs, the pendulum with the step.
+
+    The swinging leg leads (#3453): its thigh is through by four fifths of the step and its knee is straight again by
+    then, so the foot hangs clear of the floor until it comes down at the step's end. With the knee still bent under a
+    thigh already forward, the shin stood nearer upright than the planted leg's and the foot reached the floor early:
+    it read as planted while it was still travelling forward, a skate."""
     reach = math.degrees(math.asin(STRIDE / 2 / HIP))
+    through = 0.8
 
     def leg(u: float, planted: bool) -> tuple[float, float]:
         if planted:
             return math.degrees(math.asin((STRIDE / 2 - STRIDE * u) / HIP)), 4.0
-        ease = u * u * (3 - 2 * u)
-        return -reach + 2 * reach * ease, 45.0 * math.sin(math.pi * u)
+        w = min(1.0, u / through)
+        ease = w * w * (3 - 2 * w)
+        return -reach + 2 * reach * ease, 45.0 * math.sin(math.pi * w)
 
     keys = []
     for k in range(17):
