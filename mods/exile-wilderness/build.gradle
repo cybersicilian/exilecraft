@@ -92,6 +92,9 @@ dependencies {
     // Curios gives the atlas its own slot. Soft: only world/atlas/AtlasCurios names its classes, behind
     // ModList.isLoaded("curios"). Same version as Exile Core's and pack/mods/curios.pw.toml.
     compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
+    // Distant Horizons' API: Wayworks hands it far terrain (world/wayworks/far/DhFarTerrain, #3451). Soft: registered
+    // only behind ModList.isLoaded("distanthorizons"). Same version as pack/mods/distanthorizons.pw.toml.
+    compileOnly 'maven.modrinth:uCdwusMi:BoqqUsRP'
 
     // Plain JUnit for the logic with no Minecraft types in it (geo/: names, regions, rivers). Gson reads the shipped
     // voice tables in the tests, as the mod does.
