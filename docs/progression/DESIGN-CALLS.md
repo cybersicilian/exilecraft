@@ -14884,3 +14884,24 @@ open, the code takes these readings:
 - **Nether Stars:** vanilla's Wither drops one itself; on a first kill the layer adds one per further player, up to
   four in all. Tithebone and the Tithe Jaw are plain Frontier items until Exile Tinkers defines the material (trait
   Denying), the axe-head part and the Tithing modifier; Dissonant has no extra drop until then.
+
+## The shard bath (#1123, agent defaults, 2026-12-13)
+
+Built to docs/progression/chemistry-early.md § 3.1. Not compiled or booted.
+
+- **The dope is one component, `exile_core:doped`** (element symbol and school), on the shard, on the crystal knapped
+  from it and on the wand or staff built on that crystal. A doped vessel takes that one school, whatever its crystal's
+  material takes undoped; an undoped Starglass or Shardglass crystal still takes its material's schools, so the bath
+  narrows and retunes and nothing made before it breaks.
+- **The soak is a lab workshop recipe** in the leaching tub: the shard, vinegar (`#exile_core:vinegar`) and one salt
+  (`#exile_core:shard_bath/<element>`: quicklime, slaked lime or bone ash for calcium; verdigris for copper; silver
+  nugget or dust; potash or saltpetre for potassium; sea salt or soda ash for sodium; sulfur; green vitriol for iron;
+  quicksilver). Sixteen recipes, eight schools on each shard. A doped shard can be soaked again to retune it.
+- **One skill per step** (#99): the soak pays Chemistry as the lab recipe's XP, and knapping the crystal pays Arcana
+  through the act `exile_core:shard_cut` (8 XP).
+- **The act gate is on the cut:** a dope for a school that is not open takes, but the knapping surface refuses a
+  doped shard until the player's act reaches the school's (`School.openAct`).
+- **Blood before Act 5:** iron salt on Shardglass tunes blood, and the gate holds it to Act 5, when Dead King's bone
+  is also there. Fire (sulfur) and eldritch (quicksilver) open the same way at Acts 4 and 6.
+- **Not done:** a part swapped at the vise does not move the dope, and Ender and Reach foci wait on their fantasy
+  elements, as the issue says.

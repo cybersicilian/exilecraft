@@ -11006,5 +11006,6 @@
   "exile_core.machine_shop.panel.flow.rack": "%s of %s pieces on the rack",
   "exile_core.machine_shop.panel.flow.bin": "%s %s",
   "exile_core.ponder.frame_machine_shop.header": "Machine Shop",
-  "exile_core.ponder.frame_machine_shop.text_1": "Strike it with a hammer: it forms."
+  "exile_core.ponder.frame_machine_shop.text_1": "Strike it with a hammer: it forms.",
+  "exile_core.shard_bath.doped": "Doped with %s: tuned to %s"
 }

@@ -1,0 +1,14 @@
+{
+  "_comment": "The sodium salt a shard bath takes to tune a shard to holy (#1123).",
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:sea_salt",
+      "required": false
+    },
+    {
+      "id": "chemlib:sodium_carbonate_dust",
+      "required": false
+    }
+  ]
+}

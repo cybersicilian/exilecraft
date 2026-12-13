@@ -114,6 +114,12 @@ a glimpse. `exile_core:starglass_shard` is the glimpse item and waits for #948. 
    Arcana bench then cuts it into that school's focus, as now. A dope for a school that isn't open yet takes, but the
    focus can't be cut before its act (hook 4 already refuses early inscription). Trains Chemistry and Arcana. Needs
    #948 (Starglass and Shardglass registered).
+   **As built (#1123, 2026-12-13; not yet compiled or booted).** The soak is a lab recipe in the leaching tub
+   (`exile/workshop_recipes/lab/shard_bath.json`: the shard, vinegar and a salt from `#exile_core:shard_bath/<element>`),
+   paying Chemistry. Its result carries `exile_core:doped` (`chemistry/ShardBath`). The crystal knapped from a doped
+   shard keeps the dope and pays Arcana (`exile_core:shard_cut`); the knapping surface refuses the shard before its
+   school's act. The wand or staff built on the crystal takes that one school (`vessel/Vessels.stats`).
+   GameTest: Exile Tinkers `vessel/ShardBathGameTest`.
 2. **Iron-gall ink.** Iron's common ink becomes iron-gall black: tannin (bark strips in the tub) with green vitriol,
    mixed at the bench, then vermilion (redstone, which is cinnabar) for the rubric. The Create mixer recipe stays as the
    faster repeat with the same inputs (rule 1); the black dye input is replaced. Uncommon ink keeps its silver (now
