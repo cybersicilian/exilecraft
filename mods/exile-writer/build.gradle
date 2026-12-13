@@ -1,0 +1,110 @@
+// Exile Writer (#3465): the writer's Claude adapter and the anthropic-java SDK, jar-in-jar. Host-only: export.sh puts
+// dist/exile_writer.jar in the .mrpack's server-overrides, and install-instance.sh adds it to a player's instance only
+// with EXILE_HOST=1 (the player who hosts over e4mc). Exile Core works without it, with template text.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+repositories {
+    // Maven Central, for the anthropic-java SDK and its libraries.
+    mavenCentral()
+}
+
+dependencies {
+    // Exile Core holds the writer service (ai/AiSetup) and the rules this adapter writes to (exile-rules' ai package,
+    // compiled into Core's jar).
+    compileOnly project(':exile-core')
+    localRuntime project(':exile-core')
+
+    // The official anthropic-java SDK (MIT), carried jar-in-jar with what it needs. Checked against the pack on
+    // 2026-12-13: no pack jar carries OkHttp, Okio or Jackson; Kotlin for Forge brings kotlin-stdlib and kotlin-reflect
+    // 2.4.21, above the SDK's 1.9.0 floor, and JarJar loads the highest version asked for. slf4j-api and
+    // error_prone_annotations are already server libraries (NeoForge), so they are left out, as are two jars with no
+    // classes at run time.
+    def sdkOnly = {
+        exclude group: 'org.slf4j'
+        exclude group: 'com.google.errorprone'
+        exclude group: 'org.jetbrains', module: 'annotations'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-common'
+    }
+    implementation('com.anthropic:anthropic-java:3.21.0', sdkOnly)
+    jarJar('com.anthropic:anthropic-java:3.21.0', sdkOnly)
+    additionalRuntimeClasspath('com.anthropic:anthropic-java:3.21.0', sdkOnly)
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// pack/tools/pack-artifacts.py stages dist/<mod_id>.jar (a stable name), as a host-only jar (HOST_ONLY there).
+// Captured at configuration time: the configuration cache can't reach project properties when the task runs.
+var distName = "${mod_id}.jar"
+var copyToDist = tasks.register('copyToDist', Copy) {
+    from tasks.named('jar')
+    into 'dist'
+    rename(/^.*\.jar$/, distName)
+}
+tasks.named('build') { finalizedBy copyToDist }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

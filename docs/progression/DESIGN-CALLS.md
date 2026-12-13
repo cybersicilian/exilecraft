@@ -15895,6 +15895,12 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   leaves them out (and two jars with no classes). **Cost to flag: the SDK and its libraries add about 60 MB to
   `exile_core.jar`** (anthropic-java-core alone is 54 MB), on clients too, though only the server calls it. If that
   is too much, the way out is a server-only companion jar; that is Ian's call.
+- **Settled: the SDK is host-only, in Exile Writer** (Ian, 2026-12-13, #3465: "Server-only companion jar").
+  `ClaudeWriter` and the SDK moved to `mods/exile-writer` (`exile_writer.jar`); Exile Core carries neither and has no
+  writer until Exile Writer installs one as it loads (`AiSetup.installWriter`). `pack-artifacts.py` marks it
+  `HOST_ONLY`: export.sh puts it in the .mrpack's `server-overrides/mods`, install-instance.sh adds it only with
+  `EXILE_HOST=1` (the e4mc host) and removes it otherwise, and boot tests and `play-server.sh` stage it with the rest.
+  It registers nothing and opens no channel, so players without it join a host with it.
 - **The request:** the house rules (`WriterPrompt.RULES`, written to what `FactCheck` enforces) as a cached system
   prefix, the sheet and brief as the user turn, the answer to a schema derived from a `Reply(text, claims)` record
   (`output_config.format`). Adaptive thinking (always on for Claude Opus 5.5), `writer_effort = "high"` in `[ai]`,

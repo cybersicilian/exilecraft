@@ -8,6 +8,8 @@
 #
 #   EVERYCOMP_CLIENT_SNAPSHOT seeds a matching offline Every Compat cache.
 #   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
+#   EXILE_HOST=1   this instance hosts the world (e4mc): add the host-only jars too, Exile Writer and its ~60 MB SDK
+#                  (#3465). Without it they are left out, and removed if an earlier install put them in.
 #
 # Refuses while a Minecraft client runs: never swap a running player's mods.
 set -euo pipefail
@@ -32,7 +34,8 @@ tar -czf "$GAME/backups/mods-config-$STAMP.tgz" -C "$GAME" mods config $(cd "$GA
 (cd "$ROOT/pack" && "$ROOT/pack/tools/packwiz-lock.sh" packwiz refresh)  # one packwiz at a time (#3156)
 (cd "$GAME" && java -jar packwiz-installer-bootstrap.jar -g -s client "file://$ROOT/pack/pack.toml" | tee "install-$STAMP.log" | tail -3)
 
-python3 "$ROOT/pack/tools/pack-artifacts.py" stage "$GAME/mods" --track \
+JARS=shared; [ "${EXILE_HOST:-}" = 1 ] && JARS=all
+python3 "$ROOT/pack/tools/pack-artifacts.py" stage "$GAME/mods" --track --jars "$JARS" \
   --datapacks "$GAME/moonlight-global-datapacks"
 
 if [ -n "${EVERYCOMP_CLIENT_SNAPSHOT:-}" ]; then
