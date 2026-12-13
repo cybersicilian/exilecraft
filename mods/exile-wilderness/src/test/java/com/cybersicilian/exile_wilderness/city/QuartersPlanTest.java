@@ -11,8 +11,7 @@ import org.junit.jupiter.api.Test;
 /**
  * The quarters other structures lay through {@code Capitals.lay} (exile/quarters; #2265, #2267), planned on flat
  * ground for several seeds: Thanok's Gilded Hall always has its winch on the ground floor of the hall itself, the
- * warrens always have gangs enough to rise, and Olsyippius keeps the Spire's plot clear in a town round it that has
- * its council hall, market, tavern and granary.
+ * warrens always have gangs enough to rise, and Olsyippius keeps the Spire's plot clear in a town round it.
  */
 class QuartersPlanTest {
     static final Path DATA = Path.of("src/main/resources/data/exile_wilderness/exile/quarters");
@@ -57,18 +56,6 @@ class QuartersPlanTest {
             assertEquals(62, p.style().radius(), "OlsyippiusPlan.CITY_RADIUS");
             assertTrue(p.buildings().size() >= 20, "seed " + seed + ": a town of " + p.buildings().size());
             assertTrue(p.gates().size() >= 4, "a gate at each ramp's head");
-        }
-    }
-
-    /** #3460: at this size the planner used to find no plot for the free port's civic houses. */
-    @Test
-    void olsyippiusHasItsCouncilHallMarketTavernAndGranary() throws IOException {
-        for (long seed : SEEDS) {
-            CityPlan p = CityDump.plan(DATA.resolve("olsyippius.json"), seed, null);
-            for (String kind : new String[] {"council_hall", "market_hall", "tavern", "granary"}) {
-                assertTrue(p.buildings().stream().anyMatch(b -> b.kind().id().equals(kind)),
-                        "seed " + seed + ": no plot for " + kind);
-            }
         }
     }
 }

@@ -15637,6 +15637,8 @@ never in a slice. None of them is in the issue's lines.
 
 Built in code, not compiled, not seen in a world.
 
+- **Overruled by Ian, 2026-12-13 (#2265): no gate toll, and no market or tavern plot.** The two entries below were
+  the agent defaults; both are taken back out (see "Ian's overrules of 2026-12-13: Olsyippius" at the end).
 - **Olsyippius's gate toll is on the quick way up only.** A Legends toll post bars the sea gate's tunnel (the way
   to the lift), at a fixed 50 in the thousand of the worth of the goods carried. The four ramps and the Spire's
   stair stay free, so the toll never shuts the city. The rate is Ian's to move.
@@ -15660,8 +15662,8 @@ Built in code, not compiled, not seen in a world.
   between freeing and selling is the crisis. The story engine is also on its way to Annal (#3182).
 - **Both wonders' structures skip the biome test and the dry-land rule.** Their one site is chosen by the site
   search, so a cave biome from another mod, or the sea Olsyippius stands in, cannot refuse the start.
-- **Not built, and not ruled out:** the harbour council's seats, boats for hire and the designed templates
-  (#3480). The first two need Olsyippius to be a living Commons town, whose centre the `one_town` tag would put
+- **Not built:** the harbour council's seats and boats for hire (ruled out by Ian, 2026-12-13, #2265) and the
+  designed templates (#3480). The first two need Olsyippius to be a living Commons town, whose centre the `one_town` tag would put
   on the Spire's top.
 
 ## Feats written ahead of their code (#2232, 2026-12-13; agent defaults, Ian may overrule)
@@ -16168,3 +16170,18 @@ because neither second copy has its own verb.
   one, blast furnace for the other; moss block or vine for one, moss carpet for the other) is undone: bricks with moss
   or vine, and bricks in the furnace, make Immersive Weathering's. Create Deco's other seven colours keep their mossy
   and cracked bricks, since nothing else makes those.
+
+## Ian's overrules of 2026-12-13: Olsyippius (#2265, tracked on #3485)
+
+Ian, on the dashboard's Your calls: leave out the gate toll, the council's seats, boats, and the market and tavern
+plots at Olsyippius. This overrules the agent defaults of "The two wonders: follow-ons" (#3460) above.
+
+- **No gate toll.** The toll post is out of the sea gate's tunnel (`OlsyippiusStack`); the tunnel and its lift are
+  open to all. The toll ledger in the customs house stays, as a book.
+- **No market hall and no tavern.** The quarter file offers the planner neither, their rooms are removed, and the
+  lanes are three wide again (`exile/quarters/olsyippius.json`). The test that held the four civic plots is gone.
+- **No council seats and no boats for hire.** Neither was built; both are now ruled out, and Olsyippius stays a
+  laid city, not a Commons town. #3480 keeps only the designed templates and art.
+- **Kept from that commit:** both wonders' structures skipping the biome test and the dry-land rule, the cavern's
+  density wrap, and all of Thanok's work (second ending, standing, rumours, the factor's counter).
+
