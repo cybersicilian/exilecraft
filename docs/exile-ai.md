@@ -655,6 +655,19 @@ and Kotlin for Forge's Kotlin 2.4.21 is above the SDK's 1.9.0 floor; slf4j-api a
 out of the jar, since NeoForge's server already has them. It adds about 60 MB to `exile_core.jar` (DESIGN-CALLS
 § "The writer service").
 
+**The world bible (built, [#3464](https://github.com/cybersicilian/exilecraft/issues/3464); not compiled in the mods
+or booted).** `ai/WorldBible` (rules) renders a world's standing facts from its ledger: a header saying it is
+background (a piece still names only what its sheet lists, so `FactCheck` holds the same line), the house voice, the
+peoples (succession, titles, marriages, enmities), the independent realms (holder, lands), the lands by ring, the
+living houses and the saga's beats in the Chronicle's words. Every section is sorted and capped (48 lines; 20,000
+characters at most, cut at a line), so the same ledger gives the same bytes. Legends (`RealmBible`) builds it off the
+server thread when a world's history is made, before the first written sentence, or at the first whole season in a
+world made earlier, and Exile Core keeps it once in `exile_core_ai.dat` (`AiSetup.bibleKeeper`); a kept bible is never
+replaced, so the cache stays warm for the world's life. `ClaudeWriter` sends the rules and then the bible as system
+blocks, the breakpoint on the bible: the rules alone (about 300 tokens) are under Claude Opus 5.5's 512-token cache
+minimum, the two together are about 1,100 on a 50-year test world. The bible is not in `Requests.hash`: an answer
+written against an earlier bible stays (rule 5).
+
 ## Checks
 
 - **Same seed, same skeletons**: the director runs twice on one ledger, and the results match.
