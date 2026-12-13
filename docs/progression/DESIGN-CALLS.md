@@ -15241,7 +15241,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   40-tick flicker. The Dissonant modifiers (Windward, Undertow, Glare, Lampbearer) are owed in Exile Tinkers.
 - **The reward** (a gem a player and 3-5 coins) drops from the layer at the Keeper's death
   (`exile_frontier:entities/keeper_reward`), not from the spawner's eject table, which is the jar's.
-- **The name and the clock (the plan's open questions 2 and 3): kept.** "Keeper of ..." stays: the jar's tags,
+- **The name is overruled by Ian, 2026-12-13 (#3485): they are the Hands ("Hand of ..."); the clock stands.** The
+  default was: the name and the clock (the plan's open questions 2 and 3): kept. "Keeper of ..." stays: the jar's tags,
   advancements and lang use it, and the Foundry Keeper is a different act and place. The stopped clock stays: the
   Keepers never lock time, which is the Escapement's alone. Both are Ian's to overrule.
 
@@ -16264,6 +16265,13 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   **Smash** (the Plumb: a blow after a fall). The plan called the Guard a crossguard, a part Tinkers does not have;
   a large plate is its nearest. They ride the fights' own tables with the first-kill flag like the first trophies
   (first kill always, repeats 10%), and are not the plain Frontier items #3455 removed. Their look is a recolour.
+- **The Meridian Keepers are the Hands** (#734): the Hand of Winds, the Hand of Tides, the Hand of Suns and the Hand
+  of the Meridian; together, the Meridian Hands. This overrules the default in "The Meridian Keepers' layers" (keep
+  "Keeper of ..."), so Keeper is the Foundry Keeper's word alone. The jar's lang cannot be edited here, so the fight
+  names the mob itself as it lays over it (`KeeperFight.begin` sets a translatable custom name,
+  `entity.exile_frontier.hand.<kind>`), which the boss bar and death lines read. The jar's tag
+  (`integrated_aether.keeper_of_*`), our class names, fight kinds, sound ids and loot table ids keep "keeper": no
+  player reads them, and renaming saved kinds would orphan a fight in progress.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 
