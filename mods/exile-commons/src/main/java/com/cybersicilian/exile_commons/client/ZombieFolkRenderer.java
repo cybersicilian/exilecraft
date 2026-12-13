@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.monster.ZombieVillager;
+import net.minecraft.world.entity.npc.VillagerData;
 
 /**
  * Zombie villagers are zombie townsfolk: drawn as the townsperson they were, in their trade's clothes and their
@@ -39,14 +40,22 @@ public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
         static Was of(ZombieVillager z) {
             Was last = SEEN.get(z);
             if (last != null && last.tick == z.tickCount) return last;
-            String trade = BuiltInRegistries.VILLAGER_PROFESSION.getKey(z.getVillagerData().getProfession()).getPath();
-            Was now = new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> TRADES.getOrDefault(trade, trade)),
-                    BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath(),
+            Was now = new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> trade(z.getVillagerData())),
+                    village(z.getVillagerData()),
                     Risen.species(z.getUUID()).orElse(Looks.HUMAN), z.tickCount);
             SEEN.put(z, now);
             return now;
         }
     }
+
+    /** The trade a villager's profession is drawn as: its townsperson's name for it. */
+    static String trade(VillagerData d) {
+        String trade = BuiltInRegistries.VILLAGER_PROFESSION.getKey(d.getProfession()).getPath();
+        return TRADES.getOrDefault(trade, trade);
+    }
+
+    /** The village type whose accent a villager wears. */
+    static String village(VillagerData d) { return BuiltInRegistries.VILLAGER_TYPE.getKey(d.getType()).getPath(); }
 
     public ZombieFolkRenderer(EntityRendererProvider.Context context) {
         super(context, Was::of, Reaching::new);
