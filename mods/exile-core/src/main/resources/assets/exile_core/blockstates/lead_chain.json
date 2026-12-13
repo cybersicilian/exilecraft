@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "exile_core:block/lead_chain"
+    },
+    "axis=z": {
+      "model": "exile_core:block/lead_chain",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "exile_core:block/lead_chain",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

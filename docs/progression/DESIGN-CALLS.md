@@ -15568,3 +15568,17 @@ never in a slice. None of them is in the issue's lines.
 - **A short tithe.** The world turn already sends a vassal's tithe only as far as its seat's purse goes. For a seat a
   player's character holds, the part not sent trains Tax Evasion once a season and is FRAUD at the liege's seat
   (the steward counts it), unless the holder has Cooked Books. Tribute between realms is left alone.
+
+## Metal family, the decor set and the cut members (#1826, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Silver has no ore, deepslate ore, raw or raw block.** Silver is not in the ore table (`datapacks/exile-ores`), so
+  it is not mined in the overworld; the four members are cut in the manifest. Superb Warfare's silver ore stays hidden.
+- **Tin's raw form is tin oxide dust**, what cassiterite ore drops. Its deepslate ore is cut (cassiterite forms in
+  granite country above y -16) and so is its raw block (a dust has none).
+- **The 76 decor blocks are Exile Core's**, from one table (`crafting/MetalFamily.java`, `tools/textures/metal_family.py`):
+  cut, bricks, tiles, pillar and grate are cut from the metal's block at the mason table, four a block; bars are six
+  ingots for sixteen; a chain is an ingot between two nuggets; a door six ingots for three; a trapdoor six sheets for
+  two (sheets, so it does not clash with bars); a lantern eight nuggets about a torch. Construction, at the level the
+  metal's ingot asks.
+- **Doors and trapdoors open by hand**, as copper's do, in every metal. Every block is as hard as copper's set.
+- **The textures are stand-ins drawn by rule**: one pattern a kind, told apart by the metal's ramp. The art pass is owed.

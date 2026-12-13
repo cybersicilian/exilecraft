@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:storage_blocks/gold"
+  },
+  "result": {
+    "id": "exile_core:gold_pillar",
+    "count": 4
+  }
+}

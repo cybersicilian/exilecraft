@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "exile_core:block/copper_lantern"
+    },
+    "hanging=true": {
+      "model": "exile_core:block/copper_lantern_hanging"
+    }
+  }
+}

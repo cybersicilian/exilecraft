@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:storage_blocks/bronze"
+  },
+  "result": {
+    "id": "exile_core:bronze_grate",
+    "count": 4
+  }
+}

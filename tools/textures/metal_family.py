@@ -10,8 +10,17 @@ icon, the item model, the name, its `#c:` tag, its recipe, its ledger row and it
   wire   rolled from the sheet, two a roll (the same mill)
   gear   four sheets about a rod, at the workbench
 
-The decor set (cut, bricks, tiles, pillar, grate, bars, chain, door, trapdoor, lantern) and the tin and silver ores
-and raws are blocks and are not written here yet.
+The decor set no mod has is written here too, as blocks from a second table (DECOR): textures drawn by rule in the
+metal's ramp, block and item models, blockstate, loot table, tags, recipe, name, ledger row and manifest member.
+
+  cut, bricks, tiles, pillar, grate   cut from the metal's block at the mason table, four a block
+  bars                                six ingots, sixteen bars
+  chain                               nugget, ingot, nugget
+  door                                six ingots, three doors
+  trapdoor                            six sheets, two trapdoors
+  lantern                             eight nuggets about a torch
+
+The block textures are stand-ins by rule (one pattern for every metal, told apart by ramp); the art pass is owed.
 
 Usage:
   python3 tools/textures/metal_family.py [--check] [--sheet OUT.png]
@@ -66,6 +75,37 @@ FORMS = {  # form: (title, #c: tag folder, family member)
     "wire": ("Wire", "wires", "wire"),
     "gear": ("Gear", "gears", "gear"),
 }
+# The decor set no mod in the pack has, per metal (the same table as MetalFamily.java's decor rows).
+DECOR = [
+    ("copper", ["bricks", "pillar", "lantern"]),
+    ("tin", ["cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern"]),
+    ("zinc", ["cut", "tiles", "pillar", "grate", "chain", "lantern"]),
+    ("lead", ["cut", "bricks", "tiles", "pillar", "grate", "chain", "door", "trapdoor", "lantern"]),
+    ("silver", ["cut", "bricks", "tiles", "pillar", "grate", "bars", "chain", "door", "trapdoor", "lantern"]),
+    ("gold", ["cut", "bricks", "tiles", "pillar", "chain", "lantern"]),
+    ("iron", ["bricks", "tiles", "grate"]),
+    ("bronze", ["bricks", "tiles", "grate", "bars", "chain", "door", "trapdoor", "lantern"]),
+    ("brass", ["cut", "pillar", "grate", "chain", "lantern"]),
+    ("steel", ["cut", "bricks", "tiles", "pillar", "grate", "chain", "lantern"]),
+    ("cast_iron", ["cut", "bricks", "tiles", "pillar", "grate", "chain", "door", "trapdoor", "lantern"]),
+]
+KINDS = {  # kind: name pattern
+    "cut": "Cut {}", "bricks": "{} Bricks", "tiles": "{} Tiles", "pillar": "{} Pillar", "grate": "{} Grate",
+    "bars": "{} Bars", "chain": "{} Chain", "door": "{} Door", "trapdoor": "{} Trapdoor", "lantern": "{} Lantern",
+}
+CUT_KINDS = ("cut", "bricks", "tiles", "pillar", "grate")  # cut from the block at the mason table
+BLOCKS_ROOT = "data/minecraft/tags/block"
+# Members of the manifest that are cut, with the reason (docs/progression/DESIGN-CALLS.md).
+CUTS = {
+    ("silver", "ore"): "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld",
+    ("silver", "deepslate_ore"): "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld",
+    ("silver", "raw"): "no silver ore, so no raw silver",
+    ("silver", "raw_block"): "no silver ore, so no raw silver",
+    ("tin", "deepslate_ore"): "cassiterite forms in granite country above y -16; it has no deepslate host",
+    ("tin", "raw_block"): "cassiterite gives tin oxide dust, a dust, which has no raw block",
+}
+FILLS = {("tin", "raw"): {"item": "chemlib:tin_oxide_dust"}}  # what cassiterite ore drops
+
 ROLLING_ACT = 1  # the rolling mill and its rods are Act 1 (create-power.csv)
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22}  # the skill level the metal's own ingot asks at its act
 
@@ -146,6 +186,416 @@ def draw(metal: str, form: str, ramp: str, seed: int) -> Canvas:
 
 
 # ---------------------------------------------------------------- data
+
+# ---------------------------------------------------------------- decor blocks
+
+def block_id(metal: str, kind: str) -> str:
+    return f"cut_{metal}" if kind == "cut" else f"{metal}_{kind}"
+
+
+def grid():
+    return np.mgrid[0:16, 0:16]
+
+
+def speck(seed: int, base: np.ndarray, amount: float = 0.14) -> np.ndarray:
+    """A plate's wear: a few cells a shade down or up."""
+    r = np.random.default_rng(seed).random((16, 16))
+    return np.where(r < amount / 2, base - 1, np.where(r > 1 - amount / 2, base + 1, base))
+
+
+def plate(mat: str, idx: np.ndarray, alpha: np.ndarray | None = None) -> Canvas:
+    c = Canvas(mat, 0)
+    c.idx[:] = np.clip(idx, 1, 5)
+    if alpha is not None:
+        c.alpha[:] = np.where(alpha, 255, 0)
+    return c
+
+
+def t_cut(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    qx, qy = x % 8, y % 8
+    idx = speck(seed, np.full((16, 16), 3))
+    idx = np.where((qx == 0) | (qy == 0), 4, idx)
+    idx = np.where((qx == 7) | (qy == 7), 2, idx)
+    return plate(mat, idx)
+
+
+def t_bricks(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    row = y // 4
+    bx = (x + np.where(row % 2 == 1, 4, 0)) % 8
+    idx = speck(seed, np.full((16, 16), 3))
+    idx = np.where(y % 4 == 0, 4, idx)
+    idx = np.where((y % 4 == 3) | (bx == 7), 1, idx)
+    return plate(mat, idx)
+
+
+def t_tiles(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    idx = np.where(((x // 4) + (y // 4)) % 2 == 0, 3, 4)
+    idx = np.where((x % 4 == 0) | (y % 4 == 0), idx + 1, idx)
+    idx = np.where((x % 4 == 3) | (y % 4 == 3), 1, idx)
+    return plate(mat, idx)
+
+
+def t_pillar_side(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    idx = np.array([2, 5, 4, 2])[x % 4]
+    idx = np.where((y == 0) | (y == 15), 2, idx)
+    idx = np.where((y == 1) | (y == 14), 4, idx)
+    return plate(mat, idx)
+
+
+def t_pillar_top(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    d = np.maximum(np.abs(x - 7.5), np.abs(y - 7.5))
+    idx = np.where(d > 7, 2, np.where(d > 6, 4, np.where(d > 3, 3, np.where(d > 2, 2, 4))))
+    return plate(mat, speck(seed, idx, 0.06))
+
+
+def t_grate(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    v, h = x % 4 == 0, y % 4 == 0
+    edge = (x == 0) | (x == 15) | (y == 0) | (y == 15)
+    idx = np.where(v & h, 5, np.where(h, 4, 3))
+    idx = np.where(edge, 2, idx)
+    return plate(mat, idx, v | h | edge)
+
+
+def t_bars(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    bar = (x % 4 == 3) | (x % 4 == 0)
+    rail = (y == 0) | (y == 15)
+    idx = np.where(x % 4 == 3, 4, 2)
+    idx = np.where(rail, 3, idx)
+    return plate(mat, idx, bar | rail)
+
+
+def t_chain(mat: str, seed: int) -> Canvas:
+    """Vanilla's chain layout: columns 0 to 2 are one plane of links, columns 3 to 5 the plane across it."""
+    idx = np.full((16, 16), 3)
+    alpha = np.zeros((16, 16), dtype=bool)
+    for plane, shift in ((0, 0), (3, 4)):
+        for yy in range(16):
+            r = (yy + shift) % 8
+            cells = {0: [(1, 4)], 1: [(0, 4), (2, 2)], 2: [(0, 4), (2, 2)], 3: [(0, 4), (2, 2)], 4: [(1, 2)]}.get(r, [(1, 3)])
+            for cx, shade in cells:
+                alpha[yy, plane + cx] = True
+                idx[yy, plane + cx] = shade
+    return plate(mat, idx, alpha)
+
+
+def t_door(mat: str, seed: int, top: bool) -> Canvas:
+    y, x = grid()
+    idx = speck(seed, np.full((16, 16), 3), 0.08)
+    frame = (x == 0) | (x == 15) | ((y == 0) if top else (y == 15))
+    idx = np.where((x == 1) | (x == 14), 4, idx)
+    idx = np.where(frame, 2, idx)
+    alpha = np.ones((16, 16), dtype=bool)
+    if top:
+        slot = ((x >= 4) & (x <= 6) | (x >= 9) & (x <= 11)) & (y >= 3) & (y <= 9)
+        rim_ = ((x >= 3) & (x <= 12)) & (y >= 2) & (y <= 10) & ~slot
+        idx = np.where(rim_, 1, idx)
+        alpha &= ~slot
+        idx = np.where((y >= 13) & (x >= 11) & (x <= 12), 5, idx)  # the handle, at the door's middle
+    else:
+        panel = (x >= 3) & (x <= 12) & (y >= 3) & (y <= 12)
+        idx = np.where(panel & ((x == 3) | (y == 3)), 2, idx)
+        idx = np.where(panel & ((x == 12) | (y == 12)), 4, idx)
+        idx = np.where((y <= 0) & (x >= 11) & (x <= 12), 5, idx)
+    return plate(mat, idx, alpha)
+
+
+def t_trapdoor(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    idx = speck(seed, np.full((16, 16), 3), 0.08)
+    idx = np.where((x == 1) | (x == 14) | (y == 1) | (y == 14), 4, idx)
+    idx = np.where((x == 0) | (x == 15) | (y == 0) | (y == 15), 2, idx)
+    idx = np.where((x == 7) | (y == 7), 4, idx)
+    idx = np.where((x == 8) | (y == 8), 2, idx)
+    hole = ((x >= 3) & (x <= 5) | (x >= 10) & (x <= 12)) & ((y >= 3) & (y <= 5) | (y >= 10) & (y <= 12))
+    return plate(mat, idx, ~hole)
+
+
+def t_lantern(mat: str, seed: int) -> Canvas:
+    """Vanilla's lantern layout: the body's sides at (0,2)-(6,9), its top and bottom at (0,9)-(6,15), the cap's sides
+    at (1,0)-(5,2) and top at (1,10)-(5,14), and the chain's bits at (11,1)-(14,12)."""
+    y, x = grid()
+    c = Canvas(mat, 3)
+    c.alpha[:] = 0
+    side = (x <= 5) & (y >= 2) & (y <= 8)
+    c.alpha[side] = 255
+    c.idx[side & ((x == 0) | (x == 5))] = 2
+    c.idx[side & (y == 2)] = 4
+    c.idx[side & (y == 8)] = 1
+    glass = (x >= 1) & (x <= 4) & (y >= 3) & (y <= 7)
+    c.mat[glass] = "gold"
+    c.idx[glass] = np.where((x >= 2) & (x <= 3) & (y >= 4) & (y <= 6), 6, 5)[glass]
+    ends = (x <= 5) & (y >= 9) & (y <= 14)
+    c.alpha[ends] = 255
+    c.idx[ends] = 3
+    c.idx[ends & ((x == 0) | (x == 5) | (y == 9) | (y == 14))] = 2
+    c.idx[(x >= 1) & (x <= 4) & (y >= 10) & (y <= 13)] = 4
+    cap = (x >= 1) & (x <= 4) & (y <= 1)
+    c.alpha[cap] = 255
+    c.idx[cap] = np.where(y == 0, 4, 2)[cap]
+    link = (x >= 11) & (x <= 13) & (y >= 1) & (y <= 12) & ((x == 12) | (y % 4 == 1) | (y % 4 == 2))
+    c.alpha[link] = 255
+    c.idx[link] = np.where(x == 12, 3, np.where(x == 11, 4, 2))[link]
+    return c
+
+
+def i_lantern(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    c = Canvas(mat, 3)
+    c.alpha[:] = 0
+    ring = (x >= 6) & (x <= 9) & (y >= 0) & (y <= 2) & ~((x >= 7) & (x <= 8) & (y == 1))
+    cap = (x >= 5) & (x <= 10) & (y >= 3) & (y <= 4)
+    body = (x >= 4) & (x <= 11) & (y >= 5) & (y <= 12)
+    base = (x >= 5) & (x <= 10) & (y == 13)
+    for m in (ring, cap, body, base):
+        c.alpha[m] = 255
+    c.idx[cap & (y == 3)] = 4
+    c.idx[body & ((x == 4) | (x == 11) | (y == 12))] = 1
+    c.idx[body & (y == 5)] = 4
+    c.idx[base] = 2
+    glass = (x >= 5) & (x <= 10) & (y >= 6) & (y <= 11)
+    c.mat[glass] = "gold"
+    c.idx[glass] = np.where((x >= 7) & (x <= 8) & (y >= 7) & (y <= 10), 6, 5)[glass]
+    post = glass & ((x == 5) | (x == 10)) & (y % 2 == 0)
+    c.mat[post] = mat
+    c.idx[post] = 2
+    return c
+
+
+def i_chain(mat: str, seed: int) -> Canvas:
+    c = Canvas(mat, 3)
+    c.alpha[:] = 0
+    for k in range(3):  # three links down the middle, ring and edge by turns
+        top = 1 + 5 * k
+        for yy in range(top, min(16, top + 5)):
+            r = yy - top
+            cells = [(7, 4), (8, 2)] if r in (0, 4) else [(6, 4), (9, 2)]
+            for cx, shade in cells:
+                c.alpha[yy, cx] = 255
+                c.idx[yy, cx] = shade
+        for yy in range(top + 3, min(16, top + 7)):
+            for cx, shade in ((7, 3), (8, 2)):
+                if c.alpha[yy, cx] == 0:
+                    c.alpha[yy, cx] = 255
+                    c.idx[yy, cx] = shade
+    return c
+
+
+def i_door(mat: str, seed: int) -> Canvas:
+    y, x = grid()
+    c = Canvas(mat, 3)
+    c.alpha[:] = 0
+    door = (x >= 3) & (x <= 12) & (y >= 0) & (y <= 15)
+    c.alpha[door] = 255
+    c.idx[door & ((x == 3) | (x == 12) | (y == 0) | (y == 15))] = 1
+    c.idx[door & ((x == 4) | (y == 1)) & (x < 12) & (x > 3) & (y > 0) & (y < 15)] = 4
+    slot = ((x >= 5) & (x <= 6) | (x >= 9) & (x <= 10)) & (y >= 3) & (y <= 6)
+    c.alpha[slot] = 0
+    panel = (x >= 5) & (x <= 10) & (y >= 10) & (y <= 13)
+    c.idx[panel & ((x == 5) | (y == 10))] = 2
+    c.idx[panel & ((x == 10) | (y == 13))] = 4
+    c.idx[(x == 10) & (y >= 7) & (y <= 8)] = 5
+    return c
+
+
+def tex_id(name: str) -> str:
+    return f"{NS}:block/{name}"
+
+
+def model(parent: str, textures: dict, render: str | None = None) -> dict:
+    m = {"parent": parent, "textures": textures}
+    if render:
+        m["render_type"] = render
+    return m
+
+
+def door_state(path: str) -> dict:
+    variants = {}
+    base = {"east": 0, "south": 90, "west": 180, "north": 270}
+    for facing, y0 in base.items():
+        for half in ("lower", "upper"):
+            part = "bottom" if half == "lower" else "top"
+            for hinge in ("left", "right"):
+                for is_open in (False, True):
+                    name = f"{NS}:block/{path}_{part}_{hinge}" + ("_open" if is_open else "")
+                    rot = (y0 + (0 if not is_open else 90 if hinge == "left" else 270)) % 360
+                    v = {"model": name}
+                    if rot:
+                        v["y"] = rot
+                    variants[f"facing={facing},half={half},hinge={hinge},open={str(is_open).lower()}"] = v
+    return {"variants": variants}
+
+
+def trapdoor_state(path: str) -> dict:
+    variants = {}
+    for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        for half in ("bottom", "top"):
+            variants[f"facing={facing},half={half},open=false"] = {"model": f"{NS}:block/{path}_{half}"}
+            v = {"model": f"{NS}:block/{path}_open"}
+            if rot:
+                v["y"] = rot
+            variants[f"facing={facing},half={half},open=true"] = v
+    return {"variants": variants}
+
+
+def bars_state(path: str) -> dict:
+    m = lambda part: f"{NS}:block/{path}_{part}"  # noqa: E731
+    f = "false"
+    return {"multipart": [
+        {"apply": {"model": m("post_ends")}},
+        {"when": {"north": f, "east": f, "south": f, "west": f}, "apply": {"model": m("post")}},
+        {"when": {"north": "true", "east": f, "south": f, "west": f}, "apply": {"model": m("cap")}},
+        {"when": {"north": f, "east": "true", "south": f, "west": f}, "apply": {"model": m("cap"), "y": 90}},
+        {"when": {"north": f, "east": f, "south": "true", "west": f}, "apply": {"model": m("cap_alt")}},
+        {"when": {"north": f, "east": f, "south": f, "west": "true"}, "apply": {"model": m("cap_alt"), "y": 90}},
+        {"when": {"north": "true"}, "apply": {"model": m("side")}},
+        {"when": {"east": "true"}, "apply": {"model": m("side"), "y": 90}},
+        {"when": {"south": "true"}, "apply": {"model": m("side_alt")}},
+        {"when": {"west": "true"}, "apply": {"model": m("side_alt"), "y": 90}},
+    ]}
+
+
+def axis_state(upright: str, lying: str) -> dict:
+    return {"variants": {"axis=y": {"model": upright}, "axis=z": {"model": lying, "x": 90},
+                         "axis=x": {"model": lying, "x": 90, "y": 90}}}
+
+
+def decor_recipe(metal: str, kind: str, path: str) -> dict:
+    ingot, nugget, plate_ = {"tag": f"c:ingots/{metal}"}, {"tag": f"c:nuggets/{metal}"}, {"tag": f"c:plates/{metal}"}
+    result = lambda n: {"id": f"{NS}:{path}", "count": n}  # noqa: E731
+    if kind in CUT_KINDS:
+        return {"type": "minecraft:stonecutting", "ingredient": {"tag": f"c:storage_blocks/{metal}"}, "result": result(4)}
+    shaped = {"type": "minecraft:crafting_shaped", "category": "building"}
+    if kind == "bars":
+        return {**shaped, "pattern": ["###", "###"], "key": {"#": ingot}, "result": result(16)}
+    if kind == "chain":
+        return {**shaped, "pattern": ["n", "#", "n"], "key": {"#": ingot, "n": nugget}, "result": result(1)}
+    if kind == "door":
+        return {**shaped, "pattern": ["##", "##", "##"], "key": {"#": ingot}, "result": result(3)}
+    if kind == "trapdoor":
+        return {**shaped, "pattern": ["###", "###"], "key": {"#": plate_}, "result": result(2)}
+    return {**shaped, "pattern": ["nnn", "ntn", "nnn"], "key": {"n": nugget, "t": {"item": "minecraft:torch"}},
+            "result": result(1)}
+
+
+def decor_row(metal: str, title: str, act: int, kind: str, path: str) -> list[str]:
+    low = title.lower()
+    if kind in CUT_KINDS:
+        gate, station = f"Cut from a block of {low} at the mason table, four a block", "exile:masonry_table"
+    else:
+        gate = {"bars": f"Six {low} ingots, sixteen bars", "chain": f"A {low} ingot between two nuggets",
+                "door": f"Six {low} ingots, three doors", "trapdoor": f"Six {low} sheets, two trapdoors",
+                "lantern": f"Eight {low} nuggets about a torch"}[kind]
+        station = "exile:workbench"
+    return [NS, f"{NS}:{path}", KINDS[kind].format(title), "block", str(act), gate, station, "construction",
+            str(LEVEL[act]), "keep", "none", "", f"Metal family decor ({ISSUE}): tools/textures/metal_family.py"]
+
+
+def decor(out: "Out", ramps: dict, lang: dict, rows: list, members: dict) -> int:
+    """Writes every decor block's files; returns how many blocks."""
+    titles = {m[0]: (m[1], m[2], m[3]) for m in METALS}
+    assets = RES / f"assets/{NS}"
+    pick, doors, trapdoors = [], [], []
+    count = 0
+    for n, (metal, kinds) in enumerate(DECOR):
+        title, ramp, act = titles[metal]
+        for k, kind in enumerate(kinds):
+            path = block_id(metal, kind)
+            seed = 18260 + 31 * n + k
+            bid = f"{NS}:{path}"
+            count += 1
+
+            def png(name: str, c: Canvas, folder: str = "block") -> None:
+                out.png(assets / f"textures/{folder}/{name}.png", c.render(ramps))
+
+            def block_model(name: str, m: dict) -> None:
+                out.json(assets / f"models/block/{name}.json", m)
+
+            state = {"variants": {"": {"model": f"{NS}:block/{path}"}}}
+            item_model = {"parent": f"{NS}:block/{path}"}
+            flat = {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{path}"}}
+            if kind in ("cut", "bricks", "tiles"):
+                png(path, {"cut": t_cut, "bricks": t_bricks, "tiles": t_tiles}[kind](ramp, seed))
+                block_model(path, model("minecraft:block/cube_all", {"all": tex_id(path)}))
+            elif kind == "pillar":
+                png(path, t_pillar_side(ramp, seed))
+                png(path + "_top", t_pillar_top(ramp, seed))
+                tx = {"end": tex_id(path + "_top"), "side": tex_id(path)}
+                block_model(path, model("minecraft:block/cube_column", tx))
+                block_model(path + "_horizontal", model("minecraft:block/cube_column_horizontal", tx))
+                state = axis_state(f"{NS}:block/{path}", f"{NS}:block/{path}_horizontal")
+            elif kind == "grate":
+                png(path, t_grate(ramp, seed))
+                block_model(path, model("minecraft:block/cube_all", {"all": tex_id(path)}, "minecraft:cutout"))
+            elif kind == "bars":
+                png(path, t_bars(ramp, seed))
+                tx = {"bars": tex_id(path), "edge": tex_id(path), "particle": tex_id(path)}
+                for part in ("post", "post_ends", "side", "side_alt", "cap", "cap_alt"):
+                    block_model(f"{path}_{part}", model(f"minecraft:block/iron_bars_{part}", tx, "minecraft:cutout_mipped"))
+                state = bars_state(path)
+                item_model = {"parent": "minecraft:item/generated", "textures": {"layer0": tex_id(path)}}
+            elif kind == "chain":
+                png(path, t_chain(ramp, seed))
+                png(path, i_chain(ramp, seed), "item")
+                block_model(path, model("minecraft:block/chain", {"all": tex_id(path), "particle": tex_id(path)},
+                                        "minecraft:cutout_mipped"))
+                state = axis_state(f"{NS}:block/{path}", f"{NS}:block/{path}")
+                item_model = flat
+            elif kind == "door":
+                png(path + "_top", t_door(ramp, seed, True))
+                png(path + "_bottom", t_door(ramp, seed, False))
+                png(path, i_door(ramp, seed), "item")
+                tx = {"bottom": tex_id(path + "_bottom"), "top": tex_id(path + "_top")}
+                for part in ("bottom", "top"):
+                    for hinge in ("left", "right"):
+                        for suffix in ("", "_open"):
+                            block_model(f"{path}_{part}_{hinge}{suffix}",
+                                        model(f"minecraft:block/door_{part}_{hinge}{suffix}", tx, "minecraft:cutout"))
+                state = door_state(path)
+                item_model = flat
+                doors.append(bid)
+            elif kind == "trapdoor":
+                png(path, t_trapdoor(ramp, seed))
+                for part in ("bottom", "top", "open"):
+                    block_model(f"{path}_{part}", model(f"minecraft:block/template_trapdoor_{part}",
+                                                        {"texture": tex_id(path)}, "minecraft:cutout"))
+                state = trapdoor_state(path)
+                item_model = {"parent": f"{NS}:block/{path}_bottom"}
+                trapdoors.append(bid)
+            else:  # lantern
+                png(path, t_lantern(ramp, seed))
+                png(path, i_lantern(ramp, seed), "item")
+                block_model(path, model("minecraft:block/template_lantern", {"lantern": tex_id(path)}, "minecraft:cutout"))
+                block_model(path + "_hanging", model("minecraft:block/template_hanging_lantern",
+                                                     {"lantern": tex_id(path)}, "minecraft:cutout"))
+                state = {"variants": {"hanging=false": {"model": f"{NS}:block/{path}"},
+                                      "hanging=true": {"model": f"{NS}:block/{path}_hanging"}}}
+                item_model = flat
+            out.json(assets / f"blockstates/{path}.json", state)
+            out.json(assets / f"models/item/{path}.json", item_model)
+            pool = {"rolls": 1, "entries": [{"type": "minecraft:item", "name": bid}],
+                    "conditions": [{"condition": "minecraft:survives_explosion"}]}
+            if kind == "door":  # one door from its lower half
+                pool["entries"][0]["conditions"] = [{"condition": "minecraft:block_state_property", "block": bid,
+                                                     "properties": {"half": "lower"}}]
+            out.json(RES / f"data/{NS}/loot_table/blocks/{path}.json",
+                     {"type": "minecraft:block", "pools": [pool], "random_sequence": f"{NS}:blocks/{path}"})
+            out.json(RECIPES / kind / f"{metal}.json", decor_recipe(metal, kind, path))
+            lang[f"block.{NS}.{path}"] = KINDS[kind].format(title)
+            rows.append(decor_row(metal, title, act, kind, path))
+            members[(metal, kind)] = {"item": bid}
+            pick.append(bid)
+    out.tag(RES / BLOCKS_ROOT / "mineable/pickaxe.json", pick)
+    out.tag(RES / BLOCKS_ROOT / "doors.json", doors)
+    out.tag(RES / BLOCKS_ROOT / "trapdoors.json", trapdoors)
+    return count
+
 
 def recipe(metal: str, form: str) -> dict:
     ingot, plate, rods = f"c:ingots/{metal}", f"c:plates/{metal}", f"c:rods/{metal}"
@@ -229,6 +679,15 @@ def java_ids() -> set[str]:
     return ids
 
 
+def java_blocks() -> set[str]:
+    """The decor blocks MetalFamily.java registers: its `decor("metal", "kind", ...)` rows."""
+    ids = set()
+    for metal, kinds in re.findall(r'decor\("(\w+)"((?:,\s*"\w+")+)\)', JAVA.read_text(encoding="utf-8")):
+        for kind in re.findall(r'"(\w+)"', kinds):
+            ids.add(f"{NS}:{block_id(metal, kind)}")
+    return ids
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
@@ -259,6 +718,8 @@ def main() -> int:
             members[(metal, member)] = {"item": item(metal, form), "tags": [f"c:{folder}/{metal}"]}
     for folder, entries in sorted(roots.items()):
         out.tag(TAGS / f"{folder}.json", entries)
+    items = len(rows)
+    blocks = decor(out, ramps, lang, rows, members)
 
     lang_path = RES / f"assets/{NS}/lang/en_us.json"
     names = json.loads(lang_path.read_text(encoding="utf-8"))
@@ -302,11 +763,22 @@ def main() -> int:
         if now != filled and (now is None or "open" in now):
             variants[metal]["members"][member] = filled
             changed = True
+    for (metal, member), why in CUTS.items():
+        now = variants[metal]["members"].get(member)
+        if now is None or "open" in now:
+            variants[metal]["members"][member] = {"cut": why}
+            changed = True
+    for (metal, member), filled in FILLS.items():
+        now = variants[metal]["members"].get(member)
+        if now is None or "open" in now:
+            variants[metal]["members"][member] = filled
+            changed = True
     if changed:
         out.text(MANIFEST, json.dumps(manifest, indent=json_indent(MANIFEST), ensure_ascii=False) + "\n")
 
-    missing = sorted({r[1] for r in rows} - java_ids()) if JAVA.exists() else sorted(r[1] for r in rows)
-    extra = sorted(java_ids() - {r[1] for r in rows}) if JAVA.exists() else []
+    item_ids = {r[1] for r in rows[:items]}
+    missing = sorted(item_ids - java_ids())
+    extra = sorted(java_ids() - item_ids)
 
     if args.sheet:
         cols = 8
@@ -317,6 +789,10 @@ def main() -> int:
             sheet.paste(im, ((i % cols) * 144 + 124, (i // cols) * 144 + 124), im)
         sheet.save(args.sheet)
 
+    want_blocks = {f"{NS}:{block_id(m, k)}" for m, kinds in DECOR for k in kinds}
+    missing += sorted(want_blocks - java_blocks())
+    extra += sorted(java_blocks() - want_blocks)
+
     for i in missing:
         print("not registered in MetalFamily.java:", i)
     for i in extra:
@@ -326,9 +802,9 @@ def main() -> int:
             print("stale:", p)
         if out.stale or missing or extra:
             return 1
-        print(f"OK: {len(rows)} metal family items up to date")
+        print(f"OK: {items} metal family items and {blocks} decor blocks up to date")
         return 0
-    print(f"wrote {len(rows)} metal family items")
+    print(f"wrote {items} metal family items and {blocks} decor blocks")
     return 1 if missing or extra else 0
 
 
