@@ -77,7 +77,8 @@ public final class TrainSet {
     }
 
     private final List<Piece> pieces = new ArrayList<>();
-    private final boolean dissonant, hollow;
+    private boolean dissonant;
+    private final boolean hollow;
     private double owed;
     private int burnouts;
 
@@ -166,6 +167,22 @@ public final class TrainSet {
         piece.doing = Doing.STALLS;
         piece.ticks = STALL_TICKS;
         out.add(new Event(Event.Kind.STALLED, piece, piece.cars()));
+    }
+
+    /** Dissonant's re-coupling starts or stops: stalled pieces crawl for a tail before they burn (its third phase). */
+    public void recouples(boolean on) {
+        dissonant = on;
+    }
+
+    /**
+     * A crawled piece's {@code cars} couple onto the tail of {@code train} (after {@link Event.Kind#RECOUPLED}): the
+     * train is that much longer, its new couplings whole. False for a piece that is not in the set or does not run.
+     */
+    public boolean join(Piece train, int cars) {
+        if (cars < 1 || !pieces.contains(train) || !train.runs()) return false;
+        train.path.join(cars);
+        train.pins = java.util.Arrays.copyOf(train.pins, train.path.couplings());
+        return true;
     }
 
     /** Dissonant: blows on a crawling piece, worth {@code share} of the bar; enough of them and it burns out. */

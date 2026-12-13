@@ -307,6 +307,7 @@ public final class BossParts {
     void wear(Landing landing, float amount, DamageSource source) {
         Zone zone = landing.zone();
         if (broken.contains(zone.name())) return;
+        amount *= Disjoint.on(source); // a Disjoint tool (Drawsteel, #3078) strikes the part harder; the body took no more
         int before = levelOf(zone);
         taken.merge(zone.name(), amount, Float::sum);
         if (zone.breakable() && taken.get(zone.name()) >= zone.share() * boss.getMaxHealth()) {

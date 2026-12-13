@@ -30,4 +30,9 @@ final class FrontierCompat {
     static void registerUnbinder() {
         Tethers.registerUnbinder(Unbinding::on);
     }
+
+    /** Frontier's breakable parts ask which tools are Disjoint: Drawsteel's trait (#3078). */
+    static void registerDisjoint() {
+        com.cybersicilian.exile_frontier.boss.parts.Disjoint.registerTool(com.cybersicilian.exile_tinkers.modifier.Disjoint::on);
+    }
 }

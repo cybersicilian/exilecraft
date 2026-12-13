@@ -1015,7 +1015,7 @@
       ],
       "icon": "minecraft:echo_shard",
       "title": "The Three Echoes",
-      "description": "With the Hollow Star dead, buy a Starwatch chart from the Astronomer and unroll it at the well of pale light on a shard of its shell. An Echo rises there. Kill all three, in any order.",
+      "description": "With the Hollow Star dead, draw a Starwatch chart (paper, Nullium dust, and blaze powder, an amethyst shard or an echo shard) and unroll it on the Landing in the Dark Realm. Kill all three Echoes, in any order.",
       "criteria": [
         {
           "kind": "kill",

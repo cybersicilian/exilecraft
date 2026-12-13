@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:gleamlet",
+  "kind": "monster",
+  "act": 9,
+  "level": 860,
+  "habitat": [
+    "minecraft:end_highlands"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.gleamlet",
+  "behaviour": "exile_core.bestiary.exile_frontier.gleamlet.behaviour"
+}

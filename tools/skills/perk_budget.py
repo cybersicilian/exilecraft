@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 LEVELS, PICKS, STATS, SLACK = 999, 2, 240, 10
-NOW = 745  # stat increases left over on 2026-12-06: 1,996 picks - 1,194 perks - 57 feats
+NOW = -7  # stat increases left over on 2026-12-13: 1,996 picks - 1,617 perks - 386 feats and knacks (#2223, #2232)
 # Every odd job and superskill holds two branches of five; the feats owed close the sum.
 EACH, FEATS = 10, 33
 

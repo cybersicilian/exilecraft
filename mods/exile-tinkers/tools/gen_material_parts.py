@@ -61,6 +61,9 @@ PALETTES = {
     # Chiavellite (#3002), Act 9, the Iron Harrier's key metal: Passkey on heads, so no armour sprites; a pale
     # key-brass, greenish in the shadows
     "chiavellite": R["chiavellite"],
+    # Drawsteel (#3078), Act 7, the Hundredcar's drawbar steel: Disjoint on heads, so no armour sprites; a dark
+    # drawn steel, blue in the shadows
+    "drawsteel": R["drawsteel"],
 }
 # Tinkers' own materials the pack recolours in place (#934): pig iron is the pack's cast iron (gear ledger: pig iron
 # merged into #c:ingots/cast_iron), so its parts are cast iron's graphite grey, not Tinkers' pink. These overwrite
@@ -70,7 +73,8 @@ RECOLOURED = {"pig_iron": R["cast_iron"]}
 TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"], "adamant": ["head", "handle", "binding"],
              "enderite": ["head", "handle", "binding", "limb", "grip"], "cinderite": ["head", "handle", "binding"],
              "starsteel": ["head", "handle", "binding", "limb", "grip"],
-             "chiavellite": ["head", "handle", "binding"]}
+             "chiavellite": ["head", "handle", "binding"],
+             "drawsteel": ["head", "handle", "binding"]}
 ARMOUR = ("/tool/armor/", "/plate/", "/travelers/")
 TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
 

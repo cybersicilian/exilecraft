@@ -16,6 +16,20 @@
     {"id": "fang_dancer", "name": "Fang Dancer", "text": "Evoker fangs never bite you.", "knack": true},
     {"id": "clear_sighted", "name": "Clear-Sighted", "text": "The Darkness of wardens and shriekers never dims your sight.", "knack": true},
     {"id": "tireless", "name": "Tireless", "text": "Mining fatigue never takes hold of you.", "knack": true},
-    {"id": "frostproof", "name": "Frostproof", "text": "Powder snow's cold never hurts you.", "knack": true}
+    {"id": "frostproof", "name": "Frostproof", "text": "Powder snow's cold never hurts you.", "knack": true},
+    {"id": "mole_s_breath", "name": "Mole's Breath", "text": "Sand, gravel and walls never smother you.", "knack": true},
+    {"id": "elbow_room", "name": "Elbow Room", "text": "A press of bodies never crushes you.", "knack": true},
+    {"id": "soft_nose", "name": "Soft Nose", "text": "Gliding into a wall never hurts you.", "knack": true},
+    {"id": "dragonproof", "name": "Dragonproof", "text": "Dragon's breath never hurts you.", "knack": true},
+    {"id": "showman_s_skin", "name": "Showman's Skin", "text": "Fireworks never burn you.", "knack": true},
+    {"id": "hearth_hands", "name": "Hearth Hands", "text": "Campfires never burn you.", "knack": true},
+    {"id": "bad_sleeper", "name": "Bad Sleeper", "text": "A bed or an anchor that bursts under you never hurts you.", "knack": true},
+    {"id": "gustproof", "name": "Gustproof", "text": "A breeze's wind charges never hurt you.", "knack": true},
+    {"id": "deep_lungs", "name": "Deep Lungs", "text": "Pressure sickness never takes you.", "knack": true},
+    {"id": "clean_blood", "name": "Clean Blood", "text": "Your wounds never fester.", "knack": true},
+    {"id": "high_step", "name": "High Step", "text": "Walk up a full block without jumping.", "knack": true},
+    {"id": "pearl_diver", "name": "Pearl Diver", "text": "Dig under water as fast as on land.", "knack": true},
+    {"id": "rooted", "name": "Rooted", "text": "Blasts never throw you.", "knack": true},
+    {"id": "quenched", "name": "Quenched", "text": "Fire never clings to you: it goes out the moment you step clear of it.", "knack": true}
   ]
 }

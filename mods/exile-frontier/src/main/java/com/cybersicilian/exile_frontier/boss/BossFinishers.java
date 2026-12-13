@@ -134,6 +134,8 @@ final class BossFinishers {
             "crane_foreman", com.cybersicilian.exile_frontier.boss.foreman.ForemanFinisher.SPEC,
             // Fed to the Worm: the crane's hook lowers them into the jaws; spring the reins (knot two booms) (#2074).
             "concord_engine", com.cybersicilian.exile_frontier.boss.concord.ConcordFinisher.SPEC,
+            // Overrun: the head rears and the train pours over them; break any open coupling (#3078).
+            "hundredcar", com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarFinisher.SPEC,
             // Curtain Call: lifted on her spike and reaped along her shadow; move the light off them (#2069).
             "vohr_ym_terat", com.cybersicilian.exile_frontier.boss.vohr.VohrFinisher.SPEC,
             // Rolled: it rolls shut round them and grinds; blows on its soft underside spring it open (#3096).
