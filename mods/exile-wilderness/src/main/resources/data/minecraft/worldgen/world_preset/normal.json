@@ -3,7 +3,7 @@
     "minecraft:overworld": {
       "type": "minecraft:overworld",
       "generator": {
-        "type": "exile_wilderness:wayworks",
+        "type": "exile_wilderness:wayworks_living",
         "biome_source": {
           "type": "minecraft:multi_noise",
           "preset": "minecraft:overworld"

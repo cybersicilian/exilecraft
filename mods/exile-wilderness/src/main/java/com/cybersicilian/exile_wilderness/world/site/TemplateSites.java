@@ -20,6 +20,9 @@ public final class TemplateSites {
 
     public static final DeferredHolder<StructureType<?>, StructureType<TemplateSiteStructure>> STRUCTURE =
             STRUCTURES.register("template_site", () -> () -> TemplateSiteStructure.CODEC);
+    static final DeferredHolder<StructureType<?>, StructureType<MarketQuarter>> MARKET =
+            STRUCTURES.register("wayworks_market", () -> () -> MarketQuarter.CODEC);
+
     public static final DeferredHolder<StructurePieceType, StructurePieceType> PIECE =
             PIECES.register("template_site", () -> (StructurePieceType.StructureTemplateType) TemplateSitePiece::new);
 
