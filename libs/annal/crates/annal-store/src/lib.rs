@@ -10,6 +10,7 @@ pub mod fault;
 pub mod fixture;
 pub mod limits;
 pub mod log;
+pub mod marks;
 pub mod prolly;
 pub mod retain;
 pub mod row;

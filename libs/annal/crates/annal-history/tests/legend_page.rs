@@ -32,6 +32,8 @@ struct Pages {
     median: (usize, Duration),
     /// The slowest of two hundred pages spread evenly over the entities, busiest last.
     slowest_of_200: Duration,
+    /// Of the ninety-ninth percentile page, the index lookup alone (best of five): the rest is reading the rows.
+    p99_index: Duration,
 }
 
 fn pages(plan: &Plan, years: Option<u32>, tag: &str) -> Pages {
@@ -81,7 +83,15 @@ fn pages(plan: &Plan, years: Option<u32>, tag: &str) -> Pages {
         assert_eq!(got.events.iter().map(|(r, _)| r).collect::<Vec<_>>(), scan(entity), "entity {entity}");
     }
     let slowest_of_200 = (0..200).map(|i| page(by_size[(by_size.len() - 1) * i / 199].1).1).max().unwrap();
-    let found = Pages { rows: rows.len(), segments, entities: by_size.len(), busiest: page(at(1_000)), p99: page(at(990)), median: page(at(500)), slowest_of_200 };
+    let p99_index = (0..5)
+        .map(|_| {
+            let started = std::time::Instant::now();
+            index.of_entity(log.dir(), at(990), u64::MAX).unwrap();
+            started.elapsed()
+        })
+        .min()
+        .unwrap();
+    let found = Pages { rows: rows.len(), segments, entities: by_size.len(), busiest: page(at(1_000)), p99: page(at(990)), median: page(at(500)), slowest_of_200, p99_index };
     std::fs::remove_dir_all(&folder).unwrap();
     found
 }
