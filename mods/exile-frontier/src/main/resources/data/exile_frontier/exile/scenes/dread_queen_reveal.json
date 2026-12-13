@@ -1,0 +1,19 @@
+{
+  "_doc": "R reveal of the Dread Queen (docs/score-and-scenes.md, R; docs/bosses/29-dread-queen.md § Animations, rise). No theme of her own yet, so the clock is ticks: 110, her rise clip (DreadQueenRig.RISE_TICKS = 90) and a breath. Anchored at her throne, z toward the players. The throne's dust lifts, she opens her eyes, the stable doors swing (the deepslate break plays from DreadQueenEntity.onReveal): the camera starts low down the hall and pushes in round her left to her face; the doors at 2.5 s, her name at 3.2 s; a hard cut at 5.5 s, where the fight starts. A seen reveal plays its first 3 s. Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "length": 110,
+  "letterbox": {"in": 9, "out": 5, "style": "intro"},
+  "seen": 60,
+  "track": [
+    {"t": 0, "pos": [2.7, 0.8, 14], "look": [0, 2.75, 0]},
+    {"t": 36.3, "pos": [-2.96, 1.2, 11.48], "look": [0, 2.75, 0], "fov": 0.95},
+    {"t": 73.7, "pos": [-7.24, 1.8, 7.28], "look": [0, 2.89, 0], "fov": 0.9},
+    {"t": 108, "pos": [-6.96, 1.9, 7.0], "look": [0, 2.89, 0], "fov": 0.88},
+    {"t": 110, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 6, "sound": "minecraft:block.sand.fall", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5},
+    {"t": 50, "sound": "minecraft:block.wooden_door.open", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5},
+    {"t": 54, "sound": "minecraft:block.wooden_door.open", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.55},
+    {"t": 64, "card": "entity.exile_frontier.dread_queen", "under": "entity.exile_frontier.dread_queen.epithet", "length": 40}
+  ]
+}

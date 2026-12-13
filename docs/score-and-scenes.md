@@ -377,7 +377,7 @@ card); "Watch again" closes the Ledger and plays the scene whole at the player t
 | W1 The Wake | `exile_frontier:wake` | Frontier's `CryoWake`, first wake only |
 | V act vistas | `exile_core:act_vista` (template), `act_vista_1` to `act_vista_10` | `ActCard`, before its card; V1 and V8 send stars over (`exile_frontier:star_streak`, `star_streak_long` events, `boss/BossScenes`) |
 | A arrival vistas | `exile_wilderness:arrival_<ns>_<path>`: the Nether, the End, Twilight, Aether, Undergarden, Welkin, Otherside, Moon | Wilderness's `world/places/Arrivals`, the first time a player enters the dimension; a Reach gets its vista by adding its file |
-| R reveals | `exile_frontier:<boss>_reveal` (12 bosses so far) | `FrontierBoss.reveal`; `revealFollows()` lets the boss say the scene's line |
+| R reveals | `exile_frontier:<boss>_reveal`, one for every Frontier boss (each Echo has its own; the 15 added for #3252 are written from the plans and rigs and not yet tuned in a dev world) | `FrontierBoss.reveal`; `revealFollows()` lets the boss say the scene's line |
 | F falls | `exile_frontier:<boss>_fall`, else the template `exile_frontier:boss_fall`; the Ring's own `tolling_ring_fall` | `FrontierBoss.die`, to everyone within 48 blocks; it replaces the kill cam's boss shot (`KillCams.replaced`); `afterFall` runs when it ends |
 | S2 The Seal Breaks | `exile_frontier:seal_breaks` | the Ender Dragon's death (`BossScenes`), in place of its kill cam |
 | S3 The Engine Wakes | `exile_frontier:engine_wakes` | the Harrier's, Leviathan's and Foreman's `preludeScene()`: it plays first and its end starts the reveal |
@@ -392,8 +392,10 @@ the bosses they landed the last blow on (the Chronicle's `boss_slain` events), F
 (`CryoWake.credit`), Wilderness how many places they found first (`Discoveries.credit`). `/exile credits` rolls them
 for everyone online.
 
-Still to do: S1 (#3250) and S4 (#3251), whose triggers are not built; the other bosses' reveals and the glances
-(#3252); the title screen's Wake Hall panorama (#3253); the scenes' music cues once the tracks are registered, and
+No boss plan names a G glance yet, so none is built; the Hollow Star's Opening (moment 24) takes none, since attacks can
+land in it.
+
+Still to do: S1 (#3250) and S4 (#3251), whose triggers are not built; the title screen's Wake Hall panorama (#3253); the scenes' music cues once the tracks are registered, and
 S5's cut to the pods once the Dark Realm exists (#3254).
 
 ## Calls applied (defaults; Ian to confirm)
