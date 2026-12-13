@@ -63,8 +63,10 @@ overlay. Medium. Chunk-level, so no per-tick load beyond the tap.
 crater's own sky stone shell and the tap is any Create pump or pipe on it: a sky stone block inside a crater has a
 drain-only Liquid Resonance face; outside a crater it has none, so carried-off sky stone is no seep. Each crater gives
 at most 5 mB a tick and 1,000 mB a day, from whichever of its blocks, and refills each morning (the tally is saved
-with the level). No new block, feature or sprite. Not built: the brass tap block, the seep's flame colour for the lens,
-and tinting machines by the nearest seep. `SeepsGameTest`.
+with the level). No new block, feature or sprite. The lens reads a seep (2026-12-13, uncompiled): used on a crater's sky
+stone it shows what the seep has left to give today as motes of light, none once the day's draw is spent (`Scan.place`).
+Not built, by default (DESIGN-CALLS § thaumaturgy, call 5): the brass tap block, and tinting machines by the nearest
+seep. `SeepsGameTest`.
 
 ## 3. Backlash (Act 3 on, magic's residue)
 
@@ -83,8 +85,9 @@ and tinting machines by the nearest seep. `SeepsGameTest`.
 
 **Landed 2026-12-11 (uncompiled):** `spellcraft/Backlash`. A cast that leaves the bar under a tenth adds 4 air to the
 caster's chunk (Iron's `SpellOnCastEvent`, read last); a finished apparatus craft adds 12 (`ApparatusActMixin`). Eight
-or more salt lines within 3 blocks of the spot take all of it, for both. Still open in #2507: running Resonance
-machines hot as a third cause, and the wisp read.
+or more salt lines within 3 blocks of the spot take all of it, for both. The wisp read landed 2026-12-13 (uncompiled):
+the lens shows the chunk's foul air as dark wisps over the block it is used on, more the fouler it is (`Scan.wisps`).
+Running Resonance machines hot is not a cause, by default (DESIGN-CALLS § thaumaturgy, call 4).
 
 ## 4. Steady the apparatus (Act 4 on, merged infusion)
 
