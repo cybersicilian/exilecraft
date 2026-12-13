@@ -392,6 +392,9 @@ second boss reads light, move it to `boss/`.
 
 ## Open questions
 
+Questions 1 and 2 take (a) by agent default (2026-12-13, DESIGN-CALLS § needs-ian sweep, call 8; Ian may overrule):
+an Act 9 side boss, her stage on the Vigil's shore. The stage is still to build (#2068).
+
 1. **Placement.** (a) An Act 9 side boss on the crossing to the Vigil (as written), (b) a main rung, (c) an
    Afterlight boss after the Cannon fires, when the Vigil's dead have gone up and she has no one left to dance down.
 2. **Is the Vigil a fight?** The Vigil's acolytes never fight (by Ian's card). She stands on the shore outside it, on

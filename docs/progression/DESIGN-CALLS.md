@@ -12778,6 +12778,15 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
    once per thing.
 3. **Steady is one flat amount.** Every finished apparatus craft makes 12 Backlash unless eight salt lines lie within
    3 blocks; no instability-by-tier table and no spoiled output until play shows the flat bill is too soft.
+4. **Backlash has two causes, not three (2026-12-13, agent default; Ian may overrule).** The draft's third cause,
+   "running Resonance machines hot", is cut: no Resonance machine in the pack has a hot state to read, and a machine
+   that should foul the air gets a row in the one emitter table (`tools/pollution/emitters.csv`), as Botania's
+   Endoflame has. Overreaching casts and unsteadied apparatus crafts stay.
+5. **The lens reads the place; no tap block, no tinted machines (2026-12-13, agent default; Ian may overrule).** The
+   Focus lens shows the chunk's foul air (Backlash and smoke are one number) as dark wisps, more the fouler it is, and
+   a seep's day as motes of light, none once its 1,000 mB are drawn (`Scan.place`). The brass tap block stays out (a
+   pump on the crater's sky stone is the tap), and crystal growing does not take its school from the nearest seep:
+   the doc called that an optional second step, and it would add a second rule to where machines stand.
 
 ## The end goal's default: the Star Brought Home (2026-12-11, #3226, agent default)
 
@@ -13640,3 +13649,109 @@ Not compiled; the three recipes have not been seen at the part builder, the Tink
   straight up it, once an airtime; crouching holds it back. Its verb is *gain height*; it never turns you away from the
   wall. Both are Exile Core's own moves (`skills/MovePerks`), not ParCool actions, so `AgilityRules.PARCOOL_PERKS` is
   unchanged. Uncompiled; the kick's height (0.55) is untuned.
+
+## needs-ian sweep of 2026-12-13 (agent defaults; Ian may overrule any line)
+
+The issues labelled needs-ian were checked against Ian's recorded answers. Where he had answered, the answer is cited;
+where the choice was not truly his (AGENTS.md: sensible defaults, ask only what is his), a default is applied and
+recorded here. Nothing was compiled or booted.
+
+1. **The Foundry's five named guardians are cut (#56).** Every Foundry verb is held by a pack mob (§ The Foundry's
+   guardians by verb), so the Slag Thrall, Rivet Sentry, Ledger Wraith, Cinder Acolyte and Deep Choir would each be a
+   second mob for a job that has one (rule 1), with five new rigs and skins. A roster change is one line in
+   `foundry_spawns/*.json`. To overrule: build the one wanted and swap it in for the pack mob holding its verb.
+2. **The Hollow Star is drawn the same at every act (#233).** A shader cannot read progression, and a per-act uniform
+   or texture swap is a client hook for one sky object. The star's hunger is told by what it does (Starfall nights, the
+   Second Starfall), not by its picture. The Reach folders of Exile Lantern point at the registered dimensions.
+3. **Oh My Meteors is not added (#871).** Ian's 30 Nov call held it until a hook switched its meteors on at the
+   Second Starfall. Since then the pack's own Starfall does that job: craters are AE2's one meteorite with a Starfall
+   core (#2490), stars fall on Starfall nights and after the Tolling Ring (#3276, `StarfallNights`, `StarStreak`). A
+   second meteor mod would be a second engine (rule 1). The meteor cat goes with the mod; overrule to bring both back.
+4. **Twilight Delight's 13 ice creams and milkshakes stay hidden (#1302).** Their recipes need Neapolitan, which the
+   pack lacks, and Trail&Tales Delight's ice bucket is the pack's one ice cream (rule 1).
+5. **A sea keeps one name per region (#1605).** The sea-basin layer was filed "only if Ian wants it after seeing the
+   mix of bays, straits and seas"; discovery, the bell and the map letter by region, and nothing in play has asked for
+   more. Not built.
+6. **Sewing gets a table of its own (#1809, #655).** 169 ledger rows name `exile:loom`, and Chipped's loom table has
+   no crafting surface, so the textile room gets a tray station as the kitchen and the study have (prep table, Arcana
+   bench): a sewing table, Tailoring by ingredient, owning the rows whose station is `exile:loom` (the paraglider at
+   Tailoring 5 among them). Building it is #1809's work; until it lands those rows craft where they do now.
+7. **Where Maserrinth is now stays open on purpose (#1964).** The acolytes' three books disagree (down the bore at the
+   breech, out over the ice, never left the bells) and none settles it. Ian can settle it later.
+8. **Vohr Ym Terat is an Act 9 side boss, her stage on the Vigil's shore (#2068).** The plan's Open questions 1 and 2
+   take (a), as written and as her level band (84) already assumes. The Masque Stage itself is still to build.
+9. **The hand-written Urun network stays frozen (#2149).** Urun's coverage grows in the general compiler
+   (`tools/conlang`); the first proof is not extended.
+10. **The progression canvas keeps its three-command round trip (#2249).** Modlab support is Composite's work, and
+    Ian called it not a priority; nothing in this repository waits on it.
+11. **Ice and Fire's caves and roosts keep the mod's own chances until a boot has counted them (#2497).** The rings
+    already hold each place to its act (#2497, 4b7f0bbb). Density is a number to tune from a count, not a design
+    question (don't block on balance): if a ring holds more than a few caves of an element, lower the chance in
+    `iaf-common.json`.
+12. **HarvestCraft 2 Fantasy stays out (#2520).** It has no NeoForge 1.21.1 build; a 1.21.0 jar is not tried. Add it
+    through packwiz if a 1.21.1 build appears.
+13. **Lithium from brine is the evaporation tower's (#2694).** Ian's card for the tower has it take over the mixer
+    route, so the mixer recipe is cut (call 21 above carries the note).
+14. **Discovery XP: the census's figures and a budget of 1.25 (#2975).** With the real count of places, 2 times level
+    99 paid the Wake's first region about 1,570 XP, outside #1734's 600 to 1,200. Of the three knobs (lower the
+    budget, raise ring growth, widen the band) the budget is the one neither of Ian's two statements fixes: everything
+    found once still passes level 99, and the Wake's first finds stay a few levels (about 980 XP).
+15. **Uranium enrichment stays in Oritech's centrifuge (#2762).** § HBM slice 1, call 1, stands: Oritech is the pack's
+    own fork and takes the recipes as data; CelesTech is All Rights Reserved with code-made separations.
+16. **An unformed RBMK still SCRAMs (#2777).** The fail-safe stays: breaking a shield block unforms the reactor and
+    drops the rods. The danger is in running it badly (heat, xenon, the lid), not in a wall knocked out by accident.
+17. **Thorium is kept (#2782).** Ian's 2026-12-08 card kept Nuclear Science's wet bench with thorium leached to
+    thorianite, and the Chemist's lab reduces it to the ingot (#3360). Beryllium (isolated from beryl at Act 8) and
+    zirconium (from zircon at Act 8, as rod cladding) keep the issue's defaults; their recipes are still to write.
+18. **Glass stays the glassblower's daily figure (#2807).** § Workshop fittings already says so; no glass station or
+    ladder is built for one trade.
+19. **Metallic sodium and potassium stay unmade (#2815).** Nothing uses them (rule 11: no material without a role),
+    and neither NaK coolant nor Deville's aluminium is a road the pack needs: the reactors cool with water and
+    aluminium has its road. The hydroactive rows stay for lithium and for whatever later makes the other two.
+20. **Create: SchematicChecker uploads nothing (#2834).** `pack/config/CSC/config.toml` ships `report = false`:
+    players' schematics do not leave the server.
+21. **Generated loot tables follow the roster (#2845).** Ice and Fire's 14 tables stay; YUNG's Better Strongholds'
+    ten are removed with its jar (cut 2026-12-01).
+22. **Autocrafters need no gate of their own for hidden results (#2854).** An owned mechanical crafter or molecular
+    assembler runs only patterns its owner has made by hand (#2570, #2575), and a hidden result cannot be made by hand.
+    `#exile_core:crafts_while_hidden` ships empty.
+23. **The Keeper's Hall is silent after the Keeper falls (#2857).** The silence is the cue; no cold-hall track and no
+    bell-metal face for the cold works.
+24. **Species keep their painted eyes (#2897).** Punchy! Moves gives a mod no per-player eye shape, and the only
+    road is a mixin into its face code; its default `open` already shows the eye the look kit paints on each skin.
+    The `exile_eyes_*` looks stay for clips and emotes. The species list is `tools/anim/living_clips.py`'s.
+25. **The beam cuts no gems and engraves no circuit blanks (#2903).** Gems are the lapidary wheel's, graded by the
+    hand that cuts them (#683), and a circuit blank would go round AE2's presses. The laser's own ruby rod cannot be
+    beam-only (it is the part the laser is made from). Beam work keeps its list until a part with a use needs it.
+26. **Kaplan stays off the Recurrence (#2950).** His fight needs the Great Span over a 41-deep pit; he is the Core's
+    optional front and is refought at his keep. The ladder is Ring, Matriarch, Mossback Engine, Keeper, Regent, Orrery.
+27. **Golem materials, one verb each (#2952; automata call 4).** Iron stays the plain baseline, its role everywhere
+    else. Brass keeps magic resistance and andesite alloy loses it (andesite is the cheap frame). Cardboard and
+    chocolate are hidden. The pack's metals take their Tinkers verbs: bellbronze tolls (its hits ring nearby enemies),
+    electrum carries Resonance (it takes a bolt unhurt), scorchsteel burns what it strikes, starsteel spends its
+    cell to hit harder. The material files and golem skins are still to make.
+28. **Expeditions are not a system of their own (#2976).** The survey map, the Ledger's places and discovery XP
+    already mark a far place and pay for reaching it; a prepared-route layer on top would be a second engine.
+29. **The prefab candidates stay cut (#3022).** Mowzie's boss gear, Alex's Caves' weapons and armour, Legendary
+    Monsters' gear, Naturalist's, Iron's Arms hats and the durian helmet stay cut under the gear cap (#2482: five
+    materials an act). Any one can come back as a prefab with one verb through #1470's pattern.
+30. **Burnt and Dynamic Trees (#3068):** add the Burnt Dynamic Trees addon if it has a NeoForge 1.21.1 build, since it
+    is the mod's own answer and clears its log-in line; otherwise silence the line and let branches burn as plain
+    flammables. Not applied: it needs the download and a boot.
+31. **Copper sheet surfaces stay bright fittings (#3232).** The 2026-12-10 default stands; no weathered twins are drawn.
+32. **Dusty's bovine, canine and equine skulls stay hidden (#667).** They have no recipe or drop in the mod, and a
+    hunt trophy would be a new loot rule for three decor blocks.
+33. **No paint pot, roller or purse item (#2721).** `exile_core:paint` is the pot (brush, roller and sprayer in one),
+    and the purse is the character's own, a screen and not an item. The paint card's steps are reworded.
+34. **The Cured Slime Binding keeps its slot (#2734).** Its verb is *bind one more upgrade*: it adds no stat, and
+    what the slot holds is the player's choice of verb.
+35. **A copied save is refused until an operator rules on it (#1774).** No `fork_world` reducer: the copy either
+    starts a ledger of its own or is named the original.
+36. **The Dwarf Fortress yardstick is written and waits for an export (#1665).** `tools/df-yardstick` runs without
+    Gradle; a run needs a legends export from a machine with the game, which is Ian's to make if he wants the
+    comparison. No gap issues are filed from an untested mapping, and the realm layer past diplomacy is frozen (#1418).
+37. **Carved Urun stays runes (#2156).** No hover text and no gloss on a sign: a reader learns the letters at Hodd's
+    board and the words from the books' word list. Numbers on the cant posts stay spelled as words;
+    `Script.URUN.figure` waits for a tally that needs it.
+38. **The sphere's sea share is held to Ian's later targets (#1673):** 65% land, the Wake mostly land, the Foundry on
+    land. The per-ring spread is accepted; `SeaShare` probes more heights so the lift reaches the real share.
