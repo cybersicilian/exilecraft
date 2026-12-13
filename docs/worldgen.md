@@ -308,6 +308,10 @@ with the ore showing through. They are what a Satiscraftory miner is worth placi
 scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
 was cut (Ian, 2026-11-30).
 
+Which chunk a deposit is tried in comes from the seed-time ore plan (#1674, `exile_wilderness:ore_plan`, `OrePlan`):
+the same one-in-N odds as a rarity filter, rolled from the world seed, the ore and the chunk, so the realm history can
+list a region's ore bodies (`geo/OreBodies`) before any chunk generates and the deposits stand where it read them.
+
 **Ore geodes (2026-12-09).** Ian: "let's have ore geodes and make ores look nicer; to help make things more
 aesthetic". Five metals have a geode of their own, vanilla's geode feature (`exile_ores:geode_<metal>`,
 `GEODES` in `datapacks/tools/gen_ores.py`) at the metal's depths, one chunk in 64 for each. The crust is smooth basalt
