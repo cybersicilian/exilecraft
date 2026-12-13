@@ -14118,3 +14118,17 @@ The last husbandry pieces of #316, each a hook on what is there rather than a ne
 - **Manure** was already built and stays as it is: fed livestock leave night soil (`LivestockNightSoil`), and
   Rotational Grazing manures the ground. No second fertiliser.
 - **Coat** stays read-only until skins are drawn (art); the genome attachment is synced to the client with them.
+
+## Splinter Matriarch: phase three, omen and stagger (#2049, #3130, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/03-splinter-matriarch.md § Phase three, not compiled. Choices made in the build:
+
+- **The scene plays where she stands.** The plan has her scream at the knot. In phase two she moves only by
+  shattering, so a trip to the knot would be one more run; she fires the two strands from her web, a wall or the floor.
+- **The harp run plays itself.** Once struck up, the strands light and fall on their own clock while she goes on
+  fighting, which is what makes the plan's hardest combination (a converge during a harp run) possible. A strand
+  snapped before its turn never falls, so her verb answers it.
+- **The reform burst starts on the floor under her** when she reforms hanging, so "knee height" holds wherever she is.
+- **The plan's `crawl` and `crack` clips are `walk` and `burst`**, which is what was baked; the table now says so.
+- **`stagger`** is new: a limb snapped off or her finisher broken. It never plays over a blow that is winding.
+- To overrule: the constants in `MatriarchDiscord`, `MatriarchStrands` (`HARP_*`) and `MatriarchSwarm` (`BURST_*`, `TRAIL`).
