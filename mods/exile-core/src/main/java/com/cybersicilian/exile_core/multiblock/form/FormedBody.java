@@ -113,8 +113,8 @@ public final class FormedBody {
         if (!upgrades) return changed;
         BlockPos c = master.controllerPos();
         List<BlockPos> now = new ArrayList<>();
-        upgrades = MachinePanels.upgrades(master);
-        for (UpgradeSearch.Found f : upgrades.found()) now.add(new BlockPos(f.pos().x() - c.getX(), f.pos().y() - c.getY(), f.pos().z() - c.getZ()));
+        this.upgrades = MachinePanels.upgrades(master); // the field the behaviours read; the parameter only says whether to
+        for (UpgradeSearch.Found f : this.upgrades.found()) now.add(new BlockPos(f.pos().x() - c.getX(), f.pos().y() - c.getY(), f.pos().z() - c.getZ()));
         if (!now.equals(fitted)) {
             fitted = List.copyOf(now);
             changed = true;
