@@ -57,7 +57,7 @@ public final class TemplateSitePiece extends TemplateStructurePiece {
     }
 
     /** Turned about the template's own centre, so every quarter turn covers the same middle. */
-    static StructurePlaceSettings settings(StructureTemplateManager templates, ResourceLocation template, Rotation rotation) {
+    public static StructurePlaceSettings settings(StructureTemplateManager templates, ResourceLocation template, Rotation rotation) {
         Vec3i size = templates.getOrCreate(template).getSize();
         return new StructurePlaceSettings()
                 .setRotation(rotation)

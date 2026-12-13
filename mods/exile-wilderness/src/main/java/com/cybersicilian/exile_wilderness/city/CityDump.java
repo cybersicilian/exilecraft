@@ -62,6 +62,9 @@ public final class CityDump {
             bo.addProperty("name", b.kind().name());
             bo.addProperty("shell", b.kind().shell());
             bo.addProperty("roof", b.kind().roof());
+            if (b.kind().templated()) {
+                bo.addProperty("template", b.kind().template());
+            }
             bo.add("rect", ints(b.rect().x0(), b.rect().z0(), b.rect().x1(), b.rect().z1()));
             bo.addProperty("front", b.front().name().toLowerCase());
             bo.addProperty("floors", b.floors());
