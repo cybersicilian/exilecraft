@@ -1,0 +1,5 @@
+{
+  "_comment": "Iron's Spells' pocket dimension is cut (Ian, 2026-12-05, #2375): Cyberspace is the pack's one pocket world (rule 1), so this dimension is closed to everyone in survival, whatever spell or frame would send them. Ledger: magic.csv, the dimension and its frame, cut for Cyberspace.",
+  "dimension": "irons_spellbooks:pocket_dimension",
+  "closed": true
+}

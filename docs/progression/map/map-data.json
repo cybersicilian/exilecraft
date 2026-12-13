@@ -632,7 +632,7 @@
    "Tome and ink": "Codex (9 pages)",
    "Summoning": "none",
    "Accessory": "none",
-   "Built today": "Ancient Codex; portal frames and the pocket dimension"
+   "Built today": "Ancient Codex; portal frames (paired portals; the pocket dimension is cut for Cyberspace, #2375)"
   },
   {
    "act": 9,
@@ -31957,7 +31957,7 @@
     ]
    },
    "8": {
-    "verb": "Fold space: the ender school opens, portal frames with electrum carrying Resonance open Iron's pocket dimension, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere.",
+    "verb": "Fold space: the ender school opens, portal frames with electrum carrying Resonance pair into portals, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere.",
     "materials": [
      "electrum"
     ],
@@ -33392,17 +33392,17 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26588,
+   "rows": 26598,
    "byChange": {
-    "keep": 13498,
+    "keep": 13506,
     "loot": 532,
-    "cut": 5584,
-    "hide": 2642,
+    "cut": 5586,
+    "hide": 2641,
     "merge": 1234,
     "retag": 52,
-    "recipe": 1736,
+    "recipe": 1739,
     "config": 100,
-    "gate": 926,
+    "gate": 924,
     "hook": 97,
     "worldgen": 187
    },
@@ -33461,10 +33461,10 @@
     },
     "8": {
      "loot": 26,
-     "keep": 709,
+     "keep": 716,
      "recipe": 55,
      "gate": 162,
-     "hide": 158,
+     "hide": 157,
      "worldgen": 24,
      "hook": 8,
      "config": 6,
@@ -33473,11 +33473,11 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5521
+     "cut": 5523
     },
     "0": {
      "hide": 1160,
-     "keep": 4043,
+     "keep": 4044,
      "merge": 476,
      "loot": 53,
      "config": 31,
@@ -33518,10 +33518,10 @@
      "keep": 494,
      "loot": 35,
      "hide": 136,
-     "recipe": 97,
+     "recipe": 99,
      "worldgen": 5,
      "hook": 4,
-     "gate": 47,
+     "gate": 45,
      "config": 1,
      "cut": 5,
      "merge": 76,
@@ -33530,7 +33530,7 @@
     "9": {
      "hook": 14,
      "keep": 283,
-     "recipe": 50,
+     "recipe": 51,
      "hide": 78,
      "gate": 167,
      "config": 3,
@@ -33601,7 +33601,7 @@
      "1": 121,
      "6": 14,
      "4": 55,
-     "8": 37,
+     "8": 45,
      "2": 88,
      "7": 25,
      "9": 21,
@@ -33642,7 +33642,7 @@
      "3": 8,
      "7": 15,
      "8": 25,
-     "9": 1,
+     "9": 2,
      "6": 6
     },
     "create-power": {
@@ -33755,7 +33755,7 @@
     },
     "gear": {
      "1": 324,
-     "0": 336,
+     "0": 337,
      "4": 166,
      "8": 99,
      "6": 58,
@@ -33830,10 +33830,10 @@
     "magic": {
      "1": 96,
      "2": 35,
-     "8": 10,
      "5": 49,
      "0": 25,
      "6": 7,
+     "8": 8,
      "3": 14,
      "7": 3,
      "4": 19,

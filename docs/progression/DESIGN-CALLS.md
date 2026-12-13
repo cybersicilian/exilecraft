@@ -13927,3 +13927,31 @@ Built as the plan and docs/bosses/finishers.md name them, not compiled. Choices 
   spread), Ploughshare (the Mossback Engine, a barrel: braced, through two and a shove; slower to fire) and Tally (the
   Thrummother, a stock: the last round of a load x2.2 and a shove; quicker reload). First-draft numbers.
 - To overrule: the rows in `gen_gun_forms.RELICS`, `VohrFinisher.OFF`, `Encore.COOLDOWN` and `Encore.LEFT`.
+
+## Cyberspace on AE2, first slice: the pocket dimension closed, the machine made of AE2 parts (#2375, 2026-12-13; agent defaults, Ian may overrule)
+
+Ian's cards of 2026-12-05 settle the shape (a store on the ME network laid out as tiny blocks, jack-in at any
+terminal, pack carbon plus AE2 in the recipe, Spatial IO captures set down in the same world at Act 9). This slice
+builds the two parts that need neither AE2's nor Cyberspace's code. Not compiled.
+
+- **Iron's pocket dimension is closed by a dimension lock, not by config.** `DimensionLocks` gains `"closed": true`
+  (`exile/dimension_locks/irons_pocket_dimension.json`): nobody in survival enters, whatever spell, frame or command
+  would send them, and the refusal is the "wrong place" mark. The lock is checked on travel, so it does not depend
+  on which of Iron's routes the installed version has. The ledger cuts the dimension and its frame for
+  `cyberspace:virtual_machine_core`, and Ars' cut planarium rows point at Cyberspace. Iron's paired portal frames
+  (`irons_spellbooks:portal_frame`, Act 9) stay: they are travel, not a pocket world.
+- **The spell that opens it is left in Iron's config.** No jar is on this machine to read the spell's id from, and a
+  wrong key in `irons_spellbooks-server.toml` is silently ignored. With the lock in place a cast is refused at the
+  door. When a build is next up, set the spell's `Enabled = false` so no scroll of it drops.
+- **Two recipes, both replacing the mod's own by id.** The quantum core is graphene mesh and a synthetic capsule
+  around AE2's logic, engineering and calculation processors; the Virtual Machine core is a quantum core in
+  graphene-coated iron with AE2's quartz fibre and a fluix crystal. All Act 7 (AE2's inscriber opens there), at the
+  engineering bench, Engineering 46, as before. The file names follow the mod's `<item>_recipe` pattern (as the two
+  overrides already in the datapack do) and were not checked against its jar: if a name is wrong the mod's own
+  recipe survives beside ours, which `check_duplicate_recipes.py` shows with a content index.
+- **Left for the build proper** (needs AE2's and Cyberspace's classes on the classpath): the store itself (an ME
+  storage cell kind whose contents stand as tiny blocks), jack-in from a terminal with a worn jack, the network drawn
+  as light, and Spatial IO captures at Act 9. Defaults proposed for it, to be confirmed when it is built: one tiny
+  block holds one stack of one item kind; the store's capacity is 63 kinds per Virtual Machine, the same as a 64k
+  cell's kinds, with no autocraft part (Act 8 keeps recursion); the jack is a Curios head slot item.
+- To overrule: delete the lock file to reopen the pocket dimension; delete the two recipe files to restore the mod's.
