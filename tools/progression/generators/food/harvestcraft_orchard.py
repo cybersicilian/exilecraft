@@ -22,8 +22,7 @@ NICE = {"vanillabean": "Vanilla", "dragonfruit": "Dragon Fruit", "passionfruit":
 DTP = "dynamictreesplus"
 SAGUARO_SHAPES = [(8, 3, 13), (8, 4, 12), (9, 6, 10), (10, 7, 9)]   # DT+'s saguaro fruit: width, height, stem per age
 CACTUS_MODELS = ["age0", "age1", "age2", "age3_a", "age3_b", "age3_c"]
-PLACEHOLDER = ("PLACEHOLDER art (#2521): drawn by tools/textures/orchard_placeholders.py until the HC2 orchard's own "
-               "art lands (#2770)")
+PLACEHOLDER = "Art drawn by tools/textures/block_faces.py (block_drafts/orchard_vines, #2770)"
 
 
 def nice(stem: str, names: dict) -> str:

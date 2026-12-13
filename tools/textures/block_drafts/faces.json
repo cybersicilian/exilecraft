@@ -2149,5 +2149,173 @@
     }
    }
   ]
+ },
+ "sweep_blocks": {
+  "grid": [
+   5,
+   4
+  ],
+  "cells": [
+   {
+    "exile_core:block/sewing_table_top": {
+     "ramps": [
+      "mole_claw",
+      "agar"
+     ]
+    }
+   },
+   {
+    "exile_core:block/sewing_table_side": {
+     "ramps": [
+      "leather",
+      "banana",
+      "hedgehog_spines",
+      "garnet"
+     ]
+    }
+   },
+   {
+    "exile_core:block/sewing_table_leg": {
+     "ramps": [
+      "leather",
+      "hedgehog_spines"
+     ]
+    }
+   },
+   {
+    "exile_core:block/quern_stone_side": {
+     "ramps": [
+      "ash",
+      "deepslate"
+     ]
+    }
+   },
+   {
+    "exile_core:block/quern_stone_top": {
+     "ramps": [
+      "ash",
+      "firefly_wing"
+     ]
+    }
+   },
+   {
+    "exile_core:block/quern_eye": {
+     "ramps": [
+      "ash",
+      "hedgehog_fur",
+      "cast_iron"
+     ]
+    }
+   },
+   {
+    "exile_core:block/quern_grain": {
+     "ramps": [
+      "beeswax",
+      "bellbronze",
+      "mole_claw",
+      "lizard_beardie_coat"
+     ]
+    }
+   },
+   {
+    "exile_core:block/quern_wood": {
+     "ramps": [
+      "engine_bronze",
+      "lye"
+     ]
+    }
+   },
+   {
+    "exile_core:block/drip_line_top": {
+     "ramps": [
+      "cassiterite",
+      "pyrite",
+      "collier_leather",
+      "marble_vein"
+     ]
+    }
+   },
+   {
+    "exile_core:block/drip_line_side": {
+     "ramps": [
+      "hedgehog_paws",
+      "peat",
+      "hedgehog_fur"
+     ]
+    }
+   },
+   {
+    "exile_core:block/ditch_top": {
+     "ramps": [
+      "hedgehog_spines",
+      "biomass",
+      "hedgehog_fur",
+      "wood"
+     ]
+    }
+   },
+   {
+    "exile_core:block/ditch_side": {
+     "ramps": [
+      "hedgehog_spines",
+      "hedgehog_fur",
+      "slag",
+      "garnet"
+     ]
+    }
+   },
+   {
+    "exile_core:block/ditch_wet_top": {
+     "ramps": [
+      "wood",
+      "cast_iron",
+      "hedgehog_fur",
+      "pyrite"
+     ]
+    }
+   },
+   {
+    "exile_core:block/hydroponic_tray_top": {
+     "ramps": [
+      "rat_belly",
+      "anorthosite"
+     ]
+    }
+   },
+   {
+    "exile_core:block/hydroponic_tray_side": {
+     "ramps": [
+      "rat_belly",
+      "marble",
+      "peat"
+     ]
+    }
+   },
+   {
+    "exile_core:block/olla_side": {
+     "ramps": [
+      "fired_clay"
+     ]
+    }
+   },
+   {
+    "exile_core:block/olla_top": {
+     "ramps": [
+      "cassiterite",
+      "rat_belly",
+      "spice",
+      "pyrite"
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/selenite_crystal": {
+     "ramps": [
+      "salt",
+      "ash"
+     ]
+    }
+   }
+  ]
  }
 }

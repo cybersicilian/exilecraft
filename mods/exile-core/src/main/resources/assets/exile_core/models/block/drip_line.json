@@ -2,9 +2,9 @@
   "_comment": "Irrigation (#475 step 4). Stand-in: vanilla dirt under a cut-copper top; art owed.",
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/dirt",
-    "s": "minecraft:block/dirt",
-    "t": "minecraft:block/cut_copper"
+    "particle": "exile_core:block/drip_line_side",
+    "s": "exile_core:block/drip_line_side",
+    "t": "exile_core:block/drip_line_top"
   },
   "elements": [
     {

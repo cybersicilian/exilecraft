@@ -2,9 +2,9 @@
   "_comment": "Irrigation (#475 step 3). Stand-in: vanilla mud on top while the run holds water; art owed.",
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/dirt",
-    "s": "minecraft:block/dirt",
-    "t": "minecraft:block/mud"
+    "particle": "exile_core:block/ditch_side",
+    "s": "exile_core:block/ditch_side",
+    "t": "exile_core:block/ditch_wet_top"
   },
   "elements": [
     {
