@@ -2,7 +2,7 @@
 
 **Rung / act / level band:** the Core's boss, Act 10, beside the four Reaches; monster level 95 in the 90-100 band.
 **Fight:** 12-14 minutes (target 13 for four on-band players), 4 phases and the Last Fall (Dissonant changes the
-fourth). **Status:** new; the arena (Kaplan's Keep) is built and waits on a client look
+fourth). **Status:** the fight is built whole but not compiled or played (slice 3, 2026-12-13); the arena (Kaplan's Keep) is built and waits on a client look
 ([#1943](https://github.com/cybersicilian/exilecraft/issues/1943)); the fight is
 [#1942](https://github.com/cybersicilian/exilecraft/issues/1942), his look [#2067](https://github.com/cybersicilian/exilecraft/issues/2067).
 **Signature verb:** drop the floor under him. Cut out the keys of a bay he stands on, so it falls into the Pit under
@@ -523,7 +523,7 @@ tag and in the Ledger's Places).
 - His floor particles: `boss_particles/kaplan.json` (ember, sawdust, char flake, iron chip, lava spark).
 - `KaplanGameTest`: the six floor rules below.
 
-He is summoned only by command for now. A summoned Kaplan takes the spot he stands on as the middle of the King's Bay. The rest of the build plan below is still to come.
+A summoned Kaplan takes the spot he stands on as the middle of the King's Bay; the keep seats him itself since slice 3.
 
 **Built, the fight's slice 2 (2026-12-13, #1942, not compiled; its GameTests were never run):**
 - `KaplanHand`: the second actor, from phase 2, one black-shadow tell at a time. **Palm** (7 x 7, 25 ticks, 40%, keys
@@ -540,13 +540,42 @@ He is summoned only by command for now. A summoned Kaplan takes the spot he stan
 - `KaplanGameTest`: a trespasser turns him; the hoist returns a fallen player; the Summons breaks on a trespasser and
   its answer re-lays the Span; the Hand's shapes.
 
-**Still to come after slice 2** (each needs code): the Clamp (Vent, Coal Lob, Belch, Charcoal Rain, the smoke as the
-phase) and Stoked; the Hand's Grab (the shared Hold) and Cage Throw (the six fire cages); the Axe's Swath, Stamp,
-Double Fell, Bearded Hook, Felling Run and Cleave; Lava Spouts and the Ember Wake; the colliers' two jobs (peggers,
-stokers) and the Bailey clamps' hearts; placed blocks charring; the Last Fall as a scene (hanging from the dais lip);
-the keep seating him at the throne (he is still summoned by command); the AttackDirector's per-actor slots and the
-two-landings-in-30-ticks cap; the Fellshot relic row. The Summons' knee-down pose and the hoist's hook are art owed;
-the head lens reads the blow's height, not the mask's own hitbox.
+**Built, the fight's slice 3 (2026-12-13, #1942, not compiled; its GameTests were never run):** the rest of the fight.
+- **Three actors and the arena, one slot each.** `AttackDirector.admit(actor, target, now, tell)`: one tell in flight
+  per actor (Axe, Hand, Clamp, arena), and no third landing on one player inside 30 ticks. `KaplanActors` holds the
+  four, the players on the floor and the charred blocks; `KaplanTells` schedules the Hand's, the Clamp's and the
+  arena's tells, so they don't hold his facing as a windup does.
+- `KaplanAxe`, a `BossCombo.Dancer`: Felling Stroke, **Swath**, **Stamp**, **Double Fell** (second lane 40 ticks),
+  **Bearded Hook**, the **Felling Run** (planned footfalls, each tearing out a bay that has lost a key) and the
+  **Cleave**. The Hollow counter: after two bays cut ahead of him, he steps wide of the next (`SpanBays.wary`).
+- `KaplanHand`: the **Grab** on the shared `boss/Hold` (30-tick tell, 60-tick hold, 3% of his health on the `hold`
+  zone frees the held; alone, the held frees itself) and the **Cage Throw** (`KaplanCages`: the six fire cages, each
+  thrown once, a 5-block burn for 100 ticks, keys within 3 take 30%). The Palm grows for eight players.
+- `KaplanClamp`: Vent, Coal Lob, Belch and Charcoal Rain from the pier clamps, doubled while Flared; `KaplanEmbers`
+  keeps the coal and ember patches. **Stoked:** `KaplanAdds` sends stokers; one that reaches his feet stokes him.
+- `GapSpouts`: lava spouts up through the gaps, each scalding a player once. The **Ember Wake** follows his footfalls
+  from phase 3.
+- **Peggers and stokers** are `CollierEntity` jobs (`Job`): a pegger hammers 60 ticks and re-pegs the nearest missing
+  key (`SpanBays.repeg`); a stoker carries coal to his feet. `BaileyClamp` (`exile_frontier:bailey_clamp`) is a
+  Bailey clamp's heart: breaking it ends that clamp's colliers for the fight.
+- **Placed blocks char** (`KaplanChar`): a block a player places on the fight's floor crumbles after 100 ticks, and
+  the keep's own blocks do not break while he lives.
+- **The Last Fall** (`KaplanLastFall`, scene `exile/scenes/kaplan_fall.json`): at the last line he walks to the King's
+  Bay; dropped there, he hangs from the dais lip for 200 ticks while its rows crumble, 4% of his health on a grip
+  lets a hand go, and both hands gone he falls. Unbroken, he hauls himself up. The throne's back topples in the
+  death beat.
+- **The keep seats him** (`KeepSeat`, saved with the Core): he kneels on the King's Bay of the keep at the Core's
+  centre when its chunks load; after a kill the keep's fires go out (`KeepFires`) and he is seated again 7 days later.
+- **Resonance:** Hollow sends colliers from phase 1 and wakes the counter above; Dissonant runs the Summons every
+  1200 ticks.
+- `KaplanGameTest`: seven more (actor slots and the landings cap, the Bailey hearts, the reset, the Summons lenses,
+  the Last Fall, the char rule, the peggers).
+
+**Left out of slice 3:** the Dissonant **Kiln** and its Smoulder modifier drop: real fire would burn the oak Span, so
+how a burning bay is shown and put out is Ian's call. **Art owed:** the pegger's mallet and the stoker's basket (the
+stoker carries a magma block for now), the clamp heart's model, the hoist's hook, and the clips for the Summons'
+knee, the last stand, the hang and each hand letting go; his attacks reuse existing sound events. The head lens reads
+the blow's height, not the mask's own hitbox.
 
 **His look ([#2067](https://github.com/cybersicilian/exilecraft/issues/2067))** follows the README's GeckoLib pipeline:
 the concept sheet redrawn at 38 blocks, the draft, a rig script, materials, choreography and effects for the three

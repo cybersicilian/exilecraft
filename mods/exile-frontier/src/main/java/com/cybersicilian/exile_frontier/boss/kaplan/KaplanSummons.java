@@ -15,10 +15,13 @@ import net.minecraft.world.phys.Vec3;
  * ticks the chains run out and the Span is re-laid whole, every key re-pegged. It costs the floor you prepared,
  * never a life.
  *
- * <p>He plants facing the throne with the plant clip; the knee-down pose to the throne is art owed.
+ * <p>While he kneels only the fire rains ({@link KaplanClamp}). He plants facing the throne with the plant clip; the
+ * knee-down pose to the throne is art owed.
  */
 final class KaplanSummons {
     static final int EVERY = 1800, KNEEL = 200, BANDS = 10, ANSWER = 100, FROM_PHASE = 4;
+    /** In Dissonant it comes every sixty seconds. */
+    static final int EVERY_DISSONANT = 1200;
     static final float HEAD = 0.06F;
     /** A blow counts on his head when it comes from this share of his height or higher. */
     static final double HEAD_FROM = 0.72;
@@ -59,6 +62,7 @@ final class KaplanSummons {
     boolean tick(ServerLevel level, boolean trespasser, boolean busy) {
         if (him.phase() < FROM_PHASE) return false;
         if (at < 0) {
+            if (com.cybersicilian.exile_frontier.boss.Resonance.dissonant(level.getServer())) in = Math.min(in, EVERY_DISSONANT);
             if (--in > 0 || busy) return false;
             at = 0;
             head = 0.0F;

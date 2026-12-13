@@ -15305,3 +15305,26 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   particles, and still sends an active lane's vapour.
 - **No 10,000-tick soak.** The plan's scheduler soak would hold a GameTest batch for minutes a phase; the
   two-tells rule and the grace are tested directly with a mock player instead.
+
+## Kaplan's fight, the rest (#1942, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Dissonant Kiln is left out.** Real fire would burn the oak Span, so a burning bay needs its own show and its
+  own way to be put out; that and the Smoulder modifier it drops wait for Ian. Dissonant still runs the Summons
+  every 1200 ticks.
+- **The Hand's, the Clamp's and the arena's tells don't hold his facing.** A `FrontierBoss` windup freezes his yaw, so
+  only the Axe uses one; the others run on `KaplanTells`.
+- **A fall at the last line ends in the hang only on the King's Bay.** Dropped anywhere else at the last line he
+  climbs back, as at any other line, and walks on to the throne.
+- **The seal stands in for a portcullis.** The arena seal is anchored at the Span's middle with radius 82, which holds
+  the Hall and the Bailey; no gate block closes.
+- **The char rule** is a crumble after 100 ticks with flakes and ash, not a block of its own, and the keep's own
+  masonry and timber on the Span, the dais and in the Pit can't be broken while he fights.
+- **A clamp's heart sits on the mound's crown** and is worth 3% of his health in damage. Breaking it stops that
+  clamp's colliers for the fight; a reset relights it.
+- **Peggers come every 1200 ticks, stokers every 2400, 600 apart**, capped by the players on the floor. A stoker
+  carries a magma block until the basket is drawn.
+- **The Rake stays a phase-2 move**; from phase 3 the Grab and the Cage Throw take its place in the Hand's turn.
+- **The Clamp's tells are not aimed at one player**, so they don't count against a player's two landings until they
+  land.
+- **The keep relights 7 days after a kill**, and seats him again then.
+- **No new sounds.** His new attacks reuse the Kaplan sound events slice 1 and 2 registered.

@@ -1,30 +1,41 @@
 package com.cybersicilian.exile_frontier.boss.kaplan;
 
 import com.cybersicilian.exile_frontier.boss.BossDamage;
+import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.Hold;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 /**
- * Kaplan's off hand, his second actor (docs/bosses/23-kaplan.md § Attacks; #1942 slice 2, not compiled). It joins
- * the fight in phase two and keeps one tell of its own at a time, always a black shadow on the deck, so it reads
- * apart from the Axe's ember lanes:
+ * Kaplan's off hand, his second actor (docs/bosses/23-kaplan.md § Attacks; #1942, not compiled). It joins the fight in
+ * phase two and keeps one tell of its own at a time (the director's actor {@link KaplanActors#HAND}), always a black
+ * shadow on the deck, so it reads apart from the Axe's ember lanes. Its tells run on {@link KaplanTells}: he strides
+ * and turns while the hand works.
  * <ul>
+ *   <li><b>Grab</b>: a shadow of radius {@link #GRAB_RADIUS} settles on one player within {@link #GRAB_REACH} and
+ *   darkens for {@link #GRAB_TELL}. Still in it, they are seized, lifted to his mask and held {@link #GRAB_HOLD}
+ *   ticks ({@link Hold}), then thrown onto a clear cell of the deck for 30% and grace. Held, they can strike the
+ *   mask. {@link #GRAB_FREE} of his health to the hand frees them: they drop to the deck for 5%. Alone, the held
+ *   player's own blows count.</li>
  *   <li><b>Palm</b>: the hand rises flat and its 7 by 7 shadow lies on the deck for {@link #PALM_TELL} ticks; 40%,
  *   and keys under it take a quarter (bait it onto a key you want gone).</li>
- *   <li><b>Rake</b>: fingers splayed {@link #RAKE_OUT} out, four lines one wide and three apart drawn toward him for
- *   {@link #RAKE_TELL}; 20% and dragged eight blocks his way. Stand between the fingers.</li>
+ *   <li><b>Rake</b> (phase two): fingers splayed {@link #RAKE_OUT} out, four lines one wide and three apart drawn
+ *   toward him for {@link #RAKE_TELL}; 20% and dragged eight blocks his way. Stand between the fingers.</li>
+ *   <li><b>Cage Throw</b> (phase three, while cages hang): he snaps the nearest fire cage off its chain; a circle of
+ *   radius {@link #CAGE_RADIUS} under the farthest player for {@link #CAGE_TELL}; 35%, the coals burn 100 ticks, keys
+ *   within 3 take 30%.</li>
  *   <li><b>Swat</b> (phase three): anyone more than {@link #SWAT_OVER} above the deck within {@link #SWAT_REACH} of
  *   him; the hand drawn back for {@link #SWAT_TELL}; 30% and knocked down to the deck.</li>
  *   <li><b>Ember Fan</b> (phase four): the hand plunges into the fire on his back for {@link #FAN_TELL}; a 60° cone
  *   {@link #FAN_LONG} long ahead; 30% and Burning.</li>
  * </ul>
- * The Grab (it needs the shared Hold) and the Cage Throw (the six fire cages) are not built yet.
  */
 final class KaplanHand {
     static final int REST = 110, PALM_TELL = 25, RAKE_TELL = 25, SWAT_TELL = 20, FAN_TELL = 25;
@@ -32,6 +43,11 @@ final class KaplanHand {
             SWAT_OVER = 8.0, SWAT_REACH = 24.0, FAN_LONG = 20.0, FAN_HALF_DEG = 30.0;
     static final float PALM = 0.40F, PALM_KEY = 0.25F, RAKE = 0.20F, SWAT = 0.30F, FAN = 0.30F;
     static final int FROM_PHASE = 2;
+    static final int GRAB_TELL = 30, GRAB_HOLD = 60, CAGE_TELL = 30, CAGE_BURN = 100;
+    static final double GRAB_RADIUS = 3.0, GRAB_REACH = 24.0, CAGE_RADIUS = 5.0, CAGE_KEYS = 3.0;
+    static final float GRAB = 0.30F, GRAB_FREE = 0.03F, GRAB_DROP = 0.05F, CAGE = 0.35F, CAGE_KEY = 0.30F;
+    /** The zone on his left hand that a held player's friends break to free them ({@link KaplanParts}). */
+    static final String HOLD_ZONE = "hold";
     /** The Hand's colour: a black shadow. */
     static final DustParticleOptions SHADOW = new DustParticleOptions(new Vector3f(0.05F, 0.04F, 0.04F), 2.0F);
 
@@ -39,6 +55,7 @@ final class KaplanHand {
     private int rest = REST;
     private boolean reaching;
     private int turn;
+    private final Hold hold = new Hold(GRAB_HOLD, GRAB_FREE);
 
     KaplanHand(KaplanEntity him) {
         this.him = him;
@@ -48,36 +65,171 @@ final class KaplanHand {
         return reaching;
     }
 
+    Hold hold() {
+        return hold;
+    }
+
+    /** His feet are taken from under him, or the fight resets: the tell is lost and whoever he held is set down. */
     void reset() {
+        if (hold.holding() && him.level() instanceof ServerLevel level) letGo(level, 0.0F);
         reaching = false;
         rest = REST;
+        him.director().release(KaplanActors.HAND, him.level().getGameTime());
     }
 
     void tick(ServerLevel level, @Nullable Player target) {
+        if (hold.holding()) {
+            holding(level);
+            return;
+        }
         if (him.phase() < FROM_PHASE || reaching || --rest > 0 || !him.canAct()) return;
         Player flier = him.phase() >= 3 ? flier(level) : null;
         Player mark = flier != null ? flier : target;
         if (mark == null) return;
-        int tell = flier != null ? SWAT_TELL : PALM_TELL;
-        if (!him.director().admit(mark.getUUID(), level.getGameTime(), tell)) {
+        // The Grab, the Palm and the Fan are for whoever is close; the cage goes to the farthest.
+        Move move = flier != null ? Move.SWAT : next();
+        if (move == Move.CAGE) mark = him.actors().farthest(level, 1).stream().findFirst().orElse(mark);
+        Vec3 feet = him.feetAt();
+        if (move == Move.GRAB && Math.hypot(mark.getX() - feet.x, mark.getZ() - feet.z) > GRAB_REACH) move = Move.PALM;
+        int tell = switch (move) {
+            case SWAT -> SWAT_TELL;
+            case GRAB -> GRAB_TELL;
+            case CAGE -> CAGE_TELL;
+            case RAKE -> RAKE_TELL;
+            case FAN -> FAN_TELL;
+            case PALM -> PALM_TELL;
+        };
+        if (!him.actors().admit(KaplanActors.HAND, mark, tell)) {
             rest = 10;
             return;
         }
         reaching = true;
-        if (flier != null) {
-            swat(level, flier);
-            return;
-        }
-        int moves = him.phase() >= 4 ? 3 : 2;
-        switch (turn++ % moves) {
-            case 0 -> palm(level, mark);
-            case 1 -> rake(level, mark);
-            default -> emberFan(level, mark);
+        turn++;
+        switch (move) {
+            case SWAT -> swat(level, mark);
+            case GRAB -> grab(level, mark);
+            case CAGE -> cageThrow(level, mark);
+            case RAKE -> rake(level, mark);
+            case FAN -> emberFan(level, mark);
+            case PALM -> palm(level, mark);
         }
     }
 
+    private enum Move { PALM, RAKE, GRAB, CAGE, SWAT, FAN }
+
+    /** The Hand's rotation by phase; a Cage Throw with no cage left falls through to the Palm. */
+    private Move next() {
+        Move[] moves = him.lastStand() ? new Move[] {Move.PALM, Move.FAN, Move.GRAB}
+                : switch (Math.min(4, him.phase())) {
+                    case 2 -> new Move[] {Move.PALM, Move.RAKE, Move.GRAB};
+                    case 3 -> new Move[] {Move.PALM, Move.CAGE, Move.GRAB};
+                    default -> new Move[] {Move.PALM, Move.FAN, Move.CAGE, Move.GRAB};
+                };
+        Move move = moves[Math.floorMod(turn, moves.length)];
+        return move == Move.CAGE && him.actors().cages.left() == 0 ? Move.PALM : move;
+    }
+
     private float damage(float share) {
-        return (float) (KaplanEntity.BAND * share);
+        return KaplanActors.share(share);
+    }
+
+    // ---- Grab ----
+
+    private void grab(ServerLevel level, Player target) {
+        Vec3 at = target.position();
+        KaplanBody.cue(him, KaplanBody.Cue.GRAB_REACH);
+        BossSound.play(level, at.add(0, 10, 0), "entity.kaplan.fingers", 4.0F, 0.5F);
+        him.actors().tells.add(GRAB_TELL, KaplanTells.disc(at, GRAB_RADIUS, SHADOW), () -> {
+            boolean caught = him.canAct() && target.isAlive() && Math.abs(target.getY() - at.y) <= 3.0
+                    && Math.hypot(target.getX() - at.x, target.getZ() - at.z) <= GRAB_RADIUS && hold.seize(target);
+            if (!caught) {
+                done();
+                return;
+            }
+            him.parts().mend(HOLD_ZONE); // his closed hand is a part now: break it to free them
+            KaplanBody.cue(him, KaplanBody.Cue.GRAB_HOLD);
+            BossSound.play(level, at, "entity.kaplan.grip", 4.0F, 0.6F);
+        });
+    }
+
+    /** Where he holds them: before his mask, in reach of it. */
+    Vec3 holdPoint() {
+        Vec3 mask = him.parts().restAt("mask");
+        Vec3 ahead = Vec3.directionFromRotation(0.0F, him.getYRot());
+        if (mask == null) mask = him.position().add(0.0, KaplanEntity.HEIGHT * 0.78, 0.0).add(ahead.scale(4.0));
+        return mask.add(ahead.scale(3.0)).add(0.0, -1.0, 0.0);
+    }
+
+    private void holding(ServerLevel level) {
+        Hold.End end = him.canAct() ? hold.tick(level, holdPoint()) : Hold.End.CAP;
+        if (end == Hold.End.NONE) return;
+        if (end == Hold.End.LOST) {
+            him.parts().shatter(HOLD_ZONE, true);
+            done();
+            return;
+        }
+        KaplanBody.cue(him, KaplanBody.Cue.GRAB_THROW);
+        letGo(level, GRAB); // the cap ran out: thrown onto a clear cell of the deck
+    }
+
+    /** A blow landed on him: alone, a held player frees themself by striking (there is nobody else to break the hand). */
+    void struck(ServerLevel level, DamageSource source, float amount) {
+        if (!hold.holding() || !(source.getEntity() instanceof Player by) || !hold.holds(by)) return;
+        if (him.actors().players(level).size() <= 1 && hold.struck(amount, him.getMaxHealth())) freed(level);
+    }
+
+    /** The hand was broken open ({@link KaplanParts#broken}), or a lone held player struck their way out. */
+    void freed(ServerLevel level) {
+        if (hold.holding()) letGo(level, GRAB_DROP);
+    }
+
+    /** Lets the held player go onto a clear cell of the deck, for {@code share} of an on-band player's health, then grace. */
+    private void letGo(ServerLevel level, float share) {
+        Player p = hold.release(level, him.director());
+        him.parts().shatter(HOLD_ZONE, true);
+        done();
+        if (p == null) return;
+        Vec3 to = him.actors().clearCell(level, p.position());
+        p.teleportTo(to.x, to.y + 0.1, to.z);
+        p.setDeltaMovement(Vec3.ZERO);
+        p.fallDistance = 0.0F;
+        if (share > 0.0F) p.hurt(BossDamage.blow(him, "kaplan_grab"), damage(share));
+        him.director().grace(p.getUUID(), level.getGameTime());
+        BossSound.play(level, to, "entity.kaplan.stride", 2.0F, 1.2F);
+    }
+
+    // ---- Cage Throw ----
+
+    private void cageThrow(ServerLevel level, Player target) {
+        KaplanCages cages = him.actors().cages;
+        int cage = cages.nearest(him.position().add(0.0, KaplanArena.CAGE_Y, 0.0));
+        if (cage < 0) {
+            done();
+            return;
+        }
+        Vec3 from = cages.snap(level, cage);
+        Vec3 at = new Vec3(target.getX(), him.arena().walkY(), target.getZ());
+        KaplanBody.cue(him, KaplanBody.Cue.CAGE_WRENCH);
+        BossSound.play(level, from, "entity.kaplan.cage_chain", 6.0F, 0.7F);
+        level.sendParticles(KaplanEntity.FX.get("iron_chip"), from.x, from.y + 2.0, from.z, 30, 0.4, 1.0, 0.4, 0.2);
+        GroundTell mark = new GroundMark(at, CAGE_RADIUS, KaplanEntity.FX.get("ash"));
+        him.actors().tells.add(CAGE_TELL / 2, mark, () -> {
+            if (him.canAct()) KaplanBody.cue(him, KaplanBody.Cue.CAGE_THROW);
+            him.actors().tells.add(CAGE_TELL - CAGE_TELL / 2, mark, () -> {
+                done(); // the cage is off its chain and in the air: it lands whatever has become of him
+                for (Player p : players(level)) {
+                    if (Math.hypot(p.getX() - at.x, p.getZ() - at.z) <= CAGE_RADIUS && Math.abs(p.getY() - at.y) <= 4.0) {
+                        p.hurt(BossDamage.blow(him, "kaplan_cage"), damage(CAGE));
+                    }
+                }
+                for (SpanKey k : him.actors().keys(level)) {
+                    if (k.position().distanceTo(at) <= CAGE_KEYS) k.strike(CAGE_KEY);
+                }
+                him.actors().embers.coals(level, at, CAGE_RADIUS, CAGE_BURN);
+                level.sendParticles(KaplanEntity.FX.get("cinder"), at.x, at.y + 0.5, at.z, 80, CAGE_RADIUS * 0.5, 0.6, CAGE_RADIUS * 0.5, 0.2);
+                BossSound.play(level, at, "entity.kaplan.slab_fall", 4.0F, 0.8F);
+            });
+        });
     }
 
     private void done() {
@@ -89,31 +241,32 @@ final class KaplanHand {
 
     private void palm(ServerLevel level, Player target) {
         Vec3 at = new Vec3(target.getX(), him.arena().walkY(), target.getZ());
+        double half = players(level).size() >= 8 ? PALM_HALF + 0.5 : PALM_HALF; // for eight, its shadow is 8 by 8
         KaplanBody.cue(him, KaplanBody.Cue.PALM);
         BossSound.play(level, at.add(0, 12, 0), "entity.kaplan.fingers", 4.0F, 0.6F);
         GroundTell shadow = (lvl, progress) -> {
             if (him.tickCount % 2 != 0) return;
-            for (double dx = -PALM_HALF; dx <= PALM_HALF; dx += 1.0) {
-                for (double dz = -PALM_HALF; dz <= PALM_HALF; dz += 1.0) {
-                    boolean edge = Math.abs(dx) == PALM_HALF || Math.abs(dz) == PALM_HALF;
+            for (double dx = -half; dx <= half; dx += 1.0) {
+                for (double dz = -half; dz <= half; dz += 1.0) {
+                    boolean edge = Math.abs(dx) == half || Math.abs(dz) == half;
                     if (!edge && him.getRandom().nextFloat() > 0.15F + progress * 0.5F) continue; // it darkens as it comes
                     lvl.sendParticles(SHADOW, at.x + dx, at.y + 0.15, at.z + dz, 1, 0.0, 0.0, 0.0, 0.0);
                 }
             }
         };
-        him.windupFor(PALM_TELL, shadow, () -> {
+        him.actors().tells.add(PALM_TELL, shadow, () -> {
             done();
             if (!him.canAct()) return;
             for (Player p : players(level)) {
-                if (Math.abs(p.getX() - at.x) <= PALM_HALF && Math.abs(p.getZ() - at.z) <= PALM_HALF
+                if (Math.abs(p.getX() - at.x) <= half && Math.abs(p.getZ() - at.z) <= half
                         && p.getY() >= at.y - 1.0 && p.getY() <= at.y + 5.0) {
                     p.hurt(BossDamage.blow(him, "kaplan_palm"), damage(PALM));
                 }
             }
-            for (SpanKey k : level.getEntitiesOfClass(SpanKey.class, him.arena().overSpan().inflate(2.0), k -> k.heldBy(him))) {
-                if (Math.abs(k.getX() - at.x) <= PALM_HALF && Math.abs(k.getZ() - at.z) <= PALM_HALF) k.strike(PALM_KEY);
+            for (SpanKey k : him.actors().keys(level)) {
+                if (Math.abs(k.getX() - at.x) <= half && Math.abs(k.getZ() - at.z) <= half) k.strike(PALM_KEY);
             }
-            level.sendParticles(KaplanEntity.FX.get("sawdust"), at.x, at.y + 0.3, at.z, 40, PALM_HALF * 0.6, 0.2, PALM_HALF * 0.6, 0.1);
+            level.sendParticles(KaplanEntity.FX.get("sawdust"), at.x, at.y + 0.3, at.z, 40, half * 0.6, 0.2, half * 0.6, 0.1);
             BossSound.play(level, at, "entity.kaplan.stamp", 4.0F, 0.8F);
         });
     }
@@ -137,7 +290,7 @@ final class KaplanHand {
                 }
             }
         };
-        him.windupFor(RAKE_TELL, lines, () -> {
+        him.actors().tells.add(RAKE_TELL, lines, () -> {
             done();
             if (!him.canAct()) return;
             for (Player p : players(level)) {
@@ -180,7 +333,7 @@ final class KaplanHand {
         GroundTell shadow = (lvl, progress) -> { // the shadow rides on the flier: come down and it misses
             if (him.tickCount % 2 == 0) lvl.sendParticles(SHADOW, flier.getX(), flier.getY() + 1.0, flier.getZ(), 6, 1.2, 1.2, 1.2, 0.0);
         };
-        him.windupFor(SWAT_TELL, shadow, () -> {
+        him.actors().tells.add(SWAT_TELL, shadow, () -> {
             done();
             if (!him.canAct() || !flier.isAlive() || flier.getY() <= him.feetAt().y + SWAT_OVER) return;
             if (flier.hurt(BossDamage.blow(him, "kaplan_swat"), damage(SWAT))) {
@@ -208,7 +361,7 @@ final class KaplanHand {
                 }
             }
         };
-        him.windupFor(FAN_TELL, cone, () -> {
+        him.actors().tells.add(FAN_TELL, cone, () -> {
             done();
             if (!him.canAct()) return;
             for (Player p : players(level)) {
@@ -231,6 +384,6 @@ final class KaplanHand {
     }
 
     private java.util.List<Player> players(ServerLevel level) {
-        return level.getEntitiesOfClass(Player.class, him.arena().floor(), p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+        return him.actors().players(level);
     }
 }
