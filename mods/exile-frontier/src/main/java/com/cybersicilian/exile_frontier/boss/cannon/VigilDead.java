@@ -209,8 +209,9 @@ public final class VigilDead {
         if (dead.slot() >= 0) {
             CannonData.get(server).vigilFree(dead.slot());
         }
-        if (!(dead instanceof RevenantEntity revenant) || FoundryData.get(server).hasFlag(CannonShot.FLAG)) {
-            return;
+        if (!(dead instanceof RevenantEntity revenant) || level != server.overworld()
+                || FoundryData.get(server).hasFlag(CannonShot.FLAG)) {
+            return; // the Cannon stands in the overworld, and after its shot none rise
         }
         BlockPos post = revenant.hasRestriction() ? revenant.getRestrictCenter() : revenant.blockPosition();
         BlockPos at = revenant.blockPosition().closerThan(post, RISE_REACH) ? revenant.blockPosition() : post;
