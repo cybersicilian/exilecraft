@@ -33,6 +33,7 @@ public class BossPartEntity<T extends Mob & MonsterPartHost> extends MonsterPart
     }
 
     public String bone() {
+        return bone;
     }
 
     /**
@@ -42,7 +43,6 @@ public class BossPartEntity<T extends Mob & MonsterPartHost> extends MonsterPart
     @Override
     public boolean canBeCollidedWith() {
         return parent instanceof WalkableBody body && body.walkable();
-        return bone;
     }
 
     /** Named as its owner, so whatever names what's under the crosshair names the mob. */
