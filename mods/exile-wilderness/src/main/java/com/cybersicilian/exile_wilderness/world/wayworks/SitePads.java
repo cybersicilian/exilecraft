@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.wayworks;
 
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.RealmSites;
 import com.cybersicilian.exile_core.world.gen.QuickSite;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.sky.Lift;
@@ -9,7 +11,9 @@ import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.DoubleBinaryOperator;
 import net.minecraft.core.registries.Registries;
@@ -33,6 +37,11 @@ import org.jetbrains.annotations.Nullable;
  * so nothing is raised from the sea: where that is under {@link #LOWEST} or over {@link #HIGHEST} there is no pad, and
  * the start keeps its own search. Only random-spread placements are graded, whose starts (frequency, globe keep and
  * exclusion zones included) the seed decides without reading terrain.
+ *
+ * <p>The world's history is levelled the same way: each standing site of a kind listed under {@code history} (a people's
+ * seat, where its capital stands, a hamlet, an order's house, a shrine, a tower, a crypt) gets a pad where the history
+ * put it, as soon as Exile Legends installs the sites ({@link ExileServices#onRealmSites}), before the spawn is prepared.
+ * The capitals and the landmarks that stand on sites are steered at most a few chunks off them, inside the pad.
  */
 public final class SitePads {
     static final int LOWEST = 65, HIGHEST = 200;
@@ -90,9 +99,47 @@ public final class SitePads {
     /** Every pad by its start chunk, so the start and every cell share one level. */
     private final ConcurrentHashMap<Long, Pad> pads = new ConcurrentHashMap<>();
 
-    private SitePads(List<Graded> sets, ChunkGeneratorStructureState state) {
+    /** The history's pads by the cells they reach into; empty in a world without a history. */
+    private volatile Map<Long, Pad[]> history = Map.of();
+    private final Map<String, int[]> historySizes;
+
+    private SitePads(List<Graded> sets, ChunkGeneratorStructureState state, Map<String, int[]> historySizes) {
         this.sets = sets;
         this.state = state;
+        this.historySizes = historySizes;
+    }
+
+    /** The live worlds' pads, given each world's sites as they are installed. */
+    private static final java.util.Set<SitePads> LIVE = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    static {
+        ExileServices.onRealmSites(sites -> {
+            synchronized (LIVE) {
+                for (SitePads p : LIVE) p.settle(sites);
+            }
+        });
+    }
+
+    /** Lays a pad on each standing site of a listed kind; called before any chunk of the world is built. */
+    void settle(RealmSites sites) {
+        Map<Long, List<Pad>> byCell = new HashMap<>();
+        int n = 0;
+        for (RealmSites.Placed placed : sites.sites()) {
+            int[] size = historySizes.get(placed.site().kind().name());
+            if (size == null || !placed.site().standing()) continue;
+            int x = placed.at().x(), z = placed.at().z(), reach = size[0] + size[1];
+            Pad pad = new Pad(x, z, size[0], size[1], null);
+            n++;
+            for (int cx = (x - reach) >> CELL_BITS; cx <= (x + reach) >> CELL_BITS; cx++) {
+                for (int cz = (z - reach) >> CELL_BITS; cz <= (z + reach) >> CELL_BITS; cz++) {
+                    byCell.computeIfAbsent(ChunkPos.asLong(cx, cz), k -> new ArrayList<>()).add(pad);
+                }
+            }
+        }
+        Map<Long, Pad[]> out = new HashMap<>();
+        byCell.forEach((k, v) -> out.put(k, v.toArray(Pad[]::new)));
+        history = Map.copyOf(out);
+        if (n > 0) ExileWilderness.LOGGER.info("Wayworks levels the ground at {} of the history's sites", n);
     }
 
     /** The overworld's graded sets, or null when none of the listed sets is present or random-spread. */
@@ -100,7 +147,8 @@ public final class SitePads {
     static SitePads of(ServerLevel level) {
         var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
         List<Graded> sets = new ArrayList<>();
-        for (JsonElement e : read().getAsJsonArray("sets")) {
+        JsonObject data = read();
+        for (JsonElement e : data.getAsJsonArray("sets")) {
             JsonObject o = e.getAsJsonObject();
             var id = ResourceLocation.parse(o.get("set").getAsString());
             StructureSet set = registry.get(ResourceKey.create(Registries.STRUCTURE_SET, id));
@@ -116,9 +164,23 @@ public final class SitePads {
             sets.add(new Graded(spread, quick, o.get("flat").getAsInt(), o.get("blend").getAsInt(),
                     o.has("town") ? o.get("town").getAsString() : null));
         }
-        if (sets.isEmpty()) return null;
+        Map<String, int[]> historySizes = new HashMap<>();
+        if (data.has("history")) {
+            for (var e : data.getAsJsonObject("history").entrySet()) {
+                if (e.getValue().isJsonArray()) {
+                    var a = e.getValue().getAsJsonArray();
+                    historySizes.put(e.getKey(), new int[]{a.get(0).getAsInt(), a.get(1).getAsInt()});
+                }
+            }
+        }
+        if (sets.isEmpty() && historySizes.isEmpty()) return null;
         ExileWilderness.LOGGER.info("Wayworks levels the ground for {} structure sets before they generate", sets.size());
-        return new SitePads(sets, level.getChunkSource().getGeneratorState());
+        SitePads pads = new SitePads(sets, level.getChunkSource().getGeneratorState(), historySizes);
+        pads.settle(ExileServices.realmSites());
+        synchronized (LIVE) {
+            LIVE.add(pads);
+        }
+        return pads;
     }
 
     private static JsonObject read() {
@@ -136,7 +198,10 @@ public final class SitePads {
      */
     double grade(int x, int z, double offset, DoubleBinaryOperator land) {
         double best = 0, level = offset;
-        for (Pad p : near(x, z)) {
+        Pad[] seated = history.getOrDefault(ChunkPos.asLong(x >> CELL_BITS, z >> CELL_BITS), NONE);
+        Pad[] starts = near(x, z);
+        for (int i = 0, n = seated.length + starts.length; i < n; i++) {
+            Pad p = i < seated.length ? seated[i] : starts[i - seated.length];
             double d = Math.hypot(x - p.x, z - p.z);
             if (d >= p.flat + p.blend) continue;
             double o = p.offset(land);

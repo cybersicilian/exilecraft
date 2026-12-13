@@ -18,26 +18,41 @@
       "flat": 96,
       "blend": 40,
       "town": "hub"
-    },
-    {
-      "set": "nova_structures:villages_birch",
-      "flat": 48,
-      "blend": 32
-    },
-    {
-      "set": "nova_structures:villages_jungle",
-      "flat": 48,
-      "blend": 32
-    },
-    {
-      "set": "nova_structures:villages_swamp",
-      "flat": 48,
-      "blend": 32
-    },
-    {
-      "set": "terralith:rare_village",
-      "flat": 48,
-      "blend": 32
     }
-  ]
+  ],
+  "history": {
+    "_comment": "The history's sites (realm Site.Kind) levelled like starts: [flat, blend] in blocks. A seat holds its people's capital; the rest are the buildings the history put up. Mines, battlefields, roads, bridges and lairs keep the land as it lies.",
+    "SEAT": [
+      96,
+      48
+    ],
+    "HAMLET": [
+      48,
+      32
+    ],
+    "ORDER_HOUSE": [
+      28,
+      20
+    ],
+    "SHRINE": [
+      24,
+      20
+    ],
+    "WATCHTOWER": [
+      20,
+      16
+    ],
+    "TOMB": [
+      20,
+      16
+    ],
+    "VAULT": [
+      20,
+      16
+    ],
+    "CAMP": [
+      20,
+      16
+    ]
+  }
 }

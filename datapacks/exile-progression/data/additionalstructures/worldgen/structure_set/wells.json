@@ -1,12 +1,5 @@
 {
-  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-12-01 Additional Structures duplicates, #1403): every structure in this set is cut (wells: our wayside Old Well does the job (exile_wilderness:old_well); rule 1, one structure per job); frequency 0 keeps the set valid. Structures: additionalstructures:well_1, additionalstructures:well_2.",
-  "placement": {
-    "salt": 12984311,
-    "separation": 5,
-    "spacing": 20,
-    "type": "minecraft:random_spread",
-    "frequency": 0.0
-  },
+  "_comment": "tools/worldgen/structure_spread.py (switched off): a dwelling, farm, well or camp: Wayworks towns and homesteads are the pack's buildings (Ian, 2026-12-13; #3488). Rerun the script to change it; don't edit by hand.",
   "structures": [
     {
       "structure": "additionalstructures:well_1",
@@ -16,5 +9,23 @@
       "structure": "additionalstructures:well_2",
       "weight": 1
     }
-  ]
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 12984311,
+    "spacing": 20,
+    "separation": 5,
+    "frequency": 0.0
+  },
+  "_original": {
+    "source": "datapacks/exile-progression/data/additionalstructures/worldgen/structure_set/wells.json",
+    "placement": {
+      "salt": 12984311,
+      "separation": 5,
+      "spacing": 20,
+      "type": "minecraft:random_spread",
+      "frequency": 0.0
+    },
+    "comment": "Bosses family (docs/progression/families/bosses.md, 2026-12-01 Additional Structures duplicates, #1403): every structure in this set is cut (wells: our wayside Old Well does the job (exile_wilderness:old_well); rule 1, one structure per job); frequency 0 keeps the set valid. Structures: additionalstructures:well_1, additionalstructures:well_2."
+  }
 }

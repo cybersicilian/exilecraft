@@ -190,6 +190,15 @@ public final class ExileServices {
     /** Exile Legends calls this before each start's spawn is prepared, and with null when the server stops. */
     public static void installRealmSites(RealmSites s) {
         realmSites = s == null ? RealmSites.NONE : s;
+        for (java.util.function.Consumer<RealmSites> l : REALM_SITE_LISTENERS) l.accept(realmSites);
+    }
+
+    private static final java.util.List<java.util.function.Consumer<RealmSites>> REALM_SITE_LISTENERS =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Called with each world's sites as they are installed (and NONE when the server stops): Wayworks levels them (#3488). */
+    public static void onRealmSites(java.util.function.Consumer<RealmSites> listener) {
+        REALM_SITE_LISTENERS.add(listener);
     }
 
     /** Overworld roads and live towns for the in-game fantasy atlas (#3207); {@link AtlasRoads#NONE} until Commons installs them. */
