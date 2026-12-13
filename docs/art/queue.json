@@ -369,11 +369,11 @@
    "issues": [
     2656
    ],
-   "title": "Thrummother Royal Chamber: blocks and knife already drawn (3bb778a3); soft_wax's model repointed at its own texture (2026-12-11). Left: the smoke pot's censer model",
+   "title": "Thrummother Royal Chamber: blocks and knife already drawn (3bb778a3); soft_wax's model repointed at its own texture (2026-12-11); the smoke pot's censer model built 2026-12-13",
    "pipeline": "formed-model",
    "draws": 0,
    "owner": "art lane",
-   "status": "faces done; censer model to build"
+   "status": "done 2026-12-13: faces drawn, and the censer is modelled on them (smoke_pot, smoke_pot_spent, smoke_pot_lit)"
   },
   {
    "id": "sea-blocks",
