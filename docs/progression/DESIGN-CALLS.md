@@ -14403,3 +14403,18 @@ Not compiled. Choices made in the build:
   hurt. The bell is drawn as a block of orange glass until the Tolling Ring's bell model is lent to it.
 - **The Archon kneels over his own feet** in Iteration One and the Long Step (hips down 8.5 px, knees forward, the
   coat tail laid back), and walks four steps out of the pod. `archon_clips.py`: `KNELT`, `CARRY`, `TAKEN`, `wake`.
+
+## Haggling: tempers, customs and the give (#2280, 2026-12-13; agent defaults, Ian may overrule)
+
+Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter does not call them yet.
+
+- **No dice.** The same trader, buyer and ask give the same answer, so a player learns a trader. Option not taken: a
+  roll on each ask.
+- **Five tempers, drawn per person:** stingy (4% off at most), fair (10%), soft (16%), gullible (24%), proud (10%, and
+  offended by an ask 1.5 times what they would give, where others bear 2.5 to 4 times).
+- **The give is four equal shares** of the temper's most: the trader's mood, their goodwill toward the buyer, the
+  buyer's Bartering (whole at level 50), and the tongue (fluency, whole only in the trader's home tongue; common
+  counts half).
+- **One counter.** An ask past the give is countered once with the give, then refused. Offence costs 10 goodwill for
+  3 days; among a fixed-price people any ask is the offence and is remembered 7 days.
+- **Six customs from a people's seed:** open, gift first, fixed price, tea first, barter only, credit to kin.

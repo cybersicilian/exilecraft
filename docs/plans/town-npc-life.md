@@ -42,6 +42,11 @@ This push builds on systems that exist; it does not start new ones beside them.
 - Dialects are partial substitution of common by the home tongue (a mix rate by distance), not separate tongues.
 - Fixed-price cultures exist; trying to haggle there costs goodwill.
 - Requests pay from the giver's own purse and goods, so a poor town's errands pay poorly.
+- Haggling's rules are written (2026-12-13, `libs/exile-rules` `folk/Haggle`, not compiled, not yet called by the
+  shop): five tempers drawn per person (stingy 4%, fair 10%, soft 16%, gullible 24%, proud 10% and quick to take
+  offence), six customs by a people's seed (open, gift first, fixed price, tea first, barter only, credit to kin), and
+  a trader's give in four equal shares: their mood, their goodwill, the buyer's Bartering, and the tongue (whole only
+  in the trader's own). One counter, then refusal; a push past what the temper bears costs 10 goodwill for 3 days.
 
 ## Questions for Ian (not blocking)
 
