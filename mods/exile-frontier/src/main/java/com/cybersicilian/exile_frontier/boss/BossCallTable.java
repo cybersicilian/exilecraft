@@ -142,6 +142,14 @@ public final class BossCallTable {
                 "the Iron Harrier", Set.of(), null,
                 com.cybersicilian.exile_frontier.boss.harrier.IronHarrierEntity.class,
                 (level, p) -> found(com.cybersicilian.exile_frontier.boss.harrier.FalconersLureItem.call(level, p)));
+        // The Concord Engine musters round the caller: the cradle 20 blocks ahead on open floor, until the Muster Yard is found (#2074).
+        add(com.cybersicilian.exile_frontier.boss.concord.ConcordRegistry.CONCORD_ENGINE, "concord_engine",
+                "the Concord Engine", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.concord.ConcordEngineEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.concord.ConcordEngineEntity.callAt(level, p,
+                        new com.cybersicilian.exile_frontier.boss.concord.ConcordYard(
+                                net.minecraft.world.phys.Vec3.atBottomCenterOf(p.blockPosition().relative(p.getDirection(), 20)),
+                                p.getDirection()))));
         add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 

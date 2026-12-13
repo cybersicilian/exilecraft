@@ -33,4 +33,27 @@ class ForgeryRulesTest {
         assertEquals(1, ForgeryRules.trainLevel(0));
         assertEquals(5, ForgeryRules.trainLevel(8));
     }
+
+    @Test
+    void aSealAndAgedInkHelpAndAMasterworkStillAlwaysPasses() {
+        ForgeryRules.Marks plain = ForgeryRules.Marks.NONE, sealed = new ForgeryRules.Marks(true, false, false, false),
+                both = new ForgeryRules.Marks(true, true, false, false);
+        assertEquals(ForgeryRules.chance(30, 0, 2, false), ForgeryRules.chance(30, 0, 2, plain), 1e-9);
+        assertEquals(ForgeryRules.chance(30, 0, 2, plain) + 0.10, ForgeryRules.chance(30, 0, 2, sealed), 1e-9);
+        assertEquals(ForgeryRules.chance(30, 0, 2, plain) + 0.15, ForgeryRules.chance(30, 0, 2, both), 1e-9);
+        assertEquals(0.95, ForgeryRules.chance(99, 0.3, 1, both), 1e-9, "still capped");
+        assertEquals(1.0, ForgeryRules.chance(0, 0, 5, new ForgeryRules.Marks(false, false, false, true)), 1e-9);
+        assertEquals(ForgeryRules.chance(40, 0.1, 1, sealed), ForgeryRules.writChance(40, 0.1, sealed), 1e-9);
+    }
+
+    @Test
+    void aConfessionClearsGraveHeatAndAWritOfTitleOutranksBoth() {
+        ForgeryRules.Marks confession = new ForgeryRules.Marks(false, false, true, false);
+        assertEquals(ForgeryRules.Use.PASS, ForgeryRules.worksAs(65, 5, ForgeryRules.Marks.NONE));
+        assertEquals(ForgeryRules.Use.PARDON, ForgeryRules.worksAs(65, 5, confession));
+        assertEquals(ForgeryRules.Use.PATENT, ForgeryRules.worksAs(99, 5, ForgeryRules.Marks.NONE));
+        assertEquals(42L * 24000L, ForgeryRules.PATENT_TICKS);
+        assertEquals(100, ForgeryRules.writFraud(12));
+        assertEquals(640, ForgeryRules.writFraud(640));
+    }
 }

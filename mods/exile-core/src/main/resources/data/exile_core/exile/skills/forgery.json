@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Seal Copy: press a wax copy of a seal you've held and forge in that house's name"
+      "text": "Seal Copy: with honeycomb in your pack, a wax seal is pressed on each paper you forge, and it is taken more readily"
     },
     {
       "level": 70,
@@ -32,7 +32,7 @@
     },
     {
       "level": 99,
-      "text": "Letters Patent: forge a title's writ, and one holding's townsfolk treat you as its holder for a season"
+      "text": "Letters Patent: your papers are writs of title; one taken clears any heat, and that town's watch looks away for a season"
     }
   ],
   "branches": [
@@ -41,12 +41,28 @@
       "name": "Scrivener",
       "nodes": [
         {
+          "id": "trace",
+          "name": "Trace",
+          "text": "trace a signature through thin paper",
+          "level": 5,
+          "needs": "thin paper and a signed page",
+          "how": "Use thin paper on a signed page."
+        },
+        {
+          "id": "blot",
+          "name": "Blot",
+          "text": "lift fresh ink off a page with bread, leaving it blank",
+          "level": 10,
+          "needs": "bread",
+          "how": "Use bread on a page written today."
+        },
+        {
           "id": "aged_ink",
           "name": "Aged Ink",
           "text": "a forged paper looks years old",
-          "level": 5,
+          "level": 15,
           "needs": "ink and paper",
-          "how": "Works by itself: a forged paper looks years old."
+          "how": "Works by itself: a forged paper looks years old, and is taken a little more readily."
         },
         {
           "id": "copyist",
@@ -59,10 +75,10 @@
         {
           "id": "trade_writ",
           "name": "Trade Writ",
-          "text": "a forged toll writ lets a caravan you ride with pass free",
+          "text": "a forged toll writ passes a toll post in place of coin",
           "level": 40,
           "needs": "a forged toll writ",
-          "how": "Carry a forged toll writ; a caravan you ride with passes free."
+          "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of coin, once; seen through, it is fraud."
         },
         {
           "id": "pin_it_on_them",
@@ -70,7 +86,7 @@
           "text": "a forged confession moves a mark from you to \"a stranger\"",
           "level": 65,
           "needs": "a forged confession",
-          "how": "Use a forged confession to move a mark from you to a stranger."
+          "how": "Works by itself: the papers you forge are confessions in a stranger's name. Taken at a guard's stop, one clears your heat however grave."
         },
         {
           "id": "masterwork",

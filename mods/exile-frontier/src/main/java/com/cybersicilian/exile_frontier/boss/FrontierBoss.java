@@ -168,6 +168,14 @@ public abstract class FrontierBoss extends Monster {
         return bossEvent;
     }
 
+    /**
+     * Shows or hides its own bar: an engine mustered into the Concord's fight fights under the Concord's one bar
+     * ({@code boss/concord/Muster}, #2074).
+     */
+    public void barShown(boolean shown) {
+        bossEvent.setVisible(shown);
+    }
+
     public AttackDirector director() {
         return director;
     }

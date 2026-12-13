@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world;
 
+import com.cybersicilian.exile_wilderness.world.globe.GlobeDensity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalLong;
@@ -10,7 +11,8 @@ import java.util.OptionalLong;
  * place in its step, which nothing outside chunk generation can know; this plan rolls the same odds (one chunk in
  * {@code chance}, anywhere in the chunk) from the seed, the ore and the chunk, so the history can read the ore bodies
  * of a land before any chunk generates and the deposit features then stand where it read them
- * ({@link OrePlanPlacement}). No Minecraft types: a pure function, usable at seed time and in plain tests.
+ * ({@link OrePlanPlacement}). No Minecraft types: a pure function, usable at seed time and in plain tests. The same
+ * plan places the landforms the history reads as cave mouths and volcanic ground; "ore" is then the landform's name.
  *
  * <p>A planned spot is where a deposit is tried. The placed feature's later holds (ring, country rock, biome) and the
  * ore's depths still decide whether it forms, so a reader applies the same ring and rock holds to these spots.
@@ -35,12 +37,29 @@ public final class OrePlan {
         return OptionalLong.of(((long) x << 32) | (z & 0xFFFFFFFFL));
     }
 
+    /**
+     * As {@link #at(long, String, int, int, int)}, thinned on the ball (#1617): a planned landform, counted per area,
+     * is kept with the share of the map's area the ball has there ({@link GlobeDensity#keep}), so it stands as thick
+     * per area of ball from the Wake to the Outlands. A {@code sphereRadius} of 0 thins nothing.
+     */
+    public static OptionalLong at(long seed, String ore, int chance, double sphereRadius, int chunkX, int chunkZ) {
+        OptionalLong at = at(seed, ore, chance, chunkX, chunkZ);
+        if (at.isEmpty() || sphereRadius <= 0) return at;
+        return GlobeDensity.keep(seed, ore.hashCode(), chunkX, chunkZ, sphereRadius) ? at : OptionalLong.empty();
+    }
+
     /** Every planned spot of {@code ore} in the block rectangle from (x0, z0) to (x1, z1) inclusive, in chunk order. */
     public static List<Spot> within(long seed, String ore, int chance, int x0, int z0, int x1, int z1) {
+        return within(seed, ore, chance, 0, x0, z0, x1, z1);
+    }
+
+    /** As above, thinned on a ball of {@code sphereRadius} (0 for none). */
+    public static List<Spot> within(long seed, String ore, int chance, double sphereRadius, int x0, int z0, int x1,
+                                    int z1) {
         List<Spot> out = new ArrayList<>();
         for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
             for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
-                OptionalLong at = at(seed, ore, chance, cx, cz);
+                OptionalLong at = at(seed, ore, chance, sphereRadius, cx, cz);
                 if (at.isEmpty()) continue;
                 int x = (int) (at.getAsLong() >> 32), z = (int) at.getAsLong();
                 if (x >= x0 && x <= x1 && z >= z0 && z <= z1) out.add(new Spot(x, z));

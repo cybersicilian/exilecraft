@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/silver"
+    }
+  },
+  "result": {
+    "id": "exile_core:silver_trapdoor",
+    "count": 2
+  }
+}

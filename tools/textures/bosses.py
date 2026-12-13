@@ -49,7 +49,7 @@ BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery
           "cannon_walker": ["cannon_walker"], "drill_abbot": ["drill_abbot", "lay_brother"]}
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
 BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
-BOSSES["concord_engine"] = ["concord_engine"]  # the three Act 9 hangar engines coupled (plan 25)
+BOSSES["concord_engine"] = ["concord_engine"]  # the couplings of the three Act 9 hangar engines (plan 25)
 BOSSES["selenarch"] = ["selenarch"]  # Act 9's own boss on the Moon (plan 26)
 BOSSES["anu"] = ["anu"]  # Act 5's side boss, the Exhumed Pharaoh (plan 27)
 BOSSES["dread_lich"] = ["dread_lich"]  # Act 6's side boss in the Sepulchre (plan 28)
@@ -130,11 +130,9 @@ CRACKS["dread_rider"] = {"zones": ["rider_knight", "rider_cloth", "rider_leg_fl"
 # plating with its health.
 CRACKS["hundredcar"] = {"zones": [f"petal_{i}" for i in range(6)] + ["lens_eye"], "origins": ["head", "crown"]}
 CRACKS["hundredcar_car"] = {"zones": ["car_lens_l", "car_lens_r", "car_drawbar"], "origins": ["car_body"]}
-# The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body. As
-# on the Walker and the Abbot, a shin snaps at the knee and a forearm at the elbow.
-CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card", "a_arm_l_fore", "a_arm_r_fore"]
-                            + [f"w_leg_{k}_shin" for k in ("fl", "fr", "bl", "br")],
-                            "origins": ["w_hull", "a_torso", "l_jacquard", "w_leg_fl_shin", "w_leg_br_shin"]}
+# The Concord's model is the coupling hardware between its three engines, which are their own models (#2074): the
+# three couplings are its zones, and the bedplate (its bolts take the blows) is where its cracks start.
+CRACKS["concord_engine"] = {"zones": ["bedplate", "reins", "perch"], "origins": ["bedplate"]}
 # The new Act 9 trio (#2079). The Sapper Leviathan's fourteen ring plates, three tooth clusters and goad-seat crack by
 # their own hits (a plate that breaks falls away and bares the flesh under it); its flesh is wounded, never cracked.
 BOSSES["sapper_leviathan"] = ["sapper_leviathan"]

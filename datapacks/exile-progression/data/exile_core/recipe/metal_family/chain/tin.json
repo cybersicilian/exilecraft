@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "n",
+    "#",
+    "n"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/tin"
+    },
+    "n": {
+      "tag": "c:nuggets/tin"
+    }
+  },
+  "result": {
+    "id": "exile_core:tin_chain",
+    "count": 1
+  }
+}

@@ -47,10 +47,26 @@
       "name": "Palm Greaser",
       "nodes": [
         {
+          "id": "size_up",
+          "name": "Size Up",
+          "text": "watch a mark's hands and learn what they want: coin, drink or a favour",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a townsperson for three seconds."
+        },
+        {
+          "id": "leave_a_tip",
+          "name": "Leave a Tip",
+          "text": "a coin left on the counter gets you the day's news with your order",
+          "level": 10,
+          "needs": "a coin",
+          "how": "Pay a keeper one coin over the price."
+        },
+        {
           "id": "no_hard_feelings",
           "name": "No Hard Feelings",
           "text": "a refused bribe doesn't make things worse",
-          "level": 5,
+          "level": 15,
           "needs": "coins",
           "how": "Offer a bribe; if it is refused, things don't get worse."
         },

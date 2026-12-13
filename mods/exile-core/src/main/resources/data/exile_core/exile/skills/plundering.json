@@ -47,10 +47,26 @@
       "name": "Raider",
       "nodes": [
         {
+          "id": "all_clear",
+          "name": "All Clear",
+          "text": "light a fire when a camp is clear and groupmates see where to come",
+          "level": 5,
+          "needs": "a fire",
+          "how": "Light a fire in a cleared camp."
+        },
+        {
+          "id": "kick_in",
+          "name": "Kick In",
+          "text": "kick a camp's gate or door open instead of breaking it",
+          "level": 10,
+          "needs": "",
+          "how": "Sprint into a camp's door or gate."
+        },
+        {
           "id": "grab_and_go",
           "name": "Grab and Go",
           "text": "open a camp's store with foes near and what fits tips straight into your pack",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Open a hostile camp's store with foes near and what fits goes straight into your pack."
         },

@@ -4,8 +4,9 @@
 the Iron Harrier have each fallen in the world; monster level 88 (band 85 to 90). **Fight:** 6 minutes target (5 to
 8), 3 phases. **Status:** re-planned 2026-12-13 for the new trio ([#2074](https://github.com/cybersicilian/exilecraft/issues/2074);
 Ian, 2026-12-03: "the three mechanical bosses should be able to combine in a separate boss fight into one boss", and
-his card of the same day replacing the Loom, the Walker and the Abbot). Not built: the `concord_engine` model and
-clips in the mod are the retired three's and are to be re-grafted from the new rigs (§ Model, § Build plan).
+his card of the same day replacing the Loom, the Walker and the Abbot). Built 2026-12-13, not compiled
+or played (§ Build plan): the three engines fight as their own entities, yoked, and the `concord_engine` model is the
+coupling hardware between them (§ Model).
 **Bar:** *The Concord Engine*, epithet **Threefold Colossus** ([epithets.md](epithets.md)).
 **Signature verb:** uncouple it. Three couplings lock the order's three engines into one, and each is worked loose
 only by its own engine's verb: make the worm overreach to part the **bedplate** (the Leviathan's), make two booms
@@ -78,37 +79,47 @@ each, no damage, never hiding a coupling.
 ## Model
 
 **Silhouette:** the Sapper Leviathan's ringed body, 30 blocks of it, coiled and rearing; on its collar, where the
-goad-seat was, the Crane Foreman's mast and slewing ring with its booms spread over the worm's head like a second set
-of jaws; on the mast's top, the Iron Harrier folded on a perch bar, its lamp eye looking where the group stands. About
-14 blocks tall at rest with the Harrier perched.
+goad-seat was, the Crane Foreman with its booms spread over the worm's head like a second set of jaws; on the mast's
+top, the Iron Harrier folded on a perch bar, its lamp eye looking where the group stands. About 14 blocks tall at
+rest with the Harrier perched.
 
-**Grafted from the three models, not redrawn** (`tools/textures/boss_drafts/concord_engine_rig.py`, rewritten from the
-new rigs with `geo_rig.subtree`, `graft` and `renamed`): every part keeps its look, skin, crack zones and clips, under
-three group bones prefixed by engine.
+**As built (#2074, an agent default, Ian may overrule): the three engines are yoked, not grafted.** The Leviathan, the
+Foreman and the Harrier in the fight are the three bosses' own entities, drawn by their own models and fighting with
+their own attacks, parts and clips; the Concord sets each in its place every tick (the worm chained at the cradle, the
+crane on its collar, the Harrier on the mast). So every part keeps its look, skin, crack zones and clips with no
+second copy of them, a boom struck off stays off through the Split and the recouple, and no model is grafted from
+three rigs. The Concord's own model (`tools/textures/boss_drafts/concord_engine_rig.py`) is the **coupling
+hardware** between them:
 
 ```
 root
-  l_body ...            the Leviathan whole (leviathan rig, bones prefixed l_); its goad-seat bones are left out
-    l_collar
-      bedplate          COUPLING 1: four bolts under the crane's footing, bared when the collar's ring-plates part
-      f_mast ...        the Foreman from its slewing ring up (foreman rig, prefixed f_); its feet fold onto the collar
-        reins           COUPLING 2: two control chains from the boom heads down to the worm's jaw hinges
-        f_mast_top
-          perch         COUPLING 3: the perch bar and its clamp, the jess line coiled beside it
-          h_body ...    the Harrier whole (harrier rig, prefixed h_)
+  bedplate            COUPLING 1: the plate under the crane's footing, its locking ring
+    bolt_0..3         its four bolts down into the collar; they drop out when it springs
+    bolts_glow        their collars, lit while an overreach has bared them
+    bedplate_glow     its lamp
+  reins               COUPLING 2: the yoke bar before the crane
+    rein_l / rein_r   the two control chains down to the worm's jaw hinges
+    reins_glow        its lamp
+  perch               COUPLING 3: the perch bar at the mast's top
+    perch_clamp, jess its clamp, the jess line coiled beside it
+    perch_glow        its lamp
+  f_hoist_0..3        the yard's hoist chains, shown only in summon, couple and split
 ```
 
-**Parts** (`BossParts.Spec`, the three engines' own zones kept under their prefixes): the Leviathan's ring-plates and
-jaws, the Foreman's booms and hoses, the Harrier's wings and bay doors, and the three couplings as zones of their own
-that take damage only while sprung-able (below). Breakable limbs keep their stumps (#2094): a boom struck off stays
-off through the Split and the recouple.
+What is given up by not grafting: the crane's feet do not fold onto the collar and the worm's goad-seat is not left
+out; the crane stands on the bedplate over the collar as it is. A grafted single model stays possible later without
+changing the fight.
 
-**GeoModel duties:** the lamp eye and the Foreman's lamp follow their marks by synced state; a coupling's glow is on
-while locked, off while sprung or cold; the crane's hoists (`f_hoist_*`) show only in `couple` and `split`; the
-Harrier is hidden on the Concord's model while it flies as its own entity (a sortie) and shown again when it lands.
+**Parts** (`ConcordRig.PARTS`): the three couplings are the Concord's zones. The reins and the perch clang (they are
+sprung by levers, never by blows); the bedplate's bolts take blows only while an overreach has bared them. The
+engines' zones are their own.
 
-**Retire with this:** the old `concord_engine`, `siege_loom`, `cannon_walker` and `drill_abbot` models, sheets and
-`bosses.BOSSES` entries (the audit's recommendation, 2026-12-09), so they stop costing sheet memory.
+**GeoModel duties** (`ConcordEngineGeoModel`): a coupling's lamp is on while locked, flickers through its relock, off
+while sprung or cold; the hoists show only in `summon`, `couple` and `split`; the sheared bolts are hidden; the whole
+of it is hidden while the engines are apart. The Harrier needs no hiding: it is always its own entity.
+
+**Retire still owed:** the old `siege_loom`, `cannon_walker` and `drill_abbot` models, sheets and `bosses.BOSSES`
+entries (the audit's recommendation, 2026-12-09). The old `concord_engine` model is replaced by the hardware above.
 
 ## Animations
 
@@ -265,32 +276,37 @@ its own finisher (Taken Under, Clamshelled, Stooped On).
 
 Build issue: [#2074](https://github.com/cybersicilian/exilecraft/issues/2074). In this order:
 
-**Built so far (written, not compiled):** the rules as pure code, `libs/exile-rules` `boss/ConcordRules` with
-`ConcordRulesTest` (each coupling's lever, the cover a locked one gives, cold and warm, the hanging-open window, the
-Split's shares, who reaches the recouple and what couplings that body has, the missing engines' multiplier); and the
-three couplings as items (`yoke_pin`, `slew_ring`, `jess_shackle`), one from every kill of their engines. Steps 1 to
-3 below are all still to do; the entity reads its rules from `ConcordRules`.
+**Built (written, not compiled, never booted; #2074):**
 
-1. **Model and clips.** Rewrite `concord_engine_rig.py` and `concord_engine_moves.py` to graft the three new rigs
-   (§ Model, § Animations); add the three coupling zones to `bosses.CRACKS`; bake with `bosses.py --only
-   concord_engine`; retire the four old models. Hold it to `boss_checks.py`, `anim_audit.py` and `boss_coverage.py`.
-2. **Classes (Exile Frontier, `boss/concord/`):**
-   - `ConcordEngineEntity` on `PartedBoss`: phase as synced data; three coupling states (locked, sprung, cold) and
-     their timers; the cover each locked coupling gives; the stagger and relock. It borrows the three engines' attack
-     classes (`boss/leviathan`, `boss/foreman`, `boss/harrier`) rather than copying them, and reads their levers
-     (the Leviathan's stretch, the Foreman's knot, the Harrier's stall) through the same conditions their own
-     entities use.
-   - `MusterDirector`: the fight's conductor across four entities: the split (despawn the Concord, spawn the three at
-     their thirds with their shares), the one-wind-up rule, the recouple march and its keep-out checks, and the
-     recouple (despawn whoever reached the cradle, spawn the Concord with what is missing recorded).
-   - `CouplingItem` x3 (yoke pin, slew ring, jess shackle), added to the three engines' loot tables;
-     `MusterDaisBlock` (the summon).
-   - Client: `ConcordEngineGeoModel` (the GeoModel duties above), renderer with the glow layer.
-3. **Data:** entity type, sounds, lang (name, epithet, defeat line), loot table, the Muster Yard structure and its
-   placement between the three hangars (worldgen thread), bestiary page, boss share, finisher row, ledger row.
+- **Rules:** `libs/exile-rules` `boss/ConcordRules` with `ConcordRulesTest`.
+- **The coupled-bosses primitive:** `boss/concord/Muster`, an engine's yoke. Each of the three engines holds one;
+  idle, it changes nothing. Yoked, the engine asks it whether it may start a blow, whom the worm hunts, how long a
+  knot or a floored Harrier holds and who is in the fight; it tells it when its lever is pulled; and it never dies of
+  its own. The hooks are in `SapperLeviathanEntity`, `LeviathanChain`, `LeviathanChained`, `CraneForemanEntity` and
+  `IronHarrierEntity`.
+- **`ConcordEngineEntity`** (on `PartedBoss`): the one bar, the couplings and the stages (call, coupling, coupled,
+  splitting, the Muster, recoupling, alone). Coupled, each engine is held whole and what it lost each tick is passed
+  to the bar (by the bared engine's multiplier and the missing thirds'); at the Split each engine's health becomes
+  its share; an engine whose share is spent lies in its third. Lamp marks, sorties, the rim's stoop, the crane thrown
+  when the bedplate springs, the empty-yard reset, Hollow's guarded road, and Fed to the Worm (`ConcordFinisher`).
+- **`MusterDirector`:** calls the three out of their bays, keeps one wind-up at a time with 40 ticks between tells,
+  marches them into the cradle, hands out the Split's shares, and decides who reached the recouple. Nothing is
+  despawned and made again: the same three entities go through the couple, the Split and the recouple.
+- **`ConcordYard`, `MusterDaisBlock`, `ConcordRegistry`, `ConcordRig`, `ConcordGameTest`;** client
+  `ConcordEngineGeoModel` and `ConcordClient`.
+- **Data:** the entity type, four stand-in sounds, lang, the loot table (and its gem table), the bestiary page, the
+  call-table entry, the flag, the finisher's row, the ledger rows; the Muster Yard (`tools/structures/muster_yard.py`,
+  `structure/muster_yard.nbt`, its jigsaw structure, pool, set and biome tag); the **Concord** modifier in Exile
+  Tinkers (`ConcordModifier`, its crystal recipe and lang); the coupling hardware's rig, baked.
+- **The three couplings** as items (`yoke_pin`, `slew_ring`, `jess_shackle`), one from every kill of their engines.
 
-**Depends on:** the three engines' fights compiled and their levers readable from outside their entities (#2999,
-#3000, #3001).
+**Left:** a first compile and a play check of all of it; the art (the dais's own texture and model, the hardware's
+skin judged in game, the four sounds, a reveal scene); the three engines' clips for Fed to the Worm; retiring the old
+trio's three models; a boss share is not written because it has no core to pay per player (its gems and coins roll
+once a fighter on the first kill, as its engines' do).
+
+**Depends on:** the three engines' fights compiled (#2999, #3000, #3001). Their levers now tell the Concord
+themselves (`Muster.lever`).
 
 **New shared primitive: coupled bosses** (several boss entities that hand one fight and one bar between them), which
 the Echoes and the Hundredcar's cut trains could use too.
@@ -315,3 +331,11 @@ re-planned for the new trio"), Ian to confirm:
 4. **Which coupling covers what** (new with the re-plan). Default: the table in § Attacks (the Harrier's marks steer
    the worm, the crane's reins check its reach, the worm carries the crane). The simpler alternative: no cover, each
    coupling springs by its verb in any order, as the old plan had it.
+5. **Yoked engines or one grafted model** (new with the build). Default: the three engines stay their own entities
+   and models, yoked by the Concord, whose own model is the coupling hardware (§ Model). The other option is the
+   plan's first form: one model grafted from the three rigs with the engines' attacks borrowed onto one entity.
+6. **Where the yard stands.** Default: one Muster Yard as a landmark in the Stormglass Erg's hangar row (the same
+   placement as the Raising Yard, its own salt), not placed "between the three hangars": the landmark placement has
+   no way to ask for the middle of three other structures.
+7. **Dissonant's second Split.** The plan gives two recouples (45% and 20%) and no second Split. Default: the
+   recoupled body splits again at 30% of the bar.

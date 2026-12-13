@@ -68,4 +68,49 @@ public final class ForgeryGameTest {
             MockPlayers.leave(p);
         }
     }
+
+    /**
+     * A forged toll writ at a post: a Masterwork is taken and spent, with no heat; one seen through is kept, and it is
+     * fraud against the town that keeps the toll. A writ is made out to no town, so the guard's stop never offers it.
+     */
+    @GameTest(template = "empty")
+    public static void aTollWritIsTakenOrSeenThrough(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        SettlementData.Town town = SettlementData.get(level.getServer()).found(level, h.absolutePos(AT), "Writ Test");
+        LawData.get(level.getServer()).temper(town.settlement.id, Charter.Temper.FAIR);
+        ServerPlayer p = MockPlayers.join(h, "writ");
+        try {
+            java.util.UUID who = Characters.id(p), at = town.settlement.id;
+            if (Forgery.showWrit(p, at, 50, 0).isPresent()) {
+                h.fail("with no writ in the pack there is nothing to show");
+                return;
+            }
+            var master = new com.cybersicilian.exile.rules.crime.ForgeryRules.Marks(false, false, false, true);
+            p.getInventory().add(Forgery.writ(60, 0, master));
+            if (Forgery.heldFor(p, at).isPresent()) {
+                h.fail("a toll writ is made out to no town");
+                return;
+            }
+            if (!Forgery.showWrit(p, at, 50, 0.999).orElse(false) || Forgery.writHeld(p).isPresent()) {
+                h.fail("a Masterwork writ is always taken, and spent");
+                return;
+            }
+            if (Law.standings(level, who).stream().anyMatch(st -> st.heat() > 0)) {
+                h.fail("a writ the keeper takes is no crime");
+                return;
+            }
+            p.getInventory().add(Forgery.writ(0, 0, com.cybersicilian.exile.rules.crime.ForgeryRules.Marks.NONE));
+            if (Forgery.showWrit(p, at, 50, 0.999).orElse(true) || Forgery.writHeld(p).isPresent()) {
+                h.fail("a poor writ under a hard look is seen through, and kept");
+                return;
+            }
+            if (Law.standings(level, who).stream().noneMatch(st -> st.town().equals(at) && st.heat() > 0)) {
+                h.fail("a writ seen through is fraud against the town that keeps the toll");
+                return;
+            }
+            h.succeed();
+        } finally {
+            MockPlayers.leave(p);
+        }
+    }
 }

@@ -42,10 +42,26 @@
       "name": "Host",
       "nodes": [
         {
+          "id": "lay_the_table",
+          "name": "Lay the Table",
+          "text": "set places and your guests sit where you put them",
+          "level": 5,
+          "needs": "plates",
+          "how": "Place a plate at each seat."
+        },
+        {
+          "id": "light_in_the_window",
+          "name": "Light in the Window",
+          "text": "a candle in your window tells townsfolk you are home to callers",
+          "level": 10,
+          "needs": "a candle",
+          "how": "Place a lit candle in a window of your home."
+        },
+        {
           "id": "welcome_mat",
           "name": "Welcome Mat",
           "text": "townsfolk who visit your home leave liking you more",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: townsfolk who visit your home leave liking you more."
         },

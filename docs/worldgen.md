@@ -311,6 +311,9 @@ was cut (Ian, 2026-11-30).
 Which chunk a deposit is tried in comes from the seed-time ore plan (#1674, `exile_wilderness:ore_plan`, `OrePlan`):
 the same one-in-N odds as a rarity filter, rolled from the world seed, the ore and the chunk, so the realm history can
 list a region's ore bodies (`geo/OreBodies`) before any chunk generates and the deposits stand where it read them.
+Six landforms are placed by the same plan (`"reads_as"`, `"globe": true`: sinkhole, sea cave, painted shelter, cinder
+cone, fumarole field, mud pots), so the history reads them as cave mouths and volcanic ground
+(`docs/lore-generation.md` § Seed-time sources).
 
 **Ore geodes (2026-12-09).** Ian: "let's have ore geodes and make ores look nicer; to help make things more
 aesthetic". Five metals have a geode of their own, vanilla's geode feature (`exile_ores:geode_<metal>`,

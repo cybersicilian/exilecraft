@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "n",
+    "#",
+    "n"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/brass"
+    },
+    "n": {
+      "tag": "c:nuggets/brass"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_chain",
+    "count": 1
+  }
+}

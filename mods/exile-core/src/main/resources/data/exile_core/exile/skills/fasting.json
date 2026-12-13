@@ -44,10 +44,26 @@
       "name": "Ascetic",
       "nodes": [
         {
+          "id": "tighten_the_belt",
+          "name": "Tighten the Belt",
+          "text": "pull your belt in a notch and your stomach stops growling",
+          "level": 5,
+          "needs": "a belt",
+          "how": "Crouch and use an empty hand on yourself when hungry."
+        },
+        {
+          "id": "water_fast",
+          "name": "Water Fast",
+          "text": "water alone quiets the pangs of a fast",
+          "level": 10,
+          "needs": "water",
+          "how": "Drink water while fasting."
+        },
+        {
           "id": "grumbling",
           "name": "Grumbling",
           "text": "your stomach growls, and nearby townsfolk feed you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Below a quarter of your calories, a townsperson within 8 blocks gives you bread, once a day."
         },

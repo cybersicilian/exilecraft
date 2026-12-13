@@ -332,7 +332,7 @@ public final class OddJobsWaveSevenPerks {
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
 
-        // Forgery: Aged Ink, Copyist, Trade Writ, Pin It on Them, Masterwork
+        // Forgery: Copyist
         if (p.isSecondaryUseActive() && (held.is(Items.PAPER) || held.is(Items.FILLED_MAP) || held.is(Items.WRITTEN_BOOK))) {
             boolean any = false;
             if (ExileSkills.has(p, COPYIST) && (held.is(Items.FILLED_MAP) || held.is(Items.WRITTEN_BOOK))) {
@@ -341,18 +341,8 @@ public final class OddJobsWaveSevenPerks {
                 ExileXp.awardFirst(p, Skill.named("forgery"), 4.0, "copyist");
                 any = true;
             }
-            if (ExileSkills.has(p, AGED_INK) || ExileSkills.has(p, TRADE_WRIT)
-                    || ExileSkills.has(p, PIN_IT_ON_THEM) || ExileSkills.has(p, MASTERWORK)) {
-                forgePaper(held, ExileSkills.has(p, MASTERWORK), ExileSkills.has(p, TRADE_WRIT));
-                if (ExileSkills.has(p, AGED_INK)) ExileXp.awardFirst(p, Skill.named("forgery"), 4.0, "aged_ink");
-                if (ExileSkills.has(p, TRADE_WRIT)) ExileXp.awardFirst(p, Skill.named("forgery"), 5.0, "trade_writ");
-                if (ExileSkills.has(p, PIN_IT_ON_THEM)) {
-                    p.removeEffect(MobEffects.BAD_OMEN);
-                    ExileXp.awardFirst(p, Skill.named("forgery"), 6.0, "pin_it_on_them");
-                }
-                if (ExileSkills.has(p, MASTERWORK)) ExileXp.awardFirst(p, Skill.named("forgery"), 7.0, "masterwork");
-                any = true;
-            }
+            // Aged Ink, Trade Writ, Pin It on Them and Masterwork are read where a paper is forged and shown
+            // (Commons' law/Forgery, #1501): they do nothing to a bare sheet waved in the air.
             if (any) {
                 level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
                 Cue.done(level, p.blockPosition());

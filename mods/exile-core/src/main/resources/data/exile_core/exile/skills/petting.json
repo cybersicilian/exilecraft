@@ -42,10 +42,26 @@
       "name": "Animal Friend",
       "nodes": [
         {
+          "id": "offer_a_hand",
+          "name": "Offer a Hand",
+          "text": "let an animal sniff your hand and it will not shy from you",
+          "level": 5,
+          "needs": "",
+          "how": "Hold out an empty hand near a wild animal."
+        },
+        {
+          "id": "belly_rub",
+          "name": "Belly Rub",
+          "text": "a tamed animal rolls over and stays put",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and pet a tamed animal."
+        },
+        {
           "id": "scritches",
           "name": "Scritches",
           "text": "a petted animal heals a little, and purrs or wags",
-          "level": 5,
+          "level": 15,
           "needs": "an animal",
           "how": "Pet an animal and it heals a little and purrs or wags."
         },

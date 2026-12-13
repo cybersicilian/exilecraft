@@ -44,10 +44,26 @@
       "name": "Scrap Clad",
       "nodes": [
         {
+          "id": "pot_lid",
+          "name": "Pot Lid",
+          "text": "hold a pot lid up as a buckler",
+          "level": 5,
+          "needs": "a pot lid",
+          "how": "Block with a pot lid in hand."
+        },
+        {
+          "id": "straw_stuffing",
+          "name": "Straw Stuffing",
+          "text": "stuff straw in your clothes against the cold",
+          "level": 10,
+          "needs": "straw",
+          "how": "Use straw on yourself."
+        },
+        {
           "id": "clang",
           "name": "Clang",
           "text": "a hit on your junk armour stuns small foes with the noise",
-          "level": 5,
+          "level": 15,
           "needs": "junk armour",
           "how": "Works by itself: a hit on your junk armour stuns small foes with the noise."
         },

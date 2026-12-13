@@ -41,10 +41,26 @@
       "name": "Embrace",
       "nodes": [
         {
+          "id": "group_hug",
+          "name": "Group Hug",
+          "text": "hug two friends at once",
+          "level": 5,
+          "needs": "",
+          "how": "Hug with two friends within reach."
+        },
+        {
+          "id": "open_arms",
+          "name": "Open Arms",
+          "text": "hold your arms out and a friend can run into the hug",
+          "level": 10,
+          "needs": "",
+          "how": "Hold the hug key."
+        },
+        {
           "id": "bear_hug",
           "name": "Bear Hug",
           "text": "hug a foe and hold it for two seconds",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Hug a foe and hold it for two seconds."
         },

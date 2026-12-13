@@ -41,10 +41,26 @@
       "name": "Mooch",
       "nodes": [
         {
+          "id": "hover",
+          "name": "Hover",
+          "text": "stand by a cook and they offer you a taste",
+          "level": 5,
+          "needs": "",
+          "how": "Stand beside someone cooking."
+        },
+        {
+          "id": "borrow_a_cup",
+          "name": "Borrow a Cup",
+          "text": "knock on a door and ask for a cup of flour, sugar or milk",
+          "level": 10,
+          "needs": "",
+          "how": "Use an empty hand on a neighbour's door by day."
+        },
+        {
           "id": "seconds",
           "name": "Seconds",
           "text": "eat twice from a friend's spread",
-          "level": 5,
+          "level": 15,
           "needs": "a friend's dish",
           "how": "Eat twice from a friend's spread."
         },

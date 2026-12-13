@@ -57,6 +57,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.register(modBus); // the Belfry's mirrors (#3101)
         com.cybersicilian.exile_frontier.boss.echoes.EchoRegistry.register(modBus); // the Echoes' shard stone (#3111)
         com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.register(modBus); // the Iron Harrier (#3001)
+        com.cybersicilian.exile_frontier.boss.concord.ConcordRegistry.register(modBus); // the Concord Engine and its dais (#2074)
         com.cybersicilian.exile_frontier.boss.escapement.EscapementRegistry.register(modBus); // the Winding Key and its keyhole (#3453)
         com.cybersicilian.exile_frontier.boss.tyrant.TyrantRegistry.register(modBus); // Fulgurium wire, for the breaker stands (#3453)
         com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)

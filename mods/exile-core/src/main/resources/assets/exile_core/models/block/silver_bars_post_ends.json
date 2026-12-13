@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_post_ends",
+  "textures": {
+    "bars": "exile_core:block/silver_bars",
+    "edge": "exile_core:block/silver_bars",
+    "particle": "exile_core:block/silver_bars"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

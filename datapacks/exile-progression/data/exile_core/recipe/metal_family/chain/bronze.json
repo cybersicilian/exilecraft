@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "n",
+    "#",
+    "n"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/bronze"
+    },
+    "n": {
+      "tag": "c:nuggets/bronze"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_chain",
+    "count": 1
+  }
+}

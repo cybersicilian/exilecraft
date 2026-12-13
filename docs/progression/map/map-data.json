@@ -1670,9 +1670,9 @@
    "material": "Gravewax (Dread Lich)",
    "act": 6,
    "acts": "6",
-   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`); the trait is `exile_tinkers:hush` and the item `exile_frontier:gravewax`, its Tinkers parts wait on the part-sprite generator",
+   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a struck foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`): head and binding, tier 4, trait `exile_tinkers:hush`, item `exile_frontier:gravewax`; its part sprites wait on the part-sprite generator",
    "where": "gear",
-   "status": "trait built (#3201, not compiled)"
+   "status": "built (#3201, #3455, not compiled)"
   },
   {
    "material": "Gloamroot (the Mother)",
@@ -1686,9 +1686,33 @@
    "material": "Dreadvelvet (Dread Queen)",
    "act": 6,
    "acts": "6",
-   "role": "Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`)",
+   "role": "Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`): binding, maille and plating, tier 4, trait `exile_tinkers:heraldry`",
    "where": "gear",
-   "status": "designed (#2537)"
+   "status": "built (#3113, #3455, not compiled)"
+  },
+  {
+   "material": "Warden carapace",
+   "act": 6,
+   "acts": "6",
+   "role": "Listening: sneak still for a second and every mob within 16 blocks that is hunting you glows through walls for 3 seconds. Not sculk bone's Echolocation (shows what moves) or a spyglass; nothing else tells you what has heard you. The Warden's drop (`docs/bosses/09-warden.md`): binding, maille and plating, tier 4, trait `exile_tinkers:listening`",
+   "where": "gear",
+   "status": "built (#3455, not compiled); default, Ian may overrule"
+  },
+  {
+   "material": "Tithebone",
+   "act": 7,
+   "acts": "7",
+   "role": "Denying: what strikes the wearer cannot heal for 3 seconds. The worn half of Gravewax's Hush (which is the weapon's), so armour only: maille and plating, no binding. The Wither's drop (`docs/bosses/10-wither.md`), tier 4, trait `exile_tinkers:denying`",
+   "where": "gear",
+   "status": "built (#3455, not compiled); default, Ian may overrule"
+  },
+  {
+   "material": "Dragon membrane",
+   "act": 8,
+   "acts": "8",
+   "role": "Wingbeat: while gliding, jump once to beat up 6 blocks and 2 forward; regained on landing. The Gimbal's wings only glide and a rocket spends itself; this climbs for nothing. The Ender Dragon's drop (`docs/bosses/11-ender-dragon.md`): maille only (the lining of a worn piece), tier 4, trait `exile_tinkers:wingbeat`; two also strap the Seal Harness",
+   "where": "gear",
+   "status": "built (#3455, not compiled)"
   },
   {
    "material": "Chiavellite",
@@ -33412,15 +33436,15 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26702,
+   "rows": 26795,
    "byChange": {
-    "keep": 13588,
+    "keep": 13674,
     "loot": 534,
     "cut": 5587,
     "hide": 2647,
     "merge": 1235,
     "retag": 52,
-    "recipe": 1750,
+    "recipe": 1757,
     "config": 100,
     "gate": 924,
     "hook": 97,
@@ -33428,7 +33452,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2739,
+     "keep": 2772,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33443,7 +33467,7 @@
     "2": {
      "loot": 70,
      "merge": 108,
-     "keep": 1360,
+     "keep": 1385,
      "hook": 7,
      "worldgen": 25,
      "recipe": 127,
@@ -33456,7 +33480,7 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1136,
+     "keep": 1143,
      "recipe": 214,
      "worldgen": 17,
      "cut": 5,
@@ -33482,7 +33506,7 @@
     "8": {
      "loot": 25,
      "keep": 719,
-     "recipe": 55,
+     "recipe": 56,
      "gate": 162,
      "hide": 158,
      "worldgen": 25,
@@ -33497,7 +33521,7 @@
     },
     "0": {
      "hide": 1161,
-     "keep": 4048,
+     "keep": 4051,
      "merge": 477,
      "loot": 53,
      "config": 31,
@@ -33509,7 +33533,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1314,
+     "keep": 1322,
      "merge": 72,
      "recipe": 183,
      "gate": 116,
@@ -33522,7 +33546,7 @@
      "retag": 10
     },
     "6": {
-     "keep": 451,
+     "keep": 452,
      "retag": 1,
      "loot": 31,
      "recipe": 46,
@@ -33535,10 +33559,10 @@
      "config": 1
     },
     "7": {
-     "keep": 497,
+     "keep": 499,
      "loot": 35,
      "hide": 137,
-     "recipe": 99,
+     "recipe": 101,
      "worldgen": 5,
      "hook": 4,
      "gate": 45,
@@ -33549,7 +33573,7 @@
     },
     "9": {
      "hook": 14,
-     "keep": 307,
+     "keep": 308,
      "recipe": 52,
      "hide": 79,
      "gate": 167,
@@ -33559,9 +33583,9 @@
      "cut": 5
     },
     "10": {
-     "keep": 133,
+     "keep": 139,
      "hook": 18,
-     "recipe": 22,
+     "recipe": 26,
      "hide": 21,
      "loot": 1,
      "gate": 59,
@@ -33620,13 +33644,13 @@
      "0": 123,
      "3": 122,
      "1": 121,
-     "6": 31,
+     "6": 32,
      "4": 55,
-     "8": 49,
+     "8": 50,
      "2": 88,
-     "7": 29,
-     "9": 47,
-     "10": 42
+     "7": 31,
+     "9": 48,
+     "10": 52
     },
     "botania": {
      "3": 83,
@@ -33827,7 +33851,7 @@
      "8": 9
     },
     "late-tech": {
-     "7": 151,
+     "7": 153,
      "8": 246,
      "9": 206,
      "0": 1,
@@ -33861,15 +33885,15 @@
      "9": 1
     },
     "materials": {
-     "0": 54,
-     "3": 48,
+     "0": 57,
+     "3": 56,
      "9": 55,
      "7": 65,
      "8": 42,
-     "1": 150,
+     "1": 183,
      "5": 52,
-     "2": 61,
-     "4": 44,
+     "2": 86,
+     "4": 51,
      "6": 7,
      "10": 5
     },

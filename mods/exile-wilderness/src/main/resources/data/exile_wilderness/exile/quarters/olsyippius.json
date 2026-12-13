@@ -1,0 +1,1351 @@
+{
+  "_doc": "Olsyippius, the citadel from the sea to the sky (docs/places/olsyippius.md, #2265): the walled city on the stack's top, a lower town and a top terrace round the Spire, laid by the Olsyippius structure through Capitals.lay, not a capital of its own. A free port: stone brick and pale diorite under verdigris roofs. The seat is the Spire's plot, reserved as a template so the planner builds nothing there: the structure raises the needle on it (OlsyippiusSpire). Its radius, step and terraces are the plan's (OlsyippiusPlan CITY_RADIUS, BASE = CITY + one step). Rooms are the Settlers' capital's, first drafts.",
+  "culture": "settler",
+  "titles": [
+    "Olsyippius"
+  ],
+  "brief": "A free port on a sea-stack: a council of harbour houses that answer to no faction. Stone-brick and pale diorite houses under verdigris copper roofs ring a top terrace and the Spire, whose lifts and stair go up through the cloud to the Welkin. A covered market, a tavern, smiths, bakers, weavers and carpenters who serve the ships; the council's hall with its library and treasury by the Spire.",
+  "radius": 62,
+  "target": 40,
+  "palette": "exile_wilderness:capital_settler",
+  "seat": "spire",
+  "layout": {
+    "kind": "terraces",
+    "avenue": 5,
+    "lane": 3,
+    "rings": [
+      0.5
+    ],
+    "spokes": 4,
+    "plaza": 3,
+    "step": 8
+  },
+  "walls": {
+    "shape": "circle",
+    "height": 7,
+    "thickness": 3,
+    "tower_spacing": 26,
+    "tower_size": 7,
+    "tower_height": 11
+  },
+  "ground": {
+    "avenue": "minecraft:stone_bricks|minecraft:stone_bricks|minecraft:polished_andesite",
+    "lane": "minecraft:stone_bricks|minecraft:tuff_bricks|minecraft:cobblestone",
+    "plaza": "minecraft:polished_diorite|minecraft:stone_bricks|minecraft:polished_diorite|minecraft:chiseled_stone_bricks",
+    "yard": "minecraft:grass_block|minecraft:coarse_dirt|minecraft:grass_block",
+    "approach": "minecraft:stone_bricks",
+    "wall": "minecraft:stone_bricks|minecraft:tuff_bricks|minecraft:stone_bricks",
+    "wall_top": "minecraft:stone_brick_wall",
+    "tower": "minecraft:stone_bricks",
+    "tower_roof": "minecraft:waxed_oxidized_cut_copper_stairs",
+    "gate_beam": "minecraft:dark_oak_log",
+    "lamp_pole": "minecraft:dark_oak_fence",
+    "banner": "minecraft:cyan_wall_banner",
+    "stair": "minecraft:stone_brick_stairs",
+    "feature": "well"
+  },
+  "shells": {
+    "pale": {
+      "wall": "minecraft:polished_diorite",
+      "upper": "minecraft:calcite",
+      "frame": "minecraft:stone_bricks",
+      "floor": "minecraft:dark_oak_planks",
+      "roof": "minecraft:waxed_oxidized_cut_copper_stairs",
+      "roof_block": "minecraft:waxed_oxidized_cut_copper",
+      "window": "minecraft:glass_pane",
+      "door": "minecraft:dark_oak_door",
+      "foundation": "minecraft:stone_bricks",
+      "parapet": "minecraft:diorite_wall"
+    },
+    "stone": {
+      "wall": "minecraft:stone_bricks",
+      "upper": "minecraft:polished_diorite",
+      "frame": "minecraft:tuff_bricks",
+      "floor": "minecraft:dark_oak_planks",
+      "roof": "minecraft:waxed_weathered_cut_copper_stairs",
+      "roof_block": "minecraft:waxed_weathered_cut_copper",
+      "window": "minecraft:glass_pane",
+      "door": "minecraft:dark_oak_door",
+      "foundation": "minecraft:stone_bricks",
+      "parapet": "minecraft:stone_brick_wall"
+    },
+    "timber": {
+      "wall": "minecraft:stone_bricks",
+      "upper": "minecraft:dark_oak_planks",
+      "frame": "minecraft:dark_oak_log",
+      "floor": "minecraft:dark_oak_planks",
+      "roof": "minecraft:waxed_weathered_cut_copper_stairs",
+      "roof_block": "minecraft:waxed_weathered_cut_copper",
+      "window": "minecraft:glass_pane",
+      "door": "minecraft:dark_oak_door",
+      "foundation": "minecraft:stone_bricks",
+      "parapet": "minecraft:diorite_wall"
+    }
+  },
+  "buildings": [
+    {
+      "id": "spire",
+      "name": "the Spire",
+      "zone": "seat",
+      "width": [
+        31,
+        31
+      ],
+      "depth": [
+        31,
+        31
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 190,
+      "roof": "none",
+      "shell": "pale",
+      "floors_rooms": [],
+      "residents": [],
+      "template": "exile_wilderness:olsyippius/spire"
+    },
+    {
+      "id": "council_hall",
+      "name": "the harbour council's hall",
+      "zone": "any",
+      "min": 1,
+      "max": 1,
+      "width": [
+        13,
+        13
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        2,
+        2
+      ],
+      "height": 5,
+      "roof": "gable",
+      "shell": "pale",
+      "floors_rooms": [
+        [
+          "council_chamber"
+        ],
+        [
+          "royal_library",
+          "treasury"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "minecraft:villager",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "market_hall",
+      "name": "the Market Hall",
+      "zone": "any",
+      "min": 1,
+      "max": 1,
+      "width": [
+        15,
+        17
+      ],
+      "depth": [
+        11,
+        13
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 6,
+      "roof": "gable",
+      "shell": "pale",
+      "floors_rooms": [
+        [
+          "market_floor"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "minecraft:villager",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "tavern",
+      "name": "a tavern",
+      "zone": "any",
+      "min": 1,
+      "max": 3,
+      "width": [
+        11,
+        13
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        2,
+        2
+      ],
+      "height": 4,
+      "roof": "gable",
+      "shell": "timber",
+      "floors_rooms": [
+        [
+          "taproom"
+        ],
+        [
+          "inn_room",
+          "inn_room"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "minecraft:villager",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "smithy",
+      "name": "a smithy",
+      "zone": "mid",
+      "min": 2,
+      "max": 3,
+      "width": [
+        9,
+        11
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 5,
+      "roof": "gable",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "forge"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "minecraft:villager",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "bakery",
+      "name": "a bakehouse",
+      "zone": "mid",
+      "max": 2,
+      "width": [
+        9,
+        9
+      ],
+      "depth": [
+        7,
+        9
+      ],
+      "floors": [
+        2,
+        2
+      ],
+      "height": 4,
+      "roof": "gable",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "bakery"
+        ],
+        [
+          "bedroom"
+        ]
+      ]
+    },
+    {
+      "id": "clinic",
+      "name": "the apothecary",
+      "zone": "mid",
+      "min": 1,
+      "max": 1,
+      "width": [
+        9,
+        11
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        2,
+        2
+      ],
+      "height": 4,
+      "roof": "gable",
+      "shell": "timber",
+      "floors_rooms": [
+        [
+          "clinic"
+        ],
+        [
+          "bedroom"
+        ]
+      ]
+    },
+    {
+      "id": "weaver",
+      "name": "a weaver's house",
+      "zone": "mid",
+      "max": 2,
+      "width": [
+        9,
+        9
+      ],
+      "depth": [
+        7,
+        9
+      ],
+      "floors": [
+        2,
+        2
+      ],
+      "height": 4,
+      "roof": "gable",
+      "shell": "timber",
+      "floors_rooms": [
+        [
+          "weaving_room"
+        ],
+        [
+          "bedroom"
+        ]
+      ]
+    },
+    {
+      "id": "carpenter",
+      "name": "a carpenter's shop",
+      "zone": "outer",
+      "max": 2,
+      "width": [
+        9,
+        11
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 5,
+      "roof": "gable",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "carpentry"
+        ]
+      ]
+    },
+    {
+      "id": "guardhouse",
+      "name": "a guardhouse",
+      "zone": "outer",
+      "min": 2,
+      "max": 4,
+      "width": [
+        7,
+        7
+      ],
+      "depth": [
+        7,
+        7
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 4,
+      "roof": "crenellated",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "guard_post"
+        ]
+      ]
+    },
+    {
+      "id": "granary",
+      "name": "the granary",
+      "zone": "outer",
+      "min": 1,
+      "max": 2,
+      "width": [
+        11,
+        13
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 5,
+      "roof": "gable",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "granary"
+        ]
+      ]
+    },
+    {
+      "id": "house",
+      "name": "a house",
+      "zone": "any",
+      "weight": 7,
+      "width": [
+        9,
+        11
+      ],
+      "depth": [
+        7,
+        9
+      ],
+      "floors": [
+        1,
+        2
+      ],
+      "height": 4,
+      "roof": "gable",
+      "shell": "timber",
+      "floors_rooms": [
+        [
+          "kitchen",
+          "parlour"
+        ],
+        [
+          "bedroom"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "minecraft:villager",
+          "n": 1
+        }
+      ]
+    }
+  ],
+  "rooms": {
+    "council_chamber": {
+      "purpose": "a council chamber where the crown's lords sit round a table over maps of the realm",
+      "share": 1.2,
+      "type": "town_hall",
+      "items": [
+        {
+          "role": "map_table",
+          "at": "focal"
+        },
+        {
+          "role": "long_table",
+          "at": "center",
+          "n": 3
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "long_table",
+          "n": 8
+        },
+        {
+          "role": "banner",
+          "at": "wall_high",
+          "n": 4
+        },
+        {
+          "role": "bookshelf",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "bell",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "throne",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        }
+      ]
+    },
+    "royal_library": {
+      "purpose": "the crown's library and records room",
+      "share": 1.3,
+      "type": "library",
+      "items": [
+        {
+          "role": "lectern",
+          "at": "focal"
+        },
+        {
+          "role": "bookshelf",
+          "at": "wall",
+          "per": 3,
+          "max": 14
+        },
+        {
+          "role": "desk",
+          "at": "center",
+          "n": 2,
+          "face": "focal"
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "desk",
+          "n": 2
+        },
+        {
+          "role": "books",
+          "at": "on_table",
+          "near": "desk",
+          "n": 2
+        },
+        {
+          "role": "lamp_hanging",
+          "at": "ceiling",
+          "per": 20
+        },
+        {
+          "role": "safe",
+          "at": "corner",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "map_table",
+          "at": "center",
+          "n": 1,
+          "by": "jev r3"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r4"
+        },
+        {
+          "role": "long_table",
+          "at": "center",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "notice_board",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_library",
+          "by": "jev pass2 r2"
+        },
+        {
+          "role": "bench",
+          "at": "around",
+          "near": "long_table",
+          "n": 2,
+          "by": "jev pass3 r2"
+        }
+      ]
+    },
+    "treasury": {
+      "purpose": "the treasury, where the crown keeps its coin and its valuables under guard",
+      "type": "storehouse",
+      "items": [
+        {
+          "role": "safe",
+          "at": "focal"
+        },
+        {
+          "role": "chest",
+          "at": "wall",
+          "n": 4,
+          "loot": "exile_wilderness:chests/capital/settler_treasury"
+        },
+        {
+          "role": "crate",
+          "at": "corner",
+          "n": 2
+        },
+        {
+          "role": "lamp_wall",
+          "at": "wall_high",
+          "n": 2
+        },
+        {
+          "role": "banner",
+          "at": "wall_high",
+          "n": 1
+        },
+        {
+          "role": "desk",
+          "at": "center",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "desk",
+          "n": 2,
+          "by": "jev pass2 r1"
+        }
+      ]
+    },
+    "market_floor": {
+      "purpose": "a covered market hall where traders sell from counters and stalls",
+      "type": "market_hall",
+      "items": [
+        {
+          "role": "notice_board",
+          "at": "focal"
+        },
+        {
+          "role": "counter",
+          "at": "wall",
+          "per": 6,
+          "max": 10
+        },
+        {
+          "role": "crate",
+          "at": "center",
+          "per": 14,
+          "max": 6
+        },
+        {
+          "role": "sack",
+          "at": "corner",
+          "n": 4
+        },
+        {
+          "role": "barrel",
+          "at": "beside_focal",
+          "n": 2
+        },
+        {
+          "role": "lamp_hanging",
+          "at": "ceiling",
+          "per": 16
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1,
+          "by": "jev pass2 r2"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r3"
+        },
+        {
+          "role": "stool",
+          "at": "around",
+          "near": "table",
+          "n": 2,
+          "by": "jev pass2 r4"
+        },
+        {
+          "role": "bench",
+          "at": "around",
+          "near": "table",
+          "n": 2,
+          "by": "jev pass3 r1"
+        },
+        {
+          "role": "long_table",
+          "at": "center",
+          "n": 1,
+          "by": "jev pass3 r2"
+        },
+        {
+          "role": "tableware",
+          "at": "on_table",
+          "near": "table",
+          "n": 1,
+          "by": "jev pass3 r3"
+        }
+      ]
+    },
+    "taproom": {
+      "purpose": "a tavern's taproom: a bar with kegs, tables and stools, a fire",
+      "type": "tavern",
+      "items": [
+        {
+          "role": "bar",
+          "at": "focal"
+        },
+        {
+          "role": "bar",
+          "at": "beside_focal",
+          "n": 2
+        },
+        {
+          "role": "keg",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "per": 10,
+          "max": 4
+        },
+        {
+          "role": "stool",
+          "at": "around",
+          "near": "table",
+          "n": 8
+        },
+        {
+          "role": "tableware",
+          "at": "on_table",
+          "near": "table",
+          "n": 3
+        },
+        {
+          "role": "hearth",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 2
+        }
+      ]
+    },
+    "inn_room": {
+      "purpose": "a room let to travellers at an inn",
+      "type": "bedroom",
+      "items": [
+        {
+          "role": "bed",
+          "at": "row",
+          "n": 1
+        },
+        {
+          "role": "nightstand",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "lamp_table",
+          "at": "on_table",
+          "near": "nightstand",
+          "n": 1
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_home"
+        },
+        {
+          "role": "rug",
+          "at": "floor",
+          "n": 2
+        },
+        {
+          "role": "basin",
+          "at": "corner",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "chair",
+          "at": "wall",
+          "n": 2,
+          "by": "jev r2"
+        },
+        {
+          "role": "wardrobe",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "tableware",
+          "at": "on_table",
+          "near": "table",
+          "n": 1,
+          "by": "jev pass2 r2"
+        }
+      ]
+    },
+    "forge": {
+      "purpose": "a blacksmith's forge",
+      "type": "smithy",
+      "items": [
+        {
+          "role": "forge",
+          "at": "focal"
+        },
+        {
+          "role": "anvil",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "grindstone",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "tool_rack",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "basin",
+          "at": "beside_focal",
+          "n": 1
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_forge"
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "workbench",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "weapon_rack",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r2"
+        },
+        {
+          "role": "stool",
+          "at": "wall",
+          "n": 2,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r2"
+        },
+        {
+          "role": "hearth",
+          "at": "corner",
+          "n": 1,
+          "by": "jev pass3 r1"
+        }
+      ]
+    },
+    "bakery": {
+      "purpose": "a bakehouse with ovens and a kneading table",
+      "type": "kitchen",
+      "items": [
+        {
+          "role": "stove",
+          "at": "focal"
+        },
+        {
+          "role": "stove",
+          "at": "beside_focal",
+          "n": 1
+        },
+        {
+          "role": "counter",
+          "at": "wall",
+          "n": 3
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "sack",
+          "at": "corner",
+          "n": 2
+        },
+        {
+          "role": "crate",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "workbench",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r2"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "basin",
+          "at": "corner",
+          "n": 1,
+          "by": "jev pass2 r2"
+        }
+      ]
+    },
+    "clinic": {
+      "purpose": "an apothecary and sickroom, with remedies on shelves and beds for the ill",
+      "type": "clinic",
+      "items": [
+        {
+          "role": "desk",
+          "at": "focal"
+        },
+        {
+          "role": "flask_shelf",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "basin",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "cot",
+          "at": "row",
+          "n": 2
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "desk",
+          "n": 1
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_clinic"
+        },
+        {
+          "role": "counter",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r1"
+        }
+      ]
+    },
+    "weaving_room": {
+      "purpose": "a weaver's workroom with looms and bolts of cloth",
+      "type": "weaving_room",
+      "items": [
+        {
+          "role": "loom",
+          "at": "focal"
+        },
+        {
+          "role": "loom",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "table",
+          "n": 1
+        },
+        {
+          "role": "sack",
+          "at": "corner",
+          "n": 2
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_weaver"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "workbench",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "crate",
+          "at": "corner",
+          "n": 1,
+          "by": "jev pass2 r2"
+        }
+      ]
+    },
+    "carpentry": {
+      "purpose": "a carpenter's workshop",
+      "type": "joinery",
+      "items": [
+        {
+          "role": "workbench",
+          "at": "focal"
+        },
+        {
+          "role": "tool_rack",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "crate",
+          "at": "corner",
+          "n": 2
+        },
+        {
+          "role": "barrel",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "grindstone",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r2"
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_carpenter",
+          "by": "jev pass2 r2"
+        },
+        {
+          "role": "stool",
+          "at": "around",
+          "near": "table",
+          "n": 2,
+          "by": "jev pass2 r3"
+        },
+        {
+          "role": "bench",
+          "at": "around",
+          "near": "table",
+          "n": 2,
+          "by": "jev pass2 r3"
+        },
+        {
+          "role": "counter",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r4"
+        }
+      ]
+    },
+    "guard_post": {
+      "purpose": "a gate guard's post",
+      "type": "guardhouse",
+      "items": [
+        {
+          "role": "bell",
+          "at": "focal"
+        },
+        {
+          "role": "weapon_rack",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "table",
+          "n": 2
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_guard"
+        },
+        {
+          "role": "notice_board",
+          "at": "wall",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "counter",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "cot",
+          "at": "row",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "map_table",
+          "at": "center",
+          "n": 1,
+          "by": "jev pass2 r2"
+        }
+      ]
+    },
+    "granary": {
+      "purpose": "a granary, storing the city's grain",
+      "type": "storehouse",
+      "items": [
+        {
+          "role": "sack",
+          "at": "wall",
+          "per": 3,
+          "max": 12
+        },
+        {
+          "role": "crate",
+          "at": "center",
+          "per": 8,
+          "max": 6
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 4
+        },
+        {
+          "role": "hay",
+          "at": "focal"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        }
+      ]
+    },
+    "kitchen": {
+      "purpose": "a family's kitchen",
+      "type": "kitchen",
+      "items": [
+        {
+          "role": "stove",
+          "at": "focal"
+        },
+        {
+          "role": "counter",
+          "at": "beside_focal",
+          "n": 2
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "table",
+          "n": 2
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_kitchen"
+        },
+        {
+          "role": "crate",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "sink",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r1"
+        },
+        {
+          "role": "tableware",
+          "at": "on_table",
+          "near": "table",
+          "n": 1,
+          "by": "jev pass2 r2"
+        },
+        {
+          "role": "pot",
+          "at": "corner",
+          "n": 1,
+          "by": "jev pass2 r2"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 1,
+          "by": "jev pass2 r3"
+        }
+      ]
+    },
+    "parlour": {
+      "purpose": "a family's front room, for sitting by the fire",
+      "items": [
+        {
+          "role": "hearth",
+          "at": "focal"
+        },
+        {
+          "role": "chair",
+          "at": "beside_focal",
+          "n": 2
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "rug",
+          "at": "floor",
+          "n": 3
+        },
+        {
+          "role": "plant",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1,
+          "by": "jev r1"
+        },
+        {
+          "role": "bench",
+          "at": "around",
+          "near": "table",
+          "n": 2,
+          "by": "jev pass2 r1"
+        }
+      ]
+    },
+    "bedroom": {
+      "purpose": "a bedroom",
+      "type": "bedroom",
+      "items": [
+        {
+          "role": "bed",
+          "at": "row",
+          "n": 1,
+          "per": 14,
+          "max": 2
+        },
+        {
+          "role": "nightstand",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "lamp_table",
+          "at": "on_table",
+          "near": "nightstand",
+          "n": 1
+        },
+        {
+          "role": "wardrobe",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/capital/settler_home"
+        },
+        {
+          "role": "rug",
+          "at": "floor",
+          "n": 2
+        },
+        {
+          "role": "chair",
+          "at": "wall",
+          "n": 2,
+          "by": "jev r1"
+        },
+        {
+          "role": "basin",
+          "at": "corner",
+          "n": 1,
+          "by": "jev r2"
+        }
+      ]
+    }
+  }
+}

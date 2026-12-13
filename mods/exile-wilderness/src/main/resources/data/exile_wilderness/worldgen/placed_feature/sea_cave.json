@@ -2,14 +2,11 @@
   "feature": "exile_wilderness:sea_cave",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 40
-    },
-    {
-      "type": "exile_wilderness:globe_density"
-    },
-    {
-      "type": "minecraft:in_square"
+      "type": "exile_wilderness:ore_plan",
+      "ore": "sea_cave",
+      "chance": 40,
+      "reads_as": "cave",
+      "globe": true
     },
     {
       "type": "minecraft:heightmap",

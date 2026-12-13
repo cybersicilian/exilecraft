@@ -42,10 +42,26 @@
       "name": "Gourmand",
       "nodes": [
         {
+          "id": "savour",
+          "name": "Savour",
+          "text": "eat slowly and name every ingredient in a dish",
+          "level": 5,
+          "needs": "",
+          "how": "Hold crouch while you eat."
+        },
+        {
+          "id": "clean_plate",
+          "name": "Clean Plate",
+          "text": "wipe the bowl with bread and get the bowl back clean",
+          "level": 10,
+          "needs": "bread",
+          "how": "Eat a bowl dish with bread in the off hand."
+        },
+        {
           "id": "sniff",
           "name": "Sniff",
           "text": "smell whether food has turned before you eat it",
-          "level": 5,
+          "level": 15,
           "needs": "food",
           "how": "Look at food or hold it to smell whether it has turned."
         },

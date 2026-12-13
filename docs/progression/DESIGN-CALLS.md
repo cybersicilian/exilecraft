@@ -15361,6 +15361,89 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **Standing between towns** (Legends' ties, which make a friendly town a likelier destination) does not reach the
   database yet: it counts every pair at 0.
 
+## The Concord Engine as built (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+The Concord Engine's fight is written (`boss/concord/`, not compiled, never booted). The choices made on the way:
+
+- **The three engines are yoked, not grafted.** The plan had one model grafted from the three rigs and one entity
+  borrowing the three engines' attack classes. Built instead: the Leviathan, the Foreman and the Harrier in the fight
+  are the three bosses' own entities with their own models, attacks, parts and levers, each holding a yoke
+  (`Muster`) that the Concord sets; the Concord is a fourth entity with the one bar, the couplings and the stages,
+  and its own model is the coupling hardware (bedplate and bolts, reins, perch, lamps, hoists). Why: the engines'
+  attack classes are bound to their own entity types, so borrowing them onto one body would mean a second copy of
+  each fight; yoked, a change to an engine's fight is a change to the Concord's, and a boom struck off stays off
+  through the Split and the recouple with nothing despawned. Cost: the crane's feet do not fold onto the collar.
+- **One bar, kept by passing blows on.** Coupled, each engine is held at full health and what it lost in a tick goes
+  to the Concord's bar, by the bared engine's multiplier (1.5, or 2.5 hanging open) and by 25% for each engine
+  missing from a recoupled body. The multiplier applies to any blow on the bared engine, not only its named weak
+  point. At the Split each engine's health is set to half its own (the top of its own phase two, so its own set
+  piece opens it) and stands for an equal share of the bar; a spent engine lies in its third.
+- **Dissonant splits twice.** The plan gives Dissonant two recouples (45% and 20%) and no second Split; the recoupled
+  body splits again at 30% of the bar.
+- **The couplings are not saved.** A Concord loaded mid-fight coupled has every coupling it has locked afresh.
+- **Hollow's road is a place.** "The same road twice" is read as a lever pulled twice running within 6 blocks of
+  the same spot; the third pull there is refused and marked red.
+- **The empty-yard reset starts the fight over:** the engines are hoisted back over the cradle whole, the bar is
+  full, and the yard's template is laid again over itself (blocks players set in the yard go with it).
+- **The Muster Yard is a landmark in the Stormglass Erg's hangar row,** placed like the Raising Yard with its own
+  salt, not "between the three hangars": the landmark placement cannot ask for the middle of three structures.
+- **No coupling-ring item and no boss share.** Its trophy is Exile Tinkers' existing Concord Bronze hammer head
+  (`trophies/concord_engine`); it has no core, so its gems and coins roll once a fighter on the first kill in its
+  own loot table, as its engines' do.
+- **The Concord modifier counts players,** not a company: each other player within 8 blocks, 4% each, 12% at most.
+- **The dais wants all three engine flags** in the world as well as the three couplings; the call table's entry
+  (`/exile boss` and the trials) musters it on open floor ahead of the caller with no yard.
+
+## Boss leftovers: the Escapement, the Crucible Wyrm and the Arc Tyrant (#3453, 2026-12-13; agent defaults, Ian may overrule)
+
+All of it is landed unbuilt (not compiled, not seen in play).
+
+**The Escapement.**
+
+- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+  Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
+  clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
+- **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
+  precision mechanisms at a mechanical crafter. Add the Arbor when the Governor drops one.
+- **Placed blocks: 512 noted at most**, each broken with its drops at the next lock's start. Past the cap a block is
+  not noted and stays.
+- **The Split Second's rain**: a drop counts down only while its half of the dial runs. The plan says the rain goes
+  on in both halves; this is how a stopped half's rain hangs without a second rule.
+- **Choreography**: the standing clips pin both feet in the self-collision pass. Where an arm cannot clear the case
+  alone the overlap stays and `boss_checks.py` reports it; a planted foot that slides reads worse than a brushed case.
+
+**The Crucible Wyrm.**
+
+- **The last ride is this basin's size**: about 216 ticks from the Strand to the gate, against the plan's 300.
+- **The monument is kept by the level** (`WyrmMonument`), not the Wyrm, and is tinted glass with the shelves' black
+  glass, crumbling over 6,000 ticks at eight cells a tick.
+- **Cullet and the shallows reuse the glob's and the slop's damage types**, so there is no new death message.
+- **Hollow's beaching** comes up under the watched player on the Strand's first rows, not past them.
+- **Catwalks and shelves are vanilla blocks** (dark oak planks, black stained glass) until they have their own.
+
+**The Arc Tyrant.**
+
+- **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
+  half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
+- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+  that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
+- **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
+  Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
+  wheel goes up, so it must be laid before the call.
+- **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
+- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+  grounding against the Strikefields' sky strikes.
+- **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
+  health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
+  strong group skip the verb.
+- **Hollow's lineman is the player nearest the breaker as it is thrown** (within 6 blocks). A wired partner's
+  thrower is the same player.
+
+**Ruled out of #3453**: the three Dissonant-only Tinkers modifiers (Lockspring, the Gaff, Return Stroke) are drops,
+not fight pieces, and belong with the boss materials outside Frontier (#3455's kind of work). The Great Dial, the
+Starfire lure and the Master Switch are summons that wait on their structures; the Tyrant's placed-block rule was
+never in a slice. None of them is in the issue's lines.
+
 ## Cyberspace as AE2's store and network view (#2375, 2026-12-13; agent defaults, Ian may overrule)
 
 - **One tiny block is one stack of one kind.** A Cyberspace Store's goods stand on a floor in its owner's Cyberspace
@@ -15453,3 +15536,74 @@ All of it is landed unbuilt (not compiled, not seen in play).
 not fight pieces, and belong with the boss materials outside Frontier (#3455's kind of work). The Great Dial, the
 Starfire lure and the Master Switch are summons that wait on their structures; the Tyrant's placed-block rule was
 never in a slice. None of them is in the issue's lines.
+
+## Seed-time lore sources (#1674, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Cave mouths are landforms, not carver caves.** A sinkhole, a sea cave and a painted shelter are the `CAVE`
+  features; a cinder cone, a fumarole field, mud pots and the lava plan's vents are `VOLCANIC`. They are placed by
+  the seed's plan in place of a rarity roll, at the same odds, so the history and the world agree.
+- **The pack's own structures are not adopted.** Only other mods' surface structures in sets spaced 12 chunks or
+  more become `STRUCTURE` features, the nearest four in a region; `exile_frontier:starfall_crater` is the `CRATER`.
+- **A structure start and a named lake each give a free site**, as a ford or an ore body does.
+- **Biome-river confluences are not read**: the drainage plan's joins are the confluences.
+
+## Forgery's other papers, and Tax Evasion off the road (#1501, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One sheet, more on it.** The other papers are not new items: the forged paper carries marks. Keep, each with its
+  one verb: a **seal** (Seal Copy, 45; a honeycomb from the pack presses it; likelier to be taken), **aged ink**
+  (likelier to be taken), a **confession** (Pin It on Them; clears heat however grave), a **writ of title** (a hand
+  of 99, Letters Patent; clears any heat and that town's watch looks away for a season, 42 days) and a **toll writ**
+  (Trade Writ; made when no town is after you; shown at a toll post in place of coin, once).
+- **Cut: the forged deed and the letter of introduction.** The pack has no letter of introduction to copy, and an
+  outpost deed's worth is the town's standing with you, which a paper cannot carry without a second standing system.
+- **Seal Copy and Letters Patent are simpler than the doc's first wording** ("forge in that house's name", "townsfolk
+  treat you as its holder"): no item or rule in the pack reads a house's seal or a holder's standing from a paper,
+  so they plug into the one check papers already have, the guard's stop. The skill table's lines say what they do.
+- **The old stand-in is gone.** Sneak-using a bare sheet used to count for Aged Ink, Trade Writ, Pin It on Them and
+  Masterwork (a first-time XP award, and Bad Omen removed). Those perks are now read where a paper is forged and
+  shown; Copyist stays as it was.
+- **A border off the road.** A player found on a new land has crossed a border. The crossing waits ten seconds for a
+  toll post to judge it; if none did and the law between the lands tolls or shuts the way, the cargo's toll is dodged:
+  Tax Evasion's XP, FRAUD if one of the entered land's people sees. One land lookup a player every five seconds.
+- **A short tithe.** The world turn already sends a vassal's tithe only as far as its seat's purse goes. For a seat a
+  player's character holds, the part not sent trains Tax Evasion once a season and is FRAUD at the liege's seat
+  (the steward counts it), unless the holder has Cooked Books. Tribute between realms is left alone.
+
+## Metal family, the decor set and the cut members (#1826, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Silver has no ore, deepslate ore, raw or raw block.** Silver is not in the ore table (`datapacks/exile-ores`), so
+  it is not mined in the overworld; the four members are cut in the manifest. Superb Warfare's silver ore stays hidden.
+- **Tin's raw form is tin oxide dust**, what cassiterite ore drops. Its deepslate ore is cut (cassiterite forms in
+  granite country above y -16) and so is its raw block (a dust has none).
+- **The 76 decor blocks are Exile Core's**, from one table (`crafting/MetalFamily.java`, `tools/textures/metal_family.py`):
+  cut, bricks, tiles, pillar and grate are cut from the metal's block at the mason table, four a block; bars are six
+  ingots for sixteen; a chain is an ingot between two nuggets; a door six ingots for three; a trapdoor six sheets for
+  two (sheets, so it does not clash with bars); a lantern eight nuggets about a torch. Construction, at the level the
+  metal's ingot asks.
+- **Doors and trapdoors open by hand**, as copper's do, in every metal. Every block is as hard as copper's set.
+- **The textures are stand-ins drawn by rule**: one pattern a kind, told apart by the metal's ramp. The art pass is owed.
+
+## The two wonders: the Mines of Thanok and Olsyippius (#2267, #2265, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One of each per world, at a site chosen from the terrain** when the overworld loads, and saved: Thanok under the
+  best-covered ground of forty candidates in the Hardlands (5750 to 7450 out), Olsyippius in the deepest open water
+  of forty in the Frontier's ring (3300 to 5100 out). `docs/places/olsyippius.md` says the Boundary Seas; those are
+  only at the rim with the Stellar Cannon, far past Act 3 to 6, so the stack stands in a Frontier sea. Ian's to move.
+- **Thanok's cavern is terrain** (the overworld's density, as the Hearth's is the Core's), and its floor is at y -50,
+  not the page's -60: any open rock below y -54 fills with lava, which is how the channels hold magma for nothing.
+- **Both are code-laid**; no template was authored. Thanok is five structures on one plan because a start reaches
+  eight chunks. Olsyippius's heights are compressed to fit under the build limit with the crown in the Welkin:
+  quay 68, city 96 and 104, spire to 301. One city terrace, not two towns.
+- **The planned parts are quarters**: `exile/quarters/*.json`, the capitals' format and planner, loaded apart from
+  the capitals so nothing takes them for one. Olsyippius's seat is a reserved plot the Spire is raised on.
+- **The stair is never shut; the lifts stop under the cloud.** A Create contraption cannot cross to the Welkin, so
+  the last lift ends at y 251 and the stair carries on through. Without Create a lift's shaft has a ladder.
+- **Fee smithing is one verb at one block.** Use a forge-hall's hearth: forty copper from the purse opens it for a
+  day (blazing heat). Forty is a first number, not balanced. A Runehand character is refused, not attacked.
+- **The rising has one end.** Break a shackle post to unchain a gang (a Runehand's own counts twice); with three
+  gangs up, cut the winch in the Gilded Hall. Three and the six hands a gang are first numbers. There is no "sell
+  the rising to the overseers" ending and no core faction named thanok, so the order line carries no titles.
+- **The overseers are people in guard's clothes, the collared in miner's**, until their art. What the overseers are
+  (Kaplan's own, or Runehands bought into his service) is still Ian's.
+- **Stand-ins:** the hearth is chiselled nether brick (magma when open), the shackle post an iron bar, the winch a
+  grindstone.

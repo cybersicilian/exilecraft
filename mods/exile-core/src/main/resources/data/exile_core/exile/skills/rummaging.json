@@ -41,10 +41,26 @@
       "name": "Magpie",
       "nodes": [
         {
+          "id": "shake_it",
+          "name": "Shake It",
+          "text": "shake a container to hear what is in it",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a container."
+        },
+        {
+          "id": "leave_it_tidy",
+          "name": "Leave It Tidy",
+          "text": "put things back as they were and nobody knows you looked",
+          "level": 10,
+          "needs": "",
+          "how": "Close a container you took nothing from."
+        },
+        {
           "id": "nose_for_it",
           "name": "Nose for It",
           "text": "a nudge toward the nearest unopened loot within 16 blocks",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 blocks."
         },

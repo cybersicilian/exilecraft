@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_skills_30 import dump, figure, snake  # noqa: E402  (shared helpers)
-from player_text import apply  # noqa: E402
+from player_text import apply, guide  # noqa: E402
 from importance import ranked  # noqa: E402
 from ladder import levels_for, relevel  # noqa: E402
 
@@ -146,6 +146,14 @@ def with_ponder(path, d):
     return d
 
 
+def guided(d):
+    """The table with each perk's guide laid on: relevel adds the ladder's new perks after apply ran (#2223)."""
+    for br in d["branches"]:
+        for n in br["nodes"]:
+            guide(d["skill"], n)
+    return d
+
+
 def main():
     check = "--check" in sys.argv
     core = {p.stem for p in OUT.glob("*.json")
@@ -154,7 +162,7 @@ def main():
     clash = core & set(files)
     if clash:
         raise SystemExit(f"niche ids clash with core skills: {sorted(clash)}")
-    writes = {OUT / f"{s}.json": dump(with_ponder(OUT / f"{s}.json", relevel(d))) for s, d in files.items()}
+    writes = {OUT / f"{s}.json": dump(with_ponder(OUT / f"{s}.json", guided(relevel(d)))) for s, d in files.items()}
     stale = [p for p, t in writes.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
     if check:
         if stale:

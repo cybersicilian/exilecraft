@@ -42,10 +42,26 @@
       "name": "Paparazzi",
       "nodes": [
         {
+          "id": "frame_up",
+          "name": "Frame Up",
+          "text": "a grid shows in the lens to square your shot",
+          "level": 5,
+          "needs": "a camera",
+          "how": "Crouch while aiming the camera."
+        },
+        {
+          "id": "self_portrait",
+          "name": "Self Portrait",
+          "text": "turn the camera on yourself",
+          "level": 10,
+          "needs": "a camera",
+          "how": "Use the camera while looking straight down."
+        },
+        {
           "id": "candid",
           "name": "Candid",
           "text": "a photo doesn't alert what you shoot",
-          "level": 5,
+          "level": 15,
           "needs": "a camera",
           "how": "Take a photo; it does not alert what you shoot."
         },

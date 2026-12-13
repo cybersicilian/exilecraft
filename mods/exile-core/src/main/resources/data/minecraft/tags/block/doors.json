@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:tin_door",
+    "exile_core:lead_door",
+    "exile_core:silver_door",
+    "exile_core:bronze_door",
+    "exile_core:cast_iron_door"
+  ]
+}

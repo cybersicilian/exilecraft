@@ -45,10 +45,26 @@
       "name": "Graveyard Shift",
       "nodes": [
         {
+          "id": "night_owl",
+          "name": "Night Owl",
+          "text": "owls and bats do not startle from you at night",
+          "level": 5,
+          "needs": "",
+          "how": "Walk near them at night."
+        },
+        {
+          "id": "midnight_snack",
+          "name": "Midnight Snack",
+          "text": "raid a larder at night without waking the house",
+          "level": 10,
+          "needs": "",
+          "how": "Open a larder at night."
+        },
+        {
           "id": "coffee_run",
           "name": "Coffee Run",
           "text": "a coffee wipes out a night's tiredness at once",
-          "level": 5,
+          "level": 15,
           "needs": "a coffee",
           "how": "Drink a coffee to wipe out a night's tiredness at once."
         },

@@ -80,6 +80,22 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "wave",
+          "name": "Wave",
+          "text": "wave at someone and they wave back, and know your face next time",
+          "level": 5,
+          "needs": "",
+          "how": "Use the wave key while looking at a person."
+        },
+        {
+          "id": "introduce",
+          "name": "Introduce",
+          "text": "bring two people face to face and they know each other's names from then on",
+          "level": 10,
+          "needs": "",
+          "how": "Stand between two people and wave at each."
+        },
+        {
           "id": "catch",
           "name": "Catch!",
           "text": "throw a thing to someone you are looking at within 16 blocks and they catch it",
@@ -88,12 +104,28 @@
           "how": "Look at another player within 16 blocks and drop an item to have them catch it."
         },
         {
+          "id": "vouch",
+          "name": "Vouch",
+          "text": "stand beside a friend when they meet a stranger, and the stranger takes them as they take you",
+          "level": 25,
+          "needs": "",
+          "how": "Stand within two blocks of a friend who greets a townsperson."
+        },
+        {
           "id": "make_peace",
           "name": "Make Peace",
           "text": "use an empty hand on an angry wolf, bear, golem or bee and it calms down",
           "level": 40,
           "needs": "an empty hand",
           "how": "Right-click an angry wolf, bear, golem or bee with an empty hand to calm it."
+        },
+        {
+          "id": "buy_a_round",
+          "name": "Buy a Round",
+          "text": "buy a round and everyone in the tavern hears one piece of your news",
+          "level": 65,
+          "needs": "coin",
+          "how": "Pay the tavern keeper for a round."
         },
         {
           "id": "ceasefire",
