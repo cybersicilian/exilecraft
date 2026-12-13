@@ -15726,3 +15726,15 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **Silk and wax both come from the apiary** (Act 2, pressed combs and propolis), so the suit is earned by keeping
   bees, as the mod's woven-mesh suit was. Woven mesh stays cut.
 - Not compiled, and the mixin has not met the mod at run time. The modifier's icon is owed.
+
+## The fishing fight is shown on the water (#3433, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The bar goes; the game stays.** Tide's catch minigame was a 60x7 px bar over the crosshair, against the no-HUD
+  rule (docs/feedback.md). With `minigame.worldCues` on (pack/config/tide/tide_client.json; Tide fork change 21,
+  `client/FightCues`) the same marker, window and 80-tick clock are read off the water instead: the hooked fish runs
+  the bobber from side to side across the line, a ring of ripples marks the catch window, the bobber goes under at
+  dead centre (the perfect catch), and the reel clicks as it comes into the ring. Strike while it is inside the ring.
+- **Difficulty is untouched** (fish strength is still the ring's width, speed the run's pace), so nothing is rebalanced.
+- **Only the angler sees the run**; others see the taut line (change 20). The rod does not bend: the Tinkers rod is a
+  flat item model, and a bend needs a model of its own.
+- Not compiled and not seen in a client. If the ring reads badly in play, turn `worldCues` off to get the bar back.
