@@ -14463,6 +14463,21 @@ Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); no
   then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
 - **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
 
+## Boundary stones and seat banners (#1420, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Legends `realm/RealmMarks`; not compiled.
+
+- **A boundary stone stands beside a town road wherever it passes from one barony's land into the next**, not only
+  where it changes realm (the toll post marks that). Vanilla blocks, no new art: chiseled stone brick under a slab,
+  a waxed sign toward the road naming the land behind and the land ahead.
+- **The stone stands on the right of the way on**, else on the left two blocks back, clear of a toll post. It goes up
+  when its place is loaded and again a day after it is torn down, as the toll posts do.
+- **A seat's banner hangs in the town hall of the most-peopled town on the seat's land**, a vanilla wall banner in
+  the holding house's arms: the field is the cloth, the charge one or two vanilla patterns (fess, pale, chief,
+  quarterly, bordure, cross). Where two titles sit on one land, the higher title's house hangs its banner.
+- **Hung once:** a banner a player takes down stays down until the seat changes hands, when the new arms go up.
+  Option not taken: a standing banner outside the hall door (no sure way to find the door's free side).
+
 ## The Archive: the Chronicle as bound volumes (#1428, 2026-12-13; agent defaults, Ian may overrule)
 
 Commons `RoomType.ARCHIVE` (data `room_types.json`), Exile Legends `realm/Archive`; not compiled.
