@@ -35,7 +35,7 @@
     },
     {
       "level": 70,
-      "text": "Trail: a named foe that escapes you leaves a trail back to its camp"
+      "text": "Trail: a named foe that escapes you leaves a trail toward its camp"
     },
     {
       "level": 99,
@@ -66,10 +66,10 @@
         {
           "id": "stakeout",
           "name": "Stakeout",
-          "text": "wait by a camp's road at dusk and its captain rides out",
+          "text": "wait crouched near a camp at dusk and its captain comes out to you alone",
           "level": 40,
-          "needs": "a camp's road",
-          "how": "Wait by a camp's road at dusk; its captain rides out."
+          "needs": "a raid leader's camp",
+          "how": "Crouch 16 to 48 blocks from a raid leader's camp at dusk for ten seconds; its captain leaves its guards and comes to you."
         },
         {
           "id": "no_escape",

@@ -376,7 +376,7 @@ card); "Watch again" closes the Ledger and plays the scene whole at the player t
 |---|---|---|
 | W1 The Wake | `exile_frontier:wake` | Frontier's `CryoWake`, first wake only |
 | V act vistas | `exile_core:act_vista` (template), `act_vista_1` to `act_vista_10` | `ActCard`, before its card; V1 and V8 send stars over (`exile_frontier:star_streak`, `star_streak_long` events, `boss/BossScenes`) |
-| A arrival vistas | `exile_wilderness:arrival_<ns>_<path>`: the Nether, the End, Twilight, Aether, Undergarden, Welkin, Otherside, Moon | Wilderness's `world/places/Arrivals`, the first time a player enters the dimension; a Reach gets its vista by adding its file |
+| A arrival vistas | `exile_wilderness:arrival_<ns>_<path>`: the Nether, the End, Twilight, Aether, Undergarden, Welkin, Otherside, Moon, and the four Reaches (`arrival_exile_frontier_stillwork`, `_glassmelt`, `_strikefields`, `_long_noon`): 12 | Wilderness's `world/places/Arrivals`, the first time a player enters the dimension; a new dimension gets its vista by adding its file |
 | R reveals | `exile_frontier:<boss>_reveal`, one for every Frontier boss (each Echo has its own; the 15 added for #3252 are written from the plans and rigs and not yet tuned in a dev world) | `FrontierBoss.reveal`; `revealFollows()` lets the boss say the scene's line |
 | F falls | `exile_frontier:<boss>_fall`, else the template `exile_frontier:boss_fall`; the Ring's own `tolling_ring_fall` | `FrontierBoss.die`, to everyone within 48 blocks; it replaces the kill cam's boss shot (`KillCams.replaced`); `afterFall` runs when it ends |
 | S2 The Seal Breaks | `exile_frontier:seal_breaks` | the Ender Dragon's death (`BossScenes`), in place of its kill cam |

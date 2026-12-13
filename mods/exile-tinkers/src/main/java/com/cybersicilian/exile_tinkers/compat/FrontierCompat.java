@@ -2,6 +2,8 @@ package com.cybersicilian.exile_tinkers.compat;
 
 import com.cybersicilian.exile_frontier.boss.Tethers;
 import com.cybersicilian.exile_frontier.foundry.FoundryStone;
+import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
+import com.cybersicilian.exile_tinkers.modifier.Passkey;
 import com.cybersicilian.exile_tinkers.modifier.Unbinding;
 
 /** The only class that names Exile Frontier types; loaded only when Frontier is present. */
@@ -11,6 +13,12 @@ final class FrontierCompat {
 
     static void registerBreaker() {
         FoundryStone.registerBreaker(FoundryBreakers::isBreaker);
+    }
+
+    /** Frontier's keyed barriers (the Cast Lock, the hangar lock) open to a Passkey tool; a Keeper's Seal is no lock (#3002). */
+    static void registerLocks() {
+        Passkey.registerLock(s -> s.getBlock() instanceof FoundryBarrierBlock b && b.keyed(),
+                (level, pos, state) -> FoundryBarrierBlock.open(level, pos, state.getBlock()));
     }
 
     /** The Matriarch's strand pegs aren't living, so Frontier asks Tinkers which tools unbind (#2050). */

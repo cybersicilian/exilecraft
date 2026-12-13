@@ -364,6 +364,9 @@ public final class FrontierRegistries {
 
     public static final DeferredBlock<Block> CAST_LOCK = BLOCKS.registerBlock("cast_lock",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.CAST_LOCK, p), gateProperties().noOcclusion());
+    /** A hangar's Cast Lock (#3002): the same barrier, opened by a hangar key cast from chiavellite. Placed by structures. */
+    public static final DeferredBlock<Block> HANGAR_LOCK = BLOCKS.registerBlock("hangar_lock",
+            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.HANGAR_LOCK, p), gateProperties().noOcclusion());
     public static final DeferredBlock<Block> KEEPER_SEAL = BLOCKS.registerBlock("keeper_seal",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties().noOcclusion());
 

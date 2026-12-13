@@ -101,6 +101,9 @@ public final class CapitalStructure extends Structure {
             for (BoundingBox tile : tiles(origin, reach, ABOVE + style.layout().rise())) {
                 builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile));
             }
+            // After the tiles, so in each chunk the ground is laid before a designed building stands on it (#3415).
+            CapitalTemplates.pieces(ctx.structureTemplateManager(), Capitals.plan(capital, seed), origin)
+                    .forEach(builder::addPiece);
         }));
     }
 

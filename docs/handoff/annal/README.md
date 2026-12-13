@@ -243,7 +243,7 @@ and a chronicle all trace to events.
 - [x] Three standard packs, setting-free: `annal-std-demography` (settled, census, promoted, died, culled back), `annal-std-faith-tales` (founded, converted, told, work; distortion operators Shift and Swap; `record` goes through `verify_record`), `annal-std-artifacts` (site, laid, closed, made, destroyed, ruined; `dig` reports a site's strata as handles).
 - [x] `annal-slice` composes them: a local phase per region on threads, then a spread phase for faith and tales; sealed each year. Every row is admitted by the schema before it is written.
 - [x] Draft laws: T2 M1-M5 (`laws/T2/LAWS.curve`, new), T3 S4-S6.
-- [ ] Lazily generated relations (A11) and alibi backstories; demotion of whole cohorts to aggregates past the fine window. Carried to U8 lane 1 ([#3173](https://github.com/cybersicilian/exilecraft/issues/3173)).
+- [x] Lazily generated relations (A11), alibi backstories and whole-cohort demotion (2026-12-13, [#3214](https://github.com/cybersicilian/exilecraft/issues/3214)). `annal-std-demography`: `relations` draws a figure's kin, friends and rivals from the seed when asked (nothing stored; the same every time and from both ends; two parents at most; `People::relate` records one as `demography.related` when something rests on it); `alibi` gives a late-promoted figure a past (`demography.backstory`: at home or away at a place the record holds for that year, never before their birth); `People::demote` folds a cohort's unreferenced figures into the count behind one `demography.demoted` digest row with the counts by calling (`annal_sim::lod::Pool::demote`). The slice gives singers and chroniclers a past, answers `World::relations`, and demotes cohorts in years older than `Config::fine_years` (off by default). The soak holds its bands with demotion on. Draft laws S5 (extended) and S7.
 
 ### U7 Planet plan, raster pages, deltas ([#3171](https://github.com/cybersicilian/exilecraft/issues/3171), W, 5 weeks)
 The `geo` pack: region graph, plan raster, ore bodies, caves, terrain deltas, calendars as data; the Minecraft
@@ -301,8 +301,21 @@ patterns in 1 ms per slice; era metrics in band.
 - [x] The check, in the 3,000-year soak: sifting 8-17 µs a year on average (worst year about 5 ms under machine
       load); every century from 300 has 3 to 22 wars; 345 wars, 536 battles, 337 conquests all won in battle;
       Lorelog over the whole record finds the same 84 debt wars the counts find.
-- [ ] Intrigue as a mechanic (it is a pattern and a preset only), quest conditions on Lorelog in Java, and the
-      Lorelog laws as drafts: [#3208](https://github.com/cybersicilian/exilecraft/issues/3208).
+- [x] Intrigue as a mechanic (2026-12-13, #3208): `annal-std-kin-polity::court`. Each polity has a ruler, crowned by
+      an event; rulers die and heirs follow; a ruler who loses a place in war or defaults on a loan is plotted against
+      for it (the plot cites that event), a long reign may draw a plot from ambition; a plot ripens, may be found out,
+      and strikes: the plotter is crowned (the crowning cites the strike) or caught. Kinds 2106-2110
+      (`polity.crowned`, `plotted`, `exposed`, `struck`, `ruler_died`). The slice runs a court a polity; patterns
+      `coup`, `fall_after_defeat` and `foiled_plot` join `STANDARD` and the intrigue preset. Soak (seed 3000): 240
+      coups out of 496 plots, 37 over a defeat and 62 over a debt, every one traced; the sifter and Lorelog find the
+      same 240.
+- [x] The Lorelog laws as drafts (2026-12-13, #3208): M6-M9 in `laws/T2/LAWS.curve`, with two new tests (every body
+      order and rule order; every "as of" point on every longer record). Writing M7 found a hole and closed it: past
+      the recorded horizon a question resting on a negation or a belief answered yes or no and could reverse; it is
+      now unknown there.
+- [ ] Quest conditions on Lorelog in Java (a quest condition as a Lorelog query text, Unknown shown as "not yet
+      known"): needs the daemon's socket in the game (U2) and a Gradle build:
+      [#3208](https://github.com/cybersicilian/exilecraft/issues/3208).
 
 ### U11 Full generation, compaction, archive ([#3176](https://github.com/cybersicilian/exilecraft/issues/3176), W, 4 weeks) — **check passed 2026-12-10 (Rust)**
 Generation tiers (Standard default, Full by choice, Archive on dedicated servers; decision 25), compaction, archive
@@ -347,7 +360,7 @@ campaign runs with no Exilecraft content.
   so U9 ports them once.
 - **Town growth** ([../../town-growth.md](../../town-growth.md)): away growth's rules are `annal-std-building`
   (kinds 2600-2604). Exile Command's `AwayGrowth` runs the same rules on its own books until U2; #3353 hands them to
-  the daemon and adds the pack to `annal-std-wasm`.
+  the daemon. The pack is in `annal-std-wasm` (pack 12, 2026-12-13).
 - **Exile AI** ([../../exile-ai.md](../../exile-ai.md)): generated text must pass Tier 2 verification before it is
   shown; the writer reads handles, never writes facts.
 - **Manifold** lives both in `mods/manifold` and `~/Documents/Projects/manifold`; check which is canonical before U3
@@ -367,14 +380,15 @@ campaign runs with no Exilecraft content.
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: the Create belt adapter, fluid and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), small-medium; the belt itself landed), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
 - Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): loopback TCP, sidecar start and stop, identity. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
-- Agents: [#3208](https://github.com/cybersicilian/exilecraft/issues/3208) (U10's leftovers: intrigue, quest conditions, draft laws). [#3214](https://github.com/cybersicilian/exilecraft/issues/3214) (lazy relations, alibis, cohort demotion; split from #3196).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
-- Blocked: U4's cut-over on U2's dual-run (Ian); U5 onward on U4, by the plan's order.
+- Blocked: U4's cut-over on U2's dual-run (Ian); U5 onward on U4, by the plan's order. [#3208](https://github.com/cybersicilian/exilecraft/issues/3208)'s last item (quest conditions as Lorelog text in Java) and [#3353](https://github.com/cybersicilian/exilecraft/issues/3353) steps 2-5 (the town lane in the daemon) wait on U2's socket in the game.
 
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
+
+- 2026-12-13: #3208, #3214, #3353 step 1. Courts and plots (`annal-std-kin-polity::court`, wired into the slice, three sifting patterns); Lorelog draft laws M6-M9 and the fix that makes a past-the-horizon answer on a negation or belief unknown; lazy relations, alibis and whole-cohort demotion (`annal-std-demography`, `annal-sim::lod`, `Config::fine_years`); `annal-std-building` joins `annal-std-wasm` as pack 12 (`jvm/Packs.java` too). Built and run on Linux: whole-workspace `cargo test` 168 passed, 0 failed, 4 ignored; `deps_check.py`: 28 crates, 0 findings. Not run: the wasm build and `jvm/packs.sh` (no JVM jars or wasm target on that machine), so the 12 digests are native only.
 
 - 2026-12-12 · #3168 Local game adapter built and tested. Rust release restart passed, Java 17/17 including seeds 27, 11, 2027. Seed 27 Wayworks Flight, 8 GiB, disposable Core/Commons overlays on the 74c9dcf1 pack, adapter SHA-256 `18456cfbc461cb0f183489ff2294979c7e4350a2181ef9aabc9be0a92786d589`. Generated 124 lands, 1,200 seasons, 845 realm lines, 575 sites. Reload preserved all 1,339 dated Chronicle lines, including 845 realm lines, and all 575 site accounts. Saved economy checkpoint 81 reopened with the same balances and advanced to 87. Audit passed on 88 rows across three segments. No hosted dual-run, wall-clock catch-up or Gradle build.
 

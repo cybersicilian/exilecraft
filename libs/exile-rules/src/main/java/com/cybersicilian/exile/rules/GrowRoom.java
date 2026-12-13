@@ -115,5 +115,32 @@ public final class GrowRoom {
         return new Verdict(Optional.empty(), fx.lamps(), needed);
     }
 
+    /**
+     * Carbon dioxide feeds a grow room's crops (#3120): a crop that has just grown in a room that passes LIT may take
+     * a second step at once, the likelier the more carbon dioxide the air around the room holds, and each such step
+     * takes a little of it out of the air. So a burner kept beside a lamp-lit house earns its smoke, and the house
+     * thins the carbon dioxide of the yard it stands in. Soot still slows the same crops unless the house is clean.
+     *
+     * @param fullAt carbon dioxide (the chunk's air times its carbon dioxide share) at which the chance is whole
+     * @param bonus  the chance of a second step at {@code fullAt} or more
+     * @param uptake carbon dioxide one second step takes out of the air
+     */
+    public record Carbon(double fullAt, double bonus, double uptake) {
+        /** One lit kiln's or campfire's worth of air (about 30 of carbon dioxide) feeds a house fully. */
+        public static final Carbon DEFAULT = new Carbon(30, 0.5, 0.05);
+
+        public Carbon {
+            fullAt = Math.max(1e-6, fullAt);
+            bonus = Math.max(0, Math.min(1, bonus));
+            uptake = Math.max(0, uptake);
+        }
+    }
+
+    /** The chance a crop that just grew in a lit room grows a second step, for the carbon dioxide in its air. */
+    public static double carbonFeed(double carbonDioxide, Carbon c) {
+        if (!(carbonDioxide > 0)) return 0;
+        return c.bonus() * Math.min(1, carbonDioxide / c.fullAt());
+    }
+
     private static int ceilDiv(int a, int b) { return (a + b - 1) / b; }
 }

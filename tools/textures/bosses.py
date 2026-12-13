@@ -167,6 +167,18 @@ HIDDEN["iron_harrier"] = ["afterburner", "grapnel"]  # Dissonant's burn; phase t
 # the forearm by design: turning any of it clear (unclip turned ``tongs`` 40 degrees through the pummel) parts the
 # tongs from the fist, so they never collide.
 HIDDEN["slag_regent"] = ["tongs"]
+# model: bones that hang as cloth, with their children: drawn, but with no body to collide with. The self-collision
+# pass and check leave them out as they do ``HIDDEN``'s, so a coat tail brushing a calf turns no leg off its planted
+# foot (#3151). A whole material that is cloth goes in ``geo_unclip.SOFT`` instead; this is for cloth cut from a
+# material the body wears too.
+CLOTH: dict[str, list[str]] = {}
+
+
+def bodiless(model: str) -> list[str]:
+    """The bones of ``model`` the self-collision pass and check leave out by name: hidden at rest, or cloth."""
+    return HIDDEN.get(model, []) + CLOTH.get(model, [])
+
+
 # model: clips the self-collision pass leaves as drafted, where parts are meant to pass through (say why on the line).
 UNCLIP_SKIP: dict[str, set[str]] = {}
 # Kaplan's fists are solved onto his axe each frame (geo_grip): turning an arm clear would pull a fist off the haft.
@@ -315,12 +327,12 @@ def outputs() -> dict[str, np.ndarray | str]:
                     clips = bake_effects(clips, json.load(f), model, {b["name"] for b in geo["bones"]},
                                          {n: c["bpm"] for n, c in choreo.get("clips", {}).items() if "bpm" in c})
             # No part passes through another (Ian, 2026-12-03): the lighter limb turns clear at its joint (geo_unclip.py).
-            clips, turned = unclip(geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()),
+            clips, turned = unclip(geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
                                    pins=PINS.get(model))
             for clip, frames in turned.items():
                 print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
             # Fingers posed, fists closed on what they hold, then cleared again with the fists kept (boss_hands.py).
-            clips = hands_posed(model, geo, clips, still(geo, materials, HIDDEN.get(model, [])),
+            clips = hands_posed(model, geo, clips, still(geo, materials, bodiless(model)),
                                 UNCLIP_SKIP.get(model, set()), PINS.get(model))
             # Baked keyframes a straight line already gives are dropped (#2725: the files load faster and weigh less).
             out[os.path.join(ASSETS, "animations", "entity", model + ".animation.json")] = text(

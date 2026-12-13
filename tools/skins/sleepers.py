@@ -203,6 +203,7 @@ def sleeper_kit() -> dict[Path, bytes]:
                   for i, p, f, r, sl, br, z in SLOTS],
         "iris": kit.texture("iris", F.iris().render(PAINTS)),
     }
+    kit.texture("fangs", F.fangs().render(PAINTS))   # a vampire's, laid over the body by the client (#3059); not a part
     parts(kit)
     table["parts"] = kit.parts
     table["forms"] = forms(kit.parts)

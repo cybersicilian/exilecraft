@@ -26,6 +26,10 @@
     "E": "minecraft:redstone_block"
   },
   "form": {
+    "model": "exile_core:formed/gas_wash_plant",
+    "body": {"scale": 1, "at": [8, 16.5, 8.25]},
+    "signature": {"part": "wheel", "model": "exile_core:formed/gas_wash_plant_wheel", "pivot": [8, 34, 8], "axis": "y", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/gas_wash_plant_gas", "level": "gas.amount", "of": 8000, "base": 18}],
     "parts": {
       "M": "manifold",
       "D": "drum",

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -163,7 +164,8 @@ public class EggSac extends Entity implements GeoEntity {
             state.getController().setAnimationSpeed(1.0 + 2.0 * Math.min(1.0, age() / (double) HATCH));
             return state.setAndContinue(PULSE);
         }));
-        controllers.add(new AnimationController<>(this, "hatch", 0, state -> PlayState.STOP).triggerableAnim("hatch", HATCH_CLIP));
+        // The swell's drips, the shudder and the tether: boss_drafts/egg_sac.effects.json (#1992).
+        controllers.add(BossFx.on(new AnimationController<>(this, "hatch", 0, state -> PlayState.STOP).triggerableAnim("hatch", HATCH_CLIP)));
     }
 
     @Override

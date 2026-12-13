@@ -30,7 +30,7 @@ import net.minecraft.world.item.Items;
  * stands the town up on it as cards. Each resident is their own face ({@link FolkFace}, drawn from the look kit), and
  * pointing at one writes their line on the board: name, work and what is on their mind. After them the letters left by
  * those who went, the dead in shade (a skull, a zombie's head for the risen), and who waits to move in, lit when they
- * would come now; Gossip's Busybody (#1904) also reads each resident's ties. Read only: a pick does nothing.
+ * would come now; Gossip's Busybody (#1904) also reads each resident's ties and what they hope for (#1899). Read only: a pick does nothing.
  * Everyone near sees it. The cards go as the notice board's
  * ({@link NoticePayloads.View}), where a card with no ask id is read, never taken.
  */
@@ -63,7 +63,10 @@ public final class CensusBoard {
         for (Townsperson p : s.people) {
             MutableComponent line = FolkHooks.resident(server, s, p, reeve, day, false);
             Folk f = data.folk.get(p.id);
-            if (busybody && f != null) Gossip.ties(data, f).ifPresent(line::append);
+            if (busybody && f != null) {
+                Gossip.ties(data, f).ifPresent(line::append);
+                WantHooks.census(f).ifPresent(line::append);
+            }
             rows.add(new Row("", FolkFace.of(level, town, p).stack(), 0, true, line));
         }
         for (Breaks.Letter l : FolkData.get(server).letters) {

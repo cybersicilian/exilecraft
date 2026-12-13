@@ -402,7 +402,8 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
 
     Soft parts (glow, cloud, gel, smoke, liquid, leaves and cloth: `SOFT`) and bones hidden at rest (stumps, crack
     slivers, and the other looks in `bosses.HIDDEN`) don't collide, and a clip in `bosses.UNCLIP_SKIP` stays as
-    drafted. `python3 tools/textures/boss_checks.py` reports what is left. It also checks that every boss is
+    drafted. Cloth cut from a material the body wears too is named by bone in `bosses.CLOTH` (the Archon's coat
+    tail, #3151): left solid, it turns a leg off its planted foot each time it brushes a calf. `python3 tools/textures/boss_checks.py` reports what is left. It also checks that every boss is
     destructible: it has crack zones, its limbs are zones with stumps, its Java spec's zones match, and each limb
     zone's loss is declared. It fails a boss whose fight exists (`FIGHTS`) and lists bosses still in drafts, and gaps
     held under an issue (`LATER`), as todo (#2094).
@@ -497,8 +498,9 @@ this fight) second timer to respawn. If all players are dead, then the boss desp
 
 Every boss, when its fight lands, also gets its **relic**: one boss-only gun part whose effect echoes the boss's
 signature verb and whose flavour line is its lesson in five words or fewer. Add a row to `RELICS` in
-`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). Seven have theirs: Last Toll, Quenchbore, Damper and
-Leeward (#729), Rimshot (the Selenarch), Gape (the Ooze Regent, #3138) and Fellshot (Kaplan, #3133).
+`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). Ten have theirs: Last Toll, Quenchbore, Damper and
+Leeward (#729), Rimshot (the Selenarch), Gape (the Ooze Regent, #3138), Fellshot (Kaplan, #3133), Footlight (Vohr Ym
+Terat, #2069), Ploughshare (the Mossback Engine, #3096) and Tally (the Thrummother, #3093).
 
 ## Open questions for Ian
 

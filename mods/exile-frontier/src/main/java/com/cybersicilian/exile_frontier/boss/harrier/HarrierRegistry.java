@@ -44,6 +44,15 @@ public final class HarrierRegistry {
     /** Its core, one per player on the first kill (the Stellar Cannon's frame, Ian's card 2026-12-05 on #563). */
     public static final DeferredItem<Item> HARRIER_CORE = ITEMS.registerItem("harrier_core", LoreItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+    /**
+     * Chiavellite (#3002, Ian 2026-12-11), the order's key metal: the Harrier's control linkage was cut from it, and its
+     * kill gives it. Exile Tinkers makes it a material ({@code exile_tinkers:chiavellite}, the Passkey trait).
+     */
+    public static final DeferredItem<Item> CHIAVELLITE_INGOT = ITEMS.registerSimpleItem("chiavellite_ingot",
+            new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** Opens one hangar lock and is spent; two chiavellite ingots cast hot in a Create press (recipe {@code hangar_key}). */
+    public static final DeferredItem<Item> HANGAR_KEY = ITEMS.registerSimpleItem("hangar_key",
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> IRON_HARRIER_SPAWN_EGG = ITEMS.registerItem("iron_harrier_spawn_egg",
             p -> new DeferredSpawnEggItem(IRON_HARRIER, 0x3a3d44, 0xc9a24a, p), new Item.Properties());
 
@@ -62,6 +71,8 @@ public final class HarrierRegistry {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(FALCONERS_LURE.get());
         event.accept(HARRIER_CORE.get());
+        event.accept(CHIAVELLITE_INGOT.get());
+        event.accept(HANGAR_KEY.get());
         event.accept(IRON_HARRIER_SPAWN_EGG.get());
         event.accept(BossOmenBlock.stack(IRON_HARRIER.get())); // its omen plays its drop from the roost (#3001 audit)
     }

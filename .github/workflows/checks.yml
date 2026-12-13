@@ -11,6 +11,20 @@ permissions:
   contents: read
 
 jobs:
+  # Its own job: the conlang translator compiles every tongue, which takes many minutes, so it runs beside the audits.
+  tongue-lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: NumPy for the conlang translator
+        run: python3 -m pip install --quiet numpy
+      - name: The tongues' line files match the lines their speakers say (docs/languages.md § Line files, #3321)
+        run: python3 tools/conlang/tongue_lines.py --check
+
   audits:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,12 @@
+{
+  "__comment": "The formed biogas digester's load: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/oak_floor", "t0": "exile_core:formed/mill/oak_floor"},
+  "elements": [
+    {"from": [25.9991, -9.9991, 7.25], "to": [26.5991, -3.9994, 8.75], "faces": {"north": {"uv": [0, 0, 0.8, 8.0], "texture": "#t0"}, "south": {"uv": [0, 0, 0.8, 8.0], "texture": "#t0"}, "west": {"uv": [7.0, 0, 9.0, 8.0], "texture": "#t0"}, "east": {"uv": [7.0, 0, 9.0, 8.0], "texture": "#t0"}, "down": {"uv": [0, 7.0, 0.8, 9.0], "texture": "#t0"}}},
+    {"from": [25.9991, -3.9994, 7.25], "to": [26.5991, 8.0, 8.75], "faces": {"north": {"uv": [0, 0, 0.8, 16], "texture": "#t0"}, "south": {"uv": [0, 0, 0.8, 16], "texture": "#t0"}, "west": {"uv": [7.0, 0, 9.0, 16], "texture": "#t0"}, "east": {"uv": [7.0, 0, 9.0, 16], "texture": "#t0"}}},
+    {"from": [25.9991, 8.0, 7.25], "to": [26.5991, 19.9994, 8.75], "faces": {"north": {"uv": [0, 0, 0.8, 16], "texture": "#t0"}, "south": {"uv": [0, 0, 0.8, 16], "texture": "#t0"}, "west": {"uv": [7.0, 0, 9.0, 16], "texture": "#t0"}, "east": {"uv": [7.0, 0, 9.0, 16], "texture": "#t0"}}},
+    {"from": [25.9991, 19.9994, 7.25], "to": [26.5991, 25.9991, 8.75], "faces": {"north": {"uv": [0, 8.0, 0.8, 16], "texture": "#t0"}, "south": {"uv": [0, 8.0, 0.8, 16], "texture": "#t0"}, "west": {"uv": [7.0, 8.0, 9.0, 16], "texture": "#t0"}, "east": {"uv": [7.0, 8.0, 9.0, 16], "texture": "#t0"}, "up": {"uv": [0, 7.0, 0.8, 9.0], "texture": "#t0"}}}
+  ]
+}

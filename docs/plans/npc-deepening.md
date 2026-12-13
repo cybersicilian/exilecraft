@@ -47,11 +47,11 @@ build (the lead's one build covers it); its pure rules were compiled and tested 
 | Player ties and epithets | Friend, rival, sworn, nemesis to realm figures; one earned epithet | `story/Bond`, `Bonds`, `Renown`, `Epithet` | compiled (#1716) |
 | Event budget | One event a day per player, a quiet day after a loud one | `story/Storyteller.day`, kept in the `Diary` (`EventBudget` removed, #1698) | rules tested (#1698) |
 | Questlines | Director, adapt, variety | `story/Director`, `Adapt`, `Variety` | compiled (#1660, #1732) |
-| The Gossip skill | Trains on chat; 4 unlocks and 5 perks (Eavesdrop, Name Drop, Tall Tales, Snitch, Spin Doctor) | Core `skills/gossip.json`; Legends `folk/Gossip`, `Chats` | play, unbooted (#1903, #1904): Eavesdrop, Name Drop, Spin Doctor, Busybody's ties, Introductions; Busybody's wants wait on #1899 |
+| The Gossip skill | Trains on chat; 4 unlocks and 5 perks (Eavesdrop, Name Drop, Tall Tales, Snitch, Spin Doctor) | Core `skills/gossip.json`; Legends `folk/Gossip`, `Chats` | play, unbooted (#1903, #1904): Eavesdrop, Name Drop, Spin Doctor, Busybody's ties, Introductions; Busybody reads wants too (#1899, unbuilt) |
 | A past | Two ledger facts each | #1721 | doc |
 | **Word gets around** | Deeds kept per character, passed to kin and friends, said in talk | `rules/folk/Grapevine`, `Word`; Legends `folk/WordHooks` | **play, built 2026-12-02** |
 | Age | Only children's `grownOn`; adults never age; no death of age | `Townsperson.grownOn`, `FamilyTree.Member.born` (children only) | none |
-| Wants | Nothing of their own; Empath Sight's "want" is the worst need | `world/EmpathSight` | none |
+| Wants | One hope each from a closed list of ten, said in talk when nothing presses; met: a month's glad memory, a Chronicle line, the next a season on (#1899) | rules `folk/Wants`; Legends `folk/WantHooks`; Commons `world/TownHopes` (a hoped-for dish as an errand) | written 2026-12-13, not compiled |
 | Gatherings | Townsfolk couples never wed; no funerals or weddings to attend | | none |
 
 ## 2. The reference games, mapped

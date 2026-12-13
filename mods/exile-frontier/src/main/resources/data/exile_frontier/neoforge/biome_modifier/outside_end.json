@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_frontier:outer_end",
+  "features": "exile_frontier:outside_end",
+  "step": "top_layer_modification"
+}

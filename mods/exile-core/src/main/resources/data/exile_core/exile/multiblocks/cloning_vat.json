@@ -49,6 +49,10 @@
     "I": "air"
   },
   "form": {
+    "model": "exile_core:formed/cloning_vat",
+    "body": {"scale": 1.0105, "at": [7.75, -8, 8]},
+    "signature": {"part": "incubator", "model": "exile_core:formed/cloning_vat_incubator", "pivot": [8, -20, 8], "axis": "y", "motion": "slide", "swing": 14, "scale": 1},
+    "dress": [{"model": "exile_core:formed/cloning_vat_sample", "when": ["key:sample"], "lit": true}, {"model": "exile_core:formed/cloning_vat_clone", "level": "grown", "of": 12, "base": -30}],
     "keep": [
       "O",
       "D"

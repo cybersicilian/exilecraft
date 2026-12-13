@@ -1,0 +1,10 @@
+{
+  "__comment": "The formed fish weir's catch: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/rawhide_panel", "t0": "exile_core:formed/hearth/rawhide_panel"},
+  "elements": [
+    {"from": [5.1765, -1.8821, 14.3528], "to": [10.8235, -0.4704, 16.4704], "faces": {"north": {"uv": [4.0, 12.0, 12.0, 14.0], "texture": "#t0"}, "south": {"uv": [4.0, 12.0, 12.0, 14.0], "texture": "#t0"}, "west": {"uv": [4.0, 12.0, 7.0, 14.0], "texture": "#t0"}, "east": {"uv": [4.0, 12.0, 7.0, 14.0], "texture": "#t0"}, "down": {"uv": [4.0, 4.0, 12.0, 7.0], "texture": "#t0"}, "up": {"uv": [4.0, 4.0, 12.0, 7.0], "texture": "#t0"}}},
+    {"from": [5.8824, -1.8821, 17.1763], "to": [10.8235, 0.2355, 19.2939], "faces": {"north": {"uv": [5.0, 11.0, 12.0, 14.0], "texture": "#t0"}, "south": {"uv": [5.0, 11.0, 12.0, 14.0], "texture": "#t0"}, "west": {"uv": [8.0, 11.0, 11.0, 14.0], "texture": "#t0"}, "east": {"uv": [8.0, 11.0, 11.0, 14.0], "texture": "#t0"}, "down": {"uv": [5.0, 8.0, 12.0, 11.0], "texture": "#t0"}, "up": {"uv": [5.0, 8.0, 12.0, 11.0], "texture": "#t0"}}}
+  ]
+}

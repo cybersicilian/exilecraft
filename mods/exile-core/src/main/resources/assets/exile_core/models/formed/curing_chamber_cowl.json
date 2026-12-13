@@ -1,0 +1,11 @@
+{
+  "__comment": "The formed curing chamber's cowl, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/plank_deck", "t0": "exile_core:formed/hearth/plank_deck", "t1": "exile_core:formed/hearth/thatch"},
+  "elements": [
+    {"from": [3.0, 6.0, 7.0], "to": [13.0, 11.0, 9.0], "faces": {"north": {"uv": [3.0, 7.0, 13.0, 12.0], "texture": "#t0"}, "south": {"uv": [3.0, 7.0, 13.0, 12.0], "texture": "#t0"}, "west": {"uv": [7.0, 7.0, 9.0, 12.0], "texture": "#t0"}, "east": {"uv": [7.0, 7.0, 9.0, 12.0], "texture": "#t0"}, "down": {"uv": [3.0, 7.0, 13.0, 9.0], "texture": "#t0"}, "up": {"uv": [3.0, 7.0, 13.0, 9.0], "texture": "#t0"}}},
+    {"from": [7.0, 6.0, 3.0], "to": [9.0, 11.0, 13.0], "faces": {"north": {"uv": [7.0, 7.0, 9.0, 12.0], "texture": "#t0"}, "south": {"uv": [7.0, 7.0, 9.0, 12.0], "texture": "#t0"}, "west": {"uv": [3.0, 7.0, 13.0, 12.0], "texture": "#t0"}, "east": {"uv": [3.0, 7.0, 13.0, 12.0], "texture": "#t0"}, "down": {"uv": [7.0, 3.0, 9.0, 13.0], "texture": "#t0"}, "up": {"uv": [7.0, 3.0, 9.0, 13.0], "texture": "#t0"}}},
+    {"from": [4.0, 11.0, 4.0], "to": [12.0, 12.0, 12.0], "faces": {"north": {"uv": [4.0, 6.0, 12.0, 7.0], "texture": "#t1"}, "south": {"uv": [4.0, 6.0, 12.0, 7.0], "texture": "#t1"}, "west": {"uv": [4.0, 6.0, 12.0, 7.0], "texture": "#t1"}, "east": {"uv": [4.0, 6.0, 12.0, 7.0], "texture": "#t1"}, "down": {"uv": [4.0, 4.0, 12.0, 12.0], "texture": "#t1"}, "up": {"uv": [4.0, 4.0, 12.0, 12.0], "texture": "#t1"}}}
+  ]
+}

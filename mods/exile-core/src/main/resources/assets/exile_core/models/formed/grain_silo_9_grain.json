@@ -1,0 +1,15 @@
+{
+  "__comment": "The formed grain silo 9's grain: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/thatch", "t0": "exile_core:formed/hearth/thatch"},
+  "elements": [
+    {"from": [1.6667, -10.6667, 21.28], "to": [3.6667, -5.3333, 21.4933], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "down": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}},
+    {"from": [1.6667, -5.3333, 21.28], "to": [3.6667, 0.0, 21.4933], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [1.6667, 0.0, 21.28], "to": [3.6667, 5.3333, 21.4933], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [1.6667, 5.3333, 21.28], "to": [3.6667, 10.6667, 21.4933], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [1.6667, 10.6667, 21.28], "to": [3.6667, 16.0, 21.4933], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [1.6667, 16.0, 21.28], "to": [3.6667, 21.3333, 21.4933], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [1.6667, 21.3333, 21.28], "to": [3.6667, 26.6667, 21.4933], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "up": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}}
+  ]
+}

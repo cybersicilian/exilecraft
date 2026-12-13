@@ -827,6 +827,7 @@
   "death.attack.exile_frontier.tolling_ring_drop": "%1$s was under %2$s when it dropped",
   "death.attack.exile_frontier.tolling_ring_swoop": "%1$s was swept up by %2$s",
   "death.attack.exile_frontier.kaplan_felling_stroke": "%1$s was felled by %2$s's axe",
+  "death.exile_frontier.finisher.vohr_ym_terat": "%1$s took their curtain call with %2$s",
   "death.attack.exile_frontier.vohr_ym_terat_reap": "%1$s stood in the shadow when %2$s reaped",
   "death.attack.exile_frontier.vohr_ym_terat_great_reap": "%1$s held no light when %2$s reaped",
   "death.attack.exile_frontier.vohr_ym_terat_scythe": "%1$s was cut down by %2$s's scythe",
@@ -1051,6 +1052,10 @@
   "entity.exile_frontier.harrier_bomb": "Harrier Bomb",
   "item.exile_frontier.falconers_lure": "Falconer's Lure",
   "item.exile_frontier.falconers_lure.lore": "Brass and Resonance crystal pressed round a line. Swing it under open sky to call the Iron Harrier down. Used up.",
+  "item.exile_frontier.chiavellite_ingot": "Chiavellite Ingot",
+  "item.exile_frontier.hangar_key": "Hangar Key",
+  "block.exile_frontier.hangar_lock": "Hangar Lock",
+  "exile_frontier.hangar_lock.locked": "A cast lock on a hangar door. It wants a hangar key.",
   "item.exile_frontier.harrier_core": "Harrier Core",
   "item.exile_frontier.harrier_core.lore": "The Iron Harrier's core, still humming. It goes into the Stellar Cannon's frame.",
   "item.exile_frontier.iron_harrier_spawn_egg": "Iron Harrier Spawn Egg",
@@ -3552,5 +3557,13 @@
   "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither",
   "exile_frontier.adv.wither.smog_night": "Smog Night",
   "exile_frontier.adv.wither.smog_night.desc": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
-  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night"
+  "betteradvancements.criterion.exile_frontier:wither/smog_night.c0": "Survive Smog Night",
+  "block.exile_frontier.bone_stone": "Bone Stone",
+  "block.exile_frontier.bruised_stone": "Bruised Stone",
+  "block.exile_frontier.slick_stone": "Slick Stone",
+  "block.exile_frontier.cyan_vein": "Cyan Vein",
+  "block.exile_frontier.bone_bricks": "Bone Bricks",
+  "block.exile_frontier.repeat_tile": "Repeat Tile",
+  "block.exile_frontier.hanging_root": "Hanging Root",
+  "block.exile_frontier.eye_stone": "Eye Stone"
 }

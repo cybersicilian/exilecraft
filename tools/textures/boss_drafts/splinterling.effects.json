@@ -1,0 +1,13 @@
+{
+ "_doc": "What the splinterling's bite throws off, on the clip's clock (anim_fx.py bakes it into splinterling.animation.json; BossFx plays it). It rears, its back crystal catching the light, then snaps down: the chime and the slivers off its jaws are the clip's, since the server's bite is a plain mob hit with no sound of its own. Its step, hurt and death sounds are the server's. Seconds.",
+ "points": {
+ },
+ "clips": {
+  "bite": [
+   {"t": 0.05, "particle": "exile_frontier:splinter_matriarch/glint", "bone": "crystal", "count": 1, "spread": 0.05, "speed": 0.0, "note": "rears: the crystal catches the light"},
+   {"t": 0.27, "sound": "minecraft:block.amethyst_block.chime", "volume": 0.6, "pitch": 1.9, "note": "the snap"},
+   {"t": 0.27, "particle": "exile_frontier:splinter_matriarch/sliver", "bone": "head", "at": [0, 0, -2], "count": 3, "spread": 0.08, "speed": 0.06},
+   {"t": 0.3, "particle": "exile_frontier:splinter_matriarch/glitter", "bone": "head", "at": [0, 0, -2], "count": 2, "spread": 0.1, "speed": 0.02}
+  ]
+ }
+}

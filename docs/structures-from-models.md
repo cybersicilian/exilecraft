@@ -71,6 +71,9 @@ to `basilica.glb` to `basilica.nbt`, 84 x 99 x 106 blocks, 29,170 blocks (smooth
 light blue glass; 2,512 stairs and 4,349 slabs, mostly roofs and the dome); `basilica_blocks.jpg` is the block
 render. As a site it is converted without `--carve` (80 x 92 x 104 cropped, no air entries) and placed as
 `exile_wilderness:basilica_of_the_lens`; not yet furnished ([#2266](https://github.com/cybersicilian/exilecraft/issues/2266)).
+The carved conversion (84 x 99 x 106, with its air) is also Grand Aester's seat: a capital building kind with a
+`template` field is placed whole on the plot the city planner reserves for it
+([#3415](https://github.com/cybersicilian/exilecraft/issues/3415), [capitals.md](capitals.md)).
 
 ## Placing a template site
 

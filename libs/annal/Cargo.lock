@@ -241,6 +241,7 @@ version = "0.0.1"
 dependencies = [
  "annal-det",
  "annal-std-artifacts",
+ "annal-std-building",
  "annal-std-conflict",
  "annal-std-culture",
  "annal-std-deeds",
