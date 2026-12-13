@@ -15608,6 +15608,37 @@ never in a slice. None of them is in the issue's lines.
 - **Stand-ins:** the hearth is chiselled nether brick (magma when open), the shackle post an iron bar, the winch a
   grindstone.
 
+## The two wonders: follow-ons (#3460, 2026-12-13; agent defaults, Ian may overrule)
+
+Built in code, not compiled, not seen in a world.
+
+- **Olsyippius's gate toll is on the quick way up only.** A Legends toll post bars the sea gate's tunnel (the way
+  to the lift), at a fixed 50 in the thousand of the worth of the goods carried. The four ramps and the Spire's
+  stair stay free, so the toll never shuts the city. The rate is Ian's to move.
+- **A market and a tavern by narrower lanes,** not a bigger stack: the quarter's lanes go from 3 to 2 and the market
+  hall is 13 to 15 by 9 to 11. The planner then places the council hall, market hall, tavern and granary on all ten
+  seeds tried, with every street cell reached.
+- **Thanok's second ending is to sell the rising.** A player who has heard a collared hand's plea, has broken no
+  post and is no Runehand asks an overseer, who names the price; asked again while sneaking, within a minute, the
+  overseer pays 240 copper. Every gang is chained again, the rising is over for that world, the hearths are free to
+  the informer, and the collared hands will not speak to them. The price is Ian's to move.
+- **Standing, not a title.** There is no core faction `thanok`, and the overseers are Kaplan's men whom no player
+  joins, so no title is given. Freeing the mines gives Crown standing +10 and selling them -10: the Crown's law
+  forbids the collar, and the collared are its subjects. A title is ruled out until a faction exists to give one.
+- **Rumours:** the realm's townsfolk tell either ending (Chronicle kinds `realm.thanok_freed`, `realm.thanok_sold`).
+- **The overseers' shop is a factor's counter:** one factor in the Pithead's weigh house and one in the Gilded
+  Hall, selling raw iron, iron ingots and coal for coin at a quarter over the market's base worth, restocked each
+  day (`legends/thanok/wares.json`). It sells what the mines dig and buys nothing. A Runehand is turned away.
+- **Ruled out: the tunnel road.** The Pithead's rope lift and its never-shut stair are the way down; a second,
+  gated road from the surface would be a third way to one floor.
+- **Ruled out: the Director's crisis beat.** Thanok has no ledger house for the Director to press, and the choice
+  between freeing and selling is the crisis. The story engine is also on its way to Annal (#3182).
+- **Both wonders' structures skip the biome test and the dry-land rule.** Their one site is chosen by the site
+  search, so a cave biome from another mod, or the sea Olsyippius stands in, cannot refuse the start.
+- **Not built, and not ruled out:** the harbour council's seats, boats for hire and the designed templates
+  (#3480). The first two need Olsyippius to be a living Commons town, whose centre the `one_town` tag would put
+  on the Spire's top.
+
 ## Feats written ahead of their code (#2232, 2026-12-13; agent defaults, Ian may overrule)
 
 - **A feat whose verb is not in code is not offered.** The 314 feats written to bring the pool past twice level 999

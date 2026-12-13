@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.thanok;
 
 import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -27,6 +28,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
@@ -34,6 +36,11 @@ import net.minecraft.world.level.ServerLevelAccessor;
  * An overseer of Thanok (#2267): Kaplan's keeper of the collars. Keeps a post; tells a stranger the fee; goes for
  * anyone who strikes it, who has unchained a gang ({@link ThanokRising#wanted}), and for any gang that is up. When
  * the rising is won it breaks and leaves ({@link #rout}).
+ *
+ * <p>One who has heard the collared hands' plan is offered the hall's price for it, and asked again, leaning in,
+ * sells the rising ({@link ThanokRising#inform}, #3460). A <b>factor</b> ({@code exile_legends:factor}, the same
+ * keeper in a merchant's clothes) keeps the overseers' counter ({@link OverseerShop}): Thanok's ore, iron and coal for
+ * coin, a day's stock at a time. Neither deals with the collared people's kin.
  */
 public class OverseerEntity extends PathfinderMob implements Wearer {
     private static final int POST_RADIUS = 10;
@@ -42,6 +49,12 @@ public class OverseerEntity extends PathfinderMob implements Wearer {
 
     @Nullable private BlockPos post;
     private int leaving = -1;
+    /** Who was last told the hall's price for the rising, and until which tick it stands. Not kept across a save. */
+    @Nullable private UUID offeredTo;
+    private long offerUntil;
+    /** A factor's counter for {@link #waresDay}: restocked when the day turns. Not kept across a save. */
+    @Nullable private MerchantOffers wares;
+    private long waresDay = -1;
 
     public OverseerEntity(EntityType<? extends OverseerEntity> type, Level level) {
         super(type, level);
@@ -93,12 +106,53 @@ public class OverseerEntity extends PathfinderMob implements Wearer {
         if (--leaving <= 0) discard();
     }
 
-    /** Asked, an overseer names the terms. */
+    /** Whether this one keeps the overseers' counter. */
+    public boolean factor() {
+        return getType() == ThanokInit.FACTOR.get();
+    }
+
+    /** Whether the hall's price for the rising still stands for this character. */
+    boolean offered(UUID character, long now) {
+        return character.equals(offeredTo) && now <= offerUntil;
+    }
+
+    void offer(UUID character, long until) {
+        offeredTo = character;
+        offerUntil = until;
+    }
+
+    /** A factor's counter today; empty for an overseer who keeps none. */
+    MerchantOffers wares() {
+        long day = level().getDayTime() / 24000L;
+        if (wares == null || waresDay != day) {
+            wares = factor() ? ThanokWares.INSTANCE.counter() : new MerchantOffers();
+            waresDay = day;
+        }
+        return wares;
+    }
+
+    /**
+     * Asked, an overseer names the terms; a factor opens its counter; one who has heard the plan is named the hall's
+     * price for it. The collared people's kin get none of these.
+     */
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
         if (hand != InteractionHand.MAIN_HAND || routed() || getTarget() == sp) return InteractionResult.PASS;
-        Cue.say(this, Component.translatable(ThanokRising.runehand(sp) ? "exile_legends.thanok.overseer.runehand"
+        if (ThanokRising.runehand(sp)) {
+            Cue.say(this, Component.translatable("exile_legends.thanok.overseer.runehand"));
+            return InteractionResult.SUCCESS;
+        }
+        if (ThanokRising.mayInform(sp) && (!factor() || sp.isShiftKeyDown())) {
+            ThanokRising.inform(sp, this);
+            return InteractionResult.SUCCESS;
+        }
+        if (factor()) {
+            if (!OverseerShop.open(this, sp)) Cue.say(this, Component.translatable("exile_legends.thanok.factor.shut"));
+            return InteractionResult.SUCCESS;
+        }
+        boolean friend = ThanokState.get(sp.server).informer(Characters.id(sp));
+        Cue.say(this, Component.translatable(friend ? "exile_legends.thanok.overseer.friend"
                 : "exile_legends.thanok.overseer.terms"));
         return InteractionResult.SUCCESS;
     }
@@ -115,7 +169,7 @@ public class OverseerEntity extends PathfinderMob implements Wearer {
 
     @Override
     public String outfit() {
-        return "guard";
+        return factor() ? "merchant" : "guard";
     }
 
     @Override

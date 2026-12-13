@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.thanok;
 
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.factions.OrderLineAdapter;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -79,14 +80,29 @@ public class BondsmanEntity extends PathfinderMob implements Wearer {
         clearRestriction();
     }
 
+    /** The rising was sold (#3460): taken back and chained where it stood before. */
+    void chain() {
+        if (!risen) return;
+        risen = false;
+        setTarget(null);
+        if (post != null) restrictTo(post, CHAIN);
+    }
+
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ThanokState state = ThanokState.get(sp.server);
+        if (state.sold()) {
+            // Sold: there is no plan left to tell, and the one who sold it gets no word at all.
+            Cue.say(this, Component.translatable("exile_legends.thanok.bondsman."
+                    + (state.informer(Characters.id(sp)) ? "informer" : "sold")));
+            return InteractionResult.SUCCESS;
+        }
         String line = state.free() ? "free_after" : risen ? "risen"
                 : state.unchained() >= ThanokRising.GANGS_TO_RISE ? "enough" : "plea";
         Cue.say(this, Component.translatable("exile_legends.thanok.bondsman." + line));
+        if (!state.free()) ThanokRising.heard(sp);
         OrderLineAdapter.completeBeat(sp, ThanokRising.ORDER, "warrens", null);
         return InteractionResult.SUCCESS;
     }

@@ -13,7 +13,9 @@ Status: built in code 2026-12-13, not compiled and not seen in a world ([#2265](
 - **The crown** is in the Welkin: a second structure (`olsyippius_crown`) draws the same plan from the Welkin's floor (y 272) up, so a climber who passes the cloud at y 293 comes out on the step they were on.
 - **Lore:** the Founding Record on the crown's lectern, the toll ledger in the customs house.
 - **Not as this page's tiers table says:** heights are compressed (harbour 68, city 96 to 104, spire 104 to 301, crown 301), there is one city terrace, not a Lower and an Upper Town, and the lifts stop under the cloud.
-- **Owed:** the gate toll and the harbour council's seats (the free port's play), boats for hire, the designed templates and art, a market and tavern (the planner finds no plot for them at this size).
+- **The gate toll** ([#3460](https://github.com/cybersicilian/exilecraft/issues/3460)): a Legends toll post bars the sea gate's tunnel, at a fixed 50 in the thousand of the worth of the goods carried. The ramps and the Spire's stair are free: the toll is on the quick way up.
+- **Market and tavern:** with lanes of 2 and a smaller market hall the planner places the council hall, market hall, tavern and granary on every seed tried (`QuartersPlanTest`).
+- **Owed:** the harbour council's seats and boats for hire, which both need Olsyippius to be a living Commons town ([#3480](https://github.com/cybersicilian/exilecraft/issues/3480)); the designed templates and art.
 
 ![concept](../../tools/structures/models/olsyippius/concept.jpg)
 

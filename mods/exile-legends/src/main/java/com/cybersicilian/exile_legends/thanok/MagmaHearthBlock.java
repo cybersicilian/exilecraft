@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.thanok;
 
 import com.cybersicilian.exile.rules.HeatLevel;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.heat.Heat;
@@ -26,8 +27,9 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * A forge-hall's hearth over Thanok's magma (#2267): the hottest fire an Act 4 smith can reach
  * ({@link HeatLevel#BLAZING} while its damper is open, {@code lit}). The overseers keep the dampers: use the hearth
- * and the fee comes out of your purse and it burns for a day; a collared people's kin is turned away. Once Thanok is
- * free ({@link ThanokState#free}) it opens to anyone for nothing and is not shut again.
+ * and the fee comes out of your purse and it burns for a day; a collared people's kin is turned away, and the one
+ * who sold the rising pays nothing. Once Thanok is free ({@link ThanokState#free}) it opens to anyone for nothing
+ * and is not shut again.
  */
 public class MagmaHearthBlock extends Block implements Heat.Source {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -72,7 +74,9 @@ public class MagmaHearthBlock extends Block implements Heat.Source {
                 if (keeper != null) Cue.say(keeper, Component.translatable("exile_legends.thanok.overseer.runehand"));
                 return false;
             }
-            if (!Purse.pay(player, FEE)) {
+            // The one who sold the rising smiths for nothing: the hall remembers its friends (#3460).
+            boolean friend = ThanokState.get(level.getServer()).informer(Characters.id(player));
+            if (!friend && !Purse.pay(player, FEE)) {
                 Cue.no(player, pos, Why.MISSING);
                 if (keeper != null) Cue.say(keeper, Component.translatable("exile_legends.thanok.overseer.fee"));
                 return false;
