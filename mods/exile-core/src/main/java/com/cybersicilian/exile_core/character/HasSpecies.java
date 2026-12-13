@@ -9,4 +9,12 @@ package com.cybersicilian.exile_core.character;
 public interface HasSpecies {
     /** A species id from {@code exile/characters/species.json}; "human" when they have none of their own. */
     String species();
+
+    /**
+     * Whether what names them uses their species' name. False for one drawn as a species but named as its own kind
+     * (the Vigil's dead, #1961): the Systema then names their entity type.
+     */
+    default boolean namedBySpecies() {
+        return true;
+    }
 }

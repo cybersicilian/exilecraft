@@ -175,7 +175,7 @@ public final class TaxonTooltips {
      * player by their character), else their entity type's; {@code null} when the Systema has none.
      */
     public static @Nullable String taxon(Entity entity) {
-        String species = entity instanceof HasSpecies h ? h.species()
+        String species = entity instanceof HasSpecies h ? (h.namedBySpecies() ? h.species() : null)
                 : entity instanceof Player p && p.hasData(Characters.DATA) ? p.getData(Characters.DATA).species() : null;
         String named = species == null ? null : peoples.get(species);
         return named != null ? named : taxon(entity.getType());

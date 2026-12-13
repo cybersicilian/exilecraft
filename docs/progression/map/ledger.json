@@ -2635,6 +2635,8 @@
 ["bosses","mob:exile_frontier:concord_engine","The Concord Engine","boss",9,"the Muster Yard, once all three Act 9 engines have fallen in the world","hook","","","",""],
 ["bosses","mob:exile_frontier:kaplan","Kaplan, Lieutenant of Einhar","boss",10,"Kaplan's Keep in the Hearth at the Core's centre","hook","","","",""],
 ["bosses","mob:exile_frontier:collier","Collier","mob",10,"Kaplan's Keep in the Hearth: two at each of the Bailey's four charcoal clamps, back from the sheds while nobody is near (KeepGarrison)","keep","","","",""],
+["bosses","mob:exile_frontier:acolyte","Acolyte of Maserrinth","mob",10,"The Vigil round the Stellar Cannon: twenty-four on the terraces' promenades, each place filled again while nobody is near, until the Cannon fires (VigilDead)","keep","","","",""],
+["bosses","mob:exile_frontier:revenant","Revenant","mob",10,"The Stellar Cannon's crown: one at each of the four chargers, until the Cannon fires (VigilDead)","keep","","","",""],
 ["bosses","mob:exile_frontier:echo_fall","The Remembered Fall","boss",10,"a Starwatch chart (the Astronomer's, after the Hollow Star) used in its well in the Dark Realm","hook","","","",""],
 ["bosses","mob:exile_frontier:echo_chord","The Broken Chord","boss",10,"a Starwatch chart (the Astronomer's, after the Hollow Star) used in its well in the Dark Realm","hook","","","",""],
 ["bosses","mob:exile_frontier:echo_voice","The First Voice","boss",10,"a Starwatch chart (the Astronomer's, after the Hollow Star) used in its well in the Dark Realm","hook","","","",""],
