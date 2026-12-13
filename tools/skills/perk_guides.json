@@ -344,8 +344,8 @@
   "how": "Set a hostile camp alight; its fighters flee and its banner drops."
  },
  "arson.fuse_trail": {
-  "needs": "ethanol",
-  "how": "Pour ethanol in a line, then light one end."
+  "needs": "a bucket of ethanol",
+  "how": "Sneak and use a bucket of ethanol on the ground: it pours a line of up to 16 blocks ahead of you. Light one end."
  },
  "arson.not_me": {
   "needs": "",
@@ -513,7 +513,15 @@
  },
  "burglary.soft_landing": {
   "needs": "",
-  "how": "Works by itself: a drop of four blocks makes no noise and does no harm."
+  "how": "Works by itself: a drop of four blocks makes no noise and does no harm.",
+  "effects": [
+   {
+    "kind": "attribute",
+    "attribute": "minecraft:generic.safe_fall_distance",
+    "op": "add",
+    "value": 1.0
+   }
+  ]
  },
  "burglary.swap": {
   "needs": "a worthless copy",
@@ -1572,7 +1580,19 @@
  },
  "firemaking.fire_walk": {
   "needs": "",
-  "how": "Works by itself: you cross fire and campfires without burning."
+  "how": "Works by itself: you cross fire and campfires without burning.",
+  "effects": [
+   {
+    "kind": "harm",
+    "damage": "minecraft:in_fire",
+    "value": 1.0
+   },
+   {
+    "kind": "harm",
+    "damage": "minecraft:campfire",
+    "value": 1.0
+   }
+  ]
  },
  "firemaking.firebreak": {
   "needs": "",

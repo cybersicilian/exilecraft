@@ -7,6 +7,8 @@ and the flat bonuses at 99. A "- **Character level:** no" bullet makes a bonus s
 of level 999; skills-niche-11.md). The skill id is the name in snake case. Stat ids are <skill>.<first words of the bonus>,
 unless STATS names them; a "−N%" bonus is written as "less ..." with a positive figure, as the core files do.
 "Trained by" in the docs is a design note; what the Ledger prints comes from player_text.json (player_text.py).
+A file's "ponder" block (the scene of a skill no station trains, read by tools/diegetics/gen_skill_ponder.py, #3238)
+is written by hand in the skill file itself and is kept as it stands.
 
     python3 tools/skills/gen_skills_niche.py            # writes
     python3 tools/skills/gen_skills_niche.py --check    # fails if the files would change
@@ -135,6 +137,15 @@ def build():
     return files
 
 
+def with_ponder(path, d):
+    """The table with the hand-written "ponder" block its file already holds, last as it is kept there."""
+    if path.exists():
+        ponder = json.loads(path.read_text(encoding="utf-8")).get("ponder")
+        if ponder is not None:
+            return {**d, "ponder": ponder}
+    return d
+
+
 def main():
     check = "--check" in sys.argv
     core = {p.stem for p in OUT.glob("*.json")
@@ -143,7 +154,7 @@ def main():
     clash = core & set(files)
     if clash:
         raise SystemExit(f"niche ids clash with core skills: {sorted(clash)}")
-    writes = {OUT / f"{s}.json": dump(relevel(d)) for s, d in files.items()}
+    writes = {OUT / f"{s}.json": dump(with_ponder(OUT / f"{s}.json", relevel(d))) for s, d in files.items()}
     stale = [p for p, t in writes.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
     if check:
         if stale:
