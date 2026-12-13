@@ -15660,3 +15660,14 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
 - **No boss share row**: it has no core (the plan's default), and a share row names a core.
 - **Stand-ins:** the charge's faces, the crown's and the lens's sprites, ten sounds; Drawsteel's tool parts tint
   the grey metal sprite until `gen_material_parts.py` is run against a Tinkers jar.
+
+## The Mossback's clips: what the curl hides, and its walk (#3096, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Curled, its legs, drill mount, scoop, uropods and heart are drawn in, not folded.** The ring of plates has no room
+  for them, so they shrink to nothing over the first half of the curl (`mossback_engine_clips.folded`), the bellies and
+  bands thin, and the whistle stacks squash down rather than sink through the tail. Nothing is hidden while it stands.
+- **It patters.** The walk is five quick leg cycles a second with a short reach (`STEP`, `REACH`): a wider swing puts
+  each thigh through the cog beside it. The audit still reads the walk as skating, because a foot is planted for less
+  than the three frames it measures over; the feet as posed cover 38 px/s against the body's 40.6.
+- **The tail's brass is shell, not a limb** (`boss_checks.NOT_LIMBS`), as the earlier call on its tail said.
+- **Head and tail meet as a joint** when it curls (`geo_unclip.CLOSES`), so their touch is not a collision.
