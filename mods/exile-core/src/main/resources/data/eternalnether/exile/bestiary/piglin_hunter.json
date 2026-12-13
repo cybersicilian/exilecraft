@@ -2,6 +2,10 @@
   "entity": "eternalnether:piglin_hunter",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "level": 340,
   "habitat": [
     "eternalnether:piglin_manor",

@@ -2,6 +2,10 @@
   "entity": "minetorio:small_worm",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    9
+  ],
   "level": 360,
   "habitat": [
     "minecraft:overworld",

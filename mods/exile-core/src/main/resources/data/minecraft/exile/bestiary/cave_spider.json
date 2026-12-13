@@ -2,6 +2,10 @@
   "entity": "minecraft:cave_spider",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "habitat": [
     "#minecraft:mineshaft"
   ],

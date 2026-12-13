@@ -2,6 +2,10 @@
   "entity": "minecraft:piglin",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "minecraft:crimson_forest",
     "minecraft:nether_wastes",

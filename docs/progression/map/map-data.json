@@ -31577,6 +31577,20 @@
       ],
       "status": "built",
       "notes": "Moved from Fight 6 by #2482's gear cap: a sense, not a blow or a guard. Kept on Ian's 2026-12-12 note."
+     },
+     {
+      "verb": "Hear what has heard you: sneak still for a second in Warden carapace and every mob hunting you within 16 blocks glows through the walls (Listening).",
+      "materials": [
+       "warden carapace"
+      ],
+      "gate": "the Warden's carapace; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "minecraft:bosses"
+      ],
+      "status": "built",
+      "issue": "#3455",
+      "notes": "A sense, not a blow or a guard, so it sits beside sculk bone's Echolocation here and not on Fight 6 (#2482). Written, not compiled (#3455)."
      }
     ]
    },
@@ -31789,7 +31803,25 @@
     "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight); Smithing 46",
     "status": "built",
     "issue": "#934",
-    "also": null
+    "also": [
+     {
+      "verb": "Take the boss's lesson into the forge: Tithebone maille and plating deny a heal to whatever strikes you for three seconds (Denying), and a Drawsteel head counts half again toward breaking a limb, a plate or a coupling (Disjoint).",
+      "materials": [
+       "tithebone",
+       "drawsteel"
+      ],
+      "gate": "the Wither's ribs (Tithebone); the Hundredcar's couplings, forged at a seething blaze on the steel anvil (Drawsteel)",
+      "by": [
+       "exile_tinkers:modifiers",
+       "exile_frontier:bosses",
+       "tconstruct:tools",
+       "tconstruct:armor"
+      ],
+      "status": "built",
+      "issue": "#3455",
+      "notes": "Written, not compiled (#3455, #3078). Tithebone is the worn half of Gravewax's Hush, so it makes no head or binding; Drawsteel is a head only."
+     }
+    ]
    },
    "8": {
     "verb": "Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights.",
@@ -32392,7 +32424,22 @@
     "gate": "The Ender Dragon (Act 8): End stone; Engineering 55",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Beat your wings: a piece lined with Dragon membrane lets you jump once in a glide to climb six blocks, regained on landing (Wingbeat); two membranes also strap the Seal Harness.",
+      "materials": [
+       "dragon membrane"
+      ],
+      "gate": "the Ender Dragon's wings; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "minecraft:bosses"
+      ],
+      "status": "built",
+      "issue": "#3455",
+      "notes": "A way to move, not a blow or a guard, so it is placed here and not on Fight 8 (#2482). Written, not compiled (#3455)."
+     }
+    ]
    },
    "9": {
     "verb": "Leave the world: a crewed rocket with a titanium-alloy hull and blast-proof obsidian nozzles flies to orbit and lands on the Moon.",
@@ -33444,11 +33491,11 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26814,
+   "rows": 26829,
    "byChange": {
-    "keep": 13692,
+    "keep": 13697,
     "loot": 534,
-    "cut": 5587,
+    "cut": 5597,
     "hide": 2648,
     "merge": 1235,
     "retag": 52,
@@ -33460,7 +33507,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2774,
+     "keep": 2772,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33525,7 +33572,7 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5524
+     "cut": 5534
     },
     "0": {
      "hide": 1162,
@@ -33591,7 +33638,7 @@
      "cut": 5
     },
     "10": {
-     "keep": 139,
+     "keep": 146,
      "hook": 18,
      "recipe": 26,
      "hide": 21,
@@ -33658,7 +33705,7 @@
      "2": 88,
      "7": 35,
      "9": 48,
-     "10": 52
+     "10": 59
     },
     "botania": {
      "3": 83,
@@ -33688,7 +33735,7 @@
     },
     "create-core": {
      "0": 164,
-     "1": 322,
+     "1": 320,
      "4": 108,
      "2": 105,
      "5": 32,

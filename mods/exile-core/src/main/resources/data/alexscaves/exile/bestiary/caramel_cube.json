@@ -2,6 +2,10 @@
   "entity": "alexscaves:caramel_cube",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    9
+  ],
   "habitat": [
     "alexscaves:candy_cavity"
   ],

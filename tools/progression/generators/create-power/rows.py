@@ -148,7 +148,7 @@ r(DG, f"{DG}:lighter*", "Lighter", "item", "-", "Cut: a second fire starter", ""
 r(DG, f"{DG}:hammer", "Hammer", "item", "-", "Cut: hand sheets are the forge's hand tier", "", "", "", "cut", "datapack", "exile:forge (hand tier), create:mechanical_press")
 r(DG, f"{DG}:wire_cutters*", "Wire Cutters", "item", "-", "Cut: wires are rolled", "", "", "", "cut", "datapack", "createaddition:rolling_mill")
 r(DG, f"{DG}:mold*", "Molds", "item", "-", "Cut: compression molding repeats vanilla and Create recipes", "", "", "", "cut", "datapack", "create:mechanical_press")
-r(DG, f"{DG}:sheet_metal_panel", "Sheet Metal Panel", "block", 1, "Four iron plates (molding cut)", WB, "construction", 5, "recipe", "datapack", "", "New crafting recipe in place of compression molding")
+r(DG, f"{DG}:sheet_metal_panel", "Sheet Metal Panel", "block", 1, "Two iron plates riveted with two iron nuggets (molding cut)", WB, "construction", 5, "recipe", "datapack", "", "New crafting recipe in place of compression molding")
 r(DG, f"{DG}:wood_chip", "Wood Chip", "item", 1, "Crushed wooden things", "create:crushing_wheel", "logging", 5, "keep", "none", "", "c:dusts/wood: sawdust. Fuel table: 0.2 MJ")
 r(DG, f"{DG}:chip_wood_*", "Chip wood block, slab, stairs, beam", "block", 1, "Wood chips", WB, "construction", 5, "keep", "none", "", "Particleboard decor; in minecraft:planks (decor family: Every Compat completes the set if wanted)")
 r(DG, f"{DG}:andesite_girder*", "Andesite Girder, encased shaft, strut", "block", 0, "Andesite alloy", WB, "construction", 1, "keep", "none", "", "Logical completion of Create's metal girder in andesite")

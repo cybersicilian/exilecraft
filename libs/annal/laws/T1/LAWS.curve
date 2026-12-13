@@ -23,6 +23,8 @@ import ./model.curve as M
 #     over the compacted log equals the fold over the original for every row not culled.                    [conformed: same tests]
 # K14 A sweep removes only files nothing refers to.                                                           [conformed: a_sweep_removes_only_what_nothing_needs]
 # K15 Every buffer has a declared limit; a write past one is refused and changes nothing.                     [conformed: annal-store limits tests; guarded: annal-audit]
+# K16 Derived files never change an answer: rows read through a segment's marks equal the rows read whole, and
+#     marks that are missing, stale or damaged are ignored (draft, 2026-12-13, #3169).                        [conformed: rows_through_marks_are_the_rows_read_whole, marks_that_will_not_do_are_ignored]
 
 law fold_snoc:
   for xs: List<Nat>

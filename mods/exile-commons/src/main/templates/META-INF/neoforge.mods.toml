@@ -32,3 +32,11 @@ The four coins, and chunk keeping paid for by the economy.
     versionRange="[0.1.0,)"
     ordering="AFTER"
     side="BOTH"
+
+# After Vampirism, so its vampires and hunters are drawn as folk in place of its own renderers (#3059).
+[[dependencies.${mod_id}]]
+    modId="vampirism"
+    type="optional"
+    versionRange="[1.10,)"
+    ordering="AFTER"
+    side="BOTH"

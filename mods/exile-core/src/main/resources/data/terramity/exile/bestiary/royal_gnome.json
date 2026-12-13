@@ -2,6 +2,10 @@
   "entity": "terramity:royal_gnome",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    3
+  ],
   "level": 260,
   "habitat": [
     "terramity:court_of_gnomes"

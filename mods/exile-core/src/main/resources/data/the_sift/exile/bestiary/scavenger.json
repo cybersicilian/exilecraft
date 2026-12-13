@@ -2,6 +2,10 @@
   "entity": "the_sift:scavenger",
   "kind": "monster",
   "act": 6,
+  "acts": [
+    6,
+    6
+  ],
   "level": 500,
   "habitat": [
     "the_sift:corrupted_sift",

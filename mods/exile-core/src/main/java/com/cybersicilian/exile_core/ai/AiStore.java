@@ -13,8 +13,9 @@ import net.minecraft.world.level.saveddata.SavedData;
 /**
  * The writer's answer store in the world save (docs/exile-ai.md rule 5, #1656): {@code data/exile_core_ai.dat} of the
  * overworld holds the text kept for each request hash and how many writer calls the world has spent. A request whose
- * hash is here is never asked again, so a world reads the same on every load. Written from the writer's threads, so
- * the map is concurrent and the save reads a snapshot.
+ * hash is here is never asked again, so a world reads the same on every load. It also keeps the world's bible (#3464),
+ * the writer's cached prefix, kept once and never replaced, so it is the same bytes for the world's whole life. Written
+ * from the writer's threads, so the map is concurrent and the save reads a snapshot.
  */
 public final class AiStore extends SavedData implements Answers {
     private static final String NAME = "exile_core_ai";
@@ -22,6 +23,7 @@ public final class AiStore extends SavedData implements Answers {
 
     private final Map<String, String> kept = new ConcurrentHashMap<>();
     private volatile int calls;
+    private volatile String bible = "";
     private volatile IntSupplier live;
 
     public static AiStore get(MinecraftServer server) {
@@ -49,6 +51,19 @@ public final class AiStore extends SavedData implements Answers {
         live = usedInWorld;
     }
 
+    /** The world's bible, empty until one is kept. */
+    public String bible() {
+        return bible;
+    }
+
+    /** Keeps the world's bible if it has none yet; a kept bible is never replaced. True when this one was kept. */
+    public synchronized boolean keepBible(String text) {
+        if (!bible.isEmpty() || text == null || text.isBlank()) return false;
+        bible = text;
+        setDirty();
+        return true;
+    }
+
     /** How many answers are kept. */
     public int size() {
         return kept.size();
@@ -57,6 +72,7 @@ public final class AiStore extends SavedData implements Answers {
     private static AiStore load(CompoundTag tag, HolderLookup.Provider registries) {
         AiStore store = new AiStore();
         store.calls = tag.getInt("calls");
+        store.bible = tag.getString("bible");
         CompoundTag answers = tag.getCompound("answers");
         for (String hash : answers.getAllKeys()) store.kept.put(hash, answers.getString(hash));
         return store;
@@ -67,6 +83,7 @@ public final class AiStore extends SavedData implements Answers {
         IntSupplier now = live;
         if (now != null) calls = Math.max(calls, now.getAsInt());
         tag.putInt("calls", calls);
+        if (!bible.isEmpty()) tag.putString("bible", bible);
         CompoundTag answers = new CompoundTag();
         kept.forEach(answers::putString);
         tag.put("answers", answers);

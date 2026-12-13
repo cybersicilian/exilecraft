@@ -31,20 +31,23 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  *
  * <p>The structural block/door/room survey is cached per town against {@link ChunkStamps} (#3419): while no chunk in
  * the town box has changed and the town's radius is unchanged, {@link #refresh} skips the block/flood-fill scan and
- * runs only the cheap housing and workroom assignment.
+ * runs only the cheap housing and workroom assignment. A clean survey is still redone every {@link #SURVEY_MAX_TICKS},
+ * for what its room types take from no block (animals in a stable, the season's cold in a cellar).
  */
 public final class TownRooms {
     private TownRooms() {}
 
     /** How often the ledger is rebuilt, in ticks ({@code DailyTick}). */
     public static final int EVERY_TICKS = 1200;
+    /** The longest a clean survey stands, in ticks: one in five rebuilds looks again (#3419). */
+    static final int SURVEY_MAX_TICKS = 5 * EVERY_TICKS;
 
     private record SurveyCache(ResourceKey<Level> dimension, int radius, int minCx, int minCz, int maxCx, int maxCz,
-                               long stamp, Set<String> features, @javax.annotation.Nullable BlockPos petBed,
+                               long stamp, long at, Set<String> features, @javax.annotation.Nullable BlockPos petBed,
                                Map<RoomType, Integer> counts, List<SettlementData.Town.PlacedRoom> placed,
                                @javax.annotation.Nullable BlockPos tavern, List<Bedroom> bedrooms) {
         boolean valid(ServerLevel level, int townRadius, int minCx, int minCz, int maxCx, int maxCz) {
-            return dimension == level.dimension() && radius == townRadius
+            return dimension == level.dimension() && radius == townRadius && level.getGameTime() - at < SURVEY_MAX_TICKS
                     && this.minCx == minCx && this.minCz == minCz && this.maxCx == maxCx && this.maxCz == maxCz
                     && ChunkStamps.unchangedBox(level, minCx, minCz, maxCx, maxCz, stamp);
         }
@@ -176,7 +179,7 @@ public final class TownRooms {
             }
             lastScanNanos = System.nanoTime() - t0;
             SURVEY_CACHE.put(cacheKey, new SurveyCache(level.dimension(), townRadius, minCx, minCz, maxCx, maxCz,
-                    stamp, Set.copyOf(features), petBed, Map.copyOf(counts), List.copyOf(placed), tavern, List.copyOf(bedrooms)));
+                    stamp, level.getGameTime(), Set.copyOf(features), petBed, Map.copyOf(counts), List.copyOf(placed), tavern, List.copyOf(bedrooms)));
         }
         TownFeatures.report(town.settlement.features, features);
         town.petBed = petBed;

@@ -86,8 +86,10 @@ public final class RealmLore {
         Peoples names = PeopleNames.peoples();
         Fleshing.Namer namer = (people, sex, s) -> names.person(naming.getOrDefault(people.v(), people.v()), sex, new SplittableRandom(s));
         Picks picks = Picks.judged(ExileServices.judge(), Picks.seeded(seed), JEV_CALLS, WAIT);
+        Optional<java.util.function.Consumer<String>> bible = com.cybersicilian.exile_core.ai.AiSetup.bibleKeeper(server);
         CompletableFuture.supplyAsync(() -> {
             com.cybersicilian.exile_legends.delve.DelvePlans.keep(server, w, n, survey, spec, ages);   // every delve, kept with the world (#2344)
+            bible.ifPresent(k -> RealmBible.keep(k, w, n, spec, ages));   // the writer's cached prefix, before it writes (#3464)
             // The writer's sentence for each story the Chronicle tells (#1656); off, it is Writer.NONE in effect.
             Fleshing.Writer writer = com.cybersicilian.exile.rules.ai.WrittenFacts.writer(
                     (sheet, brief, template) -> ExileServices.ai().write(sheet, brief, template),

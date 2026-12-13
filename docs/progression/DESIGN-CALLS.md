@@ -7433,6 +7433,31 @@ falls to applied) and finds the clashes. By default:
    logs are the grapevine stem), Farm & Charm's cooked beef from minced beef (it cooks to the patty), vanilla's red
    dye from a rose bush (it gives Candlelight's roses). Replacements are `exile_core:dedupe/<ns>/<path>` recipes,
    the originals in `duplicates.json`'s `remove`.
+7. **#2231, second pass (2026-12-13): the last 42 settled, `known_conflicts` empty.** Rule of thumb: the recipe a
+   family shares keeps its shape (Create Deco's 2×2 sheet metals, Macaw's shutters from three trapdoors, Let's Do's
+   slab-top cabinets, Meadow's slab tables, our olla's seven terracotta), and the odd one out moves. Reshaped: the
+   Oritech tech door takes a motor and the TFMG heavy plated door steel plates (six steel ingots stay the Alloyed
+   door); Alpine Whispers' cabinet a planks top; the polished sourcestone button a smooth sourcestone slab; Macaw's
+   large pumpkin carved pumpkins; the light blue butterfly origami and the furniture blueprints two paper (blueprints
+   with blue dye; paper and light blue dye stay Create's schematic); Macaw's bell wall deco a gold nugget; CBC's big
+   cartridge sheet three brass sheets in a row; Create Deco's industrial iron door a rivet (nugget) and its bars
+   overlay two columns of sheets (our cast iron door and trapdoor keep theirs); Display Delight's food plate a slab
+   on a stick; Dusty's corrugated button one sheet and its corrugated sheet three plates in a ridge; Candlelight's
+   note paper two paper and its table sign a stick spine; Kaleidoscope's recipe card two paper and an ink sac;
+   FramedBlocks' sliced sloped pieces the slab or panel *over* the half slope (its framing saw is cut, so both
+   shapes need the grid); Let's Do's wooden planter a deeper box (the flower box is worldgen's); Create Connected's
+   crank wheels add andesite alloy (G&N's cog cranks keep hand crank and cog); G&N's tiny cogwheel a wooden button;
+   Goety's snowy dirt a snow layer on dirt; Handcrafted's thick pot a full ring; Hearth & Timber's pine railing
+   pine planks; Create Deco's mossy red bricks moss carpet; Blooming Nature's sand two sand; the sidewalk smooth
+   stone around an iron nugget; Macaw's bamboo shutter bamboo trapdoors; Macaw's laying hay bale two hay bales;
+   the ancient dripstone block pointed dripstone; Vinery's cherry shelf slabs above and below; the diesel sheet
+   metal panel two plates riveted with nuggets; the incendiary tip a fire charge (gunpowder stays the Desperado).
+   Cut: Create Deco's furnace-cracked red bricks (its blast furnace recipe stays; the furnace cracks Immersive
+   Weathering's), its mossy red bricks from vine, and our Quark vertical oak planks override (Chipped's carpenter's
+   table makes them, as every other wood). Recipes a generator writes are replaced through `dedupe/` too, so a
+   regen cannot bring the clash back; the Ars Additions generator no longer keeps the button it replaced.
+   Two pairs do one job and are worth a merge later: Create Connected's crank wheels and G&N's cog cranks, and
+   Create Deco's mossy/cracked red bricks and Immersive Weathering's.
 
 ## MineTorio's map screen folds into the atlas (2026-12-04)
 
@@ -16061,3 +16086,85 @@ blow, one breakable part that takes the verb away). Not compiled, not seen in pl
   cuts into a hill or a building. Authored templates per shell and culture are art, #3484; where one exists it should
   replace the code-built shell.
 
+
+- **The Claude adapter is `ai/ClaudeWriter`, on `anthropic-java` 3.21.0, jar-in-jar in Exile Core** (2026-12-13).
+  The check against the pack's jars (`pack-run/server`): no pack jar carries OkHttp, Okio or Jackson; Kotlin for Forge
+  brings kotlin-stdlib and kotlin-reflect 2.4.21, above the SDK's 1.9.0 floor, and JarJar loads the highest version
+  asked for; slf4j-api 2.0.9 and error_prone_annotations 2.18.0 are already NeoForge server libraries, so the jar
+  leaves them out (and two jars with no classes). **Cost to flag: the SDK and its libraries add about 60 MB to
+  `exile_core.jar`** (anthropic-java-core alone is 54 MB), on clients too, though only the server calls it. If that
+  is too much, the way out is a server-only companion jar; that is Ian's call.
+- **Settled: the SDK is host-only, in Exile Writer** (Ian, 2026-12-13, #3465: "Server-only companion jar").
+  `ClaudeWriter` and the SDK moved to `mods/exile-writer` (`exile_writer.jar`); Exile Core carries neither and has no
+  writer until Exile Writer installs one as it loads (`AiSetup.installWriter`). `pack-artifacts.py` marks it
+  `HOST_ONLY`: export.sh puts it in the .mrpack's `server-overrides/mods`, install-instance.sh adds it only with
+  `EXILE_HOST=1` (the e4mc host) and removes it otherwise, and boot tests and `play-server.sh` stage it with the rest.
+  It registers nothing and opens no channel, so players without it join a host with it.
+- **The request:** the house rules (`WriterPrompt.RULES`, written to what `FactCheck` enforces) as a cached system
+  prefix, the sheet and brief as the user turn, the answer to a schema derived from a `Reply(text, claims)` record
+  (`output_config.format`). Adaptive thinking (always on for Claude Opus 5.5), `writer_effort = "high"` in `[ai]`,
+  16,000 max tokens, two SDK retries, the `timeout_ms` per request. A refusal, a cut-off answer or one that won't
+  parse is an empty answer, so the template stands; no refusal fallback to another model, since the template is the
+  fallback and a second model would write the world in two hands.
+- **Two parts of the design wait for a caller**, each with its issue: the **world bible** (peoples, realms, saga)
+  after the house rules in the cached prefix (the rules alone are under the size the API caches, so nothing is
+  cached until the bible is there), and the **Batch API** for non-urgent catch-up (every caller today waits for one
+  piece at a time, so there is nothing to batch until a caller hands over many sheets at once).
+- Compiled only by `javac` against the SDK jars (`ClaudeWriter` and the `ai` contract) and run against a local stub
+  of the Messages API (the request carries the schema, effort and cache control; the reply parses into a `Piece`).
+  All of libs/exile-rules compiles under plain `javac`, and the `ai` package's 20 JUnit tests (`ScribeTest`,
+  `JevClaimsTest`, `WrittenFactsTest`, `WriterPromptTest`) pass on the console launcher. No Gradle build of Exile Core.
+- **A questline's hook is the writer's; its stage lines are not** (#3466). The hook is how townsfolk tell of the
+  wrong (talk's rumour, the board's card, a site's reading), so it is written prose once the check passes. An
+  objective's line is what the player must do and where, so it stays the template's plain words, which name the
+  target and the place exactly. The hook's sheet is its rendered template (the patron and court filled in), the cast
+  by the ledger's names, the wrong that started it with its date, and the telling's mood as the voice; no teller, so
+  the plain chronicle tells it. The kept text is stored with the questline beside the template it came from, so a
+  recast or renamed hook (or, on a single-player world, another client language) tells its template until it is
+  written anew. The asking runs after each season's pass and once a minute for what is left, the home region's first
+  (patron's court nearest spawn), one call at a time, so the day's budget goes to the hooks a new player meets first.
+
+## Mob spans come from the places a mob lives; every monster has a role (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+`tools/progression/mob_spans.py` gives every monster page its `"acts": [first, last]`, so the census counts a mob in
+each act it is met (balance.md § Mobs: "a mob is not one tier", levels from the place, #2474).
+
+- **First is the page's act; places only carry a mob further.** Many pages name a wide habitat (the whole overworld)
+  for a mob that really comes with an event, a structure or a pollution level (MineTorio's biters, Ice and Fire's
+  Dread, Enderzoology), so a page's act stays the call it is. 75 monsters live in Wake places but are labelled a later
+  act; none was moved.
+- **Last is as far as the habitat reaches.** An overworld biome (or tag of them), the overworld itself and the Welkin
+  run to the Outlands' last act, 9: a ring allows its own biomes and every inner ring's, and the Outlands meet the
+  world border, so nothing overworld reaches Act 10. A structure reaches as far as the biomes its worldgen JSON names
+  (its place is only a floor); one with no readable biomes counts as overworld unless its namespace lies in another
+  dimension. A dimension, and the biomes and structures of a dimension mod, hold that dimension's act alone
+  (places.json). A place no band names (the Reaches before #2378, and mods added since the content index was last
+  built: The Sift, Vampirism, Werewolves, Terramity) carries a mob no further than its page's act.
+- **Our own forms keep their designed span.** An `exile_*` page that already carries `"acts"` is left as it is.
+- **Result:** Acts 1 to 9 now have 48 to 269 hostile mobs each, with all four roles. Act 0 (13, no swarm) and Act 10
+  (22) are the real gaps. Act 10 is the Reaches, held at the planned forms by the Act 9-10 roster cap; Act 0 needs
+  families (Rootlings give it its swarm), ports, or a lower floor. Which of these is Ian's call: #3468; building the planned forms is #3469.
+- **Roles:** `mob_budgets.py --seed-roles` gave the 40 monsters without one a role from their behaviour (the Exile
+  Frontier forms keep their page's), and `budgets.json` was rewritten, so MobBudgets now sets them to their role's
+  window. The Winter Giant's page role `tank` is `bruiser`, the four-role word for it. Nine of the 40 are boss-fight
+  adds (the Chaos Guardian's withers, Kaplan's clamps, the Consort's gleamlets, the Harrier's merlins, the
+  Leviathan's lice, the Foreman's riggers, spent iterations, Gob's guard, the Trial Guardian's souls). They keep
+  their budgets, as the Orrery's planets do, but `apothic_hosts.py` skips them as Apotheosis elite hosts.
+
+## One job twice: crank wheels and weathered red bricks (#3467, 2026-12-13; agent defaults, Ian may overrule)
+
+Found settling the recipe clashes (#2231): two pairs did one job twice (rule 1). Both are cut, not kept as roads,
+because neither second copy has its own verb.
+
+- **One cog crank: G&N Kinetics'.** `create_connected:crank_wheel` and `large_crank_wheel` are cut for
+  `gnkinetics:cog_crank` and `large_cog_crank`. Both are a hand crank that meshes as a cogwheel; the ledger already
+  made G&N's the one when it cut Create Dreams & Desires' (Wave 3). G&N's keeps its hand crank and cogwheel recipe;
+  the andesite-alloy recipe #2231 gave Create Connected's is gone, and so are its Act 1 research unlock, machine XP
+  and Emporium stock. Structures that place a crank wheel get the cog crank.
+- **One set of weathered red bricks: Immersive Weathering's.** `createdeco:mossy_red_*` and `cracked_red_*`
+  (bricks, slab, stairs, wall) are cut for `immersive_weathering:mossy_brick*` and `cracked_brick*`. Both are vanilla
+  bricks gone mossy or cracked; Immersive Weathering's carry the verbs (moss spreads onto bricks and shears take it
+  off, bricks crack beside heat, mortar mends them), Create Deco's are a static palette. The #2231 split (furnace for
+  one, blast furnace for the other; moss block or vine for one, moss carpet for the other) is undone: bricks with moss
+  or vine, and bricks in the furnace, make Immersive Weathering's. Create Deco's other seven colours keep their mossy
+  and cracked bricks, since nothing else makes those.

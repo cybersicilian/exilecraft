@@ -2,6 +2,10 @@
   "entity": "exile_frontier:goad_hand",
   "kind": "monster",
   "act": 9,
+  "acts": [
+    9,
+    9
+  ],
   "level": 860,
   "habitat": [
     "exile_wilderness:stonewood_barrens"

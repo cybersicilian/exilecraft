@@ -366,6 +366,8 @@ impl<D: Dir> Log<D> {
         let seg = SegRef { id: Hash::of(&bytes), first_seq: self.hot[0].seq, count: self.hot.len() as u64, closes: None };
         let wrote = self.dir.write_atomic(&seg.file(), &bytes);
         self.guard(wrote)?;
+        let wrote = self.dir.write_atomic(&crate::marks::file(&seg), &crate::marks::build(&bytes)?);
+        self.guard(wrote)?;
         let current = self.manifest.current.clone();
         self.manifest.branches.get_mut(&current).expect("the current branch exists").segments.push(seg);
         self.write_manifest()?;
@@ -510,13 +512,12 @@ impl<D: Dir> Log<D> {
             if seqs[next] >= seg.end() {
                 continue;
             }
-            let bytes = self.dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
             let mut places = Vec::new();
             while next < seqs.len() && seqs[next] < seg.end() {
                 places.push(seqs[next].checked_sub(seg.first_seq).ok_or(ORDER)?);
                 next += 1;
             }
-            out.extend(segment::pick(&bytes, &places)?);
+            out.extend(crate::marks::pick(&self.dir, at, seg, &places)?);
         }
         let first_hot = self.hot.first().map_or(self.next_seq, |row| row.seq);
         for &seq in &seqs[next..] {
