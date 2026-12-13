@@ -281,6 +281,18 @@
    ]
   },
   {
+   "id": "tongs",
+   "wave": 1,
+   "issues": [
+    2851
+   ],
+   "title": "Tongs: their own 16 px icon (exile_tinkers:tongs borrows the shears' sprite today)",
+   "pipeline": "item-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "queued: draw with the next item sheet that has a free cell"
+  },
+  {
    "id": "block-era-sheets",
    "wave": 2,
    "issues": [
@@ -424,6 +436,18 @@
     "tools/textures/block_drafts/end_eldritch_prompt.txt"
    ],
    "after": "names provisional; Nullscape config wiring is separate"
+  },
+  {
+   "id": "lapidary-wheel",
+   "wave": 2,
+   "issues": [
+    683
+   ],
+   "title": "Lapidary wheel: the wheel block's faces and its spinning lap (stands on vanilla textures), and the rough and cut gem looks checked at 16 px",
+   "pipeline": "block-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "queued: draw with the next block sheet"
   },
   {
    "id": "formed-models",
