@@ -71,7 +71,11 @@ In all, **5,995 Jev calls, 15,191,698 input tokens, $0.638** (Jev 1.14 at $0.042
 ## Open work
 
 - #1684 In-game look pass (not booted by an agent).
-- #3121 Set pieces from the seat's history (a sacked quarter, a memorial, the house's crypt).
+- #3121 Set pieces from the seat's history. Written 2026-12-13 (not compiled): `CapitalStructure` reads the seat's
+  site and account into a `CityHistory` (pure, `city/`), every piece carries it, and `CityScars` lays it over the
+  finished city: a ruined quarter (8 buildings when the seat was razed, 3 when its account tells of a sack or siege),
+  a memorial stone on the plaza naming the account's dead, and a crypt under the plaza when the seat's house keeps a
+  tomb on the same land. The plan itself is unchanged, so a world without a history lays the same city as before.
 - #1686 The Settler and Starwatch capitals as living Commons towns. Since 2026-12-05 each is founded as one town at
   its middle (`#exile_commons:one_town`, docs/townsfolk-and-merchants.md), and its rooms are typed by their plan
   (above). The hub role (the capital heading its region's settlement road tree) and the in-world look remain.

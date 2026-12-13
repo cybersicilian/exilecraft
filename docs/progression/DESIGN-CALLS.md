@@ -14463,6 +14463,23 @@ Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); no
   then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
 - **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
 
+## Capitals: set pieces from the seat's history (#3121, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Wilderness `city/CityHistory`, `world/capital/CityScars`; not compiled.
+
+- **The plan is not changed; the history is laid over it.** A world without a history lays the same city, block for
+  block. Option not taken: new building kinds in the planner (a "ruin" kind), which would shift every other pick.
+- **Razed** is the seat's own fall (`Site.How.RAZED`): 8 buildings of one quarter keep a few courses of wall.
+  **Sacked** is read from the seat's account, since no record marks it: a standing seat whose Chronicle lines tell of
+  a sack or a siege loses the upper floors of 3 buildings. Rebuilt quarters are not modelled.
+- **The quarter** is one of four by the city's seed, its buildings taken from the wall inward; never the seat, never
+  a templated building.
+- **The memorial** stands on the plaza beside the seat's centre line: a stone with a sign per face, the first saying
+  what it remembers and when, the rest the account's dead (at most three are kept).
+- **The crypt** is under the plaza, entered by a trapdoor in the paving, when the seat's house keeps a tomb on the
+  seat's land: a brick vault, two stone coffins, the house's name. Vanilla blocks; Commons' coffins are not used
+  (Wilderness does not depend on Commons).
+
 ## Boundary stones and seat banners (#1420, 2026-12-13; agent defaults, Ian may overrule)
 
 Exile Legends `realm/RealmMarks`; not compiled.
