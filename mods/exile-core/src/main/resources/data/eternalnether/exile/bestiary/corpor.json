@@ -2,6 +2,10 @@
   "entity": "eternalnether:corpor",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "level": 340,
   "habitat": [
     "eternalnether:catacomb"

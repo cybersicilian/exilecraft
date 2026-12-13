@@ -97,7 +97,10 @@ def page_file(entity: str) -> str:
 
 
 def page(s: Species, drops: bool) -> dict:
+    was = json.loads(read(page_file(s.id)) or "{}")
     out = {"entity": s.id, "kind": s.kind, "act": s.act}
+    if "acts" in was:  # the span mob_spans.py derives from the habitat (#2487); it rewrites it when act or habitat move
+        out["acts"] = was["acts"]
     if s.level is not None:
         out["level"] = s.level
     out["habitat"] = list(s.habitat)
@@ -107,7 +110,6 @@ def page(s: Species, drops: bool) -> dict:
         out["weaknesses"] = list(s.weaknesses)
     if s.resistances:
         out["resistances"] = list(s.resistances)
-    was = json.loads(read(page_file(s.id)) or "{}")
     out.update({k: was[k] for k in KEPT if k in was})
     out["lore"], out["behaviour"] = s.key("lore"), s.key("behaviour")
     return out

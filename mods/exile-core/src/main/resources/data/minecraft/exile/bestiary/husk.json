@@ -2,6 +2,10 @@
   "entity": "minecraft:husk",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "habitat": [
     "minecraft:desert"
   ],

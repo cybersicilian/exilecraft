@@ -2,6 +2,10 @@
   "entity": "twilightforest:ice_crystal",
   "kind": "monster",
   "act": 6,
+  "acts": [
+    6,
+    6
+  ],
   "habitat": [
     "twilightforest:aurora_palace"
   ],

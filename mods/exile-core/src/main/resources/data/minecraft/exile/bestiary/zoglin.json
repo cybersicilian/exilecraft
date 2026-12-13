@@ -2,6 +2,10 @@
   "entity": "minecraft:zoglin",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    9
+  ],
   "habitat": [
     "minecraft:overworld"
   ],

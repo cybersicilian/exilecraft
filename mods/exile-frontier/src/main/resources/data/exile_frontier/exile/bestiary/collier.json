@@ -2,6 +2,10 @@
   "entity": "exile_frontier:collier",
   "kind": "monster",
   "act": 10,
+  "acts": [
+    10,
+    10
+  ],
   "level": 900,
   "habitat": [
     "exile_wilderness:core"

@@ -177,9 +177,10 @@ def table(data):
              f"archetypes more than {t['form_gap_max']} acts without a new form or trophy part: "
              f"{', '.join(tot['form_droughts_too_long']) or 'none'}.", "",
              f"## Hostile mobs met in each act (floor {t['hostile_presence_per_act']}, every role)", "",
-             "A mob counts in every act it spans. Few pages carry a span yet (\"acts\": [first, last]); place-first levels",
-             "(#2474) will give most of them one. Planned counts our roster forms not built yet ([roster.json](roster.json),",
-             "#2487); they are not met and do not cut Short.", "",
+             "A mob counts in every act it spans (\"acts\": [first, last]). `tools/progression/mob_spans.py` writes the span",
+             "from the places a mob lives, whose levels set it (#2474): first its page's act, last as far as its biomes,",
+             "structures or dimension reach (an overworld biome runs out to the Outlands, Act 9). Planned counts our",
+             "roster forms not built yet ([roster.json](roster.json), #2487); they are not met and do not cut Short.", "",
              "| Act | Met here | Short | Spanning | Ours | Planned | Bosses | Roles missing | Biggest sources |",
              "|---|---|---|---|---|---|---|---|---|"]
     for r in data["mobs"]:

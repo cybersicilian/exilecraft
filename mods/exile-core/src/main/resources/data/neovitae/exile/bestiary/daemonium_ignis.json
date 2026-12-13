@@ -2,6 +2,10 @@
   "entity": "neovitae:daemonium_ignis",
   "kind": "monster",
   "act": 7,
+  "acts": [
+    7,
+    7
+  ],
   "level": 580,
   "habitat": [
     "neovitae:dungeon"

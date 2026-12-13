@@ -506,6 +506,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:collier",
+      "required": false
+    },
+    {
       "id": "exile_frontier:gale_rider",
       "required": false
     },
@@ -519,6 +523,10 @@
     },
     {
       "id": "exile_frontier:glint_hunter",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:goad_hand",
       "required": false
     },
     {
@@ -594,6 +602,10 @@
       "required": false
     },
     {
+      "id": "exile_legends:winter_giant",
+      "required": false
+    },
+    {
       "id": "exile_scp:carbuncle",
       "required": false
     },
@@ -631,6 +643,10 @@
     },
     {
       "id": "exile_wilderness:larvikite_golem",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:failuresaurus",
       "required": false
     },
     {
@@ -1162,6 +1178,26 @@
       "required": false
     },
     {
+      "id": "terramity:dungeon_effigy",
+      "required": false
+    },
+    {
+      "id": "terramity:dungeon_sentry",
+      "required": false
+    },
+    {
+      "id": "the_sift:pollinator",
+      "required": false
+    },
+    {
+      "id": "the_sift:scavenger",
+      "required": false
+    },
+    {
+      "id": "the_sift:stalker",
+      "required": false
+    },
+    {
       "id": "twilightforest:armored_giant",
       "required": false
     },
@@ -1330,6 +1366,18 @@
       "required": false
     },
     {
+      "id": "vampirism:ghost",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_baron",
+      "required": false
+    },
+    {
       "id": "variantsandventures:gelid",
       "required": false
     },
@@ -1343,6 +1391,10 @@
     },
     {
       "id": "variantsandventures:verdant",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_beast",
       "required": false
     }
   ]

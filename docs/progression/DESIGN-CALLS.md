@@ -15909,3 +15909,30 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   of the Messages API (the request carries the schema, effort and cache control; the reply parses into a `Piece`).
   All of libs/exile-rules compiles under plain `javac`, and the `ai` package's 20 JUnit tests (`ScribeTest`,
   `JevClaimsTest`, `WrittenFactsTest`, `WriterPromptTest`) pass on the console launcher. No Gradle build of Exile Core.
+
+## Mob spans come from the places a mob lives; every monster has a role (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+`tools/progression/mob_spans.py` gives every monster page its `"acts": [first, last]`, so the census counts a mob in
+each act it is met (balance.md § Mobs: "a mob is not one tier", levels from the place, #2474).
+
+- **First is the page's act; places only carry a mob further.** Many pages name a wide habitat (the whole overworld)
+  for a mob that really comes with an event, a structure or a pollution level (MineTorio's biters, Ice and Fire's
+  Dread, Enderzoology), so a page's act stays the call it is. 75 monsters live in Wake places but are labelled a later
+  act; none was moved.
+- **Last is as far as the habitat reaches.** An overworld biome (or tag of them), the overworld itself and the Welkin
+  run to the Outlands' last act, 9: a ring allows its own biomes and every inner ring's, and the Outlands meet the
+  world border, so nothing overworld reaches Act 10. A structure reaches as far as the biomes its worldgen JSON names
+  (its place is only a floor); one with no readable biomes counts as overworld unless its namespace lies in another
+  dimension. A dimension, and the biomes and structures of a dimension mod, hold that dimension's act alone
+  (places.json). A place no band names (the Reaches before #2378, and mods added since the content index was last
+  built: The Sift, Vampirism, Werewolves, Terramity) carries a mob no further than its page's act.
+- **Our own forms keep their designed span.** An `exile_*` page that already carries `"acts"` is left as it is.
+- **Result:** Acts 1 to 9 now have 48 to 269 hostile mobs each, with all four roles. Act 0 (13, no swarm) and Act 10
+  (22) are the real gaps. Act 10 is the Reaches, held at the planned forms by the Act 9-10 roster cap; Act 0 needs
+  families (Rootlings give it its swarm), ports, or a lower floor. Which of these is Ian's call: #3468; building the planned forms is #3469.
+- **Roles:** `mob_budgets.py --seed-roles` gave the 40 monsters without one a role from their behaviour (the Exile
+  Frontier forms keep their page's), and `budgets.json` was rewritten, so MobBudgets now sets them to their role's
+  window. The Winter Giant's page role `tank` is `bruiser`, the four-role word for it. Nine of the 40 are boss-fight
+  adds (the Chaos Guardian's withers, Kaplan's clamps, the Consort's gleamlets, the Harrier's merlins, the
+  Leviathan's lice, the Foreman's riggers, spent iterations, Gob's guard, the Trial Guardian's souls). They keep
+  their budgets, as the Orrery's planets do, but `apothic_hosts.py` skips them as Apotheosis elite hosts.
