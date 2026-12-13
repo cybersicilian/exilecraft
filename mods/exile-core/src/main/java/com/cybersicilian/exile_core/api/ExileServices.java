@@ -12,6 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public final class ExileServices {
     private static volatile JudgeService judge = JudgeService.NONE;
+    private static volatile AiService ai = AiService.NONE;
     private static volatile StockpileAccess stockpiles = StockpileAccess.NONE;
     private static volatile com.cybersicilian.exile.rules.RoomTyper roomTyper = com.cybersicilian.exile.rules.RoomTyper.HINTS;
     private static volatile TrophyWards trophyWards = TrophyWards.NONE;
@@ -69,6 +70,9 @@ public final class ExileServices {
     }
 
     public static JudgeService judge() { return judge; }
+
+    /** The writer service (#1656); {@link AiService#NONE} (templates) unless a server runs with a key and an adapter. */
+    public static AiService ai() { return ai; }
 
     public static StockpileAccess stockpiles() { return stockpiles; }
 
@@ -231,6 +235,11 @@ public final class ExileServices {
     /** Sets the judge; null or {@link JudgeService#NONE} turns it off. Exile Core's JevSetup calls it on server start and stop (#62). */
     public static void installJudge(JudgeService j) {
         judge = j == null ? JudgeService.NONE : j;
+    }
+
+    /** Sets the writer service; null or {@link AiService#NONE} turns it off. Exile Core's AiSetup calls it (#1656). */
+    public static void installAi(AiService a) {
+        ai = a == null ? AiService.NONE : a;
     }
 
     /** Set by Exile Core when the server starts with a key (judge) and when stockpiles ship (#16). */
