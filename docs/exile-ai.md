@@ -130,7 +130,8 @@ disputed heir), a usurper's line, or a beast that still raids, the weightiest fi
 it has stood, up to a century. Its beats are the conflict's own salient ledger events (those its cast figures in, and
 its hook), oldest to newest, one to each ring's act band as it opens (three to five), each citing the event it tells
 (`Fact.Told`) and the part it is about. Text keys `story.saga.<kind>` and `story.saga.<kind>.<n>`. It gates nothing.
-`StorySagaTest` prints the sagas of three seeds. Not yet: Legends tells each beat as its band opens (#1660).
+`StorySagaTest` prints the sagas of three seeds. The Rust rules have the same saga (`story/saga.rs`), and in play its
+tenor is kept from the order lines (quest-script.md § Variety, V5). Not yet: Legends tells each beat as its band opens.
 
 ## RimWorld's part: the pace, and the small stories
 
@@ -276,6 +277,24 @@ history told.
   new lords, and the grown children of the war dead. Longer-lived houses (#1562) feed the feud hooks unchanged.
   Tombs, battlefields, vaults, ruins and lairs are now hooks too (§ Places in the story).
 
+**In play ([#1660](https://github.com/cybersicilian/exilecraft/issues/1660), Legends `story/`; not compiled or booted).**
+`RealmStory` keeps the ledger live (the records, this world's lands and towns, and every event of the history, read
+back from the simulation a page at a time when a world opens). After each season `Undertakings` plans for the
+characters awake (`Director.planFor`, each with their ties and what they have been told), runs `SeasonPass.run` with
+the parties counted by the realm each stands in, and saves the result in `StoryData` (the open questlines, each
+`StoryRun`, the pass's memory, and a sheet per character: ties, renown, what they were told, titles, standing). A
+questline is offered three ways: a town's talk tells its hook once and pins the patron's court; the notice board
+shows a card for each the town has word of; and the patron, standing at their court, asks. Taking it shares it with
+the party awake, and a member who wakes later joins. Once a second the open objectives are tested: a place reached
+or read, a figure spoken to, found or killed, an heirloom in hand, a paper or a blood price handed over, a charge
+walked to a town, a night's watch kept. When a step's choice or the endings open, a letter from the patron lists the
+roads, one line each; picking one sets its objectives. An ending's deeds go to the simulation
+(`WorldDeeds`, [#3135](https://github.com/cybersicilian/exilecraft/issues/3135)) and into each member's ties and
+renown ([#1716](https://github.com/cybersicilian/exilecraft/issues/1716)), and its rewards are paid. The Journal is
+the Ledger's Diary: a dated line for each thing that happened and a line for each objective still open; the atlas
+pins each open objective's place, and the quest tracker lists them. The ledger's figures stand at their courts as
+walkers in a noble's or a courtier's clothes (`StoryFigures`), this session's only.
+
 ### Places in the story
 
 **Built (#1680, `story` `SiteLeads`).** The director reads the site ledger (lore-generation § sites, #1633) and the
@@ -405,6 +424,13 @@ A player's ties form from deeds, as townsfolk ties form from days together: carr
 friend; slaying their kin, exposing them or taking their title makes a rival. Each tie remembers the deed that made
 it, and its other end acts on it every season.
 
+**A trade taught** ([#3456](https://github.com/cybersicilian/exilecraft/issues/3456), `story.Tutelage`, Legends `StoryFigures.lesson`; not compiled or booted). A figure
+knows one craft, their first leaning's (greedy: trade, pious: warding, crafty: alchemy...), two levels for every
+year past fourteen up to 80. Stooping to a figure at their court who asks nothing asks for a lesson: whoever is five
+levels the better teaches, the figure for a town lesson's price (paid to the treasury of the town at their court),
+the character for nothing, once a day. The first lesson between two with no tie makes the figure the character's
+mentor, or their apprentice; the Ledger notes it and the figure greets them so. A rival teaches nothing.
+
 Townsfolk pass word of a character's deeds to their kin and friends, who warm or cool by a share and say what they
 heard (built 2026-12-02, [townsfolk-and-merchants.md](townsfolk-and-merchants.md) § Word gets around). The rest of the
 townsfolk work (age, wants, gatherings) is [plans/npc-deepening.md](plans/npc-deepening.md).
@@ -432,6 +458,17 @@ among the leads the plain plan passed over raise questlines with one of them ask
 another, each of 20 rulers, as a friend, is the witness in every open investigation outside their house. Play keeps
 the ties and names the epithet in
 [#1716](https://github.com/cybersicilian/exilecraft/issues/1716).
+
+**In play ([#1716](https://github.com/cybersicilian/exilecraft/issues/1716), with #1660's story ledger; not compiled or booted).**
+Each character's ties and renown are on their sheet in the story ledger, keyed by `Characters.id`. When an ending
+lands, `Bonds.after` and `Renown.after` run for every member, and the deeds the ties made of it (an oath broken) go
+on to the simulation with the ending's own. An event's reply, a road scene's choice and a figure killed outside any
+questline are tallied the same way. The epithet table is data (`data/exile_legends/legends/epithets/*.json`, an
+`Epithet.Rule` each; the rules' own table when there is no file). A name earned is written in the Diary and the
+Chronicle; a figure greets a named character by how their own traits take to the name (`Epithet.regard`), a tied
+one by the tie, and townsfolk say the name once a day. A character seated in a house of the ledger holds the couple
+tie with whom they wed there. The season's pass plans for each character awake with `Director.planFor`. Not built:
+mentor and apprentice ties from a trade taught (nothing in play teaches a ledger figure a trade).
 
 ### Events
 
@@ -523,6 +560,36 @@ last page of two or three underlined replies, each running its command as the re
 Not yet: Legends firing events in play (a saved `Diary` per player, the day's event, an answer command landing the
 reply's deeds), which needs #1660's saved story ledger.
 
+**In play ([#1698](https://github.com/cybersicilian/exilecraft/issues/1698), Legends `story/StoryEvents`; not compiled or booted).**
+Each character's `Diary` is saved on their sheet in the story ledger. Every ten seconds, for each character awake,
+`Storyteller.lapsed` closes what was not answered by its day, and if nothing has come today `Happenings.find` and
+`Storyteller.day` pick the day's event, asking the tension of the town they stand in (`TownPace`). Someone brings
+it (a courier, or a visitor for a thing brought in person), and it is a sealed letter: the body, then a line for
+each reply with its price beside it. Clicking a line runs `/legends answer`. A reply with nothing to go and do lands
+at once (deeds to the simulation and the tally, ties, terms, and a memory on each townsperson it touched); a reply
+with a road becomes a small undertaking of the reader's own, tracked as any other, and lands when the road is done
+or closes after two seasons. The town's own doings (couples, quarrels, rivals, mentors) reach the storyteller from
+the Chronicle entries Legends' folk already write. After each season `Storyteller.season` drops the replies the
+dead can no longer take. Gatherings: the season's weddings, and a court day each season of the house whose realm
+the town lies in, and the calendar's next feast when it is two days off or nearer, kept by that same house. A
+strike answered with steel brings three of the land's raiders at the reader where they stand.
+
+**More hooks ([#3456](https://github.com/cybersicilian/exilecraft/issues/3456), Legends `story/`; not compiled or booted).** Word of an open questline also reaches a
+character (`Undertakings.tell`: told once, the patron's court pinned, a line in the Journal): from a lore book that
+tells a storied place's account, wherever it is read (Core `LoreBooks.onSiteRead`); at a feast attended, the host
+house's matter; after a strike met with steel or a guard, the matter held against the plotter; and a townsperson
+thanked for an errand adds the town's word of one (Commons `TownErrands.word`). An ending that pays no coin,
+heirloom or place gives each member awake a treatise of the questline's acts that they have not read.
+
+**Road scenes in play ([#1699](https://github.com/cybersicilian/exilecraft/issues/1699), Legends `story/RoadScenes`; not compiled or
+booted).** Once a day a character walking a road between two towns (within ten blocks of a link's route) meets the
+next scene of `Scenes.find` that lies in the land they walk and that they have not met. Its people stand on the
+road thirty-six blocks ahead, in the direction the walker faces, and hail them at fourteen. Speaking to one is the
+scene's choice; a duel is also sided with by striking one of its men down; walking on declines. The choice lands
+its deed where it has one, pins the place pilgrims or a beast's track lead to, or leaves a house's regard, and is
+written in the Diary and the Chronicle. The people walk off and are gone once the walker is well past. The courier
+with a letter is the bearer the day's event sends. Scenes are met on roads only, not yet near sites off the road.
+
 ### Questlines from events
 
 An event left open, or answered in a way that opens a road, becomes a questline through the director's archetypes. A
@@ -583,7 +650,10 @@ The same seed gives the same skeletons. Only the words differ between a world ma
 | Rough cost | Cents a day | About $25-40 per world over a long campaign (some 400 calls), most of it the first acts' write-ahead |
 
 The official `anthropic-java` SDK goes into Exile Core as jar-in-jar. Phase 2 first checks it against the pack's
-other users of Kotlin, OkHttp and Jackson.
+other users of Kotlin, OkHttp and Jackson. Checked 2026-12-13 (3.21.0): no pack jar carries OkHttp, Okio or Jackson,
+and Kotlin for Forge's Kotlin 2.4.21 is above the SDK's 1.9.0 floor; slf4j-api and error_prone_annotations are left
+out of the jar, since NeoForge's server already has them. It adds about 60 MB to `exile_core.jar` (DESIGN-CALLS
+§ "The writer service").
 
 ## Checks
 
@@ -632,6 +702,17 @@ wired in.
    `ExileServices.ai()` in Exile Core, Jev claim checks, the answer store, budgets and `[ai]` config. Done when a fake
    writer's invented name is turned down for the template, a live run with keys writes and keeps one questline, and
    a run without keys is clean. [#1656](https://github.com/cybersicilian/exilecraft/issues/1656)
+   The pure half landed 2026-12-13, not compiled: `ai/` holds `Sheet`, `Piece`, `Writer`, `ClaimJudge`, `FactCheck`
+   (code pass, then every claim "supports" at 0.8), `Requests.hash`, `Budget`, `Answers` and `Scribe` (store, write,
+   rewrite once, template), with `ScribeTest`. Exile Core's half (`ExileServices.ai()`, `ai/AiSetup`, the `[ai]`
+   config, `ai/AiStore` in the world save) followed the same day. Then, also 2026-12-13 and not compiled: Jev is the
+   claim judge (`ai/JevClaims` over `JudgeService.askScored`, which gives each choice's confidence; one request a
+   piece, one question a claim; `JevClaimsTest`), `AiSetup.forPlayer` puts one character's dialogue tags on a sheet,
+   and the writer fills `Fleshing.Writer` (`ai/WrittenFacts`, from `RealmLore.flesh`): a site story's, a minor
+   figure's and an heirloom epithet's sentence goes out as a sheet of its template and what each slot stands for, and
+   stops being asked for once the service is off, out of budget or twenty minutes in (`WrittenFactsTest`). Left: the
+   Claude adapter on `anthropic-java` (the Kotlin, OkHttp and Jackson check needs the pack's jars), questline text
+   through the service, and the live run with both keys.
 3. **Fleshing out the world**: figures' inner lives, site stories, minor figures as story facts, artifact epithets.
    Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658),
    rules and play wiring landed 2026-12-03 (§ Fleshing out the world, Built); a fresh world's check is left

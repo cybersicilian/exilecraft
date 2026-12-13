@@ -1,7 +1,10 @@
 {
   "variants": {
-    "lit=false": {
+    "lit=false,wick=true": {
       "model": "exile_frontier:block/smoke_pot"
+    },
+    "lit=false,wick=false": {
+      "model": "exile_frontier:block/smoke_pot_spent"
     },
     "lit=true": {
       "model": "exile_frontier:block/smoke_pot_lit"

@@ -1,5 +1,5 @@
 {
-  "_comment": "Nullscape's spacing, pinned (#618): Trek ships vanilla's 20/11.",
+  "_comment": "Switched off by hand (#157, #3431): the End city is rebuilt as Exile Wilderness's mooring_spire, which keeps this spacing (Nullscape's, pinned in #618). tools/worldgen/structure_spread.py lists the set in SWITCHED_OFF; rerun it with the pack's jars to rewrite this file in its own form.",
   "structures": [
     {
       "structure": "minecraft:end_city",
@@ -9,9 +9,19 @@
   "placement": {
     "type": "minecraft:random_spread",
     "salt": 10387313,
-    "frequency_reduction_method": "default",
-    "spread_type": "triangular",
     "spacing": 26,
-    "separation": 18
+    "separation": 18,
+    "frequency": 0.0
+  },
+  "_original": {
+    "source": "datapacks/exile-world/data/minecraft/worldgen/structure_set/end_cities.json",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 10387313,
+      "frequency_reduction_method": "default",
+      "spread_type": "triangular",
+      "spacing": 26,
+      "separation": 18
+    }
   }
 }

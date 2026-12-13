@@ -12,6 +12,9 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityEvent;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.block.Blocks;
 import org.joml.Vector3f;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -26,7 +29,8 @@ import software.bernie.geckolib.animation.RawAnimation;
  *
  * <p>The quarter turns are not a clip: the model turns {@code shell} to the synced facing from the turn's start tick
  * ({@code HollowStarGeoModel}), so one rig turns in 60 ticks (phase 1) or 40 (phase 2); the {@code turn} clip only
- * shakes it. The server poses the hitboxes from the clips alone, so slice 2 turns them with the shell (its own yaw).
+ * shakes it. The server poses the hitboxes from the clips alone, so {@link #solve} turns each face's hitboxes with the
+ * shell: by the synced facing, and by where the key order seats that face ({@link HollowStarEntity#slot}).
  */
 public final class HollowStarRig {
     private HollowStarRig() {
@@ -99,7 +103,39 @@ public final class HollowStarRig {
         boxes.add(BossParts.Hitbox.of(HEART));
         zones.add(BossParts.Zone.breaks(HEART, 1.0F, 0.0F, 1.0F));
         return new BossParts.Spec(ExileFrontier.id(MODEL), SCALE, List.copyOf(boxes), List.copyOf(zones),
-                Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.NETHERITE_BLOCK_HIT, SoundEvents.ANVIL_BREAK);
+                Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.NETHERITE_BLOCK_HIT, SoundEvents.ANVIL_BREAK,
+                HollowStarRig::solve);
+    }
+
+    /** The force whose face {@code bone} is on, or null (the heart). */
+    static @Nullable Force force(String bone) {
+        for (Force f : Force.values()) if (bone.startsWith(f.face())) return f;
+        return null;
+    }
+
+    /**
+     * Which way the faces' rest yaws step round the shell in the hitboxes' own frame (x to its left, z ahead): +1 when
+     * the second face (Heat's seat in the model) rests to its right, -1 to its left. Read off that face's own posed
+     * hitboxes while the shell is still, so it holds whichever way the model was built.
+     */
+    private static volatile int restStep = 1;
+
+    /**
+     * Turns a face's hitbox with the shell (#3200). The clips pose every face where the model seats it; the model then
+     * turns the shell a quarter for each turn made and seats each face where the key order puts it
+     * ({@code HollowStarGeoModel}), so the hitbox goes round the cube's axis by the same quarters: the face in seat
+     * {@code s} stands {@code s - facing} quarters round from the front. The heart is not on the shell and stays.
+     */
+    static Vec3 solve(Mob boss, String bone, Vec3 posed) {
+        Force f = force(bone);
+        if (f == null || !(boss instanceof HollowStarEntity star)) return posed;
+        if (f == Force.HEAT && !star.windingUp() && Math.abs(posed.x) > Math.abs(posed.z)) restStep = posed.x < 0 ? 1 : -1;
+        int quarters = Math.floorMod(star.slot(f) - f.ordinal() - star.facing(), 4);
+        Vec3 out = posed;
+        for (int i = 0; i < quarters; i++) {
+            out = restStep > 0 ? new Vec3(-out.z, out.y, out.x) : new Vec3(out.z, out.y, -out.x);
+        }
+        return out;
     }
 
     /** The clips every client plays by entity event, one at a time on its "action" controller (events 70 to 81; 90 its
@@ -151,6 +187,17 @@ public final class HollowStarRig {
     static final String S_TURN = "boss.hollow_star.turn", S_LANCE = "boss.hollow_star.lance_draw",
             S_STAR_FREE = "boss.hollow_star.star_free", S_LATCH = "boss.hollow_star.latch",
             S_OPENING = "boss.hollow_star.opening", S_DEATH = "boss.hollow_star.death";
+    /** The rest of its table (docs/bosses/20-hollow-star.md, Sound; #3200). */
+    static final String S_TURN_TELL = "boss.hollow_star.turn_tell", S_NULL_CLINK = "boss.hollow_star.null_clink",
+            S_PLATE_BREAK = "boss.hollow_star.plate_break", S_STAR_HOME = "boss.hollow_star.star_home",
+            S_INHALE = "boss.hollow_star.inhale", S_KILN_ROAR = "boss.hollow_star.kiln_roar",
+            S_GLOB_SPIT = "boss.hollow_star.glob_spit", S_ARC_CHARGE = "boss.hollow_star.arc_charge",
+            S_SPIRE_WHISTLE = "boss.hollow_star.spire_whistle", S_GLARE_SWELL = "boss.hollow_star.glare_swell",
+            S_LENS_FOCUS = "boss.hollow_star.lens_focus", S_FLYWHEEL = "boss.hollow_star.flywheel",
+            S_RECALL = "boss.hollow_star.recall", S_CRACKING = "boss.hollow_star.cracking",
+            S_FACE_FALL = "boss.hollow_star.face_fall", S_LIGHT_INHALE = "boss.hollow_star.light_inhale",
+            S_HEART_PULSE = "boss.hollow_star.heart_pulse", S_SKY_FILLS = "boss.hollow_star.sky_fills",
+            S_MOTE_DRIFT = "mob.hollow_mote.drift", S_MOTE_DRINK = "mob.hollow_mote.drink";
 
     // ---- particles (boss_particles/hollow_star.json) ----
 

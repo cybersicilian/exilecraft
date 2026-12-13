@@ -204,6 +204,22 @@ clips stop on their last frame until the next state.
 | `shed_plates` (Dissonant) | event 78 | 20 | Shells 1 and 5 tear off and fly clear |
 | `death` | vanilla death | 40, hold | It topples onto its back, kicks, folds its legs; the drill spins down and the needles fall |
 | `whirr` | always, own controller | 60 loop | The heart gear turns; the joint cogs turn, each opposite its neighbour |
+| `stagger` | event 83 (a leg comes off while it stands, no blow winding) | 12 | The shell jolts back, the head ducks, the needles swing; it steadies |
+| `finisher_mark` | finisher mark (event 100) | 20, hold | It rears over the marked player, heart showing, drill grinding |
+| `finisher_seize` | finisher seize (101) | 12, hold | Its front comes down and it rolls shut round them |
+| `finisher_kill` | finisher kill (102) | 20 (bears down 14) | Rolled shut, the wheel works back and forth and bears down |
+| `finisher_break` | finisher break (103) | 18 | It springs open, drops them and shakes its head |
+
+### Legs and Rolled (built 2026-12-13, #3096, #2737; not compiled)
+
+- **Its six legs are limbs** (`MossbackRig.LIMBS`). Each one lost slows it by 8% and its body lists toward the side it
+  lost legs on and sinks (`Sag`); the legs it has left are swung at the hip so their feet stay on the floor
+  (`MossbackEngineGeoModel.plant`). With three gone it lies on its belly: it can't lift its feet for the Cogvine Stamp
+  or rear for a Shell Slam or Double Slam, so neither starts, and its burrows come a quarter sooner. Breaking its legs
+  trades the sprouts and the slams for more of the lane it has to be led down. A reset grows them back.
+- **Rolled** is its finisher (`MossbackFinisher`, `docs/bosses/finishers.md`): it rolls shut round a spent player and
+  grinds. Blows on its soft underside free them: all of the held player's, and anyone's on its flesh or heart; 1.5% of
+  its health. It rolls nobody while it burrows, lies flipped, docks or spins its Gyre.
 
 ## Attacks
 

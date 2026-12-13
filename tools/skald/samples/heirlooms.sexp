@@ -53,7 +53,7 @@
       (gain rival.house)))
   (lapse after 12d))
 (trigger bad_harvest on season.turn
-  (when unrest town >= 60)
-  (when harvest_failed town is no)
+  (when town.fed town < 600)
+  (when town.player town is no)
   (limit town 1 per year)
   (cue rumour town rumour.bad_harvest town))

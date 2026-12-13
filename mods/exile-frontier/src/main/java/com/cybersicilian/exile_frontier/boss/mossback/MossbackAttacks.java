@@ -32,6 +32,10 @@ import org.jetbrains.annotations.Nullable;
  * gear": hot burrows every {@link #THROWN_EVERY} and the <b>Gyre</b> ({@link MossbackGyre}).
  * Phase 2 on, beside the rest: the <b>Vent Cycle</b> ({@link MossbackVents}). Dissonant's rolling plates are shed as
  * phase 3 begins ({@link MossbackPlate}, #3100).
+ *
+ * <p>Its legs answer (#3096): on its belly, three legs or more gone ({@link MossbackRig#grounded}), it can't lift its
+ * feet for the Stamp or rear for a Slam, so neither starts, and its burrows come {@link #BELLY_BURROW} of the way
+ * sooner: breaking its legs trades the sprouts and the slams for more of the lane it must be led down.
  */
 final class MossbackAttacks {
     static final int BURROW_EVERY = 200, HOT_EVERY = 180, STAMP_EVERY = 240, STAMP_AFTER_BURROW = 120, SLAM_COOLDOWN = 60,
@@ -49,6 +53,8 @@ final class MossbackAttacks {
     /** The ring's share of the floor: solo, a group, eight. */
     static final float STAMP_SOLO = 0.25F, STAMP_GROUP = 0.4F, STAMP_EIGHT = 0.5F;
     static final float PLOUGH_AT = 0.75F;
+    /** The share of its burrow's wait it keeps once it lies on its belly. */
+    static final float BELLY_BURROW = 0.75F;
 
     private final MossbackEngineEntity engine;
     private int burrowIn = 60, stampIn = 100, slamIn, doubleIn, exhaustIn, ploughIn = -1, dockIn = -1, exhaustLeft;
@@ -82,6 +88,12 @@ final class MossbackAttacks {
         return engine.phase() >= 3 ? THROWN_EVERY : HOT_EVERY;
     }
 
+    /** The wait to its next burrow: the phase's cadence, shorter on its belly. */
+    private int nextBurrow() {
+        int every = engine.phase() >= 2 ? hotEvery() : BURROW_EVERY;
+        return engine.grounded() ? Math.round(every * BELLY_BURROW) : every;
+    }
+
     /** True while it sits docked on the plinth (the Burn-off). */
     boolean docking() {
         return dockIn >= 0;
@@ -105,7 +117,7 @@ final class MossbackAttacks {
             Player p = nearestSprouts();
             if (p != null && admit(p, MossbackBurrow.DIG + MossbackBurrow.LOCK)) {
                 engine.burrow().start(level, p, engine.phase() >= 2);
-                burrowIn = engine.phase() >= 2 ? hotEvery() : BURROW_EVERY;
+                burrowIn = nextBurrow();
                 return;
             }
         }
@@ -115,14 +127,15 @@ final class MossbackAttacks {
             Player p = burrowTarget(players);
             if (p != null && admit(p, MossbackBurrow.DIG + MossbackBurrow.LOCK)) {
                 engine.burrow().start(level, p, engine.phase() >= 2);
-                burrowIn = engine.phase() >= 2 ? hotEvery() : BURROW_EVERY;
+                burrowIn = nextBurrow();
                 stampIn = Math.min(stampIn, STAMP_AFTER_BURROW);
                 return;
             }
         }
         if (engine.phase() >= 3 && gyre.due(level)) return;
         if (engine.phase() >= 2 && exhaustIn <= 0 && exhaust(level, players)) return;
-        Player front = inFront(players);
+        boolean grounded = engine.grounded(); // on its belly: no rear, no stamp
+        Player front = grounded ? null : inFront(players);
         if (front != null) {
             if (engine.phase() >= 2 && doubleIn <= 0 && admit(front, SLAM_TELL)) {
                 doubleSlam(level);
@@ -133,7 +146,7 @@ final class MossbackAttacks {
                 return;
             }
         }
-        if (stampIn <= 0 && admit(null, STAMP_TELL)) {
+        if (!grounded && stampIn <= 0 && admit(null, STAMP_TELL)) {
             stamp(level);
             return;
         }
@@ -183,8 +196,9 @@ final class MossbackAttacks {
         engine.windUp(SLAM_TELL, mark, () -> slamLands(level, mark, sow));
     }
 
-    /** Hollow's brake: it comes up and goes straight into a slam on whoever is nearest. */
+    /** Hollow's brake: it comes up and goes straight into a slam on whoever is nearest (not on its belly: no rear). */
     void slamNearest(ServerLevel level) {
+        if (engine.grounded()) return;
         engine.players(MossbackEngineEntity.PRESENT).stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(engine)))
                 .ifPresent(p -> engine.face(p.position()));
         slam(level, false);

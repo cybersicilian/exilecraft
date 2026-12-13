@@ -6,8 +6,9 @@ dead, the **Vigil**, stands round the muzzle. Its people are the acolytes of **M
 they wait there for the Cannon to fire, which they hold will be the end. The Archon's war plan loads the Cannon with
 the four Reach keys (Act 10), and its shot opens the way to the Hollow Star.
 
-Built: the overworld section (the muzzle, the bore's climb and the Vigil) in Exile Wilderness. Not built yet: the
-lower sections, the acolytes, the working chargers and the shot. See § Status.
+Built: the overworld section (the muzzle, the bore's climb and the Vigil) in Exile Wilderness. Written, not compiled:
+the working chargers, the shot and the acolytes (Exile Frontier `boss/cannon/`). The lower sections are written and not compiled (2026-12-13).
+See § Status.
 
 ## Ian's calls
 
@@ -37,11 +38,26 @@ Each layer's south mouth ([globe.md](globe.md) § The poles) is a section of one
 
 | Layer | Where (x, z) | Section | Built |
 | --- | --- | --- | --- |
-| Core | (0, 610) | The breech: the chamber the shot is fired from | no |
-| Nether | (0, 1,236) | Barrel | no |
-| Undergarden | (0, 2,489) | Barrel | no |
-| Hive | its rim, due south | Barrel | no |
+| Core | (0, 610) | The breech: the chamber the shot is fired from | written 2026-12-13, not compiled |
+| Nether | (0, 1,236) | Barrel | written 2026-12-13, not compiled |
+| Undergarden | (0, 2,488) | Barrel | written 2026-12-13, not compiled |
+| Hive | its rim, due south | Passed by: the bore runs from the Undergarden straight to the muzzle, so the hive stays an Act 7 place reached by burrows | no section |
 | Overworld | (0, 9,876) | The muzzle, the crown with its four chargers, and the Vigil | **yes** |
+
+**The lower sections and the Rising** ([#1576](https://github.com/cybersicilian/exilecraft/issues/1576); Wilderness
+`world/cannon/RisingPlan`, `world/globe/RisingCrossing`; `RisingPlanTest`). Each stands 16 blocks inside its layer's
+rim, due south. The pregen never reaches the rim, so a section is laid the first time a player comes within 48 blocks
+of its axis or arrives by the bore: a shaft four blocks in radius from just over the layer's floor to just under its
+roof, deepslate tiles with a copper band every 12, a ladder up the south side and soul lanterns up the north.
+
+- **Up:** climb to the top of a section and you come out at the foot of the next; from the Undergarden's, on the
+  tompion's dais in the overworld's bore.
+- **The hatch opens from below first.** Sneaking on the dais knocks, locked, until someone has come up through it.
+  After that it goes down to the Undergarden's landing, sneaking on a section's chiselled floor plate goes down to
+  the next, and a cavern town's guide may sell the way (`RisingWay.openedFromAbove`).
+- A layer whose mod is out is skipped, up and down.
+- Owed: a run in a game, the sections' look (the ladder is a stand-in for the rifling's ledge), an Exile Portals
+  window pair in place of the plain crossing (#1572), and the issue's GameTest from the Core to the stack.
 
 The overworld muzzle stands 143 blocks short of the pole, in place of the sea stack (globe.md default b): far enough
 in for the whole city (radius 124.5) to stay clear of the pole, where `SeaWrap` carries ships over, and to lie within
@@ -83,7 +99,7 @@ The city of the waiting dead, in tuff and pale calcite under black slate, with b
 
 No monster spawns in the Vigil's bounds (the structure's spawn overrides are empty), so the only dead there are its own.
 
-## The acolytes (not built)
+## The acolytes (written 2026-12-13, not compiled)
 
 - **Who:** Maserrinth's followers. They settled at the pole to wait for the Cannon's eruption, died waiting, and wait
   still. Undead (the acolytes) and revenants (those who keep the chargers).
@@ -93,6 +109,26 @@ No monster spawns in the Vigil's bounds (the structure's spawn overrides are emp
 - **They go up with the shot.** When the Cannon fires (the flag `exile_frontier:cannon_fired`), every acolyte and
   revenant rises as ash with the beam, and none spawn again. The candles go out with them.
 - Each gets a Systema name and a scholarly bestiary account, as every mob does.
+
+**As written (#1961, Exile Frontier `boss/cannon/`, not compiled, not seen in a client):**
+
+- `VigilDead` keeps the city's roll with the Cannon's saved data: 24 acolytes (*Necrosus expectans*), one every
+  fifteen degrees, by turns on the four terraces' promenades, and a revenant (*Necrosus custos*) beside each of the
+  four chargers on the crown. A place is filled only while a player is within 200 blocks of the bore and none within
+  24 of the place, so nobody sees one arrive. The Vigil's numbers are copied from `CannonPlan` and must move with it.
+- `AcolyteEntity` lingers within 20 blocks of its place, and from a little before sunset until night has fallen (day
+  time 11500 to 14000) walks to the Kneeling Ring's inner half, on the line from its place to the bore, and kneels
+  facing it. One that cannot find the way is moved there while nobody is near.
+- `RevenantEntity` stands at its charger and tends it. Struck down, it rises 100 ticks later where it fell (at its
+  post, if it fell more than 8 blocks away, as down the bore).
+- Neither has a target, answers a blow, drops anything or gives experience (empty loot tables).
+- **The shot:** on `StellarCannonFiredEvent` every one of them within 160 blocks of the muzzle goes up as ash and
+  the lit candles of the Kneeling Ring and the terraces go out. Any not loaded then go up when they next wake, and
+  the roll fills no more places once `cannon_fired` is set.
+- **Look:** the shared look kit (`client/VigilClient`): an acolyte in a cleric's clothes, a revenant in a guard's,
+  with the dead's skin and eyes, and a kneeling body. They have no art of their own yet.
+- `VigilGameTest`: a struck acolyte turns on no one, a struck revenant rises, the shot leaves none and none rises
+  after it. Still to see in a client: the kneeling at dusk, the walk up the streets, the candles going out.
 
 ## Maserrinth, the Great Betrayer
 
@@ -146,10 +182,16 @@ chargers clear the crown's rails; and that the terraces step down to the sea. No
 
 Open:
 
-- The lower sections, the crossings and the hatch: [#1576](https://github.com/cybersicilian/exilecraft/issues/1576).
-- The acolytes and revenants, and their going up with the shot:
-  [#1961](https://github.com/cybersicilian/exilecraft/issues/1961).
+- The lower sections, the crossings and the hatch ([#1576](https://github.com/cybersicilian/exilecraft/issues/1576)): written 2026-12-13, not compiled; a run in a game and the look are owed.
+- After the Archon a charger takes the Starseed and the Recurrence begins on the Kneeling Ring (#1114, written
+  2026-12-13 in `boss/Recurrence.loadStarseed`, not compiled; rule in `design-calls-singularities.md` call 9).
+- The acolytes and revenants, and their going up with the shot, are written (#1961, `boss/cannon/VigilDead`, not
+  compiled). Left: a compile, `VigilGameTest`, a look at dusk in a client, and art of their own.
 - The chargers, the frame and the shot are written (#1962, `boss/cannon/`, not compiled; #533's Reach-gate rule is
   dropped, DESIGN-CALLS.md). Left: a compile and `CannonGameTest`, and the rift the shot opens (#3200).
 - A look at the Cannon and the Vigil in a client: [#1963](https://github.com/cybersicilian/exilecraft/issues/1963).
-- Maserrinth's acolytes' writings, and where he is now: [#1964](https://github.com/cybersicilian/exilecraft/issues/1964).
+- Done, not compiled (#1964): three of the acolytes' writings (`exile_core/exile/books/vigil_the_count`,
+  `vigil_what_we_hold`, `vigil_the_empty_bier`) lie on lecterns on the biers of about one roofed house in eight
+  (`Vigil.house`). They state what the acolytes held and waited for. Where Maserrinth is now is left open on
+  purpose: the acolytes themselves disagree (down the bore at the breech, out over the ice, never left the bells),
+  and no book settles it. Ian can settle it later; the books won't need rewriting unless he does.

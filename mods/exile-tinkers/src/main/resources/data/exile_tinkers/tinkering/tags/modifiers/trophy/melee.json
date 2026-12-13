@@ -45,6 +45,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:magnetic",
+      "required": false
+    },
+    {
       "id": "tconstruct:necrotic",
       "required": false
     },

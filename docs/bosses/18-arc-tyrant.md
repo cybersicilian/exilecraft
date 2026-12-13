@@ -388,8 +388,89 @@ Tell lengths are the same for every group size.
 earthed 160, 140, then 120. The lash is one lane, then the Twin Lash (±20°), then the Fan Lash (−25°, 0, +25°). From
 phase 2 a jump between two spires sags along their chord (a lane 2 wide, 30%), and a missed earthing throws two Arc
 Motes (`ArcMote`, capped 2/4/6). In phase 3 Charged Air (`TyrantCharge`) arcs between charged players within 6 blocks.
-Still to come: the spires and breaker stands as blocks, Live Water, the Ring Main's spokes, the Forked Leader, the
-Crown Charge and Grand Fall, crown segments lost to earthing, and the real sounds.
+
+**Built, slice 2 part 2 (#3146, not compiled).** The rest of the fight but its wiring and its modes:
+
+- **The wheel** (`TyrantWheel`), laid about its centre when the fight starts and taken up when it ends. Six spires
+  (lightning-rod columns under 3 × 3 copper caps) on the ring slice 1 set (radius 12, caps 24 up, not yet the plan's
+  24), and the throne at the centre, 36 up. By each spire a **breaker stand**: a 2 × 2 copper platform 5.5 blocks in
+  toward the centre and 3 clockwise of its spoke (3.2 blocks clear of every Sag chord), with a knife switch (a vanilla
+  lever) and a lamp (a copper bulb, lit while live). Throwing the lever grounds the spire for 100 ticks (the throw is
+  instant, not the plan's 10 ticks); the ratchet clicks five times in the last 25; it can't be pulled back by hand; it
+  holds while the Tyrant lies earthed at that spire.
+- **Earthing is the breaker now.** It picks only live spires as a leader starts, and a spire grounded as the stroke
+  lands earths it. Slice 1's stand-in (a player at the spire's foot) holds only where a stand has no switch.
+- **Sags run on the wheel:** along a neighbour's chord, or down one spoke to the throne and out along the other
+  (slice 1 drew any chord). No stand is within 2 blocks of either.
+- **Backfeed:** with every other spire grounded it does not jump; each thrown stand whines 25 ticks, then 25% within
+  2 blocks of it, and the breakers kick live.
+- **The Ring Main closes at 70%:** 100 ticks on the throne's top when nothing hurts it, the six spokes sounding one by
+  one. From then two opposite spokes are live walls (20%, thrown back the way you came), moving on every 200 ticks
+  (160 in phase 3), the next pair brightening 40 ticks before.
+- **Live Water** every 300, 260, then 240 ticks: the wedge clockwise of its spire glows 30 ticks, then any water in
+  it is live 60 ticks, 8% a second, doubled beside a live spoke in phase 2; two opposite wedges in phase 3. The wheel
+  lays no pools: on a dry floor it only glows.
+- **Forked Leader** (phase 3, leader 30; phase 2's is 35): two leaders to the two live spires nearest the hunted. It
+  is earthed only if both are grounded; else it lands on the live one, with Landfall down each live one.
+- **Each phase-3 earthing breaks a crown segment.**
+- **The Crown Charge** (`TyrantCrown`), first at 35%, then every 1,200 ticks (900 after a failure): it sits the
+  throne, the Ring Main goes dark, ten rings light 40 ticks apart, thrown breakers latch. Trips at 100, 200 and 300
+  ticks (30 tell; 20% and 3 blocks to anyone on the stand; it goes live). All six grounded at the tenth ring: the
+  **Grand Earthing**, 300 ticks at the throne's foot taking double. Otherwise the **Crown Discharge**, 40% to everyone
+  not on a grounded stand.
+- Sounds: every `entity.arc_tyrant.*` event the fight plays has a vanilla stand-in in `sounds.json`.
+- GameTests: `ArcTyrantGameTest` (the stands' places against the chords and spokes, the spoke pairs, the wedges, the
+  leader by phase, where a forked stroke lands, the crown's rings and its end).
+
+**Built, the leftovers (#3453, not compiled).**
+
+- **Pools, causeways and parapet** (`TyrantWheel`), laid with the wheel and taken up with it. Every radius is the
+  plan's against this wheel's ring of 12 (the plan's is 24): each wedge's floor from radius 4.5 to 10.5 is dug one
+  deep and flooded, but for the spokes' busbars, a dry causeway one wide from the centre plate to each stand, and
+  three 2 × 2 islands a wedge; a copper parapet 3 high rings it at radius 15. A cell is dug only where the floor is a
+  plain whole block and the pool about it holds its water, and the floor is put back as it was when the fight ends.
+  Nothing the wheel laid can be dug out by a player while it stands (`TyrantGuard`).
+- **Wiring in pairs** (`FulguriumWireBlock`, `exile_frontier:fulgurium_wire`, three Fulgurium ingots for twelve): a
+  run laid on the floor before the call from beside one stand to beside another links the two when the wheel goes up.
+  A stand has one terminal, so stands pair at most. A linked pair throws, springs back and trips as one. A Busbar Lash
+  lane or a Landfall across the run sparks it 20 ticks and burns it through at the cells it crossed. Laid before
+  the call, it is never noted by the placed-block rule (below); laid once the wheel is up, it pops like any block.
+- **The black sky** (`TyrantSky`, `client/TyrantSkyClient`): through a Crown Charge the players in the fight are sent
+  a full storm of their own and the fog fades to black; both come back when the charge ends.
+- **The Grounding band** (`exile_tinkers:grounding_band`, an armour modifier: two Fulgurium ingots and a chain, one
+  upgrade slot). It answers Exile Core's `Grounding`: Live Water does half, Charged Air never charges the wearer (no
+  link to them or through them), and a Strikefields sky strike fizzles. Its icon is the lead lining's until it has
+  its own.
+- **Dissonant**: phase 3 forks to three spires; the Crown Charge trips at 80, 160, 240 and 320; at 12% the **Ground
+  Fault** (`TyrantFault`): it comes down the throne and runs a spoke at 0.5 blocks a tick, the spoke glowing 25 ticks
+  first, out to the spire's foot. Grounded as it arrives, it lies earthed 100 ticks; live, Landfall, and it runs
+  back. It cannot be hurt while it runs, keeps its last point of health while earthed, and the third earthing
+  finishes it (the kill is the lineman's). Touching the arc as it runs is a live spoke's 20%.
+- **Hollow**: the player nearest a breaker as it is thrown is its lineman; when that breaker earths the Tyrant they
+  are hunted for 400 ticks over the damage rule. The parapet is sealed: arcs run its top, and coming within 1.2 blocks
+  of it takes 20% and throws you back in.
+- Sounds: the new events have vanilla stand-ins. GameTests: the pools against every spoke, causeway, stand and
+  island; wire pairing; the modes' forks, Trips, Ground Fault and hunted lineman.
+
+**Built, the last leftovers (#3459, not compiled).**
+
+- **The Master Switch and the fuse plate** (`MasterSwitchBlock`, `FusePlateItem`, `TyrantRegistry`). The plate is two
+  Fulgurium ingots over two copper. Hold use with it on the switch for 40 ticks (sparks jump the closing gap): the
+  switch closes, a bolt that burns nothing hits the throne, and the Tyrant arrives on it in its reveal, the wheel
+  centred on the throne's foot, which is the block behind the switch. One plate is spent a call; let go early and
+  nothing is. The switch springs open once no Tyrant is within 64 blocks. It stands against the south face of the
+  Strikefields hall's plinth (`ReachHalls.setMasterSwitch`); an older world gets it on its next visit.
+  `/exile boss arc_tyrant` still calls it ahead of the caller.
+- **The placed-block rule** (`TyrantPlaced`): a block a player places inside the parapet (this wheel's radius 15, the
+  plan's 30) while the wheel stands crackles for 60 ticks, then pops and drops as an item (512 noted at most, kept
+  with the Tyrant across a reload).
+- **Return Stroke** (`exile_tinkers:return_stroke`, `ReturnStrokeModifier`), Dissonant's drop: on any armour piece,
+  the next hit you land within 60 ticks of taking electric damage adds that damage back, up to a fifth of your full
+  health. Electric is `#exile_core:resists/lightning`, which now holds the Tyrant's own arcs (all but its swat). The
+  loot table pays its crystal on every Dissonant kill, as the drops table has it.
+
+Art owed: the switch's and the plate's own sheets (vanilla stand-ins), the wire's and the breaker's own blocks and
+models, the Grounding band's and Return Stroke's icons, and the real sounds.
 
 ## Open questions
 

@@ -86,9 +86,23 @@ Part of the [master list](../README.md). RULES, CORE and COREDATA as in [progres
   rest by superskill), since the draft rewards a wide roster; (3) raise `perk_budget.py`'s `NOW` as each lands. The
   other rule, Ian's 2 Dec "up to 240 stat increases", is the narrower one: the sum needs 1,756 perks and feats,
   so the pool target is the binding one. `check_pool --strict` stays red until (2) is written.
+  **2026-12-13:** (1) is written (231 of 231 branches hold seven, 1,617 perks) and the rest was closed with feats and
+  knacks instead of new odd jobs: 14 knacks that act by a lever alone and 314 feats in `exile/feats/written.json`,
+  each marked `deferred` and not loaded until its verb is in code. `check_pool --strict` passes at 2,003; 423 perks
+  and those 314 feats are written but not in play (#2223, #2232).
 - **Checks:** JUnit `DraftTest` (13), `ProgressTest.focusPicksGrowTheOneBar`. **Gaps:** no GameTest for the Growth page
-  or a draft round trip; `check_pool --strict` would fail; `perk_budget.py --check` now holds today's
-  figures (745 stat increases left over, 1,194 perks, 57 feats) and `--strict` asserts the 240 aim.
+  or a draft round trip. `check_pool --strict` passes at 2,003. `perk_budget.py --check` holds today's figures
+  (1,996 picks, 1,617 perks, 386 feats and knacks, so 7 fewer than nought left over for stats) and `--strict` still
+  asserts the 240 aim, which it cannot meet.
+- **The perk budget against the rules as they stand (state on 2026-12-13, #3461; Ian's call, not decided here):**
+  `perk_budget.py` still counts two picks a level (1,996 by 999) with the leftover going to stat raises, aimed at
+  Ian's 2 Dec "up to 240 stat increases". Three later calls moved under it. The 240 cap went on 2026-12-04. A level
+  gives one card and no stat raise since 2026-12-09 (`Draft.STATS = 0`, `PICKS = 1`, #3107), so there are 998 picks
+  by 999 and no stat raises to count. And "Keep them all" (2026-12-11, #2232) sends the pool past twice 999. So the
+  pool (2,003) is 7 over the tool's 1,996 picks, 247 over the 1,756 the 240 aim allows, and about twice the 998
+  picks a character really gets. The tool's "owed" list (381) is the older every-odd-job-to-ten plan, which the
+  314 written feats replaced. What Ian has to say is whether the 240 aim is retired with the stat raises it
+  counted, or comes back in another form.
 - **Discrepancies:** settled (#2252). `Perks.branchLevel` follows `tools/skills/ladder.py`: 5/10/15/25/40/65/90, and
   5/25/40/65/90 for a branch of five or fewer. Fixed in docs:
   `superskills.md` now says seven perks (15/40/90 plus 5, 10, 25, 65); the flaw buy-off is one whole offer

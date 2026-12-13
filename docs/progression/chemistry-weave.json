@@ -1,5 +1,5 @@
 {
-  "_note": "The chemistry weave's declarations (#975; tools/progression/check_chemistry_weave.py, report in chemistry-weave.md). systems: path rules, first match wins; a null system is no use (tags, generated tables, removals, station lists, display). compounds: per Chart compound, its formula (matched against tools/wiki/makeup.json formulas), extra carriers (item ids) and names (pollution's keys), and declared sources and consumers for flows the data doesn't name (each cites a file and a string that must be in it). known_gaps: a failing compound and the issue that owns it.",
+  "_note": "The chemistry weave's declarations (#975; tools/progression/check_chemistry_weave.py, report in chemistry-weave.md). systems: path rules, first match wins; a null system is no use (tags, generated tables, removals, station lists, display). compounds: per Chart compound, its formula (matched against tools/wiki/makeup.json formulas), extra carriers (item ids) and names (pollution's keys), and declared sources and consumers for flows the data doesn't name (each cites a file and a string that must be in it). known_gaps: a failing compound and the issue that owns it. one_system: a compound that passes with a source and one consumer system, and the design call that says why (DESIGN-CALLS.md § Chemistry weave: the last eight gaps, #3120); the check fails it once it has two.",
   "systems": [
     {
       "paths": [
@@ -52,6 +52,12 @@
         "exile/pollution/"
       ],
       "system": "pollution"
+    },
+    {
+      "paths": [
+        "exile/grow_room/"
+      ],
+      "system": "farming"
     },
     {
       "paths": [
@@ -288,9 +294,16 @@
     "carbon_dioxide": {
       "names": [
         "carbon_dioxide"
+      ],
+      "consumers": [
+        {
+          "system": "mine",
+          "what": "the deep mine's blackdamp is carbon dioxide: the canary falls quiet in it and the Davy lamp's flame sinks low",
+          "file": "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/world/MineAir.java",
+          "needle": "blackdamp (carbon dioxide)"
+        }
       ]
     },
-    "carbon_monoxide": {},
     "sulfur_dioxide": {
       "names": [
         "sulphur_dioxide"
@@ -330,6 +343,9 @@
     "zinc_sulfide": {
       "minerals": [
         "Sphalerite"
+      ],
+      "carriers": [
+        "#c:raw_materials/zinc"
       ]
     },
     "tin_oxide": {
@@ -340,16 +356,25 @@
     "lead_sulfide": {
       "minerals": [
         "Galena"
+      ],
+      "carriers": [
+        "#c:raw_materials/lead"
       ]
     },
     "arsenic_sulfide": {
       "minerals": [
         "Cobaltite"
+      ],
+      "carriers": [
+        "#c:raw_materials/cobalt"
       ]
     },
     "nickel_sulfide": {
       "minerals": [
         "Pentlandite"
+      ],
+      "carriers": [
+        "#c:raw_materials/nickel"
       ]
     },
     "ethanol": {
@@ -382,21 +407,33 @@
       "carriers": [
         "#c:dusts/sodium_hydroxide"
       ]
+    },
+    "hydrochloric_acid": {
+      "carriers": [
+        "#c:hydrochloric_acid"
+      ],
+      "consumers": [
+        {
+          "system": "industry",
+          "what": "the gas-wash plant at its Act 7 grade washes raw ore with the acid for four ingots a raw ore, and the dissolving plant leaches the Moon's ores with it",
+          "file": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/chemistry/gaswash/GasWashPlant.java",
+          "needle": "\"hydrochloric_acid\""
+        }
+      ]
+    },
+    "ethylene": {
+      "carriers": [
+        "chemlib:ethylene_fluid",
+        "#c:ethylene"
+      ]
     }
   },
-  "known_gaps": {
-    "starch": "#3120",
-    "protein": "#3120",
-    "triglyceride": "#3120",
-    "beta_carotene": "#3120",
-    "carbon_dioxide": "#3120",
-    "carbon_monoxide": "#3120",
-    "zinc_sulfide": "#3120",
-    "lead_sulfide": "#3120",
-    "sodium_hydroxide": "#3120",
-    "arsenic_sulfide": "#3120",
-    "nickel_sulfide": "#3120",
-    "hydrochloric_acid": "#3120",
-    "ethylene": "#3120"
+  "known_gaps": {},
+  "one_system": {
+    "starch": "a nutrient: the body is its use (DESIGN-CALLS.md § Chemistry weave: the last eight gaps (#3120), call 1)",
+    "protein": "a nutrient: the body is its use (DESIGN-CALLS.md § Chemistry weave: the last eight gaps (#3120), call 1)",
+    "triglyceride": "a nutrient: the body is its use (DESIGN-CALLS.md § Chemistry weave: the last eight gaps (#3120), call 1)",
+    "beta_carotene": "a nutrient: the body is its use (DESIGN-CALLS.md § Chemistry weave: the last eight gaps (#3120), call 1)",
+    "ethylene": "a feedstock with one product, the polyethylene sheet (DESIGN-CALLS.md § Chemistry weave: the last eight gaps (#3120), call 5)"
   }
 }

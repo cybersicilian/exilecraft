@@ -48,7 +48,7 @@
     "firemaking": "lighting fires, campfires and torches by hand",
     "fishing": "catching fish and crates, and the Netmender's quest fish",
     "foraging": "picking wild plants, herbs, mushrooms and berries, and netting critters",
-    "forgery": "forging papers at a writing desk",
+    "forgery": "forging a paper at a writing desk (sneak-use paper on a lectern or study desk, ink in the other hand) for a town that wants you",
     "freeloading": "eating or sleeping in another player's home",
     "gardening": "planting flowers, shrubs and hedges at home, and clipping them with shears",
     "gemcutting": "cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils",
@@ -148,7 +148,8 @@
   },
   "stations": {
     "cooking": "kitchen stations",
-    "farming": "None"
+    "farming": "None",
+    "fermentation": "Keg"
   },
   "unlocks": {
     "agility": {"10": "hop fences and walls"},
@@ -159,10 +160,7 @@
       "70": "ring 6 of the station grid; the whole inner map clears"
     },
     "arcana": {"20": "ring 4 of the station grid", "45": "ring 5 of the station grid", "70": "ring 6 of the station grid"},
-    "arson": {
-      "20": "Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames",
-      "99": "Pyromaniac: standing by a fire you set slowly heals you"
-    },
+    "arson": {"20": "Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames", "99": "Pyromaniac: standing by a fire you set slowly heals you", "45": "Firebomb: a bottle of ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks"},
     "bounty_hunting": {"99": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title"},
     "bribery": {"99": "Friends in High Places: a bribed steward or reeve carries your pardon petition through at the next court day"},
     "construction": {
@@ -190,19 +188,18 @@
     "fishing": {"60": "lava fishing in the Nether"},
     "foraging": {"1": "forage; catch critters with a net"},
     "forgery": {
+      "20": "Steady Hand: forged papers pass a quick look",
+      "45": "Seal Copy: with honeycomb in your pack, a wax seal is pressed on each paper you forge, and it is taken more readily",
       "70": "Forged Pardon: a forged pardon clears a minor mark, unless the hall checks its archive",
-      "99": "Letters Patent: forge a title's writ, and one holding's townsfolk treat you as its holder for a season"
+      "99": "Letters Patent: your papers are writs of title; one taken clears any heat, and that town's watch looks away for a season"
     },
     "gardening": {"45": "Topiary: shears clip a leaf block into shapes in place"},
-    "grave_robbing": {
-      "20": "Fresh Earth: opening a grave marks others nearby that still hold goods",
-      "45": "Heirloom: an old grave can hold a lost artifact"
-    },
+    "grave_robbing": {"20": "Fresh Earth: opening a grave marks others nearby that still hold goods", "45": "Heirloom: opening a grave in a tomb shows where a lost heirloom lies in it"},
     "highway_robbery": {"45": "Roadblock: a log or a cart across a road halts the next caravan there"},
     "husbandry": {"20": "breeding pens and skeps"},
     "improvised_weapons": {"45": "Chair Shot: a block you're carrying can be swung once, and breaks"},
     "looting": {"20": "Turn Out Their Pockets: a search also takes whatever pickpockets left behind"},
-    "plundering": {"70": "Strongbox: lift a camp's or ship's store whole, however heavy, and open it at home"}
+    "plundering": {"70": "Strongbox: lift a camp's or ship's store whole, however heavy, and open it at home", "45": "Plunder Sack: a hide sack (made at the workbench) that holds a chest's worth and slows you while it's full"}
   },
   "bonuses": {
     "social.party_xp": "more skill XP for party members near you",
@@ -216,11 +213,27 @@
     "engineering.spare_parts": "chance a craft at an engineering station returns one part"
   },
   "perks": {
+    "forgery.trade_writ": "a forged toll writ passes a toll post in place of coin",
     "cybernetics.interface": "work a terminal or computer by touch, without a keyboard",
     "digging.clay_nose": "clay beds and dig sites glint within 16 blocks",
     "enchanting.index": "a lectern linked to the enchanting library pulls any stored book by name",
     "fishing.fish_traps": "passive traps, which slowly thin the local stock",
     "gemcutting.fossil_hunter": "dig sites show on your vein sense, and brushing never cracks a find",
-    "hunting.mount": "dress any game animal for the drop its trophy needs at the carpentry bench"
+    "hunting.mount": "dress any game animal for the drop its trophy needs at the carpentry bench",
+    "improvised_armour.spare_parts": "hits on junk armour shake loose iron, brick, or planks",
+    "improvised_armour.dented": "a blow dented into junk armour charges your next strike",
+    "looting.share_the_spoils": "a search rolls once more for each teammate within 8 blocks, each roll to its own player",
+    "grave_robbing.restless_help": "the first robbing of a grave at night may raise its occupant (one in three) to fight beside you for a minute",
+    "smuggling.nothing_to_see": "a search of you misses each banned stack about one time in three",
+    "fencing.no_questions": "fences buy stolen artifacts, which they turn away from anyone else",
+    "fencing.made": "every fence pays you the full honest price and keeps no cut",
+    "intimidation.knuckle_crack": "threats made in the dark get better odds",
+    "doing_time.commissary": "buy bread from the jailer",
+    "bounty_hunting.no_escape": "a named raid leader you've hit can't escape for a minute when the raid ends",
+    "bravery.first_in": "your first blow on an unhurt boss, or a foe with twice your health, draws it to you and staggers it",
+    "bravery.lead_by_example": "hit a foe with twice your health and allies within 8 blocks shrug off screen shake and fear for 10 seconds",
+    "bravery.don_t_look_away": "a foe with twice your health can't heal while your last hit on it still counts (5 seconds)",
+    "commanding.double_time": "units you send to a spot go there 30% faster",
+    "commanding.not_today": "once every five minutes for each unit, a unit under your orders that would die is left at one heart"
   }
 }

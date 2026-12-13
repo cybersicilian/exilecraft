@@ -99,6 +99,7 @@ uniform vec3 exileSkyX;
 uniform vec3 exileSkyY;
 uniform vec3 exileSkyZ;
 uniform vec3 exileNorthPole;
+uniform float exileStarsHome; // 1 once the Hollow Star has fallen and the stars are home (Exile Core), else 0
 uniform vec2 exileMist; // ground mist round the camera: thickness 0..1, height of its top
 // Exile Portals (#1601) sets this on the terrain programs only while a window's far mesh draws: 1 + the DIM_* code of
 // the world the window shows (from this pack's dimension.properties), else 0. Packs that don't declare it get the

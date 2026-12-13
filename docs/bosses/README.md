@@ -13,6 +13,7 @@ To play a fight in survival with any gear and skills, unable to die, and log how
 [trials.md](trials.md) (`/exile trial`).
 
 MineTorio’s [Queen and Overmind](minetorio-mid-bosses.md) are optional Act 7 and 8 mid-bosses; their trophies are alchemy ingredients (#1529).
+Terramity's [Gob and the Trial Guardian](terramity-side-bosses.md) are optional Act 3 and Act 5 side bosses, kept as the mod's fights; their trophies are Tinkers parts (#3264).
 
 ## The ladder
 
@@ -52,7 +53,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 9 | The Crane Foreman | new (2026-12-03, replaces the Cannon Walker) | Knot its booms: each head hunts whoever it chalked, so swap sides and make two strikes cross | A blued-black crane on four outriggers, five arms each a tool in its own enamel, one amber lamp, 12 blocks | [14](14-crane-foreman.md) |
 | 9 | The Iron Harrier | new (2026-12-03, replaces the Drill Abbot) | Make it stall: get a quarry above its stall line and it climbs until its wings lose the air | A barn-sized iron ornithopter on four sail-wings, 16 of wingspan | [15](15-iron-harrier.md) |
 | 9 *age* | The Selenarch | new (2026-12-05, Act 9's own boss by Ian's card; [#2290](https://github.com/cybersicilian/exilecraft/issues/2290)) | Drive it over the edge: push it while it is light (airborne or skidding) off the Shelf's Lip, and each fall breaks a plate | A colossal lunar ram, anorthosite plates and ringed impact-glass horns, 9 blocks at the shoulder | [26](26-selenarch.md) |
-| 9 *side* | The Concord Engine | to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's | Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card) | The Walker, the Abbot and the Loom coupled, 12.3 blocks | [25](25-concord-engine.md) |
+| 9 *side* | The Concord Engine | re-planned for the new trio (2026-12-13, #2074); not built, and the model in the mod is still the old three's | Uncouple it: spring each coupling by its own engine's verb (stall the Harrier, knot the booms, make the worm overreach) | The Leviathan carrying the Foreman on its collar and the Harrier on the crane's mast, about 14 blocks | [25](25-concord-engine.md) |
 | 10 Reach | The Escapement | new | Walk the stopped moment: move to safety while time is locked | Walking longcase clock, 9.9 blocks | [16](16-escapement.md) |
 | 10 Reach | The Crucible Wyrm | new | Ride it: board at a breach, break beads, get off before the dive | 44-block serpent of kiln-glass beads | [17](17-crucible-wyrm.md) |
 | 10 Reach | The Arc Tyrant | new | Earth its landing: throw the target spire's breaker before the stroke | Crowned coil-chested conductor, 7.5 blocks | [18](18-arc-tyrant.md) |
@@ -79,7 +80,7 @@ a tag or share naming an unregistered entity or item would fail to load):
 | Data | Lists now | Waits on |
 | --- | --- | --- |
 | `exile/boss_ladder/frontier.json` (Reckoning Board) | every ladder boss through Act 10, with the Act 9 trio as Sapper Leviathan, Crane Foreman, Iron Harrier (#2080) | nothing; unregistered rungs stay off the board |
-| `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr, Kaplan (wipe resets him, `boss_fights_reset`, #2078) | Wither and Dragon (kept out, DESIGN-CALLS #2078); the Selenarch, once its fight entity opts in; the trio and the rest as built |
+| `#exile_core:boss_fights` | Ring, Keeper, Regent, Orrery, Matriarch, Vohr, Kaplan (wipe resets him, `boss_fights_reset`, #2078), the Selenarch (#3094: a wipe despawns it, its `remove` puts the Shelf back, and a new Air Lure calls it again) | Wither and Dragon (kept out, DESIGN-CALLS #2078); the trio and the rest as built |
 | `exile/boss_shares/` | Matriarch, Ring, Keeper, Regent, Orrery, Selenarch (Frontier); Slider, Sun Spirit, Valkyrie Queen (Aether pack) | Mossback, Vohr, Kaplan and the trio (cores renamed `leviathan_core`, `foreman_core`, `harrier_core`, unbuilt) |
 
 ## Cross-boss review
@@ -168,7 +169,7 @@ Build these once in Exile Frontier (`boss/` and subpackages). "Grows from" names
 | **ArenaScene** | A scripted set-piece step list: boss untargetable, attacks paused, its own tells allowed, and the outcome picks the next phase | Ooze (Drink), Matriarch, Thrummother, Mossback, Keeper, Regent, Warden (Stalk), Wither, Dragon, Consort (Veil), Leviathan (the anchor), Foreman (Standing Order), Harrier (the iris), Echoes, Archon | New; part of FrontierBoss's transitions |
 | **Hold** | A capped hold with break-out, ally free and a grace window | Mossback (vines), Consort (swallow) | Exile Core's rooted effect |
 | **ForceField + cover ray** | Directional or radial push with crouch, lee and per-entity factors, plus a block ray that tests cover from a source | Orrery (wind), Hollow Star (Draw), Thrummother (Fan), Choir (pane shelter) | The Orrery's built gusts |
-| **FallingStar** | A star projectile with a landing circle, flight time fixed at launch, and a crater | Dragon, Consort, Hollow Star, Echoes, Archon, Starfall craters | New (`StarShardEntity` in the Dragon plan) |
+| **FallingStar** | A star projectile with a landing circle, flight time fixed at launch, and a crater | Dragon, Consort, Hollow Star, Echoes, Archon, Starfall craters | New: one name, `FallingStarEntity` (the Dragon plan first called it `StarShardEntity`; #2065) |
 | **BossShot** | A boss's own projectile (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): a model of its own from the boss's palette, turned along its flight, a looping `flight` clip, more than one look by `look_<n>` bones | Every boss that throws something (a FallingStar is one too) | Landed 2026-12-03 (#2065): `boss/BossShot`, `client/BossShotRenderer`, `tools/textures/shot_rig.py`; the Regent's `molten_glob` and `flue_jet`, the Matriarch's `matriarch_glob` and `matriarch_shard` |
 | **Model kit** | GlowLayer, `Keys` event numbers from 70, a shown-part mask, ring-segment builder | Ring, Orrery, Choir, Escapement, Tyrant, Archon, all models | `TollingRingModel` (`bellShown`, hoop) and `Keys.java` on the art branch |
 
@@ -262,7 +263,15 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    splash are the boss's own particles as above. A boss may fly one shot for several attacks (the Matriarch's
    shard rains). The Slag Regent's glob and its organ's jets of fire, and the Splinter Matriarch's venom, web and shards, have theirs; the
    Foundry Keeper's cast copy is the copied item in the round, glowing hot and tumbling (`CastCopyRenderer`); the
-   rest follow as each boss is built (#2065).
+   rest follow as each boss is built (#2065). Their looks are named so no plan falls back on a vanilla shot or another
+   boss's: the Ooze Regent `gel_glob` (built); the Regent's Flue Barrage `flue_jet` (built); Vohr's `vohr_spike`
+   (built); the Gale Orrery's bearing drop `orrery_bearing` (a brass ball bearing, oil-dark, a ring of rain round it);
+   the Crucible Wyrm `wyrm_glass_glob`; the Hollow Star `reef_glob`; the Wither `ash_skull` and `soul_skull`; the
+   Dragon `breath_bolt`; the Prism Choir `choir_facet` (a cut facet in its voice's colour, one `look_<n>` a voice);
+   the Echoes `echo_shell_shard` and `echo_chime_rod`; Kaplan's `kaplan_coal` (a charcoal billet, one end alight);
+   the Consort `consort_shard`, the Escapement `escapement_tooth` and the Arc Tyrant `tyrant_mote`; the Aether
+   Keepers' `gust_bolt`, `bog_arrow` and `sun_ember`; the Act 9 trio's in #2101. A falling star is one primitive,
+   `FallingStarEntity`.
 5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
    then **write** everything into the mod with `python3 tools/textures/bosses.py` (it caps every sheet at 1024 a side,
    `sheet_cap.py`, and drops baked keyframes a straight line already gives, `anim_thin.py`: Ian, 2026-12-11, #2725),
@@ -402,7 +411,8 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
 
     Soft parts (glow, cloud, gel, smoke, liquid, leaves and cloth: `SOFT`) and bones hidden at rest (stumps, crack
     slivers, and the other looks in `bosses.HIDDEN`) don't collide, and a clip in `bosses.UNCLIP_SKIP` stays as
-    drafted. `python3 tools/textures/boss_checks.py` reports what is left. It also checks that every boss is
+    drafted. Cloth cut from a material the body wears too is named by bone in `bosses.CLOTH` (the Archon's coat
+    tail, #3151): left solid, it turns a leg off its planted foot each time it brushes a calf. `python3 tools/textures/boss_checks.py` reports what is left. It also checks that every boss is
     destructible: it has crack zones, its limbs are zones with stumps, its Java spec's zones match, and each limb
     zone's loss is declared. It fails a boss whose fight exists (`FIGHTS`) and lists bosses still in drafts, and gaps
     held under an issue (`LATER`), as todo (#2094).
@@ -497,8 +507,9 @@ this fight) second timer to respawn. If all players are dead, then the boss desp
 
 Every boss, when its fight lands, also gets its **relic**: one boss-only gun part whose effect echoes the boss's
 signature verb and whose flavour line is its lesson in five words or fewer. Add a row to `RELICS` in
-`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). The built four have theirs:
-Last Toll, Quenchbore, Damper and Leeward (#729).
+`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). Ten have theirs: Last Toll, Quenchbore, Damper and
+Leeward (#729), Rimshot (the Selenarch), Gape (the Ooze Regent, #3138), Fellshot (Kaplan, #3133), Footlight (Vohr Ym
+Terat, #2069), Ploughshare (the Mossback Engine, #3096) and Tally (the Thrummother, #3093).
 
 ## Open questions for Ian
 

@@ -1,0 +1,28 @@
+{
+  "_comment": "Cyberspace is an extension of AE2 (Ian, 2026-12-05, #2375): the Virtual Machine's core is a quantum core (AE2's processors on the pack's carbon) in graphene-coated iron, wired with AE2's quartz fibre and seated on fluix, the stuff of the network it becomes a store of. Replaces Cyberspace's own recipe of the same id; the file name follows the mod's <item>_recipe pattern and was not checked against its jar.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iqi",
+    "qcq",
+    "ifi"
+  ],
+  "key": {
+    "i": {
+      "item": "cyberspace:graphene_coated_iron_ingot"
+    },
+    "q": {
+      "item": "ae2:quartz_fiber"
+    },
+    "c": {
+      "item": "cyberspace:quantum_core"
+    },
+    "f": {
+      "item": "ae2:fluix_crystal"
+    }
+  },
+  "result": {
+    "id": "cyberspace:virtual_machine_core",
+    "count": 1
+  }
+}

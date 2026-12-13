@@ -364,6 +364,47 @@ most. The cradle is 3% of its health: front hits count double, the captive's 1.5
 and heals 3%. The Veil, death and unloading let the captive go with grace. Still to come: fans while burdened, the
 gleamlets, the Second Starfall, the plunge pair, the lance, the rim and its catch, and the Glazed Crown.
 
+**Built, slice 2 part 2 (#3147, not compiled).** Everything left on that list, as code:
+
+- **The arena** (`ConsortArena`): the rim at radius 16 rises as it does (3 high, 6 under Hollow), gel until the Veil
+  and crystal after, unbreakable, and it throws back whoever presses on it. Gaps in the floor glaze over. All of it is
+  one `FightBlocks` box, put back on death and on a reset. The void catch (floor −8 within 24: set down inside the
+  nearest rim point for 15%, with grace), placed blocks spat back at their placer after 100 ticks, floor blocks that
+  give nothing and refill after 60 ticks, the lift-out for anyone 3 under the floor for 60 ticks, and the plunge's four
+  gel puddles. Left alone for 400 ticks it heals; 200 more and the rim sinks and the crown lies on the bed again.
+- **The Glazed Crown** (`GlazedCrownItem`): used on ender slime grass (tag `exile_frontier:gleam_bed`, or any block
+  named `…ender…slime_grass`). It refuses with a dull chime and the "not yet" or "not here" cue, not with words, until
+  the Dragon is dead and unless 70% of the floor within 16 is solid. Recipe: 4 sky congealed slime, 4 ender slime
+  crystal, one lens (tag `exile_frontier:crown_lenses`: a spyglass until the Act 8 lens has an id).
+- **Gleamlets** (`GleamletEntity`): they hop home at about 0.12 blocks a tick and merge within 2.5 (2% heal, two more
+  shards on the next fan); while it is burdened up to three cling to the cradle and each takes a quarter off every cut;
+  a shard through one leaves as three at ±15°, the lance through one splits ±30°; 6% to touch, three blows to kill.
+  Cap 6 (3 against one player, 8 against eight).
+- **After the Veil** (`ConsortLate`, `ConsortAttacks`): the Veil's Second Starfall (six stars between ticks 60 and
+  140, at least 4 apart, a streak into the core for each); the starfall minor (rings of radius 2, 40 ticks, 25%, a
+  gleamlet where each lands); the refracted fan (7 shards over 90°, 9 against eight, lit gleamlets and their lanes
+  drawn); the plunge pair (a second whole plunge on another player; a fan instead against one; a third against eight);
+  the prism lance (rise 6, 35 ticks of stakes and guide line, a 1.5-wide beam from 3 to 20 out sweeping 90° in 40
+  ticks, 20%, once each 20 ticks). Majors turn plunge pair, swallow, lance. While burdened it fans at its top cutter
+  every 60 ticks. Twenty blocks up for 100 ticks makes you the next blink burst's mark.
+- **Dissonant's Pair** (`ConsortPair`): a 100-tick tear at 25%, then two half-size Consorts on one pool: a twin with
+  no bar, whose every blow taken lands on the first. They stand 8 out either side of the bed and turn 0.75° a tick
+  with the tether between them (10%, once each 20 ticks); while the first is burdened the twin circles it, and a blow
+  on the twin worth 2% of the pool drops the tether for 60 ticks. The twin fans 15 ticks after the first and takes
+  the pair's second plunge. Drop: *Cradling* (`exile_tinkers:cradling`, a chestplate modifier crystal).
+- **Hollow's mark**: the top cutter of a cut-out wears a ring of motes and is the next swallow's target, down a strip
+  9 long.
+- **Drops and data:** the Consort's Prism (core, boss shares), star glaze (`exile_frontier:star_glaze`, 2 to 3 and
+  twice that on the first kill; Exile Tinkers makes gleam gel of it, one glaze a unit), coins, the Dissonant crystal; its bestiary page; twenty
+  `entity.gleam_consort.*` sound events.
+
+**Stand-ins and what is owed.** The rim is slime block then amethyst block and the glaze is purple stained glass (its
+own `gleam_rim` and `gleam_glaze` blocks are art owed; the rules are whole). A gleamlet wears its own model, which has no clips yet (a hop and a cling are owed).
+The three items wear vanilla sprites. Every sound is a vanilla event. The starfall has no clip of its own (it holds
+its idle for 20 ticks), and the falling star is drawn in particles, not as a `FallingStarEntity`. The Pair is the
+same model at half scale (`Attributes.SCALE`); whether its monster parts follow the scale is a play check. The
+gems from Apotheosis' End pool and the platinum-coin split are not in its loot table: it pays the ladder's coin roll.
+
 ## Open questions
 
 **Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):

@@ -45,7 +45,8 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         var values = ResourceNodePurity.values();
         int next = (nodeBE.getPurity().ordinal() + 1) % values.length;
         nodeBE.setPurity(values[next]);
-        player.displayClientMessage(Component.literal("Purity set to " + values[next]), true);
+        // A creative builder's setting, so it goes to their chat: the pack shows no action-bar text.
+        player.displayClientMessage(Component.literal("Purity set to " + values[next]), false);
 
         return InteractionResult.SUCCESS;
     }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.role.GapBook;
+import com.cybersicilian.exile_core.storage.PackStorage;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -74,8 +75,17 @@ public final class StageSteps {
                 : nbt.getList("palettes", Tag.TAG_LIST).getList(0);
         List<BlockState> palette = new ArrayList<>();
         for (Tag t : paletteTag) palette.add(NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), (CompoundTag) t));
+        // The plan's vanilla chests and barrels are retired (#3437): its builders set the pack's, in the building's wood.
+        ListTag blocks = nbt.getList("blocks", Tag.TAG_COMPOUND);
+        List<BlockState> placed = new ArrayList<>(blocks.size());
+        for (Tag t : blocks) {
+            int i = ((CompoundTag) t).getInt("state");
+            if (i >= 0 && i < palette.size()) placed.add(palette.get(i));
+        }
+        String wood = PackStorage.woodOf(placed).orElse(PackStorage.FALLBACK_WOOD);
+        palette.replaceAll(s -> PackStorage.replace(s, wood));
         List<Step> steps = new ArrayList<>();
-        for (Tag t : nbt.getList("blocks", Tag.TAG_COMPOUND)) {
+        for (Tag t : blocks) {
             CompoundTag b = (CompoundTag) t;
             int i = b.getInt("state");
             if (i < 0 || i >= palette.size()) continue;

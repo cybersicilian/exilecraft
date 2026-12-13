@@ -30,7 +30,7 @@ been booted or exported; compiled and seen in game is the last 20% and is Ian's 
 
 - **Ian's build:** the stream works' pond check and Lens stops (#3428), the Star Tomb's and Overgrown Reliquary's traps firing (the `-inside` stops), the five new kinds' Lens stops, the deep kinds' stops (`old_workings-inside`, `hushed_city-inside`); boot, export and audit (#1661, #1663, #1667), the drainage pool check (#1580), the seed 2027 tour
   (#3197), compiling the landform shapes and `TownLinks.ends`.
-- **Next agent work:** the Star Tomb's puzzle (#3429, its accessory is the loot thread's), the fortress and End city (#3431; the fortress after #2293 says where the altar goes), then #3348-#3351's blocks once drawn. Plan-100's Claude-lane worldgen rows are all done.
+- **Next agent work:** the Star Tomb's puzzle (#3429, its accessory is the loot thread's), the Mooring Spire's look (#3431: the End city is rebuilt, the fortress stays YUNG's), then #3348-#3351's blocks once drawn. Plan-100's Claude-lane worldgen rows are all done.
 - **Art:** trap models #3391; giant kelp, manganese nodule, sargassum, glasswort and black sand (#3348-#3351).
 - **Antigravity:** #1198, #3296, the endemics.
 - **Other threads:** structure loot (#2845), the Annal's seats (#3197), the Dissonance (its own thread).

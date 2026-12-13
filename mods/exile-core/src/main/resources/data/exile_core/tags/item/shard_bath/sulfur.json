@@ -1,0 +1,10 @@
+{
+  "_comment": "The sulfur salt a shard bath takes to tune a shard to fire (#1123).",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:sulfur_dust",
+      "required": false
+    }
+  ]
+}

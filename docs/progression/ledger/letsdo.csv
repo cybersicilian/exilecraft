@@ -1724,7 +1724,7 @@ hearth_and_timber,hearth_and_timber:waxed_weathered_thatch_stairs,Waxed Weathere
 hearth_and_timber,hearth_and_timber:weathered_thatch,Weathered Thatch,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:weathered_thatch_slab,Weathered Thatch Slab,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:weathered_thatch_stairs,Weathered Thatch Stairs,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-hearth_and_timber,hearth_and_timber:white_plaster,White Plaster,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+hearth_and_timber,hearth_and_timber:white_plaster,White Plaster,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"Also fired from gypsum in the pit kiln (#3383)"
 hearth_and_timber,hearth_and_timber:yellow_plaster,Yellow Plaster,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 herbalbrews,herbalbrews:black_tea,Black Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:black_tea_block,Black Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1867,7 +1867,7 @@ lilis_pottery,lilis_pottery:handmade_brick_slab,Handmade Brick Slab,block,0,"Act
 lilis_pottery,lilis_pottery:handmade_brick_stairs,Handmade Brick Stairs,block,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583
 lilis_pottery,lilis_pottery:handmade_brick_wall,Handmade Brick Wall,block,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583
 lilis_pottery,lilis_pottery:handmade_bricks,Handmade Bricks,block,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583
-lilis_pottery,lilis_pottery:kiln,Kiln,block,1,"Act 1 masonry table, Construction 5",exile:masonry_table,construction,5,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583; paced: material-acts
+lilis_pottery,lilis_pottery:kiln,Kiln,block,-,"Retired into the built kiln, which fires glazes (#3438)",,,,cut,datapack,exile_core:kiln_hatch,"Ian 2026-12-12: ""furnaces should be a multiblock, even basic ones""; docs/plans/graded-storage-and-hearths.md s3 (default; settles the #583 call). In #exile_core:retired_furnaces: a placed one never lights; recipe off, hidden"
 lilis_pottery,lilis_pottery:lilis_pottery_table,Lili's Pottery Table,block,1,"Act 1 masonry table, Construction 5",exile:masonry_table,construction,5,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583
 lilis_pottery,lilis_pottery:lilis_statue,Lili's Statue,block,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583
 lilis_pottery,lilis_pottery:plant_bowl,Plant Bowl,block,0,"Act 0 masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,Glazed decor pottery; Lili's kiln against Exile Core's kiln is a call in #583

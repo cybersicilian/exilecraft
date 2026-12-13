@@ -2,6 +2,10 @@
   "entity": "legendary_monsters:flame_drifter",
   "kind": "monster",
   "act": 8,
+  "acts": [
+    8,
+    8
+  ],
   "level": 650,
   "habitat": [
     "legendary_monsters:space_station"

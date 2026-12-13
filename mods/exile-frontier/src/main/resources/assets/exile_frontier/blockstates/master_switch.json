@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "closed=false,facing=north": {
+      "model": "exile_frontier:block/master_switch"
+    },
+    "closed=false,facing=east": {
+      "model": "exile_frontier:block/master_switch",
+      "y": 90
+    },
+    "closed=false,facing=south": {
+      "model": "exile_frontier:block/master_switch",
+      "y": 180
+    },
+    "closed=false,facing=west": {
+      "model": "exile_frontier:block/master_switch",
+      "y": 270
+    },
+    "closed=true,facing=north": {
+      "model": "exile_frontier:block/master_switch_closed"
+    },
+    "closed=true,facing=east": {
+      "model": "exile_frontier:block/master_switch_closed",
+      "y": 90
+    },
+    "closed=true,facing=south": {
+      "model": "exile_frontier:block/master_switch_closed",
+      "y": 180
+    },
+    "closed=true,facing=west": {
+      "model": "exile_frontier:block/master_switch_closed",
+      "y": 270
+    }
+  }
+}

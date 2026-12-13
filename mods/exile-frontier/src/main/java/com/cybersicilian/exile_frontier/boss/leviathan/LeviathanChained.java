@@ -81,11 +81,15 @@ final class LeviathanChained {
         if (worm.windingUp() || leap != null || worm.openSeams() != 0) return;
         if (--minor > 0) return;
         boolean goad = !worm.parts().broken(LeviathanRig.GOAD);
-        Vec3 bait = bait(level);
-        LivingEntity target = worm.getTarget();
+        // Yoked into the Concord with the perch locked, it goes for the lamp's mark: bait and servants don't draw it.
+        Vec3 bait = worm.muster().seen() ? null : bait(level);
+        LivingEntity target = worm.muster().quarry(worm.getTarget());
         boolean fired;
+        Player high = worm.pillared();
         if (bait != null) {
             fired = lunge(level, bait, null);
+        } else if (high != null) {
+            fired = lunge(level, high.position(), high); // a pillar is just a taller target
         } else if (target == null || !target.isAlive()) {
             return;
         } else {
@@ -187,6 +191,7 @@ final class LeviathanChained {
             return;
         }
         LeviathanRig.sound(level, worm.chain().anchor(), LeviathanRig.S_TAUT, 5.0F, 0.7F);
+        worm.muster().lever(com.cybersicilian.exile.rules.boss.ConcordRules.Lever.OVERREACH, stop);
         overreaches.add(stop);
         if (overreaches.size() > 2) overreaches.remove(0);
         int hold = worm.crowd() <= 1 ? LeviathanRig.STRETCH_SOLO : LeviathanRig.STRETCH_TICKS;
@@ -325,6 +330,7 @@ final class LeviathanChained {
             }
             level.sendParticles(LeviathanRig.fx(LeviathanRig.P_SPOIL), at.x, at.y + 0.5, at.z, 40, 1.2, 0.6, 1.2, 0.3);
             BossImpact.shake(level, at, 20.0, 0.5F, 12);
+            worm.churn(at, CRACK); // the square is churned to a hole one deep, 300 ticks
             worm.windUp(LeviathanRig.SURFACE_TICKS + 14, null, this::drawBack);
         });
         return true;

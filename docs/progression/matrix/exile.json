@@ -359,20 +359,17 @@
             {"from": "mobs_of_mythology:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
             {"from": "exile_core:taxonomy", "via": "hook", "what": "a page's scientific name, kin and weaknesses come from the Systema"}
           ]},
-        "reach_gates": {"name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array", "pillar": "power", "act": 10,
-          "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Stellar Cannon is charged by its own four chargers, not by the gates (#1962).",
-          "gap": "#2286: designed, not built; frozen until the Reaches are redrafted",
+        "reach_gates": {"name": "The Reach doors: a rift held open by the Rift Stabilizer", "pillar": "power", "act": 10,
+          "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962).",
+          "gap": "#3450: landed, never compiled or seen in play",
           "takes": [
-            {"from": "celestech:stellar", "via": "power", "what": "star power runs the four mega multiblocks"},
-            {"from": "create:kinetics", "via": "gate", "what": "the Great Flywheel's kinetic gate (the Gearward)"},
-            {"from": "tconstruct:smeltery", "via": "gate", "what": "the Mega Foundry's foundry gate (the Kiln)"},
-            {"from": "oritech:power", "via": "gate", "what": "the Discharge Tower's FE gate (the Stormwire)"}
+            {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam on the stabilizer's port: a minute of one laser a crossing"}
           ]},
-        "reaches": {"name": "The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism", "pillar": "explore", "act": 10,
-          "role": "Four Nether-sized dimensions played in any order, each with its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a boss that drops a key.",
-          "gap": "#434: the dimensions are not built yet; their gates are #461-#464",
+        "reaches": {"name": "The four Reaches: the Stillwork, the Glassmelt, the Strikefields and the Long Noon", "pillar": "explore", "act": 10,
+          "role": "Four flat, bounded dimensions played in any order, each with one rule for how a base works, its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a keeper that drops a key (acts/act-10-reaches.md).",
+          "gap": "#3450: landed, never compiled or seen in play",
           "takes": [
-            {"from": "exile_frontier:reach_gates", "via": "gate", "what": "each Reach opens on its tech gate"},
+            {"from": "exile_frontier:reach_gates", "via": "gate", "what": "each Reach opens on a stabilized rift"},
             {"from": "exile_frontier:bosses", "via": "place", "what": "the Reach bosses (docs/bosses/16-19)"}
           ]},
         "dark_realm": {"name": "The Dark Realm and the Hollow Star", "pillar": "fight", "act": 10,

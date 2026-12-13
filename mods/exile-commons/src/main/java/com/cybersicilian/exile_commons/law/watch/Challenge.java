@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_commons.law.watch;
 
+import com.cybersicilian.exile.rules.crime.ForgeryRules;
 import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile.rules.crime.LawEnds;
 import com.cybersicilian.exile.rules.crime.Persuasion;
 import com.cybersicilian.exile.rules.crime.Persuasion.Approach;
 import com.cybersicilian.exile.rules.crime.Standing;
 import com.cybersicilian.exile.rules.crime.WatchRules;
+import com.cybersicilian.exile_commons.law.Forgery;
 import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.law.LawPerks;
 import com.cybersicilian.exile_commons.law.contraband.Contraband;
@@ -36,14 +38,15 @@ import net.minecraft.world.item.ItemStack;
 /**
  * A guard's stop (docs/crime/watch.md § Wanted): the talk box a wanted player gets, held by the watch so it shows only
  * these buttons ({@link WatchTalk#holds}). Pay the fine, or hand back the goods and half of it; come along to the cell;
- * Grease (Bribery 45); bribe, threaten or talk your way out, each once, its chance on the button; or walk away. Closing
+ * Grease (Bribery 45); bribe, threaten or talk your way out, each once, its chance on the button; show a forged paper
+ * made out to this town ({@link Forgery}, #1501); or walk away. Closing
  * the box or walking away is answered with a warning first; the second time the guards turn on you. One stop per
  * player at a time, kept here by character id and not saved.
  */
 final class Challenge {
     static final String PAY = "watch.pay", GOODS = "watch.goods", COME = "watch.come", GREASE = "watch.grease",
             BRIBE = "watch.bribe", THREATEN = "watch.threaten", LIE = "watch.lie", WALK = "watch.walk",
-            BANKRUPT = "watch.bankrupt";
+            BANKRUPT = "watch.bankrupt", FORGED = "watch.forged";
     /** What the guard does next about a stop it holds. */
     enum Next { STAY, CHASE, END }
 
@@ -54,6 +57,8 @@ final class Challenge {
     private static final class Stop {
         final UUID guard, town;
         boolean opened, warned;
+        /** A forged paper was shown here and seen through: this guard takes no second one. */
+        boolean forged;
         final EnumSet<Approach> failed = EnumSet.noneOf(Approach.class);
 
         Stop(UUID guard, UUID town) {
@@ -155,6 +160,10 @@ final class Challenge {
             out.add(new Talk.Option(THREATEN, labelled("threaten", chance(p, guard, town, st, Approach.INTIMIDATE))));
         }
         if (!s.failed.contains(Approach.LIE)) out.add(new Talk.Option(LIE, labelled("lie", chance(p, guard, town, st, Approach.LIE))));
+        if (!s.forged) {
+            Forgery.heldFor(p, town.settlement.id).ifPresent(paper -> out.add(new Talk.Option(FORGED,
+                    labelled("forged", Forgery.chance(paper, WatchRules.severity(st.heat()))), List.of(paper.copyWithCount(1)))));
+        }
         if (ExileSkills.has(p, LawPerks.BANKRUPTCY) && LawPerks.canGoBankrupt(p, town.settlement.id)) {
             out.add(new Talk.Option(BANKRUPT, line("option.bankrupt")));   // Tax Evasion 90
         }
@@ -180,6 +189,7 @@ final class Challenge {
             case THREATEN -> threaten(p, guard, town, s, st);
             case LIE -> lie(p, guard, town, s, st);
             case BANKRUPT -> bankrupt(p, guard, town);
+            case FORGED -> forged(p, guard, town, s, st);
             default -> held(s);
         });
     }
@@ -321,6 +331,37 @@ final class Challenge {
         }
         failed(p, town, s, st, Approach.LIE, ExileSkills.bonus(p, "lying.mark_lie_fails"));
         return line("lie_failed");
+    }
+
+    /**
+     * A forged paper made out to this town: the guard keeps it either way. Taken, the watch looks away for a day, or,
+     * from a hand of Forged Pardon against light heat, the heat is cleared as pardoned. Seen through, it is fraud.
+     */
+    private static Component forged(ServerPlayer p, TownspersonEntity guard, SettlementData.Town town, Stop s, Standing st) {
+        Optional<ItemStack> paper = Forgery.heldFor(p, town.settlement.id);
+        if (paper.isEmpty()) return held(s);
+        int severity = WatchRules.severity(st.heat());
+        double chance = Forgery.chance(paper.get(), severity);
+        ForgeryRules.Use use = Forgery.use(paper.get(), severity);
+        boolean confession = Forgery.marks(paper.get()).confession();
+        paper.get().shrink(1);
+        Cue.took(p.serverLevel(), guard.blockPosition());
+        if (roll(guard) < chance) {
+            if (use == ForgeryRules.Use.PATENT) {
+                // A title's writ (Letters Patent): the slate is clean and the watch looks away for a season.
+                Component said = settle(p, guard, town, LawEnds.Clearance.PARDONED, "forged_patent");
+                ServerLevel level = p.serverLevel();
+                WatchData.get(level.getServer()).standDown(town.settlement.id, Characters.id(p),
+                        level.getGameTime() + ForgeryRules.PATENT_TICKS);
+                return said;
+            }
+            return use == ForgeryRules.Use.PARDON
+                    ? settle(p, guard, town, LawEnds.Clearance.PARDONED, confession ? "forged_confession" : "forged_pardon")
+                    : standDown(p, town, "forged_pass");
+        }
+        s.forged = true;
+        Forgery.caught(p, town.settlement.id, severity);
+        return line("forged_seen");
     }
 
     private static void failed(ServerPlayer p, SettlementData.Town town, Stop s, Standing st, Approach how, double softening) {

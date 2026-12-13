@@ -63,12 +63,11 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Unlocks:** 20 Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it.
   45 Plunder Sack: a sack (made at the tailor's) that holds a chest's worth and slows you while it's full. 70
   Strongbox: a camp's or ship's store lifts whole in your arms however heavy (Carry On's carry), to open at home; the
-  lift is plunder. 99 First Pick: when your side wins a siege you fought in, you take the town's best stack before the
-  off-screen sack takes the rest.
+  lift is plunder. 99 First Pick: when a raid leader has fallen, the store in its camp holds one find more for you.
 - **Branch, Raider:** 15 Grab and Go (open a camp's store with foes near and what fits tips straight into your pack) ·
   30 Load Up (plunder taken beside your chest boat, chest minecart or pack animal goes straight into it) · 50 Divide
-  the Spoils (plunder you carry off splits evenly with groupmates within 16 blocks) · 70 Trophy (take a camp's or
-  ship's banner; while it hangs in your hall, that faction raids your town less) · 90 Dread Name (a faction you've
+  the Spoils (plunder you carry off splits evenly with groupmates within 16 blocks) · 70 Trophy (take a camp's
+  banner; while it hangs in your town, that faction is drawn against it half as often) · 90 Dread Name (a faction you've
   plundered three times abandons a camp when you ride up, leaving its stores).
 - **Bonus:** +30% plunder in a store; −30% slow from a full sack.
 
@@ -123,14 +122,15 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 
 - **Line:** "New skill: Grave Robbing. Respect the dead. Rob them anyway."
 - **Trained by:** taking grave goods from a crypt's, a tomb's or a graveyard's coffins and chests (D&T's crypts and
-  graveyards, Trek's graveyard and pyramids, the desert pyramid, YUNG's zombie dungeon: `#exile_core:niche/crypts`),
+  graveyards, Trek's graveyard and pyramids, the desert pyramid, YUNG's zombie dungeon: `#exile_core:niche/crypts`;
+  and every Exile Legends delve, whose graves and hoard hold the history's goods, #1553),
   the first take from each. A townsperson's grave in a town's graveyard joins it if Commons buries its dead. A
   friend's GraveStone grave stays Undertaking's. A town's grave reports VANDALISM, and the dead's kin hold a grudge. A
   cursed grave good trains Cursed too. One time in three, less the bonus, a robbed grave wakes its dead beside it: a
   husk in the desert, a stray in the cold, else a zombie or a skeleton.
 - **Unlocks:** 20 Fresh Earth: opening a grave marks the others near that still hold goods (a puff of dust). 45
-  Heirloom: an old grave can hold a lost artifact (R9). 70 Hush Now: what a grave you rob wakes stays down. 99 Barrow
-  King: a crypt's master tomb opens without waking its guardians.
+  Heirloom: opening a grave in a tomb shows where a lost heirloom lies in it (R9). 70 Hush Now: what a grave you rob
+  wakes stays down. 99 Barrow King: a tomb lord's room opens without waking its dead.
 - **Branch, Resurrection Man:** 15 Quiet Spade (digging or brushing in a crypt makes no vibration) · 30 Witching Hour
   (grave goods roll better after midnight) · 50 Fill It In (a grave you fill back in looks untouched: no grudge, no
   report) · 70 Restless Help (a grave you rob at night raises its occupant to fight beside you for a minute) · 90 Let
@@ -195,7 +195,16 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Trained by:** forging a paper at a writing desk: copying a real pass, toll writ, pardon, letter of introduction
   or deed you hold (ink, paper and the original). One new item, a forged paper, with a component naming what it
   copies. Never coins: the coin die stays cut (#1359). A guard who checks one and spots it reports FRAUD (a new kind,
-  below).
+  below). _Built (#1501, not compiled): `exile_commons:forged_paper`, made by sneak-using paper on a lectern or a
+  study desk with ink in the other hand, for the town where your heat is hottest; shown at that town's guard stop.
+  Taken, the watch looks away for a day, and from Forged Pardon (70) against light heat it clears the heat. Steady
+  Hand, Forged Pardon, Masterwork and the bonus are live. The other papers are the same sheet with more on it
+  (2026-12-13, not compiled): Seal Copy presses a wax seal with a honeycomb from the pack and Aged Ink ages it (each
+  likelier to be taken); with Pin It on Them it is a confession, which clears heat however grave; a hand of 99 makes
+  a writ of title, which clears any heat and turns that town's watch away for a season; with Trade Writ and no town
+  after you the desk makes a toll writ, shown at a toll post in place of coin (seen through: FRAUD, weighed by the
+  toll). A deed and a letter of introduction are cut: the pack has no letter, and an outpost deed's worth is the
+  town's standing (DESIGN-CALLS, "Forgery's other papers")._
 - **Unlocks:** 20 Steady Hand: forged papers pass a quick look. 45 Seal Copy: press a wax copy of a seal you've held
   and forge in that house's name. 70 Forged Pardon: a forged pardon (R2) clears a mark of severity 2 or less, unless
   the hall checks its archive. 99 Letters Patent: forge a title's writ (R8); one holding's townsfolk treat you as its
@@ -211,7 +220,11 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Line:** "New skill: Tax Evasion. The crown sends its regards."
 - **Trained by:** carrying taxable cargo into a holding off its roads, round its toll post (checked once, as you
   cross its bounds off a toll link with cargo), and your city's tithe falling short of its stock (the world turn's
-  tithe, once a season). A dodge someone sees reports FRAUD.
+  tithe, once a season). A dodge someone sees reports FRAUD. _Built (#1501, 2026-12-13, not compiled): a crossing
+  near a post is `TollDodge`'s; any other border crossed laden where the law tolls or shuts the way is
+  `BorderDodge`'s, judged once after a post has had its chance. A seat a player's character holds whose tithe fell
+  short of its income at the tithe's rate trains the skill on the season's turn (`RealmTithes`), and is FRAUD at
+  the liege's seat unless the holder has Cooked Books._
 - **Unlocks:** 20 Back Roads: the atlas shows a path round each toll post. 45 Creative Accounting: your city's tithe
   counts a third less of its stock. 70 Offshore: one hidden chest the tithe, the sack and the taxman never count. 99
   Loophole: once a season, one of your liege's laws doesn't apply to you.
@@ -293,11 +306,11 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   faction captains and Wreckers captains, claiming one trains it too. Never players.
 - **Unlocks:** 20 Wanted: take a poster and its target shows on your map once you're within 128 blocks. 45 Bring
   Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty. 70 Trail: a named
-  foe that escapes you leaves a trail back to its camp. 99 Most Wanted: a realm's most dangerous named foe gets a
+  foe that escapes you leaves a trail toward its camp. 99 Most Wanted: a realm's most dangerous named foe gets a
   poster only you can take, and its bounty carries a title (R8).
 - **Branch, Manhunter:** 15 Description (you know a named foe on sight in a crowd or warband) · 30 Manacles (smithed
-  cuffs hold a bound foe; it can't slip away) · 50 Stakeout (wait by a camp's road at dusk and its captain rides
-  out) · 70 No Escape (a named foe you've hit can't flee the fight) · 90 Retainer (a town whose bounties you've
+  cuffs hold a bound foe; it can't slip away) · 50 Stakeout (wait crouched near a camp at dusk and its captain comes out
+  to you alone) · 70 No Escape (a named foe you've hit can't flee the fight) · 90 Retainer (a town whose bounties you've
   cleared pays you weekly to keep its roads).
 - **Bonus:** +30% bounty coin; −30% damage from named foes.
 

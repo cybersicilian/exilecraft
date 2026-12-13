@@ -116,4 +116,17 @@ class GrowRoomTest {
         assertEquals(0, new RoomClimate.Effects(true, 32, 16, 0, 0, 0, 0, 0, 0, 0.5).lamps());
         assertEquals(0, RoomClimate.Effects.NONE.lamps());
     }
+
+    @org.junit.jupiter.api.Test
+    void carbonDioxideFeedsALitRoomUpToItsFullShare() {
+        // #3120: clean air feeds nothing; one fire's worth feeds fully; more than that feeds no more.
+        GrowRoom.Carbon c = GrowRoom.Carbon.DEFAULT;
+        assertEquals(0, GrowRoom.carbonFeed(0, c));
+        assertEquals(0, GrowRoom.carbonFeed(-3, c));
+        assertEquals(c.bonus() / 2, GrowRoom.carbonFeed(c.fullAt() / 2, c), 1e-9);
+        assertEquals(c.bonus(), GrowRoom.carbonFeed(c.fullAt(), c), 1e-9);
+        assertEquals(c.bonus(), GrowRoom.carbonFeed(c.fullAt() * 40, c), 1e-9);
+        assertEquals(1, new GrowRoom.Carbon(10, 7, -2).bonus(), "a chance is at most whole");
+        assertEquals(0, new GrowRoom.Carbon(10, 0.5, -2).uptake(), "a room never gives carbon dioxide back");
+    }
 }

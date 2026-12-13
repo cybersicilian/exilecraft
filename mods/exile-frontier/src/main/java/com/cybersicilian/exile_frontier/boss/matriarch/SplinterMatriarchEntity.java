@@ -58,6 +58,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  *
  * <p>At half health she {@link MatriarchShatter shatters} into two dozen splinters, each broken a little of her
  * health; in phase two she moves only by shattering ({@link MatriarchSwarm}: shatter-runs, volley II, converge).
+ * In Dissonant, at a quarter health, comes phase three ({@link MatriarchDiscord}): two strands more, the harp run, the
+ * reform burst and the brood trail.
  * The third Discord Heart broken since she last fell calls her to its hollow
  * ({@link com.cybersicilian.exile_frontier.dissonance.HeartCall}, #3004); until the hollows themselves land (#3003) she
  * also comes by her egg or {@code /summon}. She strings her web wherever she stands: pegs go into whatever walls rays
@@ -81,7 +83,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     enum Act {
         ARRIVE("arrive"), VOLLEY("volley"), DROP_BITE("drop_bite"), BITE("bite"), DROPPED("dropped"), LAY("lay"),
         POUNCE("pounce"), LAND("land"), SPIT("spit"), WEB_SHOT("web_shot"), SHATTER("shatter"), REFORM("reform"),
-        BURST("burst"), PLUCK("pluck"), RESTRING("restring");
+        BURST("burst"), PLUCK("pluck"), RESTRING("restring"), STAGGER("stagger");
 
         final String clip;
 
@@ -112,11 +114,14 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     private final MatriarchShatter shatter = new MatriarchShatter(this, web);
     private final MatriarchSwarm swarm = new MatriarchSwarm(this, web, attacks);
     private final MatriarchHollow hollow = new MatriarchHollow(this);
+    private final MatriarchDiscord discord = new MatriarchDiscord(this, web);
     private Mode mode = Mode.ARRIVE;
     private boolean started;
     /** Ticks in the current mode; for the arrival, ticks since its clip began (-1 before the reveal starts it). */
     private int timer = -1;
     private int floorFor;
+    /** Her tick count until which a blow of her own winds up: its clip is its tell, so nothing plays over it. */
+    private int blowUntil;
     /** Server: whether her hitboxes are playing the hang. Client: when her last volley's tell began. */
     private boolean hangOn;
     int volleyAt = -100;
@@ -256,6 +261,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     }
 
     void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        blowUntil = Math.max(blowUntil, tickCount + ticks);
         windup(ticks, mark, land);
     }
 
@@ -293,6 +299,10 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     MatriarchShatter shatter() {
         return shatter;
+    }
+
+    MatriarchUnstring unstring() {
+        return unstring;
     }
 
     int strandHeld() {
@@ -364,6 +374,10 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
             loose(Mode.SHATTER);
             shatter.begin(level);
         }
+        if (discord.due(level)) { // Dissonant, a quarter of her health left: she screams and strings two lines more
+            setPhase(3);
+            discord.begin(level);
+        }
         switch (mode) {
             case RIDE -> ride(level);
             case DROP -> attacks.fall();
@@ -387,6 +401,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
             default -> { }
         }
         attacks.tick(level);
+        attacks.strands().tick(level); // a harp run plays on whatever she does meanwhile
         unstring.tick(level);
     }
 
@@ -521,7 +536,11 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     @Override
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
-        if (level() instanceof ServerLevel level) MatriarchBody.broken(level, zone, at);
+        if (!(level() instanceof ServerLevel level)) return;
+        MatriarchBody.broken(level, zone, at);
+        // A limb snapped off staggers her (she reels, Limbs): shown, unless a blow of hers is winding, whose clip is its tell.
+        boolean standing = mode == Mode.RIDE || mode == Mode.FLOOR || mode == Mode.WALL;
+        if (standing && tickCount >= blowUntil && MatriarchBody.LIMBS.loss(zone) != null) act(Act.STAGGER);
     }
 
     // ---- alone in her hollow (MatriarchHollow) ----
@@ -533,6 +552,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         walls.letGo();
         shatter.clear();
         swarm.clear();
+        attacks.strands().clear();
         rider.off();
         director.clear();
         setInvisible(false);
@@ -564,6 +584,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         walls.letGo();
         shatter.clear();
         swarm.clear();
+        attacks.strands().clear();
         pose(false, false);
         onWeb(false);
         if (level() instanceof ServerLevel server) {
@@ -597,6 +618,13 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     @Override
     public void handleEntityEvent(byte id) {
         if (!MatriarchBody.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    /** Her omen (#3130): the copy an omen draws comes down its silk line and strings its web, as she does. */
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(Act.ARRIVE.event());
+        return true;
     }
 
     @Override
@@ -662,8 +690,20 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     }
 
     /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    /** Whether {@code pos} is within two blocks of either end of a strand (a peg) or of the knot: no cluster there. */
+    private boolean byAPeg(net.minecraft.core.BlockPos pos) {
+        Vec3 at = Vec3.atCenterOf(pos);
+        for (int i = 0; i < web.size(); i++) {
+            MatriarchWeb.Strand s = web.strand(i);
+            if (s != null && (at.distanceToSqr(s.low) < 4.0 || at.distanceToSqr(s.high) < 4.0 || at.distanceToSqr(s.knot) < 4.0)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     protected java.util.List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
-        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.splinterMatriarch(this);
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.splinterMatriarch(this, this::byAPeg);
     }
 }

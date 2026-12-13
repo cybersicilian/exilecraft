@@ -74,7 +74,7 @@ Each verb against the README ladder (and against the side bosses the pack alread
 | Slider | Mine it on the move: only picks bite, and only on the seam that trails its slide | Mossback (lead its roll into a pier), Drill Abbot (dig in), Mowzie's Wroughtnaut (hit its back) | Distinct. The Slider is never lured into anything (no crash-into-pillar payoff, which is the Mossback's). The seam moves with every slide, so it is a chase, not a fixed back. |
 | Valkyrie Queen | Parry her lunge: block on her flash and she is thrown off balance | Warden (pass the noise) | Distinct. Nobody on the ladder parries. She challenges each player in turn by a shown rotation, not by who is loudest or hit hardest, so the group never hands her attention around (that would be the Warden's). |
 | Sun Spirit | Rally the cold: keep the ice crystal in the air from player to player until it is cold enough, then drive it in | Prism Choir (return the song), Foundry Keeper (quench), Twilight's Lich (hit its bolts back) | Near, fixed. A single return is the Lich's and the Choir's ending. Here the verb is the **pass**: one strike does nothing, three touches between players do. Cooling the boss to open it rhymes with the Keeper's quench, but the Keeper is lured under water; nothing is lured here. |
-| Keeper of Winds | Ride its blast: step into its updraft charge to be thrown up to the perch it hides on | Gale Orrery (find the lee), Arc Tyrant (spires), Tolling Ring (off the ground on the beat) | Distinct. The Orrery teaches sheltering from wind; this teaches using it. The Orrery's Updraft modifier is not reused (its drop is Windward). |
+| Keeper of Winds | Ride its blast: step into its updraft charge to be thrown up to the perch it hides on | Gale Orrery (find the lee), Arc Tyrant (spires), Tolling Ring (off the ground on the beat) | Distinct. The Orrery teaches sheltering from wind; this teaches using it. The Orrery's Updraft modifier is not reused (its drop is Crosswind). |
 | Keeper of Tides | Strand it: it can't be hurt while it stands in water, so lift it, shove it or catch the ebb | Foundry Keeper (quench: lure it under a sluice), Ooze Regent (go inside) | Near, kept. The mirror of the quench (take it out of water, not put it in), and the means differ: Uplift, knockback or the tide clock, never a lure. Diving is only a dodge here, never the way in. |
 | Keeper of Suns | Look away when it flares: its glare burns whoever is facing it | Warden (blind), Gale Orrery (lee) | Distinct. Walls do not stop the glare, so it is never a cover check. Only facing matters. |
 | Keeper of the Meridian | Keep a light on her: in the dome's false night she can be struck only inside ambrosium light, and she snuffs any light that stands still | Hollow Star (carry the stars home) | Distinct. No delivery: the light is held on her, not carried somewhere. Nothing else on the ladder fights in the dark (the Warden plan chose not to). |
@@ -619,6 +619,12 @@ The Aether's (`aether:entity.sun_spirit.*` interact, activate, shoot fire, shoot
 
 Four fights in one place. The plans share this frame; each Keeper then has its own plan.
 
+**Status:** built 2026-12-13 as layers on Integrated Aether's tagged mobs (#734; not compiled, not played):
+`boss/aether/` on `boss/layer/LayerFight`, DESIGN-CALLS "The Meridian Keepers' layers". The waking is split in code
+(a Keeper sleeps in its cell until its act is open and no other is awake); the structure edit below is not made. Where
+a plan says `WindKeeperEntity`, `TideKeeperEntity`, `SunKeeperEntity` or `MeridianKeeperEntity`, read `WindKeeper`,
+`TideKeeper`, `SunKeeper` and `MeridianKeeper`. The kit models, the dazzle overlay and the dome's panes are art owed.
+
 ### The frame: the Stopped Clock
 
 - **Where.** The observatory's summit hall (`meridian_observatory_summit_5`): about 27 by 27 blocks of open floor under
@@ -715,16 +721,16 @@ Clinging down the glass.
   too; it reaches the top perch.
 - **Adds:** none.
 - **Dissonant, phase 3 (25%; the climb happens at 10% instead):** each perch crumbles after one visit and regrows in
-  200 ticks; gust bolts come in threes. **Drop:** the modifier **Windward** (chestplate): while you sprint, a projectile
-  that hits you is turned aside, once per 60 ticks.
+  200 ticks; gust bolts come in threes. **Drop:** the modifier **Crosswind** (chestplate; the plan's Windward, renamed because the Iron Harrier's
+  modifier holds that name, #3455): while you sprint, a projectile that hits you is turned aside, once per 60 ticks.
 - **Hollow:** **"ride to the same perch twice and it shoots the perch."** Its next gust bolt lands on that perch as you
   arrive, with the perch's own vane spinning 25 ticks before.
 
 #### Sound and build
 
 Vanilla's breeze sounds plus `exile_frontier:entity.wind_keeper.*`: `updraft_chord` (a rising open fifth), `hop`, a
-`downburst` rush, `struck_down` (a long falling whistle and a thud). Build: `WindKeeperEntity` (Breeze's wind charge
-reused for the bolt; our `UpdraftCharge` projectile with a fixed launch), `KeeperPerches` (FightBlocks), the model
+`downburst` rush, `struck_down` (a long falling whistle and a thud). Build: `WindKeeperEntity` (the gust bolt is its own
+`BossShot`, `gust_bolt`, a spindle of white cloud wound tight, not the Breeze's wind charge, #2065; our `UpdraftCharge` projectile with a fixed launch), `KeeperPerches` (FightBlocks), the model
 layer. GameTests: an updraft ring throws a player to within 1 block of its perch's height; a gust bolt hits nobody
 within 15 ticks of their landing; perches and clouds restore. **Scaling:** solo, one perch per height and Downburst
 off; eight, Cyclone every 300.
@@ -781,7 +787,7 @@ plane), `kelp` planes (8 × 12 × 0 on the shoulders). Texture `tide_keeper_kit.
 
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
-| Bog volley (every 60 ticks) | 20 ticks: the bow creaks, the lantern goes bright green | three poisoned arrows at one player | sidestep, or duck under the water (arrows slow in water, as in vanilla) | 12% and poison 3 s |
+| Bog volley (every 60 ticks) | 20 ticks: the bow creaks, the lantern goes bright green | three poisoned arrows at one player (its own `BossShot`, `bog_arrow`: a reed shaft fletched with fen grass, a green drip at the head; never a vanilla arrow, #2065) | sidestep, or duck under the water (arrows slow in water, as in vanilla) | 12% and poison 3 s |
 | Riptide surge (a player within 6 while it is in water) | 20 ticks: it sinks, bubbles run along a 1.5-wide lane | surges the lane | sidestep | 25% |
 | Undertow (every 200, at flood) | 30 ticks: a whirlpool ring opens at a drain, the water's surface streams toward it | for 60 ticks the water drags everyone within 8 toward the ring | sprint across the current, or stand on a plinth | 15% if you reach the ring |
 | Rain of arrows (at ebb, every 80) | 25 ticks: the stave points at the sky; a 90° cone marked on the floor | arrows fall across the cone | leave the cone | 20% |
@@ -865,7 +871,7 @@ its twelve rods vanilla's. Ours: `dial` (24 × 24 × 1 behind the head, gnomon 1
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
 | Glare (every 200 ticks) | 30 ticks: the glass brightens from the dome's rim inward, rods stop and point out, a rising bright hum, the screen's edge warms | everyone facing it is hit and dazzled | turn your back to it | 25% and dazzled |
-| Fire volley (every 80) | 20 ticks: smoke, glowing rods | three fireballs at one player (vanilla's volley) | sidestep | 10% each and fire |
+| Fire volley (every 80) | 20 ticks: smoke, glowing rods | three embers at one player, paced as a blaze's volley (its own `BossShot`, `sun_ember`: a white-gold bead with a corona; never vanilla's small fireball, #2065) | sidestep | 10% each and fire |
 | Sunspot (every 160) | 25 ticks: a 2-block circle of focused light under 1 to 3 players | it burns | leave the circle | 20% |
 | Ember dive (struck in melee three times in 60 ticks) | 20 ticks: rods tuck, it rises; a 3-block ring under it | it slams down | step out | 20% |
 

@@ -713,6 +713,9 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     Default applied: Create superheated mixing, Act 5 (the Slag Regent's blaze tier), a bucket of water and 4 salt
     give back 2 salt and a 1 in 4 chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene
     stays Act 8 and gives lithium by the ore. The numbers are the ones to tune.
+    **Changed 2026-12-13 (#2694):** the mixer recipe is cut. Ian's card for the evaporation tower (#2341,
+    design-calls-processing.md call 22) has the tower take this route over: a lithium dust every four buckets of
+    brine boiled, still Act 5 and still slower than spodumene's bulk, so his "brine earlier and slower" holds.
 
 ## nature
 
@@ -7430,6 +7433,31 @@ falls to applied) and finds the clashes. By default:
    logs are the grapevine stem), Farm & Charm's cooked beef from minced beef (it cooks to the patty), vanilla's red
    dye from a rose bush (it gives Candlelight's roses). Replacements are `exile_core:dedupe/<ns>/<path>` recipes,
    the originals in `duplicates.json`'s `remove`.
+7. **#2231, second pass (2026-12-13): the last 42 settled, `known_conflicts` empty.** Rule of thumb: the recipe a
+   family shares keeps its shape (Create Deco's 2×2 sheet metals, Macaw's shutters from three trapdoors, Let's Do's
+   slab-top cabinets, Meadow's slab tables, our olla's seven terracotta), and the odd one out moves. Reshaped: the
+   Oritech tech door takes a motor and the TFMG heavy plated door steel plates (six steel ingots stay the Alloyed
+   door); Alpine Whispers' cabinet a planks top; the polished sourcestone button a smooth sourcestone slab; Macaw's
+   large pumpkin carved pumpkins; the light blue butterfly origami and the furniture blueprints two paper (blueprints
+   with blue dye; paper and light blue dye stay Create's schematic); Macaw's bell wall deco a gold nugget; CBC's big
+   cartridge sheet three brass sheets in a row; Create Deco's industrial iron door a rivet (nugget) and its bars
+   overlay two columns of sheets (our cast iron door and trapdoor keep theirs); Display Delight's food plate a slab
+   on a stick; Dusty's corrugated button one sheet and its corrugated sheet three plates in a ridge; Candlelight's
+   note paper two paper and its table sign a stick spine; Kaleidoscope's recipe card two paper and an ink sac;
+   FramedBlocks' sliced sloped pieces the slab or panel *over* the half slope (its framing saw is cut, so both
+   shapes need the grid); Let's Do's wooden planter a deeper box (the flower box is worldgen's); Create Connected's
+   crank wheels add andesite alloy (G&N's cog cranks keep hand crank and cog); G&N's tiny cogwheel a wooden button;
+   Goety's snowy dirt a snow layer on dirt; Handcrafted's thick pot a full ring; Hearth & Timber's pine railing
+   pine planks; Create Deco's mossy red bricks moss carpet; Blooming Nature's sand two sand; the sidewalk smooth
+   stone around an iron nugget; Macaw's bamboo shutter bamboo trapdoors; Macaw's laying hay bale two hay bales;
+   the ancient dripstone block pointed dripstone; Vinery's cherry shelf slabs above and below; the diesel sheet
+   metal panel two plates riveted with nuggets; the incendiary tip a fire charge (gunpowder stays the Desperado).
+   Cut: Create Deco's furnace-cracked red bricks (its blast furnace recipe stays; the furnace cracks Immersive
+   Weathering's), its mossy red bricks from vine, and our Quark vertical oak planks override (Chipped's carpenter's
+   table makes them, as every other wood). Recipes a generator writes are replaced through `dedupe/` too, so a
+   regen cannot bring the clash back; the Ars Additions generator no longer keeps the button it replaced.
+   Two pairs do one job and are worth a merge later: Create Connected's crank wheels and G&N's cog cranks, and
+   Create Deco's mossy/cracked red bricks and Immersive Weathering's.
 
 ## MineTorio's map screen folds into the atlas (2026-12-04)
 
@@ -11993,7 +12021,12 @@ Ian: "make sure these dungeons are skyrimesque and randomly generated". Defaults
    pack's bosses (memory: epic bosses are a set with their own material and silhouette).
 5. **The way back:** a ladder from the deepest room, a tunnel over the delve and an iron hatch into the threshold that
    only its lever (tunnel side) opens. Every deep test delve gets one.
-6. **Puzzle gate:** not built; filed as #3158 for Ian's call.
+6. **Puzzle gate:** not built; filed as #3158 for Ian's call. Ian, 2026-12-11: "Yes, a puzzle gate". Built
+   2026-12-13 (not compiled), with these agent defaults: the dials are arrows in frames with eight bearings (vanilla
+   pieces, nothing new to draw, and a framed thing already turns in the hand); the answer is three carved arrows on
+   the threshold's wall, not a lectern page, so nothing is read; bearing 0 is never in an answer; an open gate stays
+   open; forcing the bars or digging round them wakes every restless room not yet woken, once. docs/emergent-dungeons.md
+   § The puzzle gate.
 
 ## Annal replaces SpacetimeDB (2026-12-10, Ian's paper, #3163)
 
@@ -12775,6 +12808,15 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
    once per thing.
 3. **Steady is one flat amount.** Every finished apparatus craft makes 12 Backlash unless eight salt lines lie within
    3 blocks; no instability-by-tier table and no spoiled output until play shows the flat bill is too soft.
+4. **Backlash has two causes, not three (2026-12-13, agent default; Ian may overrule).** The draft's third cause,
+   "running Resonance machines hot", is cut: no Resonance machine in the pack has a hot state to read, and a machine
+   that should foul the air gets a row in the one emitter table (`tools/pollution/emitters.csv`), as Botania's
+   Endoflame has. Overreaching casts and unsteadied apparatus crafts stay.
+5. **The lens reads the place; no tap block, no tinted machines (2026-12-13, agent default; Ian may overrule).** The
+   Focus lens shows the chunk's foul air (Backlash and smoke are one number) as dark wisps, more the fouler it is, and
+   a seep's day as motes of light, none once its 1,000 mB are drawn (`Scan.place`). The brass tap block stays out (a
+   pump on the crater's sky stone is the tap), and crystal growing does not take its school from the nearest seep:
+   the doc called that an optional second step, and it would add a second rule to where machines stand.
 
 ## The end goal's default: the Star Brought Home (2026-12-11, #3226, agent default)
 
@@ -13585,6 +13627,16 @@ docs/warfare.md's table:
   chest; pit kiln must sit in a dug pit; ovens and stoves become hearths with a flue; the smoking station needs a hood;
   Lili's kiln retired into the built kiln; campfire and crucible exempt (Ian may overrule).
   docs/plans/graded-storage-and-hearths.md.
+- **Other mods' chests (#3437, agent default, Ian may overrule):** every chest folds into the pack's chest of its wood.
+  Ars' archwood, Ice and Fire's dreadwood and the Twilight Forest's seven woods had no crate (the wood finder missed
+  colour-named logs and skipped TF), so they get the crate, chest, barrel, specimen case and stump like every other
+  wood (logical completion). Ars' archwood chest and the TF chests merge into their wood's pack chest (a placed one
+  drops it); Goety's pine chests go to Meadow's pine chest, Aether skyroot to the skyroot chest, Quark's and
+  Autumnity's to the pack's. **FramedBlocks' framed chest and secret storage are cut**, not kept as a framed look:
+  a 27-slot chest at Act 0 beside graded storage (Rough 9 to Masterwork 17) undoes "storage is a premium", and a
+  look is not a second job. Cutting-board salvaging of chest boats and minecarts no longer hands back a vanilla chest.
+  Structures still place vanilla chests in templates (LootHolds makes them finds and keeps trapped chests' traps).
+  Tinkers' part and cast chests and AE2's sky stone chest keep their one-kind jobs.
 
 ## Wave 4–6 cohesion, family completions, and full custom mod coverage (2026-12-12; agent defaults, Ian may overrule)
 
@@ -13599,3 +13651,2288 @@ docs/warfare.md's table:
   - `grain`: Wheat porridge = `accdelight:pewen_porridge`; Barley/Rice `straw` = `farmersdelight:straw`, barley porridge = `farm_and_charm:barley_soup`, rice bread/porridge = `kaleidoscope_cookery:sticky_rice_cake` / `pamhc2foodextended:ricepuddingitem`; merged redundant raw grain flour/dough/barley bread back to `create:wheat_flour`, `create:dough`, and `minecraft:bread` (Rules 1, 2, 11).
   - `milk`: Standardized kept `farm_and_charm:butter`, `pamhc2foodcore:creamitem`, and `expandeddelight:cheese_wheel` across cow/goat/sheep/buffalo alongside `expandeddelight:goat_cheese_wheel` (Rules 1, 11).
   - `magic_school.blood`: Proved `wand` and `staff` from `exile_tinkers/tinkering/materials/stats/dead_kings_bone.json` (Dead King's Bone, Act 5, alongside Starheart, Act 10), leaving Act 2 shard-bath tuning on `#1123` and sentries on `#3398`.
+
+## Cut gear ideas carried to Tinkers: each built or declined (#623, 2026-12-13; agent defaults, Ian may overrule)
+
+The weave pass's list of Tinkers material and modifier candidates is ruled item by item in
+`docs/progression/families/gear.md` § "Cut gear ideas from the weave pass". In short:
+
+- **No new Tinkers material.** Heavyweight (Wrecking), shadow silk (Shrouded), corrodent teeth (Burrowing), the hazmat
+  set (Lead Lining), the Spectralibur ability, kinetic cores (Reflecting) and the two gun hats were built already.
+- **Three drops that had no use get one from a system we have**, as data: tough hide counts as rawhide for a binding;
+  the Gum Worm's sweet tooth is a tooth for Sharpness, worth three; eight iron ingots round the Magnetron's Heart of
+  Iron make eight magnets (the Act 3 magnet of Ian's 2026-12-12 call, without a neodymium ingot each).
+- **Declined:** neodymium as a material (nickel owns magnets, #1386), tectonic shard, heavy bone, telecore, pure
+  darkness, werefang for Quick Charge, and all seven Dungeons and Taverns player enchantments.
+
+Not compiled; the three recipes have not been seen at the part builder, the Tinker Station or the workbench.
+
+## The respirator is a filter in a Tinkers helmet; the drill is the sledge hammer (#935, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Respirator.** `exile_tinkers:respirator`, a worktable modifier on a Tinkers helmet: wool, two charcoal (the
+  filter) and leather, one upgrade slot. The helmet counts as `#exile_core:respirators` through Core's shielding hook,
+  so smoke, soot, ash air and sour rain read it as they read a mask item. Only the helmet counts. Charcoal makes it an
+  early modifier: lung exposure starts at the first charcoal pit. Not compiled.
+- **CBC's gas mask is not cut yet.** CBC tests for its own item against its gas, and that test was not read (no jar
+  here). The mask's row stays `hook` until the modifier is seen to keep that gas out, or a small hook makes it.
+- **No pneumatic drill modifier.** The sledge hammer already digs wide; a powered version would be the same verb
+  faster (rule 2).
+- **Bee-proof stays open on #935**: it needs Complicated Bees' test for the apiarist suit.
+
+## Jumping's Ledge Vault and Wall Kick: verbs of their own (#3334, 2026-12-13; Ian's call, the verbs are the agent's default)
+
+- **Ian (2026-12-11):** "Give the Jumping perks new verbs". Agility keeps ParCool's vault (hop low walls at a sprint)
+  and wall jump (kick away from a wall to change direction).
+- **Ledge Vault (Jumping 25):** a jump that meets a ledge one block up carries straight over its lip in one motion, with
+  no hang and no climb. Its verb is *clear the lip*.
+- **Wall Kick (Jumping 65):** at the top of a jump against a wall you face, one kick carries you a second jump's height
+  straight up it, once an airtime; crouching holds it back. Its verb is *gain height*; it never turns you away from the
+  wall. Both are Exile Core's own moves (`skills/MovePerks`), not ParCool actions, so `AgilityRules.PARCOOL_PERKS` is
+  unchanged. Uncompiled; the kick's height (0.55) is untuned.
+
+## needs-ian sweep of 2026-12-13 (agent defaults; Ian may overrule any line)
+
+The issues labelled needs-ian were checked against Ian's recorded answers. Where he had answered, the answer is cited;
+where the choice was not truly his (AGENTS.md: sensible defaults, ask only what is his), a default is applied and
+recorded here. Nothing was compiled or booted.
+
+1. **The Foundry's five named guardians are cut (#56).** Every Foundry verb is held by a pack mob (§ The Foundry's
+   guardians by verb), so the Slag Thrall, Rivet Sentry, Ledger Wraith, Cinder Acolyte and Deep Choir would each be a
+   second mob for a job that has one (rule 1), with five new rigs and skins. A roster change is one line in
+   `foundry_spawns/*.json`. To overrule: build the one wanted and swap it in for the pack mob holding its verb.
+2. **The Hollow Star is drawn the same at every act (#233).** A shader cannot read progression, and a per-act uniform
+   or texture swap is a client hook for one sky object. The star's hunger is told by what it does (Starfall nights, the
+   Second Starfall), not by its picture. The Reach folders of Exile Lantern point at the registered dimensions.
+3. **Oh My Meteors is not added (#871).** Ian's 30 Nov call held it until a hook switched its meteors on at the
+   Second Starfall. Since then the pack's own Starfall does that job: craters are AE2's one meteorite with a Starfall
+   core (#2490), stars fall on Starfall nights and after the Tolling Ring (#3276, `StarfallNights`, `StarStreak`). A
+   second meteor mod would be a second engine (rule 1). The meteor cat goes with the mod; overrule to bring both back.
+4. **Twilight Delight's 13 ice creams and milkshakes stay hidden (#1302).** Their recipes need Neapolitan, which the
+   pack lacks, and Trail&Tales Delight's ice bucket is the pack's one ice cream (rule 1).
+5. **A sea keeps one name per region (#1605).** The sea-basin layer was filed "only if Ian wants it after seeing the
+   mix of bays, straits and seas"; discovery, the bell and the map letter by region, and nothing in play has asked for
+   more. Not built.
+6. **Sewing gets a table of its own (#1809, #655).** 169 ledger rows name `exile:loom`, and Chipped's loom table has
+   no crafting surface, so the textile room gets a tray station as the kitchen and the study have (prep table, Arcana
+   bench): a sewing table, Tailoring by ingredient, owning the rows whose station is `exile:loom` (the paraglider at
+   Tailoring 5 among them). Building it is #1809's work; until it lands those rows craft where they do now.
+7. **Where Maserrinth is now stays open on purpose (#1964).** The acolytes' three books disagree (down the bore at the
+   breech, out over the ice, never left the bells) and none settles it. Ian can settle it later.
+8. **Vohr Ym Terat is an Act 9 side boss, her stage on the Vigil's shore (#2068).** The plan's Open questions 1 and 2
+   take (a), as written and as her level band (84) already assumes. The Masque Stage itself is still to build.
+9. **The hand-written Urun network stays frozen (#2149).** Urun's coverage grows in the general compiler
+   (`tools/conlang`); the first proof is not extended.
+10. **The progression canvas keeps its three-command round trip (#2249).** Modlab support is Composite's work, and
+    Ian called it not a priority; nothing in this repository waits on it.
+11. **Ice and Fire's caves and roosts keep the mod's own chances until a boot has counted them (#2497).** The rings
+    already hold each place to its act (#2497, 4b7f0bbb). Density is a number to tune from a count, not a design
+    question (don't block on balance): if a ring holds more than a few caves of an element, lower the chance in
+    `iaf-common.json`.
+12. **HarvestCraft 2 Fantasy stays out (#2520).** It has no NeoForge 1.21.1 build; a 1.21.0 jar is not tried. Add it
+    through packwiz if a 1.21.1 build appears.
+13. **Lithium from brine is the evaporation tower's (#2694).** Ian's card for the tower has it take over the mixer
+    route, so the mixer recipe is cut (call 21 above carries the note).
+14. **Discovery XP: the census's figures and a budget of 1.25 (#2975).** With the real count of places, 2 times level
+    99 paid the Wake's first region about 1,570 XP, outside #1734's 600 to 1,200. Of the three knobs (lower the
+    budget, raise ring growth, widen the band) the budget is the one neither of Ian's two statements fixes: everything
+    found once still passes level 99, and the Wake's first finds stay a few levels (about 980 XP).
+15. **Uranium enrichment stays in Oritech's centrifuge (#2762).** § HBM slice 1, call 1, stands: Oritech is the pack's
+    own fork and takes the recipes as data; CelesTech is All Rights Reserved with code-made separations.
+16. **An unformed RBMK still SCRAMs (#2777).** The fail-safe stays: breaking a shield block unforms the reactor and
+    drops the rods. The danger is in running it badly (heat, xenon, the lid), not in a wall knocked out by accident.
+17. **Thorium is kept (#2782).** Ian's 2026-12-08 card kept Nuclear Science's wet bench with thorium leached to
+    thorianite, and the Chemist's lab reduces it to the ingot (#3360). Beryllium (isolated from beryl at Act 8) and
+    zirconium (from zircon at Act 8, as rod cladding) keep the issue's defaults; their recipes are still to write.
+18. **Glass stays the glassblower's daily figure (#2807).** § Workshop fittings already says so; no glass station or
+    ladder is built for one trade.
+19. **Metallic sodium and potassium stay unmade (#2815).** Nothing uses them (rule 11: no material without a role),
+    and neither NaK coolant nor Deville's aluminium is a road the pack needs: the reactors cool with water and
+    aluminium has its road. The hydroactive rows stay for lithium and for whatever later makes the other two.
+20. **Create: SchematicChecker uploads nothing (#2834).** `pack/config/CSC/config.toml` ships `report = false`:
+    players' schematics do not leave the server.
+21. **Generated loot tables follow the roster (#2845).** Ice and Fire's 14 tables stay; YUNG's Better Strongholds'
+    ten are removed with its jar (cut 2026-12-01).
+22. **Autocrafters need no gate of their own for hidden results (#2854).** An owned mechanical crafter or molecular
+    assembler runs only patterns its owner has made by hand (#2570, #2575), and a hidden result cannot be made by hand.
+    `#exile_core:crafts_while_hidden` ships empty.
+23. **The Keeper's Hall is silent after the Keeper falls (#2857).** The silence is the cue; no cold-hall track and no
+    bell-metal face for the cold works.
+24. **Species keep their painted eyes (#2897).** Punchy! Moves gives a mod no per-player eye shape, and the only
+    road is a mixin into its face code; its default `open` already shows the eye the look kit paints on each skin.
+    The `exile_eyes_*` looks stay for clips and emotes. The species list is `tools/anim/living_clips.py`'s.
+25. **The beam cuts no gems and engraves no circuit blanks (#2903).** Gems are the lapidary wheel's, graded by the
+    hand that cuts them (#683), and a circuit blank would go round AE2's presses. The laser's own ruby rod cannot be
+    beam-only (it is the part the laser is made from). Beam work keeps its list until a part with a use needs it.
+26. **Kaplan stays off the Recurrence (#2950).** His fight needs the Great Span over a 41-deep pit; he is the Core's
+    optional front and is refought at his keep. The ladder is Ring, Matriarch, Mossback Engine, Keeper, Regent, Orrery.
+27. **Golem materials, one verb each (#2952; automata call 4).** Iron stays the plain baseline, its role everywhere
+    else. Brass keeps magic resistance and andesite alloy loses it (andesite is the cheap frame). Cardboard and
+    chocolate are hidden. The pack's metals take their Tinkers verbs: bellbronze tolls (its hits ring nearby enemies),
+    electrum carries Resonance (it takes a bolt unhurt), scorchsteel burns what it strikes, starsteel spends its
+    cell to hit harder. The material files and golem skins are still to make.
+28. **Expeditions are not a system of their own (#2976).** The survey map, the Ledger's places and discovery XP
+    already mark a far place and pay for reaching it; a prepared-route layer on top would be a second engine.
+29. **The prefab candidates stay cut (#3022).** Mowzie's boss gear, Alex's Caves' weapons and armour, Legendary
+    Monsters' gear, Naturalist's, Iron's Arms hats and the durian helmet stay cut under the gear cap (#2482: five
+    materials an act). Any one can come back as a prefab with one verb through #1470's pattern.
+30. **Burnt and Dynamic Trees (#3068):** add the Burnt Dynamic Trees addon if it has a NeoForge 1.21.1 build, since it
+    is the mod's own answer and clears its log-in line; otherwise silence the line and let branches burn as plain
+    flammables. Not applied: it needs the download and a boot.
+31. **Copper sheet surfaces stay bright fittings (#3232).** The 2026-12-10 default stands; no weathered twins are drawn.
+32. **Dusty's bovine, canine and equine skulls stay hidden (#667).** They have no recipe or drop in the mod, and a
+    hunt trophy would be a new loot rule for three decor blocks.
+33. **No paint pot, roller or purse item (#2721).** `exile_core:paint` is the pot (brush, roller and sprayer in one),
+    and the purse is the character's own, a screen and not an item. The paint card's steps are reworded.
+34. **The Cured Slime Binding keeps its slot (#2734).** Its verb is *bind one more upgrade*: it adds no stat, and
+    what the slot holds is the player's choice of verb.
+35. **A copied save is refused until an operator rules on it (#1774).** No `fork_world` reducer: the copy either
+    starts a ledger of its own or is named the original.
+36. **The Dwarf Fortress yardstick is written and waits for an export (#1665).** `tools/df-yardstick` runs without
+    Gradle; a run needs a legends export from a machine with the game, which is Ian's to make if he wants the
+    comparison. No gap issues are filed from an untested mapping, and the realm layer past diplomacy is frozen (#1418).
+37. **Carved Urun stays runes (#2156).** No hover text and no gloss on a sign: a reader learns the letters at Hodd's
+    board and the words from the books' word list. Numbers on the cant posts stay spelled as words;
+    `Script.URUN.figure` waits for a tally that needs it.
+38. **The sphere's sea share is held to Ian's later targets (#1673):** 65% land, the Wake mostly land, the Foundry on
+    land. The per-ring spread is accepted; `SeaShare` probes more heights so the lift reaches the real share.
+
+## The Starseed starts the Recurrence at the Stellar Cannon (#1114, 2026-12-13; agent defaults, Ian may overrule)
+
+Call 9 of `design-calls-singularities.md` is applied in Exile Frontier, not compiled. Once the Archon has fallen, a
+Starseed (Re:Avaritia's Infinity Catalyst) used on a woken, empty charger on the Cannon's crown is taken and the
+Recurrence begins. Defaults:
+
+- **Setting the Starseed is the firing.** The gun is not shot again and needs no lens or keys for it.
+- **The run is fought on the Kneeling Ring**, due east of the bore at the Cannon's foot, not on the crown: the crown
+  is a ring round an open bore 180 blocks deep. The first shape gathers after 20 seconds, time to come down the stair.
+- **Spent on a win, handed back otherwise** (option a): a run lost to three deaths, abandoned or stopped drops the
+  Starseed at the arena.
+- `/recurrence start` stays for operators.
+
+## Two relics: Gape (Ooze Regent) and Fellshot (Kaplan) (#3138, #3133, 2026-12-13; agent defaults, Ian may overrule)
+
+Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md § Relics). Two were owed.
+
+- **Gape** (barrel, the Ooze Regent). Its verb is going inside, so its rounds do: they pass through two targets and
+  fly slower. "Strike it from within." Always-on piercing is no house's and no other relic's (Endmark pierces on the
+  last round only).
+- **Fellshot** (barrel, Kaplan). The plan had it triple damage against a held thing (a key, a weak point, a shield).
+  That is Bellwood's Unpinning, the same boss's material, so the relic would have been a second copy of one verb
+  (rule: every material has its own role), and a gun form's conditions read the shooter, never the target. It takes
+  the felling instead: steady fire (four shots in two seconds) hits x1.6 and goes through one target, and it kicks
+  harder always. No fire-rate cut, which would stop steady fire from ever starting. "Cut what holds him."
+- **Both drop as every relic does**, 35% a kill from the relic loot modifier (`gun_relics`), not on the first kill
+  only as Kaplan's plan row said. To overrule: change the rows in `RELICS` (`mods/exile-tinkers/tools/gen_gun_forms.py`)
+  and re-run it. Data only; nothing was compiled or booted.
+
+## Elders' half output in towns the economy database runs (#3329, 2026-12-13)
+
+- **Accepted as it stands (agent default).** An elder makes half a day's output (`Ageing.WORK_ELDER`, through
+  `Settlement.WORK`) in a town the local ledger runs. A town the economy database runs (`Settlement.SIMULATED`,
+  `libs/exile-sim/economy`) makes its goods there by headcount, so its elders count as full workers. The age rule is
+  for the town a player lives beside and watches, and those are the ones that say "I'm slowing down", lose the output
+  and pass on a trade; a far town's totals are not something a player reads a person out of. Pushing each person's
+  work factor with the town rows (EconomySync) would add a column and a sync path for a number nobody sees.
+- To overrule: have EconomySync send `Settlement.WORK` for each worker with the town rows, and scale the trade's
+  output by it in the database step.
+
+## Terramity port: the calls made in FORK.md for the gnomes, Gob and the Trial Spire (#3264, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The red gnome hat is a plain item**, bought from a cave gnome for a diamond, and the key that calls Gob at the
+  Court of Gnomes' golden statue. It is not armour: the pack has no gear outside Tinkers (no vanilla gear).
+- **Cut: the blue hat and the boss-drop barter**, with Gob's claymore, gilded hat, belt, gnome ring and music sheet.
+  They are gear, curios and a second trade loop; the gnome keeps one verb, selling the hat (one mod per job).
+- **Cut: the Trial Guardian's hand**, which only the cut Guardian Grimoire made, with the Perish Staff, decayed
+  bedrock, the stygian safety talisman and every gear, curio and music-sheet drop of the spire.
+- **Coins by worth on both bosses**, added by the pack's datapack, untuned: Gob 300-500 copper beside the mod's 4-7
+  gold, the Trial Guardian 800-1200 copper beside its spire key (don't block on balance).
+- **The spire's chests hold no vanilla gear, enchantments or XP**: the four diamond armour pieces and the XP bottle
+  are out of `blocks/trial_spire_chest_loot`, and its books are plain.
+- To overrule: the hats and drops are in `mods/terramity/FORK.md` § Gnomes and Gob and § The Trial Spire; the coins
+  are the bosses' rows in the progression datapack.
+
+## Chemistry weave: the last eight gaps (#3120, 2026-12-13; agent defaults, Ian may overrule)
+
+The Chart's rule is a source and consumers in two systems (`tools/progression/check_chemistry_weave.py`). Eight
+compounds still failed it, each needing a choice, not a declaration. Defaults taken (Java not compiled):
+
+1. **The four nutrients need only the body.** Starch, protein, fat and beta carotene are what food is made of; the
+   diet is their use, and a glue, soap or dye made from a nutrient would be a second job for the kitchen's goods
+   (rule 1). They pass with one consumer system (`chemistry-weave.json` `one_system`). Other road: starch size, hide
+   glue, tallow soap and a carotene dye, each a new recipe family.
+2. **Carbon dioxide feeds lamp-lit grow rooms.** A crop that grows in a closed, lamp-lit room where the chunk's air
+   holds carbon dioxide may grow a second step at once, and that step takes some of it out of the air
+   (`GrowRoom.carbonFeed`, `PollutionEvents.onCropGrown`, `exile/grow_room/grow_room.json` `carbon_dioxide`). A burner
+   beside the house earns its smoke; its soot still slows the crops until the house is sealed and filtered. Its
+   second system was already in the game and is now declared: the deep mine's blackdamp is carbon dioxide (canary,
+   Davy lamp). Other roads: carbonated drinks, dry ice.
+3. **Carbon monoxide is cut from the Chart.** Nothing made it and nothing used it; the blast furnace's reduction stays
+   inside the furnace. Its ChemLib ids fall back under the hidden `chemlib:*` row. Other road: a furnace gas the
+   bloomery line pipes on.
+4. **Sodium hydroxide cooks kraft pulp.** Four sawdust (`#c:dusts/wood`), one sodium hydroxide and water, heated in a
+   Create mixer, give four pulp (`exile_core:mixing/kraft_pulp`), so the sawmills' sawdust becomes paper and the
+   electrolysis cell's caustic has work outside the lab. Other roads: soap, the Castner sodium route.
+5. **Ethylene keeps one use**, the polyethylene sheet: a feedstock with one product, as cracking made it for. It
+   passes with one consumer system (`one_system`). Other road: ripening fruit in the larder.
+
+## The sewing table is built (#1809, 2026-12-13; agent default on the 2026-12-12 call, Ian may overrule)
+
+Call 6 of the needs-ian sweep gave sewing a table of its own. Built, not compiled:
+
+- **`exile_core:sewing_table`** is a tray station (`StationKind.SEWING_TABLE`), as the prep table and the Arcana bench
+  are. Its recipe is planks, logs, a wool and string on the stump, Act 0.
+- **What it owns** is an item tag, `#exile_core:sewn`, written from the ledger by `tools/progression/sewn_tag.py`:
+  every row made at `exile:loom` that is not cut, hidden or merged (347 items: cushions, curtains, awnings, carpets,
+  banners, backpacks, tents, sails, the paraglider). The ledger keeps the station name `exile:loom`; it now means the
+  sewing table.
+- **Beds and plain wool stay on the stump** (never leave a hole): the first night needs them before a textile room.
+- **Tailoring by ingredient**, one skill per act (#99). The "sewing" wording in `tailoring.json` stays.
+- **Its ladder** (`station_ladders/sewing.json`) reads what joins it by the textile room's tags: the loom table, then
+  a dye vat and a spinning wheel, then a drying rack. It asks for no workroom of its own and counts as the loom room's
+  bench beside Let's Do's sewing kit, so one room serves both.
+- To overrule: delete `exile/stations/sewing_table.json` and the rows go back to where they craft today; option (b)
+  of the issue (the loom and the stump cover sewing) is then a wording change in `tailoring.json`.
+
+## The End restyled: a feature over Nullscape's terrain, eight blocks with one job each (#2380, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A feature, not a Nullscape override.** The restyle is Exile Frontier's `outside_end` feature, run last in each
+  outer End chunk. It changes End stone only (skin, three blocks of flesh, undersides), so Nullscape's noise settings
+  and biome files stay as shipped and a Nullscape update cannot break it. The End stone core stays for mining.
+- **The eight faces are eight blocks with a job each** (every material has its own role): bone stone builds and cuts
+  into bone bricks and repeat tile; bruised stone holds hanging roots; slick stone slides; the cyan vein lights; the
+  hanging root grows back downward; the eye stone gives redstone while a player looks at it. No stairs, slabs or walls
+  yet: logical completion would ask them of bone bricks, and they wait for a builder to want them.
+- **Columns with anything standing on them are skipped,** because chorus plants need End stone under them.
+- **The central island is not restyled.** `minecraft:the_end` is outside `#exile_frontier:outer_end`; the Dragon
+  rework (#2295) owns its look. To overrule: add the biome to the tag.
+- **Rates are first drafts** (don't block on balance): a hanging bell in one chunk of three, a repeat stack in one of
+  ten, a lone eye in one of six; constants in `OutsideEndFeature`.
+
+## The carbide drill head is built (#3295, 2026-12-13; the default of Ian's 2026-12-11 "/shrug")
+
+Call 32 of 2026-12-11 is built as written, not compiled: `exile_core:carbide_drill_head` (three cemented carbide
+ingots, a steel ingot and a shaft; Act 9, Engineering 65), fitted to Create's mechanical drill with a wrench and the
+head in the off hand (`compat/drill/CarbideHeads`). Choices made in the build:
+
+- **`#exile_core:drill/carbide`** holds obsidian, crying obsidian, `#c:obsidians`, and the Moon's megaregolith and
+  aged basalt. The Moon's titanium ore is left out, so no Act 8 metal waits on an Act 9 part (never leave a hole).
+- **A plain drill now refuses obsidian.** Create's drill broke it slowly before; the tag is the head's whole verb.
+- **The head is one per drill and comes back**: a sneaking wrench or a broken drill drops it. A drill on a contraption
+  keeps its head in its carried data.
+- To overrule: empty the tag and every drill bites everything again.
+
+## The Sour Moon: what the night does (#1172, 2026-12-13; agent defaults, Ian may overrule)
+
+- **It replaces both blood moons.** Enhanced Celestials' blood moon and super blood moon get an empty `dimensions`
+  map (they never roll); `exile_core:sour_moon` rolls instead, on any phase, at least six nights apart. It keeps the
+  blood moon's surface spawning and blocked sleep (the one night you can't skip, as before) and multiplies monsters by
+  1.5, not 3: the danger of the night is the push, not a bigger number.
+- **It rolls from the first night, not from Act 2.** A lunar event's probability cannot read the act. Before a player
+  is near sour ground the night is only a lilac moon and more monsters; the push needs the Dissonance within 96 blocks.
+- **The push is shardlings only, and they open doors, not break them.** A pack of 2 to 3 every 20 seconds, at most 8
+  near a player, on the surface 20 to 30 blocks toward the sour ground. No critter turns hostile (Ian, 2026-12-04).
+- **The landfall node keeps its id** (`landfall/blood_moon`, which the townsfolk's line reads) and is retitled "The
+  Sour Moon"; it still counts an Enhanced Celestials blood moon in a world that has one.
+- **Not built:** Dissonant fish biting on the night (world-and-events thin spot 8 names it; the pack has no such fish).
+- To overrule: the numbers are constants in Frontier `dissonance/SourMoon` and Core's `lunar/event_probability/sour_moon.json`;
+  deleting the two overrides in `datapacks/exile-progression/.../lunar/event_probability/` brings the blood moon back.
+
+## Vohr Ym Terat: Curtain Call, Encore and Footlight (#2069, 2026-12-13; agent defaults, Ian may overrule)
+
+Built as the plan and docs/bosses/finishers.md name them, not compiled. Choices made in the build:
+
+- **Curtain Call needs her shadow over the player.** She reaches only for a spent player her shadow lies over, and
+  lets go once it has lain off the held player for 5 ticks (the light moved, placed or carried). Thrown off, she hangs
+  Unpaid as after any empty reap. Breaking the spike frees too. She has no finisher in the Dissonant encore or with the
+  spike or her throwing hand broken, since the spike is what lifts them.
+- **Encore is an armour upgrade** from its modifier crystal (first Dissonant kill, then one in five). It leaves the
+  wearer on one heart, once a minute. It takes a boss's finisher (finishers.md: a cancelled death still saves) but not
+  the void or `/kill`. One piece is enough.
+- **Relics for three bosses** (docs/gun-forms.md): Footlight (Vohr, a lock: on the run, x1.4 damage and a tighter
+  spread), Ploughshare (the Mossback Engine, a barrel: braced, through two and a shove; slower to fire) and Tally (the
+  Thrummother, a stock: the last round of a load x2.2 and a shove; quicker reload). First-draft numbers.
+- To overrule: the rows in `gen_gun_forms.RELICS`, `VohrFinisher.OFF`, `Encore.COOLDOWN` and `Encore.LEFT`.
+
+## Cyberspace on AE2, first slice: the pocket dimension closed, the machine made of AE2 parts (#2375, 2026-12-13; agent defaults, Ian may overrule)
+
+Ian's cards of 2026-12-05 settle the shape (a store on the ME network laid out as tiny blocks, jack-in at any
+terminal, pack carbon plus AE2 in the recipe, Spatial IO captures set down in the same world at Act 9). This slice
+builds the two parts that need neither AE2's nor Cyberspace's code. Not compiled.
+
+- **Iron's pocket dimension is closed by a dimension lock, not by config.** `DimensionLocks` gains `"closed": true`
+  (`exile/dimension_locks/irons_pocket_dimension.json`): nobody in survival enters, whatever spell, frame or command
+  would send them, and the refusal is the "wrong place" mark. The lock is checked on travel, so it does not depend
+  on which of Iron's routes the installed version has. The ledger cuts the dimension and its frame for
+  `cyberspace:virtual_machine_core`, and Ars' cut planarium rows point at Cyberspace. Iron's paired portal frames
+  (`irons_spellbooks:portal_frame`, Act 9) stay: they are travel, not a pocket world.
+- **The spell that opens it is left in Iron's config.** No jar is on this machine to read the spell's id from, and a
+  wrong key in `irons_spellbooks-server.toml` is silently ignored. With the lock in place a cast is refused at the
+  door. When a build is next up, set the spell's `Enabled = false` so no scroll of it drops.
+- **Two recipes, both replacing the mod's own by id.** The quantum core is graphene mesh and a synthetic capsule
+  around AE2's logic, engineering and calculation processors; the Virtual Machine core is a quantum core in
+  graphene-coated iron with AE2's quartz fibre and a fluix crystal. All Act 7 (AE2's inscriber opens there), at the
+  engineering bench, Engineering 46, as before. The file names follow the mod's `<item>_recipe` pattern (as the two
+  overrides already in the datapack do) and were not checked against its jar: if a name is wrong the mod's own
+  recipe survives beside ours, which `check_duplicate_recipes.py` shows with a content index.
+- **Left for the build proper** (needs AE2's and Cyberspace's classes on the classpath): the store itself (an ME
+  storage cell kind whose contents stand as tiny blocks), jack-in from a terminal with a worn jack, the network drawn
+  as light, and Spatial IO captures at Act 9. Defaults proposed for it, to be confirmed when it is built: one tiny
+  block holds one stack of one item kind; the store's capacity is 63 kinds per Virtual Machine, the same as a 64k
+  cell's kinds, with no autocraft part (Act 8 keeps recursion); the jack is a Curios head slot item.
+- To overrule: delete the lock file to reopen the pocket dimension; delete the two recipe files to restore the mod's.
+
+## Annal: courts, lazy people and Lorelog past the horizon (2026-12-13, agent defaults, #3208 #3214 #3353)
+
+Built and tested in `libs/annal` (`cargo test`, 168 passed); no game code. Defaults an agent set, open to change:
+
+1. **Intrigue lives in the kin-polity pack**, not a pack of its own (`annal-std-kin-polity::court`): a court is part
+   of what a polity is, and one pack per job. A ruler is an office-holder with an entity of their own, not one of a
+   place's counted people, so people stay conserved.
+2. **A plot needs a reason the record holds.** A ruler is plotted against for a place lost in war or a loan
+   defaulted on (one chance in 4 a year), or after 12 years' reign from ambition (1 in 50). A plot ripens in 1 to 4
+   years, is found out 1 year in 8, and strikes 7 times in 10. A coup changes the ruler and nothing else: wars,
+   treasuries and loans go on (so the soak's bands did not move).
+3. **A plot is in the record from the day it is hatched** so the record can explain it later; what a player sees
+   before it is exposed or strikes is the host's to withhold (decision 14).
+4. **Relations are drawn, never stored:** a pure function of the seed and a pair of figure ids within 16 of each
+   other in one cohort; a relative who has not been promoted yet is the person that id becomes.
+5. **An alibi covers the burnings of a figure's lifetime** (age 16 to 56 at promotion): at home 3 times in 4,
+   otherwise at a neighbouring place settled by then.
+6. **Demotion folds authors too.** In a coarse year every figure but the faith's founder folds into the count; a
+   singer's ballad still names them, and the digest row cites their promotion. Off unless `Config::fine_years` is set.
+7. **Lorelog, past the recorded horizon:** a question that rests on a negation or a belief is unknown, never yes or
+   no (a later row could reverse either). This was a bug against the stated law, found writing draft law M7.
+
+## Formed machines get cuboid models from their own patterns (#2550, 2026-12-13; agent defaults, Ian may overrule)
+
+Every formed machine had to stop drawing its frame blocks back (#2550, #2596, #2628, #2634, #2693, #2727, #3118,
+#3210, #2632, #2773). The look kit's pipeline is a ChatGPT concept sculpted in Blender per machine; nobody could draw
+or sculpt thirty of them in this pass, and the era sheets (#2546) were already drawn. Defaults taken:
+
+- **Cuboid models, generated.** `tools/multiblocks/formed_models.py` builds each machine's body, signature part and
+  state dressings from the definition's pattern, in its era's sheet. A sculpt can replace any one later by taking the
+  machine out of the tool; nothing else changes. Rule held: its own art in the era's look (rule 1 and 2), never a
+  vanilla texture.
+- **Glass is mullions.** The sheets have no glass tile, so glazing is a lattice of bars and a tank is its frame. It
+  also shows what stands inside (brine, sludge, the clone), which is rule 4's point.
+- **State on the body is data.** `"dress"` in the form block draws a model by state, by a key of the machine's data,
+  as a level or along a rail (`FormLook.Dress`), so a new machine needs no Java for its fire or its sight-glass.
+  Where the sheet has no tile for the thing shown (grain, milk, meat, water, a Mill-era fire) the nearest tile of the
+  era stands in; the tiles are on the art list.
+- **The era follows the act the check reads.** The power loom and great cauldron are Act 6 by their upgrades, so they
+  are drawn in the Foundry sheet, though the look doc's table gave them as Mill examples. The kiln, bloomery and
+  Spring House are Act 1 and the curing chamber Act 2 (Hearth); their definitions now say so.
+- **No loop or particles yet.** Rule 7 wants each machine's own sound and particles; none are recorded or drawn, so
+  the new machines name none rather than a vanilla stand-in.
+- **The RBMK's formed look is its shield.** Columns and lids are kept blocks, so the formed model
+  (`hbm:formed/rbmk_<n>`, Star sheet) is the biological shield as a ceramic curb with a gilt coping and the console's
+  face; the columns' own block art is still placeholder (#2773, art).
+
+Not compiled and not seen in a client.
+
+## Grand Aester's seat is the designed Basilica; the city grew round it (#3415, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The template is placed at full size.** The Basilica model is 84 x 106 on the ground and 99 high. The old city
+  (radius 90, top terrace about 37 across its radius) could not hold it, so Grand Aester is now radius 112, the
+  largest a capital may be (a start's pieces must stay within eight chunks).
+- **One terrace, not two.** With two terraces round a plot that size the rings left too little room and the planner
+  placed 26 buildings, 9 of them houses. With one terrace (`rings: [0.67]`, the Basilica's) it places all 48 on eight
+  seeds. The climb is one step of 6 and the Basilica's own podium.
+- **The Basilica has no planned rooms or residents now.** The model is a shell with its own nave; the confessionals,
+  treasury, lantern fittings and the four clergy that the planner's basilica had are furnishing work for the template
+  (#2266). The clergy houses, seminary and infirmary still stand and hold their people.
+- **A template's front is its south side**, the model pipeline's rule; the planner turns it to the building's front.
+- To overrule: scale the model down in `tools/structures/mesh_to_blocks.py` (`--scale`), set the kind's `width`,
+  `depth` and `height` to the new size, and put `radius` and `rings` back in `exile/capitals/adherent.json`.
+
+## Chiavellite: its source, verb and stats (#3002, 2026-12-13; agent defaults on Ian's 2026-12-11 call)
+
+Ian's call 31 of 2026-12-11 named chiavellite as both the hangar key's metal and the Iron Harrier's Tinkers material,
+and left its source, verb and stats to the agents. Built, not compiled:
+
+1. **Source: the Iron Harrier.** 8 ingots (`exile_frontier:chiavellite_ingot`) on the first kill, 3-5 after. The
+   Harrier is called by the lure under open sky, so the first chiavellite never waits behind a lock it is needed for;
+   the Eyrie's side-tunnel lock guards the hangar's rooms, not the fight.
+2. **Verb: Passkey, the key that fits every lock** ("chiave" is a key). A tool with a chiavellite part, used on a
+   block of `#exile_tinkers:passkey_locks`, turns it: an iron door or trapdoor swings, and a Cast Lock or hangar lock
+   opens with no key spent. Each lock costs the tool 25 durability. A Keeper's Seal is no lock and stays shut. Other
+   roads considered: a lockpick for locked chests (the pack has none), a trait that opens loot vaults twice.
+3. **Stats:** head, handle and binding; tier 4; head 1350 durability, 12 attack, 8 mining speed, netherite tier
+   (between enderite and moonhorn; don't block on balance).
+4. **Never melted.** No smeltery fluid and no casts: it is forged at a seething blaze on the steel anvil (1500 °C,
+   hot work), as cinderite is. That keeps the addition lean (no fluid, bucket or cast set).
+5. **The hangar key is "cast" in a press.** Two ingots in a heated basin under a Create mechanical press give one
+   `exile_frontier:hangar_key`, the way the lure itself is pressed. It opens `exile_frontier:hangar_lock`, the Cast
+   Lock's block under its own id, so a Foundry Cast Key does not open a hangar. The hangar structures that place the
+   lock are not built yet (the Act 9 plot's Explore row).
+6. To overrule: the trait is `tinkering/materials/traits/chiavellite.json`; the key's recipe is
+   `exile_frontier:recipe/hangar_key.json`.
+
+## The Hundredcar's path and cut rules as pure code (#3078, 2026-12-13; agent defaults, Ian may overrule)
+
+`libs/exile-rules` `boss/TrainPath` and `boss/TrainRules` hold plan 30's path buffer and its cut rules, unit-tested,
+not compiled. Numbers the plan left open, set here:
+
+- **A coupling stands open past a 10° bend** (a turn of about 8.5 blocks' radius or tighter). The Hairpin (6 wide)
+  bends each coupling about 29° and a Breach's crest more; a straight is 0°. A whole train's Coil ring bends a
+  coupling only 3.6°, so the Coil opens every coupling by rule, as the plan says, not by its bend.
+- **Pins stop growing past four players**: 3% of the bar a group of four would face, as the plan's "Eight" row says.
+- **The Coil's ring is the train's own length bent into a circle** (24 blocks for 100 cars, 14 for 60, never under
+  6), so the head ends just behind its amber tail; it circles once at its ground speed, then draws in to radius 4
+  over 400 ticks.
+- **Lens Fire lights** two lenses alone, three for two to four players, four for five or six, five for seven or eight.
+- The path is resampled every quarter block of head travel, so a hundred cars cost a hundred lookups and about 600
+  kept points, whatever the head's speed.
+- To overrule: the constants at the top of `TrainRules` and `TrainPath`.
+
+## Crime perks on Legends, settled (2026-12-13, agent defaults, #1553)
+
+This replaces the two #1553 entries of 2026-12-10 ("Crime perks that waited on Legends" and its acceptance audit). Each
+of the eight perks is now built on a system Legends has, or re-scoped to one, and the stand-ins in Core's
+`OddJobsWaveFourPerks` and `OddJobsWaveFivePerks` (a glow at dusk, iron nuggets from fleeing raiders, a banner list
+nothing read) are removed. Written, not compiled, not seen in play. Open to Ian's overrule.
+
+1. **A camp's faction is its raid leader's force** (`RaidForce`). No new faction system: a leader's camp is the only
+   camp Legends makes, and its force is already what `Factions` and the war banners key on.
+2. **Trophy (Plundering 70):** a force's camp flies a black banner marked with the force (`CampCrimes.raise`). Broken,
+   it comes away marked. Hung inside a town by a plunderer who holds the perk, that force is drawn against the town
+   half as often (`ForceHabits.choose`). "Your hall" is the town: there is no hall to test for. A nameless band flies no
+   banner. The other choice was to stop the force outright, which is the war banner's verb (#1909) and would make two
+   banners do one job.
+3. **Dread Name (Plundering 90):** first takes from stores in a force's camps are counted per character
+   (`CampCrimes`, saved). At three, with the perk, the next camp of that force the plunderer finds stands empty: fire
+   lit, store full, no leader, no guards. The leader is still at large and leads again.
+4. **First Pick (Plundering 99), re-scoped:** "when your side wins a siege you fought in, you take the town's best
+   stack" needs players on the attacking side of a siege, which nothing builds (#1424 and #1426 are closed not planned;
+   realm sieges are played as defences). It now reads: when a raid leader has fallen, the store in its camp holds one
+   find more for you (`Stores.moreFinds`, `CampCrimes.inFallenCamp`).
+5. **Heirloom (Grave Robbing 45), re-scoped:** the realm's lost artifacts already lie in delves' graves and hoards for
+   anyone to take (R9, #1425), and the Recovery questline depends on that, so the unlock cannot be what puts them
+   there. It is knowing where: opening a grave in a tomb shows, over the grave or hoard that holds it, each lost
+   heirloom within 32 blocks (`Graves.heirlooms`).
+6. **A delve is a crypt to Grave Robbing** (`CrimeActs.provideTombs`). Before, only structure-tagged crypts counted,
+   so the pack's own tombs trained nothing. A robbed delve grave can wake its dead as any crypt grave does.
+7. **Barrow King (Grave Robbing 99):** the master tomb is the delve lord's room. When everyone in the delve is a
+   Barrow King, that room does not rise: it is laid at once and each of them is dropped the grave key the fight would
+   have paid (`DelveRising.barrowKing`). A party with one member short of 99 wakes the lord as usual. The Wake Hall
+   (#1522) is not used.
+8. **Description (Bounty Hunting 15):** a named foe within 48 blocks is marked only when the hunter has line of sight
+   to it. "Named foe" stays any hostile with a custom name.
+9. **Trail (Bounty Hunting 70):** a puff every 8 blocks along the first 64 blocks of the way to the camp, shown to the
+   hunter who last hit the foe; it gives the heading, not the camp. It runs for a leader who slips away and for one
+   whose band faded round it, since both go to ground. One hunter, and only if online and in that world: a trail
+   nobody is there to see goes cold.
+10. **Stakeout (Bounty Hunting 50):** camps have no road, so the hunter waits by the camp: crouched 16 to 48 blocks
+    from a built camp at dusk for ten seconds. The captain leaves its guards and walks to where the hunter waited,
+    and belongs to the camp again after two minutes.
+
+GameTests: `CrimePerksGameTest` (the trail's line, an heirloom read in a grave), `CampCrimesGameTest` (takes counted by
+character and force, a camp's banner marked and kept on the item). The empty camp, the captain riding out, the halved
+draw and Barrow King need a town, a raid leader, dusk or a built delve: play checks.
+
+## Livestock shelter, water, space and manure (2026-12-13, agent defaults, #316)
+
+The last husbandry pieces of #316, each a hook on what is there rather than a new system. Written, not compiled.
+
+- **Shelter:** a roof over an animal (it cannot see the sky) spares it the cold: tender stock in a byre yields in full
+  where it would lose a quarter in the open. No walls are detected, as with the pen.
+- **Water:** water within 6 blocks spares it the dry in the same way. Feed is the trough (#2357).
+- **Space:** a pen has room for eight grown livestock within the trough's 8-block reach. Over that, a pair that
+  breeds by itself (trough or machine) does not; hand breeding is never refused. This caps a self-running herd by
+  ground, not by a number on a screen.
+- **Manure** was already built and stays as it is: fed livestock leave night soil (`LivestockNightSoil`), and
+  Rotational Grazing manures the ground. No second fertiliser.
+- **Coat** stays read-only until skins are drawn (art); the genome attachment is synced to the client with them.
+
+## Splinter Matriarch: phase three, omen and stagger (#2049, #3130, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/03-splinter-matriarch.md § Phase three, not compiled. Choices made in the build:
+
+- **The scene plays where she stands.** The plan has her scream at the knot. In phase two she moves only by
+  shattering, so a trip to the knot would be one more run; she fires the two strands from her web, a wall or the floor.
+- **The harp run plays itself.** Once struck up, the strands light and fall on their own clock while she goes on
+  fighting, which is what makes the plan's hardest combination (a converge during a harp run) possible. A strand
+  snapped before its turn never falls, so her verb answers it.
+- **The reform burst starts on the floor under her** when she reforms hanging, so "knee height" holds wherever she is.
+- **The plan's `crawl` and `crack` clips are `walk` and `burst`**, which is what was baked; the table now says so.
+- **`stagger`** is new: a limb snapped off or her finisher broken. It never plays over a blow that is winding.
+- To overrule: the constants in `MatriarchDiscord`, `MatriarchStrands` (`HARP_*`) and `MatriarchSwarm` (`BURST_*`, `TRAIL`).
+
+## The Concord Engine re-planned for the new trio (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+Plan 25 is rewritten for the Sapper Leviathan, the Crane Foreman and the Iron Harrier, from the coupling sketches at
+the ends of plans 13 to 15 (the worm is the body, the crane rides its collar in the goad-seat's place, the Harrier
+perches on the mast and is the last to fly). Ian's three open points stand as before (an optional Act 9 capstone,
+opening nothing, the name). Design only: nothing is built, and the model in the mod is still the old three's.
+
+- **The verb stays "uncouple it", built from the three new verbs.** Three couplings: the **perch** (sprung by
+  stalling the Harrier on a sortie), the **reins** (sprung by knotting two booms), the **bedplate** (sprung by an
+  overreach that bares its bolts). Each uses its engine's own lever unchanged.
+- **New: each locked coupling is cover for another engine.** The Harrier's lamp marks steer the worm's lunges (bait
+  no longer draws it); the crane's reins stop every lunge at 80% of reach (it can't be stretched); the worm carries
+  the crane so its booms reach the whole yard. So the bedplate can't spring while the reins hold, and a first group
+  works perch, reins, bedplate. The simpler alternative (no cover, any order, as the old plan) is open question 4.
+- **Couplings as drops:** yoke pin (Leviathan), slew ring (Foreman), jess shackle (Harrier), one each on every kill.
+  No Resonant motes in the call (motes were dropped, #533 call 2).
+- **No core and no new material:** the three engines' cores already go into the Stellar Cannon's frame; it drops
+  shares of their three materials, the coupling ring trophy, a gem and coins.
+- **Finisher: Fed to the Worm** (`finishers.md`), freed by springing any one coupling.
+- **Retire** the old `concord_engine`, `siege_loom`, `cannon_walker` and `drill_abbot` models when the re-grafted one
+  is baked (the 2026-12-09 audit's recommendation).
+
+## Burlap is canvas (#667, 2026-12-13; agent default)
+
+The last open bullet of #667 (rule 11: burlap and Farmer's Delight canvas are one material). Data only:
+
+- **`#c:canvas`** holds both. Dusty's burlap item is merged into `farmersdelight:canvas`: nothing makes it
+  (`recipe_rules/burlap_canvas.json`), it is hidden, and recipes that asked for it take canvas
+  (`ingredient_swaps/merges.json`), so the burlap block, slab, stairs and sack are made from canvas.
+- **The burlap carpet is a look of the canvas rug**: Chipped group `chipped:exile/canvas_rug`, its own recipe off.
+- The skulls stay hidden (call 32 of the 2026-12-12 sweep above), so #667 has nothing left.
+- To overrule: delete the recipe rule and the swap line and burlap is its own cloth again.
+
+## Skald P1: the vocabulary as data (2026-12-13, agent defaults, #1970)
+
+`bun test` (32) and `tsc --strict` pass; the Java (`SkaldIr`, `SkaldIrTest`, `SkaldVocabularyTest`) is not compiled.
+
+1. **The vocabulary file is JSON** (`tools/skald/vocab/exile.realm.json`, schema `skald.vocabulary/0`), read by the
+   compiler and by the JUnit parity test, so one file serves both.
+2. **Cast role names stay the author's.** `roles` mirrors `Role` for parity, and a `lead.<role>` source must name
+   one, but a quest may call its roles what it likes (the delve quest has `keeper`, `dead`, `kin`).
+3. **`bad_harvest` reads the town ledger:** `town.fed town < 600` and `town.player town is no`, on `season.turn`.
+   Town facts are `TownView`'s fields; a number fact must be compared with a whole number, a yes-or-no fact must not.
+4. **`place` is a reward word**, since `Reward.Place` exists and parity wants every reward reachable.
+5. **A `lead` event takes a `Hook.Kind`**; an unknown one is a compile error.
+6. **The IR codec lives in `rules/skald`**, outside `story`, so retiring the Java story rules (#3182) does not take
+   it. It keeps `parts` in path order, not file order (the content hash sorts keys anyway).
+
+## The Afterlight chain: the Cold Room, the Archon's Key and the Recurrence (#3221, #3223, #3224, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Cold Room's numbers** are the built ones, not the plan's, which did not meet: the hatch is three cells long
+  (x -1..1, z -5..-7), the stair drops 28 going north to a door at z -34, and the room's centre is at z -55, 28 under
+  the hall's floor (`foundry/ColdRoom`, docs/bosses/22-archon.md § Build plan).
+- **Archon's stone is a rule, not a new block.** The room is plain Foundry stone, and breaking any of it is refused
+  until `boss/archon` (the stair's shell until the hatch opens). No new block, texture or conversion pass.
+- **The Key and the Starseed both stand.** The plan had the Key start the Recurrence at a pod; #1114 since gave that to
+  the Starseed at the Stellar Cannon. Now the Key, used on a Wake Hall pod, sets the pods to the Recurrence and is
+  spent, and the Cannon's chargers refuse a Starseed until the pods are set. One key a world, so it is a step, not a
+  cost. To overrule: pass `hasFlag(ArchonEntity.FLAG)` to `Recurrence.seedRefusal` again.
+- **The Archon is the Recurrence's last rung, in his own room.** The group wakes in the Cold Room's wall pods (no
+  Iteration added) and the reward, or the Starseed handed back, drops there. An operator's run in a world where he has
+  not fallen leaves the rung out.
+- **A pattern's put-back keeps position and health both ways** (the plan's default a), and his blows weigh a quarter
+  of an on-band player's health per `ATTACK_DAMAGE`, as the other late bosses' do.
+
+## Archaeology by region: one sherd set a ring, in the pack's own ruins (#1478, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A region is a ring here.** The five rings each have four of vanilla's sherds as their set (Wake: Shelter, Sheaf,
+  Plenty, Friend; Settling: Angler, Explorer, Miner, Brewer; Frontier: Archer, Prize, Arms Up, Scrape; Hardlands:
+  Blade, Burn, Danger, Snort; Outlands: Mourner, Skull, Heartbreak, Howl). Every named region's atlas entry shows its
+  ring's set. A set per named region would need hundreds of sherds.
+- **Placed by our landmark builders, not by structure processors.** The pack's ruins are built in code, so the
+  builders set the suspicious blocks (workshop ruins in every ring; the reliquary, drowned quarter and ash-buried
+  village already had them). Other mods' structures keep their own archaeology tables.
+- **Relics are plain household things** (clay, bricks, bottles, chain, shells), never gear, XP, emeralds or a gated
+  material. The Outlands' rare one is the Relic music disc.
+- **40 Exploration XP a find,** paid when the find comes out, first draft (don't block on balance).
+- To overrule: the sets are the five tables in `exile_wilderness/loot_table/archaeology/` and the lang lines
+  `screen.exile_wilderness.gazetteer.sherds.*`; the XP is in `exile/skill_xp/vanilla.json`.
+
+## Four planned mob families for Acts 0 and 5 to 8 (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+`docs/progression/balance/roster.json` gains four families, eleven forms, designed but not built (the census counts
+them as Planned, never as met). They follow the shapes in `docs/inspiration/2026-12-06-mobs-for-scaling.md` § 2 and
+one verb a form:
+
+- **Rootlings** (Acts 0-2, woodland): Rootling (swarm, Mob), Rootling Mender (skirmisher, Mend: kill it first),
+  Stump Brute (bruiser, Uproot). Felling near a den wakes the band. Gives Act 0 its missing swarm.
+- **Thornbacks** (Acts 0-3, meadow and scrub): Thornback (common, Bristle: blows on the curled ball prick the
+  striker), Quillcaster (skirmisher, Volley).
+- **Stonewasps** (Acts 5-8, deep rock): Stonewasp Grub (swarm, Spill from jelly cells), Stonewasp Warder (bruiser,
+  Plate: armoured front, soft back), Stonewasp Spitter (skirmisher, Gum). Deep drilling wakes the hive. Named
+  stonewasp, not borer, because Twilight Forest has a towerwood borer (one name a thing).
+- **Ash kites** (Acts 6-8, burnt ground): Ashpicker (swarm, Scavenge: only on the weakened), Pyre Kite (skirmisher,
+  Fan: drives fire down a lane), Bonebreaker (bruiser, Drop: a boulder, with its shadow).
+- No Artificer automata family yet: the Systema has no kingdom for machines, and that naming call is Ian's.
+- Drops are not set here (no new material is implied); each family's build issue settles them against the
+  material-roles table.
+- To overrule: edit or delete the family in `roster.json` and rerun `tools/progression/content_census.py`.
+
+## Corrosion from makeup (#982, agent defaults, 2026-12-13)
+
+Built unbuilt (not compiled). Defaults taken, all easy to change in `rules/chemistry/Corrosion`:
+
+- **Kind from the main element.** Fe rusts unless the makeup also has Cr or Ni (stainless resists). Cu with Sn or Zn
+  resists (bronze, brass); Cu alone patinas at no cost. Tin as makeup counts for nothing by itself (material-roles C16:
+  tin is a plating, and nothing is plated yet). Everything else is inert.
+- **Material to metal** goes through the forging metals table to the ingot's `makeup.json` row, so nothing is assigned
+  by hand and no per-material trait file exists. The tooltip line is how the player sees it.
+- **A tool rusts** when more than half of its metal parts rust. The cost is double wear while its holder is in water
+  or rain. No stat changes.
+- **Oiling:** sneak-use the tool with `#exile_tinkers:tool_oils` (the pack's fat) in the off hand; one fat, one day.
+- **Tools only for now.** Armour and plain (non-Tinkers) iron items don't rust; say so if they should.
+- The wear hook is a mixin with `require = 0`: if Tinkers' damage method differs, rust is silently off, so check it
+  in play.
+
+## Forgery's first paper (#1501, agent defaults, 2026-12-13)
+
+Built unbuilt (not compiled): `exile_commons` `law/Forgery`, numbers in `rules/crime/ForgeryRules`.
+
+- **One item, one use for now.** The pack has no pass, writ, pardon or letter items to copy, so the forged paper
+  copies none: it is made out to a town and shown at that town's guard stop. To overrule, add the real papers first.
+- **Made for the town that wants you most.** No heat anywhere, nothing to forge, so Forgery trains only off a live
+  crime. Paper in hand, ink in the other, sneak-use on a lectern or a study desk (`#exile_core:workshop/arcana/desk`).
+- **One paper, two strengths.** Taken by the guard, the watch looks away for a day (as a believed lie). From Forged
+  Pardon (70), against heat of severity 2 or less, it clears the heat instead. Under 70 it is never a pardon.
+- **Chance:** 30% at level 0, up to +35% by level, +15% from Steady Hand (20), plus the skill's bonus, less 7% a step
+  of severity; Masterwork (90) always passes. The paper keeps its maker's hand, so a traded paper is as good as its
+  forger.
+- **Seen through:** the guard keeps the paper, takes no second one at that stop, and it is FRAUD worth 100 copper a
+  step of severity.
+- The icon is vanilla paper until one is drawn.
+
+## Ditch, olla and drip line (#475 steps 3 and 4, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Three waterers, three verbs.** The ditch moves a store's water to a field (free, and it pays the whole draw);
+  the olla is the hand-filled garden pot (40% of the draw); the drip line is the piped one that also feeds the soil.
+- **A ditch is dug, not crafted.** A shovel on dirt beside a store or a ditch makes one in place of a path; it has no
+  item and breaks to dirt. Its heads are any fluid handler beside its run, so a Create tank works as a cistern does.
+- **Ollas and drip lines give no water back.** They take a bucket or a pipe and only the field drinks them, so
+  neither is a cheap tank. Ditches don't draw from them.
+- **Recipes.** Olla: seven terracotta for two (clay, fired). Drip line: three bronze plates over three dirt for three
+  (bronze faces water), Act 3. No pit-kiln recipe type exists for blocks yet, so the olla is a bench recipe from
+  fired clay.
+- **Fertigation keeps the amendment's total.** One amendment dissolved is 16 doses, each to the soil of one crop the
+  line waters; the sum equals what the item gives spread by hand over its radius. pH (lime) is not carried.
+- **Stand-in art.** Vanilla dirt, mud, terracotta and cut copper until the blocks are drawn.
+
+## Selenite crystal and gypsum (#3383, agent defaults, 2026-12-13)
+
+- **The crystal is a full block**, stood in columns the way the calcite stand-in was, not an amethyst-style cluster.
+  A cluster shape needs its own model and art; change it when the crystal is drawn.
+- **Gypsum to plaster is one to one**, in the pit kiln, on a short cool burn (4000 ticks, 600 energy). The carpentry
+  bench still makes plaster too.
+- **The selenite gem's pockets moved** from the Saltcrust Flats to the Selenite Caves (y -56 to 0). Celestine stays
+  on the flats.
+- Both new things wear placeholder art (calcite's face, bone meal's icon) until drawn.
+
+## Seasonal bloom: what picking a flower out of bloom gives (#1781, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Twelve flowers, the ones with drawn art.** The ten small vanilla dye flowers, the cornflower and the lily of the
+  valley. Windows are in code (`world/bloom/Blooms`), spring bulbs first and the blue orchid last.
+- **Three stages, no dormant fourth.** Bloom for the window, seed head for three months after, bud the rest of the
+  year (winter included).
+- **Bud drops nothing, seed head sows, shears lift whole.** The issue says dye from blooms and seed from seed heads,
+  and the flower item carries no stage, so the drop is where the rule can live. A seed head sows up to two plants
+  within 2 blocks instead of dropping. Every dye has other sources, so a winter without flower dye leaves no hole.
+- **In the deep tropics a flower holds one stage all year** (the local month never moves there): summer flowers
+  bloom, spring bulbs stand in seed.
+
+## The realms' diplomacy: trade pacts, tribute and gifts (#1916, #1917, #1918, 2026-12-13; agent defaults, Ian may overrule)
+
+Built under Ian's "Ship diplomacy only" (2026-12-11). Not compiled in Java; the Rust twin is tested.
+
+- **No new event and no new tuning field.** A trade pact, a tribute and the goodwill of a gift are each a `Pact`
+  (`TRADE`, `TRIBUTE` with its payer, `GOODWILL`), made and broken by the events there already; tribute and a realm's
+  own gift move coin as a `TitheMoved`. The numbers are constants in `calc/Diplomacy`, so old saves and configs read
+  as before. Option not taken: `TributePaid` and `GiftGiven` events with their own Annals lines.
+- **Trade pact:** standing 40 between bordering realms at peace, ten years, no toll and +10 standing; broken off by
+  the stronger under 10, with no grudge. A player house is bound only by its own `TREAT` order, taken at 20.
+- **A war shuts roads on both sides' allies.** Declaring breaks every trade pact between one side (leader, allies,
+  those who join) and the other's leader, and `TradeLaw` shuts those roads (`ALLY_AT_WAR`) while the war lasts.
+- **Tribute is between peoples.** Three times the power, different culture (one people's baronies swear fealty
+  instead), asked 1 season in 20; a tenth of the seat's seasonal income, twenty years; the protector defends as an
+  ally and neither wars on the other. Refusing or stopping gives the stronger a `TRIBUTE` claim (strength 1, forgotten
+  like a lost title's). A player house is never asked: that is phase 8 (#1919), frozen.
+- **Gifts:** noticed at a tenth of the receiving seat's seasonal income, summed over the season; +10 standing for two
+  years. A player's gift is ten topaz from their purse at the Council Map Folio, as often as they like. Only coin for
+  now; goods at their worth and the envoy who carries a gift on the road are what is left of #1918.
+- **Townsfolk wants (#1899):** a room given to a townsperson does not credit the giver's regard, because a room's
+  owner is the townsperson who sleeps there, not the player who built it; only a gift in hand names its giver.
+
+## Mossback Engine: its legs answer, and Rolled (#3096, #2737, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/finishers.md and the 2026-12-09 audit, not compiled. Choices made in the build:
+
+- **Three legs is the line.** Each leg lost slows it 8% and lists it (`Sag`). With three of six gone it lies on its
+  belly: no Cogvine Stamp, no Shell Slam or Double Slam, and its burrows come a quarter sooner. Its verb never goes:
+  breaking legs buys fewer sprouts and no slams, and costs more lanes to lead.
+- **Rolled frees on the underside only.** The plan's row also said "or lead its burrow into a pier", but it cannot burrow
+  while it holds someone, so that half was dropped. The held player is inside the curl, so all their blows count as on
+  the underside; anyone else must find the flesh or the heart. 1.5% of its health springs it open, half a shell flinch.
+- **Its feet under a sag are swung, not solved.** Its legs are clip-animated, so the client swings each whole leg at
+  the hip to keep its foot on the floor rather than running the planted-foot IK the Matriarch has.
+- **The tail is not a limb.** `tail_shell` stays part of the shell zone: it carries the whistles its burrow shows
+  by, and the fight has no move that could lose it.
+- To overrule: `MossbackRig.LEG_SLOW`, `BELLY_LEGS`; `MossbackAttacks.BELLY_BURROW`; `MossbackFinisher.UNDERSIDE`.
+
+## Thrummother: Heat Ball as her finisher (#3093, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/finishers.md, not compiled. Choices made in the build:
+
+- **It reuses the Dissonant heat ball.** The same ball entity is drawn round the held player, so the finisher and the
+  Dissonant heat dance read as one thing. The finisher's ball deals nothing itself; the kill is the finisher's.
+- **One blow on her frees.** The plan says "strike her while she dances the ball's count". Any player's blow on her
+  through the hold throws the count. Three blows on the ball break it too (one fewer than the Dissonant ball's four),
+  so a held solo player has a way out from inside it.
+- **Borrowed clips.** `pipe`, `launch`, `buzz_fast` and `dance_turn` stand in until her model is redrawn (#3093's art).
+- To overrule: `ThrumFinisher.BREAKS`, `RING`, `RING_FORWARD`.
+
+## Latitude climate: the mechanism lands switched off (#3372, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Temperature only, by blending.** The climate map's temperature becomes its own noise blended toward the
+  latitude's target; wetness and terrain stay. This is step 1 and the wiring of step 2.
+- **Off until the palettes are moved.** With it on, the Hardlands (7 to 50 south) read hot to temperate and their
+  five guaranteed snow biomes no longer fit, and without a home ground the Wake is polar. Moving an act's biomes is
+  step 3 and Ian's, so no `latitude_climate` block is in the ring data yet (docs/globe.md § Climate by latitude).
+- **A home ground is offered, not chosen.** `home_radius` and `home_fade` let the Wake keep the map's climate while
+  "both poles cold" holds for the south. Ian said both poles cold, so this needs his word.
+
+## Lineage (#1175, agent defaults, 2026-12-13)
+
+Ian kept Lineage on 2026-11-30; the numbers and the way it is woken are defaults.
+
+- **Woken, not automatic.** Clamp the tool in the Starforge, lay an Echo Glass on it and strike. One glass, once.
+  This keeps it a Starforge verb and gives the Echo Glass a second use.
+- **Three rungs** are counted from the tool's own part materials against the trophy ladder, one keeper a rung.
+- **The echo is the tool's own strike** repeated on the same foe right after the blow, so every trophy part's verb
+  fires again without a per-verb table. Only a hand-to-hand blow echoes; the echo doesn't echo.
+- **Fading in turn:** the first keeper's echo lands half a blow, each later one three quarters of the one before,
+  never under a fifth, then the round starts again.
+- A Lineage tool can still take a Starforge transfer, and a transferred tool can still be woken.
+
+## Boss passives, the second cut (#2717, 2026-12-13; agent defaults, Ian may overrule)
+
+Built from docs/bosses/wreck-and-passives.md § The roster, not compiled. Choices made in the build:
+
+- **The Ooze's gel slows, and only that.** Slowness I while you stand on a slick cell, gone a second after you step
+  off; the trail is as wide as the Regent and dries in 100 ticks. It hurts nobody and changes no block.
+- **The Matriarch's clusters are hers.** Small amethyst buds laid through her wreck, so a wipe takes them away; 16 a
+  fight at most, one try every 100 ticks, never within two blocks of a peg or the knot. A bud drops nothing by hand.
+- **A campfire the Orrery blows out stays out.** It holds a block entity, which the wreck never notes, so it is not
+  relit on a wipe. A flint relights it.
+- **The Thrummother stays put at rest.** The row says the drones patch the comb, so the hive's chore shows at four
+  posts in turn and she doesn't walk a round. The Foundry Keeper does walk one, bench to basin.
+- **Vohr's applause is look and sound only**: gilt and her own clap along the tiers, on a reap that takes someone.
+- To overrule: `GelTrail.LASTS`; `PassiveRows.CLUSTERS`, `CLUSTER_EVERY`, `GUST_REACH`, `SEATS_FROM`, `SEATS_TO`.
+
+## The Prism Choir's echo bells and the Archon's kneel (agent defaults, 2026-12-13, #3199 and #3151)
+
+Not compiled. Choices made in the build:
+
+- **Echo bell cap by fighters:** 1 below three fighters, 3 from three, 5 from seven (the plan gives 1, 3 and 5 for
+  one, four and eight players and nothing between). To overrule: `PrismChoirSong.bellCap`.
+- **The echo bell's toll is told 20 ticks ahead** (a ding and the ring on the floor), inside its 60-tick cycle; the
+  plan names no tell length. `EchoBellEntity.TELL`.
+- **A fogged pane stops a beam as a pane's back does** (`LightBeam.End.STOPPED`): nothing is returned and nobody is
+  hurt. The bell is drawn as a block of orange glass until the Tolling Ring's bell model is lent to it.
+- **The Archon kneels over his own feet** in Iteration One and the Long Step (hips down 8.5 px, knees forward, the
+  coat tail laid back), and walks four steps out of the pod. `archon_clips.py`: `KNELT`, `CARRY`, `TAKEN`, `wake`.
+
+## Haggling: tempers, customs and the give (#2280, 2026-12-13; agent defaults, Ian may overrule)
+
+Rules in `libs/exile-rules` `folk/Haggle`; called from the shop counter since 2026-12-13 (Core `shop/Haggling`,
+Commons `world/TownHaggle`; not compiled).
+
+- **No dice.** The same trader, buyer and ask give the same answer, so a player learns a trader. Option not taken: a
+  roll on each ask.
+- **Five tempers, drawn per person:** stingy (4% off at most), fair (10%), soft (16%), gullible (24%), proud (10%, and
+  offended by an ask 1.5 times what they would give, where others bear 2.5 to 4 times).
+- **The give is four equal shares** of the temper's most: the trader's mood, their goodwill toward the buyer, the
+  buyer's Bartering (whole at level 50), and the tongue (fluency, whole only in the trader's home tongue; common
+  counts half).
+- **One counter.** An ask past the give is countered once with the give, then refused. Offence costs 10 goodwill for
+  3 days; among a fixed-price people any ask is the offence and is remembered 7 days.
+- **Six customs from a people's seed:** open, gift first, fixed price, tea first, barter only, credit to kin.
+- **The ask is a right-click on the tile**, 10% by default, Ctrl-scroll to change it (1 to 50). A counter becomes
+  the next ask, so a second right-click takes it. Left-click still buys. Options not taken: a slider, a typed offer.
+- **A deal holds for the visit**, on that offer only; a new visit asks again and gets the same answer (no dice).
+  Only what they sell is haggled, not what they buy from you.
+- **A people is the tongue a keeper was born to.** Its custom comes from the world seed and that tongue's id, so a
+  migrant keeps their people's custom in a foreign town. `TownHaggle.pin` lets a pack name a people's custom.
+- **Which tongue the haggle is in:** the trader's own when the customer knows it at least as well as the trader
+  knows common; otherwise common at the trader's fluency (whole with a hired interpreter).
+- **"Spoken with them today"** (tea first) is any talk button other than Shop. **Paying in goods** (barter only) is
+  goods set on the counter. **Kin** is a character born to the trader's tongue.
+- **An offence gives its regard back** when its days are up (3, or 7 among a fixed-price people); it is a souring,
+  not a lasting mark.
+- **Townsfolk swapping goods** (`world/FolkSwaps`) is a scene at the market hour near a player, one at a time in a
+  town: each holds what their trade makes, they swap, and the one whose goods are worth less pays the difference
+  from their own purse. No town stock moves.
+
+## Shops by place: rosters, imports, odd lots, keepers (#2281, 2026-12-13; agent defaults, Ian may overrule)
+
+Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); not compiled.
+
+- **A roster shop is kept by a townsperson on top of their trade**, and sells out of the town's stock like any shop.
+  No new buildings or people: one mod per job, the town's market stays the one stock. A shop goes first to someone
+  whose trade makes a good in its line (the fisher keeps the fishmonger's).
+- **Roster size by tier:** hamlet 0 (only its working folk's own shops), village 2, town 4, city 6; a capital 2 more
+  and every specialist whatever its size.
+- **Nineteen kinds.** Eleven follow the land's staples (fishmonger, chandler, smelter, gem dealer, sawyer, mason,
+  corn factor, greengrocer, draper, tanner, collier); seven specialists come with size (victualler, ironmonger,
+  glazier, joiner, stationer, apothecary, armourer); an importer wherever a trade link reaches the town.
+- **Two towns of one size differ** by land first, then by the specialist their people favour (seeded by the town's
+  home tongue), then by an order seeded by the town.
+- **An import** is a good in a shop's line that the town's land does not give and a linked town's does. It costs at
+  least its price in that town times 1.1, plus a quarter per 512 blocks of road, to at most three times. The stack
+  carries a "from <town>" line, so imported goods don't stack with local ones. Option not taken: showing the origin
+  only in the shop window.
+- **Odd lots:** one per shop (two in a city or capital), out of whatever else the town holds, moving on every two
+  days.
+- **Running out:** a line the town can't spare a lot of is not offered, and the keeper says when more is due:
+  tomorrow for what the town makes, a day per 384 blocks of road for an import.
+- **Shop hours:** a townsperson's shop is open through their working day and the market hour by the town's own sun
+  (`DayPlan` WORK and MARKET), shut before and after. This holds for every townsperson's shop, specialists too.
+- **The sign** is the trade window's title: the shop's name, the word in the town's script where its tongue has one,
+  then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
+- **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
+
+## Capitals: set pieces from the seat's history (#3121, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Wilderness `city/CityHistory`, `world/capital/CityScars`; not compiled.
+
+- **The plan is not changed; the history is laid over it.** A world without a history lays the same city, block for
+  block. Option not taken: new building kinds in the planner (a "ruin" kind), which would shift every other pick.
+- **Razed** is the seat's own fall (`Site.How.RAZED`): 8 buildings of one quarter keep a few courses of wall.
+  **Sacked** is read from the seat's account, since no record marks it: a standing seat whose Chronicle lines tell of
+  a sack or a siege loses the upper floors of 3 buildings. Rebuilt quarters are not modelled.
+- **The quarter** is one of four by the city's seed, its buildings taken from the wall inward; never the seat, never
+  a templated building.
+- **The memorial** stands on the plaza beside the seat's centre line: a stone with a sign per face, the first saying
+  what it remembers and when, the rest the account's dead (at most three are kept).
+- **The crypt** is under the plaza, entered by a trapdoor in the paving, when the seat's house keeps a tomb on the
+  seat's land: a brick vault, two stone coffins, the house's name. Vanilla blocks; Commons' coffins are not used
+  (Wilderness does not depend on Commons).
+
+## Boundary stones and seat banners (#1420, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Legends `realm/RealmMarks`; not compiled.
+
+- **A boundary stone stands beside a town road wherever it passes from one barony's land into the next**, not only
+  where it changes realm (the toll post marks that). Vanilla blocks, no new art: chiseled stone brick under a slab,
+  a waxed sign toward the road naming the land behind and the land ahead.
+- **The stone stands on the right of the way on**, else on the left two blocks back, clear of a toll post. It goes up
+  when its place is loaded and again a day after it is torn down, as the toll posts do.
+- **A seat's banner hangs in the town hall of the most-peopled town on the seat's land**, a vanilla wall banner in
+  the holding house's arms: the field is the cloth, the charge one or two vanilla patterns (fess, pale, chief,
+  quarterly, bordure, cross). Where two titles sit on one land, the higher title's house hangs its banner.
+- **Hung once:** a banner a player takes down stays down until the seat changes hands, when the new arms go up.
+  Option not taken: a standing banner outside the hall door (no sure way to find the door's free side).
+
+## The Archive: the Chronicle as bound volumes (#1428, 2026-12-13; agent defaults, Ian may overrule)
+
+Commons `RoomType.ARCHIVE` (data `room_types.json`), Exile Legends `realm/Archive`; not compiled.
+
+- **The room is a library with a lectern:** a lectern among six shelves, no bed or stove, from Act 3. It counts as a
+  Library and a Study, and lifts Community by 1 (Keep The Chronicle). No new block: the lectern is the fixture.
+- **Only a town keeps one:** the lectern opens the volumes in a settlement of tier town or higher; in a smaller one
+  it says so. A lectern holding a book, or a book in the hand, behaves as vanilla.
+- **Five volumes, read as vanilla books:** the houses and their figures, the sites, the realms, the heirlooms, the
+  wars. A name is an underlined cross-reference; touching it closes the book and opens the volume it names. There is
+  no menu screen. Option not taken: a custom browser screen.
+- **Places go on the atlas from the page:** a site, a realm's seat, a lost heirloom's land and each war line of the
+  Chronicle has a mark link, pinned as a rumoured place.
+- **Wars that have ended are the Chronicle's own lines** (declared, sieges, peace, revolts, usurpations); the records
+  keep only wars still fought, so only those have a page of their own.
+- **A world without a history** opens one volume, the Chronicle's newest lines.
+
+## Great hunts: a bounty per monster, a fresh quarry (#1472, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Legends `reeve/GreatHunts`, data `exile/hunts` (Monster Expansion's five are in its own data); not compiled.
+
+- **The hunts are cards on the reeve's notice board**, beside the rare-creature bounties, in any town with a reeve.
+  A reader sees every hunt their own act has opened (Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5, Rhyza 8).
+- **Taking the card places the quarry:** the nearest spot to the town (256 to 6144 blocks out) in the monster's own
+  biome tag and ring (Skrythe from the Settling ring out, Ignathos and Rakoth from the Frontier, Leivekilth from
+  the Hardlands, Rhyza in the End), read from the generator without loading chunks. It goes on the compass card.
+- **The quarry is spawned fresh when the hunter comes within 64 blocks**, as upstream's SlayQuest does, and is kept
+  from despawning. Its death pays whoever took the hunt, whoever struck the last blow.
+- **The purse is 800 copper an act, new coin**, like a monster's own money drop: a hunt is never withheld because a
+  town's treasury is low. Option not taken: paid from the treasury, as the rare-creature bounties are.
+- **Repeatable:** a hunt can be taken again 3 days after it was paid; one not finished in 10 days lapses.
+- **Upstream's quest board is off:** a client's request to start an upstream quest is dropped
+  (`ServerboundStartQuestPacket.QUEST_BOARD`); quest data still loads and the test commands still work.
+- **Weakness charts** are the Bestiary's weaknesses and resistances, from upstream's elemental effectiveness:
+  Skrythe weak to cold and fire; Rakoth weak to cold, resists fire; Rhyza weak to fire, resists cold. The per-part
+  hitzone chart is not carried over (it is a picture in the hidden guidebook).
+
+## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The hive is passed by.** The bore runs Core, Nether, Undergarden, then the overworld's muzzle. A section in the
+  hive would open an Act 7 place from the Undergarden; it stays reached by the Outlands' burrows.
+- **Laid on approach, not as structures.** The pregen never reaches a lower layer's rim, so each section is laid the
+  first time a player comes within 48 blocks of its axis or arrives by the bore.
+- **Both ways once opened.** The dais refuses from above until someone has come up through it (a locked knock, no
+  words). After that the dais and each section's floor plate go down on a sneak, so the Rising is also a way home.
+- **A ladder stands in for the rifling's ledge** in the lower sections; the look is owed.
+
+## The End city rebuilt, the fortress kept (#3431, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The fortress stays YUNG's Better Fortresses.** It holds the Wither's altar (#2293). A rebuild would have to
+  carry the altar across for no new verb, so the fortress is settled as keep and #157's last kind is the End city.
+- **The End city is the Mooring Spire** (Starwatch names): one purpur spire and one moored ship, smaller than
+  vanilla's jigsaw city. Shulkers, `end_city_treasure`, and the ship's stern chest on `lootr:chests/elytra` (#936).
+  No traps.
+- **Spacing kept** (26/18, Nullscape's, #618); `minecraft:end_cities` is frequency 0. The file was switched off by
+  hand, since the script needs the pack's jars; rerun `tools/worldgen/structure_spread.py` to put it in its form.
+- **Landmarks never stand on the void**: a site whose ground is the bottom of the world is refused.
+
+## The machine shop (#2337, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Built from the rungs below it.** Two bench vises are the bar rack and the crank drawing bench is the lathe, as
+  sawhorses build the lumber mill. Frame: polished andesite or andesite casing. Power: a copper block, FE.
+- **Its verb is the plan, not yield.** Plates, rods, wire, screws, or a kit of all four in one pass, each at the
+  press's and rolling mill's own counts (1/1). Eight pieces a pass, 600 FE a piece.
+- **The laser grade is a setup, not a number.** From an Act 7 upgrade the beam needs no bar to grip, so the rack
+  also takes plates (cut to wire) and metal rods (cut to screws). It adds no yield and no speed.
+- **No new advancement.** The lumber mill has none either; the ponder scene and the ledger row carry it.
+
+## The diegetic sweep's moving parts (#1842, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One move per block, the one its use names.** The cauldron's pot tips over and rights itself when its rim is
+  taken; the vise's jaw closes on what is clamped; the night soil rises in the toilet's bowl; the storage jar's wax
+  cap sets over its mouth; the chemist's bench's retort hops as a batch starts. Nothing else on them moves.
+- **The pot is drawn by the cauldron's renderer.** A part that leaves its place can't stay in the chunk's model, so
+  the iron cauldron's chunk model is its legs and the clay one's is empty. Their items still show every box.
+- **Three blocks keep their own renderers.** The crucible (it sits into its fire and its melt rises), the clay
+  forming board (every voxel, each press and pinch tweened) and the gear rack (what hangs on it) already show
+  their state; a model made of parts would show less.
+
+## The Escapement's dial without Create (#3144, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The rings carry by the clock's own rule, not a Create bearing.** The plan named this as its fallback. No Create
+  jar is on the build machine, and the boss is still called onto any floor, so the carry, the falling outer ring and
+  the catch are kept about its centre. On the built dial the same rules run.
+- **The hands are drawn in brass dust** and the Winders borrow the brass drone's body, until each has a model.
+- **A fallen segment takes the floor's top layer** through the boss's wreck: mended on a wipe, kept as a scar on a
+  win. A floor no boss may break stays, and shoves you back onto the dial instead.
+- **Dissonant's Split Second is not built.** It was outside slice 2's list; it needs its own pass.
+
+## The Sapper Leviathan's Stall, spoil and lice (#2999, 2026-12-13; agent defaults, Ian may overrule)
+
+The fight's second slice is written, not compiled. Choices made without asking:
+
+- **One Stall, in the Outlands.** `exile_frontier:leviathan_stall` is a landmark set: one copy between 6,000 and
+  9,500 blocks out, steered up to 2,000 blocks toward the Stonewood Barrens, its stair's head on the land and the
+  vault 5 blocks under it. A hangar's Cast Lock shuts the way in at the gallery.
+- **The vault is 41 wide, not 40,** so the anchor and the feed chute share a middle column.
+- **Stand-in blocks.** Spoil is coarse dirt, the gouge ring a dirt path across it and cobbled Foundry stone across the
+  walkway, hangar plate is Foundry stone, the anchor bellbronze, the lamps copper bulbs. The feed chute is a new block
+  with a stand-in face.
+- **Any hole in the spoil fills 300 ticks after it is seen,** whoever dug it; one that someone stands in waits.
+- **The coil's gap** opens 100 degrees wide at its tail end and closes evenly over the tell. The ring itself turns
+  back whoever presses on it, unhurt.
+- **The wall slab is put back on a reset** as well as on a kill, though the chain stays broken (the plan's
+  "restored on reset or death").
+- **The spine path needs no packet:** each side draws it from the collar's own place.
+- **Overreach's "landing or missing"** is read as: the target's blow reached anything in the last second, or its arm
+  is still in its swing.
+- **Plate lice and goad-hands** carry flat numbers until the first playtest. Goad-hands are only registered and
+  drawn; the realm thread sends them.
+- **The audits' clip re-keys** (`dive`, `coil`, the sinks) stay with the art pass.
+
+## Forged profiles (#2912, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Three shaped rows a part, the straight part unstamped.** Curved, leaf and broad are part-wheel rows after the
+  small blade, the broad blade and the large plate. The plain row is the straight part and carries no stamp, so cast
+  and pressed parts are straight too. The drawn straight sprites stay unused: a straight part keeps Tinkers' sprite.
+- **Leans are small trades, in data.** Curved: +10% attack speed, -5% durability. Leaf: +8% damage, -5% attack speed.
+  Broad: +15% durability, -5% attack speed. The tool leans by its first shaped part; a part swap re-leans it.
+- **All four are Smithing 1** ("basic profiles" in skills/smithing.json). The gate is in code so a later profile can
+  sit higher.
+- **The part keeps its material's texture.** The profile sprite gives the outline and the shading; the pixels are the
+  material's own, so no per-material art is owed.
+- **Hubs and casts make straight parts.** A profile is a smith's choice at the anvil; a press whose die was learned
+  from a shaped part presses that shape.
+
+## The Dread Queen's courts, hall and seal (#3113, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Taking the colours is a hand hold, not an item.** The plan says "a hand hold, 2 seconds"; the issue said "a pickup
+  item". Standing at the fallen cloth for 40 ticks takes it; letting go slips back twice as fast. No item, no slot.
+- **A taken standard is gone for good, knight and horse with it,** until the Levy (the phase 2 beat) calls every court
+  out afresh. Taking all four in phase 1 leaves her uncommanded to 65%: the reward for the harder play.
+- **Pairs: a standard is struck only with both seats empty at once.** A lone knight on foot climbs back after his 12
+  seconds and she does not stagger. Any unseating still frees Knighted.
+- **Only a block a player set throws a horse.** The hall's own stone (a pillar, the wall) stops the Charge without an
+  unseating, so the pillars are cover and not a free lever. An egg-called fight in open country reads the same.
+- **The knight on foot** is Ice and Fire's `dread_knight` when loaded, a wither skeleton otherwise; killing it early
+  does not stop the remount (they are the dead), only the colours do.
+- **Dissonant's horn** calls a colour by count: one blast crimson, two azure, three gold, four green, with the dais
+  and that court wreathed in its dye. A wrong colour unhorsed is back up at once and nothing staggers.
+- **The Review's helplessness comes after the drum,** all at once (100 ticks a rider down), so the pass is spent
+  unseating and the window is spent hitting.
+- **The Hall of Standards stands in snowy and taiga biomes** (`#exile_frontier:has_hall_of_standards`), 96 chunks
+  apart on the globe spread, until the Dread Land has a biome of its own (the plan's open question 1).
+- **The Seal is pressed into the dais's seat stone** (chiselled deepslate ringed by flagstones); the block throne on
+  the dais gives way to her own and comes back on a reset, with the seal on the seat.
+- **Dreadvelvet stays a plain item** with Heraldry built as `exile_tinkers:heraldry`; its Tinkers parts wait on the
+  part-sprite generator, which needs the Tinkers jar.
+
+## The Echoes' shards, scenes and rules (#3111, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Each Echo lays its own shard where it rises.** No generator places the Dark Realm's three shards yet, so the fight
+  builds its ground of shard stone over air (never over ground already there). Set in the sky, the shard is made whole
+  and stays as the Realm's ground; a discarded Echo takes it away. When the generator comes it can place the same
+  shapes and the fight will adopt its stone.
+- **A turning shard moves its gaps, not its players.** The Fall's wedges and the Chord's islands are a rule of place
+  and turn, and the stone is brought to the rule every 4 ticks. Nobody is carried: a fissure reaches you at under a
+  walk, and you step over it. Carrying players on moving stone would fight the client's own movement.
+- **A slammed wedge slides you, it does not tilt.** Whoever stands on it is pushed toward its rim for 100 ticks.
+- **Phases stay at 65% and 25%** (slice 1's), though the plan's tables say 50%. Each phase's scene waits for the marks
+  and calls already begun, and the shard changes when the scene ends, not when the health line is crossed.
+- **The slab splits after the Struck window,** with its cross crackling for 40 ticks first, so a won Hold the Chord is
+  spent hitting the heart and nobody is dropped by the win.
+- **In Hold the Chord a discord mark falls off when it is carried out of the circle.** The plan's "carry out and back
+  in before its fuse ends" left it unclear what ends the mark; here stepping past the circle sheds it, and it bursts
+  only on a player who kept it in (fuse 60).
+- **Arpeggio and Sweep fly on the notes no call holds, two at most.** Calls last 100 ticks and come every 80 to 120,
+  so four-note fillers would never find the notes free. A Sweep with two notes has wider gaps than the plan's four.
+- **Eight players:** the Fall still dives at one player at a time (it has one body); the Chord's third unison is the
+  Chord Pair grown to three circles.
+- **Health: the Fall 4000, the Chord 3600, the Voice 3000** for one player, before the group's scaling. First figures
+  for playtest; the target stays 5 to 6 minutes for four on-band players.
+- **Nullium breaks a placed block and drops it** (as the Archon's room does), so a pillar costs time and no blocks.
+- **A blow from outside the fight never lands on an Echo,** so it cannot be worn down from past its leash.
+- **Foreseen lets go when a strike lands on nobody** (a dive, sweep, slam or crater; not a shard): the group was
+  somewhere else when it landed.
+- **Hollow's band record covers the Crater Echo and the Tail Sweep,** not the Fall Remembered, which happens once.
+
+## The vanilla reworks are layers (#2292, #2293, #2295, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The route, for all three: a layer on vanilla's entity, not our own entity.** The Warden, the Wither and the Ender
+  Dragon stay `minecraft:warden`, `minecraft:wither` and `minecraft:ender_dragon`; each fight is a `LayerFight`
+  (`boss/layer/`) kept by the level under the mob's id and driven from NeoForge events, with a mixin only where no
+  event reaches (the Wither's summon pattern, the Dragon's part hits). This is #562's hooking spike settled: gateways,
+  the egg, the respawn ritual, advancements, the boss ladder's flags, Wither: Reincarnated and other mods' hooks keep
+  working. The Wither was already settled so by Ian's card (#2372); the Warden's plan said "extends Monster" and is
+  superseded.
+- **A layer's blows are a share of the struck player's own health** (as the Valkyrie Queen's layer does it): a vanilla
+  mob has no attack attribute scaled to its act. Group health stays Exile Core's party scaling.
+- **The Warden's own brain is off for the fight** (`NoAI`): no anger, no Darkness, no digging away. `WardenFight` walks
+  it and sets vanilla's poses, so vanilla's emerge, roar, sniff, dig, attack and sonic-boom animations play unchanged.
+  Its size is the `scale` attribute at 1.25, so the hitbox grows with the model and no renderer is replaced.
+- **Listener buds are blocks, not mobs** (`exile_frontier:listener_bud`): they never move and have no blow, and "one
+  hit" is a block break. Breaking one is the plan's +12 noise.
+- **The shrieker's Warden keeps no heart, in code:** `LivingDropsEvent` takes Deeper and Darker's Heart of the Deep
+  out of every Warden's drops, and the bell's Warden pays it from `exile_frontier:entities/warden`. No override of the
+  jar's loot modifier is needed.
+- **After the fight the arena is put back at once** (sculk, lanterns, shriekers, buds, placed blocks), not over the
+  plan's 600 ticks: the fight object ends with its mob.
+- **Spells' +10 noise is not wired** (no cast event is shared by the pack's magic mods); a spell that hits it is heard
+  as a shot (+8). The Hushed modifier reaches the fight through `WardenRegistry.registerSilencer`.
+- **Projectiles of the layers** (soul skull, ash skull, breath bolt, harpoon, falling star, gust bolt, bog arrow, sun
+  ember) are each their own entity type on one body, `LayerShot`, drawn as a server-sent particle trail until each
+  gets its model (#2065).
+
+## The Hollow Star's faces, arena and dark (#3200, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The key order is the order the four Reach kill flags were first seen set** (`HollowKeys`, world data): the plan
+  says "the order the group took the keys", and the kill is when a key is taken. A world with none set keeps Motion,
+  Heat, Current, Light.
+- **The arena is laid in code around the Star, in whatever dimension it is summoned in.** There is no Dark Realm
+  dimension yet, and the arrival (the Cannon's shot, the rift, the pods) is not built; the Star faces north and the
+  Landing lies 68 blocks north of it. When the dimension exists the same layout is laid there.
+- **Nullium is two blocks with no item** (`nullium`, `nullium_seam`): unbreakable, laid and taken up by the fight.
+  They wear vanilla blackstone and gilded blackstone until their textures are drawn; the key lamps are vanilla
+  froglight, shroomlight, sea lantern and stained glass.
+- **Sight is fog, not a shader:** the client pulls the fog in to the synced sight distance, which works with or
+  without a shader pack. The filled sky after its death is drawn by the mod without a shader pack and by Exile
+  Lantern's `exileStarsHome` uniform with one.
+- **The answering gear is read by item tag, or by the item's name until the pack fills the tags**
+  (`exile_frontier:hollow_star/draw_boots`, `heat_lining`, `grounding`, `glare_lens`), as the Strikefields' grounding
+  is.
+- **A Hollow mote is one entity drawn as particles** (the Arc mote's convention) and drinks Iron's Spells mana through
+  its API by name, so the mod stays optional.
+- **The Starless phase is phase 4**, entered on Dissonant and Hollow at a tenth of the hoard once the Star is open.
+
+## The Crucible Wyrm's ride and basin (#3145, 2026-12-13; agent defaults, Ian may overrule)
+
+Slice 2 is written, not compiled. Choices made without asking:
+
+- **The basin's working parts are laid by the Wyrm about its centre,** not built into a structure: four forge decks of
+  smooth basalt at radius 20, laid when the fight starts and taken up when it ends (the Prism Belfry's pattern), so it
+  can still be called onto any floor. The catwalks between decks are not laid.
+- **Its back is solid by its own hitboxes** (`WalkableBody`: a boss part collides like a boat while its owner says
+  so), and each client carries its own player along the path. No seat, no mount: you walk its back.
+- **The damage gate is the plan's:** nothing in the glass, a fifth in the air, all of it ridden, boardable or beached.
+  A fight where nobody boards it does not end; that is the verb.
+- **The Twin Breach's second and third lanes are bursts of glass,** not a second body: one head, one boarding window.
+- **A shell raft is brown stained glass, the slagback borrows the slagshell's body,** until each has its own.
+- **Not built: the last ride at 10%,** Dissonant and Hollow. The fight ends where its health does.
+
+## The Iron Harrier's Eyrie, lamps, nets and merlins (#3001, 2026-12-13; agent defaults, Ian may overrule)
+
+The rest of the fight is written, not compiled. Choices made without asking:
+
+- **One Eyrie, in the Hardlands.** `exile_frontier:harrier_eyrie` is a landmark set: one copy between 3,500 and
+  6,500 blocks out, steered up to 2,000 blocks toward the Tusk Steppe, its iris flush with the land.
+- **The way in is an open stair** from the land to the third gallery. Only the side room is behind a Cast Lock: the
+  fight is not gated twice.
+- **The iris and the nets are given back on a kill or a discard, not on a reset.** After a wipe in phase two the
+  Harrier roosts on the mast with the shaft still open; the plan's own reset says so.
+- **The nets are a block nothing collides with;** the Eyrie catches whoever falls to their layer and sets them on
+  the third gallery, with no fall damage.
+- **Merlins:** two in the air, three with eight fighting (the plan's cap 3), one launched every 100 ticks; flat
+  numbers until the first playtest.
+- **Mast Rake** joins phase two's rotation only in the Eyrie and only while someone is on the mast.
+- **Stand-in faces:** the lamps wear the redstone lamp's, the net a cobweb's, the post is a pillar with an arm.
+- **Windward** asks only whether its wearer is rising through the air for more than half a second (or gliding),
+  whatever lifts them; it adds a quarter to the climb, on the wearer's own client. It fits chestplates; wings count
+  when they are in that tag.
+- **The audits' clip re-keys** (the stall and death jolts, the sinks) stay with the art pass.
+
+## Undertakings in play (#1660, #3135, #1716, #1732, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Journal is the Ledger's Diary.** No new page: a dated note for each thing that happened in a questline, and
+  a live line for each objective still open. The atlas pins open objectives as places of kind `undertaking`.
+- **One run a questline, shared.** Whoever takes a questline shares it with their party awake; a member who wakes
+  later joins it. A second party taking the same questline joins the same run: the world has one story, not a copy
+  each.
+- **Three ways in:** a town's talk tells the hook (once a character, the one least like what they were last told),
+  the notice board keeps a card for it, and the patron asks at their court. All three for questlines of the town's
+  own realm, or whose patron holds court within 3,000 blocks.
+- **Roads are picked from a letter.** When a choice opens the patron's letter lists each road with its first
+  objective; clicking a line picks it, and another may be picked until the road's last objective is met.
+- **The ledger's people stand at their court** (the town in their land, else the history's seat, else the land's
+  middle) as walkers, while a player is within 80 blocks; at most twelve at once; gone with the session. Killing one
+  is a death in the ledger from the next season, tallied as a deed (three make a Kinslayer) whether or not a
+  questline asked for it.
+- **What objectives ask in the world:** reach and read are being there (read opens the site's account); talk,
+  find and deliver are done to the figure's face; an heirloom is recovered from its delve's hoard, or lies in the
+  open where it was lost, or its holder hands it over (recover) or has it lifted while the player sneaks (take), or
+  drops it when killed; a proof is lifted by sneaking within twelve blocks of where it is kept; petitions, offers,
+  warnings, relief tallies and levy rolls are sealed papers the patron hands out; a blood price is ten topaz from
+  the purse; an escort's charge walks beside the party once spoken to; a town is defended by beating off a raid or
+  invasion there that day, or by a night's watch of seven and a half minutes.
+- **Rewards:** standing is ten a reward, kept per house on the character's sheet; a title is kept on the sheet; coin
+  is a tenth of the paying town's treasury, capped at twenty topaz and split among those awake; a place is an
+  Outpost Deed; an heirloom is the item.
+- **Epithets are data** (`data/exile_legends/legends/epithets/`), the rules' table as the default file. A figure
+  greets a named character by how their own traits take to the name.
+- **Openings by mood:** three lines a mood, drawn from a bag a character empties before it refills.
+- **No mark over a figure's head, and no new HUD** (the issue's rule): figures are found by the hook's word and the
+  atlas pin. Open objectives do show on the quest tracker that asks already use (#2683), since that is where a
+  player looks for what they promised. What is written at a site a questline casts tells its hook to whoever comes.
+- **Stand-in clothes:** nobles, courtiers, envoys, couriers, mourners, guards and exiles wear the merchants',
+  pilgrims' and refugees' outfits with a different hat. Their own outfits are art owed.
+
+## The lapidary wheel (#683, agent defaults, 2026-12-13)
+
+Built to docs/gemcutting-and-jewelry.md; these are the choices that document left open. None compiled or booted.
+
+- **A gem is rough until cut.** `exile_tinkers:cut` (`lapidary/GemCut`: pattern, grade, lost cells, cutter) marks a cut
+  gem. `GemSetting.cut` and the jewel setting's fitter now ask for it, so every gem that drops or is found is a rough
+  stone and sets nowhere until it has been on the wheel. Gems already seated stay seated.
+- **The wheel is Act 1, Gemcutting 1**, as the design says, and takes the gem cutting table's recipe at the Arcana
+  bench. Since no gem sets uncut, the pacing move that put gem cutting at Act 2 (`gem-cutting` in pacing.json) is
+  dropped: it would have left Act 1's gems unusable. Raising a purity is still paced by its materials (the rarity
+  material of the purity reached: common Act 0, uncommon 2, rare 4, epic 6, mythic 9).
+- **Upgrade costs are data, not read from Apotheosis's recipe.** `exile/lapidary/upgrades.json`: a second cut gem of
+  the same kind and purity, gem dust (1, 3, 5, 7, 9 by step) and three of the rarity material of the purity reached.
+  The design asked to read Apotheosis's own upgrade recipe; its recipe class could not be checked without a build,
+  so the costs are written out and can be set to match in one file.
+- **Parcels:** four of a small stone (a diamond, an emerald, a corundum cluster), one specimen or block; a parcel cuts
+  at cracked, or flawed for a mineral of Act 7 on (where its gem drops flawed and up).
+- **Any use grinds;** no tool is held and nothing wears. The crank is in the model only.
+- **A ruined cut:** grinding the heart leaves gem dust, one and one more per purity above cracked; a raise that
+  shatters loses the gem and its materials the same way. A raise ground three cells past the line keeps the gem at
+  its old purity (Rough) and spends the materials.
+- **Lifting a raise** gives back the gem and the materials; only a rough stone keeps its work.
+- **Masterwork:** a clean cut at Gemcutting 99 has the forge's one-in-four chance of Masterwork.
+- **XP:** 6 Gemcutting XP times the purity's rank (1 to 6), raised a quarter per grade step, five times for the first
+  of each gem and purity.
+- **The Gem Cutting Table** is cut: recipe off, hidden, and a placed one never opens and points to the wheel
+  (`exile_core:retired_gem_cutting_tables`).
+- **Not done here:** the ruby rod ground from red corundum (#1516), and the wheel's own block art (it stands on
+  vanilla planks and smooth stone).
+
+## The Crane Foreman's Raising Yard, tally board and Pincer (#3000, 2026-12-13; agent defaults, Ian may overrule)
+
+The last of the fight's code is written, not compiled. Choices made without asking:
+
+- **One Raising Yard, on the Outlands side of the Erg.** `exile_frontier:raising_yard` is a landmark set: one copy
+  between 6,000 and 9,500 blocks out, steered up to 2,000 blocks toward the Stormglass Erg, its walls' tops level
+  with the land.
+- **The yard is 57 by 57, not 56,** so the tally board and the bay share a middle column.
+- **The stair is open; the Cast Lock shuts the bay.** A pit open to the sky cannot be locked, so the hangar key
+  opens the Foreman's bay (its racks), and the work order calls the Foreman to the middle of the yard whether or not
+  the bay was opened.
+- **The stacks and frames are not in the template.** The fight raises them when the order is hung and gives the
+  floor back on a kill, as before; on an empty-yard reset they are rebuilt.
+- **The rim** of the built yard is the land round the pit (past the walls and above them); the 40-tick chalk is
+  unchanged.
+- **Stand-ins:** the floor's packed sand is plain sand, the gantry rails are a bronze curb along the two walls, the
+  tally board's face is borrowed.
+- **Pincer** counts any other striker (a partner, a servant, a tamed beast) whose blow landed from 120 degrees or
+  more round the target within a second; a ranged blow counts from where its owner stands.
+- **The audits' clip re-keys** (the summon's snaps, the sinks) stay with the art pass.
+
+## The Arc Tyrant's wheel and breakers (#3146, 2026-12-13; agent defaults, Ian may overrule)
+
+Slice 2 is written, not compiled. Choices made without asking:
+
+- **The wheel is laid by the Tyrant about its centre,** not built into a structure: lightning-rod spires under copper
+  caps, the throne, and six breaker stands, laid when the fight starts and taken up when it ends. It keeps slice 1's
+  ring (spires at radius 12, caps 24 up), so the stands sit 5.5 in and 3 clockwise of each spoke. The plan's radius 24
+  and its pools, causeways and parapet wait for the Spire Forest's own build.
+- **A breaker is a vanilla lever on a copper platform, its lamp a copper bulb,** until the knife switch has its own
+  block. The throw is instant, not 10 ticks; the handle can't be pulled back by hand.
+- **Sags run on the wheel:** a neighbour's chord, or two spokes through the throne. Slice 1 drew any chord, which ran
+  under stands.
+- **Live Water electrifies whatever water is in the wedge.** The wheel lays no pools; on a dry floor it only glows.
+- **Not built: wiring stands in pairs,** the black sky, Dissonant's Ground Fault, Hollow, the Grounding band.
+
+## The Gleam Consort's arena, crown and Pair (#3147, agent defaults, 2026-12-13)
+
+- **Refusals are cues, not sentences.** The plan's two lines ("The stars aren't falling yet", "There isn't room for it
+  here") became a dull chime plus `Cue.no` (TIME, PLACE), under the no-expository-text rule.
+- **The arena's own floor gives nothing.** A floor block broken inside the rim drops no item and grows back as glaze
+  in 60 ticks; the original returns when the fight ends. Otherwise each fight would be a free quarry of the island.
+- **The pair's second plunge is a whole plunge.** The plan gave two readings (20 ticks apart with a blink, or the
+  full 30 + 15 for the second target). We took the fair one: rise, follow and lock again after the first lands.
+- **The Pair is one fight with a twin.** The second half has no health, bar or drops; a blow on it lands on the first.
+- **The material drop is star glaze** (`exile_frontier:star_glaze`, the plan's rename of "gleam gel"): Exile Tinkers
+  makes its gleam gel material of it, one glaze a unit, beside the Regent's crown. The *gleaming* modifier is not
+  built. The Prism is the core (the plan's option (a)).
+- **The crown's lens** is the tag `exile_frontier:crown_lenses`, holding a spyglass until the Act 8 optics lens exists.
+- **Gems and platinum:** not in its table yet; it pays the usual coin roll. Ian's call if the Apotheosis End-pool gem
+  should be wired here or ladder-wide.
+
+## The Concord Engine's rules as pure code (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+`ConcordRules` (libs/exile-rules) and the three coupling items are written, not compiled. Where the plan left a rule
+open, the code takes these readings:
+
+- **A cold coupling still covers.** Cold is locked and unlit: it holds, it gives its cover, and it will not spring.
+- **A relocking coupling covers nothing yet** and its weak point is already shut: the 60 ticks are only the tell.
+- **The bedplate springs in two steps.** An overreach bares its bolts (never while the reins hold); blows worth 2% of
+  the bar shear them. The bared bolts stay bared until they shear.
+- **Which couplings a recoupled body has:** those whose two engines both reached the cradle. The perch joins the
+  Harrier to the crane; the reins and the bedplate join the crane to the worm. So the worm and the Harrier alone do
+  not couple, and the crane is in every coupled body.
+- **Hanging open** counts from the moment the third coupling springs, and the early Split needs the bar under 70%.
+- **The couplings drop from every kill** of their engines, in a pool of their own, before the Concord can be called.
+  They have nothing to do until the dais is built; their lore says what they are for.
+
+## The Wither's layer (#2293, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`WitherTithe` is a `LayerFight` on vanilla's `WitherBoss`, with no call into Wither: Reincarnated.** Its jar is
+  not on the build machine, so its goals, renderer and config keys were not read. The layer uses only vanilla's class
+  and NeoForge events, so it holds with or without that mod. Vanilla's brain (and W:R's goals on it) runs between our
+  set pieces and is switched off (`NoAI`) while we move it: the leash's flight home, the Collection, the pin, the
+  dive and its grounding. Which of W:R's moves to turn off in `witherreincarnated-common.toml` (its laser against our
+  gaze, its charge against our dive) is a play check with the jar in hand.
+- **The Tithe Court stands on its own in the Nether** (`exile_frontier:tithe_court`, laid in code like the Hall of
+  Standards; `minecraft:random_spread`, spacing 28, dais at y 45), not as a piece on a Better Fortresses bridge: that
+  mod's pool cannot be read here. "One within 1,000 blocks of the Descent's landing" is the spread's job for now.
+- **The court is its own blocks.** Tithe brick, tithe soil (furrows and plates), the dais block, the post and the grate
+  cannot be mined (bedrock's hardness) and are in `wither_immune` and `dragon_immune`; during a fight a blast or the
+  Wither's body takes only what players placed. The walls are tithe brick, with nether brick fence on top.
+- **The summon is vanilla's, gated by a mixin:** `WitherSkullBlock.checkSpawn` is cancelled unless a `tithe_dais`
+  block lies under the frame; anywhere else the skull sits and the nearest player gets `Cue.no` (wrong place), not a
+  ghost of the dais (`Cue.want` needs a shape we have not drawn).
+- **A second mixin turns off vanilla's arrow armour** (`WitherBoss.isPowered`, server side) while the layer runs, so
+  the cracked cage is a weak point for range all phase two, as planned. The shimmer the client draws stays.
+- **A wipe loses the skulls:** the court empty for 600 ticks discards the Wither; the frame is raised again.
+- **Phase one's plain ash volley is the Wither's own skulls** (vanilla's, as W:R tunes them). The layer fires its own
+  ash skulls only in the Collection, the leading volley and from Dissonant's severed heads.
+- **The severed heads are `LayerShot` bodies** shot down in eight hits each, not mobs with 6% of its health.
+- **Chains, the brand's column and motes, and the gaze are particles**, not block displays or a screen vignette.
+- **Nether Stars:** vanilla's Wither drops one itself; on a first kill the layer adds one per further player, up to
+  four in all. Tithebone and the Tithe Jaw are plain Frontier items until Exile Tinkers defines the material (trait
+  Denying), the axe-head part and the Tithing modifier; Dissonant has no extra drop until then.
+
+## The shard bath (#1123, agent defaults, 2026-12-13)
+
+Built to docs/progression/chemistry-early.md § 3.1. Not compiled or booted.
+
+- **The dope is one component, `exile_core:doped`** (element symbol and school), on the shard, on the crystal knapped
+  from it and on the wand or staff built on that crystal. A doped vessel takes that one school, whatever its crystal's
+  material takes undoped; an undoped Starglass or Shardglass crystal still takes its material's schools, so the bath
+  narrows and retunes and nothing made before it breaks.
+- **The soak is a lab workshop recipe** in the leaching tub: the shard, vinegar (`#exile_core:vinegar`) and one salt
+  (`#exile_core:shard_bath/<element>`: quicklime, slaked lime or bone ash for calcium; verdigris for copper; silver
+  nugget or dust; potash or saltpetre for potassium; sea salt or soda ash for sodium; sulfur; green vitriol for iron;
+  quicksilver). Sixteen recipes, eight schools on each shard. A doped shard can be soaked again to retune it.
+- **One skill per step** (#99): the soak pays Chemistry as the lab recipe's XP, and knapping the crystal pays Arcana
+  through the act `exile_core:shard_cut` (8 XP).
+- **The act gate is on the cut:** a dope for a school that is not open takes, but the knapping surface refuses a
+  doped shard until the player's act reaches the school's (`School.openAct`).
+- **Blood before Act 5:** iron salt on Shardglass tunes blood, and the gate holds it to Act 5, when Dead King's bone
+  is also there. Fire (sulfur) and eldritch (quicksilver) open the same way at Acts 4 and 6.
+- **Not done:** a part swapped at the vise does not move the dope, and Ender and Reach foci wait on their fantasy
+  elements, as the issue says.
+
+## The metal family's item forms (#1826, agent defaults, 2026-12-13)
+
+`tools/textures/metal_family.py` and Exile Core's `crafting/MetalFamily.java` fill the dust, rod, wire and gear no mod
+in the pack has. Defaults taken, none of them Ian's yet:
+
+- **Exile Core owns a missing form** (`exile_core:<metal>_<form>`), under the `#c:` tag the other mods' forms use, so
+  recipes ask for the tag and never for ours by name.
+- **One verb a form, the same for every metal.** Dust is milled from the ingot. Rod is rolled from the ingot and wire
+  from the sheet, two a roll, in the rolling mill that already rolls copper, iron and brass. A gear is four sheets
+  about a rod at the workbench.
+- **Act and gate follow the metal's ingot**, never earlier than the rolling mill (Act 1) for rod, wire and gear:
+  copper gear Act 1; tin, zinc, iron, brass, cast iron Act 1; lead, silver, gold Act 2; bronze Act 3; steel Act 4.
+- **Tin and zinc get ramps** in `palette.json` (tin a bright cool grey, zinc a green-grey like Create's).
+- **The icons are drawn by rule** (bar, coil, eight-tooth cog, heap), one shape for every metal, told apart by ramp.
+- **Raw tin and raw silver wait for their ores**: a raw form with no ore that drops it would be a hole.
+
+## The Dread Lich's Sepulchre, lids and Register (#3201, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A lid is pushed, not held.** The plan's lever says "hold use for 2 seconds"; one use starts the lid sliding and the
+  slide is the wait: 10 ticks in the Register, 30 from the Roll (the plan's 1.5 seconds), 20 with eight players. A
+  thrown item that lands on an open lid pushes it as a hand does, and a block set in an open lid's place shuts the
+  grave at once. Pistons can't move a lid (it is court work, unbreakable).
+- **The Sepulchre stands in snowy and taiga biomes** (`#exile_frontier:has_sepulchre`), 96 chunks apart on the globe
+  spread, as the Hall of Standards does, until the Dread Land has a biome of its own. Its floor is deepslate tile:
+  dread stone is Ice and Fire's, and the template must place without it.
+- **The Register is found in Ice and Fire's mausoleum chests,** one chest in four, added as a pool in code
+  (`LootTableLoadEvent` on `iceandfire:chest/mausoleum_chest`) so the pack's own copy of that table is left alone.
+- **The Register stays on the lectern while he stands.** A court left empty for 300 ticks puts him back under with the
+  book still open there, and a bare hand on the lectern calls him again; only a kill spends it.
+- **He re-forms beside the grave, not over it,** a block toward the court's middle, and is lifted out if he ever
+  stands in a pit: an open mouth is 2 deep and would hold him. The shallow dead climb out the same way.
+- **The Roll Call's wraiths have no blow and take none.** Each heals him 1% when it reaches him, and those still out
+  when the reading ends reach him at once; shutting its lid is the only answer. They are drawn as cold wisps until
+  their box model is made.
+- **Interred's "pit or doorway"** is a full block on two opposite sides of the foe's feet.
+- **The Hollow counter stays as provisionally built** (shut lids stop binding him after his second Unmaking in a
+  phase); Ian's ruling is still open.
+
+## The Hundredcar's pieces under one bar, and Tail Lamp (#3078, 2026-12-13; agent defaults, Ian may overrule)
+
+`TrainSet` (libs/exile-rules) and the Tail Lamp modifier are written, not compiled. Readings taken:
+
+- **Nothing comes off the bar until a piece has burned out** (60 ticks of stall, then 40 of burnout); then all its
+  cars come off at once.
+- **A stalled piece can be cut again;** both halves stall afresh. A burning piece's couplings take no more blows.
+- **Dissonant's crawl** starts when the stall ends, only while a train still runs, and lasts 100 ticks; blows worth
+  2% of the bar finish it. A piece that couples back on costs the bar nothing.
+- **Hollow's deep tail** counts burnouts per phase and brings the tail up on a hairpin or in the Coil.
+- **Tail Lamp's glow** is the game's own outline (white, seen by everyone) on hostile mobs only, refreshed twice a
+  second. An amber outline seen only by the wearer's company waits for a client pass.
+
+## The Archon's seal, Spent Iterations and limbs (#3112, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Seal Arc is a rule, not blocks.** A player who touches the arc, or has come through it since the last tick, is
+  set a block clear of it on the side they came from and takes 5% (once a second at most); a shot that reaches it is
+  spent. Blocks of light would have to be placed, swept and never mined, and a put-back could land a player inside
+  one. The Archon and his Spent Iterations pass it.
+- **A pattern is the seal's doorway.** The wall is left open within 1.5 blocks of every unbroken pattern, checked each
+  tick, so the doorway shuts when the pattern is broken or spent. The plan's "never drawn within 1.5 blocks of a
+  pattern" read either way; this one keeps "let a pattern carry you over" true for Hollow's retaken patterns too.
+- **Seal Arc is phase 2 only,** as the plan tables it; with eight in the room a second stands behind him.
+- **Which blows name their limb.** With Exile Core's part health in play, a crater's burn and the Long Step's shock
+  land on the two legs, a seal's touch on the two arms, and a Spent Iteration's hug on the chest and arms, shared
+  evenly, by the blow's own damage type (so the death line is the blow's). Armour and toughness come off first and the
+  usual half second between hurts holds; enchantments and resistances that a plain hurt would count are not counted
+  on these four. The Tuning Stroke, the stars, the vents and the cold stay plain hurts that the body places by its own
+  rule: they are his heaviest blows, and placing 30 to 40% on one part would break it outright.
+- **The put-back restores every part, and never kills.** Each of the six parts goes back to what it was at the Take
+  (healed up or taken down); the chest is left with at least 1.
+- **A pattern shows its limbs.** The frost cast is the player's own model and skin, each limb darker the more it was
+  hurt at the Take, so the group reads what the put-back gives back. His own pattern stays rime particles.
+- **The pods' names come from the Wake Hall ledger in its own order,** going round again when there are fewer than
+  eleven sleepers, starting at the pod by the door. With an empty ledger, or outside the Cold Room, every place counts
+  as named so the Spent Iterations still walk.
+- **A Spent Iteration is two hits by a cap, not by counting.** It has 24 health and no single hit takes more than 12,
+  so an on-band hit is half of it and an off-band player needs more. It walks out 1.5 blocks in from its pod, stands a
+  second, and hugs everyone within 2.5 blocks when its arms close.
+- **Into phase 2 he walks to the plinth's lip for 60 ticks** and is set there if something stood in his way. Hazards
+  already in the room run on; he starts nothing for 20 ticks after.
+- **His box is 1.75 by 4.0 in the shell and 1.0 by 2.75 out of it,** as the plan reads (the entity type keeps 1.2 by
+  2.75 and is scaled). A wider box may catch on the casing; play will tell.
+- **A broken wing leaves its hinge post on the shell:** two snapped ends of the hinge-side post and the hinges, drawn
+  by `archon_build.py` (the stump tool reads a limb's own boxes, and a wing's hinge bone has none).
+
+
+## Terramity wiring (#3264, agent defaults, 2026-12-13)
+
+The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and docs; nothing compiled or booted.
+
+- **Side-boss materials (BRIEF rule 9), through `tools/progression/trophies.py`:** Gob drops a broad blade of
+  **Gnome King's Gold**, trait **Magnetic** (the hoarder draws the drops in), Act 3, melee. The Trial Guardian drops
+  a focus crystal of the **Guardian's Eye**, trait **Unstable**, taking the blood school, Act 5, magic. Both are
+  trophy materials (not craftable), dropped every kill as other mods' bosses are. Unstable is also the Echo of the
+  Chord's trait; a trait of the Guardian's own would need a new modifier, which this pass does not add.
+- **Recipes for the structure-only blocks,** from kept stock on the stump: a lamp is four moonstone (omen: a lantern;
+  accursed: a redstone torch) or four reinforced blackstone (soul: a soul lantern; chthonic: a chthonic crystal block)
+  round its light; four chthonic crystal blocks are four amethyst shards, four blackstone and a glowstone dust; four
+  one-way stones are four moonstone and a fairy dust; the permeable one is a one-way stone and a glass block.
+- **Systema:** a new genus *Gnomus* (Fae, Goblinoformes, Gnomidae) for the cave gnome (*G. cavernarum*), the royal
+  gnome (*G. regalis*) and Gob (*G. tyrannus*); the effigy and sentry are *Simulacrum carceris* and *S. vigil*, the
+  stygian soul *Phantasma stygium*, the Trial Guardian *Golemus custos*.
+- **Bands:** the gnomes and Gob are Act 3 (level band 200-280), the spire's mobs and the Guardian Act 5 (360-450),
+  after their blocks' ledger acts.
+- **Boss plans:** one file for both, `docs/bosses/terramity-side-bosses.md`, verdict (a) keep the mod's fight. It
+  lists where each still misses the brief (no grace window, the Guardian's Hexed chain, arrow immunity).
+- **The spire's chest table** is a block table, which `structure_loot.py` does not read, so the datapack overrides it
+  by hand: gold for its diamonds (Act 6 in an Act 5 place) and a chest's coins by worth (`coin_worth.chest_pools(5)`).
+- **Still owed, and not done here:** `:terramity:build` and a boot.
+
+## The Mother's pulse, lash and Gloamroot (#3161, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The 40-tick climb is the tell, not the window.** The pulse climbs to a remains for 40 ticks (it still takes a
+  quarter), then that remains draws for 120 ticks (80 once half her remains are gone) and takes full damage.
+- **The lever is weighed where the blow arrives:** a mixin on Vampirism's dummy `hurt`, by name, with the damage event
+  as the fallback for a build that names it otherwise. Exile Core still does not compile against Vampirism.
+- **Root lash:** every 100 ticks (60 once half are gone) at one player's feet, radius 2, 12% of the struck player's
+  health and a short toss. Creative players are never its target.
+- **Gloamroot is dropped in code,** 3 to 6 where her last remains was cut, and only with a player in the chamber (a
+  reset drops nothing). Vampirism's own loot is untouched. The item is `exile_tinkers:gloamroot`; without Exile
+  Tinkers nothing extra drops.
+- **Gloamroot is a full Tinkers material** (head, handle, binding; tier 3; Act 5 wield tag) drawn from Tinkers' wood
+  fallback sprites tinted heartwood red until the part-sprite generator runs. Its item icon is a vanilla stand-in.
+- **Taproot leaves a held foe its legs:** it can walk and strike; jumping, flying, climbing and knockback are what
+  go. Two seconds from the last hit, not stacking.
+- **Her particles are Exile Core's own types** (`exile_core:mother/pulse`, `/lash`), registered whether or not
+  Vampirism is loaded, with sprites pixeled from the blood and wood ramps by `tools/textures/mother_particles.py`.
+- **Her heartbeat and lash sounds are vanilla's** (the Warden's heartbeat, roots breaking): the issue asks for her
+  own particles, not sounds.
+
+## The Dragon's layer (#2295, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`DragonSeal` is a `LayerFight` on vanilla's `EnderDragon`**, begun for any dragon that joins the End. The dragon
+  flies in one phase of ours (`SealPhase`, made through an invoker mixin on `EnderDragonPhase.create`, on both sides),
+  so vanilla's holding pattern, strafes, landings and take-offs never run. Vanilla's flight carries it between our
+  targets; the coil, the crash, the grounding, the perch and a stoop's dive set its place by hand. No
+  `EndDragonFightMixin`: the gateway, the egg, the ritual and the End's own boss bar are vanilla's, untouched, and the
+  layer shows no second health bar (only the Haul bar).
+- **No call into YUNG's Better End Island** (its jar is not on the build machine). Pillars are read from vanilla's
+  `SpikeFeature.getSpikesForLevel`; if that mod moves them, the Sky Breaks topples the wrong columns: a play check.
+- **A Seal winch is one block** on a 3×3 obsidian foot, stood 38 blocks out on the four compass points at the wake,
+  not a 3×3×3 machine at a pillar's foot. An empty hand fires its harpoon; holding use on it is the crank (a hand
+  counts for eight ticks after its last use; two hands a winch). **Create drives are not wired** (Frontier has no
+  Create dependency).
+- **Crystals are removed at the wake**, with a column of light, rather than left as lights: nothing heals the dragon.
+- **Part hits come from a small mixin** (`EnderDragon.hurt(part, ...)`, `require = 0`): it notes the part, and the
+  layer undoes vanilla's quarter rule, then head ×1.5, tail ×0.6, wings toward their tears. Without the mixin the
+  fight still runs, on vanilla's part rule.
+- **The ridges lie across the way to the portal**, six blocks in from each fallen pillar, not fanned outward: a wall
+  that runs out from the portal hides nobody from a breath swept round it. The pillar's column is cleared (kept in
+  `FightBlocks`) and put back, with the ridges gone, on a wipe and at the fight's end.
+- **A wipe is 600 empty ticks**, not "every fighter dead at once"; the dead come back on the End's landing platform
+  (`PlayerRespawnEvent`), as the plan's default has it.
+- **Chains, the footprint shadow, the lattice and the sky's crack are particles** until `SealSkyRenderer`, the
+  harness layer and the tether renderer are drawn. The dragon's model is vanilla's.
+- **Coins are diamond beads** (6 a player on a first kill, 2 after), the top bead, standing in for "platinum".
+  Dragon membrane, the Seal Plumb and the Seal Shard are plain Frontier items until Exile Tinkers defines the material
+  (trait Wingbeat), the hammer-head part and the Anchorline modifier; Dissonant has no extra drop until then.
+
+## Envoys on the road (#1918, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Only a realm's own gift has an envoy.** A player house's gift is handed over at the Council Map Folio and needs
+  no one to carry it. An envoy is planned from the season's goodwill pact and the coin move that caused it.
+- **Robbing is killing.** There is no hold-up for an envoy (the peddler's "stand and deliver" stays the peddler's).
+  A robbed, lost or dropped gift takes the goodwill back: the game sends the simulation a gift of less than nothing,
+  and the seat that waited breaks the goodwill pact next season, without a grudge. A real gift in the same season
+  makes up for it.
+- **No coin is made.** What spills from a dead envoy is taken out of the receiving court's town treasury (else the
+  giving one's), at most 64 beads of each kind; where no town stands at either court, nothing spills.
+- **Carrying needs the Envoy title** of the giving or the receiving house (an undertaking's reward). The carrier
+  stoops to the envoy to take the casket; there is no casket item, the record is the gift. It is brought in by
+  standing within 64 blocks of the receiving court, within three times the envoy's own days on the road.
+- **At most three envoys** on the roads at once, one for a pair of houses.
+
+## The Prism Choir's fork, stone, Discord and wash (#3199, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Mended Fork is a Cracked Tuning Fork and four Prismium ingots, on the stump for now.** The plan names
+  CelesTech's assembler; that mod's recipe format is not on this machine, so the stump recipe stands in. The ledger's
+  older recipe (with the Occultor's Iris and a starlit crystal) gives way to the plan's two ingredients.
+- **The tuning stone stands on the Long Noon hall's dais** where the chiselled quartz stood, and the beacon over it
+  is gone: the Choir hangs there. A world whose hall is already built keeps its old dais until the hall is rebuilt.
+- **Called by the fork, the Belfry's floor is what the stone stands on,** whatever is built round it, and the Choir
+  hangs 4 over the stone's top.
+- **The stone rests by counting its own looks,** one every 100 ticks, seven of them: 600 to 700 ticks, not 600 flat.
+  A block can queue one scheduled tick, and the stone is already looking for its Choir while a fork is lodged.
+- **A lodged fork is never lost.** If the stone finds no Choir within 64 blocks (it was removed some other way), it
+  gives the fork back as a reset does.
+- **A placed block keeps its own look and is clouded with white breath;** it stops one beam and shatters, or goes
+  after 100 ticks. Shattering breaks it and drops it, as the Archon's room and Nullium do, so the shield costs time
+  and no blocks. Swapping it for a clouded block would lose what was placed.
+- **Discord is one body with three pools.** The split heart keeps one bar; its health is the three shards' together.
+  A blow lands on a lit shard if one is lit (the one with most left), else on the shard nearest whoever struck; what
+  it has past that shard's last is lost. Three separate bodies would need three models and targets; this keeps the
+  rule (light a shard, then hit it) with what is drawn now.
+- **The glaze is fight state, not a block state.** The rim mirrors' tints (rose, mint, sky, repeating) are kept by
+  the fight and drawn as tinted light on the panes, so the mirror's sixteen-bearing blockstate does not grow fourfold.
+- **Split, a returned Lighthouse beam lights its shard instead of taking the heart's 1%.** The pane is still pushed a
+  step off home and the heart still reels.
+- **The Flare's wash peaks at 92% white,** never opaque, so a tell's shape still shows through it; the server picks
+  who is washed and tells only them. A tinted lens as its answer is not built.
+
+
+## The spread find (#3324, agent defaults, 2026-12-13)
+
+- **Rolled for the place, not the player.** A spread's loot is one roll seeded by its position, so everyone sees the same things; each player takes their own copy. Luck and per-player loot modifiers (Rummaging, Jackpot) therefore don't touch a spread. Default kept because the brief asks for "rolled once per place".
+- **Replaces the barrel, never adds to it.** In the three landmarks that got a spread (inkmaker's bench, workshop ruin, cold camp) it took the barrel's place with the same table, so no landmark gives more than before.
+- **Sent as a block-entity data packet to one player**, not a new payload: the same way the cauldron's fogged map goes player by player (`alchemy/CauldronFog`).
+- **No fall, no rubble.** A spread stays when its table is broken and drops nothing of its own; sneaking breaks it as any find.
+
+## The Meridian Keepers' layers (#734, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Layers on the tagged mobs, not our own entities.** The plan's route (b) swaps `WindKeeperEntity extends Breeze`
+  and three more into the trial spawners' `spawn_data`; that is an edit to Integrated Aether's summit structure, whose
+  jar is not on the build machine, and `MeridianKeeperEntity extends AbstractValkyrie` needs the Aether's jar to
+  compile. So each fight is a `LayerFight` (`boss/aether/`) laid over the mob the spawner makes, found by its tag
+  (`integrated_aether.keeper_of_*`); Frontier names no Aether class. The spawner's eject, the mod's no-friendly-fire
+  rule and its advancements are untouched.
+- **The waking is split in code, not in the structure.** A Keeper is dormant in its cell (still, unhurt, no boss bar)
+  until its act is open and no other Keeper is awake in the hall: Winds, then Tides (Act 6); Suns, then the Meridian
+  (Act 7, once `boss/warden` is set). They wake one at a time when a player is in the hall. The jar still opens all
+  four cells when the three Hours are set; "each Hour opens its own cell" stays a structure edit for whoever has the
+  jar, and is no longer needed for the split Ian asked for.
+- **Sizes are the `scale` attribute** (Winds 2.0, Tides 1.8, Suns 2.0, the Meridian 1.6), so hitboxes grow with the
+  models and no renderer is replaced. The kit parts (hour ring, lantern, dial, meridian ring) are art owed.
+- **The hall is measured from where the Keeper leaves its cell** (27 × 27 about that spot), since the summit piece
+  cannot be read here. What a fight builds is placed only in open air and taken back at its end: Winds' perches
+  (waxed cut copper, 10 blocks out at 8, 16 and 24) and aercloud patches; Tides' water, one block deep, and four
+  prismarine plinths. **The tide is one block deep throughout** (the plan floods two and three deep).
+- **An updraft carries you** (the fight steers the rider to the perch for up to 50 ticks) instead of one launch, so
+  the landing does not depend on the dome's shape. Falls in the Winds fight are capped at 20% of health.
+- **Winds and Suns have vanilla's brain off** (`NoAI`), so no wind charge or small fireball of vanilla's is ever
+  thrown (#2065); the layer seats and hovers them. **Tides keeps its brain without its bow** (and without the cut
+  Neptune armour): it walks and strikes in melee, so a shove, a lift and the water act on it, and its arrows are the
+  fight's own. Its two phase-two bogged also come without bows. **The Meridian keeps the Aether's brain**; it is off
+  only while she darts a lane.
+- **The Suns' dazzle is Blindness for 40 ticks and the Meridian's false night is the Darkness effect**, until the
+  dazzle overlay and the dome's pane swaps (`DomeLight`) are drawn. The Suns hovers 2.5 blocks up, in reach, and
+  rises to 9 for a Glare.
+- **A snuffed ambrosium torch is removed** (spent), not swapped for a snuffed twin: Exile Compat's `Snuffed` is not
+  reachable from Frontier. The Hours' pools are the hall's `create:depot` blocks.
+- **Dissonant's wraiths are not mobs:** the Meridian's phase three dims one bearer's held torch every 200 ticks on a
+  40-tick flicker. The Dissonant modifiers (Windward, Undertow, Glare, Lampbearer) are owed in Exile Tinkers.
+- **The reward** (a gem a player and 3-5 coins) drops from the layer at the Keeper's death
+  (`exile_frontier:entities/keeper_reward`), not from the spawner's eject table, which is the jar's.
+- **The name and the clock (the plan's open questions 2 and 3): kept.** "Keeper of ..." stays: the jar's tags,
+  advancements and lang use it, and the Foundry Keeper is a different act and place. The stopped clock stays: the
+  Keepers never lock time, which is the Escapement's alone. Both are Ian's to overrule.
+
+## Story and realm leftovers (#3456, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A death in turn 0** is written under turn 1 (Java `Person.died`, Rust `died_in`), since `diedTurn` 0 means
+  living. The golden histories shift with it; they were stale already and wait for a regeneration.
+- **The saga's tenor is led** (V5): `Director.Config.sagaLeads`, on in play (`Config.inPlay()`), off in the defaults
+  the golden plans were printed with. Flip the default when the goldens are regenerated.
+- **A trade taught makes the mentor's tie.** A ledger figure's craft is their first leaning's (greedy trade,
+  generous cooking, ambitious warrior, content farming, proud sentinel, humble husbandry, just exploration, cruel
+  hunting, pious warding, crafty alchemy; no leanings: hunting, trade, warrior or farming by id). Their level is 15
+  at fourteen and two more a year, to 80. Stoop to a figure who asks nothing for a lesson. The figure charges a
+  town lesson's price, which goes to the treasury of the town at their court; a character teaches for nothing. One
+  lesson a figure a day. The first lesson makes the tie only where there was none; a friend who teaches stays a
+  friend.
+- **Envoy goods** (supersedes "Only a realm's own gift has an envoy" and "Robbing is killing" in § Envoys on the
+  road). A realm's envoy carries up to half its gift as goods: what the town at the giving court holds above its
+  target, most plentiful first, three kinds and a stack of each at most, each unit at base value times the price
+  level. They leave that town's stores and join the receiving town's.
+- **A player house's gift walks too.** The Folio's gift is the stack of trade goods in the main hand at its worth,
+  else ten topaz, and it sets out with an envoy from the player's court. The simulation is told when it comes in,
+  never if it is lost; a robbed player's purse spills as the coin they paid. With no court or with three envoys
+  out, it is handed over at once as before.
+- **An envoy can be held up.** The peddler's hold-up (weapon drawn, three seconds, gang against escort) works on
+  an envoy with a gift: it gives up the whole casket and goes home alive. It trains Highway Robbery a level a topaz
+  of worth (8 at most), is a theft to both courts' towns and to the watch of the giving court's town, and takes the
+  goodwill back as a killing does.
+
+## The Prism Choir's hall, lens and Hollow, and the Star Tomb's dig (#3454, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Long Noon's hall is the Belfry's size.** The plan's Belfry is a round floor of radius 24 under a dome 22
+  high; the hall was 25 by 25. The hall was enlarged (`reach/LongNoonHall`), not the Belfry shrunk, so the mirror
+  rings (11 and 20) and the columns keep the plan's numbers. A world whose old hall stands gets the new one laid
+  over it the first time the fork is used there, and its Lens-grinder moves to the new alcove.
+- **The tinted lens is set in a helmet.** `exile_frontier:tinted_lens` (Prismium ringed by tinted glass) goes into a
+  Tinkers helmet as the slotless `tinted` modifier; carried in a pocket it does nothing. A wearer is not washed by
+  the Choir's Flare, and it counts as a lens against the Hollow Star's dazzle.
+- **Returning is one return a shot.** The Choir's Dissonant crystal: an arrow or bolt that strikes a block turns
+  once toward the nearest Enemy within 8 blocks it has a clear line to, at 70% of its speed.
+- **A burst roll passes through a beam.** While the Adrenaline burst's roll lasts the beam goes through the player
+  to whatever is behind, where the plan only said the burst dodges it.
+- **The Hollow Choir sings to the mirror nobody is near.** After three returns camped (a player within 3 blocks of
+  the mirror when the beam began) the Hollow sings to the mirror farthest from every player; ties go to the first in
+  bearing order. Its Octave gives 3, 2 then 1 steps of slack by thirds of the fight.
+- **`/exile boss prism_choir`** lodges the call at the nearest ready tuning stone within 24 blocks, else over the
+  caller.
+- **A pane returns a beam only when it faces home.** `LightBeam.backInto` normalised the home vector, so any pane
+  under 90 degrees off home returned the beam; it now measures the slack in blocks, as the plan says.
+- **The robbers' dig in the Star Tomb** skips the first three traps and holds no loot; the seal still stands, so
+  the chamber is not opened by it.
+- **A treatise is the patron's gift where an ending leaves nothing in the hand** (no coin, heirloom or place): one
+  of the pack's treatises of the questline's act band that the member has not read, the same book for the same
+  questline. The rules' `Reward` is unchanged, so the golden plans hold.
+- **More ways to hear of an undertaking**, each told once and noted in the Journal with the patron's court pinned:
+  a lore book that tells a storied place's account (read anywhere), a feast attended (the host house's matter), a
+  strike met with steel or a guard (the matter against the plotter), and a townsperson's thanks for an errand (the
+  town's word, as talk's news gives it).
+- **Feasts are gatherings**: the calendar's next feast, from two days before, kept by the house whose realm the town
+  lies in; the storyteller may bid a character to it as it does to a court day.
+- **A strike answered with steel is a fight**: three raiders of the land's act (the raid band's kinds) come from
+  twelve blocks off, set on the reader. The reply still lands as written.
+- **The jobless hawk from a basket** (#2280 part 1). A grown townsperson with no trade, post or calling sells a
+  small lot (8 at most) of two of the goods the town has to spare, one lot of each a visit, and buys one small lot
+  of the good the town is shortest of. Which two is theirs by who they are. It is the town's stock and coin at the
+  town's prices: people still hold no goods of their own.
+
+
+## Boss materials and wiring outside Frontier (#3455, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The five boss materials are Tinkers materials now**, each uncraftable (dropped only), tier 4, with one trait:
+  Warden carapace (binding, maille, plating; Listening), Tithebone (maille, plating; Denying), Dragon membrane
+  (maille only; Wingbeat), Gravewax (head and binding; Hush) and Dreadvelvet (binding, maille, plating; Heraldry).
+  Gravewax is the only one with a head, so it alone sits in a wield tag (Act 6).
+- **Listening lights what hunts you**, not what moves. The plan's "every mob moving within 16 blocks glows" is sculk
+  bone's Echolocation; sneaking still for 20 ticks now lights, for 60, each mob within 16 whose target is the wearer.
+- **Denying is the worn half.** The plan's Denying (what you hit cannot heal for 60 ticks) is Gravewax's Hush under
+  another name, so Tithebone is armour only and its trait reads the other way: what strikes the wearer cannot heal
+  for 60 ticks. No binding.
+- **Dragon membrane is a lining.** It makes maille only, and Wingbeat works from any worn piece while gliding
+  (jump once: up 6, forward 2; regained on landing), so it serves whatever wings the player flies.
+- **The Tendril Guard, the Tithe Jaw and the Seal Plumb are merged away.** The trophy ladder (#2984) already gives
+  the Warden the Sculk Tine, the Wither the Starheart and the Dragon the Perch Crystal; a second trophy each has no
+  job. The three items are removed, and the ladder's loot modifiers for these three now ride on the fights' own
+  tables (`exile_frontier:entities/warden`, `the_wither`, `ender_dragon`) with a first-kill flag, so a shrieker's
+  Warden drops no trophy. `boss_drops.py` counts what a loot modifier adds to the fight's own table.
+- **The Dissonant modifiers**, each a slotless modifier crystal from the boss's Dissonant kill:
+  Tithing (melee: a struck foe is marked for 8 seconds and pays its striker a quarter of the damage it deals),
+  Anchorline (ranged: a foe hit in the air is hauled down for a second), Crosswind (chestplate: while sprinting,
+  one projectile is turned aside per 60 ticks), Undertow (melee: a full-charge blow on a foe in water drags it a
+  block toward you and holds it under for 2 seconds), Glare (shield: a block under open daylight dazzles the
+  attacker for 2 seconds) and Lampbearer (helmet: with an ambrosium torch in hand, nothing hostile spawns within 4
+  blocks).
+- **Windward is Crosswind.** The Keeper of Winds' modifier is renamed: `exile_tinkers:windward` is the Iron
+  Harrier's, built and different.
+- **The fifth harness is the Seal Harness** (`exile_frontier:seal_harness`): a Seal Shard, 2 dragon membrane, 3
+  leather and 2 enderite ingots. Used once, it is spent and opens one accessory slot for that character for good
+  (the pool still stops at six); a second is refused. The Keeper's Crucible's fourth harness is not built.
+- **Boss coins are paid by worth**, through `exile_commons:coins`, not as diamond beads: a plan's "gold" is a
+  sapphire bead (10,000) and its "platinum" a diamond bead (1,000,000). Warden 10-16 gold, Wither 8-12 gold, Dragon
+  6 platinum a fighter on the first kill and 2 after; the Keepers' shared chest 3-5 gold.
+- **The Crane Foreman drops nethersteel** (`createbigcannons:nethersteel_ingot`), as its plan and C8 say; the
+  table's tungsten was left from before gunmetal merged into nethersteel.
+- **Queen's Velvet rides the Dread Queen's own fight** (`exile_frontier:entities/dread_queen`), as Sexton's Pall
+  does the Lich's.
+- **The Keepers drop their Dissonant crystal from a table of their own** (`exile_frontier:entities/keeper_of_*`),
+  rolled beside the shared Keeper reward.
+
+## The Archon's Wakesteel, Rewake and the Pod Log (#3454, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Pod Log is the Wake Hall's lectern.** The story doc asks for a lectern in the Wake Hall that gains an entry
+  when a boss rung falls. The hall keeps its one lectern: the Wake Log's book gains the pages (`foundry/PodLog`,
+  the `entries` of `exile/wake_log/wake_hall.json`). Only the Archon's last entry is written; the other ten are a
+  data line and a lang string each.
+- **Wakesteel is forged, not melted,** as chiavellite is, and makes heads only. Put Back never moves a boss or a
+  player.
+- **Rewake measures the hit after armour** (the damage that would land), keeps a 60-tick trail of its wearer, and
+  restores place, facing, health and burning. Part health is not restored limb by limb.
+- **The vent lanes' frost is drawn by the client** from `VENT_MASK`; the server no longer sends the tell's
+  particles, and still sends an active lane's vapour.
+- **No 10,000-tick soak.** The plan's scheduler soak would hold a GameTest batch for minutes a phase; the
+  two-tells rule and the grace are tested directly with a mock player instead.
+
+## Kaplan's fight, the rest (#1942, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Dissonant Kiln is left out.** Real fire would burn the oak Span, so a burning bay needs its own show and its
+  own way to be put out; that and the Smoulder modifier it drops wait for Ian. Dissonant still runs the Summons
+  every 1200 ticks.
+- **The Hand's, the Clamp's and the arena's tells don't hold his facing.** A `FrontierBoss` windup freezes his yaw, so
+  only the Axe uses one; the others run on `KaplanTells`.
+- **A fall at the last line ends in the hang only on the King's Bay.** Dropped anywhere else at the last line he
+  climbs back, as at any other line, and walks on to the throne.
+- **The seal stands in for a portcullis.** The arena seal is anchored at the Span's middle with radius 82, which holds
+  the Hall and the Bailey; no gate block closes.
+- **The char rule** is a crumble after 100 ticks with flakes and ash, not a block of its own, and the keep's own
+  masonry and timber on the Span, the dais and in the Pit can't be broken while he fights.
+- **A clamp's heart sits on the mound's crown** and is worth 3% of his health in damage. Breaking it stops that
+  clamp's colliers for the fight; a reset relights it.
+- **Peggers come every 1200 ticks, stokers every 2400, 600 apart**, capped by the players on the floor. A stoker
+  carries a magma block until the basket is drawn.
+- **The Rake stays a phase-2 move**; from phase 3 the Grab and the Cage Throw take its place in the Hand's turn.
+- **The Clamp's tells are not aimed at one player**, so they don't count against a player's two landings until they
+  land.
+- **The keep relights 7 days after a kill**, and seats him again then.
+- **No new sounds.** His new attacks reuse the Kaplan sound events slice 1 and 2 registered.
+
+## A town that falls in play (#2328, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The ruin touches blocks only.** A Commons town over a site that gains its first delve is charred, breached or
+  left open by the delve's scar and decay; its record, its people and its growth stay with Exile Commons, so
+  survivors remain and may build over the ruin. Emptying or ending the town is Ian's call.
+- **Never with a player on the town's ground**, and never the ground itself or anything that holds things or words.
+- **The mouth is at the town's gate and the story stone at its square.** The hatch is the same spruce trapdoor as
+  any other mouth.
+- **A burnt place chars to blackstone and coal blocks**, with a little obsidian after a starfall: vanilla stand-ins
+  until the pack has a charred timber of its own.
+- **A grown delve whose rooms moved is laid again whole.** `Layouts` gives no promise that an old room keeps its box
+  when a room is added; only growth that keeps every box is laid in place.
+
+## The town day on the economy's dawn (#2324, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Who owns what.** Once the database has seen a person, their five needs, whether their bedroom is their own and
+  (for a migrant) the town they live in are the database's, settled at its dawn with no body loaded. The game keeps
+  what it alone can count: free bedrooms, safety's events, guards, rooms, community, what other mods add to a mood,
+  and each person's home. It sends those as a town's `census` and a person's `home` with every push.
+- **Arrivals stay the game's.** A newcomer needs a body, a name and (for a specialist) a condition only the game can
+  read, so a database day brings nobody new; the game's `Settlement.grow` runs as before.
+- **Anyone Legends knows stays.** The game's clock already leaves the unhappiest to Legends, who has them walk out in
+  their own time. The database is told the same (`Migration.known`), so its mood migration moves only folk Legends does
+  not answer for; a grown child with no bedroom of their own moves either way, as in the game.
+- **The body walks.** A move is read back as a ledger move at once (told as a setting out and a leaving); the body
+  sets out for the new town when it is next awake, by the walk migrants already make. No teleport.
+- **A town pays for its own ground at the database's dawn**, the sunk half of the fee, when its treasury covers the
+  whole fee; the game then only checks the fee against the treasury for its chunk tickets. Outpost deeds are paid from
+  a player's account and stay in the game.
+- **Standing between towns** (Legends' ties, which make a friendly town a likelier destination) does not reach the
+  database yet: it counts every pair at 0.
+
+## The Concord Engine as built (#2074, 2026-12-13; agent defaults, Ian may overrule)
+
+The Concord Engine's fight is written (`boss/concord/`, not compiled, never booted). The choices made on the way:
+
+- **The three engines are yoked, not grafted.** The plan had one model grafted from the three rigs and one entity
+  borrowing the three engines' attack classes. Built instead: the Leviathan, the Foreman and the Harrier in the fight
+  are the three bosses' own entities with their own models, attacks, parts and levers, each holding a yoke
+  (`Muster`) that the Concord sets; the Concord is a fourth entity with the one bar, the couplings and the stages,
+  and its own model is the coupling hardware (bedplate and bolts, reins, perch, lamps, hoists). Why: the engines'
+  attack classes are bound to their own entity types, so borrowing them onto one body would mean a second copy of
+  each fight; yoked, a change to an engine's fight is a change to the Concord's, and a boom struck off stays off
+  through the Split and the recouple with nothing despawned. Cost: the crane's feet do not fold onto the collar.
+- **One bar, kept by passing blows on.** Coupled, each engine is held at full health and what it lost in a tick goes
+  to the Concord's bar, by the bared engine's multiplier (1.5, or 2.5 hanging open) and by 25% for each engine
+  missing from a recoupled body. The multiplier applies to any blow on the bared engine, not only its named weak
+  point. At the Split each engine's health is set to half its own (the top of its own phase two, so its own set
+  piece opens it) and stands for an equal share of the bar; a spent engine lies in its third.
+- **Dissonant splits twice.** The plan gives Dissonant two recouples (45% and 20%) and no second Split; the recoupled
+  body splits again at 30% of the bar.
+- **The couplings are not saved.** A Concord loaded mid-fight coupled has every coupling it has locked afresh.
+- **Hollow's road is a place.** "The same road twice" is read as a lever pulled twice running within 6 blocks of
+  the same spot; the third pull there is refused and marked red.
+- **The empty-yard reset starts the fight over:** the engines are hoisted back over the cradle whole, the bar is
+  full, and the yard's template is laid again over itself (blocks players set in the yard go with it).
+- **The Muster Yard is a landmark in the Stormglass Erg's hangar row,** placed like the Raising Yard with its own
+  salt, not "between the three hangars": the landmark placement cannot ask for the middle of three structures.
+- **No coupling-ring item and no boss share.** Its trophy is Exile Tinkers' existing Concord Bronze hammer head
+  (`trophies/concord_engine`); it has no core, so its gems and coins roll once a fighter on the first kill in its
+  own loot table, as its engines' do.
+- **The Concord modifier counts players,** not a company: each other player within 8 blocks, 4% each, 12% at most.
+- **The dais wants all three engine flags** in the world as well as the three couplings; the call table's entry
+  (`/exile boss` and the trials) musters it on open floor ahead of the caller with no yard.
+
+## Boss leftovers: the Escapement, the Crucible Wyrm and the Arc Tyrant (#3453, 2026-12-13; agent defaults, Ian may overrule)
+
+All of it is landed unbuilt (not compiled, not seen in play).
+
+**The Escapement.**
+
+- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+  Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
+  clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
+- **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
+  precision mechanisms at a mechanical crafter. Add the Arbor when the Governor drops one.
+- **Placed blocks: 512 noted at most**, each broken with its drops at the next lock's start. Past the cap a block is
+  not noted and stays.
+- **The Split Second's rain**: a drop counts down only while its half of the dial runs. The plan says the rain goes
+  on in both halves; this is how a stopped half's rain hangs without a second rule.
+- **Choreography**: the standing clips pin both feet in the self-collision pass. Where an arm cannot clear the case
+  alone the overlap stays and `boss_checks.py` reports it; a planted foot that slides reads worse than a brushed case.
+
+**The Crucible Wyrm.**
+
+- **The last ride is this basin's size**: about 216 ticks from the Strand to the gate, against the plan's 300.
+- **The monument is kept by the level** (`WyrmMonument`), not the Wyrm, and is tinted glass with the shelves' black
+  glass, crumbling over 6,000 ticks at eight cells a tick.
+- **Cullet and the shallows reuse the glob's and the slop's damage types**, so there is no new death message.
+- **Hollow's beaching** comes up under the watched player on the Strand's first rows, not past them.
+- **Catwalks and shelves are vanilla blocks** (dark oak planks, black stained glass) until they have their own.
+
+**The Arc Tyrant.**
+
+- **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
+  half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
+- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+  that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
+- **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
+  Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
+  wheel goes up, so it must be laid before the call.
+- **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
+- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+  grounding against the Strikefields' sky strikes.
+- **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
+  health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
+  strong group skip the verb.
+- **Hollow's lineman is the player nearest the breaker as it is thrown** (within 6 blocks). A wired partner's
+  thrower is the same player.
+
+**Ruled out of #3453**: the three Dissonant-only Tinkers modifiers (Lockspring, the Gaff, Return Stroke) are drops,
+not fight pieces, and belong with the boss materials outside Frontier (#3455's kind of work). The Great Dial, the
+Starfire lure and the Master Switch are summons that wait on their structures; the Tyrant's placed-block rule was
+never in a slice. None of them is in the issue's lines.
+
+## Cyberspace as AE2's store and network view (#2375, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One tiny block is one stack of one kind.** A Cyberspace Store's goods stand on a floor in its owner's Cyberspace
+  as quarter-scale item displays: 64 of a thing is one tiny block, a store takes 63 kinds, and a kind holds 64
+  stacks. Proposal, not Ian's word: the numbers are his to change (`cyber/StoreLedger`).
+- **The goods are the owner's, not the cell's.** A store used in the hand becomes its holder's; what a network puts
+  in it is saved with the world under that player, so a lost or broken store loses nothing and a second store of
+  the same owner opens the same floor.
+- **Jack in with a Neural Jack in the Curios head slot** (a helmet slot where Curios is absent): sneak with an empty
+  hand on an ME terminal. Taking the jack off comes back to where you stood.
+- **The network is shown as light, never text**: a ring of its devices, a ring of its channels in use, a column of
+  its stored power, sparks when goods move.
+- **Both are Act 7 Engineering 46** at the engineering bench, made of Cyberspace's carbon and core on AE2's cell
+  housing, 16k component, wireless receivers and fluix cable.
+- **Left for Ian**: whether Spatial IO at Act 9 is replaced by moving a build into Cyberspace (needs the Cyberspace
+  mod's plot layout, not on this machine).
+
+## The arrival in the Dark Realm, the Starwatch charts and the Echoes' drops (#3454, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The Dark Realm is a dimension now** (`exile_frontier:dark_realm`, data only: empty, black, no skylight). The
+  shaders, the lantern window, the score and the ground music already named it. The Landing's middle is at 0, 100, 0
+  and the Star hangs 68 south; its arena lays the same ground there as anywhere it is summoned.
+- **The rift is the gun's mouth.** For one night after a shot, whoever steps off the crown into the bore (within 13
+  of its middle) comes out on the Landing; those who watched S4 are carried when it ends. The plan's approach
+  across drifting rubble is not built.
+- **The way back** before the fight (or after a reset) is sneaking for two seconds at the Landing's middle, while
+  the rift is open. A fall wakes everyone in their own pod (the Recall's wake, no Iteration added); the Wake Hall's
+  roof does not open.
+- **A shot after the Star has fallen brings no Star.** The Realm is then the emptied one where the Echoes rise; the
+  Star's repeat fights are the Recurrence's.
+- **The closed Star is solid underfoot** (`WalkableBody`) until it opens and its faces lie as Nullium.
+- **A Starwatch chart is drawn, not bought.** No Astronomer trader exists, so each chart is paper, Nullium dust and
+  one more thing (blaze powder, an amethyst shard, an echo shard). Unrolled on the Landing it carries everyone
+  there to its Echo's shard 200 blocks out (west, north, east), and sneaking at a shard's well carries a player
+  back. The chart is spent when the Echo rises; an Echo left alive rests at its well, so nothing is returned.
+- **The Star Tomb's chart page** is a written book in the chamber's chest (lore; it opens nothing).
+- **The Echoes drop Echo glass (3, then 2)**, the Starforge's fuel, which is the Afterlight's material; no Echo
+  Core, since the Archon's plate makes the Starforge. Their three Dissonant crystals are Afterimage, Close Order
+  and Thrown Voice. Their trophy tables were keyed to loot tables that did not exist (`entities/echo_fall`); they
+  now key to the entities' own (`remembered_fall`, `broken_chord`, `first_voice`).
+- **A set Echo is one large fixed star,** drawn by the mod in the Dark Realm and in the overworld's night; shader
+  packs do not draw it yet.
+
+## Boss leftovers: the Escapement, the Crucible Wyrm and the Arc Tyrant (#3453, 2026-12-13; agent defaults, Ian may overrule)
+
+All of it is landed unbuilt (not compiled, not seen in play).
+
+**The Escapement.**
+
+- **The keyhole is a block in the Stillwork's hall floor**, where the hall's copper column stood, since the Great
+  Dial is not a structure yet. Wound through, it opens with no collision and is the clock's centre; it closes when no
+  clock is within 64 blocks. The other choice was to keep the command call until the Great Dial is built.
+- **The Winding Key's recipe leaves out the Governor's Arbor**, which is not an item: four spring steel and two
+  precision mechanisms at a mechanical crafter. Add the Arbor when the Governor drops one.
+- **Placed blocks: 512 noted at most**, each broken with its drops at the next lock's start. Past the cap a block is
+  not noted and stays.
+- **The Split Second's rain**: a drop counts down only while its half of the dial runs. The plan says the rain goes
+  on in both halves; this is how a stopped half's rain hangs without a second rule.
+- **Choreography**: the standing clips pin both feet in the self-collision pass. Where an arm cannot clear the case
+  alone the overlap stays and `boss_checks.py` reports it; a planted foot that slides reads worse than a brushed case.
+
+**The Crucible Wyrm.**
+
+- **The last ride is this basin's size**: about 216 ticks from the Strand to the gate, against the plan's 300.
+- **The monument is kept by the level** (`WyrmMonument`), not the Wyrm, and is tinted glass with the shelves' black
+  glass, crumbling over 6,000 ticks at eight cells a tick.
+- **Cullet and the shallows reuse the glob's and the slop's damage types**, so there is no new death message.
+- **Hollow's beaching** comes up under the watched player on the Strand's first rows, not past them.
+- **Catwalks and shelves are vanilla blocks** (dark oak planks, black stained glass) until they have their own.
+
+**The Arc Tyrant.**
+
+- **The wheel stays at slice 1's size** (spires at radius 12), so the pools, islands and parapet are the plan's at
+  half scale: pools from 4.5 to 10.5, the parapet at 15. At that size a wedge holds about twenty cells of water.
+- **The pools are dug by the wheel and put back**, as the wheel's spires are, so the fight works on any floor. A cell
+  that would leak is left dry. The other choice was to wait for the Spire Forest's own build.
+- **Fulgurium wire is its own flat block** (`exile_frontier:fulgurium_wire`), since the pack's wiring has no
+  Fulgurium tier as a placed block. A stand's terminal is any floor cell beside its platform. Wire is read when the
+  wheel goes up, so it must be laid before the call.
+- **The black sky is a storm sent to the players in the fight plus black fog**, not a change to the world's weather.
+- **The Grounding band is two Fulgurium ingots and a chain for one upgrade slot**, one level. It also counts as
+  grounding against the Strikefields' sky strikes.
+- **The Ground Fault ends only on its third earthing**: running it takes nothing, and earthed it keeps one point of
+  health. The plan says "earth it three times to finish it"; the other reading (three windows to burn 12%) lets a
+  strong group skip the verb.
+- **Hollow's lineman is the player nearest the breaker as it is thrown** (within 6 blocks). A wired partner's
+  thrower is the same player.
+
+**Ruled out of #3453**: the three Dissonant-only Tinkers modifiers (Lockspring, the Gaff, Return Stroke) are drops,
+not fight pieces, and belong with the boss materials outside Frontier (#3455's kind of work). The Great Dial, the
+Starfire lure and the Master Switch are summons that wait on their structures; the Tyrant's placed-block rule was
+never in a slice. None of them is in the issue's lines.
+
+## Seed-time lore sources (#1674, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Cave mouths are landforms, not carver caves.** A sinkhole, a sea cave and a painted shelter are the `CAVE`
+  features; a cinder cone, a fumarole field, mud pots and the lava plan's vents are `VOLCANIC`. They are placed by
+  the seed's plan in place of a rarity roll, at the same odds, so the history and the world agree.
+- **The pack's own structures are not adopted.** Only other mods' surface structures in sets spaced 12 chunks or
+  more become `STRUCTURE` features, the nearest four in a region; `exile_frontier:starfall_crater` is the `CRATER`.
+- **A structure start and a named lake each give a free site**, as a ford or an ore body does.
+- **Biome-river confluences are not read**: the drainage plan's joins are the confluences.
+
+## Forgery's other papers, and Tax Evasion off the road (#1501, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One sheet, more on it.** The other papers are not new items: the forged paper carries marks. Keep, each with its
+  one verb: a **seal** (Seal Copy, 45; a honeycomb from the pack presses it; likelier to be taken), **aged ink**
+  (likelier to be taken), a **confession** (Pin It on Them; clears heat however grave), a **writ of title** (a hand
+  of 99, Letters Patent; clears any heat and that town's watch looks away for a season, 42 days) and a **toll writ**
+  (Trade Writ; made when no town is after you; shown at a toll post in place of coin, once).
+- **Cut: the forged deed and the letter of introduction.** The pack has no letter of introduction to copy, and an
+  outpost deed's worth is the town's standing with you, which a paper cannot carry without a second standing system.
+- **Seal Copy and Letters Patent are simpler than the doc's first wording** ("forge in that house's name", "townsfolk
+  treat you as its holder"): no item or rule in the pack reads a house's seal or a holder's standing from a paper,
+  so they plug into the one check papers already have, the guard's stop. The skill table's lines say what they do.
+- **The old stand-in is gone.** Sneak-using a bare sheet used to count for Aged Ink, Trade Writ, Pin It on Them and
+  Masterwork (a first-time XP award, and Bad Omen removed). Those perks are now read where a paper is forged and
+  shown; Copyist stays as it was.
+- **A border off the road.** A player found on a new land has crossed a border. The crossing waits ten seconds for a
+  toll post to judge it; if none did and the law between the lands tolls or shuts the way, the cargo's toll is dodged:
+  Tax Evasion's XP, FRAUD if one of the entered land's people sees. One land lookup a player every five seconds.
+- **A short tithe.** The world turn already sends a vassal's tithe only as far as its seat's purse goes. For a seat a
+  player's character holds, the part not sent trains Tax Evasion once a season and is FRAUD at the liege's seat
+  (the steward counts it), unless the holder has Cooked Books. Tribute between realms is left alone.
+
+## Metal family, the decor set and the cut members (#1826, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Silver has no ore, deepslate ore, raw or raw block.** Silver is not in the ore table (`datapacks/exile-ores`), so
+  it is not mined in the overworld; the four members are cut in the manifest. Superb Warfare's silver ore stays hidden.
+- **Tin's raw form is tin oxide dust**, what cassiterite ore drops. Its deepslate ore is cut (cassiterite forms in
+  granite country above y -16) and so is its raw block (a dust has none).
+- **The 76 decor blocks are Exile Core's**, from one table (`crafting/MetalFamily.java`, `tools/textures/metal_family.py`):
+  cut, bricks, tiles, pillar and grate are cut from the metal's block at the mason table, four a block; bars are six
+  ingots for sixteen; a chain is an ingot between two nuggets; a door six ingots for three; a trapdoor six sheets for
+  two (sheets, so it does not clash with bars); a lantern eight nuggets about a torch. Construction, at the level the
+  metal's ingot asks.
+- **Doors and trapdoors open by hand**, as copper's do, in every metal. Every block is as hard as copper's set.
+- **The textures are stand-ins drawn by rule**: one pattern a kind, told apart by the metal's ramp. The art pass is owed.
+
+## The two wonders: the Mines of Thanok and Olsyippius (#2267, #2265, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One of each per world, at a site chosen from the terrain** when the overworld loads, and saved: Thanok under the
+  best-covered ground of forty candidates in the Hardlands (5750 to 7450 out), Olsyippius in the deepest open water
+  of forty in the Frontier's ring (3300 to 5100 out). `docs/places/olsyippius.md` says the Boundary Seas; those are
+  only at the rim with the Stellar Cannon, far past Act 3 to 6, so the stack stands in a Frontier sea. Ian's to move.
+- **Thanok's cavern is terrain** (the overworld's density, as the Hearth's is the Core's), and its floor is at y -50,
+  not the page's -60: any open rock below y -54 fills with lava, which is how the channels hold magma for nothing.
+- **Both are code-laid**; no template was authored. Thanok is five structures on one plan because a start reaches
+  eight chunks. Olsyippius's heights are compressed to fit under the build limit with the crown in the Welkin:
+  quay 68, city 96 and 104, spire to 301. One city terrace, not two towns.
+- **The planned parts are quarters**: `exile/quarters/*.json`, the capitals' format and planner, loaded apart from
+  the capitals so nothing takes them for one. Olsyippius's seat is a reserved plot the Spire is raised on.
+- **The stair is never shut; the lifts stop under the cloud.** A Create contraption cannot cross to the Welkin, so
+  the last lift ends at y 251 and the stair carries on through. Without Create a lift's shaft has a ladder.
+- **Fee smithing is one verb at one block.** Use a forge-hall's hearth: forty copper from the purse opens it for a
+  day (blazing heat). Forty is a first number, not balanced. A Runehand character is refused, not attacked.
+- **The rising has one end.** Break a shackle post to unchain a gang (a Runehand's own counts twice); with three
+  gangs up, cut the winch in the Gilded Hall. Three and the six hands a gang are first numbers. There is no "sell
+  the rising to the overseers" ending and no core faction named thanok, so the order line carries no titles.
+- **The overseers are people in guard's clothes, the collared in miner's**, until their art. What the overseers are
+  (Kaplan's own, or Runehands bought into his service) is still Ian's.
+- **Stand-ins:** the hearth is chiselled nether brick (magma when open), the shackle post an iron bar, the winch a
+  grindstone.
+
+## Feats written ahead of their code (#2232, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A feat whose verb is not in code is not offered.** The 314 feats written to bring the pool past twice level 999
+  live in `exile/feats/written.json`, each with `"deferred"`; `SkillTable.FeatList` skips them, so a level-up or a
+  creation boon never deals a feat that does nothing. They count for `check_pool.py`. A perk in the same state is
+  still shown, marked "not in play yet", as before.
+- **The pool was closed with feats and knacks, not new odd jobs** (the 2026-12-06 plan's step 2): feats need no
+  skill, so no new skills, stations or training were invented to hold them.
+- **Fourteen new knacks act by a lever alone**: ten immunities by damage type or sickness and four by an attribute
+  (a full block's step, digging under water, no blast knockback, fire that does not cling). They are knacks, not
+  boons, so no background owns them.
+
+## The Grove of Einhar's per-world book (#2138, 2026-12-13; agent defaults, Ian may overrule)
+
+- **One plain-words book, The Grove Record, by Einhar**, in the hearth barrel beside the Colliers' Reckoning: what
+  those who passed on the road told him. It tells up to six of the ledger's places (fallen ones first), each in the
+  ledger's words, with the Chronicle's last line there. The Grove's canon lines stay authored.
+- **No new registry**: the Grove is built holding a copy under a fixed id, and Exile Legends registers the text with
+  Core's world books once the Record is written. Without Legends, or before the Record, the copy reads as nothing.
+- **A world whose ledger has no fall and no Chronicle line gets no text**, rather than an invented one.
+- **Urun per-world texts are not written**: they need Urun composed at runtime (a Java port of tools/urun).
+
+## The Hundredcar as built (#3078, 2026-12-13; agent defaults, Ian may overrule)
+
+The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never booted). The choices made on the way:
+
+- **One entity owns the train.** The head is the boss; every car is a place on its piece's path. A car within 32
+  blocks of a player and out of the ground gets a box to strike, and so does the coupling behind it; nothing else
+  has an entity. Clients are told each piece's head a tick and run the same paths, with a whole layout every two
+  seconds and at every cut.
+- **A second train's head is a car.** Only the first train carries the crown model, its petals, maw and eye; a cut
+  piece's lead car turns its cutter out and steers, and is struck as plating. If the first train burns out, the head
+  moves to the longest train left.
+- **The bar is not struck through the pins.** A blow on an open coupling goes to its pins only; the bar falls by
+  plating (a quarter), by the head's zones, and by burnouts.
+- **"Placed blocks" is read as "not the ground".** The game does not remember who set a block, so its body breaks
+  whatever is not in `#exile_frontier:hundredcar_swims` and is not leaves, logs, a plant or a fluid. A lens's beam
+  breaks one such block.
+- **Its blows land on whatever lives and is not a monster**: players, their beasts and servants.
+- **Dissonant's re-coupling starts with its third phase** (a quarter of the bar), not from the first cut.
+- **The pieces are not saved.** A Hundredcar loaded from disk comes back as one train as long as what is left of its
+  bar, under its charge.
+- **The charge is refused near a claim by asking the ground** (`StrikeGround`) every 32 blocks out to 128. A command
+  call skips the night and the roof.
+- **The charge is a plain crafting recipe** (five steel, a fluix crystal, gunpowder); the Act 7 bench gate is owed.
+- **Disjoint reads the tool in the striker's main hand** as the blow lands, and only on the pack's own parts
+  (`BossParts`, the Hundredcar's pins). Monster Expansion's own creatures do not answer it yet. A swing's charge is
+  not asked: any blow counts.
+- **The crown is an item**, not yet a wall block, and the ruby lens has no recipe that takes it yet.
+- **No boss share row**: it has no core (the plan's default), and a share row names a core.
+- **Stand-ins:** the charge's faces, the crown's and the lens's sprites, ten sounds; Drawsteel's tool parts tint
+  the grey metal sprite until `gen_material_parts.py` is run against a Tinkers jar.
+
+## The Mossback's clips: what the curl hides, and its walk (#3096, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Curled, its legs, drill mount, scoop, uropods and heart are drawn in, not folded.** The ring of plates has no room
+  for them, so they shrink to nothing over the first half of the curl (`mossback_engine_clips.folded`), the bellies and
+  bands thin, and the whistle stacks squash down rather than sink through the tail. Nothing is hidden while it stands.
+- **It patters.** The walk is five quick leg cycles a second with a short reach (`STEP`, `REACH`): a wider swing puts
+  each thigh through the cog beside it. The audit still reads the walk as skating, because a foot is planted for less
+  than the three frames it measures over; the feet as posed cover 38 px/s against the body's 40.6.
+- **The tail's brass is shell, not a limb** (`boss_checks.NOT_LIMBS`), as the earlier call on its tail said.
+- **Head and tail meet as a joint** when it curls (`geo_unclip.CLOSES`), so their touch is not a collision.
+
+## The Slag Regent's wave cut and plan 07 built (#3095, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The damper is its own wheel.** Cranking is a held use on the crimson trapdoor on the stack; the plan's damper
+  wheel block is owed. Sneak-use passes through so a block can still be laid on a stack, and anything solid over the
+  vent still chokes it at once.
+- **The tap run lies on the floor**, the Regent's own slag kept molten, not a sunk channel with a sump; it burns as
+  that slag does (4 a touch) rather than the plan's 20% a second.
+- **Bridges are polished blackstone, at z −9, 0 and 9**, and rise once the front has passed (not while the Regent
+  stands on the spot). They and the burst plug are put back when the Regent dies or is sent away.
+- **Tap Surge comes every 400 ticks** (the plan gives no period); what spilled crusts over when it draws back.
+- **Away from its court** (an egg, the Recurrence) there is no Tapping and no run: the crust sheds at half health.
+- **Its health floors hold from the phase's start** (45% through phase 1 in the court, 20% through phase 2 in a
+  Dissonant world), so a burst before the scene starts can't skip it either.
+- **The Overpour's surge is taken standing**, not by climbing into the furnace.
+- **Ladle Fling in phase 1 comes every 7 s**; the breath every 8 s when someone stands within 7 blocks before it.
+- **A plate or limb breaking off staggers it** (the new `stagger` clip, 12 ticks), unless a blow, a scene or a gutter
+  already has it. The plan's `emerge` and `plate_shatter` clips are not drawn: the summon and the stagger stand for them.
+- **Solo pacing is the plan's** (Stoke every 400 ticks banked, 300 tapped); the eight-player Fling at two crankers is
+  not built.
+
+## The Thrummother's legs (#3093, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Each of her six legs breaks off at the knee** (`ThrumRig.LEGS`, the tibia; the femur keeps a stump), 3% of her
+  health apiece, taking blows whole. Each one lost slows her walk a tenth.
+- **With three gone she can't Thrum.** The Thrum is her legs drumming the comb, so a lamed queen has no answer to
+  whoever camps her; her dance is flown and her charge is on the wing, so both stay. A reset grows her legs back.
+- **Her wings and abdomen stay unbreakable**: the wings have no hitbox (the bestiary says so) and the abdomen is a
+  weak zone, not a limb.
+- **Her guard drones break nowhere** (`boss_checks.ADDS`): they die whole.
+- **Heat Ball keeps borrowing** `pipe`, `launch`, `buzz_fast` and `dance_turn`; she has no finisher clips of her own.
+- **Clip effects are not written**: her particles and sounds are thrown by the fight code (`ThrumRig.fx`, `sound`).
+
+## Anu's height rule (#3099, 2026-12-13; agent defaults, Ian may overrule)
+
+- **He rises to stand level with his target**, not over them, once they are more than 1.5 blocks above the floor he
+  last stood on, at 0.12 blocks a tick up to 10 blocks; a ceiling stops him. Aloft he drifts at 2 blocks a second.
+- **The tower bolt comes every 50 ticks** with the Sun Bolt's own 20-tick tell and breaks one block, the one under
+  the player's feet, dropping it as an item.
+- **"Placed" is read from the block**, since the game does not remember who set it: anything but soul sand, soul
+  soil, bone block and wither-immune blocks. The hall's fight blocks will replace this when the hall is built.
+
+## Bee-proof is silk mesh on all four Tinkers armour pieces (#935, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The test, read from Complicated Bees 3.6.2's source:** `BeeEffect.hasApiaristArmorEquipped(Player)` is the mod's
+  only use of the apiarist suit. A queen's territory effect skips a player wearing all four of its pieces; there is no
+  tag, no partial cover and no sting to block elsewhere.
+- **`exile_tinkers:bee_proof`** is a worktable modifier on any Tinkers armour piece: three silk wisps (the mesh) and
+  one beeswax (the seal), one upgrade slot, single level. `mixin/BeeProofMixin` answers the mod's test for a player
+  whose four pieces all carry it, so the rule is the mod's own: the whole suit or nothing.
+- **Four slots is the price.** One upgrade slot on each piece, against lead lining or fur on the same slot. It was not
+  made a one-piece veil because the mod's suit is a full set and a single cheap modifier would make every hive safe.
+- **Silk and wax both come from the apiary** (Act 2, pressed combs and propolis), so the suit is earned by keeping
+  bees, as the mod's woven-mesh suit was. Woven mesh stays cut.
+- Not compiled, and the mixin has not met the mod at run time. The modifier's icon is owed.
+
+## The fishing fight is shown on the water (#3433, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The bar goes; the game stays.** Tide's catch minigame was a 60x7 px bar over the crosshair, against the no-HUD
+  rule (docs/feedback.md). With `minigame.worldCues` on (pack/config/tide/tide_client.json; Tide fork change 21,
+  `client/FightCues`) the same marker, window and 80-tick clock are read off the water instead: the hooked fish runs
+  the bobber from side to side across the line, a ring of ripples marks the catch window, the bobber goes under at
+  dead centre (the perfect catch), and the reel clicks as it comes into the ring. Strike while it is inside the ring.
+- **Difficulty is untouched** (fish strength is still the ring's width, speed the run's pace), so nothing is rebalanced.
+- **Only the angler sees the run**; others see the taut line (change 20). The rod does not bend: the Tinkers rod is a
+  flat item model, and a bend needs a model of its own.
+- Not compiled and not seen in a client. If the ring reads badly in play, turn `worldCues` off to get the bar back.
+
+## Fitted implants show on the body as their own items (#2967, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The implant's item is its worn look**, at a fifth of an item's size just off the skin, until worn models are
+  drawn: an optic over an eye, a core on the chest, a servo down the outside of its limb; up to four a part
+  (`implant/client/ImplantWornLayer`). It is the belt holders' convention (`HolderBelt`).
+- **Armour hides them.** They sit under the armour layer, so a covered part shows nothing; an implant is in the body,
+  not on the kit.
+- **CelesTech's implants show too**, on the Core part their zone maps to; an arms or legs implant shows on both sides,
+  since CelesTech has one zone for the pair.
+- **The frame shows nothing** of its own: it is one more slot in every part, and what fills the slots shows.
+- **Everyone who sees you sees them** (`ImplantSync`, once a second on change), so a chromed player reads as one.
+- Not compiled and not seen in a client; the spots are set by the player model's numbers, not by eye.
+
+## Skald: the key proof, the play side's last cues, Recovery from its script (#1722, 2026-12-13; agent defaults, Ian may overrule)
+
+- **`keybinds.py` proves nothing now.** Skald's L10 decides which key rules can never apply at once
+  (`tools/skald/src/keys.ts`: each rule's `when` lowered into the IR's conditions and swept with `ir:eval`) and
+  writes `pack/tools/keybinds/disjoint.json`; the Python reads it. A table, not a call to Bun, so the Python check
+  still runs where Bun is not installed; the table carries the rule files' hash and a stale one fails. On today's 52
+  rules the sweep and the old hand proof agree on all 242 pairs. Java's `KeyCondition.disjoint` stays (the game's
+  Controls screen uses it at run time).
+- **A talk cue is said when its speaker is next spoken to**, once to each listener: a town's folk for a town's
+  trigger, the delve's dead for `delve.entered`. Nothing is pushed at the player.
+- **A scene's and a sound's key is its id** (`exile_legends:` unless the key names a namespace); a pin goes on the
+  atlas under the undertakings' pin kind, at the town, or at the mouth the player went in by.
+- **`delve.entered` fires once for each player and site**, after the delve's quest is cast, so the script's roles
+  (`place`, `keeper`, `fallen`, `dead`, `kin`) carry the names the ledger holds. The delve's own quest is still
+  played by `DelveQuests`' Java.
+- **Patch contexts are read where the trigger fires**: `ring` from the globe's rings, `culture` from the land's
+  barony, `house` from whoever holds it, `realm` from the house at the head of its lieges. A house is written as its
+  name in one lower-case word.
+- **Recovery is told from `exile.recovery` by default.** `-Dexile.skald.recovery=false` turns it off, and a lead
+  the script fails to build is told by `Arcs`' Java with a line in the log, so a fault in the script cannot cost a
+  lead its story. If `SkaldRecoveryTest` fails on first compile, set the property until it passes.
+- Not compiled and not seen in play. The Curve statements of L4, L5, L7 to L10 and V10 are still owed (#1971).
+
+## Flight is aluminium's: the Flügel Tiara and Goety's flight focus (#1386, 2026-12-13; agent default, Ian may overrule)
+
+- **Both recipes take aluminium ingots where they took Prometheum** (`botania/recipe/flugel_tiara.json`, two ingots;
+  `goety/recipe/apparatus/focus/flying_focus.json`, one). Prometheum was only their Act 9 gate; its role is
+  non-locality. Aluminium is the Act 9 metal whose role is what flies (material-roles.md, C17), so free flight stays
+  at Act 9 and each metal keeps one job.
+- **What #1386 still holds, all Ian's:** the Bedrock Extractor's bit (C14: tungsten at Act 9, or diamond on the one
+  bit before carbide); the five locator eyes that take a ring's metal (a token per ring, or the ring is the gate);
+  the implants' crystal (C18) with duratium's verb; rose gold or silver for Luck. The apiary's silver waits for the
+  Shardglass window or the Royal Comb to exist as items.
+- Data only; the two recipes have not been seen in game.
+
+## The perk budget against the 240 rule: the state, for Ian to call (#3461, 2026-12-13; nothing decided)
+
+- **What `tools/skills/perk_budget.py` counts:** two picks a level, 1,996 by level 999, with whatever perks and feats
+  do not take going to stat raises, aimed at 240 (Ian, 2 Dec; § level 999, call 5). Today: 1,617 perks and 386 feats
+  and knacks, 2,003 in all, so the sum is 7 under nought. `--check` passes (it holds that figure); `--strict` (240,
+  give or take 10) cannot.
+- **What changed under it:** the 240 cap went on 2026-12-04; since 2026-12-09 a level gives one card and no stat
+  raise (`Draft.STATS = 0`, `PICKS = 1`, § Pools from things, #3107), which makes 998 picks by 999; and "Keep them
+  all" (2026-12-11, #2232) sends the pool past twice 999, which `check_pool.py --strict` now passes.
+- **So the two rules cannot both hold.** The 240 aim needs 1,756 perks and feats; the pool rule needs more than
+  1,998. The pool is 247 over the first and 5 over the second, and about twice what one character can take.
+- **The call is Ian's.** (a) Retire the 240 aim and the tool's `--strict`, since the stat raises it counted no longer
+  exist; the pool rule stands alone. (b) Keep 240 as a cap on something else that still grows a stat (vessels and
+  crystals now cap at 20 a pool). (c) Bring stat cards back to the level-up. An agent would take (a); none was taken.
+
+## Exile Portals follow-ups (#2993, 2026-12-13; agent defaults, Ian may overrule)
+
+- **What carries across a crossing is what belongs to you, not to the place.** Music, ambience, voices and the
+  player's own sounds play on; block, creature, weather and jukebox sounds stop, because they would go on playing at
+  the same coordinates of another world.
+- **Far light is resent four ticks after a change** that gives off or blocks light, for the changed section and the
+  26 round it that lie in the far box. Changes that move no light (stone for deepslate) resend nothing.
+- **A pool's way back is the pool's own columns** when the far end sits on the block grid; off the grid it stays the
+  bounding rectangle, since half columns cannot be cut.
+- **Other shader packs keep the flat glow.** The pack ships Exile Lantern, which lights the far side by the far
+  world's rules (#1601). An unshaded far image composited after an arbitrary pack is not built: it is a render pass
+  per pack pipeline for packs the pack does not ship.
+- Not compiled or booted.
+
+## Boss leftovers after the fourth sweep wave: the Reach bosses' calls and drops (#3459, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Where the four boss materials sit on the ladder.** Tithebone (Denying) and Drawsteel (Disjoint) are Fight 7
+  sidegrades: a guard and a blow. Warden carapace (Listening) is a sense, so it sits on Explore 6 beside sculk bone;
+  Dragon membrane (Wingbeat) is a way to move, so it sits on Move 8. That is the gear cap's own rule (#2482): a
+  material whose verb is not a blow or a guard goes to its own pillar.
+- **Create Deco's coin stacks keep their beads.** They merged into the coin piles, and a pile is one kind of coin, so
+  `coin_worth.py` leaves `*_coinstack.json` alone as it does `*_bead_pile.json`. The other eleven raw entries now pay
+  through `exile_commons:coins`. The Crane Foreman's coins already match its plan (2 platinum a fighter, 1 on a repeat).
+- **Lockspring, the Gaff and Return Stroke take one upgrade slot and one level,** from their own crystals: Lockspring
+  and Return Stroke on any armour piece, the Gaff on a melee weapon. Lockspring measures the hit after armour and
+  lands exactly half of it later. The Gaff reads "moving away" from where the foe stood a tick before, and knockback
+  resistance scales the pull, so a boss is not dragged. Return Stroke keeps the largest shock in its window, not the sum.
+- **How often they drop.** Lockspring: the first Dissonant or Hollow kill, then 25% (its plan's table). The Gaff: the
+  first, then one in five (the ladder's shared rule, DESIGN-CALLS bosses 11; its plan gives no figure). Return Stroke:
+  every Dissonant kill (its plan's table).
+- **Electric damage is `#exile_core:resists/lightning`,** and the Arc Tyrant's eleven arc damage types join it (not
+  its swat, which is a blow). Lightning resistance now answers the Tyrant, as it answers the Orrery's bolts.
+- **The Great Dial is built on the ground, in the hall's place,** not floating over a catch ring: the Reach's hall
+  sits where the landing puts it, and the clock's own catch already carries back whoever falls. Plate is waxed cut
+  copper and the numerals are gold hour marks until clockwork plate has its own block. The hub is a half-step, not a
+  full block, so the clock and its targets walk onto it.
+- **The Master Switch takes a Fulgurium fuse plate** (two Fulgurium over two copper), not the Capacitor's Plate: the
+  citadel mid-boss that dropped it was cut with the lean Reach redraft (#2286, #3303). The throne's foot is the block
+  behind the switch.
+- **The Starfire lure is two Pyrrhium dust and a glass block.** Kiln glass, the Pyrrhium hook and the Annealer's Lehr
+  key are not items (the mid-boss was cut). The Casting Stone keeps the rod; the lure is all a caller carries.
+- **The Tyrant's placed-block rule uses this wheel's parapet (radius 15),** half the plan's 30 like every other
+  radius of the built wheel.
+- **A hall's centre is found by its dais.** The heightmap answered the top of the keyhole, the tuning stone or the
+  plinth's rod on a later visit, one or two blocks over the block the hall was built round.
+- Not compiled; GameTests written, not run.
+
+## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's
+  confidence; a judge that does not say answers at 0, which the 0.8 bar never passes. Jev's `min_confidence` config
+  does not apply to it (the fact check has its own bar), it is not cached (the world save keeps the decided text),
+  and each piece's check takes one call from Jev's daily budget.
+- **The first text the writer writes is the story facts' sentences** (site stories, minor figures, heirloom
+  epithets): they already have the slot, the template and the code check (#1658). Inner lives are not asked for,
+  since nothing reads their sentence. A sentence keeps its names as slots, so the writer is given the template and
+  what each slot stands for.
+- **Fleshing never waits on the writer for long.** It asks in the order Fleshing runs, stops at the first answer
+  that says off or out of budget, and stops after twenty minutes whatever happens; the rest keep their templates.
+  With the default 40 calls a day only the first few dozen stories of a world get written text. Raising
+  `calls_per_day` for a world's first day, or the Batch API, is the way to more.
+- **The Claude adapter is `ai/ClaudeWriter`, on `anthropic-java` 3.21.0, jar-in-jar in Exile Core** (2026-12-13).
+  The check against the pack's jars (`pack-run/server`): no pack jar carries OkHttp, Okio or Jackson; Kotlin for Forge
+  brings kotlin-stdlib and kotlin-reflect 2.4.21, above the SDK's 1.9.0 floor, and JarJar loads the highest version
+  asked for; slf4j-api 2.0.9 and error_prone_annotations 2.18.0 are already NeoForge server libraries, so the jar
+  leaves them out (and two jars with no classes). **Cost to flag: the SDK and its libraries add about 60 MB to
+  `exile_core.jar`** (anthropic-java-core alone is 54 MB), on clients too, though only the server calls it. If that
+  is too much, the way out is a server-only companion jar; that is Ian's call.
+- **The request:** the house rules (`WriterPrompt.RULES`, written to what `FactCheck` enforces) as a cached system
+  prefix, the sheet and brief as the user turn, the answer to a schema derived from a `Reply(text, claims)` record
+  (`output_config.format`). Adaptive thinking (always on for Claude Opus 5.5), `writer_effort = "high"` in `[ai]`,
+  16,000 max tokens, two SDK retries, the `timeout_ms` per request. A refusal, a cut-off answer or one that won't
+  parse is an empty answer, so the template stands; no refusal fallback to another model, since the template is the
+  fallback and a second model would write the world in two hands.
+- **Two parts of the design wait for a caller**, each with its issue: the **world bible** (peoples, realms, saga)
+  after the house rules in the cached prefix (the rules alone are under the size the API caches, so nothing is
+  cached until the bible is there), and the **Batch API** for non-urgent catch-up (every caller today waits for one
+  piece at a time, so there is nothing to batch until a caller hands over many sheets at once).
+- Compiled only by `javac` against the SDK jars (`ClaudeWriter` and the `ai` contract) and run against a local stub
+  of the Messages API (the request carries the schema, effort and cache control; the reply parses into a `Piece`).
+  All of libs/exile-rules compiles under plain `javac`, and the `ai` package's 20 JUnit tests (`ScribeTest`,
+  `JevClaimsTest`, `WrittenFactsTest`, `WriterPromptTest`) pass on the console launcher. No Gradle build of Exile Core.
+
+## Mob spans come from the places a mob lives; every monster has a role (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+`tools/progression/mob_spans.py` gives every monster page its `"acts": [first, last]`, so the census counts a mob in
+each act it is met (balance.md § Mobs: "a mob is not one tier", levels from the place, #2474).
+
+- **First is the page's act; places only carry a mob further.** Many pages name a wide habitat (the whole overworld)
+  for a mob that really comes with an event, a structure or a pollution level (MineTorio's biters, Ice and Fire's
+  Dread, Enderzoology), so a page's act stays the call it is. 75 monsters live in Wake places but are labelled a later
+  act; none was moved.
+- **Last is as far as the habitat reaches.** An overworld biome (or tag of them), the overworld itself and the Welkin
+  run to the Outlands' last act, 9: a ring allows its own biomes and every inner ring's, and the Outlands meet the
+  world border, so nothing overworld reaches Act 10. A structure reaches as far as the biomes its worldgen JSON names
+  (its place is only a floor); one with no readable biomes counts as overworld unless its namespace lies in another
+  dimension. A dimension, and the biomes and structures of a dimension mod, hold that dimension's act alone
+  (places.json). A place no band names (the Reaches before #2378, and mods added since the content index was last
+  built: The Sift, Vampirism, Werewolves, Terramity) carries a mob no further than its page's act.
+- **Our own forms keep their designed span.** An `exile_*` page that already carries `"acts"` is left as it is.
+- **Result:** Acts 1 to 9 now have 48 to 269 hostile mobs each, with all four roles. Act 0 (13, no swarm) and Act 10
+  (22) are the real gaps. Act 10 is the Reaches, held at the planned forms by the Act 9-10 roster cap; Act 0 needs
+  families (Rootlings give it its swarm), ports, or a lower floor. Which of these is Ian's call: #3468; building the planned forms is #3469.
+- **Roles:** `mob_budgets.py --seed-roles` gave the 40 monsters without one a role from their behaviour (the Exile
+  Frontier forms keep their page's), and `budgets.json` was rewritten, so MobBudgets now sets them to their role's
+  window. The Winter Giant's page role `tank` is `bruiser`, the four-role word for it. Nine of the 40 are boss-fight
+  adds (the Chaos Guardian's withers, Kaplan's clamps, the Consort's gleamlets, the Harrier's merlins, the
+  Leviathan's lice, the Foreman's riggers, spent iterations, Gob's guard, the Trial Guardian's souls). They keep
+  their budgets, as the Orrery's planets do, but `apothic_hosts.py` skips them as Apotheosis elite hosts.

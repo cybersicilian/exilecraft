@@ -2,6 +2,10 @@
   "entity": "butterflies:peacemaker_villager",
   "kind": "monster",
   "act": 0,
+  "acts": [
+    0,
+    9
+  ],
   "level": 20,
   "habitat": [
     "#minecraft:village"

@@ -2,6 +2,10 @@
   "entity": "the_sift:pollinator",
   "kind": "monster",
   "act": 6,
+  "acts": [
+    6,
+    6
+  ],
   "level": 500,
   "habitat": [
     "the_sift:overgrown_clearing",

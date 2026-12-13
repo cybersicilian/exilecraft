@@ -71,6 +71,10 @@
     ]
   },
   "form": {
+    "model": "exile_core:formed/sintering_furnace",
+    "body": {"scale": 1.6667, "at": [8, 16, -24]},
+    "signature": {"part": "ram", "model": "exile_core:formed/sintering_furnace_ram", "pivot": [8, 24, -24], "axis": "y", "motion": "slide", "swing": -10, "scale": 1},
+    "dress": [{"model": "exile_core:formed/sintering_furnace_hearth", "when": ["working"], "lit": true}],
     "parts": {
       "B": "casing",
       "F": "frame",

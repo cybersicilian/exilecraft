@@ -1,0 +1,15 @@
+{
+  "entity": "exile_frontier:merlin",
+  "kind": "monster",
+  "act": 9,
+  "acts": [
+    9,
+    9
+  ],
+  "level": 860,
+  "habitat": [
+    "exile_wilderness:tusk_steppe"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.merlin",
+  "behaviour": "exile_core.bestiary.exile_frontier.merlin.behaviour"
+}

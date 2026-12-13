@@ -1,5 +1,5 @@
 {
-  "_comment": "What the greenhouse's nutrient loop doses hydroponic trays with (#2348, greenhouse/HydroponicLoop): the reclaimer's fertiliser (#2349). IF's plant fertiliser folds in here.",
+  "_comment": "What the greenhouse's nutrient loop doses hydroponic trays with (#2348, greenhouse/HydroponicLoop): the reclaimer's fertiliser (#2349). Industrial Foregoing is not in the pack (off in load_rules.json), so its plant fertiliser has no entry (#2632); a fertiliser from another mod joins by a line here.",
   "replace": false,
   "values": [
     {

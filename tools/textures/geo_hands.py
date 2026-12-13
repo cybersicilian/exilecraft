@@ -31,6 +31,8 @@ from geo_preview import keyframe, rot
 
 Vec = tuple[float, float, float]
 FPS = 20
+HOLD_EASE = 0.34  # the most a hold's weight on the wrist and the prop changes in a frame: three frames to take or let go
+WRIST_STEP = 40.0  # degrees a frame the hold may turn the wrist; the audit calls 60 a frame a snap
 
 
 # -- the shapes a hand takes -----------------------------------------------------------------------------------------
@@ -265,19 +267,26 @@ def closed(shape: Shape) -> float:
 
 
 def turned_wrist(rig: Rig, pose: dict, hand: str, hold: Hold, along: np.ndarray, ref: np.ndarray,
-                 way: np.ndarray | None = None) -> tuple[list[float], np.ndarray, float]:
+                 way: float | None = None) -> tuple[list[float], float, float]:
     """The palm's rotation (on top of its rest) that turns the fist's tube onto ``along`` by the smallest turn, the
-    roll about the tube left as the clip has it, no more than ``hold.reach`` degrees from the keyed wrist."""
+    roll about the tube left as the clip has it, no more than ``hold.reach`` degrees from the keyed wrist. Returns
+    the rotation, the end of the haft the fist took (``way``: +1 along the prop's axis, -1 against it) and the turn
+    the fit needed."""
     m = rig.matrix(pose, hand)
     tube = unit(m[:3, :3] @ np.array(hold.tube, dtype=float))
-    # A fist holds a haft either way up; the way it took last frame (``way``) stands, so the wrist never flips over.
-    target = along if float((tube if way is None else way) @ along) >= 0 else -along
+    # A fist holds a haft either way up, and keeps the end it took in the clip's first held frame. The end is kept
+    # as a sign on the haft's own axis, not as a direction in the world: a body that spins half round in a frame (a
+    # fouette, a long step) carries haft and fist with it, and a remembered world direction then read as the other
+    # end, so the wrist threw the fist 120 degrees over and back in a frame (#3149).
+    if way is None:
+        way = 1.0 if float(tube @ along) >= 0 else -1.0
+    target = way * along
     axis = np.cross(tube, target)
     s, c = float(np.linalg.norm(axis)), float(np.clip(tube @ target, -1.0, 1.0))
     need = float(np.degrees(np.arctan2(s, c)))
     angle = min(need, hold.reach)
     if s < 1e-9 or angle < 1e-3:
-        return list(map(float, ref)), target, need
+        return list(map(float, ref)), way, need
     k = axis / s
     a = np.radians(angle)
     kx = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
@@ -287,7 +296,7 @@ def turned_wrist(rig: Rig, pose: dict, hand: str, hold: Hold, along: np.ndarray,
     world = turn @ m[:3, :3]
     rest = np.array(b.get("rotation", [0, 0, 0]), dtype=float)
     local = np.linalg.inv(parent) @ world
-    return [float(v) for v in euler_near(local[None], ref + rest)[0] - rest], target, need
+    return [float(v) for v in euler_near(local[None], ref + rest)[0] - rest], way, need
 
 
 def thinned(frames: dict[str, list[float]], tol: float = 0.05) -> dict[str, list[float]]:
@@ -333,7 +342,7 @@ def posed(geo: dict, clips: dict, spec: Spec) -> dict:
             if hold is not None and (hold.hollow is None or hold.tube is None):
                 hollow, tube = fist(rig, hand)
                 hold = Hold(hold.prop, hold.hollow or hollow, hold.tube or tube, hold.reach)
-            wrist_ref = prop_ref = way = None
+            wrist_ref = prop_ref = way = held = lag = None
             for t in ts:
                 key = f"{t:g}"
                 shape = (follow.shape((channel_at(bones[follow.bone]["rotation"], t) or [0.0] * 3)[follow.axis])
@@ -359,7 +368,19 @@ def posed(geo: dict, clips: dict, spec: Spec) -> dict:
                     # A haft the clip swings end over end runs past what a wrist can follow: the hold lets go of the
                     # wrist smoothly as the turn it would need grows past reach (fully at 1.5 x reach), never capped.
                     w *= float(np.clip((1.5 * hold.reach - need) / (0.5 * hold.reach), 0.0, 1.0))
-                    wrist = keyed + (solved - keyed) * w
+                    # The hold takes and gives up the wrist over three frames, never in one: where a clip snaps the
+                    # body (a bow thrown upright, a long step's landing) the fit comes back into reach in a single
+                    # frame, and a grip that closed with it threw the fist and the haft 70 to 120 degrees (#3149).
+                    if held is not None:
+                        w = float(np.clip(w, held - HOLD_EASE, held + HOLD_EASE))
+                    held = w
+                    turn = (solved - keyed) * w
+                    # Nor does the wrist chase a haft the clip whips round faster than a wrist turns: what the hold
+                    # adds to the keyed wrist moves at most WRIST_STEP degrees a frame, and catches up after.
+                    if lag is not None and float(np.abs(turn - lag).max()) > WRIST_STEP:
+                        turn = lag + (turn - lag) * (WRIST_STEP / float(np.abs(turn - lag).max()))
+                    lag = turn
+                    wrist = keyed + turn
                     pose.setdefault(hand.palm, {})["rotation"] = [float(v) for v in wrist]
                     hollow = (rig.matrix(pose, hand.palm) @ np.array([*hold.hollow, 1.0]))[:3]
                     s = float((hollow - foot) @ along)
@@ -367,6 +388,8 @@ def posed(geo: dict, clips: dict, spec: Spec) -> dict:
                                 face, prop_ref)
                     prop_ref = np.array(put["rotation"], dtype=float)
                     prop_keyed = put
+                else:
+                    held, lag = 0.0, None
                 wrist_ref = np.array(wrist, dtype=float)
                 written.setdefault((hand.palm, "rotation"), {})[key] = [round(float(v), 3) for v in wrist]
                 for kind in ("rotation", "position"):

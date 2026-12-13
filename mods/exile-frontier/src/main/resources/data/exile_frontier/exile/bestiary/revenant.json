@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:revenant",
+  "kind": "creature",
+  "act": 10,
+  "level": 950,
+  "habitat": [
+    "exile_wilderness:stellar_cannon"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.revenant",
+  "behaviour": "exile_frontier.bestiary.revenant.behaviour"
+}

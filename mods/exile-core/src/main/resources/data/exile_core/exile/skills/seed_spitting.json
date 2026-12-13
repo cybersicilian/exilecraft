@@ -41,10 +41,26 @@
       "name": "Pit Stop",
       "nodes": [
         {
+          "id": "ptooey",
+          "name": "Ptooey",
+          "text": "spit a seed to press a button or knock a small thing down",
+          "level": 5,
+          "needs": "a seed",
+          "how": "Spit at a button or a small item."
+        },
+        {
+          "id": "spit_and_sow",
+          "name": "Spit and Sow",
+          "text": "spit a seed onto tilled soil and it plants",
+          "level": 10,
+          "needs": "a seed",
+          "how": "Spit at farmland."
+        },
+        {
           "id": "trick_shot",
           "name": "Trick Shot",
           "text": "a seed ricochets off one block",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a seed you spit bounces off the first block it hits, once."
         },

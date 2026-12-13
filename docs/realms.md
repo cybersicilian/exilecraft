@@ -485,8 +485,10 @@ JUnit before anything touches the world.
    Built: irregular regions (8a8f658a), the Ledger's Realm page (#2318), the realms' arms on toll posts (#1914), and
    (2026-12-10, written, not compiled) the realms on the open atlas: Legends `realm/RealmMap` answers the atlas's ask
    with which realm holds each cell in view, and `realm/client/RealmMapLayer` washes each realm's land in its arms'
-   colour, inks its border a chunk wide and marks its seat with a banner named for the realm and its house. Left:
-   banners on seat halls, boundary stones on the roads, a Holdings page on the Census Board.
+   colour, inks its border a chunk wide and marks its seat with a banner named for the realm and its house. The
+   Census Board (2026-12-13, written, not compiled) stands the town's holdings up before its residents: its barony
+   and holder, each title it is sworn to, and the baronies sworn to it (Legends `realm/RealmHoldings`). Left:
+   banners on seat halls, boundary stones on the roads.
 3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) Built:
    the four peoples are data (`legends/realm/peoples/`), `/legends realm` shows who holds the land you stand on.
 4. **Trade commodities and town trade** (R3), then laws and mandates (R2). [#1422](https://github.com/cybersicilian/exilecraft/issues/1422)
@@ -507,7 +509,10 @@ JUnit before anything touches the world.
 9. **Crime and law** (R10): the law in Commons, once stealth's `Sight` and the first crime verb land. [#1427](https://github.com/cybersicilian/exilecraft/issues/1427)
    The crime verbs run beside it now: stealth [#1429](https://github.com/cybersicilian/exilecraft/issues/1429), pickpocketing [#1430](https://github.com/cybersicilian/exilecraft/issues/1430), lockpicking
    [#1431](https://github.com/cybersicilian/exilecraft/issues/1431).
-10. **The Archive** (R6). [#1428](https://github.com/cybersicilian/exilecraft/issues/1428)
+10. **The Archive** (R6). [#1428](https://github.com/cybersicilian/exilecraft/issues/1428) Built
+    (2026-12-13, not compiled): Commons' Archive room (a lectern among six shelves) in a town; the bare lectern opens
+    five volumes (houses and figures, sites, realms, heirlooms, wars) as vanilla books whose names are
+    cross-references, and a site, seat or war line is marked on the atlas from its page (Legends `realm/Archive`).
 11. **The player house** (R8): rising to barony, duchy and crown; the council, the map table and court days. [#1441](https://github.com/cybersicilian/exilecraft/issues/1441)
 12. **The simulation on SpacetimeDB** (R4, [spacetime.md](spacetime.md)), before 3 and 5, which build on it. [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)
 

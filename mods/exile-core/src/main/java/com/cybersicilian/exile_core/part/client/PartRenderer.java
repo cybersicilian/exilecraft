@@ -71,6 +71,19 @@ public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<
         pose.popPose();
     }
 
+    /**
+     * A block's moving parts, for a block whose renderer is its own (a cauldron's liquid, a vise's work): call it
+     * with the pose at the block's corner, before anything else is drawn.
+     */
+    public static void moving(BlockEntity be, List<Moving> parts, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (!(be instanceof Moves moves) || be.getLevel() == null || parts.isEmpty()) return;
+        double now = be.getLevel().getGameTime() + (double) partial;
+        pose.pushPose();
+        face(be, pose);
+        for (Moving m : parts) part(moves, m, now, pose, buffers, light);
+        pose.popPose();
+    }
+
     /** Whether the camera is within {@link #DETAIL} of the block, so the things it holds are worth drawing. */
     public static boolean near(BlockEntity be) {
         return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().closerThan(be.getBlockPos().getCenter(), DETAIL);

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "iceandfire:dreadwood_planks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "exile_core:crate",
+  "pattern": [
+    "PP",
+    "PC"
+  ],
+  "key": {
+    "P": {
+      "item": "iceandfire:dreadwood_planks"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:dreadwood_crate",
+    "count": 1
+  }
+}

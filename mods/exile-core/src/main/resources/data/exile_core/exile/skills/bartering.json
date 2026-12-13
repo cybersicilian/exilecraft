@@ -49,10 +49,26 @@
       "name": "Gold Rush",
       "nodes": [
         {
+          "id": "bite_the_coin",
+          "name": "Bite the Coin",
+          "text": "bite a gold piece to tell real gold from gilt",
+          "level": 5,
+          "needs": "a gold item",
+          "how": "Crouch and use the gold item."
+        },
+        {
+          "id": "trade_call",
+          "name": "Trade Call",
+          "text": "grunt the piglins' trade call and they hold their fire long enough to see your gold",
+          "level": 10,
+          "needs": "gold in hand",
+          "how": "Use the call key with gold in hand near piglins."
+        },
+        {
           "id": "shiny",
           "name": "Shiny",
           "text": "drop a gold nugget and piglins gather round it",
-          "level": 5,
+          "level": 15,
           "needs": "a gold nugget",
           "how": "Drop a gold nugget and piglins gather round it."
         },

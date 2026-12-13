@@ -359,9 +359,9 @@
    "act": 9,
    "side": true,
    "boss": "The Concord Engine",
-   "status": "to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's",
-   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card)",
-   "model": "The Walker, the Abbot and the Loom coupled, 12.3 blocks"
+   "status": "re-planned for the new trio (2026-12-13, #2074); not built, and the model in the mod is still the old three's",
+   "verb": "Uncouple it: spring each coupling by its own engine's verb (stall the Harrier, knot the booms, make the worm overreach)",
+   "model": "The Leviathan carrying the Foreman on its collar and the Harrier on the crane's mast, about 14 blocks"
   },
   {
    "rung": "10 Reach",
@@ -558,7 +558,7 @@
    "act": 1,
    "label": "1 Tolling Ring",
    "School opens": "evocation, lightning",
-   "Foci (Magic tab)": "Spark wand (lightning), Gale staff (evocation)",
+   "Foci (Magic tab)": "Spark wand (lightning), Gale staff (evocation); Starglass, tuned by the shard bath",
    "Tome and ink": "Common ink",
    "Summoning": "Clockwork finch",
    "Accessory": "Grounding band",
@@ -568,7 +568,7 @@
    "act": 2,
    "label": "2 Splinter Matriarch",
    "School opens": "ice, nature, holy",
-   "Foci (Magic tab)": "Frost needle (ice), Rainleaf staff",
+   "Foci (Magic tab)": "Frost needle (ice), Rainleaf staff; Shardglass, tuned by the shard bath",
    "Tome and ink": "Field tome (3 pages); uncommon ink (silver)",
    "Summoning": "Brass hound",
    "Accessory": "Focus lens",
@@ -632,7 +632,7 @@
    "Tome and ink": "Codex (9 pages)",
    "Summoning": "none",
    "Accessory": "none",
-   "Built today": "Ancient Codex; portal frames and the pocket dimension"
+   "Built today": "Ancient Codex; portal frames (paired portals; the pocket dimension is cut for Cyberspace, #2375)"
   },
   {
    "act": 9,
@@ -1552,7 +1552,7 @@
    "acts": "8",
    "role": "Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel",
    "where": "machine",
-   "status": "open: no thorium road (New Age's ore was cut); Ian's call, #2782"
+   "status": "kept (Ian's 2026-12-08 card: Nuclear Science's wet bench leaches thorium to thorianite; the Chemist's lab reduces it, #3360). Raw thorium's source to confirm on #2782"
   },
   {
    "material": "Beryllium",
@@ -1670,17 +1670,65 @@
    "material": "Gravewax (Dread Lich)",
    "act": 6,
    "acts": "6",
-   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`)",
+   "role": "Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a struck foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`): head and binding, tier 4, trait `exile_tinkers:hush`, item `exile_frontier:gravewax`; its part sprites wait on the part-sprite generator",
    "where": "gear",
-   "status": "designed (#2536)"
+   "status": "built (#3201, #3455, not compiled)"
+  },
+  {
+   "material": "Gloamroot (the Mother)",
+   "act": 5,
+   "acts": "5",
+   "role": "Taproot: a foe it strikes is held to the ground for 2 seconds (it cannot jump, fly, climb or be knocked away; it can still walk and strike). Not Ironwood's Deciduous, the Heavy prefab's Immovable (which holds you) or Gravewax's Hush; nothing else pins a foe. The Mother's drop (`docs/bosses/31-mother.md`): head, handle and binding, tier 3, trait `exile_tinkers:taproot`",
+   "where": "gear",
+   "status": "built (#3161, not compiled)"
   },
   {
    "material": "Dreadvelvet (Dread Queen)",
    "act": 6,
    "acts": "6",
-   "role": "Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`)",
+   "role": "Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`): binding, maille and plating, tier 4, trait `exile_tinkers:heraldry`",
    "where": "gear",
-   "status": "designed (#2537)"
+   "status": "built (#3113, #3455, not compiled)"
+  },
+  {
+   "material": "Warden carapace",
+   "act": 6,
+   "acts": "6",
+   "role": "Listening: sneak still for a second and every mob within 16 blocks that is hunting you glows through walls for 3 seconds. Not sculk bone's Echolocation (shows what moves) or a spyglass; nothing else tells you what has heard you. The Warden's drop (`docs/bosses/09-warden.md`): binding, maille and plating, tier 4, trait `exile_tinkers:listening`",
+   "where": "gear",
+   "status": "built (#3455, not compiled); default, Ian may overrule"
+  },
+  {
+   "material": "Tithebone",
+   "act": 7,
+   "acts": "7",
+   "role": "Denying: what strikes the wearer cannot heal for 3 seconds. The worn half of Gravewax's Hush (which is the weapon's), so armour only: maille and plating, no binding. The Wither's drop (`docs/bosses/10-wither.md`), tier 4, trait `exile_tinkers:denying`",
+   "where": "gear",
+   "status": "built (#3455, not compiled); default, Ian may overrule"
+  },
+  {
+   "material": "Drawsteel",
+   "act": 7,
+   "acts": "7",
+   "role": "Disjoint: a blow on a foe's breakable part (a limb, a plate, a coupling, a crown petal) counts half again toward breaking it; the body takes no more. The Hundredcar's drop, its lesson as a trait (`docs/bosses/30-hundredcar.md`). Not knightmetal's Valiant (armoured targets), Moonhorn's Unmoored (anything airborne), Feathergold's Weighing (the side struck) or adamant's Hardbite (blocks). A head material: never melted, forged at a seething blaze on the steel anvil",
+   "where": "gear",
+   "status": "ok (#3078)"
+  },
+  {
+   "material": "Dragon membrane",
+   "act": 8,
+   "acts": "8",
+   "role": "Wingbeat: while gliding, jump once to beat up 6 blocks and 2 forward; regained on landing. The Gimbal's wings only glide and a rocket spends itself; this climbs for nothing. The Ender Dragon's drop (`docs/bosses/11-ender-dragon.md`): maille only (the lining of a worn piece), tier 4, trait `exile_tinkers:wingbeat`; two also strap the Seal Harness",
+   "where": "gear",
+   "status": "built (#3455, not compiled)"
+  },
+  {
+   "material": "Chiavellite",
+   "act": 9,
+   "acts": "9",
+   "role": "Passkey: the key that fits every lock. The tool used on an iron door or trapdoor swings it, and on a Cast Lock or hangar lock opens it with no key spent (25 durability a lock). The Iron Harrier's drop (`docs/bosses/15-iron-harrier.md`), the order's key metal; two ingots press hot into a hangar key. Never melted: no smeltery fluid, forged at a seething blaze. Not cinderite's Slagcutter (cuts the stone round a lock) or Unbinding (cuts tethers)",
+   "where": "gear",
+   "status": "ok (#3002)"
   },
   {
    "material": "Moonhorn",
@@ -3478,11 +3526,6 @@
      "to": "bits_n_bobs:kinetic_extras",
      "via": "power",
      "what": "rotation it carries on (its recipes carry feature conditions the checker cannot read)"
-    },
-    {
-     "to": "exile_frontier:reach_gates",
-     "via": "gate",
-     "what": "the Great Flywheel's kinetic gate (the Gearward)"
     },
     {
      "to": "manifold:engine",
@@ -14094,6 +14137,11 @@
      "what": "any Tinkers tool as its tool upgrade, materials and modifiers kept (exile_core:turtle_tools)"
     },
     {
+     "to": "terramity:side_bosses",
+     "via": "material",
+     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic) and a focus crystal of the Guardian's Eye (Unstable, blood)"
+    },
+    {
      "to": "exile_tinkers:bridge",
      "via": "hook",
      "what": "Tinkers tools"
@@ -14449,7 +14497,7 @@
     {
      "from": "terramity:places",
      "via": "place",
-     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone, lamps and one-way stones only from its structures until #668 gives them recipes",
+     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone from the Moondrill Cannon; the lamps, the chthonic crystal block and the one-way stones from its structures or the stump (#3264)",
      "known": true,
      "optional": false
     }
@@ -19571,11 +19619,6 @@
    ],
    "feeds": [
     {
-     "to": "exile_frontier:reach_gates",
-     "via": "gate",
-     "what": "the Mega Foundry's foundry gate (the Kiln)"
-    },
-    {
      "to": "exile_tinkers:molten",
      "via": "gate",
      "what": "melted and cast in the smeltery at Tinkers' temperatures and units (90, 10 and 810 mB)"
@@ -19673,7 +19716,12 @@
     {
      "to": "terramity:blocks",
      "via": "place",
-     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone, lamps and one-way stones only from its structures until #668 gives them recipes"
+     "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone from the Moondrill Cannon; the lamps, the chthonic crystal block and the one-way stones from its structures or the stump (#3264)"
+    },
+    {
+     "to": "terramity:side_bosses",
+     "via": "place",
+     "what": "the Court of Gnomes and the Trial Spire"
     }
    ]
   },
@@ -24431,6 +24479,34 @@
      "what": "a storage bus reads a drawer wall into the network"
     }
    ]
+  },
+  {
+   "id": "terramity:side_bosses",
+   "family": "decor",
+   "mod": "terramity",
+   "modName": "Terramity (our trimmed port)",
+   "name": "Gob at the Court of Gnomes and the Trial Guardian in the Trial Spire",
+   "pillar": "fight",
+   "act": 3,
+   "role": "Two optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Each drops coins and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "terramity:places",
+     "via": "place",
+     "what": "the Court of Gnomes and the Trial Spire",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "tconstruct:tools",
+     "via": "material",
+     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic) and a focus crystal of the Guardian's Eye (Unstable, blood)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "yungsextras:wells",
@@ -29252,6 +29328,11 @@
      "what": "an Enderic Laser's charge on the laser port to light it"
     },
     {
+     "to": "exile_frontier:reach_gates",
+     "via": "power",
+     "what": "an Enderic Laser's beam on the stabilizer's port: a minute of one laser a crossing"
+    },
+    {
      "to": "minetorio:capsules",
      "via": "material",
      "what": "plastic in the destroyer"
@@ -29418,11 +29499,6 @@
      "to": "exile_core:daylight_breeder",
      "via": "material",
      "what": "lithium, from the advanced battery's road"
-    },
-    {
-     "to": "exile_frontier:reach_gates",
-     "via": "gate",
-     "what": "the Discharge Tower's FE gate (the Stormwire)"
     },
     {
      "to": "manifold:grid_interface",
@@ -30676,11 +30752,6 @@
    ],
    "feeds": [
     {
-     "to": "exile_frontier:reach_gates",
-     "via": "power",
-     "what": "star power runs the four mega multiblocks"
-    },
-    {
      "to": "exile_frontier:dark_realm",
      "via": "gate",
      "what": "the Stellar Cannon fires the keys"
@@ -31217,37 +31288,16 @@
    "family": "exile",
    "mod": "exile_frontier",
    "modName": "Exile Frontier",
-   "name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array",
+   "name": "The Reach doors: a rift held open by the Rift Stabilizer",
    "pillar": "power",
    "act": 10,
-   "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Stellar Cannon is charged by its own four chargers, not by the gates (#1962).",
-   "gap": "#2286: designed, not built; frozen until the Reaches are redrafted",
+   "role": "Each Reach is entered through a rift that a formed Rift Stabilizer holds open on a laser's beam (exile_frontier:rift_stabilizer, #2378); the Reach's own rule (rotation only, free heat, current from the sky, power as light) is what proves its tech line. The four mega-multiblock gates were dropped in the redraft (#2286; #461 to #463 closed unbuilt). The Stellar Cannon is charged by its own four chargers (#1962).",
+   "gap": "#3450: landed, never compiled or seen in play",
    "takes": [
     {
-     "from": "celestech:stellar",
+     "from": "oritech:machines",
      "via": "power",
-     "what": "star power runs the four mega multiblocks",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:kinetics",
-     "via": "gate",
-     "what": "the Great Flywheel's kinetic gate (the Gearward)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "tconstruct:smeltery",
-     "via": "gate",
-     "what": "the Mega Foundry's foundry gate (the Kiln)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:power",
-     "via": "gate",
-     "what": "the Discharge Tower's FE gate (the Stormwire)",
+     "what": "an Enderic Laser's beam on the stabilizer's port: a minute of one laser a crossing",
      "known": true,
      "optional": false
     }
@@ -31256,7 +31306,7 @@
     {
      "to": "exile_frontier:reaches",
      "via": "gate",
-     "what": "each Reach opens on its tech gate"
+     "what": "each Reach opens on a stabilized rift"
     }
    ]
   },
@@ -31265,16 +31315,16 @@
    "family": "exile",
    "mod": "exile_frontier",
    "modName": "Exile Frontier",
-   "name": "The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism",
+   "name": "The four Reaches: the Stillwork, the Glassmelt, the Strikefields and the Long Noon",
    "pillar": "explore",
    "act": 10,
-   "role": "Four Nether-sized dimensions played in any order, each with its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a boss that drops a key.",
-   "gap": "#434: the dimensions are not built yet; their gates are #461-#464",
+   "role": "Four flat, bounded dimensions played in any order, each with one rule for how a base works, its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a keeper that drops a key (acts/act-10-reaches.md).",
+   "gap": "#3450: landed, never compiled or seen in play",
    "takes": [
     {
      "from": "exile_frontier:reach_gates",
      "via": "gate",
-     "what": "each Reach opens on its tech gate",
+     "what": "each Reach opens on a stabilized rift",
      "known": true,
      "optional": false
     },
@@ -31663,7 +31713,7 @@
     "also": null
    },
    "5": {
-    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, and sea serpent scale plating breathes and swims in the deep. Netherite is an upgrade, never a tier.",
+    "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, sea serpent scale plating breathes and swims in the deep, and the Mother's gloamroot pins what it strikes to the ground (Taproot). Netherite is an upgrade, never a tier.",
     "materials": [
      "cobalt",
      "manyullyn",
@@ -31677,7 +31727,8 @@
      "nethersteel",
      "dragon bone",
      "dragon scale",
-     "sea serpent scale"
+     "sea serpent scale",
+     "gloamroot"
     ],
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
@@ -31763,11 +31814,12 @@
     ]
    },
    "9": {
-    "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms.",
+    "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth, the Foreman's blued booms, and the Harrier's chiavellite, the key that fits every lock (Passkey).",
     "materials": [
      "engine bronze",
      "gunmetal",
-     "drill carbide"
+     "drill carbide",
+     "chiavellite"
     ],
     "gate": "the Second Starfall; Smithing 65",
     "status": "designed",
@@ -31957,7 +32009,7 @@
     ]
    },
    "8": {
-    "verb": "Fold space: the ender school opens, portal frames with electrum carrying Resonance open Iron's pocket dimension, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere.",
+    "verb": "Fold space: the ender school opens, portal frames with electrum carrying Resonance pair into portals, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere.",
     "materials": [
      "electrum"
     ],
@@ -32556,7 +32608,7 @@
     "materials": [
      "pyrrhium"
     ],
-    "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Glassmelt",
+    "gate": "A stabilized rift to the Glassmelt (exile_frontier:rift_stabilizer); Pyrrhium is mined there",
     "status": "built",
     "issue": null,
     "also": null
@@ -33387,32 +33439,32 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 529,
-   "links": 1815,
+   "subsystems": 530,
+   "links": 1814,
    "mods": 265
   },
   "ledger": {
-   "rows": 26520,
+   "rows": 26814,
    "byChange": {
-    "keep": 13433,
-    "loot": 532,
-    "cut": 5579,
-    "hide": 2644,
-    "merge": 1233,
+    "keep": 13692,
+    "loot": 534,
+    "cut": 5587,
+    "hide": 2648,
+    "merge": 1235,
     "retag": 52,
-    "recipe": 1737,
+    "recipe": 1757,
     "config": 100,
-    "gate": 926,
+    "gate": 924,
     "hook": 97,
-    "worldgen": 187
+    "worldgen": 188
    },
    "byActChange": {
     "1": {
-     "keep": 2719,
-     "merge": 235,
+     "keep": 2774,
+     "merge": 236,
      "recipe": 440,
      "hook": 9,
-     "hide": 461,
+     "hide": 459,
      "loot": 55,
      "worldgen": 33,
      "retag": 14,
@@ -33423,7 +33475,7 @@
     "2": {
      "loot": 70,
      "merge": 108,
-     "keep": 1354,
+     "keep": 1386,
      "hook": 7,
      "worldgen": 25,
      "recipe": 127,
@@ -33436,8 +33488,8 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1105,
-     "recipe": 211,
+     "keep": 1143,
+     "recipe": 214,
      "worldgen": 17,
      "cut": 5,
      "hide": 105,
@@ -33447,11 +33499,11 @@
      "retag": 1
     },
     "5": {
-     "loot": 83,
-     "keep": 876,
+     "loot": 84,
+     "keep": 886,
      "hide": 184,
      "retag": 3,
-     "recipe": 93,
+     "recipe": 92,
      "config": 14,
      "merge": 52,
      "gate": 78,
@@ -33460,12 +33512,12 @@
      "hook": 9
     },
     "8": {
-     "loot": 26,
-     "keep": 709,
-     "recipe": 55,
+     "loot": 25,
+     "keep": 719,
+     "recipe": 56,
      "gate": 162,
      "hide": 158,
-     "worldgen": 24,
+     "worldgen": 25,
      "hook": 8,
      "config": 6,
      "merge": 87,
@@ -33473,28 +33525,28 @@
      "retag": 2
     },
     "cut": {
-     "cut": 5516
+     "cut": 5524
     },
     "0": {
-     "hide": 1160,
-     "keep": 4023,
-     "merge": 476,
+     "hide": 1162,
+     "keep": 4054,
+     "merge": 477,
      "loot": 53,
      "config": 31,
      "retag": 14,
      "hook": 3,
-     "recipe": 419,
+     "recipe": 420,
      "cut": 19,
      "gate": 8,
      "worldgen": 28
     },
     "3": {
-     "keep": 1311,
+     "keep": 1323,
      "merge": 72,
-     "recipe": 179,
+     "recipe": 183,
      "gate": 116,
      "hide": 249,
-     "loot": 39,
+     "loot": 40,
      "worldgen": 22,
      "hook": 15,
      "cut": 3,
@@ -33502,10 +33554,10 @@
      "retag": 10
     },
     "6": {
-     "keep": 429,
+     "keep": 455,
      "retag": 1,
      "loot": 31,
-     "recipe": 45,
+     "recipe": 46,
      "gate": 26,
      "worldgen": 7,
      "cut": 1,
@@ -33515,13 +33567,13 @@
      "config": 1
     },
     "7": {
-     "keep": 495,
+     "keep": 505,
      "loot": 35,
-     "hide": 136,
-     "recipe": 97,
+     "hide": 137,
+     "recipe": 101,
      "worldgen": 5,
      "hook": 4,
-     "gate": 47,
+     "gate": 45,
      "config": 1,
      "cut": 5,
      "merge": 76,
@@ -33529,9 +33581,9 @@
     },
     "9": {
      "hook": 14,
-     "keep": 282,
-     "recipe": 50,
-     "hide": 78,
+     "keep": 308,
+     "recipe": 52,
+     "hide": 79,
      "gate": 167,
      "config": 3,
      "retag": 1,
@@ -33539,12 +33591,13 @@
      "cut": 5
     },
     "10": {
-     "keep": 130,
+     "keep": 139,
      "hook": 18,
+     "recipe": 26,
+     "hide": 21,
+     "loot": 1,
      "gate": 59,
-     "recipe": 21,
      "config": 2,
-     "hide": 19,
      "merge": 1
     }
    },
@@ -33580,8 +33633,8 @@
      "4": 28,
      "7": 24,
      "6": 6,
-     "2": 3,
-     "1": 3
+     "2": 2,
+     "1": 4
     },
     "automata": {
      "3": 3,
@@ -33595,17 +33648,17 @@
      "8": 4
     },
     "bosses": {
-     "5": 123,
-     "0": 122,
-     "3": 121,
+     "5": 127,
+     "0": 124,
+     "3": 122,
      "1": 121,
-     "6": 14,
+     "6": 32,
      "4": 55,
-     "8": 37,
+     "8": 50,
      "2": 88,
-     "7": 25,
-     "9": 21,
-     "10": 35
+     "7": 35,
+     "9": 48,
+     "10": 52
     },
     "botania": {
      "3": 83,
@@ -33634,7 +33687,7 @@
      "4": 7
     },
     "create-core": {
-     "0": 163,
+     "0": 164,
      "1": 322,
      "4": 108,
      "2": 105,
@@ -33642,7 +33695,7 @@
      "3": 8,
      "7": 15,
      "8": 25,
-     "9": 1,
+     "9": 2,
      "6": 6
     },
     "create-power": {
@@ -33656,7 +33709,7 @@
      "7": 17
     },
     "decor": {
-     "0": 1118,
+     "0": 1117,
      "1": 990,
      "2": 35,
      "4": 258,
@@ -33709,16 +33762,17 @@
      "2": 2
     },
     "fauna": {
-     "0": 298,
-     "1": 151,
+     "0": 301,
+     "1": 153,
      "4": 15,
-     "5": 43,
-     "3": 154,
+     "5": 45,
+     "3": 155,
      "8": 13,
-     "2": 76,
-     "6": 5,
-     "9": 1,
-     "10": 3
+     "2": 77,
+     "6": 8,
+     "9": 2,
+     "10": 3,
+     "7": 2
     },
     "fishing": {
      "0": 195,
@@ -33754,14 +33808,14 @@
      "5": 6
     },
     "gear": {
-     "1": 322,
-     "0": 334,
-     "4": 142,
+     "1": 326,
+     "0": 339,
+     "4": 167,
      "8": 99,
-     "6": 54,
-     "5": 105,
-     "2": 107,
-     "3": 117,
+     "6": 58,
+     "5": 109,
+     "2": 106,
+     "3": 118,
      "10": 22,
      "7": 50,
      "9": 47
@@ -33806,7 +33860,7 @@
      "8": 9
     },
     "late-tech": {
-     "7": 151,
+     "7": 153,
      "8": 246,
      "9": 206,
      "0": 1,
@@ -33816,7 +33870,7 @@
     },
     "letsdo": {
      "0": 1502,
-     "1": 406,
+     "1": 405,
      "4": 10,
      "3": 70,
      "2": 131,
@@ -33829,39 +33883,39 @@
     },
     "magic": {
      "1": 96,
-     "2": 34,
-     "8": 10,
+     "2": 35,
      "5": 49,
      "0": 25,
      "6": 7,
-     "3": 12,
+     "8": 8,
+     "3": 14,
      "7": 3,
      "4": 19,
      "9": 1
     },
     "materials": {
-     "0": 54,
-     "3": 44,
+     "0": 57,
+     "3": 56,
      "9": 55,
      "7": 65,
      "8": 42,
-     "1": 135,
-     "5": 53,
-     "2": 54,
-     "4": 41,
+     "1": 183,
+     "5": 52,
+     "2": 86,
+     "4": 51,
      "6": 7,
      "10": 5
     },
     "nature": {
-     "0": 614,
-     "4": 66,
+     "0": 636,
+     "4": 72,
      "1": 169,
      "8": 225,
      "2": 84,
      "3": 56,
      "7": 242,
-     "5": 23,
-     "6": 10,
+     "5": 24,
+     "6": 11,
      "10": 21,
      "9": 51
     },
@@ -33910,7 +33964,7 @@
      "2": 1
     },
     "the-sift": {
-     "6": 57,
+     "6": 58,
      "0": 5,
      "8": 1
     },
@@ -33920,7 +33974,7 @@
      "1": 9,
      "5": 74,
      "6": 58,
-     "7": 46
+     "7": 45
     },
     "undergarden": {
      "4": 90,

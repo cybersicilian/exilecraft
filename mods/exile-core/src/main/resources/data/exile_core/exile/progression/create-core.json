@@ -14341,6 +14341,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:carbide_drill_head",
+      "act": 9,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:drawing_bench",
       "act": 1,
       "change": "keep"

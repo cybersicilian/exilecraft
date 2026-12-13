@@ -195,7 +195,7 @@
       }
     },
     "5": {
-      "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, and sea serpent scale plating breathes and swims in the deep. Netherite is an upgrade, never a tier.",
+      "verb": "Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Undergarden, fiery sets its targets alight, queen's slime regrows overslime from durability, dragon bone strikes dragons harder and dragon scale turns fire and magic aside, sea serpent scale plating breathes and swims in the deep, and the Mother's gloamroot pins what it strikes to the ground (Taproot). Netherite is an upgrade, never a tier.",
       "materials": [
         "cobalt",
         "manyullyn",
@@ -209,7 +209,8 @@
         "nethersteel",
         "dragon bone",
         "dragon scale",
-        "sea serpent scale"
+        "sea serpent scale",
+        "gloamroot"
       ],
       "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
       "by": [
@@ -223,7 +224,7 @@
         "createbigcannons:artillery"
       ],
       "status": "built",
-      "notes": "Gear cap (#2482, a target since Ian's 2026-12-12 note \"You can stay over the material limit\"): cobalt, hepatizon and skyroot climb, eight sidegrades (over the target). Moved to their own pillars, each on a role of its own: cinderite's Slagcutter (Make 5) and zanite's Cling (Move 5). Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404). Queen's slime and cinderslime are C3's overslime variants; dragon bone, dragon scale and sea serpent scale are #2496. Nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543.",
+      "notes": "Gear cap (#2482, a target since Ian's 2026-12-12 note \"You can stay over the material limit\"): cobalt, hepatizon and skyroot climb, nine sidegrades (over the target), gloamroot the Mother's (#3161). Moved to their own pillars, each on a role of its own: cinderite's Slagcutter (Make 5) and zanite's Cling (Move 5). Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404). Queen's slime and cinderslime are C3's overslime variants; dragon bone, dragon scale and sea serpent scale are #2496. Nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543.",
       "also": [
         {
           "verb": "Keep the proof: pyrium, found only in the Echo of Tyros's citadel vault and his drops, is cast into his statue and the disc \"Flame Still Burns\". It makes no gear.",
@@ -251,7 +252,8 @@
           "fiery",
           "dragon bone",
           "dragon scale",
-          "sea serpent scale"
+          "sea serpent scale",
+          "gloamroot"
         ],
         "parts": {
           "netherite": "upgrade: the Tinkers netherite modifier, never a head or armour (C7)",
@@ -338,12 +340,33 @@
           "head": "starsteel"
         },
         "sidegrades": [
-          "adamant"
+          "adamant",
+          "tithebone",
+          "drawsteel"
         ],
         "parts": {
           "diamond": "ingredient: adamant's"
         }
-      }
+      },
+      "also": [
+        {
+          "verb": "Take the boss's lesson into the forge: Tithebone maille and plating deny a heal to whatever strikes you for three seconds (Denying), and a Drawsteel head counts half again toward breaking a limb, a plate or a coupling (Disjoint).",
+          "materials": [
+            "tithebone",
+            "drawsteel"
+          ],
+          "gate": "the Wither's ribs (Tithebone); the Hundredcar's couplings, forged at a seething blaze on the steel anvil (Drawsteel)",
+          "by": [
+            "exile_tinkers:modifiers",
+            "exile_frontier:bosses",
+            "tconstruct:tools",
+            "tconstruct:armor"
+          ],
+          "status": "built",
+          "issue": "#3455",
+          "notes": "Written, not compiled (#3455, #3078). Tithebone is the worn half of Gravewax's Hush, so it makes no head or binding; Drawsteel is a head only."
+        }
+      ]
     },
     "8": {
       "verb": "Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights.",
@@ -384,11 +407,12 @@
       }
     },
     "9": {
-      "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms.",
+      "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth, the Foreman's blued booms, and the Harrier's chiavellite, the key that fits every lock (Passkey).",
       "materials": [
         "engine bronze",
         "gunmetal",
-        "drill carbide"
+        "drill carbide",
+        "chiavellite"
       ],
       "gate": "the Second Starfall; Smithing 65",
       "by": [
@@ -414,7 +438,8 @@
           "head": "drill carbide"
         },
         "sidegrades": [
-          "Moonhorn"
+          "Moonhorn",
+          "chiavellite"
         ],
         "parts": {
           "engine bronze": "folded: into tungsten (C8)",

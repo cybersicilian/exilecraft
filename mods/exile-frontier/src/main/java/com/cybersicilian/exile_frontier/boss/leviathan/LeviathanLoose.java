@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -26,9 +27,11 @@ import org.jetbrains.annotations.Nullable;
  *   every seam open. 35% on either ring.</li>
  *   <li><b>Surface Strike</b>: a ring of cracks round a player (24); the head erupts and snaps along a 6-block lane.
  *   30%, then 30% on the lane.</li>
- *   <li><b>Chain Whip</b>: the chain lifts in a straight 24-block lane (25), never across a breach ring. 25%.</li>
- *   <li><b>Coil</b>: it rings a cluster of players (radius 7; 6 alone, 9 at eight) and closes (40). 40%, knocked down.
- *   Shut tight: nothing opens.</li>
+ *   <li><b>Chain Whip</b>: the chain lifts in a straight 24-block lane (25), never across a breach ring. 25%. At
+ *   eight players a second whip follows at whoever stands farthest from the first.</li>
+ *   <li><b>Coil</b>: it rings a cluster of players (radius 7; 6 alone, 9 at eight) and closes (40): its body is the
+ *   ring, and the gap at its tail end, the only way out on foot, closes as it goes. 40%, knocked down. Shut tight:
+ *   nothing opens.</li>
  *   <li><b>Retch</b>: three volleys of four from wherever its head is up. 15% each.</li>
  *   <li>Dissonant's <b>Twin Lunge</b>: both maws rear at two different players, each down its own lane; lanes that point
  *   apart and both run to their ends stretch it between them, the middle six seams open for 40 ticks. 30% each.</li>
@@ -40,7 +43,9 @@ final class LeviathanLoose {
     static final double BREACH_SPAN = 14.0, RING = 2.5, ARC = 3.0, STRIKE_RING = 2.0, STRIKE_LANE = 6.0,
             WHIP_LONG = 24.0, WHIP_HALF = 1.0, TWIN_LANE = 12.0, SWIM = 0.35;
     static final int BREACH_TELL = 30, STRIKE_TELL = 24, WHIP_TELL = 25, TWIN_TELL = 24, MINOR = 40, UP = 40,
-            OPEN_AT = 10, TWIN_OPEN = 40, VOLLEY_GAP = 15;
+            OPEN_AT = 10, TWIN_OPEN = 40, VOLLEY_GAP = 15, WHIP_TWICE = 8, WHIP_GAP = 10;
+    /** Half the coil's gap at its tail end when the ring first closes round, in degrees. */
+    static final double GAP = 50.0;
 
     private final SapperLeviathanEntity worm;
     private boolean under;
@@ -50,6 +55,10 @@ final class LeviathanLoose {
     private final Set<UUID> struck = new HashSet<>();
     /** The breach rings standing now: no whip lane lies across one. */
     private final List<Vec3> rings = new ArrayList<>();
+    /** The coil closing now: its centre (null for none), radius and ticks into its tell. */
+    private @Nullable Vec3 coilAt;
+    private double coilRadius;
+    private int coilTick;
 
     LeviathanLoose(SapperLeviathanEntity worm) {
         this.worm = worm;
@@ -87,6 +96,7 @@ final class LeviathanLoose {
         if (leap != null) Leap.release(worm);
         worm.setNoGravity(true);
         leap = null;
+        coilAt = null;
         rings.clear();
         minor = Math.max(minor, 40);
     }
@@ -101,6 +111,8 @@ final class LeviathanLoose {
         if (worm.windingUp() || leap != null || worm.openSeams() != 0) return;
         if (!under && upFor > 0 && --upFor == 0) dive(level);
         LivingEntity target = worm.getTarget();
+        Player high = worm.pillared();
+        if (high != null) target = high; // a pillar is just a taller target
         if (target == null || !target.isAlive()) return;
         if (under) swim(level, target.position());
         if (--minor > 0) return;
@@ -135,6 +147,7 @@ final class LeviathanLoose {
 
     /** Server, every tick: the breach's arc, its seams open at the apex, and who its rings catch. */
     void tickHazards(ServerLevel level) {
+        tickCoil(level);
         Leap l = leap;
         if (l == null) return;
         l.carry(worm, ++leapTick);
@@ -154,6 +167,7 @@ final class LeviathanLoose {
         }
         level.sendParticles(LeviathanRig.fx(LeviathanRig.P_SPOIL), at.x, at.y + 0.5, at.z, 40, 1.5, 0.5, 1.5, 0.3);
         BossImpact.shake(level, at, 24.0, 0.5F, 12);
+        worm.churn(at, RING); // a breach craters the spoil where it comes up and where it goes in
     }
 
     // ---- the Breach ----
@@ -195,6 +209,7 @@ final class LeviathanLoose {
         worm.place(new Vec3(at.x, worm.getY(), at.z));
         worm.windUp(STRIKE_TELL, new GroundMark(at, STRIKE_RING, LeviathanRig.TELL), () -> {
             surfaceHere(level);
+            worm.churn(at, STRIKE_RING);
             for (Player p : worm.players()) {
                 if (LeviathanChain.distance(p.position(), at) <= STRIKE_RING + 0.3) worm.strike(p, Blow.SURFACE, SURFACE, 1.0, at);
             }
@@ -217,23 +232,44 @@ final class LeviathanLoose {
     private boolean whip(ServerLevel level, LivingEntity target) {
         if (!worm.director().admit(target.getUUID(), now(), WHIP_TELL)) return false;
         if (under) surfaceHere(level);
+        if (!whipAt(level, target, 0)) return false;
+        if (worm.crowd() >= WHIP_TWICE) { // eight players: a second whip, at whoever stands farthest from the first
+            Player other = null;
+            for (Player p : worm.players()) {
+                if (p != target && (other == null || p.distanceToSqr(target) > other.distanceToSqr(target))) other = p;
+            }
+            if (other != null) whipAt(level, other, WHIP_GAP);
+        }
+        return true;
+    }
+
+    /** One whip lane at {@code target}, its tell starting {@code delay} ticks on. False where it would cross a ring. */
+    private boolean whipAt(ServerLevel level, LivingEntity target, int delay) {
         Vec3 from = worm.position().subtract(worm.forward().scale(4.0));
         Vec3 way = LeviathanChain.flat(target.position().subtract(from));
         Vec3 fwd = way.lengthSqr() < 1.0E-4 ? worm.forward() : way.normalize();
-        for (Vec3 ring : rings) {
-            if (SapperLeviathanEntity.inStrip(ring, from, fwd, WHIP_LONG, WHIP_HALF + RING)) return false; // never across a ring
-        }
+        if (crossesRing(from, fwd)) return false; // never across a ring
         Vec3 to = from.add(fwd.scale(WHIP_LONG));
         level.sendParticles(LeviathanRig.fx(LeviathanRig.P_CHAIN), from.x, from.y + 0.5, from.z, 20, 0.5, 0.3, 0.5, 0.2);
         LeviathanRig.sound(level, from, LeviathanRig.S_CHAIN_DRAG, 4.0F, 1.2F);
-        worm.windUp(WHIP_TELL, SapperLeviathanEntity.lane(from, to, WHIP_HALF), () -> {
+        Runnable lash = () -> worm.windUp(WHIP_TELL, SapperLeviathanEntity.lane(from, to, WHIP_HALF), () -> {
             for (Player p : worm.players()) {
                 if (SapperLeviathanEntity.inStrip(p.position(), from, fwd, WHIP_LONG, WHIP_HALF)) worm.strike(p, Blow.WHIP, WHIP, 0.5, from);
             }
             Vec3 mid = from.add(to).scale(0.5);
             level.sendParticles(LeviathanRig.fx(LeviathanRig.P_CHAIN), mid.x, mid.y + 0.3, mid.z, 50, WHIP_LONG / 3.0, 0.2, 0.6, 0.3);
         });
+        if (delay <= 0) lash.run();
+        else worm.windUp(delay, null, lash);
         return true;
+    }
+
+    /** Whether a whip lane from {@code from} along {@code fwd} would lie across a breach ring standing now. */
+    boolean crossesRing(Vec3 from, Vec3 fwd) {
+        for (Vec3 ring : rings) {
+            if (SapperLeviathanEntity.inStrip(ring, from, fwd, WHIP_LONG, WHIP_HALF + RING)) return true;
+        }
+        return false;
     }
 
     // ---- the Coil ----
@@ -256,13 +292,62 @@ final class LeviathanLoose {
         worm.face(c);
         worm.act(Act.COIL);
         LeviathanRig.sound(level, c, LeviathanRig.S_SWEEP, 4.0F, 0.6F);
+        coilAt = c;
+        coilRadius = radius;
+        coilTick = 0;
         worm.windUp(LeviathanRig.COIL_TELL, new GroundMark(c, radius, LeviathanRig.TELL), () -> {
+            coilAt = null;
             for (Player p : worm.players()) {
                 if (LeviathanChain.distance(p.position(), c) < radius - 0.5) worm.strike(p, Blow.COIL, COIL, 0.6, null);
             }
             BossImpact.shake(level, c, 20.0, 0.5F, 12);
         });
         return true;
+    }
+
+    /**
+     * Half the coil's open gap, in degrees, {@code tick} ticks into its tell: {@link #GAP} at the start, closing evenly
+     * to nothing as the ring runs round. The gap lies at its tail end, opposite where its head came up.
+     */
+    static double gapHalf(int tick) {
+        return GAP * Math.max(0.0, 1.0 - tick / (double) LeviathanRig.COIL_TELL);
+    }
+
+    /** Whether the bearing {@code degrees} from the coil's centre (0 where its head came up) lies in the gap now. */
+    static boolean inGap(double degrees, int tick) {
+        return Math.abs(Mth.wrapDegrees(degrees - 180.0)) <= gapHalf(tick);
+    }
+
+    /**
+     * Server, every tick of a coil's tell: its body is the ring, so nobody walks through it. Whoever presses on the
+     * ring anywhere but the closing gap at its tail end is turned back inward, unhurt; grit off its plates draws the
+     * ring so the gap reads as the stretch where nothing grinds.
+     */
+    private void tickCoil(ServerLevel level) {
+        Vec3 c = coilAt;
+        if (c == null) return;
+        if (!worm.windingUp()) { // cut short (a phase beat, a reset)
+            coilAt = null;
+            return;
+        }
+        int t = coilTick++;
+        if (t % 4 == 0) {
+            for (int a = 0; a < 360; a += 12) {
+                if (inGap(a, t)) continue;
+                double r = a * Mth.DEG_TO_RAD;
+                level.sendParticles(LeviathanRig.fx(LeviathanRig.P_GRIT), c.x + Math.cos(r) * coilRadius, c.y + 0.6,
+                        c.z + Math.sin(r) * coilRadius, 1, 0.2, 0.3, 0.2, 0.0);
+            }
+        }
+        for (Player p : worm.players()) {
+            Vec3 d = LeviathanChain.flat(p.position().subtract(c));
+            double far = d.length();
+            if (far < coilRadius - 1.5 || far > coilRadius + 0.5 || Math.abs(p.getY() - c.y) > 3.0) continue;
+            if (inGap(Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG, t)) continue;
+            Vec3 in = d.normalize().scale(-0.35);
+            p.setDeltaMovement(in.x, p.getDeltaMovement().y, in.z);
+            p.hurtMarked = true;
+        }
     }
 
     // ---- the Retch ----

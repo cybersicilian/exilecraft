@@ -27,7 +27,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -42,11 +41,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p><b>Rigged</b> (in place of the trapped chest): a tripwire hook sneak-used on it rigs it, and opening it then sends
  * a short signal. One chest, one more verb, no second block.
  */
-public class PackChestBlock extends StorageBoxBlock {
+public class PackChestBlock extends GradedBoxBlock {
     public static final MapCodec<PackChestBlock> CODEC = simpleCodec(PackChestBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    /** Its grade, a ForgeQuality ordinal, for the model's fittings. */
-    public static final IntegerProperty GRADE = IntegerProperty.create("grade", 0, 4);
     /** A rigged chest's signal, while it was just opened. */
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 14, 15);
@@ -55,7 +52,7 @@ public class PackChestBlock extends StorageBoxBlock {
     private static final int PULSE = 15;
 
     public PackChestBlock(Properties props) {
-        super(2, PLAIN_SLOTS, false, props);
+        super(2, PLAIN_SLOTS, props);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
                 .setValue(GRADE, StorageGrade.DEFAULT.ordinal()).setValue(POWERED, false));
     }
@@ -64,12 +61,14 @@ public class PackChestBlock extends StorageBoxBlock {
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, GRADE, POWERED); }
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        super.createBlockStateDefinition(b);
+        b.add(FACING, POWERED);
+    }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite())
-                .setValue(GRADE, StorageGrade.of(ctx.getItemInHand()).ordinal());
+        return super.getStateForPlacement(ctx).setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
     @Override

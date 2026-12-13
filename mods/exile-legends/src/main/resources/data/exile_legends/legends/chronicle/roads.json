@@ -16,5 +16,13 @@
   "pilgrims_left": "pilgrims set out from {town} for {place}.",
   "pilgrims_arrived": "pilgrims from {from} reached {place}.",
   "pilgrims_guided": "{who} guided pilgrims from {from} to {place}.",
-  "pilgrims_slain": "{who} fell on pilgrims from {from} bound for {to}."
+  "pilgrims_slain": "{who} fell on pilgrims from {from} bound for {to}.",
+  "envoy_left": "an envoy of {from} set out with a gift for {to}.",
+  "envoy_arrived": "the envoy of {from} came to the court of {to} with its gift.",
+  "envoy_escorted": "{who} walked the envoy of {from} safe to the court of {to}.",
+  "envoy_carried": "{who} carried the gift of {from} into the court of {to}.",
+  "envoy_robbed": "{who} killed the envoy of {from} on the road to {to}, and the gift never came.",
+  "envoy_held_up": "{who} held up the envoy of {from} on the road to {to} and took the gift.",
+  "envoy_lost": "the envoy of {from} was lost on the road to {to}, and the gift with it.",
+  "envoy_failed": "the gift {from} sent to {to} was taken up on the road and never brought in."
 }

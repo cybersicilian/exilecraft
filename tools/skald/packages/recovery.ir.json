@@ -1,0 +1,1274 @@
+{
+  "$": "package",
+  "schema": "skald.ir/0",
+  "name": "exile.recovery",
+  "version": "1.0",
+  "uses": [
+    "exile.realm"
+  ],
+  "facts": [
+    {
+      "id": 0,
+      "words": [
+        "cast",
+        "site"
+      ],
+      "cmp": null,
+      "value": null
+    },
+    {
+      "id": 1,
+      "words": [
+        "same.land",
+        "site",
+        "place"
+      ],
+      "cmp": null,
+      "value": null
+    },
+    {
+      "id": 2,
+      "words": [
+        "cast",
+        "home"
+      ],
+      "cmp": null,
+      "value": null
+    }
+  ],
+  "conds": [
+    {
+      "id": 0,
+      "cond": {
+        "$": "Fact",
+        "id": 0
+      },
+      "line": 18
+    },
+    {
+      "id": 1,
+      "cond": {
+        "$": "Not",
+        "c": {
+          "$": "Fact",
+          "id": 1
+        }
+      },
+      "line": 19
+    },
+    {
+      "id": 2,
+      "cond": {
+        "$": "Fact",
+        "id": 2
+      },
+      "line": 27
+    },
+    {
+      "id": 3,
+      "cond": {
+        "$": "Fact",
+        "id": 2
+      },
+      "line": 38
+    },
+    {
+      "id": 4,
+      "cond": {
+        "$": "Fact",
+        "id": 0
+      },
+      "line": 57
+    }
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "path": "lost/setup/letter",
+      "kind": "cue",
+      "args": [
+        "letter",
+        "patron",
+        "player",
+        "story.recovery.setup",
+        "patron",
+        "prize"
+      ],
+      "when": null,
+      "line": 15
+    },
+    {
+      "id": 1,
+      "path": "lost/setup/talk",
+      "kind": "goal",
+      "args": [
+        "talk",
+        "patron"
+      ],
+      "when": null,
+      "line": 16
+    },
+    {
+      "id": 2,
+      "path": "lost/complication/read",
+      "kind": "goal",
+      "args": [
+        "read",
+        "site"
+      ],
+      "when": 0,
+      "line": 18
+    },
+    {
+      "id": 3,
+      "path": "lost/complication/reach",
+      "kind": "goal",
+      "args": [
+        "reach",
+        "place"
+      ],
+      "when": 1,
+      "line": 19
+    },
+    {
+      "id": 4,
+      "path": "lost/complication/recover",
+      "kind": "goal",
+      "args": [
+        "recover",
+        "prize"
+      ],
+      "when": null,
+      "line": 20
+    },
+    {
+      "id": 5,
+      "path": "lost/return/deliver",
+      "kind": "goal",
+      "args": [
+        "deliver",
+        "patron",
+        "HEIRLOOM",
+        "prize"
+      ],
+      "when": null,
+      "line": 23
+    },
+    {
+      "id": 6,
+      "path": "lost/return/deed",
+      "kind": "deed",
+      "args": [
+        "ARTIFACT_RETURNED",
+        "prize",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 24
+    },
+    {
+      "id": 7,
+      "path": "lost/return/gain",
+      "kind": "gain",
+      "args": [
+        "patron.house"
+      ],
+      "when": null,
+      "line": 25
+    },
+    {
+      "id": 8,
+      "path": "lost/return/title",
+      "kind": "title",
+      "args": [
+        "CHAMPION",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 26
+    },
+    {
+      "id": 9,
+      "path": "lost/return/coin",
+      "kind": "coin",
+      "args": [
+        "home"
+      ],
+      "when": 2,
+      "line": 27
+    },
+    {
+      "id": 10,
+      "path": "lost/keep/recover",
+      "kind": "goal",
+      "args": [
+        "recover",
+        "prize"
+      ],
+      "when": null,
+      "line": 29
+    },
+    {
+      "id": 11,
+      "path": "lost/keep/deed",
+      "kind": "deed",
+      "args": [
+        "ARTIFACT_KEPT",
+        "prize"
+      ],
+      "when": null,
+      "line": 30
+    },
+    {
+      "id": 12,
+      "path": "lost/keep/heirloom",
+      "kind": "heirloom",
+      "args": [
+        "prize"
+      ],
+      "when": null,
+      "line": 31
+    },
+    {
+      "id": 13,
+      "path": "lost/keep/loss",
+      "kind": "loss",
+      "args": [
+        "patron.house"
+      ],
+      "when": null,
+      "line": 32
+    },
+    {
+      "id": 14,
+      "path": "lost/lay/recover",
+      "kind": "goal",
+      "args": [
+        "recover",
+        "prize"
+      ],
+      "when": null,
+      "line": 34
+    },
+    {
+      "id": 15,
+      "path": "lost/lay/reach",
+      "kind": "goal",
+      "args": [
+        "reach",
+        "rest"
+      ],
+      "when": null,
+      "line": 35
+    },
+    {
+      "id": 16,
+      "path": "lost/lay/deed",
+      "kind": "deed",
+      "args": [
+        "ARTIFACT_LAID",
+        "prize",
+        "rest"
+      ],
+      "when": null,
+      "line": 36
+    },
+    {
+      "id": 17,
+      "path": "lost/lay/gain",
+      "kind": "gain",
+      "args": [
+        "patron.house"
+      ],
+      "when": null,
+      "line": 37
+    },
+    {
+      "id": 18,
+      "path": "lost/price/talk",
+      "kind": "goal",
+      "args": [
+        "talk",
+        "patron"
+      ],
+      "when": null,
+      "line": 39
+    },
+    {
+      "id": 19,
+      "path": "lost/price/deed",
+      "kind": "deed",
+      "args": [
+        "ARTIFACT_RANSOMED",
+        "prize",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 40
+    },
+    {
+      "id": 20,
+      "path": "lost/price/coin",
+      "kind": "coin",
+      "args": [
+        "home"
+      ],
+      "when": null,
+      "line": 41
+    },
+    {
+      "id": 21,
+      "path": "taken/setup/letter",
+      "kind": "cue",
+      "args": [
+        "letter",
+        "patron",
+        "player",
+        "story.recovery.setup",
+        "patron",
+        "prize"
+      ],
+      "when": null,
+      "line": 54
+    },
+    {
+      "id": 22,
+      "path": "taken/setup/talk",
+      "kind": "goal",
+      "args": [
+        "talk",
+        "patron"
+      ],
+      "when": null,
+      "line": 55
+    },
+    {
+      "id": 23,
+      "path": "taken/complication/read",
+      "kind": "goal",
+      "args": [
+        "read",
+        "site"
+      ],
+      "when": 4,
+      "line": 57
+    },
+    {
+      "id": 24,
+      "path": "taken/complication/find",
+      "kind": "goal",
+      "args": [
+        "find",
+        "rival"
+      ],
+      "when": null,
+      "line": 58
+    },
+    {
+      "id": 25,
+      "path": "taken/steal/reach",
+      "kind": "goal",
+      "args": [
+        "reach",
+        "place"
+      ],
+      "when": null,
+      "line": 61
+    },
+    {
+      "id": 26,
+      "path": "taken/steal/take",
+      "kind": "goal",
+      "args": [
+        "take",
+        "prize"
+      ],
+      "when": null,
+      "line": 62
+    },
+    {
+      "id": 27,
+      "path": "taken/steal/deed",
+      "kind": "deed",
+      "args": [
+        "ARTIFACT_RETURNED",
+        "prize",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 63
+    },
+    {
+      "id": 28,
+      "path": "taken/steal/gain",
+      "kind": "gain",
+      "args": [
+        "patron.house"
+      ],
+      "when": null,
+      "line": 64
+    },
+    {
+      "id": 29,
+      "path": "taken/steal/title",
+      "kind": "title",
+      "args": [
+        "CHAMPION",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 65
+    },
+    {
+      "id": 30,
+      "path": "taken/steal/loss",
+      "kind": "loss",
+      "args": [
+        "rival.house"
+      ],
+      "when": null,
+      "line": 66
+    },
+    {
+      "id": 31,
+      "path": "taken/ransom/talk",
+      "kind": "goal",
+      "args": [
+        "talk",
+        "rival"
+      ],
+      "when": null,
+      "line": 68
+    },
+    {
+      "id": 32,
+      "path": "taken/ransom/deliver",
+      "kind": "goal",
+      "args": [
+        "deliver",
+        "rival",
+        "ENVOY_OFFER"
+      ],
+      "when": null,
+      "line": 69
+    },
+    {
+      "id": 33,
+      "path": "taken/ransom/deed",
+      "kind": "deed",
+      "args": [
+        "ARTIFACT_RANSOMED",
+        "prize",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 70
+    },
+    {
+      "id": 34,
+      "path": "taken/ransom/gain",
+      "kind": "gain",
+      "args": [
+        "patron.house"
+      ],
+      "when": null,
+      "line": 71
+    },
+    {
+      "id": 35,
+      "path": "taken/ransom/gain.2",
+      "kind": "gain",
+      "args": [
+        "rival.house"
+      ],
+      "when": null,
+      "line": 72
+    },
+    {
+      "id": 36,
+      "path": "taken/duel/slay",
+      "kind": "goal",
+      "args": [
+        "slay",
+        "rival"
+      ],
+      "when": null,
+      "line": 74
+    },
+    {
+      "id": 37,
+      "path": "taken/duel/deed",
+      "kind": "deed",
+      "args": [
+        "FIGURE_SLAIN",
+        "rival"
+      ],
+      "when": null,
+      "line": 75
+    },
+    {
+      "id": 38,
+      "path": "taken/duel/deed.2",
+      "kind": "deed",
+      "args": [
+        "ARTIFACT_RETURNED",
+        "prize",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 76
+    },
+    {
+      "id": 39,
+      "path": "taken/duel/gain",
+      "kind": "gain",
+      "args": [
+        "patron.house"
+      ],
+      "when": null,
+      "line": 77
+    },
+    {
+      "id": 40,
+      "path": "taken/duel/title",
+      "kind": "title",
+      "args": [
+        "CHAMPION",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 78
+    },
+    {
+      "id": 41,
+      "path": "taken/duel/loss",
+      "kind": "loss",
+      "args": [
+        "rival.house"
+      ],
+      "when": null,
+      "line": 79
+    },
+    {
+      "id": 42,
+      "path": "taken/gift/talk",
+      "kind": "goal",
+      "args": [
+        "talk",
+        "patron"
+      ],
+      "when": null,
+      "line": 81
+    },
+    {
+      "id": 43,
+      "path": "taken/gift/talk.2",
+      "kind": "goal",
+      "args": [
+        "talk",
+        "rival"
+      ],
+      "when": null,
+      "line": 82
+    },
+    {
+      "id": 44,
+      "path": "taken/gift/deed",
+      "kind": "deed",
+      "args": [
+        "PACT_OFFERED",
+        "patron.house",
+        "rival.house"
+      ],
+      "when": null,
+      "line": 83
+    },
+    {
+      "id": 45,
+      "path": "taken/gift/gain",
+      "kind": "gain",
+      "args": [
+        "patron.house"
+      ],
+      "when": null,
+      "line": 84
+    },
+    {
+      "id": 46,
+      "path": "taken/gift/gain.2",
+      "kind": "gain",
+      "args": [
+        "rival.house"
+      ],
+      "when": null,
+      "line": 85
+    },
+    {
+      "id": 47,
+      "path": "taken/gift/title",
+      "kind": "title",
+      "args": [
+        "ENVOY",
+        "patron.house"
+      ],
+      "when": null,
+      "line": 86
+    }
+  ],
+  "beats": [
+    {
+      "id": 0,
+      "path": "lost/setup",
+      "name": "setup",
+      "steps": [
+        0,
+        1
+      ],
+      "line": 14
+    },
+    {
+      "id": 1,
+      "path": "lost/complication",
+      "name": "complication",
+      "steps": [
+        2,
+        3,
+        4
+      ],
+      "line": 17
+    },
+    {
+      "id": 2,
+      "path": "taken/setup",
+      "name": "setup",
+      "steps": [
+        21,
+        22
+      ],
+      "line": 53
+    },
+    {
+      "id": 3,
+      "path": "taken/complication",
+      "name": "complication",
+      "steps": [
+        23,
+        24
+      ],
+      "line": 56
+    }
+  ],
+  "endings": [
+    {
+      "id": 0,
+      "path": "lost/return",
+      "name": "return",
+      "tenors": [],
+      "when": null,
+      "steps": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "line": 22
+    },
+    {
+      "id": 1,
+      "path": "lost/keep",
+      "name": "keep",
+      "tenors": [
+        "greed",
+        "debt",
+        "faith",
+        "duty"
+      ],
+      "when": null,
+      "steps": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "line": 28
+    },
+    {
+      "id": 2,
+      "path": "lost/lay",
+      "name": "lay",
+      "tenors": [
+        "belonging",
+        "grief",
+        "faith",
+        "duty"
+      ],
+      "when": null,
+      "steps": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "line": 33
+    },
+    {
+      "id": 3,
+      "path": "lost/price",
+      "name": "price",
+      "tenors": [
+        "debt",
+        "duty"
+      ],
+      "when": 3,
+      "steps": [
+        18,
+        19,
+        20
+      ],
+      "line": 38
+    },
+    {
+      "id": 4,
+      "path": "taken/steal",
+      "name": "steal",
+      "tenors": [
+        "greed",
+        "belonging",
+        "revenge",
+        "mercy"
+      ],
+      "when": null,
+      "steps": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "line": 60
+    },
+    {
+      "id": 5,
+      "path": "taken/ransom",
+      "name": "ransom",
+      "tenors": [
+        "greed",
+        "belonging",
+        "duty"
+      ],
+      "when": null,
+      "steps": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "line": 67
+    },
+    {
+      "id": 6,
+      "path": "taken/duel",
+      "name": "duel",
+      "tenors": [
+        "revenge",
+        "duty"
+      ],
+      "when": null,
+      "steps": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "line": 73
+    },
+    {
+      "id": 7,
+      "path": "taken/gift",
+      "name": "gift",
+      "tenors": [
+        "mercy",
+        "belonging"
+      ],
+      "when": null,
+      "steps": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "line": 80
+    }
+  ],
+  "quests": [
+    {
+      "id": 0,
+      "path": "lost",
+      "name": "lost",
+      "on": [
+        "lead",
+        "HEIRLOOM_LOST"
+      ],
+      "tones": [
+        "tender",
+        "eerie",
+        "wry",
+        "bitter",
+        "grim",
+        "hopeful",
+        "grand"
+      ],
+      "tenors": [
+        "belonging",
+        "greed",
+        "debt",
+        "duty",
+        "grief",
+        "faith"
+      ],
+      "variantOf": null,
+      "cast": [
+        {
+          "name": "patron",
+          "source": "lead.patron",
+          "optional": false
+        },
+        {
+          "name": "prize",
+          "source": "lead.prize",
+          "optional": false
+        },
+        {
+          "name": "place",
+          "source": "lead.place",
+          "optional": false
+        },
+        {
+          "name": "rest",
+          "source": "heirloom.rest",
+          "optional": false
+        },
+        {
+          "name": "home",
+          "source": "lead.home",
+          "optional": true
+        },
+        {
+          "name": "site",
+          "source": "lead.site",
+          "optional": true
+        }
+      ],
+      "beats": [
+        0,
+        1
+      ],
+      "endings": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lapseDays": 12,
+      "flow": {
+        "$": "Beat",
+        "id": 0,
+        "next": {
+          "$": "Beat",
+          "id": 1,
+          "next": {
+            "$": "Choice",
+            "left": {
+              "$": "Ending",
+              "id": 0
+            },
+            "right": {
+              "$": "Choice",
+              "left": {
+                "$": "Ending",
+                "id": 1
+              },
+              "right": {
+                "$": "Choice",
+                "left": {
+                  "$": "Ending",
+                  "id": 2
+                },
+                "right": {
+                  "$": "Ending",
+                  "id": 3
+                }
+              }
+            }
+          }
+        }
+      },
+      "line": 4
+    },
+    {
+      "id": 1,
+      "path": "taken",
+      "name": "taken",
+      "on": [
+        "lead",
+        "HEIRLOOM_TAKEN"
+      ],
+      "tones": [
+        "grim",
+        "bitter",
+        "wry",
+        "tender",
+        "grand",
+        "hopeful",
+        "eerie"
+      ],
+      "tenors": [
+        "revenge",
+        "greed",
+        "belonging",
+        "mercy",
+        "duty"
+      ],
+      "variantOf": null,
+      "cast": [
+        {
+          "name": "patron",
+          "source": "lead.patron",
+          "optional": false
+        },
+        {
+          "name": "rival",
+          "source": "lead.rival",
+          "optional": false
+        },
+        {
+          "name": "prize",
+          "source": "lead.prize",
+          "optional": false
+        },
+        {
+          "name": "place",
+          "source": "lead.place",
+          "optional": false
+        },
+        {
+          "name": "site",
+          "source": "lead.site",
+          "optional": true
+        }
+      ],
+      "beats": [
+        2,
+        3
+      ],
+      "endings": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "lapseDays": 12,
+      "flow": {
+        "$": "Beat",
+        "id": 2,
+        "next": {
+          "$": "Beat",
+          "id": 3,
+          "next": {
+            "$": "Choice",
+            "left": {
+              "$": "Ending",
+              "id": 4
+            },
+            "right": {
+              "$": "Choice",
+              "left": {
+                "$": "Ending",
+                "id": 5
+              },
+              "right": {
+                "$": "Choice",
+                "left": {
+                  "$": "Ending",
+                  "id": 6
+                },
+                "right": {
+                  "$": "Ending",
+                  "id": 7
+                }
+              }
+            }
+          }
+        }
+      },
+      "line": 44
+    }
+  ],
+  "triggers": [],
+  "parts": {
+    "lost": {
+      "table": "quests",
+      "id": 0
+    },
+    "lost/setup": {
+      "table": "beats",
+      "id": 0
+    },
+    "lost/setup/letter": {
+      "table": "steps",
+      "id": 0
+    },
+    "lost/setup/talk": {
+      "table": "steps",
+      "id": 1
+    },
+    "lost/complication": {
+      "table": "beats",
+      "id": 1
+    },
+    "lost/complication/read": {
+      "table": "steps",
+      "id": 2
+    },
+    "lost/complication/reach": {
+      "table": "steps",
+      "id": 3
+    },
+    "lost/complication/recover": {
+      "table": "steps",
+      "id": 4
+    },
+    "lost/return": {
+      "table": "endings",
+      "id": 0
+    },
+    "lost/return/deliver": {
+      "table": "steps",
+      "id": 5
+    },
+    "lost/return/deed": {
+      "table": "steps",
+      "id": 6
+    },
+    "lost/return/gain": {
+      "table": "steps",
+      "id": 7
+    },
+    "lost/return/title": {
+      "table": "steps",
+      "id": 8
+    },
+    "lost/return/coin": {
+      "table": "steps",
+      "id": 9
+    },
+    "lost/keep": {
+      "table": "endings",
+      "id": 1
+    },
+    "lost/keep/recover": {
+      "table": "steps",
+      "id": 10
+    },
+    "lost/keep/deed": {
+      "table": "steps",
+      "id": 11
+    },
+    "lost/keep/heirloom": {
+      "table": "steps",
+      "id": 12
+    },
+    "lost/keep/loss": {
+      "table": "steps",
+      "id": 13
+    },
+    "lost/lay": {
+      "table": "endings",
+      "id": 2
+    },
+    "lost/lay/recover": {
+      "table": "steps",
+      "id": 14
+    },
+    "lost/lay/reach": {
+      "table": "steps",
+      "id": 15
+    },
+    "lost/lay/deed": {
+      "table": "steps",
+      "id": 16
+    },
+    "lost/lay/gain": {
+      "table": "steps",
+      "id": 17
+    },
+    "lost/price": {
+      "table": "endings",
+      "id": 3
+    },
+    "lost/price/talk": {
+      "table": "steps",
+      "id": 18
+    },
+    "lost/price/deed": {
+      "table": "steps",
+      "id": 19
+    },
+    "lost/price/coin": {
+      "table": "steps",
+      "id": 20
+    },
+    "lost/lapse": {
+      "table": "quests",
+      "id": 0
+    },
+    "taken": {
+      "table": "quests",
+      "id": 1
+    },
+    "taken/setup": {
+      "table": "beats",
+      "id": 2
+    },
+    "taken/setup/letter": {
+      "table": "steps",
+      "id": 21
+    },
+    "taken/setup/talk": {
+      "table": "steps",
+      "id": 22
+    },
+    "taken/complication": {
+      "table": "beats",
+      "id": 3
+    },
+    "taken/complication/read": {
+      "table": "steps",
+      "id": 23
+    },
+    "taken/complication/find": {
+      "table": "steps",
+      "id": 24
+    },
+    "taken/steal": {
+      "table": "endings",
+      "id": 4
+    },
+    "taken/steal/reach": {
+      "table": "steps",
+      "id": 25
+    },
+    "taken/steal/take": {
+      "table": "steps",
+      "id": 26
+    },
+    "taken/steal/deed": {
+      "table": "steps",
+      "id": 27
+    },
+    "taken/steal/gain": {
+      "table": "steps",
+      "id": 28
+    },
+    "taken/steal/title": {
+      "table": "steps",
+      "id": 29
+    },
+    "taken/steal/loss": {
+      "table": "steps",
+      "id": 30
+    },
+    "taken/ransom": {
+      "table": "endings",
+      "id": 5
+    },
+    "taken/ransom/talk": {
+      "table": "steps",
+      "id": 31
+    },
+    "taken/ransom/deliver": {
+      "table": "steps",
+      "id": 32
+    },
+    "taken/ransom/deed": {
+      "table": "steps",
+      "id": 33
+    },
+    "taken/ransom/gain": {
+      "table": "steps",
+      "id": 34
+    },
+    "taken/ransom/gain.2": {
+      "table": "steps",
+      "id": 35
+    },
+    "taken/duel": {
+      "table": "endings",
+      "id": 6
+    },
+    "taken/duel/slay": {
+      "table": "steps",
+      "id": 36
+    },
+    "taken/duel/deed": {
+      "table": "steps",
+      "id": 37
+    },
+    "taken/duel/deed.2": {
+      "table": "steps",
+      "id": 38
+    },
+    "taken/duel/gain": {
+      "table": "steps",
+      "id": 39
+    },
+    "taken/duel/title": {
+      "table": "steps",
+      "id": 40
+    },
+    "taken/duel/loss": {
+      "table": "steps",
+      "id": 41
+    },
+    "taken/gift": {
+      "table": "endings",
+      "id": 7
+    },
+    "taken/gift/talk": {
+      "table": "steps",
+      "id": 42
+    },
+    "taken/gift/talk.2": {
+      "table": "steps",
+      "id": 43
+    },
+    "taken/gift/deed": {
+      "table": "steps",
+      "id": 44
+    },
+    "taken/gift/gain": {
+      "table": "steps",
+      "id": 45
+    },
+    "taken/gift/gain.2": {
+      "table": "steps",
+      "id": 46
+    },
+    "taken/gift/title": {
+      "table": "steps",
+      "id": 47
+    },
+    "taken/lapse": {
+      "table": "quests",
+      "id": 1
+    }
+  },
+  "hash": "fabfab7f1fa46e3ba589f600f11ae2d80a3e3493b16287ee91686d22977ebaff"
+}

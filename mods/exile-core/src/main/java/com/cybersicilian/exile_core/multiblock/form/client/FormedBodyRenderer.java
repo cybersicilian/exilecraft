@@ -41,10 +41,13 @@ import org.joml.Vector3f;
  *   <li>Forming: over {@link FormedBody#FORM_TICKS} the frame's blocks draw in and the model drops and settles; at the
  *       end a clank. Unforming plays it back ({@link FormPlayback}).</li>
  *   <li>State: working and hot glow (drawn brighter), working moves the signature part and plays the machine's own
- *       loop ({@link FormLook.Working}), hot smokes, stopped stands still with its why-mark over the machine.</li>
+ *       loop ({@link FormLook.Working}), hot smokes, stopped stands still with its why-mark over the machine. What
+ *       the definition's {@code "dress"} names is drawn by state and by the machine's data ({@link FormLook.Dress},
+ *       #2550): a fire, a level through a slit, what hangs in it.</li>
  *   <li>Upgrades: each one that counts is bolted on with a bracket of the machine's trim, between it and the frame.</li>
  *   <li>Grade: the trim (a plinth band round the frame's lowest cells) is the material of the era its cores lift it
- *       to. A model {@code <ns>:formed/trim_<era>} replaces the plain block once it is drawn.</li>
+ *       to: the model {@code exile_core:formed/trim_<era>}, and {@code formed/bracket_<era>} for the brackets
+ *       (#2614). A plain block stands in only where a model is missing.</li>
  * </ul>
  */
 public final class FormedBodyRenderer {
@@ -55,7 +58,8 @@ public final class FormedBodyRenderer {
     private static final float BRACKET = 0.22f, BAND = 2 / 16f;
     /**
      * The trim's plain block per era (docs/multiblock-look-and-panels.md § The four eras: timber lashings, brass and
-     * copper fittings, steel plate, gilt), a stand-in until each era's {@code formed/trim_<era>} model is drawn.
+     * copper fittings, steel plate, gilt), the fallback where an era's {@code formed/trim_<era>} or
+     * {@code formed/bracket_<era>} model is missing (a resource pack that drops them).
      */
     private static final Map<MachinePanel.Era, BlockState> TRIM = new EnumMap<>(Map.of(
             MachinePanel.Era.HEARTH, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState(),
@@ -99,7 +103,10 @@ public final class FormedBodyRenderer {
         }
         pose.pushPose();
         pose.translate(s.px() / 16f, s.py() / 16f, s.pz() / 16f);
-        pose.mulPose(switch (s.axis()) {
+        if (s.motion() == FormLook.Motion.SLIDE) {   // to and fro along the axis, in pixels (#2550)
+            float by = angle / 16f;
+            pose.translate(s.axis() == Direction.Axis.X ? by : 0, s.axis() == Direction.Axis.Y ? by : 0, s.axis() == Direction.Axis.Z ? by : 0);
+        } else pose.mulPose(switch (s.axis()) {
             case X -> Axis.XP.rotationDegrees(angle);
             case Y -> Axis.YP.rotationDegrees(angle);
             case Z -> Axis.ZP.rotationDegrees(angle);
@@ -113,16 +120,60 @@ public final class FormedBodyRenderer {
         pose.popPose();
     }
 
+    /**
+     * Sets the pose for a model in the body's space: as authored for a machine with no {@link FormLook.Body}, else about
+     * the model's own centre, on the body's place and at its scale (#2550). The pose is the one the formed model is
+     * drawn in (turned with the machine).
+     */
+    static void bodySpace(FormedMasterBlockEntity be, PoseStack pose) {
+        FormLook.Body b = be.body().look().body().orElse(null);
+        if (b == null) return;
+        pose.translate(b.px() / 16f, b.py() / 16f, b.pz() / 16f);
+        pose.scale(b.scale(), b.scale(), b.scale());
+        pose.translate(-0.5f, -0.5f, -0.5f);
+    }
+
+    /**
+     * The state on the body (look rule 4, #2550): each of the look's dressings that shows now, in the pose the formed
+     * model is drawn in. A level is drawn up from its base, a slide moved along its axis, a lit one full bright.
+     */
+    static void dressings(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, PoseStack pose, MultiBufferSource buffers, int light) {
+        Level level = be.getLevel();
+        if (level == null || be.body().look().dress().isEmpty()) return;
+        long now = level.getGameTime();
+        for (FormLook.Dress d : be.body().look().dress()) {
+            if (!d.shows(be.body().state(), be.data(), now)) continue;
+            float fill = d.fill(be.data());
+            if (fill <= 0f) continue;
+            BakedModel model = FormedMasterRenderer.model(d.model());
+            if (model == null) continue;
+            pose.pushPose();
+            float by = d.slid(be.data()) / 16f;
+            if (by != 0f) pose.translate(d.axis() == Direction.Axis.X ? by : 0, d.axis() == Direction.Axis.Y ? by : 0, d.axis() == Direction.Axis.Z ? by : 0);
+            if (fill < 1f) {
+                pose.translate(0, d.base() / 16f, 0);
+                pose.scale(1f, fill, 1f);
+                pose.translate(0, -d.base() / 16f, 0);
+            }
+            bodySpace(be, pose);
+            blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                    1f, 1f, 1f, d.lit() ? LightTexture.FULL_BRIGHT : light, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+        }
+    }
+
     /** Trim, fitted upgrades, the why-mark and the working loop; the pose at the controller cell's corner, world axes. */
     static void dress(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
                       MultiBufferSource buffers, int light) {
         Level level = be.getLevel();
         if (level == null) return;
         FormedBody body = be.body();
-        BlockState trim = TRIM.get(MachinePanel.Era.ofAct(body.grade()));
-        BakedModel trimModel = FormedMasterRenderer.model("exile_core:formed/trim_" + MachinePanel.Era.ofAct(body.grade()).id());
+        MachinePanel.Era era = MachinePanel.Era.ofAct(body.grade());
+        BlockState trim = TRIM.get(era);
+        BakedModel trimModel = FormedMasterRenderer.model("exile_core:formed/trim_" + era.id());
+        BakedModel bracketModel = FormedMasterRenderer.model("exile_core:formed/bracket_" + era.id());
         trim(be, blocks, pose, buffers, light, trim, trimModel);
-        for (BlockPos up : body.fitted()) bracket(be, blocks, pose, buffers, light, trim, up);
+        for (BlockPos up : body.fitted()) bracket(be, blocks, pose, buffers, light, trim, bracketModel, up);
         if (body.why() != null && forming(body, level, partial) >= 1f) mark(be, pose, buffers, body.why());
         sounds(be, level, partial);
     }
@@ -149,7 +200,7 @@ public final class FormedBodyRenderer {
 
     /** A bracket of trim on the face between a counted upgrade and the frame cell it stands against. */
     private static void bracket(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, PoseStack pose, MultiBufferSource buffers,
-                                int light, BlockState trim, BlockPos up) {
+                                int light, BlockState trim, @Nullable BakedModel model, BlockPos up) {
         for (Direction d : Direction.values()) {
             BlockPos frame = up.relative(d);
             if (!be.originals().containsKey(frame)) continue;
@@ -157,7 +208,12 @@ public final class FormedBodyRenderer {
             pose.pushPose();
             pose.translate(x - BRACKET / 2, y - BRACKET / 2, z - BRACKET / 2);
             pose.scale(BRACKET, BRACKET, BRACKET);
-            blocks.renderSingleBlock(trim, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+            if (model != null) {
+                blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
+                        1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
+            } else {
+                blocks.renderSingleBlock(trim, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+            }
             pose.popPose();
             return;
         }

@@ -42,10 +42,26 @@
       "name": "Milliner",
       "nodes": [
         {
+          "id": "feather_in_your_cap",
+          "name": "Feather in Your Cap",
+          "text": "stick a feather in your hat and your group picks you out in a crowd",
+          "level": 5,
+          "needs": "a feather",
+          "how": "Use a feather on your hat."
+        },
+        {
+          "id": "hat_trick",
+          "name": "Hat Trick",
+          "text": "catch a thrown item in your hat",
+          "level": 10,
+          "needs": "a hat",
+          "how": "Hold your hat out as something is thrown to you."
+        },
+        {
           "id": "doff",
           "name": "Doff",
           "text": "take your hat off in front of a boss and it stops to look",
-          "level": 5,
+          "level": 15,
           "needs": "a hat",
           "how": "Take your hat off in front of a boss and it stops to look."
         },

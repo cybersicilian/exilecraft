@@ -41,10 +41,26 @@
       "name": "Decay",
       "nodes": [
         {
+          "id": "salt_the_wound",
+          "name": "Salt the Wound",
+          "text": "rub salt in and withering cannot spread to another limb",
+          "level": 5,
+          "needs": "salt",
+          "how": "Use salt on yourself while withered."
+        },
+        {
+          "id": "bind_it",
+          "name": "Bind It",
+          "text": "bind a withered limb in cloth and it keeps its use",
+          "level": 10,
+          "needs": "cloth",
+          "how": "Use cloth on yourself while withered."
+        },
+        {
           "id": "bleed_it_out",
           "name": "Bleed It Out",
           "text": "sneak by a fire and withering ends",
-          "level": 5,
+          "level": 15,
           "needs": "a fire",
           "how": "Crouch by a fire to end withering."
         },

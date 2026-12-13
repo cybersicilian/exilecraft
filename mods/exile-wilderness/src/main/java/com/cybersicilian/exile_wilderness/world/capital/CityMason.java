@@ -78,7 +78,10 @@ final class CityMason {
         switch (b.kind().roof()) {
             case "gable", "tent" -> {
                 deck(r, top, frame, floor);
-                gable(r, top, CityCanvas.first(sh.roof(), floor), CityCanvas.first(sh.roofBlock(), floor), upper);
+                if (c.section != null && !b.seat(s)) {
+                    CityRoofs.cover(c, r, top, b.front(), CityRoofs.forWork(c.section, b.kind().id()),
+                            CityCanvas.first(sh.roofBlock(), floor), frame);
+                } else gable(r, top, CityCanvas.first(sh.roof(), floor), CityCanvas.first(sh.roofBlock(), floor), upper);
             }
             case "crenellated" -> {
                 deck(r, top, frame, CityCanvas.first(sh.roofBlock(), floor));

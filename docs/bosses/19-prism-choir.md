@@ -336,6 +336,63 @@ particles rather than a block entity renderer, and the Flare's white wash is bli
 Deferred to [#3199](https://github.com/cybersicilian/exilecraft/issues/3199): the echo bells and their
 toll, the Dissonant split, fogged panes, the Mended Fork and tuning stone's reset, and the mirrors' own textures (art).
 
+**Built, #3199 part 1 (2026-12-13, not compiled):** the echo bells (`EchoBellEntity`: one every 200 ticks in phase
+2, cap 1, 3 or 5, a 40-tick drift to a named mirror, a radius-4 toll every 60 ticks told 20 ticks ahead, 8%, grounded
+players only; all drop off at the Octave, the leash and its death) and fogged panes (`ChoirMirrorBlock.FOGGED`: the
+tracer stops a beam at a fogged pane, and no hymn or Duet half sings at one). The bell is drawn as a small block of
+glass until the Tolling Ring's bell model is lent to it.
+
+**Built, #3199 part 2 (2026-12-13, not compiled, not played):**
+
+- **The Mended Fork and the tuning stone** (`MendedForkItem`, `TuningStoneBlock`, in `PrismRegistry`): the fork used
+  on the stone lodges and the Choir comes down over it; anywhere else it fizzles. The Long Noon's hall sets the
+  stone on its dais (`ReachHalls.buildLongNoonHall`; the beacon over it is gone). The recipe is a Cracked Tuning Fork
+  and four Prismium ingots on the stump until CelesTech's assembler format is to hand.
+- **The reset**: with nobody within 32 blocks for 200 ticks the Choir leaves, the mirrors sink, clouded blocks
+  shatter and the stone gives the fork back; the stone then rests 600 to 700 ticks. A kill spends the fork. A stone
+  that holds a fork and finds no Choir within 64 blocks gives it back too.
+- **Placed blocks** (`PrismBelfry.placed`, `PrismPlaced`): a block set within 24 of the centre clouds (white breath
+  over it), stops one beam and shatters, or goes after 100 ticks; it drops as the block it was.
+- **Dissonant's Discord** (`PrismChoirDiscord`, phase 4 at 15%): the `split` clip, three pools of a third each
+  turning at radius 3 once in 400 ticks, the rim glazed rose, mint, sky; a Lighthouse beam returned by a glazed pane
+  lights its shard for 100 ticks (whole damage; a fifth unlit); the Keynote sings at two opposite inner mirrors. One
+  body and one bar: see DESIGN-CALLS. Shards and glaze are drawn as tinted light.
+- **The Flare's wash** (`client/PrismFlareOverlay`): white over the screen of those the server picks, 92% at its
+  peak, half gone at tick 20, gone at 60. Blindness is no longer used.
+- **GameTests** (`PrismChoirGameTest`, batch `prism_choir`): phases at 65% and 30%, the 10 ticks between blows, the
+  reset (fork back, mirrors sunk, the stone resting), a kill's spend, a placed block's clouding and shatter, the
+  Discord's rules and the wash's curve. The rest are in `PrismChoirRulesGameTest` (#3454, below).
+
+**Built, the leftovers ([#3454](https://github.com/cybersicilian/exilecraft/issues/3454), 2026-12-13, not compiled,
+not played):**
+
+- **The hall is the Belfry's size** (`reach/LongNoonHall`): a round floor of radius 24, the dais and tuning stone at
+  its centre, sixteen floor lamps, eight reflector columns at radius 23 behind the rim mirrors' sites, a lattice of
+  glass ribs up to an open oculus 22 over the floor, and the Lens-grinder's alcove moved north of the rim. A world
+  with the first 25 by 25 hall gets this one the next time a Mended Fork is used on its stone.
+- **The tinted lens** (`TintedLensItem`, `exile_frontier:tinted_lens`: a Prismium ingot ringed by tinted glass): set
+  in a Tinkers helmet at the worktable (Exile Tinkers' slotless `tinted` modifier), its wearer is not washed by the
+  Flare, and the Hollow Star's dazzle clears in 20 ticks. It does nothing carried.
+- **Returning** (Exile Tinkers `ReturningModifier`, on launchers): a shot that hits a block goes once more toward the
+  nearest enemy within 8 blocks it has a clear line to, at 70% damage. The Choir drops its crystal in Dissonant.
+- **The burst dodge passes through a beam:** `LightBeam` does not stop at a player inside Adrenaline's burst roll
+  (`Adrenaline.bursting`), so the light goes on behind them.
+- **Hollow** (`PrismChoirSong.singsFar`): a hymn is camped when a player stood within 3 blocks of its mirror as its
+  tell began; after three camped returns every hymn and Duet half sings at the free mirror farthest from any player
+  (ties clockwise), and the Octave knocks the far third of the mirrors three steps, the middle two, the near one.
+- **`/exile boss prism_choir`** (`BossCallTable`, `MendedForkItem.callNear`): over the nearest ready tuning stone
+  within 24 blocks, as a fork calls it; with none, over the caller.
+- **A beam is returned only by a pane that faces its singer:** `LightBeam.backInto` measured its slack on a unit
+  vector, so a pane up to a quarter turn off home still returned the beam. It is measured in blocks now.
+- **GameTests** (`PrismChoirRulesGameTest`, batch `prism_choir_rules`): both Octave branches, the skyward Solo (and a
+  centre-facing pane returning a Solo), the Keynote's reel, Hollow's far mirror, the burst roll through a beam;
+  `LongNoonGameTest` checks the hall's plan against the mirror sites.
+
+Still not built: CelesTech's assembler recipe for the fork, and the art: the mirror pane, pedestal and shard textures,
+a fogged and a glazed pane's look, the echo bell's model, the tuning stone, the Mended Fork's and the Tinted Lens's
+icons (chiselled quartz, the Cracked Tuning Fork's and the Starlit Lens's icons stand in), a modifier icon each for
+Returning and Tinted.
+
 **Classes** (Exile Frontier, `boss/prism/`; every file under 600 lines, no `any`-style raw types):
 - `PrismChoirEntity` (`exile_frontier:prism_choir`, extends `Monster`): phases, synced data, the damage-taken rule,
   lifecycle, drops, flag. Base health 3600 before Exile Core's level scaling and the group formula. Armour 12,

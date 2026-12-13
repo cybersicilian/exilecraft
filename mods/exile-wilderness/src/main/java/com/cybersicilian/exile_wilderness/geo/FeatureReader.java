@@ -43,7 +43,12 @@ final class FeatureReader {
         }
 
         static Found at(Kind kind, String name, Point p, OptionalLong river) {
-            return new Found(new Feature(kind, name, "", p.x(), p.z()), List.of(p), river);
+            return at(kind, name, "", p, river);
+        }
+
+        /** A point feature with a tag: a ford's or a confluence's is the name of the river it is on (#1674). */
+        static Found at(Kind kind, String name, String tag, Point p, OptionalLong river) {
+            return new Found(new Feature(kind, name, tag, p.x(), p.z()), List.of(p), river);
         }
     }
 
@@ -128,6 +133,7 @@ final class FeatureReader {
         floodplain(d.outline(), d.grounds(), water, out);
         out.addAll(d.coast());
         out.addAll(d.marsh());
+        lakes(d.outline(), out, ahead);
         return out;
     }
 
@@ -151,7 +157,7 @@ final class FeatureReader {
             if (narrowest <= tuning.fordWidth()) {
                 List<Point> narrow = inside.stream().filter(v -> v.width() <= narrowest * AS_NARROW)
                         .map(v -> new Point(v.x(), v.z())).toList();
-                out.add(Found.at(Kind.FORD, "", nearest(narrow, middle), id));
+                out.add(Found.at(Kind.FORD, "", river.body().name(), nearest(narrow, middle), id));
             }
             inside.forEach(v -> water.add(new Water(new Point(v.x(), v.z()), v.level())));
         }
@@ -195,16 +201,37 @@ final class FeatureReader {
             if (narrowest <= tuning.fordWidth()) {
                 List<Point> narrow = runs.stream().filter(r -> r.width() <= narrowest * AS_NARROW)
                         .map(r -> new Point(r.x(), r.z())).toList();
-                out.add(Found.at(Kind.FORD, "", nearest(narrow, middle), river));
+                out.add(Found.at(Kind.FORD, "", bodies.get(id).name(), nearest(narrow, middle), river));
             }
         });
+    }
+
+    /**
+     * The drainage plan's named lakes whose middle lies in the region (#1674), each a LAKE feature under the name the
+     * place index gives it. Asked on the reading's thread, after the rivers, so the names come out the same.
+     */
+    private void lakes(RegionOutline outline, List<Found> out, WaterAhead ahead) {
+        if (geo.watercourses().isEmpty()) {
+            return;
+        }
+        int[] box = box(outline);
+        for (int[] mid : geo.watercourses().get().smallLakes(box[0], box[1], box[2] - box[0] + 1, box[3] - box[1] + 1,
+                Integer.MAX_VALUE)) {
+            if (!in(outline, mid[0], mid[1])) {
+                continue;
+            }
+            WaterBody b = geo.waterAt(mid[0], mid[1], ahead);
+            if (b != null && b.kind() == WaterBody.Kind.LAKE) {
+                out.add(Found.at(Kind.LAKE, b.name(), new Point(mid[0], mid[1]), OptionalLong.empty()));
+            }
+        }
     }
 
     private void confluences(RegionOutline outline, List<Found> out) {
         for (PlannedRivers.Join j : rivers.joins()) {
             if (in(outline, j.x(), j.z())) {
-                long main = rivers.rivers().get(j.main()).body().id();
-                out.add(Found.at(Kind.CONFLUENCE, "", new Point(j.x(), j.z()), OptionalLong.of(main)));
+                WaterBody main = rivers.rivers().get(j.main()).body();
+                out.add(Found.at(Kind.CONFLUENCE, "", main.name(), new Point(j.x(), j.z()), OptionalLong.of(main.id())));
             }
         }
     }

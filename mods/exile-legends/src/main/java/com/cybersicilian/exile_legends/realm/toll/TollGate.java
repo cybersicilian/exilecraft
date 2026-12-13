@@ -65,6 +65,7 @@ final class TollGate {
         UUID who = Characters.id(p);
         long now = level.getGameTime();
         boolean chancellor = CoreFactionHooks.has(p, CoreFactionHooks.COUNCIL_CHANCELLOR);
+        if (post.passes.getOrDefault(who, 0L) > now) BorderDodge.cleared(who, now);   // a pass still good (#1501)
         if (post.passes.getOrDefault(who, 0L) > now) return law != TollPostBlock.Law.SHUT || chancellor;
         ExileHints.fire(p, "look", state, pos);   // the process card, once
         if (law == TollPostBlock.Law.SHUT && !chancellor) {
@@ -77,8 +78,13 @@ final class TollGate {
         }
         if (law == TollPostBlock.Law.FREE) return true;
         Optional<SettlementData.Town> keeper = keeper(post, level, way);
-        long owed = (law == TollPostBlock.Law.SHUT || CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) ? 0L
+        long due = (law == TollPostBlock.Law.SHUT || CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) ? 0L
                 : smallChange(p, TollPost.due(load(p, keeper), post.share(way)));
+        // A forged toll writ (Forgery's Trade Writ, #1501) is shown in place of coin, once: taken, nothing is owed;
+        // seen through, the keeper keeps it, the toll stands and it is fraud against the town that keeps the toll.
+        boolean waved = due > 0 && keeper.isPresent() && com.cybersicilian.exile_commons.law.Forgery
+                .showWrit(p, keeper.get().settlement.id, due, p.getRandom().nextDouble()).orElse(false);
+        long owed = waved ? 0L : due;
         if (owed > 0 && !Purse.pay(p, owed)) {
             if (clicked || post.refused.getOrDefault(who, 0L) <= now) {
                 Cue.want(p, pos, new ItemStack(CommonsRegistries.coin(Coins.Kind.GARNET)));
@@ -94,6 +100,7 @@ final class TollGate {
             level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7F, 1.6F);
         }
         post.passes.put(who, now + TollPost.PASS_TICKS);
+        BorderDodge.cleared(who, now);   // let through at the post: the border itself asks nothing more (#1501)
         keeper.ifPresent(t -> search(p, t, pos));
         return true;
     }

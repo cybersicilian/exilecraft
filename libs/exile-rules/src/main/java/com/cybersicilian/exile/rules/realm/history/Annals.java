@@ -255,7 +255,12 @@ public final class Annals {
             case Revolted r -> holding(r.rebel()) + " rose against " + holding(r.oldLiege())
                     + r.newLiege().map(n -> " and swore to " + holding(n)).orElse(" and went free");
             case SworeFealty f -> holding(f.vassal()) + " swore fealty to " + holding(f.liege());
-            case PactBroken p -> styled(p.breaker()) + " broke faith with " + styled(p.other());
+            case PactBroken p -> styled(p.breaker()) + switch (p.kind()) {
+                case TRADE -> " shut its roads to ";
+                case TRIBUTE -> " stopped its tribute to ";
+                case GOODWILL -> " took back its goodwill from ";
+                default -> " broke faith with ";
+            } + styled(p.other());
             case WarDeclared w -> styled(w.war().attacker()) + " made war on " + styled(w.war().defender()) + " "
                     + casus(w.war().casus(), holding(w.war().goal()));
             case SiegeSettled s -> siege(s);
@@ -291,7 +296,13 @@ public final class Annals {
                     + g.grudge().tag().name().toLowerCase().replace('_', ' ') + ") against "
                     + styled(g.grudge().against());
             case GrudgeSettled g -> "an old grudge was settled";
-            case PactMade p -> styled(p.pact().a()) + " and " + styled(p.pact().b()) + " allied";
+            case PactMade p -> switch (p.pact().kind()) {
+                case TRADE -> styled(p.pact().a()) + " and " + styled(p.pact().b()) + " opened their roads to each other";
+                case TRIBUTE -> styled(p.pact().payer().get()) + " paid tribute to " + styled(p.pact().protector().get())
+                        + " for its protection";
+                case GOODWILL -> "a gift passed between " + styled(p.pact().a()) + " and " + styled(p.pact().b());
+                default -> styled(p.pact().a()) + " and " + styled(p.pact().b()) + " allied";
+            };
             case BeastWoke w -> "a " + beasts.get(w.beast().id().v()) + " woke at " + land(e.where());
             case BeastRaided r -> "the " + beasts.get(r.beast().v()) + (r.razed() ? " laid waste to " : " fell on ")
                     + "a town in " + land(e.where()) + ", and " + r.dead() + " died";

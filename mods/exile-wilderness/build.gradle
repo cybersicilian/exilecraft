@@ -85,12 +85,16 @@ dependencies {
     // (exile_core.naming.PeopleNames) names the landmarks' people.
     compileOnly project(':exile-core')
     localRuntime project(':exile-core')
+    testImplementation project(':exile-core') // HistorySeatsTest uses the RealmSites API.
     // TerraBlender places the redwood grove. Optional at runtime: the mod checks ModList before touching it.
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     // Curios gives the atlas its own slot. Soft: only world/atlas/AtlasCurios names its classes, behind
     // ModList.isLoaded("curios"). Same version as Exile Core's and pack/mods/curios.pw.toml.
     compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
+    // Distant Horizons' API: Wayworks hands it far terrain (world/wayworks/far/DhFarTerrain, #3451). Soft: registered
+    // only behind ModList.isLoaded("distanthorizons"). Same version as pack/mods/distanthorizons.pw.toml.
+    compileOnly 'maven.modrinth:uCdwusMi:BoqqUsRP'
 
     // Plain JUnit for the logic with no Minecraft types in it (geo/: names, regions, rivers). Gson reads the shipped
     // voice tables in the tests, as the mod does.
@@ -105,6 +109,9 @@ repositories {
 }
 
 tasks.named('test') {
+    // Atlas codecs and landmark rules load game types even in plain JUnit (#3447).
+    // Reuse ModDev's mapped classes and libraries without starting a game.
+    classpath += sourceSets.main.compileClasspath
     // Wall-clock budgets fail on a loaded machine, not on a regression (#2954): they run in timingTest, outside build.
     useJUnitPlatform { excludeTags 'timing' }
 }

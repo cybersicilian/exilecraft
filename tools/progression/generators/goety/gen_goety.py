@@ -322,9 +322,9 @@ def ledger_rows(d, cuts, crafted):
             rows.append(row(i, name_of(d, i), "item", act, NECRO if st == ALTAR else f"Necromancy (Act {act}): {made}",
                             st, "summoning", LEVEL[act], notes=f"Necromancy: {SUMMON_FOCI[f]}. Trains Summoning (hook #99)"))
         elif f == "flying":
-            rows.append(row(i, name_of(d, i), "item", 9, f"Flight waits for Act 9: {made} with a prometheum ingot", st,
+            rows.append(row(i, name_of(d, i), "item", 9, f"Flight waits for Act 9: {made} with an aluminium ingot", st,
                             "channeling", 65, change="gate", mech="datapack",
-                            notes="Goety spell; its recipe takes a prometheum ingot (Act 9) in place of one shulker shell"))
+                            notes="Goety spell; its recipe takes an aluminium ingot (Act 9, what flies) in place of one shulker shell"))
         else:
             rows.append(row(i, name_of(d, i), "item", act, made[0].upper() + made[1:], st, "channeling", LEVEL[act],
                             notes="Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"))
@@ -447,11 +447,11 @@ def recipes(d, cuts):
         if rid.startswith("goety:summon_apostle"):
             new = copy.deepcopy(new or r)
             new["activation_item"] = {"item": "minecraft:nether_star"}
-        if rid == "goety:focus/flying_focus":  # flight waits for Act 9: one shulker shell becomes prometheum
+        if rid == "goety:focus/flying_focus":  # flight waits for Act 9: one shulker shell becomes aluminium (what flies, C17)
             new = copy.deepcopy(new or r)
             ings = new["ingredients"]
             k = next(n for n, x in enumerate(ings) if x.get("item") == "minecraft:shulker_shell")
-            ings[k] = {"tag": "c:ingots/prometheum"}
+            ings[k] = {"tag": "c:ingots/aluminum"}
             e = next(n for n, x in enumerate(ings) if x.get("item") == "minecraft:elytra")
             ings[e] = {"item": "exile_tinkers:wing_membrane"}  # the elytra is cut: the End ships' membrane (#936)
         if rid == "goety:convert_guardian_to_elder_guardian":

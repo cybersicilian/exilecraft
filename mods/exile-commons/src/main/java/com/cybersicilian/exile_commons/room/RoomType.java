@@ -71,6 +71,8 @@ public enum RoomType {
     BAKERY(KITCHEN), TANNERY(WEAVING_ROOM), DYE_WORKS(WEAVING_ROOM), BATHHOUSE(BATHROOM), PRAYER_HALL(SHRINE), PRISON_BLOCK(CELL),
     // Themes the structures showed with no room to read as (2026-12-11, #3217): the default pick
     BELL_TOWER, SCRIPTORIUM(STUDY), PRESS_HOUSE(FARMHOUSE),
+    /** A lectern among six shelves: in a town, the lectern opens the Chronicle as bound volumes (Legends' Archive, #1428). */
+    ARCHIVE(LIBRARY),
     // Ian's pick from the rest (2026-12-11, #3217); the bathhouse already here reads a hamam or onsen too
     MESS_HALL(DINING_ROOM), FISHERS_HUT(FARMHOUSE),
     /** A room of mounted trophies (Hunting's Hunting Lodge perk, #1818). Counts as a museum for a town. */

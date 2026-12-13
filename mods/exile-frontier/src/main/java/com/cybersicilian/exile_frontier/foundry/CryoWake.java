@@ -128,6 +128,7 @@ public final class CryoWake {
             return;
         }
         int iteration = cryo.nextIteration(Characters.id(player));
+        cryo.named(Characters.id(player), Characters.name(player)); // the Archive's ledger lists them (#3250)
         be.wake(player, iteration, iteration > 1);
         ExileFrontier.LOG.info("{} wakes in the pod at {} as Iteration {}", player.getGameProfile().getName(), be.getBlockPos(), iteration);
         if (iteration == 1) {

@@ -133,6 +133,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:chiavellite_ingot",
+      "act": 9,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:chiseled_forge_stone",
       "act": 5,
       "change": "keep"
@@ -495,6 +500,17 @@
       "act": 5,
       "change": "keep",
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_frontier:hangar_key",
+      "act": 9,
+      "change": "recipe",
+      "station": "create:mechanical_press"
+    },
+    {
+      "id": "exile_frontier:hangar_lock",
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:harmonizer",

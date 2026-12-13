@@ -117,6 +117,20 @@
           ],
           "status": "built",
           "notes": "Moved from Fight 6 by #2482's gear cap: a sense, not a blow or a guard. Kept on Ian's 2026-12-12 note."
+        },
+        {
+          "verb": "Hear what has heard you: sneak still for a second in Warden carapace and every mob hunting you within 16 blocks glows through the walls (Listening).",
+          "materials": [
+            "warden carapace"
+          ],
+          "gate": "the Warden's carapace; the Tinker's worktable",
+          "by": [
+            "exile_tinkers:modifiers",
+            "minecraft:bosses"
+          ],
+          "status": "built",
+          "issue": "#3455",
+          "notes": "A sense, not a blow or a guard, so it sits beside sculk bone's Echolocation here and not on Fight 6 (#2482). Written, not compiled (#3455)."
         }
       ]
     },

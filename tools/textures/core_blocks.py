@@ -397,7 +397,9 @@ def review(out: Path, extra: list[str]) -> None:
     sheets = [review_sheet(rows_, px=144, cols=2)]
     views = []
     for model in ("alchemy_bench", "cauldron", "clay_cauldron", "salt_pan"):
-        m = json.loads((ASSETS / f"models/block/{model}.json").read_text())
+        # the cauldrons' pots are moving parts (works_sweep.py): their items still hold every box
+        kind = "item" if model.endswith("cauldron") else "block"
+        m = json.loads((ASSETS / f"models/{kind}/{model}.json").read_text())
         for when, load in (("before", lambda r: _head(str((ASSETS / r).relative_to(ROOT)))),
                            ("after", lambda r: Image.open(ASSETS / r).convert("RGBA"))):
             tex = {f"#{k}": load(f"textures/block/{v.split('/')[-1]}.png") for k, v in m["textures"].items()}

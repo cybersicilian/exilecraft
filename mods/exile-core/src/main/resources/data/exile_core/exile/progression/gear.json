@@ -87,11 +87,8 @@
     },
     {
       "id": "apotheosis:gem_cutting_table",
-      "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:gem_dust",
@@ -1435,6 +1432,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:archwood_barrel",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:archwood_chest",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:archwood_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:archwood_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:arolla_pine_barrel",
       "act": 1,
       "change": "keep",
@@ -1732,6 +1755,32 @@
     {
       "id": "exile_core:cactus_crate",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_barrel",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:canopy_chest",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:canopy_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_crate",
+      "act": 4,
       "change": "keep"
     },
     {
@@ -2792,6 +2841,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:quern",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crimson_barrel",
       "act": 4,
       "change": "keep",
@@ -2892,6 +2946,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:dark_barrel",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:dark_chest",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:dark_crafting_stump",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dark_crate",
+      "act": 5,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:dark_oak_barrel",
       "act": 1,
       "change": "keep",
@@ -2974,6 +3054,32 @@
     {
       "id": "exile_core:dissolving_plant",
       "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dreadwood_barrel",
+      "act": 6,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:dreadwood_chest",
+      "act": 6,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:dreadwood_crafting_stump",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dreadwood_crate",
+      "act": 6,
       "change": "keep"
     },
     {
@@ -3752,6 +3858,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:mining_barrel",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:mining_chest",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:mining_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mining_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:mortar_and_pestle",
       "act": 0,
       "change": "keep",
@@ -4208,6 +4340,11 @@
       "change": "cut"
     },
     {
+      "id": "exile_core:sewing_table",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sintering_furnace",
       "act": 9,
       "change": "keep"
@@ -4240,6 +4377,32 @@
     },
     {
       "id": "exile_core:smogstem_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sorting_barrel",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:sorting_chest",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:sorting_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sorting_crate",
       "act": 4,
       "change": "keep"
     },
@@ -4505,8 +4668,86 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:time_barrel",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:time_chest",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:time_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:time_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:toilet",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:transformation_barrel",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:transformation_chest",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:transformation_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:transformation_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twilight_oak_barrel",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:twilight_oak_chest",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "exile_core:twilight_oak_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twilight_oak_crate",
+      "act": 4,
       "change": "keep"
     },
     {
@@ -6166,6 +6407,14 @@
       "id": "exile_tinkers:knapping_surface",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:lapidary_wheel",
+      "act": 1,
+      "change": "keep",
+      "skill": "gemcutting",
+      "level": 1,
+      "station": "exile:arcana_bench"
     },
     {
       "id": "exile_tinkers:leeward_bow",

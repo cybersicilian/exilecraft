@@ -4,7 +4,7 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "iceandfire:entities/dread_queen"
+      "loot_table_id": "exile_frontier:entities/dread_queen"
     }
   ]
 }

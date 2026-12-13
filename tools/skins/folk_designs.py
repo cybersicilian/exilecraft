@@ -521,7 +521,11 @@ TOWNSFOLK = {
 }
 # role -> [(outfit, weights)], Legends
 TRAVELLERS = {**{r: [(r, BOTH)] for r in ("merchant", "refugee", "pilgrim")},
-              "bounty_hunter": [("refugee", BOTH)]}  # road-worn, under a kettle helm (folk.TRAVELLER_WEARS, #1427)
+              "bounty_hunter": [("refugee", BOTH)],  # road-worn, under a kettle helm (folk.TRAVELLER_WEARS, #1427)
+              # the story's people wear the three road outfits; their hats tell them apart (folk.TRAVELLER_WEARS)
+              "magpie": [("refugee", BOTH)], "former_self": [("pilgrim", BOTH)], "noble": [("merchant", BOTH)],
+              "courtier": [("merchant", BOTH)], "envoy": [("merchant", BOTH)], "courier": [("pilgrim", BOTH)],
+              "mourner": [("pilgrim", BOTH)], "guard": [("refugee", BOTH)], "exile": [("refugee", BOTH)]}
 
 OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerkin, commoner_smock, commoner_dress,
                                    commoner_kirtle, farmer, herder, fisher, cook, miner, smith, mechanic, builder,

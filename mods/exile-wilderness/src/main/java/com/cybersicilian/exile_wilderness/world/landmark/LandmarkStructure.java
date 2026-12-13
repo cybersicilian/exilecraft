@@ -104,8 +104,8 @@ public final class LandmarkStructure extends Structure {
                         return gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
                     }
                 });
-        if (site == null) {
-            return Optional.empty();
+        if (site == null || site.surface() <= height.getMinBuildHeight() + 4) {
+            return Optional.empty(); // no site, or no ground at all: the void between the End's islands (#3431)
         }
         BlockPos origin = new BlockPos(site.x(), site.surface() + 1, site.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;

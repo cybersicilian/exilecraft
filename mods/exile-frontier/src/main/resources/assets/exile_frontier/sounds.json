@@ -11,6 +11,261 @@
     "subtitle": "subtitles.exile_frontier.block.discord_heart.call",
     "sounds": ["exile_frontier:block/discord_heart/call_1"]
   },
+  "entity.gleam_consort.chime_charge": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.chime_charge",
+    "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.2}]
+  },
+  "entity.gleam_consort.chime_lock": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.chime_lock",
+    "sounds": [{"name": "minecraft:block.amethyst_block.break", "type": "event", "pitch": 1.4}]
+  },
+  "entity.gleam_consort.shard_fire": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.shard_fire",
+    "sounds": [{"name": "minecraft:block.amethyst_cluster.break", "type": "event", "pitch": 1.0}]
+  },
+  "entity.gleam_consort.blink_out": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.blink_out",
+    "sounds": [{"name": "minecraft:entity.enderman.teleport", "type": "event", "pitch": 1.4}]
+  },
+  "entity.gleam_consort.blink_in": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.blink_in",
+    "sounds": [{"name": "minecraft:entity.enderman.teleport", "type": "event", "pitch": 0.8}]
+  },
+  "entity.gleam_consort.plunge_rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.plunge_rise",
+    "sounds": [{"name": "minecraft:entity.slime.jump", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.plunge_land": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.plunge_land",
+    "sounds": [{"name": "minecraft:entity.slime.squish", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.veil": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.veil",
+    "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 0.7}]
+  },
+  "entity.gleam_consort.death": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.death",
+    "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.rim_rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.rim_rise",
+    "sounds": [{"name": "minecraft:block.slime_block.place", "type": "event", "pitch": 0.5}]
+  },
+  "entity.gleam_consort.rim_bounce": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.rim_bounce",
+    "sounds": [{"name": "minecraft:block.slime_block.fall", "type": "event", "pitch": 1.0}]
+  },
+  "entity.gleam_consort.catch": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.catch",
+    "sounds": [{"name": "minecraft:entity.slime.attack", "type": "event", "pitch": 0.6}]
+  },
+  "entity.gleam_consort.star_fall": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.star_fall",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event", "pitch": 1.6}]
+  },
+  "entity.gleam_consort.star_land": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.star_land",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.twinkle", "type": "event", "pitch": 0.8}]
+  },
+  "entity.gleam_consort.lance_hum": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.lance_hum",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 1.6}]
+  },
+  "entity.gleam_consort.lance_fire": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.lance_fire",
+    "sounds": [{"name": "minecraft:entity.guardian.attack", "type": "event", "pitch": 1.3}]
+  },
+  "entity.gleam_consort.gleamlet_merge": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.gleamlet_merge",
+    "sounds": [{"name": "minecraft:entity.slime.squish_small", "type": "event", "pitch": 1.2}]
+  },
+  "entity.gleam_consort.split": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.split",
+    "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.7}]
+  },
+  "entity.gleam_consort.tether": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.tether",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 2.0}]
+  },
+  "entity.gleam_consort.tether_drop": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/12-gleam-consort.md § Sound, #3147).",
+    "subtitle": "subtitles.exile_frontier.entity.gleam_consort.tether_drop",
+    "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 1.5}]
+  },
+  "entity.dread_queen.rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.rise",
+    "sounds": [{"name": "minecraft:block.deepslate.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_queen.sweep": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.sweep",
+    "sounds": [{"name": "minecraft:entity.player.attack.sweep", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_queen.bolt": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.bolt",
+    "sounds": [{"name": "minecraft:entity.evoker.cast_spell", "type": "event", "pitch": 0.7}]
+  },
+  "entity.dread_queen.command": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.command",
+    "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_queen.horn": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.horn",
+    "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 1.0}]
+  },
+  "entity.dread_queen.charge": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.charge",
+    "sounds": [{"name": "minecraft:block.note_block.basedrum", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_queen.unseat": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.unseat",
+    "sounds": [{"name": "minecraft:entity.skeleton_horse.death", "type": "event", "pitch": 0.8}]
+  },
+  "entity.dread_queen.cloth": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.cloth",
+    "sounds": [{"name": "minecraft:block.wool.break", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_queen.colours": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.colours",
+    "sounds": [{"name": "minecraft:block.wool.place", "type": "event", "pitch": 1.0}]
+  },
+  "entity.dread_queen.review": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.review",
+    "sounds": [{"name": "minecraft:block.note_block.basedrum", "type": "event", "pitch": 0.4}]
+  },
+  "entity.dread_queen.death": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/29-dread-queen.md § Sound, #3113).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_queen.death",
+    "sounds": [{"name": "minecraft:block.chain.fall", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.rise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.rise",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.skull": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.skull",
+    "sounds": [{"name": "minecraft:entity.wither.shoot", "type": "event", "pitch": 1.4}]
+  },
+  "entity.dread_lich.skull_break": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.skull_break",
+    "sounds": [{"name": "minecraft:entity.skeleton.hurt", "type": "event", "pitch": 1.6}]
+  },
+  "entity.dread_lich.chill": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.chill",
+    "sounds": [{"name": "minecraft:entity.breeze.inhale", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.raise": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.raise",
+    "sounds": [{"name": "minecraft:particle.soul_escape", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.shallow": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.shallow",
+    "sounds": [{"name": "minecraft:entity.skeleton.ambient", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.ossuary": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.ossuary",
+    "sounds": [{"name": "minecraft:block.bone_block.break", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.wail": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.wail",
+    "sounds": [{"name": "minecraft:entity.ghast.warn", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.dissolve": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.dissolve",
+    "sounds": [{"name": "minecraft:block.sand.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.reform": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.reform",
+    "sounds": [{"name": "minecraft:entity.skeleton.step", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.unmade": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.unmade",
+    "sounds": [{"name": "minecraft:entity.skeleton.death", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.page": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.page",
+    "sounds": [{"name": "minecraft:item.book.page_turn", "type": "event", "pitch": 0.6}]
+  },
+  "entity.dread_lich.rollcall": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.rollcall",
+    "sounds": [{"name": "minecraft:block.note_block.basedrum", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.wraith": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.wraith",
+    "sounds": [{"name": "minecraft:entity.vex.ambient", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.crack": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.crack",
+    "sounds": [{"name": "minecraft:block.chain.break", "type": "event", "pitch": 0.8}]
+  },
+  "entity.dread_lich.entomb": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.entomb",
+    "sounds": [{"name": "minecraft:block.gravel.break", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.death": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.death",
+    "sounds": [{"name": "minecraft:block.candle.extinguish", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.lid_creak": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.lid_creak",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.8}]
+  },
+  "entity.dread_lich.lid_slam": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.lid_slam",
+    "sounds": [{"name": "minecraft:block.stone.place", "type": "event", "pitch": 0.5}]
+  },
+  "entity.dread_lich.lid_open": {
+    "_doc": "Stand-in: a vanilla event until its own .ogg is made (docs/bosses/28-dread-lich.md § Sound, #3201).",
+    "subtitle": "subtitles.exile_frontier.entity.dread_lich.lid_open",
+    "sounds": [{"name": "minecraft:block.piston.contract", "type": "event", "pitch": 0.5}]
+  },
   "entity.ooze_regent.squelch": {
     "subtitle": "subtitles.exile_frontier.entity.ooze_regent.squelch",
     "sounds": ["exile_frontier:entity/ooze_regent/squelch_1", "exile_frontier:entity/ooze_regent/squelch_2"]
@@ -285,6 +540,12 @@
     "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.6}]},
   "boss.prism_choir.death": {"_doc": "Vanilla stand-in until the Choir's own sound.", "subtitle": "subtitles.exile_frontier.boss.prism_choir.death",
     "sounds": [{"name": "minecraft:block.amethyst_cluster.break", "type": "event", "pitch": 0.5}]},
+  "boss.prism_choir.split": {"_doc": "Vanilla stand-in until the Choir's own sound.", "subtitle": "subtitles.exile_frontier.boss.prism_choir.split",
+    "sounds": [{"name": "minecraft:block.amethyst_cluster.break", "type": "event", "pitch": 0.5}]},
+  "boss.prism_choir.shard_lit": {"_doc": "Vanilla stand-in until the Choir's own sound.", "subtitle": "subtitles.exile_frontier.boss.prism_choir.shard_lit",
+    "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.4}]},
+  "boss.prism_choir.flare": {"_doc": "Vanilla stand-in until the Choir's own sound.", "subtitle": "subtitles.exile_frontier.boss.prism_choir.flare",
+    "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 1.8}]},
   "boss.hollow_star.turn": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.turn",
     "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.5}]},
   "boss.hollow_star.lance_draw": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.lance_draw",
@@ -297,6 +558,46 @@
     "sounds": [{"name": "minecraft:entity.warden.emerge", "type": "event", "pitch": 0.5}]},
   "boss.hollow_star.death": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.death",
     "sounds": [{"name": "minecraft:block.respawn_anchor.deplete", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.turn_tell": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.turn_tell",
+    "sounds": [{"name": "minecraft:block.piston.contract", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.null_clink": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.null_clink",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 1.8}]},
+  "boss.hollow_star.plate_break": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.plate_break",
+    "sounds": [{"name": "minecraft:entity.item.break", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.star_home": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.star_home",
+    "sounds": [{"name": "minecraft:block.amethyst_block.resonate", "type": "event", "pitch": 1.2}]},
+  "boss.hollow_star.inhale": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.inhale",
+    "sounds": [{"name": "minecraft:entity.breeze.inhale", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.kiln_roar": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.kiln_roar",
+    "sounds": [{"name": "minecraft:block.blastfurnace.fire_crackle", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.glob_spit": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.glob_spit",
+    "sounds": [{"name": "minecraft:entity.blaze.shoot", "type": "event", "pitch": 0.6}]},
+  "boss.hollow_star.arc_charge": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.arc_charge",
+    "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 1.6}]},
+  "boss.hollow_star.spire_whistle": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.spire_whistle",
+    "sounds": [{"name": "minecraft:item.trident.throw", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.glare_swell": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.glare_swell",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 1.8}]},
+  "boss.hollow_star.lens_focus": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.lens_focus",
+    "sounds": [{"name": "minecraft:block.amethyst_block.resonate", "type": "event", "pitch": 1.8}]},
+  "boss.hollow_star.flywheel": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.flywheel",
+    "sounds": [{"name": "minecraft:entity.minecart.riding", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.recall": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.recall",
+    "sounds": [{"name": "minecraft:block.conduit.activate", "type": "event", "pitch": 0.6}]},
+  "boss.hollow_star.cracking": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.cracking",
+    "sounds": [{"name": "minecraft:entity.turtle.egg_crack", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.face_fall": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.face_fall",
+    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.light_inhale": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.light_inhale",
+    "sounds": [{"name": "minecraft:block.conduit.deactivate", "type": "event", "pitch": 0.5}]},
+  "boss.hollow_star.heart_pulse": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.heart_pulse",
+    "sounds": [{"name": "minecraft:entity.warden.heartbeat", "type": "event", "pitch": 0.7}]},
+  "boss.hollow_star.sky_fills": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.boss.hollow_star.sky_fills",
+    "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 0.6}]},
+  "mob.hollow_mote.drift": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.mob.hollow_mote.drift",
+    "sounds": [{"name": "minecraft:block.amethyst_block.resonate", "type": "event", "pitch": 0.5}]},
+  "mob.hollow_mote.drink": {"_doc": "Vanilla stand-in until the Star's own sound.", "subtitle": "subtitles.exile_frontier.mob.hollow_mote.drink",
+    "sounds": [{"name": "minecraft:entity.generic.drink", "type": "event", "pitch": 1.6}]},
   "boss.remembered_fall.rise": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.echo.rise",
     "sounds": [{"name": "minecraft:block.respawn_anchor.charge", "type": "event", "pitch": 0.6}]},
   "boss.remembered_fall.crack": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.echo.crack",
@@ -329,6 +630,40 @@
     "sounds": [{"name": "minecraft:block.glass.hit", "type": "event"}]},
   "boss.remembered_fall.whistle": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.whistle",
     "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event"}]},
+  "boss.echo.catch": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.echo.catch",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 1.4}]},
+  "boss.remembered_fall.whistle_ghost": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.whistle_ghost",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event", "pitch": 1.6}]},
+  "boss.remembered_fall.impact": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.impact",
+    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 0.7}]},
+  "boss.remembered_fall.mark_fill": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.mark_fill",
+    "sounds": [{"name": "minecraft:block.note_block.hat", "type": "event"}]},
+  "boss.remembered_fall.sweep": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.sweep",
+    "sounds": [{"name": "minecraft:entity.blaze.shoot", "type": "event", "pitch": 0.7}]},
+  "boss.remembered_fall.trail": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.trail",
+    "sounds": [{"name": "minecraft:block.fire.ambient", "type": "event", "pitch": 0.8}]},
+  "boss.remembered_fall.great_fall": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.great_fall",
+    "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event", "pitch": 0.5}]},
+  "boss.remembered_fall.crater": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.crater",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.large_blast_far", "type": "event", "pitch": 0.6}]},
+  "boss.broken_chord.held": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.broken_chord.held",
+    "sounds": [{"name": "minecraft:block.amethyst_block.resonate", "type": "event", "pitch": 1.2}]},
+  "boss.broken_chord.pip": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.broken_chord.pip",
+    "sounds": [{"name": "minecraft:block.note_block.bell", "type": "event"}]},
+  "boss.broken_chord.hold": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.broken_chord.hold",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 0.8}]},
+  "boss.broken_chord.hum": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.broken_chord.hum",
+    "sounds": [{"name": "minecraft:block.respawn_anchor.ambient", "type": "event", "pitch": 0.6}]},
+  "boss.first_voice.line": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.first_voice.line",
+    "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 1.4}]},
+  "boss.first_voice.fold": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.first_voice.fold",
+    "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 1.2}]},
+  "boss.first_voice.hall": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.first_voice.hall",
+    "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event", "pitch": 1.0}]},
+  "boss.first_voice.hall_answer": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.first_voice.hall_answer",
+    "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event", "pitch": 0.9}]},
+  "boss.first_voice.answer_sour": {"_doc": "Vanilla stand-in until the Echoes' own sound (docs/bosses/21-echoes.md § Sound, #3111).", "subtitle": "subtitles.exile_frontier.boss.first_voice.answer_sour",
+    "sounds": [{"name": "minecraft:block.glass.hit", "type": "event", "pitch": 0.6}]},
   "boss.broken_chord.rise": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.echo.rise",
     "sounds": [{"name": "minecraft:block.respawn_anchor.charge", "type": "event", "pitch": 0.6}]},
   "boss.broken_chord.crack": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.echo.crack",
@@ -341,6 +676,22 @@
     "sounds": [{"name": "minecraft:block.amethyst_cluster.break", "type": "event", "pitch": 0.8}]},
   "boss.first_voice.set_in_sky": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.echo.set_in_sky",
     "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 0.6}]},
+  "boss.archon.count_light": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.count_light",
+    "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event", "pitch": 1.2}]},
+  "boss.archon.fork_hum": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.fork_hum",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 1.6}]},
+  "boss.archon.stroke": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.stroke",
+    "sounds": [{"name": "minecraft:entity.player.attack.sweep", "type": "event", "pitch": 0.6}]},
+  "boss.archon.ring": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.ring",
+    "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.5}]},
+  "boss.archon.star_fall": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.star_fall",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event", "pitch": 0.5}]},
+  "boss.archon.star_impact": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.star_impact",
+    "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.5}]},
+  "boss.archon.long_step": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.long_step",
+    "sounds": [{"name": "minecraft:entity.ravager.step", "type": "event", "pitch": 0.8}]},
+  "boss.archon.cradle_winch": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.cradle_winch",
+    "sounds": [{"name": "minecraft:block.chain.place", "type": "event", "pitch": 0.5}]},
   "boss.archon.relay": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.relay",
     "sounds": [{"name": "minecraft:block.lever.click", "type": "event"}]},
   "boss.archon.take": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.take",
@@ -351,6 +702,20 @@
     "sounds": [{"name": "minecraft:block.iron_door.open", "type": "event", "pitch": 0.5}]},
   "boss.archon.death": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.death",
     "sounds": [{"name": "minecraft:block.amethyst_block.resonate", "type": "event", "pitch": 0.8}]},
+  "boss.archon.seal_draw": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.seal_draw",
+    "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 0.7}]},
+  "boss.archon.seal_rise": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.seal_rise",
+    "sounds": [{"name": "minecraft:block.beacon.activate", "type": "event", "pitch": 1.4}]},
+  "boss.archon.pattern_break": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.pattern_break",
+    "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 1.6}]},
+  "boss.archon.wings": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.wings",
+    "sounds": [{"name": "minecraft:block.iron_trapdoor.open", "type": "event", "pitch": 0.6}]},
+  "mob.spent_iteration.step": {"_doc": "Vanilla stand-in until the Spent Iteration's own sound.", "subtitle": "subtitles.exile_frontier.mob.spent_iteration.step",
+    "sounds": [{"name": "minecraft:block.powder_snow.step", "type": "event", "pitch": 0.7}]},
+  "mob.spent_iteration.hug": {"_doc": "Vanilla stand-in until the Spent Iteration's own sound.", "subtitle": "subtitles.exile_frontier.mob.spent_iteration.hug",
+    "sounds": [{"name": "minecraft:block.glass.step", "type": "event", "pitch": 0.5}]},
+  "mob.spent_iteration.crumble": {"_doc": "Vanilla stand-in until the Spent Iteration's own sound.", "subtitle": "subtitles.exile_frontier.mob.spent_iteration.crumble",
+    "sounds": [{"name": "minecraft:block.powder_snow.break", "type": "event", "pitch": 0.8}]},
   "boss.thrummother.turn": {
     "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.turn",
@@ -986,6 +1351,62 @@
     "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
     "sounds": [{"name": "minecraft:entity.iron_golem.death", "type": "event", "pitch": 0.4, "volume": 1.0}]
   },
+  "boss.hundredcar.thump": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.warden.heartbeat", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.hundredcar.rumble": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.warden.emerge", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.hundredcar.grind": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.hundredcar.clatter": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.minecart.riding", "type": "event", "pitch": 1.0, "volume": 1.0}]
+  },
+  "boss.hundredcar.hum": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 0.7, "volume": 1.0}]
+  },
+  "boss.hundredcar.whine": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 1.6, "volume": 1.0}]
+  },
+  "boss.hundredcar.crack": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:entity.lightning_bolt.impact", "type": "event", "pitch": 1.4, "volume": 1.0}]
+  },
+  "boss.hundredcar.lid": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.iron_trapdoor.open", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.hundredcar.shriek": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.anvil.destroy", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.hundredcar.clang": {
+    "_doc": "Vanilla stand-in until the Hundredcar's own sound (docs/bosses/30-hundredcar.md \u00a7 Sound, #3078).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 1.4, "volume": 1.0}]
+  },
+  "boss.concord_engine.muster": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:event.raid.horn", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.concord_engine.couple": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.concord_engine.spring": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:entity.iron_golem.damage", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.concord_engine.relock": {
+    "_doc": "Vanilla stand-in until the Concord's own sound (docs/bosses/25-concord-engine.md \u00a7 Sound, #2074).",
+    "sounds": [{"name": "minecraft:block.chain.place", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
   "boss.crane_foreman.idle": {
     "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
     "sounds": [{"name": "minecraft:block.piston.extend", "type": "event", "pitch": 0.5, "volume": 1.0}]
@@ -1204,5 +1625,139 @@
   "block.sour_ground.ring": {
     "subtitle": "subtitles.exile_frontier.block.sour_ground.ring",
     "sounds": ["exile_frontier:block/sour_ground/ring_1", "exile_frontier:block/sour_ground/ring_2", "exile_frontier:block/sour_ground/ring_3"]
-  }
+  },
+  "entity.escapement.tick": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.wooden_button.click_on", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.escapement.tock": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.note_block.bass", "type": "event", "pitch": 0.8, "volume": 1.0}]},
+  "entity.escapement.lock": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.escapement.stopped": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 1.6, "volume": 1.0}]},
+  "entity.escapement.release": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.piston.extend", "type": "event", "pitch": 0.7, "volume": 1.0}]},
+  "entity.escapement.set_chime": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.2, "volume": 1.0}]},
+  "entity.escapement.pallet_raise": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.chain.place", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.escapement.pallet_slam": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.escapement.tooth_whir": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 1.3, "volume": 1.0}]},
+  "entity.escapement.winding": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:item.crossbow.loading_middle", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.escapement.ring_turn": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.escapement.mainspring_snap": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.chain.break", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.escapement.hand_sweep": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.7, "volume": 1.0}]},
+  "entity.escapement.strike_hour": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.escapement.death": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.escapement.winder_skitter": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:entity.silverfish.step", "type": "event", "pitch": 1.2, "volume": 1.0}]},
+  "entity.escapement.winder_wind": {"_doc": "Vanilla stand-in until the Escapement's own sound (docs/bosses/16-escapement.md § Sound, #3144).", "sounds": [{"name": "minecraft:item.crossbow.loading_start", "type": "event", "pitch": 1.4, "volume": 1.0}]},
+  "block.sculk_bell.toll": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.block.sculk_bell.toll", "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.6}]},
+  "boss.warden.attack_wind": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.attack_wind", "sounds": [{"name": "minecraft:entity.warden.attack_impact", "type": "event", "pitch": 0.6}]},
+  "boss.warden.lance_lock": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.lance_lock", "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.6}]},
+  "boss.warden.listen_drone": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.listen_drone", "sounds": [{"name": "minecraft:entity.warden.listening", "type": "event", "pitch": 0.6}]},
+  "boss.warden.leap_chuff": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.leap_chuff", "sounds": [{"name": "minecraft:entity.warden.agitated", "type": "event", "pitch": 0.7}]},
+  "boss.warden.heart_crack": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.heart_crack", "sounds": [{"name": "minecraft:block.bone_block.break", "type": "event", "pitch": 0.6}]},
+  "boss.warden.sound_mark": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.sound_mark", "sounds": [{"name": "minecraft:entity.warden.tendril_clicks", "type": "event", "pitch": 0.6}]},
+  "boss.warden.sound_burst": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.sound_burst", "sounds": [{"name": "minecraft:entity.warden.sonic_boom", "type": "event", "pitch": 1.8}]},
+  "boss.warden.bud_pulse": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.bud_pulse", "sounds": [{"name": "minecraft:block.sculk_sensor.clicking", "type": "event", "pitch": 0.8}]},
+  "boss.warden.choir": {"_doc": "Vanilla stand-in until the Warden rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.warden.choir", "sounds": [{"name": "minecraft:block.sculk_shrieker.shriek", "type": "event", "pitch": 0.7}]},
+  "entity.crucible_wyrm.breach_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.lava.pop", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.spit_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:entity.blaze.shoot", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.tail_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:item.trident.riptide_1", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.dive_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.amethyst_block.resonate", "type": "event", "pitch": 1.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.boil": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.lava.ambient", "type": "event", "pitch": 0.7, "volume": 1.0}]},
+  "entity.crucible_wyrm.death": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.crucible_wyrm.blow_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.note_block.flute", "type": "event", "pitch": 1.4, "volume": 1.0}]},
+  "entity.crucible_wyrm.breath_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.fire.ambient", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.lunge_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.lava.extinguish", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.boardable": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.4, "volume": 1.0}]},
+  "entity.crucible_wyrm.ride": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event", "pitch": 1.0, "volume": 1.0}]},
+  "entity.crucible_wyrm.roll_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:item.armor.equip_chain", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.shrug": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:entity.fishing_bobber.retrieve", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.dive": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:entity.generic.splash", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.crucible_wyrm.hiss": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event", "pitch": 1.2, "volume": 1.0}]},
+  "entity.crucible_wyrm.set": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.glass.place", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.forge_bell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.chain_snap": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.chain.break", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.coil_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.wake_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:block.lava.extinguish", "type": "event", "pitch": 1.3, "volume": 1.0}]},
+  "entity.crucible_wyrm.slop": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:item.bucket.empty_lava", "type": "event", "pitch": 0.8, "volume": 1.0}]},
+  "entity.crucible_wyrm.gate_ram_tell": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3453).", "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.gate_ram": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3453).", "sounds": [{"name": "minecraft:entity.zombie.attack_iron_door", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.crucible_wyrm.final_set": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3453).", "sounds": [{"name": "minecraft:block.glass.place", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.crucible_wyrm.cullet": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3453).", "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 1.3, "volume": 1.0}]},
+  "entity.crucible_wyrm.crab_clack": {"_doc": "Vanilla stand-in until the Crucible Wyrm's own sound (docs/bosses/17-crucible-wyrm.md § Sound, #3145).", "sounds": [{"name": "minecraft:entity.turtle.egg_crack", "type": "event", "pitch": 1.4, "volume": 1.0}]},
+  "entity.arc_tyrant.leader_hiss": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event", "pitch": 1.6, "volume": 1.0}]},
+  "entity.arc_tyrant.stroke": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:entity.lightning_bolt.impact", "type": "event", "pitch": 1.0, "volume": 1.0}]},
+  "entity.arc_tyrant.swat_crack": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:item.trident.thunder", "type": "event", "pitch": 1.6, "volume": 1.0}]},
+  "entity.arc_tyrant.recoil_whine": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 1.4, "volume": 1.0}]},
+  "entity.arc_tyrant.busbar_hum": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 0.7, "volume": 1.0}]},
+  "entity.arc_tyrant.hunted": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.note_block.pling", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.arc_tyrant.death": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.arc_tyrant.wire_burn": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3453).", "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event", "pitch": 1.6, "volume": 1.0}]},
+  "entity.arc_tyrant.ground_fault": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3453).", "sounds": [{"name": "minecraft:entity.breeze.charge", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.arc_tyrant.sky_black": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3453).", "sounds": [{"name": "minecraft:entity.lightning_bolt.thunder", "type": "event", "pitch": 0.5, "volume": 1.0}]},
+  "entity.arc_tyrant.charge_buzz": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event", "pitch": 1.4, "volume": 1.0}]},
+  "entity.arc_tyrant.breaker_throw": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.iron_trapdoor.close", "type": "event", "pitch": 0.6, "volume": 1.0}]},
+  "entity.arc_tyrant.breaker_return": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.iron_trapdoor.open", "type": "event", "pitch": 0.7, "volume": 1.0}]},
+  "entity.arc_tyrant.breaker_click": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.tripwire.click_on", "type": "event", "pitch": 1.0, "volume": 1.0}]},
+  "entity.arc_tyrant.spoke_rise": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.note_block.bit", "type": "event", "pitch": 1.0, "volume": 1.0}]},
+  "entity.arc_tyrant.water_fizz": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.bubble_column.upwards_ambient", "type": "event", "pitch": 1.4, "volume": 1.0}]},
+  "entity.arc_tyrant.backfeed_whine": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 1.8, "volume": 1.0}]},
+  "entity.arc_tyrant.crown_ring": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event", "pitch": 1.0, "volume": 1.0}]},
+  "entity.arc_tyrant.trip_crackle": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:block.fire.ambient", "type": "event", "pitch": 1.8, "volume": 1.0}]},
+  "entity.arc_tyrant.grand_earth": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:entity.lightning_bolt.thunder", "type": "event", "pitch": 0.7, "volume": 1.0}]},
+  "entity.arc_tyrant.crown_discharge": {"_doc": "Vanilla stand-in until the Arc Tyrant's own sound (docs/bosses/18-arc-tyrant.md § Sound, #3146).", "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 0.7, "volume": 1.0}]},
+  "boss.wither.waking": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.waking", "sounds": [{"name": "minecraft:entity.wither.spawn", "type": "event", "pitch": 0.8}]},
+  "boss.wither.tithe_mark": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.tithe_mark", "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.5}]},
+  "boss.wither.tithe_count": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.tithe_count", "sounds": [{"name": "minecraft:block.note_block.hat", "type": "event", "pitch": 0.8}]},
+  "boss.wither.tithe_pass": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.tithe_pass", "sounds": [{"name": "minecraft:block.chain.place", "type": "event", "pitch": 1.2}]},
+  "boss.wither.tithe_bank": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.tithe_bank", "sounds": [{"name": "minecraft:block.respawn_anchor.charge", "type": "event", "pitch": 0.8}]},
+  "boss.wither.tithe_paid": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.tithe_paid", "sounds": [{"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 0.8}]},
+  "boss.wither.tithe_due": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.tithe_due", "sounds": [{"name": "minecraft:entity.wither.hurt", "type": "event", "pitch": 0.6}]},
+  "boss.wither.soul_wail": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.soul_wail", "sounds": [{"name": "minecraft:entity.ghast.warn", "type": "event", "pitch": 0.7}]},
+  "boss.wither.ash_charge": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.ash_charge", "sounds": [{"name": "minecraft:entity.wither.shoot", "type": "event", "pitch": 0.7}]},
+  "boss.wither.tail_coil": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.tail_coil", "sounds": [{"name": "minecraft:entity.skeleton.ambient", "type": "event", "pitch": 0.5}]},
+  "boss.wither.gaze_hum": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.gaze_hum", "sounds": [{"name": "minecraft:block.beacon.activate", "type": "event", "pitch": 0.6}]},
+  "boss.wither.dive_draw": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.dive_draw", "sounds": [{"name": "minecraft:entity.wither.ambient", "type": "event", "pitch": 0.6}]},
+  "boss.wither.collection_toll": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.collection_toll", "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event", "pitch": 0.5}]},
+  "boss.wither.rib_crack": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.rib_crack", "sounds": [{"name": "minecraft:block.bone_block.break", "type": "event", "pitch": 0.5}]},
+  "boss.wither.chain_snap": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.chain_snap", "sounds": [{"name": "minecraft:block.chain.break", "type": "event", "pitch": 0.6}]},
+  "boss.wither.heads_tear": {"_doc": "Vanilla stand-in until the Wither rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.wither.heads_tear", "sounds": [{"name": "minecraft:entity.wither.break_block", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.wake": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.wake", "sounds": [{"name": "minecraft:entity.ender_dragon.ambient", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.roar": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.roar", "sounds": [{"name": "minecraft:entity.ender_dragon.growl", "type": "event", "pitch": 0.8}]},
+  "boss.dragon.crash": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.crash", "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.break_free": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.break_free", "sounds": [{"name": "minecraft:entity.ender_dragon.growl", "type": "event", "pitch": 1.2}]},
+  "boss.dragon.unbound": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.unbound", "sounds": [{"name": "minecraft:block.anvil.destroy", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.chain_snap": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.chain_snap", "sounds": [{"name": "minecraft:block.chain.break", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.haul_down": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.haul_down", "sounds": [{"name": "minecraft:block.chain.place", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.crank": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.crank", "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.8}]},
+  "boss.dragon.harpoon": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.harpoon", "sounds": [{"name": "minecraft:item.crossbow.shoot", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.latch": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.latch", "sounds": [{"name": "minecraft:item.trident.hit", "type": "event", "pitch": 0.7}]},
+  "boss.dragon.curtain_ping": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.curtain_ping", "sounds": [{"name": "minecraft:block.glass.hit", "type": "event", "pitch": 1.4}]},
+  "boss.dragon.seal_crack": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.seal_crack", "sounds": [{"name": "minecraft:block.glass.break", "type": "event", "pitch": 0.4}]},
+  "boss.dragon.pillar_fall": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.pillar_fall", "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.wing_tear": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.wing_tear", "sounds": [{"name": "minecraft:item.elytra.flying", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.bolt_inhale": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.bolt_inhale", "sounds": [{"name": "minecraft:entity.ender_dragon.shoot", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.bolt_burst": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.bolt_burst", "sounds": [{"name": "minecraft:entity.dragon_fireball.explode", "type": "event", "pitch": 1.0}]},
+  "boss.dragon.stoop_screech": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.stoop_screech", "sounds": [{"name": "minecraft:entity.phantom.swoop", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.wingbeat_windup": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.wingbeat_windup", "sounds": [{"name": "minecraft:entity.ender_dragon.flap", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.thrash_roar": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.thrash_roar", "sounds": [{"name": "minecraft:entity.ender_dragon.growl", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.chain_rattle": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.chain_rattle", "sounds": [{"name": "minecraft:block.chain.hit", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.star_call": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.star_call", "sounds": [{"name": "minecraft:block.beacon.power_select", "type": "event", "pitch": 0.6}]},
+  "boss.dragon.star_land": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.star_land", "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 1.2}]},
+  "boss.dragon.blink": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.blink", "sounds": [{"name": "minecraft:entity.enderman.teleport", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.plumb_lift": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.plumb_lift", "sounds": [{"name": "minecraft:block.chain.step", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.snap": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.snap", "sounds": [{"name": "minecraft:entity.ender_dragon.hurt", "type": "event", "pitch": 0.8}]},
+  "boss.dragon.coil_rumble": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.coil_rumble", "sounds": [{"name": "minecraft:entity.ravager.roar", "type": "event", "pitch": 0.5}]},
+  "boss.dragon.flood_inhale": {"_doc": "Vanilla stand-in until the Ender Dragon rework's own sound.", "subtitle": "subtitles.exile_frontier.boss.dragon.flood_inhale", "sounds": [{"name": "minecraft:entity.ender_dragon.growl", "type": "event", "pitch": 0.5}]},
+  "boss.keeper.wake": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.wake", "sounds": [{"name": "minecraft:block.trial_spawner.ominous_activate", "type": "event", "pitch": 0.8}]},
+  "boss.keeper.hop": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.hop", "sounds": [{"name": "minecraft:entity.breeze.jump", "type": "event", "pitch": 0.8}]},
+  "boss.keeper.updraft_chord": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.updraft_chord", "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event", "pitch": 0.7}]},
+  "boss.keeper.downburst": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.downburst", "sounds": [{"name": "minecraft:entity.breeze.wind_burst", "type": "event", "pitch": 0.7}]},
+  "boss.keeper.struck_down": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.struck_down", "sounds": [{"name": "minecraft:entity.breeze.death", "type": "event", "pitch": 0.6}]},
+  "boss.keeper.tide_bell": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.tide_bell", "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.6}]},
+  "boss.keeper.slap": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.slap", "sounds": [{"name": "minecraft:entity.player.splash", "type": "event", "pitch": 0.7}]},
+  "boss.keeper.strand": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.strand", "sounds": [{"name": "minecraft:entity.bogged.hurt", "type": "event", "pitch": 0.7}]},
+  "boss.keeper.wave": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.wave", "sounds": [{"name": "minecraft:ambient.underwater.exit", "type": "event", "pitch": 0.6}]},
+  "boss.keeper.glare_hum": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.glare_hum", "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 1.6}]},
+  "boss.keeper.glare_flash": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.glare_flash", "sounds": [{"name": "minecraft:entity.firework_rocket.blast", "type": "event", "pitch": 1.4}]},
+  "boss.keeper.gutter": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.gutter", "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event", "pitch": 0.6}]},
+  "boss.keeper.midnight": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.midnight", "sounds": [{"name": "minecraft:block.glass.step", "type": "event", "pitch": 0.5}]},
+  "boss.keeper.whisper": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.whisper", "sounds": [{"name": "minecraft:entity.phantom.flap", "type": "event", "pitch": 1.4}]},
+  "boss.keeper.snuff": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.snuff", "sounds": [{"name": "minecraft:block.candle.extinguish", "type": "event", "pitch": 0.8}]},
+  "boss.keeper.lunge_bell": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.lunge_bell", "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 1.5}]},
+  "boss.keeper.dawn": {"_doc": "Vanilla stand-in until the Meridian Keepers' own sound.", "subtitle": "subtitles.exile_frontier.boss.keeper.dawn", "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event", "pitch": 0.8}]}
 }

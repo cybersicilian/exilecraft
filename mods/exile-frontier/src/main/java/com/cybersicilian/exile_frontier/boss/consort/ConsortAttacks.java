@@ -33,7 +33,13 @@ import org.jetbrains.annotations.Nullable;
  *   is thrown up, with 20 ticks of grace.</li>
  * </ul>
  * Majors come every {@link #MAJOR} ticks, minors every {@link #MINOR}, never a minor landing within 15 ticks of a major.
- * Phase two's refracted fans, starfall, plunge pairs and lance come with the gleamlets in slice 2, as does the swallow.
+ *
+ * <p>Slice 2 (#3147, not compiled): while burdened it fans at its top cutter on the cradle's own clock
+ * ({@link #burdenedFan}); after the Veil the fan is refracted (seven shards over 90°, two more for each gleamlet that
+ * merged since the last, and any gleamlet in the arc lit white), the majors turn plunge pair, swallow, prism lance
+ * ({@link ConsortLate}), the minors add the starfall, and whoever hangs {@link #ALOFT} above the floor for
+ * {@link #ALOFT_TICKS} ticks is the next blink burst's mark. With Dissonant's twin beside it ({@link ConsortPair}) the
+ * twin fans {@link #CROSSFIRE} ticks after and takes the pair's second plunge.
  */
 final class ConsortAttacks {
     /** Weights of its attack damage: the plunge is the unit (35%). */
@@ -43,6 +49,12 @@ final class ConsortAttacks {
     static final double PLUNGE_RISE = 10.0, PLUNGE_RADIUS = 4.0, RING_SPEED = 0.15, PLUNGE_THROW = 0.9;
     static final double FAN_HALF = 30.0, BURST_REACH = 10.0;
     static final int FAN_SHARDS = 5, BURST_SHARDS = 8, TOUCH_EVERY = 20;
+    static final int LATE_SHARDS = 7, CROWD_SHARDS = 9, MERGE_SHARDS = 2, CROSSFIRE = 15, ALOFT_TICKS = 100;
+    static final double LATE_HALF = 45.0, ALOFT = 20.0;
+
+    /** A fan owed on a clock of its own (the burdened fan, the twin's crossfire): who, and when it locks and flies. */
+    private record Owed(UUID target, long locks, long flies) {
+    }
 
     private final GleamConsortEntity consort;
     private int major = 120, minor = 50, majors;
@@ -50,9 +62,25 @@ final class ConsortAttacks {
     /** Who each volley has struck: one shard a volley a player. */
     private final Map<UUID, Set<UUID>> volleys = new HashMap<>();
     private final Map<UUID, Long> touched = new HashMap<>();
+    private final Map<UUID, Integer> aloft = new HashMap<>();
+    private final ConsortLate late;
+    private int bonus;
+    private @Nullable Owed owed;
+    private @Nullable Vec3 owedAim;
 
     ConsortAttacks(GleamConsortEntity consort) {
         this.consort = consort;
+        this.late = new ConsortLate(consort);
+    }
+
+    /** The starfall and the lance. */
+    ConsortLate late() {
+        return late;
+    }
+
+    /** A gleamlet merged: its next fan throws two more shards. */
+    void merged() {
+        bonus += MERGE_SHARDS;
     }
 
     private long now() {
@@ -65,19 +93,46 @@ final class ConsortAttacks {
         LivingEntity target = consort.getTarget();
         if (target == null || !target.isAlive()) return;
         boolean late = consort.phase() >= 2;
-        if (--major <= 0) { // majors alternate the plunge (the farthest) and the swallow (the nearest)
-            boolean swallow = majors % 2 == 1;
-            LivingEntity near = swallow ? nearest(target) : target;
-            if (swallow ? consort.swallow().start(level, near) : plunge(level, target)) {
+        if (--major <= 0) {
+            // The Courtship alternates the plunge (the farthest) and the swallow (the nearest); after the Veil the
+            // majors turn plunge pair, swallow, prism lance.
+            int turn = late ? majors % 3 : majors % 2;
+            boolean began;
+            if (turn == 1) {
+                Player mark = consort.swallow().mark(level); // Hollow: whoever freed the last captive is next
+                began = consort.swallow().start(level, mark != null ? mark : nearest(target));
+            } else if (turn == 2) {
+                began = this.late.lance(level, target);
+                if (began) majorLands = now() + ConsortLate.LANCE_WHOLE;
+            } else {
+                began = plunge(level, target, late ? (consort.players(GleamConsortEntity.PRESENT).size() >= 8 ? 2 : 1) : 0);
+            }
+            if (began) {
                 majors++;
                 major = late ? MAJOR_LATE : MAJOR;
                 return;
             }
         }
         if (--minor <= 0 && now() + ConsortRig.FAN_TELL > majorLands + MINOR_GAP) {
-            boolean fired = consort.getRandom().nextBoolean() ? fan(level, target) : burst(level, target);
+            Player high = highest(level);
+            int pick = consort.getRandom().nextInt(late ? 3 : 2);
+            boolean fired = high != null ? burst(level, high)
+                    : pick == 0 ? fan(level, target) : pick == 1 ? burst(level, target) : this.late.starfall(level);
             minor = fired ? (late ? MINOR_LATE : MINOR) : 10;
         }
+    }
+
+    /** Whoever has hung {@link #ALOFT} over the floor for {@link #ALOFT_TICKS}: the next blink burst is theirs. */
+    private @Nullable Player highest(ServerLevel level) {
+        for (Map.Entry<UUID, Integer> e : aloft.entrySet()) {
+            if (e.getValue() < ALOFT_TICKS) continue;
+            Player p = level.getPlayerByUUID(e.getKey());
+            if (p != null && p.isAlive()) {
+                e.setValue(0);
+                return p;
+            }
+        }
+        return null;
     }
 
     /** The player nearest it, the swallow's mark ({@code fallback} with nobody near). */
@@ -96,6 +151,78 @@ final class ConsortAttacks {
     /** Server, every tick: forgets finished volleys. */
     void tickHazards(ServerLevel level) {
         if (consort.tickCount % 100 == 0) volleys.clear();
+        late.tick(level);
+        double floor = consort.bed().y;
+        for (Player p : consort.players(GleamConsortEntity.PRESENT)) {
+            if (p.getY() > floor + ALOFT) aloft.merge(p.getUUID(), 1, Integer::sum);
+            else aloft.remove(p.getUUID());
+        }
+        tickOwed(level);
+    }
+
+    /**
+     * Burdened, it still fans: at its top cutter, on the cradle's clock, with the same tell and lock as any fan. It
+     * holds nothing up: the cradle keeps turning and the captive keeps digesting.
+     */
+    void burdenedFan(ServerLevel level, Player at) {
+        fanIn(level, at, 0);
+    }
+
+    /** A fan owed {@code delay} ticks from now (the twin's crossfire: the two tells and locks never coincide). */
+    void fanIn(ServerLevel level, LivingEntity at, int delay) {
+        if (owed != null) return;
+        long start = now() + delay;
+        owed = new Owed(at.getUUID(), start + ConsortRig.FAN_LOCK, start + ConsortRig.FAN_TELL);
+        owedAim = at.getEyePosition();
+    }
+
+    private void tickOwed(ServerLevel level) {
+        if (owed == null || owedAim == null) return;
+        long now = now();
+        if (consort.veiled() || consort.isDeadOrDying()) {
+            owed = null;
+            return;
+        }
+        long start = owed.flies - ConsortRig.FAN_TELL;
+        if (now < start) return;
+        if (now == start) {
+            consort.act(Act.FAN_CHARGE);
+            chime(level);
+        }
+        if (now < owed.locks && level.getEntity(owed.target) instanceof LivingEntity t && t.isAlive()) owedAim = t.getEyePosition();
+        if (now == owed.locks) lock(level);
+        int n = shards();
+        double half = half();
+        if (consort.tickCount % 3 == 0) drawFan(level, owedAim, n, half);
+        if (now < owed.flies) return;
+        owed = null;
+        loose(level, owedAim, n, half);
+    }
+
+    /** How many shards its fan throws now, and how wide: five over 60°; after the Veil seven over 90° (nine for eight). */
+    private int shards() {
+        boolean late = consort.phase() >= 2;
+        int n = !late ? FAN_SHARDS : consort.players(GleamConsortEntity.PRESENT).size() >= 8 ? CROWD_SHARDS : LATE_SHARDS;
+        return n + bonus;
+    }
+
+    private double half() {
+        return consort.phase() >= 2 ? LATE_HALF : FAN_HALF;
+    }
+
+    private void loose(ServerLevel level, Vec3 aim, int n, double half) {
+        consort.act(Act.FAN_RELEASE);
+        ConsortRig.sound(level, consort.position(), ConsortRig.S_SHARD_FIRE, 2.5F, 1.0F);
+        bonus = 0;
+        UUID volley = UUID.randomUUID();
+        Vec3 flat = new Vec3(aim.x - consort.getX(), 0.0, aim.z - consort.getZ());
+        Vec3 out = flat.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, consort.getYRot()) : flat.normalize();
+        Vec3 from = core().add(out.scale(consort.getBbWidth() / 2.0 + 0.2));
+        Vec3 dir = aim.subtract(from);
+        for (int i = 0; i < n; i++) {
+            double turn = -half + 2.0 * half * i / (n - 1);
+            GleamShard.loose(level, consort, from, dir.yRot((float) Math.toRadians(turn)), volley, SHARD);
+        }
     }
 
     /** Touching it: 10% and a soft push, once each {@link #TOUCH_EVERY} ticks a player. */
@@ -128,6 +255,11 @@ final class ConsortAttacks {
     void clear(ServerLevel level) {
         volleys.clear();
         touched.clear();
+        aloft.clear();
+        owed = null;
+        bonus = 0;
+        late.clear();
+        GleamletEntity.clear(level, consort);
     }
 
     private Vec3 core() {
@@ -154,37 +286,48 @@ final class ConsortAttacks {
         consort.face(target.position());
         consort.act(Act.FAN_CHARGE);
         chime(level);
+        int n = shards();
+        double half = half();
         GroundTell lanes = (lvl, progress) -> {
             if (progress * ConsortRig.FAN_TELL < ConsortRig.FAN_LOCK) aim[0] = target.getEyePosition();
-            if (consort.tickCount % 3 == 0) drawFan(lvl, aim[0]);
+            if (consort.tickCount % 3 == 0) drawFan(lvl, aim[0], n, half);
         };
+        GleamConsortEntity twin = consort.pair().other(level);
+        if (twin != null) twin.attacks().fanIn(level, target, CROSSFIRE);
         consort.windUp(ConsortRig.FAN_LOCK, null, () -> lock(level));
-        consort.windUp(ConsortRig.FAN_TELL, lanes, () -> {
-            consort.act(Act.FAN_RELEASE);
-            ConsortRig.sound(level, consort.position(), ConsortRig.S_SHARD_FIRE, 2.5F, 1.0F);
-            UUID volley = UUID.randomUUID();
-            Vec3 from = core().add(Vec3.directionFromRotation(0.0F, consort.getYRot()).scale(2.2));
-            Vec3 dir = aim[0].subtract(from);
-            for (int i = 0; i < FAN_SHARDS; i++) {
-                double turn = -FAN_HALF + 2.0 * FAN_HALF * i / (FAN_SHARDS - 1);
-                GleamShard.loose(level, consort, from, dir.yRot((float) Math.toRadians(turn)), volley, SHARD);
-            }
-        });
+        consort.windUp(ConsortRig.FAN_TELL, lanes, () -> loose(level, aim[0], n, half));
         return true;
     }
 
-    /** The fan's five lanes on the floor, as far as the shards fly. */
-    private void drawFan(ServerLevel level, Vec3 aim) {
+    /**
+     * The fan's lanes on the floor, as far as the shards fly. After the Veil any gleamlet in the arc turns its prism
+     * to the Consort and glows white, and the two lanes it will add are drawn in thin white lines.
+     */
+    private void drawFan(ServerLevel level, Vec3 aim, int n, double half) {
         Vec3 from = consort.position();
         Vec3 flat = new Vec3(aim.x - from.x, 0.0, aim.z - from.z);
         if (flat.lengthSqr() < 1.0E-4) return;
         flat = flat.normalize();
-        for (int i = 0; i < FAN_SHARDS; i++) {
-            Vec3 lane = flat.yRot((float) Math.toRadians(-FAN_HALF + 2.0 * FAN_HALF * i / (FAN_SHARDS - 1)));
+        for (int i = 0; i < n; i++) {
+            Vec3 lane = flat.yRot((float) Math.toRadians(-half + 2.0 * half * i / (n - 1)));
             for (double d = 3.0; d <= GleamShard.RANGE; d += 1.5) {
                 Vec3 p = from.add(lane.scale(d));
                 double y = GroundTell.surface(level, p.x, from.y, p.z);
                 level.sendParticles(ConsortRig.WHITE, p.x, y + 0.1, p.z, 1, 0.0, 0.0, 0.0, 0.0);
+            }
+        }
+        if (consort.phase() < 2) return;
+        double cos = Math.cos(Math.toRadians(half));
+        for (GleamletEntity g : GleamletEntity.of(level, consort)) {
+            Vec3 to = new Vec3(g.getX() - from.x, 0.0, g.getZ() - from.z);
+            if (to.lengthSqr() < 1.0E-4 || to.length() > GleamShard.RANGE || to.normalize().dot(flat) < cos) continue;
+            g.light(6);
+            for (int side = -1; side <= 1; side += 2) {
+                Vec3 lane = to.normalize().yRot((float) Math.toRadians(GleamShard.REFRACT * side));
+                for (double d = 1.0; d <= 8.0; d += 1.0) {
+                    Vec3 p = g.position().add(lane.scale(d));
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, p.x, g.getY() + 0.4, p.z, 1, 0.0, 0.0, 0.0, 0.0);
+                }
             }
         }
     }
@@ -250,7 +393,12 @@ final class ConsortAttacks {
 
     // ---- the plunge ----
 
-    private boolean plunge(ServerLevel level, LivingEntity target) {
+    /**
+     * The plunge on {@code target}; with {@code more}, the plunge pair: once it lands, another whole plunge (rise,
+     * follow and lock) on another player, {@code more} times. Alone against one player the pair's second is a fan
+     * instead; with Dissonant's twin the second drop is the twin's.
+     */
+    boolean plunge(ServerLevel level, LivingEntity target, int more) {
         int whole = ConsortRig.RISE_TICKS + PLUNGE_FOLLOW + PLUNGE_LOCK + ConsortRig.DROP_TICKS;
         if (!consort.director().admit(target.getUUID(), now(), whole)) return false;
         majorLands = now() + whole;
@@ -277,9 +425,33 @@ final class ConsortAttacks {
                 consort.fly(new Leap(top, top, PLUNGE_FOLLOW + PLUNGE_LOCK, 0.0), () -> {
                     consort.act(Act.PLUNGE_DROP);
                     Vec3 land = new Vec3(ring[0].x, GroundTell.surface(level, ring[0].x, ring[0].y, ring[0].z), ring[0].z);
-                    consort.fly(new Leap(consort.position(), land, ConsortRig.DROP_TICKS, 0.0), () -> landPlunge(level, land));
+                    consort.fly(new Leap(consort.position(), land, ConsortRig.DROP_TICKS, 0.0), () -> {
+                        landPlunge(level, land);
+                        if (more > 0) second(level, target, more - 1);
+                    });
                 }));
         return true;
+    }
+
+    /** The pair's second drop: on someone other than {@code first}, the farthest from where it landed. */
+    private void second(ServerLevel level, LivingEntity first, int more) {
+        Player next = null;
+        double far = -1.0;
+        for (Player p : consort.players(GleamConsortEntity.PRESENT)) {
+            if (p == first || consort.swallow().holds(p)) continue;
+            double d = p.distanceToSqr(consort);
+            if (d > far) {
+                far = d;
+                next = p;
+            }
+        }
+        if (next == null) { // one player: a fan follows the plunge, never the same ring twice
+            if (first.isAlive()) fanIn(level, first, 10);
+            return;
+        }
+        GleamConsortEntity twin = consort.pair().other(level);
+        if (twin != null && !twin.busy()) twin.attacks().plunge(level, next, more);
+        else plunge(level, next, more);
     }
 
     private void landPlunge(ServerLevel level, Vec3 at) {
@@ -293,11 +465,12 @@ final class ConsortAttacks {
             if (off.x * off.x + off.z * off.z > PLUNGE_RADIUS * PLUNGE_RADIUS || Math.abs(off.y) > 3.0) continue;
             if (consort.strike(p, Blow.PLUNGE, PLUNGE, PLUNGE_THROW)) consort.director().grace(p.getUUID(), now());
         }
-        // Four gel puddles round the ring's edge (40% slow, 100 ticks) come with the arena's fight blocks in slice 2.
+        // Four gel puddles round the ring's edge: a slow for 100 ticks (ConsortArena).
         for (int i = 0; i < 4; i++) {
             double a = Math.toRadians(45.0 + 90.0 * i);
             double x = at.x + Mth.cos((float) a) * PLUNGE_RADIUS, z = at.z + Mth.sin((float) a) * PLUNGE_RADIUS;
             level.sendParticles(ConsortRig.fx(ConsortRig.P_DROP), x, at.y + 0.2, z, 12, 0.6, 0.05, 0.6, 0.02);
+            consort.rimArena().puddle(level, new Vec3(x, at.y, z));
         }
     }
 }

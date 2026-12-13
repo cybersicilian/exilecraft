@@ -44,7 +44,7 @@ vanilla-plus blocks, but the pack ships them to both).
 | Biome API | TerraBlender | 4.1.0.8 | How Exile Frontier's biomes join the world | Frontier depends on it |
 | Nether | Incendium | 5.4.4 | Big, varied Nether biomes and structures | Alpha on 1.21.x; the Act 4 to 5 rework sits on it (#41) |
 | Nether | Amplified Nether | 1.2.16 | A 256-high Nether: the "bigger Nether" | Same authors as Incendium, made to stack |
-| End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
+| End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | Restyled by Exile Frontier's `outside_end` feature (#2380): the outside palette over the outer islands' End stone, hanging bells and repeat stacks. No Nullscape file is overridden. Written 2026-12-13, not compiled |
 | Structures | YUNG's API + Better Dungeons, Mineshafts, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
 | Water | Exile Wilderness (ours) | | Streams, lakes and their outlets from one plan; every water reaches the Boundary Seas | Replaced Streams Reflowing (Ian, 2026-12-01). [Water](#water), below |
@@ -308,6 +308,13 @@ with the ore showing through. They are what a Satiscraftory miner is worth placi
 scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
 was cut (Ian, 2026-11-30).
 
+Which chunk a deposit is tried in comes from the seed-time ore plan (#1674, `exile_wilderness:ore_plan`, `OrePlan`):
+the same one-in-N odds as a rarity filter, rolled from the world seed, the ore and the chunk, so the realm history can
+list a region's ore bodies (`geo/OreBodies`) before any chunk generates and the deposits stand where it read them.
+Six landforms are placed by the same plan (`"reads_as"`, `"globe": true`: sinkhole, sea cave, painted shelter, cinder
+cone, fumarole field, mud pots), so the history reads them as cave mouths and volcanic ground
+(`docs/lore-generation.md` § Seed-time sources).
+
 **Ore geodes (2026-12-09).** Ian: "let's have ore geodes and make ores look nicer; to help make things more
 aesthetic". Five metals have a geode of their own, vanilla's geode feature (`exile_ores:geode_<metal>`,
 `GEODES` in `datapacks/tools/gen_ores.py`) at the metal's depths, one chunk in 64 for each. The crust is smooth basalt
@@ -440,7 +447,7 @@ structure's content stays where the ledger put it.
 | Ruined portals (7) | **Failed Gate**: an Artificer ring of Foundry obsidian that took the note and failed | Artificer | Wake to Settling (1) | Ruined-portal chest; the report says the way below opens only at the Foundry | Built |
 | Pillager outpost | **Hollowed Watch**: a blackened tower with tents and an empty cage | Hollowed | Settling to Frontier (1 to 2) | Pillagers; outpost chest; the creed of the Hollow Star | Built |
 | Desert pyramid | **Reliquary**: an Artificer tomb half drowned in sand | Artificer | Frontier (3) | Brushable sand, a sealed vault, four chests, the plate | Built |
-| Desert pyramid, deep (#1196) | **Star Tomb**: a pyramid over a winding stair of the pack's traps (darts, a warding eye, an iron-trapdoor pit, fire darts) down to a buried star muffled in wool | Artificer | Frontier (3), steered to deserts and the Stormglass Erg | Traps with tells, four chests; the star-chart puzzle and the chamber's accessory are #3429 | Built, uncompiled |
+| Desert pyramid, deep (#1196) | **Star Tomb**: a pyramid over a winding stair of the pack's traps (darts, a warding eye, an iron-trapdoor pit, fire darts) down to a buried star muffled in wool | Artificer | Frontier (3), steered to deserts and the Stormglass Erg | Traps with tells; the chamber is sealed and opens by the star chart (three stars in the hall's ceiling, the fallen one amethyst; three levers and hatches at the stair's foot, #3429); four chests, one always holding a movement accessory and a Spirit Orb (`chests/star_tomb_chamber`); a second way in: the dead Hollowed robbers' shaft from the west face's first ledge (a black banner and spoil mark it) to the fourth flight, past three traps, their skulls lying at the fire run (#3454) | Built, uncompiled |
 | Igloo | **Trapper's Lodge**: a sunk log cabin with a cold cellar | Settler | Hardlands (5) | Igloo chest in the cellar; the trapper's journal | Built |
 | Jungle temple | **Overgrown Reliquary**: an Artificer tomb the jungle took | Artificer | Frontier (3), steered to jungles | A dart passage (trap faces and a skull on the plates are the tell); a lever puzzle, the order's mark over the true lever, a floor dart under each false one; the vault's two jungle-temple chests | Built, uncompiled |
 | Woodland mansion | **Hollowed Hall**: a dark-oak manor with a shuttered gallery | Hollowed | Settling to Frontier (2) | Evokers and vindicators; mansion chests; the creed of the Hollow Star | Built |
@@ -455,7 +462,8 @@ structure's content stays where the ledger put it.
 | Mineshafts | **Old Workings**: an Artificer pit head (timber frame, winch and chain) over a 24-deep shaft, four railed galleries off its foot | Artificer | every ring (1), not announced | Mineshaft chests at the gallery ends; a cave spider nest whose webs thicken for eight blocks before it | Built, uncompiled |
 | Villages | Settlements | Settler | by ring | Commons towns | #131 |
 | Bastion remnant | **Gilded Hold**: a Hollowed hold of blackstone shot with gold, a rampart round a keep, sited on the Nether's floor under the roof (the structure's `floor_scan`) | Hollowed | the Nether (5) | Piglins, two brutes, two hoglins in a pen; the treasure, hoglin-stable, bridge and two other bastion chests; the hoard behind a dart run (plates across the keep, a trap at each end with its face showing, a skull on the plates) | Built, uncompiled; vanilla's `nether_complexes` lists the fortress alone (with Incendium, whose placement it keeps) |
-| Fortress, end city | Nether and End kinds | | Acts 4 to 8 | Wither altar, elytra | Waiting: the fortress holds the Wither's altar (#2293), the End city the Lootr elytra chest (#936); #3431. YUNG's fortresses and End island until then |
+| End city | **Mooring Spire**: a purpur spire of four floors on an end-stone footing, a gangway from its roof walk to a moored ship (`world/landmark/EndBuilders`); sited on the End's islands, never over the void | Starwatch | the End (8) | Shulkers on each floor and the ship; `end_city_treasure` chests; the ship's stern holds the Lootr elytra chest (`lootr:chests/elytra`, a wing membrane, #936) | **Built** 2026-12-13, not compiled; `minecraft:end_cities` off (frequency 0) |
+| Fortress | Nether kind | | Acts 4 to 7 | Wither altar | **Kept**: YUNG's Better Fortresses stays (agent default, #3431): it holds the Wither's altar (#2293), and a rebuild would only move it |
 
 **Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
 and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.

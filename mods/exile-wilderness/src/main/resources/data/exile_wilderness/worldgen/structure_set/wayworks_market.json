@@ -1,0 +1,11 @@
+{
+  "structures": [{"structure": "exile_wilderness:wayworks_market", "weight": 1}],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 28,
+    "separation": 12,
+    "salt": 59521891,
+    "globe": "minecraft:overworld",
+    "exclusion_zone": {"other_set": "exile_wilderness:sealed_gate", "chunk_count": 6}
+  }
+}

@@ -41,10 +41,26 @@
       "name": "Hardy",
       "nodes": [
         {
+          "id": "stamp_your_feet",
+          "name": "Stamp Your Feet",
+          "text": "stamp your feet to warm your legs",
+          "level": 5,
+          "needs": "",
+          "how": "Jump in place three times."
+        },
+        {
+          "id": "huddle",
+          "name": "Huddle",
+          "text": "stand close to an ally and you both warm",
+          "level": 10,
+          "needs": "",
+          "how": "Stand within a block of an ally."
+        },
+        {
           "id": "snow_angel",
           "name": "Snow Angel",
           "text": "lie in snow for ten seconds and whatever is hunting you loses you",
-          "level": 5,
+          "level": 15,
           "needs": "snow",
           "how": "Lie in snow for ten seconds; whatever is hunting you loses you."
         },

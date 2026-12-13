@@ -30,7 +30,7 @@
     },
     {
       "level": 45,
-      "text": "Heirloom: an old grave can hold a lost artifact"
+      "text": "Heirloom: opening a grave in a tomb shows where a lost heirloom lies in it"
     },
     {
       "level": 70,
@@ -38,7 +38,7 @@
     },
     {
       "level": 99,
-      "text": "Barrow King: a crypt's master tomb opens without waking its guardians"
+      "text": "Barrow King: a tomb lord's room opens without waking its dead"
     }
   ],
   "branches": [
@@ -47,10 +47,26 @@
       "name": "Resurrection Man",
       "nodes": [
         {
+          "id": "read_the_stone",
+          "name": "Read the Stone",
+          "text": "a headstone tells you how rich its grave was dug",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a headstone."
+        },
+        {
+          "id": "sound_the_lid",
+          "name": "Sound the Lid",
+          "text": "tap a coffin and hear whether it is empty",
+          "level": 10,
+          "needs": "",
+          "how": "Use an empty hand on a coffin."
+        },
+        {
           "id": "quiet_spade",
           "name": "Quiet Spade",
           "text": "digging or brushing in a crypt makes no vibration",
-          "level": 5,
+          "level": 15,
           "needs": "a shovel or brush, inside a crypt",
           "how": "Dig or brush inside a crypt; sculk and wardens don't hear it."
         },

@@ -51,6 +51,7 @@ public final class TollInit {
         });
         NeoForge.EVENT_BUS.addListener(RealmTollPosts::onTick);
         NeoForge.EVENT_BUS.addListener(RealmTollPosts::onStopped);
+        NeoForge.EVENT_BUS.addListener(BorderDodge::onTick);   // a border crossed off the road, laden (#1501)
         if (FMLEnvironment.dist == Dist.CLIENT) TollClient.init(modBus);
     }
 }

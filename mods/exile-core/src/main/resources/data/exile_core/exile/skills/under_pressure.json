@@ -41,10 +41,26 @@
       "name": "Depth",
       "nodes": [
         {
+          "id": "slow_rise",
+          "name": "Slow Rise",
+          "text": "rise holding a line and the bends do not take you",
+          "level": 5,
+          "needs": "a line or a chain",
+          "how": "Climb a rope or chain to the surface."
+        },
+        {
+          "id": "hand_signs",
+          "name": "Hand Signs",
+          "text": "sign to allies underwater and they see what you mean",
+          "level": 10,
+          "needs": "",
+          "how": "Use the ping key underwater."
+        },
+        {
           "id": "equalise",
           "name": "Equalise",
           "text": "sneak and your ears clear, so rising fast does no harm",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Crouch and your ears clear, so rising fast does no harm."
         },

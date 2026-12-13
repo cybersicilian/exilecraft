@@ -40,13 +40,20 @@ import java.util.UUID;
  * here is what it needs", showing {@code shows} at the player's eyes, at most once every two seconds.
  * Leaving a dimension is never locked, and creative and spectator players pass (as {@code compat.portals.PortalGates}
  * lets them through see-through portals). A lock naming an advancement the server doesn't know refuses everyone and logs it.
+ *
+ * <p>A dimension the pack has cut is <b>closed</b>: <pre>{ "dimension": "irons_spellbooks:pocket_dimension", "closed": true }</pre>
+ * It names no advancement and carries nobody in survival, whatever spell, frame or command would send them (#2375:
+ * Cyberspace is the one pocket world). Its refusal is the "wrong place" mark, since nothing earns the way in.
  */
 public final class DimensionLocks extends SimpleJsonResourceReloadListener {
     public static final DimensionLocks INSTANCE = new DimensionLocks();
     private static final long CUE_INTERVAL_TICKS = 40;
 
-    /** One lock: entering {@code dimension} needs {@code advancement}; {@code shows} is what the refusal shows. */
-    public record Lock(ResourceLocation dimension, ResourceLocation advancement, Item shows) {}
+    /**
+     * One lock: entering {@code dimension} needs {@code advancement}; {@code shows} is what the refusal shows. A
+     * {@code closed} lock has no advancement (null) and lets nobody in.
+     */
+    public record Lock(ResourceLocation dimension, ResourceLocation advancement, Item shows, boolean closed) {}
 
     private volatile Map<ResourceLocation, Lock> locks = Map.of();
     private final Map<UUID, Long> lastCue = new HashMap<>();
@@ -68,11 +75,12 @@ public final class DimensionLocks extends SimpleJsonResourceReloadListener {
             try {
                 JsonObject o = json.getAsJsonObject();
                 ResourceLocation dim = ResourceLocation.parse(GsonHelper.getAsString(o, "dimension"));
-                ResourceLocation adv = ResourceLocation.parse(GsonHelper.getAsString(o, "advancement"));
+                boolean closed = GsonHelper.getAsBoolean(o, "closed", false);
+                ResourceLocation adv = closed ? null : ResourceLocation.parse(GsonHelper.getAsString(o, "advancement"));
                 Item shows = o.has("shows")
                         ? BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(o, "shows")))
                         : Items.AIR;
-                loaded.put(dim, new Lock(dim, adv, shows));
+                loaded.put(dim, new Lock(dim, adv, shows, closed));
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad dimension lock {}: {}", file, ex.getMessage());
             }
@@ -100,9 +108,10 @@ public final class DimensionLocks extends SimpleJsonResourceReloadListener {
         return out;
     }
 
-    /** Whether this player has done the lock's advancement. */
+    /** Whether this player has done the lock's advancement; nobody in survival has, for a closed dimension. */
     public static boolean unlocked(ServerPlayer player, Lock lock) {
         if (player.isCreative() || player.isSpectator()) return true;
+        if (lock.closed()) return false;
         AdvancementHolder holder = player.server.getAdvancements().get(lock.advancement());
         if (holder == null) {
             ExileCore.LOGGER.error("Dimension lock on {} names unknown advancement {}", lock.dimension(), lock.advancement());
@@ -116,7 +125,8 @@ public final class DimensionLocks extends SimpleJsonResourceReloadListener {
         Long last = lastCue.get(player.getUUID());
         if (last != null && now - last < CUE_INTERVAL_TICKS) return;
         lastCue.put(player.getUUID(), now);
-        if (lock.shows() == Items.AIR) Cue.no(player, Why.UNSKILLED);
+        if (lock.closed()) Cue.no(player, Why.PLACE);
+        else if (lock.shows() == Items.AIR) Cue.no(player, Why.UNSKILLED);
         else Cue.want(player, player.getEyePosition(), new ItemStack(lock.shows()));
     }
 }

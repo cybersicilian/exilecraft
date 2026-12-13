@@ -61,8 +61,7 @@
     ],
     "D": [
       "minecraft:oak_door",
-      "#minecraft:doors",
-      "air"
+      "#minecraft:doors"
     ],
     "V": [
       "minecraft:oak_trapdoor",
@@ -76,6 +75,10 @@
     "I": "any"
   },
   "form": {
+    "model": "exile_core:formed/greenhouse_5x5",
+    "body": {"scale": 1.6667, "at": [24, 12.5, -24]},
+    "signature": {"part": "louvre", "model": "exile_core:formed/greenhouse_5x5_louvre", "pivot": [24, 43, -48], "axis": "x", "motion": "rock", "swing": 22, "scale": 1},
+    "dress": [{"model": "exile_core:formed/greenhouse_5x5_fire", "when": ["until:burns_until"], "lit": true}],
     "group": "greenhouse",
     "keep": [
       "D",

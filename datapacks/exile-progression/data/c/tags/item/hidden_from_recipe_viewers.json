@@ -3738,6 +3738,10 @@
       "required": false
     },
     {
+      "id": "apotheosis:gem_cutting_table",
+      "required": false
+    },
+    {
       "id": "apotheosis:gold_upgrade_smithing_template",
       "required": false
     },
@@ -4475,6 +4479,10 @@
     },
     {
       "id": "ars_nouveau:arcanist_robes",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:archwood_chest",
       "required": false
     },
     {
@@ -24222,6 +24230,10 @@
       "required": false
     },
     {
+      "id": "dustydecorations:burlap",
+      "required": false
+    },
+    {
       "id": "dustydecorations:burlap_awning",
       "required": false
     },
@@ -30670,11 +30682,19 @@
       "required": false
     },
     {
+      "id": "framedblocks:framed_chest",
+      "required": false
+    },
+    {
       "id": "framedblocks:framed_hopper",
       "required": false
     },
     {
       "id": "framedblocks:framed_one_way_window",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_secret_storage",
       "required": false
     },
     {
@@ -40239,6 +40259,10 @@
     },
     {
       "id": "lilis_lucky_lures:spear",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:kiln",
       "required": false
     },
     {
@@ -65811,6 +65835,10 @@
     },
     {
       "id": "twilightforest:chipped_keepsake_casket",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cinder_furnace",
       "required": false
     },
     {

@@ -41,10 +41,26 @@
       "name": "Lie-In",
       "nodes": [
         {
+          "id": "forty_winks",
+          "name": "Forty Winks",
+          "text": "doze sitting up against a wall",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch against a wall and hold still."
+        },
+        {
+          "id": "hammock",
+          "name": "Hammock",
+          "text": "sling a hammock between two trees to sleep in",
+          "level": 10,
+          "needs": "cloth and rope",
+          "how": "Use a hammock on two trunks three blocks apart."
+        },
+        {
           "id": "catnap",
           "name": "Catnap",
           "text": "a daytime lie-down in any bed heals limbs",
-          "level": 5,
+          "level": 15,
           "needs": "a bed",
           "how": "Lie down in any bed in the daytime to heal limbs."
         },

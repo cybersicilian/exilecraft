@@ -2,6 +2,10 @@
   "entity": "irons_spellbooks:archevoker",
   "kind": "monster",
   "act": 2,
+  "acts": [
+    2,
+    9
+  ],
   "level": 180,
   "habitat": [
     "irons_spellbooks:evoker_fort"

@@ -1,7 +1,18 @@
 {
-  "_doc": "The Gale Orrery's storm bolts: lightning resistance pips answer them (#1483).",
+  "_doc": "The Gale Orrery's storm bolts and the Arc Tyrant's arcs: lightning resistance pips answer them (#1483), and Return Stroke keeps them (#3459). The Tyrant's swat is a blow, not a shock.",
   "replace": false,
   "values": [
-    "exile_frontier:gale_orrery_bolt"
+    "exile_frontier:gale_orrery_bolt",
+    "exile_frontier:arc_tyrant_backfeed",
+    "exile_frontier:arc_tyrant_charge",
+    "exile_frontier:arc_tyrant_discharge",
+    "exile_frontier:arc_tyrant_landfall",
+    "exile_frontier:arc_tyrant_lash",
+    "exile_frontier:arc_tyrant_mote",
+    "exile_frontier:arc_tyrant_sag",
+    "exile_frontier:arc_tyrant_spoke",
+    "exile_frontier:arc_tyrant_stroke",
+    "exile_frontier:arc_tyrant_trip",
+    "exile_frontier:arc_tyrant_water"
   ]
 }

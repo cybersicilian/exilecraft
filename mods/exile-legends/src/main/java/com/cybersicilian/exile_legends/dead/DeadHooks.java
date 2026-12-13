@@ -63,21 +63,15 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
         long day = Towns.day(server);
         String name = FolkData.get(server).name(p.id);
         DeadData data = DeadData.get(server);
-        Departed departed = new Departed(p.id, s.id, name, day, how);
-        departed.specialist = p.specialist == null ? "" : p.specialist;
-        departed.trade = p.profession == null ? "" : p.profession;
-        departed.species = p.species == null ? "" : p.species;
-        departed.risen = Risen.rising(p.id);
-        data.dead.put(p.id, departed);
-        data.setDirty();
         FolkData folk = FolkData.get(server);
-        FolkRules.grieve(p.id, name, folk.ofTown(s.id), day);
+        Departed departed = DeadRules.depart(s, p, name, day, how, Risen.rising(p.id), data.dead, folk.ofTown(s.id));
+        data.setDirty();
         folk.setDirty();
         Optional<SettlementData.Town> town = Towns.town(server, s);
         if (town.isEmpty()) return;
         Towns.chronicle(server, town.get(), "townsperson_died", Map.of("who", name, "town", s.name, "how", how),
                 List.of(p.id), true);
-        if (departed.risen) return;
+        if (!DeadRules.leavesCoffin(departed)) return;
         ServerLevel level = Towns.level(server, town.get());
         BlockPos at = FolkHooks.deathPos != null ? FolkHooks.deathPos : town.get().center.above();
         dropCoffin(level, at, p.id, name);

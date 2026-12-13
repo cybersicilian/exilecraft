@@ -160,6 +160,8 @@ final class TownErrands {
         Stars.Table stars = AskStars.table(player.server);
         List<String> pests = null;
         List<Errand.Place> places = null;
+        Optional<Errand> hoped = hoped(book, who, forms, s, p, month, today, tags, regard, stars);
+        if (hoped.isPresent()) return hoped;
         int start = Math.floorMod(p.id.hashCode(), forms.size());
         for (int i = 0; i < forms.size(); i++) {
             Errand.Template t = forms.get((start + i) % forms.size());
@@ -196,6 +198,28 @@ final class TownErrands {
             }
             int done = book.progress(who, job.ask().id());   // a hunt's heads or a clear so far
             return Optional.of(done == 0 ? job : job.withDone(done));
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * The errand a person's own hope makes (#1899, {@link TownHopes}): while the stores hold none of the good they
+     * hope for, a delivery of it to them, by the first delivery form open to this player this month.
+     */
+    private static Optional<Errand> hoped(Errands book, UUID who, List<Errand.Template> forms, Settlement s, Townsperson p,
+                                          String month, long today, Set<String> tags, int regard, Stars.Table stars) {
+        Optional<String> good = TownHopes.good.apply(s, p);
+        if (good.isEmpty() || s.market.stock(good.get()) >= 1) return Optional.empty();
+        Optional<Commodity> c = DailyTick.goods.get(good.get());
+        if (c.isEmpty()) return Optional.empty();
+        long price = s.market.price(c.get(), s.target(c.get()));
+        if (price <= 0) return Optional.empty();
+        Errand.Shortage wanted = new Errand.Shortage(good.get(), 0, 1, price);
+        for (Errand.Template t : forms) {
+            if (t.kind() != Ask.Kind.DELIVERY || t.to() != Errand.Binding.GIVER || !t.inMonth(month)
+                    || !(t.goods().isEmpty() || t.goods().contains(good.get()))) continue;
+            Optional<Errand> out = Errand.compile(t, wanted, p.id, s.id, null, 0, p.purse, today, tags, regard, stars);
+            if (out.isPresent() && !book.met(who, out.get().ask().id())) return out;
         }
         return Optional.empty();
     }
@@ -238,6 +262,22 @@ final class TownErrands {
                 .append(" ").append(stars(x.stars())), icons(x)));
     }
 
+    /** What a giver adds to their thanks for an errand done. */
+    @FunctionalInterface
+    public interface Word {
+        Optional<Component> after(ServerPlayer player, TownspersonEntity giver);
+    }
+
+    private static volatile Word word = (player, giver) -> Optional.empty();
+
+    /**
+     * Sets what a thankful giver has to tell (#1660's errand hook, #3456: Legends gives word of an undertaking the
+     * town has heard of). One teller; the last set stands.
+     */
+    public static void word(Word teller) {
+        word = teller;
+    }
+
     /** Errand pressed: hand it in when the player can meet it, else say what is wanted and offer to take it on. */
     static void press(ServerPlayer player, TownspersonEntity e) {
         for (var c : TownCarries.to(player, e.getUUID())) {
@@ -259,6 +299,7 @@ final class TownErrands {
                 Places.say(player.server, x.lead()).ifPresent(l -> said.append(" ").append(l));
                 Places.pointed(player, x.lead());
             }
+            if (paid.isPresent()) word.after(player, e).ifPresent(l -> said.append(" ").append(l));
             TownTalk.say(player, e, said);
             return;
         }

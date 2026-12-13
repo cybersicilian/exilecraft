@@ -548,10 +548,73 @@
       ]
     },
     {
+      "entity": "exile_frontier:dread_lich",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
       "entity": "iceandfire:dread_queen",
       "levels": [
         450,
         550
+      ]
+    },
+    {
+      "entity": "exile_frontier:dread_queen",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "terramity:cave_gnome",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "terramity:royal_gnome",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "terramity:gob",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "terramity:dungeon_effigy",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "terramity:dungeon_sentry",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "terramity:stygian_soul",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "terramity:trial_guardian",
+      "levels": [
+        360,
+        450
       ]
     },
     {
@@ -1322,6 +1385,13 @@
       "levels": [
         200,
         280
+      ]
+    },
+    {
+      "entity": "exile_frontier:surveyor",
+      "levels": [
+        800,
+        880
       ]
     },
     {

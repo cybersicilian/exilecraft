@@ -4,17 +4,15 @@
   "key": {
     "#": {
       "tag": "c:plates/iron"
-    },
-    "@": {
-      "tag": "c:plates/iron"
     }
   },
   "pattern": [
-    "#@#",
-    "@#@"
+    " # ",
+    "# #"
   ],
   "result": {
-    "count": 6,
+    "count": 3,
     "id": "dustydecorations:corrugated_metal_sheet"
-  }
+  },
+  "_comment": "#2231: three iron plates bent into a ridge; two rows of three stay Create Deco's iron bars overlay."
 }

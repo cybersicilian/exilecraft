@@ -317,6 +317,21 @@ public final class LocalSky {
         return !level.dimensionType().hasFixedTime() && !dayAt(level, pos);
     }
 
+    /**
+     * Ticks from now until dusk over this block ({@link Sky#ticksToDusk}): 0 when it is night there already, -1 where
+     * no dusk comes within a day. Where the sun is not local, by the world clock (vanilla's beds open at 12,542).
+     */
+    public static long ticksToDuskAt(Level level, BlockPos pos) {
+        if (level.dimensionType().hasFixedTime()) return -1;
+        Geo.Frame frame = level.isClientSide() || !local(level) ? null : frame(level);
+        if (frame == null) {
+            long tick = Math.floorMod(level.getDayTime(), (long) DAY);
+            return tick >= 12542 && tick < 23460 ? 0 : Math.floorMod(12542 - tick, (long) DAY);
+        }
+        Geo.Position g = Geo.at(frame, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        return Sky.ticksToDusk(CALIBRATION, level.getDayTime(), dayOfYear(level), g.latitude(), g.longitude(), (long) DAY);
+    }
+
     /** Vanilla's {@code getTimeOfDay} (0 noon, 0.5 midnight) over this block, as {@link #dayAt}. */
     public static float timeOfDayOver(Level level, BlockPos pos) {
         double t = level.isClientSide() ? Double.NaN : timeOfDayAt(level, pos.getX(), pos.getZ());

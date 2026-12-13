@@ -13,7 +13,7 @@ rate merchants pay (Ian, 2026-12-01), except in a block's own drops.
 
 Weight, quality, conditions and other functions are kept. An entry whose count can't be scaled (a binomial, an
 `add`, a conditional set_count) is left as it is and reported. Coin piles' own block tables stay item drops: a pile
-is one kind of coin. With no PATH it rewrites every loot table in datapacks/exile-progression, our mods' resources
+is one kind of coin, and so is a Create Deco coin stack (merged into the piles, #3459). With no PATH it rewrites every loot table in datapacks/exile-progression, our mods' resources
 and the structure-loot bases; fixup_datapack.py runs it after every regeneration. --check writes nothing and exits 1
 when an entry is left to convert.
 """
@@ -27,7 +27,7 @@ WORTH = {"exile_commons:garnet_bead": 1, "exile_commons:topaz_bead": 100, "exile
 EMERALDS = {"minecraft:emerald": 100, "minecraft:emerald_block": 900, "minecraft:emerald_ore": 100,
             "minecraft:deepslate_emerald_ore": 100}
 ENTRY = "exile_commons:coins"
-KEEP = ("_bead_pile.json",)  # a pile's block table drops that pile's own beads
+KEEP = ("_bead_pile.json", "_coinstack.json")  # a pile's (or coin stack's) block table drops that pile's own beads
 GLOBS = ["datapacks/exile-progression/data/*/loot_table/**/*.json", "mods/*/src/main/resources/data/*/loot_table/**/*.json",
          "tools/progression/structure_loot_bases/**/*.json", "tools/progression/generators/bosses/structures/**/*.json",
          "tools/progression/generators/magic/boss_pools.json"]

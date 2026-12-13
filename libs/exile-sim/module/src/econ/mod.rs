@@ -12,6 +12,7 @@ mod links;
 pub(crate) mod rows;
 mod seed;
 mod snap;
+mod town_day;
 
 use exile_sim_rules::econ::life::{self, DAY_TICKS, SLICE};
 use exile_sim_rules::simcore::clock::{Move, Pace, TICKS_PER_SECOND};
@@ -178,6 +179,7 @@ pub fn econ_forget(ctx: &ReducerContext, name: String) -> Result<(), String> {
     ctx.db.econ_caravan().world().delete(w.id);
     ctx.db.econ_price().world().delete(w.id);
     ctx.db.econ_gone().world().delete(w.id);
+    ctx.db.econ_move().world().delete(w.id);
     let lines: Vec<u64> = ctx.db.factory_line().world().filter(w.id).map(|l| l.id).collect();
     lines.into_iter().for_each(|l| factory::forget(ctx, l));
     ctx.db.econ_world().id().delete(w.id);
@@ -207,6 +209,7 @@ pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> 
         let time = loaded.world.time;
         let w = EconWorld { time, day: time.div_euclid(DAY_TICKS), price_level, ..w };
         clock::store(ctx, &w, loaded, &report);
+        town_day::dawn(ctx, &w, report.dawns.len()); // needs, safety, bedrooms, migrants and upkeep (#2324)
         links::grow(ctx, w.id, report.dawns.len()); // the towns' builders lay their links (#2326)
         factory::run(ctx, &w);
         let w = ctx.db.econ_world().id().update(w);

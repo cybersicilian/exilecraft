@@ -172,6 +172,7 @@ states come from one synced `STATE` int.
 | --- | --- | --- | --- |
 | idle | client loop | 40 | Wings fold and twitch; the abdomen pumps (segment 2 slides 0.5 px); the antennae sweep ±10° |
 | walk | limb swing | - | Legs in tripod gait (front and hind of one side with the middle of the other); the abdomen drags with a ±4° sway |
+| stagger | event 81 | 12 | A leg breaks off at the knee: she flinches down onto the side that gave, wings flaring (#3093) |
 | fly | `STATE` = FLYING or CHARGING | loop | Wings blur: zRot ±40° every 2 ticks; legs tuck 30° |
 | dance_turn | event 70 | 10 (P2: 8) | The body yaws to the dance spoke; the antennae point down it |
 | buzz | event 71, once per buzz | 8 (P2: 6) | The abdomen chain swings left then right (±25° at segment 4); the stripes flash; wings shiver |
@@ -287,6 +288,15 @@ or band 3 on spoke 6 next time.
   - They die with her and drop nothing. They give ranged and caster players a job, and they keep the far side of the
     dial from being a free spot.
 - **Workers** are particles only: they crawl over placed blocks to show the wax-over. They have no hitbox.
+
+## Finisher: Heat Ball (built 2026-12-13, #3093; not compiled)
+
+`ThrumFinisher` (`docs/bosses/finishers.md`, rung 4). On a spent player before her she pipes and sends the swarm; it
+balls them where they hang and buzzes until it cooks them. The ball is the Dissonant heat ball's own entity, drawn
+round the held player. She dances the ball's count while it cooks, so any player's blow on her through the hold throws
+the count and the swarm scatters; three blows on the ball break it too, which the held player can land from inside.
+She balls nobody under her coat of bees, in her cluster, on the wing, mid-dance, mid-charge or with a heat ball already
+up. It borrows `pipe`, `launch`, `buzz_fast` and `dance_turn` until her model's next pass gives her finisher clips.
 
 ## Resonance modes
 

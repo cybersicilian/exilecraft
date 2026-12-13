@@ -63,8 +63,8 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
+| `eternalnether:cobbled_blackstone` Cobbled Blackstone (Eternal Nether) | block | 4 | None: mined blackstone gives Stoneworks' cobbled form |  | datapack; → stoneworks:cobbled_blackstone; Rule 1 (#1640 item 2): one cobbled blackstone. minecraft:blocks/blackstone drops stoneworks:cobbled_blackstone (silk touch keeps blackstone), Eternal Nether's own block drops i… | Every source yields stoneworks:cobbled_blackstone instead; hidden from the Ledger. |
 | `eternalnether:warped_ender_pearl` Warped Ender Pearl | item | 5 | Warped Enderman drop |  | datapack; → minecraft:ender_pearl; Merged into the ender pearl (purpose map, #1237): the warped enderman drops ender pearls; no recipe or loot names it | Every source yields minecraft:ender_pearl instead; hidden from the Ledger. |
-| `eternalnether:cobbled_blackstone` Cobbled Blackstone (Eternal Nether) | block | - | None: mined blackstone gives Stoneworks' cobbled form |  | datapack; → stoneworks:cobbled_blackstone; Rule 1 (#1640 item 2): one cobbled blackstone. minecraft:blocks/blackstone drops stoneworks:cobbled_blackstone (silk touch keeps blackstone), Eternal Nether's own block drops i… | Every source yields stoneworks:cobbled_blackstone instead; hidden from the Ledger. |
 
 ### hide (2)
 

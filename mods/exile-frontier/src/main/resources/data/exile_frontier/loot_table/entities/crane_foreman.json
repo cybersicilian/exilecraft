@@ -39,6 +39,16 @@
       ]
     },
     {
+      "name": "coupling",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:slew_ring"
+        }
+      ]
+    },
+    {
       "name": "plate_first",
       "rolls": 1,
       "conditions": [
@@ -50,7 +60,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "chemlib:tungsten_ingot",
+          "name": "createbigcannons:nethersteel_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -79,7 +89,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "chemlib:tungsten_ingot",
+          "name": "createbigcannons:nethersteel_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -170,6 +180,63 @@
             "type": "minecraft:constant",
             "value": 1000000
           }
+        }
+      ]
+    },
+    {
+      "name": "dissonant_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/crane_foreman/dissonant"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:pincer\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonant_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/crane_foreman/dissonant"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:pincer\"}"
+            }
+          ]
         }
       ]
     }

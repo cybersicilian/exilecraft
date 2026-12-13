@@ -1,0 +1,23 @@
+package exile.vectors 1.0
+use exile.realm
+
+trigger plain on season.turn
+  when town.fed town < 600
+  limit town 1 per year
+  cue rumour town rumour.vector.plain town
+
+trigger nested on season.turn
+  when any
+    when all
+      when town.player town
+      when town.fed town >= 600
+    when town.near_players town is no
+  when town.population town > 40
+  limit once
+  cue rumour town rumour.vector.nested town
+
+trigger gated on delve.entered
+  when player.tag soldier
+  when town.player town is no
+  limit 2 per season
+  cue journal player journal.vector.gated town

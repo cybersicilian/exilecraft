@@ -95,6 +95,8 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
         // The Stellar Cannon's muzzle at the south pole and the Vigil round it (docs/stellar-cannon.md, #1576).
         com.cybersicilian.exile_wilderness.world.cannon.StellarCannon.register(modBus);
+        // The two wonders, one of each per world: the Mines of Thanok (#2267) and Olsyippius (#2265).
+        com.cybersicilian.exile_wilderness.world.wonder.Wonders.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
@@ -137,6 +139,8 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onEntityTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onBreak);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onServerTick);
+        // The Rising: the Cannon's bore through the lower layers, and the hatch that opens from below first (#1576).
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.RisingCrossing::onPlayerTick);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                 com.cybersicilian.exile_wilderness.world.globe.LayerCrossing.onServerStopped());
         com.cybersicilian.exile_wilderness.world.globe.SphereFields.register(modBus); // fields on the ball (#1614, #1618)
@@ -173,6 +177,10 @@ public final class ExileWilderness {
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.trap.Traps::addBlockEntityBlocks); // spill trap, conjuring frame (#1878)
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.WildOres::readHostedAsBase);   // #3129
+        // Wayworks draws Distant Horizons' far terrain from the seed instead of generated chunks (#3451).
+        if (ModList.get().isLoaded("distanthorizons")) {
+            com.cybersicilian.exile_wilderness.world.wayworks.far.DhFarTerrain.register();
+        }
         if (ModList.get().isLoaded("terrablender")) {
             // Its own class, so TerraBlender's types only load when TerraBlender is present.
             event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);

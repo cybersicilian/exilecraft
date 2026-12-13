@@ -206,14 +206,14 @@ final class BiomeLandmarks {
         Ruin.weather(pl, rnd, -3, 0, -3, 3, 4, 3, 0.05f, 0.04f, (x, z) -> false);
     }
 
-    /** 8. Gall Oak Pasture: oak inkmaker's bench beside an oak stump, ink cauldron, and crate find. */
+    /** 8. Gall Oak Pasture: oak inkmaker's bench beside an oak stump, ink cauldron, and the inkmaker's things left on the bench. */
     static void inkmakersBench(LandmarkPiece piece, Placer pl, RandomSource rnd) {
         Ruin.clear(pl, -4, 0, -3, 4, 4, 3);
         shedFrame(pl, -3, 1, -2, 2, Blocks.OAK_PLANKS.defaultBlockState(), Blocks.OAK_FENCE.defaultBlockState(),
                 Blocks.OAK_SLAB.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState());
         pl.set(-2, 0, -1, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
         pl.set(0, 0, -1, Blocks.CRAFTING_TABLE.defaultBlockState());
-        pl.loot(0, 0, 1, barrelUp(), loot("inkmakers_bench"), RandomSource.create(piece.seed));
+        pl.spread(0, 1, -1, loot("inkmakers_bench"), RandomSource.create(piece.seed));   // laid out on the bench (#3324)
         // Wide oak stump outside the bench.
         for (int x = 2; x <= 3; x++) for (int z = -1; z <= 0; z++) pl.set(x, 0, z, Blocks.OAK_LOG.defaultBlockState());
         Ruin.weather(pl, rnd, -4, 0, -3, 4, 3, 3, 0.03f, 0.02f, (x, z) -> x <= 1 && Math.abs(z) <= 2);

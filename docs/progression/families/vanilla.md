@@ -451,3 +451,26 @@ Vanilla's two dripstone verbs stay, hands-on and slow, before any pump.
   (no mixin on `PointedDripstoneBlock`'s fluid transfer, no data on mud or clay). Mud is Act 1 (water on dirt, or
   swamps and mangroves), so this road to clay opens there; it is listed among clay's roads in `problems.json`
   (`clay`).
+
+## Archaeology by region (#1478)
+
+Written 2026-12-13, not compiled. Design call: [design-calls-vanilla-systems.md](../design-calls-vanilla-systems.md), item 1.
+
+- **Where the finds are.** The suspicious sand and gravel in the pack's own ruins (Exile Wilderness landmarks) roll
+  one table, `exile_wilderness:archaeology/by_region`, which hands on to the table of the ring the block stands in.
+  Workshop ruins (two silted spots in the floor) stand in every ring; the sand reliquary, the drowned quarter and the
+  ash-buried village keep their brushable fill and now give their region's finds too.
+- **The sets.** Each ring's four sherds are its collecting set, named in the atlas entry of every region in that ring:
+
+  | Ring | Sherds | Relics |
+  |---|---|---|
+  | Wake | Shelter, Sheaf, Plenty, Friend | clay, flint, bone, charcoal |
+  | Settling | Angler, Explorer, Miner, Brewer | brick, candle, bowl, flower pot |
+  | Frontier | Archer, Prize, Arms Up, Scrape | glass bottle, paper, feather, string |
+  | Hardlands | Blade, Burn, Danger, Snort | chain, iron nugget, leather, book |
+  | Outlands | Mourner, Skull, Heartbreak, Howl | nautilus shell, prismarine crystals, glow ink sac, the Relic disc |
+
+  Flow, Guster and Heart stay with vanilla's own tables (trial chambers, other mods' ruins). No gear, XP or emeralds.
+- **Brushing pays Exploration.** `exile/skill_xp/vanilla.json` gives suspicious sand and gravel 40 Exploration XP
+  when the find comes out (Core `BrushFindMixin`). Breaking the block pays nothing.
+- **Ledger.** The sherds, suspicious blocks and the brush already have their rows (`vanilla.csv`, Exploration).

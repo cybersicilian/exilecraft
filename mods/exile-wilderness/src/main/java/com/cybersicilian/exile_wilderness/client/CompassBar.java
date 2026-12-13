@@ -220,13 +220,20 @@ public final class CompassBar {
      * the region, and beneath it, smaller, whose the building is, what it all lies in and the water you're on, and for a
      * few seconds after the name changes, who discovered it first on the server. Its emblem says what the heading names.
      * The banner plays in when you arrive; a name that changes while it shows settles in afresh. Fade (1 = full) is its
-     * going. Returns its bottom.
+     * going. Returns its bottom. Where the land has recommended levels (#2843; Ian, 2026-12-11: "Yes", levels show
+     * without a theodolite) the banner carries them as a badge, crossed swords and the figures ("⚔ 50–200"): a
+     * region's ring band in the overworld, a dimension's own band elsewhere. With no place to name, a dimension that
+     * has a band heads the banner itself, so walking into it shows its levels once.
      */
     private static int tag(GuiGraphics g, Font font, PlaceSync here, LocalPlayer player, int cx, int y, float fade) {
         PlaceSync.Building in = here.building();
         // Stepping onto a river or lake alone heads the banner with its name, the region under it (#2562).
         boolean water = in.none() && here.place().isEmpty() && !here.water().isEmpty() && PlaceSync.waterLed();
         String top = water ? here.water() : !in.none() ? in.what().getString() : !here.place().isEmpty() ? here.place() : here.region();
+        boolean dimension = top.isEmpty() && here.hasLevels();
+        if (dimension) {
+            top = com.cybersicilian.exile_core.geo.GeoText.dimension(player.level().dimension().location()).getString();
+        }
         if (top.isEmpty()) {
             return y;
         }
@@ -240,6 +247,9 @@ public final class CompassBar {
             lines.add(new DuskBanner.Line(in.owner(), Dusk.TEXT, true));
         }
         lines.add(new DuskBanner.Line(Component.literal(under), Dusk.TEXT, true));
+        if (here.hasLevels()) { // the levels this land is meant for: an icon and its figures, no words
+            lines.add(new DuskBanner.Line(Component.literal(levels(here.levelFrom(), here.levelTo())), Dusk.GILT, false));
+        }
         if (!water && !here.by().isEmpty() && since < 9000) { // who found it first (the place, not the water), while fresh
             lines.add(new DuskBanner.Line(Component.translatable("exile_wilderness.discovered_by", here.by()), Dusk.MUTED, true));
         }
@@ -247,10 +257,15 @@ public final class CompassBar {
         if (stars > 0) { // how wanted you are here, GTA style (docs/crime/realm.md): red stars, the rest hollow
             lines.add(new DuskBanner.Line(Component.literal("\u2605".repeat(stars) + "\u2606".repeat(WantedStars.MOST - stars)), WANTED, false));
         }
-        String kind = water ? "water" : !in.none() ? "village" : here.place().isEmpty() ? "region" : nearest(here, player);
+        String kind = water ? "water" : !in.none() ? "village" : dimension || here.place().isEmpty() ? "region" : nearest(here, player);
         DuskBanner.Banner banner = new DuskBanner.Banner(emblem(kind), Component.literal(top), lines, false);
         long age = now - PlaceSync.arrivedAt();
         return DuskBanner.draw(g, font, banner, cx, y, age, Math.min(age, since), fade);
+    }
+
+    /** The level badge: crossed swords, then the band's figures ("⚔ 50–200", or "⚔ 50" for a single level). */
+    static String levels(int from, int to) {
+        return "\u2694 " + (from == to ? Integer.toString(from) : from + "\u2013" + to);
     }
 
     /** The kind of the found place nearest you (the one you're in), a landmark if none is near. */

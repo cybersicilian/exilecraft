@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/grid_bench",
+  "textures": {
+    "top": "exile_core:block/sewing_table_top",
+    "side": "exile_core:block/sewing_table_side",
+    "leg": "exile_core:block/sewing_table_leg"
+  }
+}

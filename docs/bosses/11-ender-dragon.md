@@ -1,7 +1,9 @@
 # The Ender Dragon
 
 **Rung / act / level band:** rung 8 / Act 8 / levels 65-75 (the dragon is level 72). **Fight:** 4 minutes, 2 phases
-(a third in Dissonant). **Status:** new (a rework of the vanilla Ender Dragon, on YUNG's Better End Island; #2295).
+(a third in Dissonant). **Status:** built 2026-12-13 as a layer on vanilla's dragon (#2295; not compiled, not played): `boss/dragon/` on
+`boss/layer/LayerFight`, DESIGN-CALLS "The Dragon's layer". Where this plan says `SealDragonFight`, read `DragonSeal`;
+the harness, the Seal's sky, the chains' renderer, the winch model and the bespoke sounds are art owed.
 **Signature verb:** haul it out of the sky: harpoon the dragon from the artificers' Seal winches and crank it down
 together, because it only takes full damage pinned to the ground.
 
@@ -236,7 +238,7 @@ is caught by the Seal's light (Slow Falling for 60 ticks) as it drops. Then it c
 The island looks different from here on, and the sky stays broken.
 
 Built from: a `SealSkyRenderer` (`RenderLevelStageEvent`, after the sky, in the End only) drawing the lattice in three
-states (whole, cracked, gone) from the synced stage and the world flag; `StarShardEntity` (shared with Starfall
+states (whole, cracked, gone) from the synced stage and the world flag; `FallingStarEntity` (shared with Starfall
 craters); a `PillarToppler` that captured each pillar's blocks at first wake, plays the fall with falling-block
 visuals and places the ridge from a template. The kill ends it: in the dragon's last 40 death ticks its plates tear
 loose, the cracked lattice shatters and drifts away, and the End sky shows stars for the first time.
@@ -302,16 +304,16 @@ also makes the curtain solid until the fight ends.
 
 | Drop | First kill | Repeat (respawn ritual) |
 | --- | --- | --- |
-| **Seal Shard** (core): Hardmode; sets `boss/ender_dragon`, starts the Second Starfall, and is the key part of the fifth accessory harness | one per player in the fight | one |
-| **Dragon membrane** (Tinkers armor material for wings) | 4, +1 per torn wing stage (up to 8) | 2, +1 per stage |
-| **The Seal Plumb** (trophy hammer head, on-band stats, the tail plumb's shape) | one | none |
+| **Seal Shard** (core): Hardmode; sets `boss/ender_dragon`, starts the Second Starfall, and is the key part of the fifth accessory harness (the Seal Harness: the shard, 2 membrane, 3 leather and 2 enderite; used once, it opens one accessory slot for good, #3455) | one per player in the fight | one |
+| **Dragon membrane** (Tinkers armor material, maille only: the lining of a worn piece) | 4, +1 per torn wing stage (up to 8) | 2, +1 per stage |
+| **The Perch Crystal** (the trophy ladder's focus crystal, #2984; the Seal Plumb was merged into it, #3455) | one | none |
 | Dragon egg (vanilla trophy) | one | none (vanilla) |
 | Apotheosis gems (level 72) | one mythic per player | one epic per player; 25% mythic |
-| Exile Core coins | 6 platinum per player | 2 platinum per player |
+| Coins (`exile_commons:coins`, a diamond bead is one platinum) | 6 platinum per player | 2 platinum per player |
 | Anchorline (Dissonant only) | one | one |
 
 **Dragon membrane's trait: Wingbeat.** While gliding, jump once to beat: up 6 blocks and 2 forward; regained on
-landing. The Orrery Gimbal's wings only glide; this one climbs. Dragon's breath is still bottled from pools (vanilla).
+landing. It works from any worn piece lined with membrane, whatever the wings are. The Orrery Gimbal's wings only glide; this one climbs. Dragon's breath is still bottled from pools (vanilla).
 Vanilla's 12,000 XP is suppressed (Exile Core gives character XP on boss kills), and vanilla's gateway still opens to
 the outer End on each kill.
 
@@ -354,7 +356,9 @@ Keep the vanilla entity and drive it, rather than replace it. All in `boss/drago
   with Create (Frontier has no Create dependency today; compile-only).
 - `HarpoonEntity`, `ChainTether` (winch to dragon part: length, life, tension) and a client `TetherRenderer` (chain
   links drawn like a lead).
-- `StarShardEntity`, `PillarToppler`, `HaulBar` (the second boss bar), `DragonFightSync` payload.
+- `BreathBoltProjectile` (the Breath bolt: its own `BossShot`, `breath_bolt`, a violet knot of breath with a pale
+  core trailing frost; never vanilla's dragon fireball, #2065).
+- `FallingStarEntity` (the shared FallingStar primitive, README; this plan first called it `StarShardEntity`), `PillarToppler`, `HaulBar` (the second boss bar), `DragonFightSync` payload.
 - Client: `SealDragonRenderer`, registered for `EntityType.ENDER_DRAGON`, with a typed `SealDragonModel` (vanilla's
   boxes copied as a `HierarchicalModel` for head, jaw, body, wings and legs; neck and tail drawn as vanilla's
   procedural chain), `SealHarnessLayer`, `SealDragonAnimations` (Keys.java), `SealSkyRenderer`.

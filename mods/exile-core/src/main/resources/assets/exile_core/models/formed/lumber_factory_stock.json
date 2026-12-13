@@ -1,0 +1,10 @@
+{
+  "__comment": "The formed lumber factory's stock: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/oak_frame_with_iron_strap", "t0": "exile_core:formed/mill/oak_frame_with_iron_strap"},
+  "elements": [
+    {"from": [-4.5997, 10.1, 5.6], "to": [3.2001, 12.4999, 10.4], "faces": {"north": {"uv": [3.0, 0, 16.0, 4.0], "texture": "#t0"}, "south": {"uv": [3.0, 0, 16.0, 4.0], "texture": "#t0"}, "west": {"uv": [4.0, 0, 12.0, 4.0], "texture": "#t0"}, "east": {"uv": [4.0, 0, 12.0, 4.0], "texture": "#t0"}, "down": {"uv": [3.0, 4.0, 16.0, 12.0], "texture": "#t0"}}},
+    {"from": [-4.5997, 12.4999, 5.6], "to": [3.2001, 13.0999, 10.4], "faces": {"north": {"uv": [3.0, 15.0, 16.0, 16], "texture": "#t0"}, "south": {"uv": [3.0, 15.0, 16.0, 16], "texture": "#t0"}, "west": {"uv": [4.0, 15.0, 12.0, 16], "texture": "#t0"}, "east": {"uv": [4.0, 15.0, 12.0, 16], "texture": "#t0"}, "up": {"uv": [3.0, 4.0, 16.0, 12.0], "texture": "#t0"}}}
+  ]
+}

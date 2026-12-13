@@ -60,7 +60,7 @@ pub const SYSTEMS: &[System] = &[
     },
     System {
         name: "economy", driver: Driver::Clock, every: 100, calls: &["econ_push", "econ_beat", "econ_sync", "econ_forget", "econ_rekey"],
-        reads: &["econ_world", "econ_town", "econ_market", "econ_person", "econ_caravan", "econ_price", "econ_gone"],
+        reads: &["econ_world", "econ_town", "econ_market", "econ_person", "econ_caravan", "econ_price", "econ_gone", "econ_move"],
         rules: "econ::life",
     },
     System {

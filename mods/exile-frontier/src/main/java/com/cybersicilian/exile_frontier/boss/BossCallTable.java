@@ -103,6 +103,10 @@ public final class BossCallTable {
                     t.setCentre(at);
                     t.setPersistenceRequired();
                 })));
+        // The Prism Choir comes down over the nearest tuning stone, as a lodged fork calls it, or over the caller (#3454).
+        add(FrontierRegistries.PRISM_CHOIR, "prism_choir", "the Prism Choir", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.prism.MendedForkItem.callNear(level, p)));
         // Anu rises through the floor ahead of the caller until the Weighing Hall's summon lands (#3099).
         add(FrontierRegistries.ANU, "anu", "Anu", Set.of(), null, AnuEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.ANU, 12.0, (a, at) -> {
@@ -138,6 +142,19 @@ public final class BossCallTable {
                 "the Iron Harrier", Set.of(), null,
                 com.cybersicilian.exile_frontier.boss.harrier.IronHarrierEntity.class,
                 (level, p) -> found(com.cybersicilian.exile_frontier.boss.harrier.FalconersLureItem.call(level, p)));
+        // The Concord Engine musters round the caller: the cradle 20 blocks ahead on open floor, until the Muster Yard is found (#2074).
+        add(com.cybersicilian.exile_frontier.boss.concord.ConcordRegistry.CONCORD_ENGINE, "concord_engine",
+                "the Concord Engine", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.concord.ConcordEngineEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.concord.ConcordEngineEntity.callAt(level, p,
+                        new com.cybersicilian.exile_frontier.boss.concord.ConcordYard(
+                                net.minecraft.world.phys.Vec3.atBottomCenterOf(p.blockPosition().relative(p.getDirection(), 20)),
+                                p.getDirection()))));
+        // The Hundredcar comes up round the caller as if a Sounding Charge were struck at their feet (#3078).
+        add(com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarRegistry.HUNDREDCAR, "hundredcar",
+                "the Hundredcar", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarEntity.call(level, p.blockPosition())));
         add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 

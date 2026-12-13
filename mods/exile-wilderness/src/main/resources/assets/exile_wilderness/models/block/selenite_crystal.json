@@ -1,0 +1,7 @@
+{
+  "_comment": "Placeholder look (#3383): calcite's face until the selenite crystal is drawn (tools/textures/README.md).",
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "exile_wilderness:block/selenite_crystal"
+  }
+}

@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_tinkers:chiavellite",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:sappers_jaw",
       "required": false
     },

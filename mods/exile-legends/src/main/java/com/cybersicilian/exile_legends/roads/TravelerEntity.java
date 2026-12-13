@@ -44,6 +44,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * removes the walker when nobody is near, and settles arrivals and robberies. Wide water on the road it crosses in a
  * boat ({@link Ferry}, #1968). Drawn by Commons' folk renderer: the look comes from the merchant's (or the traveler's)
  * id, the outfit from the role, and a merchant carries a pack.
+ *
+ * <p>The story's people stand in the same body (#1660, #1699): a figure of the ledger at their court, the actors of a
+ * road scene. Such a walker has no traveler record; it is {@link #cast} with a key the story knows it by, wears a
+ * guise of {@code exile_looks/travellers.json}, stays where it was put until it is told to walk, and what is said to
+ * it or done to it goes to {@link com.cybersicilian.exile_legends.story.StoryActors}.
  */
 public class TravelerEntity extends AbstractVillager implements Wearer {
     private static final EntityDataAccessor<String> ROLE =
@@ -51,8 +56,15 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
     private static final EntityDataAccessor<Optional<UUID>> LOOK =
             SynchedEntityData.defineId(TravelerEntity.class, EntityDataSerializers.OPTIONAL_UUID);
 
+    private static final EntityDataAccessor<String> GUISE =
+            SynchedEntityData.defineId(TravelerEntity.class, EntityDataSerializers.STRING);
+
     @Nullable
     private UUID travelerId;
+    /** The story's key for someone cast ({@code figure:<person>}, a scene's actor); null for a traveler. */
+    @Nullable private String actor;
+    /** Someone cast walks to their goal only while this is set; else they stay where they stand. */
+    private boolean walking;
     private double goalX, goalZ;
     /** The road walked (this session only: walkers loaded from disk are refused); null walks the straight line. */
     @Nullable private com.cybersicilian.exile_commons.town.Route route;
@@ -75,6 +87,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
         super.defineSynchedData(builder);
         builder.define(ROLE, Traveler.Role.PEDDLER.name());
         builder.define(LOOK, Optional.empty());
+        builder.define(GUISE, "");
     }
 
     @Override
@@ -111,9 +124,39 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
             case PEDDLER -> "entity.exile_legends.peddler.named";
             case REFUGEE -> "entity.exile_legends.refugees.named";
             case PILGRIM -> "entity.exile_legends.pilgrims.named";
+            case ENVOY -> "entity.exile_legends.envoy.named";
         };
         setCustomName(Component.translatable(key, t.fromName, t.people));
         setCustomNameVisible(false);
+    }
+
+    /**
+     * Makes this walker one of the story's people: known to it by {@code key}, dressed as {@code guise}, looking as
+     * {@code look} seeds, named, and standing where it is until {@link #walkTo}.
+     */
+    public void cast(String key, String guise, UUID look, Component name) {
+        actor = key;
+        travelerId = null;
+        walking = false;
+        entityData.set(GUISE, guise);
+        entityData.set(LOOK, Optional.of(look));
+        goalX = getX();
+        goalZ = getZ();
+        setCustomName(name);
+        setCustomNameVisible(false);
+        setPersistenceRequired();
+    }
+
+    /** The story's key for this walker, if it was cast. */
+    public Optional<String> actor() {
+        return Optional.ofNullable(actor);
+    }
+
+    /** Someone cast sets out for a place (an escort's charge, a courier coming up the road). */
+    public void walkTo(double x, double z) {
+        goalX = x;
+        goalZ = z;
+        walking = true;
     }
 
     public Optional<UUID> travelerId() {
@@ -135,29 +178,42 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
 
     @Override
     public String outfit() {
+        String guise = entityData.get(GUISE);
+        if (!guise.isEmpty()) return guise;
         return switch (role()) {
             case PEDDLER -> "merchant";
             case REFUGEE -> "refugee";
             case PILGRIM -> "pilgrim";
+            case ENVOY -> "envoy";
         };
     }
 
     @Override
     public ItemStack backItem() {
+        if (!entityData.get(GUISE).isEmpty()) return ItemStack.EMPTY;
         return switch (role()) {
             case PEDDLER -> PACK;
             case REFUGEE -> BUNDLE;
             case PILGRIM -> ItemStack.EMPTY;
+            case ENVOY -> CASKET;
         };
     }
 
     private static final ItemStack PACK = new ItemStack(Items.BARREL);
     private static final ItemStack BUNDLE = new ItemStack(Items.BUNDLE);
+    /** An envoy's gift, carried on the back (#1918). */
+    private static final ItemStack CASKET = new ItemStack(Items.CHEST);
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || isTrading()) return super.mobInteract(player, hand);
         if (!level().isClientSide && level() instanceof ServerLevel server) {
+            if (actor != null) {   // one of the story's people: what is said goes to the story
+                if (hand == InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    com.cybersicilian.exile_legends.story.StoryActors.spoke(server, this, sp);
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (HoldUp.draw(server, this, player)) return InteractionResult.SUCCESS;   // stand and deliver (#1501)
             RoadsManager.talk(server, this, player);
             // Offers are made fresh for each customer: the pack has changed, and goodwill sets their prices.
@@ -214,6 +270,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
             if (tickCount % 5 == 0 && !isTrading()) Ferry.tend(server, this);
         }
         if (isPassenger()) return; // afloat: what follows is for walking
+        if (actor != null && !walking) return; // someone cast stays where they were put
         // Stuck on a fence or a cliff: when no one stands close enough to see, step a little way down the road.
         if (tickCount % 200 == 0) {
             double moved = Math.hypot(getX() - lastX, getZ() - lastZ);
@@ -248,7 +305,9 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        if (level() instanceof ServerLevel server) RoadsManager.fell(server, this, source);
+        if (!(level() instanceof ServerLevel server)) return;
+        if (actor != null) com.cybersicilian.exile_legends.story.StoryActors.fell(server, this, source);
+        else RoadsManager.fell(server, this, source);
     }
 
     @Override
@@ -268,6 +327,11 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
         super.addAdditionalSaveData(tag);
         if (travelerId != null) tag.putUUID("Traveler", travelerId);
         tag.putString("Role", entityData.get(ROLE));
+        tag.putString("Guise", entityData.get(GUISE));
+        if (actor != null) {
+            tag.putString("Actor", actor);
+            tag.putBoolean("Walking", walking);
+        }
         entityData.get(LOOK).ifPresent(u -> tag.putUUID("Look", u));
         tag.putDouble("GoalX", goalX);
         tag.putDouble("GoalZ", goalZ);
@@ -278,6 +342,9 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
         super.readAdditionalSaveData(tag);
         travelerId = tag.hasUUID("Traveler") ? tag.getUUID("Traveler") : null;
         entityData.set(ROLE, tag.getString("Role"));
+        entityData.set(GUISE, tag.getString("Guise"));
+        actor = tag.contains("Actor") ? tag.getString("Actor") : null;
+        walking = tag.getBoolean("Walking");
         if (tag.hasUUID("Look")) entityData.set(LOOK, Optional.of(tag.getUUID("Look")));
         goalX = tag.getDouble("GoalX");
         goalZ = tag.getDouble("GoalZ");
@@ -291,7 +358,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
 
         @Override
         public boolean canUse() {
-            return travelerId != null && !isTrading() && !isPassenger() && getNavigation().isDone() && !arrived();
+            return (travelerId != null || walking) && !isTrading() && !isPassenger() && getNavigation().isDone() && !arrived();
         }
 
         @Override

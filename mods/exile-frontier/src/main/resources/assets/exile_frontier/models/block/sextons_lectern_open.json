@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in: vanilla's lectern with a page-coloured top until the open Register is modelled (#3201).",
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "top": "minecraft:block/chiseled_bookshelf_top"
+  }
+}

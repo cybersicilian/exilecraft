@@ -580,8 +580,14 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     }
 
     /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    /** Its round at rest (#2717): its casting bench and its basin, three blocks either side of its hall's centre. */
+    private List<BlockPos> benchPosts() {
+        BlockPos c = arena.centre();
+        return c.equals(BlockPos.ZERO) ? List.of() : List.of(c.offset(3, 0, 0), c.offset(-3, 0, 0));
+    }
+
     @Override
     protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
-        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.foundryKeeper(this);
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.foundryKeeper(this, this::benchPosts);
     }
 }

@@ -1,0 +1,6 @@
+{
+  "_doc": "A spread find has no model: its things are drawn by loot/find/client/SpreadRenderer (#3324). This only gives the break particles.",
+  "textures": {
+    "particle": "minecraft:block/white_wool"
+  }
+}

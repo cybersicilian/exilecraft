@@ -370,8 +370,9 @@ for name in DEPOSIT_ORES + [n for n, *_ in DEPOSIT_EXTRA]:
                    "entries": [{"weight": wt, "data": {"Name": b}} for b, wt in tell]}}})
     w(f"exile_ores/worldgen/placed_feature/deposit_{name}.json", {"neoforge:conditions": c,
       "feature": f"exile_ores:deposit_{name}", "placement": [
-          {"type": "minecraft:rarity_filter", "chance": deposit_chance(name)},
-          {"type": "minecraft:in_square"},
+          # The seed-time ore plan (#1674): the same odds as a rarity filter and an in-square spread, rolled from the
+          # world seed, the ore and the chunk, so the realm history can read the ore bodies before any chunk generates.
+          {"type": "exile_wilderness:ore_plan", "ore": name, "chance": deposit_chance(name)},
           {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"},
           {"type": "exile_wilderness:ring", "from": ring},
           {"type": "exile_wilderness:country_rock", "rocks": DEPOSIT_ROCKS[name]},

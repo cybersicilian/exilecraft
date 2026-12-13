@@ -168,6 +168,14 @@ public abstract class FrontierBoss extends Monster {
         return bossEvent;
     }
 
+    /**
+     * Shows or hides its own bar: an engine mustered into the Concord's fight fights under the Concord's one bar
+     * ({@code boss/concord/Muster}, #2074).
+     */
+    public void barShown(boolean shown) {
+        bossEvent.setVisible(shown);
+    }
+
     public AttackDirector director() {
         return director;
     }
@@ -202,6 +210,14 @@ public abstract class FrontierBoss extends Monster {
     /** Whether it may start a finisher now; false through a stand-down of its own (guttering, quenched). */
     protected boolean canFinish() {
         return true;
+    }
+
+    /**
+     * The clip a finisher's beat plays: {@code clip} as its spec names it ({@link BossFinisher.Clips}), or the boss's
+     * own twin of it for the stance it is in (the Dread Queen's standing clips, #3113). Read on both sides.
+     */
+    protected @Nullable String finisherClip(@Nullable String clip) {
+        return clip;
     }
 
     /** A finisher turned it to its mark: it keeps that facing, as through a wind-up. */

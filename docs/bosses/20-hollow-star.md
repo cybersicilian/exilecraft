@@ -357,9 +357,64 @@ reefs and spires going at each turn; the advance (2 blocks on each of phase 2's 
 at tick 140 and the cross of petals laid at 160; phase 3's Quartering, Twin Lance, Heart Pulse and Unmaking Edge
 (`HollowHeart`); the Recall; the reseal after 1,200 ticks alone. Departures: the throw is a held sneak (a bare-hand
 use never reaches the server), the petals are blackstone until a Nullium block exists, and the dazzle is blindness
-until its overlay is drawn. The rest (turning hitboxes, the arena's islands and crumbling, phase 3's dark and sight,
-gear halving, motes, the death sky, sounds, GameTests) is
-[#3200](https://github.com/cybersicilian/exilecraft/issues/3200).
+until its overlay is drawn. (All three of these are replaced in the next slice, except the held sneak.)
+
+**Built, slice 3 (2026-12-13, [#3200](https://github.com/cybersicilian/exilecraft/issues/3200); written, not yet
+compiled or played):**
+- **The faces turn.** The four faces sit in the order the group took the Reach keys (`HollowKeys` notes the order the
+  four kill flags were first seen set; a world with none keeps Motion, Heat, Current, Light). The part hitboxes turn
+  with the shell (`HollowStarRig.solve`), only the awake face's plates and emblem take blows, and anything else rings
+  off Nullium (`null_clink`). The client turns the shell and seats each face by the same order
+  (`HollowStarGeoModel`).
+- **The arena** (`DarkRealmArena`): the Landing with its copper Homeward Ring, the fourteen islands in four rows with
+  two outcrops each, and the four key lamps, which light in key order as the fight starts (a player steps off the
+  Landing, or 600 ticks after the first arrives) and fly to the bridge's tip at the Opening. Placed blocks crack and
+  crumble after 100 ticks; rubble can't be broken while the Star lives; the advance flashes then unmakes the ground
+  ahead of it; the falling faces crush what they land on.
+- **Phase 3's dark** (`HollowDark`): the light is inhaled at tick 180 of the Opening and the dark falls at 240. Sight
+  is a synced number (40 blocks, down 2 per delivery to 12; Starless starts lower and gives 6 back per delivery) that
+  the client turns into fog (`HollowStarClient`). The Starless phase (Dissonant, hoard at a tenth) is phase 4.
+- **Gear** (`HollowGear`, item tags `exile_frontier:hollow_star/draw_boots|heat_lining|grounding|glare_lens`, or the
+  item's name until the pack fills them): Tensium boots halve the Draw, a Pyrrhium lining halves Glassfall, grounding
+  halves Arc Chain, a Prismium lens cuts the dazzle from 60 ticks to 20. The dazzle is its own white overlay now
+  (`HollowNet.Dazzle`), not blindness.
+- **Hollow motes** (`HollowMoteEntity`): pairs every 400 ticks from phase 2 (cap 2/4/6 by players), drifting to the
+  nearest carrier; a touch drops the star and drinks 20 mana; one hit kills one.
+- **The death** (`HollowDark.death`): the petals crumble over 100 ticks, every living player is set on the Landing,
+  the delivered stars rise from tick 140, and the client draws the filled sky. Afterwards the overworld's night sky
+  keeps its stars: `HollowNet.Stars` tells every client, which mends the broken sky, draws the starfield, and sets
+  Exile Lantern's `exileStarsHome` uniform (`exile_core.sky.StarsHome`).
+- **Petals are Nullium** (`exile_frontier:nullium`, `nullium_seam`; unbreakable, no item), **20 sound events** of its
+  own (vanilla stand-ins in `sounds.json`), and **four GameTests** (`HollowStarGameTest`: a delivery lowers the bar a
+  fortieth, a taken-back star regrows its plate, the Underdraw lifts a faller to the Landing, an empty arena
+  reseals).
+- **Also set right from slice 2:** a faller stays the fight's until the Underdraw catches them, a plate or emblem
+  worn through by hits gives its star, the most-cracked plate pops first, and the petals stay through the death.
+
+Stand-ins and departures: the arena is laid in code around the Star wherever it is summoned
+(in the Dark Realm it hangs 68 south of the Landing; the arrival is below),
+its Yaw is pinned north, Nullium wears vanilla blackstone textures and the lamps are vanilla lights until their art
+is drawn, the mote is drawn as particles.
+
+**Built, the arrival ([#3454](https://github.com/cybersicilian/exilecraft/issues/3454), 2026-12-13, not compiled,
+not played).**
+
+- **The Dark Realm** is a dimension, `exile_frontier:dark_realm`: empty, black, no skylight (data only). The
+  Landing's middle is at 0, 100, 0.
+- **The rift** (`HollowRift`): the Cannon's shot (`StellarCannonFiredEvent`) opens it in the gun's mouth for one
+  night. Whoever steps off the crown into the bore, within 13 blocks of its middle, comes out on the Landing, and
+  those who watched S4 are carried there when the scene ends (`CannonScene.afterShot`). The first arrival brings the
+  Star, which lays its arena. The approach across drifting rubble is not built.
+- **The way back**: before the fight starts, or after a reset, sneak at the Landing's middle for 40 ticks while the
+  rift is open, and you stand on the crown again.
+- **The pods**: when the Star falls, everyone in the Realm wakes in their own pod in the Wake Hall with no Iteration
+  added (`CryoWake.recall`): at the end of S5 for those who watched it, 300 ticks after its death for the rest.
+  The Wake Hall's roof does not open.
+- **After the first fall** a shot brings no Star: the Realm is the emptied one, where the Starwatch charts raise the
+  Echoes (`21-echoes.md`). The Star's repeat fights are the Recurrence's.
+- **The closed Star is solid underfoot** (`WalkableBody`): its plates can be stood on until it opens.
+- **GameTests** (`HollowRiftGameTest`): the rift's night, the mouth, where arrivals stand, the solid shell, the
+  Echoes' wells and sky stars. Nothing in them crosses a dimension.
 
 **Classes** (Exile Frontier, `boss/hollowstar/`, each under 600 lines):
 - `HollowStarEntity`: synced state, the hoard and spills, phases and thresholds, Resonance hooks, drops.
@@ -368,7 +423,8 @@ gear halving, motes, the death sky, sounds, GameTests) is
 - `HollowStarScenes`: the Cracking, the Opening (petal block handoff), the Last Star, the Sky Fills.
 - `HollowStarParts`: the `PartEntity` hitboxes, placed from `FACING`, `ADVANCE` and `OPEN`.
 - `HoardStarEntity` (carry, throw, catch, drift, take-back, deliver), `FlywheelEntity`, `ChargedSpireEntity`,
-  `HollowMoteEntity`. Slag Reef globs reuse `MoltenGlobProjectile` with a reef landing.
+  `HollowMoteEntity`. Slag Reef globs are its own `BossShot`, `reef_glob` (a clot of
+  black star-slag with a violet core, landing as reef; not the Regent's `MoltenGlobProjectile`, #2065).
 - `DarkRealmArena`: the field, outcrops, Landing, Homeward Rings, placed-block crumbling, the Underdraw, the
   Advance, the Unmaking Edge, the petal blocks.
 - Client: `HollowStarModel`, `HollowStarAnimations`, `HoardStarModel`, `FlywheelModel`, `SpireModel`,
@@ -379,7 +435,7 @@ bestiary JSON, Exile Tinkers definitions (Nullium, Unmake, Drawing), the Ledger'
 entry 11 (book JSON), and a ledger row in `docs/progression/ledger/bosses.csv`.
 
 **Reused:** `Resonance` (modes, `bossFell`); the built bosses' timed-hazard lists (Slag Regent's `Wave`/`Eruption`,
-the Orrery's `Strike`); the Tolling Ring's shown-part mask; `Keys`; `FoundryData` flags; `MoltenGlobProjectile`; Core's
+the Orrery's `Strike`); the Tolling Ring's shown-part mask; `Keys`; `FoundryData` flags; the `BossShot` kit (its `reef_glob`); Core's
 Adrenaline, `Sky` and `#c:bosses`; the Escapement plan's primitives below.
 
 **Shared boss primitives** (asked for by the Escapement plan too, marked *; new ones are general mechanisms):

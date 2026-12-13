@@ -50,10 +50,26 @@
       "name": "Strokes",
       "nodes": [
         {
+          "id": "tread_water",
+          "name": "Tread Water",
+          "text": "stay at the surface without sinking or tiring",
+          "level": 5,
+          "needs": "",
+          "how": "Stand still in deep water."
+        },
+        {
+          "id": "duck_dive",
+          "name": "Duck Dive",
+          "text": "dive straight down from the surface",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch at the surface."
+        },
+        {
           "id": "breaststroke",
           "name": "Breaststroke",
           "text": "fish and drowned don't notice you swimming",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: fish and drowned don't notice you swimming."
         },

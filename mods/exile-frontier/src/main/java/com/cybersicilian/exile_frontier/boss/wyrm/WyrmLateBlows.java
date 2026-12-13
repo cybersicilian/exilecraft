@@ -35,7 +35,7 @@ final class WyrmLateBlows {
     static final double CONE_HALF = 30.0, CONE_LONG = 14.0, LANE_HALF = 1.5, LANE_LONG = 12.0;
 
     private final CrucibleWyrmEntity wyrm;
-    private int breathing;
+    private int breathing, beached;
     private @Nullable Leap lunge;
     private int lungeTick;
     private final Set<UUID> lungeHit = new HashSet<>();
@@ -51,6 +51,14 @@ final class WyrmLateBlows {
 
     boolean busy() {
         return breathing > 0 || lunge != null;
+    }
+
+    boolean lunging() {
+        return lunge != null;
+    }
+
+    boolean beached() {
+        return beached > 0;
     }
 
     Vec3 mouth() {
@@ -146,16 +154,20 @@ final class WyrmLateBlows {
         BossImpact.shake(level, wyrm.position(), 20.0, 0.5F, 12);
         level.sendParticles(WyrmRig.fx(WyrmRig.P_SPLASH), wyrm.getX(), wyrm.getY() + 0.5, wyrm.getZ(), 40, 2.5, 0.4, 2.5, 0.25);
         wyrm.windUp(BEACHED, null, () -> {}); // beached, its lugs lit: board it from the Strand
+        beached = BEACHED;
+        wyrm.ride().open(level, BEACHED, false);
     }
 
     void tickHazards(ServerLevel level) {
         if (breathing > 0) tickBreath(level);
         if (lunge != null) tickLunge(level);
+        if (beached > 0) beached--;
     }
 
     void cancel() {
         if (lunge != null) Leap.release(wyrm);
         lunge = null;
         breathing = 0;
+        beached = 0;
     }
 }

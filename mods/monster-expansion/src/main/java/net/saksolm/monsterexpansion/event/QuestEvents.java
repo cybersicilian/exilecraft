@@ -1,7 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
 import java.util.UUID;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -118,7 +117,11 @@ public class QuestEvents {
 
                if (event.getSource().getEntity() instanceof ServerPlayer attacker && !victimQuest.isCurrentMember(attacker.getUUID())) {
                   event.setCanceled(true);
-                  attacker.displayClientMessage(Component.literal("This target is already being hunted by another party."), true);
+                  // Another party's quarry: the blow glances off it, heard and seen, with no action-bar line.
+                  attacker.serverLevel().playSound(null, event.getEntity().blockPosition(), net.minecraft.sounds.SoundEvents.SHIELD_BLOCK,
+                        net.minecraft.sounds.SoundSource.NEUTRAL, 1.0F, 0.8F);
+                  attacker.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANTED_HIT, event.getEntity().getX(),
+                        event.getEntity().getY(0.6), event.getEntity().getZ(), 8, 0.3, 0.3, 0.3, 0.1);
                }
             }
          }

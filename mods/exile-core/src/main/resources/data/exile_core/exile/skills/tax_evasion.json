@@ -42,10 +42,26 @@
       "name": "Dodger",
       "nodes": [
         {
+          "id": "not_in",
+          "name": "Not In",
+          "text": "when the collector knocks, stay still and they go away until tomorrow",
+          "level": 5,
+          "needs": "",
+          "how": "Stand still indoors when the collector calls."
+        },
+        {
+          "id": "receipt",
+          "name": "Receipt",
+          "text": "ask for a receipt and nobody can charge you the same toll twice",
+          "level": 10,
+          "needs": "paper",
+          "how": "Pay a toll with paper in your pack."
+        },
+        {
           "id": "small_change",
           "name": "Small Change",
           "text": "a toll keeper lets you through at half if you look poor: no armour",
-          "level": 5,
+          "level": 15,
           "needs": "no armour",
           "how": "Wearing no armour, a toll post charges you half."
         },

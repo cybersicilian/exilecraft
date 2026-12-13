@@ -1,0 +1,7 @@
+{
+  "_comment": "#667: burlap and Farmer's Delight canvas are one material (rule 11). Dusty's burlap item is merged into canvas (ledger decor.csv), so nothing makes it; its blocks, slab, stairs and sack take canvas through exile/ingredient_swaps/merges.json. The burlap carpet is a look of the canvas rug (chipped:exile/canvas_rug), so its own recipe is off.",
+  "remove_outputs": [
+    "dustydecorations:burlap",
+    "dustydecorations:burlap_carpet"
+  ]
+}

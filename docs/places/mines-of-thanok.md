@@ -3,7 +3,17 @@
 Ian, 2026-12-04: "the Mines of Thanok, a massive, subterranean complex of forging and flowing magma with an
 oppressed dwarf underclass".
 
-Status: designed 2026-12-04; concept art in `tools/structures/models/mines_of_thanok/`; nothing built. Ian's calls of 2026-12-04 are in. Issue: [#2267](https://github.com/cybersicilian/exilecraft/issues/2267).
+Status: built in code 2026-12-13, not compiled and not seen in a world ([#2267](https://github.com/cybersicilian/exilecraft/issues/2267)); concept art in `tools/structures/models/mines_of_thanok/`. Ian's calls of 2026-12-04 are in.
+
+**What is built and where** (Exile Wilderness `world/thanok`, `world/wonder`; Exile Legends `thanok`):
+
+- **Where:** one per world, under the highest ground of the Hardlands the site search finds (`wonder/SiteSearch`, saved in `WonderSites`); `/locate structure exile_wilderness:thanok_forge_floor` finds it.
+- **The cavern** is terrain, not blocks: `ThanokCavern` wraps the overworld's final density with the Hollow shape (radius 200, floor at y -50, up to 100 high, a spur against the north wall), a sound floor, and the magma channels cut below y -54, where the overworld fills open rock with lava. Its aquifers are read as dry.
+- **Five structures** share one plan (`ThanokPlan`), because a structure start reaches only eight chunks: the Forge Floor (channels, bridges, four forge-halls with hearths, drop hammers, quench pools, aqueducts, the ore rail), the Gilded Hall on the spur, the Warrens, the Ore Galleries (three tiers of adits), and the Pithead on the mountain (a Create rope lift and a stair tower down to the floor).
+- **The Warrens and the Gilded Hall are planned**, by the capitals' planner from `exile/quarters/thanok_warrens.json` and `thanok_hall.json` (rooms are data), laid through `Capitals.lay`.
+- **Fee smithing:** each forge-hall's magma hearth (Exile Legends) gives blazing heat for a day for the overseers' fee from the purse; a Runehand character is turned away.
+- **The rising** (`ThanokRising`, order line `legends/orders/thanok.json`): speak with a collared hand; break a gang's shackle post to unchain it (the gang fights, the overseers know you); with three gangs up, cut the winch over the Hearth shaft in the Gilded Hall. Thanok is then free: the overseers leave, the hearths open for nothing, and the freed go to the cavern towns (`Resettle.freed`).
+- **Owed:** art for the hearth, shackle post, winch (vanilla models stand in) and the overseers' and collared hands' clothes (guard and miner outfits stand in); the gated tunnel road from the surface (the Pithead's lift and stair are the way down for now); the Director's crisis beat; the overseers' shops.
 
 ![concept](../../tools/structures/models/mines_of_thanok/concept.jpg)
 

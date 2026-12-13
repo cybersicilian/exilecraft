@@ -9,5 +9,18 @@
 #    changed is held by its hearer and never moves the record's answer.                                       [conformed: a_distortion_is_never_a_fact, a_ballad_traces_through_its_distortion_to_the_fire, no_claim_of_the_record_rests_on_a_distortion_and_every_claim_has_a_source]
 # M4 Every claim has a provenance that ends in a fact or an authored anchor; an unsourced claim is refused.     [conformed: anchors_end_a_chain_and_an_unsourced_claim_is_refused]
 # M5 References point backward along every provenance chain.                                                  [conformed: no_claim_of_the_record_rests_on_a_distortion_and_every_claim_has_a_source]
-# Still to state: handles resolve; generation is pure (lazy generation, U7); query results are independent of
-# join order and threads (Lorelog, U10); standing aggregates equal recomputation (U10).
+# M6 Query results are independent of join order: a Lorelog rule or question gives the same answers whatever the
+#    order of its body's atoms, and whatever the order of a program's rules. Only the witness "why" picks (the
+#    first derivation found) may differ. Evaluation runs on one thread today, so independence of threads holds
+#    by there being one; a parallel evaluator must pass the same tests before it ships.                        [conformed: results_do_not_depend_on_body_order, every_body_order_and_every_rule_order_gives_the_same_answers]
+# M7 A Lorelog answer "as of" a point never reverses as the record grows: only rows below the point count. A yes
+#    that rests on no negation and no belief needs no complete record; a no is given only when the record is
+#    complete up to the point; past what is recorded every other question (one with a `not`, or a belief, or a
+#    rule resting on either), and any holder with no view, is unknown: never a no, and never a yes that a later
+#    row could take back.                                                                                     [conformed: as_of_and_answers_that_never_reverse, an_answer_as_of_a_point_is_the_same_on_every_longer_record, recursion_negation_why_and_three_values]
+# M8 Standing aggregates equal recomputation: counts by kind, era and entity kept by deltas are the counts a
+#    scan of the same rows gives, however the rows are batched, and a row applied twice counts once.          [conformed: standing_aggregates_equal_recomputation, a_three_thousand_year_soak_stays_in_band]
+# M9 A program is refused whole, never half run: a variable no positive atom binds, negation through
+#    recursion, a name the schema lacks, an unknown predicate or a predicate at two arities stop it before
+#    any answer is given.                                                                                     [conformed: bad_programs_are_refused]
+# Still to state: handles resolve. (Lazy generation is pure: drafted as T3's S7.)

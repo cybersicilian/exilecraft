@@ -4,13 +4,15 @@
 levels 75 to 85 (monster level 80). **Fight:** 4 minutes (3.5 for a skilled group, 5 for a scraping win), 2 phases
 (3 in Dissonant). **Status:** new (2026-12-03). It takes the Drill Abbot's place: Ian found the old trio flat and
 asked for a new one from scratch ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). Model, skin, clips,
-effects and its own particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)). Fight
-slice 1 written, not compiled ([#3001](https://github.com/cybersicilian/exilecraft/issues/3001), `boss/harrier/`): the
+effects and its own particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)). The
+fight is written, not compiled ([#3001](https://github.com/cybersicilian/exilecraft/issues/3001), `boss/harrier/`): the
 flight and its lever (climb, stall, tumble, floored, righting, the amber air-back), both phases and Dissonant's burn,
-Stoop, Talon Rake, Bomb Run and Carpet, Downbeat, Twin Stoop, Grapnel Drag, Burning Wake, the iris scene, Hollow's
-spent perch, the falconer's lure (swung anywhere under open sky until the Eyrie lands), Stooped On, the loot table and
-core; the Eyrie, lamps as blocks, the iris as `FightBlocks`, nets, the rim's mast and Mast Rake, merlins and the trophy
-talon are next.
+Stoop, Talon Rake, Bomb Run and Carpet, Downbeat, Twin Stoop, Grapnel Drag, Burning Wake, Mast Rake, the iris scene,
+merlins, Hollow's spent perch, Stooped On, the loot table, core and trophy talon, and the Windward modifier. The Eyrie
+is the structure `exile_frontier:harrier_eyrie` (`tools/structures/harrier_eyrie.py`, one copy under the Tusk Steppe):
+the lure is swung at its falconer's post, the lamps are blocks, the iris is `FightBlocks`, and the nets drop under the
+third gallery. Away from the Eyrie the lure still calls it under open sky (an operator's fight). Owed: a play check,
+the clip re-keys of the animation audit, and drawn faces for the post, the lamps and the net.
 **Signature verb:** make it stall. It always climbs after the highest thing it hunts, so get something above its stall
 line: it chases the climb until its wings lose the air, and it tumbles out of the sky onto its back.
 
@@ -33,8 +35,11 @@ stand back."
 ## Summon and arena
 
 - **Where.** The Eyrie, under the Tusk Steppe (the hangar row in the Act 9 plot): a round launch shaft sealed by a Cast
-  Lock on its side tunnel until a hangar key opens it (what the key is cast from is open: Resonant motes were dropped,
-  #533 call 2).
+  Lock on its side tunnel until a hangar key opens it. The key is cast from **chiavellite** (Ian, 2026-12-11, #3002):
+  two ingots pressed hot in a Create mechanical press give one hangar key (`exile_frontier:hangar_key`), and the lock
+  is `exile_frontier:hangar_lock`, the Cast Lock's block under its own id so a Foundry Cast Key does not open it. The
+  side tunnel's lock guards the hangar's rooms, not the fight: the lure calls the Harrier from the open deck, so the
+  first chiavellite never waits behind a lock it is needed for.
 - **Call.** A **lure**: a falconer's lure of brass and Resonance glass pressed round a lit Resonance
   lamp in a Create mechanical press, swung on its line from the deck's falconer's post. The iris groans, the
   Harrier drops from its roost at the top of the shaft, and it swings round the lure once, close enough to feel (100
@@ -239,12 +244,19 @@ not a climb. Move the lure.
 | --- | --- | --- |
 | Harrier Core (goes into the Stellar Cannon's frame, Ian's card 2026-12-05 on #563) | One per player present | One |
 | Trophy part: **Harrier's talon**, a hooked iron scythe blade with its own model | One | Never |
+| **Chiavellite** ingots (`exile_frontier:chiavellite_ingot`), its Tinkers material | 8 | 3-5 |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
 | Exile Core coins | 2 platinum per player | 1 platinum |
 | Windward modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
-No finished gear. The falconer's post takes a new lure for a repeat. No Tinkers material: engine bronze, the old
-third metal, was cut (DESIGN-CALLS C8); see Open questions.
+No finished gear. The falconer's post takes a new lure for a repeat.
+
+**Its Tinkers material is chiavellite** (Ian, 2026-12-11, #3002; engine bronze, the old third metal, was cut,
+DESIGN-CALLS C8). The order's key metal, a pale key-brass cut for the Harrier's control linkage and for every lock on
+its hangars. Head, handle and binding (`exile_tinkers:chiavellite`, tier 4; head 1350 durability, 12 attack, 8 mining
+speed, netherite tier). It is never melted, so it has no smeltery fluid: it is forged at a seething blaze on the steel
+anvil. One trait, **Passkey**: the tool used on a lock turns it. An iron door or trapdoor swings, and a Cast Lock or a
+hangar lock opens with no key spent, for 25 durability a lock (`#exile_tinkers:passkey_locks`, `modifier/Passkey`).
 
 ## Sound
 
@@ -311,7 +323,5 @@ Foreman's mast as its spotter, and when the coupled engine is broken apart it is
 
 ## Open questions
 
-1. **A material for its slot.** Default applied: none (engine bronze was cut, C8). Its engine's Resonant motes filled
-   the slot until motes were dropped (#533 call 2, 2026-12-05), so the slot is empty again. Or give it a Tinkers
-   material from its airframe (aluminium airframe sheet, whose source the ladder still
-   lacks, Act 9 Make row).
+1. **A material for its slot.** Settled: chiavellite (Ian, 2026-12-11, #3002; § Drops). Its verb, stats and the
+   press recipe for the key are agent defaults (DESIGN-CALLS § Chiavellite).

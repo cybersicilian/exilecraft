@@ -1,0 +1,10 @@
+{
+  "_comment": "The mercury salt a shard bath takes to tune a shard to eldritch (#1123).",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:mercury",
+      "required": false
+    }
+  ]
+}

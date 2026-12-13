@@ -1,0 +1,9 @@
+{
+  "_doc": "Stand-in until the Casting Stone has its own sheet (#3459): a basalt block, its chased face toward the glass.",
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "minecraft:block/polished_basalt_top",
+    "front": "minecraft:block/chiseled_polished_blackstone",
+    "side": "minecraft:block/polished_basalt_side"
+  }
+}

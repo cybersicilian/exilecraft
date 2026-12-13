@@ -230,12 +230,13 @@ final class StumpWork {
     }
 
     /**
-     * The beat a craft at this kind of station shows (#2884): the prep table kneads, the arcana bench writes, and the
+     * The beat a craft at this kind of station shows (#2884): the prep table kneads, the arcana bench writes, the sewing table stitches, and the
      * stump and joinery benches tap the joint home with a mallet.
      */
     static void beat(Worker who, StationKind kind) {
         if (kind == StationKind.PREP_TABLE) Beats.beat(who, WorkBeat.KNEAD, "kitchen");
         else if (kind == StationKind.ARCANA_BENCH) Beats.beat(who, WorkBeat.INSCRIBE, "arcana");
+        else if (kind == StationKind.SEWING_TABLE) Beats.beat(who, WorkBeat.BIND, "textile");   // needle and thread (#1809)
         else Beats.beat(who, WorkBeat.TAP, "joinery");
     }
 

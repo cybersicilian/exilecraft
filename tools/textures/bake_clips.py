@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 
 from anim_thin import thin_clips  # noqa: E402
 from boss_hands import posed as hands_posed  # noqa: E402
-from bosses import (ASSETS, CRACKS, DRAFTS, HIDDEN, LIMB, PINS, UNCLIP_SKIP, bake, bake_effects, paint,  # noqa: E402
+from bosses import (ASSETS, CRACKS, DRAFTS, LIMB, PINS, UNCLIP_SKIP, bake, bake_effects, bodiless, paint,  # noqa: E402
                     separate, still, stumps, text, unclip)
 
 
@@ -71,11 +71,11 @@ def main(argv: list[str]) -> int:
         effects["clips"] = {n: e for n, e in effects.get("clips", {}).items() if n in wanted}
         clips = bake_effects(clips, effects, model, {b["name"] for b in geo["bones"]},
                              {n: c["bpm"] for n, c in sub["clips"].items() if "bpm" in c})
-    clips, turned = unclip(geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()),
+    clips, turned = unclip(geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
                            pins=PINS.get(model))
     for clip, frames in turned.items():
         print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
-    clips = hands_posed(model, geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()),
+    clips = hands_posed(model, geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
                         PINS.get(model))
     clips = thin_clips(clips)  # as bosses.py ships them (#2725)
     shipped_path = os.path.join(ASSETS, "animations", "entity", model + ".animation.json")

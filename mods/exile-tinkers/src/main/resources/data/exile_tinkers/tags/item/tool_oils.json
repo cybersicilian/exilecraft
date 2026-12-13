@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:fat",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fat",
+      "required": false
+    },
+    {
+      "id": "#c:tallow",
+      "required": false
+    }
+  ]
+}

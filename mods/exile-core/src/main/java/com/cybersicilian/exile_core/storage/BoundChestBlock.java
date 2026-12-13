@@ -20,27 +20,32 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The bound chest (docs/invasions-and-defense.md, the strongbox; #556, #1907): an iron-banded store with a hasp, one row
  * of nine, that raiding thieves pass by (it is in {@code #exile_legends:strongboxes}). Iron is the infrastructure metal,
  * so it is banded, not steel. It faces whoever set it down; it opens as any store does. Named so, not "strongbox", since
- * the Plundering perk has that name (docs/plans/tower-defence-deepening.md, call 4).
+ * the Plundering perk has that name (docs/plans/tower-defence-deepening.md, call 4). Its bands show its grade
+ * ({@link GradedBoxBlock#GRADE}, #3441).
  */
-public final class BoundChestBlock extends StorageBoxBlock {
+public final class BoundChestBlock extends GradedBoxBlock {
     public static final MapCodec<BoundChestBlock> CODEC = simpleCodec(BoundChestBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 13, 15);
 
     public BoundChestBlock(Properties props) {
-        super(1, 9, false, props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        super(1, 9, props);
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
+                .setValue(GRADE, StorageGrade.DEFAULT.ordinal()));
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        super.createBlockStateDefinition(b);
+        b.add(FACING);
+    }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+        return super.getStateForPlacement(ctx).setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
     @Override

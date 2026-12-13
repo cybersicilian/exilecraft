@@ -2,6 +2,7 @@
   "entity": "exile_frontier:splinterling",
   "kind": "monster",
   "act": 2,
+  "acts": [2, 9],
   "level": 120,
   "habitat": ["minecraft:overworld"],
   "drops": "exile_frontier:entities/splinterling",

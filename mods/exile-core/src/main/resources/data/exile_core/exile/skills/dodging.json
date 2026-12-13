@@ -47,10 +47,26 @@
       "name": "Slippery",
       "nodes": [
         {
+          "id": "duck",
+          "name": "Duck",
+          "text": "crouch as an arrow reaches you and it passes over your head",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch just before a projectile lands."
+        },
+        {
+          "id": "feint",
+          "name": "Feint",
+          "text": "start a dodge one way and a foe already swinging swings that way",
+          "level": 10,
+          "needs": "",
+          "how": "Tap a dodge direction and at once the other."
+        },
+        {
           "id": "taunt",
           "name": "Taunt",
           "text": "a foe that misses you twice running staggers itself",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a foe that misses you twice running staggers itself."
         },

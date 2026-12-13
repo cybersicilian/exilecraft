@@ -97,6 +97,43 @@ public final class ExileBody {
         }
     }
 
+    /**
+     * Hurts one part with the caller's own damage source (a boss's named blow): a death by it reads as that source,
+     * where {@link #hurt(ServerPlayer, BodyPart, float, HitLocator.Kind)} makes a plain one. Without part health it is
+     * a plain hurt by {@code source}. Armour is the caller's to take off first.
+     */
+    public static void hurt(ServerPlayer player, BodyPart part, float amount, DamageSource source) {
+        if (amount <= 0 || !player.isAlive()) return;
+        BodyData d = data(player);
+        d.lastHurtTick = player.level().getGameTime();
+        backend.damage(player, part, amount, source);
+        if (backend.present()) d.wounds.hit(part);
+    }
+
+    /**
+     * Puts every part back to the health {@code then} holds (#3112, the Archon's put-back): a part hurt since is
+     * healed to it, a part healed since is taken back down to it. Never kills: the torso is left with at least 1.
+     * False without part health, when the caller sets the hearts itself.
+     */
+    public static boolean restore(ServerPlayer player, BodyHealth then) {
+        BodyHealth now = backend.read(player);
+        if (now == null || then == null || !player.isAlive()) return false;
+        knitting = true;
+        try {
+            for (BodyPart p : BodyPart.values()) {
+                double want = Math.min(then.health(p), now.max(p));
+                if (p.fatalAtZero()) want = Math.max(1.0, want);
+                double gap = want - now.health(p);
+                if (gap > 0.01) backend.heal(player, p, (float) gap);
+                else if (gap < -0.01) backend.damage(player, p, (float) -gap, player.damageSources().generic());
+            }
+        } finally {
+            knitting = false;
+        }
+        data(player).previous = null; // a put-back is not a hit; re-read next second
+        return true;
+    }
+
     /** Sets a sickness in at once (for example food poisoning from a spoiled meal). Returns false if already sick. */
     public static boolean sicken(ServerPlayer player, Sickness sickness) {
         if (com.cybersicilian.exile_core.character.Characters.sicknessScale(player, sickness) <= 0) return false;   // immune

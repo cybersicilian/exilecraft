@@ -373,8 +373,74 @@ reposition and bank. Lock timings and the Striking Hour are the same for every g
 tick of every entity within the leash but players, what they ride, and the clock, so its teeth, your arrows and dropped
 items hang with their motion kept, each drawing its next 20 ticks in amber. Locks follow the phase (400/80 with 100
 solo, 360/100, 280/60). In phase 2 the clock walks in its locks and lays Set Strikes, and in phase 3 it lays Tooth Rain
-(`EscapementSetPieces`); both land at release. Still to come: the Great Dial's rings and clutches, the Stopped Moment
-and the mainspring's snap as scenes, the Winders, the hands, the Striking Hour, and the real sounds.
+(`EscapementSetPieces`); both land at release.
+
+**Built, slice 2 part 2 (#3144, not compiled).** The rest of the fight, kept by the clock about its centre so it runs
+on the built dial and on any floor it is called onto:
+
+- **The rings** (`GreatDial`). From the Stopped Moment the inner ring (radius 3-10) carries whoever stands on it
+  clockwise and the middle (10-17) counter-clockwise, at the plan's edge speeds, shown by twelve brass marks moving
+  round each. The carry is the clock's own (the plan's fallback), not a Create bearing: each player's client moves
+  them. A lock opens the clutches.
+- **The scenes.** At 65% the Stopped Moment: the usual tell and clunk, then it walks, and its first Set Strike goes to
+  whoever banked the most in the lock before; the rings turn at release. At 30% the mainspring snaps: the outer ring's
+  seams glow 60 ticks and its twelve segments fall from 12 on, 5 ticks apart (the floor under each goes through the
+  boss's wreck, so a wipe mends it), while it walks to the hub and mounts the arbor. Nothing reaches it in either.
+- **The catch.** Whoever falls 14 blocks under the dial is carried back up to the middle ring at 12, 4 or 8 o'clock
+  in 160 ticks, unhurt. A fallen segment whose floor could not be taken away shoves you back onto the dial.
+- **Phase 3, mounted.** It stays on the arbor and strikes out from it. The two hands (`EscapementHands`) sweep
+  clockwise, once in 600 and 1,200 ticks, 20% and a 3-block shove, with a hole to step through at radius 11-13 and
+  6-8; in a lock they stand and show their next 40 ticks. They are drawn in brass dust until they have models.
+- **The Striking Hour** (`EscapementHour`), once at 15%: twelve tolls, a 240-tick lock, eleven wedges lit one every 15
+  ticks in clock order from the one after the hour hand's (never lit), struck at release 6 ticks apart for 40% and a
+  knock up. Banking is capped at 4% in it.
+- **The Winders** (`EscapementWinders`): a pair from the ring seams after every second phase-2 lock, capped 2/4/6.
+  Each heals it 1.5% for every 60 ticks it clings. The Stillwork's brass drone stands in for the Winder's own body.
+- **The way out** (`EscapementSetPieces.fair`): a piece that would leave someone no clear 2×2 cell within half their
+  walk before release is moved 2 blocks aside, or not laid. The hands' next arc is not part of the check yet.
+- **Hollow's mark:** a ticking dial hangs over whoever banked the most, and the next lock's first piece is theirs.
+- **Sounds:** every event the fight plays is in `sounds.json` as a vanilla stand-in.
+
+**Built, the leftovers (#3453, not compiled).**
+
+- **The Winding Key and its keyhole** (`WindingKeyItem`, `DialKeyholeBlock`, `EscapementRegistry`). The key is four
+  spring steel and two precision mechanisms at a mechanical crafter (the Governor's Arbor is not an item yet, so it is
+  not in the recipe). The keyhole is an unbreakable block at the centre of the Stillwork's hall floor
+  (`ReachHalls.buildStillworkHall`), where the hall's copper column stood. Hold use on it with the key for 100 ticks:
+  five ratchet clicks and one brass sweep of the dial, then the keyhole opens as its arbor (no collision), the clock
+  rises through it with that block as its centre, and the key is used up. The keyhole closes again once no clock is
+  within 64 blocks. `/exile boss escapement` still calls it ahead of the caller.
+- **The placed-block rule** (`EscapementPlaced`): a block a player places on the dial while the clock stands is noted
+  (512 at most), and every noted block breaks and drops at the start of the next lock.
+- **Dissonant's Split Second** (`EscapementSplit`), at 12%, mounted, after the striking hour: the hands part to 12 and
+  6 and hold there (no arcs), a 40-tick tell, then the east half of the dial is stopped (`TimeStop` over a half
+  disc) while the west runs, and they swap every 120 ticks with a 40-tick hang between. Tooth rain goes on, laid
+  every 5 ticks; a drop counts down only while its half runs, so the stopped half's rain hangs. A player in the
+  stopped half is not struck by the clock's own blows, and no lock starts while it runs.
+- **Choreography** (`tools/textures/boss_drafts/escapement_moves.py`, re-baked): the walk's swinging leg leads, so its
+  foot no longer reaches the floor early and reads as a skate; the standing clips pin both feet in the
+  self-collision pass (`bosses.py` `PINS`), so an arm or the case is turned clear and never a leg.
+
+**Built, the last leftovers (#3459, not compiled).**
+
+- **The Great Dial as a place** (`reach/StillworkDial`): the Stillwork's keeper hall is now the dial, built once per
+  world and once over an older world's first 25 by 25 court. A round face of radius 24 in three rings of plate with a
+  chased seam between them, twelve hour marks of gold at the rim (twelve north and doubled), the arbor hub a
+  half-step high on its Tensium dais with the keyhole at its middle, twelve lamps flush in the middle ring, a dome of
+  eighteen ribs (about 8 apart at the rim) up to an open ring 30 over the face, and the Horologist's alcove moved out
+  past the rim, due north. It stands on the Stillwork's ground, not in open sky: the clock's own catch still carries
+  back whoever falls where the outer ring has gone. An open arbor defers the rebuild.
+- **Digging in** (`EscapementPlaced.onBreak`): the dial's plate, three deep under the arbor's foot, cannot be dug out
+  while the clock lives (creative hands still can).
+- **Lockspring** (`exile_tinkers:lockspring`, `LockspringModifier`), Dissonant's drop: on any armour piece, once a
+  minute a hit that would take more than two fifths of your health is held 40 ticks, a dial ticking over your head,
+  then lands at half (measured after armour, and landed as exactly that). The loot table pays its crystal on the
+  first Dissonant or Hollow kill and one time in four after (`boss/escapement/dissonant`).
+- The hall's centre is now found by its dais, not by the heightmap, so a later visit lands on the block the first
+  one built round (`ReachHalls.settled`).
+
+Art owed: the keyhole's and the key's own sheets (both are vanilla stand-ins), clockwork plate and its numerals (cut
+copper and gold stand in), the hands' and the Winder's models, Lockspring's icon, and the sounds.
 
 ## Open questions
 

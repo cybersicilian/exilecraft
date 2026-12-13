@@ -1,0 +1,18 @@
+{
+  "__comment": "The formed rbmk 3's scram: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/glowing_seam", "t0": "exile_core:formed/star/glowing_seam"},
+  "elements": [
+    {"from": [-15.8806, 17.409, 30.5672], "to": [-6.3284, 17.6955, 31.7612], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "west": {"uv": [14.0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}}},
+    {"from": [-6.3284, 17.409, 30.5672], "to": [3.2239, 17.6955, 31.7612], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}}},
+    {"from": [3.2239, 17.409, 30.5672], "to": [12.7761, 17.6955, 31.7612], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}}},
+    {"from": [12.7761, 17.409, 30.5672], "to": [22.3284, 17.6955, 31.7612], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}}},
+    {"from": [22.3284, 17.409, 30.5672], "to": [31.8806, 17.6955, 31.7612], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "east": {"uv": [14.0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 14.0, 16, 16], "texture": "#t0"}}},
+    {"from": [-15.8806, 17.409, -16.0], "to": [-6.3284, 17.6955, -14.806], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "west": {"uv": [0, 15.52, 2.0, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}}},
+    {"from": [-6.3284, 17.409, -16.0], "to": [3.2239, 17.6955, -14.806], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}}},
+    {"from": [3.2239, 17.409, -16.0], "to": [12.7761, 17.6955, -14.806], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}}},
+    {"from": [12.7761, 17.409, -16.0], "to": [22.3284, 17.6955, -14.806], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}}},
+    {"from": [22.3284, 17.409, -16.0], "to": [31.8806, 17.6955, -14.806], "faces": {"north": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "south": {"uv": [0, 15.52, 16, 16], "texture": "#t0"}, "east": {"uv": [0, 15.52, 2.0, 16], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 2.0], "texture": "#t0"}}}
+  ]
+}

@@ -28,9 +28,10 @@ import net.minecraft.world.item.Items;
 /**
  * The census board as a world board (#2146, the fourth after the card rack, the tally and the notice board): using it
  * stands the town up on it as cards. Each resident is their own face ({@link FolkFace}, drawn from the look kit), and
- * pointing at one writes their line on the board: name, work and what is on their mind. After them the letters left by
+ * pointing at one writes their line on the board: name, work and what is on their mind. Before them stand the holdings
+ * the town lies in (#1420: its barony, the titles it is sworn to, the baronies sworn to it). After the residents the letters left by
  * those who went, the dead in shade (a skull, a zombie's head for the risen), and who waits to move in, lit when they
- * would come now; Gossip's Busybody (#1904) also reads each resident's ties. Read only: a pick does nothing.
+ * would come now; Gossip's Busybody (#1904) also reads each resident's ties and what they hope for (#1899). Read only: a pick does nothing.
  * Everyone near sees it. The cards go as the notice board's
  * ({@link NoticePayloads.View}), where a card with no ask id is read, never taken.
  */
@@ -58,12 +59,16 @@ public final class CensusBoard {
         Settlement s = town.settlement;
         long day = Towns.day(server);
         UUID reeve = ReeveData.get(server).reeve(s.id);
-        List<Row> rows = new ArrayList<>();
+        // The holdings the town stands in come first (#1420), so a full town's cards never push them off the board.
+        List<Row> rows = new ArrayList<>(com.cybersicilian.exile_legends.realm.RealmHoldings.rows(server, s.id));
         FolkData data = FolkData.get(server);
         for (Townsperson p : s.people) {
             MutableComponent line = FolkHooks.resident(server, s, p, reeve, day, false);
             Folk f = data.folk.get(p.id);
-            if (busybody && f != null) Gossip.ties(data, f).ifPresent(line::append);
+            if (busybody && f != null) {
+                Gossip.ties(data, f).ifPresent(line::append);
+                WantHooks.census(f).ifPresent(line::append);
+            }
             rows.add(new Row("", FolkFace.of(level, town, p).stack(), 0, true, line));
         }
         for (Breaks.Letter l : FolkData.get(server).letters) {

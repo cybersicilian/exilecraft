@@ -40,10 +40,26 @@
       "name": "Company",
       "nodes": [
         {
+          "id": "head_count",
+          "name": "Head Count",
+          "text": "glance at your party and see who is missing",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a party member."
+        },
+        {
+          "id": "rendezvous",
+          "name": "Rendezvous",
+          "text": "name a meeting place and it shows on every party member's map",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and use a map on a block."
+        },
+        {
           "id": "warm_welcome",
           "name": "Warm Welcome",
           "text": "someone who joins your party gets your map markers",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: someone who joins your party gets your map markers."
         },

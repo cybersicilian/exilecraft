@@ -45,10 +45,26 @@
       "name": "Stormrider",
       "nodes": [
         {
+          "id": "smell_rain",
+          "name": "Smell Rain",
+          "text": "you know rain is coming before the clouds do",
+          "level": 5,
+          "needs": "",
+          "how": "Nothing; you smell it."
+        },
+        {
+          "id": "count_the_seconds",
+          "name": "Count the Seconds",
+          "text": "count from flash to thunder and know how far the strike was",
+          "level": 10,
+          "needs": "",
+          "how": "Watch a strike."
+        },
+        {
           "id": "rain_dance",
           "name": "Rain Dance",
           "text": "crouch-jump in the rain and it keeps raining over you a while longer",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Crouch-jump in the rain and it keeps raining over you a while longer."
         },

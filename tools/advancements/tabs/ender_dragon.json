@@ -486,7 +486,7 @@
       "parent": "dragon_falls",
       "frame": "challenge",
       "required": false,
-      "icon": "minecraft:crossbow",
+      "icon": "minecraft:white_banner",
       "title": "The Starfall Muster",
       "description": "With the Seal broken, the Hollowed return under the Starborn banner with siege casters and heavy beasts. Hold the town until the night breaks.",
       "criteria": [

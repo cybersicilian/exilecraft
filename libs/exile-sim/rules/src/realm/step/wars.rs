@@ -1,9 +1,11 @@
 //! Wars under way besiege one town each (see `siege`) or make peace (see `peace`); then rulers with a claim, a hated
 //! neighbour or a conquering people weigh a declaration:
 //! s = aggression·(1 + AMBITIOUS)·P_a/(P_a + P_d + allies_d) − 0.5 + 0.15·claim − 0.1·PIOUS, declared above 0.2.
+//! A tributary's protector counts among the defender's allies and answers for it (#1917); a declaration shuts the
+//! roads: trade pacts between either side's houses and the other's leader are broken off (#1916).
 
 use super::ctx::{Ctx, sal};
-use super::peace;
+use super::{peace, vitals};
 use crate::realm::calc::{geo, ground, power};
 use crate::realm::event::{Cause, Event};
 use crate::realm::ids::{HoldingId, HouseId, WarId};
@@ -67,7 +69,7 @@ fn consider(x: &mut Ctx, h: HouseId, realm: &Holding, busy: &mut BTreeSet<HouseI
         }
         let pa = pa0 * power::reach(ix.geo.hops(seat, ix.seat(g.goal))) / 1000;
         let pd = ix.realm_power(g.defender);
-        let allies: i64 = allies_of(ix, g.defender, h).into_iter().map(|a| ix.realm_power(a)).sum();
+        let allies: i64 = defenders_of(ix, g.defender, h, &[]).into_iter().map(|a| ix.realm_power(a)).sum();
         let boldness = if ruler.has(TraitTag::Ambitious) { 2.0 } else { 1.0 };
         let qualm = if ruler.has(TraitTag::Pious) { 0.1 } else { 0.0 };
         let share = f64::from(cu.aggression) / 1000.0 * boldness * pa as f64 / ((pa + pd + allies) as f64).max(1.0);
@@ -130,9 +132,9 @@ fn pressed<'a>(x: &Ctx<'_, 'a>, h: HouseId, realm: &Holding, g: &'a Holding) -> 
     Some(Goal { goal: g, defender, casus, strength: 0, cause: None })
 }
 
-/// Neither the same house, nor allied, nor under truce.
+/// Neither the same house, nor allied, nor under truce, nor tributary and protector.
 fn open(ix: &Index, a: HouseId, b: HouseId) -> bool {
-    a != b && !ix.allied(a, b) && ix.pact(a, b, PactKind::Truce).is_none()
+    a != b && !ix.allied(a, b) && ix.pact(a, b, PactKind::Truce).is_none() && ix.pact(a, b, PactKind::Tribute).is_none()
 }
 
 fn hops(ix: &Index, realm: &Holding, goal: &Holding) -> i32 {
@@ -162,6 +164,41 @@ fn allies_of(ix: &Index, h: HouseId, enemy: HouseId) -> Vec<HouseId> {
     allies.filter(free).collect()
 }
 
+/// Who answers for a defender: its allies free to join, less any bound to the attacker's side, and the protector it
+/// pays tribute to (#1917), who comes unless it is the enemy, bound to the attacker's side or at war already.
+fn defenders_of(ix: &Index, d: HouseId, a: HouseId, allies_a: &[HouseId]) -> Vec<HouseId> {
+    let mut out = allies_of(ix, d, a);
+    let free = |p: &HouseId| *p != a && !ix.allied(*p, a) && ix.war_of(*p).is_none() && ix.realm(*p).is_some();
+    if let Some(p) = ix.protector(d).filter(|p| free(p) && !out.contains(p)) {
+        out.push(p);
+    }
+    out.retain(|o| !allies_a.contains(o) && !allies_a.iter().any(|y| ix.allied(*o, *y)));
+    out
+}
+
+/// The embargo a war brings (#1916): the trade pacts `leader` and every house allied to it hold with the other side's
+/// leader are broken off, by the one that shuts its roads. Allies who stay out of the fight shut theirs too; no grudge
+/// is sworn for it. A realm that fights on the far side is at war with them, which shuts the road by itself. The two
+/// leaders' own pact is one pact: `own` says whether this side is the one to break it (the attacker's).
+fn shut(x: &mut Ctx, declared: Cause, leader: HouseId, joined: &[HouseId], enemy: HouseId, own: bool) {
+    let ix = x.ix;
+    let mut side = vec![leader];
+    side.extend(joined.iter().copied().filter(|h| *h != leader));
+    let allied = ix.s.pacts.values().filter(|p| p.kind == PactKind::Alliance).filter_map(|p| p.other(leader));
+    for o in allied {
+        if o != enemy && !side.contains(&o) {
+            side.push(o);
+        }
+    }
+    for h in side {
+        if (h == leader && !own) || ix.pact(h, enemy, PactKind::Trade).is_none() {
+            continue;
+        }
+        let head = x.head(10, vitals::home(ix, h), &[declared], &[h.l(), enemy.l()]);
+        x.emit(head, Event::PactBroken { breaker: h, other: enemy, kind: PactKind::Trade });
+    }
+}
+
 /// Declares a war if the two houses are open to one; with no `cause` the declaration is its own. The attacker's allies
 /// answer first; a defender's ally bound to any of them stays home, so no two houses on opposite sides are ever allied.
 pub fn declare(x: &mut Ctx, a: HouseId, d: HouseId, goal: &Holding, casus: Casus, cause: Option<Cause>) {
@@ -170,8 +207,7 @@ pub fn declare(x: &mut Ctx, a: HouseId, d: HouseId, goal: &Holding, casus: Casus
         return;
     }
     let allies_a = allies_of(ix, a, d);
-    let mut allies_d = allies_of(ix, d, a);
-    allies_d.retain(|o| !allies_a.contains(o) && !allies_a.iter().any(|y| ix.allied(*o, *y)));
+    let allies_d = defenders_of(ix, d, a, &allies_a);
     let levy = |house: HouseId, allies: &[HouseId]| {
         let all: i64 = allies.iter().chain([&house]).map(|h| ix.realm_levy(*h)).sum();
         all.min(i64::from(i32::MAX)) as i32
@@ -179,6 +215,7 @@ pub fn declare(x: &mut Ctx, a: HouseId, d: HouseId, goal: &Holding, casus: Casus
     let id = WarId::new(x.new_id());
     let causes: Vec<Cause> = cause.into_iter().filter(|c| c.event_id >= 0).collect();
     let head = x.head(sal(50, goal.rank), ix.seat(goal), &causes, &[a.l(), d.l(), goal.id.l()]);
+    let (joined_a, joined_d) = (allies_a.clone(), allies_d.clone());
     let war = War {
         id,
         attacker: a,
@@ -193,5 +230,7 @@ pub fn declare(x: &mut Ctx, a: HouseId, d: HouseId, goal: &Holding, casus: Casus
         start_turn: x.turn,
         cause: cause.unwrap_or(head.cause()),
     };
-    x.emit(head, Event::WarDeclared { war });
+    let declared = x.emit(head, Event::WarDeclared { war });
+    shut(x, declared, a, &joined_a, d, true);
+    shut(x, declared, d, &joined_d, a, false);
 }

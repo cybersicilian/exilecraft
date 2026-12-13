@@ -164,6 +164,36 @@ The sun, moon and stars stand where they would over each place on the sphere, an
 you, with more day than night everywhere: the sky's pole is turned off the Foundry so the starting area has a day of
 its own, and the prime meridian's equator at an equinox has vanilla's day tick for tick. See [sky.md](sky.md).
 
+## Climate by latitude
+
+Ian, 2026-12-11 (#3372): "Full latitude climate". Both poles cold, the equator ring (5,009 out) hot, temperate bands
+between. **The mechanism is written and off (2026-12-13, not compiled); the ring palettes are not yet moved.**
+
+- **Rule:** exile-rules `world/LatitudeClimate` (`LatitudeClimateTest`). A column `r` blocks from (0, 0) stands at
+  latitude 90 degrees less its arc on the sphere. Its climate temperature becomes the map's own noise blended toward
+  the latitude's target (`pole` at 90 north or south, `equator` at 0, by the sun's cosine) at `weight`; the rest stays
+  noise, so a band's edge is ragged. A home ground round the north pole can be left alone (`home_radius`,
+  `home_fade`). Wetness and the ground's shape are untouched, so terrain doesn't move.
+- **Wiring:** Wilderness `world/rings/LatitudeSampler` gives the climate map a sampler with that temperature;
+  `RingBiomeSource.climate` uses it for every column, and `RingInstaller` and `RingAudit` read the map through it, so
+  niches, anchors and the audit see the same climate the world is laid with.
+- **Switch:** a `latitude_climate` block in `rings/overworld.json`, for example
+  `{"weight": 0.75, "equator": 0.75, "pole": -0.75, "home_radius": 1200, "home_fade": 1800}`. With no block (today)
+  nothing changes. Adding it changes the ring cache's key, so niches and anchors are sampled again.
+
+What that example gives at zero noise, against what each ring guarantees now:
+
+| Ring | Blocks out | Latitude | Temperature | Reads | Clash with the ring's guaranteed biomes |
+| --- | --- | --- | --- | --- | --- |
+| Wake | 0 to 1,200 | 90 to 68 N | the map's own | as now | none with a home ground; with none it is polar, and plains and birch forest are out |
+| Settling | 1,200 to 3,000 | 68 to 36 N | 0.0 to 0.35 | temperate to warm | savanna only fits the outer edge; taiga the inner |
+| Frontier | 3,000 to 5,400 | 36 N to 7 S | 0.35 to 0.56 | warm to hot | fits jungle, desert, badlands, mangrove; redwood and old-growth taiga are too cool |
+| Hardlands | 5,400 to 7,800 | 7 to 50 S | 0.55 to 0.16 | hot to temperate | **snowy plains, snowy taiga, ice spikes, frozen peaks and snowy slopes no longer fit**; an anchor never brings snow to rain |
+| Outlands | 7,800 to 9,763 | 50 to 85 S | 0.16 to -0.47 | temperate to frozen | the volcanic and skyland set is not cold |
+
+So switching it on needs step 3 of #3372 first: where the Hardlands' snow act goes (its ice and snow biomes belong
+in the Outlands by latitude), and whether the Wake is polar or a home ground. Those are Ian's.
+
 ## The poles
 
 The ways between the overworld and the underground are the two poles and the Outlands' burrows down into the hive
@@ -179,7 +209,7 @@ The ways between the overworld and the underground are the two poles and the Out
   - In the overworld at (0, 9,876), in the Boundary Seas 143 blocks short of the pole. The Rising comes up there as
     the bore of the **Stellar Cannon**, with the Vigil, Maserrinth's city of the dead, round it
     ([stellar-cannon.md](stellar-cannon.md)). The lower mouths are the Cannon's barrel and breech.
-  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,489), Nether (0, 1,236),
+  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,488), Nether (0, 1,236),
     Core (0, 610).
 
   Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,505 blocks of
@@ -331,19 +361,31 @@ What #1572 takes from the spike:
 4. **Remeshing is per section.** The spike's whole-box rebuild took 426 ms.
 5. **Meshes are built in the active renderer's vertex format.** Iris swaps in its 52-byte terrain format inside
    world passes.
-6. **Sounds carry across the crossing.** `Minecraft.setLevel` stops them all.
+6. **Sounds carry across the crossing.** `Minecraft.setLevel` stops them all. Written (#2993,
+   `mixin/MinecraftSoundCarryMixin`): on a crossing only place-bound sounds (blocks, creatures, weather, jukeboxes)
+   stop; music, ambience and the player's own sounds play on.
 7. **The client predicts the camera dip** through the plane.
 
-**The one blocker is crossing with shaders on.** Iris destroys and recompiles its whole pipeline on every dimension
+**The one blocker was crossing with shaders on.** Iris destroys and recompiles its whole pipeline on every dimension
 change, 2.3 to 3.7 s on Ian's Mac. It does this even when `dimension.properties` maps both worlds to one folder, and no
-screen trick hides it. The way out is Ian's call (#1611).
+screen trick hides it.
 
-**Recommendation for #1611 (proposed 2026-12-10, awaiting Ian's pick; nothing built).** Take option 2 now: accept the
-~2 s freeze with shaders on. Sodium-only crossings stay seamless, and portals are not yet booted (#1572), so a patch
-against Iris would be guarded by nothing. Revisit option 1 (a narrow client mixin skipping `destroyPipeline()` between
-linked globe worlds, pre-warmed at login) only once windows boot and Iris users report the stall as a problem; its
-open checks are per-world shadow map, `worldTime`/dimension uniforms and `allChanged` on a reused pipeline, plus
-measured VRAM. Option 3 (upstream) can be filed in parallel at no cost.
+**Ian's call (#1611, 2026-12-11): "Fix it with a mixin". Written 2026-12-13, not compiled, not seen in a client.**
+Exile Portals keeps Iris's pipelines for the one level change a crossing makes (`client/IrisPipelines`):
+- `mixin/IrisPipelineManagerMixin` (client, pseudo, not required) asks at the head of Iris's
+  `PipelineManager.destroyPipeline()`. It is skipped once per crossing, and only when the client already stands in the
+  window's far world, so `pipelinesPerDimension` then serves the far world's pipeline. Any other dimension change and
+  every shader reload destroy them as before.
+- The far world's pipeline is compiled ahead of time when a window into another world opens for the player (within 64
+  blocks of it, shaders on): the two to four seconds are spent once, in front of the door, and Iris is put back on the
+  near world's pipeline.
+- Iris is reached by reflection, so the mod builds without it. A wrong name logs once and Iris rebuilds as it always
+  did. `-Dexile_portals.iris.rebuild=true` turns it off.
+- Cost: one more pipeline's render targets in VRAM per far world seen (tens of MB at 3456x2168), until the next
+  ordinary dimension change or shader reload.
+- To check in a client with Exile Lantern on: an Overworld, Undergarden, Overworld round trip has no frame over 100 ms
+  after the pre-warm; the shadow map, `worldTime` and the DIMENSION-dependent look are right on the reused pipeline;
+  terrain draws with the arriving world's programs; VRAM growth is measured.
 
 **Consumers:** the Descent and Ascent; the seams, the Core's floor and the Rising; realm portals (the Twilight Forest
 pool and the other realm gates); the ziggurat's lit Egress Stone, which shows the foot. Factory doors keep their
@@ -353,7 +395,7 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 
 1. #1571 Exile Portals spike, a remote-volume window under Sodium and Iris. Done 2026-12-01: go, with changes
    (§ Exile Portals).
-2. #1572 Exile Portals: windows, far-side sync, render and crossing. **Written** (2026-12-09, `mods/exile-portals`), not yet compiled or booted; shader-pack render, sound carry-over and far light updates are follow-ups.
+2. #1572 Exile Portals: windows, far-side sync, render and crossing. **Written** (2026-12-09, `mods/exile-portals`), not yet compiled or booted. Follow-ups written 2026-12-13 (#2993): sound carry-over, far light after block changes, a pool's way back cut to its cells; the far image under a shader pack other than Exile Lantern stays a flat glow.
 3. #1573 the Descent lands in the Undergarden; Undergarden portals never light. **Built** (15e1b7fb): Exile Frontier `foundry/Below`, landing at (0, 48, 0); `NetherPortalLockout` denies both Catalysts.
 4. #1574 layer seams: dig through a floor into the layer below. **Built** (01344283).
 5. #1575 the Core dimension and the crossing through the centre. **Built** (01344283).
@@ -368,7 +410,8 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
    aren't in this checkout, so the lit-portal method names can't be checked: read them from the pack jars first. The
    pack has no biter-world mod, so there is no burrow gate to convert; the Outlands burrows are Exile's own (`Descents`).
 
-#1573, #1574 and #1575 use plain teleports; the Rising's lower mouths and crossings (#1576) still need implementation.
+#1573, #1574 and #1575 use plain teleports; the Rising's lower mouths and crossings (#1576) are written, not compiled (2026-12-13:
+`world/globe/RisingCrossing`, docs/stellar-cannon.md).
 See-through seams and the Rising remain to be integrated and verified. Their GameTests are written but not yet run.
 Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 

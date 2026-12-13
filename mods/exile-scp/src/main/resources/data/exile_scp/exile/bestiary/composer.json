@@ -2,6 +2,10 @@
   "entity": "exile_scp:composer",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 350,
   "habitat": [
     "exile_scp:the_quiet"

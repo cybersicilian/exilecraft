@@ -85,7 +85,7 @@
       "after": [
         "exile_frontier:tolling_ring/root"
       ],
-      "icon": "minecraft:barrel",
+      "icon": "exile_core:oak_barrel",
       "title": "A room for the trade",
       "description": "Fit a room out for one trade, a joinery, smithy, workshop, weaving room, laboratory or apothecary, with its station inside.",
       "criteria": [
@@ -121,7 +121,7 @@
     },
     "lift": {
       "parent": "trade_room",
-      "icon": "minecraft:chest",
+      "icon": "exile_core:oak_chest",
       "title": "Carried whole",
       "description": "At Construction 20 you can lift a full chest or a skill station and carry it whole to its new place.",
       "criteria": [

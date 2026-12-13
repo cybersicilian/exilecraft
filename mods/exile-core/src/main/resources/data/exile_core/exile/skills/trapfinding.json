@@ -44,10 +44,26 @@
       "name": "Delver",
       "nodes": [
         {
+          "id": "flour_dust",
+          "name": "Flour Dust",
+          "text": "blow flour across a room and every tripwire shows",
+          "level": 5,
+          "needs": "flour",
+          "how": "Use flour while facing a room."
+        },
+        {
+          "id": "wedge",
+          "name": "Wedge",
+          "text": "jam a spike under a pressure plate so it cannot sink",
+          "level": 10,
+          "needs": "an iron spike",
+          "how": "Use a spike on a pressure plate."
+        },
+        {
           "id": "ten_foot_pole",
           "name": "Ten-Foot Pole",
           "text": "poke the floor ahead with a stick to set traps off from range",
-          "level": 5,
+          "level": 15,
           "needs": "a stick",
           "how": "Poke the floor ahead with a stick to set traps off from range."
         },

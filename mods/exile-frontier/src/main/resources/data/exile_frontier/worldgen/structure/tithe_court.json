@@ -1,0 +1,7 @@
+{
+  "type": "exile_frontier:tithe_court",
+  "biomes": "#exile_frontier:has_tithe_court",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

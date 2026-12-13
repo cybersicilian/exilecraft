@@ -42,9 +42,10 @@ public final class RoadsInit {
         game.addListener(CaravanRoads::onServerTick);   // the economy database's caravans as carters (#2212)
         game.addListener(CaravanRoads::onJoin);
         HoldUp.init();                                  // Highway Robbery's hold-ups (#1501)
+        RealmEnvoys.init();                             // a realm's gift walks seat to seat (#1918)
     }
 
-    static EntityType<TravelerEntity> walkerType(Traveler.Role role) {
+    public static EntityType<TravelerEntity> walkerType(Traveler.Role role) {
         return role == Traveler.Role.PEDDLER ? PEDDLER.get() : WAYFARER.get();
     }
 }

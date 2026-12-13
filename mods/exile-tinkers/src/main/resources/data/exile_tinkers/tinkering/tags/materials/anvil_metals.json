@@ -83,6 +83,18 @@
     {
       "id": "exile_tinkers:enderite",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:chiavellite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:drawsteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:wakesteel",
+      "required": false
     }
   ]
 }

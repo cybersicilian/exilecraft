@@ -9,7 +9,7 @@ use exile_sim_rules::realm::history::genesis::{self, Quota};
 use exile_sim_rules::realm::history::{self, shocks};
 use exile_sim_rules::realm::model::RealmState;
 use exile_sim_rules::realm::turn;
-use exile_sim_rules::realm::world::{CompanyView, Land, PlayerOrder, Shock, SiegeOutcome, TieView, TownView, WorldView};
+use exile_sim_rules::realm::world::{CompanyView, Gift, Land, PlayerDeed, PlayerOrder, Shock, SiegeOutcome, TieView, TownView, WorldView};
 use exile_sim_rules::simcore::realm_towns::{self, Held, Loss};
 use exile_sim_rules::story::StoryWorld;
 use serde::{Deserialize, Serialize};
@@ -52,6 +52,10 @@ pub struct Report {
 pub enum Act {
     SiegeOutcome(SiegeOutcome),
     PlayerOrder(PlayerOrder),
+    /// A gift a player's house gave a realm (#1918).
+    Gift(Gift),
+    /// What players did in an undertaking (#3135).
+    PlayerDeed(PlayerDeed),
 }
 
 pub struct Sim {
@@ -148,10 +152,14 @@ impl Sim {
             match a {
                 Act::SiegeOutcome(s) => self.view.fought.push(s),
                 Act::PlayerOrder(o) => self.view.orders.push(o),
+                Act::Gift(g) => self.view.gifts.push(g),
+                Act::PlayerDeed(d) => self.view.deeds.push(d),
             }
         }
         self.view.fought.sort_by_key(|s| (s.war, s.town));
         self.view.orders.sort_by_key(|o| (o.house, o.target));
+        self.view.gifts.sort();
+        self.view.deeds.sort();
         self.view.check()
     }
 

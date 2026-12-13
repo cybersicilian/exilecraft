@@ -112,16 +112,9 @@ public final class GreenhouseGameTest {
         }
     }
 
-    /** The frame from the file: each key's first exact block, air where the key takes air or anything. */
+    /** The frame from the file: each key's first exact block, air where the key takes anything, a whole door in the doorway. */
     private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
-        level.setBlockAndUpdate(controller, first(pattern.keys().get(pattern.controller())));
-        for (MultiblockPattern.Cell c : pattern.cells(0))
-            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), first(pattern.keys().get(c.key())));
-    }
-
-    private static BlockState first(List<BlockMatcher> keys) {
-        for (BlockMatcher m : keys) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return Blocks.AIR.defaultBlockState();
-        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(keys.get(0).value())).defaultBlockState();
+        com.cybersicilian.exile_core.gametest.TestMultiblocks.build(level, pattern, controller);
     }
 
     /** Wet farmland with young wheat on it. */

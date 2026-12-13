@@ -180,6 +180,13 @@ timer; it is now a per-player window (`RollEventsServer.startIframes`) of the le
 every roll, and an evaded hit trains Dodging. ParCool's dodge is off (exile-rules `AgilityRules.PARCOOL_OFF`), and
 Adrenaline's own dash and key are gone.
 
+## Changed for the pack: the quest board is off (#1472)
+
+`ServerboundStartQuestPacket.QUEST_BOARD` is false, so a client's request to start an upstream quest is dropped (the
+guidebook that sends it is hidden). Quest data still loads and the test commands still start hunts. The pack's hunts
+are great hunts on the reeve's notice board (Exile Legends `reeve/GreatHunts`), one per large monster, from
+`data/monsterexpansion/exile/hunts/<name>.json` in this mod: species, act, biome tag, rings, dimension.
+
 ## Added for the pack: part hitboxes for any mob
 
 Ian (2026-12-03) wants Exile Frontier's bosses to "use the monster parts system", so its part hitboxes no longer need

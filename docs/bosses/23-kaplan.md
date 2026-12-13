@@ -2,7 +2,7 @@
 
 **Rung / act / level band:** the Core's boss, Act 10, beside the four Reaches; monster level 95 in the 90-100 band.
 **Fight:** 12-14 minutes (target 13 for four on-band players), 4 phases and the Last Fall (Dissonant changes the
-fourth). **Status:** new; the arena (Kaplan's Keep) is built and waits on a client look
+fourth). **Status:** the fight is built whole but not compiled or played (slice 3, 2026-12-13); the arena (Kaplan's Keep) is built and waits on a client look
 ([#1943](https://github.com/cybersicilian/exilecraft/issues/1943)); the fight is
 [#1942](https://github.com/cybersicilian/exilecraft/issues/1942), his look [#2067](https://github.com/cybersicilian/exilecraft/issues/2067).
 **Signature verb:** drop the floor under him. Cut out the keys of a bay he stands on, so it falls into the Pit under
@@ -460,8 +460,8 @@ In Hollow the colliers come from phase 1.
 | Core | None: Act 10's gates are the Reach keys (as the Hollow Star has none) | None |
 | Material | **Bellwood**, charred bell-frame oak (Tinkers handle and binding). Its one role is **Unpinning**: double damage to keys, weak points, linked shields and a boss's breakable parts. It takes out what holds. Each broken hoop drops a billet more | 1 to 2, and the hoops' billets |
 | Trophy | **Kaplan's Beard**, the axe's bearded edge (trophy part) | 25%, or certain if the beard was broken that fight |
-| Relic | **Fellshot** (barrel): shots against a held thing (a key, a weak point, a shield) hit three times as hard; slow to fire. "Cut what holds him." | First only |
-| Gems | Apotheosis gems at Act 10 rarity | As the Reaches |
+| Relic | **Fellshot** (barrel, built #3133, `RELICS` in `gen_gun_forms.py`): steady fire bites deeper (x1.6 damage and through one target after four shots in two seconds); it kicks harder always. "Cut what holds him." Double damage to a held thing stays Bellwood's Unpinning alone | 35%, as every relic (the relic loot modifier) | 35% |
+| Gems | 1 to 2 perfect Apotheosis gems (`entities/kaplan_gems`, #3133) | 1 to 2 perfect |
 | Coins | Platinum | Platinum |
 
 **He comes back** (Ian, by card). Seven days after a kill the lavafalls run again, the colliers have re-laid the Span
@@ -523,7 +523,59 @@ tag and in the Ledger's Places).
 - His floor particles: `boss_particles/kaplan.json` (ember, sawdust, char flake, iron chip, lava spark).
 - `KaplanGameTest`: the six floor rules below.
 
-He is summoned only by command for now. A summoned Kaplan takes the spot he stands on as the middle of the King's Bay. The rest of the build plan below is still to come.
+A summoned Kaplan takes the spot he stands on as the middle of the King's Bay; the keep seats him itself since slice 3.
+
+**Built, the fight's slice 2 (2026-12-13, #1942, not compiled; its GameTests were never run):**
+- `KaplanHand`: the second actor, from phase 2, one black-shadow tell at a time. **Palm** (7 x 7, 25 ticks, 40%, keys
+  under it 25%), **Rake** (four lines 3 apart, 24 out, 20% and dragged his way), **Swat** from phase 3 (anyone 8 above
+  the deck within 24: 20 ticks, 30%, knocked down; it rides on the flier, so coming down dodges it) and **Ember Fan**
+  in phase 4 (60° cone 20 long, 30% and Burning; under him is safe).
+- **The trespasser:** `KaplanArena.dais()`. A player on the dais becomes his target for the Axe and the Hand, and he
+  strides toward the King's Bay every 15 ticks.
+- `KaplanSummons`: phase 4, every 1800 ticks. He plants toward the throne for 200 ticks while ten bands light, the Axe
+  and the Hand still. Brought low or dropped, a trespasser, or 6% of his health from head height breaks it; unbroken,
+  100 ticks later the Span is whole again with every key re-pegged.
+- `AshHoist`: a player 24 under the deck in the Pit is hauled to the landing over 100 ticks, unhittable and unable to
+  act, for 20% and Burning.
+- `KaplanGameTest`: a trespasser turns him; the hoist returns a fallen player; the Summons breaks on a trespasser and
+  its answer re-lays the Span; the Hand's shapes.
+
+**Built, the fight's slice 3 (2026-12-13, #1942, not compiled; its GameTests were never run):** the rest of the fight.
+- **Three actors and the arena, one slot each.** `AttackDirector.admit(actor, target, now, tell)`: one tell in flight
+  per actor (Axe, Hand, Clamp, arena), and no third landing on one player inside 30 ticks. `KaplanActors` holds the
+  four, the players on the floor and the charred blocks; `KaplanTells` schedules the Hand's, the Clamp's and the
+  arena's tells, so they don't hold his facing as a windup does.
+- `KaplanAxe`, a `BossCombo.Dancer`: Felling Stroke, **Swath**, **Stamp**, **Double Fell** (second lane 40 ticks),
+  **Bearded Hook**, the **Felling Run** (planned footfalls, each tearing out a bay that has lost a key) and the
+  **Cleave**. The Hollow counter: after two bays cut ahead of him, he steps wide of the next (`SpanBays.wary`).
+- `KaplanHand`: the **Grab** on the shared `boss/Hold` (30-tick tell, 60-tick hold, 3% of his health on the `hold`
+  zone frees the held; alone, the held frees itself) and the **Cage Throw** (`KaplanCages`: the six fire cages, each
+  thrown once, a 5-block burn for 100 ticks, keys within 3 take 30%). The Palm grows for eight players.
+- `KaplanClamp`: Vent, Coal Lob, Belch and Charcoal Rain from the pier clamps, doubled while Flared; `KaplanEmbers`
+  keeps the coal and ember patches. **Stoked:** `KaplanAdds` sends stokers; one that reaches his feet stokes him.
+- `GapSpouts`: lava spouts up through the gaps, each scalding a player once. The **Ember Wake** follows his footfalls
+  from phase 3.
+- **Peggers and stokers** are `CollierEntity` jobs (`Job`): a pegger hammers 60 ticks and re-pegs the nearest missing
+  key (`SpanBays.repeg`); a stoker carries coal to his feet. `BaileyClamp` (`exile_frontier:bailey_clamp`) is a
+  Bailey clamp's heart: breaking it ends that clamp's colliers for the fight.
+- **Placed blocks char** (`KaplanChar`): a block a player places on the fight's floor crumbles after 100 ticks, and
+  the keep's own blocks do not break while he lives.
+- **The Last Fall** (`KaplanLastFall`, scene `exile/scenes/kaplan_fall.json`): at the last line he walks to the King's
+  Bay; dropped there, he hangs from the dais lip for 200 ticks while its rows crumble, 4% of his health on a grip
+  lets a hand go, and both hands gone he falls. Unbroken, he hauls himself up. The throne's back topples in the
+  death beat.
+- **The keep seats him** (`KeepSeat`, saved with the Core): he kneels on the King's Bay of the keep at the Core's
+  centre when its chunks load; after a kill the keep's fires go out (`KeepFires`) and he is seated again 7 days later.
+- **Resonance:** Hollow sends colliers from phase 1 and wakes the counter above; Dissonant runs the Summons every
+  1200 ticks.
+- `KaplanGameTest`: seven more (actor slots and the landings cap, the Bailey hearts, the reset, the Summons lenses,
+  the Last Fall, the char rule, the peggers).
+
+**Left out of slice 3:** the Dissonant **Kiln** and its Smoulder modifier drop: real fire would burn the oak Span, so
+how a burning bay is shown and put out is Ian's call. **Art owed:** the pegger's mallet and the stoker's basket (the
+stoker carries a magma block for now), the clamp heart's model, the hoist's hook, and the clips for the Summons'
+knee, the last stand, the hang and each hand letting go; his attacks reuse existing sound events. The head lens reads
+the blow's height, not the mask's own hitbox.
 
 **His look ([#2067](https://github.com/cybersicilian/exilecraft/issues/2067))** follows the README's GeckoLib pipeline:
 the concept sheet redrawn at 38 blocks, the draft, a rig script, materials, choreography and effects for the three

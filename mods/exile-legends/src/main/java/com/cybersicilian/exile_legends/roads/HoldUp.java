@@ -37,7 +37,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * outnumbered more than two to one by its escort it refuses and walks on; otherwise it hands over half of each good it
  * carries (an economy caravan's load is lost to the database too, {@link Caravans#lost}). The robbery trains Highway
  * Robbery (a level per four pieces, at most 8), costs the robber both towns' regard as a theft, and is reported as
- * {@link CrimeKind#THEFT} against the town it set out from, seen by whoever sees the robber.
+ * {@link CrimeKind#THEFT} against the town it set out from, seen by whoever sees the robber. An envoy with a gift
+ * (#3456) is held up the same way and gives up the whole casket ({@link #casket}).
  *
  * <p>Cost: nothing while nobody holds anyone up; a look every half second at each hold-up in progress. A traveler is
  * never a player's, so co-op play is untouched.
@@ -52,6 +53,8 @@ final class HoldUp {
     /** How far a witness sees the robbery (the lockpick's reach). */
     static final double WITNESS_RADIUS = 24;
     private static final int EVERY = 10;
+    /** Copper in a topaz: what one level of Highway Robbery's credit is worth of an envoy's gift. */
+    private static final long TOPAZ = 100;
 
     /** Who holds up which walker (by entity id), and since when. */
     private record Hold(UUID robber, long since) {}
@@ -77,13 +80,16 @@ final class HoldUp {
      */
     static boolean draw(ServerLevel level, TravelerEntity e, Player player) {
         if (!(player instanceof ServerPlayer p) || !NicheActs.real(p) || !armed(p)) return false;
-        if (e.role() != Traveler.Role.PEDDLER) return false;
+        if (e.role() != Traveler.Role.PEDDLER && e.role() != Traveler.Role.ENVOY) return false;
         Optional<Traveler> t = RoadsManager.find(level.getServer(), e);
-        if (t.isEmpty() || t.get().cargoUnits() <= 0) return false;
+        if (t.isEmpty()) return false;
+        boolean envoy = t.get().role == Traveler.Role.ENVOY;
+        if (envoy ? !RealmEnvoys.laden(t.get()) : t.get().cargoUnits() <= 0) return false;
         Hold held = HOLDS.get(e.getUUID());
         if (held != null && held.robber().equals(p.getUUID())) return true;   // already at weapon-point
         HOLDS.put(e.getUUID(), new Hold(p.getUUID(), level.getGameTime()));
-        Cue.say(e, Component.translatable("message.exile_legends.peddler.held_up"));
+        Cue.say(e, Component.translatable(envoy ? "message.exile_legends.envoy.held_up"
+                : "message.exile_legends.peddler.held_up"));
         return true;
     }
 
@@ -120,6 +126,7 @@ final class HoldUp {
             Cue.say(walker, Component.translatable("message.exile_legends.peddler.held_up.refused"));
             return 0;
         }
+        if (t.role == Traveler.Role.ENVOY) return casket(level, walker, t, p);
         int pieces = 0;
         long worth = 0;
         for (Map.Entry<String, Integer> c : List.copyOf(t.cargo.entrySet())) {
@@ -144,6 +151,26 @@ final class HoldUp {
         List<UUID> seenBy = new ArrayList<>();
         for (LivingEntity w : ExileServices.sight().witnesses(level, p, WITNESS_RADIUS)) if (!(w instanceof Player)) seenBy.add(w.getUUID());
         ExileServices.crimes().report(level, p.blockPosition(), Crime.of(CrimeKind.THEFT, who, t.from, Math.max(1, worth)), seenBy);
+        return pieces;
+    }
+
+    /**
+     * An envoy gives up its casket (#3456, {@link RealmEnvoys#heldUp}): the whole gift, since a casket is one thing.
+     * It trains Highway Robbery by the gift's worth (a level a topaz, at most 8) and is a theft from the town at the
+     * giving court, where one stands. Returns the levels' worth of pieces credited.
+     */
+    private static int casket(ServerLevel level, TravelerEntity walker, Traveler t, ServerPlayer p) {
+        if (!RealmEnvoys.laden(t)) return 0;
+        Cue.say(walker, Component.translatable("message.exile_legends.envoy.held_up.delivered"));
+        RealmEnvoys.HeldUp took = RealmEnvoys.heldUp(level, walker, t, p);
+        int pieces = (int) Math.min(8, Math.max(1, took.worth() / TOPAZ));
+        NicheActs.credit(p, ROB, null, pieces);
+        if (took.town().isPresent()) {
+            List<UUID> seenBy = new ArrayList<>();
+            for (LivingEntity w : ExileServices.sight().witnesses(level, p, WITNESS_RADIUS)) if (!(w instanceof Player)) seenBy.add(w.getUUID());
+            ExileServices.crimes().report(level, p.blockPosition(),
+                    Crime.of(CrimeKind.THEFT, Characters.id(p), took.town().get(), took.worth()), seenBy);
+        }
         return pieces;
     }
 }

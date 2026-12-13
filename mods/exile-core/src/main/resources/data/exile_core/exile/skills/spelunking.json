@@ -55,10 +55,26 @@
       "name": "Caver",
       "nodes": [
         {
+          "id": "drop_a_stone",
+          "name": "Drop a Stone",
+          "text": "drop a pebble down a hole and hear how deep it is",
+          "level": 5,
+          "needs": "a pebble",
+          "how": "Drop a pebble into a shaft."
+        },
+        {
+          "id": "guide_string",
+          "name": "Guide String",
+          "text": "tie a string at the entrance and follow it back out",
+          "level": 10,
+          "needs": "string",
+          "how": "Use string on a block at the cave mouth, and walk."
+        },
+        {
           "id": "glow_smear",
           "name": "Glow Smear",
           "text": "rub glow lichen on a wall as a lasting trail mark",
-          "level": 5,
+          "level": 15,
           "needs": "glow lichen",
           "how": "Rub glow lichen on a wall to leave a lasting trail mark."
         },

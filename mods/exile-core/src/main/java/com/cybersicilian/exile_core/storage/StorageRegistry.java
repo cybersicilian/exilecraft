@@ -77,12 +77,12 @@ public final class StorageRegistry {
 
     // --- item storage ---
     public static final DeferredBlock<StorageBoxBlock> BASKET = BLOCKS.registerBlock("basket",
-            p -> new StorageBoxBlock(1, 3, false, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.8f)
+            p -> new GradedBoxBlock(1, 3, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.8f)
                     .sound(SoundType.GRASS).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> BASKET_ITEM = ITEMS.registerSimpleBlockItem(BASKET);
     /** The hide sack: a basket's nine slots, picked up with its contents inside. */
     public static final DeferredBlock<StorageBoxBlock> HIDE_SACK = BLOCKS.registerBlock("hide_sack",
-            p -> new StorageBoxBlock(1, 4, true, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.5f)
+            p -> new GradedBoxBlock(1, 4, true, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.5f)
                     .sound(SoundType.WOOL).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> HIDE_SACK_ITEM = ITEMS.registerSimpleBlockItem(HIDE_SACK);
 
@@ -161,7 +161,7 @@ public final class StorageRegistry {
         for (String wood : Stream.concat(WOODS.stream(), PackWoodCrates.IDS.stream()).toList()) {
             BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD);
             if (!NETHER_WOODS.contains(wood)) props = props.ignitedByLava();
-            DeferredBlock<StorageBoxBlock> crate = BLOCKS.registerBlock(wood + "_crate", p -> new StorageBoxBlock(1, 6, false, p), props);
+            DeferredBlock<StorageBoxBlock> crate = BLOCKS.registerBlock(wood + "_crate", p -> new GradedBoxBlock(1, 6, p), props);   // its fittings show its grade (#3436)
             crates.put(wood, crate);
             items.put(wood, ITEMS.registerSimpleBlockItem(crate));
         }

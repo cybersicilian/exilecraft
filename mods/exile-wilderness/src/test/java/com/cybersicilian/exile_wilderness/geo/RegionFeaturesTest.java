@@ -173,7 +173,8 @@ class RegionFeaturesTest {
                 rivers.joins().toString());
         for (PlannedRivers.Join j : rivers.joins()) {
             List<Feature> here = rf.features(g.regions().keyAt(j.x(), j.z()));
-            assertTrue(here.contains(new Feature(Kind.CONFLUENCE, "", "", j.x(), j.z())), here.toString());
+            String main = rivers.rivers().get(j.main()).body().name();
+            assertTrue(here.contains(new Feature(Kind.CONFLUENCE, "", main, j.x(), j.z())), here.toString());
         }
 
         // Fords only where the channel is no wider than a ford.

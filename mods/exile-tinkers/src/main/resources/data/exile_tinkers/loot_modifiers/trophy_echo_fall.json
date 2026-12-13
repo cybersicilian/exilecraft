@@ -9,7 +9,7 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "exile_frontier:entities/echo_fall"
+      "loot_table_id": "exile_frontier:entities/remembered_fall"
     }
   ],
   "table": "exile_tinkers:trophies/echo_fall"

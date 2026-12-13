@@ -18,6 +18,7 @@ public final class MotionClient {
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, MotionConfig.SPEC, "exile_core-motion.toml");
         modBus.addListener(HiddenWhileSwinging::wrap);
+        com.cybersicilian.exile_core.client.bloom.SeasonalFlowers.init(modBus);   // wildflowers by local season (#1781)
         NeoForge.EVENT_BUS.addListener(SwingRenderer::onRender);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> Swings.tick());
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {

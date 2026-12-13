@@ -201,11 +201,11 @@ def load_contexts():
     return out
 
 
-def context_of(name, contexts, when=("always",)):
+def context_of(name, contexts, when=None):
     """A binding's own context, narrowed by its rule: a rule that applies only in screens makes it GUI."""
     if name in VANILLA_IN_GAME:
         return "IN_GAME"
-    if when == ("screen",):
+    if when == {"screen": True}:
         return "GUI"
     ctx = contexts.get(name, "unknown")
     return "IN_GAME" if ctx == "unknown" else ctx
@@ -219,68 +219,33 @@ def overlap(a, b):
     return a == "UNIVERSAL" or b == "UNIVERSAL" or a == b
 
 
-# Conditions, mirroring libs/exile-rules keys/KeyCondition (tuples instead of records).
-def condition(o):
-    parts = []
-    for k, v in o.items():
-        if k == "holding":
-            parts.append(("holding", o.get("hand", "either").upper(), tuple(v)))
-        elif k == "wearing":
-            parts.append(("wearing", o.get("slot", "any").upper(), tuple(v)))
-        elif k == "riding":
-            parts.append(flag(v, ("riding", ("*",) if v is True or v is False else tuple(v))))
-        elif k in ("airborne", "falling", "screen"):
-            parts.append(flag(v, (k,)))
-        elif k == "held":
-            parts.append(("held", v))
-        elif k == "not":
-            parts.append(("not", condition(v)))
-        elif k in ("all", "any"):
-            parts.append((k, tuple(condition(c) for c in v)))
-        elif k not in ("hand", "slot"):
-            sys.exit(f"unknown condition '{k}' in {RULES}")
-    return parts[0] if len(parts) == 1 else ("all", tuple(parts))
+# Whether two rules can apply at once is not proven here. Skald's L10 proves it (tools/skald/src/keys.ts lowers
+# each rule's `when` into the quest language's conditions and sweeps them with the Curve-proven evaluator) and
+# writes disjoint.json beside this file; this script only reads that table (docs/quest-script.md, #1722).
+TABLE = os.path.join(HERE, "disjoint.json")
+REMAKE = "run `bun src/cli.ts keys` in tools/skald and commit pack/tools/keybinds/disjoint.json"
 
 
-def flag(v, c):
-    return ("not", c) if v is False else c
+def rules_hash():
+    """SHA-256 of the rule files as keys.ts hashes them: each file's name, a NUL, its bytes, a NUL, in name order."""
+    import hashlib
+    h = hashlib.sha256()
+    folder = os.path.dirname(RULES)
+    for name in sorted(n for n in os.listdir(folder) if n.endswith(".json")):
+        with open(os.path.join(folder, name), "rb") as f:
+            h.update(name.encode() + b"\0" + f.read() + b"\0")
+    return h.hexdigest()
 
 
-def ids_disjoint(a, b):
-    if any(x.startswith("#") for x in a + b):
-        return False
-    for x in a:
-        for y in b:
-            if "*" not in x and "*" not in y:
-                if x == y:
-                    return False
-                continue
-            nx, ny = x.split(":")[0], y.split(":")[0]
-            if ":" not in x or ":" not in y or "*" in nx or "*" in ny or nx == ny:
-                return False
-    return True
-
-
-def disjoint(a, b):
-    if a[0] == "all":
-        return any(disjoint(c, b) for c in a[1])
-    if b[0] == "all":
-        return disjoint(b, a)
-    if a[0] == "any":
-        return all(disjoint(c, b) for c in a[1])
-    if b[0] == "any":
-        return disjoint(b, a)
-    if (a[0] == "not" and a[1] == b) or (b[0] == "not" and b[1] == a):
-        return True
-    if {a[0], b[0]} == {"falling", "not"}:
-        return (b if a[0] == "falling" else a)[1] == ("airborne",)
-    if a[0] == b[0] == "holding":
-        return a[1] == b[1] != "EITHER" and ids_disjoint(a[2], b[2])
-    if a[0] == b[0] == "wearing":
-        return a[1] == b[1] != "ANY" and ids_disjoint(a[2], b[2])
-    if a[0] == b[0] == "riding":
-        return ids_disjoint(a[1], b[1])
-    return False
+def load_disjoint(count):
+    """The pairs of rules (by their place in load_rules' list) that can never apply at once."""
+    if not os.path.exists(TABLE):
+        sys.exit(f"{os.path.relpath(TABLE, ROOT)} is missing: {REMAKE}")
+    with open(TABLE) as f:
+        table = json.load(f)
+    if table.get("rules") != rules_hash() or table.get("count") != count:
+        sys.exit(f"{os.path.relpath(TABLE, ROOT)} was made from other key rules: {REMAKE}")
+    return {frozenset(pair) for pair in table["disjoint"]}
 
 
 def load_rules():
@@ -290,15 +255,17 @@ def load_rules():
         if name.endswith(".json"):
             with open(os.path.join(os.path.dirname(RULES), name)) as f:
                 rules += json.load(f)["rules"]
-    return [(r["bindings"], condition(r["when"]) if "when" in r else ("always",), r.get("priority", 1)) for r in rules]
+    return [(r["bindings"], r.get("when"), r.get("priority", 1), i) for i, r in enumerate(rules)]
 
 
 def rule_for(name, rules):
-    for bindings, when, prio in rules:
+    """The rule that names a binding: its `when` (None when it always applies), its priority and its place in the
+    rule list; a binding no rule names always applies at priority 0 and has no place."""
+    for bindings, when, prio, index in rules:
         for b in bindings:
             if b == name or ("*" in b and name.startswith(b.split("*")[0]) and name.endswith(b.split("*")[-1])):
-                return when, prio
-    return ("always",), 0
+                return when, prio, index
+    return None, 0, None
 
 
 def split(key):
@@ -311,7 +278,8 @@ def check(binds, contexts, rules):
     for name in REMAP:
         if name not in binds:
             errors.append(f"REMAP names an unknown binding: {name}")
-    for bindings, _, _ in rules:
+    apart = load_disjoint(len(rules))
+    for bindings, _, _, _ in rules:
         for b in bindings:
             if "*" not in b and b not in binds:
                 errors.append(f"pack.json names an unknown binding: {b}")
@@ -320,8 +288,8 @@ def check(binds, contexts, rules):
     for n, k in final.items():
         key, mod = split(k)
         if key != U:
-            when, prio = rule_for(n, rules)
-            groups[(key, mod)].append((n, context_of(n, contexts, when), when, prio))
+            when, prio, index = rule_for(n, rules)
+            groups[(key, mod)].append((n, context_of(n, contexts, when), index, prio))
     for (key, mod), members in sorted(groups.items()):
         for i, (a, ca, wa, pa) in enumerate(members):
             for b, cb, wb, pb in members[i + 1:]:
@@ -334,7 +302,7 @@ def check(binds, contexts, rules):
                     if low in RESERVED and key not in SHARED:
                         errors.append(f"RESERVED {key} {mod}: {high} would take it from {low}")
                     continue
-                if key in SHARED or frozenset((a, b)) in PAIRS or disjoint(wa, wb):
+                if key in SHARED or frozenset((a, b)) in PAIRS or frozenset((wa, wb)) in apart:
                     continue
                 errors.append(f"CLASH {key} {mod}: {a} and {b} (priority {pa}, {ca}/{cb})")
     return final, errors

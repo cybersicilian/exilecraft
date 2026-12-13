@@ -27,6 +27,8 @@ Defaults applied (rule 10):
 5. **The lower layers still don't wrap** (globe default f): their rims are rock, where a seam would show.
 6. **Climate doesn't follow latitude.** The rings set climate by act; a cold south pole and a hot equator ring at
    5,009 would be a separate change.
+   **Overridden** by Ian, 2026-12-11 (#3372, "Full latitude climate"): the mechanism is written and off; see
+   docs/globe.md § Climate by latitude for what the ring palettes must settle before it is switched on.
 
 ## The Boundary Seas (Ian, 2026-12-01)
 

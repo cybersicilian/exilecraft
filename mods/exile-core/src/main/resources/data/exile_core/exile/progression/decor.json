@@ -100742,10 +100742,7 @@
     {
       "id": "dustydecorations:burlap",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:burlap_awning",
@@ -100763,10 +100760,10 @@
     {
       "id": "dustydecorations:burlap_carpet",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
+      "change": "recipe",
+      "skill": "construction",
       "level": 1,
-      "station": "exile:loom"
+      "station": "chipped:loom_table"
     },
     {
       "id": "dustydecorations:burlap_sack",
@@ -103295,6 +103292,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:find_spread",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:find_urn",
       "act": 0,
       "change": "keep"
@@ -104590,11 +104592,8 @@
     },
     {
       "id": "framedblocks:framed_chest",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_chiseled_bookshelf",
@@ -105784,11 +105783,8 @@
     },
     {
       "id": "framedblocks:framed_secret_storage",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_sign",

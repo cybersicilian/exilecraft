@@ -57,6 +57,10 @@
       "required": false
     },
     {
+      "id": "exile_tinkers:gloamroot",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:slag_maw",
       "required": false
     },

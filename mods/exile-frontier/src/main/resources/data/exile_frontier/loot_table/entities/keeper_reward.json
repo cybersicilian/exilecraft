@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "gem",
+      "rolls": {
+        "type": "exile_frontier:fighters",
+        "radius": 24
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/keeper_reward_gems"
+        }
+      ]
+    },
+    {
+      "name": "exile_coins",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 30000,
+            "max": 50000
+          }
+        }
+      ]
+    }
+  ]
+}

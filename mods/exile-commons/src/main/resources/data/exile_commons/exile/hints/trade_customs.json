@@ -1,0 +1,39 @@
+{
+  "_note": "How a people trades (#2280, docs/plans/town-npc-life.md): the custom of a keeper's people stands as a card the first time a shop of theirs opens, and is kept in the Diary. Fired by world/TownHaggle with the trigger exile_commons:trade_custom; the subject is the custom (rules folk/Haggle.Custom, lower case).",
+  "trade_custom_open": {
+    "trigger": "exile_commons:trade_custom",
+    "match": "open",
+    "text": "exile_commons.hint.trade_custom.open",
+    "tooltip": true
+  },
+  "trade_custom_gift_first": {
+    "trigger": "exile_commons:trade_custom",
+    "match": "gift_first",
+    "text": "exile_commons.hint.trade_custom.gift_first",
+    "tooltip": true
+  },
+  "trade_custom_fixed_price": {
+    "trigger": "exile_commons:trade_custom",
+    "match": "fixed_price",
+    "text": "exile_commons.hint.trade_custom.fixed_price",
+    "tooltip": true
+  },
+  "trade_custom_tea_first": {
+    "trigger": "exile_commons:trade_custom",
+    "match": "tea_first",
+    "text": "exile_commons.hint.trade_custom.tea_first",
+    "tooltip": true
+  },
+  "trade_custom_barter_only": {
+    "trigger": "exile_commons:trade_custom",
+    "match": "barter_only",
+    "text": "exile_commons.hint.trade_custom.barter_only",
+    "tooltip": true
+  },
+  "trade_custom_kin_credit": {
+    "trigger": "exile_commons:trade_custom",
+    "match": "kin_credit",
+    "text": "exile_commons.hint.trade_custom.kin_credit",
+    "tooltip": true
+  }
+}

@@ -47,10 +47,26 @@
       "name": "Silver Tongue",
       "nodes": [
         {
+          "id": "straight_face",
+          "name": "Straight Face",
+          "text": "a lie told to someone who likes you leaves no doubt behind",
+          "level": 5,
+          "needs": "",
+          "how": "Lie to a townsperson who likes you."
+        },
+        {
+          "id": "change_the_subject",
+          "name": "Change the Subject",
+          "text": "asked where you were, you talk about the weather and the guard forgets the question",
+          "level": 10,
+          "needs": "",
+          "how": "Pick the weather line when a guard questions you."
+        },
+        {
           "id": "wasn_t_me",
           "name": "Wasn't Me",
           "text": "blame a nearby mob for a broken window or a missing item",
-          "level": 5,
+          "level": 15,
           "needs": "a witness and a mob nearby",
           "how": "When a witness holds a theft, break-in, picked lock or breakage against you and a creature stands within 8 blocks, blame it: a lie with a better chance."
         },

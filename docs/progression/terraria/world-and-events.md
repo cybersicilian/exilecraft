@@ -237,6 +237,11 @@ our names and the Starfall story.
    `exile_core:enhancedcelestials2core/lunar/event/sour_moon.json` with its modifiers (sky and moon colour, name,
    `force_surface_spawning`, `block_sleeping`) and an `event_probability` like Core's Moth Night; the Dissonance's
    spawns and door-trying come with its mobs.
+   **Written 2026-12-13, not compiled or booted (#1172):** the blood moon and super blood moon are retired by empty
+   `dimensions` overrides in `datapacks/exile-progression`; Core's `exile_core:sour_moon` (lilac moon, monsters x1.5,
+   surface spawning, no sleep) rolls in their place; Frontier's `dissonance/SourMoon` pushes a pack of shardlings at
+   any player within 96 blocks of the Dissonance, and those shardlings open wooden doors; Legends' `WorldScore` plays
+   T06; the landfall node is now "The Sour Moon". Not built: Dissonant fish biting on the night.
 9. **Spotter kites (the scout that must not get home).** Act 9. *Verb:* a hangar crew's kite finds a town; kill it
    before it flies back, or the crew musters. *Condition:* the kite reaching the hangar. *Lenses:* fight (ranged), tech
    (a turret with the storm lens), stealth (keep it from seeing you). `when: scout_escaped` on the hangar crews. **S**.

@@ -1,0 +1,20 @@
+{
+  "part": "barrel",
+  "relic": {
+    "from": [
+      "exile_frontier:ooze_regent"
+    ]
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "piercing",
+      "add": 2
+    },
+    {
+      "when": "always",
+      "stat": "bullet_speed",
+      "multiply": 0.8
+    }
+  ]
+}

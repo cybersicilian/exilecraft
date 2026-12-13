@@ -267,6 +267,17 @@ class SkyTest {
     }
 
     @Test
+    void duskIsWhenABedMayBeSleptIn() {
+        // #1108: the prime meridian's equator at an equinox is vanilla's, whose beds open a little past 12,500.
+        long t = Sky.ticksToDusk(FALL, 6000, SPRING, 0, 0, 24000);
+        assertEquals(12542, 6000 + t, 120, "vanilla's dusk");
+        assertEquals(0, Sky.ticksToDusk(FALL, 18000, SPRING, 0, 0, 24000), "already night");
+        // 90° E is a quarter-day ahead: its dusk comes 6,000 ticks sooner by the world clock.
+        assertEquals(6000 + t - 6000, 1000 + Sky.ticksToDusk(FALL, 1000, SPRING, 0, 90, 24000), 2);
+        assertEquals(-1, Sky.ticksToDusk(PLAIN, 0, PLAIN.summerSolstice(), 85, 0, 24000), "polar day");
+    }
+
+    @Test
     void midnightIsTheLowestSun() {
         // The prime meridian's equator at an equinox is vanilla's: midnight at 18,000.
         assertEquals(18000, (6000 + Sky.ticksToMidnight(FALL, 6000, SPRING, 0, 0, 24000)) % 24000, 50);

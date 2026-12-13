@@ -6,13 +6,17 @@ import com.cybersicilian.exile.rules.story.delve.DelveLayout.Cell;
 import com.cybersicilian.exile.rules.story.delve.Halls;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
@@ -25,8 +29,10 @@ import java.util.Optional;
 
 /**
  * Builds a delve's halls ({@link Halls}, the Skyrim-tomb dress of the layout) after its rooms and passages: a skull in
- * every burial niche with masonry behind it, a stone plate and a loaded dispenser for every dart trap, and the way back
- * from the deepest room (ladder, tunnel, iron hatch and its lever). Runs in the delve's plot, in its palette.
+ * every burial niche with masonry behind it, a stone plate and a loaded dispenser for every dart trap, the way back
+ * from the deepest room (ladder, tunnel, iron hatch and its lever), and the puzzle gate (bars in the hoard's doorway,
+ * its three dials and the answer on the threshold's wall; {@link DelveGate} watches the dials). Runs in the delve's
+ * plot, in its palette.
  */
 final class DelveHalls {
     /** Arrows in a trap's dispenser: it runs dry (rule 5). */
@@ -48,6 +54,47 @@ final class DelveHalls {
         dress.niches().forEach(h::niche);
         dress.darts().forEach(h::dart);
         dress.shortcut().ifPresent(s -> h.wayBack(s, layout));
+        dress.gate().ifPresent(h::gate);
+    }
+
+    /**
+     * The puzzle gate (#3158): iron bars across the hoard's doorway in place of its door, a dial on the wall for each
+     * sign of the answer, all at bearing 0, and the answer itself on the threshold's wall.
+     */
+    private void gate(Halls.Gate g) {
+        BlockState bars = Blocks.IRON_BARS.defaultBlockState().setValue(IronBarsBlock.EAST, true)
+                .setValue(IronBarsBlock.WEST, true);   // the passage runs along z into the hoard
+        for (int y = g.at().y(); y <= g.at().y() + 2; y++) {
+            BlockPos p = origin.offset(g.at().x(), y, g.at().z());
+            BlockState there = level.getBlockState(p);
+            if (there.isAir() || there.getBlock() instanceof DoorBlock) level.setBlock(p, bars, Block.UPDATE_CLIENTS);
+        }
+        for (Halls.Dial dial : g.dials()) hang(dial, 0, false);
+        for (int i = 0; i < g.clue().size(); i++) hang(g.clue().get(i), g.answer().get(i), true);
+    }
+
+    /**
+     * A sign: an arrow in a frame on the wall, pointing along bearing {@code bearing}. A dial turns in the hand and
+     * cannot be knocked out of its frame; a carved sign ({@code carved}) neither turns nor comes away.
+     */
+    private void hang(Halls.Dial d, int bearing, boolean carved) {
+        BlockPos at = pos(d.at());
+        Direction face = dir(d.dx(), d.dz());
+        BlockPos wall = at.relative(face.getOpposite());
+        if (!level.getBlockState(wall).isFaceSturdy(level, wall, face)) {
+            level.setBlock(wall, palette.wall().defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        if (!level.getBlockState(at).isAir()) level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        ItemFrame frame = new ItemFrame(level, at, face);
+        frame.setItem(new ItemStack(Items.ARROW), false);
+        frame.setRotation(bearing);
+        frame.setInvulnerable(true);
+        if (carved) {
+            CompoundTag tag = frame.saveWithoutId(new CompoundTag());
+            tag.putBoolean("Fixed", true);
+            frame.load(tag);
+        }
+        level.addFreshEntity(frame);
     }
 
     /** A niche: masonry at its back, a skull lying in it, looking out into the passage. */

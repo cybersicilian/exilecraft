@@ -83,6 +83,39 @@ public final class CastAndFoldGameTest {
         helper.succeed();
     }
 
+    /** #304: an impure melt leaves slag in the blank (two flaws raw-smelted), a clean one none, and it still forges. */
+    @GameTest(template = "empty")
+    public static void anImpureMeltLeavesFlawsACleanOneDoesNot(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        smith.getInventory().clearContent();
+        ItemStack cast = TinkersParts.part(item("tconstruct:pick_head"), "tconstruct:steel");
+        Work clean = CastBlank.of(cast, 2 * CastBlank.INGOT_MB).get(Forge.WORK.get());
+        ItemStack blank = CastBlank.of(cast, 2 * CastBlank.INGOT_MB, com.cybersicilian.exile.rules.forging.MeltFlaws.RAW_SMELTED);
+        Work flawed = blank.get(Forge.WORK.get());
+        if (clean == null || flawed == null || !clean.slag().isEmpty() || flawed.slag().count() != 2
+                || flawed.draw().minBlows() != clean.draw().minBlows() + 2) {
+            helper.fail("a raw-smelted melt should leave two flaws and a clean one none: " + clean + " " + flawed);
+            return;
+        }
+        long now = level.getGameTime();
+        ForgeEvents.heat(blank, HeatLevel.HOT.celsius(), 200, now, 0);
+        WorkpieceBlockEntity piece = ForgeGameTest.lay(helper, new BlockPos(1, 1, 1),
+                Forge.STEEL_ANVIL.get().defaultBlockState(), blank, now);
+        ItemStack head = ForgeGameTest.forge(helper, smith, piece, now + 10);
+        if (head == null) {
+            return;
+        }
+        // a blow that happens to land on slag works it out, so only the top grade is ruled out here; the cap per
+        // flaw left is MeltFlawsTest's
+        Forged forged = head.get(Forge.FORGED.get());
+        if (forged == null || !head.is(item("tconstruct:pick_head"))) {
+            helper.fail("the flawed blank should still forge into a pick head, got " + head);
+            return;
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void copperFoldedWithSilverShowsItsRings(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();

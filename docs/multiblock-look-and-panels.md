@@ -44,7 +44,8 @@ cell's own dust from the server, the frame drawing in, the model dropping and se
 it backwards when a master leaves the world (not when its chunk unloads); working and hot glow; working moves the
 signature part and plays the machine's loop; hot smokes; stopped is still with its why-mark over the machine; each
 counted upgrade gets a bracket of trim where it meets the frame; the plinth band's material follows the grade's era
-(plain blocks until `formed/trim_<era>` models exist). Per machine, two keys of the `form` block (`FormLook`):
+(`formed/trim_<era>`: a rope lashing, an iron hoop, hazard paint, a glowing seam; brackets are
+`formed/bracket_<era>`: a pegged joint, a brass fitting, a bolted flange, a gilt corner; #2614). Per machine, two keys of the `form` block (`FormLook`):
 
 ```json
 "signature": { "part": "hammer", "model": "exile_core:formed/trip_hammer_forge_arm", "pivot": [8, 13.5, 9],
@@ -52,10 +53,82 @@ counted upgrade gets a bracket of trim where it meets the frame; the plinth band
 "working": { "sound": "exile_core:machine.trip_hammer_forge", "particle": "exile_core:forge_spark", "every": 20 }
 ```
 
-`motion` is `lift` (up over a beat, down on it), `spin` or `rock`; `cycle` and `beat` name keys of the machine's own
+`motion` is `lift` (up over a beat, down on it), `spin`, `rock` or `slide` (to and fro along the axis, `swing` pixels); `cycle` and `beat` name keys of the machine's own
 data (ticks per beat, time of the last). The sound plays by its `sounds.json` name; the particle must be a registered
 type. Machine-specific looks beyond these (sight-glasses, contents, steam) stay `FormedDressings`. GameTest:
 `FormGameTest.aFormedBodyTakesEachStateAndUnforms`.
+
+### The models as built
+
+Every definition that forms names a model ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550) and the
+per-machine issues after it). `tools/multiblocks/formed_models.py` writes them from each definition's own pattern, so a
+model always fits its frame, and writes the look keys into the form block (the generators that write definitions call
+it, so a regenerated definition keeps its look). They are cuboid models in the era's sheet, not sculpts: the Blender
+pipeline below can replace any one of them by taking its machine out of the tool.
+
+- **Body** (`formed/<id>`): each replaced cell in its part's shape (walls, posts, fences, rails, tables), the control
+  part's face in the era's plate tile (a clay hatch, a brass gauge, a pressure dial, a star port), kept cells left to
+  their real blocks. The sheets have no glass, so glazing is drawn as mullions and a tank as its frame, which also lets
+  what stands inside show. A model's elements must lie within -16..32 pixels, so a frame wider than three blocks is
+  authored small about its own centre and drawn at size by `"body": { "scale": 2.3334, "at": [8, 56, 56] }`
+  (`FormLook.Body`; `at` in pixels from the controller cell's corner, as a pivot). Every element is cut at block edges
+  and takes its tile at 16 pixels a block, so a scaled model keeps the sheet's grain.
+- **Signature** (`formed/<id>_<part>`): authored about its pin, with a `scale`. A fourth `motion`, `slide`, moves the
+  part to and fro along its axis by `swing` pixels (a press ram, a basket, a chute gate).
+- **Dressings** (`"dress"`, `FormLook.Dress`): state on the body in data, drawn after the model has settled:
+
+```json
+"dress": [
+  { "model": "exile_core:formed/kiln_3_fire", "when": ["hot"], "lit": true },
+  { "model": "exile_core:formed/grain_silo_5_grain", "level": "silo.count", "of": 13824, "base": 0 },
+  { "model": "exile_core:formed/latex_works_dry", "when": ["key:hanging", "!until:dry_at"] },
+  { "model": "exile_core:formed/field_gantry_5_carriage", "slide": "row", "axis": "z", "step": -16 }
+]
+```
+
+  A dressing shows while every `when` holds: a state (`working`, `starved`, `blocked`, `hot`, `idle`, or `stopped`),
+  `key:<path>` (a number of the machine's data that is not 0, or a compound or string that is not empty; dots go into
+  compounds), `until:<path>` (game time is before that number), any of them turned round by a leading `!`. `level`
+  draws it as high as that number over `of`, up from `base`; `slide` moves it that number of `step` pixels along
+  `axis`; `lit` draws it full bright. Looks that need more (the bloomery's sinking charge, the curing chamber's cuts)
+  stay `FormedDressings` in Java.
+
+| Machine | Signature | State on the body |
+| --- | --- | --- |
+| Kiln (1 to 5, mirrored) | chimney damper rocks | firebox fire while firing or hot |
+| Bloomery (3 to 8) | bellows boards pump | the sinking charge (`BloomeryShaftDressing`) |
+| Curing chamber | smoke cowl turns | cuts on the chains (`CuringChamberRenderer`) |
+| Grain silo (5, 7, 9) | chute gate lifts | grain up the sight slit (`silo.count`) |
+| Fish weir | basket rises and dips | the catch in the basket (`basket`) |
+| Spring House | dipper swings | ice on the basin (`frozen`) |
+| Windmill | sails (its own model) | — |
+| Greenhouse (5, 7, 9) | ridge louvre rocks | stove fire while `burns_until` is ahead |
+| Milking parlour | pail swings on the rail | fodder in the troughs (`fed`); full pails while milking or the rack is full |
+| Abattoir | hook trolley runs the rail | carcasses on the hooks while butchering or the bin is full |
+| Stoneworks yard, lumber factory | saw blade spins | the piece on the bed |
+| Biogas digester | stirrer crank turns | load up the sight tube (`load`) |
+| Evaporation tower (4, 6, 8) | steam cowl turns | brine in the stages (`brine.amount`) |
+| Trip-hammer forge | hammer arm lifts | (hand-made model, #2548) |
+| Power loom | heddle frames shed | warp from beam to beam (`loom.count`) |
+| Great cauldron | ladle rocks on its gantry | firebox glow |
+| Gas-wash plant | drum wheel spins | gas in the sight-glass (`gas.amount`) |
+| Field gantry (5, 9, 13) | winch drum turns | the carriage over the row it works (`row`) |
+| Observatory | telescope pans | eyepiece alight |
+| Deep Bore | bore head spins | lens in its ring (`lens`); the beam while boring |
+| Latex works | press ram strikes | sheets on the racks, pale while drying, amber once dry (`hanging`, `dry_at`) |
+| Grand assembly | press ram strikes | work lamp |
+| Teleporter pad | halo ring turns | key in the socket (`key`); coils alight on a send |
+| Reclaimer | press ram strikes | sludge in the tank (`sludge`) |
+| Dissolving plant | agitator turns | acid in the sight tube (`acid.amount`); crystal alight |
+| Fusion reactor | containment coil turns | plasma ring while `lit` |
+| Daylight breeder | collector slats tilt | tritium vial (`tritium`) |
+| Sintering furnace | press ram strikes | hearth alight |
+| Cloning vat | incubator hoop rises and falls | sample on the reader (`sample`); the clone as tall as it is grown (`grown`) |
+| RBMK (3 to 19; `hbm:formed/rbmk_<n>`) | — (the rods are the columns' own) | coping alight when hot; console lamp |
+
+Still owed (art, not code): a working loop and particles of its own for each machine (rule 7; only the trip hammer
+names them, #2614), and tiles for what the sheets lack: glass, water and brine, grain, milk, fish, meat, and a fire
+for the Mill sheet (the dressings above stand in with the nearest tile of the era).
 
 ### The four eras
 

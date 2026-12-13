@@ -64,10 +64,13 @@ public final class Vampire {
         return level.canSeeSky(BlockPos.containing(p.getX(), p.getEyeY(), p.getZ()));
     }
 
-    /** Shroud: bare-headed with {@code vampire.shroud}, open sun only weakens you instead of burning you. */
+    /**
+     * Shroud and Daywalker: bare-headed with {@code vampire.shroud}, or at Vampire 99 ({@link VampireUnlocks#daywalker},
+     * #1108), open sun only weakens you instead of burning you.
+     */
     public static boolean shrouded(ServerPlayer p) {
         return Forms.has(p, FORM) && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
-                && ExileSkills.has(p, com.cybersicilian.exile_core.skills.VampirePerks.SHROUD);
+                && (ExileSkills.has(p, com.cybersicilian.exile_core.skills.VampirePerks.SHROUD) || VampireUnlocks.daywalker(p));
     }
 
     /** Whether the sun reaches this player to burn them: daytime, clear, open sky, bare-headed and not shrouded. */

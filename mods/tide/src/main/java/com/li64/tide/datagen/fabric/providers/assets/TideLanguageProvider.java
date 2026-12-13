@@ -61,6 +61,8 @@ public class TideLanguageProvider extends FabricLanguageProvider {
 
         builder.add("text.autoconfig.tide.option.client.minigame.doFeedback", "Do Feedback");
         builder.add("text.autoconfig.tide.option.client.minigame.doFeedback.@Tooltip", "Enables scoring messages after a minigame (ex. Perfect Catch!)");
+        builder.add("text.autoconfig.tide.option.client.minigame.worldCues", "World Cues");
+        builder.add("text.autoconfig.tide.option.client.minigame.worldCues.@Tooltip", "Shows the minigame on the water (the hooked fish runs the bobber from side to side; strike as it crosses the ring of ripples) instead of on a bar");
 
         // Server config
 

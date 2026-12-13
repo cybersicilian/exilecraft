@@ -38,6 +38,8 @@ final class ThrumHeat {
     private boolean lastHeat;
     /** The share of the victim's health the last ball dealt (before armour): the GameTest reads it. */
     private float dealt;
+    /** The ball round the player her finisher holds ({@link ThrumFinisher}); it deals nothing itself. */
+    private @Nullable ThrumHeatBallEntity held;
 
     ThrumHeat(ThrummotherEntity queen) {
         this.queen = queen;
@@ -49,6 +51,41 @@ final class ThrumHeat {
 
     float dealt() {
         return dealt;
+    }
+
+    /**
+     * Server, every tick of her fight: while her finisher holds someone the swarm is balled round them, and
+     * {@link ThrumFinisher#BREAKS} blows on the ball let them go ({@code finisher().free()}). The ball goes when the
+     * hold ends, however it ends.
+     */
+    void finishing(ServerLevel level) {
+        net.minecraft.server.level.ServerPlayer p = queen.finisher().held();
+        boolean holding = p != null && com.cybersicilian.exile_frontier.boss.BossFinisher.pinned(p);
+        if (!holding) {
+            if (held != null) {
+                if (!held.isRemoved()) {
+                    level.sendParticles(ThrumRig.fx(ThrumRig.P_HEAT), held.getX(), held.getY() + ThrumHeatBallEntity.RADIUS,
+                            held.getZ(), 30, 1.0, 1.0, 1.0, 0.1);
+                    held.discard();
+                }
+                held = null;
+            }
+            return;
+        }
+        if (held == null || held.isRemoved()) {
+            held = ThrumRegistry.HEAT_BALL.get().create(level);
+            if (held == null) return;
+            held.follow(p);
+            level.addFreshEntity(held);
+            ThrumRig.sound(level, p.position(), "heat_ball", 1.5F, 0.6F);
+        }
+        held.follow(p);
+        if (held.hits() >= ThrumFinisher.BREAKS) queen.finisher().free();
+    }
+
+    /** Whether her finisher's ball is up: she is dancing its count, and a blow on her throws it. */
+    boolean counting() {
+        return held != null && !held.isRemoved();
     }
 
     /** Whether her next dance is a heat dance: Dissonant's third phase, no ball up, and the last one struck. */

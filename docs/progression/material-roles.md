@@ -156,7 +156,7 @@ have a row here.
 | Radon | 8 | Light from decay: the gas that glows in radon lamps and the siren light. Its world form is Alex's Caves' bottle of radon, filled over the Toxic Caves' geothermal vents; that bottle is radon's pack item, ChemLib's radon its square on the chart (element-name rule) | world | ok (#1371) |
 | Fluorite | 1, 8 | Its gem (Act 1) fluoresces; crushed to fluorspar (CaF2) it is the one fluorine reagent: distilled with sulfuric acid to hydrogen fluoride, which fluorinates yellowcake to UF6 (#2523, docs/plans/hbm-port.md keep row 2) | alchemy (reagent) | ok |
 | Depleted uranium | 8 | Fertile matrix for plutonium: the enrichment cascade's tails (#2523) are U-238, which becomes and carries plutonium fuel. The RBMK's U-238 breeder rod (2 depleted uranium) catches neutrons of any speed and comes out as a MOX rod; the MOX rod itself is plutonium in a depleted-uranium matrix; PUREX gives a spent MOX rod's depleted uranium back (#2775, #2805, #2763). Thorium breeds the other product (U-233, slow neutrons only); shielding stays lead's and casing steel's | machine | ok |
-| Thorium | 8 | Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel | machine | open: no thorium road (New Age's ore was cut); Ian's call, #2782 |
+| Thorium | 8 | Breeding fuel: the RBMK's Th-232 breeder rod catches slow neutrons and comes out as an HEU-233 rod, the runaway fuel that never levels off (#2775, #2805). Not fission fuel itself, which is uranium's; the ThMEU rod stays as a mixed fuel | machine | kept (Ian's 2026-12-08 card: Nuclear Science's wet bench leaches thorium to thorianite; the Chemist's lab reduces it, #3360). Raw thorium's source to confirm on #2782 |
 | Beryllium | 8-9 | Neutron reflector: it sends neutrons back into a core (the RBMK's reflector columns) and is the (alpha, n) target of the Ra-Be and Po-Be source rods that start a cold core or a pile (#2525, #2526). Its isolation from beryl is Act 9 (materials.csv) | machine | open: the reflector and sources need it at Act 8, before beryl is isolated; #2782 |
 | Zirconium | 8 | Cladding: the tube that stands between fuel and water, transparent to neutrons (fuel rods). Not lead's shielding or steel's casing | machine | designed: no recipe takes it and no road makes it from zircon yet; #2782 |
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
@@ -171,8 +171,14 @@ have a row here.
 | Dragon bone (Ice and Fire) | 5 | Dragonbane: extra damage against dragons (the Ice and Fire three and the Ender Dragon). A hunter's material: no other trait aims at one kind of foe except Rotbane (the Undergarden's rot) and Smite (the undead) | gear | ok (#2496); kept, Ian 2026-12-12 (#2482: the cap is a target) |
 | Dragon scale (Ice and Fire) | 5 | Dragonhide: fire and magic turned aside, armour plating only. Fire protection alone is Tinkers' own and magic alone is silk's; the pair is the dragon's | gear | ok (#2496); kept, Ian 2026-12-12 (#2482: the cap is a target) |
 | Sea serpent scale (Ice and Fire) | 5 | Light plating for the deep: breathe underwater and swim fast (Tinkers' respiration and depth strider together). Bronze faces water by being struck by it; this one lives in it | gear | ok (#2496) |
-| Gravewax (Dread Lich) | 6 | Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`) | gear | designed (#2536) |
-| Dreadvelvet (Dread Queen) | 6 | Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`) | gear | designed (#2537) |
+| Gravewax (Dread Lich) | 6 | Hush: a foe it strikes cannot heal for 4 seconds (regeneration, potions, lifesteal, its own mending). Not Necrotic (heals the wielder) or Withering (a wither effect); nothing else stops a struck foe's healing. The Dread Lich's drop (`docs/bosses/28-dread-lich.md`): head and binding, tier 4, trait `exile_tinkers:hush`, item `exile_frontier:gravewax`; its part sprites wait on the part-sprite generator | gear | built (#3201, #3455, not compiled) |
+| Gloamroot (the Mother) | 5 | Taproot: a foe it strikes is held to the ground for 2 seconds (it cannot jump, fly, climb or be knocked away; it can still walk and strike). Not Ironwood's Deciduous, the Heavy prefab's Immovable (which holds you) or Gravewax's Hush; nothing else pins a foe. The Mother's drop (`docs/bosses/31-mother.md`): head, handle and binding, tier 3, trait `exile_tinkers:taproot` | gear | built (#3161, not compiled) |
+| Dreadvelvet (Dread Queen) | 6 | Heraldry: a foe you strike is marked for 6 seconds and the next blow an ally lands on it strikes a third harder, once. Nothing else rewards a team's focus. The Dread Queen's drop (`docs/bosses/29-dread-queen.md`): binding, maille and plating, tier 4, trait `exile_tinkers:heraldry` | gear | built (#3113, #3455, not compiled) |
+| Warden carapace | 6 | Listening: sneak still for a second and every mob within 16 blocks that is hunting you glows through walls for 3 seconds. Not sculk bone's Echolocation (shows what moves) or a spyglass; nothing else tells you what has heard you. The Warden's drop (`docs/bosses/09-warden.md`): binding, maille and plating, tier 4, trait `exile_tinkers:listening` | gear | built (#3455, not compiled); default, Ian may overrule |
+| Tithebone | 7 | Denying: what strikes the wearer cannot heal for 3 seconds. The worn half of Gravewax's Hush (which is the weapon's), so armour only: maille and plating, no binding. The Wither's drop (`docs/bosses/10-wither.md`), tier 4, trait `exile_tinkers:denying` | gear | built (#3455, not compiled); default, Ian may overrule |
+| Drawsteel | 7 | Disjoint: a blow on a foe's breakable part (a limb, a plate, a coupling, a crown petal) counts half again toward breaking it; the body takes no more. The Hundredcar's drop, its lesson as a trait (`docs/bosses/30-hundredcar.md`). Not knightmetal's Valiant (armoured targets), Moonhorn's Unmoored (anything airborne), Feathergold's Weighing (the side struck) or adamant's Hardbite (blocks). A head material: never melted, forged at a seething blaze on the steel anvil | gear | ok (#3078) |
+| Dragon membrane | 8 | Wingbeat: while gliding, jump once to beat up 6 blocks and 2 forward; regained on landing. The Gimbal's wings only glide and a rocket spends itself; this climbs for nothing. The Ender Dragon's drop (`docs/bosses/11-ender-dragon.md`): maille only (the lining of a worn piece), tier 4, trait `exile_tinkers:wingbeat`; two also strap the Seal Harness | gear | built (#3455, not compiled) |
+| Chiavellite | 9 | Passkey: the key that fits every lock. The tool used on an iron door or trapdoor swings it, and on a Cast Lock or hangar lock opens it with no key spent (25 durability a lock). The Iron Harrier's drop (`docs/bosses/15-iron-harrier.md`), the order's key metal; two ingots press hot into a hangar key. Never melted: no smeltery fluid, forged at a seething blaze. Not cinderite's Slagcutter (cuts the stone round a lock) or Unbinding (cuts tethers) | gear | ok (#3002) |
 | Moonhorn | 9 | Unmoored: a hit on anything off the ground (leaping, flying, knocked aloft, falling) strikes half again as hard. The Selenarch's drop, its lesson as a trait (`docs/bosses/26-selenarch.md`). Not Heavyweight's Wrecking (shove into a wall), gravitite's Uplift (the launch, which it pays off) or lead's mass; the boss's material, not Act 9's core (tungsten) | gear | ok (#2290) |
 | Titanium, iridium, helium | 9 | Titanium takes rocket exhaust (nozzles); iridium alloy contains stellar matter (containment cells, top tanks and pipes); helium is what the condenser packs into star cores | machine | ok (C9 applied) |
 | Starlight crystal (CelesTech) | 9 | Stardust's richest source: one collided with charged certus gives four stardust for the condenser (stellar slag gives one and presolar grain two: three finds of one job, so they have no rows). A space find, never made | machine | C18: 20 tier II and III implants take it as Act 9's gate |
@@ -231,7 +237,7 @@ carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts
 | Netherite | The upgrade on a thing you already have | | 2 (bulk cell, sightshelf) |
 | Tungsten | Bits: whatever bites rock (carbide) | | 0: no recipe yet; the Bedrock Extractor is C14's open move |
 | Titanium | What takes rocket exhaust: nozzles | Hull plates, tier gates | 1: the titanium nozzle. The magnetic stabilizer keeps its own titanium casing; its two loose plates went to iron (C17) |
-| Aluminium | Light airframes and rocket hulls: what flies | | 3: the spidertron, its remote and the sputnik; the flight tiara and focus are C17's open move |
+| Aluminium | Light airframes and rocket hulls: what flies | | 5: the spidertron, its remote and the sputnik; the Flügel Tiara and Goety's flight focus (C17) |
 
 **Shared roles, on purpose (#1631).** A metal owns its part role alone. A few everyday jobs are the other way round:
 several materials fill one job, each from a different road (rule 13's lens), so a player can do the job the way
@@ -282,7 +288,7 @@ applied the same day; the four calls it left to Ian are listed after them.
 - Recommend (a). The stats ladder breaks rule 2.
 - **Applied (default, 2026-11-30):** (a), with one departure. Leather keeps Tanned. Bronze trades Maintained for
   Weatherproof (`exile_tinkers:weatherproof`: no wear while you stand in water or rain), the gear side of "never
-  corrodes"; #982's makeup-wide corrosion stays its own issue. Hepatizon keeps Tinkers' Recurrent (a hit taken raises
+  corrodes"; makeup-wide corrosion is its own rule (#982, below C16). Hepatizon keeps Tinkers' Recurrent (a hit taken raises
   protection) and Momentum instead of "projectiles glance off", because iron armor already carries Tinkers'
   projectile protection. Cast iron makes no armor (C1). Duratium is machine frames only and leaves hook 2. Netherite
   is C7.
@@ -502,14 +508,20 @@ storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second sou
   four Act 3 hand batteries into the pack with no cell metal at all, and is removed
   (`recipe_rules/collapse_materials.json`).
 
-**C16. Two metals that keep rust off: tin and bronze.** #982's corrosion trait (not built yet) lists both as resisting.
+**C16. Two metals that keep rust off: tin and bronze.** #982's corrosion trait listed both as resisting.
 - Options:
   - (a) Tin is plating: it protects only as a coat on another metal (tinplate, the tin can), so tin in a tool's
     makeup gives nothing by itself. Bronze resists in its own right (Weatherproof, and the wet parts).
   - (b) Both resist as makeup, and the pair differ by a number.
 - Recommend (a).
 - **Applied (default, 2026-12-01, #1386):** (a), in the table. No recipe changes: nothing is tin-plated yet. #982
-  should read tin as a plating when it is built.
+  reads tin as a plating: tin as makeup counts for nothing by itself.
+- **Corrosion, built (2026-12-13, #982, not compiled):** the kind comes from the metal's makeup, main element first
+  (`rules/chemistry/Corrosion`). Iron rusts (iron, cast iron, steel, pig iron): a tool made mostly of rusting metal
+  wears twice as fast used in water or rain, unless it was oiled (sneak-use with fat in the off hand; an oiling lasts a
+  day). Chromium or nickel in the iron (stainless) resists; copper with tin or zinc (bronze, brass) resists; copper
+  alone patinas at no cost. The tool's tooltip says which. Nothing is assigned by hand: a new metal gets its kind from
+  its `makeup.json` row. Bronze's Weatherproof stays, as the stronger half (no wear at all in the wet).
 
 **C17. More ingredients picked for their act (the #1386 list).** The same fault as C10, in recipes we wrote later
 or kept from the mods' defaults. Each move keeps the recipe's act on another ingredient that belongs there.
@@ -538,7 +550,9 @@ or kept from the mods' defaults. Each move keeps the recipe's act on another ing
     (cobalt, Act 5). Silver and the biome's token would drop each to Act 2 or 4: jungle, snow and magma items are
     Act 0-1 and soul sand is Act 4. They need a token per ring, or a ruling that the ring is the gate.
   - The Flügel Tiara and Goety's flight focus (Prometheum, Act 9). Elementium or gaia with feathers puts free
-    flight at Act 8. The Act 9 metal whose role is flight is aluminium.
+    flight at Act 8. The Act 9 metal whose role is flight is aluminium. **Moved (2026-12-13):** both take aluminium
+    ingots where they took Prometheum (`botania/recipe/flugel_tiara.json`,
+    `goety/recipe/apparatus/focus/flying_focus.json`); Act 9 holds, and Prometheum keeps non-locality alone.
   - MineTorio's dimension gate (nickel, Act 7). Closed 2026-12-03: the gate is cut, and the biter dimension is
     reached down the Outlands' burrows (#1952).
   - The apiary (silver, Act 2). Its own Act 2 part is the Shardglass window or the Royal Comb, and neither has an

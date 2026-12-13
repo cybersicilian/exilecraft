@@ -115,6 +115,7 @@ impl World {
             let source = src.people.as_mut().expect("living");
             let fresh = dest.people.is_none();
             if fresh {
+                dest.settled_at.get_or_insert(year);
                 dest.people = Some(People::settle(schema, lane, time, dest.place, own(COHORTS, dest.index), own(FIGURES, dest.index), 0, vec![Cause::Seq(source.last.seq().expect("settled before the spread"))])?);
             }
             let settlers = source.pool.count / 4;

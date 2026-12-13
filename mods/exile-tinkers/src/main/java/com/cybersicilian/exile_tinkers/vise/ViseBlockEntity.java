@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
+import com.cybersicilian.exile_tinkers.trophy.LineageTool;
 import com.cybersicilian.exile_tinkers.trophy.StarforgeTransfer;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -35,7 +36,21 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
  * the client for the renderer.
  */
 @KeepsState.Exempt("A worksite: a clamped item, a laid fitting, and any Starforge Plate; breaking it drops all.")
-public class ViseBlockEntity extends BlockEntity {
+public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.exile_core.part.Moves {
+    /** The moving jaw (#1842): it closes on what is clamped and backs off when the vise is empty. */
+    public static final int JAW = 0;
+    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
+
+    @Override
+    public com.cybersicilian.exile_core.part.PartState parts() {
+        return parts;
+    }
+
+    /** The vise's own state says: with something clamped the jaw is closed on it. */
+    @Override
+    public float want(int part) {
+        return clamped.isEmpty() ? 0 : 1;
+    }
     /** XP (in the fitter's skill) for a fitting seated; the first of each fitting counts five times. */
     static final double XP_PER_SEAT = 6.0;
 
@@ -88,6 +103,7 @@ public class ViseBlockEntity extends BlockEntity {
         }
         return laid.isEmpty() && (GunWear.mends(clamped, stack)
                 || (starforge && StarforgeTransfer.canLay(clamped, stack))
+                || (starforge && LineageTool.canLay(clamped, stack))
                 || Vise.fitter(clamped, stack).isPresent());
     }
 
@@ -124,6 +140,17 @@ public class ViseBlockEntity extends BlockEntity {
             Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
             laid = ItemStack.EMPTY;
             level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.0F);
+            Cue.done(player.serverLevel(), worldPosition);
+            sync();
+            return true;
+        }
+        if (starforge && LineageTool.canLay(clamped, laid)) {   // the Starforge's second verb: wake a Lineage (#1175)
+            Beats.beat(player, WorkBeat.STRIKE, "smithy");
+            clamped = LineageTool.wake(clamped);
+            laid = ItemStack.EMPTY;   // the Echo Glass is spent
+            ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_SEAT, "starforge:lineage");
+            level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9F, 0.7F);
+            level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.4F);
             Cue.done(player.serverLevel(), worldPosition);
             sync();
             return true;

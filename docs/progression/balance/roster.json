@@ -37,6 +37,145 @@
           "behaviour": "Ash-black hide with a glowing violet throat pouch. Clings above deep passages and whips its tongue out before reeling quarry in."
         }
       ]
+    },
+    {
+      "id": "rootling",
+      "name": "Rootlings",
+      "place": "old woodland floors near felled timber (Acts 0-2; a woodland band where the mender falls first, and P4: felling wakes them, #2487)",
+      "habitat": ["minecraft:forest", "minecraft:birch_forest", "minecraft:dark_forest"],
+      "genus": {"genus": "Radicipes", "kingdom": "Animalia", "class": "Mammalia", "order": "Eulipotyphla", "family": "Radicipedidae"},
+      "account": "Squat, mole-footed burrowers that den among the roots of old trees and wear the forest's litter in their fur. They keep to themselves until timber falls near the den, whereupon the whole band comes up together. Field parties are advised that the pale one at the rear is the one that matters.",
+      "forms": [
+        {
+          "id": "rootling",
+          "name": "Rootling",
+          "taxon": "Radicipes vulgaris",
+          "acts": [0, 1],
+          "role": "swarm",
+          "verb": "Mob: comes up in a band of five and rushes as one, so a doorway or a log pile that takes them one at a time is the answer.",
+          "behaviour": "Leaf-brown, knee high, with spade claws. Chitters before it charges; alone it backs off and waits for the others."
+        },
+        {
+          "id": "rootling_mender",
+          "name": "Rootling Mender",
+          "taxon": "Radicipes medicus",
+          "acts": [0, 2],
+          "role": "skirmisher",
+          "verb": "Mend: holds back and licks sap onto a hurt bandmate, closing its wounds while it stands still to do it. Kill it first.",
+          "behaviour": "Pale-furred, with a resin-yellow chest. Keeps the band between itself and the fight and stops, visibly, to tend."
+        },
+        {
+          "id": "stump_brute",
+          "name": "Stump Brute",
+          "taxon": "Radicipes robustus",
+          "acts": [1, 2],
+          "role": "bruiser",
+          "verb": "Uproot: digs its claws in for a breath, then heaves a clod of earth and roots at the farthest target.",
+          "behaviour": "Twice a rootling's height, bark-plated across the shoulders. The ground bulges under its claws before each throw."
+        }
+      ]
+    },
+    {
+      "id": "thornback",
+      "name": "Thornbacks",
+      "place": "meadows, hedges and scrub at dusk (Acts 0-3; the first lesson that hitting is not always right, #2487)",
+      "habitat": ["minecraft:plains", "minecraft:meadow", "minecraft:savanna"],
+      "genus": {"genus": "Spinodorsum", "kingdom": "Animalia", "class": "Mammalia", "order": "Eulipotyphla", "family": "Spinodorsidae"},
+      "account": "Large hedge-dwelling insectivores armed along the back with barbed quills. They are short-tempered rather than predatory, and most injuries recorded are owed to the observer's own blow landing on a curled animal. The southern form has learned to shake its quills loose at a distance, which the literature regards as an unwelcome advance.",
+      "forms": [
+        {
+          "id": "thornback",
+          "name": "Thornback",
+          "taxon": "Spinodorsum commune",
+          "acts": [0, 1],
+          "role": "common",
+          "verb": "Bristle: curls into a ball when struck, and every blow on the ball pricks the striker. Wait for it to uncurl.",
+          "behaviour": "Grey-brown, the size of a sheep. Rattles its quills, curls with a snap and stays curled for a few seconds."
+        },
+        {
+          "id": "quillcaster",
+          "name": "Quillcaster",
+          "taxon": "Spinodorsum jaculator",
+          "acts": [2, 3],
+          "role": "skirmisher",
+          "verb": "Volley: turns its back, shakes with a dry rattle and throws a fan of quills. The fan has gaps; stand in one or behind cover.",
+          "behaviour": "Rust-banded quills twice as long as a thornback's. Never closes: it turns away from what it means to hit."
+        }
+      ]
+    },
+    {
+      "id": "stonewasp",
+      "name": "Stonewasps",
+      "place": "deep rock under drilled and blasted ground (Acts 5-8; P4: deep drilling wakes the hive, P8: its guard caste is armoured in front, #2487)",
+      "habitat": ["minecraft:dripstone_caves", "minecraft:deep_dark", "minecraft:lush_caves"],
+      "genus": {"genus": "Petrovespa", "kingdom": "Animalia", "class": "Insecta", "order": "Hymenoptera", "family": "Petrovespidae"},
+      "account": "A colonial rock-boring wasp whose galleries run for furlongs through sound stone. The colony sleeps in sealed jelly cells and is woken by percussion, a fact first established by the Hardlands drilling companies at some cost. Its jelly keeps indefinitely and is eaten without ill effect, which has done more for the animal's study than any scholarly interest.",
+      "forms": [
+        {
+          "id": "stonewasp_grub",
+          "name": "Stonewasp Grub",
+          "taxon": "Petrovespa larva",
+          "acts": [6, 7],
+          "role": "swarm",
+          "verb": "Spill: pours out of a jelly cell when it breaks, eight at a time. Burn or seal the cells before the drilling starts.",
+          "behaviour": "Thumb-pale, blind, fast. A cell swells and drips before it splits; the grubs go for whatever is loudest."
+        },
+        {
+          "id": "stonewasp_warder",
+          "name": "Stonewasp Warder",
+          "taxon": "Petrovespa custos",
+          "acts": [5, 7],
+          "role": "bruiser",
+          "verb": "Plate: its head shield turns every blow from the front. Its back is soft, so get behind it or draw it past a partner.",
+          "behaviour": "Low and broad, with a black head plate as wide as a door. Lowers the plate and grinds forward, turning slowly."
+        },
+        {
+          "id": "stonewasp_spitter",
+          "name": "Stonewasp Spitter",
+          "taxon": "Petrovespa sputator",
+          "acts": [6, 8],
+          "role": "skirmisher",
+          "verb": "Gum: rears and spits jelly that sticks feet to the floor where it lands. Fire burns the gum off; so does stepping out before it sets.",
+          "behaviour": "Amber-bellied, clinging to gallery walls. Its abdomen pulses twice before each spit."
+        }
+      ]
+    },
+    {
+      "id": "ash_kite",
+      "name": "Ash kites",
+      "place": "burnt ground, ash wastes and battlefields (Acts 6-8; scavengers that punish a fight going badly, #2487)",
+      "habitat": ["minecraft:basalt_deltas", "minecraft:soul_sand_valley", "minecraft:nether_wastes"],
+      "genus": {"genus": "Cineraetus", "kingdom": "Animalia", "class": "Aves", "order": "Accipitriformes", "family": "Cineraetidae"},
+      "account": "Bare-headed carrion birds that follow smoke. They do not hunt the whole and the well, and a party in good order may cross their range unmolested; the weakened are another matter. The largest form breaks bones by dropping them from a height, a habit it has extended without sentiment to stones and to travellers standing under them.",
+      "forms": [
+        {
+          "id": "ashpicker",
+          "name": "Ashpicker",
+          "taxon": "Cineraetus minor",
+          "acts": [7, 8],
+          "role": "swarm",
+          "verb": "Scavenge: circles overhead and comes down in a flock only on someone under half health. Stay mended and they stay up.",
+          "behaviour": "Soot-grey, crow-sized, in flocks of six. Their circling tightens over whoever is weakest, a warning anyone can read."
+        },
+        {
+          "id": "pyre_kite",
+          "name": "Pyre Kite",
+          "taxon": "Cineraetus flabellans",
+          "acts": [6, 8],
+          "role": "skirmisher",
+          "verb": "Fan: lands beside burning ground and beats its wings, driving the flames along a lane toward its target. Douse the fire or leave the lane.",
+          "behaviour": "Rust-shouldered, with a wingspan of three blocks. Hops to any fire in sight and spreads its wings wide before it beats."
+        },
+        {
+          "id": "bonebreaker",
+          "name": "Bonebreaker",
+          "taxon": "Cineraetus ossifragus",
+          "acts": [7, 8],
+          "role": "bruiser",
+          "verb": "Drop: carries a boulder up and lets it go over a target, its shadow on the ground the whole way down. Move off the shadow.",
+          "behaviour": "White-ruffed and heavy, slow to climb. Clutches a stone in both feet; struck while it climbs, it drops the stone short."
+        }
+      ]
     }
   ]
 }

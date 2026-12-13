@@ -2,6 +2,10 @@
   "entity": "alexsmobs:warped_mosco",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "level": 500,
   "habitat": [
     "minecraft:warped_forest"
