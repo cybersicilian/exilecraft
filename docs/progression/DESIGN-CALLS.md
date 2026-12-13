@@ -14671,3 +14671,18 @@ The fight's second slice is written, not compiled. Choices made without asking:
 - **A Hollow mote is one entity drawn as particles** (the Arc mote's convention) and drinks Iron's Spells mana through
   its API by name, so the mod stays optional.
 - **The Starless phase is phase 4**, entered on Dissonant and Hollow at a tenth of the hoard once the Star is open.
+
+## The Crucible Wyrm's ride and basin (#3145, 2026-12-13; agent defaults, Ian may overrule)
+
+Slice 2 is written, not compiled. Choices made without asking:
+
+- **The basin's working parts are laid by the Wyrm about its centre,** not built into a structure: four forge decks of
+  smooth basalt at radius 20, laid when the fight starts and taken up when it ends (the Prism Belfry's pattern), so it
+  can still be called onto any floor. The catwalks between decks are not laid.
+- **Its back is solid by its own hitboxes** (`WalkableBody`: a boss part collides like a boat while its owner says
+  so), and each client carries its own player along the path. No seat, no mount: you walk its back.
+- **The damage gate is the plan's:** nothing in the glass, a fifth in the air, all of it ridden, boardable or beached.
+  A fight where nobody boards it does not end; that is the verb.
+- **The Twin Breach's second and third lanes are bursts of glass,** not a second body: one head, one boarding window.
+- **A shell raft is brown stained glass, the slagback borrows the slagshell's body,** until each has its own.
+- **Not built: the last ride at 10%,** Dissonant and Hollow. The fight ends where its health does.

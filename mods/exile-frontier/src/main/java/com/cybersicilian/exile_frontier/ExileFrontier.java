@@ -91,6 +91,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.delver.DelverGameTest.class);
             e.register(com.cybersicilian.exile_frontier.boss.prism.PrismBeamGameTest.class); // the Prism's beam rules (#3101)
             e.register(com.cybersicilian.exile_frontier.boss.escapement.EscapementGameTest.class); // the Escapement's dial rules (#3144)
+            e.register(com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmGameTest.class); // the Crucible Wyrm's ride and basin rules (#3145)
             e.register(com.cybersicilian.exile_frontier.boss.cannon.CannonGameTest.class); // the Cannon's chargers and shot (#1962)
             e.register(com.cybersicilian.exile_frontier.reach.StrikefieldsGameTest.class); // Strikefields Reach (#3299)
             e.register(com.cybersicilian.exile_frontier.reach.LongNoonGameTest.class); // Long Noon Reach (#3300)
