@@ -14418,3 +14418,13 @@ Rules only (`libs/exile-rules` `folk/Haggle`, not compiled); the shop counter do
 - **One counter.** An ask past the give is countered once with the give, then refused. Offence costs 10 goodwill for
   3 days; among a fixed-price people any ask is the offence and is remembered 7 days.
 - **Six customs from a people's seed:** open, gift first, fixed price, tea first, barter only, credit to kin.
+
+## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The hive is passed by.** The bore runs Core, Nether, Undergarden, then the overworld's muzzle. A section in the
+  hive would open an Act 7 place from the Undergarden; it stays reached by the Outlands' burrows.
+- **Laid on approach, not as structures.** The pregen never reaches a lower layer's rim, so each section is laid the
+  first time a player comes within 48 blocks of its axis or arrives by the bore.
+- **Both ways once opened.** The dais refuses from above until someone has come up through it (a locked knock, no
+  words). After that the dais and each section's floor plate go down on a sneak, so the Rising is also a way home.
+- **A ladder stands in for the rifling's ledge** in the lower sections; the look is owed.

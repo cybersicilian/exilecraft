@@ -209,7 +209,7 @@ The ways between the overworld and the underground are the two poles and the Out
   - In the overworld at (0, 9,876), in the Boundary Seas 143 blocks short of the pole. The Rising comes up there as
     the bore of the **Stellar Cannon**, with the Vigil, Maserrinth's city of the dead, round it
     ([stellar-cannon.md](stellar-cannon.md)). The lower mouths are the Cannon's barrel and breech.
-  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,489), Nether (0, 1,236),
+  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,488), Nether (0, 1,236),
     Core (0, 610).
 
   Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,505 blocks of
@@ -408,7 +408,8 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
    aren't in this checkout, so the lit-portal method names can't be checked: read them from the pack jars first. The
    pack has no biter-world mod, so there is no burrow gate to convert; the Outlands burrows are Exile's own (`Descents`).
 
-#1573, #1574 and #1575 use plain teleports; the Rising's lower mouths and crossings (#1576) still need implementation.
+#1573, #1574 and #1575 use plain teleports; the Rising's lower mouths and crossings (#1576) are written, not compiled (2026-12-13:
+`world/globe/RisingCrossing`, docs/stellar-cannon.md).
 See-through seams and the Rising remain to be integrated and verified. Their GameTests are written but not yet run.
 Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 
