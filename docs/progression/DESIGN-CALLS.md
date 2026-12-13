@@ -14905,3 +14905,20 @@ Built to docs/progression/chemistry-early.md § 3.1. Not compiled or booted.
   is also there. Fire (sulfur) and eldritch (quicksilver) open the same way at Acts 4 and 6.
 - **Not done:** a part swapped at the vise does not move the dope, and Ender and Reach foci wait on their fantasy
   elements, as the issue says.
+
+## The metal family's item forms (#1826, agent defaults, 2026-12-13)
+
+`tools/textures/metal_family.py` and Exile Core's `crafting/MetalFamily.java` fill the dust, rod, wire and gear no mod
+in the pack has. Defaults taken, none of them Ian's yet:
+
+- **Exile Core owns a missing form** (`exile_core:<metal>_<form>`), under the `#c:` tag the other mods' forms use, so
+  recipes ask for the tag and never for ours by name.
+- **One verb a form, the same for every metal.** Dust is milled from the ingot. Rod is rolled from the ingot and wire
+  from the sheet, two a roll, in the rolling mill that already rolls copper, iron and brass. A gear is four sheets
+  about a rod at the workbench.
+- **Act and gate follow the metal's ingot**, never earlier than the rolling mill (Act 1) for rod, wire and gear:
+  copper gear Act 1; tin, zinc, iron, brass, cast iron Act 1; lead, silver, gold Act 2; bronze Act 3; steel Act 4.
+- **Tin and zinc get ramps** in `palette.json` (tin a bright cool grey, zinc a green-grey like Create's).
+- **The icons are drawn by rule** (bar, coil, eight-tooth cog, heap), one shape for every metal, told apart by ramp.
+- **Raw tin and raw silver wait for their ores**: a raw form with no ore that drops it would be a hole.
+
