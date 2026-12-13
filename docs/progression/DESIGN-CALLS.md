@@ -14255,7 +14255,8 @@ one verb a form:
   stonewasp, not borer, because Twilight Forest has a towerwood borer (one name a thing).
 - **Ash kites** (Acts 6-8, burnt ground): Ashpicker (swarm, Scavenge: only on the weakened), Pyre Kite (skirmisher,
   Fan: drives fire down a lane), Bonebreaker (bruiser, Drop: a boulder, with its shadow).
-- No Artificer automata family yet: the Systema has no kingdom for machines, and that naming call is Ian's.
+- No Artificer automata family yet: the Systema has no kingdom for machines, and that naming call is Ian's. *Overruled by
+  Ian 2026-12-13:* automata are a new Systema kingdom (§ "Automata are a Systema kingdom of their own").
 - Drops are not set here (no new material is implied); each family's build issue settles them against the
   material-roles table.
 - To overrule: edit or delete the family in `roster.json` and rerun `tools/progression/content_census.py`.
@@ -15169,6 +15170,26 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
 - **The Flare's wash peaks at 92% white,** never opaque, so a tell's shape still shows through it; the server picks
   who is washed and tells only them. A tinted lens as its answer is not built.
 
+
+## Automata are a Systema kingdom of their own (Ian, 2026-12-13, #2487, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
+
+- **Ian's answer: a new Systema kingdom**, not "outside the Systema with a maker's mark" (the sweep's recommended
+  default) and not "no automata". The kingdom is **Automata**: the Artificers' self-acting wardens, wound for one
+  office and cold until a cell wakes them. It is in `tools/bestiary/genera.csv` with its first genus (*Vigilator*:
+  Automata, Elaterata, Vigilatoriformes, Vigilatoridae), in docs/bestiary.md's tree and in the encyclopedia's kingdom
+  table.
+- **The family it was asked for is designed, not built:** the Artificer automata in
+  `docs/progression/balance/roster.json`, four forms for Acts 7-8 (Winder, swarm; Watchlamp, skirmisher; Usher,
+  common; Doorward, bruiser, Act 8 only), a dormant cluster that wakes when a cell is taken or power reaches it.
+  Building them is [#3486](https://github.com/cybersicilian/exilecraft/issues/3486). Their names and pages land
+  with the entities (§ "Bestiary pages wait for their creatures").
+- Agent defaults, Ian may overrule:
+  - **Machinae stays as it is.** The earlier note that "the Systema has no kingdom for machines" was wrong:
+    Machinae already holds the golems and the old order's engines (27 genera, the Foundry Keeper and the Stillwork's
+    brass fauna among them). Nothing was moved out of it; moving its class Artificia into Automata is a rename of
+    about 20 genera, their kingdom-rank anatomy notes and a test, and is not done.
+  - **Automata take lightning and turn blades** (the kingdom rule in `gen_fauna.py`; Machinae take blunt).
+  - The forms' names, verbs and roles are first drafts in the roster.
 
 ## Afflictions use full beast forms (Ian, 2026-12-13, #3059, [#3485](https://github.com/cybersicilian/exilecraft/issues/3485))
 

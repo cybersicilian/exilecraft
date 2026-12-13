@@ -174,6 +174,8 @@ def weaknesses(entity, taxon, lineage, habitat):
         w.append("fire")
     elif kingdom == "Machinae":
         w.append("blunt"); r.append("blades")
+    elif kingdom == "Automata":
+        w.append("lightning"); r.append("blades")  # a surge overwinds the cell (Ian, 2026-12-13: their own kingdom)
     elif kingdom == "Fae":
         w.append("blades")  # cold iron
     elif kingdom == "Animalia":
