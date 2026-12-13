@@ -44,7 +44,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
  */
 public final class Barks extends SimpleJsonResourceReloadListener {
     public static final Barks INSTANCE = new Barks();
-    private static final String SAID = "exile_barks_said";
+    /** Where a speaker keeps what it has said this fight (its persistent data); the GameTest reads it. */
+    static final String SAID = "exile_barks_said";
     /** A sighting is said again only after the speaker has been this long without saying one (a new fight). */
     static final long SIGHTED_AGAIN = 2400;
 

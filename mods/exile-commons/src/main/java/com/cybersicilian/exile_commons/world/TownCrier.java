@@ -26,10 +26,11 @@ public final class TownCrier {
 
     private TownCrier() {}
 
-    public static void tier(ServerLevel level, SettlementData.Town town, Tier was, Tier now) {
-        if (was == now) return;
+    /** The town changed tier: someone near its hall says so. True when it was said (someone was there to say it). */
+    public static boolean tier(ServerLevel level, SettlementData.Town town, Tier was, Tier now) {
+        if (was == now) return false;
         String key = "exile_commons.milestone." + (now.ordinal() > was.ordinal() ? "tier." : "shrank.") + now.name().toLowerCase(Locale.ROOT);
-        cry(level, town, Component.translatable(key, town.settlement.name));
+        return cry(level, town, Component.translatable(key, town.settlement.name));
     }
 
     /** First specialist moved into this town; spoken once per town. */
