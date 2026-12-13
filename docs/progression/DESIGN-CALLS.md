@@ -15010,5 +15010,6 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   after their blocks' ledger acts.
 - **Boss plans:** one file for both, `docs/bosses/terramity-side-bosses.md`, verdict (a) keep the mod's fight. It
   lists where each still misses the brief (no grace window, the Guardian's Hexed chain, arrow immunity).
-- **Still owed, and not done here:** the spire's chest table under `structure_loot.py` (it is a block table, and the
-  tool reads only chest tables from a pack run, which this machine does not have), and `:terramity:build`.
+- **The spire's chest table** is a block table, which `structure_loot.py` does not read, so the datapack overrides it
+  by hand: gold for its diamonds (Act 6 in an Act 5 place) and a chest's coins by worth (`coin_worth.chest_pools(5)`).
+- **Still owed, and not done here:** `:terramity:build` and a boot.
