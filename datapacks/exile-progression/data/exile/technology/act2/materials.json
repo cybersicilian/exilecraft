@@ -1,0 +1,22 @@
+{
+  "_comment": "Act 2 materials (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/materials"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 21,
+  "time": 10,
+  "unlocks": [
+    "exile_core:gold_gear",
+    "exile_core:lead_gear",
+    "exile_core:silver_gear"
+  ],
+  "order": 219
+}
