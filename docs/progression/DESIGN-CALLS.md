@@ -13799,3 +13799,14 @@ Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md
 - **Both drop as every relic does**, 35% a kill from the relic loot modifier (`gun_relics`), not on the first kill
   only as Kaplan's plan row said. To overrule: change the rows in `RELICS` (`mods/exile-tinkers/tools/gen_gun_forms.py`)
   and re-run it. Data only; nothing was compiled or booted.
+
+## Elders' half output in towns the economy database runs (#3329, 2026-12-13)
+
+- **Accepted as it stands (agent default).** An elder makes half a day's output (`Ageing.WORK_ELDER`, through
+  `Settlement.WORK`) in a town the local ledger runs. A town the economy database runs (`Settlement.SIMULATED`,
+  `libs/exile-sim/economy`) makes its goods there by headcount, so its elders count as full workers. The age rule is
+  for the town a player lives beside and watches, and those are the ones that say "I'm slowing down", lose the output
+  and pass on a trade; a far town's totals are not something a player reads a person out of. Pushing each person's
+  work factor with the town rows (EconomySync) would add a column and a sync path for a number nobody sees.
+- To overrule: have EconomySync send `Settlement.WORK` for each worker with the town rows, and scale the trade's
+  output by it in the database step.
