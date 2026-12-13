@@ -77,6 +77,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.OverreachModifier.register();   // the Sapper Leviathan's Dissonant drop (#2999)
         com.cybersicilian.exile_tinkers.modifier.WindwardModifier.register();    // the Iron Harrier's Dissonant drop (#3001)
         com.cybersicilian.exile_tinkers.modifier.PincerModifier.register();      // the Crane Foreman's Dissonant drop (#3000)
+        com.cybersicilian.exile_tinkers.modifier.TailLampModifier.register();    // the Hundredcar's Dissonant drop (#3078)
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.HeraldryModifier.register();   // Dreadvelvet's trait, the Dread Queen's drop (#3113)

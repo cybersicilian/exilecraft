@@ -14959,3 +14959,16 @@ in the pack has. Defaults taken, none of them Ian's yet:
 - **Interred's "pit or doorway"** is a full block on two opposite sides of the foe's feet.
 - **The Hollow counter stays as provisionally built** (shut lids stop binding him after his second Unmaking in a
   phase); Ian's ruling is still open.
+
+## The Hundredcar's pieces under one bar, and Tail Lamp (#3078, 2026-12-13; agent defaults, Ian may overrule)
+
+`TrainSet` (libs/exile-rules) and the Tail Lamp modifier are written, not compiled. Readings taken:
+
+- **Nothing comes off the bar until a piece has burned out** (60 ticks of stall, then 40 of burnout); then all its
+  cars come off at once.
+- **A stalled piece can be cut again;** both halves stall afresh. A burning piece's couplings take no more blows.
+- **Dissonant's crawl** starts when the stall ends, only while a train still runs, and lasts 100 ticks; blows worth
+  2% of the bar finish it. A piece that couples back on costs the bar nothing.
+- **Hollow's deep tail** counts burnouts per phase and brings the tail up on a hairpin or in the Coil.
+- **Tail Lamp's glow** is the game's own outline (white, seen by everyone) on hostile mobs only, refreshed twice a
+  second. An amber outline seen only by the wearer's company waits for a client pass.

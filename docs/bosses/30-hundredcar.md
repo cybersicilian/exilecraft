@@ -293,11 +293,15 @@ Build issue: [#3078](https://github.com/cybersicilian/exilecraft/issues/3078). P
    `#exile_frontier:hundredcar_swims` with the crest. (The riskiest piece: a 150-block entity's server and render
    cost, checked against the 8 GB heap.)
 2. Couplings, bend reading, the cut rule, stall, burnout, turn-out, and the shared bar. (The rules are **built** as
-   `TrainRules`; the entity's couplings as hitzones and the bar are not.)
+   `TrainRules`, and the pieces under the one bar as `TrainSet`: pins, the cut, stall, burnout, turn-out, what burnouts
+   take off the bar, Dissonant's crawl and Hollow's deep tail. The entity's couplings as hitzones, the bar itself and
+   joining a crawled piece's cars back onto a train are not.)
 3. Phase 1 attacks, the amber lamps, the Sounding Charge and the leash.
 4. The Coil and phase 2.
 5. Model, rig and skins by the README pipeline (ChatGPT drafts fitted to the box grid).
-6. Dissonant, Hollow, drops, Drawsteel, bestiary page, finisher row, trial tuning.
+6. Dissonant, Hollow, drops, Drawsteel, bestiary page, finisher row, trial tuning. (The Tail Lamp modifier is
+   **built**, not compiled; its crystal has no loot table to drop from yet, and its glow is the game's white
+   outline until an amber one is drawn.)
 
 ## Open questions
 

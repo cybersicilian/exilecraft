@@ -80,6 +80,8 @@ public final class TinkersModifiers {
     public static final ModifierId WINDWARD = new ModifierId(ExileTinkers.id("windward"));
     /** The Crane Foreman's Dissonant-only drop (#3000): {@link PincerModifier}. */
     public static final ModifierId PINCER = new ModifierId(ExileTinkers.id("pincer"));
+    /** The Hundredcar's Dissonant-only drop (#3078): {@link TailLampModifier}. */
+    public static final ModifierId TAIL_LAMP = new ModifierId(ExileTinkers.id("tail_lamp"));
     public static final ModifierId SMOTHER = new ModifierId(ExileTinkers.id("smother"));
     /** The Dread Queen's (#3113): Dreadvelvet's trait, Heraldry (a mark an ally's next blow pays off), and her
      * Dissonant-only drop, Levied (a fifth more on a mounted foe). */
@@ -149,6 +151,7 @@ public final class TinkersModifiers {
         event.registerStatic(OVERREACH, new OverreachModifier());
         event.registerStatic(WINDWARD, new WindwardModifier());
         event.registerStatic(PINCER, new PincerModifier());
+        event.registerStatic(TAIL_LAMP, new TailLampModifier());
         event.registerStatic(SMOTHER, new SmotherModifier());
         event.registerStatic(HERALDRY, new HeraldryModifier());
         event.registerStatic(LEVIED, new LeviedModifier());
