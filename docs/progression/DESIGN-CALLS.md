@@ -14595,6 +14595,35 @@ The fight's second slice is written, not compiled. Choices made without asking:
 - **Dreadvelvet stays a plain item** with Heraldry built as `exile_tinkers:heraldry`; its Tinkers parts wait on the
   part-sprite generator, which needs the Tinkers jar.
 
+## The Echoes' shards, scenes and rules (#3111, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Each Echo lays its own shard where it rises.** No generator places the Dark Realm's three shards yet, so the fight
+  builds its ground of shard stone over air (never over ground already there). Set in the sky, the shard is made whole
+  and stays as the Realm's ground; a discarded Echo takes it away. When the generator comes it can place the same
+  shapes and the fight will adopt its stone.
+- **A turning shard moves its gaps, not its players.** The Fall's wedges and the Chord's islands are a rule of place
+  and turn, and the stone is brought to the rule every 4 ticks. Nobody is carried: a fissure reaches you at under a
+  walk, and you step over it. Carrying players on moving stone would fight the client's own movement.
+- **A slammed wedge slides you, it does not tilt.** Whoever stands on it is pushed toward its rim for 100 ticks.
+- **Phases stay at 65% and 25%** (slice 1's), though the plan's tables say 50%. Each phase's scene waits for the marks
+  and calls already begun, and the shard changes when the scene ends, not when the health line is crossed.
+- **The slab splits after the Struck window,** with its cross crackling for 40 ticks first, so a won Hold the Chord is
+  spent hitting the heart and nobody is dropped by the win.
+- **In Hold the Chord a discord mark falls off when it is carried out of the circle.** The plan's "carry out and back
+  in before its fuse ends" left it unclear what ends the mark; here stepping past the circle sheds it, and it bursts
+  only on a player who kept it in (fuse 60).
+- **Arpeggio and Sweep fly on the notes no call holds, two at most.** Calls last 100 ticks and come every 80 to 120,
+  so four-note fillers would never find the notes free. A Sweep with two notes has wider gaps than the plan's four.
+- **Eight players:** the Fall still dives at one player at a time (it has one body); the Chord's third unison is the
+  Chord Pair grown to three circles.
+- **Health: the Fall 4000, the Chord 3600, the Voice 3000** for one player, before the group's scaling. First figures
+  for playtest; the target stays 5 to 6 minutes for four on-band players.
+- **Nullium breaks a placed block and drops it** (as the Archon's room does), so a pillar costs time and no blocks.
+- **A blow from outside the fight never lands on an Echo,** so it cannot be worn down from past its leash.
+- **Foreseen lets go when a strike lands on nobody** (a dive, sweep, slam or crater; not a shard): the group was
+  somewhere else when it landed.
+- **Hollow's band record covers the Crater Echo and the Tail Sweep,** not the Fall Remembered, which happens once.
+
 ## The vanilla reworks are layers (#2292, #2293, #2295, 2026-12-13; agent defaults, Ian may overrule)
 
 - **The route, for all three: a layer on vanilla's entity, not our own entity.** The Warden, the Wither and the Ender
