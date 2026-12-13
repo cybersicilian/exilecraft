@@ -46,26 +46,58 @@
       "name": "Assayer",
       "nodes": [
         {
+          "id": "litmus_paper",
+          "name": "Litmus Paper",
+          "text": "dip paper in any liquid to see whether it is acid, lye or neither",
+          "level": 5,
+          "needs": "paper",
+          "how": "Use paper on a liquid in the world or in a tub."
+        },
+        {
+          "id": "scratch_test",
+          "name": "Scratch Test",
+          "text": "scratch stone or ore with a nugget to learn whether the pick in your pack can cut it",
+          "level": 10,
+          "needs": "a metal nugget",
+          "how": "Use a nugget on a block."
+        },
+        {
           "id": "quick_leach",
           "name": "Quick Leach",
           "text": "your leaching tub batches take half as long",
-          "level": 5,
+          "level": 15,
           "needs": "a leaching tub of water",
           "how": "Leach, steep or soak a batch in the tub at the Chemist's bench; it takes half as long."
+        },
+        {
+          "id": "waft",
+          "name": "Waft",
+          "text": "stand by a tank or pipe end and waft: you know which gas it holds without opening it",
+          "level": 25,
+          "needs": "",
+          "how": "Crouch beside a tank or an open pipe end with an empty hand and use it."
         },
         {
           "id": "streak_reader",
           "name": "Streak Reader",
           "text": "a streak plate names a mineral without the acid test",
-          "level": 25,
+          "level": 40,
           "needs": "a streak plate and a mineral",
           "how": "Rub a mineral on a streak plate to learn its name without the acid test."
+        },
+        {
+          "id": "second_wash",
+          "name": "Second Wash",
+          "text": "pour a leaching tub's spent ash into a second tub and leach it again for what the first pass left",
+          "level": 65,
+          "needs": "two leaching tubs",
+          "how": "Take the spent ash from a finished tub and use it on another tub."
         },
         {
           "id": "nose_for_it",
           "name": "Nose for It",
           "text": "the flame test names everything in a mixed dust, not only its main element",
-          "level": 40,
+          "level": 90,
           "needs": "a mixed dust and a flame",
           "how": "Run a flame test on a mixed dust to name everything in it."
         }
@@ -76,26 +108,58 @@
       "name": "Refiner",
       "nodes": [
         {
+          "id": "skim_the_dross",
+          "name": "Skim the Dross",
+          "text": "draw a rod across a melt to take its slag off the top before you pour",
+          "level": 5,
+          "needs": "an iron rod and a crucible with a melt",
+          "how": "Use an iron rod on a crucible holding molten metal."
+        },
+        {
+          "id": "seed_crystal",
+          "name": "Seed Crystal",
+          "text": "drop a crystal into a cooling solution and a larger one grows on it",
+          "level": 10,
+          "needs": "a crystal and a tub of its solution",
+          "how": "Use a crystal on a tub of the solution it came from and leave it to cool."
+        },
+        {
           "id": "clean_cupel",
           "name": "Clean Cupel",
           "text": "your cupel hearth batches give one more silver nugget",
-          "level": 5,
+          "level": 15,
           "needs": "a cupel hearth",
           "how": "Cupel silver in the cupel hearth at the Chemist's bench; each batch gives one more nugget."
+        },
+        {
+          "id": "banked_fire",
+          "name": "Banked Fire",
+          "text": "bank a retort's fire with ash and it holds its heat long enough to finish the batch after the fuel is gone",
+          "level": 25,
+          "needs": "wood ash",
+          "how": "Use wood ash on the fire under a working retort."
         },
         {
           "id": "double_distil",
           "name": "Double Distil",
           "text": "the retort gives one more of its product",
-          "level": 25,
+          "level": 40,
           "needs": "a retort",
           "how": "Works by itself: a batch you distil in the retort gives one more of its product."
+        },
+        {
+          "id": "reclaim_the_lead",
+          "name": "Reclaim the Lead",
+          "text": "break up a spent cupel and wash it to get back the lead it drank",
+          "level": 65,
+          "needs": "a spent cupel and a leaching tub",
+          "how": "Use a spent cupel on a leaching tub."
         },
         {
           "id": "assay_grade",
           "name": "Assay Grade",
           "text": "metals you refine by hand count as the next purity grade",
-          "level": 40,
+          "level": 90,
           "needs": "metals you refine by hand",
           "how": "Works by itself: metals you refine by hand count as the next purity grade."
         }
@@ -106,26 +170,58 @@
       "name": "Pyrochemist",
       "nodes": [
         {
+          "id": "slow_match",
+          "name": "Slow Match",
+          "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint",
+          "level": 5,
+          "needs": "cord and saltpetre",
+          "how": "Craft cord with saltpetre; hold the match and use it on what you want lit."
+        },
+        {
+          "id": "coloured_flame",
+          "name": "Coloured Flame",
+          "text": "throw a pinch of a metal salt on any fire and it burns in that metal's colour for a while",
+          "level": 10,
+          "needs": "a metal dust or salt",
+          "how": "Use a metal dust on a campfire, torch or brazier."
+        },
+        {
           "id": "draught_hood",
           "name": "Draught Hood",
           "text": "your roasting and distilling give off half the smoke",
-          "level": 5,
+          "level": 15,
           "needs": "a roasting hearth or a retort",
           "how": "Roast or distil at the Chemist's bench; the batch gives off half the smoke."
+        },
+        {
+          "id": "corned_powder",
+          "name": "Corned Powder",
+          "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp",
+          "level": 25,
+          "needs": "black powder, water and a sieve",
+          "how": "Work wet powder through a sieve at the bench."
         },
         {
           "id": "true_ratio",
           "name": "True Ratio",
           "text": "black powder you mix comes out one grade better",
-          "level": 25,
+          "level": 40,
           "needs": "black powder",
           "how": "Mix black powder; it comes out one grade better."
+        },
+        {
+          "id": "sand_bucket",
+          "name": "Sand Bucket",
+          "text": "sand you throw on a fire or a lit fuse smothers it at once",
+          "level": 65,
+          "needs": "sand",
+          "how": "Use sand on a fire, or on a lit fuse or charge."
         },
         {
           "id": "flash_test",
           "name": "Flash Test",
           "text": "a pinch of powder in the flame tells its grade",
-          "level": 40,
+          "level": 90,
           "needs": "a pinch of powder and a flame",
           "how": "Burn a pinch of powder in a flame to read its grade."
         }
