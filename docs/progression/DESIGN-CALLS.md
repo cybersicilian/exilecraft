@@ -15786,3 +15786,18 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   the implants' crystal (C18) with duratium's verb; rose gold or silver for Luck. The apiary's silver waits for the
   Shardglass window or the Royal Comb to exist as items.
 - Data only; the two recipes have not been seen in game.
+
+## The perk budget against the 240 rule: the state, for Ian to call (#3461, 2026-12-13; nothing decided)
+
+- **What `tools/skills/perk_budget.py` counts:** two picks a level, 1,996 by level 999, with whatever perks and feats
+  do not take going to stat raises, aimed at 240 (Ian, 2 Dec; § level 999, call 5). Today: 1,617 perks and 386 feats
+  and knacks, 2,003 in all, so the sum is 7 under nought. `--check` passes (it holds that figure); `--strict` (240,
+  give or take 10) cannot.
+- **What changed under it:** the 240 cap went on 2026-12-04; since 2026-12-09 a level gives one card and no stat
+  raise (`Draft.STATS = 0`, `PICKS = 1`, § Pools from things, #3107), which makes 998 picks by 999; and "Keep them
+  all" (2026-12-11, #2232) sends the pool past twice 999, which `check_pool.py --strict` now passes.
+- **So the two rules cannot both hold.** The 240 aim needs 1,756 perks and feats; the pool rule needs more than
+  1,998. The pool is 247 over the first and 5 over the second, and about twice what one character can take.
+- **The call is Ian's.** (a) Retire the 240 aim and the tool's `--strict`, since the stat raises it counted no longer
+  exist; the pool rule stands alone. (b) Keep 240 as a cap on something else that still grows a stat (vessels and
+  crystals now cap at 20 a pool). (c) Bring stat cards back to the level-up. An agent would take (a); none was taken.
