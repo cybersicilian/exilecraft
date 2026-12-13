@@ -16636,3 +16636,18 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
   (its first user's, as the store's does); what happens to a player standing in a volume that is swapped out.
 - **The spine already names it**: step `spatial` ("A room in a cell", `above_the_sky/spatial`) and the steps that
   need it stay; the node's text should say the room stands in Cyberspace once this is built.
+
+## Rules library: what the eight failing tests settled (#3482, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A floor hole to the open air makes no house.** A hole in a floor splits storeys into rooms (Ian, 2026-12-11),
+  but no door closes it, so `HouseScan` treats the rooms it joins as sharing their air: if one of them is open (a
+  chimney, a doorless roof hatch to the sky, a cellar hole into a cavern past the volume limit), all are outdoors,
+  as one fill found before the storey rule. A trapdoor closes it. Scans bounded by the roof (`Buildings.roofed`)
+  are unchanged. To overrule: `HouseScan.storeys`.
+- **The n-of set-piece rule is written with glyphs:** `vary: nsub <count> <glyph> = <chosen> [<rest>]`, no weights,
+  as the five pieces that use it already were.
+- **A backed name's possessive is backed** in the ledger's wording check (`Wording.unbacked`).
+- **A beast slain in a season frees its place that season** (`Beasts.wake`): kept as built; the test was corrected.
+- **Not changed, for Ian to see:** an archetype holds four questlines by weight, and broken trade pacts now fill
+  the Investigation's four in many worlds, so a murder plot's investigation can be passed over (seeds 21 and 42 of
+  33 surveyed). Some 300-year histories also plan fewer than twelve questlines (seeds 19, 44 and 50 gave 9 to 11).

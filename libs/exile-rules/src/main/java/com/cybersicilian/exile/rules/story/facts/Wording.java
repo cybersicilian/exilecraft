@@ -56,6 +56,8 @@ public final class Wording {
      * anywhere but a sentence's start) and every number in it must stand in one of {@code facts} (the ledger's and the
      * geography's strings the text was written from) or, for names, in {@code lexicon} (the authored spine's own words:
      * the Starwatch, the Foundry). Returns what it found that neither holds; empty when the text says only what happened.
+     * A backed name's possessive is that name ("Sabeth's bench" from the fact "Sabeth"); a name that holds an
+     * apostrophe of its own (Widow's Ford) is still matched whole first.
      */
     public static List<String> unbacked(String text, Collection<String> facts, Set<String> lexicon) {
         Set<String> words = new HashSet<>(lexicon);
@@ -71,11 +73,18 @@ public final class Wording {
         while (w.find()) {
             String word = w.group();
             if (Character.isUpperCase(word.charAt(0)) && !ALWAYS.contains(word) && !opens(text, w.start())
-                    && !words.contains(word)) out.add("a name from nowhere: " + word);
+                    && !words.contains(word) && !words.contains(owner(word))) out.add("a name from nowhere: " + word);
         }
         Matcher d = NUMBER.matcher(text);
         while (d.find()) if (!numbers.contains(d.group())) out.add("a number from nowhere: " + d.group());
         return out;
+    }
+
+    /** A possessive's owner: the word less a closing {@code 's} or {@code '}; the word itself when it is no possessive. */
+    private static String owner(String word) {
+        if (word.endsWith("'s")) return word.substring(0, word.length() - 2);
+        if (word.endsWith("'")) return word.substring(0, word.length() - 1);
+        return word;
     }
 
     /**
