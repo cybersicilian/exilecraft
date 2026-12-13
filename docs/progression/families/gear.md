@@ -123,7 +123,9 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`).
      2026-12-02: the trial-chamber and Dungeons and Taverns mob-equipment tables are no longer emptied; the vanilla
      tables stand and `tools/progression/scrub_gear_loot.py` rebuilds their swords and armour as Tinkers builds, as
-     for every other table. Open: the Eterna/Quanta mapping (#1836).
+     for every other table. The Eterna/Quanta mapping is settled as not built (#1836, DESIGN-CALLS "Enchanting gaps",
+     2026-12-07): Eterna and Quanta stay Apothic's, and reach a Tinkers tool through the book. A book enchanted at a
+     stronger table holds a higher level, and the worktable turns that level into the crystal's modifier level.
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
