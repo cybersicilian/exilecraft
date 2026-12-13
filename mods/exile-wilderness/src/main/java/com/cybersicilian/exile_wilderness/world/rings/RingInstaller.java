@@ -116,6 +116,9 @@ public final class RingInstaller {
             sea = json.has("boundary_sea") ? BoundarySea.parse(json.getAsJsonObject("boundary_sea"), borderRadius)
                     : BoundarySea.NONE;
             rings.setSea(sea);
+            // Latitude climate (#3372): off unless the ring data asks for it; set before the niches are sampled.
+            rings.setLatitude(json.has("latitude_climate") ? latitude(json.getAsJsonObject("latitude_climate")) : null,
+                    sea.on() ? sea.sphere() : 0);
             double sphere = RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
             Map<String, Holder<Biome>> laid = privileged(server, biomes, rings, sphere);
             AltitudeBands bands = AltitudeBands.parse(json.has("altitude_bands") ? json.getAsJsonObject("altitude_bands")
@@ -151,7 +154,7 @@ public final class RingInstaller {
                 return;
             }
             int sampleRadius = Math.max(borderRadius, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
-            rings.setNiches(RingNiches.sample(rings.delegate(), level.getChunkSource().randomState().sampler(),
+            rings.setNiches(RingNiches.sample(rings.delegate(), rings.climate(level.getChunkSource().randomState().sampler()),
                     sampleRadius, 384, sea.on() ? sea.sphere() : 0, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
             ExileWilderness.LOGGER.info("Overworld rings: {} biome niches sampled in {} ms.", rings.niches().size(),
                     (System.nanoTime() - t0) / 1_000_000);
@@ -163,7 +166,7 @@ public final class RingInstaller {
                 }
             }
             Map<Long, List<Holder<Biome>>> samples = RingNiches.cells(layout, anchorCells, rings.delegate(),
-                    level.getChunkSource().randomState().sampler());
+                    rings.climate(level.getChunkSource().randomState().sampler()));
             layout.placeAnchors(rings.suitability(samples));
             for (RingLayout.Anchor a : layout.forced) {
                 // The closest natural ground anywhere sampled, so the fit limit can be judged from the log.
@@ -199,6 +202,16 @@ public final class RingInstaller {
      * produce (a mod added or removed changes it) and the cell geometry (RingCells.GEOMETRY, which keys the anchor
      * cells). A change of any of them makes the next start sample again.
      */
+    /** The ring data's {@code latitude_climate}: weight, equator, pole, and the home ground it leaves alone. */
+    private static com.cybersicilian.exile.rules.world.LatitudeClimate latitude(JsonObject o) {
+        return new com.cybersicilian.exile.rules.world.LatitudeClimate(
+                o.has("weight") ? o.get("weight").getAsDouble() : 0.75,
+                o.has("equator") ? o.get("equator").getAsDouble() : 0.75,
+                o.has("pole") ? o.get("pole").getAsDouble() : -0.75,
+                o.has("home_radius") ? o.get("home_radius").getAsDouble() : 0,
+                o.has("home_fade") ? o.get("home_fade").getAsDouble() : 0);
+    }
+
     private static long cacheKey(long seed, String config, RingBiomeSource rings) {
         List<String> ids = new ArrayList<>();
         rings.delegate().possibleBiomes().forEach(h -> h.unwrapKey().ifPresent(k -> ids.add(k.location().toString())));

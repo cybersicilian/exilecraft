@@ -14352,3 +14352,13 @@ Built from docs/bosses/finishers.md, not compiled. Choices made in the build:
   so a held solo player has a way out from inside it.
 - **Borrowed clips.** `pipe`, `launch`, `buzz_fast` and `dance_turn` stand in until her model is redrawn (#3093's art).
 - To overrule: `ThrumFinisher.BREAKS`, `RING`, `RING_FORWARD`.
+
+## Latitude climate: the mechanism lands switched off (#3372, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Temperature only, by blending.** The climate map's temperature becomes its own noise blended toward the
+  latitude's target; wetness and terrain stay. This is step 1 and the wiring of step 2.
+- **Off until the palettes are moved.** With it on, the Hardlands (7 to 50 south) read hot to temperate and their
+  five guaranteed snow biomes no longer fit, and without a home ground the Wake is polar. Moving an act's biomes is
+  step 3 and Ian's, so no `latitude_climate` block is in the ring data yet (docs/globe.md § Climate by latitude).
+- **A home ground is offered, not chosen.** `home_radius` and `home_fade` let the Wake keep the map's climate while
+  "both poles cold" holds for the south. Ian said both poles cold, so this needs his word.
