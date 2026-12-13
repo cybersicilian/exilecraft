@@ -287,7 +287,7 @@
    "act": 7,
    "side": true,
    "boss": "The Hundredcar",
-   "status": "new (2026-12-09, Ian: a Destroyer-length burrowing worm; #3078)",
+   "status": "built, not compiled (2026-12-09, Ian: a Destroyer-length burrowing worm; #3078)",
    "verb": "Cut it short: break its couplings where they bend open, near the amber tail, since a length under 12 cars burns out and a longer one becomes a second train",
    "model": "A boring train of a hundred gunmetal cars, 150 blocks long and 2 thick, led by a six-petal cutter crown; it swims through natural ground"
   },
@@ -33491,15 +33491,15 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26829,
+   "rows": 26836,
    "byChange": {
-    "keep": 13697,
+    "keep": 13703,
     "loot": 534,
     "cut": 5597,
     "hide": 2648,
     "merge": 1235,
     "retag": 52,
-    "recipe": 1757,
+    "recipe": 1758,
     "config": 100,
     "gate": 924,
     "hook": 97,
@@ -33536,7 +33536,7 @@
      "loot": 140,
      "merge": 101,
      "keep": 1143,
-     "recipe": 214,
+     "recipe": 215,
      "worldgen": 17,
      "cut": 5,
      "hide": 105,
@@ -33547,7 +33547,7 @@
     },
     "5": {
      "loot": 84,
-     "keep": 886,
+     "keep": 892,
      "hide": 184,
      "retag": 3,
      "recipe": 92,
@@ -33695,12 +33695,12 @@
      "8": 4
     },
     "bosses": {
-     "5": 127,
+     "5": 133,
      "0": 124,
      "3": 122,
      "1": 121,
      "6": 32,
-     "4": 55,
+     "4": 56,
      "8": 50,
      "2": 88,
      "7": 35,
