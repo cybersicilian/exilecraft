@@ -14463,6 +14463,26 @@ Commons `economy/trade/ShopRoster` (rules) and `world/TownShops` (game side); no
   then the keeper's name. **Patter** is one line by the keeper's haggling temper, said as the shop opens.
 - **Back rooms** are the fence and the Night Market that already exist (`law/fence`, `law/contraband`); nothing new.
 
+## Great hunts: a bounty per monster, a fresh quarry (#1472, 2026-12-13; agent defaults, Ian may overrule)
+
+Exile Legends `reeve/GreatHunts`, data `exile/hunts` (Monster Expansion's five are in its own data); not compiled.
+
+- **The hunts are cards on the reeve's notice board**, beside the rare-creature bounties, in any town with a reeve.
+  A reader sees every hunt their own act has opened (Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5, Rhyza 8).
+- **Taking the card places the quarry:** the nearest spot to the town (256 to 6144 blocks out) in the monster's own
+  biome tag and ring (Skrythe from the Settling ring out, Ignathos and Rakoth from the Frontier, Leivekilth from
+  the Hardlands, Rhyza in the End), read from the generator without loading chunks. It goes on the compass card.
+- **The quarry is spawned fresh when the hunter comes within 64 blocks**, as upstream's SlayQuest does, and is kept
+  from despawning. Its death pays whoever took the hunt, whoever struck the last blow.
+- **The purse is 800 copper an act, new coin**, like a monster's own money drop: a hunt is never withheld because a
+  town's treasury is low. Option not taken: paid from the treasury, as the rare-creature bounties are.
+- **Repeatable:** a hunt can be taken again 3 days after it was paid; one not finished in 10 days lapses.
+- **Upstream's quest board is off:** a client's request to start an upstream quest is dropped
+  (`ServerboundStartQuestPacket.QUEST_BOARD`); quest data still loads and the test commands still work.
+- **Weakness charts** are the Bestiary's weaknesses and resistances, from upstream's elemental effectiveness:
+  Skrythe weak to cold and fire; Rakoth weak to cold, resists fire; Rhyza weak to fire, resists cold. The per-part
+  hitzone chart is not carried over (it is a picture in the hidden guidebook).
+
 ## The Rising's lower sections (#1576, 2026-12-13; agent defaults, Ian may overrule)
 
 - **The hive is passed by.** The bore runs Core, Nether, Undergarden, then the overworld's muzzle. A section in the

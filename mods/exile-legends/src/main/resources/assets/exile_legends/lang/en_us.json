@@ -250,6 +250,8 @@
   "exile_legends.reeve.before": "before %s",
   "exile_legends.reeve.brought": " (%s brought)",
   "exile_legends.bounty.ask": "Bounty: a %s seen near town, %s copper, %s",
+  "exile_legends.hunt.ask": "Great hunt: a %s, %s copper. Its lair goes on your compass.",
+  "exile_legends.hunt.paid": "Hunt paid: %s copper for the %s.",
   "exile_legends.bounty.paid": "Bounty paid: %s copper for the %s, from the treasury of %s.",
   "exile_legends.lair.ask": "Clear %s's camp, %s blocks %s of %s",
   "exile_legends.lair.met": "%s's camp is cleared. %s thanks you.",

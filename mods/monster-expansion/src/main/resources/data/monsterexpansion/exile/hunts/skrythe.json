@@ -1,0 +1,11 @@
+{
+  "species": "monsterexpansion:skrythe",
+  "act": 2,
+  "biomes": "#monsterexpansion:skrythe_biomes",
+  "rings": [
+    "settling",
+    "frontier",
+    "hardlands",
+    "outlands"
+  ]
+}
