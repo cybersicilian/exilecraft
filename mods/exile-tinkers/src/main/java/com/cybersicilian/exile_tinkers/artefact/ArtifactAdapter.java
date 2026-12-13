@@ -6,20 +6,17 @@ import com.cybersicilian.exile.rules.artifact.ArtifactForm;
 import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.artifact.Part;
 import com.cybersicilian.exile_core.artefact.Artefacts;
-import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.prefab.LegendaryLoot;
 import dev.shadowsoffire.apotheosis.affix.Affix;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
+import dev.shadowsoffire.apotheosis.affix.ItemAffixes;
 import dev.shadowsoffire.apotheosis.affix.AffixRegistry;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.loot.RarityRegistry;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -255,46 +252,13 @@ public final class ArtifactAdapter {
         return found;
     }
 
-    @SuppressWarnings("unchecked")
     private static DynamicHolder<Affix> resolveAffixHolder(ResourceLocation id) {
-        if (AffixRegistry.INSTANCE.getValue(id) == null) return null;
-        try {
-            Method holder = AffixRegistry.INSTANCE.getClass().getMethod("holder", ResourceLocation.class);
-            Object res = holder.invoke(AffixRegistry.INSTANCE, id);
-            if (res instanceof DynamicHolder<?> dh) {
-                return (DynamicHolder<Affix>) dh;
-            }
-        } catch (ReflectiveOperationException ex) {
-            ExileTinkers.LOGGER.warn("Could not resolve Apotheosis affix holder {}: {}", id, ex.toString());
-        }
-        return null;
+        return AffixRegistry.INSTANCE.getValue(id) == null ? null : AffixRegistry.INSTANCE.holder(id);
     }
 
     private static void writeAffixes(ItemStack stack, Map<DynamicHolder<Affix>, Float> levels) {
-        try {
-            Class<?> itemAffixes = Class.forName("dev.shadowsoffire.apotheosis.affix.ItemAffixes");
-            Class<?> builderClass = Class.forName("dev.shadowsoffire.apotheosis.affix.ItemAffixes$Builder");
-            Object builder = builderClass.getDeclaredConstructor().newInstance();
-            Method put = builderClass.getMethod("put", DynamicHolder.class, float.class);
-            for (Map.Entry<DynamicHolder<Affix>, Float> e : levels.entrySet()) {
-                put.invoke(builder, e.getKey(), e.getValue());
-            }
-            Object built = builderClass.getMethod("build").invoke(builder);
-            Method setter = AffixHelper.class.getMethod("setAffixes", ItemStack.class, itemAffixes);
-            setter.invoke(null, stack, built);
-            return;
-        } catch (ReflectiveOperationException ignored) {
-        }
-        try {
-            Class<?> itemAffixes = Class.forName("dev.shadowsoffire.apotheosis.affix.ItemAffixes");
-            Constructor<?> ctor = itemAffixes.getDeclaredConstructor(Map.class);
-            ctor.setAccessible(true);
-            Object built = ctor.newInstance(levels);
-            Method setter = AffixHelper.class.getMethod("setAffixes", ItemStack.class, itemAffixes);
-            setter.invoke(null, stack, built);
-        } catch (ReflectiveOperationException ex) {
-            ExileTinkers.LOGGER.warn("Could not write artifact affixes to {}: {}",
-                    stack.getItem().toString().toLowerCase(Locale.ROOT), ex.toString());
-        }
+        ItemAffixes.Builder builder = ItemAffixes.EMPTY.toBuilder();
+        levels.forEach(builder::put);
+        AffixHelper.setAffixes(stack, builder.build());
     }
 }
