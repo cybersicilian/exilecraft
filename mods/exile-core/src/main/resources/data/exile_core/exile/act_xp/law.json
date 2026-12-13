@@ -3,6 +3,7 @@
   "exile_commons:burgle": { "skill": "burglary", "xp": 4, "per_level": 2 },
   "exile_commons:smuggle": { "skill": "smuggling", "xp": 5, "per_level": 3 },
   "exile_legends:evade_toll": { "skill": "tax_evasion", "xp": 5, "per_level": 3 },
+  "exile_legends:short_tithe": { "skill": "tax_evasion", "xp": 8, "per_level": 4 },
   "exile_commons:rustle": { "skill": "rustling", "xp": 5, "per_level": 3 },
   "exile_commons:forge_paper": { "skill": "forgery", "xp": 5, "per_level": 3 }
 }

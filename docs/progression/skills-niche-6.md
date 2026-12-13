@@ -198,8 +198,13 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   below). _Built (#1501, not compiled): `exile_commons:forged_paper`, made by sneak-using paper on a lectern or a
   study desk with ink in the other hand, for the town where your heat is hottest; shown at that town's guard stop.
   Taken, the watch looks away for a day, and from Forged Pardon (70) against light heat it clears the heat. Steady
-  Hand, Forged Pardon, Masterwork and the bonus are live; the other papers (toll writ, deed, letter, confession,
-  seal copy, title writ) are not built._
+  Hand, Forged Pardon, Masterwork and the bonus are live. The other papers are the same sheet with more on it
+  (2026-12-13, not compiled): Seal Copy presses a wax seal with a honeycomb from the pack and Aged Ink ages it (each
+  likelier to be taken); with Pin It on Them it is a confession, which clears heat however grave; a hand of 99 makes
+  a writ of title, which clears any heat and turns that town's watch away for a season; with Trade Writ and no town
+  after you the desk makes a toll writ, shown at a toll post in place of coin (seen through: FRAUD, weighed by the
+  toll). A deed and a letter of introduction are cut: the pack has no letter, and an outpost deed's worth is the
+  town's standing (DESIGN-CALLS, "Forgery's other papers")._
 - **Unlocks:** 20 Steady Hand: forged papers pass a quick look. 45 Seal Copy: press a wax copy of a seal you've held
   and forge in that house's name. 70 Forged Pardon: a forged pardon (R2) clears a mark of severity 2 or less, unless
   the hall checks its archive. 99 Letters Patent: forge a title's writ (R8); one holding's townsfolk treat you as its
@@ -215,7 +220,11 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Line:** "New skill: Tax Evasion. The crown sends its regards."
 - **Trained by:** carrying taxable cargo into a holding off its roads, round its toll post (checked once, as you
   cross its bounds off a toll link with cargo), and your city's tithe falling short of its stock (the world turn's
-  tithe, once a season). A dodge someone sees reports FRAUD.
+  tithe, once a season). A dodge someone sees reports FRAUD. _Built (#1501, 2026-12-13, not compiled): a crossing
+  near a post is `TollDodge`'s; any other border crossed laden where the law tolls or shuts the way is
+  `BorderDodge`'s, judged once after a post has had its chance. A seat a player's character holds whose tithe fell
+  short of its income at the tithe's rate trains the skill on the season's turn (`RealmTithes`), and is FRAUD at
+  the liege's seat unless the holder has Cooked Books._
 - **Unlocks:** 20 Back Roads: the atlas shows a path round each toll post. 45 Creative Accounting: your city's tithe
   counts a third less of its stock. 70 Offshore: one hidden chest the tithe, the sack and the taxman never count. 99
   Loophole: once a season, one of your liege's laws doesn't apply to you.

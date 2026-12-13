@@ -342,11 +342,21 @@ final class Challenge {
         if (paper.isEmpty()) return held(s);
         int severity = WatchRules.severity(st.heat());
         double chance = Forgery.chance(paper.get(), severity);
-        ForgeryRules.Use use = ForgeryRules.worksAs(Forgery.hand(paper.get()), severity);
+        ForgeryRules.Use use = Forgery.use(paper.get(), severity);
+        boolean confession = Forgery.marks(paper.get()).confession();
         paper.get().shrink(1);
         Cue.took(p.serverLevel(), guard.blockPosition());
         if (roll(guard) < chance) {
-            return use == ForgeryRules.Use.PARDON ? settle(p, guard, town, LawEnds.Clearance.PARDONED, "forged_pardon")
+            if (use == ForgeryRules.Use.PATENT) {
+                // A title's writ (Letters Patent): the slate is clean and the watch looks away for a season.
+                Component said = settle(p, guard, town, LawEnds.Clearance.PARDONED, "forged_patent");
+                ServerLevel level = p.serverLevel();
+                WatchData.get(level.getServer()).standDown(town.settlement.id, Characters.id(p),
+                        level.getGameTime() + ForgeryRules.PATENT_TICKS);
+                return said;
+            }
+            return use == ForgeryRules.Use.PARDON
+                    ? settle(p, guard, town, LawEnds.Clearance.PARDONED, confession ? "forged_confession" : "forged_pardon")
                     : standDown(p, town, "forged_pass");
         }
         s.forged = true;
