@@ -15293,7 +15293,9 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   for 60 ticks. No binding.
 - **Dragon membrane is a lining.** It makes maille only, and Wingbeat works from any worn piece while gliding
   (jump once: up 6, forward 2; regained on landing), so it serves whatever wings the player flies.
-- **The Tendril Guard, the Tithe Jaw and the Seal Plumb are merged away.** The trophy ladder (#2984) already gives
+- **Overruled by Ian, 2026-12-13 (#3485): the three are restored as second trophies; see "Ian's overrules of
+  2026-12-13: bosses and their drops". The loot modifiers riding the fights' own tables stay.** The default was:
+  the Tendril Guard, the Tithe Jaw and the Seal Plumb are merged away. The trophy ladder (#2984) already gives
   the Warden the Sculk Tine, the Wither the Starheart and the Dragon the Perch Crystal; a second trophy each has no
   job. The three items are removed, and the ladder's loot modifiers for these three now ride on the fights' own
   tables (`exile_frontier:entities/warden`, `the_wither`, `ender_dragon`) with a first-kill flag, so a shrieker's
@@ -16221,6 +16223,15 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   `--check` fails if one of them pays by worth or pays no bead. Every boss plan's coin line now counts in beads
   ("N platinum" reads "N diamond beads", the Slag Regent's "gold" reads sapphire beads). The other bosses' tables
   still pay whole millions through `exile_commons:coins`, which comes out as the same diamond beads.
+- **The Tendril Guard, the Tithe Jaw and the Seal Plumb are back, as second trophies** (#3455). Each is a real
+  trophy part on the ladder (#2984), written by `tools/progression/trophies.py` beside the boss's first: the Tendril
+  Guard is a large plate (`exile_tinkers:tendril_guard`), the Tithe Jaw a broad axe head (`tithe_jaw`), the Seal
+  Plumb a hammer head (`seal_plumb`). Agent defaults inside Ian's answer: all three are **melee** trophies, so each
+  of the three vanilla-boss fights pays a caster (Sculk Tine, Starheart, Perch Crystal) and a fighter; the verbs are
+  existing modifiers, **Afterring** (the Guard: a hit lands again 0.8 seconds later), **Withering** (the Jaw) and
+  **Smash** (the Plumb: a blow after a fall). The plan called the Guard a crossguard, a part Tinkers does not have;
+  a large plate is its nearest. They ride the fights' own tables with the first-kill flag like the first trophies
+  (first kill always, repeats 10%), and are not the plain Frontier items #3455 removed. Their look is a recolour.
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 

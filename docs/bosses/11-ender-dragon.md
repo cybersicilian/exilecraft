@@ -306,7 +306,8 @@ also makes the curtain solid until the fight ends.
 | --- | --- | --- |
 | **Seal Shard** (core): Hardmode; sets `boss/ender_dragon`, starts the Second Starfall, and is the key part of the fifth accessory harness (the Seal Harness: the shard, 2 membrane, 3 leather and 2 enderite; used once, it opens one accessory slot for good, #3455) | one per player in the fight | one |
 | **Dragon membrane** (Tinkers armor material, maille only: the lining of a worn piece) | 4, +1 per torn wing stage (up to 8) | 2, +1 per stage |
-| **The Perch Crystal** (the trophy ladder's focus crystal, #2984; the Seal Plumb was merged into it, #3455) | one | none |
+| **The Perch Crystal** (the trophy ladder's focus crystal, #2984), for a fighter trained in summoning | one | 10% |
+| **The Seal Plumb** (second trophy; Ian, 2026-12-13, #3485): a hammer head in the tail plumb's shape (`exile_tinkers:seal_plumb`, trait Smash), for a fighter trained in melee | one | 10% |
 | Dragon egg (vanilla trophy) | one | none (vanilla) |
 | Apotheosis gems (level 72) | one mythic per player | one epic per player; 25% mythic |
 | Coins (diamond beads, named in its own table; Ian, 2026-12-13: "beads are correct", #3485) | 6 diamond beads per player | 2 diamond beads per player |
