@@ -14154,3 +14154,14 @@ opening nothing, the name). Design only: nothing is built, and the model in the 
 - **Finisher: Fed to the Worm** (`finishers.md`), freed by springing any one coupling.
 - **Retire** the old `concord_engine`, `siege_loom`, `cannon_walker` and `drill_abbot` models when the re-grafted one
   is baked (the 2026-12-09 audit's recommendation).
+
+## Burlap is canvas (#667, 2026-12-13; agent default)
+
+The last open bullet of #667 (rule 11: burlap and Farmer's Delight canvas are one material). Data only:
+
+- **`#c:canvas`** holds both. Dusty's burlap item is merged into `farmersdelight:canvas`: nothing makes it
+  (`recipe_rules/burlap_canvas.json`), it is hidden, and recipes that asked for it take canvas
+  (`ingredient_swaps/merges.json`), so the burlap block, slab, stairs and sack are made from canvas.
+- **The burlap carpet is a look of the canvas rug**: Chipped group `chipped:exile/canvas_rug`, its own recipe off.
+- The skulls stay hidden (call 32 of the 2026-12-12 sweep above), so #667 has nothing left.
+- To overrule: delete the recipe rule and the swap line and burlap is its own cloth again.
