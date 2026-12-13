@@ -96,6 +96,7 @@ public final class Forms {
         Werewolf.init();
         BeastSync.init(modBus);   // the beast shape shows to everyone near (#1110)
         Vampire.init();
+        VampireUnlocks.init();   // Dark Sight, Coffin Rest, Bat Form, Daywalker (#1108)
         Lich.init();
     }
 

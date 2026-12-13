@@ -41,8 +41,11 @@ up for two seconds (`forms/WerewolfUnlocks`, #1107). Branches: **Hunter** (Scent
 **Pack** (Wolf Kin, Alpha's Call, Moonsworn: pass the curse to a *willing* friend, Pack Tactics, Lord of the Hunt),
 **Feral** (Claws, Shrug Off, Moonlit Mending, Silverscar, Undying Beast).
 
-**Vampire.** Unlocks: Dark Sight (20), Coffin Rest (45: sleep by day to dusk), Bat Form (70), Daywalker (99: the sun
-weakens instead of burning). Branches: **Thrall** (Mesmerize, Enthrall, Blood Bond, Command, Master of the House),
+**Vampire.** Unlocks (`forms/VampireUnlocks`, #1108): Dark Sight (20: you see as by day wherever the sun does not reach
+you), Coffin Rest (45: by day a bed no daylight reaches takes you, and you rise at dusk; if every sleeper rests so, the
+clock runs on to that dusk), Bat Form (70: at night, jump while crouched to break into bats for three seconds, unseen
+and flying where you look, then drift down; once every thirty seconds, and a blow ends it), Daywalker (99: bare-headed
+under the sun you are weakened, not burnt). Branches: **Thrall** (Mesmerize, Enthrall, Blood Bond, Command, Master of the House),
 **Hemomancy** (Blood Sense, Crimson Lash, Blood Ward, Hemorrhage, Sanguine Tide), **Shade** (Shadow Walk, Wall Crawl,
 Shroud, Fade, Lord of Night).
 

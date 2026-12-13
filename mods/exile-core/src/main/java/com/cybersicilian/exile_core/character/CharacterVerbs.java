@@ -127,6 +127,7 @@ public final class CharacterVerbs {
     private static final Set<UUID> STILL = ConcurrentHashMap.newKeySet(), SCENTING = ConcurrentHashMap.newKeySet();
     /** What other systems show a player through walls, lit with the species' own ({@link #sight}). */
     private static final List<Function<ServerPlayer, ? extends Collection<? extends LivingEntity>>> SIGHTS = new CopyOnWriteArrayList<>();
+    private static final List<java.util.function.Predicate<ServerPlayer>> DARK_EYES = new CopyOnWriteArrayList<>();
 
     private CharacterVerbs() {}
 
@@ -155,7 +156,7 @@ public final class CharacterVerbs {
         stand(p);
         if (has(p, SUN_FED)) sunFeed(p);
         if (has(p, DRIES_OUT)) dryOut(p);
-        if (has(p, DARKSIGHT) || has(p, BoonVerbs.NIGHT_EYES)) darksight(p);
+        if (has(p, DARKSIGHT) || has(p, BoonVerbs.NIGHT_EYES) || darkEyed(p)) darksight(p);
         if (has(p, SUN_BLIND) && underOpenDay(p)) sap(p, false);
         if (has(p, DOUSED) && p.isInWaterRainOrBubble()) sap(p, true);
         if (has(p, COLD_BLOODED) && inSnowCountry(p)) {
@@ -199,8 +200,9 @@ public final class CharacterVerbs {
      * enough not to flicker, ambient so a drunk potion is never taken.
      */
     private static void darksight(ServerPlayer p) {
+        // a form's eyes (the vampire's Dark Sight, #1108) serve wherever they say, sky or no sky
         boolean sky = p.serverLevel().canSeeSky(p.blockPosition().above());
-        boolean dark = sky ? has(p, BoonVerbs.NIGHT_EYES) && moonlit(p) : has(p, DARKSIGHT);
+        boolean dark = darkEyed(p) || (sky ? has(p, BoonVerbs.NIGHT_EYES) && moonlit(p) : has(p, DARKSIGHT));
         MobEffectInstance on = p.getEffect(MobEffects.NIGHT_VISION);
         if (dark && (on == null || on.isAmbient() && on.getDuration() < 300)) {
             p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false, true));
@@ -294,6 +296,18 @@ public final class CharacterVerbs {
      * Sight): asked once a second, lit together with the species' outlines, since one player has one private glow.
      */
     public static void sight(Function<ServerPlayer, ? extends Collection<? extends LivingEntity>> source) { SIGHTS.add(source); }
+
+    /**
+     * Registers eyes that serve in the dark by something other than species (a form's: the vampire's Dark Sight,
+     * #1108): while {@code serve} holds for a player they keep the same ambient night vision as darksight, with no
+     * flicker between the two, and it lapses within twenty seconds once it stops holding.
+     */
+    public static void darkEyes(java.util.function.Predicate<ServerPlayer> serve) { DARK_EYES.add(serve); }
+
+    private static boolean darkEyed(ServerPlayer p) {
+        for (java.util.function.Predicate<ServerPlayer> eyes : DARK_EYES) if (eyes.test(p)) return true;
+        return false;
+    }
 
     /**
      * What shows through walls to this player alone: living things a still nose sorts out, the kind it bears a grudge,

@@ -20,7 +20,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The forms' level unlocks: the werewolf's (#1107: the moon's hold by level, Keen Nose's quarry, Pack Howl) and the
- * lich's (#1109: Grave Sight's dead, the phylactery's landing, Command Undead, the Archlich's guard keeping its post).
+ * lich's (#1109: Grave Sight's dead, the phylactery's landing, Command Undead, the Archlich's guard keeping its post)
+ * and the vampire's (#1108: Dark Sight and Daywalker by level, Coffin Rest's dark bed, Bat Form's flight and landing).
  * Each test sets things up itself and calls the unlock's own step, so none waits on the moon, the clock, a death or
  * Goety's lichdom.
  */
@@ -35,6 +36,84 @@ public final class FormUnlocksGameTest {
         ServerPlayer p = MockPlayers.join(helper, name);
         Forms.afflict(p, Werewolf.FORM);
         return MockPlayers.trained(p, helper.absolutePos(new BlockPos(1, 2, 1)), Skill.require(Werewolf.FORM), level);
+    }
+
+    private static ServerPlayer vampire(GameTestHelper helper, String name, int level) {
+        ServerPlayer p = MockPlayers.join(helper, name);
+        Forms.afflict(p, Vampire.FORM);
+        return MockPlayers.trained(p, helper.absolutePos(new BlockPos(1, 2, 1)), Skill.require(Vampire.FORM), level);
+    }
+
+    @GameTest(template = "empty")
+    public static void darkSightAndDaywalkerComeByLevel(GameTestHelper helper) {
+        ServerPlayer young = vampire(helper, "unlock_fledgling", 1);
+        ServerPlayer old = vampire(helper, "unlock_daywalker", VampireUnlocks.DAYWALKER);
+        try {
+            check(VampireUnlocks.level(old) >= VampireUnlocks.DAYWALKER, "the level didn't take");
+            check(!VampireUnlocks.darkSight(young), "Dark Sight works below 20");
+            check(VampireUnlocks.darkSight(old) == !Vampire.underSun(old), "Dark Sight doesn't follow the sun at 99");
+            check(!VampireUnlocks.daywalker(young) && VampireUnlocks.daywalker(old), "Daywalker isn't the 99 unlock");
+            check(!Vampire.shrouded(young), "a fledgling is shrouded with no Shroud");
+            check(Vampire.shrouded(old) && !Vampire.inSun(old), "the sun still burns a bare-headed Daywalker");
+        } finally {
+            MockPlayers.leave(young);
+            MockPlayers.leave(old);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void coffinRestWantsADarkBedByDay(GameTestHelper helper) {
+        BlockPos bed = helper.absolutePos(new BlockPos(1, 2, 1));
+        long was = helper.getLevel().getDayTime();
+        ServerPlayer young = vampire(helper, "unlock_no_coffin", VampireUnlocks.COFFIN_REST - 1);
+        ServerPlayer p = vampire(helper, "unlock_coffin", VampireUnlocks.COFFIN_REST);
+        try {
+            helper.getLevel().setDayTime(6000);
+            boolean day = com.cybersicilian.exile_core.sky.LocalSky.dayAt(helper.getLevel(), bed);
+            check(!VampireUnlocks.mayRest(p, bed), "a bed under the open sky is a coffin");
+            for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) helper.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
+            for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) {
+                if (x != 1 || z != 1) helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+            }
+            check(VampireUnlocks.darkBedByDay(helper.getLevel(), bed) == day, "a walled, roofed bed by day isn't dark");
+            check(VampireUnlocks.mayRest(p, bed) == day, "Coffin Rest refuses its dark bed by day");
+            check(!VampireUnlocks.mayRest(young, bed), "Coffin Rest works below 45");
+            helper.getLevel().setDayTime(18000);
+            check(!VampireUnlocks.darkBedByDay(helper.getLevel(), bed) || com.cybersicilian.exile_core.sky.LocalSky.dayAt(helper.getLevel(), bed),
+                    "a dark bed at night counts as a day rest");
+        } finally {
+            helper.getLevel().setDayTime(was);
+            MockPlayers.leave(young);
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void batFormFliesAtNightAndLands(GameTestHelper helper) {
+        long was = helper.getLevel().getDayTime();
+        ServerPlayer young = vampire(helper, "unlock_no_bats", VampireUnlocks.BAT_FORM - 1);
+        ServerPlayer p = vampire(helper, "unlock_bats", VampireUnlocks.BAT_FORM);
+        try {
+            helper.getLevel().setDayTime(18000);
+            boolean night = com.cybersicilian.exile_core.sky.LocalSky.isNightAt(helper.getLevel(), p.blockPosition());
+            check(!VampireUnlocks.takeWing(young), "Bat Form works below 70");
+            check(VampireUnlocks.takeWing(p) == night, "a crouched jump at night didn't break the vampire into bats");
+            if (night) {
+                check(VampireUnlocks.flying(p), "the flight didn't begin");
+                check(!VampireUnlocks.takeWing(p), "a second flight began inside the first");
+                VampireUnlocks.land(p);
+                check(!VampireUnlocks.flying(p), "the flight didn't end");
+                check(!VampireUnlocks.takeWing(p), "Bat Form came again inside thirty seconds");
+            }
+        } finally {
+            VampireUnlocks.land(p);
+            helper.getLevel().setDayTime(was);
+            MockPlayers.leave(young);
+            MockPlayers.leave(p);
+        }
+        helper.succeed();
     }
 
     @GameTest(template = "empty")
