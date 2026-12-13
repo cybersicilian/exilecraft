@@ -42,10 +42,26 @@
       "name": "Road Agent",
       "nodes": [
         {
+          "id": "mask_up",
+          "name": "Mask Up",
+          "text": "tie a cloth over your face and what you do on the road is not laid to your name",
+          "level": 5,
+          "needs": "a cloth",
+          "how": "Use a cloth on yourself."
+        },
+        {
+          "id": "stand_and_deliver",
+          "name": "Stand and Deliver",
+          "text": "step into the road and call, and a lone traveller stops to hear you",
+          "level": 10,
+          "needs": "",
+          "how": "Stand on a road and use the call key at a traveller."
+        },
+        {
           "id": "lie_in_wait",
           "name": "Lie in Wait",
           "text": "crouched by a road, you hear caravans coming from 64 blocks",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Crouch beside a road to hear caravans coming from 64 blocks."
         },

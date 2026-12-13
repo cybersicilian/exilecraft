@@ -41,10 +41,26 @@
       "name": "Scrivener",
       "nodes": [
         {
+          "id": "trace",
+          "name": "Trace",
+          "text": "trace a signature through thin paper",
+          "level": 5,
+          "needs": "thin paper and a signed page",
+          "how": "Use thin paper on a signed page."
+        },
+        {
+          "id": "blot",
+          "name": "Blot",
+          "text": "lift fresh ink off a page with bread, leaving it blank",
+          "level": 10,
+          "needs": "bread",
+          "how": "Use bread on a page written today."
+        },
+        {
           "id": "aged_ink",
           "name": "Aged Ink",
           "text": "a forged paper looks years old",
-          "level": 5,
+          "level": 15,
           "needs": "ink and paper",
           "how": "Works by itself: a forged paper looks years old, and is taken a little more readily."
         },

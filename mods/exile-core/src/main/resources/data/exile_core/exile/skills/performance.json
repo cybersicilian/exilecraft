@@ -48,10 +48,26 @@
       "name": "Herald",
       "nodes": [
         {
+          "id": "muster",
+          "name": "Muster",
+          "text": "a call that tells every ally in earshot which way you are",
+          "level": 5,
+          "needs": "a horn",
+          "how": "Sound the horn with no call chosen."
+        },
+        {
+          "id": "sound_the_hour",
+          "name": "Sound the Hour",
+          "text": "a call at dawn or dusk wakes every sleeper in earshot and tells them the hour",
+          "level": 10,
+          "needs": "a horn",
+          "how": "Sound the horn at dawn or dusk."
+        },
+        {
           "id": "charge_call",
           "name": "Charge Call",
           "text": "allies who hear it sprint without stamina for a few seconds",
-          "level": 5,
+          "level": 15,
           "needs": "an instrument",
           "how": "Play a call: allies who hear it sprint without spending stamina for a few seconds."
         },
@@ -94,10 +110,26 @@
       "name": "Minstrel",
       "nodes": [
         {
+          "id": "tune_up",
+          "name": "Tune Up",
+          "text": "tune your instrument before you play and a wrong note cannot break the song",
+          "level": 5,
+          "needs": "an instrument",
+          "how": "Crouch and use the instrument before playing."
+        },
+        {
+          "id": "play_a_request",
+          "name": "Play a Request",
+          "text": "a townsperson names a song, and tips you when you play it",
+          "level": 10,
+          "needs": "an instrument",
+          "how": "Use an instrument on a townsperson, then play what they name."
+        },
+        {
           "id": "lullaby",
           "name": "Lullaby",
           "text": "a song that puts animals and unalert mobs to sleep",
-          "level": 5,
+          "level": 15,
           "needs": "an instrument",
           "how": "Play a song to put animals and unalert mobs to sleep."
         },
@@ -140,10 +172,26 @@
       "name": "Chorus",
       "nodes": [
         {
+          "id": "count_in",
+          "name": "Count In",
+          "text": "count a song in and everyone who joins it starts on the same beat",
+          "level": 5,
+          "needs": "an instrument",
+          "how": "Crouch and use the instrument four times."
+        },
+        {
+          "id": "hum_along",
+          "name": "Hum Along",
+          "text": "an ally with no instrument can hum, and joins your song",
+          "level": 10,
+          "needs": "",
+          "how": "An ally crouches near you while you play."
+        },
+        {
           "id": "harmony",
           "name": "Harmony",
           "text": "players in earshot fill each other's Inspiration",
-          "level": 5,
+          "level": 15,
           "needs": "an instrument",
           "how": "Play with other players in earshot to fill each other's Inspiration."
         },

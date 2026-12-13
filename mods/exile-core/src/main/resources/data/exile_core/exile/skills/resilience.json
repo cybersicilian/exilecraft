@@ -41,10 +41,26 @@
       "name": "Toughness",
       "nodes": [
         {
+          "id": "set_your_feet",
+          "name": "Set Your Feet",
+          "text": "plant your feet before a blow and it does not move you",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch just before a hit lands."
+        },
+        {
+          "id": "cold_compress",
+          "name": "Cold Compress",
+          "text": "hold snow or a wet cloth to a bruise and its ache stops",
+          "level": 10,
+          "needs": "snow or a wet cloth",
+          "how": "Use snow or a wet cloth on yourself."
+        },
+        {
           "id": "roll_with_it",
           "name": "Roll With It",
           "text": "get hit and your next dodge costs no stamina",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: after you're hit, your next dodge costs no stamina."
         },

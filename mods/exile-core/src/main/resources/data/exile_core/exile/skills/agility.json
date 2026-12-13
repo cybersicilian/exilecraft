@@ -78,10 +78,26 @@
       "name": "Runner",
       "nodes": [
         {
+          "id": "skid_stop",
+          "name": "Skid Stop",
+          "text": "stop dead from a sprint at a ledge instead of running off it",
+          "level": 5,
+          "needs": "",
+          "how": "Let go of forward as you reach an edge at a sprint."
+        },
+        {
+          "id": "handrail",
+          "name": "Handrail",
+          "text": "run along the top of a fence or wall without slipping off it",
+          "level": 10,
+          "needs": "",
+          "how": "Sprint along a fence or wall top."
+        },
+        {
           "id": "vault",
           "name": "Vault",
           "text": "hop low walls and fences mid-sprint",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Sprint at a low wall or fence to hop over it."
         },
@@ -124,10 +140,26 @@
       "name": "Climber",
       "nodes": [
         {
+          "id": "give_a_boost",
+          "name": "Give a Boost",
+          "text": "crouch by a wall and an ally who jumps onto you is thrown to its top",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch against a wall; an ally jumps on your shoulders."
+        },
+        {
+          "id": "chalk_up",
+          "name": "Chalk Up",
+          "text": "chalk your hands and wet or icy stone no longer shakes you off",
+          "level": 10,
+          "needs": "chalk",
+          "how": "Use chalk on yourself before a climb; rain or a swim washes it off."
+        },
+        {
           "id": "rope_climb",
           "name": "Rope Climb",
           "text": "climb ropes and chains",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Climb ropes and chains by moving into them."
         },
@@ -170,10 +202,26 @@
       "name": "Acrobat",
       "nodes": [
         {
+          "id": "breakfall",
+          "name": "Breakfall",
+          "text": "land in a crouch and you roll forward out of the fall, still moving",
+          "level": 5,
+          "needs": "",
+          "how": "Hold crouch as you land from a fall."
+        },
+        {
+          "id": "kip_up",
+          "name": "Kip Up",
+          "text": "knocked flat, jump and you are on your feet at once",
+          "level": 10,
+          "needs": "",
+          "how": "Press jump while knocked down."
+        },
+        {
           "id": "combat_roll",
           "name": "Combat Roll",
           "text": "roll through an attack",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Roll as an attack lands to go through it."
         },

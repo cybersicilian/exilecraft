@@ -48,10 +48,26 @@
       "name": "Manhunter",
       "nodes": [
         {
+          "id": "wanted_poster",
+          "name": "Wanted Poster",
+          "text": "take a poster off a town's board and it points the way to where its foe was last seen",
+          "level": 5,
+          "needs": "a wanted poster from a town board",
+          "how": "Take the poster and hold it; its arrow turns toward the last sighting."
+        },
+        {
+          "id": "ask_around",
+          "name": "Ask Around",
+          "text": "show a poster to a townsperson and they say whether its foe has passed this way lately",
+          "level": 10,
+          "needs": "a wanted poster",
+          "how": "Use the poster on a townsperson."
+        },
+        {
           "id": "description",
           "name": "Description",
           "text": "you know a named foe on sight in a crowd or warband",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: you know a named foe on sight in a crowd or warband."
         },

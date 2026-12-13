@@ -41,10 +41,26 @@
       "name": "Connoisseur",
       "nodes": [
         {
+          "id": "salt_lick",
+          "name": "Salt Lick",
+          "text": "lick a rock and tell whether it holds salt",
+          "level": 5,
+          "needs": "",
+          "how": "Use the lick key on stone."
+        },
+        {
+          "id": "lick_and_stick",
+          "name": "Lick and Stick",
+          "text": "lick a paper and it sticks to any wall",
+          "level": 10,
+          "needs": "paper",
+          "how": "Use paper on a wall."
+        },
+        {
           "id": "frozen_pole",
           "name": "Frozen Pole",
           "text": "lick ice and stick fast: nothing can move you either",
-          "level": 5,
+          "level": 15,
           "needs": "ice",
           "how": "Lick ice and stick fast; nothing can move you either."
         },

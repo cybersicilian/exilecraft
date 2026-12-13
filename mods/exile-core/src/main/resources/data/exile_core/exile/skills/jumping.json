@@ -41,10 +41,26 @@
       "name": "Air Time",
       "nodes": [
         {
+          "id": "tuck_jump",
+          "name": "Tuck Jump",
+          "text": "pull your knees up and clear a fence without touching it",
+          "level": 5,
+          "needs": "",
+          "how": "Hold crouch at the top of a jump."
+        },
+        {
+          "id": "puddle_jump",
+          "name": "Puddle Jump",
+          "text": "jump into a puddle and splash whoever is near",
+          "level": 10,
+          "needs": "",
+          "how": "Land in shallow water."
+        },
+        {
           "id": "hop_to_it",
           "name": "Hop To It",
           "text": "jumping costs no stamina",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: jumping costs no stamina."
         },

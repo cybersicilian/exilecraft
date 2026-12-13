@@ -42,10 +42,26 @@
       "name": "Seamanship",
       "nodes": [
         {
+          "id": "heave_to",
+          "name": "Heave To",
+          "text": "bring a ship to a stop in open water without dropping anchor",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch at the helm."
+        },
+        {
+          "id": "read_the_wind",
+          "name": "Read the Wind",
+          "text": "wet a finger and hold it up, and a streamer on your bow shows the wind",
+          "level": 10,
+          "needs": "",
+          "how": "Use an empty hand while looking up, aboard or ashore."
+        },
+        {
           "id": "steady_deck",
           "name": "Steady Deck",
           "text": "no sway or nausea aboard, in any weather",
-          "level": 5,
+          "level": 15,
           "needs": "a boat or ship",
           "how": "Works by itself: nausea and seasickness wear off while you're aboard."
         },

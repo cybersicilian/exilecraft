@@ -44,10 +44,26 @@
       "name": "Bar Brawl",
       "nodes": [
         {
+          "id": "chair_leg",
+          "name": "Chair Leg",
+          "text": "break a chair for a club",
+          "level": 5,
+          "needs": "a chair",
+          "how": "Crouch and break a chair."
+        },
+        {
+          "id": "fling_a_drink",
+          "name": "Fling a Drink",
+          "text": "throw your drink in a foe's face",
+          "level": 10,
+          "needs": "a drink",
+          "how": "Use a drink on a foe."
+        },
+        {
           "id": "broken_bottle",
           "name": "Broken Bottle",
           "text": "smash a glass bottle on a foe and it becomes a dagger that lasts a few hits",
-          "level": 5,
+          "level": 15,
           "needs": "a glass bottle",
           "how": "Smash a glass bottle on a foe and it becomes a dagger that lasts a few hits."
         },

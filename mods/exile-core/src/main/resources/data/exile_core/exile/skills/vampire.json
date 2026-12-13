@@ -41,10 +41,26 @@
       "name": "Thrall",
       "nodes": [
         {
+          "id": "invitation",
+          "name": "Invitation",
+          "text": "knock and a townsperson asks you in; once asked, their door opens to you at night",
+          "level": 5,
+          "needs": "",
+          "how": "Use an empty hand on a townsperson's door at dusk."
+        },
+        {
+          "id": "lull",
+          "name": "Lull",
+          "text": "hum to a frightened creature and it stops fleeing from you",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch near a fleeing animal."
+        },
+        {
           "id": "mesmerize",
           "name": "Mesmerize",
           "text": "a creature you hold in your gaze stops and stares",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Hold a creature in your gaze; it stops and stares."
         },
@@ -87,10 +103,26 @@
       "name": "Hemomancy",
       "nodes": [
         {
+          "id": "taste",
+          "name": "Taste",
+          "text": "a drop of blood tells you what a creature last ate and where it has been",
+          "level": 5,
+          "needs": "a drop of blood",
+          "how": "Use an empty hand on a bloodstain or a fresh wound."
+        },
+        {
+          "id": "clot",
+          "name": "Clot",
+          "text": "close your own bleeding wound at a touch",
+          "level": 10,
+          "needs": "",
+          "how": "Use an empty hand on yourself while bleeding."
+        },
+        {
           "id": "blood_sense",
           "name": "Blood Sense",
           "text": "see how wounded every creature with blood is",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: you see how wounded every creature with blood is."
         },
@@ -133,10 +165,26 @@
       "name": "Shade",
       "nodes": [
         {
+          "id": "dark_eyes",
+          "name": "Dark Eyes",
+          "text": "your eyes pick out doorways and edges in the dark",
+          "level": 5,
+          "needs": "",
+          "how": "Stand in darkness."
+        },
+        {
+          "id": "no_reflection",
+          "name": "No Reflection",
+          "text": "glass and still water show nothing of you, so whoever watches through a window misses you",
+          "level": 10,
+          "needs": "",
+          "how": "Stay behind glass or across still water."
+        },
+        {
           "id": "shadow_walk",
           "name": "Shadow Walk",
           "text": "in darkness, creatures don't see you until you're close",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: in darkness, creatures do not notice you until you are close.",
           "effects": [

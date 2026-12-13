@@ -41,10 +41,26 @@
       "name": "Shadows",
       "nodes": [
         {
+          "id": "snuff",
+          "name": "Snuff",
+          "text": "pinch out a torch or candle as you pass, without a sound",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a torch or candle."
+        },
+        {
+          "id": "shadow_step",
+          "name": "Shadow Step",
+          "text": "the darkest way across a room shows on the floor while you sneak",
+          "level": 10,
+          "needs": "",
+          "how": "Sneak in a room with light and shadow."
+        },
+        {
           "id": "soft_feet",
           "name": "Soft Feet",
           "text": "sneaking, you set off no pressure plates or tripwires",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: while sneaking you set off no pressure plates or tripwires."
         },

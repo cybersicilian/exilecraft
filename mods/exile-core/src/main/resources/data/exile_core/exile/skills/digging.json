@@ -49,10 +49,26 @@
       "name": "Dig Site",
       "nodes": [
         {
+          "id": "test_pit",
+          "name": "Test Pit",
+          "text": "dig one spadeful to see the layers beneath, without making a hole",
+          "level": 5,
+          "needs": "a shovel",
+          "how": "Crouch and use a shovel on the ground."
+        },
+        {
+          "id": "sift",
+          "name": "Sift",
+          "text": "shake a spadeful through a sieve and the small finds stay in it",
+          "level": 10,
+          "needs": "a sieve",
+          "how": "Use dirt, sand or gravel on a sieve."
+        },
+        {
           "id": "steady_brush",
           "name": "Steady Brush",
           "text": "a brush never breaks a find",
-          "level": 5,
+          "level": 15,
           "needs": "a brush",
           "how": "Works by itself: a brush never breaks a find."
         },

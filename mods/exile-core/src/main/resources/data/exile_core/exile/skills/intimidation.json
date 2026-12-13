@@ -47,10 +47,26 @@
       "name": "Heavy",
       "nodes": [
         {
+          "id": "loom",
+          "name": "Loom",
+          "text": "stand over a seated townsperson and they stop talking to anyone else",
+          "level": 5,
+          "needs": "",
+          "how": "Stand beside someone seated."
+        },
+        {
+          "id": "break_something",
+          "name": "Break Something",
+          "text": "smash a pot in front of a mark and they listen",
+          "level": 10,
+          "needs": "a pot",
+          "how": "Break a pot within three blocks of the mark."
+        },
+        {
           "id": "knuckle_crack",
           "name": "Knuckle Crack",
           "text": "threats made in the dark get better odds",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Threaten a witness in the dark for better odds."
         },

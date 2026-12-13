@@ -42,10 +42,26 @@
       "name": "Neat Freak",
       "nodes": [
         {
+          "id": "sweep",
+          "name": "Sweep",
+          "text": "a broom gathers dropped items into one pile",
+          "level": 5,
+          "needs": "a broom",
+          "how": "Swing a broom over dropped items."
+        },
+        {
+          "id": "straighten",
+          "name": "Straighten",
+          "text": "nudge a crooked frame, painting or sign square",
+          "level": 10,
+          "needs": "",
+          "how": "Use an empty hand on it."
+        },
+        {
           "id": "dust_off",
           "name": "Dust Off",
           "text": "an item you pick up in your home flies to the chest that holds its kind",
-          "level": 5,
+          "level": 15,
           "needs": "a chest that holds the item's kind",
           "how": "Works by itself: an item you pick up in your home flies to the chest that holds its kind."
         },

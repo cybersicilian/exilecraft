@@ -42,10 +42,26 @@
       "name": "Synergy",
       "nodes": [
         {
+          "id": "open_door",
+          "name": "Open Door",
+          "text": "a worker with a complaint comes to you before they quit",
+          "level": 5,
+          "needs": "",
+          "how": "Be in town when a worker is unhappy."
+        },
+        {
+          "id": "memo",
+          "name": "Memo",
+          "text": "pin a note to a station and its worker follows it while you are away",
+          "level": 10,
+          "needs": "paper",
+          "how": "Use paper on a work station."
+        },
+        {
           "id": "pep_rally",
           "name": "Pep Rally",
           "text": "a speech lifts every worker's mood in earshot",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Give a speech to lift every worker's mood in earshot."
         },

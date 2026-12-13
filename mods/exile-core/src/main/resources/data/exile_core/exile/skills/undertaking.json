@@ -42,10 +42,26 @@
       "name": "Mortician",
       "nodes": [
         {
+          "id": "lay_out",
+          "name": "Lay Out",
+          "text": "close a fallen friend's eyes and their things stay with the body until they return",
+          "level": 5,
+          "needs": "",
+          "how": "Use an empty hand on a friend's body."
+        },
+        {
+          "id": "flowers",
+          "name": "Flowers",
+          "text": "lay flowers on a grave and nothing rises from it",
+          "level": 10,
+          "needs": "flowers",
+          "how": "Use a flower on a grave."
+        },
+        {
           "id": "headstone",
           "name": "Headstone",
           "text": "carve a message on a friend's grave",
-          "level": 5,
+          "level": 15,
           "needs": "a headstone and a chisel",
           "how": "Carve a message on a friend's grave."
         },

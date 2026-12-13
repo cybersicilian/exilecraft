@@ -42,10 +42,26 @@
       "name": "Hearth",
       "nodes": [
         {
+          "id": "feather_stick",
+          "name": "Feather Stick",
+          "text": "shave a stick into curls that light from one spark",
+          "level": 5,
+          "needs": "a stick and a knife",
+          "how": "Use a knife on a stick."
+        },
+        {
+          "id": "read_the_smoke",
+          "name": "Read the Smoke",
+          "text": "the way a fire's smoke leans tells you tomorrow's weather",
+          "level": 10,
+          "needs": "a lit fire in the open",
+          "how": "Watch a fire's smoke."
+        },
+        {
           "id": "bank_the_fire",
           "name": "Bank the Fire",
           "text": "a banked campfire keeps its embers overnight and relights at a touch",
-          "level": 5,
+          "level": 15,
           "needs": "a campfire",
           "how": "Put a campfire out with a shovel to bank it; for a day after, an empty hand lights it again."
         },

@@ -188,8 +188,10 @@
     "fishing": {"60": "lava fishing in the Nether"},
     "foraging": {"1": "forage; catch critters with a net"},
     "forgery": {
+      "20": "Steady Hand: forged papers pass a quick look",
+      "45": "Seal Copy: with honeycomb in your pack, a wax seal is pressed on each paper you forge, and it is taken more readily",
       "70": "Forged Pardon: a forged pardon clears a minor mark, unless the hall checks its archive",
-      "99": "Letters Patent: forge a title's writ, and one holding's townsfolk treat you as its holder for a season"
+      "99": "Letters Patent: your papers are writs of title; one taken clears any heat, and that town's watch looks away for a season"
     },
     "gardening": {"45": "Topiary: shears clip a leaf block into shapes in place"},
     "grave_robbing": {"20": "Fresh Earth: opening a grave marks others nearby that still hold goods", "45": "Heirloom: opening a grave in a tomb shows where a lost heirloom lies in it"},
@@ -211,6 +213,7 @@
     "engineering.spare_parts": "chance a craft at an engineering station returns one part"
   },
   "perks": {
+    "forgery.trade_writ": "a forged toll writ passes a toll post in place of coin",
     "cybernetics.interface": "work a terminal or computer by touch, without a keyboard",
     "digging.clay_nose": "clay beds and dig sites glint within 16 blocks",
     "enchanting.index": "a lectern linked to the enchanting library pulls any stored book by name",

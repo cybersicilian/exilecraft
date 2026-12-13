@@ -42,10 +42,26 @@
       "name": "Hooligan",
       "nodes": [
         {
+          "id": "kick_over",
+          "name": "Kick Over",
+          "text": "kick over a flower pot, a sign or a lantern",
+          "level": 5,
+          "needs": "",
+          "how": "Sprint into it."
+        },
+        {
+          "id": "egg_the_door",
+          "name": "Egg the Door",
+          "text": "an egg thrown at a door leaves a mark its owner must clean",
+          "level": 10,
+          "needs": "an egg",
+          "how": "Throw an egg at a door."
+        },
+        {
           "id": "brick_through_the_window",
           "name": "Brick Through the Window",
           "text": "a thrown rock or egg shatters glass loudly and draws mobs there",
-          "level": 5,
+          "level": 15,
           "needs": "a rock or egg",
           "how": "Throw a rock or egg at glass to shatter it loudly and draw mobs there."
         },

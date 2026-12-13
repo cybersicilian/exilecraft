@@ -523,5 +523,1028 @@
       {"id": "shoulder_carry", "name": "Shoulder Carry", "text": "lift a downed ally onto your shoulders and carry them out"},
       "tourniquet", "splint_self", "second_breath", "field_surgeon", "last_stand"
     ]
+  },
+  "agility": {
+    "runner": [
+      {"id": "skid_stop", "name": "Skid Stop", "text": "stop dead from a sprint at a ledge instead of running off it"},
+      {"id": "handrail", "name": "Handrail", "text": "run along the top of a fence or wall without slipping off it"},
+      "vault", "pace_setter", "kick_off", "ledge_catch", "windrunner"
+    ],
+    "climber": [
+      {"id": "give_a_boost", "name": "Give a Boost", "text": "crouch by a wall and an ally who jumps onto you is thrown to its top"},
+      {"id": "chalk_up", "name": "Chalk Up", "text": "chalk your hands and wet or icy stone no longer shakes you off"},
+      "rope_climb", "chimney", "ledge_hang", "shimmy", "mountaineer"
+    ],
+    "acrobat": [
+      {"id": "breakfall", "name": "Breakfall", "text": "land in a crouch and you roll forward out of the fall, still moving"},
+      {"id": "kip_up", "name": "Kip Up", "text": "knocked flat, jump and you are on your feet at once"},
+      "combat_roll", "wall_kick", "air_turn", "flip", "ghost_step"
+    ]
+  },
+  "bounty_hunting": {
+    "manhunter": [
+      {"id": "wanted_poster", "name": "Wanted Poster", "text": "take a poster off a town's board and it points the way to where its foe was last seen"},
+      {"id": "ask_around", "name": "Ask Around", "text": "show a poster to a townsperson and they say whether its foe has passed this way lately"},
+      "description", "manacles", "stakeout", "no_escape", "retainer"
+    ]
+  },
+  "commanding": {
+    "field_command": [
+      {"id": "at_ease", "name": "At Ease", "text": "give the word and the units under your orders sit, eat and mend until you call them up"},
+      {"id": "colour_party", "name": "Colour Party", "text": "give a unit your banner and the rest form up on it"},
+      "double_time", "steady_ranks", "pay_parade", "second_wind", "not_today"
+    ]
+  },
+  "cybernetics": {
+    "chrome": [
+      {"id": "self_surgery", "name": "Self-Surgery", "text": "take one of your own implants out at a workbench, with no surgeon"},
+      {"id": "tap_to_wake", "name": "Tap to Wake", "text": "tap your temple to put an implant to sleep so it draws no charge, and again to wake it"},
+      "phantom_feel", "interface", "hardened", "signal_boost", "uplink"
+    ]
+  },
+  "dodging": {
+    "slippery": [
+      {"id": "duck", "name": "Duck", "text": "crouch as an arrow reaches you and it passes over your head"},
+      {"id": "feint", "name": "Feint", "text": "start a dodge one way and a foe already swinging swings that way"},
+      "taunt", "matador", "friendly_fire", "dance_partner", "bullet_time"
+    ]
+  },
+  "fermentation": {
+    "cellar": [
+      {"id": "sniff_the_bung", "name": "Sniff the Bung", "text": "smell a keg and know how many days it has left to work"},
+      {"id": "top_up", "name": "Top Up", "text": "pour fresh must into a working keg and the batch carries on from where it was"},
+      "skim", "cellar_sense", "blend", "bottle_conditioning", "house_style"
+    ]
+  },
+  "fishing": {
+    "angler": [
+      {"id": "read_the_rise", "name": "Read the Rise", "text": "rings on the water show where a fish is feeding before you cast"},
+      {"id": "unhook", "name": "Unhook", "text": "let a hooked fish go before you land it, and the bait stays on your hook"},
+      "fly_casting", "lure_making", "trophy_mounts", "night_lines", "legend_seeker"
+    ],
+    "netter": [
+      {"id": "dip_net", "name": "Dip Net", "text": "scoop a single fish out of shallow water with a hand net"},
+      {"id": "bait_bucket", "name": "Bait Bucket", "text": "keep small fish alive in a bucket and hook one on as live bait"},
+      "cast_net",
+      {"id": "mend_nets", "name": "Mend Nets", "text": "mend a torn net with string instead of making a new one"},
+      "salvage_hook", "fish_traps", "clean_gut"
+    ],
+    "deepwater": [
+      {"id": "sounding_line", "name": "Sounding Line", "text": "drop a weighted line over the side to read how deep the water is under you"},
+      {"id": "chum", "name": "Chum", "text": "throw fish scraps on the water and fish gather at that spot"},
+      "sea_legs", "tide_reader", "cold_water", "wreck_diver", "abyssal"
+    ]
+  },
+  "gemcutting": {
+    "lapidary": [
+      {"id": "loupe", "name": "Loupe", "text": "look at a rough gem through a loupe and see its flaws before you cut"},
+      {"id": "tumble", "name": "Tumble", "text": "leave rough stones in running water overnight and they come out smooth pebbles fit for inlay"},
+      "cleave_rough", "facet_choice", "recut", "matched_set", "resonant_cut"
+    ],
+    "setter": [
+      {"id": "pry", "name": "Pry", "text": "lever a gem out of its setting with a knife; the setting breaks and the gem is kept"},
+      {"id": "test_fit", "name": "Test Fit", "text": "hold a gem against an item to see what it would do there before you set it"},
+      "socketwright", "swap_setting", "bezel", "unmake", "inlay"
+    ],
+    "rockhound": [
+      {"id": "streak_test", "name": "Streak Test", "text": "scratch a stone across unglazed pottery to tell which ore it holds"},
+      {"id": "pan_for_chips", "name": "Pan for Chips", "text": "swirl gravel in a pan in running water and gem chips stay behind"},
+      "geode_sense", "crack_geode", "fossil_hunter", "specimen_case", "heartstone"
+    ]
+  },
+  "helm": {
+    "seamanship": [
+      {"id": "heave_to", "name": "Heave To", "text": "bring a ship to a stop in open water without dropping anchor"},
+      {"id": "read_the_wind", "name": "Read the Wind", "text": "wet a finger and hold it up, and a streamer on your bow shows the wind"},
+      "steady_deck", "ice_run", "man_overboard", "hard_about", "dark_running"
+    ]
+  },
+  "history": {
+    "annals": [
+      {"id": "ask_the_elders", "name": "Ask the Elders", "text": "the oldest townsperson in a town tells you who founded it"},
+      {"id": "date_it", "name": "Date It", "text": "look at a ruin's stonework to tell which age it was built in"},
+      "ground_sense", "oral_history", "annalist", "cold_trail", "lecture"
+    ]
+  },
+  "hydrology": {
+    "water_rights": [
+      {"id": "dowse", "name": "Dowse", "text": "hold a forked stick and it dips over water under the ground"},
+      {"id": "puddle_clay", "name": "Puddle Clay", "text": "pack clay into a channel's bank and it stops seeping into the ground beside it"},
+      "cut_a_ditch", "sluice", "both_banks", "dew_trap", "oasis"
+    ]
+  },
+  "lich": {
+    "necromancy": [
+      {"id": "speak_with_the_dead", "name": "Speak with the Dead", "text": "ask a fresh corpse what killed it"},
+      {"id": "bone_pile", "name": "Bone Pile", "text": "heap bones into a pile that a servant can later rise from"},
+      "grave_calling", "bone_armour", "corpse_burst", "legion", "lord_of_bones"
+    ],
+    "soulcraft": [
+      {"id": "soul_sight", "name": "Soul Sight", "text": "a faint light hangs over every creature that is near death"},
+      {"id": "bottle_a_soul", "name": "Bottle a Soul", "text": "catch a soul in a glass bottle to carry, and let it out later"},
+      "reap", "soul_lantern", "drain", "soul_shield", "soul_storm"
+    ],
+    "dread": [
+      {"id": "cold_spot", "name": "Cold Spot", "text": "candles and torches near you gutter low, and townsfolk will not come into the room"},
+      {"id": "death_rattle", "name": "Death Rattle", "text": "let out a rattle and a foe turns to look behind it"},
+      "frightful_presence", "chill_touch", "withering_gaze", "deaths_door", "undead_dominion"
+    ]
+  },
+  "linguistics": {
+    "philology": [
+      {"id": "phrasebook", "name": "Phrasebook", "text": "write down the phrases you hear, and an ally who carries the book can greet and thank in that tongue"},
+      {"id": "point_and_name", "name": "Point and Name", "text": "point at a thing and a foreign speaker tells you its word"},
+      "good_ear", "interpreter", "marginalia", "cognates", "fair_speech"
+    ]
+  },
+  "lockpicking": {
+    "light_fingers": [
+      {"id": "listen_at_the_door", "name": "Listen at the Door", "text": "put your ear to a door and hear what moves behind it"},
+      {"id": "rake", "name": "Rake", "text": "rake a plain wooden lock open in one pass, and loudly"},
+      "quiet_pick", "deft_wrench", "second_wind", "feather_touch", "slip_through"
+    ]
+  },
+  "logistics": {
+    "freight": [
+      {"id": "manifest", "name": "Manifest", "text": "read what a package holds without opening it"},
+      {"id": "fragile", "name": "Fragile", "text": "mark a package fragile and nothing is stacked on it, so what is in it arrives unbroken"},
+      "sealed", "consolidate", "milk_run", "cross_dock", "just_in_time"
+    ]
+  },
+  "masonry": {
+    "stoneyard": [
+      {"id": "scribe_a_line", "name": "Scribe a Line", "text": "score a line across stone and blocks break only along it"},
+      {"id": "dress_stone", "name": "Dress Stone", "text": "chisel a rough block's face smooth where it stands"},
+      "slab_split", "seam_read", "mortar", "hollow_knock", "living_rock"
+    ]
+  },
+  "performance": {
+    "herald": [
+      {"id": "muster", "name": "Muster", "text": "a call that tells every ally in earshot which way you are"},
+      {"id": "sound_the_hour", "name": "Sound the Hour", "text": "a call at dawn or dusk wakes every sleeper in earshot and tells them the hour"},
+      "charge_call", "warning_note", "stand_fast", "shatter_note", "dawn_horn"
+    ],
+    "minstrel": [
+      {"id": "tune_up", "name": "Tune Up", "text": "tune your instrument before you play and a wrong note cannot break the song"},
+      {"id": "play_a_request", "name": "Play a Request", "text": "a townsperson names a song, and tips you when you play it"},
+      "lullaby", "work_song", "dirge", "medley", "anthem"
+    ],
+    "chorus": [
+      {"id": "count_in", "name": "Count In", "text": "count a song in and everyone who joins it starts on the same beat"},
+      {"id": "hum_along", "name": "Hum Along", "text": "an ally with no instrument can hum, and joins your song"},
+      "harmony", "duet", "call_and_response", "townsong", "grand_chorus"
+    ]
+  },
+  "pottery": {
+    "wheel": [
+      {"id": "wedge_the_clay", "name": "Wedge the Clay", "text": "knead clay on a board to drive the air out, and it never bursts in the kiln"},
+      {"id": "slip", "name": "Slip", "text": "join two unfired pots with slip into one shape"},
+      "one_pull", "kintsugi", "cool_pot", "sherd_reader", "terracotta_guard"
+    ]
+  },
+  "preserving": {
+    "larder": [
+      {"id": "hang_to_dry", "name": "Hang to Dry", "text": "hang herbs and peppers from a beam and they dry by themselves"},
+      {"id": "pot_in_fat", "name": "Pot in Fat", "text": "seal cooked meat under fat in a crock"},
+      "brine", "jerky", "waxed_rind", "cut_away", "siege_stores"
+    ]
+  },
+  "programming": {
+    "hacker": [
+      {"id": "comment", "name": "Comment", "text": "leave a note on a line and anyone who opens the program sees what it is for"},
+      {"id": "step_through", "name": "Step Through", "text": "run a program one line at a time, at a key press"},
+      "rubber_duck", "watchdog", "turtle_recall", "puppet_show", "remote_hands"
+    ]
+  },
+  "property": {
+    "lettings": [
+      {"id": "to_let", "name": "To Let", "text": "hang a sign on an empty house and newcomers come to see it"},
+      {"id": "inventory", "name": "Inventory", "text": "walk a house before you let it and the Ledger lists every furnishing in it"},
+      "show_round", "fix_it", "rent_holiday", "notice", "boarding_house"
+    ]
+  },
+  "resilience": {
+    "toughness": [
+      {"id": "set_your_feet", "name": "Set Your Feet", "text": "plant your feet before a blow and it does not move you"},
+      {"id": "cold_compress", "name": "Cold Compress", "text": "hold snow or a wet cloth to a bruise and its ache stops"},
+      "roll_with_it", "callus", "grit", "hard_head", "still_standing"
+    ]
+  },
+  "riding": {
+    "horsemanship": [
+      {"id": "whistle_up", "name": "Whistle Up", "text": "whistle and your mount comes to you"},
+      {"id": "ground_tie", "name": "Ground Tie", "text": "drop the reins and your mount stands where it is, with no post"},
+      "read_the_horse", "string", "gallop", "ride_down", "bond"
+    ]
+  },
+  "salvage": {
+    "scrapyard": [
+      {"id": "pull_nails", "name": "Pull Nails", "text": "draw the nails from old planks with a hammer's claw to use again"},
+      {"id": "strip_wire", "name": "Strip Wire", "text": "pull the copper wire out of a broken machine by hand"},
+      "pick_clean", "sort_the_scrap", "jury_rig", "parts_catalogue", "rebuilt"
+    ]
+  },
+  "sneaking": {
+    "shadows": [
+      {"id": "snuff", "name": "Snuff", "text": "pinch out a torch or candle as you pass, without a sound"},
+      {"id": "shadow_step", "name": "Shadow Step", "text": "the darkest way across a room shows on the floor while you sneak"},
+      "soft_feet", "distraction", "cling", "tail", "vanish"
+    ]
+  },
+  "socialite": {
+    "mastery": [
+      {"id": "wave", "name": "Wave", "text": "wave at someone and they wave back, and know your face next time"},
+      {"id": "introduce", "name": "Introduce", "text": "bring two people face to face and they know each other's names from then on"},
+      "catch",
+      {"id": "vouch", "name": "Vouch", "text": "stand beside a friend when they meet a stranger, and the stranger takes them as they take you"},
+      "make_peace",
+      {"id": "buy_a_round", "name": "Buy a Round", "text": "buy a round and everyone in the tavern hears one piece of your news"},
+      "ceasefire"
+    ]
+  },
+  "throwing": {
+    "rogue": [
+      {"id": "flick", "name": "Flick", "text": "flick a pebble to press a button or knock a small thing off a shelf from afar"},
+      {"id": "up_the_sleeve", "name": "Up the Sleeve", "text": "hide a knife in your hand so nobody sees it drawn"},
+      "throwing_edge", "stealth", "stealth_strike", "poisoner", "vanish"
+    ],
+    "javelin": [
+      {"id": "plant", "name": "Plant", "text": "stick a spear upright in the ground to mark a spot or tie a lead to"},
+      {"id": "walking_staff", "name": "Walking Staff", "text": "lean on your spear as you walk and steep ground does not slow you"},
+      "ricochet", "impale", "tether", "volley_throw", "thunderspear"
+    ],
+    "skirmisher": [
+      {"id": "skip_a_stone", "name": "Skip a Stone", "text": "skip a flat stone across water to hit something on the far side"},
+      {"id": "underhand", "name": "Underhand", "text": "toss an item gently so it lands on the block you look at and does not break"},
+      "hobble", "quick_catch", "dirty_fighting", "twin_throw", "storm_of_blades"
+    ]
+  },
+  "vampire": {
+    "thrall": [
+      {"id": "invitation", "name": "Invitation", "text": "knock and a townsperson asks you in; once asked, their door opens to you at night"},
+      {"id": "lull", "name": "Lull", "text": "hum to a frightened creature and it stops fleeing from you"},
+      "mesmerize", "enthrall", "blood_bond", "command", "master_of_the_house"
+    ],
+    "hemomancy": [
+      {"id": "taste", "name": "Taste", "text": "a drop of blood tells you what a creature last ate and where it has been"},
+      {"id": "clot", "name": "Clot", "text": "close your own bleeding wound at a touch"},
+      "blood_sense", "crimson_lash", "blood_ward", "hemorrhage", "sanguine_tide"
+    ],
+    "shade": [
+      {"id": "dark_eyes", "name": "Dark Eyes", "text": "your eyes pick out doorways and edges in the dark"},
+      {"id": "no_reflection", "name": "No Reflection", "text": "glass and still water show nothing of you, so whoever watches through a window misses you"},
+      "shadow_walk", "wall_crawl", "shroud", "fade", "lord_of_night"
+    ]
+  },
+  "wayfarer": {
+    "mastery": [
+      {"id": "milestone", "name": "Milestone", "text": "scratch a mark on a stone you pass, and it tells the next traveller how far the last town lies"},
+      {"id": "beaten_path", "name": "Beaten Path", "text": "cross a field or a wood and the way you took shows for those who follow you"},
+      "hit_the_ground_running",
+      {"id": "road_song", "name": "Road Song", "text": "sing as you travel and beasts of burden keep pace with you"},
+      "safe_passage",
+      {"id": "drop_the_pack", "name": "Drop the Pack", "text": "drop your pack to run, and it stays marked on your map until you come back for it"},
+      "fellow_travellers"
+    ]
+  },
+  "werewolf": {
+    "hunter": [
+      {"id": "nose_down", "name": "Nose Down", "text": "sniff the ground to tell what kind of creature passed, and how long ago"},
+      {"id": "howl", "name": "Howl", "text": "howl and every wolf in earshot answers, showing where they are"},
+      "scent_trail", "pounce", "hamstring", "run_them_down", "apex"
+    ],
+    "pack": [
+      {"id": "play_bow", "name": "Play Bow", "text": "bow to a wild wolf and it plays with you instead of attacking"},
+      {"id": "share_the_kill", "name": "Share the Kill", "text": "leave meat from your kill, and the wolves that eat it know you afterwards"},
+      "wolf_kin", "alphas_call", "moonsworn", "pack_tactics", "lord_of_the_hunt"
+    ],
+    "feral": [
+      {"id": "shake_dry", "name": "Shake Dry", "text": "shake off water, mud or snow in a moment"},
+      {"id": "paw_the_earth", "name": "Paw the Earth", "text": "in beast shape, dig earth with your paws"},
+      "claws", "shrug_off", "moonlit_mending", "silverscar", "undying_beast"
+    ]
+  },
+  "afterglow": {
+    "decay_chain": [
+      {"id": "count_the_ticks", "name": "Count the Ticks", "text": "hold still by a hot spot and the ticking tells you how strong it is"},
+      {"id": "trefoil", "name": "Trefoil", "text": "paint a trefoil on a wall and anyone who comes near it hears the ticking, counter or not"},
+      "hear_it_tick", "glow", "wash_it_off", "take_their_dose", "hot_touch"
+    ]
+  },
+  "antivenom": {
+    "dose": [
+      {"id": "tie_it_off", "name": "Tie It Off", "text": "tie cord above a bite and the poison waits until you untie it"},
+      {"id": "know_the_bite", "name": "Know the Bite", "text": "look at a bite and tell which creature gave it"},
+      "strong_stomach", "spit_it_out", "milking", "suck_it_out", "venomous"
+    ]
+  },
+  "arson": {
+    "firebug": [
+      {"id": "tinder_bundle", "name": "Tinder Bundle", "text": "carry a bundle of dry grass that takes a spark even in the rain"},
+      {"id": "candle_timer", "name": "Candle Timer", "text": "stand a candle in tinder and it sets the fire when it burns down, long after you have gone"},
+      "strike_anywhere", "fuse_trail", "backdraft", "not_me", "burn_it_down"
+    ]
+  },
+  "bartering": {
+    "gold_rush": [
+      {"id": "bite_the_coin", "name": "Bite the Coin", "text": "bite a gold piece to tell real gold from gilt"},
+      {"id": "trade_call", "name": "Trade Call", "text": "grunt the piglins' trade call and they hold their fire long enough to see your gold"},
+      "shiny", "bulk_deal", "hoglin_calm", "brute_respect", "gold_standard"
+    ]
+  },
+  "bomb_squad": {
+    "duck_and_cover": [
+      {"id": "sniff_powder", "name": "Sniff Powder", "text": "smell gunpowder a few blocks off, before you see it"},
+      {"id": "flag_it", "name": "Flag It", "text": "stick a red flag by a charge and allies see it through walls"},
+      "hit_the_deck", "hot_potato", "smother", "chain_break", "shaped_charge"
+    ]
+  },
+  "bravery": {
+    "nerve": [
+      {"id": "stand_your_ground", "name": "Stand Your Ground", "text": "a creature that roars or rears at you cannot make you step back"},
+      {"id": "stare_down", "name": "Stare Down", "text": "hold a beast's eye and it circles you instead of charging"},
+      "first_in", "step_in", "outnumbered", "lead_by_example", "don_t_look_away"
+    ]
+  },
+  "bribery": {
+    "palm_greaser": [
+      {"id": "size_up", "name": "Size Up", "text": "watch a mark's hands and learn what they want: coin, drink or a favour"},
+      {"id": "leave_a_tip", "name": "Leave a Tip", "text": "a coin left on the counter gets you the day's news with your order"},
+      "no_hard_feelings", "iou", "hush_money", "wave_through", "bought"
+    ]
+  },
+  "burglary": {
+    "cat_burglar": [
+      {"id": "case_the_joint", "name": "Case the Joint", "text": "watch a house for a while and learn when it stands empty"},
+      {"id": "shoes_off", "name": "Shoes Off", "text": "take your boots off indoors and the floorboards do not creak under you"},
+      "soft_landing", "make_yourself_at_home", "swap", "window_work", "ghost"
+    ]
+  },
+  "bushcraft": {
+    "wild_camp": [
+      {"id": "lean_to", "name": "Lean-To", "text": "prop branches against a tree for a shelter that counts as a roof"},
+      {"id": "fire_reflector", "name": "Fire Reflector", "text": "stack logs behind a campfire and all its warmth comes your way"},
+      "bear_bag", "trench_the_tent", "camp_kitchen", "leave_no_trace", "old_haunt"
+    ]
+  },
+  "caravaneering": {
+    "wagon_road": [
+      {"id": "hitch_on", "name": "Hitch On", "text": "tie a pack animal to a caravan's tail and it follows the caravan"},
+      {"id": "road_news", "name": "Road News", "text": "ask a caravan master what the road behind them was like"},
+      "load_check", "spare_wheel", "fair_share", "ambush_sense", "partner"
+    ]
+  },
+  "coaching": {
+    "sideline": [
+      {"id": "blow_the_whistle", "name": "Blow the Whistle", "text": "blow a whistle and allies turn to look where you look"},
+      {"id": "spar", "name": "Spar", "text": "spar with an ally using wooden weapons, and neither of you is hurt"},
+      "told_you_so", "hype", "scouting_report", "read_the_play", "championship_season"
+    ]
+  },
+  "corrosion": {
+    "solvent": [
+      {"id": "litmus", "name": "Litmus", "text": "dip paper in a fluid to see whether it is acid before you touch it"},
+      {"id": "neutralise", "name": "Neutralise", "text": "throw lime or ash on a pool of acid and it is safe to cross"},
+      "wash_off", "splash_back", "etch", "good_catch", "pitted"
+    ]
+  },
+  "criminal": {
+    "mastery": [
+      {"id": "hood_up", "name": "Hood Up", "text": "pull your hood up and no name shows over your head"},
+      {"id": "whistle_from_the_corner", "name": "Whistle from the Corner", "text": "an ally you post on a corner whistles when a guard comes near"},
+      "soft_latch",
+      {"id": "loose_board", "name": "Loose Board", "text": "hide an item under a loose floorboard that only you can find"},
+      "cut_and_run",
+      {"id": "alibi", "name": "Alibi", "text": "be seen in a tavern, and for the next hour witnesses elsewhere doubt it was you"},
+      "nobody_saw"
+    ]
+  },
+  "curating": {
+    "gallery": [
+      {"id": "label", "name": "Label", "text": "write a card for a display, and visitors read where the piece came from"},
+      {"id": "dust", "name": "Dust", "text": "wipe a display clean and its piece shows its true colours again"},
+      "pinned", "diorama", "loan", "provenance", "museum"
+    ]
+  },
+  "cursed": {
+    "jinx": [
+      {"id": "knock_on_wood", "name": "Knock on Wood", "text": "knock on wood after bad luck, and the same mishap cannot strike twice running"},
+      {"id": "salt_line", "name": "Salt Line", "text": "pour salt across a doorway and no cursed thing can be carried over it"},
+      "bad_luck_charm", "pass_it_on", "hexed_ground", "mirror_curse", "thirteen"
+    ]
+  },
+  "deep_breaths": {
+    "lungs": [
+      {"id": "test_the_air", "name": "Test the Air", "text": "hold a candle out ahead to see if the air there is bad"},
+      {"id": "cough_it_up", "name": "Cough It Up", "text": "cough hard and your throat is clear of dust at once"},
+      "wet_rag", "smoke_sight", "fan_it_out", "share_a_breath", "blow_it_back"
+    ]
+  },
+  "digging": {
+    "dig_site": [
+      {"id": "test_pit", "name": "Test Pit", "text": "dig one spadeful to see the layers beneath, without making a hole"},
+      {"id": "sift", "name": "Sift", "text": "shake a spadeful through a sieve and the small finds stay in it"},
+      "steady_brush", "clay_nose", "backfill", "mole", "sinkhole"
+    ]
+  },
+  "disguise": {
+    "method_actor": [
+      {"id": "mirror_check", "name": "Mirror Check", "text": "look in a mirror or still water to see how well your disguise sits"},
+      {"id": "walk_the_walk", "name": "Walk the Walk", "text": "move at the mob's own gait and its kind does not turn to look"},
+      "in_character", "siren_call", "turncoat", "costume_change", "identity_crisis"
+    ]
+  },
+  "dyeing": {
+    "dye_works": [
+      {"id": "swatch", "name": "Swatch", "text": "dab dye on a scrap to see the colour before you commit"},
+      {"id": "tie_dye", "name": "Tie-Dye", "text": "knot cloth before you dip it for a pattern nobody else has"},
+      "wash_out", "dip", "banner_mark", "camouflage", "colourfast"
+    ]
+  },
+  "eating": {
+    "gourmand": [
+      {"id": "savour", "name": "Savour", "text": "eat slowly and name every ingredient in a dish"},
+      {"id": "clean_plate", "name": "Clean Plate", "text": "wipe the bowl with bread and get the bowl back clean"},
+      "sniff", "leftovers", "spread", "eating_contest", "pie_face"
+    ]
+  },
+  "emberskin": {
+    "kindling": [
+      {"id": "blow_on_it", "name": "Blow on It", "text": "blow on embers and they come to flame, with no tinder"},
+      {"id": "singe", "name": "Singe", "text": "pass a hand through flame to burn off the webs, leeches or burrs stuck to you"},
+      "pat_it_out", "hot_hands", "flare", "trailblazer", "forged"
+    ]
+  },
+  "fencing": {
+    "black_market": [
+      {"id": "chalk_sign", "name": "Chalk Sign", "text": "a chalk sign on a wall tells you a fence works this town"},
+      {"id": "hand_sign", "name": "Hand Sign", "text": "flash the hand sign and a fence shows you the back shelf"},
+      "know_a_guy", "far_from_home", "no_questions", "back_room", "made"
+    ]
+  },
+  "firemaking": {
+    "hearth": [
+      {"id": "feather_stick", "name": "Feather Stick", "text": "shave a stick into curls that light from one spark"},
+      {"id": "read_the_smoke", "name": "Read the Smoke", "text": "the way a fire's smoke leans tells you tomorrow's weather"},
+      "bank_the_fire", "fire_walk", "firebreak", "ember_eyes", "tame_the_blaze"
+    ]
+  },
+  "forgery": {
+    "scrivener": [
+      {"id": "trace", "name": "Trace", "text": "trace a signature through thin paper"},
+      {"id": "blot", "name": "Blot", "text": "lift fresh ink off a page with bread, leaving it blank"},
+      "aged_ink", "copyist", "trade_writ", "pin_it_on_them", "masterwork"
+    ]
+  },
+  "gardening": {
+    "green_fingers": [
+      {"id": "weed_mat", "name": "Weed Mat", "text": "lay old sacking round a plant and no weeds come up beside it"},
+      {"id": "stake", "name": "Stake", "text": "tie a tall flower to a stick and neither wind nor feet can flatten it"},
+      "deadhead", "trellis", "cutting", "hedge_maze", "evergreen"
+    ]
+  },
+  "gift_giving": {
+    "generous": [
+      {"id": "wrap", "name": "Wrap", "text": "wrap an item in paper so its receiver cannot tell what it is until they open it"},
+      {"id": "gift_card", "name": "Gift Card", "text": "write a line that the receiver sees when they open your gift"},
+      "gift_horse", "care_package", "ribbon", "token", "keepsake"
+    ]
+  },
+  "gliding": {
+    "aerialist": [
+      {"id": "wind_sock", "name": "Wind Sock", "text": "toss a pinch of dust and see the updrafts near you"},
+      {"id": "flare_out", "name": "Flare Out", "text": "pull up just before the ground and you land on your feet at a walk"},
+      "barrel_roll", "strafe", "dive_bomb", "slipstream", "flying_v"
+    ]
+  },
+  "grave_robbing": {
+    "resurrection_man": [
+      {"id": "read_the_stone", "name": "Read the Stone", "text": "a headstone tells you how rich its grave was dug"},
+      {"id": "sound_the_lid", "name": "Sound the Lid", "text": "tap a coffin and hear whether it is empty"},
+      "quiet_spade", "witching_hour", "fill_it_in", "restless_help", "let_them_lie"
+    ]
+  },
+  "grounding": {
+    "current": [
+      {"id": "wet_finger", "name": "Wet Finger", "text": "touch a wire with a wet finger and you know if it is live, unhurt"},
+      {"id": "earth_stake", "name": "Earth Stake", "text": "drive a copper rod into the ground and shocks near it go to earth"},
+      "rubber_soles", "jump_start", "arc", "lightning_rod", "overload"
+    ]
+  },
+  "highway_robbery": {
+    "road_agent": [
+      {"id": "mask_up", "name": "Mask Up", "text": "tie a cloth over your face and what you do on the road is not laid to your name"},
+      {"id": "stand_and_deliver", "name": "Stand and Deliver", "text": "step into the road and call, and a lone traveller stops to hear you"},
+      "lie_in_wait", "spook_the_horses", "toll_collector", "over_the_hedge", "legend_of_the_road"
+    ]
+  },
+  "hosting": {
+    "host": [
+      {"id": "lay_the_table", "name": "Lay the Table", "text": "set places and your guests sit where you put them"},
+      {"id": "light_in_the_window", "name": "Light in the Window", "text": "a candle in your window tells townsfolk you are home to callers"},
+      "welcome_mat", "doorbell", "dinner_party", "next_day_stew", "regulars"
+    ]
+  },
+  "intimidation": {
+    "heavy": [
+      {"id": "loom", "name": "Loom", "text": "stand over a seated townsperson and they stop talking to anyone else"},
+      {"id": "break_something", "name": "Break Something", "text": "smash a pot in front of a mark and they listen"},
+      "knuckle_crack", "good_cop", "warning_shot", "leave_town", "bogeyman"
+    ]
+  },
+  "last_legs": {
+    "hard_to_kill": [
+      {"id": "lean_on", "name": "Lean On", "text": "lean on a wall or an ally to stand when your legs are hurt"},
+      {"id": "crawl", "name": "Crawl", "text": "downed, drag yourself along the ground"},
+      "grit_teeth", "bad_omen", "bite_the_bullet", "death_grip", "not_today"
+    ]
+  },
+  "looting": {
+    "scavenger": [
+      {"id": "turn_out_pockets", "name": "Turn Out Pockets", "text": "a body shows what it carries before you search it"},
+      {"id": "boot_check", "name": "Boot Check", "text": "look in a body's boots for what a search would miss"},
+      "quick_hands", "keys_and_notes", "ammo_belt", "share_the_spoils", "vulture"
+    ]
+  },
+  "lying": {
+    "silver_tongue": [
+      {"id": "straight_face", "name": "Straight Face", "text": "a lie told to someone who likes you leaves no doubt behind"},
+      {"id": "change_the_subject", "name": "Change the Subject", "text": "asked where you were, you talk about the weather and the guard forgets the question"},
+      "wasn_t_me", "tall_tale", "lost_my_way", "seeds_of_doubt", "word_of_honour"
+    ]
+  },
+  "middle_management": {
+    "synergy": [
+      {"id": "open_door", "name": "Open Door", "text": "a worker with a complaint comes to you before they quit"},
+      {"id": "memo", "name": "Memo", "text": "pin a note to a station and its worker follows it while you are away"},
+      "pep_rally", "team_building", "casual_friday", "restructuring", "hostile_takeover"
+    ]
+  },
+  "musicianship": {
+    "repertoire": [
+      {"id": "hum_a_few_bars", "name": "Hum a Few Bars", "text": "hum a tune you heard and write it down later"},
+      {"id": "busk", "name": "Busk", "text": "set a hat down while you play and passers-by drop coins in it"},
+      "campfire_song", "serenade", "encore", "perfect_pitch", "town_song"
+    ]
+  },
+  "navigation": {
+    "pilot": [
+      {"id": "thumb_a_bearing", "name": "Thumb a Bearing", "text": "hold a thumb up to a far landmark and the card keeps its bearing while you walk"},
+      {"id": "follow_the_water", "name": "Follow the Water", "text": "the card shows which way the stream beside you runs, and so which way lies downhill"},
+      "star_bearing", "waymark", "back_bearing", "homeward", "lead_the_way"
+    ]
+  },
+  "observation": {
+    "keen_eye": [
+      {"id": "second_glance", "name": "Second Glance", "text": "look twice at a thing and the panel says what is odd about it"},
+      {"id": "count_heads", "name": "Count Heads", "text": "look over a crowd and the panel says how many"},
+      "field_notes", "tells", "weak_spot", "appraiser", "long_look"
+    ]
+  },
+  "photography": {
+    "paparazzi": [
+      {"id": "frame_up", "name": "Frame Up", "text": "a grid shows in the lens to square your shot"},
+      {"id": "self_portrait", "name": "Self Portrait", "text": "turn the camera on yourself"},
+      "candid", "long_lens", "spirit_photography", "postcard", "photo_finish"
+    ]
+  },
+  "pickpocketing": {
+    "sticky_fingers": [
+      {"id": "window_shop", "name": "Window Shop", "text": "see the shape of what a mark carries in a pocket before you lift"},
+      {"id": "cutpurse", "name": "Cutpurse", "text": "cut a purse's strings with a knife so it falls, to be picked up later"},
+      "bump", "clean_hands", "pocket_a_mob", "innocent_face", "reverse_pickpocket"
+    ]
+  },
+  "plundering": {
+    "raider": [
+      {"id": "all_clear", "name": "All Clear", "text": "light a fire when a camp is clear and groupmates see where to come"},
+      {"id": "kick_in", "name": "Kick In", "text": "kick a camp's gate or door open instead of breaking it"},
+      "grab_and_go", "load_up", "divide_the_spoils", "trophy", "dread_name"
+    ]
+  },
+  "precision": {
+    "measure_twice": [
+      {"id": "water_level", "name": "Water Level", "text": "set a bottle of water on a block to see whether a row runs flat"},
+      {"id": "plumb_bob", "name": "Plumb Bob", "text": "hang a weight on a string to mark the block straight below"},
+      "rule_of_thumb", "exact_change", "measure_twice", "dead_reckoning", "hairline"
+    ]
+  },
+  "reading": {
+    "bookworm": [
+      {"id": "flick_through", "name": "Flick Through", "text": "flick through a book and learn what it is about without reading it"},
+      {"id": "read_upside_down", "name": "Read Upside Down", "text": "read a book or paper that someone else is holding, from across the table"},
+      "bookmark", "read_aloud", "photographic_memory", "squint", "fine_hand"
+    ]
+  },
+  "recovery": {
+    "mending": [
+      {"id": "splint", "name": "Splint", "text": "bind a stick to a hurt limb and you can use it while it mends"},
+      {"id": "sleep_it_off", "name": "Sleep It Off", "text": "lie down hurt and you wake when a wound has closed"},
+      "put_your_feet_up", "scab_over", "walk_it_off", "warm_blood", "back_for_more"
+    ]
+  },
+  "rotproof": {
+    "decay": [
+      {"id": "salt_the_wound", "name": "Salt the Wound", "text": "rub salt in and withering cannot spread to another limb"},
+      {"id": "bind_it", "name": "Bind It", "text": "bind a withered limb in cloth and it keeps its use"},
+      "bleed_it_out", "sour_blood", "grave_dirt", "pass_it_on", "already_dead"
+    ]
+  },
+  "rummaging": {
+    "magpie": [
+      {"id": "shake_it", "name": "Shake It", "text": "shake a container to hear what is in it"},
+      {"id": "leave_it_tidy", "name": "Leave It Tidy", "text": "put things back as they were and nobody knows you looked"},
+      "nose_for_it", "grab_bag", "junk_sense", "pawn", "jackpot"
+    ]
+  },
+  "scholar": {
+    "mastery": [
+      {"id": "margin_notes", "name": "Margin Notes", "text": "write down what you see through the spyglass and it is kept in the Ledger"},
+      {"id": "cite", "name": "Cite", "text": "show a book to a townsperson and they believe what it says"},
+      "known_quantity",
+      {"id": "compare", "name": "Compare", "text": "hold two things and see how they differ"},
+      "weak_point",
+      {"id": "footnote", "name": "Footnote", "text": "leave a note on a place that only readers of your Ledger see"},
+      "word_of_warning"
+    ]
+  },
+  "self_awareness": {
+    "inner_ear": [
+      {"id": "take_your_pulse", "name": "Take Your Pulse", "text": "two fingers on your wrist tell you how near you are to exhaustion"},
+      {"id": "check_yourself", "name": "Check Yourself", "text": "look in still water or a mirror to see your own wounds limb by limb"},
+      "gut_feeling", "pins_and_needles", "steady_breathing", "body_clock", "last_reserves"
+    ]
+  },
+  "smuggling": {
+    "runner": [
+      {"id": "false_bottom", "name": "False Bottom", "text": "fit a second floor in a barrel or crate that holds one stack unseen"},
+      {"id": "lantern_code", "name": "Lantern Code", "text": "flash a lantern to tell a waiting partner it is safe"},
+      "nothing_to_see", "rum_run", "mule", "dead_drop", "smuggler_s_cove"
+    ]
+  },
+  "spellshock": {
+    "static": [
+      {"id": "hackles", "name": "Hackles", "text": "your skin prickles when a spell is being cast at you from out of sight"},
+      {"id": "ground_out", "name": "Ground Out", "text": "touch the ground and a spell's lingering effect on you drains into it"},
+      "hold_the_thought", "read_it", "drink_it_in", "return_to_sender", "dead_air"
+    ]
+  },
+  "spelunking": {
+    "caver": [
+      {"id": "drop_a_stone", "name": "Drop a Stone", "text": "drop a pebble down a hole and hear how deep it is"},
+      {"id": "guide_string", "name": "Guide String", "text": "tie a string at the entrance and follow it back out"},
+      "glow_smear", "cave_ears", "stalactite_drop", "cave_in", "deep_dweller"
+    ]
+  },
+  "sprinting": {
+    "stride": [
+      {"id": "warm_up", "name": "Warm Up", "text": "stretch before a run and your first sprint does not wind you"},
+      {"id": "off_the_blocks", "name": "Off the Blocks", "text": "go from a crouch straight to a full sprint"},
+      "corner", "barge", "kick_up_dust", "slide", "relay"
+    ]
+  },
+  "survivor": {
+    "mastery": [
+      {"id": "make_do", "name": "Make Do", "text": "use a stick, a bone or a stone in place of a missing tool, once"},
+      {"id": "sleep_rough", "name": "Sleep Rough", "text": "sleep on bare ground with no bed, and wake at dawn"},
+      "camp_cure",
+      {"id": "signal_fire", "name": "Signal Fire", "text": "green wood on a fire sends up smoke your allies can see from afar"},
+      "too_stubborn",
+      {"id": "last_match", "name": "Last Match", "text": "your last piece of tinder always lights"},
+      "left_for_dead"
+    ]
+  },
+  "swimming": {
+    "strokes": [
+      {"id": "tread_water", "name": "Tread Water", "text": "stay at the surface without sinking or tiring"},
+      {"id": "duck_dive", "name": "Duck Dive", "text": "dive straight down from the surface"},
+      "breaststroke", "undertow", "water_fight", "lungful", "gills"
+    ]
+  },
+  "teaching": {
+    "mentor": [
+      {"id": "show_me", "name": "Show Me", "text": "watch a friend work and see what they did wrong"},
+      {"id": "chalkboard", "name": "Chalkboard", "text": "write a lesson on a board and whoever reads it learns it"},
+      "patience", "pop_quiz", "hands_on", "field_trip", "legacy"
+    ]
+  },
+  "trapfinding": {
+    "delver": [
+      {"id": "flour_dust", "name": "Flour Dust", "text": "blow flour across a room and every tripwire shows"},
+      {"id": "wedge", "name": "Wedge", "text": "jam a spike under a pressure plate so it cannot sink"},
+      "ten_foot_pole", "stepping_stones", "light_fingers", "cut_loose", "dungeon_sense"
+    ]
+  },
+  "under_pressure": {
+    "depth": [
+      {"id": "slow_rise", "name": "Slow Rise", "text": "rise holding a line and the bends do not take you"},
+      {"id": "hand_signs", "name": "Hand Signs", "text": "sign to allies underwater and they see what you mean"},
+      "equalise", "trench_legs", "pass_the_air", "tremor", "pop_the_cork"
+    ]
+  },
+  "waste_management": {
+    "sanitation": [
+      {"id": "sort_the_bins", "name": "Sort the Bins", "text": "split a pile of garbage into what burns, what rots and what is metal"},
+      {"id": "compost", "name": "Compost", "text": "bury scraps and they turn to soil"},
+      "litter_pick", "garbage_day", "stink_bomb", "hold_your_nose", "landlord"
+    ]
+  },
+  "watchkeeping": {
+    "lookout": [
+      {"id": "sound_off", "name": "Sound Off", "text": "call the hour from your post and townsfolk sleep easier"},
+      {"id": "shade_the_lantern", "name": "Shade the Lantern", "text": "cover your lantern on watch and your eyes read the dark"},
+      "night_shift", "alarm_line", "wake_the_town", "tracks_at_dawn", "never_surprised"
+    ]
+  },
+  "allergies": {
+    "achoo": [
+      {"id": "hold_it_in", "name": "Hold It In", "text": "pinch your nose and hold a sneeze until you choose"},
+      {"id": "bless_you", "name": "Bless You", "text": "sneeze near a townsperson and they bless you, and hand you a handkerchief"},
+      "clear_the_air", "pollen_cloud", "snot_rocket", "honey_cure", "sneeze_of_doom"
+    ]
+  },
+  "bird_feeding": {
+    "bird_brain": [
+      {"id": "scatter_seed", "name": "Scatter Seed", "text": "throw seed and the birds land where it falls"},
+      {"id": "perch", "name": "Perch", "text": "hold out an arm and a fed bird lands on it"},
+      "birdsong", "molt", "scout_bird", "trinket", "murmuration"
+    ]
+  },
+  "carousing": {
+    "tavern": [
+      {"id": "run_a_tab", "name": "Run a Tab", "text": "drink now and pay at the end of the night"},
+      {"id": "bar_song", "name": "Bar Song", "text": "start a song and the tavern joins in"},
+      "toast", "on_the_house", "belch", "drinking_contest", "last_one_standing"
+    ]
+  },
+  "clumsiness": {
+    "butterfingers": [
+      {"id": "oops", "name": "Oops", "text": "drop what you hold and it lands on the nearest foe's foot"},
+      {"id": "catch_yourself", "name": "Catch Yourself", "text": "grab the nearest thing as you stumble and stay on your feet"},
+      "trip", "fumble", "stop_drop_and_roll", "chain_of_events", "disaster_magnet"
+    ]
+  },
+  "collector": {
+    "mastery": [
+      {"id": "tick_it_off", "name": "Tick It Off", "text": "the first of any thing you pick up is ticked in your Ledger"},
+      {"id": "swap_doubles", "name": "Swap Doubles", "text": "offer a spare to another collector for one you lack"},
+      "eye_for_it",
+      {"id": "shelf_space", "name": "Shelf Space", "text": "set an item on any flat block as a display"},
+      "clear_the_shelves",
+      {"id": "missing_piece", "name": "Missing Piece", "text": "the Ledger shows which piece of a set you still lack, and where its kind is found"},
+      "handle_with_care"
+    ]
+  },
+  "doing_time": {
+    "old_lag": [
+      {"id": "tally_marks", "name": "Tally Marks", "text": "scratch the days on a cell wall and you know when you will be out"},
+      {"id": "tin_cup", "name": "Tin Cup", "text": "rattle a cup on the bars and the jailer comes"},
+      "commissary", "cellmate", "yard_rules", "file_in_a_cake", "connections"
+    ]
+  },
+  "falling": {
+    "pratfall": [
+      {"id": "tuck", "name": "Tuck", "text": "curl up as you fall and only your legs are hurt"},
+      {"id": "look_out_below", "name": "Look Out Below", "text": "yell on the way down and allies below step aside"},
+      "soft_target", "spring_heels", "cannonball", "walk_it_off", "comet"
+    ]
+  },
+  "fasting": {
+    "ascetic": [
+      {"id": "tighten_the_belt", "name": "Tighten the Belt", "text": "pull your belt in a notch and your stomach stops growling"},
+      {"id": "water_fast", "name": "Water Fast", "text": "water alone quiets the pangs of a fast"},
+      "grumbling", "break_fast", "light_on_your_feet", "hollow", "vision_quest"
+    ]
+  },
+  "freeloading": {
+    "mooch": [
+      {"id": "hover", "name": "Hover", "text": "stand by a cook and they offer you a taste"},
+      {"id": "borrow_a_cup", "name": "Borrow a Cup", "text": "knock on a door and ask for a cup of flour, sugar or milk"},
+      "seconds", "doggy_bag", "dine_and_dash", "sob_story", "guilt_trip"
+    ]
+  },
+  "getting_ambushed": {
+    "paranoid": [
+      {"id": "over_the_shoulder", "name": "Over the Shoulder", "text": "glance behind you without turning"},
+      {"id": "one_eye_open", "name": "One Eye Open", "text": "wake at the first footstep near your bed"},
+      "check_corners", "back_to_the_wall", "counter_ambush", "jumpy", "i_knew_it"
+    ]
+  },
+  "getting_lost": {
+    "wanderer": [
+      {"id": "retrace", "name": "Retrace", "text": "your own footprints show for a few minutes"},
+      {"id": "climb_for_a_look", "name": "Climb for a Look", "text": "from a treetop, the nearest smoke or light shows"},
+      "bushwhack", "asking_for_directions", "lucky_find", "feral", "trail_gone_cold"
+    ]
+  },
+  "gossip": {
+    "grapevine": [
+      {"id": "did_you_hear", "name": "Did You Hear", "text": "pass one rumour on and get one back"},
+      {"id": "over_the_fence", "name": "Over the Fence", "text": "neighbours talk to you while they work"},
+      "eavesdrop", "name_drop", "tall_tales", "snitch", "spin_doctor"
+    ]
+  },
+  "hats": {
+    "milliner": [
+      {"id": "feather_in_your_cap", "name": "Feather in Your Cap", "text": "stick a feather in your hat and your group picks you out in a crowd"},
+      {"id": "hat_trick", "name": "Hat Trick", "text": "catch a thrown item in your hat"},
+      "doff", "thinking_cap", "boomerang_brim", "hats_off", "mad_hatter"
+    ]
+  },
+  "hitchhiking": {
+    "free_rider": [
+      {"id": "thumb", "name": "Thumb", "text": "hold out a thumb and a passing cart or boat slows for you"},
+      {"id": "good_company", "name": "Good Company", "text": "tell the driver a story and they take you one town further"},
+      "backseat", "nap_in_transit", "lookout", "are_we_there_yet", "roof_rider"
+    ]
+  },
+  "hoarding": {
+    "dragon": [
+      {"id": "sit_on_it", "name": "Sit on It", "text": "sit on your hoard and you know how many of each thing it holds"},
+      {"id": "squirrel_away", "name": "Squirrel Away", "text": "bury a small cache that only you can dig up"},
+      "just_in_case", "bulk_lot", "guard_dog", "jealous", "hoard_glare"
+    ]
+  },
+  "hugging": {
+    "embrace": [
+      {"id": "group_hug", "name": "Group Hug", "text": "hug two friends at once"},
+      {"id": "open_arms", "name": "Open Arms", "text": "hold your arms out and a friend can run into the hug"},
+      "bear_hug", "long_embrace", "pep_talk", "shoulder_to_cry_on", "don_t_let_go"
+    ]
+  },
+  "improvised_armour": {
+    "scrap_clad": [
+      {"id": "pot_lid", "name": "Pot Lid", "text": "hold a pot lid up as a buckler"},
+      {"id": "straw_stuffing", "name": "Straw Stuffing", "text": "stuff straw in your clothes against the cold"},
+      "clang", "just_a_barrel", "full_bucket", "spare_parts", "dented"
+    ]
+  },
+  "improvised_weapons": {
+    "bar_brawl": [
+      {"id": "chair_leg", "name": "Chair Leg", "text": "break a chair for a club"},
+      {"id": "fling_a_drink", "name": "Fling a Drink", "text": "throw your drink in a foe's face"},
+      "broken_bottle", "pan_block", "table_flip", "haymaker", "tavern_legend"
+    ]
+  },
+  "insomnia": {
+    "graveyard_shift": [
+      {"id": "night_owl", "name": "Night Owl", "text": "owls and bats do not startle from you at night"},
+      {"id": "midnight_snack", "name": "Midnight Snack", "text": "raid a larder at night without waking the house"},
+      "coffee_run", "phantom_bait", "zombie_walk", "witching_hour", "up_all_night"
+    ]
+  },
+  "jumping": {
+    "air_time": [
+      {"id": "tuck_jump", "name": "Tuck Jump", "text": "pull your knees up and clear a fence without touching it"},
+      {"id": "puddle_jump", "name": "Puddle Jump", "text": "jump into a puddle and splash whoever is near"},
+      "hop_to_it", "ledge_vault", "bounce", "wall_kick", "pounce"
+    ]
+  },
+  "licking": {
+    "connoisseur": [
+      {"id": "salt_lick", "name": "Salt Lick", "text": "lick a rock and tell whether it holds salt"},
+      {"id": "lick_and_stick", "name": "Lick and Stick", "text": "lick a paper and it sticks to any wall"},
+      "frozen_pole", "toad_lick", "lick_your_wounds", "acquired_taste", "tastes_like_victory"
+    ]
+  },
+  "napping": {
+    "lie_in": [
+      {"id": "forty_winks", "name": "Forty Winks", "text": "doze sitting up against a wall"},
+      {"id": "hammock", "name": "Hammock", "text": "sling a hammock between two trees to sleep in"},
+      "catnap", "sleep_talk", "well_rested", "early_bird", "dream_walk"
+    ]
+  },
+  "percussive_maintenance": {
+    "wrench_monkey": [
+      {"id": "kick_the_tyres", "name": "Kick the Tyres", "text": "kick a machine to hear whether it is loaded or empty"},
+      {"id": "dislodge", "name": "Dislodge", "text": "thump a jammed chute or funnel and it runs free"},
+      "rattle_test", "jiggle_the_handle", "sympathetic_tap", "spite_fix", "hammer_time"
+    ]
+  },
+  "pest_control": {
+    "exterminator": [
+      {"id": "bait", "name": "Bait", "text": "set cheese down and vermin come to it"},
+      {"id": "find_the_hole", "name": "Find the Hole", "text": "follow the droppings to a nest's way in"},
+      "swatter", "smoke_out", "fumigate", "squeaky_clean", "pied_piper"
+    ]
+  },
+  "petting": {
+    "animal_friend": [
+      {"id": "offer_a_hand", "name": "Offer a Hand", "text": "let an animal sniff your hand and it will not shy from you"},
+      {"id": "belly_rub", "name": "Belly Rub", "text": "a tamed animal rolls over and stays put"},
+      "scritches", "trick", "pack_leader", "emotional_support", "beast_talk"
+    ]
+  },
+  "pyrotechnics": {
+    "showman": [
+      {"id": "sparkler", "name": "Sparkler", "text": "a hand sparkler lights your way and writes in the air"},
+      {"id": "smoke_pot", "name": "Smoke Pot", "text": "a pot of coloured smoke marks a spot by day"},
+      "crowd_pleaser", "scatter", "fuse_timing", "homing_rocket", "finale"
+    ]
+  },
+  "running_away": {
+    "coward": [
+      {"id": "duck_in", "name": "Duck In", "text": "duck into a barrel, a haystack or tall grass"},
+      {"id": "slam_the_door", "name": "Slam the Door", "text": "shut a door behind you at a run"},
+      "distraction", "play_dead", "scream", "not_the_fastest", "live_to_run_again"
+    ]
+  },
+  "rustling": {
+    "drover": [
+      {"id": "sugar_lump", "name": "Sugar Lump", "text": "a treat in your palm leads an animal with no rope"},
+      {"id": "rebrand", "name": "Rebrand", "text": "change an animal's brand to yours"},
+      "quiet_gate", "hush", "hide_in_the_herd", "horse_thief", "long_rope"
+    ]
+  },
+  "seed_spitting": {
+    "pit_stop": [
+      {"id": "ptooey", "name": "Ptooey", "text": "spit a seed to press a button or knock a small thing down"},
+      {"id": "spit_and_sow", "name": "Spit and Sow", "text": "spit a seed onto tilled soil and it plants"},
+      "trick_shot", "peashooter", "seed_bomb", "sticky_pit", "seedstorm"
+    ]
+  },
+  "shivering": {
+    "hardy": [
+      {"id": "stamp_your_feet", "name": "Stamp Your Feet", "text": "stamp your feet to warm your legs"},
+      {"id": "huddle", "name": "Huddle", "text": "stand close to an ally and you both warm"},
+      "snow_angel", "pity", "frosted_breath", "brain_freeze", "frostbite"
+    ]
+  },
+  "skating": {
+    "rink": [
+      {"id": "snowplough", "name": "Snowplough", "text": "turn your feet in and stop on ice"},
+      {"id": "tow", "name": "Tow", "text": "an ally who holds your hand skates along with you"},
+      "slapshot", "sled", "packed_snow", "blade_kick", "figure_eight"
+    ]
+  },
+  "snowball_fights": {
+    "snowball_general": [
+      {"id": "stockpile", "name": "Stockpile", "text": "pile snowballs beside you to grab without stooping"},
+      {"id": "snow_fort", "name": "Snow Fort", "text": "pack a wall of snow that stops snowballs"},
+      "ice_core", "down_the_collar", "snowman_decoy", "avalanche", "truce"
+    ]
+  },
+  "standing_still": {
+    "patience": [
+      {"id": "statue", "name": "Statue", "text": "stand still and birds land on you"},
+      {"id": "people_watch", "name": "People Watch", "text": "stand still in a town and see where each townsperson is going"},
+      "steady", "moss", "waiting_game", "coiled", "immovable_object"
+    ]
+  },
+  "stargazing": {
+    "night_sky": [
+      {"id": "name_a_star", "name": "Name a Star", "text": "name a star and find it again on any clear night"},
+      {"id": "constellation", "name": "Constellation", "text": "join stars in a line and your friends see it too"},
+      "north_star", "make_a_wish", "meteor_watch", "lunar_calendar", "star_crossed"
+    ]
+  },
+  "storm_chasing": {
+    "stormrider": [
+      {"id": "smell_rain", "name": "Smell Rain", "text": "you know rain is coming before the clouds do"},
+      {"id": "count_the_seconds", "name": "Count the Seconds", "text": "count from flash to thunder and know how far the strike was"},
+      "rain_dance", "charged_up", "static", "eye_of_the_storm", "thunderclap"
+    ]
+  },
+  "tax_evasion": {
+    "dodger": [
+      {"id": "not_in", "name": "Not In", "text": "when the collector knocks, stay still and they go away until tomorrow"},
+      {"id": "receipt", "name": "Receipt", "text": "ask for a receipt and nobody can charge you the same toll twice"},
+      "small_change", "cash_only", "charitable_foundation", "cooked_books", "bankruptcy"
+    ]
+  },
+  "tidying": {
+    "neat_freak": [
+      {"id": "sweep", "name": "Sweep", "text": "a broom gathers dropped items into one pile"},
+      {"id": "straighten", "name": "Straighten", "text": "nudge a crooked frame, painting or sign square"},
+      "dust_off", "stocktake", "matching_set", "found_it", "assigned_seating"
+    ]
+  },
+  "undertaking": {
+    "mortician": [
+      {"id": "lay_out", "name": "Lay Out", "text": "close a fallen friend's eyes and their things stay with the body until they return"},
+      {"id": "flowers", "name": "Flowers", "text": "lay flowers on a grave and nothing rises from it"},
+      "headstone", "grave_robber", "ghost_whisper", "wake", "rest_in_peace"
+    ]
+  },
+  "vandalism": {
+    "hooligan": [
+      {"id": "kick_over", "name": "Kick Over", "text": "kick over a flower pot, a sign or a lantern"},
+      {"id": "egg_the_door", "name": "Egg the Door", "text": "an egg thrown at a door leaves a mark its owner must clean"},
+      "brick_through_the_window", "tip_over", "tag", "demolition_derby", "bull_in_a_china_shop"
+    ]
+  },
+  "overachiever": {
+    "extra_credit": [
+      {"id": "gold_star", "name": "Gold Star", "text": "stick a star on a thing you made with a skill at 99"},
+      {"id": "hand_up", "name": "Hand Up", "text": "raise a hand and whoever is teaching nearby turns to you first"},
+      "humblebrag", "study_group", "muscle_memory", "no_days_off", "encore"
+    ]
+  },
+  "social": {
+    "company": [
+      {"id": "head_count", "name": "Head Count", "text": "glance at your party and see who is missing"},
+      {"id": "rendezvous", "name": "Rendezvous", "text": "name a meeting place and it shows on every party member's map"},
+      "warm_welcome", "watch_your_back", "pass_it_over", "tag_team", "never_alone"
+    ]
   }
 }

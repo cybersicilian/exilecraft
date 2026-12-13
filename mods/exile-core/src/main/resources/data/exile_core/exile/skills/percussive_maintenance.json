@@ -47,10 +47,26 @@
       "name": "Wrench Monkey",
       "nodes": [
         {
+          "id": "kick_the_tyres",
+          "name": "Kick the Tyres",
+          "text": "kick a machine to hear whether it is loaded or empty",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and hit a machine."
+        },
+        {
+          "id": "dislodge",
+          "name": "Dislodge",
+          "text": "thump a jammed chute or funnel and it runs free",
+          "level": 10,
+          "needs": "",
+          "how": "Hit a jammed chute, funnel or hopper."
+        },
+        {
           "id": "rattle_test",
           "name": "Rattle Test",
           "text": "hit a machine to hear how near Create's speed limit it runs",
-          "level": 5,
+          "level": 15,
           "needs": "an empty hand or a blunt weapon",
           "how": "Hit a working machine to hear how near its speed limit it runs."
         },

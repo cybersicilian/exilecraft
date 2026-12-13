@@ -47,10 +47,26 @@
       "name": "Sticky Fingers",
       "nodes": [
         {
+          "id": "window_shop",
+          "name": "Window Shop",
+          "text": "see the shape of what a mark carries in a pocket before you lift",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a mark from behind."
+        },
+        {
+          "id": "cutpurse",
+          "name": "Cutpurse",
+          "text": "cut a purse's strings with a knife so it falls, to be picked up later",
+          "level": 10,
+          "needs": "a knife",
+          "how": "Use a knife on a mark from behind."
+        },
+        {
           "id": "bump",
           "name": "Bump",
           "text": "bump into a mark and lift while you apologise",
-          "level": 5,
+          "level": 15,
           "needs": "an empty hand",
           "how": "Crouch and right-click a townsperson with an empty hand, from any side, for a quick lift."
         },
