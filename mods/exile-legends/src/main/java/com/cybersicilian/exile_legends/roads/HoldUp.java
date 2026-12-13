@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,7 +39,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * carries (an economy caravan's load is lost to the database too, {@link Caravans#lost}). The robbery trains Highway
  * Robbery (a level per four pieces, at most 8), costs the robber both towns' regard as a theft, and is reported as
  * {@link CrimeKind#THEFT} against the town it set out from, seen by whoever sees the robber. An envoy with a gift
- * (#3456) is held up the same way and gives up the whole casket ({@link #casket}).
+ * (#3456) is held up the same way and gives up the whole casket ({@link #casket}). The skill's bonus hands over more
+ * than half; Masked (70), Gentleman Thief (99), Legend of the Road and Over the Hedge are read at the hand-over, and
+ * the rest of the Road Agent's trade is {@link RoadAgent}.
  *
  * <p>Cost: nothing while nobody holds anyone up; a look every half second at each hold-up in progress. A traveler is
  * never a player's, so co-op play is untouched.
@@ -79,10 +82,12 @@ final class HoldUp {
      * then neither talks nor trades); false leaves the use to trading.
      */
     static boolean draw(ServerLevel level, TravelerEntity e, Player player) {
-        if (!(player instanceof ServerPlayer p) || !NicheActs.real(p) || !armed(p)) return false;
+        if (!(player instanceof ServerPlayer p) || !NicheActs.real(p)) return false;
         if (e.role() != Traveler.Role.PEDDLER && e.role() != Traveler.Role.ENVOY) return false;
         Optional<Traveler> t = RoadsManager.find(level.getServer(), e);
         if (t.isEmpty()) return false;
+        if (RoadAgent.sizeUp(level, e, t.get(), p)) return true;   // Size Them Up: a look, not a hold-up
+        if (!armed(p)) return false;
         boolean envoy = t.get().role == Traveler.Role.ENVOY;
         if (envoy ? !RealmEnvoys.laden(t.get()) : t.get().cargoUnits() <= 0) return false;
         Hold held = HOLDS.get(e.getUUID());
@@ -122,15 +127,21 @@ final class HoldUp {
         int gang = level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(GANG),
                 o -> NicheActs.real(o) && armed(o)).size();
         int escort = RoadsManager.followers(t.id) + t.escorts().size();
-        if (escort > 2 * Math.max(1, gang)) {
+        // Legend of the Road: masked, the name alone is enough; no peddler refuses it.
+        boolean masked = RoadAgent.masked(p);
+        boolean legend = masked && ExileSkills.has(p, RoadAgent.LEGEND_OF_THE_ROAD);
+        if (!legend && escort > 2 * Math.max(1, gang)) {
             Cue.say(walker, Component.translatable("message.exile_legends.peddler.held_up.refused"));
             return 0;
         }
         if (t.role == Traveler.Role.ENVOY) return casket(level, walker, t, p);
+        int skill = RoadAgent.level(p);
+        // Gentleman Thief (99): a hold-up sheds no blood, so the best crate is given up whole.
+        String best = skill >= RoadAgent.GENTLEMAN_THIEF ? best(t) : null;
         int pieces = 0;
         long worth = 0;
         for (Map.Entry<String, Integer> c : List.copyOf(t.cargo.entrySet())) {
-            int took = t.take(c.getKey(), (c.getValue() + 1) / 2);
+            int took = t.take(c.getKey(), c.getKey().equals(best) ? c.getValue() : RoadAgent.share(p, c.getValue()));
             if (took <= 0) continue;
             pieces += took;
             Optional<Commodity> good = DailyTick.goods.get(c.getKey());
@@ -144,14 +155,41 @@ final class HoldUp {
         Cue.say(walker, Component.translatable("message.exile_legends.peddler.held_up.delivered"));
         NicheActs.credit(p, ROB, null, Math.min(8, Math.max(1, pieces / 4)));
         UUID who = Characters.id(p);
-        SettlementData towns = SettlementData.get(level.getServer());
-        towns.town(t.from).ifPresent(f -> RoadsManager.feel(f.settlement, who, Relationship.Event.THEFT));
-        if (t.to != null) towns.town(t.to).ifPresent(to -> RoadsManager.feel(to.settlement, who, Relationship.Event.THEFT));
-        towns.setDirty();
+        // Masked (70): they can only say "a highwayman": no town thinks the worse of the robber and no report names
+        // them. Gentleman Thief (99): its people remember the robber fondly, so no grudge either way.
+        boolean nameless = masked && skill >= RoadAgent.MASKED;
+        if (!nameless && skill < RoadAgent.GENTLEMAN_THIEF) {
+            SettlementData towns = SettlementData.get(level.getServer());
+            towns.town(t.from).ifPresent(f -> RoadsManager.feel(f.settlement, who, Relationship.Event.THEFT));
+            if (t.to != null) towns.town(t.to).ifPresent(to -> RoadsManager.feel(to.settlement, who, Relationship.Event.THEFT));
+            towns.setDirty();
+        }
+        if (legend) {
+            RoadsManager.record(level, "highwayman_named", walker.blockPosition(),
+                    Map.of("from", t.fromName, "to", t.toName), List.of(), false);
+        }
+        if (nameless) return pieces;
         List<UUID> seenBy = new ArrayList<>();
         for (LivingEntity w : ExileServices.sight().witnesses(level, p, WITNESS_RADIUS)) if (!(w instanceof Player)) seenBy.add(w.getUUID());
-        ExileServices.crimes().report(level, p.blockPosition(), Crime.of(CrimeKind.THEFT, who, t.from, Math.max(1, worth)), seenBy);
+        Crime crime = Crime.of(CrimeKind.THEFT, who, t.from, Math.max(1, worth));
+        ExileServices.crimes().report(level, p.blockPosition(), crime, seenBy);
+        if (!seenBy.isEmpty()) RoadAgent.robbed(p, t, crime);   // Over the Hedge: the trail is warm
         return pieces;
+    }
+
+    /** The good in {@code t}'s load worth the most in all: its best crate. Null for an empty load. */
+    @javax.annotation.Nullable
+    static String best(Traveler t) {
+        String best = null;
+        long most = -1;
+        for (Map.Entry<String, Integer> c : t.cargo.entrySet()) {
+            long worth = DailyTick.goods.get(c.getKey()).map(Commodity::baseValue).orElse(1L) * c.getValue();
+            if (worth > most) {
+                most = worth;
+                best = c.getKey();
+            }
+        }
+        return best;
     }
 
     /**

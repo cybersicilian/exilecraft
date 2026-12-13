@@ -553,9 +553,21 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:ashpicker": {
+   "role": "swarm",
+   "why": "bestiary page"
+  },
   "exile_frontier:bailey_clamp": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:bonebreaker": {
+   "role": "bruiser",
+   "why": "bestiary page"
+  },
+  "exile_frontier:canyon_leaper": {
+   "role": "skirmisher",
+   "why": "bestiary page"
   },
   "exile_frontier:coilgnaw": {
    "role": "bruiser",
@@ -587,6 +599,10 @@
   },
   "exile_frontier:glint_hunter": {
    "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:gloom_skink": {
+   "role": "bruiser",
    "why": "bestiary page"
   },
   "exile_frontier:goad_hand": {
@@ -625,12 +641,28 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:pyre_kite": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:quillcaster": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
   "exile_frontier:rigger": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
   "exile_frontier:ringhorn": {
    "role": "bruiser",
+   "why": "bestiary page"
+  },
+  "exile_frontier:rootling": {
+   "role": "swarm",
+   "why": "bestiary page"
+  },
+  "exile_frontier:rootling_mender": {
+   "role": "skirmisher",
    "why": "bestiary page"
   },
   "exile_frontier:sand_swimmer": {
@@ -665,13 +697,33 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:stonewasp_grub": {
+   "role": "swarm",
+   "why": "bestiary page"
+  },
+  "exile_frontier:stonewasp_spitter": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:stonewasp_warder": {
+   "role": "bruiser",
+   "why": "bestiary page"
+  },
   "exile_frontier:stormhound": {
    "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:stump_brute": {
+   "role": "bruiser",
    "why": "bestiary page"
   },
   "exile_frontier:surveyor": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:thornback": {
+   "role": "common",
+   "why": "bestiary page"
   },
   "exile_frontier:tidewraith": {
    "role": "common",
@@ -680,6 +732,10 @@
   "exile_frontier:tolling_bell": {
    "role": "skirmisher",
    "why": "behaviour: \"flies\""
+  },
+  "exile_frontier:wall_skink": {
+   "role": "common",
+   "why": "bestiary page"
   },
   "exile_legends:wanderer": {
    "role": "common",

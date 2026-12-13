@@ -129,6 +129,46 @@ class RealmHistoryTest {
         assertTrue(mean >= 20 && mean <= 80, "a few dozen kept on average over " + seeds + " histories: " + mean);
     }
 
+    /** A reeve's house is raised as a family, so it outlives its founder (#1562): few end within thirty years. */
+    @Test
+    void reeveHousesOutliveTheirFounders() {
+        int raised = 0;
+        int quick = 0;
+        for (long seed = 1; seed <= 6; seed++) {
+            Map<Integer, Integer> at = new HashMap<>();
+            for (RealmEvent e : cached(seed).events()) {
+                if (e instanceof HouseRaised r) {
+                    raised++;
+                    at.put(r.house().id().v(), e.turn());
+                    assertTrue(r.founder().spouse().isPresent(), "a reeve is raised with a spouse");
+                }
+                if (e instanceof HouseEnded h && at.containsKey(h.house().v())
+                        && e.turn() - at.get(h.house().v()) <= 120) quick++;
+            }
+        }
+        assertTrue(raised > 0, "houses are raised");
+        assertTrue(quick * 20 <= raised, "at most one in twenty ends within thirty years: " + quick + " of " + raised);
+    }
+
+    /** A settled grudge names its two houses and what it was over (#1562). */
+    @Test
+    void aSettledGrudgeNamesItsHousesAndItsCause() {
+        RealmFixture.Setup f = RealmFixture.setup(7, 40);
+        Annals annals = new Annals(f.genesis(), f.lands(), f.config(), -300);
+        List<String> settled = new ArrayList<>();
+        History.run(f.genesis(), f.world(), f.config(), YEARS, (r, w) -> {
+            for (RealmEvent e : r.events()) {
+                Optional<String> told = annals.tell(e, 0);
+                if (e instanceof GrudgeSettled) settled.add(told.orElseThrow());
+            }
+        });
+        assertFalse(settled.isEmpty(), "grudges are settled in three centuries");
+        for (String l : settled) {
+            assertTrue(l.matches("(House|the) .+ laid down its grudge against (House|the) .+ over .+"), l);
+            assertFalse(l.contains("an old grudge"), l);
+        }
+    }
+
     /** The rules' revolts happen in most runs, and realms survive them (the rise-and-fall test still holds). */
     @Test
     void vassalsRevoltInMostRuns() {

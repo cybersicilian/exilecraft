@@ -61,8 +61,24 @@ NOT_LIMBS: dict[str, dict[str, str]] = {
     "arc_tyrant": {"left_arm_bolts": "trim on the upper arm, which stays when the forearm breaks off at the elbow", "left_arm_patina": "trim on the upper arm, which stays when the forearm breaks off at the elbow", "right_arm_bolts": "trim on the upper arm, which stays when the forearm breaks off at the elbow",
                    "right_arm_patina": "trim on the upper arm, which stays when the forearm breaks off at the elbow",
                    "tail_collar": "a copper collar on its tail of lightning, which no blade cuts"},
-    "mossback_engine": {"tail_shell": "the brass over its tail, part of the shell zone: it carries the whistles its burrow shows by, and no move could lose it"},
+    "mossback_engine": {"tail_shell": "the brass over its tail, part of the shell zone: it carries the whistles its burrow shows by, and no move could lose it",
+                        # #2062: the woodlouse's own last segment under that brass, back and underside
+                        "tail_carapace": "the animal's last segment under the tail's brass: body, not a limb; it wounds where the casing cracks",
+                        "tail_belly": "the soft underside of the animal's last segment: body, not a limb"},
     "escapement": {"left_thigh_train": "a gear train on the thigh, which stays when the shin breaks off at the knee", "right_thigh_train": "a gear train on the thigh, which stays when the shin breaks off at the knee"},
+    # #2094: what the check named as limbs on the built models, each read against its plan.
+    "foundry_keeper": {"crucible_foot": "the foot ring of the crucible it carries, a pot's foot and no limb of its own",
+                       "left_forearm_flash": "casting flash on the forearm, which stays when the tongs break off below it",
+                       "left_thigh_flash": "casting flash on the thigh, which stays when the shin breaks off at the knee",
+                       "right_thigh_flash": "casting flash on the thigh, which stays when the shin breaks off at the knee"},
+    "dread_rider": {"rider_tail": "the horse's tail: hair, which no blow breaks off; its legs are what break and throw the knight"},
+    "hundredcar": {"cutter_arms": "the cutter's arms inside the maw, the works of its weak spot: the maw is struck through the open crown, and the six petals round it are what break"},
+    # Plan 23 § Model: "He is flesh under the soot, so his legs and hands wound rather than crack, and his wounds weep
+    # embers." His fight takes his ground away (the Span's bays), not his limbs: a leg through the floor brings him low.
+    "kaplan": {**{f"{s}_{limb}": "flesh under the soot: it wounds and weeps embers, and never breaks off (plan 23)"
+                  for s in ("left", "right") for limb in ("thigh", "upper_arm", "thumb_claw")},
+               **{f"{s}_claw_{i}": "flesh under the soot: it wounds and weeps embers, and never breaks off (plan 23)"
+                  for s in ("left", "right") for i in range(4)}},
 }
 # model: limb gaps held open under an issue: listed as todo, not failed. The issue says what is wanted.
 LATER: dict[str, dict[str, str]] = {}
@@ -77,15 +93,23 @@ FIGHTS = {
     "gleam_consort": ["consort/ConsortRig.java"], "escapement": ["escapement/EscapementRig.java"],
     "crucible_wyrm": ["wyrm/WyrmRig.java"], "arc_tyrant": ["tyrant/TyrantRig.java"],
     "mossback_engine": ["mossback/MossbackRig.java"], "thrummother": ["thrummother/ThrumRig.java"],
+    # #2094: built fights whose model passes both checks. The others built since (Anu, the Dread Lich, Queen and Rider,
+    # the Hundredcar, the Sapper Leviathan, the Crane Foreman, Kaplan) pass the parts check and join when their clips
+    # are clear of themselves; the Iron Harrier joins when its rebake with the talon and tail stumps is on main.
+    "ooze_regent": ["ooze/OozeRig.java", "ooze/OozeRegentEntity.java"],
+    "concord_engine": ["concord/ConcordRig.java", "concord/ConcordEngineEntity.java"],
+    "selenarch": ["selenarch/SelenarchRig.java", "selenarch/SelenarchEntity.java"],
 }
 # A projectile, an add or a summoned piece, not a boss with a body to break: only checked for collisions.
-ADDS = {"orrery_planet", "loose_storm", "tolling_bell", "egg_sac", "lay_brother", "gel_cork"}
+ADDS = {"orrery_planet", "loose_storm", "tolling_bell", "egg_sac", "gel_cork"}
 # The Act 9 trio's adds (#2101): one hit kills or downs each, so nothing on them breaks first.
 ADDS |= {"plate_louse", "goad_hand", "rigger", "merlin"}
 # The Thrummother's guard drones: small adds that die whole, with nothing to break off first (#3093).
 ADDS |= {"thrummother_drone"}
 # The Mossback's shed plate: a slab that lies where it fell, with nothing on it to break (#3096).
 ADDS |= {"mossback_plate"}
+# The Gleam Consort's gleamlets: small slimes with a prism in them that die whole and merge back into her (#3147).
+ADDS |= {"gleamlet"}
 # Overlap past what is allowed that still counts as none (a tenth of a pixel, unseen at any size): rounding, a graze.
 EPS = 0.1
 
@@ -132,8 +156,10 @@ def java_zones(model: str) -> tuple[list[str] | None, dict[str, str]] | None:
         zones = [name.strip('"') for kind, name, _, share in calls
                  if kind == "weak" or share.strip().rstrip("F") not in ("0", "0.0")]
     losses: dict[str, str] = {}
+    consts = dict(re.findall(r'\b([A-Z][A-Z0-9_]*)\s*=\s*"([^"]+)"', text))  # a zone named by a String constant
     for kind, args in re.findall(r'\.(legs|kneels|arm|held|tail)\(([^)]*)\)', text):
-        names = re.findall(r'"([^"]+)"', args)  # kneels: the two legs, then the moves it can't make on its knees
+        # kneels: the two legs, then the moves it can't make on its knees
+        names = [m[0] or consts[m[1]] for m in re.findall(r'"([^"]+)"|\b([A-Z][A-Z0-9_]*)\b', args) if m[0] or m[1] in consts]
         for zone in names if kind == "legs" else names[:2] if kind == "kneels" else names[:1]:
             losses[zone] = kind
     return zones, losses

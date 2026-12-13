@@ -102,6 +102,17 @@ public final class Olsyippius extends Structure {
         }));
     }
 
+    /**
+     * A wonder sites itself: {@code WonderSites} chose the one place it stands from the land and saved it, so the
+     * biome at its start does not unsay it (a cave biome of another mod's under the Hardlands, an ocean round the
+     * stack) and neither does the water there ({@code DryLand}, which is asked after the biome test this replaces and
+     * would refuse the citadel for standing in the sea it is built in). #3460.
+     */
+    @Override
+    public Optional<GenerationStub> findValidGenerationPoint(GenerationContext ctx) {
+        return findGenerationPoint(ctx);
+    }
+
     @Override
     public StructureType<?> type() {
         return TYPE.get();

@@ -502,6 +502,14 @@
       "required": false
     },
     {
+      "id": "exile_frontier:bonebreaker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:canyon_leaper",
+      "required": false
+    },
+    {
       "id": "exile_frontier:coilgnaw",
       "required": false
     },
@@ -523,6 +531,10 @@
     },
     {
       "id": "exile_frontier:glint_hunter",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gloom_skink",
       "required": false
     },
     {
@@ -550,7 +562,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:pyre_kite",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:quillcaster",
+      "required": false
+    },
+    {
       "id": "exile_frontier:ringhorn",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:rootling_mender",
       "required": false
     },
     {
@@ -578,7 +602,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:stonewasp_spitter",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:stonewasp_warder",
+      "required": false
+    },
+    {
       "id": "exile_frontier:stormhound",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:stump_brute",
       "required": false
     },
     {
@@ -586,7 +622,15 @@
       "required": false
     },
     {
+      "id": "exile_frontier:thornback",
+      "required": false
+    },
+    {
       "id": "exile_frontier:tidewraith",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:wall_skink",
       "required": false
     },
     {

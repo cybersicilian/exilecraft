@@ -131,6 +131,23 @@ public final class Watch {
         return data.standingDown(town, who, level.getGameTime()) || data.onPayroll(guard, who, day(level));
     }
 
+    /** Whether {@code guard} is on {@code who}'s payroll today (Bribery's On the Payroll; Bought reads it). */
+    public static boolean onPayroll(ServerLevel level, UUID guard, UUID who) {
+        return WatchData.get(level.getServer()).onPayroll(guard, who, day(level));
+    }
+
+    /** Whether {@code who} paid any guard of {@code town} within the payroll's days (Bribery's Wave Through). */
+    public static boolean paidGuard(ServerLevel level, SettlementData.Town town, UUID who) {
+        return WatchData.get(level.getServer()).paidGuardOf(town, who, day(level));
+    }
+
+    /**
+     * Doing Time's Cellmate: what the prisoner in the next cell has heard, for a prisoner of the town at the given
+     * place. Exile Legends fills it with the realm's rumours; with nothing to tell, empty.
+     */
+    public static volatile java.util.function.BiFunction<ServerPlayer, net.minecraft.core.BlockPos, Optional<net.minecraft.network.chat.Component>>
+            cellmate = (p, town) -> Optional.empty();
+
     /** The day for the payroll: the overworld's day count. */
     static long day(ServerLevel level) {
         return level.getServer().overworld().getDayTime() / 24000L;

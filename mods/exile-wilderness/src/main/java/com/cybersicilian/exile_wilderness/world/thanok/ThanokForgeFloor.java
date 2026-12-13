@@ -44,6 +44,8 @@ final class ThanokForgeFloor {
     static final String SHACKLE = "exile_legends:shackle_post";
     static final String BONDSMAN = "exile_legends:bondsman";
     static final String OVERSEER = "exile_legends:overseer";
+    /** The overseers' factor, who keeps their counter (#3460): in the Pithead's weigh house and the Gilded Hall. */
+    static final String FACTOR = "exile_legends:factor";
     static final String LOOT = "exile_wilderness:chests/thanok/forge";
 
     /** A hall's walls stand this high over the floor; its roof is the next course, its parapet the one after. */

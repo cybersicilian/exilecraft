@@ -44,6 +44,8 @@ public final class WatchData extends SavedData {
         public UUID keeper;
         @org.jetbrains.annotations.Nullable public UUID court;
         long servedTicks;
+        /** Doing Time's Cellmate has told this sentence's rumour; not saved (a restart may bring one more). */
+        boolean cellmateTold;
         /** The day a Tunnel last took a wall block, or -1. */
         long tunnelDay = -1;
 
@@ -164,6 +166,21 @@ public final class WatchData extends SavedData {
     boolean onPayroll(UUID guard, UUID character, long today) {
         Bribes b = bribes.get(key(guard, character));
         return b != null && WatchRules.onPayroll(b.count, b.lastDay, today);
+    }
+
+    /** Whether {@code character} bribed any guard of {@code town} within {@link WatchRules#PAYROLL_DAYS} of {@code today}. */
+    boolean paidGuardOf(com.cybersicilian.exile_commons.world.SettlementData.Town town, UUID character, long today) {
+        String tail = "|" + character;
+        for (Map.Entry<String, Bribes> e : bribes.entrySet()) {
+            if (!e.getKey().endsWith(tail) || today - e.getValue().lastDay >= WatchRules.PAYROLL_DAYS) continue;
+            try {
+                UUID guard = UUID.fromString(e.getKey().substring(0, e.getKey().length() - tail.length()));
+                if (town.settlement.person(guard).isPresent()) return true;
+            } catch (IllegalArgumentException ignored) {
+                // not a guard's key
+            }
+        }
+        return false;
     }
 
     void standDown(UUID town, UUID character, long until) {

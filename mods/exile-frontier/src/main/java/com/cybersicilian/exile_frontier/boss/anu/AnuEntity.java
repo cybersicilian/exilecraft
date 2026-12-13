@@ -61,8 +61,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>He floats, so a tower is no refuge: he rises to follow a player up one and bolts it out from under them
  * ({@link AnuHeight}).
  *
- * <p>Slice 1 (#2533): a spawn egg or the boss call brings him where it is used; the Weighing Hall and the Canopic
- * Heart's chain are the next slices (#3099).
+ * <p>Slice 1 (#2533): a spawn egg or the boss call brings him where it is used, with no hall: then the hall's edge,
+ * its Assessors and its floor are stand-ins. The Weighing Hall and the Canopic
+ * Heart's chain are the next slice, built (#3099).
+ * His ground is the hall ({@link AnuHall}): a Canopic Heart set in the pan of its altar's scales
+ * ({@link WeighingAltarBlock}) raises him out of the floor seal, the forty-two Assessors along its walls count the Last
+ * Weighing, and what players build in it crumbles ({@link AnuGuard}).
  */
 public class AnuEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/anu";
@@ -98,6 +102,9 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     private final AnuAttacks attacks = new AnuAttacks(this);
     private final AnuAdds adds = new AnuAdds(this);
     private final AnuHeight height = new AnuHeight(this);
+    private final AnuGuard guard = new AnuGuard(this);
+    /** The Weighing Hall he rose in; null when an egg or the operators' call brought him somewhere else. */
+    private @Nullable AnuHall hall;
     private int empty;
     private int grounded;
     private boolean swapQueued;
@@ -149,10 +156,26 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         return adds;
     }
 
-    /** The hall's centre: the arena's, or where he stands before one is set. */
+    /** The hall's centre: the Weighing Hall's, else the arena's, or where he stands before one is set. */
     Vec3 hallCentre() {
+        if (hall != null) return hall.centre();
         BlockPos c = arena.centre();
         return c.equals(BlockPos.ZERO) ? position() : Vec3.atBottomCenterOf(c);
+    }
+
+    /** The Weighing Hall he fights in, or null away from one. */
+    @Nullable AnuHall hall() {
+        return hall;
+    }
+
+    /** He is the hall's: leashed to its middle, counted by its Assessors, his heart kept by its altar. */
+    void bind(@Nullable AnuHall hall) {
+        this.hall = hall;
+        if (hall != null) arena.setCentre(hall.centreCell());
+    }
+
+    AnuGuard guard() {
+        return guard;
     }
 
     AnuScales scales() {
@@ -300,6 +323,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         scales.tick(level);
         attacks.tickHazards(level);
         adds.tick(level);
+        guard.tick(level);
         if (grounded > 0) grounded--;
         if (weighingWindow > 0) weighingWindow--;
         if (scales.weighing()) assessors(level);
@@ -376,8 +400,22 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 4.0F, 0.5F);
     }
 
-    /** The Assessors' eyes lighting one by one round the hall, a beat apart: the Last Weighing's count. */
+    /**
+     * The Assessors' eyes lighting one by one round the hall: the Last Weighing's count. In the Weighing Hall the
+     * forty-two statues light in turn from the door round to the door, the last as the count runs out. Away from a hall
+     * ten points of ash stand in for them, a beat apart.
+     */
     private void assessors(ServerLevel level) {
+        if (hall != null) {
+            int lit = AnuHall.ASSESSORS * (WEIGHING_COUNT - scales.weighingLeft()) / WEIGHING_COUNT;
+            if (lit == hall.lit(level)) return;
+            BlockPos eye = hall.light(level, lit);
+            if (eye != null) {
+                level.sendParticles(AnuRig.fx(AnuRig.P_ASH), eye.getX() + 0.5, eye.getY() + 0.8, eye.getZ() + 0.5, 6, 0.2, 0.2, 0.2, 0.01);
+                level.playSound(null, eye, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
+            }
+            return;
+        }
         if (tickCount % (WEIGHING_COUNT / ASSESSORS) != 0) return;
         BlockPos c = arena.centre();
         Vec3 centre = c.equals(BlockPos.ZERO) ? position() : Vec3.atBottomCenterOf(c);
@@ -390,11 +428,13 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
 
     void lastWeighingWon(ServerLevel level) {
         weighingWindow = WEIGHING_WINDOW;
+        if (hall != null) hall.dark(level); // the count stops where it stood, and their eyes close
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 3.0F, 0.6F);
     }
 
     void lastWeighingLost(ServerLevel level) {
         heal(getMaxHealth() * WEIGHING_HEAL);
+        if (hall != null) hall.dark(level);
         level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 3.0F, 0.6F);
     }
 
@@ -413,8 +453,22 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         if (level() instanceof ServerLevel level) adds.clear(level);
         scales.reset();
         height.land();
+        // He sinks: remove() ends the fight blocks and gives the heart back to the altar's pan.
         discard();
         return true;
+    }
+
+    /**
+     * Gone while still alive (the hall emptied, an operator's discard): the fight blocks crumble, and in the Weighing
+     * Hall the seal closes and the Canopic Heart returns to the altar's pan, since only his death spends it.
+     */
+    @Override
+    public void remove(RemovalReason reason) {
+        if (reason.shouldDestroy() && isAlive() && level() instanceof ServerLevel level) {
+            guard.end(level);
+            if (hall != null) hall.rest(level, true);
+        }
+        super.remove(reason);
     }
 
     @Override
@@ -456,6 +510,8 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         height.land(); // he falls where he floated
         if (level() instanceof ServerLevel server) {
             adds.clear(server);
+            guard.end(server);
+            if (hall != null) hall.rest(server, false); // the heart is spent: the pan hangs bare
             server.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -485,6 +541,8 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         scales.save(tag);
+        guard.save(tag);
+        if (hall != null) hall.save(tag);
         tag.putBoolean("AnuWeighed", weighingDone);
     }
 
@@ -493,6 +551,8 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         scales.load(tag);
+        guard.load(tag);
+        bind(AnuHall.load(tag));
         weighingDone = tag.getBoolean("AnuWeighed");
         height.land(); // saved aloft: he comes down and rises again if he must
     }

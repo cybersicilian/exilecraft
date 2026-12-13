@@ -149,6 +149,26 @@ class FoundingRecordTest {
         assertTrue(LoreBooks.grove(FoundingRecord.fromLedger(42L, List.of())).isEmpty(), "an empty ledger has nothing to tell");
     }
 
+    /** #3462: the Grove's tally is Urun written from this world's ledger, a page a line, as Core's tongue books hold it. */
+    @Test
+    void theGroveTallyIsUrunFromTheLedger() throws java.io.IOException {
+        java.nio.file.Path tongue = java.nio.file.Path.of(
+                "../exile-core/src/main/resources/data/exile_core/exile/tongues/urun.json");
+        String urun = java.nio.file.Files.readString(tongue);
+        FoundingRecord.Result r = FoundingRecord.fromLedger(2027L, FIXTURE);
+        LoreBooks.Book tally = LoreBooks.groveTally(r, urun).orElseThrow();
+        assertEquals(LoreBooks.GROVE_TALLY, tally.id());
+        assertEquals("urun", tally.tongue());
+        assertEquals(null, tally.home(), "the Grove holds its copy from the day it is built");
+        assertTrue(tally.text().contains("Bellmere_Watch Silkat|Starfall tor|before gur|12 yenul|year kurash|burn eka|was."),
+                tally.text());
+        assertTrue(tally.toJson().contains("\"tongue\":\"urun\""), tally.toJson());
+        assertFalse(LoreBooks.grove(r).orElseThrow().toJson().contains("\"tongue\""), "a book in our words names no tongue");
+        assertTrue(LoreBooks.groveTally(FoundingRecord.fromLedger(42L, List.of()), urun).isEmpty(), "nothing to tell");
+        assertTrue(LoreBooks.groveTally(r, "").isEmpty(), "no tongue file, no tally");
+        assertTrue(LoreBooks.groveTally(r, "{").isEmpty(), "a damaged tongue file, no tally");
+    }
+
     @Test
     void authoredStarfallSpineIsChronologicalBeforeTheWake() {
         FoundingRecord.Result r = FoundingRecord.fromLedger(42L, List.of());

@@ -32,6 +32,8 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -155,6 +157,8 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private @Nullable TrainSet set;
+    /** A save's pieces, read before there is a level to lay them in; {@link #relay} lays them and clears this (#3459). */
+    private @Nullable ListTag savedPieces;
     private final Map<Piece, Integer> ids = new IdentityHashMap<>();
     private final Map<Piece, HundredcarDrive> drives = new IdentityHashMap<>();
     private final Set<Piece> relaid = new HashSet<>();
@@ -338,6 +342,17 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
         if (!(level() instanceof ServerLevel level)) return;
         level.broadcastEntityEvent(this, Act.STAGGER.event);
         HundredcarRig.sound(level, at, HundredcarRig.S_SHRIEK, 3.0F, 1.4F);
+    }
+
+    /** Its crown drops as it was at the kill: the petals struck off stay off (#3459). */
+    @Override
+    public @Nullable ItemEntity spawnAtLocation(ItemStack stack, float offsetY) {
+        if (stack.is(HundredcarRegistry.HUNDREDCAR_CROWN.get())) {
+            boolean[] whole = new boolean[HundredcarRig.PETALS];
+            for (int i = 0; i < whole.length; i++) whole[i] = !parts().broken(HundredcarRig.petal(i));
+            HundredcarCrownBlock.stamp(stack, whole);
+        }
+        return super.spawnAtLocation(stack, offsetY);
     }
 
     int brokenPetals() {
@@ -526,8 +541,51 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
         sync(level, false);
     }
 
-    /** A saved Hundredcar comes back as one train under its charge, as long as what is left of its bar. */
+    /**
+     * A saved Hundredcar comes back in its pieces (#3459): each as long as it was, doing what it was doing, laid
+     * straight behind where its head was, the way that head ran. A running piece cruises; the head rides the one it
+     * rode. The pins' blows and the bends of the path are not kept. False when the save holds no piece.
+     */
+    private boolean restore(ServerLevel level) {
+        ListTag saved = savedPieces;
+        savedPieces = null;
+        if (saved == null || saved.isEmpty()) return false;
+        TrainSet back = TrainSet.restored(phase() >= 3, Resonance.hollow(level.getServer()));
+        ids.clear();
+        drives.clear();
+        boxes.values().forEach(Entity::discard);
+        boxes.clear();
+        lead = null;
+        Doing[] doings = Doing.values();
+        for (int i = 0; i < saved.size(); i++) {
+            CompoundTag t = saved.getCompound(i);
+            int cars = t.getInt("Cars");
+            if (cars < 1) continue;
+            Vec3 at = new Vec3(t.getDouble("X"), t.getDouble("Y"), t.getDouble("Z"));
+            Vec3 way = new Vec3(t.getDouble("WayX"), 0.0, t.getDouble("WayZ"));
+            if (way.lengthSqr() < 1.0E-6) way = new Vec3(1.0, 0.0, 0.0);
+            way = way.normalize();
+            TrainPath path = new TrainPath(cars);
+            path.lay(point(at), way.x, 0.0, way.z);
+            Piece piece = back.restore(path, doings[Mth.clamp(t.getInt("Doing"), 0, doings.length - 1)], t.getInt("Ticks"));
+            ids.put(piece, nextId++);
+            relaid.add(piece);
+            if (!piece.runs()) continue;
+            HundredcarDrive drive = new HundredcarDrive(piece, at, way);
+            drive.way = way;
+            drive.go(Mode.CRUISE);
+            drives.put(piece, drive);
+            if (t.getBoolean("Lead")) lead = piece;
+        }
+        if (back.pieces().isEmpty()) return false;
+        set = back;
+        if (lead == null) lead = back.longest();
+        return true;
+    }
+
+    /** Else (an older save, or one with no piece) it comes back as one train under its charge, as long as what is left of its bar. */
     private void relay(ServerLevel level) {
+        if (restore(level)) return;
         Vec3 c = charge();
         int cars = Mth.clamp(Mth.ceil(TrainRules.WHOLE * getHealth() / getMaxHealth()), TrainRules.MIN_DIG, TrainRules.WHOLE);
         Vec3 start = new Vec3(c.x, surface(level, c.x, c.z, c.y) - DEPTH, c.z);
@@ -1251,14 +1309,37 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
             tag.putDouble("ChargeZ", charge.z);
         }
         tag.putBoolean("Coiled", coiled);
+        if (set != null) { // every piece: how long, what it is doing, where its head is and the way it runs
+            ListTag pieces = new ListTag();
+            for (Piece p : set.pieces()) {
+                TrainPath.Point head = p.path().head(), facing = p.path().facing(0);
+                if (head == null) continue;
+                CompoundTag t = new CompoundTag();
+                t.putInt("Cars", p.cars());
+                t.putInt("Doing", p.doing().ordinal());
+                t.putInt("Ticks", p.ticks());
+                t.putDouble("X", head.x());
+                t.putDouble("Y", head.y());
+                t.putDouble("Z", head.z());
+                HundredcarDrive d = drives.get(p);
+                t.putDouble("WayX", d != null ? d.dir.x : facing != null ? facing.x() : 1.0);
+                t.putDouble("WayZ", d != null ? d.dir.z : facing != null ? facing.z() : 0.0);
+                t.putBoolean("Lead", p == lead);
+                pieces.add(t);
+            }
+            tag.put("Pieces", pieces);
+        } else if (savedPieces != null) {
+            tag.put("Pieces", savedPieces.copy()); // saved again before it was ever laid
+        }
     }
 
-    /** The pieces are not saved: it comes back as one train as long as its bar ({@link #relay}). */
+    /** The pieces are read here and laid by {@link #relay} on the first server tick (#3459). */
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("ChargeX")) charge = new Vec3(tag.getDouble("ChargeX"), tag.getDouble("ChargeY"), tag.getDouble("ChargeZ"));
         coiled = tag.getBoolean("Coiled");
+        if (tag.contains("Pieces", Tag.TAG_LIST)) savedPieces = tag.getList("Pieces", Tag.TAG_COMPOUND);
     }
 
     @Override

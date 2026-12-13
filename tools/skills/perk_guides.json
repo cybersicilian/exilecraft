@@ -449,7 +449,7 @@
  },
  "bounty_hunting.manacles": {
   "needs": "smithed cuffs",
-  "how": "Use smithed cuffs on a bound foe; it cannot slip away."
+  "how": "Use a chain on a named foe: cuffed, it can never slip away from the fight."
  },
  "bounty_hunting.no_escape": {
   "needs": "",
@@ -485,7 +485,7 @@
  },
  "bribery.bought": {
   "needs": "a guard captain you own",
-  "how": "Ask a guard captain you own to send the patrols elsewhere."
+  "how": "Ask a guard you've bribed this week to send the patrols elsewhere: the watch looks away for a day, once a day."
  },
  "bribery.hush_money": {
   "needs": "coins",
@@ -501,7 +501,7 @@
  },
  "bribery.wave_through": {
   "needs": "coins",
-  "how": "Pay a gate guard and they wave your whole group through unsearched."
+  "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
  },
  "burglary.ghost": {
   "needs": "",
@@ -1129,7 +1129,7 @@
  },
  "doing_time.cellmate": {
   "needs": "",
-  "how": "Talk to the prisoner in the next cell for a rumour."
+  "how": "Works by itself: half a minute into a sentence, the next cell knocks and passes on a rumour."
  },
  "doing_time.commissary": {
   "needs": "coins",
@@ -1137,11 +1137,11 @@
  },
  "doing_time.connections": {
   "needs": "",
-  "how": "Works by itself: on release, a fence's job appears on the board."
+  "how": "Works by itself: serve your time and your compass leads to the nearest fence for five minutes."
  },
  "doing_time.file_in_a_cake": {
   "needs": "a groupmate and a kitchen",
-  "how": "A groupmate bakes you a cake with a file hidden in it."
+  "how": "Crouch-use a placed cake to bake a file into it; a prisoner who uses that cake in the cell can walk through the door for a minute."
  },
  "doing_time.yard_rules": {
   "needs": "",
@@ -1940,7 +1940,7 @@
  },
  "grave_robbing.fill_it_in": {
   "needs": "a shovel",
-  "how": "Fill a grave back in and it looks untouched, with no grudge and no report."
+  "how": "Within five minutes of robbing a grave, crouch-use dirt on it: it looks untouched, with no grudge and no report."
  },
  "grave_robbing.let_them_lie": {
   "needs": "",
@@ -2152,11 +2152,11 @@
  },
  "highway_robbery.spook_the_horses": {
   "needs": "a bow or gun",
-  "how": "Shoot over a caravan to scatter its pack animals and their loads."
+  "how": "Land a shot within five blocks of a laden peddler and a quarter of the load spills on the road."
  },
  "highway_robbery.toll_collector": {
   "needs": "a toll sign",
-  "how": "Put up your own toll sign on a road; caravans pay a little."
+  "how": "Crouch-use a sign by a road with a weapon drawn to make it your toll sign for a day; peddlers who pass leave a little of their goods. Use it empty-handed to collect."
  },
  "history.annalist": {
   "needs": "the Chronicle",
@@ -2492,7 +2492,7 @@
  },
  "intimidation.good_cop": {
   "needs": "a groupmate",
-  "how": "Have a groupmate talk kindly after your threat to double the result."
+  "how": "When your threat fails, a groupmate who talks to that witness within a minute talks them round at twice the chance."
  },
  "intimidation.knuckle_crack": {
   "needs": "",
@@ -3535,7 +3535,7 @@
  },
  "rustling.long_rope": {
   "needs": "leads",
-  "how": "Lead five animals at once."
+  "how": "Crouch-use one lead on an animal and up to four more of the herd nearby come on the same rope."
  },
  "rustling.quiet_gate": {
   "needs": "a pen gate",

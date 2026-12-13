@@ -77,7 +77,7 @@
           "text": "smithed cuffs hold a bound foe; it can't slip away",
           "level": 25,
           "needs": "smithed cuffs",
-          "how": "Use smithed cuffs on a bound foe; it cannot slip away."
+          "how": "Use a chain on a named foe: cuffed, it can never slip away from the fight."
         },
         {
           "id": "stakeout",

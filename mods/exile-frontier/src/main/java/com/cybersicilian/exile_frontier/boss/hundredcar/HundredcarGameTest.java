@@ -8,9 +8,13 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -109,6 +113,21 @@ public final class HundredcarGameTest {
         helper.setBlock(can.above(2), Blocks.STONE);
         why = SoundingChargeBlock.refused(helper.getLevel(), helper.absolutePos(can));
         helper.assertTrue(why != null, "a charge under a roof sounded");
+        helper.succeed();
+    }
+
+    /** #3459: the crown is stamped with its petals, and set on a wall it shows them. */
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "hundredcar_crown")
+    public static void theCrownKeepsItsPetalsOnAWall(GameTestHelper helper) {
+        ItemStack crown = new ItemStack(HundredcarRegistry.HUNDREDCAR_CROWN.get());
+        HundredcarCrownBlock.stamp(crown, new boolean[] {true, false, true, true, false, true});
+        BlockItemStateProperties stamped = crown.get(DataComponents.BLOCK_STATE);
+        helper.assertTrue(stamped != null, "the crown carries no petals");
+        BlockState hung = stamped.apply(HundredcarRegistry.HUNDREDCAR_CROWN_BLOCK.get().defaultBlockState());
+        helper.assertTrue(HundredcarCrownBlock.whole(hung) == 4, "four petals were whole, it shows "
+                + HundredcarCrownBlock.whole(hung));
+        helper.assertTrue(!hung.getValue(HundredcarCrownBlock.PETALS[1]) && hung.getValue(HundredcarCrownBlock.PETALS[0]),
+                "the wrong petals are struck off");
         helper.succeed();
     }
 }

@@ -7,7 +7,9 @@ import static com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit.expectTr
 import com.cybersicilian.exile.rules.spellcraft.DeckCard;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckItems;
+import com.cybersicilian.exile_core.compat.irons.IronsTomes;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
+import com.cybersicilian.exile_core.spellcraft.deck.Tomes;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.Spell;
@@ -63,6 +65,57 @@ public final class ArsDeckChecks {
         DeckRuntime.Played r = DeckRuntime.play(p, w, DeckRuntime.TEST_WAND);
         expectTrue(r.outcome() == DeckRuntime.Outcome.CAST, "the wand cast: " + r);
         expect(2, casts, "Ars casts that went off");
+        h.succeed();
+    }
+
+    /**
+     * Tomes hold cards as pages (#735): a Harm parchment set on a page of an Iron's spellbook becomes a page of the
+     * book; casting that page sends the sentence off and spends Resonance on the one bar; a tier III sentence on a
+     * page (circle 5) is refused at Channeling 1, at Iron's pre-cast and at the page itself; and the last card page
+     * comes back off the tome whole.
+     */
+    public static void aParchmentOnATomePageCasts(GameTestHelper h) {
+        ServerPlayer p = caster(h, "spellcraft-tome-page");
+        Spell bolt = new Spell(MethodProjectile.INSTANCE, EffectHarm.INSTANCE);
+        Spell storm = new Spell(MethodProjectile.INSTANCE, EffectLightning.INSTANCE);
+        ItemStack tome = new ItemStack(io.redspace.ironsspellbooks.registries.ItemRegistry.IRON_SPELL_BOOK.get());
+        expectTrue(Tomes.of(tome) != null, "an Iron's spellbook is a tome");
+        expectTrue(Tomes.add(tome, DeckItems.deckCard(DeckCard.TWIN)) < 0, "a deck card is no page: a tome has no deck");
+        expect(0, Tomes.add(tome, parchment(bolt)), "the Harm parchment's page place");
+        var slots = io.redspace.ironsspellbooks.api.spells.ISpellContainer.get(tome).getActiveSpells();
+        expect(1, slots.size(), "pages of the book in use");
+        expectTrue(slots.get(0).getSpell() == IronsTomes.page(0), "the book's page is the stand-in for place 0");
+
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tome);
+        Spellcraft.body().addMana(p, Spellcraft.body().maxMana(p));
+        ArsSpellcraft.mirror(p);
+        float before = Spellcraft.body().mana(p);
+        casts = 0;
+        var page = IronsTomes.page(0);
+        var pre = new io.redspace.ironsspellbooks.api.events.SpellPreCastEvent(p, page.getSpellId(), 1,
+                page.getSchoolType(), io.redspace.ironsspellbooks.api.spells.CastSource.SPELLBOOK);
+        NeoForge.EVENT_BUS.post(pre);
+        expectTrue(!pre.isCanceled(), "a circle-1 page at Channeling 1 goes through Iron's pre-cast");
+        page.castSpell(h.getLevel(), 1, p, io.redspace.ironsspellbooks.api.spells.CastSource.SPELLBOOK, false);
+        ArsSpellcraft.mirror(p);
+        expect(1, casts, "Ars casts that went off from the page");
+        expectTrue(Spellcraft.body().mana(p) < before, "the page spent Resonance on the one bar: "
+                + Spellcraft.body().mana(p) + " of " + before);
+
+        expect(1, Tomes.add(tome, parchment(storm)), "the Lightning parchment's page place");
+        var beyond = IronsTomes.page(1);
+        var refused = new io.redspace.ironsspellbooks.api.events.SpellPreCastEvent(p, beyond.getSpellId(), 1,
+                beyond.getSchoolType(), io.redspace.ironsspellbooks.api.spells.CastSource.SPELLBOOK);
+        NeoForge.EVENT_BUS.post(refused);
+        expectTrue(refused.isCanceled(), "a circle-5 page at Channeling 1 is refused at Iron's pre-cast");
+        casts = 0;
+        expectTrue(!Tomes.cast(p, tome, 1), "and the page itself does not go off");
+        expect(0, casts, "Ars casts from the refused page");
+
+        ItemStack back = Tomes.takeLast(tome);
+        expectTrue(ItemStack.isSameItemSameComponents(back, parchment(storm)), "the last card page comes back whole");
+        expect(1, io.redspace.ironsspellbooks.api.spells.ISpellContainer.get(tome).getActiveSpells().size(),
+                "pages of the book in use after one is taken off");
         h.succeed();
     }
 

@@ -12625,7 +12625,8 @@
               "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a holy book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#3398"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/spellcraft/deck/Sentries.java",
+              "note": "#3398 (by #1831's rule): any sentry (Ars' spell turret) whose deck holds holy cards, laid as Iron's scrolls; no new block"
             },
             "pages": {
               "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",
@@ -12648,7 +12649,8 @@
               "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a blood book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#3398"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/spellcraft/deck/Sentries.java",
+              "note": "#3398 (by #1831's rule): any sentry (Ars' spell turret) whose deck holds blood cards, laid as Iron's scrolls; no new block"
             },
             "pages": {
               "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",

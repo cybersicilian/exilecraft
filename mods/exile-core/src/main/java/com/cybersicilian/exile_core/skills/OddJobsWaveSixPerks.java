@@ -389,15 +389,7 @@ public final class OddJobsWaveSixPerks {
 
         // Doing Time: Cellmate & Connections on nearby villagers/prisoners
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            if (ExileSkills.has(p, CELLMATE)) {
-                v.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("doing_time"), 4.0, "cellmate:" + (level.getDayTime() / 24000L));
-            }
-            if (ExileSkills.has(p, CONNECTIONS)) {
-                p.addEffect(new MobEffectInstance(MobEffects.LUCK, 600, 0));
-                ExileXp.awardFirst(p, Skill.named("doing_time"), 6.0, "connections");
-            }
+            // Connections: the real behaviour lives with the law now (#1501).
         }
     }
 

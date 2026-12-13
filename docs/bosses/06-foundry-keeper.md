@@ -421,6 +421,8 @@ None. The pressure is the floor (molten lines, ridges) and its own cast copies. 
 The Archivist is freed on the first kill, so in-world refights wait on #114. The Recurrence runs it again.
 - **Core:** Keeper's Crucible, **one per participant** (each player in the hall at death). It crafts the fourth
   harness slot, which is per player, and opens Tinkers alloying and the Descent.
+  The harness is built (#3459, not compiled): `exile_frontier:crucible_harness`, 3 scorchsteel ingots and 3 leather
+  round the Crucible (handed back by the grid); used once, it opens one accessory slot for that character for good.
 - **Material:** Scorchsteel, 8-14 ingots per participant. A Tinkers head material whose role is fire-touched heads
   (`tconstruct:scorching`, as shipped).
 - **Trophy part:** *Keeper's tong jaws*, a Scorchsteel pickaxe or hammer head with the Keeper's look. One per world,

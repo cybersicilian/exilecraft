@@ -665,6 +665,9 @@ public final class FrontierRegistries {
                     .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().lightLevel(s -> 7).noOcclusion());
     public static final DeferredItem<KeepersCrucibleItem> KEEPERS_CRUCIBLE = ITEMS.registerItem("keepers_crucible",
             p -> new KeepersCrucibleItem(KEEPERS_CRUCIBLE_BLOCK.get(), p), new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /** The crucible harness (#3459): made against a Keeper's Crucible; buckled on, it opens a place in the accessory pool. */
+    public static final DeferredItem<com.cybersicilian.exile_frontier.foundry.CrucibleHarnessItem> CRUCIBLE_HARNESS = ITEMS.registerItem("crucible_harness",
+            com.cybersicilian.exile_frontier.foundry.CrucibleHarnessItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
     /** Scorchsteel: the Keeper's metal. Exile Tinkers turns it into a fire-touched head material. */
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());
@@ -847,7 +850,7 @@ public final class FrontierRegistries {
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> {
                 List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT, BELLBRONZE_NUGGET, BELLBRONZE_BLOCK_ITEM,
-                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, SCORCHSTEEL_NUGGET, SCORCHSTEEL_BLOCK_ITEM, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                    BELL_SHARD, KEEPERS_CRUCIBLE, CRUCIBLE_HARNESS, SCORCHSTEEL_INGOT, SCORCHSTEEL_NUGGET, SCORCHSTEEL_BLOCK_ITEM, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // The Slag Regent's items.
                 List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, CINDERITE_NUGGET, CINDERITE_BLOCK_ITEM, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));

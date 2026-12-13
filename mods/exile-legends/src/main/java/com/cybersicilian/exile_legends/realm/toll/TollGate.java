@@ -79,7 +79,7 @@ final class TollGate {
         if (law == TollPostBlock.Law.FREE) return true;
         Optional<SettlementData.Town> keeper = keeper(post, level, way);
         long due = (law == TollPostBlock.Law.SHUT || CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) ? 0L
-                : smallChange(p, TollPost.due(load(p, keeper), post.share(way)));
+                : lighter(p, smallChange(p, TollPost.due(load(p, keeper), post.share(way))));
         // A forged toll writ (Forgery's Trade Writ, #1501) is shown in place of coin, once: taken, nothing is owed;
         // seen through, the keeper keeps it, the toll stands and it is fraud against the town that keeps the toll.
         boolean waved = due > 0 && keeper.isPresent() && com.cybersicilian.exile_commons.law.Forgery
@@ -123,6 +123,12 @@ final class TollGate {
             if (!worn.isEmpty()) return owed;
         }
         return (owed + 1) / 2;
+    }
+
+    /** Tax Evasion's own bonus: the toll falls by its share (up to three tenths at 99), never below one bead. */
+    static long lighter(ServerPlayer p, long owed) {
+        double less = Math.min(0.9, Math.max(0, ExileSkills.bonus(p, "tax_evasion.tolls_tithes_pay")));
+        return owed <= 1 || less <= 0 ? owed : Math.max(1L, Math.round(owed * (1 - less)));
     }
 
     /** Which way a player goes through: 0 ahead, 1 back, by the side of the boom they stand on. */

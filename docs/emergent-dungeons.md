@@ -132,7 +132,12 @@ left, 16 razed by one, 2 asked for by a friend's letter):
   blocks north of the hatch, its opening facing north, holding a window onto the threshold. Walk south through it and
   you are at the entrance, facing in; the entrance's north wall opens into a niche holding the way back, so walking
   north into it brings you out through the arch. The hatch and the sneak-use ways stay as the fallback, and without
-  Exile Portals nothing is raised. The shell template round the arch is still #2344's. Crossing between dimensions
+  Exile Portals nothing is raised. **The shell** (#2344, 2026-12-13, `DelveShells`): when the arch is first raised, a
+  shell in the delve's masonry is built round it and south over the hatch, by the delve's shell and decay: a broken
+  ring of wall (tower 5 courses, keep 4, village, cloister and shrine 3, the rest 2, less what the years took), a
+  roofed house for a crypt, an earth mound for a barrow, mossy rocks for a den. It follows the ground and sets blocks
+  only into air, so it never cuts into what stands there. It is built in code and stands in for authored templates
+  (one per shell and culture), which are art still to make (#3484). Crossing between dimensions
   under shaders still costs Iris's pipeline rebuild (#1611). Ops have `/legends delve list|info|enter|leave`.
 
 ## A place that falls in play (#2328)

@@ -1,0 +1,419 @@
+package com.cybersicilian.exile_legends.roads;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.crime.Crime;
+import com.cybersicilian.exile.rules.crime.CrimeKind;
+import com.cybersicilian.exile.rules.crime.LawEnds;
+import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.law.Law;
+import com.cybersicilian.exile_commons.town.Route;
+import com.cybersicilian.exile_commons.town.Transport;
+import com.cybersicilian.exile_commons.world.Caravans;
+import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.vanity.Vanity;
+import com.cybersicilian.exile_core.vanity.VanityItems;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * Highway Robbery's Road Agent branch and unlocks, on the roads themselves (#1501,
+ * docs/progression/skills-niche-6.md § Highway Robbery). {@link HoldUp} is the hold-up; this is the rest of the trade.
+ * <ul>
+ *   <li><b>Lie in Wait</b> (15): crouched, you hear each laden peddler or carter within {@link #HEAR} blocks: cart
+ *       chains from where it is on its road, whether or not a walker stands for it yet.</li>
+ *   <li><b>Spook the Horses</b> (25): a shot that lands within {@link #SPOOK} blocks of a laden peddler, and not in
+ *       it, makes it bolt and spill a quarter of each good, once a peddler. It is a theft, as a hold-up is.</li>
+ *   <li><b>Toll Collector</b> (40): sneak-use a sign beside a town road with a weapon drawn and it is your toll sign
+ *       (one a character). A laden peddler that passes it leaves one piece in twenty of each good there, in kind;
+ *       using the sign empty-handed takes what it holds and trains the skill. Nobody was held at weapon-point, so
+ *       nothing is reported.</li>
+ *   <li><b>Over the Hedge</b> (65): after a hold-up someone saw, get {@link #HEDGE} blocks off that peddler's road
+ *       before the witnesses reach the law and they cannot say which way you went: their reports of it are dropped.</li>
+ *   <li><b>Legend of the Road</b> (90): masked, no peddler refuses you whatever its escort, and the Chronicle names
+ *       the road's masked thief.</li>
+ *   <li><b>Size Them Up</b> (level 20): sneak-use a peddler to see its load, and a sword for each one who rides with
+ *       it.</li>
+ *   <li><b>Roadblock</b> (level 45): a log set down in a laden peddler's way, within {@link #BLOCK} blocks ahead of
+ *       it, halts it there for {@link #HALT_TICKS}.</li>
+ *   <li><b>Masked</b> (level 70) and <b>Gentleman Thief</b> (level 99) are read in {@link HoldUp#deliver}.</li>
+ * </ul>
+ * Cost: one look every five seconds over the (short) list of travelers, and only for players who crouch with Lie in
+ * Wait, keep a toll sign or have a hold-up's trail still warm; nothing a tick.
+ */
+final class RoadAgent {
+    static final String LIE_IN_WAIT = "highway_robbery.lie_in_wait", SPOOK_THE_HORSES = "highway_robbery.spook_the_horses",
+            TOLL_COLLECTOR = "highway_robbery.toll_collector", OVER_THE_HEDGE = "highway_robbery.over_the_hedge",
+            LEGEND_OF_THE_ROAD = "highway_robbery.legend_of_the_road";
+    /** The skill's bonus: more of the cargo handed over (skills/highway_robbery.json). */
+    static final String CARGO = "highway_robbery.cargo_handed_over";
+    static final int SIZE_THEM_UP = 20, ROADBLOCK = 45, MASKED = 70, GENTLEMAN_THIEF = 99;
+    /** A cloth over the face: the bandana, worn on the head, the face or as an accessory. */
+    static final TagKey<Item> MASKS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("exile_core", "highwayman_masks"));
+    static final double HEAR = 64, SPOOK = 5, HEDGE = 24, BLOCK = 12, SIGN_ROAD = 8, SIGN_REACH = 12;
+    /** How long a roadblock holds a peddler (half a minute), and how long a hold-up's trail stays warm. */
+    static final long HALT_TICKS = 600, TRAIL_TICKS = 1200;
+    private static final int EVERY = 100;
+    /** In a character's memo: where their toll sign stands, in which world, and the goods it holds. */
+    private static final String SIGN = "exile_legends:toll_sign", SIGN_DIM = "exile_legends:toll_sign_dim",
+            TILL = "exile_legends:toll_sign_till";
+
+    /** A hold-up someone saw: the peddler's road, the crime, and when. */
+    private record Trail(Traveler road, Crime crime, long at) {}
+
+    private static final Map<UUID, Trail> TRAILS = new HashMap<>();
+    /** Peddlers already spooked, and "traveler/sign" pairs already paid, this session. */
+    private static final Set<UUID> SPOOKED = new HashSet<>();
+    private static final Set<String> PAID = new HashSet<>();
+
+    private RoadAgent() {}
+
+    static void init() {
+        NeoForge.EVENT_BUS.addListener(RoadAgent::onTick);
+        NeoForge.EVENT_BUS.addListener(RoadAgent::onImpact);
+        NeoForge.EVENT_BUS.addListener(RoadAgent::onUseBlock);
+        NeoForge.EVENT_BUS.addListener(RoadAgent::onPlace);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            TRAILS.clear();
+            SPOOKED.clear();
+            PAID.clear();
+        });
+    }
+
+    static int level(ServerPlayer p) {
+        return Skill.byId("highway_robbery").map(s -> ExileSkills.level(p, s)).orElse(0);
+    }
+
+    /** Whether {@code p}'s face is covered: a mask on the head, over the face, or worn as an accessory. */
+    static boolean masked(ServerPlayer p) {
+        return NicheActs.wears(p, MASKS) || Vanity.worn(p, VanityItems.Place.FACE).is(MASKS)
+                || Vanity.worn(p, VanityItems.Place.HEAD).is(MASKS);
+    }
+
+    /** How much of {@code units} of a good a peddler hands {@code p}: half, and the skill's bonus more of that. */
+    static int share(ServerPlayer p, int units) {
+        double share = 0.5 * (1 + Math.max(0, ExileSkills.bonus(p, CARGO)));
+        return Math.max(0, Math.min(units, (int) Math.ceil(units * share)));
+    }
+
+    // ---- Size Them Up ------------------------------------------------------------------------------------------------
+
+    /** Sneak-using a peddler at Highway Robbery 20 shows what it carries and who rides with it. True when shown. */
+    static boolean sizeUp(ServerLevel level, TravelerEntity e, Traveler t, ServerPlayer p) {
+        if (!p.isSecondaryUseActive() || level(p) < SIZE_THEM_UP) return false;
+        List<ItemStack> load = new ArrayList<>();
+        for (Map.Entry<String, Integer> c : t.cargo.entrySet()) {
+            RoadGoods.INSTANCE.item(c.getKey()).ifPresent(item -> load.add(new ItemStack(item, Math.min(64, c.getValue()))));
+        }
+        int escort = RoadsManager.followers(t.id) + t.escorts().size();
+        if (escort > 0) load.add(new ItemStack(Items.IRON_SWORD, Math.min(64, escort)));
+        if (load.isEmpty()) {
+            Cue.no(p, e, Why.EMPTY);
+            return true;
+        }
+        Cue.showLoad(p, e.blockPosition().above(2), load);
+        return true;
+    }
+
+    // ---- Over the Hedge ----------------------------------------------------------------------------------------------
+
+    /** A hold-up of {@code t} by {@code p} was seen and reported: its trail is warm for {@link #TRAIL_TICKS}. */
+    static void robbed(ServerPlayer p, Traveler t, Crime crime) {
+        if (ExileSkills.has(p, OVER_THE_HEDGE)) TRAILS.put(p.getUUID(), new Trail(t, crime, p.serverLevel().getGameTime()));
+    }
+
+    /** How far (x, z) lies from {@code t}'s road. */
+    static double offRoad(Traveler t, double x, double z) {
+        double[] on = Traveler.at(t.route, t.fromX, t.fromZ, t.toX, t.toZ, t.fractionAt(x, z));
+        return Math.hypot(x - on[0], z - on[1]);
+    }
+
+    /**
+     * {@code p} is {@link #HEDGE} blocks off the road they robbed on: every witness still on the way to the law with
+     * that robbery loses the trail. Returns how many reports were dropped.
+     */
+    static int lostTrail(ServerLevel level, ServerPlayer p, Crime crime) {
+        UUID who = Characters.id(p);
+        int dropped = 0;
+        for (Law.Pending pending : Law.pendingAgainst(level, who)) {
+            if (pending.crime().equals(crime)) dropped += Law.silence(level, pending.witness(), who, LawEnds.Silence.TALKED_ROUND);
+        }
+        if (dropped > 0) p.playNotifySound(SoundEvents.AZALEA_LEAVES_STEP, SoundSource.PLAYERS, 0.8F, 0.8F);
+        return dropped;
+    }
+
+    // ---- The five-second look ----------------------------------------------------------------------------------------
+
+    private static void onTick(ServerTickEvent.Post e) {
+        MinecraftServer server = e.getServer();
+        if (server.getTickCount() % EVERY != 37) return;
+        List<ServerPlayer> waiting = new ArrayList<>(), keeping = new ArrayList<>();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (!NicheActs.real(p) || p.isSpectator()) continue;
+            Trail trail = TRAILS.get(p.getUUID());
+            if (trail != null) {
+                if (p.serverLevel().getGameTime() - trail.at() > TRAIL_TICKS) TRAILS.remove(p.getUUID());
+                else if (offRoad(trail.road(), p.getX(), p.getZ()) > HEDGE) {
+                    TRAILS.remove(p.getUUID());
+                    lostTrail(p.serverLevel(), p, trail.crime());
+                }
+            }
+            if (p.isCrouching() && ExileSkills.has(p, LIE_IN_WAIT)) waiting.add(p);
+            if (NicheActs.memo(p).contains(SIGN) && ExileSkills.has(p, TOLL_COLLECTOR)) keeping.add(p);
+        }
+        if (waiting.isEmpty() && keeping.isEmpty()) return;
+        RoadsData data = RoadsData.get(server);
+        double now = RoadsManager.now(server);
+        for (Traveler t : List.copyOf(data.travelers)) {
+            if (t.status != Traveler.Status.ON_ROAD || t.role != Traveler.Role.PEDDLER || t.cargoUnits() <= 0 || t.isStay()) continue;
+            double x = t.x(now), z = t.z(now);
+            for (ServerPlayer p : waiting) heard(p, t, x, z);
+            for (ServerPlayer p : keeping) if (tolled(p, t, x, z)) data.setDirty();
+        }
+    }
+
+    /** Lie in Wait: cart chains from where the peddler is, heard by {@code p} alone. */
+    private static void heard(ServerPlayer p, Traveler t, double x, double z) {
+        if (!t.dimension.equals(p.level().dimension().location().toString())) return;
+        double dx = x - p.getX(), dz = z - p.getZ(), d = Math.hypot(dx, dz);
+        if (d > HEAR || d < 6) return;
+        // Played a few blocks off toward it, so it is heard from the right side and fainter the farther it is.
+        double near = Math.min(d, 12);
+        float volume = (float) (1.0 - 0.7 * d / HEAR);
+        p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_STEP),
+                SoundSource.NEUTRAL, p.getX() + dx / d * near, p.getEyeY(), p.getZ() + dz / d * near, volume, 0.7F,
+                p.getRandom().nextLong()));
+    }
+
+    // ---- Toll Collector ----------------------------------------------------------------------------------------------
+
+    /** Where {@code p}'s toll sign stands in the world they are in, if they keep one there. */
+    static Optional<BlockPos> sign(ServerPlayer p) {
+        CompoundTag memo = NicheActs.memo(p);
+        if (!memo.contains(SIGN) || !memo.getString(SIGN_DIM).equals(p.level().dimension().location().toString())) return Optional.empty();
+        return Optional.of(BlockPos.of(memo.getLong(SIGN)));
+    }
+
+    /** True when a town road runs within {@link #SIGN_ROAD} blocks of {@code pos}. */
+    static boolean byRoad(ServerLevel level, BlockPos pos) {
+        SettlementData towns = SettlementData.get(level.getServer());
+        String dim = level.dimension().location().toString();
+        for (Transport.Link link : towns.links()) {
+            Optional<SettlementData.Town> a = towns.town(link.a), b = towns.town(link.b);
+            if (a.isEmpty() || b.isEmpty() || !a.get().dimension.equals(dim)) continue;
+            Route road = link.route != null ? link.route : Route.straight(a.get().center.getX(), a.get().center.getZ(),
+                    b.get().center.getX(), b.get().center.getZ());
+            double[] on = road.at(road.fractionAt(pos.getX() + 0.5, pos.getZ() + 0.5));
+            if (Math.hypot(pos.getX() + 0.5 - on[0], pos.getZ() + 0.5 - on[1]) <= SIGN_ROAD) return true;
+        }
+        return false;
+    }
+
+    /** Sets {@code pos} as {@code p}'s toll sign; false when no road passes it. */
+    static boolean post(ServerLevel level, ServerPlayer p, BlockPos pos) {
+        if (!byRoad(level, pos)) return false;
+        CompoundTag memo = NicheActs.memo(p);
+        memo.putLong(SIGN, pos.asLong());
+        memo.putString(SIGN_DIM, level.dimension().location().toString());
+        return true;
+    }
+
+    /**
+     * A laden peddler at (x, z) passes {@code p}'s toll sign: one piece in twenty of each good, at least one piece in
+     * all, is left at it, once a peddler a sign. True when it paid.
+     */
+    static boolean tolled(ServerPlayer p, Traveler t, double x, double z) {
+        Optional<BlockPos> sign = sign(p);
+        if (sign.isEmpty() || !t.dimension.equals(p.level().dimension().location().toString())) return false;
+        BlockPos at = sign.get();
+        if (Math.hypot(x - at.getX() - 0.5, z - at.getZ() - 0.5) > SIGN_REACH) return false;
+        ServerLevel level = p.serverLevel();
+        if (level.isLoaded(at) && !level.getBlockState(at).is(BlockTags.ALL_SIGNS)) {   // the sign is gone
+            NicheActs.memo(p).remove(SIGN);
+            return false;
+        }
+        if (!PAID.add(t.id + "/" + at.asLong())) return false;
+        CompoundTag memo = NicheActs.memo(p);
+        CompoundTag till = memo.getCompound(TILL);
+        int pieces = 0;
+        String most = null;
+        for (Map.Entry<String, Integer> c : List.copyOf(t.cargo.entrySet())) {
+            if (most == null || c.getValue() > t.cargo.getOrDefault(most, 0)) most = c.getKey();
+            int took = t.take(c.getKey(), c.getValue() / 20);
+            if (took <= 0) continue;
+            till.putInt(c.getKey(), till.getInt(c.getKey()) + took);
+            pieces += took;
+        }
+        if (pieces == 0 && most != null) {   // a small load still leaves one piece
+            pieces = t.take(most, 1);
+            if (pieces > 0) till.putInt(most, till.getInt(most) + pieces);
+        }
+        if (pieces == 0) return false;
+        memo.put(TILL, till);
+        if (t.caravan != null) Caravans.lost(t.caravan, pieces);
+        if (level.isLoaded(at)) level.playSound(null, at, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7F, 1.4F);
+        return true;
+    }
+
+    /** Takes what {@code p}'s toll sign holds; returns the pieces taken. Trains the skill as a hold-up's goods do. */
+    static int collect(ServerLevel level, ServerPlayer p, BlockPos at) {
+        CompoundTag memo = NicheActs.memo(p);
+        CompoundTag till = memo.getCompound(TILL);
+        int pieces = 0;
+        for (String good : List.copyOf(till.getAllKeys())) {
+            int n = till.getInt(good);
+            Optional<Item> item = RoadGoods.INSTANCE.item(good);
+            if (n <= 0 || item.isEmpty()) continue;
+            for (int left = n; left > 0; left -= 64) {
+                ItemStack stack = new ItemStack(item.get(), Math.min(64, left));
+                if (!p.getInventory().add(stack)) p.drop(stack, false);
+            }
+            pieces += n;
+        }
+        memo.remove(TILL);
+        if (pieces == 0) {
+            Cue.no(p, at, Why.EMPTY);
+            return 0;
+        }
+        Cue.took(level, at);
+        NicheActs.credit(p, HoldUp.ROB, null, Math.min(8, Math.max(1, pieces / 4)));
+        return pieces;
+    }
+
+    private static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !(e.getLevel() instanceof ServerLevel level) || !ExileSkills.has(p, TOLL_COLLECTOR)) return;
+        BlockPos pos = e.getPos();
+        if (!level.getBlockState(pos).is(BlockTags.ALL_SIGNS)) return;
+        boolean mine = sign(p).filter(pos::equals).isPresent();
+        if (p.isSecondaryUseActive() && HoldUp.armed(p)) {
+            if (post(level, p, pos)) Cue.done(level, pos);
+            else Cue.no(p, pos, Why.PLACE);
+        } else if (mine && p.getMainHandItem().isEmpty()) {
+            collect(level, p, pos);
+        } else {
+            return;
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    // ---- Spook the Horses --------------------------------------------------------------------------------------------
+
+    private static void onImpact(ProjectileImpactEvent e) {
+        Projectile shot = e.getProjectile();
+        if (!(shot.level() instanceof ServerLevel level) || !(shot.getOwner() instanceof ServerPlayer p)
+                || !NicheActs.real(p) || e.getRayTraceResult().getType() != HitResult.Type.BLOCK
+                || !ExileSkills.has(p, SPOOK_THE_HORSES)) return;
+        Vec3 at = e.getRayTraceResult().getLocation();
+        for (TravelerEntity walker : level.getEntitiesOfClass(TravelerEntity.class, new AABB(at, at).inflate(SPOOK),
+                w -> w.isAlive() && w.role() == Traveler.Role.PEDDLER)) {
+            if (spook(level, walker, p) > 0) return;
+        }
+    }
+
+    /**
+     * A shot lands by {@code walker}: it bolts and spills a quarter of each good, once. The spill is a theft from the
+     * town it set out from, seen by whoever sees the one who shot. Returns the pieces spilled.
+     */
+    static int spook(ServerLevel level, TravelerEntity walker, ServerPlayer p) {
+        Optional<Traveler> found = RoadsManager.find(level.getServer(), walker);
+        if (found.isEmpty() || found.get().cargoUnits() <= 0 || !SPOOKED.add(found.get().id)) return 0;
+        Traveler t = found.get();
+        int pieces = 0;
+        long worth = 0;
+        for (Map.Entry<String, Integer> c : List.copyOf(t.cargo.entrySet())) {
+            int took = t.take(c.getKey(), (c.getValue() + 3) / 4);
+            if (took <= 0) continue;
+            pieces += took;
+            worth += DailyTick.goods.get(c.getKey()).map(Commodity::baseValue).orElse(1L) * took;
+            Optional<Item> item = RoadGoods.INSTANCE.item(c.getKey());
+            if (item.isEmpty()) continue;
+            ItemStack spilled = new ItemStack(item.get(), Math.min(RoadsManager.MAX_DROP, took));
+            var drop = walker.spawnAtLocation(spilled);
+            if (drop != null) drop.setDeltaMovement((level.random.nextDouble() - 0.5) * 0.5, 0.3, (level.random.nextDouble() - 0.5) * 0.5);
+        }
+        if (pieces == 0) return 0;
+        if (t.caravan != null) Caravans.lost(t.caravan, pieces);
+        RoadsData.get(level.getServer()).setDirty();
+        Vec3 away = walker.position().subtract(p.position()).normalize().scale(10);
+        walker.getNavigation().moveTo(walker.getX() + away.x, walker.getY(), walker.getZ() + away.z, 0.9);
+        level.playSound(null, walker.blockPosition(), SoundEvents.HORSE_ANGRY, SoundSource.NEUTRAL, 1F, 1F);
+        NicheActs.credit(p, HoldUp.ROB, null, Math.min(8, Math.max(1, pieces / 4)));
+        List<UUID> seenBy = new ArrayList<>();
+        for (LivingEntity w : ExileServices.sight().witnesses(level, p, HoldUp.WITNESS_RADIUS)) if (!(w instanceof Player)) seenBy.add(w.getUUID());
+        ExileServices.crimes().report(level, p.blockPosition(),
+                Crime.of(CrimeKind.THEFT, Characters.id(p), t.from, Math.max(1, worth)), seenBy);
+        return pieces;
+    }
+
+    // ---- Roadblock ---------------------------------------------------------------------------------------------------
+
+    private static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !(e.getLevel() instanceof ServerLevel level)
+                || !e.getPlacedBlock().is(BlockTags.LOGS) || level(p) < ROADBLOCK) return;
+        blocked(level, e.getPos());
+    }
+
+    /** A log was set at {@code pos}: each laden peddler it lies ahead of, within {@link #BLOCK} blocks, halts. */
+    static int blocked(ServerLevel level, BlockPos pos) {
+        int halted = 0;
+        for (TravelerEntity walker : level.getEntitiesOfClass(TravelerEntity.class, new AABB(pos).inflate(BLOCK),
+                w -> w.isAlive() && w.role() == Traveler.Role.PEDDLER && w.travelerId().isPresent())) {
+            double[] ahead = walker.ahead(BLOCK);
+            double ax = ahead[0] - walker.getX(), az = ahead[1] - walker.getZ();
+            double bx = pos.getX() + 0.5 - walker.getX(), bz = pos.getZ() + 0.5 - walker.getZ();
+            double along = Math.hypot(ax, az);
+            if (along < 0.01) continue;
+            double forward = (ax * bx + az * bz) / along, aside = Math.abs(ax * bz - az * bx) / along;
+            if (forward <= 0 || forward > BLOCK || aside > 2.5) continue;   // not in its way
+            walker.halt(level.getGameTime() + HALT_TICKS);
+            Cue.say(walker, net.minecraft.network.chat.Component.translatable("message.exile_legends.peddler.roadblock"));
+            halted++;
+        }
+        return halted;
+    }
+}

@@ -15633,6 +15633,37 @@ never in a slice. None of them is in the issue's lines.
 - **Stand-ins:** the hearth is chiselled nether brick (magma when open), the shackle post an iron bar, the winch a
   grindstone.
 
+## The two wonders: follow-ons (#3460, 2026-12-13; agent defaults, Ian may overrule)
+
+Built in code, not compiled, not seen in a world.
+
+- **Olsyippius's gate toll is on the quick way up only.** A Legends toll post bars the sea gate's tunnel (the way
+  to the lift), at a fixed 50 in the thousand of the worth of the goods carried. The four ramps and the Spire's
+  stair stay free, so the toll never shuts the city. The rate is Ian's to move.
+- **A market and a tavern by narrower lanes,** not a bigger stack: the quarter's lanes go from 3 to 2 and the market
+  hall is 13 to 15 by 9 to 11. The planner then places the council hall, market hall, tavern and granary on all ten
+  seeds tried, with every street cell reached.
+- **Thanok's second ending is to sell the rising.** A player who has heard a collared hand's plea, has broken no
+  post and is no Runehand asks an overseer, who names the price; asked again while sneaking, within a minute, the
+  overseer pays 240 copper. Every gang is chained again, the rising is over for that world, the hearths are free to
+  the informer, and the collared hands will not speak to them. The price is Ian's to move.
+- **Standing, not a title.** There is no core faction `thanok`, and the overseers are Kaplan's men whom no player
+  joins, so no title is given. Freeing the mines gives Crown standing +10 and selling them -10: the Crown's law
+  forbids the collar, and the collared are its subjects. A title is ruled out until a faction exists to give one.
+- **Rumours:** the realm's townsfolk tell either ending (Chronicle kinds `realm.thanok_freed`, `realm.thanok_sold`).
+- **The overseers' shop is a factor's counter:** one factor in the Pithead's weigh house and one in the Gilded
+  Hall, selling raw iron, iron ingots and coal for coin at a quarter over the market's base worth, restocked each
+  day (`legends/thanok/wares.json`). It sells what the mines dig and buys nothing. A Runehand is turned away.
+- **Ruled out: the tunnel road.** The Pithead's rope lift and its never-shut stair are the way down; a second,
+  gated road from the surface would be a third way to one floor.
+- **Ruled out: the Director's crisis beat.** Thanok has no ledger house for the Director to press, and the choice
+  between freeing and selling is the crisis. The story engine is also on its way to Annal (#3182).
+- **Both wonders' structures skip the biome test and the dry-land rule.** Their one site is chosen by the site
+  search, so a cave biome from another mod, or the sea Olsyippius stands in, cannot refuse the start.
+- **Not built, and not ruled out:** the harbour council's seats, boats for hire and the designed templates
+  (#3480). The first two need Olsyippius to be a living Commons town, whose centre the `one_town` tag would put
+  on the Spire's top.
+
 ## Feats written ahead of their code (#2232, 2026-12-13; agent defaults, Ian may overrule)
 
 - **A feat whose verb is not in code is not offered.** The 314 feats written to bring the pool past twice level 999
@@ -15737,6 +15768,24 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   the player's feet, dropping it as an item.
 - **"Placed" is read from the block**, since the game does not remember who set it: anything but soul sand, soul
   soil, bone block and wither-immune blocks. The hall's fight blocks will replace this when the hall is built.
+
+## The Weighing Hall as built (#3099, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Built in code, not from a Blender model.** Plan 27 routes the hall through the structure pipeline (a concept
+  sheet, then a model). It is laid by `tools/structures/weighing_hall.py` in vanilla blackstone, bone and soul soil,
+  as the Eyrie is, so the fight has its ground now; a modelled hall can replace the template under the same altar.
+- **One to a Nether region** reads as a 48-chunk grid (768 blocks), 24 chunks apart at least, in Soul Sand Valleys
+  only, with the floor at y 38.
+- **Fight blocks crumble away**, in a spill of soul sand, as the Selenarch's crumble to dust. The plan's "crumble to
+  soul sand" would leave a soul sand tower standing, which his bolt does not strike.
+- **After a reset the heart rests in the altar's pan** and a bare hand on the altar presses it down again. The
+  heart is never handed back as an item.
+- **The Last Weighing lights all forty-two Assessors** over its 200 ticks, the last as the count runs out, from the
+  door up the west wall, behind the altar, and back down the east wall.
+- **One heart fragment a hall**, in the sarcophagus of the outer tomb. A second fight needs a second hall.
+- **His kill drops the stilled heart only** (one a fighter on the first kill, one on a repeat). Feathergold and his
+  mask are not built, so they are not in the table.
+- **The embalmed and the raptor keep their stand-ins** (zombified piglins, a skeleton) until their models are drawn.
 
 ## Bee-proof is silk mesh on all four Tinkers armour pieces (#935, 2026-12-13; agent defaults, Ian may overrule)
 
@@ -15874,6 +15923,32 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   plinth's rod on a later visit, one or two blocks over the block the hall was built round.
 - Not compiled; GameTests written, not run.
 
+### The Hundredcar's gaps (#3459, same day; not compiled)
+
+- **The crown is a wall block with six petal states.** The head stamps the crown it drops with which petals were
+  whole (the item's block-state component), the block shows them, and its loot table copies them back. Chosen over a
+  block entity: six booleans fit a block state, and a state needs no renderer. Stand-in cuboids until it is drawn.
+- **The ruby lens crafts 1:1 into `exile_core:ruby_rod`**, by hand. The plan calls it "a laser emitter's gain rod
+  without the lapidary wheel", so it is the same rod, and no second laser recipe is needed. Once per first kill, so
+  it skips one cutting, not the wheel.
+- **The Sounding Charge is five wide** (twelve steel, two gunpowder, a fluix crystal; `exile_core:shaped`), which puts
+  it on the engineering bench, and Engineering 46 by a `recipe_skills` rule (soft). Chosen over a stage lock: the
+  bench ring is how Act 5 to 7 crafts are gated everywhere else.
+- **A saved fight keeps its pieces, not its pins.** The head saves each piece's cars, state, clock, head point and
+  heading; on load the train is rebuilt as straight lengths behind each head and bends form again as it runs. Broken
+  pins part-way through are forgotten (a pin is a few hits). Chosen over saving every path point of 100 cars.
+- **Disjoint reaches Monster Expansion's monsters** through one new field on its pre-damage event (`partScale`,
+  recorded in `mods/monster-expansion/FORK.md`): the trait scales the damage a hit does to their parts, not to the
+  monster.
+
+### The Keeper's Crucible's fourth harness (#3459, same day; not compiled)
+
+- **The Crucible Harness** (`exile_frontier:crucible_harness`): 3 scorchsteel ingots and 3 leather round a Keeper's
+  Crucible. The Crucible is a vessel and the grid hands it back, so the harness never costs the smeltery its core.
+  Used once, it is spent and opens one accessory slot for that character for good (the pool still stops at six); a
+  second is refused. It is the Seal Harness's twin under its own source (`crucible_harness`), so the two stack.
+  Chosen over spending the Crucible: a solo player has one, and it is what lets the smeltery alloy.
+
 ## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
 
 - **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's
@@ -15888,6 +15963,130 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   that says off or out of budget, and stops after twenty minutes whatever happens; the rest keep their templates.
   With the default 40 calls a day only the first few dozen stories of a world get written text. Raising
   `calls_per_day` for a world's first day, or the Batch API, is the way to more.
+- **The Claude adapter is not built**, and no dependency was added: the design asks for the official `anthropic-java`
+  SDK jar-in-jar after checking its Kotlin, OkHttp and Jackson against the pack's jars, which are not on the cloud
+  machine. Until it is in, the service is off and every text is its template.
+- Not compiled; `JevClaimsTest` and `WrittenFactsTest` have not been run.
+
+## Tomes hold cards as pages (#735, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A card page is a stand-in Iron's spell**, `exile_core:page_1` to `page_9`, one per page place (a spellbook holds
+  each spell once), not a wheel hook: Iron's wheel, spell bar and cast key then work on it untouched.
+- **Nine card pages at most** (the Codex's count), and never more than the book has pages: a card page takes one of
+  the book's own.
+- **Set at the Arcana bench, with no menu**: the tome lies on a cell, the card is used on it; sneak-use empty-handed
+  takes the last one back. Setting a page is not gated by Arcana (the parchment was already written under that gate);
+  casting it is gated by Channeling on the card's own circle.
+- **Only payload cards of other mods are pages.** Deck and logic cards are refused (a tome is a choice, not a deck),
+  and an Iron's scroll is inscribed at Iron's table as before.
+- **The stand-in costs nothing itself**; the card's mod charges the one bar. It has a one-second cooldown.
+- **A card page torn out at Iron's table is put back** the next time the tome is on the bench, so a card is never
+  stranded on a tome.
+- Not compiled. Iron's registry key, mutable container and `Utils.getPlayerSpellbookStack` are written from memory.
+
+## Wild fauna built: five families, 14 forms (#2487, 2026-12-13; agent defaults, Ian may overrule)
+
+The five planned families of `docs/progression/balance/roster.json` are built in Exile Frontier's `wilds` package
+in the Moon fauna's pattern (a `PartedMob` on GeckoLib, one verb a form, a tell of at least 15 ticks before a heavy
+blow, one breakable part that takes the verb away). Not compiled, not seen in play. Defaults taken:
+
+- **Stand-in models and skins, drawn by rule** (`tools/textures/wild_fauna.py`), as the Moon fauna's are: one box
+  model a family, a banded skin a form with its field marks. The five family models and 14 skins are art owed.
+- **No new entities for thrown things.** The Stump Brute's clod, the Quillcaster's quills, the Spitter's gob and the
+  Bonebreaker's stone are particles along their path and a burst where they land, so nothing new needs a model.
+- **No jelly cell block yet.** The stonewasp hive is hidden in the rock: a player's digging in stone below y 0 in a
+  hive biome stirs it, the rock drips as a warning from 12 blocks, and at 20 a cell splits behind the last block
+  broken and eight grubs pour out after two seconds, unless the hole was sealed or there is fire by it. Resting
+  settles the hive (one block every five seconds). A placed cell block, the jelly as food and machine drills waking
+  the hive (only a player's own digging counts now) wait for art and a follow-up.
+- **Felling wakes the rootlings**: one log in twelve in old woodland stands over a den (four Rootlings and a Mender
+  come up after a second and a half), at most one band a player every five minutes.
+- **The Warder's plate is a rule of facing, not a hitbox**: blows from within 75 degrees of its front let a
+  twentieth through and crack the plate by the whole blow; it breaks after 60% of the Warder's health has landed
+  on it. It turns four degrees a tick.
+- **The Gloom Skink's answer is a blow while it swells** (it swallows the tongue), since its snare needs no clear
+  line once started; its throat is a weak spot and, destroyed, ends the snare for good.
+- **The Thornback's ball pricks only blows by hand** (an arrow pricks nobody) and takes a fifth of them; it cannot
+  curl again for a few seconds after it uncurls.
+- **The Ashpicker never attacks anyone at half health or better.** It has no other attack.
+- **The Pyre Kite's lane is ten blocks.** Where the mobGriefing rule is off it leaves no fire behind but still sets
+  alight whoever is in the lane.
+- **Loot is coins only**, by role as the Moon fauna's (swarm 8-16, skirmisher 12-24, common 20-40, bruiser 40-80):
+  no new material, so nothing new needs a role.
+- **Spawns** are by biome tag and in the dark like vanilla monsters (the ash kites in any light, the stonewasps
+  only below y 0); the weights are first guesses and nothing gates a family by act beyond where it lives. The
+  Stonewasp Grub has no spawn rule.
+- **Sounds are vanilla's** (frog, armadillo, fox, bee, phantom) until the families have their own.
+
+## Crime niche perks get their real behaviour (#1501, 2026-12-13; agent defaults, Ian may overrule)
+
+- **Toll Collector pays in kind and is no crime**: a crouch-used sign by a road is the highwayman's toll sign for a
+  day; each laden peddler who passes leaves a twentieth of each good, collected empty-handed. Nobody reports it.
+- **Masked (Highway Robbery 70) means no report and no lost regard** while a mask is worn (item tag
+  `exile_core:highwayman_masks`: the bandana); Gentleman Thief (99) takes the best crate whole and leaves no grudge.
+- **Legend of the Road**: masked, a peddler never refuses and the chronicle names the mask. "Twice the escort" is not
+  built: peddlers walk without one.
+- **Spook the Horses** spills a quarter of a load once per peddler and is reported as theft; **Roadblock** (45) is a
+  log set down within twelve blocks ahead of a walker, who halts for thirty seconds.
+- **Swap and Ghost delay the report** (a day; until dawn) rather than cancel it; **Fill It In** counts a crypt chest or
+  a coffin or sarcophagus block as a grave, within five minutes of the take, with dirt in hand.
+- **IOU**: one note at a time, for a witness's or a guard's bribe; unpaid after seven days it comes back as twice the
+  heat it bought off. Settled by asking anyone of that town.
+- **Bought** needs a guard bribed within the payroll's days, once a day; **Wave Through** covers players within
+  sixteen blocks of the one who paid.
+- **Leave Town** keeps a scared witness from telling for seven days (kept in memory: a restart brings them back);
+  **Bogeyman** quiets every other pending witness of that town when one threat works; **Good Cop** lets another player
+  talk a witness round at twice the lying chance within a minute of the failed threat.
+- **Cellmate** is one realm rumour per sentence, half a minute in; **Connections** leads to the nearest fence on a
+  served release (no job board exists); **File in a Cake** opens the cell door for a minute and is still a breakout.
+- **Manacles** is a chain on a named foe: pinned for good. Bring Them In (walking a bound foe in) is not built.
+- **Tax Evasion's bonus** lightens tolls only; tithes move inside the realm simulation and are not touched.
+- **Left as stand-ins**: Cash Only, Charitable Foundation, Yard Rules, Retainer, and the bounty-coin bonus.
+- Not compiled; the new GameTest (`WatchGameTest.aForgedPaperIsShownAtTheStop`) has not been run.
+
+## Sentries play a deck (#3398, 2026-12-13; agent defaults, Ian may overrule)
+
+- **The sentry is Ars' basic, timer and enchanted spell turret**, by block id; no new block. The rotating turret keeps
+  Ars' own one-sentence cast (it aims itself in its own code) and takes no cards.
+- **Four slots, one card a cast, a second between casts, two seconds to recharge, full burn, no school**: a short
+  deck, under the six of the first wand. A school's sentry is any sentry holding that school's cards (#1831's rule).
+- **No menu**: a card used on the turret is laid at the end; sneak-use empty-handed takes the last one back, anywhere
+  (no Arcana bench needed, as the deck sits on a placed block). A written parchment used on a turret is now a card, so
+  Ars' own way of setting a turret's sentence is closed; a turret with no cards still casts a sentence it already had.
+- **It pays in Source after the cast**, 1 Source a Resonance, from jars within 10 blocks. An unpaid cast is owed and
+  the sentry stays silent until the jars pay it, so a sentry with no jar gets one cast per placement.
+- **Its circle is the Channeling of whoever laid its last card**, one over allowed, as in their hand.
+- **A found card's charges run down in a sentry** as on a wand: the sentry knows no words.
+- **Breaking it drops the cards**; an explosion or a piston loses them (the turret's own item does not carry a deck).
+  Unravelling is by card, since the sentry is a block and not a vessel item.
+- **It casts as one shared fake player**, "[Sentry]", so its kills and hits are nobody's.
+- Not compiled. `BasicSpellTurret.shootSpell(ServerLevel, BlockPos)` is from memory; the mixin is not required, so a
+  wrong name leaves Ars' cast in place and the GameTest `aSentryFiresAHolyCard` fails.
+
+## Realm history tuning (#1562, 2026-12-13; agent defaults, Ian may overrule)
+
+- **A reeve is raised with a family**: the founder, a spouse and a child aged one to eleven (`Succession.raise`, and
+  the Rust `succession::raise`). Over ten 300-year fixture histories house endings fell from 668 to 508, and houses
+  that end within thirty years of being raised from 153 to 2. Most of what still ends is a landless house dying out.
+- **A coined artifact name takes its second middle and tail only within nine letters**: Halesric and Galirion stay,
+  Halesricithast does not. This renames heirlooms in worlds made before it (names are coined from the seed when read).
+- **A settled grudge is told with its houses and its cause**: "House Ashholt laid down its grudge against House
+  Greymantle over a sacked town".
+- **Tried and taken out, a ruler's hand**: a duke keeping three baronies and a king five, granting the farthest of
+  the rest to a reeve each spring, left every seed with 2 to 18 realms and 20 or more living houses. But each new house
+  digs its crypt in a cave, so beasts ran out of dens and the bounty, gift and den tests lost their subjects. The floor
+  on surviving realms stays open until beasts' dens are settled with it.
+
+## Delve shells built in code (#2344, 2026-12-13; agent default, Ian may overrule)
+
+- **A code-built shell stands in for the authored templates.** When a delve's doorway arch is first raised,
+  `DelveShells` builds a shell round it in the delve's masonry: a broken ring of wall (tower 5 courses, keep 4, village,
+  cloister and shrine 3, vault, camp and workings 2, less one to four courses by decay), a roofed house for a crypt, an
+  earth mound for a barrow, mossy rocks for a den. It sets blocks only into air and follows the ground, so it never
+  cuts into a hill or a building. Authored templates per shell and culture are art, #3484; where one exists it should
+  replace the code-built shell.
+
+
 - **The Claude adapter is `ai/ClaudeWriter`, on `anthropic-java` 3.21.0, jar-in-jar in Exile Core** (2026-12-13).
   The check against the pack's jars (`pack-run/server`): no pack jar carries OkHttp, Okio or Jackson; Kotlin for Forge
   brings kotlin-stdlib and kotlin-reflect 2.4.21, above the SDK's 1.9.0 floor, and JarJar loads the highest version

@@ -84,7 +84,7 @@
           "text": "a grave you fill back in looks untouched: no grudge, no report",
           "level": 40,
           "needs": "a shovel",
-          "how": "Fill a grave back in and it looks untouched, with no grudge and no report."
+          "how": "Within five minutes of robbing a grave, crouch-use dirt on it: it looks untouched, with no grudge and no report."
         },
         {
           "id": "restless_help",

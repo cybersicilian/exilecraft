@@ -1,5 +1,5 @@
 {
-  "_doc": "Olsyippius, the citadel from the sea to the sky (docs/places/olsyippius.md, #2265): the walled city on the stack's top, a lower town and a top terrace round the Spire, laid by the Olsyippius structure through Capitals.lay, not a capital of its own. A free port: stone brick and pale diorite under verdigris roofs. The seat is the Spire's plot, reserved as a template so the planner builds nothing there: the structure raises the needle on it (OlsyippiusSpire). Its radius, step and terraces are the plan's (OlsyippiusPlan CITY_RADIUS, BASE = CITY + one step). Rooms are the Settlers' capital's, first drafts.",
+  "_doc": "Olsyippius, the citadel from the sea to the sky (docs/places/olsyippius.md, #2265): the walled city on the stack's top, a lower town and a top terrace round the Spire, laid by the Olsyippius structure through Capitals.lay, not a capital of its own. A free port: stone brick and pale diorite under verdigris roofs. The seat is the Spire's plot, reserved as a template so the planner builds nothing there: the structure raises the needle on it (OlsyippiusSpire). Its radius, step and terraces are the plan's (OlsyippiusPlan CITY_RADIUS, BASE = CITY + one step). Rooms are the Settlers' capital's, first drafts. The lanes are two wide and the Market Hall thirteen by nine at the least, so the council's hall, the market, a tavern and the granary each find a plot between the ring street and the wall on a stack this small (#3460; QuartersPlanTest holds it).",
   "culture": "settler",
   "titles": [
     "Olsyippius"
@@ -12,7 +12,7 @@
   "layout": {
     "kind": "terraces",
     "avenue": 5,
-    "lane": 3,
+    "lane": 2,
     "rings": [
       0.5
     ],
@@ -150,12 +150,12 @@
       "min": 1,
       "max": 1,
       "width": [
-        15,
-        17
+        13,
+        15
       ],
       "depth": [
-        11,
-        13
+        9,
+        11
       ],
       "floors": [
         1,

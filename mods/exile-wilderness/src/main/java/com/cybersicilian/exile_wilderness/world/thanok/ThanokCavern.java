@@ -40,6 +40,15 @@ public final class ThanokCavern {
         TYPES.register(modBus);
     }
 
+    /**
+     * The terrain under the cavern's cut, or {@code density} itself when it is not cut. The cut is always the
+     * outermost wrap ({@link #install} runs last), so whoever asks what the overworld's final density already is
+     * (the Wayworks' spans) looks through it and does not wrap the terrain twice (#3460).
+     */
+    public static DensityFunction under(DensityFunction density) {
+        return density instanceof Carved c ? c.argument() : density;
+    }
+
     /** Cuts the cavern into the overworld's terrain; nothing if it is already cut or the generator has no noise. */
     public static void install(ServerLevel overworld, Site site) {
         if (!(overworld.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)) {

@@ -1,0 +1,61 @@
+{
+  "entity": "exile_frontier:stonewasp_grub",
+  "kind": "monster",
+  "act": 6,
+  "acts": [
+    6,
+    7
+  ],
+  "role": "swarm",
+  "level": 500,
+  "habitat": [
+    "minecraft:dripstone_caves",
+    "minecraft:deep_dark",
+    "minecraft:lush_caves"
+  ],
+  "drops": "exile_frontier:entities/stonewasp_grub",
+  "weaknesses": [
+    "fire",
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.stonewasp_grub.lore",
+  "behaviour": "exile_frontier.bestiary.stonewasp_grub.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

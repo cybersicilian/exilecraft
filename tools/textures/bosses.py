@@ -44,9 +44,9 @@ ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main",
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
-          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"], "mossback_engine": ["mossback_engine", "mossback_plate"],
-          "siege_loom": ["siege_loom"],
-          "cannon_walker": ["cannon_walker"], "drill_abbot": ["drill_abbot", "lay_brother"]}
+          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"], "mossback_engine": ["mossback_engine", "mossback_plate"]}
+# The old Act 9 trio (siege_loom, cannon_walker, drill_abbot and its lay_brother) is retired: models, sheets and
+# drafts removed (#3459; plans 13-15 keep their history).
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
 BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
 BOSSES["concord_engine"] = ["concord_engine"]  # the couplings of the three Act 9 hangar engines (plan 25)
@@ -91,18 +91,6 @@ CRACKS = {
     # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
     # Each piston leg snaps off at the hip, leaving its stump; the tail's whistle stacks shear off and its shriek ends.
     "mossback_engine": {"zones": ["heart", "stacks"] + [f"leg_{s}{i}" for s in "lr" for i in range(2, 5)], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
-    # The carriage and jacquard crack by their own hits; a shuttle box breaks away and its side's picks end.
-    "siege_loom": {"zones": ["carriage", "jacquard", "shuttle_box_l", "shuttle_box_r"],
-                   "origins": ["girder_l", "girder_r", "truck_l", "truck_r", "reed"]},
-    # The mantlet, breech and barrel crack by their own hits; a mortar well wrecks at its share, leaving its stump; a
-    # leg's shin snaps at the knee, leaving the thigh and its ram.
-    "cannon_walker": {"zones": ["mantlet", "breech", "barrel", "mortar_l", "mortar_r"]
-                      + [f"leg_{k}_shin" for k in ("fl", "fr", "bl", "br")],
-                      "origins": ["hull", "turret", "leg_fl_shin", "leg_br_shin"]},
-    # The bit, gearbox, hopper and censer crack by their own hits; the right forearm on the shaft breaks off at the
-    # elbow; the treads and hood crack with the body.
-    "drill_abbot": {"zones": ["bit", "gearbox", "hopper", "censer", "arm_r_fore"],
-                    "origins": ["hull", "torso", "tread_l", "tread_r", "hood"]},
 }
 # The nucleus (the weak point) cracks by its own hits, the crown's crystals as the body is hurt; gel never cracks.
 CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}

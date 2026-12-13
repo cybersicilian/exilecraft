@@ -85,6 +85,7 @@ final class Witnesses {
         Entity first = null;   // the card on talking a witness round stands by the first one
         List<Townsperson> telling = new ArrayList<>();
         for (Townsperson w : witnesses) {   // Lying 40: a guard shows a trespasser the way out instead
+            if (CrimePerks.gone(level, w.id)) continue;   // Intimidation 70: scared off, they keep away and say nothing
             if (!LawPerks.lostMyWay(crime, w, level.getEntity(w.id), offender)) telling.add(w);
         }
         boolean outweighed = LawPerks.wordOfHonour(offender, telling.size());   // Lying 90: one word against one
