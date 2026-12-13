@@ -4,6 +4,15 @@ You are joining a pack that many Claude sessions are already building, in this s
 Read this file, then `AGENTS.md` (the machine rules; Antigravity loads it too), then the top of `HANDOFF.md`.
 Your work queue is [docs/agents/antigravity/PACKETS.md](docs/agents/antigravity/PACKETS.md).
 
+## The goal: zero open GitHub issues (Ian, 13 Dec 2026)
+
+Ian's standing goal is **zero open issues on `cybersicilian/exilecraft`, as fast as possible**. Resolve, never
+drop: an issue closes when its "done when" holds (or, for a play check, when it is folded into the play-check
+tracker #3450 as that issue says). Never close an issue as "won't do", duplicate or stale to make the number fall
+unless it really is a duplicate (link the original) or Ian decided it. The Claude sessions are out of quota until
+about 19 Dec, so **you carry the sweep**: after your own queue, take every open issue no one else holds
+(`docs/agents/antigravity/PACKETS.md` § "Zero issues").
+
 ## What Exilecraft is
 
 A private Minecraft modpack for Ian's friend group (about four players), on **NeoForge 1.21.1** (Java 21).
