@@ -35,6 +35,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
         com.cybersicilian.exile_tinkers.gunsmith.Gunsmith.register(modBus);
         com.cybersicilian.exile_tinkers.jewel.Jewelry.register(modBus);
+        com.cybersicilian.exile_tinkers.lapidary.Lapidary.register(modBus);   // the lapidary wheel, rough and cut gems (#683)
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
         com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
         com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
@@ -75,6 +76,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.BrittleCastModifier.register();
         com.cybersicilian.exile_tinkers.modifier.OverreachModifier.register();   // the Sapper Leviathan's Dissonant drop (#2999)
         com.cybersicilian.exile_tinkers.modifier.WindwardModifier.register();    // the Iron Harrier's Dissonant drop (#3001)
+        com.cybersicilian.exile_tinkers.modifier.PincerModifier.register();      // the Crane Foreman's Dissonant drop (#3000)
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.HeraldryModifier.register();   // Dreadvelvet's trait, the Dread Queen's drop (#3113)

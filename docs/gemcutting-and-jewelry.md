@@ -66,6 +66,17 @@ purity's pattern over the gem. The Gem Cutting Table is hidden once the wheel la
 
 The wheel also grinds the laser's **ruby rod** from red corundum (#1516).
 
+**As built (#683, `mods/exile-tinkers` `lapidary/`, 2026-12-13; not yet compiled or booted).** The block is
+`exile_tinkers:lapidary_wheel`. A cut gem carries `exile_tinkers:cut` (`GemCut`: its pattern, grade, lost cells and
+cutter); a part-cut stone lifted off carries `exile_tinkers:lap_work`. Any use grinds, with no tool in hand. The
+cut styles, parcels and upgrade costs are data under `data/exile_tinkers/exile/lapidary/`, written from
+[progression/gems.json](progression/gems.json) by `tools/progression/gen_lapidary.py`. The upgrade costs are written
+out there (gem dust 1, 3, 5, 7, 9 by step and three of the rarity material of the purity reached) and not read from
+Apotheosis's recipe. A raise's materials come back if the gem is lifted before it is finished; a raise ground three
+cells past its line leaves the gem at its old purity. A placed Gem Cutting Table never opens and points to the wheel
+(`exile_core:retired_gem_cutting_tables`). The defaults are in
+[progression/DESIGN-CALLS.md](progression/DESIGN-CALLS.md) § "The lapidary wheel (#683".
+
 ## Jewel parts
 
 These are three new Tinkers parts on the existing stat types, so every Tinkers material works with no new stat data.

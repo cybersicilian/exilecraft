@@ -14724,3 +14724,33 @@ The rest of the fight is written, not compiled. Choices made without asking:
   whatever lifts them; it adds a quarter to the climb, on the wearer's own client. It fits chestplates; wings count
   when they are in that tag.
 - **The audits' clip re-keys** (the stall and death jolts, the sinks) stay with the art pass.
+
+## The lapidary wheel (#683, agent defaults, 2026-12-13)
+
+Built to docs/gemcutting-and-jewelry.md; these are the choices that document left open. None compiled or booted.
+
+- **A gem is rough until cut.** `exile_tinkers:cut` (`lapidary/GemCut`: pattern, grade, lost cells, cutter) marks a cut
+  gem. `GemSetting.cut` and the jewel setting's fitter now ask for it, so every gem that drops or is found is a rough
+  stone and sets nowhere until it has been on the wheel. Gems already seated stay seated.
+- **The wheel is Act 1, Gemcutting 1**, as the design says, and takes the gem cutting table's recipe at the Arcana
+  bench. Since no gem sets uncut, the pacing move that put gem cutting at Act 2 (`gem-cutting` in pacing.json) is
+  dropped: it would have left Act 1's gems unusable. Raising a purity is still paced by its materials (the rarity
+  material of the purity reached: common Act 0, uncommon 2, rare 4, epic 6, mythic 9).
+- **Upgrade costs are data, not read from Apotheosis's recipe.** `exile/lapidary/upgrades.json`: a second cut gem of
+  the same kind and purity, gem dust (1, 3, 5, 7, 9 by step) and three of the rarity material of the purity reached.
+  The design asked to read Apotheosis's own upgrade recipe; its recipe class could not be checked without a build,
+  so the costs are written out and can be set to match in one file.
+- **Parcels:** four of a small stone (a diamond, an emerald, a corundum cluster), one specimen or block; a parcel cuts
+  at cracked, or flawed for a mineral of Act 7 on (where its gem drops flawed and up).
+- **Any use grinds;** no tool is held and nothing wears. The crank is in the model only.
+- **A ruined cut:** grinding the heart leaves gem dust, one and one more per purity above cracked; a raise that
+  shatters loses the gem and its materials the same way. A raise ground three cells past the line keeps the gem at
+  its old purity (Rough) and spends the materials.
+- **Lifting a raise** gives back the gem and the materials; only a rough stone keeps its work.
+- **Masterwork:** a clean cut at Gemcutting 99 has the forge's one-in-four chance of Masterwork.
+- **XP:** 6 Gemcutting XP times the purity's rank (1 to 6), raised a quarter per grade step, five times for the first
+  of each gem and purity.
+- **The Gem Cutting Table** is cut: recipe off, hidden, and a placed one never opens and points to the wheel
+  (`exile_core:retired_gem_cutting_tables`).
+- **Not done here:** the ruby rod ground from red corundum (#1516), and the wheel's own block art (it stands on
+  vanilla planks and smooth stone).

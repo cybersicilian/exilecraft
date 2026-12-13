@@ -2822,5 +2822,22 @@
   "modifier.exile_tinkers.profile_broad": "Broad",
   "modifier.exile_tinkers.profile_broad.flavor": "Metal behind the edge",
   "modifier.exile_tinkers.profile_broad.description": "Drawn out broad: 15% more durability, 5% less attack speed.",
-  "exile_tinkers.forging.profile.broad": "Broad profile"
+  "exile_tinkers.forging.profile.broad": "Broad profile",
+  "block.exile_tinkers.lapidary_wheel": "Lapidary Wheel",
+  "exile_tinkers.lapidary.rough": "Rough stone, %s",
+  "exile_tinkers.lapidary.part_cut": "Part cut: set it back on the wheel to carry on",
+  "exile_tinkers.lapidary.size.cracked": "a chip",
+  "exile_tinkers.lapidary.size.chipped": "small",
+  "exile_tinkers.lapidary.size.flawed": "middling",
+  "exile_tinkers.lapidary.size.normal": "good-sized",
+  "exile_tinkers.lapidary.size.flawless": "large",
+  "exile_tinkers.lapidary.size.perfect": "very large",
+  "exile_tinkers.lapidary.cut.cabochon": "cabochon",
+  "exile_tinkers.lapidary.cut.table": "table cut",
+  "exile_tinkers.lapidary.cut.step": "step cut",
+  "exile_tinkers.lapidary.cut.rose": "rose cut",
+  "exile_tinkers.lapidary.cut.brilliant": "brilliant",
+  "exile_tinkers.lapidary.cut.drilled": "drilled",
+  "exile_tinkers.lapidary.tooltip.cut": "%s %s",
+  "exile_tinkers.lapidary.tooltip.cut_by": "%s %s, cut by %s"
 }
