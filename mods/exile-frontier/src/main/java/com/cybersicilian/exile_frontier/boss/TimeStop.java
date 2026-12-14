@@ -26,7 +26,8 @@ import org.jetbrains.annotations.Nullable;
  * at release with the speed it had. Every few ticks each moving thing in the stop draws its next 20 ticks of travel as
  * a trace, so every hanging threat shows where it will go.
  *
- * <p>General: any boss or device can stop time with {@link #stop} and let go with {@link #release}. Server side only;
+ * <p>General: any boss or device can stop time with {@link #stop} and let go with {@link #release}. A stop whose owner
+ * has left the level is dropped the first time it would hold something. Server side only;
  * clients see stopped entities hold still because the server stops sending them on. Not saved: a stop dies with a
  * restart, and its owner's lock with it.
  */
@@ -81,8 +82,26 @@ public final class TimeStop {
     public static boolean stopped(Entity e) {
         if (ZONES.isEmpty() || exempt(e)) return false;
         long now = e.level().getGameTime();
-        for (Zone z : ZONES.values()) if (z.until() > now && z.holds(e) && !e.getUUID().equals(z.owner())) return true;
+        for (Zone z : ZONES.values()) {
+            if (z.until() <= now || !z.holds(e) || e.getUUID().equals(z.owner())) continue;
+            if (orphaned(z, e.level())) {
+                ZONES.remove(z.owner(), z); // a stop dies with its owner: nobody is left to release it
+                continue;
+            }
+            return true;
+        }
         return false;
+    }
+
+    /**
+     * Whether a stop's owner is gone from its level (dead and removed, discarded, unloaded). Its lock can't run then,
+     * and nothing would release the stop before its time ran out: everything near would hang for nobody. Asked only
+     * for an entity the stop would hold, in the stop's own level.
+     */
+    private static boolean orphaned(Zone z, Level level) {
+        if (!(level instanceof ServerLevel server)) return false;
+        Entity owner = server.getEntity(z.owner());
+        return owner == null || owner.isRemoved();
     }
 
     private static boolean exempt(Entity e) {

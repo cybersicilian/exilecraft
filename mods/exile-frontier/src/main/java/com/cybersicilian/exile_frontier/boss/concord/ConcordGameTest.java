@@ -132,6 +132,10 @@ public final class ConcordGameTest {
             }
             helper.assertTrue(concord.stage() == ConcordEngineEntity.Stage.CALL, "the call did not open the fight");
             FrontierBoss worm = director.engine(Engine.LEVIATHAN), crane = director.engine(Engine.FOREMAN);
+            // Each engine holds its wake clip as a wind-up of its own (musterWake), and an engine mid-move is never
+            // held by the director: the rule is read once the wakes are over, with only the crane winding.
+            for (Engine kind : Engine.values()) director.engine(kind).dropBlows();
+            helper.assertFalse(worm.windingUp() || crane.windingUp(), "an engine still winds with its blows dropped");
             crane.reel(20);
             director.tick();
             helper.assertFalse(director.quiet(), "a winding engine left the director quiet");
