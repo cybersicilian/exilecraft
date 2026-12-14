@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-14 08:02 MST, by local-agent-mode-eng-journal: Dynamic Trees third pass landed uncompiled as c41018fa44 and pushed: the Welkin, the Dissonance, Fossils Legacy and The Sift grow dynamic trees; the static-tree audit reports none left. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-14 16:40 MST, by a Claude cloud thread: the late tables landed uncompiled (#3500): the Deep Table (Act 6, Dark Eyes) and the Void Table (Act 8, Calm Gaze), four dishes in Exile Core; design and Ian's open calls in `docs/late-tables.md`. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,6 +72,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
 ## Triage
+
+- Ian: [#3500](https://github.com/cybersicilian/exilecraft/issues/3500) small: four calls on the late tables (docs/late-tables.md § Calls); done when DESIGN-CALLS records them. Agents after: the Moon and Reach tables, a GameTest and icons for the four dishes.
 
 - Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
 

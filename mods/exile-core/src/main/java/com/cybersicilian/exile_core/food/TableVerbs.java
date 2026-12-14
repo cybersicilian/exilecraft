@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.animal.Bee;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.EnderManAngerEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -23,6 +24,11 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
  *   <li>{@code bee_friend} (bakers and sweet-makers): bees never turn on you, so a hive is taken without smoke.</li>
  *   <li>{@code thorn_walk} (wood and orchard kitchens): berry bushes, cacti and thorns don't hurt you.</li>
  *   <li>{@code strong_gut} (fermenting kitchens): spoiled and raw food don't make you sick ({@link FoodPoisoningEvent}).</li>
+ * </ul>
+ * The late tables' verbs (docs/late-tables.md) act here too:
+ * <ul>
+ *   <li>{@code dark_eyes} (the Deep Table, Act 6): the Darkness of wardens and shriekers doesn't take hold.</li>
+ *   <li>{@code calm_gaze} (the Void Table, Act 8): endermen don't mind being looked at; striking one still angers it.</li>
  * </ul>
  */
 public final class TableVerbs {
@@ -47,9 +53,16 @@ public final class TableVerbs {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         Holder<MobEffect> fx = e.getEffectInstance().getEffect();
         if (fx.is(MobEffects.CONFUSION) && TableEffects.has(p, TableEffects.SEA_LEGS)
-                || fx.is(MobEffects.WITHER) && TableEffects.has(p, TableEffects.GRAVE_BLOOD)) {
+                || fx.is(MobEffects.WITHER) && TableEffects.has(p, TableEffects.GRAVE_BLOOD)
+                || fx.is(MobEffects.DARKNESS) && TableEffects.has(p, TableEffects.DARK_EYES)) {
             e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
+    }
+
+    /** A look alone never angers an enderman at a diner with a calm gaze. */
+    @SubscribeEvent
+    public void onStare(EnderManAngerEvent e) {
+        if (e.getPlayer() instanceof ServerPlayer p && TableEffects.has(p, TableEffects.CALM_GAZE)) e.setCanceled(true);
     }
 
     @SubscribeEvent

@@ -16755,3 +16755,23 @@ available". Written, not compiled, not seen in game.
    stage already covers any template piece Wayworks places through `StructureTemplate`.
 6. The Welkin's four static tree files and their lines in `mods/exile-wilderness/tools/setpieces.py` are gone (they
    were unplaced since the third pass, and a rerun would have written them back).
+
+## The late tables: cuisines for Acts 6-10 (#3500; 2026-12-14; agent defaults, Ian may overrule)
+
+Ian, 2026-12-14: "we need to expand and develop out systems"; by card, the life systems through Acts 6-10 first. The
+survey found each late act has a food rule but almost nothing new to cook (1 Cooking row in Act 7, 1 in Act 9, 0 in
+Act 10). Design: [docs/late-tables.md](../late-tables.md).
+
+1. **A late table lends a knack's verb.** Each late place gets two or three dishes of our own with one table effect
+   only they carry, and that verb is one a knack gives for life, lent for the dish's minutes (as Grave Blood is
+   Unwithering at the table). Default applied. The other way, wholly new verbs, collided with existing perks and knacks
+   in every draft: the pack has about 3,200 perk lines.
+2. **Late verbs can't be a signature.** They sit in `TableEffects.LATE`, not `ALL`, so an Act 1 cook can't put Calm
+   Gaze on bread. Sharing and keeping perks (Spread, Feastmaker, Canner) still work on them.
+3. **Act 6, the Deep Table: Dark Eyes.** Lamplit Chowder and Bloom Berry Tart, from the Otherside's angler fish and
+   bloom berries. Act 8, **the Void Table: Calm Gaze.** Chorus Dumplings and Chorus Brittle. Every complex dish needs
+   an intermediate (#3031), so they take spice mix, dough or sugar.
+4. **Act 7 gets no table** by default: the clean greenhouse's untainted food is that act's payoff.
+5. **Acts 9 and 10 are proposals only** (the Moon Table; one dish per Reach): they need a Moon ingredient and the
+   Reach hazards' hooks (#3299-#3302). Calls 1, 4 and 5 are listed for Ian's "Your calls" table.
+

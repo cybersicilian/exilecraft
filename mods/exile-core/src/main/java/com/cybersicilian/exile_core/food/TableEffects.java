@@ -13,6 +13,10 @@ import net.minecraft.server.level.ServerPlayer;
  * in {@link SureFoot} (synced to the client for ice friction, #827). Those six follow what a dish is called; the six
  * cuisine verbs (#2191: stone_brow, grave_blood, sea_legs, bee_friend, thorn_walk, strong_gut) follow its kitchen and
  * act in {@link TableVerbs}. docs/kitchen-by-hand.md § Table effects lists all twelve.
+ *
+ * <p>The late tables (docs/late-tables.md) add verbs that only their own dishes carry: {@code dark_eyes} (the Deep
+ * Table, Act 6) and {@code calm_gaze} (the Void Table, Act 8). They are in {@link #LATE}, not {@link #ALL}, so a cook's
+ * signature can't put them on an early dish.
  */
 public final class TableEffects {
     public static final String STEADY_HANDS = "steady_hands";
@@ -27,10 +31,17 @@ public final class TableEffects {
     public static final String BEE_FRIEND = "bee_friend";
     public static final String THORN_WALK = "thorn_walk";
     public static final String STRONG_GUT = "strong_gut";
+    /** The Deep Table (Act 6): the Darkness of wardens and shriekers doesn't take hold. */
+    public static final String DARK_EYES = "dark_eyes";
+    /** The Void Table (Act 8): endermen don't mind being looked at. */
+    public static final String CALM_GAZE = "calm_gaze";
 
     /** Every table effect, in the order the kitchen panel's signature settings list them (#1822). */
     public static final List<String> ALL = List.of(STEADY_HANDS, GREEN_THUMB, TAUT_LINE, WARM_BELLY, SURE_FOOT, KEEN_NOSE,
             STONE_BROW, GRAVE_BLOOD, SEA_LEGS, BEE_FRIEND, THORN_WALK, STRONG_GUT);
+
+    /** The late tables' verbs, carried only by their own dishes (never a signature's choice). */
+    public static final List<String> LATE = List.of(DARK_EYES, CALM_GAZE);
 
     private TableEffects() {}
 
