@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.story.delve.Delve;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile.rules.story.delve.Layouts;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.realm.RealmBeastRaids;
 import com.cybersicilian.exile_legends.realm.RealmPeoples;
@@ -39,8 +40,19 @@ public final class LairBeastsGameTest {
 
     private LairBeastsGameTest() {}
 
-    @GameTest(template = "empty", batch = "lair_beasts")
+    /**
+     * The lairs are laid on a whole plot ({@link DelveLayout#PLOT} blocks square) from the test's corner, far past its
+     * one-block template, and a mob set down in a chunk that doesn't tick entities is in the world but hidden from every
+     * entity query: the den's beast was made and never found ("got 0", 2026-12-14). So the plot is force-loaded and the
+     * lairs are built once all of it ticks ({@link Arena#whenLoaded}).
+     */
+    @GameTest(template = "empty", batch = "lair_beasts", timeoutTicks = 400)
     public static void rosterLoadsAndLivingLairSpawnsNamedBeastWithHistory(GameTestHelper h) {
+        Arena.whenLoaded(h, new BlockPos(0, 0, 0), new BlockPos(2 + DelveLayout.PLOT, 4 + 12 + DelveLayout.HEIGHT, 2 + DelveLayout.PLOT),
+                () -> lairs(h));
+    }
+
+    private static void lairs(GameTestHelper h) {
         h.assertTrue(RealmPeoples.INSTANCE.beasts().size() >= 6,
                 "pack beast roster should load at least 6 kinds from legends/realm/beasts/*.json");
         h.assertTrue(RealmPeoples.INSTANCE.beast("mire_ooze").isPresent()

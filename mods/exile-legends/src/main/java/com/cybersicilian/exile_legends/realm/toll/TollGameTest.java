@@ -63,6 +63,7 @@ public final class TollGameTest {
     private static ServerPlayer traveller(GameTestHelper h, long purse, int wheat) {
         ServerPlayer p = FakePlayerFactory.get(h.getLevel(), TRAVELLER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        p.stopRiding();
         p.getInventory().clearContent();
         p.setData(Purse.COPPER, purse);
         if (wheat > 0) p.getInventory().add(new ItemStack(Items.WHEAT, wheat));
@@ -158,10 +159,17 @@ public final class TollGameTest {
         boat.moveTo(p.getX(), p.getY(), p.getZ());
         h.getLevel().addFreshEntity(boat);
         boat.setItem(0, new ItemStack(Items.WHEAT, 20));
-        p.startRiding(boat, true);
-        long owed = due(20, 120);
-        post.pay(p, post.getBlockState(), true);
-        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the boat's wheat pays the loose wheat's toll");
+        // Every test here shares the one traveller (a fake player is kept by its profile): get them out of the boat and
+        // take the boat away whatever happens, or the tests after this one pay for its wheat too.
+        try {
+            h.assertTrue(p.startRiding(boat, true) && p.getVehicle() == boat, "the traveller rides the boat");
+            long owed = due(20, 120);
+            post.pay(p, post.getBlockState(), true);
+            h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the boat's wheat pays the loose wheat's toll");
+        } finally {
+            p.stopRiding();
+            boat.discard();
+        }
         h.succeed();
     }
 

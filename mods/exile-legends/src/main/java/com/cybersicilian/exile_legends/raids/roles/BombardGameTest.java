@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.raids.roles;
 
 import com.cybersicilian.exile.rules.defence.Assault;
 import com.cybersicilian.exile.rules.defence.RaidRole;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -24,11 +25,24 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class BombardGameTest {
     private BombardGameTest() {}
 
-    @GameTest(template = "empty", timeoutTicks = 240)
+    /**
+     * In a batch of its own, on ticking ground: its floor covers the next test's plot, its shell lands 52 blocks east
+     * (on other tests' ground in a shared batch), and a husk two blocks off can stand in a chunk that doesn't tick. The
+     * two husks are stand-ins for raiders, so they lose their own target goals: a bombard with a target fights instead
+     * of shelling ({@link BombardGoal#canUse}), and other tests' players stand within a husk's sight.
+     */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "exile_legends_bombard")
     public static void bombardStandsOffCallsGuardAndFiresShell(GameTestHelper h) {
+        Arena.whenLoaded(h, new BlockPos(-16, 0, -16), new BlockPos(3 + 52 + 16, 6, 22), () -> stoodOff(h));
+    }
+
+    private static void stoodOff(GameTestHelper h) {
+        Arena.clear(h, new BlockPos(3, 2, 3), 16);
         for (int x = 0; x <= 6; x++) {
             for (int z = 0; z <= 6; z++) {
                 h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                h.setBlock(new BlockPos(x, 2, z), Blocks.AIR);
+                h.setBlock(new BlockPos(x, 3, z), Blocks.AIR);
             }
         }
         BlockPos origin = h.absolutePos(new BlockPos(3, 2, 3));
@@ -37,6 +51,10 @@ public final class BombardGameTest {
 
         Mob bombard = h.spawn(EntityType.HUSK, new BlockPos(3, 2, 3));
         Mob shield = h.spawn(EntityType.HUSK, new BlockPos(5, 2, 3));
+        for (Mob m : List.of(bombard, shield)) {
+            m.targetSelector.removeAllGoals(g -> true);
+            m.setTarget(null);
+        }
         RaiderRoles.give(bombard, RaidRole.BOMBARD, null, wallMark);
         RaiderRoles.give(shield, RaidRole.SHIELD, null, wallMark);
 
@@ -49,6 +67,9 @@ public final class BombardGameTest {
             List<PrimedTnt> shells = h.getLevel().getEntitiesOfClass(
                     PrimedTnt.class, new AABB(origin).inflate(60.0));
             h.assertFalse(shells.isEmpty(), "bombard fired a fused shell toward the wall");
+            shells.forEach(PrimedTnt::discard);
+            bombard.discard();
+            shield.discard();
         });
     }
 }
