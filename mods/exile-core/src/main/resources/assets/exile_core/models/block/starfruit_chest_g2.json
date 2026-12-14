@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/starfruit_side",
     "top": "exile_core:block/crate/starfruit_top",
+    "boards": "exile_core:block/store/starfruit_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

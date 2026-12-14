@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/guava_side",
     "top": "exile_core:block/crate/guava_top",
+    "boards": "exile_core:block/store/guava_boards",
     "fit": "exile_core:block/works/brass"
   }
 }

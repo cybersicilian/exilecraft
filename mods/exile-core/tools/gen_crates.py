@@ -236,9 +236,9 @@ def draw_crate(cid: str, img) -> None:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "wb") as f:
             f.write(draw(art, ramp, seed + (0 if face == "side" else 101)))
-    write_json(os.path.join(A, "models/block", cid + "_crate.json"), {"parent": "minecraft:block/cube_bottom_top", "textures": {
-        "side": f"exile_core:block/crate/{cid}_side", "top": f"exile_core:block/crate/{cid}_top",
-        "bottom": f"exile_core:block/crate/{cid}_top"}})
+    # the framed 3D crate (gen_pack_chests.py writes pack_crate, and these models too)
+    write_json(os.path.join(A, "models/block", cid + "_crate.json"), {"parent": "exile_core:block/pack_crate", "textures": {
+        "side": f"exile_core:block/crate/{cid}_side", "top": f"exile_core:block/crate/{cid}_top"}})
 
 
 def write_files(c: dict) -> None:

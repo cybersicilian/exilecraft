@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/tconstruct_skyroot_side",
     "top": "exile_core:block/crate/tconstruct_skyroot_top",
+    "boards": "exile_core:block/store/tconstruct_skyroot_boards",
     "fit": "exile_core:block/twine"
   }
 }

@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/ancient_side",
     "top": "exile_core:block/crate/ancient_top",
+    "boards": "exile_core:block/store/ancient_boards",
     "fit": "exile_core:block/twine"
   }
 }
