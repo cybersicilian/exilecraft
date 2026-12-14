@@ -22,6 +22,9 @@ public final class TemplateSites {
             STRUCTURES.register("template_site", () -> () -> TemplateSiteStructure.CODEC);
     static final DeferredHolder<StructureType<?>, StructureType<MarketQuarter>> MARKET =
             STRUCTURES.register("wayworks_market", () -> () -> MarketQuarter.CODEC);
+    /** A freestanding site built by Wayworks: a tower, keep, camp, dungeon or natural feature (#3488). */
+    static final DeferredHolder<StructureType<?>, StructureType<WayworksSiteStructure>> WAYWORKS_SITE =
+            STRUCTURES.register("wayworks_site", () -> () -> WayworksSiteStructure.CODEC);
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> PIECE =
             PIECES.register("template_site", () -> (StructurePieceType.StructureTemplateType) TemplateSitePiece::new);

@@ -49,7 +49,7 @@ public final class LiveTowns implements WayworksTowns.Source {
     private final Path root, python, generated;
     private final ExecutorService pool;
     private final Map<String, CompletableFuture<Boolean>> wanted = new ConcurrentHashMap<>();
-    private final ThreadLocal<Helper> helpers = new ThreadLocal<>();
+    private final ThreadLocal<Map<String, Helper>> helpers = ThreadLocal.withInitial(java.util.HashMap::new);
     private int tick;
 
     private LiveTowns(Path root, Path python, Path generated) {
@@ -118,36 +118,57 @@ public final class LiveTowns implements WayworksTowns.Source {
         return Optional.empty();
     }
 
+    private static final String TOWNS = "flight.town_worker", SITES = "flight.site_worker";
+
     private CompletableFuture<Boolean> want(String size, String tradition, long seed) {
-        String name = name(size, tradition, seed);
-        return wanted.computeIfAbsent(name, n -> Files.isRegularFile(file(n)) ? CompletableFuture.completedFuture(true)
-                : CompletableFuture.supplyAsync(() -> compile(n, size + " " + tradition + " " + seed), pool));
+        return want(name(size, tradition, seed), size + " " + tradition + " " + seed, TOWNS);
     }
 
-    /** One town from this thread's helper, written to the generated folder; false when it couldn't be made. */
-    private boolean compile(String name, String request) {
+    private CompletableFuture<Boolean> want(String name, String request, String module) {
+        return wanted.computeIfAbsent(name, n -> Files.isRegularFile(file(n)) ? CompletableFuture.completedFuture(true)
+                : CompletableFuture.supplyAsync(() -> compile(n, request, module), pool));
+    }
+
+    @Override
+    public Optional<WayworksTowns.Site> site(String kind, String variant, long seed, long waitMillis) {
+        String name = "site_" + kind + "_" + (variant.equals("-") ? "any" : variant) + "_" + Long.toHexString(seed);
         try {
-            Helper h = helpers.get();
-            if (h == null || !h.process.isAlive()) helpers.set(h = new Helper(start()));
-            byte[] raw = h.ask(request);
+            if (want(name, kind + " " + variant + " " + seed, SITES).get(waitMillis, TimeUnit.MILLISECONDS)) {
+                int depth = Integer.parseInt(Files.readString(depthFile(name)).trim());
+                return Optional.of(new WayworksTowns.Site(id(name), depth));
+            }
+        } catch (Exception ignored) {
+            // not compiled in time, or the helper failed: the library's site stands
+        }
+        return Optional.empty();
+    }
+
+    /** One town or site from this thread's helper, written to the generated folder; false when it couldn't be made. */
+    private boolean compile(String name, String request, String module) {
+        Map<String, Helper> mine = helpers.get();
+        try {
+            Helper h = mine.get(module);
+            if (h == null || !h.process.isAlive()) mine.put(module, h = new Helper(start(module)));
+            int[] depth = module.equals(SITES) ? new int[1] : null;
+            byte[] raw = h.ask(request, depth);
             if (raw.length == 0) return false;
             Path out = file(name), tmp = out.resolveSibling(name + ".tmp");
             Files.createDirectories(out.getParent());
+            if (depth != null) Files.writeString(depthFile(name), Integer.toString(depth[0]));
             Files.write(tmp, raw);
             Files.move(tmp, out, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
             return true;
         } catch (IOException | RuntimeException ex) {
-            ExileWilderness.LOGGER.warn("Wayworks couldn't compile town {}: {}", request, ex.toString());
-            Helper h = helpers.get();
+            ExileWilderness.LOGGER.warn("Wayworks couldn't compile {}: {}", request, ex.toString());
+            Helper h = mine.remove(module);
             if (h != null) h.process.destroyForcibly();
-            helpers.remove();
             wanted.remove(name);
             return false;
         }
     }
 
-    private Process start() throws IOException {
-        var builder = new ProcessBuilder(python.toString(), "-B", "-m", "flight.town_worker")
+    private Process start(String module) throws IOException {
+        var builder = new ProcessBuilder(python.toString(), "-B", "-m", module)
                 .directory(root.toFile()).redirectError(ProcessBuilder.Redirect.DISCARD);
         for (String env : new String[]{"OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"}) {
             builder.environment().put(env, "1");
@@ -161,7 +182,8 @@ public final class LiveTowns implements WayworksTowns.Source {
             this(process, new DataInputStream(process.getInputStream()));
         }
 
-        byte[] ask(String request) throws IOException {
+        /** The answer to one request; a site's depth goes into {@code depth} when it is given. */
+        byte[] ask(String request, @Nullable int[] depth) throws IOException {
             var timer = CompletableFuture.delayedExecutor(TIMEOUT_SECONDS, TimeUnit.SECONDS);
             var pending = new java.util.concurrent.atomic.AtomicBoolean(true);
             timer.execute(() -> {
@@ -172,6 +194,7 @@ public final class LiveTowns implements WayworksTowns.Source {
                 out.write((request + "\n").getBytes(StandardCharsets.US_ASCII));
                 out.flush();
                 int length = replies.readInt();
+                if (depth != null) depth[0] = replies.readInt();
                 if (length < 0 || length > 64 * 1024 * 1024) throw new IOException("bad town size " + length);
                 byte[] raw = new byte[length];
                 replies.readFully(raw);
@@ -185,6 +208,10 @@ public final class LiveTowns implements WayworksTowns.Source {
 
     private static String name(String size, String tradition, long seed) {
         return size + "_" + tradition + "_" + Long.toHexString(seed);
+    }
+
+    private Path depthFile(String name) {
+        return generated.resolve(name + ".depth");
     }
 
     private Path file(String name) {

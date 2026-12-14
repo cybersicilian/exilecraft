@@ -60,6 +60,21 @@
       "flat": 40,
       "blend": 24,
       "biomes": true
+    },
+    {
+      "set": "exile_wilderness:wayworks_towers",
+      "flat": 12,
+      "blend": 12
+    },
+    {
+      "set": "exile_wilderness:wayworks_keeps",
+      "flat": 18,
+      "blend": 16
+    },
+    {
+      "set": "exile_wilderness:wayworks_camps",
+      "flat": 8,
+      "blend": 10
     }
   ],
   "history": {

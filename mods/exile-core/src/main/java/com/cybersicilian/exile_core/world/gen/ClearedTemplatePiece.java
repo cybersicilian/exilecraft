@@ -38,6 +38,15 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
 
     private final boolean clear;
     private final Optional<BlockState> foundation;
+    /** The loot table its chests and barrels are given, or null: model-made templates carry empty ones. */
+    @org.jetbrains.annotations.Nullable
+    private ResourceLocation loot;
+
+    /** Gives every chest and barrel of the template this loot table, as the piece is laid. */
+    public ClearedTemplatePiece withLoot(@org.jetbrains.annotations.Nullable ResourceLocation table) {
+        this.loot = table;
+        return this;
+    }
 
     protected ClearedTemplatePiece(StructurePieceType type, StructureTemplateManager templates, ResourceLocation template,
                                    BlockPos pos, Rotation rotation, boolean clear, Optional<BlockState> foundation) {
@@ -51,6 +60,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
         this.clear = tag.getBoolean("Clear");
         this.foundation = tag.contains("Foundation") ? Optional.of(NbtUtils.readBlockState(
                 BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("Foundation"))) : Optional.empty();
+        this.loot = tag.contains("Loot") ? ResourceLocation.tryParse(tag.getString("Loot")) : null;
     }
 
     /** Where a template of this size goes so that its centre stands at {@code centre} (its base at centre's y). */
@@ -73,6 +83,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
         tag.putString("Rot", placeSettings.getRotation().name());
         tag.putBoolean("Clear", clear);
         foundation.ifPresent(f -> tag.put("Foundation", NbtUtils.writeBlockState(f)));
+        if (loot != null) tag.putString("Loot", loot.toString());
     }
 
     @Override
@@ -98,6 +109,16 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
             }
         }
         super.postProcess(level, structures, generator, random, chunkBox, chunkPos, pivot);
+        if (loot != null) {
+            var table = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, loot);
+            for (var holder : new net.minecraft.world.level.block.Block[]{Blocks.CHEST, Blocks.BARREL}) {
+                for (var info : template.filterBlocks(templatePosition, placeSettings, holder)) {
+                    if (chunkBox.isInside(info.pos()) && level.getBlockState(info.pos()).is(holder)) {
+                        net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, info.pos(), table);
+                    }
+                }
+            }
+        }
         if (foundation.isEmpty()) {
             return;
         }

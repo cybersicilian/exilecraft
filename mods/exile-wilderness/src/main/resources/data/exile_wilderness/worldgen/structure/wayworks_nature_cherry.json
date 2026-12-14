@@ -1,0 +1,18 @@
+{
+  "_comment": "Natural features in the cherry habitat: fallen trees, boulder fields, stone arches, spring pools, wildflower patches. No standing trees: Dynamic Trees owns those (#1735). Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "type": "exile_wilderness:wayworks_site",
+  "kinds": [
+    "deadfall",
+    "rocks",
+    "arch",
+    "pond",
+    "meadow"
+  ],
+  "variant": "cherry",
+  "biomes": [
+    "minecraft:cherry_grove"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

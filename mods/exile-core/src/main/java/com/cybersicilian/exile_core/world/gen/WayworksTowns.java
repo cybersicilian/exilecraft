@@ -18,6 +18,21 @@ public final class WayworksTowns {
     public interface Source {
         /** The template of this town once it is compiled, waiting at most {@code waitMillis} for it; empty past that. */
         Optional<ResourceLocation> town(String size, String tradition, long seed, long waitMillis);
+
+        /**
+         * One freestanding Wayworks site (wayworks sites.py: a tower, keep, camp, dungeon or natural feature) once it
+         * is compiled, waiting at most {@code waitMillis}; {@code variant} "-" takes the variant from the seed.
+         */
+        default Optional<Site> site(String kind, String variant, long seed, long waitMillis) {
+            return Optional.empty();
+        }
+    }
+
+    /** A site's template and how many of its layers lie under the ground it stands on. */
+    public record Site(ResourceLocation template, int depth) {}
+
+    public static Optional<Site> site(String kind, String variant, long seed, long waitMillis) {
+        return source.site(kind, variant, seed, waitMillis);
     }
 
     private static volatile Source source = (size, tradition, seed, wait) -> Optional.empty();
