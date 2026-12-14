@@ -147,7 +147,7 @@ public final class BestiaryGameTest {
     }
 
     /** #3489: a diet read a piece a tick names the same foods as one read at once, and stops when its time is up. */
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "bestiary_diet_scan")
     public static void aDietReadInPiecesIsTheSameDiet(GameTestHelper helper) {
         Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
         List<ItemStack> items = Diet.everyItem();
@@ -172,7 +172,7 @@ public final class BestiaryGameTest {
      * #3489: a Fossils Legacy animal asked only about Legacy's feeder foods eats what it eats when asked about every
      * item. Without Legacy there is nothing to check; with it, no animal narrowed means its names moved.
      */
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "bestiary_diet_scan")
     public static void legacyAnimalsEatTheSameAskedOnlyAboutFeederFoods(GameTestHelper helper) {
         if (!ModList.get().isLoaded(FossilRevivals.MODID)) {
             helper.succeed();

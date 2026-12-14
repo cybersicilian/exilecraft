@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class OthersBedsGameTest {
     private OthersBedsGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "others_beds")
     public static void aChunksBedsAreFoundAmongItsBlockEntities(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos foot = helper.absolutePos(new BlockPos(1, 2, 1)), head = foot.east();
