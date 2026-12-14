@@ -71,3 +71,35 @@ With them:
 Defaults taken, recorded in `docs/progression/DESIGN-CALLS.md`: the loot rows are vanilla stand-ins until the sea
 blocks' items compile; the Lighthouse lamp is a signal fire until its lens is designed; the Barrier Reef and the
 Boundary Seas get no place (the reef is already the strongest sea biome, and the Boundary Seas are empty on purpose).
+
+## Wave 2: working the sea (2026-12-14; written, not compiled; #3505)
+
+From the five calls on the dashboard (rows csea-1 to csea-5, #3504), all answered with the recommendation.
+
+- **The tide** (csea-1). Two a day, high at dawn and dusk, low at noon and midnight; at the full and the new moon it
+  runs to both extremes, and at the quarter moons it never bares the ground (`block/sea/Tides`). It is felt only on
+  **tidewater** (`TidewaterBlock`), a film laid over the Tidal Flats (`world/sea/TideFlatFeature`) and round the rims
+  of tide pools. Tidewater creeps a block at a time on random ticks, so the flood comes in ragged. No sea water
+  moves. At low water the bared ground shows the breathing holes of what is buried: dig them by hand for clams and
+  **rock oysters**; what was dug settles back under the next flood. The verb is new: come at the right hour.
+- **Sea farming** (csea-3), three ways to grow what the sea otherwise only gives up once:
+  - **Oyster rope**: rope and two rock oysters, hung under a float, post or deck in salt water. Ropes side by side
+    starve each other, so a farm is a spaced raft and not a wall. Picked by hand; the pack's table adds a rare pearl
+    (`crittersandcompanions:pearl`, the pearl of record).
+  - **Kelp line**: rope and two giant kelp, hung near the surface under open sky. Feeds the iodine leach without
+    stripping a Kelp Forest.
+  - **Fish pen**: sea water closed in on every side by anything a fish cannot pass (weir stakes do), with a **pen
+    float** riding on it. Feed scattered on the float holds the fish (they stop wandering off) and, with two of a
+    kind and room to spare, adds one. An open pen washes the feed out with a splash and spends nothing.
+- **Quays and barges** (csea-2). Sea lanes between towns already existed and boats already carried them
+  (`Transport.Kind.RIVER`, #1950). New: `Transport.Kind.BARGE`, a sea lane between two towns that each keep a
+  **quay**, a cargo hoist (a pulley, tag `exile_commons:town_features/quay`) at the water. A barge reaches three times
+  as far as a boat and carries more than three times the cargo at less than half the loss. The **Quay House** room
+  (a hoist and three crates, barrels or chests; Act 2) counts as a storehouse and takes harbour dues. Generated
+  coastal towns get their quay from Wayworks (#3507).
+- **The Keel Widow** (csea-4): an Act 5 side boss of the open sea's banks, called from a moored ship, with the amp
+  eels (#3377) schooling where she sleeps. Verb: strand her. Plan only, [bosses/32-keel-widow.md](bosses/32-keel-widow.md);
+  build #3508.
+- **Submarines** (csea-5): no work; decided after the Create: Deep Seas boot (#3450).
+
+Resources come from `mods/exile-wilderness/tools/gen_sea_farming.py`; its textures are stand-ins (#3506).

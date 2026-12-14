@@ -69,7 +69,8 @@ WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:
         "rocker_box": "exile_core:rocker_box", "toll_bar": "exile_legends:toll_bar",
         "enchanting_apparatus": "ars_nouveau:enchanting_apparatus", "imbuement_chamber": "ars_nouveau:imbuement_chamber",
         "minecraft:bell": "minecraft:bell", "minecraft:lectern": "minecraft:lectern", "ars_nouveau:scribes_table": "ars_nouveau:scribes_table",
-        "apple_press": "vinery:apple_press", "crab_trap": "crabbersdelight:crab_trap"}
+        "apple_press": "vinery:apple_press", "crab_trap": "crabbersdelight:crab_trap",
+        "pulley": "supplementaries:pulley_block"}
 TRAITS = {"workroom/arcana": "exile_core:arcana_bench", "workroom/smithy": "exile_tinkers:iron_anvil",
           "workroom/joinery": "exile_core:workbench", "workroom/apothecary": "exile_core:alchemy_bench",
           "workroom/lab": "exile_core:chemists_bench", "workroom/textile": "chipped:loom_table",

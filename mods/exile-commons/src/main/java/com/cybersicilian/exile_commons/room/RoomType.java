@@ -77,6 +77,8 @@ public enum RoomType {
     MESS_HALL(DINING_ROOM), FISHERS_HUT(FARMHOUSE),
     /** A room of mounted trophies (Hunting's Hunting Lodge perk, #1818). Counts as a museum for a town. */
     HUNTING_LODGE(MUSEUM),
+    /** A harbour's store: a cargo hoist among its crates (calls dashboard csea-2, 2026-12-14). A storehouse to the town. */
+    QUAY_HOUSE(STOREHOUSE),
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

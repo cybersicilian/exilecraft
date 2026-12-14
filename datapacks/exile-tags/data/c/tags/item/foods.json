@@ -1554,6 +1554,10 @@
       "required": false
     },
     {
+      "id": "exile_wilderness:rock_oyster",
+      "required": false
+    },
+    {
       "id": "exile_wilderness:urchin_roe",
       "required": false
     },

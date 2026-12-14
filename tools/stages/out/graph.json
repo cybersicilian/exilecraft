@@ -27879,6 +27879,63 @@
     ]
    },
    {
+    "node": "sea_low_tide",
+    "act": 0,
+    "route": "side",
+    "boss": false,
+    "title": "Dig the flats at low tide",
+    "after": "exile_core:landfall/camp",
+    "status": "built",
+    "issues": [
+     3505,
+     3506
+    ],
+    "description": "The Tidal Flats flood and drain twice a day, further at the full and new moon. At noon and midnight the mud lies bare and breathing holes show what is buried: dig them by hand for clams and rock oysters. The next flood puts them back.",
+    "commands": [
+     "function exile_stage:act/0",
+     "locate biome exile_wilderness:tidal_flats",
+     "time set 6000"
+    ]
+   },
+   {
+    "node": "sea_farm",
+    "act": 1,
+    "route": "side",
+    "boss": false,
+    "title": "Farm the sea",
+    "after": "exile_frontier:tolling_ring/root",
+    "status": "built",
+    "issues": [
+     3505,
+     3506
+    ],
+    "description": "Hang oyster ropes and kelp lines in salt water and pick them when they are grown; close a piece of sea with stakes, set a pen float on it and feed the fish to keep and breed them.",
+    "commands": [
+     "function exile_stage:act/1",
+     "give @s exile_wilderness:oyster_rope 8",
+     "give @s exile_wilderness:kelp_line 8",
+     "give @s exile_wilderness:pen_float 1"
+    ]
+   },
+   {
+    "node": "sea_quay",
+    "act": 2,
+    "route": "side",
+    "boss": false,
+    "title": "Build a quay and send barges",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "partial",
+    "issues": [
+     3505,
+     3507
+    ],
+    "description": "A hoist at the water makes a town's quay, and a Quay House stores its cargo and takes harbour dues. Two towns with quays on one sea lane send barges, which carry several times what the boats did. Generated coastal towns do not have quays yet.",
+    "commands": [
+     "function exile_stage:act/2",
+     "give @s supplementaries:pulley_block 2"
+    ]
+   },
+   {
     "node": "sea_sunk_bell",
     "act": 5,
     "route": "side",
@@ -27894,6 +27951,22 @@
     "commands": [
      "function exile_stage:act/5",
      "locate structure exile_wilderness:sunk_bell"
+    ]
+   },
+   {
+    "node": "sea_keel_widow",
+    "act": 5,
+    "route": "side",
+    "boss": true,
+    "title": "The Keel Widow, the Ninth Wave (side boss)",
+    "after": "exile_frontier:slag_regent/nether",
+    "status": "planned",
+    "issues": [
+     3508
+    ],
+    "description": "A great ray asleep on a drowned bank of the open sea, where the amp eels school. Called from a moored ship, she is hurt in earnest only aground: draw her charge over the bank's crest in the trough of the swell. Planned (docs/bosses/32-keel-widow.md), not built.",
+    "commands": [
+     "function exile_stage:act/5"
     ]
    }
   ],
