@@ -16663,3 +16663,23 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
 - **Seeding**: it is the first of `LATER_OUTFITS`, seeded after every outfit in `OUTFITS`, so adding it repainted no
   other outfit. Outfits added later go there too.
 
+
+## Dev runs carry the worldgen mods; other worlds' features skip when their mod is missing (2026-12-14; agent default, Ian may overrule)
+
+- **Found** in the GameTest first run (`docs/handoff/gametest-first-run-2026-12-14.md`): Exile Frontier's and Exile
+  Wilderness's GameTest servers never opened a world. Their configured features name blocks of mods the pack ships
+  but a dev run does not have (the Aether, Twilight Forest, Rocketnautics, the Sift, Create, Quark and nine more),
+  and an unknown block id fails the whole datapack load.
+- **Other worlds skip**: every configured and placed feature built for another world (the Aether, the Twilight Forest,
+  Rocketnautics' moon, the Sift; 65 chains) takes `neoforge:mod_loaded` conditions for the mods it names, as the 345
+  files already guarded did; their biome modifiers were guarded already, and a world update that replays one of them
+  only logs that it is missing. Without the mod they are simply not there.
+- **The Overworld's own biomes need their mods**: alpine tundra, karst, loess, tepui, saltcrust, fogwood, burnt wood
+  and Frontier's Stillwork list features made of Create, Quark, Immersive Weathering, the Let's Do mods, Farmer's and
+  Expanded and Fruits Delight, Spawn, Critters and Companions, Burnt and Alex's Mobs blocks. Those mods (and the
+  libraries Modrinth lists as their required dependencies) load in dev and GameTest runs as `localRuntime`, pinned to
+  the pack's versions in one list, `gradle/worldgen-dev-mods.gradle`, which Lens's terrain stack moved into too.
+  They are never compiled against or shipped.
+- **Frontier requires Wilderness**: its set pieces are built from `exile_wilderness:landform` (#3392).
+- **The alternative, if Ian prefers it**: run these GameTests against an installed instance's `mods/` folder, as
+  Lens's `-PlensPack` does, instead of the pinned list. To overrule: drop `worldgenOverworldMods` from the two builds.

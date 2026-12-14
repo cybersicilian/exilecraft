@@ -66,6 +66,8 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+apply from: rootProject.file('gradle/worldgen-dev-mods.gradle')
+
 repositories {
     // Modrinth's maven, for the pack-pinned mods Legends' compat mixins name (mixin/compat, #1285).
     exclusiveContent {
@@ -86,6 +88,10 @@ dependencies {
     localRuntime project(':monster-expansion')
     // Frontier requires Exile Ramps too (the Wake Road's cart ramps); without it the run stops at pre-loading (#2921).
     localRuntime project(':exile-ramps')
+    // Frontier requires Exile Wilderness (its set pieces are Wilderness landforms) and the worldgen mods its biomes'
+    // features are made of; localRuntime does not carry over (#1994), so they come here too.
+    localRuntime project(':exile-wilderness')
+    worldgenOverworldMods.each { localRuntime it }
     // Exile Command is optional: an allied faction's fighters enlist as its units (factions/CommandUnits, #1282),
     // behind ModList.isLoaded.
     compileOnly project(':exile-command')

@@ -76,6 +76,8 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+apply from: rootProject.file('gradle/worldgen-dev-mods.gradle')
+
 repositories {
     // TerraBlender (biome placement) is published on Glitchfiend's releases, hosted by the Forge maven.
     maven {
@@ -111,6 +113,9 @@ dependencies {
     // Exile Wilderness: Frontier's set pieces (Glassmelt, Long Noon, Stillwork, the Reaches) are built from its
     // exile_wilderness:landform feature (#3392). Required: without it the datapack fails to load and no world opens.
     localRuntime project(':exile-wilderness')
+    // The other mods whose blocks the Overworld features place, for dev and GameTest runs only (shared pins:
+    // gradle/worldgen-dev-mods.gradle). Without them the datapack fails to load and no world opens.
+    worldgenOverworldMods.each { localRuntime it }
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }

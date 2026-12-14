@@ -1,0 +1,59 @@
+// Other mods our world generation needs in dev and GameTest runs, pinned to the versions pack/mods/*.pw.toml pins
+// (Modrinth project and version ids, as the pack's URLs spell them). One list for every build that needs it, so a
+// pin moves in one place. A build applies this file and adds a list to its localRuntime: they are never compiled
+// against and never shipped in a jar; the pack ships the real mods.
+//
+//   apply from: rootProject.file('gradle/worldgen-dev-mods.gradle')
+//   dependencies { worldgenOverworldMods.each { localRuntime it } }
+//
+// Decided 2026-12-14 (docs/progression/DESIGN-CALLS.md, "Dev runs carry the worldgen mods"): features for another
+// world (the Aether, the Twilight Forest, Rocketnautics' moon, the Sift) take neoforge:mod_loaded conditions and are
+// skipped when their mod is missing; the Overworld biomes' own features use these mods' blocks, so these load.
+
+// The terrain stack Exile Lens tours, as in the pack. Create: Let The Adventure Begin needs Create, so Lens leaves it.
+ext.worldgenTerrainMods = [
+        'maven.modrinth:lithostitched:cZu4cHY3',
+        'maven.modrinth:tectonic:n4iyW7aB',
+        'maven.modrinth:terralith:IY93YaEe',
+        'maven.modrinth:terrablender:6e8GCrLb',
+        'maven.modrinth:incendium:7mVvV9Th',
+        'maven.modrinth:amplified-nether:agiByWs3',
+        'maven.modrinth:nullscape:3fv8O3xX',
+        'maven.modrinth:yungs-api:2prKITKh',
+        'maven.modrinth:yungs-better-dungeons:D6aZn0Em',
+        'maven.modrinth:yungs-better-mineshafts:Go3nbneL',
+        'maven.modrinth:yungs-better-jungle-temples:P00i2hJn',
+        'maven.modrinth:yungs-better-ocean-monuments:yFjEcj2g',
+        'maven.modrinth:yungs-better-nether-fortresses:iopJiJQp',
+        'maven.modrinth:yungs-better-end-island:I52NZ1qK',
+        'maven.modrinth:abridged:5Tdb8ziQ',
+]
+
+// Mods whose blocks and creatures Exile Wilderness's and Exile Frontier's Overworld features place (alpine tundra,
+// karst, loess, tepui, saltcrust, fogwood, burnt wood, the Stillwork's cogwheels ...), with the libraries they require
+// (Modrinth's required dependencies of each pinned version, at the pack's pins). Create carries Flywheel and Ponder.
+// GeckoLib is the same coordinate Frontier implements, so Gradle takes it once there.
+ext.worldgenOverworldMods = [
+        'maven.modrinth:LNytGWDc:UjX6dr61',   // Create 6.0.10
+        'maven.modrinth:qnQsVE2z:PVhkl2hW',   // Quark 4.1-489
+        'maven.modrinth:MVARlG2f:K1ud4eOu',   //   Zeta 1.1-41
+        'maven.modrinth:AtjxBimt:n3NgrJOg',   // Immersive Weathering: Renewed 1.0.4
+        'maven.modrinth:R2OftAxM:XTVZDOol',   // Farmer's Delight 1.3.4
+        'maven.modrinth:e9V6wFcR:RTRYPIJp',   // Expanded Delight 0.1.4
+        'maven.modrinth:g6sbyCTu:ShFcCgXD',   // Fruits Delight 1.2.14
+        'maven.modrinth:rex9wwpz:OgmUYgeL',   // Spawn 4.0.8
+        'maven.modrinth:rLJ1qF79:lZTBRemW',   //   TealLib
+        'maven.modrinth:Yd4wb5wZ:aeDUpTJS',   // Critters and Companions 2.7.0
+        'maven.modrinth:1eAoo2KR:7TVdVtxF',   //   YACL
+        'maven.modrinth:8BmcQJ2H:fTQxFFMT',   //   GeckoLib 4.9.5
+        'maven.modrinth:lhGA9TYQ:xGfBrBzj',   //   Architectury API
+        'maven.modrinth:aclfPzta:triKzMKG',   // Burnt (basic) 1.10.5.4
+        'maven.modrinth:9s6osm5g:izKINKFg',   //   Cloth Config
+        'maven.modrinth:kYIaHHfw:W1GpuQLg',   // Alex's Mobs (continued) 2.3.0
+        'maven.modrinth:6oyMM4yX:MMcDASmX',   //   CodexLib
+        'maven.modrinth:SSPTBIrB:2x7mdiTd',   // Let's Do: Alpine Whispers 1.0.4
+        'maven.modrinth:4Vno77MY:dCtNaW7X',   // Let's Do: Blooming Nature 1.1.13
+        'maven.modrinth:AAiRU4aQ:H3PXg2EV',   // Let's Do: Wilder Nature 1.1.9
+        'maven.modrinth:fUmGbGfK:eJNr3phb',   //   Let's Do: Foundation
+        'maven.modrinth:iGEl6Crx:EAjbdreT',   //   Biolith
+]
