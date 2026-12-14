@@ -140943,7 +140943,7 @@
     {
       "id": "terramity:accursed_lamp",
       "act": 3,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "terramity:amethyst_block",
@@ -140992,12 +140992,12 @@
     {
       "id": "terramity:chthonic_crystal_block",
       "act": 4,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "terramity:chthonic_lamp",
       "act": 4,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "terramity:cracked_dungeon_bricks",
@@ -141309,17 +141309,17 @@
     {
       "id": "terramity:omen_lamp",
       "act": 3,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "terramity:one_way_stone",
       "act": 3,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "terramity:permeable_one_way_stone",
       "act": 3,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "terramity:polished_igneostone",
@@ -141500,7 +141500,7 @@
     {
       "id": "terramity:soul_lamp",
       "act": 4,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "terramity:stone_tile_slab",

@@ -19,7 +19,7 @@
       ],
       "results": [
         {
-          "id": "chemlib:steel_nugget"
+          "id": "alloyed:steel_nugget"
         }
       ]
     },
@@ -32,12 +32,12 @@
       ],
       "results": [
         {
-          "id": "chemlib:steel_nugget"
+          "id": "alloyed:steel_nugget"
         }
       ]
     }
   ],
   "transitional_item": {
-    "id": "chemlib:steel_nugget"
+    "id": "alloyed:steel_nugget"
   }
 }

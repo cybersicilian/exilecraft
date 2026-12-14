@@ -1,0 +1,29 @@
+{
+  "_comment": "Content with no use, woven in (Dec 2026, the purpose audit and check_holes.py). Dead recipes go: Avaritia Integration's twelve Blaze Cube parts, a chain that only feeds itself (parts for GregTech, off in load_rules.json; the same call as #3363's hidden parts); Fossils Legacy's coin, dodo, moa and mammoth recipes whose inputs the ledger cuts or merges (the mammoth cooks as Naturalist's), and its skull stick, a plain item with no job; Werewolves' recycling of its cut silver tools into nuggets; Vampirism's holy water downgrades (holy water is the pack's own brew). The tooth dagger's recipe goes by its ledger cut.",
+  "remove": [
+    "avaritia_integration:parts/blaze_cube/dust",
+    "avaritia_integration:parts/blaze_cube/ring",
+    "avaritia_integration:parts/blaze_cube/screw",
+    "avaritia_integration:parts/blaze_cube/spring",
+    "avaritia_integration:parts/blaze_cube/wire",
+    "avaritia_integration:parts/blaze_cube/bolt",
+    "avaritia_integration:parts/blaze_cube/long_rod",
+    "avaritia_integration:parts/blaze_cube/rod",
+    "avaritia_integration:parts/blaze_cube/plate",
+    "avaritia_integration:parts/blaze_cube/gear",
+    "avaritia_integration:parts/blaze_cube/dense_plate",
+    "avaritia_integration:parts/blaze_cube/double_plate",
+    "fossilslegacy:overworld_coin",
+    "fossilslegacy:raw_dodo_outputs",
+    "fossilslegacy:raw_moa_outputs",
+    "fossilslegacy:raw_mammoth_outputs",
+    "fossilslegacy:cooked_mammoth_from_campfire_cooking",
+    "fossilslegacy:cooked_mammoth_from_smelting",
+    "fossilslegacy:cooked_mammoth_from_smoking",
+    "fossilslegacy:skull_stick",
+    "werewolves:silver_nugget_from_smelting",
+    "werewolves:silver_nugget_from_blasting",
+    "minecraft:holy_water_bottle_enhanced_from_ultimate",
+    "minecraft:holy_water_bottle_normal_from_enhanced"
+  ]
+}

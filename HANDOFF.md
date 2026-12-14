@@ -69,6 +69,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13
 
 Dec 14 · Installer keeps two verified backups per day for seven install days. Legacy and failed backups stay. Pin with `.tgz.keep`. See pack/tools/instance_backup.py.
 
+**No-use content woven in, 12/14** (#3498) — data only, not compiled or booted: the Sift, Create: Deep Seas, Fossils Legacy and Avaritia Integration each settled (DESIGN-CALLS, last section), nine recipes made craftable through `ingredient_swaps`, ledger outputs regenerated with `build.py --write` from a fresh 346-jar index. The purpose audit went from 91 flagged items and 21 mobs to 1 item (a stray lang key) and 3 mobs ([purpose-audit.md](docs/progression/purpose-audit.md)).
+
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
 ## Triage
@@ -76,6 +78,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 - Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
 
 - Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
+- Agents (Ian's build, game slot): [#3498](https://github.com/cybersicilian/exilecraft/issues/3498) small: boot and check the woven content (Deep Seas drops, the archaeology workbench, the conch, the swapped recipes in EMI); done when each line of the issue passes or has a bug issue.
 - Agents: [#3469](https://github.com/cybersicilian/exilecraft/issues/3469) (L) · build the 14 planned Acts 0-8 forms (Moon fauna pattern); done when the census counts them as met.
 - Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small: build `:exile-core` and `:exile-writer` (the SDK moved there, [#3465](https://github.com/cybersicilian/exilecraft/issues/3465)), boot keyless (one "Writer off" line), then with both keys and `exile_writer.jar` in the host's mods see "Writer on" and written story facts kept. Same boot covers [#3466](https://github.com/cybersicilian/exilecraft/issues/3466): build `:exile-legends` too; done when a questline's hook reads in written text ("The writer wrote N of M questline hooks" in the log) and still does after a restart. It also closes [#3464](https://github.com/cybersicilian/exilecraft/issues/3464): in a new world look for "world bible is kept", then a second `Writer call: … N read from the cache` line with N > 0.
 - Agents (Ian's build, one client): [#3059](https://github.com/cybersicilian/exilecraft/issues/3059) small: compile Core and Commons, look at werewolf forms on several species and a Vampirism vampire and hunter; done when they look right.
@@ -119,6 +122,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#3498](https://github.com/cybersicilian/exilecraft/issues/3498) · No-use content woven in as data: boot checks, the milk tea recipes, 48 cut-loot holes, three mobs' verbs, landmark rows.
 
 - [#2487](https://github.com/cybersicilian/exilecraft/issues/2487) · Mob roster epic: 414 hostile, spans and roles on every page; left: Act 0 and Act 10 floors ([#3468](https://github.com/cybersicilian/exilecraft/issues/3468)), building the planned forms ([#3469](https://github.com/cybersicilian/exilecraft/issues/3469)), the ports, the stale content index ([#3470](https://github.com/cybersicilian/exilecraft/issues/3470)).
 

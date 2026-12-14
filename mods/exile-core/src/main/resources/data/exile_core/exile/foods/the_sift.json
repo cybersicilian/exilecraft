@@ -1,0 +1,68 @@
+{
+  "the_sift:blubby_berries": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "the_sift:raw_sifter_meat": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "the_sift:cooked_sifter_meat": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "the_sift:raw_nuzzle_meat": {
+    "calories": 250,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "the_sift:cooked_nuzzle_meat": {
+    "calories": 350,
+    "carbs": 0,
+    "protein": 11,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "the_sift:raw_slabber_meat": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "the_sift:cooked_slabber_meat": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  }
+}

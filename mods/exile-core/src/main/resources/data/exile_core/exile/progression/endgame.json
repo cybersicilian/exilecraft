@@ -423,7 +423,7 @@
     {
       "id": "avaritia:infinity_ingot",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "avaritia:infinity_mace",
@@ -811,51 +811,37 @@
     {
       "id": "avaritia_integration:blaze_cube_bolt",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_capacitor",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_dense_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_double_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_dust",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_gear",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_long_rod",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_nugget",
@@ -867,44 +853,32 @@
     {
       "id": "avaritia_integration:blaze_cube_plate",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_ring",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_rod",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_screw",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_spring",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blaze_cube_wire",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:blood_orb_of_armok",
@@ -914,9 +888,7 @@
     {
       "id": "avaritia_integration:creative_augment_base",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:creative_compound",
@@ -926,16 +898,12 @@
     {
       "id": "avaritia_integration:creative_compressed_iron",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:creative_integral_components",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:creative_mechanism",
@@ -1113,9 +1081,7 @@
     {
       "id": "avaritia_integration:energy_addon_blaze_cube",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:energy_addon_crystal_matrix",
@@ -1125,30 +1091,22 @@
     {
       "id": "avaritia_integration:energy_addon_infinity",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:energy_addon_neutron",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:enriched_infinity",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:enriched_neutron",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:extreme_basin",
@@ -1321,10 +1279,8 @@
     },
     {
       "id": "avaritia_integration:infinity_me_storage_component",
-      "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_plate",
@@ -1362,10 +1318,8 @@
     },
     {
       "id": "avaritia_integration:infinity_solar_panel",
-      "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_spring",
@@ -1374,10 +1328,8 @@
     },
     {
       "id": "avaritia_integration:infinity_storage_part",
-      "act": 10,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 75
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:infinity_wire",
@@ -1536,6 +1488,11 @@
       "change": "hide"
     },
     {
+      "id": "avaritia_integration:neutron_gear",
+      "act": 9,
+      "change": "hide"
+    },
+    {
       "id": "avaritia_integration:neutron_grinding_ball",
       "act": 9,
       "change": "hide"
@@ -1582,9 +1539,7 @@
     {
       "id": "avaritia_integration:neutron_solar_panel",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:neutron_spring",
@@ -1728,9 +1683,7 @@
     {
       "id": "avaritia_integration:stredgeuniverse",
       "act": 9,
-      "change": "config",
-      "skill": "engineering",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "avaritia_integration:trace_arrow",
@@ -2826,6 +2779,26 @@
       "skill": "engineering",
       "level": 55,
       "station": "draconicevolution:crafting_core"
+    },
+    {
+      "id": "exile_frontier:starwake_crust",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:starwake_loam",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:starwake_slate",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:starwake_tendril",
+      "act": 8,
+      "change": "keep"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "entity": "create_abyss:abyssal_cuttlefish",
+  "kind": "creature",
+  "act": 6,
+  "acts": [
+    6,
+    6
+  ],
+  "level": 500,
+  "habitat": [
+    "create_abyss:abyss"
+  ],
+  "drops": "create_abyss:entities/abyssal_cuttlefish",
+  "lore": "exile_core.bestiary.create_abyss.abyssal_cuttlefish.lore",
+  "behaviour": "exile_core.bestiary.create_abyss.abyssal_cuttlefish.behaviour"
+}

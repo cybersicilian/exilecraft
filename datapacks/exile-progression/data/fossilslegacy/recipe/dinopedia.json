@@ -3,17 +3,20 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:storage_blocks/prometheum"
+      "item": "minecraft:book"
+    },
+    {
+      "item": "fossilslegacy:fossil"
     }
   ],
   "result": {
-    "id": "oritech:prometheum_ingot",
-    "count": 9
+    "id": "fossilslegacy:dinopedia",
+    "count": 1
   },
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "oritech"
+      "modid": "fossilslegacy"
     }
   ]
 }

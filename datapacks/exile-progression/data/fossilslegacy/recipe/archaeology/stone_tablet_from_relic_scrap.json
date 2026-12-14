@@ -1,0 +1,17 @@
+{
+  "type": "fossilslegacy:archaeology",
+  "category": "restore",
+  "ingredient": {
+    "item": "fossilslegacy:relic_scrap"
+  },
+  "result": {
+    "id": "fossilslegacy:stone_tablet"
+  },
+  "time": 3000,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fossilslegacy"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "entity": "create_abyss:amphistium",
+  "kind": "creature",
+  "act": 6,
+  "acts": [
+    6,
+    6
+  ],
+  "level": 500,
+  "habitat": [
+    "create_abyss:abyss"
+  ],
+  "drops": "create_abyss:entities/amphistium",
+  "lore": "exile_core.bestiary.create_abyss.amphistium.lore",
+  "behaviour": "exile_core.bestiary.create_abyss.amphistium.behaviour"
+}

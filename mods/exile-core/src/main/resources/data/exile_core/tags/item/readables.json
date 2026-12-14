@@ -1,6 +1,17 @@
 {
   "values": [
     "minecraft:written_book",
-    { "id": "patchouli:guide_book", "required": false }
+    {
+      "id": "patchouli:guide_book",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:codex",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:quipu",
+      "required": false
+    }
   ]
 }

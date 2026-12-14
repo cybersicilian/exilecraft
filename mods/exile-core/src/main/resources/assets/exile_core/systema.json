@@ -133,6 +133,12 @@
       "Perciformes",
       "Pomacentridae"
     ],
+    "Amphistium": [
+      "Animalia",
+      "Actinopterygii",
+      "Pleuronectiformes",
+      "Amphistiidae"
+    ],
     "Anas": [
       "Animalia",
       "Aves",
@@ -727,6 +733,12 @@
       "Carnivora",
       "Canidae"
     ],
+    "Chrysomallon": [
+      "Animalia",
+      "Gastropoda",
+      "Neomphalida",
+      "Peltospiridae"
+    ],
     "Cineraetus": [
       "Animalia",
       "Aves",
@@ -1200,6 +1212,12 @@
       "Insecta",
       "Lepidoptera",
       "Pieridae"
+    ],
+    "Eurypharynx": [
+      "Animalia",
+      "Actinopterygii",
+      "Saccopharyngiformes",
+      "Eurypharyngidae"
     ],
     "Euthalia": [
       "Animalia",
@@ -1716,6 +1734,12 @@
       "Actinopterygii",
       "Gobiiformes",
       "Gobiidae"
+    ],
+    "Isistius": [
+      "Animalia",
+      "Chondrichthyes",
+      "Squaliformes",
+      "Dalatiidae"
     ],
     "Istiophorus": [
       "Animalia",
@@ -4073,6 +4097,12 @@
     "clay:soldier/white": "Golemus argillaceus",
     "clay:soldier/yellow": "Golemus argillaceus",
     "crabbersdelight:crab": "Grapsus grapsus",
+    "create_abyss:abyssal_cuttlefish": "Sepia abyssicola",
+    "create_abyss:amphistium": "Amphistium paradoxum",
+    "create_abyss:cookiecutter_shark": "Isistius brasiliensis",
+    "create_abyss:isopod": "Bathynomus giganteus",
+    "create_abyss:magmatic_snail": "Chrysomallon magmaticum",
+    "create_abyss:pelican_eel": "Eurypharynx pelecanoides",
     "create_confectionery:little_gingerbread_man": "Crustulum zingiberis",
     "create_things_and_misc:balloon_blaze": "Flammator virgatus",
     "creeperoverhaul:badlands_creeper": "Displodia sibilans rubra",

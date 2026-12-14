@@ -5710,11 +5710,75 @@
       "required": false
     },
     {
+      "id": "avaritia_integration:blaze_cube_bolt",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_capacitor",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_dense_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_double_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_dust",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_gear",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_long_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_screw",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blaze_cube_wire",
+      "required": false
+    },
+    {
       "id": "avaritia_integration:blood_orb_of_armok",
       "required": false
     },
     {
+      "id": "avaritia_integration:creative_augment_base",
+      "required": false
+    },
+    {
       "id": "avaritia_integration:creative_compound",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:creative_compressed_iron",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:creative_integral_components",
       "required": false
     },
     {
@@ -5778,7 +5842,27 @@
       "required": false
     },
     {
+      "id": "avaritia_integration:energy_addon_blaze_cube",
+      "required": false
+    },
+    {
       "id": "avaritia_integration:energy_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:energy_addon_infinity",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:energy_addon_neutron",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:enriched_infinity",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:enriched_neutron",
       "required": false
     },
     {
@@ -5822,6 +5906,10 @@
       "required": false
     },
     {
+      "id": "avaritia_integration:infinity_me_storage_component",
+      "required": false
+    },
+    {
       "id": "avaritia_integration:infinity_plate",
       "required": false
     },
@@ -5838,7 +5926,15 @@
       "required": false
     },
     {
+      "id": "avaritia_integration:infinity_solar_panel",
+      "required": false
+    },
+    {
       "id": "avaritia_integration:infinity_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_storage_part",
       "required": false
     },
     {
@@ -5902,6 +5998,10 @@
       "required": false
     },
     {
+      "id": "avaritia_integration:neutron_solar_panel",
+      "required": false
+    },
+    {
       "id": "avaritia_integration:neutron_spring",
       "required": false
     },
@@ -5915,6 +6015,10 @@
     },
     {
       "id": "avaritia_integration:speed_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:stredgeuniverse",
       "required": false
     },
     {
@@ -28290,6 +28394,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:concord_engine_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:crane_foreman_spawn_egg",
       "required": false
     },
@@ -28310,6 +28418,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:echo_shard_stone",
+      "required": false
+    },
+    {
       "id": "exile_frontier:egress_stone",
       "required": false
     },
@@ -28326,7 +28438,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:goad_hand_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:hangar_lock",
+      "required": false
+    },
+    {
       "id": "exile_frontier:housing_ledger",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:hundredcar_spawn_egg",
       "required": false
     },
     {
@@ -28339,6 +28463,10 @@
     },
     {
       "id": "exile_frontier:looted_corpse",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:merlin_spawn_egg",
       "required": false
     },
     {
@@ -28370,6 +28498,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:seal_winch",
+      "required": false
+    },
+    {
       "id": "exile_frontier:selenarch_spawn_egg",
       "required": false
     },
@@ -28394,11 +28526,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:tithe_brick",
+      "required": false
+    },
+    {
       "id": "exile_frontier:tolling_ring_spawn_egg",
       "required": false
     },
     {
       "id": "exile_frontier:trial_plate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:tuning_stone",
       "required": false
     },
     {
@@ -30298,6 +30438,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:broken_frozen_meat",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:broken_golden_javelin",
       "required": false
     },
@@ -30343,6 +30487,30 @@
     },
     {
       "id": "fossilslegacy:cryolophosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:debug_baby",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:debug_change_genetics",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:debug_full_grown",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:debug_max_health",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:debug_max_hunger",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:debug_tame",
       "required": false
     },
     {
@@ -30399,6 +30567,10 @@
     },
     {
       "id": "fossilslegacy:jade",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:legacy_genetic_code",
       "required": false
     },
     {
@@ -30666,6 +30838,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:skull_stick",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:smilodon_spawn_egg",
       "required": false
     },
@@ -30687,6 +30863,10 @@
     },
     {
       "id": "fossilslegacy:time_machine",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:tooth_dagger",
       "required": false
     },
     {

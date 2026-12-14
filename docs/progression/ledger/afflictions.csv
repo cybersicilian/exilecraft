@@ -22,7 +22,7 @@ vampirism,mechanic:vampirism:looks,"Fangs, eyes, the beast on every body",mechan
 vampirism,mechanic:vampirism:keys,"Suck blood, actions, bite",mechanic,2,Contextual keys (exile_keys),,,,keep,core-hook,,landed: crouch + empty hand on a living creature routes to Vampirism's bite; the action key stays; Vampirism Menu and Skill Screen unbound (the Ledger) (#3056). verb: bite
 vampirism,mechanic:vampirism:oils,Oils on weapons and armour,mechanic,-,Not offered,,,,cut,datapack,exile_core:coating,rule 1
 vampirism,mechanic:vampirism:advancements,Advancements,mechanic,-,Stripped with every mod's,,,,cut,datapack,act and trade tabs,docs/progression/advancements.md
-vampirism,mob:vampirism:remains_defender,Ancient Crystal,mob,5,Guards the Mother,,,,keep,none,,Scientific name Custos radicis; folds under the Mother's page
+vampirism,mob:vampirism:remains_defender,Ancient Crystal,mob,5,Guards the Mother,,,,keep,none,,"verb: technical: Vampirism's stand-in entities (a converted animal, the hunter-camp remains' defender, a dummy); Scientific name Custos radicis; folds under the Mother's page"
 vampirism,mob:vampirism:ghost,Cryptwraith,mob,5,Crypts and the Mother; level band 420,,,,keep,none,,Scientific name Umbra cryptarum
 vampirism,mob:vampirism:vampire,Vampire,mob,5,Vampire forest and spooky biomes at night; level band 420,,,,worldgen,datapack,,has_spawn/vampire narrowed to #vampirism:has_faction/vampire and #c:is_spooky; bite passes Sanguinare. Scientific name Nosferatus sanguisugus
 vampirism,mob:vampirism:advanced_vampire,Advanced Vampire,mob,5,Vampire forest at night; level band 450,,,,keep,none,,folds under Vampire (the elder)
@@ -185,3 +185,7 @@ vampirism,enchantment:vampirism:crossbow_infinity,Crossbow Infinity,enchantment,
 vampirism,recipe:minecraft:gold_nugget_from_accessory_*,Gold from accessories,recipe,-,Removed,,,,cut,datapack,nothing: its accessories are cut,accessories cut
 vampirism,recipe:vampirism:leather_from_obi_belt,Leather from belt,recipe,-,Removed,,,,cut,datapack,nothing: the obi belt is cut,
 vampirism,recipe:vampirism:hunter/pure_blood*,Pure blood from hunters,recipe,-,Removed,,,,cut,datapack,pure blood dropped by vampire barons,pure blood comes from barons
+werewolves,werewolves:white_pelt,Pelts,item,2,Werewolves' drop,,,,retag,datapack,,verb: a fur (#exile_tinkers:furs) for the fur prefab plans
+vampirism,mob:vampirism:converted_creature,Vampire creatures,mob,5,A creature drained dry by a vampire,,,,keep,none,,"verb: technical: Vampirism's stand-in entities (a converted animal, the hunter-camp remains' defender, a dummy)"
+vampirism,mob:vampirism:converted_creature_imob,Vampire creatures,mob,5,A creature drained dry by a vampire,,,,keep,none,,"verb: technical: Vampirism's stand-in entities (a converted animal, the hunter-camp remains' defender, a dummy)"
+vampirism,mob:vampirism:dummy_creature,,mob,2,Made by Vampirism's own systems,,,,keep,none,,"verb: technical: Vampirism's stand-in entities (a converted animal, the hunter-camp remains' defender, a dummy)"

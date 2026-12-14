@@ -1,0 +1,16 @@
+{
+  "entity": "create_abyss:cookiecutter_shark",
+  "kind": "creature",
+  "act": 6,
+  "acts": [
+    6,
+    6
+  ],
+  "level": 500,
+  "habitat": [
+    "create_abyss:abyss"
+  ],
+  "drops": "create_abyss:entities/cookiecutter_shark",
+  "lore": "exile_core.bestiary.create_abyss.cookiecutter_shark.lore",
+  "behaviour": "exile_core.bestiary.create_abyss.cookiecutter_shark.behaviour"
+}

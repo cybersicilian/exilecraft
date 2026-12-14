@@ -1,5 +1,5 @@
 {
-  "_comment": "Cut parts that live recipes of other mods still asked for, found by the content-rules audit (2026-12-01, check_holes.py): each takes the ledger's replaced_by. Tools as ingredients become their Tinkers replacement (rule 6). Tightening pass (#1403): Iron's hogskin is a raw hide (the arcane kitchen's pot needs its slices), Goety's brew any Exile draught, CC:C Bridge's source block a Create display link, the leather cap a Travelers helmet. The retired Tinker Station is a crafting stump (#2577: the Anvil's and the seared forge's recipes). #1368: the enchanting table is the Arcana bench (Apotheosis's augmenting and reforging tables, the Library, the Blaze Enchanter), chipped and damaged anvils the Anvil, the IE hammer any forming hammer (survey tools), and the Iron's elixirs the arcane kitchen still asks for an Exile draught or flask.",
+  "_comment": "Cut parts that live recipes of other mods still asked for, found by the content-rules audit (2026-12-01, check_holes.py): each takes the ledger's replaced_by. Tools as ingredients become their Tinkers replacement (rule 6). Tightening pass (#1403): Iron's hogskin is a raw hide (the arcane kitchen's pot needs its slices), Goety's brew any Exile draught, CC:C Bridge's source block a Create display link, the leather cap a Travelers helmet. The retired Tinker Station is a crafting stump (#2577: the Anvil's and the seared forge's recipes). #1368: the enchanting table is the Arcana bench (Apotheosis's augmenting and reforging tables, the Library, the Blaze Enchanter), chipped and damaged anvils the Anvil, the IE hammer any forming hammer (survey tools), and the Iron's elixirs the arcane kitchen still asks for an Exile draught or flask. Content with no use, Dec 2026: five recipes nobody could finish. Draconic's mob grinder asked for a diamond sword, Avaritia's Infinity Umbrella for flint and steel and a trident, and Electrodynamics' quarry for a diamond pickaxe: each takes its Tinkers build (the ledger's replaced_by). Avaritia's Infinity Clock, Infinity Upgrade and Star Fuel asked for the cut Eternal Singularity and take the Starseed, as their rows say. Draconic's flux and fluid gates asked for its cut potentiometer and take Create's analog lever, the same dial.",
   "swaps": {
     "minecraft:enchanting_table": "exile_core:arcana_bench",
     "minecraft:chipped_anvil": "tconstruct:tinkers_anvil",
@@ -19,6 +19,12 @@
     "goety:brew": "exile_core:draught",
     "cccbridge:source_block": "create:display_link",
     "minecraft:leather_helmet": "tconstruct:travelers_helmet",
-    "tconstruct:tinker_station": "#exile_core:crafting_stumps"
+    "tconstruct:tinker_station": "#exile_core:crafting_stumps",
+    "minecraft:diamond_sword": "tconstruct:sword",
+    "minecraft:diamond_pickaxe": "tconstruct:pickaxe",
+    "minecraft:flint_and_steel": "tconstruct:flint_and_brick",
+    "minecraft:trident": "tconstruct:javelin",
+    "avaritia:eternal_singularity": "avaritia:infinity_catalyst",
+    "draconicevolution:potentiometer": "create:analog_lever"
   }
 }

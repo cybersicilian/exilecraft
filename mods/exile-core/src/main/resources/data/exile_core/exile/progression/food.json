@@ -941,9 +941,9 @@
     },
     {
       "id": "crabbersdelight:clam_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:clam_chowder",
@@ -962,9 +962,9 @@
     },
     {
       "id": "crabbersdelight:clawster_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:coconut",
@@ -975,9 +975,9 @@
     },
     {
       "id": "crabbersdelight:coconut_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:coconut_halve",
@@ -1010,9 +1010,9 @@
     },
     {
       "id": "crabbersdelight:cod_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:cooked_clam_meat",
@@ -1144,9 +1144,9 @@
     },
     {
       "id": "crabbersdelight:frog_leg_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:frog_leg_kebab",
@@ -1192,7 +1192,7 @@
       "id": "crabbersdelight:nautilus_shell_block",
       "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:pearl",
@@ -1211,9 +1211,9 @@
     },
     {
       "id": "crabbersdelight:pufferfish_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:pufferfish_slice",
@@ -1246,21 +1246,21 @@
     },
     {
       "id": "crabbersdelight:salmon_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:scute_block",
       "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:sea_pickle_crate",
       "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:sea_pickle_juice",
@@ -1293,9 +1293,9 @@
     },
     {
       "id": "crabbersdelight:shrimp_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:shrimp_fried_rice",
@@ -1341,9 +1341,9 @@
     },
     {
       "id": "crabbersdelight:tropical_fish_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "crabbersdelight:tropical_fish_slice",
@@ -1488,7 +1488,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_press"
     },
     {
       "id": "create_confectionery:candy_cane_hoe",
@@ -3357,7 +3357,7 @@
       "id": "culturaldelights:avocado_crate",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:avocado_leaf_carpet",
@@ -3416,13 +3416,13 @@
       "id": "culturaldelights:bean_bag",
       "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:bean_crate",
       "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:bean_pod",
@@ -3842,7 +3842,7 @@
       "id": "culturaldelights:cucumber_crate",
       "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:cucumber_seeds",
@@ -3914,7 +3914,7 @@
       "id": "culturaldelights:eggplant_crate",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:eggplant_parmesan",
@@ -4218,7 +4218,7 @@
       "id": "culturaldelights:pickle_crate",
       "act": 2,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:pickled_egg",
@@ -4356,7 +4356,8 @@
       "act": 2,
       "change": "keep",
       "skill": "mining",
-      "level": 10
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:salt_spike",
@@ -4543,7 +4544,7 @@
       "id": "culturaldelights:white_eggplant_crate",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "culturaldelights:white_eggplants",
@@ -8889,7 +8890,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 10,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "expandeddelight:asparagus_crop",
@@ -9006,7 +9007,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 10,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "expandeddelight:chili_pepper_crop",
@@ -9229,7 +9230,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 10,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "expandeddelight:cranberry_chicken",
@@ -9611,7 +9612,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 10,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "expandeddelight:sweet_potato_crop",
@@ -9957,7 +9958,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 30,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmers_spell:ember_block_slab",
@@ -10575,11 +10576,11 @@
     },
     {
       "id": "farmersdelight:beetroot_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:birch_cabinet",
@@ -10707,11 +10708,11 @@
     },
     {
       "id": "farmersdelight:cabbage_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:cabbage_leaf",
@@ -10779,11 +10780,11 @@
     },
     {
       "id": "farmersdelight:carrot_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:cherry_cabinet",
@@ -11460,11 +11461,11 @@
     },
     {
       "id": "farmersdelight:onion_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:onion_soup",
@@ -11572,11 +11573,11 @@
     },
     {
       "id": "farmersdelight:potato_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:pumpkin_pie",
@@ -11695,13 +11696,15 @@
     },
     {
       "id": "farmersdelight:rice_bag",
-      "act": 0,
-      "change": "keep"
+      "act": 1,
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:rice_bale",
-      "act": 0,
-      "change": "keep"
+      "act": 1,
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:rice_panicle",
@@ -11886,8 +11889,9 @@
     },
     {
       "id": "farmersdelight:straw_bale",
-      "act": 0,
-      "change": "keep"
+      "act": 1,
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:stuffed_potato",
@@ -11951,11 +11955,11 @@
     },
     {
       "id": "farmersdelight:tomato_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farmersdelight:tomato_sauce",
@@ -12281,9 +12285,9 @@
     },
     {
       "id": "fruitsdelight:apple_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:apple_jam",
@@ -12391,9 +12395,9 @@
     },
     {
       "id": "fruitsdelight:bayberry_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:bayberry_jam",
@@ -12493,9 +12497,9 @@
     },
     {
       "id": "fruitsdelight:blueberry_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:blueberry_custard",
@@ -12863,9 +12867,9 @@
     },
     {
       "id": "fruitsdelight:fig_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:fig_jam",
@@ -13131,9 +13135,9 @@
     },
     {
       "id": "fruitsdelight:hawberry_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:hawberry_jam",
@@ -13250,9 +13254,9 @@
     },
     {
       "id": "fruitsdelight:kiwi_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:kiwi_jam",
@@ -13355,7 +13359,7 @@
       "id": "fruitsdelight:lemon_crate",
       "act": 2,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:lemon_jam",
@@ -13480,9 +13484,9 @@
     },
     {
       "id": "fruitsdelight:lychee_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:lychee_jam",
@@ -13559,9 +13563,9 @@
     },
     {
       "id": "fruitsdelight:mango_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:mango_jam",
@@ -13670,9 +13674,9 @@
     },
     {
       "id": "fruitsdelight:mangosteen_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:mangosteen_jam",
@@ -13821,9 +13825,9 @@
     },
     {
       "id": "fruitsdelight:orange_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:orange_jam",
@@ -13924,9 +13928,9 @@
     },
     {
       "id": "fruitsdelight:peach_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:peach_jam",
@@ -14011,9 +14015,9 @@
     },
     {
       "id": "fruitsdelight:pear_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:pear_jam",
@@ -14114,9 +14118,9 @@
     },
     {
       "id": "fruitsdelight:persimmon_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:persimmon_jam",
@@ -14193,9 +14197,9 @@
     },
     {
       "id": "fruitsdelight:pineapple_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "fruitsdelight:pineapple_fried_rice",
@@ -14560,7 +14564,7 @@
       "id": "garnished:almond_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:almond_sapling",
@@ -15202,7 +15206,7 @@
       "id": "garnished:cashew_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:cashew_sapling",
@@ -15259,7 +15263,7 @@
       "id": "garnished:chestnut_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:chestnut_sapling",
@@ -16783,10 +16787,11 @@
     },
     {
       "id": "garnished:dried_dulse_kelp_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:dried_vermilion_kelp",
@@ -16797,10 +16802,11 @@
     },
     {
       "id": "garnished:dried_vermilion_kelp_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:dulse_kelp",
@@ -16861,7 +16867,8 @@
       "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 55
+      "level": 55,
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:ender_jelly_bottle",
@@ -16888,7 +16895,8 @@
       "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 55
+      "level": 55,
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:ethereal_concoction",
@@ -17008,7 +17016,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 15,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:garnish_powder",
@@ -17288,7 +17296,7 @@
       "id": "garnished:hazelnut_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:hazelnut_sapling",
@@ -17835,7 +17843,7 @@
       "id": "garnished:macadamia_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:macadamia_sapling",
@@ -18324,7 +18332,8 @@
     {
       "id": "garnished:mulch_block",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:murky_jelly",
@@ -18381,7 +18390,8 @@
     {
       "id": "garnished:numbing_parchment_block",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:numbing_parchment_carpet",
@@ -18747,7 +18757,7 @@
       "id": "garnished:peanut_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:peanut_sapling",
@@ -18791,7 +18801,7 @@
       "id": "garnished:pecan_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:pecan_sapling",
@@ -18936,7 +18946,7 @@
       "id": "garnished:pistachio_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:pistachio_sapling",
@@ -18954,10 +18964,11 @@
     },
     {
       "id": "garnished:polar_bear_hide_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:polar_hide_scratch_paper",
@@ -20051,7 +20062,8 @@
     {
       "id": "garnished:senile_bone_block",
       "act": 4,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:senile_dust",
@@ -22248,7 +22260,7 @@
       "id": "garnished:walnut_sack",
       "act": 3,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "garnished:walnut_sapling",
@@ -23878,9 +23890,9 @@
     },
     {
       "id": "incubation:chicken_egg_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "incubation:fried_egg",
@@ -23938,7 +23950,7 @@
       "id": "incubation:turtle_egg_crate",
       "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "incubation:twig_chicken_nest",
@@ -24877,7 +24889,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 10,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "kaleidoscope_cookery:oil_in_millstone",
@@ -25759,9 +25771,9 @@
     },
     {
       "id": "minersdelight:cave_carrot_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minersdelight:cave_carrots",
@@ -39604,7 +39616,8 @@
       "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 5
+      "level": 5,
+      "station": "create:mechanical_press"
     },
     {
       "id": "trailandtales_delight:lantern_fruit_ice_cream",
@@ -42013,9 +42026,9 @@
     },
     {
       "id": "ubesdelight:garlic_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "ubesdelight:garlic_crop",
@@ -42041,9 +42054,9 @@
     },
     {
       "id": "ubesdelight:ginger_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "ubesdelight:ginger_crop",
@@ -42354,9 +42367,9 @@
     },
     {
       "id": "ubesdelight:lemongrass_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "ubesdelight:lemongrass_crop",
@@ -42814,9 +42827,9 @@
     },
     {
       "id": "ubesdelight:ube_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "ubesdelight:ube_crop",
@@ -43074,7 +43087,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 10,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:cherry_lattice",
@@ -43721,11 +43734,11 @@
     },
     {
       "id": "vinery:red_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:red_grape_bush",
@@ -43759,11 +43772,11 @@
     },
     {
       "id": "vinery:red_jungle_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:red_jungle_grapejuice",
@@ -43775,11 +43788,11 @@
     },
     {
       "id": "vinery:red_savanna_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:red_savanna_grapejuice",
@@ -43791,11 +43804,11 @@
     },
     {
       "id": "vinery:red_taiga_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:red_taiga_grapejuice",
@@ -44043,11 +44056,11 @@
     },
     {
       "id": "vinery:white_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:white_grape_bush",
@@ -44073,11 +44086,11 @@
     },
     {
       "id": "vinery:white_jungle_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:white_jungle_grapejuice",
@@ -44089,11 +44102,11 @@
     },
     {
       "id": "vinery:white_savanna_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:white_savanna_grapejuice",
@@ -44105,11 +44118,11 @@
     },
     {
       "id": "vinery:white_taiga_grape_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "vinery:white_taiga_grapejuice",

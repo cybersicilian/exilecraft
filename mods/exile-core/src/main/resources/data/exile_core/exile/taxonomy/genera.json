@@ -221,6 +221,12 @@
     "Perciformes",
     "Pomacentridae"
   ],
+  "Amphistium": [
+    "Animalia",
+    "Actinopterygii",
+    "Pleuronectiformes",
+    "Amphistiidae"
+  ],
   "Anacardium": [
     "Plantae",
     "Magnoliopsida",
@@ -1091,6 +1097,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Chrysomallon": [
+    "Animalia",
+    "Gastropoda",
+    "Neomphalida",
+    "Peltospiridae"
+  ],
   "Cicer": [
     "Plantae",
     "Magnoliopsida",
@@ -1822,6 +1834,12 @@
     "Insecta",
     "Lepidoptera",
     "Pieridae"
+  ],
+  "Eurypharynx": [
+    "Animalia",
+    "Actinopterygii",
+    "Saccopharyngiformes",
+    "Eurypharyngidae"
   ],
   "Euthalia": [
     "Animalia",
@@ -2560,6 +2578,12 @@
     "Magnoliopsida",
     "Solanales",
     "Convolvulaceae"
+  ],
+  "Isistius": [
+    "Animalia",
+    "Chondrichthyes",
+    "Squaliformes",
+    "Dalatiidae"
   ],
   "Istiophorus": [
     "Animalia",
