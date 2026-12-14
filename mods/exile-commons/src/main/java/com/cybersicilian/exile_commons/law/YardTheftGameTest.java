@@ -32,6 +32,8 @@ public final class YardTheftGameTest {
         ServerLevel level = h.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, h.absolutePos(AT), name);
         LawData.get(level.getServer()).temper(town.settlement.id, Charter.Temper.FAIR);
+        // A town nobody lives in keeps no law, whatever its temper (Law.charter): one resident, so a theft counts.
+        town.settlement.people.add(new com.cybersicilian.exile_commons.town.Townsperson(java.util.UUID.randomUUID(), null));
         return town;
     }
 
@@ -107,6 +109,8 @@ public final class YardTheftGameTest {
                 h.setBlock(new BlockPos(1 + dx, 1, 1 + dz), net.minecraft.world.level.block.Blocks.STONE);
             }
         }
+        // The yard's first post stands in the corner of the template's barrier wall: a post needs a free cell.
+        h.setBlock(new BlockPos(1, 2, 1), net.minecraft.world.level.block.Blocks.AIR);
         try {
             if (!com.cybersicilian.exile_core.storage.Ropes.ropeYard(level, corner, 3, 2)) {
                 h.fail("could not rope a town yard");
@@ -161,6 +165,8 @@ public final class YardTheftGameTest {
                 h.setBlock(new BlockPos(1 + dx, 1, 1 + dz), net.minecraft.world.level.block.Blocks.STONE);
             }
         }
+        // The yard's first post stands in the corner of the template's barrier wall: a post needs a free cell.
+        h.setBlock(new BlockPos(1, 2, 1), net.minecraft.world.level.block.Blocks.AIR);
         try {
             if (!com.cybersicilian.exile_core.storage.Ropes.ropeYard(level, corner, 3, 2)) {
                 h.fail("could not rope player's stockpile");

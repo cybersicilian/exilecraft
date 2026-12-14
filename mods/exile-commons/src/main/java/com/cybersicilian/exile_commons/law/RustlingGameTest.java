@@ -39,6 +39,8 @@ public final class RustlingGameTest {
         ServerLevel level = h.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, h.absolutePos(AT), "Pen Test");
         LawData.get(level.getServer()).temper(town.settlement.id, Charter.Temper.FAIR);
+        // A town nobody lives in keeps no law, whatever its temper (Law.charter): one resident, so a theft counts.
+        town.settlement.people.add(new com.cybersicilian.exile_commons.town.Townsperson(java.util.UUID.randomUUID(), null));
         ServerPlayer p = MockPlayers.join(h, "rustler");
         try {
             Skill rustling = Skill.require("rustling");

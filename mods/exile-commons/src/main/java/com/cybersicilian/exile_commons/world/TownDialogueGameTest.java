@@ -102,10 +102,13 @@ public final class TownDialogueGameTest {
             level.addFreshEntity(speaker);
 
             // Blood Moon witness fires once when flag is set, then drops back cleanly
-            player.getPersistentData().getCompound("exile_niche").putBoolean("blood_moon_survived", true);
+            // getCompound hands back a loose, empty tag when the player has none yet: put it back, or the flag is lost.
+            net.minecraft.nbt.CompoundTag niche = player.getPersistentData().getCompound("exile_niche");
+            niche.putBoolean("blood_moon_survived", true);
+            player.getPersistentData().put("exile_niche", niche);
             Optional<Component> bloodMoon = TownChatter.scriptGreeting(level, speaker, player);
             helper.assertTrue(bloodMoon.isPresent()
-                            && bloodMoon.get().getString().contains("red nights"),
+                            && bloodMoon.get().getString().contains("sour nights"),   // the Sour Moon's wording (#1172)
                     "Blood Moon greeting should trigger once after surviving");
             helper.assertFalse(TownChatter.scriptGreeting(level, speaker, player).isPresent(),
                     "Blood Moon greeting must not repeat after being heard");
