@@ -33562,7 +33562,7 @@
     "8": {
      "loot": 25,
      "keep": 728,
-     "recipe": 56,
+     "recipe": 54,
      "gate": 160,
      "hide": 158,
      "worldgen": 17,
@@ -33629,24 +33629,23 @@
     },
     "9": {
      "hook": 13,
-     "keep": 309,
-     "recipe": 52,
+     "keep": 307,
+     "recipe": 48,
      "hide": 105,
-     "gate": 169,
-     "config": 3,
      "retag": 1,
+     "gate": 145,
      "merge": 23,
      "worldgen": 10,
      "cut": 5
     },
     "10": {
-     "keep": 150,
+     "keep": 152,
      "hook": 18,
-     "recipe": 26,
+     "recipe": 32,
      "hide": 21,
      "loot": 1,
-     "gate": 59,
-     "config": 2,
+     "gate": 83,
+     "config": 5,
      "merge": 1
     }
    },
@@ -33786,9 +33785,9 @@
      "4": 5
     },
     "endgame": {
-     "8": 45,
-     "9": 115,
-     "10": 54,
+     "8": 43,
+     "9": 82,
+     "10": 89,
      "2": 4,
      "0": 2
     },

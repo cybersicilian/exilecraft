@@ -662,21 +662,6 @@
       ],
       "required": false
     },
-    "singularity": {
-      "pillar": "store",
-      "parent": "fusion",
-      "icon": "avaritia:neutron_compressor",
-      "title": "A pure feed",
-      "description": "Feed a Neutronium Compressor 4,096 ingots of one metal, and nothing else, until it closes into that metal's singularity.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "avaritia:singularity",
-          "say": "A singularity"
-        }
-      ],
-      "required": false
-    },
     "route_star": {
       "pillar": "fight",
       "required": true,

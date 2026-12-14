@@ -5,16 +5,16 @@
       "modid": "avaritia"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/awakened",
+  "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
       "id": "avaritia:extreme_crafting_table"
     },
     "title": {
-      "translate": "exile_frontier.adv.above_the_sky.extreme_table"
+      "translate": "exile_frontier.adv.hollow_star.extreme_table"
     },
     "description": {
-      "translate": "exile_frontier.adv.above_the_sky.extreme_table.desc"
+      "translate": "exile_frontier.adv.hollow_star.extreme_table.desc"
     },
     "frame": "task",
     "show_toast": true,
@@ -28,11 +28,23 @@
         "match": "avaritia:extreme_crafting_table",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/hollow_star"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

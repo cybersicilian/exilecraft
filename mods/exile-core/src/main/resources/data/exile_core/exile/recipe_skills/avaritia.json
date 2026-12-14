@@ -1,7 +1,7 @@
 {
-  "_note": "Re:Avaritia and Avaritia Integration at Act 9 (Ian, 2026-12-11: make them Tier 9+); design-calls-endgame-1211.md \u00a7 3.",
+  "_note": "Re:Avaritia and Avaritia Integration, post-game (Ian, 2026-12-14: Avaritia is the pinnacle post-endgame content; it was Act 9 from 2026-12-11). Engineering 80, above Act 10's band; the materials hold the gate too: the first table and the compressor take the Hollow Star's Nullium.",
   "skill": "engineering",
-  "level": 65,
+  "level": 80,
   "xp": 40,
   "hard": true,
   "recipes": [
@@ -40,6 +40,8 @@
     "avaritia_integration:crystal_matrix_crux",
     "avaritia_integration:alpha_spark",
     "avaritia_integration:infinity_potato",
-    "avaritia_integration:create/*"
+    "avaritia_integration:create/*",
+    "exile_core:endgame/neutron_compressor",
+    "exile_core:endgame/starseed"
   ]
 }

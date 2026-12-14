@@ -51,6 +51,30 @@
       "ingredient": {
         "item": "draconicevolution:awakened_core"
       }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:nullium_dust"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:nullium_dust"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:nullium_dust"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:nullium_dust"
+      }
     }
   ],
   "result": {

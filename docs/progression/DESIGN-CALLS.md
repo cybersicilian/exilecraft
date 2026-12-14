@@ -16782,3 +16782,23 @@ system the pack already has, and hide only what cannot have one. No new item was
    component the 4k. The steel nail's sequence names Alloyed's nugget. The four prometheum block and nugget recipes
    are gone (Oritech has only the ingot). The reach foci and the anvil's metal tag were misread by the audit and
    work as written.
+
+## Avaritia is the pinnacle, after the end (2026-12-14; Ian's call, the details agent defaults)
+
+Ian, 2026-12-14: "I would like you to add Avaritia as pinnacle post-endgame content". Re:Avaritia was in the pack at
+Acts 8 to 10 (his 2026-12-11 "Tier 9+"); this moves all of it past the final boss. It supersedes § 3 of
+[design-calls-endgame-1211.md](design-calls-endgame-1211.md) where the two differ.
+
+1. **The material holds the gate.** Nullium dust, which only the Hollow Star drops, is in the two recipes Avaritia
+   grows from: the Neutronium Compressor's fusion craft and the Sculk Crafting Table's, the first of the table chain.
+   Every other Avaritia thing is made at those tables or from what they make, so none of it exists before the Hollow
+   Star falls. No lock or hidden item: the acts stay soft gates (Ian, 2026-12-11).
+2. **Two steps, as the post-game already had.** After the Hollow Star: the compressor, singularities, the tables,
+   Blaze Cube, Crystal Matrix, Neutronium, the collectors, the gadgets and the add-ons' machines (Engineering 80).
+   The Starseed is still fused from every singularity and still starts the Recurrence after the Archon. After a won
+   Recurrence: Infinity and everything made of it (Engineering 90).
+3. **The compressor moves too.** It was Act 8 so that singularities could be ground out before the end. A pinnacle
+   that half-exists at Act 8 is not one, and the grind is the post-game's own work (design-calls-singularities.md).
+4. **Rows and advancements.** Avaritia's and the Integration's live rows are Act 10 with a "Post-game" gate (the
+   ledger has no Act 11). "A pure feed" and "Room for everything" move to the Hollow Star's tab, after its kill.
+5. **Not changed:** Draconic Evolution (Acts 8 to 10), the Chaos Guardian, and what was cut on 2026-12-11.

@@ -69,6 +69,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13
 
 Dec 14 · Installer keeps two verified backups per day for seven install days. Legacy and failed backups stay. Pin with `.tgz.keep`. See pack/tools/instance_backup.py.
 
+**Avaritia is post-game, 12/14** (Ian; #3498 for the boot check) — data only, not compiled: all of Re:Avaritia and Avaritia Integration follows the Hollow Star (its Nullium is in the compressor's and the first table's fusion crafts; Engineering 80), Infinity follows the Recurrence (90). DESIGN-CALLS last section, `families/endgame.md`.
+
 **No-use content woven in, 12/14** (#3498) — data only, not compiled or booted: the Sift, Create: Deep Seas, Fossils Legacy and Avaritia Integration each settled (DESIGN-CALLS, last section), nine recipes made craftable through `ingredient_swaps`, ledger outputs regenerated with `build.py --write` from a fresh 346-jar index. The purpose audit went from 91 flagged items and 21 mobs to 1 item (a stray lang key) and 3 mobs ([purpose-audit.md](docs/progression/purpose-audit.md)).
 
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.

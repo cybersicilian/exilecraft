@@ -6,7 +6,7 @@ Writes into datapacks/exile-progression:
   data/avaritia/singularities/<default>.json   the jar's own defaults that are not pack metals, turned off
   data/exile_core/recipe/endgame/starseed.json the Starseed (avaritia:infinity_catalyst), fused at a chaotic core
                                                from one singularity of every metal (replaces #1114's cradle)
-  data/exile_core/recipe/endgame/neutron_compressor.json  the compressor, fused at a wyvern core (Act 8)
+  data/exile_core/recipe/endgame/neutron_compressor.json  the compressor, fused at a wyvern core with the Hollow Star's Nullium (post-game)
 
 The metal list (#1114 call 3): every material with an ingot tag that also has a Mystical Agriculture resource crop
 the pack keeps, MA's own (nature.csv rows) or the pack's (CROPS in generators/nature/mystical_crops.py). It is read,
@@ -112,8 +112,9 @@ def files() -> dict[str, dict]:
     out["exile_core/recipe/endgame/neutron_compressor.json"] = {
         "type": "draconicevolution:fusion_crafting",
         "catalyst": {"item": "draconicevolution:wyvern_core"},
+        # Nullium, the Hollow Star's drop: all of Avaritia is post-game (Ian, 2026-12-14)
         "ingredients": [{"consume": True, "ingredient": {"tag": t}} for t in
-                        ["c:plates/steel"] * 4 + ["c:ingots/draconium"] * 4],
+                        ["c:plates/steel"] * 4 + ["c:ingots/draconium"] * 4 + ["c:dusts/nullium"] * 4],
         "result": {"count": 1, "id": "avaritia:neutron_compressor"},
         "techLevel": "wyvern",
         "totalEnergy": 8000000,

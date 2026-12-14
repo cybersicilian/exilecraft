@@ -5,16 +5,16 @@
       "modid": "avaritia"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/fusion",
+  "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
       "id": "avaritia:neutron_compressor"
     },
     "title": {
-      "translate": "exile_frontier.adv.ender_dragon.singularity"
+      "translate": "exile_frontier.adv.hollow_star.singularity"
     },
     "description": {
-      "translate": "exile_frontier.adv.ender_dragon.singularity.desc"
+      "translate": "exile_frontier.adv.hollow_star.singularity.desc"
     },
     "frame": "task",
     "show_toast": true,
@@ -28,11 +28,23 @@
         "match": "avaritia:singularity",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/hollow_star"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

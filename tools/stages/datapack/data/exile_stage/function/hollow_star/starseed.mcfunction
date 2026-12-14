@@ -22,5 +22,7 @@ advancement grant @s from exile_frontier:wither/root
 advancement grant @s from exile_frontier:ender_dragon/root
 advancement grant @s from exile_frontier:above_the_sky/root
 advancement grant @s only exile_frontier:hollow_star/root
+advancement grant @s until exile_frontier:hollow_star/singularity
 exile trial skill all 75
+give @s avaritia:singularity 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Starseed"}]

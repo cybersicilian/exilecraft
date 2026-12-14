@@ -354,6 +354,40 @@
       ],
       "required": false
     },
+    "singularity": {
+      "pillar": "store",
+      "icon": "avaritia:neutron_compressor",
+      "title": "A pure feed",
+      "description": "With the Hollow Star dead, fuse a Neutronium Compressor with its Nullium. Feed it 4,096 ingots of one metal, and nothing else, until it closes into that metal's singularity.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "avaritia:singularity",
+          "say": "A singularity"
+        }
+      ],
+      "required": false,
+      "after": [
+        "hollow_star"
+      ]
+    },
+    "extreme_table": {
+      "pillar": "make",
+      "icon": "avaritia:extreme_crafting_table",
+      "title": "Room for everything",
+      "description": "With the Hollow Star dead, fuse a Sculk Crafting Table at an awakened core with its Nullium, then build each larger table on the one before, up to the Extreme Crafting Table.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "avaritia:extreme_crafting_table",
+          "say": "Extreme Crafting Table"
+        }
+      ],
+      "required": false,
+      "after": [
+        "hollow_star"
+      ]
+    },
     "starseed": {
       "pillar": "make",
       "icon": "avaritia:infinity_catalyst",
@@ -366,7 +400,10 @@
           "say": "The Starseed"
         }
       ],
-      "required": false
+      "required": false,
+      "after": [
+        "singularity"
+      ]
     },
     "pyrrhium_coil": {
       "pillar": "make",
