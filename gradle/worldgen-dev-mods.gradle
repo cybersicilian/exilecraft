@@ -31,13 +31,14 @@ ext.worldgenTerrainMods = [
 
 // Mods whose blocks and creatures Exile Wilderness's and Exile Frontier's Overworld features place (alpine tundra,
 // karst, loess, tepui, saltcrust, fogwood, burnt wood, the Stillwork's cogwheels ...), with the libraries they require
-// (Modrinth's required dependencies of each pinned version, at the pack's pins). Create carries Flywheel and Ponder.
+// (the required dependencies in each pinned jar's neoforge.mods.toml, at the pack's pins; Modrinth's lists miss some). Create carries Flywheel and Ponder.
 // GeckoLib is the same coordinate Frontier implements, so Gradle takes it once there.
 ext.worldgenOverworldMods = [
         'maven.modrinth:LNytGWDc:UjX6dr61',   // Create 6.0.10
         'maven.modrinth:qnQsVE2z:PVhkl2hW',   // Quark 4.1-489
         'maven.modrinth:MVARlG2f:K1ud4eOu',   //   Zeta 1.1-41
         'maven.modrinth:AtjxBimt:n3NgrJOg',   // Immersive Weathering: Renewed 1.0.4
+        'maven.modrinth:twkfQtEc:FhoIf5nd',   //   Moonlight 3.8.5 (its mods.toml requires it; Modrinth does not list it)
         'maven.modrinth:R2OftAxM:XTVZDOol',   // Farmer's Delight 1.3.4
         'maven.modrinth:e9V6wFcR:RTRYPIJp',   // Expanded Delight 0.1.4
         'maven.modrinth:g6sbyCTu:ShFcCgXD',   // Fruits Delight 1.2.14
