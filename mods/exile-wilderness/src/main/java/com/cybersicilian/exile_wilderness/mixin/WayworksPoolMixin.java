@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_wilderness.mixin;
 
-import com.cybersicilian.exile_core.world.gen.GradedSites;
+import com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts;
+import com.cybersicilian.exile_wilderness.world.wayworks.ConnectedPlan;
+import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import com.cybersicilian.exile_wilderness.world.wayworks.DirectPlan;
 import java.util.List;
 import java.util.Optional;
@@ -32,6 +34,9 @@ public abstract class WayworksPoolMixin implements DirectPlan.Source {
     @Shadow @Final private Optional<Heightmap.Types> projectStartToHeightmap;
     @Shadow @Final private List<PoolAliasBinding> poolAliases;
     @Shadow @Final private LiquidSettings liquidSettings;
+    @Shadow @Final private boolean useExpansionHack;
+    @Shadow @Final private int maxDistanceFromCenter;
+    @Shadow @Final private DimensionPadding dimensionPadding;
 
     @Override
     public boolean wayworks$direct(StructureTemplateManager manager) {
@@ -43,7 +48,14 @@ public abstract class WayworksPoolMixin implements DirectPlan.Source {
     @Inject(method="findGenerationPoint",at=@At("HEAD"),cancellable=true)
     private void wayworks$start(Structure.GenerationContext ctx,
             CallbackInfoReturnable<Optional<Structure.GenerationStub>> result) {
-        if (GradedSites.terraces(ctx.chunkGenerator()) && wayworks$direct(ctx.structureTemplateManager()))
+        if (!StructureStarts.enabled(ctx.chunkGenerator(),ctx.structureTemplateManager())
+                || Boolean.getBoolean("exile.wayworks.nativePools")) return;
+        if (wayworks$direct(ctx.structureTemplateManager())) {
             result.setReturnValue(DirectPlan.start(ctx,startPool.value(),startHeight,projectStartToHeightmap,liquidSettings));
+        } else {
+            var plan=new ConnectedPlan(startPool,startJigsawName,maxDepth,startHeight,projectStartToHeightmap,
+                    useExpansionHack,maxDistanceFromCenter,poolAliases,dimensionPadding,liquidSettings);
+            result.setReturnValue(plan.start(ctx));
+        }
     }
 }

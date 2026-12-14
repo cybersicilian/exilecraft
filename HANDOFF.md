@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-13 23:50 MST, by codex-mcp-client: Wayworks direct layouts and saved fallback decisions installed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-14 06:26 MST, by codex-mcp-client: Wayworks 232 opt-in. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,11 +65,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Detail moved to [docs/handoff/current-state-2026-12-12.md](docs/handoff/current-state-2026-12-12.md) (HANDOFF.md was over its 60 KB budget). Earlier snapshots sit beside it in docs/handoff/. Read that file before relying on any item here.
+Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13](docs/handoff/current-state-2026-12-13-merge.md) first.
 
-Main’s later updates are preserved in [current state, 13 December](docs/handoff/current-state-2026-12-13-merge.md).
+Dec 14 · Installer keeps two verified backups per day for seven install days. Legacy and failed backups stay. Pin with `.tgz.keep`. See pack/tools/instance_backup.py.
 
-**Wayworks on 2026-12-13** — Wilderness and End pool installed in fg27-test-all. Keep Minecraft stopped per Ian. Offline only. 321 direct candidates across dimensions, 152 matching earlier starts. Keep providers for assets and progression. For #3493 run tools/worldgen/wayworks_audit.py with --world and --registry after a fresh -Dexile.wayworks.audit=true run. Verify DH, history and town views.
+**Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
 ## Triage
 
@@ -248,6 +248,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-14 07:45 MST** · claude-code · Dissonance look — Ian: "ugly and disjointed with repetitive textures and chasms that don't connect to lower levels". Written unbuilt: three to five drawings per sour block picked and turned at random (tools/textures/dissonance.py ground), feathered biome edge, soured ravine and cave faces, ground grain, withered grass tint (SourGroundFeature), and SourThroat boring from rift floors, chasm floors, arteries and chambers into real caves. Calls in DESIGN-CALLS.md (2026-12-14). **Next:** #3496: compile :exile-frontier and look at the dissonance Lens tour. **Issues:** opened #3496.
+- **2026-12-14 06:26 MST** · codex-mcp-client · `h-0aac3c` — Wayworks 232 opt-in. **Next:** #3493 verify before cutover.
+- **2026-12-14 06:05 MST** · codex-mcp-client · `h-8f55ac` — Verified rollback rotation and lock with three offline installer tests. **Next:** Automatic at next install.
+- **2026-12-14 05:25 MST** · codex-mcp-client · `h-da8d58` — Wayworks schedules 411 more starts. **Next:** #3493 live checks per docs/wayworks.md.
 - **2026-12-13 23:50 MST** · codex-mcp-client · `h-f15980` — Wayworks direct layouts and saved fallback decisions installed. **Next:** #3493 live registry and fresh-world verification.
 - **2026-12-13 22:58 MST** · codex-mcp-client · `h-78fa4e` — Graded street exits, indexed starts, checked DH coverage and fitted interiors. **Next:** Recheck seed 27, history and DH in game.
 - **2026-12-13 22:24 MST** · codex-mcp-client · `h-783493` — Wayworks terraces, feature-based DH, survey caches and site details. **Next:** See #3493–3495 and #3451. **Issues:** opened #3493, #3494, #3495.

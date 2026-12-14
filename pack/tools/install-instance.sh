@@ -27,10 +27,11 @@ if [ -z "${SKIP_BUILD:-}" ]; then
   python3 "$ROOT/pack/tools/pack-artifacts.py" build
 fi
 
-STAMP="$(date +%Y-%m-%d-%H%M)"
-mkdir -p "$GAME/backups"
-tar -czf "$GAME/backups/mods-config-$STAMP.tgz" -C "$GAME" mods config $(cd "$GAME" && ls -d moonlight-global-datapacks 2>/dev/null)
-
+# Archive and verify before modifying the instance. Rotate only after success.
+python3 "$ROOT/pack/tools/instance_backup.py" "$GAME" "$ROOT" <<'INSTALL'
+GAME=$1
+ROOT=$2
+STAMP=$3
 (cd "$ROOT/pack" && "$ROOT/pack/tools/packwiz-lock.sh" packwiz refresh)  # one packwiz at a time (#3156)
 (cd "$GAME" && java -jar packwiz-installer-bootstrap.jar -g -s client "file://$ROOT/pack/pack.toml" | tee "install-$STAMP.log" | tail -3)
 
@@ -42,6 +43,8 @@ if [ -n "${EVERYCOMP_CLIENT_SNAPSHOT:-}" ]; then
   python3 "$ROOT/pack/tools/everycompat-cache.py" seed "$EVERYCOMP_CLIENT_SNAPSHOT" "$GAME" --side client
 fi
 
-echo "Installed from $(git -C "$ROOT" rev-parse --short HEAD) on $STAMP" > "$GAME/VERSION.txt"
+REV=$(git -C "$ROOT" rev-parse --short HEAD)
+echo "Installed from $REV on $STAMP" > "$GAME/VERSION.txt"
 cat "$GAME/VERSION.txt"
 echo "$(ls "$GAME/mods" | wc -l | tr -d ' ') jars in $GAME/mods; backup in backups/mods-config-$STAMP.tgz"
+INSTALL

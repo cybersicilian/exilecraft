@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
-from wayworks_audit import classify, reconcile, terminal
+from wayworks_audit import classify, layout_for, reconcile, terminal
 
 SOURCE = HERE.parents[2] / 'mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/world/wayworks'
 
@@ -18,6 +18,24 @@ class ReplacementTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(['javac','-proc:none','-d',tmp,SOURCE/'PlanChoices.java',HERE/'PlanProbe.java'],check=True)
             subprocess.run(['java','-cp',tmp,'com.cybersicilian.exile_wilderness.world.wayworks.PlanProbe',tmp],check=True)
+
+    def test_migration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(['javac','-proc:none','-d',tmp,SOURCE/'PieceSpace.java',SOURCE/'PiecePlan.java',
+                            SOURCE/'StartChoices.java',HERE/'MigrationProbe.java'],check=True)
+            subprocess.run(['java','-cp',tmp,'com.cybersicilian.exile_wilderness.world.wayworks.MigrationProbe'],check=True)
+
+    def test_provider_dependency_and_dimension_coverage(self):
+        self.assertEqual(layout_for('minecraft:jigsaw','direct candidate'),'direct')
+        self.assertEqual(layout_for('minecraft:jigsaw','special start'),'connected')
+        self.assertEqual(layout_for('demo:custom','other builder'),'registered')
+        group=dict(set='demo:sites',placement=dict(type='demo:special'),weight=1,disabled=False)
+        model=[dict(id='demo:keep',type='demo:custom',sets=[group],layout='registered')]
+        row=dict(id='demo:keep',type='demo:custom',dimension='minecraft:the_end',set='demo:sites',
+                 placement='demo:special',weight=1,terraces=False,scheduled=True,layout='registered')
+        self.assertFalse(reconcile(model,[row])['differences'])
+        for field,value,why in [('scheduled',False,'unscheduled'),('layout','connected','layout')]:
+            self.assertEqual(reconcile(model,[dict(row,**{field:value})])['differences'][0][0],why)
 
     def test_all_palettes(self):
         root={'blocks':[{'state':0}],'palettes':[[{'Name':'minecraft:stone'}],[{'Name':'minecraft:jigsaw'}]]}
