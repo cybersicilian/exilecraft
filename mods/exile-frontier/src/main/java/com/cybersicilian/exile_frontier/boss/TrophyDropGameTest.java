@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_frontier.ExileFrontier;
@@ -70,7 +72,10 @@ public final class TrophyDropGameTest {
     public static void theTollingHammerHeadGoesToMeleeFighters(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Entity at = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(1, 2, 1));
-        ServerPlayer fighter = helper.makeMockServerPlayerInLevel();
+        // One of MockPlayers', logged out when the test ends: vanilla's mock player was never taken off the player
+        // list, so it stood beside every later test's boss as one more fighter.
+        ServerPlayer fighter = MockPlayers.join(helper, "ring_fighter");
+        TestEnd.then(helper, () -> MockPlayers.leave(fighter));
         fighter.moveTo(at.getX(), at.getY(), at.getZ());
         boolean first = !FoundryData.get(level.getServer()).hasFlag(TollingRingEntity.FLAG);
         int tries = first ? 1 : REPEATS;

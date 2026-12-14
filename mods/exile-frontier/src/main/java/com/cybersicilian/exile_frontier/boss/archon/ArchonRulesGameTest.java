@@ -121,7 +121,11 @@ public final class ArchonRulesGameTest {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 320, batch = "archon_rules")
+    /**
+     * In a batch of its own: a batch's tests run at once, six blocks apart, and his room is everyone within 32 blocks,
+     * so the other rules' players stood in it and his 200 empty ticks started late or never.
+     */
+    @GameTest(template = "empty", timeoutTicks = 320, batch = "archon_home")
     public static void withNobodyInTheRoomHeGoesHomeAndHeals(GameTestHelper helper) {
         ArchonEntity archon = archon(helper);
         helper.runAfterDelay(5, () -> archon.setHealth(archon.getMaxHealth() * 0.9F));

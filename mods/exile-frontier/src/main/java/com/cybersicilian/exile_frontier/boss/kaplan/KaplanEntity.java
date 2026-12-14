@@ -292,6 +292,17 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
 
     // ---- the fight ----
 
+    /**
+     * His rise is timed inside his reveal, and the reveal holds him ({@link #isImmobile}: no AI step runs), so its
+     * count is kept here. Counted in {@link #customServerAiStep} it only began when the reveal ended, and he rose a
+     * reveal's length late (a GameTest with a watcher near timed out on its knee, 2026-12-14).
+     */
+    @Override
+    public void aiStep() {
+        if (level() instanceof ServerLevel level && isAlive() && riseIn > 0 && --riseIn == 0) rise(level);
+        super.aiStep();
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -310,7 +321,6 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (tickCount % 40 == 0) bays.pinAll(level);
         int down = stride.tick(at);
         if (down >= 0) footfall(level, down);
-        if (riseIn > 0 && --riseIn == 0) rise(level);
         switch (mode()) {
             case KNEEL -> {
                 if (tickCount % 10 == 0 && !level.getEntitiesOfClass(Player.class, at.overSpan(),

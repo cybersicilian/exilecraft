@@ -578,6 +578,7 @@ public final class KaplanGameTest {
             KaplanArena arena = new KaplanArena(at.offset(0, 0, 40));
             ChunkHold hold = hold(level, arena);
             lay(level, arena, DECK, BEARER);
+            clearOver(level, arena);
             KaplanEntity him = FrontierRegistries.KAPLAN.get().create(level);
             helper.assertTrue(him != null, "no Kaplan made");
             him.moveTo(arena.x(), arena.walkY(), arena.bayZ(KaplanArena.KINGS_BAY), 0.0F, 0.0F);
@@ -641,6 +642,22 @@ public final class KaplanGameTest {
         void near(float got, float want, String what) {
             helper.assertTrue(Math.abs(got - want) <= Math.max(0.5F, Math.abs(want) * 0.02F),
                     what + ": " + got + ", not " + want);
+        }
+
+        /**
+         * Empties the air over every bay's deck. The Span lies across the runner's grid, where this test's barrier cage
+         * and the cages of the tests run before it still stand at walk level (the grid is never cleared), and the Kiln
+         * sets no fire in a cell that isn't air (two of bay 1's six were lost to them, 2026-12-14).
+         */
+        private static void clearOver(ServerLevel level, KaplanArena arena) {
+            BlockState air = Blocks.AIR.defaultBlockState();
+            for (int b = 0; b < KaplanArena.BAYS; b++) {
+                var box = arena.bayBox(b);
+                for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.maxY() + 1, box.minZ(),
+                        box.maxX(), box.maxY() + 5, box.maxZ())) {
+                    if (!level.getBlockState(p).isAir()) level.setBlock(p, air, Block.UPDATE_CLIENTS);
+                }
+            }
         }
 
         /** Lays each bay's deck and bearers and hangs a brazier where each fire cage is (or clears them, with air). */
