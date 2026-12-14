@@ -13,7 +13,7 @@ Before the run: the three #3489 tests got batches of their own (`bestiary_diet_s
 
 | Mod | Ran | Passed | Failed | Fixed (commit) | Still failing |
 |---|---|---|---|---|---|
-| exile-core | 945 | 892 | 53 (run 4) | d2a75a6ff, 5662c0303, 016d9216d, b37ffcfc5 (12 tests + 3 harness) | 41 (17 are #3092 stalls); run 5 checks the fixes |
+| exile-core | 945 | 892 | 53 (run 4) | d2a75a6ff, 5662c0303, 016d9216d, b37ffcfc5 (12 tests + 3 harness) | run 5: 945 / 919 / 26, no stalls; 4 more fixed since (cee26922c, coffin) |
 | exile-frontier | | | | | |
 | exile-commons | | | | | |
 | exile-legends | | | | | |
@@ -33,6 +33,10 @@ server: a `runAfterDelay` inside a `runAfterDelay` puts into vanilla's schedule 
 (016d9216d). Run 4 (log `build/gametest-logs/gametest-exilecraft-exile-core-20261213-194628.log`) ran all 945:
 892 passed, 53 failed.
 
+Run 5 (log `build/gametest-logs/gametest-exilecraft-exile-core-20261213-200717.log`): 945 ran, 919 passed, 26 failed,
+and no test stalled. Every fix below that run 5 compiled passed. Since run 5: the three perk tests below log their
+player in (cee26922c) and the Coffin Rest test waits for the roof's shadow; the next core run checks them.
+
 **Fixed (the test was wrong):**
 - `watereddesertfielddrinksitswater`, `parcheddesertfieldgrowsatathird`: wheat in a desert is out of its climate band,
   and CropBands (#3006) halves its chances as a roll of its own; the expected share now includes it (5662c0303).
@@ -46,6 +50,10 @@ server: a `runAfterDelay` inside a `runAfterDelay` puts into vanilla's schedule 
   never ticked; the test ticks the player as its connection would (b37ffcfc5).
 - `tradehagglerperksquoteanddiscount`: trade perks are for real players only (`NicheActs.real`) and the test made
   FakePlayers; they log in as mock players now (b37ffcfc5).
+- `miningforagingandfarmingwavetwoperks`, `huntingtrophyscoreandcovercrops`, `logginghusbandryandfarmingwavethreeperks`:
+  the same as the trade perks: Cover Crops, Smudge Pots and the logging perks count only real players in the level;
+  the farmer and sawyer log in now (cee26922c).
+- `coffinrestwantsadarkbedbyday`: the sky-light race again; the test waits until the bed's sky light is 0.
 - `oldsavemigratestowarriorandsentinel`: since #3107 an offer keeps one card (`Draft.PICKS = 1`), so two refunded
   perks credit two offers; the test and `ProgressNbt`'s doc still said one (b37ffcfc5).
 
@@ -68,12 +76,13 @@ server: a `runAfterDelay` inside a `runAfterDelay` puts into vanilla's schedule 
   `asonginafighttrainsperformance` (no XP), `atownspersonworksitfromcratetocrate` (BLOCKED),
   `nulliumbinunmakeswithoutfilling`, `sculkcatalystspreadsonamobdeath`, `servoinstallsframesandremoves`,
   `apistonpushdropswhatliesontop`, `asplitterdiesintotwo`, `shiftclickwearsanaccessory`,
-  `coffinrestwantsadarkbedbyday` (likely the same sky-light race), `nightworkingswaitfortheirsky` (likely the same),
+`nightworkingswaitfortheirsky` (likely the same),
   `furnacebakesamethystintocitrine` (furnace made air: the recipe is missing or not loaded),
-  `miningforagingandfarmingwavetwoperks`, `huntingtrophyscoreandcovercrops`, `logginghusbandryandfarmingwavethreeperks`
-  (perk tests, likely FakePlayers refused by `NicheActs.real` as above), `iodinetabletcutsradiationdosegain`,
+`iodinetabletcutsradiationdosegain`,
   `standingonitdosesandscrapinglowersit` (radiation dose 0), `studiesadvancestagesandreveals` (stage table changed),
-  `followingthewayfinderfinisheseveryact` (route waits on unloaded nodes `landfall/hunt`, `foraging/mushrooms`,
+  `threeformshavefulltrees` ("werewolf: 22 nodes"), `aleveropensadoordownthewire` (door never opens: wiring, with
+  the AND gate and actuated block), `lastpageinscribespartyonceandroundtrips` (no Ledger last page on the first
+  Hollow Star kill), `followingthewayfinderfinisheseveryact` (route waits on unloaded nodes `landfall/hunt`, `foraging/mushrooms`,
   `fishing/rod`): not yet triaged.
 - `loadedcartcostscalories`: `ClassNotFound`-style failure on `com.jusipat.astikorcartsredux.entity.AbstractCargoCart`
   (the Astikor Carts Redux jar is not on the GameTest classpath).
