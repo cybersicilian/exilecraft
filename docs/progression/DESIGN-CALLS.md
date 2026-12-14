@@ -16756,6 +16756,39 @@ available". Written, not compiled, not seen in game.
 6. The Welkin's four static tree files and their lines in `mods/exile-wilderness/tools/setpieces.py` are gone (they
    were unplaced since the third pass, and a rerun would have written them back).
 
+## Tempered reruns: the Mossback Engine returns Starborn (#3380; 2026-12-14; Ian's calls, agent defaults marked)
+
+Design: [mobs for scaling](../inspiration/2026-12-06-mobs-for-scaling.md) § P10 and § 3 row 8; plan and status in
+[docs/bosses/05-mossback-engine.md](../bosses/05-mossback-engine.md) § Starborn. Written 2026-12-14, not compiled.
+
+1. **The first boss to return is the Mossback Engine (Ian).**
+2. **One shared Starborn Plate, not a part per boss (Ian).** `exile_frontier:starborn_plate`, registered once in
+   Frontier's `boss/Tempering` for every later returned boss.
+3. **The returned form comes only after the Seal is broken (Ian).** Agent's reading of "returns": the Seal broken
+   (`killed/minecraft:ender_dragon`, the flag Starborn mobs and the Dissonance front already read) and the world has
+   beaten the boss once (`boss/mossback_engine`). From then its own summon, the heart plinth, wakes it Starborn every
+   time; the form you first met is still called by `/exile boss mossback_engine`. Rule: `Tempered.wakes`.
+4. **Its one new move is the Lodestar** (agent default). The heart lifts and draws in every player it can see; when
+   the draw ends it flares on whoever is within 5 blocks. The verb is new to the fight: **put a pier between you and
+   the heart**. The piers you lead the burrow into become cover, and each pier the burrow breaks is cover lost. The
+   nearest move on the ladder is the Gale Orrery's lee (a shove away, braced by crouching, sheltered upwind); this is a
+   draw inward with no brace. Ian may want a different verb if that reads too close.
+5. **Nothing is a bigger number of its own** (agent default, rule 2). The returned form keeps the Engine's health,
+   phases, attacks and loot table. Its level moves from Act 3's band to the same place in Act 8's, the band-up
+   Starborn mobs already take (`AffixTable.bandUp`), so Exile Core's level gap weighs it against an Act 8 character.
+6. **Part breaks pay plates, one a part, once a part** (agent default). A leg that regrows and breaks again pays
+   nothing; the first form and a Recurrence boss drop none. No coins and no extra beads: the kill pays the Engine's
+   own fixed beads. Left for play: a shrine Engine that resets is a new Engine, so its legs can pay again.
+7. **What a plate feeds** (agent default). It is star matter (`#exile_frontier:star_matter`), so one wakes a charger
+   on the Stellar Cannon's crown, the use the tag already has. A Tinkers plating use is not built. Ian may prefer the
+   plating and no Cannon use; the tag line is the whole of it.
+8. **Boss trials keep the forms apart** (agent default). `/exile boss mossback_engine_starborn` and its row on the
+   Bosses tab call the returned form whatever the Seal (a testing tool, as the other calls skip their climbs); a
+   recorded fight carries `context.form` and the form's own name, and the Fights tab filters by form. The first
+   Starborn kill sets `boss/mossback_engine/starborn`.
+9. **Stand-ins, art owed:** the plate's sprite (vanilla netherite scrap), a `lodestar` clip (it plays the lift of
+   `shed_plates`), a Starborn skin or glowmask (END_ROD motes mark the form now), and its sounds.
+
 ## The late tables: cuisines for Acts 6-10 (#3500; 2026-12-14; Ian's calls, same day)
 
 Ian, 2026-12-14: "we need to expand and develop out systems"; by card, the life systems through Acts 6-10 first. The

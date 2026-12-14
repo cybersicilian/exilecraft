@@ -1,18 +1,26 @@
 package com.cybersicilian.exile_frontier.boss.mossback;
 
+import com.cybersicilian.exile.rules.boss.Tempered;
 import com.cybersicilian.exile_frontier.boss.BossArena;
 import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.Tempering;
 import com.cybersicilian.exile_frontier.boss.mossback.MossbackRig.Act;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -55,9 +63,17 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * mound and is the arena's centre, and a reset puts it back to sleep in the mound ({@link #fromShrine}). A spawn egg
  * still wakes one anywhere, the arena's centre where it woke and its piers any column of shrine stone
  * ({@link MossbackBurrow#FOOTINGS}); that one resets where it stands.
+ *
+ * <p>It is the first boss to return (#3380, {@link Tempering}): once the Seal is broken, a world that has beaten it
+ * finds it <b>Starborn</b> at its shrine ({@link #temper}). It is the same fight at the Seal's level with one move
+ * more, the Lodestar ({@link MossbackLodestar}), and every part broken off it drops a Starborn Plate, once a part.
  */
 public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/mossback_engine";
+    /** Set when the world first beats its Starborn form (#3380). */
+    public static final String STARBORN_FLAG = FLAG + "/starborn";
+    /** Its own act (README § Boss ladder): where its level stands before it returns. */
+    static final int HOME_ACT = 3;
     static final float BURN_OFF = 0.5F, THROWN_GEAR = 0.25F;
     /** The wall's radius (its lane stops there), its leash, how far players count, and the Hollow seal. */
     static final double WALL = 19.0, LEASH = 28.0, PRESENT = 30.0, SEAL = 21.0;
@@ -71,6 +87,9 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
 
     private static final EntityDataAccessor<Byte> STANCE =
             SynchedEntityData.defineId(MossbackEngineEntity.class, EntityDataSerializers.BYTE);
+    /** Returned Starborn (#3380): synced, so its name reads so on every client. */
+    private static final EntityDataAccessor<Boolean> TEMPERED =
+            SynchedEntityData.defineId(MossbackEngineEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
@@ -85,6 +104,8 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     private float struckUnder;
     /** The heart plinth that woke it, or null for one a spawn egg made. */
     private @Nullable BlockPos plinth;
+    /** The parts that have dropped their Starborn Plate: a leg that regrows and breaks again pays nothing. */
+    private final Set<String> platesPaid = new HashSet<>();
 
     public MossbackEngineEntity(EntityType<? extends MossbackEngineEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -119,6 +140,37 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(STANCE, (byte) Stance.DORMANT.ordinal());
+        builder.define(TEMPERED, false);
+    }
+
+    // ---- returned Starborn (#3380) ----
+
+    /** Whether this is the Starborn form: the Engine come back after the Seal, with its Lodestar. */
+    public boolean tempered() {
+        return entityData.get(TEMPERED);
+    }
+
+    @Override
+    public Tempered.Form form() {
+        return tempered() ? Tempered.Form.STARBORN : Tempered.Form.BASE;
+    }
+
+    /**
+     * Makes this Engine the Starborn form, before it wakes: its level moves up to the Seal's band
+     * ({@link Tempering#raise}), its name and bar say so, and from here it has the Lodestar and its broken parts drop
+     * Starborn Plates. The heart plinth calls it once the Seal is broken and the world has beaten the Engine;
+     * {@code /exile boss mossback_engine_starborn} calls it for a trial.
+     */
+    public void temper() {
+        if (tempered()) return;
+        entityData.set(TEMPERED, true);
+        Tempering.raise(this, HOME_ACT);
+        bossEvent.setName(Resonance.barName(this));
+    }
+
+    @Override
+    protected Component getTypeName() {
+        return tempered() ? Component.translatable("entity.exile_frontier.mossback_engine.starborn") : super.getTypeName();
     }
 
     // ---- what its parts ask ----
@@ -307,6 +359,10 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
             if (revealing() || stance() == Stance.DORMANT) return;
         }
         if (revealing()) return;
+        // Starborn: motes of starlight lift off its seams, so the form reads before its first Lodestar.
+        if (tempered() && tickCount % 10 == 0) {
+            level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.6, getZ(), 2, 1.2, 0.5, 1.2, 0.01);
+        }
         vines.tick(level);
         burrow.tick(level);
         attacks.gyre().tick(level);
@@ -382,6 +438,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         empty = 0;
         burrow.stop();
         attacks.gyre().stop();
+        attacks.lodestar().stop();
         burrow.restore(level);
         vines.clear(level);
         guard.end(level);
@@ -402,6 +459,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
         if (level() instanceof ServerLevel level) {
             level.sendParticles(MossbackRig.fx(MossbackRig.P_CHIPS), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.1);
+            Tempering.partBroke(this, platesPaid, zone, at); // Starborn: the part's plate, once (#3380)
             reel(10);
             // A leg off while it stands and no blow is winding: it flinches off the stump.
             if (MossbackRig.LIMBS.loss(zone) != null && stance() == Stance.WALK && tickCount >= blowUntil
@@ -430,12 +488,14 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         burrow.stop();
         attacks.gyre().stop();
+        attacks.lodestar().stop();
         if (level() instanceof ServerLevel server) {
             vines.clear(server);
             burrow.restore(server);
             guard.end(server);
             MossbackRig.sound(server, position(), "death", 3.0F, 0.6F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
+            if (tempered()) FoundryData.get(server.getServer()).setFlag(STARBORN_FLAG);
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.mossback_engine.defeated"), false);
@@ -478,6 +538,10 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         attacks.save(tag);
         guard.save(tag);
         if (plinth != null) tag.putLong("Plinth", plinth.asLong());
+        tag.putBoolean("Tempered", tempered());
+        ListTag paid = new ListTag();
+        for (String zone : platesPaid) paid.add(StringTag.valueOf(zone));
+        tag.put("PlatesPaid", paid);
     }
 
     @Override
@@ -488,6 +552,9 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
         attacks.load(tag);
         guard.load(tag);
         plinth = tag.contains("Plinth") ? BlockPos.of(tag.getLong("Plinth")) : null;
+        entityData.set(TEMPERED, tag.getBoolean("Tempered"));
+        platesPaid.clear();
+        for (Tag zone : tag.getList("PlatesPaid", Tag.TAG_STRING)) platesPaid.add(zone.getAsString());
         setNoGravity(false); // a burrow is not saved: it surfaces on load
     }
 

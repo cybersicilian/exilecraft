@@ -65,6 +65,15 @@ public final class BossCallTable {
                 })));
         add(FrontierRegistries.MOSSBACK_ENGINE, "mossback_engine", "the Mossback Engine", Set.of(), null, MossbackEngineEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.MOSSBACK_ENGINE, 10.0, (e, at) -> e.setCentre(at))));
+        // Its returned form (#3380), beside the one it returns from, so a trial is called and recorded for each. The
+        // call asks nothing of the Seal: it is for testing the fight, as the others skip their climbs.
+        add(FrontierRegistries.MOSSBACK_ENGINE,
+                com.cybersicilian.exile.rules.boss.Tempered.trialId("mossback_engine", com.cybersicilian.exile.rules.boss.Tempered.Form.STARBORN),
+                "the Starborn Mossback Engine", Set.of(), null, MossbackEngineEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.MOSSBACK_ENGINE, 10.0, (e, at) -> {
+                    e.setCentre(at);
+                    e.temper();
+                })));
         add(FrontierRegistries.FOUNDRY_KEEPER, "foundry_keeper", "the Foundry Keeper", EnumSet.of(Need.NIGHT), null, FoundryKeeperEntity.class,
                 (level, p) -> found(ahead(level, p, FrontierRegistries.FOUNDRY_KEEPER, 8.0, (k, at) -> k.setArena(at))));
         add(FrontierRegistries.SLAG_REGENT, "slag_regent", "the Slag Regent", Set.of(), Level.NETHER, SlagRegentEntity.class,
