@@ -2,6 +2,7 @@
   "parent": "exile_core:block/pack_chest_item",
   "textures": {
     "side": "exile_core:block/crate/goety_rotten_side",
-    "top": "exile_core:block/crate/goety_rotten_top"
+    "top": "exile_core:block/crate/goety_rotten_top",
+    "boards": "exile_core:block/store/goety_rotten_boards"
   }
 }

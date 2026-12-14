@@ -48,7 +48,7 @@ booted.
     to 10 (65 to 75) is 2.7x, the steepest step.
   - Monster bands sit above the default level every act (Act 4: 28-36 vs 22; Act 10: 85-100 vs 75). At the combat gap
     factor `1 + 0.05 x (monster - skill)` an at-default fighter earns about 1.3-2x on act-band mobs.
-  - Act staging fog (`RULES/ActStaging.java` L12): 0.55, 0.62, 0.70, 0.79, 0.89, 1.0 of render distance for Acts 0-5+.
+  - Act staging fog (`RULES/ActStaging.java` L12): 0.55, 0.62, 0.70, 0.79, 0.89, 1.0 of the Distant Horizons LOD distance for Acts 0-5+, never nearer than the render distance (loaded terrain is never act-fogged; Ian, 2026-12-14).
     A look, never a gate.
 - **Progression minutiae:** Act 0 is `sequence: true`; Acts 1-3 are free-order strands. Act 1 is iron first: coke
   roasted in a pit kiln, then the blast furnace (bricks round a copper ingot), then smeltery, cast iron and coke oven.

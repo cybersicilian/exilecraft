@@ -1,8 +1,8 @@
 {
   "parent": "exile_core:block/pack_barrel_g2",
   "textures": {
-    "side": "exile_core:block/crate/cottonwood_side",
-    "top": "exile_core:block/crate/cottonwood_top",
+    "boards": "exile_core:block/store/cottonwood_boards",
+    "staves": "exile_core:block/store/cottonwood_staves",
     "fit": "minecraft:block/copper_block"
   }
 }
