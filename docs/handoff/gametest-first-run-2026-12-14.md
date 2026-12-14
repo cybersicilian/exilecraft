@@ -14,7 +14,7 @@ Before the run: the three #3489 tests got batches of their own (`bestiary_diet_s
 | Mod | Ran | Passed | Failed | Fixed (commit) | Still failing |
 |---|---|---|---|---|---|
 | exile-core | 945 | 892 | 53 (run 4) | d2a75a6ff, 5662c0303, 016d9216d, b37ffcfc5 (12 tests + 3 harness) | run 5: 945 / 919 / 26, no stalls; 4 more fixed since (cee26922c, coffin) |
-| exile-frontier | 0 | 0 | world fails to load (runs 1-2) | Wilderness required; worldgen pins and other-world skips (2d77d5b9c..65b7aa545) | rerun pending |
+| exile-frontier | 395 | 326 | 69 (run 4) | Wilderness required; worldgen pins and other-world skips (2d77d5b9c..65b7aa545); mock players negotiate (d4bf035e0) | 69, see below |
 | exile-commons | 77 | 63 | 14 | none yet | 14, see below |
 | exile-legends | 121 | 86 | 35 (run 4) | Wilderness and pins (2d77d5b9c), Moonlight (b7a93192d), datapack dimensions (85f066f37) | 31 + 4 delve tests to recheck |
 | exile-tinkers | | | | | |
@@ -109,7 +109,87 @@ No test has run: the GameTest server fails at the datapack load, before the worl
 found: Frontier's Waxen Hollow names hive features `exile:waxen_hive` and `exile:verdigris_hive`, which nothing
 defines (namespace `exile` is no mod's), so the Hollow places no hives; a content gap, not a load error.
 
-**Why it failed (the analysis that led to the decision):** the features for other worlds (Aether, Twilight Forest,
+**Run 3** (`gametest-exilecraft-exile-frontier-20261213-223023.log`): the world loaded; 395 ran, 323 passed, 72 failed.
+26 failed before they began: vanilla's `makeMockServerPlayerInLevel` joins over a connection that never negotiated
+NeoForge's channels, and Moonlight (now in dev runs) sends a fluid-sync payload to every joining player.
+`GameTestMockPlayerMixin` sets the connection up as a NeoForge client first, as `MockPlayers.join` does, for every
+mod's tests (d4bf035e0).
+
+**Run 4** (`gametest-exilecraft-exile-frontier-20261213-225637.log`): 395 ran, 326 passed, 69 failed, no payload
+errors. Six tests failed here that passed in run 3 (marked), so some are timing-sensitive. Not yet triaged; each
+needs a debug run:
+
+- `aplacedblockcloudsstopsonebeamandgoes`: a placed block clouds (true), stops the beam (STOPPED) and shatters (false)
+- `lanetearsoutvines`: no vine was sown in the lane
+- `wallskinkdropsonwhostandsbelow`: it fell on nobody
+- `cogbouncestothewall`: it bounced 1 times
+- `ashpickerstaysupoverthehale`: its stoop struck nobody
+- `withnobodyintheroomhegoeshomeandheals`: with nobody in the room for 200 ticks he is home
+- `hobbleholdsitsstride`: counted still 12 ticks into its hobble (latch 13 ticks, longest wait 11)
+- `marelurkerburstsunderthestill`: its burst missed the still player
+- `slagregentdropsemberandcinderite`: the boss dropped no exile_frontier:cinderite_ingot
+- `snappedstrandlaysaridge`: a line down through the ridge does not meet it
+- `thedeadignoreblowsriseandgoupwiththeshot`: the Vigil's dead could not be stationed
+- `shardskipperblindsfromshort`: its cloud did not blind the prey 4.391648723743856 away
+- `thefirstkillpaysmore`: first kill: nucleus []
+- `fightblockcrumblesonitstime`: expected one Selenarch, found 0
+- `thekilnburnsabayskeysuntilitsfiresarebeatenout`: bay 1 has 4 fires
+- `slagburnsonlythosestandinginit`: the pig standing in the slag was never burned
+- `thetollinghammerheadgoestomeleefighters`: every fighter still takes the material
+- `keeperpastitsleashwalkshomeandheals` (new in run 4): a Keeper past its leash did not heal
+- `asetblockthrowsthehorseandstoneonlystopsit`: a block set in its lane did not throw the horse
+- `airleechdrinksuntilstruck`: it never latched on
+- `therimrisesthegapglazesandallofitgoesback` (new in run 4): the rim never rose
+- `atrespasseronthedaisturnshim` (new in run 4): he is KNEEL
+- `thetriplelancealwaysleavesaclearpatch`: run 28: no clear 2 x 2 patch within 3 blocks of the target
+- `quillcasterfanhasgaps`: the middle quill missed whoever stood still
+- `apulledkeyishammeredbackandtheholdletsgo` (new in run 4): he is KNEEL
+- `everyactnodeshowsinthetree`: Nodes loaded with no display (is the icon an item?): [exile_core:construction/stoneworks, exile_core:husbandry/parlour, exile_core:husbandry/
+- `archivistwakeskeeperwhosedeathopensdescent`: the Keeper's Hall was not lit as a working forge before it cooled: Census[works=9, warmWorks=9, fires=5, litFires=0, molten=9
+- `followingthewayfinderopensactsonetothree`: The Wayfinder keeps naming exile_core:landfall/route_food, which waits on [c0: landfall/hunt not loaded, c0: foraging/mushrooms
+- `subsumeholdsthespentandanucleusblowspitsthemout`: the spent player was never gulped
+- `stumpbruteheavesatthefarthest`: it dug in 0 ticks
+- `ringhornstamplifts`: the stamp missed the player in its ring
+- `aburstrollpassesthroughabeam`: a beam stops at a player standing in it: STOPPED
+- `anoctavepartlyreturnedleavesbellsthatsolo`: the hoop breaks even when beams were missed
+- `anoctavewhollyreturnedstunstheheart`: the cascade ran and the hoop broke: done false, heart free false
+- `thepushedpacktriesdoors`: a shardling of a plain night opens doors
+- `crankwakesitfromthemound`: the mound was never heaped
+- `fanspareshoneyandcurtain`: the wind never reached the player beside the honey
+- `hollowtakesabrokenpatternagain`: in Hollow, 40 ticks after the break, a fresh Take marks where the player then stands: null
+- `syzygystrikesonlyinsideitslane`: still charging
+- `bonebreakerstonelandsonitsshadow`: its stone missed whoever stood on the shadow
+- `dustskipperpouncesonitsmark`: it landed 2.783297447487712 from its mark
+- `thefarrimisinthefight`: the curtain sealed round null
+- `warderplateturnsblowsfromthefront`: the blow it turned did not crack the plate
+- `refightpaysonlytherepeattable`: the boss dropped no minecraft:copper_ingot
+- `vinesfindthedugin`: no sprout at the bottom of the hole
+- `thehoistreturnsafallenplayer`: the hoist never hooked them
+- `gloomskinkreelsitsmarkin`: its throat swelled 10 ticks
+- `spittergumsetsandburnsoff`: set gum did not hold whoever stood in it: null
+- `thornbackballpricksitsstriker`: a blow on the ball did not prick its striker
+- `brokenvanehasnolance` (new in run 4): no pose for the vane
+- `moonramchargelaunches`: its charge never met its prey
+- `mendermendsuntilitisstruck`: it bent to its bandmate 1 ticks
+- `lastloosebellfallingstartsthefalter`: the last loose bell fell and it did not falter
+- `pyrekitedrivesfiredownitslane`: the fire did not reach the player in its lane
+- `stoppedtimehangsanarrowandletsitfly` (new in run 4): a released arrow did not fly on
+- `thecoilsgapclosesasitgoes`: the gap is open when the coil lands
+- `alousecrustsabaresegmentover`: the bare segment was not found
+- `snappinganypegfreeshergrip`: a peg snapped and she still holds them
+- `thekeeperoftidestakesnothinginwater`: the hall did not flood
+- `eachbosspaysitsmodifieronlyindissonant`: tolling_ring: its first Dissonant kill did not pay one crystal
+- `thewindingkeyclicksfivetimesandsweepsonce`: Didn't succeed or fail within 100 ticks
+- `craterbreaksbygradeandawipemendsit`: Expected Air, got Forge Stone at 12975781,-59,7981081 (relative: 2,1,3) (t=0)
+- `thecallyokesthreeenginesunderonebar`: a second wind-up was let through over the first
+- `ridertellsthenstoops`: its stoop struck nobody standing still in the open
+- `canyonleaperspringsontoitsmark`: it landed 3.094416106119752 from its mark
+- `walkingoutoftheringissafe`: hit 1 times after walking out of the ring
+- `splitcellpoursgrubsunlesssealed`: an open cell poured 0 grubs
+- `vohrstringbranchesonthedodge`: her first string has not ended: []
+- `nobodyfallstothevoid`: the void kept them
+
+**Why runs 1 and 2 failed (the analysis that led to the decision):** the features for other worlds (Aether, Twilight Forest,
 Rocketnautics' moon, The Sift) could take `neoforge:mod_loaded` conditions like Wilderness's 345 other guarded files,
 but Wilderness's own Overworld biomes place features built from Create, Quark, Alpine Whispers and Immersive Weathering
 blocks (`alpine_tundra`, `sinkwater_karst`, `loess_bluffs`, `tepui`, `saltcrust_flats` and others list them directly),
