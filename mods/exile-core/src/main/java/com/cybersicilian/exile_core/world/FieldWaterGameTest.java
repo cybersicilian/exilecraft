@@ -77,12 +77,20 @@ public final class FieldWaterGameTest {
     /** The share the world's pace leaves a crop that irrigation leaves {@code irrigated} (docs/pacing.md). */
     private static double paced(double irrigated) { return PaceTable.current().growth(irrigated); }
 
+    /**
+     * The share a crop keeps after its climate band (#3006): wheat is out of band in the desert, and {@link CropBands}
+     * keeps only that share of its chances on top of the pace and the water, as a separate roll.
+     */
+    private static double banded(GameTestHelper h, BlockState crop) {
+        return CropBands.growth(h.getLevel(), h.absolutePos(CROP), crop);
+    }
+
     /** A dry desert field keeps about a third of its paced growth. */
     @GameTest(template = "empty", batch = "field_water")
     public static void parchedDesertFieldGrowsAtAThird(GameTestHelper h) {
         BlockState wheat = plot(h, 0);
         inBiome(h, Biomes.DESERT, () -> {
-            double expected = paced(FiniteWorldTable.INSTANCE.irrigation().parchedGrowth());
+            double expected = paced(FiniteWorldTable.INSTANCE.irrigation().parchedGrowth()) * banded(h, wheat);
             int grew = grows(h, wheat);
             if (!about(grew, expected)) h.fail("Parched wheat grew " + grew + " of " + TRIES + ", not about " + expected);
         });
@@ -96,7 +104,8 @@ public final class FieldWaterGameTest {
         h.setBlock(WATER, Blocks.WATER);
         inBiome(h, Biomes.DESERT, () -> {
             int grew = grows(h, wheat);
-            if (!about(grew, paced(1.0))) { h.fail("Watered wheat grew " + grew + " of " + TRIES + ", not about " + paced(1.0)); return; }
+            double expected = paced(1.0) * banded(h, wheat);
+            if (!about(grew, expected)) { h.fail("Watered wheat grew " + grew + " of " + TRIES + ", not about " + expected); return; }
             ServerLevel level = h.getLevel();
             Irrigation.Tuning t = FiniteWorldTable.INSTANCE.irrigation();
             int draw = Irrigation.stageDraw(RoomClimates.outdoor(level, h.absolutePos(CROP)), t);
