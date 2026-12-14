@@ -89,6 +89,11 @@ repositories {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    // CurseMaven, for Neo Tinkers' and Neo Mantle (CurseForge-only), on the dev runtime below.
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
 }
 
 dependencies {
@@ -116,6 +121,10 @@ dependencies {
     // The other mods whose blocks the Overworld features place, for dev and GameTest runs only (shared pins:
     // gradle/worldgen-dev-mods.gradle). Without them the datapack fails to load and no world opens.
     worldgenOverworldMods.each { localRuntime it }
+    // Neo Tinkers' and Neo Mantle (the files pack/mods and exile-tinkers pin), dev runtime only: 29 boss loot tables name
+    // tconstruct: items and do not parse without them (GameTest triage, 2026-12-14).
+    localRuntime 'curse.maven:neotinkers-1809650:9674115'
+    localRuntime 'curse.maven:neomantle-1809664:9645601'
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }
