@@ -48,6 +48,7 @@ public final class ExileWilderness {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.SeaBlocks.bootstrap(); // the sea and coast biomes' blocks (#1667)
+        com.cybersicilian.exile_wilderness.block.sea.SeaFarmBlocks.bootstrap(); // sea farming and the tide (docs/oceans.md wave 2)
         com.cybersicilian.exile_wilderness.block.PaletteStones.bootstrap(); // Create palette stones' missing looks (#2932)
         com.cybersicilian.exile_wilderness.block.CavernStones.bootstrap(); // Larvikite Caverns and Marble Galleries stones
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();

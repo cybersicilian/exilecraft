@@ -16776,3 +16776,24 @@ Act 10). Design: [docs/late-tables.md](../late-tables.md). Ian answered the five
 5. **One dish per Reach, each answering its hazard (Ian),** each with a verb of its own for the same reason. They
    wait on the Reach builds (#3299-#3302).
 6. Every complex dish needs an intermediate (#3031), so the four dishes take spice mix, dough or sugar.
+
+## Working the sea: ocean wave 2 (#3504, #3505; 2026-12-14)
+
+The five calls were answered on the calls dashboard (rows csea-1 to csea-5), each with the recommended option: tides
+only on the Tidal Flats and tide pools; a quay room and barge trade; all three sea farms; an original boss called
+from a ship at Act 5 or 6 with #3377's mob as herald; submarines decided after the Deep Seas boot. Defaults taken in
+building them (agent's choices, Ian may overrule):
+
+1. **The tide moves a film, never the sea.** Tidewater is a block over the flats, not a fluid, so no chunk of water
+   is rewritten and nothing depends on it but the digging.
+2. **The tide's clock is the sun's**: low at noon and midnight, so a player can plan by the sky. Quarter moons give a
+   neap tide with no digging.
+3. **One shellfish item of ours, the rock oyster**, since the name "oyster" is the mushroom's. The flats give the
+   pack's clam (`crabbersdelight:clam`) first and the rock oyster second; the pearl stays
+   `crittersandcompanions:pearl`, now also a rare find on a farmed rope.
+4. **A fish pen is judged by its water, not by a multiblock**: any closed water within six blocks of the float.
+5. **A quay is a hoist at the water** (a pulley), as a dock is a mooring; barges run only over sea lanes, and the
+   Quay House is a storehouse that takes dues, at Act 2.
+6. **The boss is a side boss at Act 5**, the act of the Deep, and a ray and not a fourth great worm. Her verb is to
+   strand her; the amp eels are her attendants, and bronze resists her as it resists them.
+

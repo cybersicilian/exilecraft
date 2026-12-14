@@ -247,6 +247,15 @@
    "model": "Vampirism's buried heart in a root-filled chamber under a vampire forest, her remains knotted through the roots"
   },
   {
+   "rung": "5 side",
+   "act": 5,
+   "side": true,
+   "boss": "The Keel Widow",
+   "status": "new (2026-12-14, the open sea's boss by the calls dashboard, csea-4; #3508)",
+   "verb": "Strand her: draw her charge over the bank's crest in the trough of the swell, since she is hurt in earnest only aground",
+   "model": "A bronze-green manta 14 blocks across with a whip tail, amp eels schooling round her"
+  },
+  {
    "rung": "6",
    "act": 6,
    "side": false,
@@ -33492,9 +33501,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26862,
+   "rows": 26867,
    "byChange": {
-    "keep": 13712,
+    "keep": 13717,
     "loot": 523,
     "cut": 5626,
     "hide": 2648,
@@ -33508,7 +33517,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2769,
+     "keep": 2772,
      "merge": 236,
      "recipe": 440,
      "hook": 9,
@@ -33577,7 +33586,7 @@
     },
     "0": {
      "hide": 1162,
-     "keep": 4047,
+     "keep": 4049,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -33956,9 +33965,9 @@
      "10": 5
     },
     "nature": {
-     "0": 636,
+     "0": 638,
      "4": 72,
-     "1": 170,
+     "1": 173,
      "8": 225,
      "2": 84,
      "3": 56,

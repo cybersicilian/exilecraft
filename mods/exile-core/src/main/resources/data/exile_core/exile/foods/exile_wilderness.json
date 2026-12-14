@@ -53,6 +53,15 @@
     "tier": "raw",
     "group": "fruit"
   },
+  "exile_wilderness:rock_oyster": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 9,
+    "fat": 2,
+    "vitamins": 7,
+    "tier": "raw",
+    "group": "raw_fish"
+  },
   "exile_wilderness:urchin_roe": {
     "calories": 90,
     "carbs": 1,
