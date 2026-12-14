@@ -1,8 +1,8 @@
 {
   "parent": "exile_core:block/pack_barrel_g0",
   "textures": {
-    "side": "exile_core:block/oak_crate_side",
-    "top": "exile_core:block/oak_crate_top",
+    "boards": "exile_core:block/store/oak_boards",
+    "staves": "exile_core:block/store/oak_staves",
     "fit": "exile_core:block/twine"
   }
 }

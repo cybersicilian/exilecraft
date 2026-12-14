@@ -2,6 +2,7 @@
   "parent": "exile_core:block/pack_chest_item",
   "textures": {
     "side": "exile_core:block/crate/wigglewood_side",
-    "top": "exile_core:block/crate/wigglewood_top"
+    "top": "exile_core:block/crate/wigglewood_top",
+    "boards": "exile_core:block/store/wigglewood_boards"
   }
 }

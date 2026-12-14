@@ -159,7 +159,9 @@ public final class StorageRegistry {
         Map<String, DeferredBlock<StorageBoxBlock>> crates = new LinkedHashMap<>();
         Map<String, DeferredItem<BlockItem>> items = new LinkedHashMap<>();
         for (String wood : Stream.concat(WOODS.stream(), PackWoodCrates.IDS.stream()).toList()) {
-            BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD);
+            // noOcclusion: the crate's boards sit a pixel inside its frame (pack_crate), so it must not black out their light
+            BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD)
+                    .noOcclusion();
             if (!NETHER_WOODS.contains(wood)) props = props.ignitedByLava();
             DeferredBlock<StorageBoxBlock> crate = BLOCKS.registerBlock(wood + "_crate", p -> new GradedBoxBlock(1, 6, p), props);   // its fittings show its grade (#3436)
             crates.put(wood, crate);

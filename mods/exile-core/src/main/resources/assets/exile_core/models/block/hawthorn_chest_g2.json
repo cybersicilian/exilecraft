@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/hawthorn_side",
     "top": "exile_core:block/crate/hawthorn_top",
+    "boards": "exile_core:block/store/hawthorn_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/palm_side",
     "top": "exile_core:block/crate/palm_top",
+    "boards": "exile_core:block/store/palm_boards",
     "fit": "minecraft:block/copper_block"
   }
 }
