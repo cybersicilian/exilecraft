@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-14 06:26 MST, by codex-mcp-client: Wayworks 232 opt-in. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-14 08:02 MST, by local-agent-mode-eng-journal: Dynamic Trees third pass landed uncompiled as c41018fa44 and pushed: the Welkin, the Dissonance, Fossils Legacy and The Sift grow dynamic trees; the static-tree audit reports none left. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -246,24 +246,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-14 08:02 MST** · local-agent-mode-eng-journal · `h-a94d86` — Dynamic Trees third pass landed uncompiled as c41018fa44 and pushed: the Welkin, the Dissonance, Fossils Legacy and The Sift grow dynamic trees; the static-tree audit reports none left. **Next:** #3497: build Exile Core, run StaticTreesGameTest, Lens-tour the four worlds; take the static Welkin trees out of mods/exile-wilderness/tools/setpieces.py, then delete the eight welkin_* feature files. **Issues:** opened #3497.
 - **2026-12-14 06:26 MST** · codex-mcp-client · `h-0aac3c` — Wayworks 232 opt-in. **Next:** #3493 verify before cutover.
 - **2026-12-14 06:05 MST** · codex-mcp-client · `h-8f55ac` — Verified rollback rotation and lock with three offline installer tests. **Next:** Automatic at next install.
 - **2026-12-14 05:25 MST** · codex-mcp-client · `h-da8d58` — Wayworks schedules 411 more starts. **Next:** #3493 live checks per docs/wayworks.md.
 - **2026-12-13 23:50 MST** · codex-mcp-client · `h-f15980` — Wayworks direct layouts and saved fallback decisions installed. **Next:** #3493 live registry and fresh-world verification.
 - **2026-12-13 22:58 MST** · codex-mcp-client · `h-78fa4e` — Graded street exits, indexed starts, checked DH coverage and fitted interiors. **Next:** Recheck seed 27, history and DH in game.
 - **2026-12-13 22:24 MST** · codex-mcp-client · `h-783493` — Wayworks terraces, feature-based DH, survey caches and site details. **Next:** See #3493–3495 and #3451. **Issues:** opened #3493, #3494, #3495.
-- **2026-12-13 18:30 MST** · claude-code · storage 3D — #3490 written unbuilt: wood crates (pack_crate frame, sunken boards, batten; crates now noOcclusion), the Nailed Crate (braces and nails, textures redrawn), graded chests (posts, plinth, stepped lid) and barrels (bellied staves, chime, hoops) get real 3D models, all from mods/exile-core/tools/gen_pack_chests.py; per-wood store/<wood>_{boards,staves} textures. **Next:** compile :exile-core and look in a client (#3490). **Issues:** opened #3490.
+- **2026-12-13 09:00 MST** · me · `h-14ff7b` — #3122 partial: bind new Record slots to ledger site coordinates and retain site IDs **Next:** Finish legacy Record migration and landmark placement; compile and verify history and no-history worlds before closing #3122.
 - **2026-12-13 08:45 MST** · claude-code · `h-2ff414` — #2889: reviewed the uncompiled Nuclear Science wiring against the Voltaic and Nuclear Science jars (javap): VoltaicFe's API calls match, the iodine tablet fires UseItemEvent.Finish, and the foam fluid id is right. **Next:** When Ian allows a build: compile :exile-core and run ContaminationGameTest.
 - **2026-12-13 07:30 MST** · me · `h-5620c6` — #3417: corrected Last Page character notes, persisted epigraph and strengthened NBT/idempotence GameTest; unbuilt. **Next:** Issue #3417 remains open: compile Core and Frontier, run LastPageGameTest and verify the Diary spread and chime in game.
-- **2026-12-13 06:38 MST** · me · `h-683369` — Partially addressed #3074: catalogue enumerates JEI ingredients and effects incrementally on the client thread; unbuilt. **Next:** Finish slicing recipe source leaves and writer/index work, audit filter counts and first consumers, then run the requested 8 GiB FrameWatch UI tour, result and retained-heap checks.
-- **2026-12-13 06:06 MST** · claude-code · `h-e7a74c` — #3288 closed (bacfcd1a). **Next:** #3479 (HouseTest open room), #3475, #3474, #3476. **Issues:** opened #3479; closed #3288.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-13 05:45 MST** · claude-code · `h-2848cd` — #3059 written unbuilt (bff8b076): Werewolves' beast and four-legged forms take the look's coat colour (LookKit.coat, hair else skin, over Werewolves' white fur via BeastCoatMixin) and wear the species' ears, horns and tail (forms/client/BeastCoat); Vampirism'… **Next:** Compile Core and Commons, then look in a client with Werewolves and Vampirism: beast/survivalist on Human with hair, Mosskin, Grimalkin, a horned species; a Vampirism vampire and hunter. **Issues:** opened #3478.
-- **2026-12-13 05:41 MST** · claude-code · `h-9bf05f` — #3471 fixed (ad0e44a0): Ledger.apply removes a broken pact by houses and kind (removeIf), not by a payer-less Pact key, so broken tributes no longer throw. **Next:** #3475, then #3474 (decide whether the diplomacy change was meant to move histories; rewrite the goldens and the Rust port), then #3476. **Issues:** opened #3474, #3475, #3476; closed #3471.
-- **2026-12-13 05:26 MST** · me · `h-1ba14f` — Fixed #3287 affix serialization against the installed Apotheosis API and generic heirloom fallback item. **Next:** Issue #3287 remains open: compile and run ArtifactAdapterGameTest and RegaliaVerbsGameTest, then verify found items, materials and equip effects in game.
-- **2026-12-13 05:06 MST** · claude-code · `h-e5a336` — #3348 follow-up on Antigravity's landing. **Next:** When Ian builds: compile exile-wilderness, then in a client check that the Kelp Forest stalks reach the surface, render with cutout and leave water when broken, and that giant kelp dries to dried kel…
-- **2026-12-13 05:03 MST** · claude-code (after codex-mcp-client, me) · `h-12d143` — Annal U5's check passed: a default-world legends page (seed 2027, 770,558 rows in 13 segments) takes p99 1.41 ms, the busiest page 2.35 ms and the slowest of 200 pages 3.31 ms (db87af4c, arm64, load ~35); it was 26.4 ms at p99. **Next:** Ian: merge PR #3473 (it closes #3169), or allow the local fast-forward of main to 4c5f7d8c. **Issues:** opened #3472; closed #3169.
-- **2026-12-13 03:28 MST** · claude-code · `h-636fcf` — #3467 settled by cutting: Create Connected's crank wheels for G&N's cog cranks; Create Deco's mossy/cracked red bricks (16 blocks) for Immersive Weathering's. **Next:** Boot check when Ian builds: the crank wheel and Create Deco red mossy/cracked bricks are absent from EMI; G&N cog crank and IW mossy/cracked bricks are craftable. **Issues:** closed #3467.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
