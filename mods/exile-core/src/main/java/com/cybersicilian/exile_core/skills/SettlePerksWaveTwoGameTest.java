@@ -23,9 +23,11 @@ public final class SettlePerksWaveTwoGameTest {
 
     @GameTest(template = "empty")
     public static void tradeHagglerPerksQuoteAndDiscount(GameTestHelper h) {
-        ServerPlayer trader = FishingPerksGameTest.angler(h, "haggler",
+        // Trade perks are for real players only (NicheActs.real turns away a FakePlayer), so these two log in.
+        ServerPlayer trader = trader(h, "haggler",
                 TradePerks.HARD_BARGAIN, TradePerks.BARTER, TradePerks.FENCE, TradePerks.MASTER_TRADER);
-        ServerPlayer plain = FishingPerksGameTest.angler(h, "plain_buyer");
+        ServerPlayer plain = trader(h, "plain_buyer");
+        try {
 
         h.assertTrue(TradePerks.haggleBonus(trader) > 0, "Hard Bargain should grant extra haggle discount");
         h.assertTrue(TradePerks.haggleBonus(plain) == 0, "Plain buyer should get no Hard Bargain discount");
@@ -40,7 +42,18 @@ public final class SettlePerksWaveTwoGameTest {
         ItemStack dirt = new ItemStack(Items.DIRT, 4);
         h.assertTrue(TradePerks.fallbackQuote(trader, dirt).isPresent(), "Master Trader should quote any unmarked good");
         h.assertTrue(TradePerks.fairPrice(trader, dirt) > 0, "Sharp Eye fairPrice should appraise stack value");
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(trader);
+            com.cybersicilian.exile_core.api.MockPlayers.leave(plain);
+        }
         h.succeed();
+    }
+
+    private static ServerPlayer trader(GameTestHelper h, String name, String... perks) {
+        ServerPlayer p = com.cybersicilian.exile_core.api.MockPlayers.join(h, name);
+        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        for (String perk : perks) com.cybersicilian.exile_core.data.ExileXp.of(p).progress().restorePerk(perk);
+        return p;
     }
 
     @GameTest(template = "empty")
