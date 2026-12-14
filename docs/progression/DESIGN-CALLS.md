@@ -16703,3 +16703,37 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
   own (1, 2, 3, 4, 5 studies), against `docs/bestiary.md` and the test, which give every monster 1, 5, 10, 20, 30.
   The page's own list is removed. To overrule: put `"stages"` back in
   `data/minecraft/exile/bestiary/zombie.json` and change `BestiaryGameTest.studiesAdvanceStagesAndReveals`.
+
+## The Dissonance reads as one place, and its chasms go on down (#3496; Ian, 2026-12-14)
+
+Ian, after playing it: "The dissonance is ugly and disjointed with repetitive textures and chasms that don't connect to
+lower levels." Three causes, three fixes, no new blocks. Landed uncompiled; #3496 is the compile and the Lens tour.
+
+- **Repetition.** Every sour block had one drawing, and each drawing had a feature the eye locks on (the stone's
+  diagonal lilac crack, the soil's four glints, the vein's branching line), so a hillside showed a grid. Each ground
+  and chasm block now has three to five drawings that the blockstate picks at random; stone, soil, turf and vein are
+  also turned, while shardglass and hive crust are not, since their plates are lit from the top-left and a turn would
+  break that. Cracks and veins stay inside the tile because the neighbour is a different drawing. Two of the stone's
+  five drawings have no crack at all. `python3 tools/textures/dissonance.py ground`.
+- **One undertone.** Soil and turf ramps move toward the stone's violet. The vein's dark lines are a plum that leans to
+  the stone, not black; one stone drawing in sixteen carries a ruby thread and one crust drawing has ruby in its
+  seams, so each band of the ramp shows faintly in the one above it. The chasm's amethyst-to-ruby mix now runs from
+  18% to 55% of the way down (it was 30% to 50%).
+- **Disjointed ground** (`SourGroundFeature`). The sour ground stopped on the biome's four-block staircase like a
+  carpet, and under its four-block skin every ravine and cave mouth showed plain stone. Now (1) the edge is feathered:
+  a column sours by the share of the ground round it that is Dissonance, against blotchy noise, so the front has
+  tongues and islands; (2) every face open to air within 30 blocks under the surface sours, thinning below 16; (3) the
+  ground has a grain: about a tenth worn to bare sour soil, about a seventh scabbed with sour stone, where clusters
+  crowd five times as thick. The biome's grass and foliage tint is a withered grey-violet (it was green), so what
+  healthy grass is left at the feathered edge grades into the sour turf.
+- **Chasms that end in a wall.** The rifts stopped at a stone floor 14 to 26 blocks down by design, and the deep
+  chasm's shape is drawn from its seed alone, so its floor and arteries met a cave only by luck and its chambers were
+  dead ends inside the Outlands. `SourThroat` looks at the ground that is really there: from a rift's deepest point,
+  from five points on a chasm's floor, from every thirty blocks of artery and from each brood chamber, it finds the
+  largest cave within 7 columns (and 56, 44, 22 and 30 blocks down) and bores a crooked tube to it, lined in vein
+  (a rift's runs from sour stone to vein on the way down) with vein bulbs to light the drop. Where there is no cave
+  in reach it does nothing, so a few rifts over solid rock still end at their floor. Fluids are never let in.
+- **To overrule:** the weights are in the six `blockstates/sour_*.json` and `hive_crust.json`; the edge, depth and grain
+  numbers are `RING`, `REACH`, `THIN_FROM` and the two `grain` thresholds in `SourGroundFeature`; the reaches are the
+  arguments of `SourThroat.open` in `SourChasmPiece.throats` and `SourRiftFeature.THROAT_REACH`; the tint is
+  `grass_color` and `foliage_color` in `worldgen/biome/dissonance.json`.

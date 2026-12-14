@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * A sour rift (the Dissonance's look pass; Terraria's world evil splits the land into chasms, and so does ours): a
@@ -21,7 +22,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * {@value #MAX_HALF_WIDTH} blocks either side of its line and {@value #MIN_DEEP} to {@value #MAX_DEEP} blocks deep at
  * its middle, tapering to nothing at both ends. Its walls are lined with sour stone and studded with shardglass
  * clusters that light the way down, and its floor breathes through swell vents ({@link SwellVentBlock}), the way back
- * up. It never cuts under water (a column with water over it is left whole) and keeps above the deep stone.
+ * up. Its floor is not the end: where a cave lies under it, a {@link SourThroat} drops from the rift's deepest point
+ * into that cave, its lining running from sour stone to the chasms' blood-ruby vein on the way down (Ian, 2026-12-14:
+ * "chasms that don't connect to lower levels"). It never cuts under water (a column with water over it is left whole) and keeps above the deep stone.
  *
  * <p>Centred on the middle of the origin's chunk so it can reach 23 blocks either way and still stay inside the three
  * by three chunks a feature may write. Placed after the sour ground in the last step, so it lines its own walls.
@@ -30,6 +33,8 @@ public final class SourRiftFeature extends Feature<NoneFeatureConfiguration> {
     static final int MAX_HALF_LENGTH = 20, MAX_HALF_WIDTH = 3, MIN_DEEP = 14, MAX_DEEP = 26;
     /** Lowest a rift's floor may reach. */
     static final int FLOOR_MIN = 8;
+    /** How far under its floor a rift looks for a cave to open into. */
+    static final int THROAT_REACH = 56;
 
     public SourRiftFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -107,6 +112,19 @@ public final class SourRiftFeature extends Feature<NoneFeatureConfiguration> {
                     BlockState ws = level.getBlockState(p);
                     if (ws.isSolid() && !ws.is(stone.getBlock()) && !ws.hasBlockEntity()) level.setBlock(p, stone, 2);
                 }
+            }
+        }
+        if (cut) {
+            // The way on down, from the deepest column on the line's middle.
+            double side0 = Math.sin(wobble) * bend;
+            int mx = Mth.floor(cx + nx * side0), mz = Mth.floor(cz + nz * side0);
+            int[] mid = cols.get(BlockPos.asLong(mx, 0, mz));
+            if (mid != null && mid[1] != Integer.MAX_VALUE) {
+                BlockState vein = SourVeins.SOUR_VEIN.get().defaultBlockState();
+                BoundingBox box = new BoundingBox(cx - 9, level.getMinBuildHeight() + 1, cz - 9, cx + 9, mid[0], cz + 9);
+                SourThroat.open(level, box, mx, mid[1] + 1, mz, -2, THROAT_REACH, r.nextLong(), (x, y, z) -> false,
+                        (x, y, z, down) -> down * 2.2 - 0.5 > (Math.floorMod(Mth.getSeed(x, y, z) >> 8, 100)) / 100.0
+                                ? vein : stone);
             }
         }
         for (BlockPos v : ventAt) {
