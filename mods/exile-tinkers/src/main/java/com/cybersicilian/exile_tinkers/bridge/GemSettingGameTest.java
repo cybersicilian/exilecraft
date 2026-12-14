@@ -55,6 +55,10 @@ public final class GemSettingGameTest {
         ItemStack gem = gemFor(helper, vise.clamped());
 
         set(helper, vise, smith, gem);
+        // Below Gemcutting 20 the first pry only warns that the gem would crack and takes nothing; the second, within
+        // three seconds, goes ahead (#2677).
+        ItemStack warned = vise.takeLast(smith);
+        helper.assertTrue(warned.isEmpty() && gems(vise) == 1, "the first pry below 20 warns and leaves the gem, got " + warned);
         ItemStack cracked = vise.takeLast(smith);
         helper.assertTrue(cracked.is(Apoth.Items.GEM_DUST), "below 20 a pried gem cracks to gem dust, got " + cracked);
         helper.assertTrue(gems(vise) == 0, "the pried socket is open again");

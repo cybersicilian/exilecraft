@@ -9,6 +9,7 @@ import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -23,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -63,14 +65,25 @@ public final class GemBonusesGameTest {
         ServerPlayer p = wearing(helper, "by_daylight");
         double armor = p.getAttributeValue(Attributes.ARMOR);
         double attack = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        helper.getLevel().setDayTime(1000);
-        GemBonuses.pass(p);
-        helper.assertTrue(p.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack + 2 && p.getAttributeValue(Attributes.ARMOR) == armor,
-                "by day: attack damage up, armour as it was");
-        helper.getLevel().setDayTime(18000);
-        GemBonuses.pass(p);
-        helper.assertTrue(p.getAttributeValue(Attributes.ARMOR) == armor + 2 && p.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack,
-                "by night: armour up, attack damage as it was");
+        // Level.isDay reads the sky's darkness, which the level works out once a tick from the clock: a clock set
+        // mid-tick is still the old sky until it is worked out again, so the test does that itself.
+        ServerLevel level = helper.getLevel();
+        long was = level.getDayTime();
+        try {
+            level.setDayTime(1000);
+            level.updateSkyBrightness();
+            GemBonuses.pass(p);
+            helper.assertTrue(p.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack + 2 && p.getAttributeValue(Attributes.ARMOR) == armor,
+                    "by day: attack damage up, armour as it was");
+            level.setDayTime(18000);
+            level.updateSkyBrightness();
+            GemBonuses.pass(p);
+            helper.assertTrue(p.getAttributeValue(Attributes.ARMOR) == armor + 2 && p.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack,
+                    "by night: armour up, attack damage as it was");
+        } finally {
+            level.setDayTime(was);
+            level.updateSkyBrightness();
+        }
         helper.succeed();
     }
 
@@ -110,7 +123,13 @@ public final class GemBonusesGameTest {
         ServerPlayer p = wearing(helper, "mount_ward");
         Horse horse = helper.spawn(EntityType.HORSE, 1, 1, 1);
         p.setPos(horse.position());
-        helper.assertTrue(p.startRiding(horse, true), "the wearer mounts");
+        boolean mounted = p.startRiding(horse, true);
+        // A forced mount is refused only by a cancelled EntityMountEvent or a vehicle that takes no rider, so the
+        // message says whether it was the event (the first run on the Mac, 2026-12-14, failed here without saying).
+        helper.assertTrue(mounted, "the wearer mounts (a mount event is cancelled: "
+                + (!mounted && NeoForge.EVENT_BUS.post(new EntityMountEvent(p, horse, helper.getLevel(), true)).isCanceled())
+                + ", the horse is alive: " + horse.isAlive()
+                + ", in the level: " + (helper.getLevel().getEntity(horse.getUUID()) == horse) + ")");
         float before = horse.getHealth();
         horse.hurt(horse.damageSources().generic(), 10F);
         helper.assertTrue(Math.abs(before - horse.getHealth() - 5F) < 0.01F, "the mount takes half the harm, lost " + (before - horse.getHealth()));
@@ -127,10 +146,24 @@ public final class GemBonusesGameTest {
         helper.getLevel().setWeatherParameters(0, 2000, true, false);
         NeoForge.EVENT_BUS.post(new CriticalHitEvent(p, target, 1.5F, true));
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(LightningBolt.class, around).isEmpty(), "no lightning in fair or rain");
-        helper.getLevel().setWeatherParameters(0, 2000, true, true);
-        NeoForge.EVENT_BUS.post(new CriticalHitEvent(p, target, 1.5F, true));
-        helper.assertTrue(!helper.getLevel().getEntitiesOfClass(LightningBolt.class, around).isEmpty(), "a crit in a thunderstorm calls lightning");
-        helper.getLevel().setWeatherParameters(0, 0, false, false);
+        // Level.isThundering reads the storm's strength, which builds a hundredth a tick once the weather is set: the
+        // test brings the storm to full at once, and puts the sky back when it is done.
+        ServerLevel level = helper.getLevel();
+        level.setWeatherParameters(0, 2000, true, true);
+        level.setRainLevel(1.0F);
+        level.setThunderLevel(1.0F);
+        boolean struck;
+        try {
+            helper.assertTrue(level.isThundering(), "the storm is overhead");
+            NeoForge.EVENT_BUS.post(new CriticalHitEvent(p, target, 1.5F, true));
+            struck = !level.getEntitiesOfClass(LightningBolt.class, around).isEmpty();
+        } finally {
+            level.setThunderLevel(0.0F);
+            level.setRainLevel(0.0F);
+            level.setWeatherParameters(0, 0, false, false);
+        }
+        level.getEntitiesOfClass(LightningBolt.class, around).forEach(net.minecraft.world.entity.Entity::discard);
+        helper.assertTrue(struck, "a crit in a thunderstorm calls lightning");
         helper.succeed();
     }
 

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.trophy;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
+import com.cybersicilian.exile_tinkers.vise.StationWork;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import com.cybersicilian.exile_tinkers.vise.ViseBlockEntity;
 import java.util.List;
@@ -62,7 +63,9 @@ public final class StarforgeGameTest {
 
         // Plain vise refuses laying a cross-archetype trophy part that has no slot on a sword.
         helper.assertTrue(vise.clamp(smith, sword), "vise clamps the sword");
-        helper.assertFalse(vise.lay(smith, rangedTrophy.copy()), "plain vise does not accept cross-archetype trophy");
+        helper.assertFalse(vise.lay(smith, rangedTrophy.copy()), "plain vise does not accept cross-archetype trophy; taken by "
+                + Vise.fitter(vise.clamped(), rangedTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
+                + ", station recipes " + StationWork.takers(vise.clamped(), rangedTrophy));
 
         // Upgrade the vise with the Archon's Starforge Plate.
         ItemStack plate = new ItemStack(TinkersItems.STARFORGE_PLATE.get());

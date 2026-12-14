@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0;
 
+import com.cybersicilian.exile_core.pottery.CrucibleBlock;
 import com.cybersicilian.exile_core.pottery.CrucibleBlockEntity;
 import com.cybersicilian.exile_core.pottery.MouldBlockEntity;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
@@ -51,7 +52,7 @@ public final class CopperCastingGameTest {
                 h.setBlock(FIRE, h.getBlockState(FIRE).setValue(CampfireBlock.LIT, true));
             }
             h.assertTrue(MOLTEN_COPPER.equals(crucible.fluid()) && crucible.amount() == 180,
-                    "Melted " + crucible.amount() + " mB of " + crucible.fluid());
+                    "Melted " + crucible.amount() + " mB of " + crucible.fluid() + probe(h, crucible));
             MouldBlockEntity mould = h.getBlockEntity(MOULD);
             if (mould.empty()) {
                 // lifted off the fire, the crucible carries its metal as an item component
@@ -64,5 +65,19 @@ public final class CopperCastingGameTest {
             h.assertTrue(!want.isEmpty() && ItemStack.isSameItemSameComponents(mould.cast(), want),
                     "The mould cast " + mould.cast() + ", not a copper pick head");
         });
+    }
+
+    /**
+     * Why nothing melted, for the failure message: whether the crucible the test charged is still the one in the world
+     * (a neighbouring test may have built over it: the template is one block), what is left of its charge, how far the
+     * piece has gone, the block under it and whether that counts as a fire, and the rain that douses an open campfire.
+     */
+    private static String probe(GameTestHelper h, CrucibleBlockEntity crucible) {
+        BlockPos at = h.absolutePos(FIRE.above());
+        return " [crucible in the world " + (h.getLevel().getBlockEntity(at) == crucible) + ", removed " + crucible.isRemoved()
+                + ", charge " + crucible.charge() + ", melt share " + crucible.meltShare()
+                + ", under it " + h.getLevel().getBlockState(at.below())
+                + ", heated " + CrucibleBlock.heated(h.getLevel(), at)
+                + ", raining " + h.getLevel().isRaining() + ", game time " + h.getLevel().getGameTime() + "]";
     }
 }

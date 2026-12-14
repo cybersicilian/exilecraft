@@ -41,7 +41,14 @@ public final class BandolierThrowGameTest {
         h.assertTrue(KnifeBandolier.throwsKnife(p), "with the bandolier the use key throws it");
         h.assertTrue(KnifeBandolier.throwOne(p), "it flies");
         h.assertTrue(KnifeBandolier.knife(p).isEmpty(), "the slot is empty");
-        h.assertFalse(h.getLevel().getEntitiesOfClass(ThrownTool.class, new AABB(at, at).inflate(4)).isEmpty(), "a thrown knife is in the air");
+        // every thrown tool in the level, loaded or not, for the message: where the knife went if it isn't near
+        java.util.List<String> all = new java.util.ArrayList<>();
+        for (net.minecraft.world.entity.Entity e : h.getLevel().getAllEntities()) {
+            if (e instanceof ThrownTool t) all.add(t.position() + (t.isRemoved() ? " removed" : "") + " owner " + t.getOwner());
+        }
+        h.assertFalse(h.getLevel().getEntitiesOfClass(ThrownTool.class, new AABB(at, at).inflate(4)).isEmpty(),
+                "a thrown knife is in the air (thrower at " + p.position() + " in " + p.level().dimension().location()
+                        + ", thrown tools in the level " + all + ")");
         h.succeed();
     }
 }

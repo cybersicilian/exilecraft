@@ -16,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.tags.GameEventTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -32,9 +33,12 @@ import net.minecraft.world.level.block.entity.SculkSensorBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.gameevent.vibrations.VibrationSystem;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.VanillaGameEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
@@ -135,9 +139,21 @@ public final class FightVerbsGameTest {
     /** What the sensor is doing, for failure messages. */
     private static String probe(GameTestHelper helper, BlockPos sensor) {
         BlockState state = helper.getBlockState(sensor);
-        return state.is(Blocks.SCULK_SENSOR)
-                ? "phase " + SculkSensorBlock.getPhase(state) + ", last frequency " + lastFrequency(helper, sensor)
-                : "no sensor: " + state;
+        if (!state.is(Blocks.SCULK_SENSOR)) {
+            return "no sensor: " + state;
+        }
+        // The first run on the Mac (2026-12-14) ended both sculk tests with an idle sensor that had taken nothing,
+        // even the plain death cry. What follows tells the three ways that can happen apart: the death cry has lost
+        // its frequency (NeoForge's vibration_frequencies data map; 15 in vanilla) or its place in #vibrations, a
+        // listener on the game bus cancels a death cry nobody caused, or the sensor's chunks stopped ticking.
+        Vec3 at = helper.absoluteVec(new Vec3(0.5, 1, 0.5));
+        boolean cancelled = NeoForge.EVENT_BUS.post(new VanillaGameEvent(helper.getLevel(), GameEvent.ENTITY_DIE, at,
+                GameEvent.Context.of((Entity) null))).isCanceled();
+        return "phase " + SculkSensorBlock.getPhase(state) + ", last frequency " + lastFrequency(helper, sensor)
+                + ", death cry frequency " + VibrationSystem.getGameEventFrequency(GameEvent.ENTITY_DIE)
+                + ", in #vibrations " + GameEvent.ENTITY_DIE.is(GameEventTags.VIBRATIONS)
+                + ", cancelled on the bus " + cancelled
+                + ", chunks ticking " + listening(helper, sensor);
     }
 
     /**

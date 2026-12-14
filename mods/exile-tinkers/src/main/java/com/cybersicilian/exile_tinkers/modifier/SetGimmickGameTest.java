@@ -104,14 +104,24 @@ public final class SetGimmickGameTest {
     public static void ragingArmorHitsHarderWhenHurt(GameTestHelper helper) {
         Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(1, 1, 1));
         Pig target = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
-        attacker.setItemSlot(EquipmentSlot.CHEST, withModifier(helper, "tconstruct:plate_chestplate", RagingPlate.RAGING));
         attacker.setHealth(attacker.getMaxHealth() / 2);
+        // The same blow before the plate goes on, on a pig of its own: what a blow of 4 from this husk lands as with
+        // everything else in the pack that touches a mob's blow. The first run on the Mac (2026-12-14) took 4.375
+        // where 4 x 1.0625 = 4.25 was expected, and the unplated blow says whether that eighth is the plate's.
+        Pig control = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 3));
+        float controlBefore = control.getHealth();
+        control.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        float plain = controlBefore - control.getHealth();
+        helper.assertTrue(plain > 0, "the unplated blow lands");
+        attacker.setItemSlot(EquipmentSlot.CHEST, withModifier(helper, "tconstruct:plate_chestplate", RagingPlate.RAGING));
         float before = target.getHealth();
         target.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
-        float expected = 4 * RagingPlate.factor(1, attacker.getHealth(), attacker.getMaxHealth());
-        helper.assertTrue(expected > 4, "a hurt wearer's blow is raised");
+        float factor = RagingPlate.factor(1, attacker.getHealth(), attacker.getMaxHealth());
+        float expected = plain * factor;
+        helper.assertTrue(factor > 1, "a hurt wearer's blow is raised");
         helper.assertTrue(Math.abs(before - target.getHealth() - expected) < 0.01F,
-                "the blow took " + (before - target.getHealth()) + ", expected " + expected);
+                "the blow took " + (before - target.getHealth()) + ", expected " + expected + " (unplated " + plain
+                        + ", factor " + factor + " at " + attacker.getHealth() + " of " + attacker.getMaxHealth() + ")");
         helper.assertTrue(RagingPlate.factor(4, 20, 20) == 1, "an unhurt wearer hits as usual");
         helper.succeed();
     }
@@ -175,7 +185,9 @@ public final class SetGimmickGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void fullBoneSetFoolsSkeletonsUntilHit(GameTestHelper helper) {
-        Pig wearer = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        // A husk wears the set: the guise breaks when its wearer strikes, and a mob's blow is read for its attack
+        // damage on the way in, an attribute a pig does not have (the test threw on it, GameTest first run, 2026-12-14).
+        Husk wearer = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(1, 1, 1));
         Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(4, 1, 1));
         String[] pieces = {"tconstruct:plate_helmet", "tconstruct:plate_chestplate", "tconstruct:plate_leggings",
                 "tconstruct:plate_boots"};
