@@ -14,6 +14,7 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -68,26 +69,43 @@ public final class FormUnlocksGameTest {
         long was = helper.getLevel().getDayTime();
         ServerPlayer young = vampire(helper, "unlock_no_coffin", VampireUnlocks.COFFIN_REST - 1);
         ServerPlayer p = vampire(helper, "unlock_coffin", VampireUnlocks.COFFIN_REST);
+        Runnable clean = () -> {
+            helper.getLevel().setDayTime(was);
+            MockPlayers.leave(young);
+            MockPlayers.leave(p);
+        };
+        boolean day;
         try {
             helper.getLevel().setDayTime(6000);
-            boolean day = com.cybersicilian.exile_core.sky.LocalSky.dayAt(helper.getLevel(), bed);
+            day = com.cybersicilian.exile_core.sky.LocalSky.dayAt(helper.getLevel(), bed);
             check(!VampireUnlocks.mayRest(p, bed), "a bed under the open sky is a coffin");
             for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) helper.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
             for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) {
                 if (x != 1 || z != 1) helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
             }
-            check(VampireUnlocks.darkBedByDay(helper.getLevel(), bed) == day, "a walled, roofed bed by day isn't dark");
-            check(VampireUnlocks.mayRest(p, bed) == day, "Coffin Rest refuses its dark bed by day");
-            check(!VampireUnlocks.mayRest(young, bed), "Coffin Rest works below 45");
-            helper.getLevel().setDayTime(18000);
-            check(!VampireUnlocks.darkBedByDay(helper.getLevel(), bed) || com.cybersicilian.exile_core.sky.LocalSky.dayAt(helper.getLevel(), bed),
-                    "a dark bed at night counts as a day rest");
-        } finally {
-            helper.getLevel().setDayTime(was);
-            MockPlayers.leave(young);
-            MockPlayers.leave(p);
+        } catch (RuntimeException | AssertionError e) {
+            clean.run();
+            throw e;
         }
-        helper.succeed();
+        final boolean wasDay = day;
+        // The dark is sky light, which the threaded light engine works out a tick or more after the walls go up.
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(helper.getLevel().getBrightness(LightLayer.SKY, bed) == 0,
+                        "the roof's shadow reaches the bed"))
+                .thenExecute(() -> {
+                    try {
+                        check(VampireUnlocks.darkBedByDay(helper.getLevel(), bed) == wasDay, "a walled, roofed bed by day isn't dark");
+                        check(VampireUnlocks.mayRest(p, bed) == wasDay, "Coffin Rest refuses its dark bed by day");
+                        check(!VampireUnlocks.mayRest(young, bed), "Coffin Rest works below 45");
+                        helper.getLevel().setDayTime(18000);
+                        check(!VampireUnlocks.darkBedByDay(helper.getLevel(), bed)
+                                        || com.cybersicilian.exile_core.sky.LocalSky.dayAt(helper.getLevel(), bed),
+                                "a dark bed at night counts as a day rest");
+                    } finally {
+                        clean.run();
+                    }
+                })
+                .thenSucceed();
     }
 
     @GameTest(template = "empty")
