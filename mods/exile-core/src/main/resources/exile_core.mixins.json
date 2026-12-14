@@ -190,7 +190,8 @@
     "world.ServerChunkCacheDistanceAccess",
     "gametest.GameTestWatchdogMixin",
     "gametest.GameTestScheduleMixin",
-    "gametest.GameTestDimensionsMixin"
+    "gametest.GameTestDimensionsMixin",
+    "gametest.GameTestMockPlayerMixin"
   ],
   "client": [
     "CoversWorldMixin",
