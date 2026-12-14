@@ -188,7 +188,8 @@
     "measure.IngredientPartMixin",
     "world.ServerChunkCacheDistanceAccess",
     "gametest.GameTestWatchdogMixin",
-    "gametest.GameTestScheduleMixin"
+    "gametest.GameTestScheduleMixin",
+    "gametest.GameTestDimensionsMixin"
   ],
   "client": [
     "CoversWorldMixin",
