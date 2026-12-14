@@ -63,13 +63,13 @@
     },
     {
       "set": "exile_wilderness:wayworks_towers",
-      "flat": 12,
-      "blend": 12
+      "flat": 16,
+      "blend": 14
     },
     {
       "set": "exile_wilderness:wayworks_keeps",
-      "flat": 18,
-      "blend": 16
+      "flat": 28,
+      "blend": 20
     },
     {
       "set": "exile_wilderness:wayworks_camps",
