@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.forms;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.skills.Servants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -218,23 +219,36 @@ public final class FormUnlocksGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    /**
+     * Command Undead turns every wild undead within {@link LichUnlocks#COMMAND_REACH} of the lich, and the GameTest
+     * server lays the tests 6 blocks apart and clears only a few blocks round each ({@link Arena}), so on shared ground
+     * the count takes in other tests' zombies and skeletons (the first full run, 2026-12-14, failed here). The test has
+     * a batch of its own, clears the reach of what earlier batches left, and waits until its chunks tick entities, so
+     * the one zombie it spawns is the one wild dead in reach.
+     */
+    @GameTest(template = "empty", batch = "exile_command_undead")
     public static void commandUndeadTurnsTheWildDead(GameTestHelper helper) {
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
-        ServerPlayer p = MockPlayers.join(helper, "unlock_command");
-        p.moveTo(helper.absolutePos(new BlockPos(1, 2, 1)).getCenter());
-        try {
-            Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
-            Cow foe = helper.spawn(EntityType.COW, new BlockPos(2, 2, 1));
-            zombie.setNoAi(true);
-            foe.setNoAi(true);
-            check(LichUnlocks.command(p, foe) == 1 && Servants.servantOf(zombie, p), "the wild zombie didn't join the battle");
-            check(!Servants.isServant(foe), "the foe was turned too");
-            check(LichUnlocks.command(p, foe) == 0, "Command Undead worked twice in one battle");
-        } finally {
-            MockPlayers.leave(p);
-        }
-        helper.succeed();
+        BlockPos stand = new BlockPos(1, 2, 1);
+        Arena.whenLoaded(helper, new BlockPos(0, 1, 0), new BlockPos(3, 3, 2), () -> {
+            Arena.clear(helper, stand, (int) LichUnlocks.COMMAND_REACH + 2);
+            ServerPlayer p = MockPlayers.join(helper, "unlock_command");
+            p.moveTo(helper.absolutePos(stand).getCenter());
+            try {
+                Zombie zombie = helper.spawn(EntityType.ZOMBIE, stand);
+                Cow foe = helper.spawn(EntityType.COW, new BlockPos(2, 2, 1));
+                zombie.setNoAi(true);
+                foe.setNoAi(true);
+                int turned = LichUnlocks.command(p, foe);
+                check(turned == 1, "Command Undead turned " + turned + " wild dead, not the one zombie beside the lich");
+                check(Servants.servantOf(zombie, p), "the wild zombie didn't join the battle");
+                check(!Servants.isServant(foe), "the foe was turned too");
+                check(LichUnlocks.command(p, foe) == 0, "Command Undead worked twice in one battle");
+            } finally {
+                MockPlayers.leave(p);
+            }
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty")

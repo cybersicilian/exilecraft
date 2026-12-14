@@ -22,6 +22,9 @@ public final class LastPageGameTest {
         ServerPlayer first = FishingPerksGameTest.angler(h, "star_bearer_a");
         ServerPlayer second = FishingPerksGameTest.angler(h, "star_bearer_b");
 
+        // The page is saved with the world, and the GameTest world is kept between runs: start from a blank one, or
+        // every run after the first finds the page written and this is a "repeat kill".
+        LastPage.blank(h.getLevel().getServer());
         boolean inscribed = LastPage.inscribe(h.getLevel().getServer(), List.of(first, second, first));
         h.assertTrue(inscribed, "First Hollow Star kill should inscribe the Ledger's last page");
 

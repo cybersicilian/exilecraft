@@ -240,7 +240,10 @@ public final class FormGameTest {
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     }
 
-    /** An empty hand used on the block at world {@code at}. */
+    /**
+     * An empty hand used on the block at world {@code at}. It empties the main hand first, so a test that counts what
+     * the block hands over across several calls keeps the hand off the inventory's first free slot (select slot 8).
+     */
     public static void handOn(net.minecraft.server.level.ServerLevel level, BlockPos at, Player p) {
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         level.getBlockState(at).useWithoutItem(level, p, hit(at));

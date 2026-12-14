@@ -86,6 +86,19 @@ public final class LastPage extends SavedData {
         return true;
     }
 
+    /**
+     * Tests only: a blank page again. The page is the world's, saved with it, so a GameTest world that has run before
+     * (or one where a Hollow Star already fell) starts with it written.
+     */
+    static void blank(MinecraftServer server) {
+        LastPage page = get(server);
+        page.written = false;
+        page.day = LedgerNotes.UNDATED;
+        page.party.clear();
+        page.bossesFelled = 0;
+        page.setDirty();
+    }
+
     public Snapshot snapshot() {
         return written ? new Snapshot(true, day, epigraph, party, bossesFelled) : Snapshot.EMPTY;
     }

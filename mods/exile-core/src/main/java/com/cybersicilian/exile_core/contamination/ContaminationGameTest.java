@@ -104,6 +104,7 @@ public final class ContaminationGameTest {
         helper.assertTrue(land != null, "a land-contamination area source in the data");
         for (int y = 2; y <= 12; y++) helper.setBlock(new BlockPos(1, y, 1), Blocks.AIR);
         ServerPlayer player = FakePlayerFactory.get(level, STANDER);
+        clean(player);
         BlockPos at = helper.absolutePos(AT);
         player.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
         long chunk = LandContamination.chunk(at);
@@ -542,6 +543,15 @@ public final class ContaminationGameTest {
         return ExileBody.data(p).sicknesses().exposure(Sickness.RADIATION_SICKNESS);
     }
 
+    /**
+     * Takes every trace of radiation out of the body. The class's tests share one fake player, whose body lasts the
+     * run, and a sickness that has set in takes no more exposure ({@code Sicknesses.expose}): one test that doses past
+     * the threshold of 1 would leave every later one reading a gain of 0.
+     */
+    private static void clean(ServerPlayer p) {
+        ExileBody.data(p).sicknesses().ease(Sickness.RADIATION_SICKNESS, Double.MAX_VALUE, Double.MAX_VALUE);
+    }
+
     /** The top block of the column through {@code pos}. */
     private static BlockPos top(ServerLevel level, BlockPos pos) {
         return new BlockPos(pos.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) - 1, pos.getZ());
@@ -554,21 +564,27 @@ public final class ContaminationGameTest {
                 .filter(s -> s.where() != null && s.where().minContamination() > 0).findFirst().orElse(null);
         helper.assertTrue(land != null, "a land-contamination area source in the data");
         ServerPlayer player = FakePlayerFactory.get(level, STANDER);
+        // Exposure is a share of the dose that sets the sickness in (1): a dose of 10 set it in at once, which empties
+        // the exposure the test reads (a gain of 0) and left the shared body sick for the tests after it. A tenth
+        // twice over stays well short of it.
+        double dose = 0.1;
         try {
             IodineGuard.clear(player);
+            clean(player);
             double beforePlain = exposure(player);
-            SicknessSources.expose(player, land, 10.0);
+            SicknessSources.expose(player, land, dose);
             double plainGain = exposure(player) - beforePlain;
             helper.assertTrue(plainGain > 0, "unprotected radiation exposure gained nothing");
 
             IodineGuard.take(player);
             helper.assertTrue(IodineGuard.active(player), "iodine guard did not activate");
             double beforeGuarded = exposure(player);
-            SicknessSources.expose(player, land, 10.0);
+            SicknessSources.expose(player, land, dose);
             double guardedGain = exposure(player) - beforeGuarded;
             close(helper, guardedGain, plainGain * IodineGuard.DOSE_FACTOR, "iodine-guarded radiation gain");
         } finally {
             IodineGuard.clear(player);
+            clean(player);
         }
         helper.succeed();
     }

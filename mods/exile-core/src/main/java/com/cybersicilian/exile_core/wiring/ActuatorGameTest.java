@@ -32,7 +32,8 @@ public final class ActuatorGameTest {
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void anActuatedBlockStepsAsideWhileItsWireIsLit(GameTestHelper h) {
         BlockPos lever = new BlockPos(0, 2, 2), block = new BlockPos(5, 2, 2);
-        h.setBlock(new BlockPos(0, 1, 2), Blocks.STONE);
+        // the lever stands on a charged cell: a switch passes on only the power it is given (PowerCells.NEEDS_POWER)
+        h.setBlock(new BlockPos(0, 1, 2), Blocks.REDSTONE_BLOCK);
         h.setBlock(lever, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR));
         run(h, 1, 4);
         h.setBlock(block, Blocks.POLISHED_ANDESITE);

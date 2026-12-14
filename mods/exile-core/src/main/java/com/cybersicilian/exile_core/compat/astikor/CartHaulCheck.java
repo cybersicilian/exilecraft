@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
-/** #912's cart check, run by {@link CartHaulGameTest}: only loaded when that test runs, so only with Astikor. */
+/** #912's cart check, run by {@link CartHaulGameTest}: only loaded when that test finds Astikor in the run. */
 final class CartHaulCheck {
     // a FakePlayer, not makeMockServerPlayerInLevel: the mock's connection rejects NeoForge's attachment sync
     private static final GameProfile HAULER = new GameProfile(UUID.fromString("a3307000-0000-4000-8000-000000000912"), "cart_haul_test");
