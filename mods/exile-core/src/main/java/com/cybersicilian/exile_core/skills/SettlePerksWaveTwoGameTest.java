@@ -62,13 +62,18 @@ public final class SettlePerksWaveTwoGameTest {
         ItemStack trophy = HuntTrophies.trophyFor(cow, 10);
         h.assertTrue(HuntTrophies.score(trophy) > 0, "Dropped hunt trophy should carry a positive Trophy Score");
 
-        ServerPlayer farmer = FishingPerksGameTest.angler(h, "cover_farmer", FarmPerks.COVER_CROPS);
-        farmer.teleportTo(h.absolutePos(new BlockPos(2, 2, 2)).getX(), h.absolutePos(new BlockPos(2, 2, 2)).getY(),
-                h.absolutePos(new BlockPos(2, 2, 2)).getZ());
-        SoilNutrients baseGives = new SoilNutrients(0.04, 0.0, 0.0);
-        SoilNutrients boosted = FarmPerks.coverCropNitrogen(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)),
-                Blocks.WHEAT.defaultBlockState(), baseGives);
-        h.assertTrue(boosted.nitrogen() >= 0.08 - 1e-6, "Cover Crops should double legume nitrogen replenishment");
+        // Farm perks look for a real player in the level (NicheActs.real, level.players()): one logs in.
+        ServerPlayer farmer = trader(h, "cover_farmer", FarmPerks.COVER_CROPS);
+        try {
+            farmer.teleportTo(h.absolutePos(new BlockPos(2, 2, 2)).getX(), h.absolutePos(new BlockPos(2, 2, 2)).getY(),
+                    h.absolutePos(new BlockPos(2, 2, 2)).getZ());
+            SoilNutrients baseGives = new SoilNutrients(0.04, 0.0, 0.0);
+            SoilNutrients boosted = FarmPerks.coverCropNitrogen(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)),
+                    Blocks.WHEAT.defaultBlockState(), baseGives);
+            h.assertTrue(boosted.nitrogen() >= 0.08 - 1e-6, "Cover Crops should double legume nitrogen replenishment");
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(farmer);
+        }
         h.succeed();
     }
 
@@ -87,17 +92,22 @@ public final class SettlePerksWaveTwoGameTest {
         BlockPos found = ForagePerks.findRarestHerb(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)));
         h.assertTrue(h.absolutePos(flower).equals(found), "Rare Find should locate the lily of the valley");
 
-        ServerPlayer smudgeFarmer = FishingPerksGameTest.angler(h, "smudge_farmer", FarmPerks.SMUDGE_POTS);
-        BlockPos pot = new BlockPos(2, 2, 2);
-        h.setBlock(pot, Blocks.CAMPFIRE);
-        h.assertTrue(FarmPerks.smudgePotNear(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 2))),
-                "Lit campfire within 8 blocks should shelter crops for Smudge Pots");
+        ServerPlayer smudgeFarmer = trader(h, "smudge_farmer", FarmPerks.SMUDGE_POTS);
+        try {
+            BlockPos pot = new BlockPos(2, 2, 2);
+            h.setBlock(pot, Blocks.CAMPFIRE);
+            h.assertTrue(FarmPerks.smudgePotNear(h.getLevel(), h.absolutePos(new BlockPos(4, 2, 2))),
+                    "Lit campfire within 8 blocks should shelter crops for Smudge Pots");
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(smudgeFarmer);
+        }
         h.succeed();
     }
 
     @GameTest(template = "empty")
     public static void loggingHusbandryAndFarmingWaveThreePerks(GameTestHelper h) {
-        ServerPlayer sawyer = FishingPerksGameTest.angler(h, "wave3_sawyer",
+        // Logging perks are for real players only (NicheActs.real): the sawyer logs in, and logs out at the end.
+        ServerPlayer sawyer = trader(h, "wave3_sawyer",
                 LoggingPerks.FINE_GRAIN, LoggingPerks.QUARTER_SAWING, LoggingPerks.FROE_WORK, LoggingPerks.PITCH_KILN);
         ItemStack planks = new ItemStack(Items.OAK_PLANKS, 6);
         sawyer.setShiftKeyDown(true);
@@ -155,6 +165,7 @@ public final class SettlePerksWaveTwoGameTest {
         h.assertTrue(MovePerks.isRopeOrChain(Blocks.CHAIN.defaultBlockState()), "Chain counts for Rope Climb");
         ItemStack map = new ItemStack(Items.FILLED_MAP);
         h.assertTrue(ExplorationPerks.stampContour(map, 67) == 64, "Contour should quantize elevation to 8-block band");
+        com.cybersicilian.exile_core.api.MockPlayers.leave(sawyer);
         h.succeed();
     }
 }
