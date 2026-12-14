@@ -304,3 +304,101 @@ Run 1 (`gametest-exilecraft-exile-wilderness-20261214-003815.log`): 49 ran, 47 p
 
 Still to run first: exile-command, exile-compat, exile-genomics, exile-scp, exile-ramps, exile-portals, manifold,
 hbm-ntm, celestisynth (the other projects in the build with GameTests).
+
+## Reruns after the reading fixes (2026-12-14, origin/main 0f91c33f9 + 6dd2171d9)
+
+Built once (core, frontier, legends, commons, tinkers compiled clean). Harness: mock players now log out when their test
+ends (6dd2171d9); Frontier's dev runtime has Neo Tinkers and Mantle. The barrier-cage clearing the triage suggested is
+not done (needs care; a candidate for the next harness pass). The six Legends and Commons files Ian approved landing
+(5d71aa580e) were NOT in this Legends rerun: Legends and Commons need another run with them.
+
+| mod | ran | passed | failed | was |
+|---|---|---|---|---|
+| exile-core | 945 | 939 | 6 | 26 |
+| exile-frontier | 395 | 374 | 21 | 69 |
+| exile-legends | 121 | 98 | 23 | 35 (without the six held files) |
+| exile-commons | | | | 14; rerun pending |
+| exile-tinkers | | | | 28; rerun pending |
+
+### exile-core still failing (`gametest-exilecraft-exile-core-20261214-010112.log`)
+
+- `abuiltshellopensaroomwithitsports`: four cobblestone put in at item_in should reach the room: 4 refused, 0 in the room's chest
+- `coffinrestwantsadarkbedbyday`: the roof's shadow reaches the bed
+- `logginghusbandryandfarmingwavethreeperks`: Wheat beside carrots should count as companion planting
+- `everyloadednodeshowsinthetree`: Nodes loaded with no display (is the icon an item?): [exile_core:spellcraft/blood_cauldron]
+- `shiftclickwearsanaccessory`: the accessory is worn in the column
+- `sealedseamgathersfiredamp`: a coal face in still air lets out firedamp: Pocket[methane=0.0, blackdamp=0.0]
+
+### exile-frontier still failing (`gametest-exilecraft-exile-frontier-20261214-010424.log`)
+
+- `weaponsstopattheline`: a killing blow left him: 4850.0, not 3637.5
+- `afallatthelineendsthephase`: a Fall at the line left him in phase 1
+- `abayfallsafteritslastkey`: half a key's health: crack 0
+- `cogbouncestothewall`: it bounced 1 times
+- `jetlandswheretheplayerstood`: the Regent has not landed
+- `hobbleholdsitsstride`: counted still 12 ticks into its hobble (latch 13 ticks, longest wait 11)
+- `bothfeetsbayisafall`: both feet's bay fell and he is KNEEL
+- `onefootsbaybringshimlow`: one foot's bay fell and he is KNEEL
+- `thekilnburnsabayskeysuntilitsfiresarebeatenout`: no fire at BlockPos{x=14984101, y=-59, z=5928766}
+- `thetollinghammerheadgoestomeleefighters`: every fighter still takes the material
+- `airleechdrinksuntilstruck`: it hummed 14 ticks before latching
+- `thetriplelancealwaysleavesaclearpatch`: run 28: no clear 2 x 2 patch within 3 blocks of the target
+- `everyactnodeshowsinthetree`: Nodes loaded with no display (is the icon an item?): [exile_frontier:tolling_ring/casting]
+- `subsumeholdsthespentandanucleusblowspitsthemout`: the spent player was never gulped
+- `anoctavepartlyreturnedleavesbellsthatsolo`: the five bells whose beams came home burst, 0 did
+- `anoctavewhollyreturnedstunstheheart`: all eight bells burst, 0 did
+- `crankwakesitfromthemound`: the mound was never heaped
+- `hollowtakesabrokenpatternagain`: in Hollow, 40 ticks after the break, a fresh Take marks where the player then stands: null
+- `curtainturnsreversesandpeels`: the curtain turned 0.0 degrees in 40 ticks
+- `lastloosebellfallingstartsthefalter`: the last loose bell fell and it did not falter
+- `eachbosspaysitsmodifieronlyindissonant`: tolling_ring: its first Dissonant kill did not pay one crystal
+
+### exile-legends still failing (`gametest-exilecraft-exile-legends-20261214-012404.log`)
+
+- `aburnttownreadsasitsdelve`: an ancient ruin's lights are out
+- `chalicepurifycleansesharmfuleffects`: chalice removes poison
+- `acryptsdeadriseandthelastgiveskeys`: the strongbox stands in the deepest risen room
+- `afallentownsrecordisrewritten`: after its spell it may be settled again
+- `crowncommandbuffsvassalsandslowsfoes`: vassal answers crown with Resistance
+- `idolhallowsearsundeadandbannersteadiesallies`: banner clears weakness from levies
+- `goodsinariddenchestboatpayasloosegoodsdo`: the traveller rides the boat
+- `asnareholdsatownspersonbutnotamonster`: the villager should be held
+- `athiefpassesaboundchestby`: the thief should rob the chest
+- `ashortpurseleavestheboomdown`: unpaid, the boom stays down: pay or go round
+- `bookrecallilluminatesandhornrallies`: horn rallies nearby allies with speed
+- `wreckerscomeashorealongthewholeshore`: a landing on the land side: BlockPos{x=-1387239, y=-60, z=-14076010}
+- `aboomacrossthewaterclosesthelandingsbehindit`: a boom across the whole harbour should close every landing, got [BlockPos{x=-1387212, y=-54, z=-14076038}]
+- `aloudtollcallsthelongtollanditswavesclimb`: wave six should bring the fifth's vindicators a step up: 8 of 5
+- `arepeatafterawincomesbiggerandfirewarded`: wave one should bring 5 pillagers, not 8
+- `aladentravellerpaystheshareandtheboomlifts`: a tolled boom stands down
+- `amemberlaysasnareatitsfeet`: the first snare should be laid
+- `arunningmachineisloud`: a loudest invasion first marches on the running machine
+- `athiefdropswhatittookwhenkilled`: Expected Iron Ingot item at -1387249,-58,-14075995 (relative: -2,2,-2) (t=401)
+- `amusterfoughttotheendiswon`: still under way
+- `acellmeetsbynightandtellsakneeler`: the member should be at the meeting by night, but is leashed to BlockPos{x=-1387240, y=-58, z=-14075971}
+- `aleadercarriesitsbarandgivesgraceafterabighit`: a player in grace takes no hit from the leader
+- `aleaderpulledpastitsleashwalkshomeandheals`: walking home, it heals
+
+## First runs of the other mods
+
+- **exile-compat:** 26 ran, all 26 passed (`gametest-exilecraft-exile-compat-20261214-005938.log`).
+- **exile-command:** 162 tests started; the server crashed with `IllegalStateException: Missing test structure:
+  exile_command:empty` (a test names a template `exile_command:empty` that does not exist; the harness or the test's
+  template name is wrong). 14 had failed before the crash (`gametest-exilecraft-exile-command-20261214-004623.log`):
+
+- `atownspreptablekeepsitsfreeinlaywhenbrokenorcarriedoff`: the town's prep table should come inlaid for its order
+- `atownlackingasmithyraisesoneinitsworkshopquarterandasmithworksit`: the workshop is still going up
+- `atownlackingakitchenraisesonefittedwithapreptableandacookworksit`: the workshop is still going up
+- `atownlackingafoodprephouseraisesonefittedwithapreptableandacookworksit`: the workshop is still going up
+- `abuilderraisesaplannedwallfromthestores`: Expected Polished Diorite, got Air at 6464166,-59,8241191 (relative: 3,1,10) (t=601)
+- `ahaulersetsdownabarrelonanemptystockpile`: the set-down barrel should hold the logs, has 0
+- `aplanneddoorisraisedasbothhalvesfromoneitem`: Expected Birch Door, got Air at 6464218,-59,8241281 (relative: 4,1,10) (t=601)
+- `aminerwithnopickwaitsandsaysso`: the miner should wait for a pick, is IDLE
+- `ataggedturretisraisedwithitsblockentity`: Expected Musket Turret, got Air at 6464185,-59,8241371 (relative: 5,1,10) (t=601)
+- `ahaulerfillsthestockpilesbarrelbeforethestores`: the logs should be in the stockpile's barrel, has 0
+- `awoodlotpeggedtosprucereplantsanoakstumpwithspruce`: Expected Spruce Sapling, got Oak Log at 6464166,-59,8241352 (relative: 3,1,9) (t=1201)
+- `afarmersowsgrowsandharvestsafieldintotheoutcrate`: Expected Wheat Crops, got Air at 6464198,-59,8241349 (relative: 1,1,6) (t=2401)
+- `amasonpavesaroadoverarisewitharamp`: the road should be paved at x 1
+- `aminerdigsapitwithitsrampandsealsthewater`: the pit should be dug out at BlockPos{x=6464233, y=-55, z=8241363}
+
+- Not yet run: exile-genomics, exile-scp, exile-ramps, exile-portals, manifold, hbm-ntm, celestisynth.
