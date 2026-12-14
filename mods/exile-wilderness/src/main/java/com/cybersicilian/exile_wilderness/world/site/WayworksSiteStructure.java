@@ -43,11 +43,13 @@ public final class WayworksSiteStructure extends Structure {
             Codec.STRING.listOf(1, 32).fieldOf("kinds").forGetter(s -> s.kinds),
             Codec.STRING.optionalFieldOf("variant").forGetter(s -> s.variant),
             BlockState.CODEC.optionalFieldOf("foundation").forGetter(s -> s.foundation),
-            ResourceLocation.CODEC.optionalFieldOf("loot").forGetter(s -> s.loot)
+            ResourceLocation.CODEC.optionalFieldOf("loot").forGetter(s -> s.loot),
+            Codec.STRING.listOf().optionalFieldOf("drape", List.of()).forGetter(s -> s.drape),
+            Codec.STRING.listOf().optionalFieldOf("low", List.of()).forGetter(s -> s.low)
     ).apply(i, WayworksSiteStructure::new));
 
     /** How long a start waits for the host's helper before it takes a library site. */
-    private static final long WAIT_MILLIS = Long.getLong("exile.wayworks.wait", 15_000L);
+    private static final long WAIT_MILLIS = Long.getLong("exile.wayworks.siteWait", 3_000L);
     private static final String INDEX = "/data/exile_wilderness/wayworks/sites.json";
     private static final int STEP = 5;
     private static volatile Map<String, Integer> library;
@@ -57,10 +59,17 @@ public final class WayworksSiteStructure extends Structure {
     final Optional<BlockState> foundation;
     /** The loot table its chests and barrels get; Wayworks leaves them empty. */
     final Optional<ResourceLocation> loot;
+    /** Kinds draped over the land column by column (loose natural features), so they follow a slope. */
+    final List<String> drape;
+    /** Kinds seated on the lowest ground under them and not the middle: a pool must not stand proud of a slope. */
+    final List<String> low;
 
     public WayworksSiteStructure(StructureSettings settings, List<String> kinds, Optional<String> variant,
-                                 Optional<BlockState> foundation, Optional<ResourceLocation> loot) {
+                                 Optional<BlockState> foundation, Optional<ResourceLocation> loot,
+                                 List<String> drape, List<String> low) {
         super(settings);
+        this.drape = drape;
+        this.low = low;
         this.loot = loot;
         this.kinds = kinds;
         this.variant = variant;
@@ -76,6 +85,12 @@ public final class WayworksSiteStructure extends Structure {
         int floor = gen.getFirstOccupiedHeight(cx, cz, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
         if (top != floor || top < gen.getSeaLevel()) {
             return Optional.empty(); // water, or a hollow under the sea's level
+        }
+        // The biome is checked before the helper is asked: a set of one structure per habitat tries each of them at
+        // every start, and each try used to have a site made that the biome then refused.
+        if (!ctx.validBiome().test(gen.getBiomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(cx),
+                net.minecraft.core.QuartPos.fromBlock(top), net.minecraft.core.QuartPos.fromBlock(cz), ctx.randomState().sampler()))) {
+            return Optional.empty();
         }
         long seed = WayworksTowns.seed(ctx.seed(), chunk.x, chunk.z) ^ kinds.hashCode() * 0x9E3779B97F4A7C15L;
         String kind = kinds.get((int) Math.floorMod(seed >>> 17, (long) kinds.size()));
@@ -99,13 +114,18 @@ public final class WayworksSiteStructure extends Structure {
             }
         }
         Arrays.sort(heights, 0, n);
-        int baseY = heights[n / 2] + 1 - made.get().depth();
+        int depth = made.get().depth();
+        boolean draped = drape.contains(kind);
+        int baseY = heights[low.contains(kind) ? 0 : n / 2] + 1 - depth;
         Rotation rotation = Rotation.getRandom(ctx.random());
         ResourceLocation id = made.get().template();
         BlockPos pos = TemplateSitePiece.origin(t.getSize(), new BlockPos(cx, baseY, cz));
         // The templates carry their own air (a tower's rooms, a dungeon's cells), so the plot is not cleared.
-        return Optional.of(new GenerationStub(pos, builder -> builder.addPiece(
-                new TemplateSitePiece(templates, id, pos, rotation, false, foundation).withLoot(loot.orElse(null)))));
+        return Optional.of(new GenerationStub(pos, builder -> {
+            var piece = new TemplateSitePiece(templates, id, pos, rotation, false, draped ? Optional.empty() : foundation)
+                    .withLoot(loot.orElse(null));
+            builder.addPiece(draped ? piece.draped(depth) : piece);
+        }));
     }
 
     /** A library site of the kind (and variant, when one is asked for), picked by the seed. */

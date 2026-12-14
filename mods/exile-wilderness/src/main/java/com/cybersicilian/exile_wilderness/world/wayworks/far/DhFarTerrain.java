@@ -92,8 +92,11 @@ public final class DhFarTerrain implements IDhApiWorldGenerator {
     private List<DhApiTerrainDataPoint> points(FarColumn c, byte detail) {
         IDhApiBiomeWrapper biome = biomes.computeIfAbsent(c.biome(),
                 b -> factory().getBiomeWrapper(new Object[] {b}, wrapper));
-        List<DhApiTerrainDataPoint> out = new ArrayList<>(3);
+        List<DhApiTerrainDataPoint> out = new ArrayList<>(4);
         int top = c.groundTop();
+        if (c.canopy() > 0) {
+            out.add(DhApiTerrainDataPoint.create(detail, 0, SKY, top + 2, top + 2 + c.canopy(), block(c.leaves()), biome));
+        }
         if (c.wet()) {
             out.add(DhApiTerrainDataPoint.create(detail, 0, SKY, top, c.fluidTop(), block(c.fluid()), biome));
         }

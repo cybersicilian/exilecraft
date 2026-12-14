@@ -14,5 +14,16 @@
   ],
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "none"
+  "terrain_adaptation": "none",
+  "drape": [
+    "deadfall",
+    "rocks",
+    "meadow"
+  ],
+  "low": [
+    "pond"
+  ],
+  "foundation": {
+    "Name": "minecraft:stone"
+  }
 }

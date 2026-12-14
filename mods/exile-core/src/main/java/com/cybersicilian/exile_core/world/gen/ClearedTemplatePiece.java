@@ -42,6 +42,21 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
     @org.jetbrains.annotations.Nullable
     private ResourceLocation loot;
 
+    /** Layers of the template under the ground when it is draped over the land column by column, or -1: laid rigid. */
+    private int drape = -1;
+
+    /**
+     * Drapes the template over the land: each of its columns rides on the ground under it, with {@code depth} layers
+     * sunk in, so a boulder field, a wildflower patch or a fallen tree follows a slope instead of standing on a level
+     * slab cut through it. For loose natural features only: a building would shear.
+     */
+    public ClearedTemplatePiece draped(int depth) {
+        this.drape = Math.max(0, depth);
+        placeSettings.addProcessor(new net.minecraft.world.level.levelgen.structure.templatesystem.GravityProcessor(
+                net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, -this.drape));
+        return this;
+    }
+
     /** Gives every chest and barrel of the template this loot table, as the piece is laid. */
     public ClearedTemplatePiece withLoot(@org.jetbrains.annotations.Nullable ResourceLocation table) {
         this.loot = table;
@@ -61,6 +76,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
         this.foundation = tag.contains("Foundation") ? Optional.of(NbtUtils.readBlockState(
                 BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("Foundation"))) : Optional.empty();
         this.loot = tag.contains("Loot") ? ResourceLocation.tryParse(tag.getString("Loot")) : null;
+        if (tag.contains("Drape")) draped(tag.getInt("Drape"));
     }
 
     /** Where a template of this size goes so that its centre stands at {@code centre} (its base at centre's y). */
@@ -84,6 +100,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
         tag.putBoolean("Clear", clear);
         foundation.ifPresent(f -> tag.put("Foundation", NbtUtils.writeBlockState(f)));
         if (loot != null) tag.putString("Loot", loot.toString());
+        if (drape >= 0) tag.putInt("Drape", drape);
     }
 
     @Override

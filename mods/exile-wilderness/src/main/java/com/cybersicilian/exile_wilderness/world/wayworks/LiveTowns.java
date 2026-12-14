@@ -173,6 +173,12 @@ public final class LiveTowns implements WayworksTowns.Source {
         for (String env : new String[]{"OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"}) {
             builder.environment().put(env, "1");
         }
+        // The furniture mods this host has: Wayworks furnishes with them and with vanilla stand-ins otherwise.
+        StringBuilder mods = new StringBuilder();
+        for (String id : new String[]{"handcrafted"}) {
+            if (net.neoforged.fml.ModList.get().isLoaded(id)) mods.append(mods.isEmpty() ? "" : ",").append(id);
+        }
+        builder.environment().put("WAYWORKS_MODS", mods.toString());
         return builder.start();
     }
 
