@@ -14,6 +14,12 @@ final class StructureStarts {
     final long seed;
     final StartIndex<Holder<StructureSet>> index;
 
+    static boolean indexable(net.minecraft.world.level.levelgen.structure.placement.StructurePlacement placement) {
+        return !Boolean.getBoolean("exile.wayworks.fullScan")
+                && (placement.getClass()==RandomSpreadStructurePlacement.class || placement instanceof GlobeSpreadPlacement)
+                && ((RandomSpreadStructurePlacement)placement).spacing()>1;
+    }
+
     StructureStarts(List<Holder<StructureSet>> registry,long seed) {
         this.registry=registry;
         this.seed=seed;
@@ -21,7 +27,7 @@ final class StructureStarts {
             var p=holder.value().placement();
             // Other subclasses may place more than once per cell or inspect the
             // surrounding world. The pack's globe spread only thins vanilla starts.
-            if (p.getClass()!=RandomSpreadStructurePlacement.class && !(p instanceof GlobeSpreadPlacement)) return null;
+            if (!indexable(p)) return null;
             var spread=(RandomSpreadStructurePlacement)p;
             return new StartIndex.Rule() {
                 public int spacing() { return spread.spacing(); }

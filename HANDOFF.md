@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-13 22:58 MST, by codex-mcp-client: Graded street exits, indexed starts, checked DH coverage and fitted interiors. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-13 23:50 MST, by codex-mcp-client: Wayworks direct layouts and saved fallback decisions installed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -69,7 +69,7 @@ Detail moved to [docs/handoff/current-state-2026-12-12.md](docs/handoff/current-
 
 Main’s later updates are preserved in [current state, 13 December](docs/handoff/current-state-2026-12-13-merge.md).
 
-**Wayworks on 2026-12-13** — Core, Wilderness and Command installed in fg27-test-all. Ian asked to leave Minecraft stopped. Six offline checks passed. Replay of 505 rules on 16,384 chunks matched in order (133.80 → 31.55 ms, synthetic). New terraces reject steep sites. DH probes missing sections and adjusts fog. Providers still build their pieces. No boot of this revision. Earlier seed 27 showed DH gaps. The vanilla village at −416,240 was compared with a Wayworks market at −848,656. Recheck a real town with history, doors, beds, bar and tent slopes. Run python3 -B tools/worldgen/tests/test_wayworks_fit.py.
+**Wayworks on 2026-12-13** — Wilderness and End pool installed in fg27-test-all. Keep Minecraft stopped per Ian. Offline only. 321 direct candidates across dimensions, 152 matching earlier starts. Keep providers for assets and progression. For #3493 run tools/worldgen/wayworks_audit.py with --world and --registry after a fresh -Dexile.wayworks.audit=true run. Verify DH, history and town views.
 
 ## Triage
 
@@ -246,6 +246,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-13 23:50 MST** · codex-mcp-client · `h-f15980` — Wayworks direct layouts and saved fallback decisions installed. **Next:** #3493 live registry and fresh-world verification.
 - **2026-12-13 22:58 MST** · codex-mcp-client · `h-78fa4e` — Graded street exits, indexed starts, checked DH coverage and fitted interiors. **Next:** Recheck seed 27, history and DH in game.
 - **2026-12-13 22:24 MST** · codex-mcp-client · `h-783493` — Wayworks terraces, feature-based DH, survey caches and site details. **Next:** See #3493–3495 and #3451. **Issues:** opened #3493, #3494, #3495.
 - **2026-12-13 18:30 MST** · claude-code · storage 3D — #3490 written unbuilt: wood crates (pack_crate frame, sunken boards, batten; crates now noOcclusion), the Nailed Crate (braces and nails, textures redrawn), graded chests (posts, plinth, stepped lid) and barrels (bellied staves, chime, hoops) get real 3D models, all from mods/exile-core/tools/gen_pack_chests.py; per-wood store/<wood>_{boards,staves} textures. **Next:** compile :exile-core and look in a client (#3490). **Issues:** opened #3490.

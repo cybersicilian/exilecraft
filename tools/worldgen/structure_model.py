@@ -40,7 +40,13 @@ def models(mods):
         groups = membership[key]
         kind = (spec or {}).get('type', 'unresolved')
         if not spec:
-            provider = 'unresolved'
+            entries = pack.files['worldgen/structure'].get(key, [])
+            # A compatibility pack can ship a definition gated on an absent
+            # mod. An active set pointing to it still needs investigation.
+            gated = entries and not any(not g['disabled'] for g in groups) and all(
+                isinstance(e.obj,dict) and e.obj.get('neoforge:conditions') and not pack.present(e)
+                for e in entries)
+            provider = 'conditional (inactive)' if gated else 'unresolved'
         elif not groups:
             provider = 'no data set'
         elif all(g['disabled'] for g in groups):

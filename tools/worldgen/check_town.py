@@ -21,7 +21,7 @@ def region(world, x, z):
     return world / 'region' / f'r.{x >> 5}.{z >> 5}.mca'
 
 
-def read_chunks(world, wanted):
+def read_chunks(world, wanted, *, starts_only=False):
     for x,z in sorted(wanted):
         path = region(world,x,z)
         if not path.is_file():
@@ -38,6 +38,8 @@ def read_chunks(world, wanted):
                 body = zlib.decompress(body, 16+zlib.MAX_WBITS if method==1 else zlib.MAX_WBITS)
             elif method != 3:
                 raise ValueError(f'Unsupported compression {method} in {path}')
+            if starts_only and b'Children' not in body:
+                continue
             c = read_nbt(body)
             if (c['xPos'],c['zPos']) != (x,z):
                 raise ValueError(f'Invalid chunk index in {path}')

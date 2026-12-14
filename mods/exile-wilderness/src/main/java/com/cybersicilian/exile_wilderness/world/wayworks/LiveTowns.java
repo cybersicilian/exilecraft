@@ -13,7 +13,9 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import java.util.concurrent.TimeUnit;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -38,7 +40,7 @@ import org.jetbrains.annotations.Nullable;
  * (default 2) helpers run at once, each at low priority on one thread.
  */
 public final class LiveTowns implements WayworksTowns.Source {
-    private static final int WORKERS = Integer.getInteger("exile.wayworks.workers", 2);
+    private static final int WORKERS = Math.max(1,Integer.getInteger("exile.wayworks.workers", 2));
     private static final int PREFETCH_RADIUS = Integer.getInteger("exile.wayworks.prefetch", 640);
     private static final long TIMEOUT_SECONDS = 90;
     private static final String DIR = "wayworks_live";
@@ -47,6 +49,8 @@ public final class LiveTowns implements WayworksTowns.Source {
     private static volatile LiveTowns active;
 
     private final Path root, python, generated;
+    private final PlanChoices choices;
+    private volatile boolean ready;
     private final ExecutorService pool;
     private final Map<String, CompletableFuture<Boolean>> wanted = new ConcurrentHashMap<>();
     private final ThreadLocal<Map<String, Helper>> helpers = ThreadLocal.withInitial(java.util.HashMap::new);
@@ -56,7 +60,8 @@ public final class LiveTowns implements WayworksTowns.Source {
         this.root = root;
         this.python = python;
         this.generated = generated;
-        this.pool = Executors.newFixedThreadPool(WORKERS, r -> {
+        choices = new PlanChoices(generated, ex -> ExileWilderness.LOGGER.warn("Cannot persist Wayworks fallback",ex));
+        this.pool = new ThreadPoolExecutor(WORKERS,WORKERS,0,TimeUnit.MILLISECONDS,new ArrayBlockingQueue<>(32),r -> {
             Thread t = new Thread(r, "Wayworks-Towns");
             t.setDaemon(true);
             t.setPriority(Thread.MIN_PRIORITY);
@@ -64,21 +69,23 @@ public final class LiveTowns implements WayworksTowns.Source {
         });
     }
 
-    /** Starts the helper for a hosted world when one is installed; else the library serves. */
+    /** Install the reader before spawn prep. A save carries its compiled designs
+     * even on a host without Python. Begin new jobs only once the server is up. */
+    public static void beforeStart(ServerAboutToStartEvent event) {
+        MinecraftServer server=event.getServer();
+        Path root=find(server).orElse(null);
+        Path generated=server.getWorldPath(LevelResource.GENERATED_DIR).resolve("exile_command/structures/"+DIR);
+        active=new LiveTowns(root,root==null ? null : python(root),generated);
+        WayworksTowns.install(active);
+    }
+
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent e) {
-        MinecraftServer server = e.getServer();
-        Optional<Path> found = find(server);
-        if (found.isEmpty()) {
-            ExileWilderness.LOGGER.info("No Wayworks helper on this host: towns come from the compiled library");
-            return;
-        }
-        Path root = found.get();
-        Path generated = server.getWorldPath(LevelResource.GENERATED_DIR).resolve("exile_command/structures/" + DIR);
-        LiveTowns live = new LiveTowns(root, python(root), generated);
-        active = live;
-        WayworksTowns.install(live);
-        ExileWilderness.LOGGER.info("Wayworks plans towns as the world is explored, with the helper at {}", root);
+        LiveTowns live=active;
+        if (live!=null && live.root!=null) {
+            live.ready=true;
+            ExileWilderness.LOGGER.info("Wayworks plans towns with the helper at {}",live.root);
+        } else ExileWilderness.LOGGER.info("Wayworks uses saved plans and the compiled library");
     }
 
     @SubscribeEvent
@@ -86,21 +93,27 @@ public final class LiveTowns implements WayworksTowns.Source {
         LiveTowns live = active;
         active = null;
         WayworksTowns.install((size, tradition, seed, wait) -> Optional.empty());
-        if (live != null) live.pool.shutdownNow();
+        if (live != null) {
+            live.ready=false;
+            live.pool.shutdownNow();
+            live.wanted.values().forEach(job->job.cancel(false));
+        }
     }
 
     /** Every five seconds, asks for the towns on levelled sites near each player. */
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post e) {
         LiveTowns live = active;
-        if (live == null || ++live.tick % 100 != 0) return;
+        if (live == null || !live.ready || ++live.tick % 100 != 0) return;
         ServerLevel level = e.getServer().overworld();
         SitePads pads = WayworksGenerator.pads(level.getChunkSource().getGenerator());
         if (pads == null) return;
         long worldSeed = level.getSeed();
         for (ServerPlayer player : level.players()) {
             for (SitePads.Pad p : pads.towns(player.getBlockX(), player.getBlockZ(), PREFETCH_RADIUS)) {
-                live.want(p.town, WayworksTowns.tradition(worldSeed, p.x, p.z), WayworksTowns.seed(worldSeed, p.x >> 4, p.z >> 4));
+                String tradition=WayworksTowns.tradition(worldSeed,p.x,p.z);
+                long seed=WayworksTowns.seed(worldSeed,p.x>>4,p.z>>4);
+                if (!live.choices.library(name(p.town,tradition,seed))) live.want(p.town,tradition,seed);
             }
         }
     }
@@ -108,14 +121,8 @@ public final class LiveTowns implements WayworksTowns.Source {
     @Override
     public Optional<ResourceLocation> town(String size, String tradition, long seed, long waitMillis) {
         String name = name(size, tradition, seed);
-        if (Files.isRegularFile(file(name))) return Optional.of(id(name));
-        CompletableFuture<Boolean> done = want(size, tradition, seed);
-        try {
-            if (done.get(waitMillis, TimeUnit.MILLISECONDS)) return Optional.of(id(name));
-        } catch (Exception ignored) {
-            // not compiled in time, or the helper failed: the library's town stands
-        }
-        return Optional.empty();
+        return choices.compiled(name,waitMillis,()->want(size,tradition,seed))
+                ? Optional.of(id(name)) : Optional.empty();
     }
 
     private static final String TOWNS = "flight.town_worker", SITES = "flight.site_worker";
@@ -125,33 +132,41 @@ public final class LiveTowns implements WayworksTowns.Source {
     }
 
     private CompletableFuture<Boolean> want(String name, String request, String module) {
-        return wanted.computeIfAbsent(name, n -> Files.isRegularFile(file(n)) ? CompletableFuture.completedFuture(true)
-                : CompletableFuture.supplyAsync(() -> compile(n, request, module), pool));
+        if (Files.isRegularFile(file(name)) && (!module.equals(SITES) || Files.isRegularFile(depthFile(name))))
+            return CompletableFuture.completedFuture(true);
+        if (!ready) return CompletableFuture.completedFuture(false);
+        try {
+            var job=wanted.computeIfAbsent(name,n->CompletableFuture.supplyAsync(()->compile(n,request,module),pool));
+            job.whenComplete((ok,error)->wanted.remove(name,job));
+            return job;
+        } catch (java.util.concurrent.RejectedExecutionException full) {
+            return CompletableFuture.completedFuture(false);
+        }
     }
 
     @Override
     public Optional<WayworksTowns.Site> site(String kind, String variant, long seed, long waitMillis) {
         String name = "site_" + kind + "_" + (variant.equals("-") ? "any" : variant) + "_" + Long.toHexString(seed);
+        if (!choices.compiled(name,waitMillis,()->want(name,kind+" "+variant+" "+seed,SITES))) return Optional.empty();
         try {
-            if (want(name, kind + " " + variant + " " + seed, SITES).get(waitMillis, TimeUnit.MILLISECONDS)) {
-                int depth = Integer.parseInt(Files.readString(depthFile(name)).trim());
-                return Optional.of(new WayworksTowns.Site(id(name), depth));
-            }
-        } catch (Exception ignored) {
-            // not compiled in time, or the helper failed: the library's site stands
+            int depth=Integer.parseInt(Files.readString(depthFile(name)).trim());
+            return Optional.of(new WayworksTowns.Site(id(name),depth));
+        } catch (IOException | NumberFormatException badDepth) {
+            ExileWilderness.LOGGER.warn("Unreadable Wayworks depth for {}",name,badDepth);
+            return Optional.empty();
         }
-        return Optional.empty();
     }
 
     /** One town or site from this thread's helper, written to the generated folder; false when it couldn't be made. */
     private boolean compile(String name, String request, String module) {
+        if (!ready || choices.library(name)) return false;
         Map<String, Helper> mine = helpers.get();
         try {
             Helper h = mine.get(module);
             if (h == null || !h.process.isAlive()) mine.put(module, h = new Helper(start(module)));
             int[] depth = module.equals(SITES) ? new int[1] : null;
             byte[] raw = h.ask(request, depth);
-            if (raw.length == 0) return false;
+            if (!ready || raw.length==0 || choices.library(name)) return false;
             Path out = file(name), tmp = out.resolveSibling(name + ".tmp");
             Files.createDirectories(out.getParent());
             if (depth != null) Files.writeString(depthFile(name), Integer.toString(depth[0]));
@@ -162,7 +177,6 @@ public final class LiveTowns implements WayworksTowns.Source {
             ExileWilderness.LOGGER.warn("Wayworks couldn't compile {}: {}", request, ex.toString());
             Helper h = mine.remove(module);
             if (h != null) h.process.destroyForcibly();
-            wanted.remove(name);
             return false;
         }
     }
