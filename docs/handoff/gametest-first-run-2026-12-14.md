@@ -14,9 +14,9 @@ Before the run: the three #3489 tests got batches of their own (`bestiary_diet_s
 | Mod | Ran | Passed | Failed | Fixed (commit) | Still failing |
 |---|---|---|---|---|---|
 | exile-core | 945 | 892 | 53 (run 4) | d2a75a6ff, 5662c0303, 016d9216d, b37ffcfc5 (12 tests + 3 harness) | run 5: 945 / 919 / 26, no stalls; 4 more fixed since (cee26922c, coffin) |
-| exile-frontier | 0 | 0 | world fails to load | Wilderness now required (this commit) | all: needs 14 other mods' jars at dev runtime, see below |
-| exile-commons | | | | | |
-| exile-legends | | | | | |
+| exile-frontier | 0 | 0 | world fails to load (runs 1-2) | Wilderness required; worldgen pins and other-world skips (2d77d5b9c..65b7aa545) | rerun pending |
+| exile-commons | 77 | 63 | 14 | none yet | 14, see below |
+| exile-legends | 0 | 0 | mod load failed (run 1) | Legends and Tinkers load Wilderness (2d77d5b9c) | run 2 pending |
 | exile-tinkers | | | | | |
 | exile-wilderness | | | | | |
 
@@ -103,7 +103,13 @@ No test has run: the GameTest server fails at the datapack load, before the worl
   immersive_weathering (3), alpinewhispers (3), expandeddelight, bloomingnature, alexsmobs (2 each), wildernature,
   fruitsdelight, burnt (1 each). The pack has them all, so the pack loads; a dev run has none.
 
-**Why it stays failing (needs a decision, not a test fix):** the features for other worlds (Aether, Twilight Forest,
+**Settled 2026-12-14 (agent default, `docs/progression/DESIGN-CALLS.md`):** the 65 other-world chains take
+`neoforge:mod_loaded` conditions, and the Overworld mods load in dev and GameTest runs from one pinned list,
+`gradle/worldgen-dev-mods.gradle` (Lens's terrain stack moved there too). Landed 2d77d5b9c to 65b7aa545. Also
+found: Frontier's Waxen Hollow names hive features `exile:waxen_hive` and `exile:verdigris_hive`, which nothing
+defines (namespace `exile` is no mod's), so the Hollow places no hives; a content gap, not a load error.
+
+**Why it failed (the analysis that led to the decision):** the features for other worlds (Aether, Twilight Forest,
 Rocketnautics' moon, The Sift) could take `neoforge:mod_loaded` conditions like Wilderness's 345 other guarded files,
 but Wilderness's own Overworld biomes place features built from Create, Quark, Alpine Whispers and Immersive Weathering
 blocks (`alpine_tundra`, `sinkwater_karst`, `loess_bluffs`, `tepui`, `saltcrust_flats` and others list them directly),
@@ -115,3 +121,25 @@ GameTest runs (Frontier's and Wilderness's) a world:
    jars the projects already bring.
 The scan that found the chains is reproducible: every configured feature naming another mod's ids, the placed features
 on them, and the biomes and biome modifiers that use those.
+
+### exile-commons
+
+Run 1 (`gametest-exilecraft-exile-commons-20261213-203046.log`): 77 ran, 63 passed, 14 failed. Not yet triaged
+(each needs a debug run); grouped by what they touch:
+- **Yards and theft:** `takingfromtownstockpileyardwithwitnessreportstheftandmarksitem` and
+  `takingfromownstockpileisnothing` ("could not rope ... yard": `Ropes.ropeYard` refused the posts, so a post could
+  not stand or the area touched another yard), `breakingayardcartistheft`, `drawingayardcartoffthetownsgroundistheft`
+  (town safety stays 50), `leadingatownscowoffitsgroundisrustling`.
+- **Papers and tolls:** `aforgedpaperisshownatthestop`, `atollwritistakenorseenthrough`.
+- **Trade:** `goodsatownisshortofbuymoreacrossthecounter` (16c either way), `animportisdearerthanatitssourceandnamesit`,
+  `akeeplevelchangesthenextdaysflow`.
+- **Towns and townsfolk:** `onlysettlersandvillagesfoundtowns`, `withnohallthemarkethourisspentathome` (leashed 7
+  blocks off), `anunhappytownspersonmovestothehappiertown`, `scriptgreetingsmatchspeakerandcontext` (Blood Moon
+  greeting).
+
+### exile-legends
+
+Run 1 (`gametest-exilecraft-exile-legends-20261213-203812.log`) stopped at mod loading: Legends runs Frontier, which
+now requires Wilderness, and a project's `localRuntime` does not carry over (#1994). Legends and Tinkers now load
+Wilderness and the pinned worldgen mods (2d77d5b9c). Note: Gradle reported that run as BUILD SUCCESSFUL; read the
+log, not the exit code.
