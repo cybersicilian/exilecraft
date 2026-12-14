@@ -71,8 +71,8 @@ public record JewelBuild(List<Piece> parts, ForgeQuality fit, ForgeQuality grade
             Piece piece = Piece.of(part);
             pieces.add(piece);
             grades.add(piece.grade());
-            ItemStack gem = part.get(Jewelry.SET_GEM.get());
-            if (gem != null && !gem.isEmpty()) {
+            ItemStack gem = SetGem.in(part);
+            if (!gem.isEmpty()) {
                 grades.add(gemGrade(gem));
             }
         }
