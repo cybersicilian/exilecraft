@@ -282,7 +282,8 @@
       "test": "stepping on ground that bites, as Deeper and Darker ships it (no dose, no exposure table)",
       "roads": [
         {"lens": "knowledge", "how": "Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells.", "verb": "read the floor", "by": ["deeperdarker:otherside"], "status": "built", "issue": "#1079"},
-        {"lens": "build", "how": "Lay a path of placed blocks across the bad ground, and leave it for the party.", "verb": "pave a path", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"}
+        {"lens": "build", "how": "Lay a path of placed blocks across the bad ground, and leave it for the party.", "verb": "pave a path", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"},
+        {"lens": "husbandry", "how": "Eat at the Deep Table (Lamplit Chowder or Bloom Berry Tart, from the Otherside's own fish and berries): for the dish's minutes sculk jaws don't close on you. Geysers and tendrils still act.", "verb": "eat at the Deep Table", "by": ["exile_core:food"], "status": "wired", "issue": "#3500"}
       ]
     },
     {

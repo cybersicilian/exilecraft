@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-14 16:40 MST, by a Claude cloud thread: the late tables landed uncompiled (#3500): the Deep Table (Act 6, Dark Eyes) and the Void Table (Act 8, Calm Gaze), four dishes in Exile Core; design and Ian's open calls in `docs/late-tables.md`. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-14 16:55 MST, by a Claude cloud thread: the late tables' verbs redone to Ian's call (#3500): Jaw Walk (the Deep Table, Act 6) and Light Bones (the Void Table, Act 8) replace the two borrowed from knacks; his five calls are in `docs/late-tables.md`. Uncompiled. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -75,7 +75,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 ## Triage
 
-- Ian: [#3500](https://github.com/cybersicilian/exilecraft/issues/3500) small: four calls on the late tables (docs/late-tables.md § Calls); done when DESIGN-CALLS records them. Agents after: the Moon and Reach tables, a GameTest and icons for the four dishes.
+- Agents: [#3500](https://github.com/cybersicilian/exilecraft/issues/3500) (M) · build the Moon Table (meat on two Moon fauna, two dishes, a pressure verb of its own), a GameTest for Jaw Walk and Light Bones, and check the sculk jaw's damage type id in the jar; done when docs/late-tables.md § To build has only the Reach row.
 
 - Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
 

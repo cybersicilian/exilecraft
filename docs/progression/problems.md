@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-26 problems, 103 roads: 48 built, 39 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
+26 problems, 104 roads: 48 built, 40 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -20,7 +20,7 @@ not the answers: anything that meets a problem's test solves it.
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
 | 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 7 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
-| 6 | otherside-floor | build, knowledge (2/2) | 1 of 2 |  |
+| 6 | otherside-floor | build, husbandry, knowledge (3/2) | 1 of 3 |  |
 | 7 | renewables | husbandry, people, tech (3/3) | 3 of 3 |  |
 | 7 | smog | alchemy, husbandry, knowledge, tech (4/3) | 0 of 4 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
@@ -190,6 +190,7 @@ Cross the Otherside's floor: sculk jaws bite from the ground, geysers erupt and 
 | --- | --- | --- | --- | --- |
 | knowledge | read the floor | Read which ground is safe before crossing it: jaws, geysers and tendrils show their tells. | `deeperdarker:otherside` | ● built #1079 |
 | build | pave a path | Lay a path of placed blocks across the bad ground, and leave it for the party. | `minecraft:building` | ○ designed #1079 |
+| husbandry | eat at the Deep Table | Eat at the Deep Table (Lamplit Chowder or Bloom Berry Tart, from the Otherside's own fish and berries): for the dish's minutes sculk jaws don't close on you. Geysers and tendrils still act. | `exile_core:food` | ◐ wired #3500 |
 
 ## Act 7: renewables
 

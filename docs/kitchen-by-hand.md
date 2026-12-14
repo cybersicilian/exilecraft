@@ -117,8 +117,8 @@ six follow what the dish is called (`dish_stats.EFFECT_WORDS`); the other six fo
 | Bee Friend (`bee_friend`) | Bees never turn on you: take a hive without smoke | Bakery, Create Confectionery, Create Crafts & Additions |
 | Thorn Walk (`thorn_walk`) | Berry bushes, cacti and thorns don't hurt | Twilight Delight, the Twilight Forest, Fruits Delight |
 | Strong Gut (`strong_gut`) | Spoiled and raw food don't make you sick | Brewin' and Chewin', Wok and Bowl, Ube's Delight |
-| Dark Eyes (`dark_eyes`) | The Darkness of wardens and shriekers doesn't take hold | The Deep Table (Act 6): Lamplit Chowder, Bloom Berry Tart ([late-tables.md](late-tables.md)) |
-| Calm Gaze (`calm_gaze`) | Endermen don't mind being looked at | The Void Table (Act 8): Chorus Dumplings, Chorus Brittle ([late-tables.md](late-tables.md)) |
+| Jaw Walk (`jaw_walk`) | The Otherside's sculk jaws don't close on you | The Deep Table (Act 6): Lamplit Chowder, Bloom Berry Tart ([late-tables.md](late-tables.md)) |
+| Light Bones (`light_bones`) | When a shulker's lift lets go, you drift down | The Void Table (Act 8): Chorus Dumplings, Chorus Brittle ([late-tables.md](late-tables.md)) |
 
 The last two are late-table verbs (2026-12-14, uncompiled): only their own dishes carry them, and a signature can't
 choose them (`TableEffects.LATE`). The cuisine verbs act in `food/TableVerbs.java`. `refine_foods.py --effects` names the effect of every complex dish that

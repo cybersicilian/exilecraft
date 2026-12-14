@@ -16756,44 +16756,23 @@ available". Written, not compiled, not seen in game.
 6. The Welkin's four static tree files and their lines in `mods/exile-wilderness/tools/setpieces.py` are gone (they
    were unplaced since the third pass, and a rerun would have written them back).
 
-## The late tables: cuisines for Acts 6-10 (#3500; 2026-12-14; agent defaults, Ian may overrule)
+## The late tables: cuisines for Acts 6-10 (#3500; 2026-12-14; Ian's calls, same day)
 
 Ian, 2026-12-14: "we need to expand and develop out systems"; by card, the life systems through Acts 6-10 first. The
 survey found each late act has a food rule but almost nothing new to cook (1 Cooking row in Act 7, 1 in Act 9, 0 in
-Act 10). Design: [docs/late-tables.md](../late-tables.md).
+Act 10). Design: [docs/late-tables.md](../late-tables.md). Ian answered the five calls on the dashboard.
 
-1. **A late table lends a knack's verb.** Each late place gets two or three dishes of our own with one table effect
-   only they carry, and that verb is one a knack gives for life, lent for the dish's minutes (as Grave Blood is
-   Unwithering at the table). Default applied. The other way, wholly new verbs, collided with existing perks and knacks
-   in every draft: the pack has about 3,200 perk lines.
-2. **Late verbs can't be a signature.** They sit in `TableEffects.LATE`, not `ALL`, so an Act 1 cook can't put Calm
-   Gaze on bread. Sharing and keeping perks (Spread, Feastmaker, Canner) still work on them.
-3. **Act 6, the Deep Table: Dark Eyes.** Lamplit Chowder and Bloom Berry Tart, from the Otherside's angler fish and
-   bloom berries. Act 8, **the Void Table: Calm Gaze.** Chorus Dumplings and Chorus Brittle. Every complex dish needs
-   an intermediate (#3031), so they take spice mix, dough or sugar.
-4. **Act 7 gets no table** by default: the clean greenhouse's untainted food is that act's payoff.
-5. **Acts 9 and 10 are proposals only** (the Moon Table; one dish per Reach): they need a Moon ingredient and the
-   Reach hazards' hooks (#3299-#3302). Calls 1, 4 and 5 are listed for Ian's "Your calls" table.
-
-## Places at sea: ocean wave 1 (#3501; 2026-12-14)
-
-Ian, 14 Dec 2026: "I want to expand ocean content as well". The survey, the gaps and the wave are in `docs/oceans.md`.
-Defaults taken; written, not compiled, not seen in game.
-
-1. **One place per sea or coast biome that had none**, each showing its water's work: kelp cutters' raft, fish weir,
-   ice fishers' camp, Sunk Bell, clam diggers' stage, glasswort burners' pit, iron-sand sluice. They are landmarks of
-   the existing kind, so no new system. The Barrier Reef and the Boundary Seas get none.
-2. **Sea-floor landmarks start on the sea floor** (`LandmarkKind.seabed()`, #3502). The survey's height is the
-   water's top; the barge, the Drowned Quarter, the Drowned Resonator, the Sargasso wreck and the whale cache were
-   written for the bed and were being laid at the surface.
-3. **A float marks what lies below.** A chain up to a log float with a lantern, over the Sunk Bell and the Sargasso
-   drift wreck. No map marker and no text: the float is the tell. The whale cache has none (nobody left it there).
-4. **The Sunk Bell is a found pocket of air**, entered from below. It adds no rule: the Deep's exposure already stops
-   where there is air at the head.
-5. **The Vent Field's ore is copper and zinc** (`vent_field_sulphide_mound`), both already open by Act 1; the hazard
-   is the water, not the tier.
-6. **The Lighthouse stands on any beach or stony shore, every ring** (acts are soft gates), spacing 40. Its lamp is a
-   signal fire until the lens is designed (#3503). Its log charts three places.
-7. **Loot rows are vanilla stand-ins** (kelp, fish, clay, raw iron, copper) until #3348 to #3351 compile.
-8. **Ian's calls, on the dashboard** (#3504): tides, harbours and sea trade, sea farming, a boss of the open sea,
-   submarines.
+1. **A late table's verb is new (Ian).** The first draft lent a knack's verb for the dish's minutes (Dark Eyes, Calm
+   Gaze); Ian overruled it: late tables get verbs of their own. Redone as **Jaw Walk** (the Deep Table, Act 6: the
+   Otherside's sculk jaws don't close on you; geysers and tendrils still act) and **Light Bones** (the Void Table,
+   Act 8: when a shulker's lift lets go you drift down). Both were searched for in the perks, feats, knacks, brews
+   and code first.
+2. **Late verbs can't be a signature** (agent default). They sit in `TableEffects.LATE`, not `ALL`, so an Act 1 cook
+   can't put Light Bones on bread. Sharing and keeping perks (Spread, Feastmaker, Canner) still work on them.
+3. **No Act 7 table (Ian):** the clean greenhouse's untainted food is that act's payoff.
+4. **The Moon Table answers pressure, and two of the seven Moon fauna drop meat for it (Ian).** Ian's pick read
+   "Deep Lungs", which is a knack; read with call 1 the table gets a verb of its own that answers pressure (agent's
+   reading, Ian may overrule).
+5. **One dish per Reach, each answering its hazard (Ian),** each with a verb of its own for the same reason. They
+   wait on the Reach builds (#3299-#3302).
+6. Every complex dish needs an intermediate (#3031), so the four dishes take spice mix, dough or sugar.
