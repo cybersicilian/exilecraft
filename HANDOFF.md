@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-14 05:25 MST, by codex-mcp-client: Wayworks schedules 411 more starts. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-14 06:05 MST, by codex-mcp-client: Verified rollback rotation and lock with three offline installer tests. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,9 +65,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Detail moved to [docs/handoff/current-state-2026-12-12.md](docs/handoff/current-state-2026-12-12.md) (HANDOFF.md was over its 60 KB budget). Earlier snapshots sit beside it in docs/handoff/. Read that file before relying on any item here.
+Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13](docs/handoff/current-state-2026-12-13-merge.md) first.
 
-Main’s later updates are preserved in [current state, 13 December](docs/handoff/current-state-2026-12-13-merge.md).
+Dec 14 · Installer keeps two verified backups per day for seven install days. Legacy and failed backups stay. Pin with `.tgz.keep`. See pack/tools/instance_backup.py.
 
 **Wayworks on 2026-12-14** — fg27-test-all installed offline. Keep Minecraft stopped per Ian. 321 direct, 179 connected, 232 require custom builders. Keep providers. #3493 fresh registry, progression and visual checks per docs/wayworks.md.
 
@@ -246,6 +246,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-14 06:05 MST** · codex-mcp-client · `h-8f55ac` — Verified rollback rotation and lock with three offline installer tests. **Next:** Automatic at next install.
 - **2026-12-14 05:25 MST** · codex-mcp-client · `h-da8d58` — Wayworks schedules 411 more starts. **Next:** #3493 live checks per docs/wayworks.md.
 - **2026-12-13 23:50 MST** · codex-mcp-client · `h-f15980` — Wayworks direct layouts and saved fallback decisions installed. **Next:** #3493 live registry and fresh-world verification.
 - **2026-12-13 22:58 MST** · codex-mcp-client · `h-78fa4e` — Graded street exits, indexed starts, checked DH coverage and fitted interiors. **Next:** Recheck seed 27, history and DH in game.
