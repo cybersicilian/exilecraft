@@ -11,10 +11,10 @@ MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebu
 | Act | What |
 | --- | --- |
 | 2 | Haunts: the Haunt Lantern rekindles a cleared delve; omens, magpies, Former Selves (#3240, #3242) |
-| 8 | End draconium; fusion crafting (draconium and wyvern injectors); the Energy Core, pylons and crystals; capacitors; the mob grinder; the Neutronium Compressor and every metal's singularity |
+| 8 | End draconium; fusion crafting (draconium and wyvern injectors); the Energy Core, pylons and crystals; capacitors; the mob grinder |
 | 9 | Awakened draconium (the Dragon's heart); draconic injectors; the Chaos Guardian on its island, an optional hunt |
-| 10 | Chaos shards open the chaotic tier and the reactor; the Starseed, fused from every singularity, opens the Recurrence |
-| post | Infinity: the Recurrence's reward and a Tinkers material (#3246); Haunts deeper than the cap |
+| 10 | Chaos shards open the chaotic tier and the reactor |
+| post | **All of Re:Avaritia and Avaritia Integration, the pinnacle** (Ian, 2026-12-14). After the Hollow Star: its Nullium fuses the Neutronium Compressor and the first table, so the singularities, the table chain, Blaze Cube, Crystal Matrix, Neutronium, the collectors and the add-ons' machines all follow the final boss (Engineering 80). The Starseed, fused from every singularity, opens the Recurrence. After the Recurrence: Infinity, its reward and a Tinkers material (#3246), and everything made of it (Engineering 90). Haunts deeper than the cap |
 
 ## What the data pack and generator change
 
@@ -25,14 +25,14 @@ MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebu
   gear, creative items, the 63 `minecraft:` recipes and four others that mint rarities, the chests and the compressed
   tables (no vanilla chest or crafting table), and the recipes the pack makes its own way (compressor, Starseed, Infinity
   ingot). `data/avaritia/recipe/*_table.json` start the table chain at a fusion craft. Engineering gates:
-  `exile_core/exile/recipe_skills/avaritia.json` (65, Act 9) and `avaritia_act10.json` (75, Act 10).
+  `exile_core/exile/recipe_skills/avaritia.json` (80, after the Hollow Star) and `avaritia_act10.json` (90, the Infinity tier, after the Recurrence). Both the first table's fusion craft and the compressor's take four Nullium dust, the Hollow Star's drop (2026-12-14).
 - `tools/progression/generators/endgame/endgame.py` writes `data/avaritia/singularities/*` (40 pack metals at 4,096
   ingots; the jar's non-pack defaults off) and `data/exile_core/recipe/endgame/{neutron_compressor,starseed}.json`
   (fusion crafting). Rerun it after the metal list changes (a new crop or ingot tag), then `build.py --write`.
 - Avaritia Integration: `data/avaritia_integration/tinkering/materials/{stats,traits}/infinity.json` (our stats, trait `exile_tinkers:endless`), Blaze Cube, Crystal Matrix and Neutronium visible at Act 9, `recipe_rules/avaritia_integration.json`.
 - Exile Compat's `assets/avaritia/lang/en_us.json`: the Infinity Catalyst is named the Starseed.
-- Advancements: Act 8 tab `draconium`, `fusion`, `energy_core`, `singularity`; Act 9 `awakened`, `chaos_guardian`;
-  Act 10 `draconic_reactor`, `starseed` (all optional).
+- Advancements: Act 8 tab `draconium`, `fusion`, `energy_core`; Act 9 `awakened`, `chaos_guardian`;
+  Act 10 `draconic_reactor`, and after the Hollow Star `singularity`, `extreme_table`, `starseed` (all optional).
 
 ## Open
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "Tightening pass (#1403): items the ledger merges that Almost Unified does not unify (no c: material tag), where live recipes still asked for the merged id. check_holes.py's merge-used finds a new one.",
+  "_comment": "Tightening pass (#1403): items the ledger merges that Almost Unified does not unify (no c: material tag), where live recipes still asked for the merged id. check_holes.py's merge-used finds a new one. Dec 2026: the Cyberspace Store asked for AE2's 16k component, merged into the 4k.",
   "swaps": {
     "ae2:dense_energy_cell": "ae2:energy_cell",
     "dustydecorations:burlap": "farmersdelight:canvas",
@@ -20,6 +20,7 @@
     "cgs:steel_nugget": "#c:nuggets/steel",
     "terramity:stone_tiles": "supplementaries:stone_tile",
     "terramity:stone_tile_slab": "supplementaries:stone_tile_slab",
-    "terramity:stone_tile_stairs": "supplementaries:stone_tile_stairs"
+    "terramity:stone_tile_stairs": "supplementaries:stone_tile_stairs",
+    "ae2:cell_component_16k": "ae2:cell_component_4k"
   }
 }

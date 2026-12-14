@@ -2579,7 +2579,7 @@
     {
       "id": "fossilslegacy:archaeology_workbench",
       "act": 3,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "fossilslegacy:armadillo_dna",
@@ -2638,8 +2638,8 @@
     },
     {
       "id": "fossilslegacy:broken_frozen_meat",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:broken_golden_javelin",
@@ -2814,7 +2814,7 @@
     {
       "id": "fossilslegacy:codex",
       "act": 3,
-      "change": "keep"
+      "change": "retag"
     },
     {
       "id": "fossilslegacy:compsognathus_dna",
@@ -2998,33 +2998,33 @@
     },
     {
       "id": "fossilslegacy:debug_baby",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:debug_change_genetics",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:debug_full_grown",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:debug_max_health",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:debug_max_hunger",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:debug_tame",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:deepslate_fossil_ore",
@@ -3069,7 +3069,7 @@
     {
       "id": "fossilslegacy:dinopedia",
       "act": 3,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "fossilslegacy:dodo_dna",
@@ -3268,8 +3268,8 @@
     },
     {
       "id": "fossilslegacy:jade",
-      "act": 3,
-      "change": "keep"
+      "act": 5,
+      "change": "merge"
     },
     {
       "id": "fossilslegacy:jade_ocelot",
@@ -3298,8 +3298,8 @@
     },
     {
       "id": "fossilslegacy:legacy_genetic_code",
-      "act": 3,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "fossilslegacy:lepidodendron_boat",
@@ -3434,7 +3434,7 @@
     {
       "id": "fossilslegacy:magic_conch",
       "act": 3,
-      "change": "keep"
+      "change": "loot"
     },
     {
       "id": "fossilslegacy:mammoth_dna",
@@ -3529,7 +3529,7 @@
     {
       "id": "fossilslegacy:nautilus_shell",
       "act": 3,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "fossilslegacy:nautilus_spawn_egg",
@@ -3674,7 +3674,7 @@
     {
       "id": "fossilslegacy:quipu",
       "act": 3,
-      "change": "keep"
+      "change": "retag"
     },
     {
       "id": "fossilslegacy:rabbit_dna",
@@ -4218,8 +4218,8 @@
     },
     {
       "id": "fossilslegacy:skull_stick",
-      "act": 3,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "fossilslegacy:smilodon_dna",
@@ -4343,8 +4343,8 @@
     },
     {
       "id": "fossilslegacy:tooth_dagger",
-      "act": 3,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "fossilslegacy:triceratops_dna",
@@ -4379,7 +4379,7 @@
     {
       "id": "fossilslegacy:tyrannosaurus_tooth",
       "act": 3,
-      "change": "keep"
+      "change": "retag"
     },
     {
       "id": "fossilslegacy:velociraptor_dna",

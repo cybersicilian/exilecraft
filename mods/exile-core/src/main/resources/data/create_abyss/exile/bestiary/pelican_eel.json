@@ -1,0 +1,16 @@
+{
+  "entity": "create_abyss:pelican_eel",
+  "kind": "creature",
+  "act": 6,
+  "acts": [
+    6,
+    6
+  ],
+  "level": 500,
+  "habitat": [
+    "create_abyss:abyss"
+  ],
+  "drops": "create_abyss:entities/pelican_eel",
+  "lore": "exile_core.bestiary.create_abyss.pelican_eel.lore",
+  "behaviour": "exile_core.bestiary.create_abyss.pelican_eel.behaviour"
+}

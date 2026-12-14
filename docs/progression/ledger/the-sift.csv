@@ -40,11 +40,11 @@ the_sift,the_sift:sculkflower*,Sculkflower and its seeds,item,6,Dug up by Dark S
 the_sift,the_sift:*_bloom,Saucer blooms,block,6,Sift flowers,,,,keep,none,,dye flowers
 the_sift,the_sift:sunburst_plant,Sunburst plant,block,6,Sift flower,,,,keep,none,,yellow dye
 the_sift,the_sift:whisperbloom,Whisperbloom,block,6,Sift flower,,,,keep,none,,light grey dye
-the_sift,the_sift:blubby_berries,Blubby Berries,item,6,Berry bushes in the Sift,,,,keep,none,,Food row; Blub food
+the_sift,the_sift:blubby_berries,Blubby Berries,item,6,Berry bushes in the Sift,,,,keep,none,,"Food row in foods/the_sift.json (80 kcal, fruit); what a Blub is tamed and fed with"
 the_sift,the_sift:*_meat,"Sift meats (sifter, slabber, nuzzle)",item,6,Hunted in the Sift; cooked at the kitchen,exile:kitchen,cooking,38,keep,none,,Food rows
 the_sift,the_sift:sifter_hide,Sifter Hide,item,6,Sifters,,,,keep,none,,Hide for leatherwork
 the_sift,the_sift:sifter_cap,Sifter Cap,item,6,Sifter hide,exile:loom,,,keep,none,,"Verb: disguise (Sifters take you for one of their own). If it carries armour points, set them to 0 (prefab rule: not a gear tier)"
-the_sift,the_sift:pollinator_drool,Pollinator Drool,item,6,Pollinators,,,,keep,none,,Alchemy reagent candidate; check its use
+the_sift,the_sift:pollinator_drool,Pollinator Drool,item,6,Pollinators leave it where they die (the Sift's code),,,,keep,none,,"verb: thrown, or fired from a dispenser, as the Pollinator's spit (the Sift's code); Exile Core alchemy ingredient: a short drift west toward gravewater's mire and ooze curses (alchemy_ingredients/the_sift.json)"
 the_sift,the_sift:monarch_membrane,Monarch Membrane,item,6,The Monarch,,,,keep,none,,Boss material
 the_sift,the_sift:monarch_elytra,Monarch Elytra,item,8,An elytra (the End) and 4 Monarch membranes,exile:workbench,smithing,,gate,datapack,,Verb: climb. Flap to fly higher. Act 8 by its input . Its smithing recipe is removed; a grid recipe takes its place (no grid forge exists to hold it; #3069)
 the_sift,the_sift:monarch_upgrade_smithing_template,Monarch upgrade template,item,-,cut,,,,cut,datapack,the monarch elytra recipe at exile:forge (#3069),Smithing table cut; the membrane goes straight into the elytra recipe
@@ -58,7 +58,7 @@ the_sift,loot:minecraft:chests/ancient_city,Chiseled soulshale in Ancient City c
 the_sift,mob:the_sift:singer,Singer,mob,6,Summoned by a goat horn by the Hushed City's listening frame; sings the portal song; barters; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cantrix sepulcralis
 the_sift,mob:the_sift:echo_golem,Echo Golem,mob,6,"Built from polished soulshale and a carved pumpkin; befriended, it makes a Soul Block; level band 450-550",,,,keep,none,,Bestiary page in Exile Core; Systema name Simulacrum resonans (construct)
 the_sift,mob:the_sift:dark_sniffer,Dark Sniffer,mob,6,An infected sniffer; digs up sculkflower seeds; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name variant of the sniffer: fold under its page
-the_sift,mob:the_sift:blub,Blub,mob,6,Tameable; stacks into towers; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Bulla turrita
+the_sift,mob:the_sift:blub,Blub,mob,6,Tamed with blubby berries: a pet that stacks into towers; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Bulla turrita
 the_sift,mob:the_sift:seedling,Seedling,mob,6,Sifter family; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cribrator germinans
 the_sift,mob:the_sift:nester,Nester,mob,6,Sifter family; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cribrator nidificans
 the_sift,mob:the_sift:pollinator,Pollinator,mob,6,Sifter family; spits drool; level band 450-550,,,,keep,none,,Bestiary page in Exile Core; Systema name Cribrator pollinifer

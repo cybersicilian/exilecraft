@@ -1,0 +1,16 @@
+{
+  "entity": "create_abyss:magmatic_snail",
+  "kind": "creature",
+  "act": 6,
+  "acts": [
+    6,
+    6
+  ],
+  "level": 500,
+  "habitat": [
+    "create_abyss:abyss"
+  ],
+  "drops": "create_abyss:entities/magmatic_snail",
+  "lore": "exile_core.bestiary.create_abyss.magmatic_snail.lore",
+  "behaviour": "exile_core.bestiary.create_abyss.magmatic_snail.behaviour"
+}

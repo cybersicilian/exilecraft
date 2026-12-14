@@ -16755,3 +16755,50 @@ available". Written, not compiled, not seen in game.
    stage already covers any template piece Wayworks places through `StructureTemplate`.
 6. The Welkin's four static tree files and their lines in `mods/exile-wilderness/tools/setpieces.py` are gone (they
    were unplaced since the third pass, and a rerun would have written them back).
+
+## Content with no use, woven in (#3498; 2026-12-14; agent defaults, Ian may overrule)
+
+Ian, 2026-12-14, of the purpose audit's list: "Let's weave this content in". Read as: give each thing a job in a
+system the pack already has, and hide only what cannot have one. No new item was made.
+
+1. **The Sift.** Pollinator drool is an alchemy ingredient (a short drift west, toward gravewater's mire and ooze
+   curses; two measures reach them, one does not). The Sift's code already drops it and throws it. The Blub is a pet,
+   tamed with blubby berries, and the Sift's seven foods have food rows (`foods/the_sift.json`).
+2. **Create: Deep Seas.** Its six Abyss animals each drop one thing the pack already uses: amphistium a flounder,
+   the cookiecutter shark a serrated tooth (Tinkers Serrated), the abyssal cuttlefish glow ink and ink, the giant
+   isopod a crab shell (the Sidestep draught), the magmatic snail magma cream, the pelican eel a chasm eel. Each has
+   a bestiary page (Act 6, the Abyss) and a Systema name; the invented two are *Sepia abyssicola* and
+   *Chrysomallon magmaticum*.
+3. **Fossils Legacy.** The archaeology workbench restores finds: verdigrised copper llama statues to bright copper,
+   relic scrap to a stone tablet. The magic conch is back as a rare nautilus drop (it orders tamed plesiosaurs). The
+   Dinopedia has a recipe (a book and a fossil). The codex and quipu are readables (Reading). The tyrannosaurus tooth
+   makes a tool Serrated; the tooth dagger is cut (rule 6) and the skull stick, a plain item, with it. Debug items,
+   the genetic code and broken frozen meat are hidden.
+4. **Avaritia Integration.** Its 14 orphan add-on parts and the 12 Blaze Cube parts (a chain that only feeds
+   itself) are hidden and the 12 part recipes are off: parts for add-ons the pack does not run, the same call as #3363.
+   The Blaze Cube itself, its nugget and its Tinkers material stay.
+5. **Things nobody could make.** Cut ingredients take their replacement through `ingredient_swaps`: vanilla gear its
+   Tinkers build, the Eternal Singularity the Starseed, Draconic's potentiometer Create's analog lever, AE2's 16k
+   component the 4k. The steel nail's sequence names Alloyed's nugget. The four prometheum block and nugget recipes
+   are gone (Oritech has only the ingot). The reach foci and the anvil's metal tag were misread by the audit and
+   work as written.
+
+## Avaritia is the pinnacle, after the end (2026-12-14; Ian's call, the details agent defaults)
+
+Ian, 2026-12-14: "I would like you to add Avaritia as pinnacle post-endgame content". Re:Avaritia was in the pack at
+Acts 8 to 10 (his 2026-12-11 "Tier 9+"); this moves all of it past the final boss. It supersedes § 3 of
+[design-calls-endgame-1211.md](design-calls-endgame-1211.md) where the two differ.
+
+1. **The material holds the gate.** Nullium dust, which only the Hollow Star drops, is in the two recipes Avaritia
+   grows from: the Neutronium Compressor's fusion craft and the Sculk Crafting Table's, the first of the table chain.
+   Every other Avaritia thing is made at those tables or from what they make, so none of it exists before the Hollow
+   Star falls. No lock or hidden item: the acts stay soft gates (Ian, 2026-12-11).
+2. **Two steps, as the post-game already had.** After the Hollow Star: the compressor, singularities, the tables,
+   Blaze Cube, Crystal Matrix, Neutronium, the collectors, the gadgets and the add-ons' machines (Engineering 80).
+   The Starseed is still fused from every singularity and still starts the Recurrence after the Archon. After a won
+   Recurrence: Infinity and everything made of it (Engineering 90).
+3. **The compressor moves too.** It was Act 8 so that singularities could be ground out before the end. A pinnacle
+   that half-exists at Act 8 is not one, and the grind is the post-game's own work (design-calls-singularities.md).
+4. **Rows and advancements.** Avaritia's and the Integration's live rows are Act 10 with a "Post-game" gate (the
+   ledger has no Act 11). "A pure feed" and "Room for everything" move to the Hollow Star's tab, after its kill.
+5. **Not changed:** Draconic Evolution (Acts 8 to 10), the Chaos Guardian, and what was cut on 2026-12-11.

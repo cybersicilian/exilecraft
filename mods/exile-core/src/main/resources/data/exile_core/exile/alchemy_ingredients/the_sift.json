@@ -1,0 +1,20 @@
+{
+  "_comment": "The Sift on the Alchemy map (content with no use, Dec 2026): Pollinator Drool, the spit a Pollinator leaves where it dies (the Sift's code drops it; Act 6). Its short, sagging two-leg path drifts west toward gravewater's mire and ooze curses: two measures reach them, one does not, and no leg crosses a curdle.",
+  "ingredients": {
+    "pollinator_drool": {
+      "items": [
+        "the_sift:pollinator_drool"
+      ],
+      "path": [
+        [
+          -1.0,
+          0.5
+        ],
+        [
+          -0.75,
+          -0.5
+        ]
+      ]
+    }
+  }
+}

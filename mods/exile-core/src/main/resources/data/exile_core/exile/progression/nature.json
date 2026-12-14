@@ -8113,6 +8113,16 @@
       "change": "keep"
     },
     {
+      "id": "dynamictrees:rooty_burnt_dirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dynamictrees:rooty_burnt_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "dynamictrees:rooty_clay",
       "act": 0,
       "change": "keep"
@@ -8198,6 +8208,11 @@
       "change": "keep"
     },
     {
+      "id": "dynamictrees:rooty_recovering_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "dynamictrees:rooty_red_sand",
       "act": 0,
       "change": "keep"
@@ -8214,6 +8229,16 @@
     },
     {
       "id": "dynamictrees:rooty_sand",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dynamictrees:rooty_smoldering_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dynamictrees:rooty_smoldering_grass_start",
       "act": 0,
       "change": "keep"
     },
@@ -12293,11 +12318,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_wilderness:deepslate_cassiterite_ore",
-      "act": 1,
-      "change": "keep"
-    },
-    {
       "id": "exile_wilderness:chalk",
       "act": 0,
       "change": "keep"
@@ -12569,6 +12589,11 @@
     {
       "id": "exile_wilderness:death_cap",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:deepslate_cassiterite_ore",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -14577,11 +14602,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_wilderness:selenite_crystal",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_wilderness:sargassum",
       "act": 0,
       "change": "keep"
@@ -14596,6 +14616,11 @@
     },
     {
       "id": "exile_wilderness:sea_fan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:selenite_crystal",
       "act": 0,
       "change": "keep"
     },

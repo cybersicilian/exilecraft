@@ -7,6 +7,10 @@
     {
       "id": "alexsmobs:shark_tooth",
       "required": false
+    },
+    {
+      "id": "fossilslegacy:tyrannosaurus_tooth",
+      "required": false
     }
   ]
 }

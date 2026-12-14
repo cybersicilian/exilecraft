@@ -102,14 +102,204 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/agate_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/agate_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/alexandrite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/alexandrite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amazonite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amazonite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amber_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amber_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amethyst_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amethyst_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ammolite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ammolite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aquamarine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aquamarine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/autunite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/autunite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aventurine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aventurine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_opal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_opal_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_star_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_star_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/blood",
       "act": 3,
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/bloodstone_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/bloodstone_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/carnelian_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/carnelian_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/cast_time",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/cats_eye_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/cats_eye_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/celestine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/celestine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/charoite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/charoite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysocolla_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysocolla_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysoprase_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysoprase_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/citrine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/citrine_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/cooldown",
@@ -182,6 +372,36 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/demantoid_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/demantoid_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/diamond_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/diamond_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/emerald_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/emerald_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/ender",
       "act": 3,
       "change": "hook"
@@ -197,6 +417,86 @@
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/fire_agate_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fire_agate_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fire_opal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fire_opal_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fluorite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fluorite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fulgurite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fulgurite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/garnet_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/garnet_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/green_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/green_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/heliodor_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/heliodor_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/hematite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/hematite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/holy",
       "act": 3,
       "change": "hook"
@@ -207,9 +507,99 @@
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/indigo_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/indigo_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/intelligent",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/iolite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/iolite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jade_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jade_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jasper_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jasper_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jet_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jet_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kunzite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kunzite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kyanite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kyanite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/labradorite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/labradorite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/lapis_lazuli_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/lapis_lazuli_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/lightning",
@@ -217,9 +607,109 @@
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/lonsdaleite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/lonsdaleite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/malachite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/malachite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moissanite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moissanite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moldavite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moldavite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moonstone_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moonstone_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/morganite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/morganite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moss_agate_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moss_agate_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/nature",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/obsidian_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/obsidian_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/onyx_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/onyx_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/opal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/opal_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/overworld/earth",
@@ -234,6 +724,176 @@
     {
       "id": "apotheosis:gems/overworld/verdant_ruin",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/padparadscha_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/padparadscha_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/painite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/painite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pearl_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pearl_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/peridot_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/peridot_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/purpurite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/purpurite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pyrite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pyrite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/red_beryl_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/red_beryl_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodochrosite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodochrosite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodonite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodonite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rock_crystal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rock_crystal_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rose_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rose_quartz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ruby_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ruby_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rutilated_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rutilated_quartz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/selenite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/selenite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/smoky_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/smoky_quartz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/snow_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/snow_quartz_rough",
+      "act": 2,
       "change": "keep"
     },
     {
@@ -307,9 +967,49 @@
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/spessartine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spessartine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spinel_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spinel_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/summoning",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/sunstone_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/sunstone_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tanzanite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tanzanite_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/the_end/endersurge",
@@ -337,6 +1037,56 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/tigers_eye_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tigers_eye_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/topaz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/topaz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tourmaline_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tourmaline_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tsavorite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tsavorite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/turquoise_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/turquoise_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/twilight/forest",
       "act": 5,
       "change": "keep"
@@ -344,6 +1094,46 @@
     {
       "id": "apotheosis:gems/twilight/queen",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/violet_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/violet_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/white_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/white_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/yellow_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/yellow_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/zircon_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/zircon_rough",
+      "act": 2,
       "change": "keep"
     },
     {
@@ -2841,11 +3631,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:quern",
-      "act": 1,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:crimson_barrel",
       "act": 4,
       "change": "keep",
@@ -3057,6 +3842,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:ditch",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:dreadwood_barrel",
       "act": 6,
       "change": "keep",
@@ -3111,6 +3901,11 @@
     {
       "id": "exile_core:dried_herbs",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:drip_line",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -3697,6 +4492,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:machine_shop",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:mango_barrel",
       "act": 1,
       "change": "keep",
@@ -3989,6 +4789,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:olla",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:optic_lens",
       "act": 7,
       "change": "cut"
@@ -4199,6 +5004,11 @@
     {
       "id": "exile_core:prep_table",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:quern",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5922,6 +6732,21 @@
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:echo_core_chord",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:echo_core_fall",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:echo_core_voice",
+      "act": 10,
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:echo_glass",
