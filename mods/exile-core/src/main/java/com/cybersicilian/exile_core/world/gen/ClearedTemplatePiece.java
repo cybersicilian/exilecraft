@@ -38,7 +38,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
 
     private final boolean clear;
     private final Optional<BlockState> foundation;
-    /** The loot table its chests and barrels are given, or null: model-made templates carry empty ones. */
+    /** The loot table its chests and barrels (finds, once laid: docs/loot-finds.md) are given, or null. */
     @org.jetbrains.annotations.Nullable
     private ResourceLocation loot;
 
@@ -113,7 +113,8 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
             var table = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, loot);
             for (var holder : new net.minecraft.world.level.block.Block[]{Blocks.CHEST, Blocks.BARREL}) {
                 for (var info : template.filterBlocks(templatePosition, placeSettings, holder)) {
-                    if (chunkBox.isInside(info.pos()) && level.getBlockState(info.pos()).is(holder)) {
+                    // The rewrite stage has made each a find by now (docs/loot-finds.md): the find takes the table.
+                    if (chunkBox.isInside(info.pos())) {
                         net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, info.pos(), table);
                     }
                 }
