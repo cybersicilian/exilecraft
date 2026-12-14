@@ -1,0 +1,73 @@
+# The sea
+
+What the pack's oceans and coasts hold, what they lacked, and what was added (Ian, 2026-12-14: "I want to expand ocean
+content as well"). The rule for every addition is `docs/progression/README.md`: a new place or a new verb, never a
+bigger number, and small pieces that plug into systems the pack already has.
+
+## What the sea holds (survey, 2026-12-14)
+
+| Layer | What is there | Where it lives |
+|---|---|---|
+| Water | Every stream and lake drains to the Boundary Seas, the ring of ocean you can sail round the world on | `docs/worldgen.md`, Water; `world/sea/` |
+| Biomes | Kelp Forest, Shoals, Ice Shelf, Trench, Vent Field, Sargasso, Barrier Reef, Boundary Seas; on the coast Salt Marsh, Tidal Flats, Black Sand Coast; Spawn's ten coast and island biomes | `tools/gen_sea_biomes.py`, `gen_reef.py`, `docs/biomes.md` |
+| Their own blocks | Giant kelp (iodine), manganese nodules, sargassum mats, glasswort (soda ash), black sand (iron sand), sea fans, urchins (roe), anemones, the fumarole | `block/SeaBlocks.java`, `block/reef/` |
+| Landforms | Sea stack, sea cave, basalt causeway, bird cliff, tide pools; ballast mounds, weed pillars, cold seeps and rib arches on the floor | `docs/biomes.md`, `tools/gen_sea_finds.py` |
+| Structures | Foundered Barge, Drowned Quarter, Drowned Resonator (the rebuilt shipwreck, ruin and monument), smugglers' cache, Sargasso drift wreck, Trench whale cache; Aquamirae's Ice Maze and ships; Fish of Thieves' three | `world/landmark/` |
+| Fishing | Tide (our fork) is the one engine: catch tables by biome, depth, weather and moon, crates, the sounding gauge; crab traps for shellfish; the Act 3 trawl net; fish tanks at Act 4 | `mods/tide`, `docs/progression/ledger/fishing.csv` |
+| Mobs | Spawn's seals, tuna, octopus and sea cows, Alex's deep fish and giant squid, Naturalist, the sea birds; the drowned; guardians | fauna ledger |
+| Bosses | Maze Mother (Act 4) and Captain Cornelia (Act 5) in the Ice Maze, the Elder Guardian (5), Alex's Caves' Hullbreaker in the Abyssal Chasm | `docs/progression/families/depths.md` |
+| The Deep | From 24 blocks down breath is squeezed and pressure sickness builds, doubled in the dark; the roads are a breathing helmet, a tank of air, a pocket of air you build, wet lights, a draught, a sealed vehicle | `docs/progression/problems.md`, Act 5 |
+| Travel | Boats, Aeronautics ships, the Alex's Caves submarine; Create: Deep Seas' sealed hulls on trial | `pack/ROSTER.md` |
+| War | Invasions land from the sea; a harbour boom of chain and buoys closes a bearing | `docs/progression/design-calls-sweep-1130.md` |
+
+## What it lacked
+
+1. **Six sea and coast biomes had no place of their own.** The biome audit's plan is one landmark a biome; only the
+   Sargasso and the Trench had one.
+2. **Nothing stood on the water.** Every sea structure was a ruin on the bottom, so the open sea read as empty from a
+   boat.
+3. **The sea-floor landmarks were not on the sea floor.** The site survey gives the water's top, and the structure
+   start used it for every kind, so the barge, the Drowned Quarter, the Drowned Resonator and the two dive landmarks
+   were laid at the surface (#3502).
+4. **Nothing above water said what lay below.** A wreck was found by swimming over it.
+5. **The Vent Field's ore was only in its design row** ("the sulphides are the floor's to mine").
+6. **The Deep had no rest stop.** A pocket of air had to be built; none was ever found.
+7. **The Lighthouse** of the landmark table was never built.
+8. **The sea was not on the progression map** (no step in `tools/stages`).
+9. Larger, and Ian's to call (#3504, on the calls dashboard): tides, harbours and sea trade, sea farming, a boss of
+   the open sea, submarines.
+
+## Wave 1: places at sea (2026-12-14; written, not compiled; #3501)
+
+Each place shows the work its water is for, so it teaches the verb with no text. All are landmarks of the existing
+kind (`world/landmark/SeaLandmarks.java`, rows in `tools/gen_biome_landmarks.py`), so Wayworks schedules them with the
+rest and their loot is finds.
+
+| Place | Biome | Stands | What it shows, and what is new |
+|---|---|---|---|
+| **Kelp cutters' raft** | Kelp Forest | Afloat, moored by a chain to an anchor stone | Kelp cut, hung on a rack and baled: the iodine road (#3348). A place on open water |
+| **Fish weir** | Shoals | Stakes in the bed, a stage on stilts | Two lines of stakes run the fish into a pen with cod in it: fish are herded, not only hooked |
+| **Ice fishers' camp** | Ice Shelf | On the ice | A hole kept open under a roof on four posts (the roof is what keeps the freeze off): how to keep your own hole |
+| **Sunk Bell** | Vent Field | On the sea floor, a float above it | An Artificer diving bell with its air still in it: swim up through the pool in its deck. The Deep's first found pocket of air, with a wet light and a cot |
+| **Clam diggers' stage** | Tidal Flats | On stilts over the mud | Clay turned up where they dug; baskets and a rack |
+| **Glasswort burners' pit** | Salt Marsh | Dry ground | Glasswort stacked, burned and raked to ash: the soda ash road (#3350) |
+| **Iron-sand sluice** | Black Sand Coast | Dry ground | A head box, a riffled trough and washed black sand: the iron sand road (#3351) |
+| **Lighthouse** | Beaches and stony shores, every ring | Dry ground, named and announced | A banded tower to a gallery, a signal fire that still smokes, and the keeper's log, which charts three places. Lens and herald: #3503 |
+
+With them:
+
+- **Marker floats.** A chain from the thing on the bottom up to a log float with a lantern: over the Sunk Bell (its
+  hoist chain) and the Sargasso drift wreck (the salvors' mark). The tell for a dive is the float; follow the chain
+  down. The keeper's log says so in the keeper's words.
+- **Sea-floor siting** (`LandmarkKind.seabed()`): the kinds that lie on the bed start on the bed (#3502).
+- **Vent Field sulphide mounds**: boulders of vent rock with copper and zinc ore in their cracks, under water the
+  smokers boil. **Kelp Forest holdfast rocks**: the boulders the kelp grips, clay in their cracks
+  (`tools/gen_sea_finds.py`).
+- **The map**: four side steps (`tools/stages/extras.json`): work the shore (Act 0), follow a float down to a wreck
+  (Act 2), climb the Lighthouse (Act 4), rest in the Sunk Bell (Act 5). Acts are soft gates: nothing here is locked,
+  the act is where the step is useful.
+- **Lens tour** `sea-biomes`: one stop per place after its biome's low stop.
+
+Defaults taken, recorded in `docs/progression/DESIGN-CALLS.md`: the loot rows are vanilla stand-ins until the sea
+blocks' items compile; the Lighthouse lamp is a signal fire until its lens is designed; the Barrier Reef and the
+Boundary Seas get no place (the reef is already the strongest sea biome, and the Boundary Seas are empty on purpose).

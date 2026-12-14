@@ -69,6 +69,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13
 
 Dec 14 · Installer keeps two verified backups per day for seven install days. Legacy and failed backups stay. Pin with `.tgz.keep`. See pack/tools/instance_backup.py.
 
+**The sea 12/14** — Ocean wave 1 landed uncompiled: eight places at sea and on the coast, marker floats, vent ore, and sea-floor landmarks moved from the water's top to the bed. See docs/oceans.md; follow-ups #3501 (compile, GameTest, Lens tour), #3502 (check the siting fix), #3503 (Lighthouse lens), #3504 (Ian's calls).
+
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
 ## Triage
@@ -249,6 +251,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-14 16:40 MST** · claude-code (cloud thread, hand-written: no eng-journal tools here) — Ocean wave 1 (docs/oceans.md): eight sea and coast landmarks in SeaLandmarks.java, marker floats, Vent Field sulphide mounds, LandmarkKind.seabed() siting fix, four sea steps on the progression map; all uncompiled. **Next:** #3501 compile :exile-wilderness, run BiomeLandmarksGameTest, Lens tour sea-biomes; #3502 check the five sea-floor landmarks stand on the bed. **Issues:** opened #3501, #3502, #3503, #3504.
 - **2026-12-14 08:02 MST** · local-agent-mode-eng-journal · `h-a94d86` — Dynamic Trees third pass landed uncompiled as c41018fa44 and pushed: the Welkin, the Dissonance, Fossils Legacy and The Sift grow dynamic trees; the static-tree audit reports none left. **Next:** #3497: build Exile Core, run StaticTreesGameTest, Lens-tour the four worlds; take the static Welkin trees out of mods/exile-wilderness/tools/setpieces.py, then delete the eight welkin_* feature files. **Issues:** opened #3497.
 - **2026-12-14 06:26 MST** · codex-mcp-client · `h-0aac3c` — Wayworks 232 opt-in. **Next:** #3493 verify before cutover.
 - **2026-12-14 06:05 MST** · codex-mcp-client · `h-8f55ac` — Verified rollback rotation and lock with three offline installer tests. **Next:** Automatic at next install.

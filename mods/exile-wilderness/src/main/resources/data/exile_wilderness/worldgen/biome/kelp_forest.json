@@ -70,7 +70,8 @@
       "minecraft:seagrass_simple",
       "minecraft:kelp_cold",
       "exile_wilderness:kelp_forest_kelp",
-      "exile_wilderness:kelp_forest_grass"
+      "exile_wilderness:kelp_forest_grass",
+      "exile_wilderness:kelp_forest_holdfast_rocks"
     ],
     [
       "minecraft:freeze_top_layer"

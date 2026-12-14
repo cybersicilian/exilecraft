@@ -476,6 +476,77 @@
     "give @s create:blaze_cake 2",
     "give @s minecraft:emerald 9"
    ]
+  },
+  {
+   "node": "sea_shore_work",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "title": "Work the shore",
+   "after": "exile_core:landfall/camp",
+   "status": "built",
+   "issues": [
+    3501
+   ],
+   "description": "The coast's own places show its work: a fish weir on the Shoals, a kelp cutters' raft, a clam diggers' stage on the Tidal Flats, a glasswort ash pit, an iron-sand sluice. Each has a find and a verb to copy.",
+   "commands": [
+    "function exile_stage:act/0",
+    "locate structure exile_wilderness:fish_weir"
+   ]
+  },
+  {
+   "node": "sea_wreck_float",
+   "act": 2,
+   "route": "side",
+   "boss": false,
+   "title": "Follow a float down to a wreck",
+   "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+   "status": "built",
+   "issues": [
+    3501,
+    3502
+   ],
+   "description": "A log float with a lantern on it marks what lies under it. Follow its chain down to the Sargasso drift wreck; wrecks and ruins now lie on the sea floor, not on the surface.",
+   "commands": [
+    "function exile_stage:act/2",
+    "locate structure exile_wilderness:sargasso_drift_wreck"
+   ]
+  },
+  {
+   "node": "sea_lighthouse",
+   "act": 4,
+   "route": "side",
+   "boss": false,
+   "title": "Climb the Lighthouse",
+   "after": "exile_frontier:foundry_keeper/steel",
+   "status": "built",
+   "issues": [
+    3501,
+    3503
+   ],
+   "description": "A settlers' light on the shore, its fire still smoking. The keeper's log by the door charts three places the keeper could see; the gallery is a lookout over the water.",
+   "commands": [
+    "function exile_stage:act/4",
+    "locate structure exile_wilderness:lighthouse"
+   ]
+  },
+  {
+   "node": "sea_sunk_bell",
+   "act": 5,
+   "route": "side",
+   "boss": false,
+   "title": "Rest in the Sunk Bell",
+   "after": "exile_frontier:slag_regent/nether",
+   "status": "built",
+   "issues": [
+    3501,
+    3502
+   ],
+   "description": "An Artificer diving bell left on the Vent Field's floor, found by its float. Swim up through the pool in its deck: the air is still in it, so breath and pressure stop there. Around it the vent mounds hold copper and zinc ore under boiling water.",
+   "commands": [
+    "function exile_stage:act/5",
+    "locate structure exile_wilderness:sunk_bell"
+   ]
   }
  ],
  "gaps": [

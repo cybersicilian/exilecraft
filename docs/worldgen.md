@@ -1094,7 +1094,7 @@ Ledger mark (#130).
 | Toll bridge | Settling (2) | Rivers | Settler | A broken crossing and the toll keeper's ledger |
 | Glasshouse | Frontier (3) | Jungle, lush | Artificer | A ruined conservatory of alchemy plants: rare ingredients and an alchemist's treatise |
 | Smeltery outworks | Frontier (3 to 4) | Mountains, badlands | Artificer | Where the Foundry's ore came in. Ore hints, Create parts |
-| Lighthouse | Frontier (4) | Coasts | Settler | Its lamp lens is a Resonance focus |
+| **Lighthouse** (built, not compiled; `docs/oceans.md`) | Every ring; useful from Frontier (4) | Beaches and stony shores | Settler | A signal fire that still smokes and the keeper's log, which charts three places. Its lamp lens as a Resonance focus is #3503 |
 | Waystation | Frontier (4) | Desert | Settler | A caravan stop on the old road. Trade maps |
 | Archive of the Artificers | Hardlands (5) | Mountains | Artificer | A library: treatises (+1 skill) and the Resonance lore |
 | Frozen airship | Hardlands (6) | Snow | Artificer | Iced into a slope. Engine parts, an early flight lore line |

@@ -97,7 +97,12 @@ public final class LandmarkStructure extends Structure {
         if (site == null || site.surface() <= height.getMinBuildHeight() + 4) {
             return Optional.empty(); // no site, or no ground at all: the void between the End's islands (#3431)
         }
-        BlockPos origin = new BlockPos(site.x(), site.surface() + 1, site.z());
+        // The survey gives the water's top where water stands. A kind that lies on the sea floor (a wreck, the Drowned
+        // Quarter, the Sunk Bell) starts on the ground under it instead; before this they were laid on the surface.
+        int top = k.seabed()
+                ? gen.getFirstOccupiedHeight(site.x(), site.z(), Heightmap.Types.OCEAN_FLOOR_WG, height, noise)
+                : site.surface();
+        BlockPos origin = new BlockPos(site.x(), top + 1, site.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
         // Its title from where it stands (the region, peak or river it is in), when the world has named geography.
         Geography g = k.announce ? Places.of(ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor()) : null;

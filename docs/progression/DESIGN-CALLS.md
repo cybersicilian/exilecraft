@@ -16775,3 +16775,25 @@ Act 10). Design: [docs/late-tables.md](../late-tables.md).
 5. **Acts 9 and 10 are proposals only** (the Moon Table; one dish per Reach): they need a Moon ingredient and the
    Reach hazards' hooks (#3299-#3302). Calls 1, 4 and 5 are listed for Ian's "Your calls" table.
 
+## Places at sea: ocean wave 1 (#3501; 2026-12-14)
+
+Ian, 14 Dec 2026: "I want to expand ocean content as well". The survey, the gaps and the wave are in `docs/oceans.md`.
+Defaults taken; written, not compiled, not seen in game.
+
+1. **One place per sea or coast biome that had none**, each showing its water's work: kelp cutters' raft, fish weir,
+   ice fishers' camp, Sunk Bell, clam diggers' stage, glasswort burners' pit, iron-sand sluice. They are landmarks of
+   the existing kind, so no new system. The Barrier Reef and the Boundary Seas get none.
+2. **Sea-floor landmarks start on the sea floor** (`LandmarkKind.seabed()`, #3502). The survey's height is the
+   water's top; the barge, the Drowned Quarter, the Drowned Resonator, the Sargasso wreck and the whale cache were
+   written for the bed and were being laid at the surface.
+3. **A float marks what lies below.** A chain up to a log float with a lantern, over the Sunk Bell and the Sargasso
+   drift wreck. No map marker and no text: the float is the tell. The whale cache has none (nobody left it there).
+4. **The Sunk Bell is a found pocket of air**, entered from below. It adds no rule: the Deep's exposure already stops
+   where there is air at the head.
+5. **The Vent Field's ore is copper and zinc** (`vent_field_sulphide_mound`), both already open by Act 1; the hazard
+   is the water, not the tier.
+6. **The Lighthouse stands on any beach or stony shore, every ring** (acts are soft gates), spacing 40. Its lamp is a
+   signal fire until the lens is designed (#3503). Its log charts three places.
+7. **Loot rows are vanilla stand-ins** (kelp, fish, clay, raw iron, copper) until #3348 to #3351 compile.
+8. **Ian's calls, on the dashboard** (#3504): tides, harbours and sea trade, sea farming, a boss of the open sea,
+   submarines.
