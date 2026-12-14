@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
   "feature": "exile_wilderness:twilight/mushroom_forest_spore_deposit",
   "placement": [
     {
