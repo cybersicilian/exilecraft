@@ -82,7 +82,7 @@ def inspect(world, start):
         for s in chunk.get('sections', []):
             def relevant(name):
                 return name.endswith(('_door','_bed',':chest',':barrel','_chest')) or name.startswith(
-                    ('framedblocks:','handcrafted:','mcwfurniture:','another_furniture:','exile_core:find'))
+                    ('framedblocks:','handcrafted:','mcwfurnitures:','furniture:','another_furniture:','exile_core:find'))
             if not any(relevant(p['Name']) for p in s.get('block_states',{}).get('palette',[])):
                 continue
             for i in range(4096):

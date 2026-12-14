@@ -5,6 +5,9 @@ import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -92,6 +95,18 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
 
     public static boolean living(ChunkGenerator generator) {
         return generator instanceof WayworksGenerator w && w.living;
+    }
+
+    private volatile StructureStarts starts;
+    private static final boolean INDEX = !Boolean.getBoolean("exile.wayworks.fullScan");
+
+    public List<Holder<StructureSet>> candidates(List<Holder<StructureSet>> all,long seed,ChunkPos at) {
+        if (!terraces || !INDEX) return all;
+        var current=starts;
+        if (current==null || current.registry!=all || current.seed!=seed) {
+            starts=current=new StructureStarts(all,seed);
+        }
+        return current.index.at(at.x,at.z);
     }
 
     private volatile Waterside waterside;

@@ -11,6 +11,7 @@
     "SporeCowShearMixin",
     "DiscBorderMixin",
     "LandmarkLocateMixin",
+    "WayworksStartsMixin",
     "GlobeThinnedMixin",
     "SeaHolderMixin",
     "SeaCoordinateMixin",

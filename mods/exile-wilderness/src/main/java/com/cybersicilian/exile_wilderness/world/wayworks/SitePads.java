@@ -96,6 +96,7 @@ public final class SitePads {
 
     private final List<Graded> sets;
     private final boolean terraces;
+    volatile SiteSurveys surveys = new SiteSurveys();
     private final ChunkGeneratorStructureState state;
     private final ConcurrentHashMap<Long, Pad[]> cells = new ConcurrentHashMap<>();
     /** Every pad by its start chunk, so the start and every cell share one level. */
@@ -142,6 +143,7 @@ public final class SitePads {
         Map<Long, Pad[]> out = new HashMap<>();
         byCell.forEach((k, v) -> out.put(k, v.toArray(Pad[]::new)));
         history = Map.copyOf(out);
+        surveys = new SiteSurveys();
         if (n > 0) ExileWilderness.LOGGER.info("Wayworks levels the ground at {} of the history's sites", n);
     }
 

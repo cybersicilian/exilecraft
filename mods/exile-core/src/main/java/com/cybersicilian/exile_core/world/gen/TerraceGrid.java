@@ -14,18 +14,6 @@ final class TerraceGrid {
         this.floors = floors;
     }
 
-    /** Lower unusually high samples until neighboring lots can be linked by single steps. */
-    void limit() {
-        for (int i = 0; i < floors.length; i++) {
-            if (i % width > 0) floors[i] = Math.min(floors[i], floors[i - 1] + 3);
-            if (i >= width) floors[i] = Math.min(floors[i], floors[i - width] + 3);
-        }
-        for (int i = floors.length - 1; i >= 0; i--) {
-            if (i % width < width - 1) floors[i] = Math.min(floors[i], floors[i + 1] + 3);
-            if (i + width < floors.length) floors[i] = Math.min(floors[i], floors[i + width] + 3);
-        }
-    }
-
     int shift(int x, int z) {
         int col = (x + 2) / 16, row = (z + 2) / 16;
         int i = Math.max(0, col - 1), j = Math.max(0, row - 1);

@@ -26,7 +26,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The locks this client knows (#1449, item 2): what each door or container it has looked at is to this player, as the
  * server told it ({@link LockNet}). The door or container under the crosshair is asked about, and asked again every
- * ten seconds while looked at; so is every door, gate and container within {@value #NEAR} blocks, one every other tick
+ * ten seconds while looked at; so is every door, gate and container within {@value #NEAR} blocks, at most one per tick
  * (Ian, 2026-12-13: a locked building showed nothing until its door was under the crosshair), so a street's padlocks
  * show as the player walks up it. A use on a lock known to keep this player out is refused here, so the door doesn't
  * swing open for a tick before the server shuts it; the server is still asked and still decides. Kept per level,
@@ -49,6 +49,7 @@ public final class LockSightClient {
     static final Map<Long, Entry> KNOWN = new HashMap<>();
     @Nullable
     private static Level seenIn;
+    private static long lastTick = Long.MIN_VALUE;
 
     private LockSightClient() {}
 
@@ -83,12 +84,12 @@ public final class LockSightClient {
         }
         sameLevel(mc.level);
         long now = mc.level.getGameTime();
-        if (now % 2 == 0 && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
-            look(mc.level, hit.getBlockPos(), now);
-        } else if (now % 2 == 1) {
-            if (now % 20 == 1) scan(mc.level, mc.player.blockPosition());
-            while (!NEARBY.isEmpty() && !look(mc.level, NEARBY.poll(), now)) { }
-        }
+        if (now==lastTick) return;
+        lastTick=now;
+        if (now % 20 == 1) scan(mc.level, mc.player.blockPosition());
+        boolean asked = mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
+                && look(mc.level, hit.getBlockPos(), now);
+        while (!asked && !NEARBY.isEmpty()) asked=look(mc.level, NEARBY.poll(), now);
         if (now % 100 == 0 || KNOWN.size() > MAX) prune(mc.level, mc.player.position());
     }
 
@@ -123,7 +124,12 @@ public final class LockSightClient {
                 }
             }
         }
-        candidates.sort(java.util.Comparator.comparingDouble(centre::distSqr));
+        candidates.sort(Comparator.<BlockPos>comparingInt(p -> {
+            var block=level.getBlockState(p).getBlock();
+            if (block instanceof net.minecraft.world.level.block.DoorBlock) return 0;
+            if (block instanceof net.minecraft.world.level.block.FenceGateBlock) return 1;
+            return 2;
+        }).thenComparingDouble(centre::distSqr));
         NEARBY.addAll(candidates);
     }
 

@@ -9,6 +9,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import com.cybersicilian.exile_wilderness.world.wayworks.SiteSurveys;
+import com.cybersicilian.exile_wilderness.world.landmark.SiteSearch;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -77,18 +79,10 @@ public final class CapitalStructure extends Structure {
             return Optional.empty();
         }
         int reach = style.radius() + SKIRT;
-        Site best = null;
-        for (int[] o : OFFSETS) {
-            Site s = survey(ctx, chunk.getMiddleBlockX() + o[0], chunk.getMiddleBlockZ() + o[1], reach);
-            if (s != null && (best == null || s.spread < best.spread)) {
-                best = s;
-            }
-        }
-        if (best == null) {
-            return Optional.empty();
-        }
-        int baseY = Math.max(best.median + 1, ctx.chunkGenerator().getSeaLevel() + 2);
-        BlockPos origin = new BlockPos(best.x, baseY, best.z);
+        SiteSearch.Site best = SiteSurveys.capital(ctx,reach,() -> choose(ctx,reach));
+        if (best==null) return Optional.empty();
+        int baseY = Math.max(best.surface()+1,ctx.chunkGenerator().getSeaLevel()+2);
+        BlockPos origin = new BlockPos(best.x(),baseY,best.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
         RandomSource rnd = RandomSource.create(seed);
         LandmarkNames.Culture culture = LandmarkNames.culture(style.culture());
@@ -133,6 +127,17 @@ public final class CapitalStructure extends Structure {
         return out;
     }
 
+    private static SiteSearch.Site choose(GenerationContext ctx, int reach) {
+        Site best = null;
+        var chunk=ctx.chunkPos();
+        for (int[] o : OFFSETS) {
+            Site s = survey(ctx,chunk.getMiddleBlockX()+o[0],chunk.getMiddleBlockZ()+o[1],reach);
+            if (s!=null && (best==null || s.spread<best.spread)) best = s;
+            if (best!=null && best.spread==0) break;
+        }
+        return best==null ? null : new SiteSearch.Site(best.x,best.median,best.z);
+    }
+
     private record Site(int x, int z, int median, int spread) {
     }
 
@@ -156,10 +161,9 @@ public final class CapitalStructure extends Structure {
                 floors[count++] = floor;
             }
         }
-        int[] sorted = Arrays.copyOf(floors, count);
-        Arrays.sort(sorted);
-        int spread = sorted[count * 9 / 10] - sorted[count / 10];
-        return spread > MAX_SPREAD ? null : new Site(x, z, sorted[count / 2], spread);
+        Arrays.sort(floors,0,count);
+        int spread = floors[count * 9 / 10] - floors[count / 10];
+        return spread > MAX_SPREAD ? null : new Site(x, z, floors[count / 2], spread);
     }
 
     @Override

@@ -38,20 +38,29 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
 
     private final boolean clear;
     private int[] terraces;
+    private boolean inn;
+
+    public ClearedTemplatePiece asInn() {
+        inn=true;
+        return this;
+    }
+    private int[] approaches = new int[0];
     private volatile TownFit fitted;
 
     /** Save the survey, so a reloaded piece uses exactly the same grades across chunk boundaries. */
-    public ClearedTemplatePiece followLand(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext ctx) {
-        if (GradedSites.terraces(ctx.chunkGenerator()) && template.getSize().getX()%32 == 0 && template.getSize().getZ()%32 == 0) {
-            terraces = TownFit.survey(this,ctx);
-        }
-        return this;
+    public boolean followLand(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext ctx) {
+        if (!GradedSites.terraces(ctx.chunkGenerator())) return true;
+        TownFit.Survey survey = TownFit.survey(this,ctx);
+        if (survey == null) return false;
+        terraces = survey.floors();
+        approaches = survey.streets();
+        return true;
     }
 
     private TownFit fit() {
         TownFit value = fitted;
         if (value == null) synchronized (this) {
-            if (fitted == null) fitted = new TownFit(this,terraces);
+            if (fitted == null) fitted = new TownFit(this,terraces,approaches,inn);
             value = fitted;
         }
         return value;
@@ -108,6 +117,8 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
     protected ClearedTemplatePiece(StructurePieceType type, StructureTemplateManager templates, CompoundTag tag) {
         super(type, tag, templates, id -> settings(templates, id, Rotation.valueOf(tag.getString("Rot"))));
         this.clear = tag.getBoolean("Clear");
+        inn = tag.getBoolean("Inn");
+        approaches = tag.getIntArray("StreetGrades");
         if (tag.contains("Terraces")) terraces = tag.getIntArray("Terraces");
         this.foundation = tag.contains("Foundation") ? Optional.of(NbtUtils.readBlockState(
                 BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("Foundation"))) : Optional.empty();
@@ -134,6 +145,8 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
         super.addAdditionalSaveData(ctx, tag);
         tag.putString("Rot", placeSettings.getRotation().name());
         tag.putBoolean("Clear", clear);
+        if (inn) tag.putBoolean("Inn",true);
+        if (approaches.length > 0) tag.putIntArray("StreetGrades",approaches);
         if (terraces != null) tag.putIntArray("Terraces",terraces);
         foundation.ifPresent(f -> tag.put("Foundation", NbtUtils.writeBlockState(f)));
         if (loot != null) tag.putString("Loot", loot.toString());

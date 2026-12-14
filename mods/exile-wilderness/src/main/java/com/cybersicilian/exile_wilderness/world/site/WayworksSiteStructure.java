@@ -134,11 +134,11 @@ public final class WayworksSiteStructure extends Structure {
         ResourceLocation id = made.get().template();
         BlockPos pos = TemplateSitePiece.origin(t.getSize(), new BlockPos(cx, baseY, cz));
         // The templates carry their own air (a tower's rooms, a dungeon's cells), so the plot is not cleared.
-        return Optional.of(new GenerationStub(pos, builder -> {
-            var piece = new TemplateSitePiece(templates, id, pos, rotation, inn, draped ? Optional.empty() : kind.equals("camp") ? Optional.of(net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()) : foundation)
-                    .withLoot(loot.orElse(null));
-            builder.addPiece(inn ? piece.followLand(ctx) : draped ? piece.draped(depth) : piece);
-        }));
+        var footing = kind.equals("camp") ? Optional.of(net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()) : foundation;
+        var piece = new TemplateSitePiece(templates, id, pos, rotation, inn, draped ? Optional.empty() : footing)
+                .withLoot(loot.orElse(null));
+        if (inn && !piece.asInn().followLand(ctx)) return Optional.empty();
+        return Optional.of(new GenerationStub(pos, builder -> builder.addPiece(draped ? piece.draped(depth) : piece)));
     }
 
     /** A library site of the kind (and variant, when one is asked for), picked by the seed. */

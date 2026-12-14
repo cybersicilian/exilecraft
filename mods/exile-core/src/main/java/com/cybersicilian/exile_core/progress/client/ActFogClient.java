@@ -33,6 +33,8 @@ public final class ActFogClient {
     /** Same for Minecraft's own fog under DH. */
     private static Boolean vanillaFogForced;
     /** The terrain fog's far edge as every listener left it last frame, in blocks; infinite when none was set. */
+    private static float start;
+    private static boolean cylinder;
     private static float seen = Float.POSITIVE_INFINITY;
 
     public static void init() {
@@ -78,6 +80,8 @@ public final class ActFogClient {
         if (lod <= 0) return 1.0F;
         double edge = edge(mc), near = near(mc);
         if (near >= 0 && (edge < 0 || near < edge)) edge = near;
+        float cover = DhCoverage.edge();
+        if (cover < lod && (edge < 0 || cover < edge)) edge = Math.max(mc.gameRenderer.getRenderDistance(),cover);
         if (edge < 0) return 1.0F;
         return (float) Math.min(1.0, edge / lod);
     }
@@ -89,7 +93,9 @@ public final class ActFogClient {
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         boolean near = mc.level != null && near(mc) >= 0;
-        boolean force = near || fraction(mc) < 1.0;
+        int lod = lodBlocks();
+        DhCoverage.tick(mc,lod);
+        boolean force = near || fraction(mc) < 1.0 || DhCoverage.edge()<lod;
         if ((dhFogForced == null || dhFogForced != force) && ActFogDh.forceFog(force)) dhFogForced = force;
         if ((vanillaFogForced == null || vanillaFogForced != near) && ActFogDh.forceVanillaFog(near)) vanillaFogForced = near;
     }
@@ -97,8 +103,14 @@ public final class ActFogClient {
     /** Reads the terrain fog after every listener, cancelled or not, has had its say. */
     private static void onFogSet(ViewportEvent.RenderFog e) {
         if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
+        start = e.getNearPlaneDistance();
+        cylinder = e.getFogShape()==com.mojang.blaze3d.shaders.FogShape.CYLINDER;
         seen = e.getType() == FogType.NONE ? e.getFarPlaneDistance() : Float.POSITIVE_INFINITY;
     }
+
+    static boolean hasNearFog() { return near(Minecraft.getInstance()) >= 0; }
+    static float nearStart() { return start; }
+    static boolean cylindrical() { return cylinder; }
 
     private static void onFog(ViewportEvent.RenderFog e) {
         Minecraft mc = Minecraft.getInstance();

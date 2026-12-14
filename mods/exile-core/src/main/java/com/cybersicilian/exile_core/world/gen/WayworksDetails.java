@@ -29,7 +29,8 @@ final class WayworksDetails {
         String path = id.getPath();
         boolean fort = site(path,"keep") || site(path,"tower");
         boolean dungeon = site(path,"dungeon");
-        if (!fort && !dungeon) return new StructurePlaceSettings();
+        boolean camp = site(path,"camp");
+        if (!fort && !dungeon && !camp) return new StructurePlaceSettings();
         return new StructurePlaceSettings() {
             private StructureTemplate.Palette made;
 
@@ -37,11 +38,35 @@ final class WayworksDetails {
                     List<StructureTemplate.Palette> choices, BlockPos pos) {
                 if (made == null) {
                     var src = super.getRandomPalette(choices,pos);
-                    made = PaletteAccess.exileCore$palette(entries(src.blocks(),dungeon));
+                    made = PaletteAccess.exileCore$palette(camp ? tents(src.blocks()) : entries(src.blocks(),dungeon));
                 }
                 return made;
             }
         };
+    }
+
+    /** The tents have two low wool courses either side of a one-block ridge.
+     * Add pitched canvas over the eaves without changing bed space or the vent. */
+    private static List<StructureBlockInfo> tents(List<StructureBlockInfo> src) {
+        var slope=BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("framedblocks:framed_slope"));
+        if (slope.isEmpty()) return src;
+        Map<BlockPos,BlockState> cells=new HashMap<>();
+        for (var b : src) cells.put(b.pos(),b.state());
+        var result=new ArrayList<>(src);
+        for (var b : src) {
+            var p=b.pos();
+            if (p.getY()!=0 || !b.state().is(net.minecraft.tags.BlockTags.WOOL) || cells.containsKey(p.above())) continue;
+            for (var d : Direction.Plane.HORIZONTAL) {
+                var ridge=cells.get(p.above().relative(d));
+                var opposite=cells.get(p.relative(d,2));
+                if (ridge==null || opposite==null || !ridge.is(b.state().getBlock()) || !opposite.is(b.state().getBlock())) continue;
+                var state=PieceView.with(slope.get().defaultBlockState(),"facing",d.getSerializedName());
+                state=PieceView.with(PieceView.with(state,"type","bottom"),"yslope","true");
+                result.add(framed(new StructureBlockInfo(p.above(),b.state(),null),state));
+                break;
+            }
+        }
+        return result;
     }
 
     private static boolean site(String path, String kind) {
@@ -52,6 +77,7 @@ final class WayworksDetails {
         Map<BlockPos,BlockState> cells = new HashMap<>();
         for (var b : src) cells.put(b.pos(),b.state());
         Map<BlockPos,BlockState> changes = new HashMap<>();
+        var rooms = new TownRooms(cells,changes);
         for (var b : src) {
             BlockPos p = b.pos();
             if (p.getY()!=1 || !air(cells,p) || !air(cells,p.above()) || !air(cells,p.above(2))
@@ -71,6 +97,7 @@ final class WayworksDetails {
                     if (air(cells,out) && air(cells,out.above()) && !cells.containsKey(out.below())
                             && air(cells,in) && solid(cells,in.below())) {
                         door(changes,p,face.getOpposite(),cells.get(p.above(3)));
+                        rooms.guardRoom(p,face);
                         break;
                     }
                 }

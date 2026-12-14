@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.mojang.serialization.Codec;
+import com.cybersicilian.exile_core.world.gen.GradedSites;
 import net.minecraft.core.BlockPos;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -93,11 +94,12 @@ public final class SettlementStructure extends Structure implements com.cybersic
         RandomState noise = ctx.randomState();
         int y = gen.getFirstOccupiedHeight(mx, mz, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
         Holder<Biome> above = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(mx), QuartPos.fromBlock(y), QuartPos.fromBlock(mz), noise.sampler());
-        if (above.is(BiomeTags.IS_OCEAN) || above.is(BiomeTags.IS_RIVER) || above.is(BiomeTags.IS_BEACH)) return Optional.empty();
+        if (above.is(BiomeTags.IS_OCEAN) || above.is(BiomeTags.IS_RIVER) || (above.is(BiomeTags.IS_BEACH) && !(wayworks && GradedSites.terraces(gen)))) return Optional.empty();
         long seed = ctx.seed() ^ chunk.toLong() * 0x9E3779B97F4A7C15L;
         boolean cavern = site == Settlements.Site.CAVERN;
-        // On ground Wayworks levelled, a whole Wayworks town; elsewhere (a saved world, the shore, the peaks) the planned one.
-        if (wayworks && !cavern && com.cybersicilian.exile_core.world.gen.GradedSites.graded(gen, mx, mz)) {
+        // The survey can fit ungraded shores and high ground too. Do not drop back to
+        // the old planner just because the generator omitted a pad above the treeline.
+        if (wayworks && !cavern && (GradedSites.terraces(gen) || GradedSites.graded(gen,mx,mz))) {
             return wayworksTown(ctx, mx, mz, y + 1);
         }
         // The world's history (Annal, #3194): a seat needs one size less, a ruin of history shelters like a ruin structure.
@@ -191,8 +193,9 @@ public final class SettlementStructure extends Structure implements com.cybersic
         BlockPos centre = new BlockPos(x, floor - 2, z);
         BlockPos pos = com.cybersicilian.exile_core.world.gen.ClearedTemplatePiece.origin(template.getSize(), centre);
         var rotation = net.minecraft.world.level.block.Rotation.getRandom(ctx.random());
-        return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(
-                new WayworksTownPiece(templates, id, pos, rotation, size).followLand(ctx))));
+        var piece = new WayworksTownPiece(templates,id,pos,rotation,size);
+        if (!piece.followLand(ctx)) return Optional.empty();
+        return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(piece)));
     }
 
     /**

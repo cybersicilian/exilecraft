@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -84,6 +85,8 @@ public final class PadlockRenderer {
         pose.mulPose(Axis.YP.rotationDegrees(f.normal() == Direction.UP ? 180 : 180 - f.normal().toYRot()));
         pose.scale(SCALE, SCALE, SCALE);
         int light = LevelRenderer.getLightColor(level, pos.relative(f.normal()));
+        if (s.getBlock() instanceof DoorBlock || s.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock)
+            light=LightTexture.pack(Math.max(9,LightTexture.block(light)),LightTexture.sky(light));
         mc.getItemRenderer().renderStatic(padlock, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers,
                 level, 0);
         pose.popPose();
