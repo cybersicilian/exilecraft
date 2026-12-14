@@ -14,7 +14,7 @@ Before the run: the three #3489 tests got batches of their own (`bestiary_diet_s
 | Mod | Ran | Passed | Failed | Fixed (commit) | Still failing |
 |---|---|---|---|---|---|
 | exile-core | 945 | 892 | 53 (run 4) | d2a75a6ff, 5662c0303, 016d9216d, b37ffcfc5 (12 tests + 3 harness) | run 5: 945 / 919 / 26, no stalls; 4 more fixed since (cee26922c, coffin) |
-| exile-frontier | | | | | |
+| exile-frontier | 0 | 0 | world fails to load | Wilderness now required (this commit) | all: needs 14 other mods' jars at dev runtime, see below |
 | exile-commons | | | | | |
 | exile-legends | | | | | |
 | exile-tinkers | | | | | |
@@ -89,3 +89,29 @@ player in (cee26922c) and the Coffin Rest test waits for the roof's shadow; the 
 - `everyvarianthasitsmembersandtags` (`wood/nut/sapling` has no `exile_core:nut_seed` item) and
   `everyloadednodeshowsinthetree` (nodes such as `construction/stoneworks`, `husbandry/parlour` have no display icon):
   content gaps the tests rightly catch.
+
+### exile-frontier
+
+No test has run: the GameTest server fails at the datapack load, before the world exists.
+
+- **Run 1** (`gametest-exilecraft-exile-frontier-20261213-201034.log`): twelve of Frontier's configured features
+  (Glassmelt, Long Noon, Stillwork, the Reaches, #3392) use `exile_wilderness:landform`, and Frontier neither declared
+  Wilderness nor loaded it. Fixed: Frontier requires `exile_wilderness` (ordering AFTER) and loads it at dev runtime.
+- **Run 2** (`gametest-exilecraft-exile-frontier-20261213-201903.log`): Wilderness now loads, and 86 of its configured
+  features (and Frontier's two Stillwork ones, which use `create:cogwheel`) name blocks of mods the dev run does not
+  have: aether (46 ids), twilightforest (44), rocketnautics (44), the_sift (43), create (10), quark (6),
+  immersive_weathering (3), alpinewhispers (3), expandeddelight, bloomingnature, alexsmobs (2 each), wildernature,
+  fruitsdelight, burnt (1 each). The pack has them all, so the pack loads; a dev run has none.
+
+**Why it stays failing (needs a decision, not a test fix):** the features for other worlds (Aether, Twilight Forest,
+Rocketnautics' moon, The Sift) could take `neoforge:mod_loaded` conditions like Wilderness's 345 other guarded files,
+but Wilderness's own Overworld biomes place features built from Create, Quark, Alpine Whispers and Immersive Weathering
+blocks (`alpine_tundra`, `sinkwater_karst`, `loess_bluffs`, `tepui`, `saltcrust_flats` and others list them directly),
+and Frontier's `stillwork` biome lists the Create cogwheel features. Those biomes need those mods. Two ways to give the
+GameTest runs (Frontier's and Wilderness's) a world:
+1. Pin the 14 mods and their libraries (Create with Flywheel and Ponder, Quark with Zeta, Immersive Weathering with
+   Moonlight, The Aether with its libraries, ...) as `localRuntime` in both builds, as Lens pins its worldgen stack.
+2. Run them against an installed instance's `mods/` (as Lens's `-PlensPack` / `lensJars` does), leaving out our own
+   jars the projects already bring.
+The scan that found the chains is reproducible: every configured feature naming another mod's ids, the placed features
+on them, and the biomes and biome modifiers that use those.
