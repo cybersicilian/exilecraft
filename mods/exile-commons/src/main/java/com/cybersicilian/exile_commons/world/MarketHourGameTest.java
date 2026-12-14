@@ -91,8 +91,16 @@ public final class MarketHourGameTest {
         BlockPos home = herder.home();
         TownClock.Source clock = onWorldClock(town);
         helper.getLevel().setDayTime(MARKET);
+        // With no hall and no market district they keep the hour round home, each at their own spot on the ring
+        // FolkDay.spot gives them (Ian, 2026-12-10: the bedless no longer heap on the one home block).
         helper.succeedWhen(() -> {
-            assertLeash(helper, herder, home, DayPlan.roam(DayPlan.Phase.MARKET), "At the market hour");
+            BlockPos at = herder.getRestrictCenter();
+            double off = Math.hypot(at.getX() - home.getX(), at.getZ() - home.getZ());
+            helper.assertTrue(off >= FolkDay.SPOT_MIN - 1 && off <= FolkDay.SPOT_MAX + 1
+                            && (int) herder.getRestrictRadius() == DayPlan.roam(DayPlan.Phase.MARKET),
+                    "At the market hour the herder should keep to their spot " + FolkDay.SPOT_MIN + " to " + FolkDay.SPOT_MAX
+                            + " blocks from home " + home + " within " + DayPlan.roam(DayPlan.Phase.MARKET) + ", but is leashed to "
+                            + at + " within " + herder.getRestrictRadius());
             TownClock.remove(clock);
         });
     }
