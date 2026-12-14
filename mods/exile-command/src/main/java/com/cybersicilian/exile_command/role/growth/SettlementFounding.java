@@ -175,6 +175,9 @@ public final class SettlementFounding {
      * bed its buildings hold, up to its size's cap, starting at that bed. It has no Exile blueprints, so its buildings
      * are not recorded as sites; growth goes on around them.
      */
+    /** The most citizens a Wayworks town is founded with, however many beds it has. */
+    private static final int MOST_WAYWORKS_SETTLERS = 24;
+
     static void wayworks(ServerLevel level, WayworksTownPiece piece) {
         BlockPos hall = piece.middle();
         Optional<UUID> id = CommonsTowns.townFor(level, hall, false);
@@ -185,7 +188,9 @@ public final class SettlementFounding {
         book.setDirty();
         List<BlockPos> beds = piece.beds();
         String village = BuiltInRegistries.VILLAGER_TYPE.getKey(VillagerType.byBiome(level.getBiome(hall))).getPath();
-        int settlers = Math.max(1, Math.min(piece.size.settlers, beds.size()));
+        // A citizen per bed (Ian, 2026-12-13: beds should approximate the citizens): Wayworks gives a town at least
+        // its size's settlers in beds, and a hub's inns and houses a few more.
+        int settlers = Math.max(1, Math.min(MOST_WAYWORKS_SETTLERS, beds.size()));
         for (int i = 0; i < settlers; i++) {
             CommonsTowns.settle(level, beds.isEmpty() ? hall.above() : beds.get(i), null, village);
         }
