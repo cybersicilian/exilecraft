@@ -18,7 +18,7 @@ Before the run: the three #3489 tests got batches of their own (`bestiary_diet_s
 | exile-commons | 77 | 63 | 14 | none yet | 14, see below |
 | exile-legends | 121 | 86 | 35 (run 4) | Wilderness and pins (2d77d5b9c), Moonlight (b7a93192d), datapack dimensions (85f066f37) | 31 + 4 delve tests to recheck |
 | exile-tinkers | 219 | 191 | 28 | none yet | 28, see below |
-| exile-wilderness | | | | | |
+| exile-wilderness | 49 | 47 | 2 | none yet | 2, see below |
 
 ## Per mod
 
@@ -293,3 +293,14 @@ the two controller tests drop 2 items where 1 is expected.
 - `everynewgemloads`: 56 new gems load, got 42: [exile_tinkers:corundum/white_sapphire, exile_tinkers:iron/pyrite, exile_tinkers:single/lapis_lazuli, exile_tinkers:single/p
 - `agelcutslimedoesnotsplit`: no little slimes
 - `ahushedkillsendsnovibration`: the sensor still hears other deaths (phase inactive, last frequency 0)
+
+## exile-wilderness
+
+Run 1 (`gametest-exilecraft-exile-wilderness-20261214-003815.log`): 49 ran, 47 passed, 2 failed. Not yet triaged.
+
+- `thebladestandsinitsstone`: the blade's stand should stand in the stone.
+- `thecoreflooropensonitsfarside`: falling through the Core's floor at 300, 0 should come up at -325, 0 facing north;
+  got (-326.5, -57.0, 0.5) with yaw 180 (off by 1.5 blocks and facing south).
+
+Still to run first: exile-command, exile-compat, exile-genomics, exile-scp, exile-ramps, exile-portals, manifold,
+hbm-ntm, celestisynth (the other projects in the build with GameTests).
