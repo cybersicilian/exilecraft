@@ -167,7 +167,7 @@
         "exile_frontier:first_spark/root"
       ],
       "frame": "goal",
-      "icon": "exile_core:milking_parlour",
+      "icon": "minecraft:spruce_fence_gate",
       "title": "The milking parlour",
       "description": "Build the milking parlour round a pen and strike it with a hammer to form it. A fed herd gives milk, wool and eggs without slaughter.",
       "criteria": [
@@ -185,7 +185,7 @@
         "exile_frontier:foundry_keeper/root"
       ],
       "frame": "goal",
-      "icon": "exile_core:abattoir",
+      "icon": "minecraft:iron_bars",
       "title": "The abattoir",
       "description": "Build the killing floor, pen and cutting tables, and form it with a hammer. A penned herd is butchered in bulk into meat, hide, bone and fat.",
       "criteria": [
@@ -267,7 +267,7 @@
         "exile_frontier:hollow_star/root"
       ],
       "frame": "goal",
-      "icon": "exile_core:cloning_vat",
+      "icon": "minecraft:glass",
       "title": "From a genome",
       "description": "Build the cloning vat round its gene reader and form it: it grows a creature from a genome read off a living one.",
       "criteria": [

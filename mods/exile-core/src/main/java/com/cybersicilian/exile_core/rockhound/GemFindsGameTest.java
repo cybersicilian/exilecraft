@@ -4,6 +4,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
+import com.cybersicilian.exile_core.pottery.KilnRecipes;
+import com.cybersicilian.exile_core.pottery.PotteryTables;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -21,8 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -34,7 +34,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  *       at its depth, in its biome and ring, and its find is that gem's rough: the uncut gem at no less than its floor,
  *       or its rough or specimen item. A row whose gem, biome or rough this game lacks is reported and passed over
  *       (a mod missing from the test run), never silently.</li>
- *   <li>Baking: a lit furnace turns an amethyst shard into citrine rough.</li>
+ *   <li>Baking: a kiln fires an amethyst shard into citrine rough (the vanilla furnace is retired, #2409).</li>
  * </ul>
  * The biome can't be set under a GameTest structure, so a home's fit is asked of its row with that biome's holder;
  * the ring lookup is swapped for the row's ring while the find rolls, and put back.
@@ -98,17 +98,24 @@ public final class GemFindsGameTest {
         return Optional.of(level.getBiome(at));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
-    public static void furnaceBakesAmethystIntoCitrine(GameTestHelper helper) {
-        BlockPos rel = new BlockPos(1, 1, 1);
-        helper.setBlock(rel, Blocks.FURNACE);
-        if (!(helper.getBlockEntity(rel) instanceof AbstractFurnaceBlockEntity furnace)) { helper.fail("no furnace"); return; }
-        furnace.setItem(0, new ItemStack(Items.AMETHYST_SHARD));
-        furnace.setItem(1, new ItemStack(Items.COAL));
-        helper.succeedWhen(() -> {
-            ItemStack out = furnace.getItem(2);
-            helper.assertTrue(out.is(Specimens.ROUGH_CITRINE.get()), "the furnace has made " + out + ", not citrine rough");
-        });
+    /**
+     * The vanilla furnace is retired and never ticks ({@code RetiredFurnaceMixin}, #2409), so the bake is the kiln's:
+     * it fires any smelting recipe its rules don't send elsewhere ({@link KilnRecipes#firing}), in a pit as in a built
+     * kiln, and the amethyst recipe is neither metal work nor food.
+     */
+    @GameTest(template = "empty")
+    public static void aKilnBakesAmethystIntoCitrine(GameTestHelper helper) {
+        ItemStack shard = new ItemStack(Items.AMETHYST_SHARD);
+        net.minecraft.resources.ResourceLocation citrine = BuiltInRegistries.ITEM.getKey(Specimens.ROUGH_CITRINE.get());
+        for (boolean built : new boolean[] {false, true}) {
+            String kiln = built ? "a built kiln" : "a pit kiln";
+            PotteryTables.Firing firing = KilnRecipes.firing(helper.getLevel(), shard, built);
+            helper.assertTrue(firing != null, kiln + " turns an amethyst shard away: "
+                    + KilnRecipes.refusal(helper.getLevel(), shard, built));
+            helper.assertTrue(firing.result().equals(citrine) && firing.count() == 1,
+                    kiln + " bakes an amethyst shard into " + firing.count() + " " + firing.result() + ", not one citrine rough");
+        }
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.prism;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.adrenaline.Adrenaline;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
@@ -184,6 +185,9 @@ public final class PrismChoirRulesGameTest {
     @GameTest(template = "empty", batch = "prism_choir_rules")
     public static void aBurstRollPassesThroughABeam(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
+        // The beam runs through the runner's barrier cage (relative (0, 2, 1) and (1, 2, 1) are its roof), which
+        // stopped it before it reached the player; the cage is opened.
+        Arena.open(helper, new BlockPos(-1, 1, -1), new BlockPos(1, 2, 1));
         BlockPos floor = helper.absolutePos(new BlockPos(1, 1, 1));
         Vec3 source = Vec3.atBottomCenterOf(floor).add(-1.0, 1.0, 0.0), toward = source.add(3.0, 0.0, 0.0);
         TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(floor).add(0.5, 0.0, 0.0), "choir_roller");

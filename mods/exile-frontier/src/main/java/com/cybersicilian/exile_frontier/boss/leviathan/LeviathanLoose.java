@@ -315,7 +315,7 @@ final class LeviathanLoose {
 
     /** Whether the bearing {@code degrees} from the coil's centre (0 where its head came up) lies in the gap now. */
     static boolean inGap(double degrees, int tick) {
-        return Math.abs(Mth.wrapDegrees(degrees - 180.0)) <= gapHalf(tick);
+        return Math.abs(Mth.wrapDegrees(degrees - 180.0)) < gapHalf(tick); // strictly: closed (half 0), nothing is in it
     }
 
     /**

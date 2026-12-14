@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.wilds;
 
 import com.cybersicilian.exile_frontier.boss.parts.PartedMob;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -80,18 +81,22 @@ public abstract class WildBeast extends PartedMob implements GeoEntity {
     }
 
     /**
-     * Throws itself in one arc that comes down on {@code mark} in about {@code flight} ticks under its own gravity and
-     * drag (the Moon skippers' leap).
+     * Throws itself in one arc that comes down on {@code mark} in {@code flight} ticks under its own gravity and drag
+     * (the Moon skippers' leap; {@link LeapArc}).
      */
     void leapTo(Vec3 mark, int flight) {
         Vec3 from = position();
         double dx = mark.x - from.x, dz = mark.z - from.z, d = Math.sqrt(dx * dx + dz * dz);
-        double g = Math.max(0.005, getGravity());
-        // Air drag is 0.91 a tick across, so a speed h covers h(1 - 0.91^T)/0.09 in T ticks.
-        double h = d < 1.0E-3 ? 0.0 : d * 0.09 / (1.0 - Math.pow(0.91, flight));
-        double vy = g * flight / 2.0 + Math.max(0.0, mark.y - from.y) / flight;
-        setDeltaMovement(d < 1.0E-3 ? 0.0 : dx / d * h, vy, d < 1.0E-3 ? 0.0 : dz / d * h);
+        LeapArc.Launch launch = LeapArc.to(d, Math.max(0.0, mark.y - from.y), flight, Math.max(0.005, getGravity()), slip());
+        setDeltaMovement(d < 1.0E-3 ? 0.0 : dx / d * launch.across(), launch.up(), d < 1.0E-3 ? 0.0 : dz / d * launch.across());
         hasImpulse = true;
+    }
+
+    /** The slip of what it stands on now (a block's friction), which its next tick's drag takes; 1 off the ground. */
+    double slip() {
+        if (!onGround()) return 1.0;
+        BlockPos below = getBlockPosBelowThatAffectsMyMovement();
+        return level().getBlockState(below).getFriction(level(), below, this);
     }
 
     /** Living players within {@code reach} of {@code at} on the flat and {@code height} of it up or down. */

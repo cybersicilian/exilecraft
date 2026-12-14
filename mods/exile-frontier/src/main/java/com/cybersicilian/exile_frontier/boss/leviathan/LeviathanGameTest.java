@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.SpinePath;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -156,19 +157,27 @@ public final class LeviathanGameTest {
         helper.succeed();
     }
 
+    /**
+     * The worm's path is laid on its first tick ({@code SapperLeviathanEntity.tick}); before it a broken plate's place
+     * on the path is the world's origin, far past any louse's reach, so the test waits for that tick.
+     */
     @GameTest(template = "empty", timeoutTicks = 60, batch = "leviathan_lice")
     public static void aLouseCrustsABareSegmentOver(GameTestHelper helper) {
         Arena.whenLoaded(helper, new BlockPos(-1, 0, -1), new BlockPos(4, 0, 4), () -> {
             SapperLeviathanEntity worm = helper.spawn(LeviathanRegistry.SAPPER_LEVIATHAN.get(), new BlockPos(1, 2, 1));
+            TestEnd.then(helper, worm::discard);
             String plate = LeviathanRig.plate(3);
-            worm.parts().shatter(plate, true);
-            helper.assertTrue(worm.parts().broken(plate), "the plate did not break");
-            helper.assertTrue(worm.barePlateNear(worm.position(), 64.0) == 3, "the bare segment was not found");
-            worm.crust(3);
-            helper.assertFalse(worm.parts().broken(plate), "a crusted segment is still bare");
-            helper.assertTrue(worm.barePlateNear(worm.position(), 64.0) < 0, "a whole worm has a bare segment");
-            worm.discard();
-            helper.succeed();
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.assertFalse(worm.spine().empty(), "the worm has not ticked: no path laid"))
+                    .thenExecute(() -> {
+                        worm.parts().shatter(plate, true);
+                        helper.assertTrue(worm.parts().broken(plate), "the plate did not break");
+                        helper.assertTrue(worm.barePlateNear(worm.position(), 64.0) == 3, "the bare segment was not found");
+                        worm.crust(3);
+                        helper.assertFalse(worm.parts().broken(plate), "a crusted segment is still bare");
+                        helper.assertTrue(worm.barePlateNear(worm.position(), 64.0) < 0, "a whole worm has a bare segment");
+                    })
+                    .thenSucceed();
         });
     }
 }

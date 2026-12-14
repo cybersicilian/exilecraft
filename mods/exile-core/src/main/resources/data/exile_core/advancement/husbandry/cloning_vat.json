@@ -2,7 +2,7 @@
   "parent": "exile_core:husbandry/abattoir",
   "display": {
     "icon": {
-      "id": "exile_core:cloning_vat"
+      "id": "minecraft:glass"
     },
     "title": {
       "translate": "exile_core.adv.husbandry.cloning_vat"

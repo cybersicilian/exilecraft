@@ -62,12 +62,16 @@ public final class ObservatoryGameTest {
         long was = level.getDayTime();
         try {
             if (LocalSky.bringNight(level, at)) {
+                // Off the globe (Core alone publishes no frame) night is vanilla's isDay(), which reads the sky
+                // darkness the level works out once at the top of its tick: work it out again for the new clock.
+                level.updateSkyBrightness();
                 h.assertTrue(LocalSky.nightAt(level, at), "the clock ran on to the bench's night");
                 h.assertTrue(night.holds(level, at), "a night working comes off at night");
                 int phase = level.getMoonPhase();
                 h.assertTrue(new SkyWorkings.Rule(false, Set.of(phase)).holds(level, at), "under its own moon");
                 h.assertTrue(!new SkyWorkings.Rule(false, Set.of((phase + 4) % 8)).holds(level, at), "not under another moon");
                 level.setDayTime(level.getDayTime() + 12000);   // half a day on: the bench's noon
+                level.updateSkyBrightness();
             }
             if (!LocalSky.nightAt(level, at)) {
                 h.assertTrue(!night.holds(level, at), "a night working is refused by day");
@@ -76,6 +80,7 @@ public final class ObservatoryGameTest {
             }
         } finally {
             level.setDayTime(was);
+            level.updateSkyBrightness();
         }
         h.succeed();
     }

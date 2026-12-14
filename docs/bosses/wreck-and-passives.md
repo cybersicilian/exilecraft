@@ -26,7 +26,9 @@ Two shared pieces answer it, both run by `boss/FrontierBoss` for every Frontier 
    through soft blocks and its field changes the ground), **heavy** (its blows crater the floor and breach walls too).
 5. **Never touched:** air and fluids, blocks with a block entity (chests, machines, a boss's own devices), blocks no
    tool breaks, `#exile_frontier:boss_proof` (the vanilla wither- and dragon-immune lists, the Thrummother's comb),
-   and the boss's levers (the Regent's flue stacks). Mob griefing off, a boss breaks nothing.
+   and the boss's levers (the Regent's flue stacks). Mob griefing off, a boss breaks nothing. One exception: the
+   arena floor a grade names (rule 4) goes even when it is boss-proof, since the forge's stone is on the
+   wither-immune list and the Regent's slam cuts it all the same.
 6. **Mending.** Everything a boss changes is noted with what stood there first. A wipe, a reset or a discard mends it
    all, so a second try meets the same ground. A kill mends only the arena's built stone (`#exile_frontier:arena_built`,
    the forge's foundry stone and kin), so a won fight leaves its scars on the wild ground round it. A cell a player has

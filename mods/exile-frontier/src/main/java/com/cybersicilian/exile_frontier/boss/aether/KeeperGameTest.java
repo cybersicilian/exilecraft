@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.aether;
 
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.layer.LayerFights;
 import java.util.List;
@@ -59,9 +61,20 @@ public final class KeeperGameTest {
         helper.succeed();
     }
 
+    /**
+     * The flood pours only over a floor ("never into a hole") and only into open air, and the test's ground had
+     * neither: the Keeper stands at (1, 2, 1), over thin air but for the runner's barrier cage round the 1-block
+     * template, whose roof fills the cells over its walls. So the test lays its hall a floor (seven by seven, clear of
+     * the batch's neighbours six blocks off) and opens the cage over it, and takes the floor up again at its end.
+     */
     @GameTest(template = "empty", batch = "keepers")
     public static void theKeeperOfTidesTakesNothingInWater(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
+        BlockPos from = new BlockPos(-2, 1, -2), to = new BlockPos(4, 1, 4);
+        Arena.forceLoad(helper, from, to);
+        Arena.open(helper, from.above(), to.above(2));
+        for (BlockPos p : BlockPos.betweenClosed(from, to)) helper.setBlock(p, Blocks.STONE);
+        TestEnd.then(helper, () -> Arena.open(helper, from, to));
         Bogged tides = keeper(helper, EntityType.BOGGED, "tides", new BlockPos(1, 2, 1));
         TideKeeper fight = LayerFights.of(tides, TideKeeper.class);
         helper.assertTrue(fight != null, "the tagged bogged got no fight");

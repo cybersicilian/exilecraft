@@ -16683,3 +16683,23 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
 - **Frontier requires Wilderness**: its set pieces are built from `exile_wilderness:landform` (#3392).
 - **The alternative, if Ian prefers it**: run these GameTests against an installed instance's `mods/` folder, as
   Lens's `-PlensPack` does, instead of the pinned list. To overrule: drop `worldgenOverworldMods` from the two builds.
+
+## Exile Core GameTest failures: three small calls (2026-12-14; agent defaults, Ian may overrule)
+
+- **Found** working through the Exile Core failures of the GameTest first run
+  (`docs/handoff/gametest-first-run-2026-12-14.md`). Most were tests out of step with rules already settled (bare
+  levers, the retired furnace and hopper, seven-perk form trees); these three were choices.
+- **Four formed machines borrow a vanilla icon in the tree**: `construction/stoneworks`, `husbandry/parlour`,
+  `husbandry/abattoir` and `husbandry/cloning_vat` named their multiblock's id as the icon, which is no item, so the
+  node drew nothing. Until each has an icon of its own (art owed, with the Blender redo of the formed machines) they
+  show stone bricks, a spruce fence gate, iron bars and glass. `tools/advancements/check_ids.py` now refuses an icon
+  of ours that has no item model. To overrule: name another item in `tools/advancements/tabs/*.json` and run `gen.py`.
+- **An any-of step with none of its ways loaded counts as met**: a Wayfinder step that asks for any one of several
+  advancements (`EarnedTrigger`, `any: true`) could never be earned when every one of them belongs to a mod that is
+  not loaded, and the whole route stopped there (`landfall/route_food` with Core alone). It now passes, as an
+  all-of step already skipped the ones it did not know. With the full pack every way is loaded and nothing changes.
+  `tools/advancements/walk.py` settles routes the same way.
+- **The zombie's Bestiary page keeps the monsters' stages**: it alone of the 32 monster pages carried stages of its
+  own (1, 2, 3, 4, 5 studies), against `docs/bestiary.md` and the test, which give every monster 1, 5, 10, 20, 30.
+  The page's own list is removed. To overrule: put `"stages"` back in
+  `data/minecraft/exile/bestiary/zombie.json` and change `BestiaryGameTest.studiesAdvanceStagesAndReveals`.

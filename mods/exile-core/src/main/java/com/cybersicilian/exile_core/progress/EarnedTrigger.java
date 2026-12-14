@@ -15,8 +15,10 @@ import net.minecraft.server.level.ServerPlayer;
  * carries a node's {@code after}, an act root's opening (the previous act's root and required nodes) and {@code advancement}
  * steps. Checked when any advancement is earned, on login and every two seconds. A name the server doesn't know (its
  * mod isn't loaded, so its node was dropped) never blocks: it counts as met, as a missing lead never blocked a Lead.
- * Under {@code any} only names the server knows can meet it. An act root also names the previous act's root, so acts
- * open in order even where a missing mod dropped every required node of an act.
+ * Under {@code any} only names the server knows can meet it; when it knows none of them (every way was dropped with its
+ * mod, as a core route step's three ways are in a run without Tinkers and Hexalia) there is nothing to do and it is
+ * met, by the same rule. An act root also names the previous act's root, so acts open in order even where a missing
+ * mod dropped every required node of an act.
  */
 public final class EarnedTrigger extends SimpleCriterionTrigger<EarnedTrigger.Instance> {
     public record Instance(Optional<ContextAwarePredicate> player, List<ResourceLocation> advancements, boolean any)
@@ -29,14 +31,16 @@ public final class EarnedTrigger extends SimpleCriterionTrigger<EarnedTrigger.In
 
         boolean met(ServerPlayer player) {
             if (advancements.isEmpty()) return true;
+            boolean anyKnown = false;
             for (ResourceLocation id : advancements) {
                 boolean known = player.server.getAdvancements().get(id) != null;
-                if (!known && !any) continue;
-                boolean has = known && Progress.has(player, id);
+                if (!known) continue;
+                anyKnown = true;
+                boolean has = Progress.has(player, id);
                 if (any && has) return true;
                 if (!any && !has) return false;
             }
-            return !any;
+            return !any || !anyKnown;
         }
     }
 
