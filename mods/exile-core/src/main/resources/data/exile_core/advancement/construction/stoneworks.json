@@ -2,7 +2,7 @@
   "parent": "exile_core:construction/earthworks",
   "display": {
     "icon": {
-      "id": "exile_core:stoneworks_yard"
+      "id": "minecraft:stone_bricks"
     },
     "title": {
       "translate": "exile_core.adv.construction.stoneworks"

@@ -79,6 +79,20 @@ class Ids:
         return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
                        for d in dirs)
 
+    def no_item(self, ident):
+        """True for an id in one of our mods' namespaces that has no item model in this repo: a formed machine's id
+        (exile/multiblocks/<name>.json), a block with no item, or a name nothing registers. As an icon it loads the
+        node with no display (four formed machines did, found by the first GameTest run, 2026-12-14)."""
+        if ":" not in ident or self.tree_seed(ident):
+            return False
+        ns, path = ident.split(":", 1)
+        module = own_modules().get(ns)
+        if module is None:
+            return False
+        dirs = [d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True) if "/build/" not in d]
+        return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
+                       for d in dirs)
+
     @staticmethod
     def tree_seed(ident):
         """True for a seed a Dynamic Trees species of ours registers (trees/<ns>/species/<name>.json makes <ns>:<name>_seed):

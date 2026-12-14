@@ -3487,7 +3487,8 @@
               "item": "garnished:nut_leaves"
             },
             "sapling": {
-              "item": "exile_core:nut_seed"
+              "item": "exile_core:nut_seed",
+              "requires": "garnished"
             },
             "crafting_stump": {
               "item": "exile_core:nut_crafting_stump",

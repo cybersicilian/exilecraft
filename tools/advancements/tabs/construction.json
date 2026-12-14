@@ -172,7 +172,7 @@
         "exile_frontier:foundry_keeper/root"
       ],
       "frame": "goal",
-      "icon": "exile_core:stoneworks_yard",
+      "icon": "minecraft:stone_bricks",
       "title": "The stoneworks yard",
       "description": "Build the saw, bed and tables on a casing frame, drive it, and form it: it dresses rubble into building stone in bulk.",
       "criteria": [

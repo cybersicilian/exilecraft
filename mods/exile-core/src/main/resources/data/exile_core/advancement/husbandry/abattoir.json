@@ -2,7 +2,7 @@
   "parent": "exile_core:husbandry/parlour",
   "display": {
     "icon": {
-      "id": "exile_core:abattoir"
+      "id": "minecraft:iron_bars"
     },
     "title": {
       "translate": "exile_core.adv.husbandry.abattoir"
