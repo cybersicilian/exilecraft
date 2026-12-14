@@ -210,7 +210,9 @@ public final class MossbackShrineGameTest {
         ServerLevel level = floor.level();
         MossbackEngineEntity engine = floor.engine();
         BlockPos hole = floor.centre().offset(6, -MossbackLinger.DEPTH, 0);
+        // The hole is dug whole: the floor block and the block under it, whatever the ground there is.
         level.setBlock(hole.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(hole, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         level.setBlock(hole.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
         TestEnd.then(helper, () -> level.setBlock(hole.below(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
         engine.fromShrine(floor.centre());
@@ -273,6 +275,12 @@ public final class MossbackShrineGameTest {
             ChunkHold hold = ChunkHold.around(level, new ChunkPos(centre), 2);
             for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, -1, -RADIUS), centre.offset(RADIUS, -1, RADIUS))) {
                 level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            // The runner cages every template in barriers (walls a block out, a roof at the centre's own height), this
+            // test's and its neighbours' six blocks off, and nothing clears them or what earlier tests built. On this
+            // floor they stood in the cog's lane and where the mound is heaped, so the air over the floor is opened.
+            for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, 0, -RADIUS), centre.offset(RADIUS, 6, RADIUS))) {
+                if (!level.getBlockState(pos).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
             Vec3 at = Vec3.atBottomCenterOf(centre);
             AABB around = new AABB(at, at).inflate(48.0);

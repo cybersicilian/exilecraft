@@ -101,6 +101,7 @@ public final class MossbackGameTest {
         Shrine shrine = Shrine.open(helper, Blocks.STONE_BRICKS.defaultBlockState());
         helper.startSequence()
                 .thenExecute(() -> {
+                    shrine.layLane();
                     shrine.sowLane();
                     helper.assertTrue(shrine.vinesInLane() > 0, "no vine was sown in the lane");
                     shrine.burrow();
@@ -201,6 +202,29 @@ public final class MossbackGameTest {
 
         boolean pierStands() {
             return level.getBlockState(pier.above()).is(MossbackBurrow.FOOTINGS);
+        }
+
+        /**
+         * Stone under the lane, at the height the Engine stands. The GameTest world's own ground is a block lower (the
+         * Engine itself stands on the test's structure block), so with nothing laid a vine took root a block under the
+         * lane the test reads, and none was counted.
+         */
+        void layLane() {
+            List<BlockPos> laid = new java.util.ArrayList<>();
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int z = 3; z < AHEAD; z++) {
+                    BlockPos at = floor.offset(dx, -1, z);
+                    if (!level.getBlockState(at).isAir()) continue;
+                    level.setBlock(at, Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                    laid.add(at.immutable());
+                }
+            }
+            TestEnd.then(helper, () -> {
+                for (BlockPos at : laid) {
+                    level.setBlock(at.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            });
         }
 
         void sowLane() {
