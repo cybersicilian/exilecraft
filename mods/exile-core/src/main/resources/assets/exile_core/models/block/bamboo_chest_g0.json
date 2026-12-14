@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/bamboo_crate_side",
     "top": "exile_core:block/bamboo_crate_top",
+    "boards": "exile_core:block/store/bamboo_boards",
     "fit": "exile_core:block/twine"
   }
 }

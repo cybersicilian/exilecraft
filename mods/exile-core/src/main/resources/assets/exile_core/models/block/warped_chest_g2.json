@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/warped_crate_side",
     "top": "exile_core:block/warped_crate_top",
+    "boards": "exile_core:block/store/warped_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

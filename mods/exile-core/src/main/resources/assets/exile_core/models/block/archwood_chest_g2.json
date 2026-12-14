@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/archwood_side",
     "top": "exile_core:block/crate/archwood_top",
+    "boards": "exile_core:block/store/archwood_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

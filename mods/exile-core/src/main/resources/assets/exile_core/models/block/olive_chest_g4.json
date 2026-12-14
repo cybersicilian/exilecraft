@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/olive_side",
     "top": "exile_core:block/crate/olive_top",
+    "boards": "exile_core:block/store/olive_boards",
     "fit": "exile_core:block/works/brass"
   }
 }

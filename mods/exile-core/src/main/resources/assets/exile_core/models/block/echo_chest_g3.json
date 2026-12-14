@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/echo_side",
     "top": "exile_core:block/crate/echo_top",
+    "boards": "exile_core:block/store/echo_boards",
     "fit": "minecraft:block/iron_block"
   }
 }

@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/mining_side",
     "top": "exile_core:block/crate/mining_top",
+    "boards": "exile_core:block/store/mining_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

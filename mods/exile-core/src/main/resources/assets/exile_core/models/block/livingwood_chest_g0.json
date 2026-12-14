@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/livingwood_side",
     "top": "exile_core:block/crate/livingwood_top",
+    "boards": "exile_core:block/store/livingwood_boards",
     "fit": "exile_core:block/twine"
   }
 }
