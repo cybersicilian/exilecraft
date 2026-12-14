@@ -17,7 +17,7 @@ Before the run: the three #3489 tests got batches of their own (`bestiary_diet_s
 | exile-frontier | 395 | 326 | 69 (run 4) | Wilderness required; worldgen pins and other-world skips (2d77d5b9c..65b7aa545); mock players negotiate (d4bf035e0) | 69, see below |
 | exile-commons | 77 | 63 | 14 | none yet | 14, see below |
 | exile-legends | 121 | 86 | 35 (run 4) | Wilderness and pins (2d77d5b9c), Moonlight (b7a93192d), datapack dimensions (85f066f37) | 31 + 4 delve tests to recheck |
-| exile-tinkers | | | | | |
+| exile-tinkers | 219 | 191 | 28 | none yet | 28, see below |
 | exile-wilderness | | | | | |
 
 ## Per mod
@@ -254,3 +254,42 @@ GameTestServer bakes its dimensions against an empty registry, so no datapack di
   `idolhallowsearsundeadandbannersteadiesallies`, `bookrecallilluminatesandhornrallies` (effects not applied).
 - **Towns and places:** `aburnttownreadsasitsdelve`, `afallentownsrecordisrewritten`, `astonenamesbothlands`,
   `adeepcampkeepsalastingtrader`.
+
+## exile-tinkers
+
+Run 1 (`gametest-exilecraft-exile-tinkers-20261213-230902.log`): 219 ran, 191 passed, 28 failed. The run sat for an
+hour before the server started, waiting on a slow Modrinth download under load 200; the tests took under a minute.
+Not yet triaged. Leads worth a first look: `copperfoldedwithsilvershowsitsrings` says the pack has no silver ingot
+(content gap or a tag); `benchseatsringwithgeminaccessorypool` hit NeoForge's "data components must implement equals
+and hashCode" check (a real code bug in a component record); `fullbonesetfoolsskeletonsuntilhit` asks a skeleton for
+`generic.attack_damage`, which it may not have; `everynewgemloads` finds 42 of 56 gems;
+the two controller tests drop 2 items where 1 is expected.
+
+- `anunhushedkillisheard`: the sensor hears the kill (phase inactive, last frequency 0)
+- `anvilandheatgates`: cold iron should crack where it is struck: NONE null
+- `mountwardshieldsmountandrider`: the wearer mounts
+- `wetrawhidewearsslower`: wet, about half the wear: 44
+- `outcomesapplyandlockirreversibly`: STRIP_AFFIX removes exactly one affix
+- `resonanceneedselectrum`: an electrum build carries Resonance
+- `ragingarmorhitsharderwhenhurt`: the blow took 4.375, expected 4.25
+- `stormcallcallslightning`: a crit in a thunderstorm calls lightning
+- `electrumcarriesresonanceandsilverwards`: electrum ring carries Resonance for spell gems
+- `abrokensmelterycontrollerkeepsitsmetal`: one drop, the controller (got 2)
+- `bydaylightturnswiththesun`: by night: armour up, attack damage as it was
+- `starforgeliftsonetrophymodifierandrefusessecond`: plain vise does not accept cross-archetype trophy
+- `fullbonesetfoolsskeletonsuntilhit`: Can't find attribute minecraft:generic.attack_damage
+- `abrokenfoundrycontrollerkeepsitsmetal`: one drop, the controller (got 2)
+- `theviserepairsmodifiesswapsandnames`: the wooden head comes back
+- `twojobsshowasrowsandoneheadtakesthehandsheatsandblows`: the first head is not made yet
+- `rawcoppermeltsandcastsapickhead`: Melted 0 mB of null
+- `visesetsandpriesgems`: below 20 a pried gem cracks to gem dust, got 0 minecraft:air
+- `copperfoldedwithsilvershowsitsrings`: no silver ingot in the pack
+- `foundringcarriestwoaccessoryaffixes`: adapted heirloom ring carries Apotheosis affixes
+- `benchseatsringwithgeminaccessorypool`: Data components must implement equals and hashCode. Keep in mind they must also be immutable. Problematic class: class net.minecraf
+- `araisedplatedshieldstopsablast`: each bearer has its shield raised
+- `aknifefromtheslotflies`: a thrown knife is in the air
+- `foundcrowncarriescommonpassiveaffix`: adapted heirloom crown carries its passive affix
+- `ironrustswetunlessoiledandbronzeresists`: bronze resists by its makeup
+- `everynewgemloads`: 56 new gems load, got 42: [exile_tinkers:corundum/white_sapphire, exile_tinkers:iron/pyrite, exile_tinkers:single/lapis_lazuli, exile_tinkers:single/p
+- `agelcutslimedoesnotsplit`: no little slimes
+- `ahushedkillsendsnovibration`: the sensor still hears other deaths (phase inactive, last frequency 0)
