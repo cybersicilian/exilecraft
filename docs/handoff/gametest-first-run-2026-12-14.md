@@ -16,7 +16,7 @@ Before the run: the three #3489 tests got batches of their own (`bestiary_diet_s
 | exile-core | 945 | 892 | 53 (run 4) | d2a75a6ff, 5662c0303, 016d9216d, b37ffcfc5 (12 tests + 3 harness) | run 5: 945 / 919 / 26, no stalls; 4 more fixed since (cee26922c, coffin) |
 | exile-frontier | 0 | 0 | world fails to load (runs 1-2) | Wilderness required; worldgen pins and other-world skips (2d77d5b9c..65b7aa545) | rerun pending |
 | exile-commons | 77 | 63 | 14 | none yet | 14, see below |
-| exile-legends | 0 | 0 | mod load failed (run 1) | Legends and Tinkers load Wilderness (2d77d5b9c) | run 2 pending |
+| exile-legends | 121 | 86 | 35 (run 4) | Wilderness and pins (2d77d5b9c), Moonlight (b7a93192d), datapack dimensions (85f066f37) | 31 + 4 delve tests to recheck |
 | exile-tinkers | | | | | |
 | exile-wilderness | | | | | |
 
@@ -143,3 +143,34 @@ Run 1 (`gametest-exilecraft-exile-legends-20261213-203812.log`) stopped at mod l
 now requires Wilderness, and a project's `localRuntime` does not carry over (#1994). Legends and Tinkers now load
 Wilderness and the pinned worldgen mods (2d77d5b9c). Note: Gradle reported that run as BUILD SUCCESSFUL; read the
 log, not the exit code.
+
+Run 2 could not download Spawn's jar (Modrinth's CDN timed out; it answered again minutes later). Run 3 stopped at
+mod loading: Immersive Weathering's mods.toml requires Moonlight, which Modrinth does not list; pinned (b7a93192d),
+and every other pinned jar's required mods, read from the jars themselves, are met.
+
+Run 4 (`gametest-exilecraft-exile-legends-20261213-214702.log`, under load 120 from other work): 121 ran, 86 passed,
+35 failed. The Frontier and Wilderness worldgen loaded with the pins.
+
+**Fixed (the harness was wrong):** `acryptsdeadriseandthelastgiveskeys`, `bothroadsendwiththeirdeeds`,
+`acryptthatgainsagravegrowsbyoneburial`, `thegateopensontheanswerandonnothingelse` ("no delves dimension"): vanilla's
+GameTestServer bakes its dimensions against an empty registry, so no datapack dimension exists in a GameTest server.
+`GameTestDimensionsMixin` passes the datapack's stems, as the real servers do (85f066f37; not yet compiled).
+
+**Still failing, not yet triaged (each needs a debug run), grouped:**
+- **Raids and sieges:** `aloudtollcallsthelongtollanditswavesclimb` (8 vindicators, not 5),
+  `arepeatafterawincomesbiggerandfirewarded` (8 pillagers, not 5: likely the same wave count),
+  `amusterfoughttotheendiswon` (still under way), `siegeheraldsplantsstandardandreportsoutcome` (no loaded ground to
+  muster on), `arunningmachineisloud`, `wreckerscomeashorealongthewholeshore`, `alisteningdrummarksthestretchithears`,
+  `bombardstandsoffcallsguardandfiresshell`.
+- **Tolls and booms:** `goodsinariddenchestboatpayasloosegoodsdo` (995 vs 1000), `ashortpurseleavestheboomdown`,
+  `aladentravellerpaystheshareandtheboomlifts`.
+- **Thieves, snares and cells:** `asnareholdsatownspersonbutnotamonster`, `amemberlaysasnareatitsfeet`,
+  `athiefpassesaboundchestby`, `athiefdropswhatittookwhenkilled`, `acellmeetsbynightandtellsakneeler`.
+- **Beasts and bosses:** `theeldergoesforthebiggeststack`, `theeldercannotblinkwhileitcarriesthestack`,
+  `thestackfedtakeshalfwhileitsstacksmokes`, `aleadercarriesitsbarandgivesgraceafterabighit`,
+  `aleaderpulledpastitsleashwalkshomeandheals`, `rosterloadsandlivinglairspawnsnamedbeastwithhistory` (0 beasts),
+  `atakenhuntspawnsafreshquarryandpaysbyact` (no place in the quarry's biome `exile_wilderness:boundary_sea`).
+- **Relics and banners:** `chalicepurifycleansesharmfuleffects`, `crowncommandbuffsvassalsandslowsfoes`,
+  `idolhallowsearsundeadandbannersteadiesallies`, `bookrecallilluminatesandhornrallies` (effects not applied).
+- **Towns and places:** `aburnttownreadsasitsdelve`, `afallentownsrecordisrewritten`, `astonenamesbothlands`,
+  `adeepcampkeepsalastingtrader`.
