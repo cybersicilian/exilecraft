@@ -16732,3 +16732,26 @@ audit. They are Dynamic Trees now, and the audit reports none left. Written, not
    log decoration like the Twilight Forest's hollow stumps. Great and elder redwoods (5x5 and 7x7, hollow elders):
    Ian's split by size (#71); Dynamic Trees tops out below them. Trees built into structure templates are not read by
    the audit; the pieces that are mostly a tree are already out of their pools (#1735).
+
+## Structures' trees are dynamic too (#812, #3497; 2026-12-14)
+
+Ian, 14 Dec 2026, asked whether trees baked into structure templates should be converted: "Yes, I do. In fact, since
+structure templates should *at best* be design inspiration for Wayworks; that should be a general rule if the mod is
+available". Written, not compiled, not seen in game.
+
+1. **One rule for every template, from any mod.** Exile Core's `compat.StructureTrees` is a piece stage (order 1200,
+   after the rewrites, motifs and weathering): a tree a template places is taken out of the piece and the Dynamic
+   Trees sapling of its wood stands where the trunk met the ground. No list of templates to keep up.
+2. **What counts as a tree** (so houses keep their posts): two to 96 joined logs with at least five leaves hanging on
+   them, no log beside a building block (a wall, a fence, a hive), the lowest log upright on soil or on ground outside
+   the piece, and a wood that has a species (Dynamic Trees', its Terralith and Quark addons', or Exile Core's). Anything
+   else stays as built: hedges, log cabins, a tree in a stone planter, bee trees.
+3. **A young tree, not a sapling, by the time you arrive.** Saplings the stage stood are given random ticks while
+   their chunk ticks (320 in all, eight a server tick), first to sprout and then at the root. The list is in memory:
+   after a restart the ones left grow at Dynamic Trees' own pace. A structure's old giant becomes a young tree of the
+   same wood; its exact shape is lost (design inspiration only).
+4. **Kept:** `create_ltab:dark_forest/dark_tree`, whose tree is the descent hall's entrance (`StructureTrees.KEPT`).
+5. **Wayworks** plants through the same sapling lookup (`StructureTrees.sapling`) when it places trees of its own; the
+   stage already covers any template piece Wayworks places through `StructureTemplate`.
+6. The Welkin's four static tree files and their lines in `mods/exile-wilderness/tools/setpieces.py` are gone (they
+   were unplaced since the third pass, and a rerun would have written them back).
