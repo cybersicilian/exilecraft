@@ -58,7 +58,8 @@ public final class StructureAudit {
                     row.addProperty("scheduled",scheduled);
                     row.addProperty("indexed",scheduled && StructureStarts.indexable(placement));
                     row.addProperty("direct",direct);
-                    row.addProperty("layout",direct ? "direct" : pools ? "connected" : "registered");
+                    String custom=scheduled ? CustomLayouts.layout(server.registryAccess(),structure) : null;
+                    row.addProperty("layout",custom!=null ? custom : direct ? "direct" : pools ? "connected" : "registered");
                     rows.add(row.toString());
                 }
             }

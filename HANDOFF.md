@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-14 06:05 MST, by codex-mcp-client: Verified rollback rotation and lock with three offline installer tests. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-14 06:26 MST, by codex-mcp-client: Wayworks 232 opt-in. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -69,7 +69,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13
 
 Dec 14 · Installer keeps two verified backups per day for seven install days. Legacy and failed backups stay. Pin with `.tgz.keep`. See pack/tools/instance_backup.py.
 
-**Wayworks on 2026-12-14** — fg27-test-all installed offline. Keep Minecraft stopped per Ian. 321 direct, 179 connected, 232 require custom builders. Keep providers. #3493 fresh registry, progression and visual checks per docs/wayworks.md.
+**Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
 ## Triage
 
@@ -246,6 +246,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-14 06:26 MST** · codex-mcp-client · `h-0aac3c` — Wayworks 232 opt-in. **Next:** #3493 verify before cutover.
 - **2026-12-14 06:05 MST** · codex-mcp-client · `h-8f55ac` — Verified rollback rotation and lock with three offline installer tests. **Next:** Automatic at next install.
 - **2026-12-14 05:25 MST** · codex-mcp-client · `h-da8d58` — Wayworks schedules 411 more starts. **Next:** #3493 live checks per docs/wayworks.md.
 - **2026-12-13 23:50 MST** · codex-mcp-client · `h-f15980` — Wayworks direct layouts and saved fallback decisions installed. **Next:** #3493 live registry and fresh-world verification.

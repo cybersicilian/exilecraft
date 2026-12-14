@@ -41,10 +41,18 @@ public record ConnectedPlan(Holder<StructureTemplatePool> root, Optional<Resourc
     public Optional<GenerationStub> start(GenerationContext ctx) {
         int y=height.sample(ctx.random(),new WorldGenerationContext(ctx.chunkGenerator(),ctx.heightAccessor()));
         var anchor=new BlockPos(ctx.chunkPos().getMinBlockX(),y,ctx.chunkPos().getMinBlockZ());
+        return startAt(ctx,anchor,Optional.empty(),List.of(),false);
+    }
+
+    /** Satellite starts can have an exact attachment point and occupied space
+     * inherited from their parent. All draws still use the child start's RNG. */
+    Optional<GenerationStub> startAt(GenerationContext ctx, BlockPos anchor, Optional<Rotation> fixed,
+                                     List<BoundingBox> occupied,boolean averageLand) {
+        int y=anchor.getY();
         var aliases=PoolAliasLookup.create(bindings,anchor,ctx.seed());
         var pools=ctx.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
         var manager=ctx.structureTemplateManager();
-        var rotation=Rotation.getRandom(ctx.random());
+        var rotation=fixed.orElseGet(()->Rotation.getRandom(ctx.random()));
         var pool=root.unwrapKey().flatMap(k->pools.getOptional(aliases.lookup(k))).orElse(root.value());
         var element=pool.getRandomTemplate(ctx.random());
         if (element==EmptyPoolElement.INSTANCE) return Optional.empty();
@@ -61,9 +69,21 @@ public record ConnectedPlan(Holder<StructureTemplatePool> root, Optional<Resourc
         var bounds=element.getBoundingBox(manager,base,rotation);
         var piece=new PoolElementStructurePiece(manager,element,base,element.getGroundLevelDelta(),rotation,bounds,liquid);
         int x=(bounds.minX()+bounds.maxX())/2, z=(bounds.minZ()+bounds.maxZ())/2;
-        int floor=projection.isEmpty() ? base.getY() : y+ctx.chunkGenerator().getFirstFreeHeight(
-                x,z,projection.get(),ctx.heightAccessor(),ctx.randomState());
+        int floor=base.getY();
+        if (projection.isPresent()) {
+            var map=projection.get();
+            int ground=PieceFactory.surface(ctx,x,z,map);
+            if (averageLand) {
+                long sum=ground;
+                for (int u : new int[]{bounds.minX(),bounds.maxX()})
+                    for (int v : new int[]{bounds.minZ(),bounds.maxZ()})
+                        sum+=PieceFactory.surface(ctx,u,v,map);
+                ground=(int)Math.round(sum/5.0);
+            }
+            floor=y+ground;
+        }
         piece.move(0,floor-bounds.minY()-piece.getGroundLevelDelta(),0);
+        for (var other : occupied) if (other.intersects(piece.getBoundingBox())) return Optional.empty();
         var center=new BlockPos(x,floor+offset.getY(),z);
         return Optional.of(new GenerationStub(center,builder->{
             // 1.21.1 adds even the root to the builder only for positive depth.
@@ -73,6 +93,7 @@ public record ConnectedPlan(Holder<StructureTemplatePool> root, Optional<Resourc
             int high=Math.min(center.getY()+radius,level.getMaxBuildHeight()-padding.top()-1);
             var space=new PieceSpace(new PieceSpace.Box(x-radius,low,z-radius,x+radius,high,z+radius));
             space.exclude(box(piece.getBoundingBox()));
+            for (var other : occupied) space.exclude(box(other));
             builder.addPiece(piece);
             var graph=new Graph(ctx,pools,aliases,builder);
             graph.visit(new Node(piece,space,0));
