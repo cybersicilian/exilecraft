@@ -52,6 +52,13 @@ public final class DhFarTerrain implements IDhApiWorldGenerator {
             public void onLevelLoad(DhApiEventParam<EventParam> event) {
                 IDhApiLevelWrapper w = event.value.levelWrapper;
                 if (w.getWrappedMcObject() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+                    // API_DATA_SOURCES replaces DH's feature pass entirely. A column of guessed
+                    // grass and canopy cannot represent bridges, arches or structures. Let DH
+                    // run the world's actual Wayworks generator through FEATURES instead.
+                    if (!Boolean.getBoolean("exile.farTerrain.approximate")) {
+                        ExileWilderness.LOGGER.info("Wayworks supplies DH through the world feature pipeline");
+                        return;
+                    }
                     DhApi.worldGenOverrides.registerWorldGeneratorOverride(w, new DhFarTerrain(level, w));
                     ExileWilderness.LOGGER.info("Wayworks draws Distant Horizons' far terrain for {}", level.dimension().location());
                 }

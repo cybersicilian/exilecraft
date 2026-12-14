@@ -77,6 +77,7 @@ public final class LockSightClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {
             KNOWN.clear();
+            NEARBY.clear();
             seenIn = null;
             return;
         }
@@ -85,7 +86,7 @@ public final class LockSightClient {
         if (now % 2 == 0 && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
             look(mc.level, hit.getBlockPos(), now);
         } else if (now % 2 == 1) {
-            if (NEARBY.isEmpty() && now % 20 == 1) scan(mc.level, mc.player.blockPosition());
+            if (now % 20 == 1) scan(mc.level, mc.player.blockPosition());
             while (!NEARBY.isEmpty() && !look(mc.level, NEARBY.poll(), now)) { }
         }
         if (now % 100 == 0 || KNOWN.size() > MAX) prune(mc.level, mc.player.position());
@@ -106,6 +107,8 @@ public final class LockSightClient {
     /** Queues the lockable blocks near the player whose lock is unknown or stale, each door once (its key block). */
     private static void scan(Level level, BlockPos centre) {
         long now = level.getGameTime();
+        NEARBY.clear();
+        var candidates = new java.util.ArrayList<BlockPos>();
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int dx = -NEAR; dx <= NEAR; dx++) {
             for (int dz = -NEAR; dz <= NEAR; dz++) {
@@ -116,10 +119,12 @@ public final class LockSightClient {
                     BlockPos k = Locks.key(level, at);
                     if (!k.equals(at)) continue;
                     Entry e = KNOWN.get(k.asLong());
-                    if (e == null || e.told() < 0 || now - e.told() >= REFRESH) NEARBY.add(k.immutable());
+                    if (e == null || e.told() < 0 || now - e.told() >= REFRESH) candidates.add(k.immutable());
                 }
             }
         }
+        candidates.sort(java.util.Comparator.comparingDouble(centre::distSqr));
+        NEARBY.addAll(candidates);
     }
 
     /** Refuses a use on a lock known to keep this player out: with a pick in hand it still swings, to start the pick. */
@@ -154,6 +159,7 @@ public final class LockSightClient {
     private static void sameLevel(Level level) {
         if (seenIn != level) {
             KNOWN.clear();
+            NEARBY.clear();
             seenIn = level;
         }
     }

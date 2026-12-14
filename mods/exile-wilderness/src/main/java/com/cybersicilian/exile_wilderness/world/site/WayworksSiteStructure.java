@@ -94,7 +94,11 @@ public final class WayworksSiteStructure extends Structure {
         }
         long seed = WayworksTowns.seed(ctx.seed(), chunk.x, chunk.z) ^ kinds.hashCode() * 0x9E3779B97F4A7C15L;
         String kind = kinds.get((int) Math.floorMod(seed >>> 17, (long) kinds.size()));
-        Optional<WayworksTowns.Site> made = WayworksTowns.site(kind, variant.orElse("-"), seed, WAIT_MILLIS)
+        boolean inn = kind.equals("tavern");
+        String style = WayworksTowns.tradition(ctx.seed(), cx, cz);
+        Optional<WayworksTowns.Site> made = inn ? Optional.of(new WayworksTowns.Site(
+                ResourceLocation.fromNamespaceAndPath("exile_command", "wayworks_town/steading/" + style), 2))
+                : WayworksTowns.site(kind, variant.orElse("-"), seed, WAIT_MILLIS)
                 .or(() -> fromLibrary(kind, variant, seed));
         if (made.isEmpty()) {
             return Optional.empty();
@@ -116,15 +120,24 @@ public final class WayworksSiteStructure extends Structure {
         Arrays.sort(heights, 0, n);
         int depth = made.get().depth();
         boolean draped = drape.contains(kind);
-        int baseY = heights[low.contains(kind) ? 0 : n / 2] + 1 - depth;
+        // A rigid gate cannot be buried in a bank. Reject cliffs and deep water, and
+        // give the entrance a bias toward the uphill side without raising an entire pad.
+        boolean built = switch (kind) {
+            case "tower", "keep", "camp" -> true;
+            default -> false;
+        };
+        if (built && (heights[0] < gen.getSeaLevel()-1 || heights[n-1]-heights[0] > (kind.equals("camp") ? 2 : 6)))
+            return Optional.empty();
+        if (inn && (heights[0] < gen.getSeaLevel() || heights[n-1]-heights[0] > 10)) return Optional.empty();
+        int baseY = heights[low.contains(kind) ? 0 : built ? n * 3 / 4 : n / 2] + 1 - depth;
         Rotation rotation = Rotation.getRandom(ctx.random());
         ResourceLocation id = made.get().template();
         BlockPos pos = TemplateSitePiece.origin(t.getSize(), new BlockPos(cx, baseY, cz));
         // The templates carry their own air (a tower's rooms, a dungeon's cells), so the plot is not cleared.
         return Optional.of(new GenerationStub(pos, builder -> {
-            var piece = new TemplateSitePiece(templates, id, pos, rotation, false, draped ? Optional.empty() : foundation)
+            var piece = new TemplateSitePiece(templates, id, pos, rotation, inn, draped ? Optional.empty() : kind.equals("camp") ? Optional.of(net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()) : foundation)
                     .withLoot(loot.orElse(null));
-            builder.addPiece(draped ? piece.draped(depth) : piece);
+            builder.addPiece(inn ? piece.followLand(ctx) : draped ? piece.draped(depth) : piece);
         }));
     }
 

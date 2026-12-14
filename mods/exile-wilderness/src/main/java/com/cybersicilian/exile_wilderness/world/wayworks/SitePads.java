@@ -95,6 +95,7 @@ public final class SitePads {
     private static final Pad[] NONE = new Pad[0];
 
     private final List<Graded> sets;
+    private final boolean terraces;
     private final ChunkGeneratorStructureState state;
     private final ConcurrentHashMap<Long, Pad[]> cells = new ConcurrentHashMap<>();
     /** Every pad by its start chunk, so the start and every cell share one level. */
@@ -104,7 +105,8 @@ public final class SitePads {
     private volatile Map<Long, Pad[]> history = Map.of();
     private final Map<String, int[]> historySizes;
 
-    private SitePads(List<Graded> sets, ChunkGeneratorStructureState state, Map<String, int[]> historySizes) {
+    private SitePads(List<Graded> sets, ChunkGeneratorStructureState state, Map<String, int[]> historySizes, boolean terraces) {
+        this.terraces = terraces;
         this.sets = sets;
         this.state = state;
         this.historySizes = historySizes;
@@ -145,7 +147,7 @@ public final class SitePads {
 
     /** The overworld's graded sets, or null when none of the listed sets is present or random-spread. */
     @Nullable
-    static SitePads of(ServerLevel level) {
+    static SitePads of(ServerLevel level, boolean terraces) {
         var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
         List<Graded> sets = new ArrayList<>();
         JsonObject data = read();
@@ -181,7 +183,7 @@ public final class SitePads {
         }
         if (sets.isEmpty() && historySizes.isEmpty()) return null;
         ExileWilderness.LOGGER.info("Wayworks levels the ground for {} structure sets before they generate", sets.size());
-        SitePads pads = new SitePads(sets, level.getChunkSource().getGeneratorState(), historySizes);
+        SitePads pads = new SitePads(sets, level.getChunkSource().getGeneratorState(), historySizes, terraces);
         pads.settle(ExileServices.realmSites());
         synchronized (LIVE) {
             LIVE.add(pads);
@@ -215,6 +217,11 @@ public final class SitePads {
             double o = p.offset(land);
             if (!p.levelled(o)) continue;
             double w = d <= p.flat ? 1 : ease(1 - (d - p.flat) / p.blend);
+            // New towns retain a slope. Soften relief most under the centre, taper through
+            // the outer lots and never drag a submerged column up through the shoreline.
+            if (terraces && p.town != null) {
+                w *= (0.76 - 0.34 * ease(d / p.flat)) * ease((Lift.height(offset) - 62) / 6);
+            }
             if (w > best) {
                 best = w;
                 level = o;

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-13 08:45 MST, by claude-code: #2889: reviewed the uncompiled Nuclear Science wiring against the Voltaic and Nuclear Science jars (javap): VoltaicFe's API calls match, the iodine tablet fires UseItemEvent.Finish, and the foam fluid id is right. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-13 22:24 MST, by codex-mcp-client: Wayworks terraces, feature-based DH, survey caches and site details. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -69,9 +69,11 @@ Detail moved to [docs/handoff/current-state-2026-12-12.md](docs/handoff/current-
 
 Main’s later updates are preserved in [current state, 13 December](docs/handoff/current-state-2026-12-13-merge.md).
 
-**Wayworks owns structure siting (2026-12-13, [#3488](https://github.com/cybersicilian/exilecraft/issues/3488)):** settlements are whole Wayworks towns on pads Wayworks levels before chunks are built (`SitePads`, `graded_sites.json`); the host's Wayworks helper plans each town on the fly (`LiveTowns`, wayworks `flight/town_worker.py`), with a 39-town library as fallback; the history's sites (seats, hamlets, shrines, towers, crypts) are padded; 34 other-mod house, farm, well and camp sets are off (`structure_spread.py` WAYWORKS). Built and installed in fg27-test-all, not booted. Wayworks also builds freestanding sites (`exile_wilderness:wayworks_site`: towers, keeps, camps, dungeons, natural features; wayworks `sites.py`), every closed town room has a bed (wayworks `town_finish.py`), and padlocks show on locked doors within 14 blocks. Left on #3488: a verifying boot, which other-mod dungeons and towers to switch off, capitals on Wayworks city plans, the non-history landmark sets. Framed Blocks in Wayworks buildings: [#3492](https://github.com/cybersicilian/exilecraft/issues/3492).
+**Wayworks on 2026-12-13** — New worlds grade each house. Core, Wilderness and Command built, installed in fg27-test-all and tested on a seed-27 copy. The market north exit rose one block, Pellowcote had two beds for two housed residents, and the dungeon saved four finds. High starts can still use older plans. DH uses native features by default since seed columns omit structures. Visible terrain gaps remain. World prep measured 364.3 s before and 167.0 s after under different loads. Both runs lacked working history. Ian asked to leave Minecraft stopped. Check a saved start with `python3 -B tools/worldgen/check_town.py WORLD X Z`.
 
 ## Triage
+
+- Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
 
 - Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
 - Agents: [#3469](https://github.com/cybersicilian/exilecraft/issues/3469) (L) · build the 14 planned Acts 0-8 forms (Moon fauna pattern); done when the census counts them as met.
@@ -125,6 +127,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
 
 - [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
+- [#3488](https://github.com/cybersicilian/exilecraft/issues/3488) and [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check terraced settlements and the north approach to the seed-27 market.
+- [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) and [#3495](https://github.com/cybersicilian/exilecraft/issues/3495) · Verify DH transitions and repeat JFR timings with features and working history.
+- [#3493](https://github.com/cybersicilian/exilecraft/issues/3493) · Migrate remaining structure types using tools/worldgen/structure_model.py --list.
+- [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) and [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) · Inspect occupied homes, doors, padlocks, furniture and framed materials after reload.
 
 - [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) · Restore reliable capital discovery on seeds 27 and 314.
 - [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check north street at X −840, Z 631 and the silt intrusion around X −841, Z 680 on seed 27.
@@ -240,6 +246,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-13 22:24 MST** · codex-mcp-client · `h-783493` — Wayworks terraces, feature-based DH, survey caches and site details. **Next:** See #3493–3495 and #3451. **Issues:** opened #3493, #3494, #3495.
 - **2026-12-13 18:30 MST** · claude-code · storage 3D — #3490 written unbuilt: wood crates (pack_crate frame, sunken boards, batten; crates now noOcclusion), the Nailed Crate (braces and nails, textures redrawn), graded chests (posts, plinth, stepped lid) and barrels (bellied staves, chime, hoops) get real 3D models, all from mods/exile-core/tools/gen_pack_chests.py; per-wood store/<wood>_{boards,staves} textures. **Next:** compile :exile-core and look in a client (#3490). **Issues:** opened #3490.
 - **2026-12-13 08:45 MST** · claude-code · `h-2ff414` — #2889: reviewed the uncompiled Nuclear Science wiring against the Voltaic and Nuclear Science jars (javap): VoltaicFe's API calls match, the iodine tablet fires UseItemEvent.Finish, and the foam fluid id is right. **Next:** When Ian allows a build: compile :exile-core and run ContaminationGameTest.
 - **2026-12-13 07:30 MST** · me · `h-5620c6` — #3417: corrected Last Page character notes, persisted epigraph and strengthened NBT/idempotence GameTest; unbuilt. **Next:** Issue #3417 remains open: compile Core and Frontier, run LastPageGameTest and verify the Diary spread and chime in game.

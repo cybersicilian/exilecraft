@@ -10,7 +10,8 @@
         },
         "settings": "minecraft:overworld",
         "quick_terrain_reads": true,
-        "graded_sites": true
+        "graded_sites": true,
+        "terraces": true
       }
     },
     "minecraft:the_end": {

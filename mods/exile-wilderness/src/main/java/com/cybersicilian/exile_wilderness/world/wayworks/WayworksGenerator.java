@@ -36,6 +36,7 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
      * searching for dry, level ground. It shapes the terrain, so saved worlds lack the field and keep their land.
      */
     private final boolean gradedSites;
+    private final boolean terraces;
     private volatile SitePads pads;
     private static final MapCodec<WayworksGenerator> CODEC = version(false);
     private static final MapCodec<WayworksGenerator> LIVING = version(true);
@@ -45,8 +46,9 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource),
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoiseBasedChunkGenerator::generatorSettings),
             Codec.BOOL.optionalFieldOf("quick_terrain_reads", false).forGetter(g -> g.quickTerrain),
-            Codec.BOOL.optionalFieldOf("graded_sites", false).forGetter(g -> g.gradedSites)
-    ).apply(i, (source, settings, quick, graded) -> new WayworksGenerator(source, settings, living, quick, graded)));
+            Codec.BOOL.optionalFieldOf("graded_sites", false).forGetter(g -> g.gradedSites),
+            Codec.BOOL.optionalFieldOf("terraces", false).forGetter(g -> g.terraces)
+    ).apply(i, (source, settings, quick, graded, terraces) -> new WayworksGenerator(source, settings, living, quick, graded, terraces)));
     }
 
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> GENERATORS =
@@ -60,16 +62,17 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
         FUNCTIONS.register("wayworks_spans", () -> SpanDensity.DATA);
         FUNCTIONS.register("wayworks_offset", () -> WayworksOffset.DATA);
         GENERATORS.register(bus);
-        com.cybersicilian.exile_core.world.gen.GradedSites.install(WayworksGenerator::graded);
+        com.cybersicilian.exile_core.world.gen.GradedSites.install(WayworksGenerator::graded, g -> g instanceof WayworksGenerator w && w.terraces);
         FUNCTIONS.register(bus);
     }
 
     private WayworksGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, boolean living,
-                              boolean quickTerrain, boolean gradedSites) {
+                              boolean quickTerrain, boolean gradedSites, boolean terraces) {
         super(biomes, settings);
         this.living = living;
         this.quickTerrain = quickTerrain;
         this.gradedSites = gradedSites;
+        this.terraces = terraces;
     }
 
     /** This world's graded sites, or null. */
@@ -106,7 +109,7 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
         long seed = level.getSeed();
         var sea = RingInstaller.sea();
         int shore = sea.on() ? sea.radius() - sea.shore() : Integer.MAX_VALUE;
-        if (gradedSites && pads == null) pads = SitePads.of(level);
+        if (gradedSites && pads == null) pads = SitePads.of(level, terraces);
         WayworksTerrain terrain = new WayworksTerrain(seed, shore, living);
         SitePads graded = gradedSites ? pads : null;
         return inner -> DensityFunctions.flatCache(new WayworksOffset(inner, terrain, graded));

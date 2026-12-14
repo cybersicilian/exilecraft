@@ -37,6 +37,41 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
     public static final int DEEPEST = 48;
 
     private final boolean clear;
+    private int[] terraces;
+    private volatile TownFit fitted;
+
+    /** Save the survey, so a reloaded piece uses exactly the same grades across chunk boundaries. */
+    public ClearedTemplatePiece followLand(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext ctx) {
+        if (GradedSites.terraces(ctx.chunkGenerator()) && template.getSize().getX()%32 == 0 && template.getSize().getZ()%32 == 0) {
+            terraces = TownFit.survey(this,ctx);
+        }
+        return this;
+    }
+
+    private TownFit fit() {
+        TownFit value = fitted;
+        if (value == null) synchronized (this) {
+            if (fitted == null) fitted = new TownFit(this,terraces);
+            value = fitted;
+        }
+        return value;
+    }
+
+    protected BlockPos street(BlockPos fallback) {
+        return terraces == null ? fallback : fit().middle;
+    }
+
+    protected java.util.List<BlockPos> bedPositions() {
+        if (terraces != null) return java.util.List.copyOf(fit().beds);
+        var beds = new java.util.ArrayList<BlockPos>();
+        for (var info : TownFit.blocks(template)) {
+            if (info.state().getBlock() instanceof net.minecraft.world.level.block.BedBlock
+                    && info.state().getValue(net.minecraft.world.level.block.BedBlock.PART)
+                        == net.minecraft.world.level.block.state.properties.BedPart.FOOT)
+                beds.add(TownFit.world(this,info.pos()).above());
+        }
+        return beds;
+    }
     private final Optional<BlockState> foundation;
     /** The loot table its chests and barrels (finds, once laid: docs/loot-finds.md) are given, or null. */
     @org.jetbrains.annotations.Nullable
@@ -73,6 +108,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
     protected ClearedTemplatePiece(StructurePieceType type, StructureTemplateManager templates, CompoundTag tag) {
         super(type, tag, templates, id -> settings(templates, id, Rotation.valueOf(tag.getString("Rot"))));
         this.clear = tag.getBoolean("Clear");
+        if (tag.contains("Terraces")) terraces = tag.getIntArray("Terraces");
         this.foundation = tag.contains("Foundation") ? Optional.of(NbtUtils.readBlockState(
                 BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("Foundation"))) : Optional.empty();
         this.loot = tag.contains("Loot") ? ResourceLocation.tryParse(tag.getString("Loot")) : null;
@@ -87,7 +123,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
     /** Turned about the template's own centre, so every quarter turn covers the same middle. */
     public static StructurePlaceSettings settings(StructureTemplateManager templates, ResourceLocation template, Rotation rotation) {
         Vec3i size = templates.getOrCreate(template).getSize();
-        return new StructurePlaceSettings()
+        return WayworksDetails.settings(template)
                 .setRotation(rotation)
                 .setRotationPivot(new BlockPos(size.getX() / 2, 0, size.getZ() / 2))
                 .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
@@ -98,6 +134,7 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
         super.addAdditionalSaveData(ctx, tag);
         tag.putString("Rot", placeSettings.getRotation().name());
         tag.putBoolean("Clear", clear);
+        if (terraces != null) tag.putIntArray("Terraces",terraces);
         foundation.ifPresent(f -> tag.put("Foundation", NbtUtils.writeBlockState(f)));
         if (loot != null) tag.putString("Loot", loot.toString());
         if (drape >= 0) tag.putInt("Drape", drape);
@@ -106,6 +143,10 @@ public abstract class ClearedTemplatePiece extends TemplateStructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
+        if (terraces != null) {
+            fit().place(this,level,chunkPos,chunkBox,pivot,random);
+            return;
+        }
         BoundingBox box = template.getBoundingBox(placeSettings, templatePosition);
         int x0 = Math.max(box.minX(), chunkBox.minX());
         int x1 = Math.min(box.maxX(), chunkBox.maxX());

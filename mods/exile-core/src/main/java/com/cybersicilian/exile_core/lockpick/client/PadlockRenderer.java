@@ -36,7 +36,7 @@ public final class PadlockRenderer {
     /** How far off a padlock is still drawn. */
     static final double RANGE = 16;
     /** The padlock's size, and how far it stands off the face. */
-    static final float SCALE = 0.32f, LIFT = 0.03f;
+    static final float SCALE = 0.45f, LIFT = 0.03f;
     /** A door's handle height on its lower half. */
     static final double HANDLE = 0.95;
 

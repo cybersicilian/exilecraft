@@ -17,7 +17,14 @@ public final class GradedSites {
 
     private GradedSites() {}
 
-    public static void install(Grader g) {
+    private static volatile java.util.function.Predicate<ChunkGenerator> terraces = g -> false;
+
+    public static boolean terraces(ChunkGenerator generator) {
+        return terraces.test(generator);
+    }
+
+    public static void install(Grader g, java.util.function.Predicate<ChunkGenerator> fit) {
+        terraces = fit;
         grader = g;
     }
 

@@ -1,20 +1,14 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_core.world.gen.ClearedTemplatePiece;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /**
@@ -51,20 +45,11 @@ public final class WayworksTownPiece extends ClearedTemplatePiece {
     /** The middle of the town on its street grade: where the town is founded. */
     BlockPos middle() {
         var box = getBoundingBox();
-        return new BlockPos(box.getCenter().getX(), templatePosition.getY() + 2, box.getCenter().getZ());
+        return street(new BlockPos(box.getCenter().getX(), templatePosition.getY() + 2, box.getCenter().getZ()));
     }
 
     /** The world position over each bed's foot in the template, as placed. */
     List<BlockPos> beds() {
-        List<BlockPos> out = new ArrayList<>();
-        for (var block : BuiltInRegistries.BLOCK) {
-            if (!block.defaultBlockState().is(BlockTags.BEDS)) continue;
-            for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(templatePosition, placeSettings, block)) {
-                if (info.state().hasProperty(BedBlock.PART) && info.state().getValue(BedBlock.PART) == BedPart.FOOT) {
-                    out.add(info.pos().above());
-                }
-            }
-        }
-        return out;
+        return bedPositions();
     }
 }

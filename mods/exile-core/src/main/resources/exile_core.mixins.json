@@ -154,6 +154,7 @@
     "world.BaseHeightCacheMixin",
     "world.ParallelStepsMixin",
     "world.StructureRewriteMixin",
+    "world.TemplateAccess", "world.PaletteAccess",
     "world.TemplateIdMixin",
     "world.StructureVetoMixin",
     "world.StructureVetoCheckMixin",

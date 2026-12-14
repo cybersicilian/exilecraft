@@ -192,7 +192,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
         BlockPos pos = com.cybersicilian.exile_core.world.gen.ClearedTemplatePiece.origin(template.getSize(), centre);
         var rotation = net.minecraft.world.level.block.Rotation.getRandom(ctx.random());
         return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(
-                new WayworksTownPiece(templates, id, pos, rotation, size))));
+                new WayworksTownPiece(templates, id, pos, rotation, size).followLand(ctx))));
     }
 
     /**
