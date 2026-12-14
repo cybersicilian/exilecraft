@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictrees:item/branch",
+  "textures": {
+    "bark": "the_sift:block/ash_willow_log",
+    "rings": "the_sift:block/ash_willow_log_top"
+  }
+}

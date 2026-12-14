@@ -16703,3 +16703,32 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
   own (1, 2, 3, 4, 5 studies), against `docs/bestiary.md` and the test, which give every monster 1, 5, 10, 20, 30.
   The page's own list is removed. To overrule: put `"stages"` back in
   `data/minecraft/exile/bestiary/zombie.json` and change `BestiaryGameTest.studiesAdvanceStagesAndReveals`.
+
+## Dynamic trees everywhere, third pass: the newer worlds (#812; 2026-12-14; agent defaults, Ian may overrule)
+
+Ian, 14 Dec 2026, after the Dissonance's look: "please make sure to use dynamic trees EVERYWHERE in the world".
+`tools/pack-audit/static_trees.py` listed 18 static tree placements, all in content that came in after the 30 Nov
+audit. They are Dynamic Trees now, and the audit reports none left. Written, not compiled, not seen in game.
+
+1. **The Welkin.** Its four static trees (birch, cherry and mangrove trunks under mixed azalea crowns, and the
+   krummholz) are gone from its biomes. The isles grow Dynamic Trees' own birch, azalea, cherry and mangrove; the open
+   heath grows a new small species of the birch family, the Krummholz Birch (wild-only, drops birch seeds). Lost: the
+   mixed crowns and the starmoss that hung under them. To overrule: give the Welkin its own leaves and species in
+   `dt_woods/exile_wilderness.json`.
+2. **The Dissonance's glassed tree is a species.** A leafless tree whose trunk and limbs are sour shardglass
+   (`dt_woods/exile_frontier.json`), on sour turf and soil, one to four a chunk as before. It has no seed, does not
+   rot or burn, and falls like any tree. `GlassedTreeFeature` is no longer placed (removed by a biome modifier, so the
+   biome's own file is untouched); its dark oak stump and the shardglass clusters at the limb ends are lost until a
+   Lens tour says whether the look needs them back as a gen feature. To overrule: delete
+   `remove_static_trees/exile_frontier.json` and the Dissonance's entry in `world_gen/default.json`.
+3. **Fossils and Archaeology Legacy.** Its prehistoric world grew vanilla-wood static trees; a canceller for
+   `fossilslegacy:.*` biomes removes them and the biomes grow Dynamic Trees' oak, birch, spruce, jungle and swamp oak
+   by its own mixes. Its three own woods (calamites, lepidodendron, sigillaria) only grow from saplings; each has a
+   species, so a planted sapling is a dynamic tree (logical completion).
+4. **The Sift.** The ash willow and overgrown willow are species (`dt_woods/the_sift.json`) on the Sift's own ground
+   (six rooty soils); their static features are removed by a biome modifier. Lost: the hanging willow vines.
+5. **Kept static, with why.** The Sift's cave willow (cave floors and ceilings, where no populator reaches, as Alex's
+   Caves' trees). The bee tree (`exile_wilderness:bee_tree`): a standing dead snag holding a wild hive, a leafless
+   log decoration like the Twilight Forest's hollow stumps. Great and elder redwoods (5x5 and 7x7, hollow elders):
+   Ian's split by size (#71); Dynamic Trees tops out below them. Trees built into structure templates are not read by
+   the audit; the pieces that are mostly a tree are already out of their pools (#1735).
