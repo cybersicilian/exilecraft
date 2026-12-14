@@ -106,6 +106,8 @@ public final class ExileWilderness {
         // Wayworks plans towns on the host as the world is explored (#3488)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::beforeStart);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts::bind);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts::unbind);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureAudit::onStarted);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStopping);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onTick);

@@ -10,6 +10,37 @@ The new normal preset selects `exile_wilderness:wayworks_living`. This is a sour
 - The inhabited capitals keep their own residents, floor plans, shop roles, room furnishings, stairs and loot. Ordinary gables, tower roofs, merlons and avenue courses pick up the local or occupational tradition. Existing town upgrades and road builders keep their authority.
 - In the Nether the model opens lower vaults above Y 24 outside radius 128. In the End it adds shelves beyond radius 1,088. Native dimensions, spawn rules, structures, high Nether passages and the central arena remain in the pack's pipeline. The Flight launcher and its Creative mode are separate.
 
+## Structure generation in terrace worlds
+
+Wayworks takes over the filtered structure sets for each dimension when the Overworld uses terraces.
+The registered structure IDs, biome checks, exclusions and vetoes still apply. Keep the sets enabled.
+Turning a set's frequency down to zero suppresses its Wayworks starts too.
+
+| Layout | What Wayworks does | Dependencies |
+| --- | --- | --- |
+| Direct | Places one weighted terminal template | Template pool, assets and processors |
+| Connected | Resolves anchors, attachments, terrain projections, junctions and interior space | Pools, elements, processors and assets |
+| Registered | Selects starts and passes the chosen entry to its builder | Provider code for geometry, special checks, bosses and progression |
+
+Large plans index fixed pool pieces per chunk. Moving pieces still receive a live bounds check.
+All routes preserve the original piece format, placement callbacks and the pack's finds conversion.
+Do not uninstall providers based on these counts. Decorations emitted as features can bypass structure sets.
+
+Use Java 21. Set `mods` to the test instance's mods directory and `world` to a saved world.
+The first three commands work with Minecraft stopped. The last requires a registry captured in a fresh
+world with `-Dexile.wayworks.audit=true`. The registry describes eligibility. Inspect actual starts separately.
+
+```sh
+python3 -B tools/worldgen/structure_model.py "$mods" --list > /tmp/wayworks-model.jsonl
+python3 -B tools/worldgen/wayworks_audit.py /tmp/wayworks-model.jsonl "$mods" --world "$world"
+python3 -B tools/worldgen/tests/replay_wayworks.py /tmp/wayworks-model.jsonl "$world"
+python3 -B tools/worldgen/wayworks_audit.py /tmp/wayworks-model.jsonl "$mods" --registry "$world/wayworks-registry.jsonl"
+```
+
+For a same-seed control in another fresh world use `-Dexile.wayworks.nativeStarts=true` to bypass the
+scheduler, layouts and piece index. `-Dexile.wayworks.nativePools=true` isolates pool expansion.
+Compare piece order, finds, quests, terrain seams and distant views before disabling other generation.
+
 ## Implementation and replay
 
 The saved Overworld generator selects a terrain version. `WayworksTerrain` adjusts the land before Welkin uplift. `SpanDensity` wraps the seeded router after sphere wiring so base columns and generated blocks use the same spans. `Waterside` runs at world generation, after drainage. `MarketQuarter` hands off to the native template piece after surveying the site. `CityRoofs` draws inside the capital's normal chunk clip. Freeze inputs for published generator versions to avoid seams across chunk boundaries.

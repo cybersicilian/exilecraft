@@ -2,7 +2,7 @@ package com.cybersicilian.exile_wilderness.world.wayworks;
 
 import com.cybersicilian.exile_core.world.gen.GradedSites;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
-import com.cybersicilian.exile_wilderness.world.globe.GlobeSpreadPlacement;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -33,6 +33,7 @@ public final class StructureAudit {
             var source=level.getChunkSource();
             String dimension=level.dimension().location().toString();
             boolean terraces=GradedSites.terraces(source.getGenerator());
+            boolean scheduled=StructureStarts.enabled(source.getGenerator(),server.getStructureManager());
             for (var holder : source.getGeneratorState().possibleStructureSets()) {
                 var set=holder.value();
                 var placement=set.placement();
@@ -50,9 +51,14 @@ public final class StructureAudit {
                         row.addProperty("spacing",random.spacing());
                         row.addProperty("separation",random.separation());
                     }
-                    row.addProperty("indexed",terraces && StructureStarts.indexable(placement));
-                    row.addProperty("direct",terraces && structure instanceof DirectPlan.Source plan
-                            && plan.wayworks$direct(server.getStructureManager()));
+                    boolean pools=scheduled && structure.getClass()==JigsawStructure.class
+                            && !Boolean.getBoolean("exile.wayworks.nativePools");
+                    boolean direct=pools && structure instanceof DirectPlan.Source plan
+                            && plan.wayworks$direct(server.getStructureManager());
+                    row.addProperty("scheduled",scheduled);
+                    row.addProperty("indexed",scheduled && StructureStarts.indexable(placement));
+                    row.addProperty("direct",direct);
+                    row.addProperty("layout",direct ? "direct" : pools ? "connected" : "registered");
                     rows.add(row.toString());
                 }
             }

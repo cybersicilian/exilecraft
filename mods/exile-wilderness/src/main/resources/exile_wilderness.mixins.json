@@ -12,6 +12,7 @@
     "DiscBorderMixin",
     "LandmarkLocateMixin",
     "WayworksStartsMixin",
+    "WayworksPiecesMixin",
     "PoolAccess",
     "SingleTemplateAccess",
     "WayworksPoolMixin",

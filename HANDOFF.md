@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-13 23:50 MST, by codex-mcp-client: Wayworks direct layouts and saved fallback decisions installed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-14 05:25 MST, by codex-mcp-client: Wayworks schedules 411 more starts. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -69,7 +69,7 @@ Detail moved to [docs/handoff/current-state-2026-12-12.md](docs/handoff/current-
 
 Main’s later updates are preserved in [current state, 13 December](docs/handoff/current-state-2026-12-13-merge.md).
 
-**Wayworks on 2026-12-13** — Wilderness and End pool installed in fg27-test-all. Keep Minecraft stopped per Ian. Offline only. 321 direct candidates across dimensions, 152 matching earlier starts. Keep providers for assets and progression. For #3493 run tools/worldgen/wayworks_audit.py with --world and --registry after a fresh -Dexile.wayworks.audit=true run. Verify DH, history and town views.
+**Wayworks on 2026-12-14** — fg27-test-all installed offline. Keep Minecraft stopped per Ian. 321 direct, 179 connected, 232 require custom builders. Keep providers. #3493 fresh registry, progression and visual checks per docs/wayworks.md.
 
 ## Triage
 
@@ -246,6 +246,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-14 05:25 MST** · codex-mcp-client · `h-da8d58` — Wayworks schedules 411 more starts. **Next:** #3493 live checks per docs/wayworks.md.
 - **2026-12-13 23:50 MST** · codex-mcp-client · `h-f15980` — Wayworks direct layouts and saved fallback decisions installed. **Next:** #3493 live registry and fresh-world verification.
 - **2026-12-13 22:58 MST** · codex-mcp-client · `h-78fa4e` — Graded street exits, indexed starts, checked DH coverage and fitted interiors. **Next:** Recheck seed 27, history and DH in game.
 - **2026-12-13 22:24 MST** · codex-mcp-client · `h-783493` — Wayworks terraces, feature-based DH, survey caches and site details. **Next:** See #3493–3495 and #3451. **Issues:** opened #3493, #3494, #3495.

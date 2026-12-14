@@ -125,6 +125,14 @@ def classify(spec,pools,templates):
     return 'direct candidate' if seen else 'empty pool'
 
 
+def layout_for(kind,reason):
+    # "registered" still needs the provider's generation code. Every route
+    # uses the original registry identity for references and locate.
+    if kind!='minecraft:jigsaw':
+        return 'registered'
+    return 'direct' if reason=='direct candidate' else 'connected'
+
+
 def audit(records,mods):
     wanted = {resource(o['definition']['start_pool']) for o in records
               if o['type']=='minecraft:jigsaw' and isinstance(o['definition'].get('start_pool'),str)
@@ -132,7 +140,10 @@ def audit(records,mods):
     pools,templates=assets(mods,wanted)
     for item in records:
         route = classify(item['definition'],pools,templates) if item['provider']=='external' else item['provider']
-        yield dict(id=item['id'],type=item['type'],provider=item['provider'],route=route,sets=item['sets'])
+        external=item['provider']=='external'
+        layout=layout_for(item['type'],route) if external else None
+        yield dict(id=item['id'],type=item['type'],provider=item['provider'],route=route,sets=item['sets'],
+                   layout=layout,requires_builder=layout=='registered' if external else None)
 
 
 def reconcile(records,live):
@@ -160,20 +171,22 @@ def reconcile(records,live):
         for field,expected_value in fields.items():
             if row.get(field)!=expected_value:
                 issues.append([field,*actual,expected_value,row.get(field)])
-        if row['terraces'] and (record['route']=='direct candidate')!=row['direct']:
+        if 'scheduled' in row:
+            if record.get('layout') and not row['scheduled']:
+                issues.append(['unscheduled',*actual])
+            elif record.get('layout') and row.get('layout')!=record['layout']:
+                issues.append(['layout',*actual,record['layout'],row.get('layout')])
+        elif row['terraces'] and (record['route']=='direct candidate')!=row['direct']:
             issues.append(['route',*actual,record['route'],row['direct']])
     absent=sorted(set(expected)-{key[1:] for key in seen})
     return dict(memberships=len(seen),differences=issues,unobserved=absent,features=features)
 
 
-def compare_save(records,world):
-    """Overworld only. Piece counts are a falsification check, not visual evidence."""
+def saved_starts(world):
+    """Yield valid Overworld starts without loading their block palettes."""
     from check_town import read_chunks
     if not (world/'region').is_dir():
         raise ValueError('Expected a saved world with an Overworld region directory')
-    routes = {row['id']:row['route'] for row in records}
-    seen=Counter()
-    issues=[]
     for path in sorted((world/'region').glob('r.*.*.mca')):
         _,rx,rz=path.stem.split('.')
         with path.open('rb') as f:
@@ -185,15 +198,30 @@ def compare_save(records,world):
                 pieces=start.get('Children',[])
                 if start.get('id')=='INVALID' or not pieces:
                     continue
-                seen[key]+=1
-                route=routes.get(key)
-                if route in (None,'conditional (inactive)','disabled','unresolved','no data set'):
-                    issues.append(['unexpected start',key,x,z])
-                elif route=='direct candidate' and (len(pieces)!=1 or pieces[0].get('id')!='minecraft:jigsaw'):
-                    issues.append(['unexpected layout',key,x,z,len(pieces)])
+                yield key,x,z,pieces
+
+
+def compare_save(records,world):
+    """Piece counts are a falsification check. They cannot establish visual parity."""
+    routes={row['id']:row['route'] for row in records}
+    plans={row['id']:row.get('layout') for row in records}
+    seen=Counter()
+    issues=[]
+    for key,x,z,pieces in saved_starts(world):
+        seen[key]+=1
+        route=routes.get(key)
+        if route in (None,'conditional (inactive)','disabled','unresolved','no data set'):
+            issues.append(['unexpected start',key,x,z])
+        elif ((route=='direct candidate' and len(pieces)!=1)
+              or (plans.get(key) in ('direct','connected') and any(p.get('id')!='minecraft:jigsaw' for p in pieces))):
+            issues.append(['unexpected layout',key,x,z,len(pieces)])
+    layouts=Counter()
+    for key,n in seen.items():
+        if plans.get(key):
+            layouts[plans[key]]+=n
     direct={key:n for key,n in seen.items() if routes.get(key)=='direct candidate'}
     return dict(overworld_starts=sum(seen.values()),ids=len(seen),direct_starts=sum(direct.values()),
-                direct_ids=len(direct),differences=issues,observed=seen)
+                direct_ids=len(direct),external_layouts=layouts,differences=issues,observed=seen)
 
 
 
@@ -214,6 +242,9 @@ def main():
             print(json.dumps(row,sort_keys=True))
     else:
         print(json.dumps(Counter(r['route'] for r in report),sort_keys=True))
+        print(json.dumps(dict(external_layouts=Counter(r['layout'] for r in report if r['layout']),
+                              registered_types=Counter(r['type'] for r in report if r['requires_builder'])),
+                         sort_keys=True))
     failed=False
     if args.world:
         saved=compare_save(report,args.world)
@@ -223,6 +254,8 @@ def main():
         live=list(map(json.loads,args.registry.read_text().splitlines()))
         if not live:
             parser.error('Registry is empty')
+        if not any('scheduled' in row for row in live):
+            parser.error('Registry predates the Wayworks scheduler. Capture a new registry.')
         result=reconcile(report,live)
         print(json.dumps(result,sort_keys=True))
         failed |= bool(result['differences'] or result['unobserved'])

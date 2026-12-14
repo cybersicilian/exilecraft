@@ -57,7 +57,12 @@ def models(mods):
             provider = 'Exile builder'
         else:
             provider = 'external'
-        yield dict(id=key, type=kind, provider=provider, sets=groups, definition=spec)
+        # Ownership of the source definition is independent of who schedules
+        # the set in terrace worlds. Other presets retain their own traversal.
+        scheduled=provider in ('external','Wayworks','Exile builder')
+        layout=('pool' if kind=='minecraft:jigsaw' else 'registered') if scheduled else None
+        yield dict(id=key,type=kind,provider=provider,sets=groups,definition=spec,
+                   wayworks_scheduled=scheduled,layout_family=layout)
 
 
 if __name__ == '__main__':
@@ -74,6 +79,8 @@ if __name__ == '__main__':
             print(json.dumps(record, sort_keys=True))
     else:
         print(len(records), 'structure IDs')
+        print('Wayworks schedule by layout family',dict(Counter(
+            r['layout_family'] for r in records if r['wayworks_scheduled'])))
         for owner, count in Counter(r['provider'] for r in records).most_common():
             kinds = {r['type'] for r in records if r['provider'] == owner}
             print(f'{owner}: {count} structures across {len(kinds)} types')
