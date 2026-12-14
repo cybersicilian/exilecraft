@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.wilds;
 
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
@@ -15,7 +16,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -536,6 +536,8 @@ public final class WildFaunaGameTest {
     /** A flat stone ground 14 blocks round the test's centre, its chunks held; beasts and mock players on it. */
     private record Ground(GameTestHelper helper, ServerLevel level, BlockPos centre, AABB around) {
         static final int RADIUS = 14;
+        /** How far over the floor the air is opened: past the highest a kite hangs or a skink clings. */
+        static final int CLEAR = 14;
 
         static Ground lay(GameTestHelper helper) {
             ServerLevel level = helper.getLevel();
@@ -543,6 +545,13 @@ public final class WildFaunaGameTest {
             ChunkHold hold = ChunkHold.around(level, new ChunkPos(centre), 1);
             for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, -1, -RADIUS), centre.offset(RADIUS, -1, RADIUS))) {
                 level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            // The runner walls a template in barriers one block out and roofs it: on this 1-block template the roof is
+            // the 3 x 3 at the centre's own height, so a beast put on the centre stood inside a barrier and smothered
+            // (a blow every ten ticks: the Mender stopped mending, the Gloom Skink swallowed its tongue) and a hive
+            // cell there was sealed. Earlier tests' blocks are never cleared either. So the air over the floor is opened.
+            for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, 0, -RADIUS), centre.offset(RADIUS, CLEAR, RADIUS))) {
+                if (!level.getBlockState(pos).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
             Vec3 at = Vec3.atBottomCenterOf(centre);
             AABB around = new AABB(at, at).inflate(32.0);
@@ -576,13 +585,16 @@ public final class WildFaunaGameTest {
             return at;
         }
 
-        /** A survival mock player {@code off} the centre, taken out of the world when the test ends. */
+        /**
+         * A survival player {@code off} the centre, logged out when the test ends: one of {@link MockPlayers}', a made
+         * character who is not in creative. Vanilla's mock player reads as creative whatever its game mode, so every
+         * verb that passes creative players over missed it, and as a body still in the creation pod it took no harm.
+         */
         ServerPlayer player(Vec3 off) {
-            ServerPlayer player = helper.makeMockServerPlayerInLevel();
-            player.setGameMode(GameType.SURVIVAL);
+            ServerPlayer player = MockPlayers.join(helper, "prey");
             Vec3 at = Vec3.atBottomCenterOf(centre).add(off);
             player.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
-            TestEnd.then(helper, () -> level.getServer().getPlayerList().remove(player));
+            TestEnd.then(helper, () -> MockPlayers.leave(player));
             return player;
         }
     }
