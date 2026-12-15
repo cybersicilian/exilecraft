@@ -74,7 +74,7 @@ public final class LandSurface {
      * flat-cached functions taken at y = 0 as chunk fill takes them ({@link ColumnReads}): a fraction of the noise, and
      * the terrain's own value where the plain read takes a flat-cached function at the height it happens to try.
      */
-    LandSurface forThread() {
+    public LandSurface forThread() {
         UnaryOperator<DensityFunction> cached = ColumnReads.shared();
         return new LandSurface(generator, random, heights, initial == null ? null : cached.apply(initial),
                 terrain == null ? null : cached.apply(terrain), cached.apply(humidity));
