@@ -181,6 +181,9 @@ public final class HandVerbPerks {
             ok(e);
         } else if (held.is(CORDAGE) && ExileSkills.has(p, TIE_IT_OFF) && tieOff(p, held)) {
             ok(e);
+        } else if (p.isSecondaryUseActive() && held.is(Items.STRING) && weight(p.getOffhandItem())
+                && ExileSkills.has(p, FieldcraftPerks.SOUNDING_LINE) && FieldcraftPerks.sound(p, "fishing")) {
+            ok(e);   // Fishing's Sounding Line: the weighted line dropped into water reads its depth
         } else if (p.isSecondaryUseActive() && held.is(Items.STRING) && ExileSkills.has(p, PLUMB_BOB)) {
             plumb(p, level);
             ok(e);
@@ -219,8 +222,7 @@ public final class HandVerbPerks {
 
     /** Plumb Bob: with a weight in the off hand, a line straight down to the first solid block, which is marked. */
     private static void plumb(ServerPlayer p, ServerLevel level) {
-        ItemStack weight = p.getOffhandItem();
-        if (!weight.is(NUGGETS) && !weight.is(PEBBLES)) {
+        if (!weight(p.getOffhandItem())) {
             Cue.want(p, Cue.hands(p), new ItemStack(Items.IRON_NUGGET), new ItemStack(Items.COBBLESTONE));
             return;
         }
@@ -289,6 +291,9 @@ public final class HandVerbPerks {
         }
         if (done) ok(e);
     }
+
+    /** A weight for a plumb bob or a sounding line: a nugget or a pebble. */
+    static boolean weight(ItemStack s) { return s.is(NUGGETS) || s.is(PEBBLES); }
 
     static boolean isWaterBottle(ItemStack s) {
         return s.is(Items.POTION) && s.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS,

@@ -114,7 +114,7 @@ public final class WeatherAndSensePerks {
     }
 
     /** The level's weather clocks, when it keeps them (every server level does). */
-    private static ServerLevelData weather(ServerLevel level) {
+    static ServerLevelData weather(ServerLevel level) {
         return level.getLevelData() instanceof ServerLevelData d ? d : null;
     }
 
@@ -255,7 +255,7 @@ public final class WeatherAndSensePerks {
         if (++s.watching < SMOKE_WATCH || p.getPersistentData().getLong(SMOKE_READ_DAY) == day + 1) return;
         s.watching = 0;
         p.getPersistentData().putLong(SMOKE_READ_DAY, day + 1);
-        ItemStack sign = new ItemStack(tomorrow(level, fire));
+        ItemStack sign = new ItemStack(forecast(level, fire, DAY));
         boolean foul = !sign.is(Items.SUNFLOWER);
         for (int i = 0; i < 6; i++) {
             level.sendParticles(p, ParticleTypes.CAMPFIRE_COSY_SMOKE, false, fire.getX() + 0.5, fire.getY() + 1.2 + i * 0.3,
@@ -265,12 +265,16 @@ public final class WeatherAndSensePerks {
         ExileXp.awardFirst(p, Skill.named("firemaking"), 3.0, "read_the_smoke");
     }
 
-    /** Tomorrow's weather by the level's clocks: a storm, rain (snow where it is cold) or a fair day. */
-    static net.minecraft.world.item.Item tomorrow(ServerLevel level, BlockPos at) {
+    /**
+     * The weather {@code ahead} ticks from now by the level's clocks, as the thing that shows it: a lightning rod for a
+     * storm, a snowball or a water bucket for snow or rain, a sunflower for a fair spell. Shared by Read the Smoke and
+     * Naturalist's Weather Sign.
+     */
+    public static net.minecraft.world.item.Item forecast(ServerLevel level, BlockPos at, long ahead) {
         ServerLevelData d = weather(level);
         if (d == null) return Items.SUNFLOWER;
-        boolean rain = d.isRaining() ? d.getRainTime() > DAY : d.getClearWeatherTime() <= 0 && d.getRainTime() < DAY;
-        boolean storm = rain && (d.isThundering() ? d.getThunderTime() > DAY : d.getThunderTime() < DAY);
+        boolean rain = d.isRaining() ? d.getRainTime() > ahead : d.getClearWeatherTime() <= 0 && d.getRainTime() < ahead;
+        boolean storm = rain && (d.isThundering() ? d.getThunderTime() > ahead : d.getThunderTime() < ahead);
         if (storm) return Items.LIGHTNING_ROD;
         if (!rain) return Items.SUNFLOWER;
         Biome biome = level.getBiome(at).value();

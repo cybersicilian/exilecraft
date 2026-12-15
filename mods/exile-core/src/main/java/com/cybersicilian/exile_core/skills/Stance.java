@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -19,7 +20,8 @@ public final class Stance {
     /** One player's last edges; -1 when never seen. */
     private static final class Edges {
         boolean crouching, sprinting;
-        long crouchedAt = -1, stoodAt = -1, sprintedAt = -1;
+        long crouchedAt = -1, stoodAt = -1, sprintedAt = -1, lastCrouchTicks;
+        Vec3 crouchedFrom = Vec3.ZERO, stoodAtPos = Vec3.ZERO;
     }
 
     private static final Map<UUID, Edges> EDGES = new ConcurrentHashMap<>();
@@ -49,6 +51,29 @@ public final class Stance {
         return e == null || !e.crouching || e.crouchedAt < 0 ? 0 : p.level().getGameTime() - e.crouchedAt;
     }
 
+    /** The game tick {@code p}'s current or last crouch began, or -1. */
+    public static long crouchStartedAt(Player p) {
+        Edges e = EDGES.get(p.getUUID());
+        return e == null ? -1 : e.crouchedAt;
+    }
+
+    /** Whether {@code p} stood up out of a crouch this tick. */
+    public static boolean stoodNow(Player p) {
+        Edges e = EDGES.get(p.getUUID());
+        return e != null && e.stoodAt == p.level().getGameTime();
+    }
+
+    /** How far {@code p} moved over the ground during the crouch just ended (Pace Count), and for how many ticks. */
+    public static double lastCrouchDistance(Player p) {
+        Edges e = EDGES.get(p.getUUID());
+        return e == null ? 0 : Math.hypot(e.stoodAtPos.x - e.crouchedFrom.x, e.stoodAtPos.z - e.crouchedFrom.z);
+    }
+
+    public static long lastCrouchTicks(Player p) {
+        Edges e = EDGES.get(p.getUUID());
+        return e == null ? 0 : e.lastCrouchTicks;
+    }
+
     /** Whether {@code p} broke into a sprint this tick (the tick the edge was seen). */
     public static boolean sprintStartedNow(Player p) {
         Edges e = EDGES.get(p.getUUID());
@@ -60,8 +85,15 @@ public final class Stance {
         Edges e = EDGES.computeIfAbsent(p.getUUID(), k -> new Edges());
         long now = p.level().getGameTime();
         boolean crouching = p.isShiftKeyDown(), sprinting = p.isSprinting();
-        if (crouching && !e.crouching) e.crouchedAt = now;
-        if (!crouching && e.crouching) e.stoodAt = now;
+        if (crouching && !e.crouching) {
+            e.crouchedAt = now;
+            e.crouchedFrom = p.position();
+        }
+        if (!crouching && e.crouching) {
+            e.stoodAt = now;
+            e.stoodAtPos = p.position();
+            e.lastCrouchTicks = now - e.crouchedAt;
+        }
         if (sprinting && !e.sprinting) e.sprintedAt = now;
         e.crouching = crouching;
         e.sprinting = sprinting;

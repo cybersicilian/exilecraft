@@ -59,8 +59,8 @@
           "name": "Feed Bucket",
           "text": "rattle a bucket of feed and your animals come to you from across the field",
           "level": 5,
-          "needs": "a bucket and grain",
-          "how": "Use a bucket of feed in the open."
+          "needs": "an empty bucket and the feed",
+          "how": "Hold the feed in your other hand and use the empty bucket in the air."
         },
         {
           "id": "knee_halter",
@@ -68,7 +68,7 @@
           "text": "tie an animal's foreleg to its halter with cord and it grazes where it stands and does not wander",
           "level": 10,
           "needs": "cord",
-          "how": "Use cord on an animal; use it again with an empty hand to untie."
+          "how": "Use cord on an animal; crouch and use an empty hand on it to untie."
         },
         {
           "id": "gentle_touch",

@@ -5,27 +5,27 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**1232 of 1617 perks live (76%), 385 waiting.**
+**1253 of 1617 perks live (77%), 364 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
-| fight | archery | 15 | 21 | 21 |
 | fight | gunnery | 15 | 21 | 21 |
 | fight | performance | 15 | 21 | 21 |
-| fight | siegecraft | 15 | 21 | 21 |
 | fight | summoning | 15 | 21 | 21 |
-| fight | throwing | 15 | 21 | 21 |
-| fight | warding | 15 | 21 | 21 |
+| fight | archery | 16 | 21 | 21 |
+| fight | siegecraft | 16 | 21 | 21 |
+| fight | warding | 16 | 21 | 21 |
+| fight | throwing | 17 | 21 | 21 |
 | fight | channeling | 21 | 21 | 21 |
 | fight | sentinel | 21 | 21 | 21 |
 | fight | warrior | 21 | 21 | 21 |
 | make | chemistry | 13 | 21 | 21 |
 | make | alchemy | 15 | 21 | 21 |
 | make | cooking | 15 | 21 | 21 |
-| make | enchanting | 15 | 21 | 21 |
 | make | gemcutting | 15 | 21 | 21 |
 | make | gunsmithing | 15 | 21 | 21 |
-| make | tailoring | 15 | 21 | 21 |
+| make | enchanting | 16 | 21 | 21 |
+| make | tailoring | 17 | 21 | 21 |
 | make | arcana | 21 | 21 | 21 |
 | make | construction | 21 | 21 | 21 |
 | make | engineering | 21 | 21 | 21 |
@@ -150,24 +150,24 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | emberskin | 7 | 7 | 7 |
 | odd | precision | 7 | 7 | 7 |
 | odd | storm_chasing | 7 | 7 | 7 |
-| settle | fishing | 14 | 21 | 21 |
-| settle | agility | 15 | 21 | 21 |
-| settle | exploration | 15 | 21 | 21 |
-| settle | farming | 15 | 21 | 21 |
+| settle | fishing | 15 | 21 | 21 |
 | settle | foraging | 15 | 21 | 21 |
 | settle | hunting | 15 | 21 | 21 |
-| settle | husbandry | 15 | 21 | 21 |
 | settle | trade | 15 | 21 | 21 |
+| settle | agility | 16 | 21 | 21 |
+| settle | farming | 16 | 21 | 21 |
+| settle | exploration | 17 | 21 | 21 |
+| settle | husbandry | 18 | 21 | 21 |
 | settle | logging | 21 | 21 | 21 |
 | settle | mining | 21 | 21 | 21 |
-| super | architect | 3 | 7 | 7 |
 | super | collector | 3 | 7 | 7 |
 | super | criminal | 3 | 7 | 7 |
-| super | naturalist | 3 | 7 | 7 |
 | super | scholar | 3 | 7 | 7 |
 | super | socialite | 3 | 7 | 7 |
-| super | survivor | 3 | 7 | 7 |
 | super | wayfarer | 3 | 7 | 7 |
+| super | naturalist | 4 | 7 | 7 |
+| super | survivor | 4 | 7 | 7 |
+| super | architect | 6 | 7 | 7 |
 | super | artisan | 7 | 7 | 7 |
 | super | combat | 7 | 7 | 7 |
 | super | industrialist | 7 | 7 | 7 |

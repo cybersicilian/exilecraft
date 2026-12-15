@@ -194,8 +194,8 @@
           "name": "Sounding Line",
           "text": "drop a weighted line over the side to read how deep the water is under you",
           "level": 5,
-          "needs": "a line with a weight",
-          "how": "Use a weighted line from a boat or a bank."
+          "needs": "string, and a nugget or pebble for the weight",
+          "how": "Crouch and use the string toward the water, with the weight in your other hand."
         },
         {
           "id": "chum",

@@ -5145,12 +5145,12 @@
   "how": "Works by itself: look over ground where deer or elk stood through winter."
  },
  "husbandry.feed_bucket": {
-  "needs": "a bucket and grain",
-  "how": "Use a bucket of feed in the open."
+  "needs": "an empty bucket and the feed",
+  "how": "Hold the feed in your other hand and use the empty bucket in the air."
  },
  "husbandry.knee_halter": {
   "needs": "cord",
-  "how": "Use cord on an animal; use it again with an empty hand to untie."
+  "how": "Use cord on an animal; crouch and use an empty hand on it to untie."
  },
  "husbandry.bee_line": {
   "needs": "",
@@ -5389,8 +5389,8 @@
   "how": "Use string on a torn net."
  },
  "fishing.sounding_line": {
-  "needs": "a line with a weight",
-  "how": "Use a weighted line from a boat or a bank."
+  "needs": "string, and a nugget or pebble for the weight",
+  "how": "Crouch and use the string toward the water, with the weight in your other hand."
  },
  "fishing.chum": {
   "needs": "fish scraps",

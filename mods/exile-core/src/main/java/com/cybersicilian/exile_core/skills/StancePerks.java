@@ -17,9 +17,6 @@ import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.level.block.DoorBlock;
@@ -70,7 +67,7 @@ public final class StancePerks {
     static final float FLARE_PITCH = -15f;
     /** Off the Blocks: how soon after standing the sprint must start, and how long the burst lasts. */
     static final int BLOCKS_GAP = 6, BLOCKS_BURST = 30;
-    static final ResourceLocation GROUND_TIED = ResourceLocation.fromNamespaceAndPath("exile_core", "ground_tied");
+    static final ResourceLocation GROUND_TIED = Tether.id("ground_tied");
 
     private StancePerks() {}
 
@@ -129,19 +126,15 @@ public final class StancePerks {
         }
     }
 
-    /** Ground Tie: a crouched dismount pins the mount's pace to nothing; the next rider frees it. */
+    /** Ground Tie: a crouched dismount pins the mount where it stands ({@link Tether}); the next rider frees it. */
     private static void onMount(EntityMountEvent e) {
         if (!(e.getEntityBeingMounted() instanceof AbstractHorse horse) || horse.level().isClientSide()) return;
-        AttributeInstance speed = horse.getAttribute(Attributes.MOVEMENT_SPEED);
-        if (speed == null) return;
         if (e.isMounting()) {
-            speed.removeModifier(GROUND_TIED);
+            Tether.free(horse, GROUND_TIED);
             return;
         }
         if (e.getEntityMounting() instanceof ServerPlayer p && NicheActs.real(p) && p.isShiftKeyDown()
-                && ExileSkills.has(p, GROUND_TIE) && !speed.hasModifier(GROUND_TIED)) {
-            speed.addPermanentModifier(new AttributeModifier(GROUND_TIED, -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-            horse.getNavigation().stop();
+                && ExileSkills.has(p, GROUND_TIE) && Tether.pin(horse, GROUND_TIED)) {
             ExileXp.awardFirst(p, Skill.named("riding"), 4.0, "ground_tie");
         }
     }
