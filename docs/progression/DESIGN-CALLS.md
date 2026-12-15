@@ -4823,7 +4823,8 @@ and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK
    gear, gated by its metal's act.
 7. **Kill money by worth, rising with danger** (#1500: no coin belongs to an act), only for player kills, as the bosses
    pay: `exile_commons:coins` worth 300-600 copper (Skrythe), 400-800 (Ignathos), 600-1,000 (Rakoth), 1,500-3,000
-   (Leivekilth) and 5,000-10,000 (Rhyza). Starting numbers (don't block on balance).
+   (Leivekilth) and 5,000-10,000 (Rhyza). Starting numbers (don't block on balance). Overruled by Ian, 2026-12-14
+   (#3487, § "Every mob drops beads"): the same amounts are now fixed counts of topaz beads, not a worth.
 8. **Each monster spawns once per anchor; bounties are the only repeat (Ian, 2026-12-01: "Bounties only").** An anchor spawns its monster when its chunk generates, and the
    monster is persistent. Nothing respawns it. There is at most one anchor per 60x60-chunk cell, where the biome and
    ring fit, so there are several of each species across the world. Anchors never respawn. Repeat hunts come only from bounties:
@@ -16379,7 +16380,8 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   to 8 diamond beads; 900 to 1,800 is 9 to 18 topaz; the Thrummother's repeat 60 stays 60 garnets), so nothing was
   retuned. `coin_worth.py` reads the boss rows of `bosses.csv` (our mods' mobs, plus the Echoes) and its `--check`
   fails on any of them paying by worth. Not changed, for Ian or the loot lane: other mods' boss tables in the
-  datapack (generated; they pay by worth), mob drops and chests.
+  datapack (generated; they pay by worth), mob drops and chests. (Settled 2026-12-14, § "Every mob drops beads":
+  other mods' bosses name beads too, mobs are paid by one hook, chests keep paying by worth.)
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 
@@ -16954,3 +16956,61 @@ Ian answered the three calls the Starborn rerun raised (dashboard rows "From the
    clip, a Starborn skin and glowmask, its sounds. The Starborn plating's colours are a recolour palette until then.
 6. **Left for play (#3450):** whether the level gap makes the Act 3 health pool a fair Act 8 fight (#3509 item 5),
    and how the plating's draw feels in a crowd.
+
+## Every mob drops beads; no mob table pays by worth (#3487; Ian's call of 2026-12-14)
+
+- **Ian's answer: "every mob should have a bead reward like terraria's coin rewards".** Asked as "(a) keep by-worth
+  for ordinary loot, fixed beads for bosses only; (b) make all loot fixed bead items". This overrules the agent
+  default (a) for mobs: paying a mob's money through `exile_commons:coins` in its loot table is out.
+- **Built as one hook and one table, not a number in each loot table.** Exile Commons' `CoinDrops` (it was already
+  there, paying one garnet per two points of max health) now pays every hostile mob a player kills, the pack's and
+  every other mod's alike, from `data/exile_commons/exile/bead_drops/drops.json` (`BeadDropTable`; the arithmetic is
+  `BeadDrops` in libs/exile-rules, with tests). As in Terraria, a mob has a worth, a tougher one a higher worth, and
+  the kill drops it give or take a spread, as the fewest beads.
+- **Agent defaults, the numbers (don't block on balance):**
+  - A common mob's worth by act, read off the mob's Exile level (`exile_core:mob_level`; the act row stands at the
+    middle of its level band and a level between takes the geometric step, as the role budgets do): 12, 20, 35, 60,
+    100, 170, 300, 500, 850, 1,500, 2,500 garnets for Acts 0 to 10. A creature no band names counts as level 1.
+  - Role (Core's mob budgets): swarm 0.5, common 1, skirmisher 1.5, bruiser 5. These are the shares Frontier's own
+    fauna tables already paid at Act 0 (8-16, 12-24 and 40-80 garnets).
+  - A hostile mob with no role is sized by its own native health over 20, between 0.5 and 10, so nothing hostile
+    pays nothing.
+  - An elite (an Apotheosis elite or invader, or a variant) pays 5 times over.
+  - A kill strays a third either side of the worth and always pays at least one garnet.
+  - So an Act 0 zombie drops 8 to 16 garnets, an Act 5 bruiser 6 to 11 topaz, an Act 10 bruiser about a sapphire
+    bead and a quarter. The amount still names no bead: the beads fall out of it (#1500 stands).
+- **Hostile** is what the game calls an `Enemy`; `#exile_commons:pays_beads` (empty) adds a dangerous creature some
+  mod wrote as an animal. Peaceful animals pay nothing.
+- **Farms mint no money** (the design bible's rule, kept; rule 5): only a player's own kill pays. A fall, lava, a
+  golem, a pet, a turret or a machine's fake player (a Create deployer) pays nothing. Agent default: the fake
+  player is refused by name, which the old hook did not do.
+- **Bosses and the hunt's monsters are not paid by the hook**: their own tables name fixed beads (Ian,
+  2026-12-13). Who that is, is one entity tag, `#exile_commons:pays_own_beads` (with `#c:bosses`): every `boss` mob
+  row of `bosses.csv`, any mod's, plus the creatures listed below.
+- **Other mods' boss tables name beads too** (the first line of #3487): 33 datapack tables and Exile Legends'
+  Winter Giant that paid by worth now pay the same amount as a count of the largest bead that divides it (Iron's
+  Dead King and Fire Boss 8 to 14 sapphire beads, in `generators/magic/boss_pools.json` as well; Mowzie's
+  Frostmaw, Sculptor and Umvuthi 8 to 14 sapphire, the Ferrous Wroughtnaut 6 to 10 topaz; Legendary Monsters'
+  seventeen, from the Obliterator's 12 to 20 diamond beads down to the Cloud Golem's 10 to 16 topaz; Alex's Caves'
+  Forsaken, Hullbreaker, Gum Worm and Luxtructosaurus; Aquamirae's Captain Cornelia; Ars Nouveau's Wilden Chimera;
+  Goety's Redstone Monstrosity; the Undergarden's Forgotten Guardian; Terramity's Gob and Trial Guardian). Nothing
+  was retuned.
+- **The hunt's five monsters** (Monster Expansion; #1500's "kill money by worth", overruled): 3-6, 4-8, 6-10, 15-30
+  and 50-100 topaz beads for the Skrythe, Ignathos, Rakoth, Leivekilth and Rhyza, the amounts they paid.
+- **Ordinary mobs' tables lost their money**, since the hook pays them: 63 tables (Frontier's 24 fauna, the
+  illagers of vanilla, Goety, Friends and Foes, Immersive Engineering and Iron's Artifice whose emeralds had become
+  coins, Aquamirae's maze crew, the cave creeper, two endermen, Mowzie's six Umvuthana, the Magnetron, the Warped
+  Fungussus, the Kobold Warrior). Where the money shared a weighted pool an empty entry of its weight stands in,
+  so the other drops keep their odds. Agent default: their old amounts are gone, not carried over as exceptions;
+  the table has no per-mob override, and a mob that should pay more gets a role or a place in the tag.
+- **Chests, pots, digs, gifts, the Questing Ram's reward and the pickpocket table keep paying by worth.** Ian's
+  answer was about mobs; a find is not a mob, and the 2026-12-01 rule (the amount, not the bead) still fits a
+  hoard. About 1,000 find tables are unchanged.
+- **The checker**: `tools/progression/coin_worth.py` now knows three kinds of table. In a find a bead or an emerald
+  becomes a worth; in a mob's table any money (a worth, a bead, an emerald) is taken out; in a table that pays its
+  own beads a worth becomes beads. `--check` fails on any of these left undone, on a ledger boss missing from the
+  tag, and on a shipped table that differs from `BeadDrops.DEFAULT`. `fixup_datapack.py` runs the same rewrite
+  after every regeneration, so a generator that still writes a mob's emeralds as coins is put right.
+  `test_coin_worth.py` (14 tests) and CI run it.
+- Not compiled, not booted: `BeadDropsTest` (10 tests) passes under plain `javac`; `CoinDrops`, `BeadDropTable`
+  and `BeadDropsGameTest` are unbuilt. Owed in play: that a kill's beads feel right against prices at each act.

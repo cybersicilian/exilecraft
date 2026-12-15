@@ -204,7 +204,8 @@ effect applying in play (#97).
 
 - **Where:** README rules 1 and 8, L102-118; `RULES/Coins.java` (split, L17-25); `mods/exile-commons/.../economy/Coins.java`
   (garnet 1, topaz 100, sapphire 10,000, diamond 1,000,000); `CORE/purse/Purse.java`, `PurseCommand`; items
-  `exile_commons:{garnet,topaz,sapphire,diamond}_bead`; loot entry `exile_commons:coins`; amounts named "copper" in
+  `exile_commons:{garnet,topaz,sapphire,diamond}_bead`; loot entry `exile_commons:coins` (finds only; mobs are paid by
+  `CoinDrops` from `exile/bead_drops/drops.json`, bosses name beads, #3487); amounts named "copper" in
   code (#1523, #1500, #1359).
 - **Rules:** no bead belongs to an act; how much a source pays may grow with danger, never which bead; money enters by
   loot, drops, trade and bounties and leaves by fees and prices; nothing mints or breaks beads (Coin Die cut).
