@@ -34,9 +34,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * new house standing, or half up in its scaffolding, and the stockpile lighter by what it cost.
  *
  * <p>The rules are the simulation layer's: Annal's building pack ({@code libs/annal/crates/annal-std-building}) holds
- * them, and these books run the same ones (works in the order chosen, one item a step, a short item stalls only its own
- * work) until the game can ask the Annal daemon, which then decides away growth and leaves this class only applying it
- * on load (#3353).
+ * them. On a server running the save-local Annal adapter, Annal decides ({@link AnnalGrowth}, #3353): these books stand
+ * down, each work carries the steps Annal laid for it ({@link TownBuilds.Work#due}), and this class only sets them in
+ * the world on load. Elsewhere these books run the same rules (works in the order chosen, one item a step, a short item
+ * stalls only its own work).
  */
 final class AwayGrowth {
     /** How often an unloaded town's builders are paid their steps, and how many (ticks; steps). */
@@ -65,6 +66,7 @@ final class AwayGrowth {
     /** One minute of a town nobody is near; true when its books changed. */
     static boolean away(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
         if (t.seen < 0 || now % AWAY_EVERY != 0) return false; // never seen: founded when its chunk loads
+        if (AnnalGrowth.on()) return false; // Annal keeps the books (AnnalGrowth)
         boolean changed = false;
         if (!t.works.isEmpty() || t.awayPick != null) {
             int was = t.owed;
@@ -121,89 +123,120 @@ final class AwayGrowth {
         Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(p.variant()));
         if (v.isEmpty()) return true;
         Optional<Sites.Placement> at = Sites.find(level, town, bp.get(), v.get(), t.sites.values());
+        int due = t.awayDue;
+        t.awayDue = 0;
         if (at.isEmpty()) {
             t.growth.struck(p.blueprint(), now);
             return true;
         }
         t.growth.placed(p.blueprint());
-        book.start(t, bp.get().id(), v.get().name(), at.get().origin(), at.get().rotation());
+        TownBuilds.Site s = book.start(t, bp.get().id(), v.get().name(), at.get().origin(), at.get().rotation());
+        TownBuilds.Work w = t.works.get(s.id);
+        if (w != null) w.due = due; // the steps Annal laid for it while nobody was near
         return true;
     }
 
     /**
-     * One catch-up pass for a town back in sight: up to {@link #PER_PASS} of its owed steps set in the world, each paid
-     * from the stores round the hall. True when anything changed.
+     * One catch-up pass for a town back in sight: up to {@link #PER_PASS} steps set in the world, each paid from the
+     * stores round the hall. The steps are the town's {@code owed} on the Java books, spent on its works in order, or,
+     * with Annal deciding, each work's own {@code due}; there the ground work (cuts and fills) is the site's making
+     * ready and counts against the pass only, as Annal counts a stage's blueprint steps. True when anything changed.
      */
     static boolean catchUp(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, TownPlan.Ground ground) {
-        if (t.owed <= 0) return false;
-        int budget = Math.min(PER_PASS, t.owed), start = budget;
+        boolean annal = AnnalGrowth.on();
+        if (annal ? t.works.values().stream().noneMatch(w -> w.due > 0) : t.owed <= 0) return false;
+        int pass = PER_PASS, owed = annal ? 0 : t.owed, spent = 0;
         PlanBook plans = PlanBook.get(level);
-        for (Iterator<TownBuilds.Work> it = t.works.values().iterator(); it.hasNext() && budget > 0; ) {
+        for (Iterator<TownBuilds.Work> it = t.works.values().iterator(); it.hasNext() && pass > 0; ) {
             TownBuilds.Work w = it.next();
-            TownBuilds.Site site = t.sites.get(w.site);
-            if (site == null || !level.isLoaded(site.origin)) continue;
-            Optional<BuildWork.Job> job = BuildWork.job(level, site, w);
-            if (job.isEmpty()) continue; // the live pass drops it
-            if (!w.grounded) {
-                Optional<BuildWork.Earthworks> e = BuildWork.earthworks(level, site, job.get(), ground);
-                if (e.isEmpty()) continue;
-                boolean done = true;
-                for (BlockPos p : e.get().cuts()) {
-                    if (budget <= 0) break;
-                    if (plans.at(p).isPresent() || plans.clearing(p)) { done = false; continue; }
-                    takeDown(level, town.hall(), p);
-                    budget--;
-                }
-                for (BlockPos p : e.get().fills()) {
-                    if (budget <= 0) { done = false; break; }
-                    if (plans.at(p).isPresent()) { done = false; continue; }
-                    if (CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(Items.DIRT), 1).isEmpty()) { done = false; break; }
-                    level.setBlock(p, Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
-                    budget--;
-                }
-                if (!done || budget <= 0) continue;
-                w.grounded = true;
-                w.skipped += e.get().stuck();
-            }
-            List<StageSteps.Step> steps = job.get().steps();
-            while (budget > 0 && w.cursor < steps.size()) {
-                StageSteps.Step step = steps.get(w.cursor);
-                BlockPos pos = step.rel();
-                if (!level.isLoaded(pos) || plans.at(pos).isPresent() || plans.clearing(pos)) break; // a mender has it
-                BlockState now = level.getBlockState(pos), want = step.state();
-                if (want.isAir()) {
-                    if (!now.isAir() && PlanBook.clearable(level, pos, now)) takeDown(level, town.hall(), pos);
-                } else if (!now.is(want.getBlock())) {
-                    if (!now.canBeReplaced()) {
-                        if (!PlanBook.clearable(level, pos, now)) {
-                            w.skipped++;
-                            w.cursor++;
-                            continue;
-                        }
-                        takeDown(level, town.hall(), pos);
-                    }
-                    Item cost = step.cost();
-                    if (cost != Items.AIR && CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(cost), 1).isEmpty()) {
-                        break; // the stores lack it: the menders wait for it as they always do
-                    }
-                    level.setBlock(pos, want, Block.UPDATE_ALL);
-                }
-                w.cursor++;
-                budget--;
-            }
-            if (w.cursor >= steps.size() && w.outstanding.isEmpty()) {
-                BuildWork.finish(site, w, job.get());
-                site.unchalked = !Fittings.chalk(level, site, job.get());
-                Scaffolds.strike(level, w);
-                it.remove();
-                t.growth.finished();
-            }
+            int[] left = {pass, annal ? w.due : owed};
+            if (left[1] <= 0) continue;
+            boolean done = lay(level, t, town, ground, plans, w, left, !annal);
+            int used = (annal ? w.due : owed) - left[1];
+            spent += pass - left[0];
+            pass = left[0];
+            if (annal) w.due -= used;
+            else owed -= used;
+            if (done) it.remove();
         }
-        // Owed steps nothing could use (every work waits on the stores or a mender) are kept, not lost; but a town with
-        // nothing under way has none to keep.
-        t.owed -= start - budget;
-        if (t.works.isEmpty() && t.awayPick == null) t.owed = 0;
-        return budget != start || t.owed == 0;
+        if (!annal) {
+            // Owed steps nothing could use (every work waits on the stores or a mender) are kept, not lost; but a town
+            // with nothing under way has none to keep.
+            t.owed = owed;
+            if (t.works.isEmpty() && t.awayPick == null) t.owed = 0;
+            return spent > 0 || t.owed == 0;
+        }
+        return spent > 0;
+    }
+
+    /**
+     * Sets one work's steps in the world within its budgets: {@code left[0]} the pass's, {@code left[1]} the steps it may
+     * have, which ground work draws on too when {@code groundCounts}. True when its stage now stands (finished here).
+     */
+    private static boolean lay(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, TownPlan.Ground ground,
+                               PlanBook plans, TownBuilds.Work w, int[] left, boolean groundCounts) {
+        TownBuilds.Site site = t.sites.get(w.site);
+        if (site == null || !level.isLoaded(site.origin)) return false;
+        Optional<BuildWork.Job> job = BuildWork.job(level, site, w);
+        if (job.isEmpty()) return false; // the live pass drops it
+        if (!w.grounded) {
+            Optional<BuildWork.Earthworks> e = BuildWork.earthworks(level, site, job.get(), ground);
+            if (e.isEmpty()) return false;
+            boolean done = true;
+            for (BlockPos p : e.get().cuts()) {
+                if (left[0] <= 0 || groundCounts && left[1] <= 0) { done = false; break; }
+                if (plans.at(p).isPresent() || plans.clearing(p)) { done = false; continue; }
+                takeDown(level, town.hall(), p);
+                spend(left, groundCounts);
+            }
+            for (BlockPos p : e.get().fills()) {
+                if (left[0] <= 0 || groundCounts && left[1] <= 0) { done = false; break; }
+                if (plans.at(p).isPresent()) { done = false; continue; }
+                if (CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(Items.DIRT), 1).isEmpty()) { done = false; break; }
+                level.setBlock(p, Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
+                spend(left, groundCounts);
+            }
+            if (!done || left[0] <= 0 || left[1] <= 0) return false;
+            w.grounded = true;
+            w.skipped += e.get().stuck();
+        }
+        List<StageSteps.Step> steps = job.get().steps();
+        while (left[0] > 0 && left[1] > 0 && w.cursor < steps.size()) {
+            StageSteps.Step step = steps.get(w.cursor);
+            BlockPos pos = step.rel();
+            if (!level.isLoaded(pos) || plans.at(pos).isPresent() || plans.clearing(pos)) break; // a mender has it
+            BlockState now = level.getBlockState(pos), want = step.state();
+            if (want.isAir()) {
+                if (!now.isAir() && PlanBook.clearable(level, pos, now)) takeDown(level, town.hall(), pos);
+            } else if (!now.is(want.getBlock())) {
+                if (!now.canBeReplaced()) {
+                    if (!PlanBook.clearable(level, pos, now)) {
+                        w.skipped++;
+                        w.cursor++;
+                        continue;
+                    }
+                    takeDown(level, town.hall(), pos);
+                }
+                Item cost = step.cost();
+                if (cost != Items.AIR && CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(cost), 1).isEmpty()) {
+                    break; // the stores lack it: the menders wait for it as they always do
+                }
+                level.setBlock(pos, want, Block.UPDATE_ALL);
+            }
+            w.cursor++;
+            spend(left, true);
+        }
+        if (w.cursor < steps.size() || !w.outstanding.isEmpty()) return false;
+        BuildWork.finish(site, w, job.get());
+        site.unchalked = !Fittings.chalk(level, site, job.get());
+        Scaffolds.strike(level, w);
+        t.growth.finished();
+        return true;
+    }
+
+    private static void spend(int[] left, boolean counts) {
+        left[0]--;
+        if (counts) left[1]--;
     }
 
     /** Takes a block down into the stores round the hall, as a mender would. */

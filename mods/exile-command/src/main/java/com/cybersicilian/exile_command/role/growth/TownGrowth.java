@@ -76,6 +76,8 @@ public final class TownGrowth {
             if (CavernRooms.work(level, t)) book.setDirty();
             if (now % GROW_EVERY == 0 && CavernRooms.grow(level, t, town)) book.setDirty();
         }
+        // With Annal deciding, the dimension's towns go to its building pack once a minute (#3353).
+        AnnalGrowth.round(level, book, now);
     }
 
     /**
