@@ -428,12 +428,12 @@ The Archivist is freed on the first kill, so in-world refights wait on #114. The
 - **Trophy part:** *Keeper's tong jaws*, a Scorchsteel pickaxe or hammer head with the Keeper's look. One per world,
   to the top-damage player.
 - **Gems:** one rare Apotheosis gem per participant. Rare starts at level 20 and the band is 28-36.
-- **Coins:** 40-60 silver per participant. This replaces the loot table's 3-6 gold ingots. Paid by worth (4,000-6,000 copper), so the coins follow the amount.
-- **Repeat** (Recurrence or a #114 refight): Scorchsteel and coins only, with the Crucible once per player who lacks
+- **Beads:** 40-60 topaz beads per participant, named in the table as a fixed count, never a worth (Ian, 2026-12-13). This replaces the loot table's 3-6 gold ingots. Built, not compiled (#3487): each player's roll of `vaults/foundry_keeper.json` pays 40-60 topaz beads where it paid the gold, first kill and repeat alike.
+- **Repeat** (Recurrence or a #114 refight): Scorchsteel and beads only, with the Crucible once per player who lacks
   one.
 - **Vault** (#1482): the per-player share stands in a vanilla vault set where its shell split (`boss/BossVault`).
   The Keeper drops one Cast Key per fighter; each player turns one in for one roll of
-  `loot_table/vaults/foundry_keeper` (today 8-14 scorchsteel and 3-6 gold, which coins replace when they land). Each
+  `loot_table/vaults/foundry_keeper` (8-14 scorchsteel and 40-60 topaz beads). Each
   fall sets a fresh vault, so a refight's vault opens again for everyone.
 
 ## Sound
@@ -487,7 +487,7 @@ Under `exile_frontier:entity.foundry_keeper.*`:
 9. **Numbers.** Damage moves from fixed numbers (12, 9/12, 7) to shares through a boss damage helper. Health stays
    900 base until Core's level scaling lands, then is tuned to the 150 s target.
 10. **Bestiary.** Level 40 becomes 34, in band. The behaviour text gains heat, quench and the clap.
-11. **Loot.** Gold ingots become silver coins. The Crucible goes to every participant. Add the gem and the trophy
+11. **Loot.** Gold ingots become topaz beads. The Crucible goes to every participant. Add the gem and the trophy
     part.
 12. **Death.** Also put temporary blocks back and reset the sluices.
 13. **Mould Torch and Whirligigs (built, #2045).** The flame arm and the helicopter fireworks, on general pieces any

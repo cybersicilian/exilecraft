@@ -62,6 +62,7 @@ public final class Watch {
     public static void init(IEventBus modBus) {
         TownTopics.register(new WatchTalk());
         Jail.init();
+        Inmates.init();
         Law.listen(Watch::changed);
         NeoForge.EVENT_BUS.addListener(Watch::onDeath);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> Challenge.drop(Characters.id(e.getEntity())));
@@ -70,6 +71,7 @@ public final class Watch {
             CALLED.clear();
             Challenge.clear();
             Cells.forget();
+            Inmates.clear();
         });
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(WatchGameTest.class);

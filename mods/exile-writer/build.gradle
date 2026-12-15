@@ -1,6 +1,8 @@
-// Exile Writer (#3465): the writer's Claude adapter and the anthropic-java SDK, jar-in-jar. Host-only: export.sh puts
-// dist/exile_writer.jar in the .mrpack's server-overrides, and install-instance.sh adds it to a player's instance only
-// with EXILE_HOST=1 (the player who hosts over e4mc). Exile Core works without it, with template text.
+// Exile Writer (#3465): the host-only jar that installs the writer's Claude adapter. The adapter is exile-rules'
+// ClaudeHttpWriter, compiled into Exile Core: the Messages API over the JDK's own HTTP client, so this jar carries no
+// library (Ian, 2026-12-14, #1656: plain java.net.http with no new dependency, not the SDK jar). Host-only: export.sh
+// puts dist/exile_writer.jar in the .mrpack's server-overrides, and install-instance.sh adds it to a player's instance
+// only with EXILE_HOST=1 (the player who hosts over e4mc). Exile Core works without it, with template text.
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev'
@@ -46,37 +48,13 @@ neoForge {
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
-    // jarJar is not transitive by default (see dependencies): carry the SDK's whole runtime.
-    jarJar.transitive = true
-}
-
-repositories {
-    // Maven Central, for the anthropic-java SDK and its libraries.
-    mavenCentral()
 }
 
 dependencies {
-    // Exile Core holds the writer service (ai/AiSetup) and the rules this adapter writes to (exile-rules' ai package,
-    // compiled into Core's jar).
+    // Exile Core holds the writer service (ai/AiSetup) and the adapter this jar installs (exile-rules' ai package,
+    // compiled into Core's jar). Nothing else: the adapter needs only the JDK.
     compileOnly project(':exile-core')
     localRuntime project(':exile-core')
-
-    // The official anthropic-java SDK (MIT), carried jar-in-jar with what it needs. Checked against the pack on
-    // 2026-12-13: no pack jar carries OkHttp, Okio or Jackson; Kotlin for Forge brings kotlin-stdlib and kotlin-reflect
-    // 2.4.21, above the SDK's 1.9.0 floor, and JarJar loads the highest version asked for. slf4j-api and
-    // error_prone_annotations are already server libraries (NeoForge), so they are left out, as are two jars with no
-    // classes at run time.
-    def sdkOnly = {
-        exclude group: 'org.slf4j'
-        exclude group: 'com.google.errorprone'
-        exclude group: 'org.jetbrains', module: 'annotations'
-        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-common'
-    }
-    implementation('com.anthropic:anthropic-java:3.21.0', sdkOnly)
-    // jarJar is not transitive by default: anthropic-java alone is an empty umbrella whose module needs
-    // anthropic-java-core and -client-okhttp, so without this the boot fails resolving com.anthropic.client.okhttp.
-    jarJar('com.anthropic:anthropic-java:3.21.0', sdkOnly)
-    additionalRuntimeClasspath('com.anthropic:anthropic-java:3.21.0', sdkOnly)
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

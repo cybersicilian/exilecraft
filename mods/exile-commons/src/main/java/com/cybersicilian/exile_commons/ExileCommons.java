@@ -78,6 +78,8 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(com.cybersicilian.exile_commons.world.RoadSurfaces.INSTANCE)); // the shared road surface table (#1465)
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
+                event.addListener(com.cybersicilian.exile_commons.world.BeadDropTable.INSTANCE)); // what a monster's death pays (#3487)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(com.cybersicilian.exile_commons.world.TaggedTalk.Table.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
@@ -110,7 +112,7 @@ public final class ExileCommons {
             e.register(com.cybersicilian.exile_commons.world.TownVoicesGameTest.class);
             e.register(com.cybersicilian.exile_commons.world.TownDialogueGameTest.class);
         });
-        NeoForge.EVENT_BUS.register(CoinDrops.class);
+        NeoForge.EVENT_BUS.register(CoinDrops.class);   // every hostile mob's bead drop (#3487)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_commons.world.BossKills::onDeath); // killed/<mod> flags
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
         com.cybersicilian.exile_core.shop.ShopValues.register(new com.cybersicilian.exile_commons.economy.MarketBuyer()); // market goods sell at any merchant

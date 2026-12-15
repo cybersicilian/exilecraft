@@ -9,7 +9,7 @@ import java.util.Optional;
  * Tempered reruns (#3380; docs/inspiration/2026-12-06-mobs-for-scaling.md § P10 and § 3 row 8): once the Seal is
  * broken (Act 8), a boss the world has already beaten comes back <b>Starborn</b>. It is the boss you know with one new
  * move, a verb and not a bigger number, and each part broken off it drops one Starborn Plate, the one part every
- * returned boss shares (Ian, 2026-12-14). The first to return is the Mossback Engine, whose new move is the
+ * returned boss shares (Ian, 2026-12-14). The plate is star matter and also armour plating ({@link Plating}). The first to return is the Mossback Engine, whose new move is the
  * {@link Lodestar}.
  *
  * <p>The returned form stands where the Seal's act stands: its level moves up to the same place in Act
@@ -91,11 +91,75 @@ public final class Tempered {
     }
 
     /**
-     * Starborn Plates a part pays as it breaks: one, from a returned form only, once a part however often it regrows
-     * and breaks again ({@code paid}), and none from a boss the Recurrence called, which drops nothing.
+     * World ticks a part rests after it pays a plate, counted for the boss's kind across the whole world and not for
+     * one body: a day of world time, which a bed does not shorten (#3509). A shrine that resets wakes a new Engine,
+     * and without the rest its legs would pay again at every crank.
      */
-    public static int plates(Form form, boolean paid, boolean recurrence) {
-        return form.tempered() && !paid && !recurrence ? 1 : 0;
+    public static final long PLATE_REST = 24000L;
+
+    /**
+     * Whether a part that last paid a plate at world tick {@code paidAt} may pay again at {@code now}. A part that
+     * has never paid is {@code paidAt < 0}. A clock that has run backwards (a world edited by hand) does not pay.
+     */
+    public static boolean rested(long now, long paidAt) {
+        return paidAt < 0 || now - paidAt >= PLATE_REST;
+    }
+
+    /**
+     * Starborn Plates a part pays as it breaks: one, from a returned form only, once a part however often it regrows
+     * and breaks again ({@code paid}), none while that part of the boss's kind is still resting in this world
+     * ({@link #rested}), and none from a boss the Recurrence called, which drops nothing.
+     */
+    public static int plates(Form form, boolean paid, boolean recurrence, boolean rested) {
+        return form.tempered() && !paid && !recurrence && rested ? 1 : 0;
+    }
+
+    /**
+     * The form a rung of the Recurrence is fought in: the returned one for a boss that has one (Ian, 2026-12-14). The
+     * Recurrence opens after the Archon, long past the Seal and every rung's first fall, so it does not ask the
+     * world's flags again; an operator's early run meets the same rung.
+     */
+    public static Form recurs(boolean hasReturnedForm) {
+        return hasReturnedForm ? Form.STARBORN : Form.BASE;
+    }
+
+    /**
+     * The Starborn Plate as armour plating (Ian, 2026-12-14): the Lodestar in the wearer's hands. While the wearer
+     * <b>sneaks</b>, every foe within {@link #REACH} blocks that can see them is drawn toward them at a slow walk. The
+     * verb is to gather a fight onto yourself: archers come off their ledges and a pack closes on the one who called
+     * it. It keeps the Lodestar's answer, turned round: a foe with a wall between it and the wearer is not drawn.
+     *
+     * <p>It adds no armour over the Wither's Tithebone. The nearest verbs on the ladder move one foe on a blow
+     * (Enderite's Displace, the Gaff, Undertow); this moves every foe in sight, and strikes nobody.
+     */
+    public static final class Plating {
+        /** How far the wearer draws, in blocks, and how near a foe is drawn no further (a sword's reach). */
+        public static final double REACH = 8.0, HELD = 2.0;
+        /** Blocks a tick a seen foe is drawn: half the Engine's own draw. */
+        public static final double PULL = Lodestar.PULL / 2.0;
+
+        private Plating() {
+        }
+
+        /**
+         * Blocks a tick a foe {@code distance} blocks off is drawn toward a sneaking wearer. Nothing when it cannot
+         * see the wearer, past {@link #REACH}, or within {@link #HELD}; {@code resist} is its knockback resistance
+         * (0 to 1), so a boss that cannot be shoved is not drawn either.
+         */
+        public static double pull(double distance, boolean sees, double resist) {
+            if (!sees || distance > REACH || distance <= HELD) return 0.0;
+            double give = Math.max(0.0, 1.0 - Math.max(0.0, resist));
+            return Math.min(PULL, distance - HELD) * give;
+        }
+
+        /**
+         * Speed to add toward the wearer to a foe already moving {@code along} blocks a tick toward them (negative:
+         * away) so that it closes at {@code pull}. A foe coming on faster than the draw is left alone: the draw never
+         * slows anyone.
+         */
+        public static double add(double pull, double along) {
+            return pull <= 0.0 ? 0.0 : Math.max(0.0, pull - along);
+        }
     }
 
     /**

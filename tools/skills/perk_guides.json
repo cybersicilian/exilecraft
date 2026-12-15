@@ -456,8 +456,8 @@
   "how": "Hit a named raid leader; for a minute it cannot escape when the raid ends."
  },
  "bounty_hunting.retainer": {
-  "needs": "a town whose bounties you cleared",
-  "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
+  "needs": "a town whose wanted poster you cleared",
+  "how": "Works by itself: end a raid leader on a town's wanted poster and the town pays you a retainer each week, while none of its raid leaders is at large."
  },
  "bounty_hunting.stakeout": {
   "needs": "a raid leader's camp",
@@ -1129,7 +1129,7 @@
  },
  "doing_time.cellmate": {
   "needs": "",
-  "how": "Works by itself: half a minute into a sentence, the next cell knocks and passes on a rumour."
+  "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
  },
  "doing_time.commissary": {
   "needs": "coins",
@@ -1145,7 +1145,7 @@
  },
  "doing_time.yard_rules": {
   "needs": "",
-  "how": "Works by itself: fellow prisoners side with you in a fight."
+  "how": "Works by itself: struck while you serve your time, the other prisoner in your cell goes for whoever hit you."
  },
  "dyeing.banner_mark": {
   "needs": "a banner",
@@ -4250,12 +4250,12 @@
   "how": "Once a year, tell a town's guard you can't pay: your heat and warrants there are wiped, and you stay a Suspect there."
  },
  "tax_evasion.cash_only": {
-  "needs": "coins",
-  "how": "Pay a trade in coin in hand to skip a market's fee."
+  "needs": "",
+  "how": "Works by itself: sell marked goods to a fence and it keeps no cut."
  },
  "tax_evasion.charitable_foundation": {
-  "needs": "",
-  "how": "Give gifts to a Starwatch chapterhouse and they come off your tithe."
+  "needs": "coins on the town's ledger",
+  "how": "Put coin on a town's ledger; a toll that town keeps is met from it first, each bead counting as two."
  },
  "tax_evasion.cooked_books": {
   "needs": "",
@@ -5330,7 +5330,7 @@
  },
  "bounty_hunting.wanted_poster": {
   "needs": "a wanted poster from a town board",
-  "how": "Take the poster and hold it; its arrow turns toward the last sighting."
+  "how": "Take a raid leader's card from a town's board and you are handed its poster. Hold it and your compass turns to where it was last seen, its camp."
  },
  "bounty_hunting.ask_around": {
   "needs": "a wanted poster",

@@ -463,6 +463,10 @@ public final class Annals {
             case Elevated el -> el.created().ifPresent(this::name);
             case WarDeclared w -> wars.put(w.war().id().v(), w.war());
             case GrudgeSworn g -> grudges.put(g.grudge().id().v(), g.grudge());
+            // A grudge passes to the heir's house with the headship, as the ledger folds it, so a chronicle told from
+            // the start names the house that lays it down, as one resumed from the records does.
+            case HeirSucceeded h when h.houseHead() -> grudges.replaceAll((k, g) ->
+                    g.holder().equals(h.fromHouse()) ? g.passedTo(h.heirHouse()) : g);
             case BeastWoke w -> beasts.put(w.beast().id().v(), w.beast().kind().replace('_', ' '));
             case EpithetEarned ep -> people.computeIfPresent(ep.person().v(), (k, p) -> p.withEpithet(ep.epithet()));
             case ArtifactMade a -> keepMade(a);

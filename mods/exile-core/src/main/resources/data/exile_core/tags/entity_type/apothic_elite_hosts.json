@@ -518,6 +518,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:doorward",
+      "required": false
+    },
+    {
       "id": "exile_frontier:gale_rider",
       "required": false
     },
@@ -630,7 +634,15 @@
       "required": false
     },
     {
+      "id": "exile_frontier:usher",
+      "required": false
+    },
+    {
       "id": "exile_frontier:wall_skink",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:watchlamp",
       "required": false
     },
     {

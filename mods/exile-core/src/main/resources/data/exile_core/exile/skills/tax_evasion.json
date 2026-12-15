@@ -67,18 +67,18 @@
         {
           "id": "cash_only",
           "name": "Cash Only",
-          "text": "a trade paid coin in hand skips a market's fee",
+          "text": "a fence pays coin in hand and keeps no cut of the sale",
           "level": 25,
-          "needs": "coins",
-          "how": "Pay a trade in coin in hand to skip a market's fee."
+          "needs": "",
+          "how": "Works by itself: sell marked goods to a fence and it keeps no cut."
         },
         {
           "id": "charitable_foundation",
           "name": "Charitable Foundation",
-          "text": "gifts to a Starwatch chapterhouse come off your tithe",
+          "text": "coin on a town's books is a gift toward its toll, and counts double",
           "level": 40,
-          "needs": "",
-          "how": "Give gifts to a Starwatch chapterhouse and they come off your tithe."
+          "needs": "coins on the town's ledger",
+          "how": "Put coin on a town's ledger; a toll that town keeps is met from it first, each bead counting as two."
         },
         {
           "id": "cooked_books",

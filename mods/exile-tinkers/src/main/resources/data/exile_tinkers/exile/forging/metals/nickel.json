@@ -1,0 +1,7 @@
+{
+  "tag": "c:ingots/nickel",
+  "material": "exile_tinkers:nickel",
+  "work_temp": 1200,
+  "anvil": 2,
+  "treatment": "hot_work"
+}

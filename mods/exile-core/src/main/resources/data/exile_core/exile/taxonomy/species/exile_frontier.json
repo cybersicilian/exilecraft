@@ -18,6 +18,7 @@
   "concord_engine": "Concordia trimachina",
   "crane_foreman": "Geranos pentabrachius",
   "crucible_wyrm": "Vitrodraco incandescens",
+  "doorward": "Vigilator portarius",
   "dread_lich": "Mortimagus ordinatus",
   "dread_queen": "Necrosus sigillatrix",
   "dustskipper": "Saltiregolus pulverulentus",
@@ -80,6 +81,9 @@
   "tidewraith": "Hirudovacuus aestuans",
   "tolling_bell": "Campana fugitiva",
   "tolling_ring": "Campana coronata",
+  "usher": "Vigilator ostiarius",
   "vohr_ym_terat": "Phantasma larvatum",
-  "wall_skink": "Scansordracus viridis"
+  "wall_skink": "Scansordracus viridis",
+  "watchlamp": "Vigilator lucernarius",
+  "winder": "Vigilator clavicularius"
 }

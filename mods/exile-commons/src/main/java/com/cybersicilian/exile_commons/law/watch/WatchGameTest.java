@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.law.watch;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.law.Law;
@@ -12,6 +13,7 @@ import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import com.cybersicilian.exile_core.purse.Purse;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -178,6 +181,108 @@ public final class WatchGameTest {
                     : !level.getBlockState(door).getValue(DoorBlock.OPEN) ? "served, the door stayed shut" : null;
         }
         WatchData.get(level.getServer()).free(s.who());
+        done(s);
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
+    /** The other prisoners standing in or about {@code sentence}'s cell. */
+    private static List<TownspersonEntity> inmates(ServerLevel level, WatchData.Sentence sentence) {
+        return level.getEntitiesOfClass(TownspersonEntity.class, new AABB(sentence.inside).inflate(6),
+                e -> e.isAlive() && Inmates.isInmate(e));
+    }
+
+    /**
+     * The other prisoner (#1501; Ian, 2026-12-14): an occupied cell holds exactly one, however often it is seen to, and
+     * they are on no town's books; used, they talk; they take their cellmate's side against a striker only with Yard
+     * Rules, and never against themselves; when the sentence is served they are gone with it.
+     */
+    @GameTest(template = "empty")
+    public static void anOccupiedCellHoldsAnotherPrisoner(GameTestHelper h) {
+        cell(h);
+        Scene s = scene(h, "Inmate Test");
+        ServerLevel level = h.getLevel();
+        int folk = s.town().settlement.population();
+        Challenge.claim(s.who(), s.guard().getUUID(), s.town().settlement.id);
+        Challenge.open(s.player(), s.guard(), s.town());
+        s.guard().choose(s.player(), Challenge.COME);
+        WatchData.Sentence sentence = WatchData.get(level.getServer()).sentence(s.who()).orElse(null);
+        String wrong = sentence == null ? "come along, and no sentence (no cell found?)" : null;
+        if (wrong == null) {
+            Inmates.tend(level.getServer());
+            Inmates.tend(level.getServer());
+            List<TownspersonEntity> held = inmates(level, sentence);
+            TownspersonEntity inmate = held.isEmpty() ? null : held.get(0);
+            wrong = held.size() != 1 ? "an occupied cell holds " + held.size() + " other prisoners, not one"
+                    : !sentence.holds(inmate.blockPosition()) ? "the other prisoner is not in the cell"
+                    : inmate.blockPosition().equals(sentence.inside) ? "the other prisoner stands on the player's spot"
+                    : s.town().settlement.population() != folk ? "the other prisoner went on the town's books"
+                    : Inmates.in(level, sentence).filter(i -> i == inmate).isEmpty() ? "the cell does not know its prisoner"
+                    : Inmates.side(s.player(), s.guard()) ? "without Yard Rules the prisoner took a side" : null;
+            if (wrong == null) {
+                Inmates.talk(s.player(), inmate);   // their own line: nothing to check but that it is said
+                MockPlayers.trained(s.player(), s.player().blockPosition(), Skill.named("doing_time"), 40, Inmates.YARD_RULES);
+                wrong = !sentence.holds(s.player().blockPosition()) ? "the player left the cell"
+                        : !Inmates.side(s.player(), s.guard()) ? "with Yard Rules the prisoner stayed out of it"
+                        : inmate.getTarget() != s.guard() ? "the prisoner is not after the one who struck"
+                        : Inmates.side(s.player(), inmate) ? "the prisoner turned on itself" : null;
+            }
+            if (wrong == null) {
+                Jail.step(s.player(), sentence.seconds * 20 + Jail.STEP_TICKS);
+                wrong = Jail.serving(level, s.who()) ? "served, still a prisoner"
+                        : !inmates(level, sentence).isEmpty() ? "the sentence is served and the other prisoner is still there" : null;
+            }
+        }
+        WatchData.get(level.getServer()).free(s.who());
+        Inmates.tend(level.getServer());
+        if (wrong == null && sentence != null && !inmates(level, sentence).isEmpty()) wrong = "an empty cell kept its prisoner";
+        done(s);
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
+    /**
+     * Doing Time's Shiv (45) and Escape Artist (99): crouch-using the cell's bed gives one crude blade a sentence;
+     * the lock holds the day they are put in and gives at each dawn after, once a dawn.
+     */
+    @GameTest(template = "empty")
+    public static void aCellsBedGivesAShivAndItsLockGivesAnEscapeArtistAtDawn(GameTestHelper h) {
+        cell(h);
+        Scene s = scene(h, "Shiv Test");
+        ServerLevel level = h.getLevel();
+        Challenge.claim(s.who(), s.guard().getUUID(), s.town().settlement.id);
+        Challenge.open(s.player(), s.guard(), s.town());
+        s.guard().choose(s.player(), Challenge.COME);
+        WatchData.Sentence sentence = WatchData.get(level.getServer()).sentence(s.who()).orElse(null);
+        String wrong = sentence == null ? "come along, and no sentence (no cell found?)" : null;
+        if (wrong == null) {
+            net.minecraft.core.BlockPos bed = sentence.max;
+            level.setBlock(bed, net.minecraft.world.level.block.Blocks.RED_BED.defaultBlockState(), 18);
+            s.player().setShiftKeyDown(true);
+            Skill time = Skill.named("doing_time");
+            if (Jail.shiv(s.player(), sentence, bed)) wrong = "below Doing Time 45 the bed frame gives nothing";
+            MockPlayers.trained(s.player(), s.player().blockPosition(), time, 45);
+            if (wrong == null && !Jail.shiv(s.player(), sentence, bed)) wrong = "at Doing Time 45 the bed frame gives a blade";
+            if (wrong == null && s.player().getInventory().items.stream()
+                    .noneMatch(com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks::isBrokenBottleShiv)) {
+                wrong = "the blade is not in the prisoner's pack";
+            }
+            if (wrong == null && Jail.shiv(s.player(), sentence, bed)) wrong = "one blade a sentence";
+            s.player().setShiftKeyDown(false);
+            level.setBlock(bed, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 18);
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "below Doing Time 99 the lock holds";
+            MockPlayers.trained(s.player(), s.player().blockPosition(), time, 99);
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "the day they are put in, the lock holds";
+            sentence.sinceDay = Watch.day(level) - 1;
+            if (wrong == null && !Jail.slip(s.player(), sentence)) wrong = "at the first dawn the lock gives";
+            if (wrong == null && Locks.passUntil(level, s.player(), sentence.doors.get(0)) <= 0) {
+                wrong = "the door does not let the escape artist through";
+            }
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "once a dawn";
+            if (wrong == null && !Jail.serving(level, s.who())) wrong = "the lock giving is not the sentence served";
+        }
+        WatchData.get(level.getServer()).free(s.who());
+        Inmates.tend(level.getServer());
         done(s);
         if (wrong != null) h.fail(wrong);
         else h.succeed();

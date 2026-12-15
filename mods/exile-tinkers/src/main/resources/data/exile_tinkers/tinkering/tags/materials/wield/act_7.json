@@ -15,6 +15,14 @@
     {
       "id": "exile_tinkers:tithe_jaw",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:nickel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:energite",
+      "required": false
     }
   ]
 }

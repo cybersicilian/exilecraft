@@ -20,18 +20,17 @@
       "stat": "bounty_hunting.bounty_coin",
       "at99": 0.3,
       "text": "bounty coin",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [
     {
       "level": 20,
-      "text": "Wanted: take a poster and its target shows on your map once you're within 128 blocks"
+      "text": "Wanted: take a poster and its target shows on your compass once you're within 128 blocks"
     },
     {
       "level": 45,
-      "text": "Bring Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty"
+      "text": "Bring Them In: bind a beaten raid leader with a lead and walk it to the watch of the town that posted it for double the bounty"
     },
     {
       "level": 70,
@@ -39,7 +38,7 @@
     },
     {
       "level": 99,
-      "text": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title"
+      "text": "Most Wanted: the raid leader that has got away oftenest is on every town's board, for you alone to take"
     }
   ],
   "branches": [
@@ -53,7 +52,7 @@
           "text": "take a poster off a town's board and it points the way to where its foe was last seen",
           "level": 5,
           "needs": "a wanted poster from a town board",
-          "how": "Take the poster and hold it; its arrow turns toward the last sighting."
+          "how": "Take a raid leader's card from a town's board and you are handed its poster. Hold it and your compass turns to where it was last seen, its camp."
         },
         {
           "id": "ask_around",
@@ -98,10 +97,10 @@
         {
           "id": "retainer",
           "name": "Retainer",
-          "text": "a town whose bounties you've cleared pays you weekly to keep its roads",
+          "text": "a town whose wanted poster you cleared pays you weekly while its roads stay kept",
           "level": 90,
-          "needs": "a town whose bounties you cleared",
-          "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
+          "needs": "a town whose wanted poster you cleared",
+          "how": "Works by itself: end a raid leader on a town's wanted poster and the town pays you a retainer each week, while none of its raid leaders is at large."
         }
       ]
     }

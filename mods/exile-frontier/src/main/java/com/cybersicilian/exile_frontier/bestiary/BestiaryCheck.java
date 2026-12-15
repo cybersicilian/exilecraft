@@ -40,6 +40,8 @@ public final class BestiaryCheck implements ResourceManagerReloadListener {
             com.cybersicilian.exile_frontier.wilds.WildFauna.THORNBACK, com.cybersicilian.exile_frontier.wilds.WildFauna.QUILLCASTER,
             com.cybersicilian.exile_frontier.wilds.WildFauna.STONEWASP_GRUB, com.cybersicilian.exile_frontier.wilds.WildFauna.STONEWASP_WARDER, com.cybersicilian.exile_frontier.wilds.WildFauna.STONEWASP_SPITTER,
             com.cybersicilian.exile_frontier.wilds.WildFauna.ASHPICKER, com.cybersicilian.exile_frontier.wilds.WildFauna.PYRE_KITE, com.cybersicilian.exile_frontier.wilds.WildFauna.BONEBREAKER,
+            com.cybersicilian.exile_frontier.wardens.Wardens.WINDER, com.cybersicilian.exile_frontier.wardens.Wardens.WATCHLAMP,
+            com.cybersicilian.exile_frontier.wardens.Wardens.USHER, com.cybersicilian.exile_frontier.wardens.Wardens.DOORWARD,
             com.cybersicilian.exile_frontier.galerider.GaleRiders.GALE_RIDER,
             com.cybersicilian.exile_frontier.ampeel.AmpEels.AMP_EEL,
             com.cybersicilian.exile_frontier.sandswimmer.SandSwimmers.SAND_SWIMMER,

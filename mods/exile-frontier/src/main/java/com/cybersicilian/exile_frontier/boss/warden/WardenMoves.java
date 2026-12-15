@@ -44,6 +44,8 @@ final class WardenMoves {
     static final double SWING_REACH = 3.5, LEAP_REACH = 8.0;
     static final int LISTEN_EVERY = 600, LANCE_EVERY = 120, SWING_EVERY = 40, LEAP_EVERY = 160, STEP_EVERY = 300,
             CHOIR_EVERY = 100, MARK_FUSE = 60, MARK_FUSE_SHORT = 40, GRACE = 40;
+    /** A held Triple Lance looks for its patch again every HOLD_STEP ticks, for one mark's fuse at most. */
+    static final int HOLD_STEP = 4, HOLD_LIMIT = MARK_FUSE;
 
     /** A Sound Mark: where a player was loud, when it bursts, and whose noise it was. */
     record Mark(Vec3 at, long burstAt, UUID by) {
@@ -210,7 +212,8 @@ final class WardenMoves {
     /**
      * Sonic Lance: 34 ticks. The aim follows the heard spot for 20, then locks and a line burns along the floor through
      * walls; 14 ticks later the beam fires down it. {@code beams} of 3 is the Heart's Triple Lance, planned so a clear
-     * patch is always in reach ({@link LancePlan}).
+     * patch is in reach ({@link LancePlan}); when the target's own Sound Marks leave none, the volley is held, still
+     * charged and unlocked, until one exists (Ian, 2026-12-14).
      */
     private void lance(ServerLevel level, Warden warden, Vec3 at, @Nullable ServerPlayer target, long now, int beams,
             boolean second) {
@@ -218,22 +221,40 @@ final class WardenMoves {
         lastLance = now;
         level.broadcastEntityEvent(warden, (byte) 62);
         level.playSound(null, warden.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 3.0F, 1.0F);
-        f.windup(20, null, () -> {
-            Vec3 locked = target != null && target.isAlive() ? target.position() : at;
-            face(warden, locked);
-            List<Vec3> live = new ArrayList<>();
-            for (Mark m : marks) live.add(m.at());
-            List<LancePlan.Beam> fan = LancePlan.fan(warden.position(), locked, beams, live);
-            BossSound.play(level, warden.position(), "boss.warden.lance_lock", 2.0F, 1.0F);
-            GroundTell lines = (lvl, progress) -> {
-                for (LancePlan.Beam b : fan) new GroundLane(b.from(), b.to(), LancePlan.HALF_WIDTH, WardenFight.TEAL).draw(lvl, progress);
-            };
-            f.windup(14, lines, () -> {
-                fireLances(level, warden, fan, null, "warden_lance", 0.4F);
-                f.windup(16, null, () -> {
-                    busy = false;
-                    if (second) secondLance(level, warden, target);
-                });
+        f.windup(20, null, () -> lockLance(level, warden, at, target, beams, second, 0));
+    }
+
+    /**
+     * The lock at the end of a lance's aim. A Triple Lance with no clear patch to leave does not lock: it looks again
+     * every {@link #HOLD_STEP} ticks, following its target, and locks when a mark has burst or the target has moved
+     * and a patch exists. After {@link #HOLD_LIMIT} ticks (a mark's whole fuse) it lets the charge go unfired.
+     */
+    private void lockLance(ServerLevel level, Warden warden, Vec3 at, @Nullable ServerPlayer target, int beams,
+            boolean second, int held) {
+        Vec3 locked = target != null && target.isAlive() ? target.position() : at;
+        face(warden, locked);
+        List<Vec3> live = new ArrayList<>();
+        for (Mark m : marks) live.add(m.at());
+        List<LancePlan.Beam> fan = LancePlan.fan(warden.position(), locked, beams, live);
+        if (fan.isEmpty()) {
+            if (held >= HOLD_LIMIT) {
+                lastLance = level.getGameTime();
+                f.windup(16, null, () -> busy = false);
+                return;
+            }
+            f.windup(HOLD_STEP, null, () -> lockLance(level, warden, at, target, beams, second, held + HOLD_STEP));
+            return;
+        }
+        if (held > 0) lastLance = level.getGameTime();
+        BossSound.play(level, warden.position(), "boss.warden.lance_lock", 2.0F, 1.0F);
+        GroundTell lines = (lvl, progress) -> {
+            for (LancePlan.Beam b : fan) new GroundLane(b.from(), b.to(), LancePlan.HALF_WIDTH, WardenFight.TEAL).draw(lvl, progress);
+        };
+        f.windup(14, lines, () -> {
+            fireLances(level, warden, fan, null, "warden_lance", 0.4F);
+            f.windup(16, null, () -> {
+                busy = false;
+                if (second) secondLance(level, warden, target);
             });
         });
     }

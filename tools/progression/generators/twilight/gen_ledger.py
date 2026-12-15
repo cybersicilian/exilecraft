@@ -398,7 +398,7 @@ MOBS = {
  7: ["troll", "giant_miner", "armored_giant", "harbinger_cube", "roving_cube"],
 }
 SPECIAL = {"helmet_crab": "Armor shard drop removed (knightmetal stays a stronghold material).", "giant_miner": "Giant pickaxe drop now a giant cobblestone.",
-           "armored_giant": "Giant sword drop now giant obsidian.", "quest_ram": "Reward emerald and diamond blocks now silver coins.",
+           "armored_giant": "Giant sword drop now giant obsidian.", "quest_ram": "Reward emerald and diamond blocks now beads by worth.",
            "maze_slime": "Charm drop removed."}
 BAND = {4: "220-300", 5: "300-380", 6: "380-460", 7: "460-550"}
 def has_page(m):

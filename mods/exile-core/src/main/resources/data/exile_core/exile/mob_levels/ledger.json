@@ -1493,6 +1493,34 @@
       ]
     },
     {
+      "entity": "exile_frontier:winder",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:watchlamp",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:usher",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:doorward",
+      "levels": [
+        650,
+        750
+      ]
+    },
+    {
       "entity": "goety:apostle",
       "levels": [
         550,

@@ -48,6 +48,13 @@ public final class WatchData extends SavedData {
         boolean cellmateTold;
         /** The day a Tunnel last took a wall block, or -1. */
         long tunnelDay = -1;
+        /** Doing Time's Shiv: this sentence's blade is out of the bed frame. Not saved (a restart may give one more). */
+        boolean shivMade;
+        /**
+         * Escape Artist: the day the sentence was first counted, and the day the lock last gave, or -1. Not saved: a
+         * restart starts the night again.
+         */
+        long sinceDay = -1, slipDay = -1;
 
         Sentence(UUID town, String dimension, BlockPos inside, BlockPos min, BlockPos max, List<BlockPos> doors,
                  int seconds, int heat) {

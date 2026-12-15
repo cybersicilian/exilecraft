@@ -130,14 +130,20 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 - **Coins are one money, not an act's tier** (Ian, 2026-12-01: "coins should not be directly tied to the act"; #1500).
   The four beads are four sizes of one amount (100 of one make the next; the purse holds it in garnets). No bead
   belongs to an act, opens anything or prices anything as "the act's bead": a payment is a worth, and the beads it
-  comes in fall out of how much it is. Loot names money by worth with `exile_commons:coins` (a value in garnets, paid
-  as the fewest beads; `tools/progression/coin_worth.py` converts a bead item entry, and regeneration runs it), mob
-  drops split their worth the same way, and fees name one bead for every act. A boss fight's own reward is the
-  one loot that names its beads (Ian, 2026-12-13: "beads are correct", then "Yep, we ditched coins. We're on beads";
-  there are no gold or platinum coin sizes, #3485): every boss table of our own mods pays a count of one bead (the
-  Warden 10 to 16 diamond beads, the Ooze Regent 30 to 40 garnet beads), never a worth, and `coin_worth.py` leaves
-  them alone and fails its `--check` on one that pays through `exile_commons:coins`. Other mods' boss tables in the
-  datapack are generated and still pay by worth. How much a source pays may still grow
+  comes in fall out of how much it is. A find (a chest, a pot, a dig, a gift) names money by worth with
+  `exile_commons:coins` (a value in garnets, paid as the fewest beads; `tools/progression/coin_worth.py` converts a
+  bead item entry, and regeneration runs it), and fees name one bead for every act. **Every hostile mob drops beads**
+  (Ian, 2026-12-14: "every mob should have a bead reward like terraria's coin rewards"; #3487): one hook in Exile
+  Commons (`CoinDrops`) pays every hostile mob a player kills, ours and other mods' alike, from one table
+  (`exile/bead_drops/drops.json`, rules `BeadDrops`): a common mob's worth at its level's act (12 garnets at Act 0
+  up to 2,500 at Act 10), times its role, times an elite's share, strayed by a third, dropped as the fewest beads.
+  So no mob's loot table carries money, and a farm mints none (a death no player dealt, or a machine's fake player,
+  pays nothing). A boss fight's own reward names its beads (Ian, 2026-12-13: "beads are correct", then "Yep, we
+  ditched coins. We're on beads"; there are no gold or platinum coin sizes, #3485): every boss table, ours and other
+  mods' in the datapack, and the hunt's five monsters, pays a count of one bead (the Warden 10 to 16 diamond beads,
+  the Ooze Regent 30 to 40 garnet beads), never a worth; those creatures are `#exile_commons:pays_own_beads` and
+  the hook skips them. `coin_worth.py --check` fails a mob table that pays by worth or holds money it has no right
+  to, and a ledger boss missing from the tag. How much a source pays may still grow
   with its danger (a deeper ring's chest, a later boss), never which bead it pays. An emerald in loot pays 100
   garnets (a topaz bead) at every act, what a merchant pays for one.
 - **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint, setting or trade turns materials (mined or cut gems and glass included) into money beads, and none breaks them back. Money enters the world only from loot, mob drops, townsfolk trade and bounties, and leaves through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359). **One exception, Ian's (2026-12-11, #2928):** a kill made with a gilt-oil-coated weapon drops extra coin; nothing else mints.

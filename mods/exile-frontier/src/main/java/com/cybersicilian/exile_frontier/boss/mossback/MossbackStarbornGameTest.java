@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.boss.Tempered;
 import com.cybersicilian.exile.rules.boss.Tempered.Lodestar;
 import com.cybersicilian.exile_core.event.MobLevels;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.Recurrence;
 import com.cybersicilian.exile_frontier.boss.Tempering;
 import com.cybersicilian.exile_frontier.dissonance.SourSpread;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -32,6 +33,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Plate, once however often the part regrows, and the form the world first met drops none; the Lodestar draws a
  * player the heart can see and leaves alone one with a pier between them, and only the returned form has it; the heart
  * plinth wakes the returned form once the Seal is broken and the Engine has been beaten, and the first form before.
+ * A new Engine's legs rest for a day of world time after the last body's paid (#3509), and the Recurrence's rung is
+ * the returned form and pays no plates.
  *
  * <p>No player is in the world near it, so it starts nothing of its own: each test drives the one thing it reads.
  */
@@ -44,6 +47,7 @@ public final class MossbackStarbornGameTest {
     @GameTest(template = "empty", timeoutTicks = 100, batch = "mossback_starborn_plates")
     public static void brokenPartsDropPlatesOnce(GameTestHelper helper) {
         Floor floor = Floor.lay(helper);
+        floor.restParts();
         MossbackEngineEntity[] engine = new MossbackEngineEntity[1];
         helper.startSequence()
                 .thenExecute(() -> {
@@ -73,6 +77,96 @@ public final class MossbackStarbornGameTest {
                     helper.assertTrue(engine[0].form() == Tempered.Form.BASE, "an Engine nobody tempered is Starborn");
                     engine[0].parts().shatter("leg_l2", false);
                     helper.assertTrue(floor.plates() == 0, "the first form dropped a Starborn Plate");
+                })
+                .thenSucceed();
+    }
+
+    /**
+     * #3509: a shrine that resets wakes a new Engine, and the legs its last body paid for are resting: they pay again
+     * a day of world time on, and not before. A batch of its own: the world's record of rests is one for every test.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "mossback_starborn_farm")
+    public static void aNewEngineCannotBeFarmedForPlates(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        floor.restParts();
+        ServerLevel level = floor.level();
+        Tempering.Rests rests = Tempering.Rests.get(level.getServer());
+        MossbackEngineEntity[] engine = new MossbackEngineEntity[1];
+        helper.startSequence()
+                .thenExecute(() -> {
+                    engine[0] = floor.engine();
+                    engine[0].temper();
+                    engine[0].wakeForTest();
+                })
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    engine[0].parts().shatter("leg_l2", false);
+                    helper.assertTrue(floor.plates() == 1, "the first body's leg dropped " + floor.plates() + " plates");
+                    String part = Tempering.part(engine[0], "leg_l2");
+                    helper.assertTrue(part.equals("mossback_engine/leg_l2"), "the part rests under " + part);
+                    helper.assertTrue(rests.paidAt(part) == level.getGameTime(), "the world did not note when the leg paid");
+                    // The shrine resets: that body is gone, and the crank wakes a new one.
+                    engine[0].discard();
+                    engine[0] = floor.engine();
+                    engine[0].temper();
+                    engine[0].wakeForTest();
+                })
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    engine[0].parts().shatter("leg_l2", false);
+                    helper.assertTrue(floor.plates() == 1, "a new Engine's leg paid again the same day");
+                    engine[0].parts().shatter("leg_r3", false);
+                    helper.assertTrue(floor.plates() == 2, "a leg that had not paid today paid nothing");
+                    // A day of world time later the first leg is rested: a third body's pays.
+                    rests.pay(Tempering.part(engine[0], "leg_l2"), level.getGameTime() - Tempered.PLATE_REST);
+                    engine[0].discard();
+                    engine[0] = floor.engine();
+                    engine[0].temper();
+                    engine[0].wakeForTest();
+                })
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    engine[0].parts().shatter("leg_l2", false);
+                    helper.assertTrue(floor.plates() == 3, "a day on, the rested leg did not pay");
+                    engine[0].parts().shatter("leg_r3", false);
+                    helper.assertTrue(floor.plates() == 3, "a leg still resting paid");
+                })
+                .thenSucceed();
+    }
+
+    /**
+     * Ian, 2026-12-14: the Recurrence's Mossback rung is the Starborn form. It has the Lodestar, and like every rung
+     * it drops nothing: a leg broken off it pays no plate, and leaves no rest on the world's record.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "mossback_starborn_recurrence")
+    public static void theRecurrenceRungIsStarbornAndPaysNoPlates(GameTestHelper helper) {
+        Floor floor = Floor.lay(helper);
+        floor.restParts();
+        ServerLevel level = floor.level();
+        MossbackEngineEntity[] engine = new MossbackEngineEntity[1];
+        helper.startSequence()
+                .thenExecute(() -> {
+                    engine[0] = FrontierRegistries.MOSSBACK_ENGINE.get().create(level);
+                    helper.assertTrue(engine[0] != null, "no Mossback Engine made");
+                    Vec3 at = Vec3.atBottomCenterOf(floor.centre());
+                    engine[0].moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+                    engine[0].setCentre(floor.centre());
+                    // What Recurrence.summon does to its rung before it joins the world.
+                    helper.assertTrue(Recurrence.returned(engine[0]) == Tempered.Form.STARBORN, "the rung is not the returned form");
+                    engine[0].getPersistentData().putBoolean(Recurrence.TAG, true);
+                    level.addFreshEntity(engine[0]);
+                    engine[0].wakeForTest();
+                    helper.assertTrue(engine[0].tempered(), "the Recurrence's Engine is in its first form");
+                    MossbackLodestar lodestar = engine[0].attacks().lodestar();
+                    for (int i = 0; i < Lodestar.FIRST; i++) lodestar.cool();
+                    helper.assertTrue(lodestar.ready(), "the Recurrence's Engine has no Lodestar");
+                })
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    engine[0].parts().shatter("leg_l2", false);
+                    helper.assertTrue(floor.plates() == 0, "a Recurrence rung dropped a Starborn Plate");
+                    helper.assertTrue(Tempering.Rests.get(level.getServer()).paidAt(Tempering.part(engine[0], "leg_l2")) < 0,
+                            "a leg that paid nothing was set resting");
                 })
                 .thenSucceed();
     }
@@ -207,6 +301,16 @@ public final class MossbackStarbornGameTest {
             engine.setCentre(centre);
             level.addFreshEntity(engine);
             return engine;
+        }
+
+        /**
+         * Every Engine part is rested, now and again when the test ends: the world keeps when each last paid
+         * ({@link Tempering.Rests}), and one test's broken legs must not rest the next test's, or the next run's.
+         */
+        void restParts() {
+            Tempering.Rests rests = Tempering.Rests.get(level.getServer());
+            rests.forget("mossback_engine");
+            TestEnd.then(helper, () -> rests.forget("mossback_engine"));
         }
 
         /** Starborn Plates lying round the floor. */

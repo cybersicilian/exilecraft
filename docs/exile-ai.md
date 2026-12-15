@@ -649,16 +649,29 @@ The same seed gives the same skeletons. Only the words differ between a world ma
 | Budget | Its own story budget, beside the room judge's 50 calls a day | Per-day and per-world caps in `exile_core-server.toml` `[ai]`; past them, templates |
 | Rough cost | Cents a day | About $25-40 per world over a long campaign (some 400 calls), most of it the first acts' write-ahead |
 
-The official `anthropic-java` SDK goes into **Exile Writer** (`mods/exile-writer`, `exile_writer`) as jar-in-jar, beside
-`ClaudeWriter`, not into Exile Core (#3465; Ian, 2026-12-13): only the machine that runs the world calls the API, so the
-jar is host-only. The .mrpack carries it in `server-overrides` (dedicated servers), and a player who hosts over e4mc
-installs it with `EXILE_HOST=1 pack/tools/install-instance.sh`; every other player's install leaves it out. It adds no
-registries or network channels, so clients without it join a host that has it. As it loads it installs Claude as Exile
-Core's writer adapter (`AiSetup.installWriter`); without it the writer is off and every piece is its template. Phase 2 first checks it against the pack's
-other users of Kotlin, OkHttp and Jackson. Checked 2026-12-13 (3.21.0): no pack jar carries OkHttp, Okio or Jackson,
-and Kotlin for Forge's Kotlin 2.4.21 is above the SDK's 1.9.0 floor; slf4j-api and error_prone_annotations are left
-out of the jar, since NeoForge's server already has them. Its ~60 MB are in `exile_writer.jar`, off players' installs
-(DESIGN-CALLS § "The writer service").
+**Transport: the JDK's own HTTP client, no SDK** (Ian, 2026-12-14, #1656: "plain java.net.http with no new
+dependency", overruling the SDK jar-in-jar). `ai/ClaudeWire` (rules) writes one Messages API request as JSON with the
+rules library's own `Json` and reads the reply back to a `Piece`; `ai/ClaudeHttpWriter` (rules) sends it with
+`java.net.http`: `x-api-key` from `ANTHROPIC_API_KEY` read at each call, `anthropic-version: 2026-10-21`, redirects
+never followed, so the key goes to `api.anthropic.com` and nowhere else. The request is the one the SDK adapter sent:
+the rules and bible as system blocks with one cache breakpoint, the sheet and brief as the user turn, adaptive
+thinking, `writer_effort`, 16,000 max tokens, the answer held to a JSON schema (`output_config.format`). It runs on
+the HTTP client's threads. `timeout_ms` bounds the whole call; a rate limit, an overloaded or failing server or a
+dropped connection is tried again twice at most inside that time. No key, a timeout, an HTTP error, a refusal, a
+cut-off answer or one that is not the schema's JSON is an empty answer, and the template stands. The log gets one line
+a call (token counts, or a status code and the API's error type); never text, a body or the key. Tested without a
+network: `ClaudeWireTest` (request and reply as text) and `ClaudeHttpWriterTest` (a stub of the API on localhost).
+
+**Host-only still** (#3465; Ian, 2026-12-13): only the machine that runs the world calls the API. Exile Core installs
+no writer itself; **Exile Writer** (`mods/exile-writer`, `exile_writer`), the host-only jar, installs
+`ClaudeHttpWriter` as it loads (`AiSetup.installWriter`), and without it the writer is off and every piece is its
+template. The .mrpack carries it in `server-overrides` (dedicated servers), and a player who hosts over e4mc installs
+it with `EXILE_HOST=1 pack/tools/install-instance.sh`; every other player's install leaves it out. It adds no
+registries or network channels, so clients without it join a host that has it.
+
+**The SDK is gone** (2026-12-15, the same call): `exile_writer.jar` no longer carries `anthropic-java` (about 60 MB,
+jar-in-jar) or the earlier `ClaudeWriter` on it, and its build asks Maven Central for nothing. The jar is a few
+kilobytes and stays the host-only switch.
 
 **The world bible (built, [#3464](https://github.com/cybersicilian/exilecraft/issues/3464); not compiled in the mods
 or booted).** `ai/WorldBible` (rules) renders a world's standing facts from its ledger: a header saying it is
@@ -668,7 +681,7 @@ living houses and the saga's beats in the Chronicle's words. Every section is so
 characters at most, cut at a line), so the same ledger gives the same bytes. Legends (`RealmBible`) builds it off the
 server thread when a world's history is made, before the first written sentence, or at the first whole season in a
 world made earlier, and Exile Core keeps it once in `exile_core_ai.dat` (`AiSetup.bibleKeeper`); a kept bible is never
-replaced, so the cache stays warm for the world's life. `ClaudeWriter` sends the rules and then the bible as system
+replaced, so the cache stays warm for the world's life. `ClaudeHttpWriter` sends the rules and then the bible as system
 blocks, the breakpoint on the bible: the rules alone (about 300 tokens) are under Claude Opus 5.5's 512-token cache
 minimum, the two together are about 1,100 on a 50-year test world. The bible is not in `Requests.hash`: an answer
 written against an earlier bible stays (rule 5).

@@ -8,8 +8,8 @@
 #
 #   EVERYCOMP_CLIENT_SNAPSHOT seeds a matching offline Every Compat cache.
 #   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
-#   EXILE_HOST=1   this instance hosts the world (e4mc): add the host-only jars too, Exile Writer and its ~60 MB SDK
-#                  (#3465). Without it they are left out, and removed if an earlier install put them in.
+#   EXILE_HOST=1   this instance hosts the world (e4mc): add the host-only jars too: Exile Writer, which turns the
+#                  writer on (#3465). Without it they are left out, and removed if an earlier install put them in.
 #
 # Refuses while a Minecraft client runs: never swap a running player's mods.
 set -euo pipefail

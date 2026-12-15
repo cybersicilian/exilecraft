@@ -33,7 +33,7 @@
     },
     {
       "level": 45,
-      "text": "Shiv: make a crude blade from a cell's spoon and bed frame (trains Improvised Weapons too)"
+      "text": "Shiv: crouch-use a cell's bed to pull a crude blade from its frame, once a sentence (an Improvised Weapons shiv)"
     },
     {
       "level": 70,
@@ -41,7 +41,7 @@
     },
     {
       "level": 99,
-      "text": "Escape Artist: no cell holds you past one night"
+      "text": "Escape Artist: no cell holds you past one night; at each dawn its lock gives to your hand"
     }
   ],
   "branches": [
@@ -76,18 +76,18 @@
         {
           "id": "cellmate",
           "name": "Cellmate",
-          "text": "the prisoner in the next cell tells you a rumour",
+          "text": "the other prisoner in your cell tells you a rumour",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: half a minute into a sentence, the next cell knocks and passes on a rumour."
+          "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
         },
         {
           "id": "yard_rules",
           "name": "Yard Rules",
-          "text": "fellow prisoners side with you in a fight",
+          "text": "the other prisoner in your cell goes for whoever strikes you",
           "level": 40,
           "needs": "",
-          "how": "Works by itself: fellow prisoners side with you in a fight."
+          "how": "Works by itself: struck while you serve your time, the other prisoner in your cell goes for whoever hit you."
         },
         {
           "id": "file_in_a_cake",

@@ -354,7 +354,9 @@ public final class RoadsManager {
         }
         if (t.caravan != null) CaravanRoads.dress(level, e, t); // a carter and their cart (#2212)
         // A group walks as a group: up to MAX_GROUP of its people on the road together, a step or two apart.
-        int others = t.role == Traveler.Role.PEDDLER || t.merchant != null ? 0 : Math.min(t.people, MAX_GROUP) - 1;
+        // Where the masked Legend of the Road was named, they ride with twice the escort (RoadAgent.escorted).
+        int others = RoadAgent.escorted(level, x, z,
+                t.role == Traveler.Role.PEDDLER || t.merchant != null ? 0 : Math.min(t.people, MAX_GROUP) - 1);
         List<UUID> group = new ArrayList<>();
         FOLLOWERS.put(t.id, group);
         for (int i = 0; i < others; i++) {

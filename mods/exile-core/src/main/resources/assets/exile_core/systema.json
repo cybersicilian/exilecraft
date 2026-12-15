@@ -518,7 +518,7 @@
       "Camelidae"
     ],
     "Campana": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Campaniformes",
       "Campanidae"
@@ -770,7 +770,7 @@
       "Compsognathidae"
     ],
     "Concordia": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Concordiformes",
       "Concordiidae"
@@ -1238,7 +1238,7 @@
       "Ferripiscidae"
     ],
     "Ferrobotus": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Magnetiformes",
       "Ferrobotidae"
@@ -1256,7 +1256,7 @@
       "Flammigenidae"
     ],
     "Focus": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Fusoriformes",
       "Focidae"
@@ -1334,7 +1334,7 @@
       "Fulgurotyrannidae"
     ],
     "Funambulus": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Ancilliformes",
       "Funambulidae"
@@ -1358,7 +1358,7 @@
       "Furunculidae"
     ],
     "Fusor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Fusoriformes",
       "Fusoridae"
@@ -1424,7 +1424,7 @@
       "Geotrupidae"
     ],
     "Geranos": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Geraniformes",
       "Geranidae"
@@ -1640,13 +1640,13 @@
       "Hominidae"
     ],
     "Horologapis": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Horologiformes",
       "Horologapidae"
     ],
     "Horologium": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Horologiformes",
       "Horologiidae"
@@ -1940,13 +1940,13 @@
       "Lycaenidae"
     ],
     "Machinaquila": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Ornithopteriformes",
       "Machinaquilidae"
     ],
     "Machinula": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Volatiliformes",
       "Machinulidae"
@@ -2030,7 +2030,7 @@
       "Phasianidae"
     ],
     "Mensor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Volatiliformes",
       "Mensoridae"
@@ -2060,7 +2060,7 @@
       "Centrarchidae"
     ],
     "Minaguardia": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Fusoriformes",
       "Minaguardiidae"
@@ -2264,7 +2264,7 @@
       "Nosferatidae"
     ],
     "Notor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Volatiliformes",
       "Notoridae"
@@ -2366,7 +2366,7 @@
       "Ornithorhynchidae"
     ],
     "Orrerium": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Astrariformes",
       "Orreriidae"
@@ -2378,7 +2378,7 @@
       "Leporidae"
     ],
     "Oscillator": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Horologiformes",
       "Oscillatoridae"
@@ -2618,7 +2618,7 @@
       "Pixiidae"
     ],
     "Planetula": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Astrariformes",
       "Orreriidae"
@@ -2858,7 +2858,7 @@
       "Muridae"
     ],
     "Rotarius": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Horologiformes",
       "Rotariidae"
@@ -3158,7 +3158,7 @@
       "Hadrosauridae"
     ],
     "Stimulator": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Ancilliformes",
       "Stimulatoridae"
@@ -3218,7 +3218,7 @@
       "Bovidae"
     ],
     "Teletor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Magnetiformes",
       "Teletoridae"
@@ -3492,6 +3492,12 @@
       "Mammalia",
       "Primates",
       "Vicanidae"
+    ],
+    "Vigilator": [
+      "Automata",
+      "Elaterata",
+      "Vigilatoriformes",
+      "Vigilatoridae"
     ],
     "Vitraranea": [
       "Animalia",
@@ -4183,6 +4189,7 @@
     "exile_frontier:concord_engine": "Concordia trimachina",
     "exile_frontier:crane_foreman": "Geranos pentabrachius",
     "exile_frontier:crucible_wyrm": "Vitrodraco incandescens",
+    "exile_frontier:doorward": "Vigilator portarius",
     "exile_frontier:dread_lich": "Mortimagus ordinatus",
     "exile_frontier:dread_queen": "Necrosus sigillatrix",
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
@@ -4245,8 +4252,11 @@
     "exile_frontier:tidewraith": "Hirudovacuus aestuans",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
+    "exile_frontier:usher": "Vigilator ostiarius",
     "exile_frontier:vohr_ym_terat": "Phantasma larvatum",
     "exile_frontier:wall_skink": "Scansordracus viridis",
+    "exile_frontier:watchlamp": "Vigilator lucernarius",
+    "exile_frontier:winder": "Vigilator clavicularius",
     "exile_legends:bounty_hunter": "Homo sapiens",
     "exile_legends:former_self": "Homo iteratus",
     "exile_legends:magpie": "Exsulus sepulcralis",

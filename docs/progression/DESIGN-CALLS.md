@@ -4823,7 +4823,8 @@ and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK
    gear, gated by its metal's act.
 7. **Kill money by worth, rising with danger** (#1500: no coin belongs to an act), only for player kills, as the bosses
    pay: `exile_commons:coins` worth 300-600 copper (Skrythe), 400-800 (Ignathos), 600-1,000 (Rakoth), 1,500-3,000
-   (Leivekilth) and 5,000-10,000 (Rhyza). Starting numbers (don't block on balance).
+   (Leivekilth) and 5,000-10,000 (Rhyza). Starting numbers (don't block on balance). Overruled by Ian, 2026-12-14
+   (#3487, § "Every mob drops beads"): the same amounts are now fixed counts of topaz beads, not a worth.
 8. **Each monster spawns once per anchor; bounties are the only repeat (Ian, 2026-12-01: "Bounties only").** An anchor spawns its monster when its chunk generates, and the
    monster is persistent. Nothing respawns it. There is at most one anchor per 60x60-chunk cell, where the biome and
    ring fit, so there are several of each species across the world. Anchors never respawn. Repeat hunts come only from bounties:
@@ -11881,6 +11882,10 @@ counterplay or arena contradicts. Default applied: (b). Ian can overrule any row
 
 ## Tinkers metal members: tin, zinc, brass, cast iron (2026-12-09, agent defaults, #1827)
 
+**Extended by Ian's call of 2026-12-14 (#3511):** tin and zinc stay ruled out as below. Nickel, sky steel, energite,
+prometheum, titanium and iridium, which this ruling would have covered as machine metals too, each get a Tinkers
+material with one verb: see "The six mod metals get Tinkers materials" at the end.
+
 1. **Tin, zinc and brass get no Tinkers material.** Their roles are machine roles (material-roles.md: tin is solder,
    plating and bronze's other half; zinc is brass's other half; brass is Create's precision tier), and #934 already
    settled brass as a machine metal. A Tinkers head with only stats would be a stat-only tier, a collision. Their
@@ -15196,6 +15201,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   Building them is [#3486](https://github.com/cybersicilian/exilecraft/issues/3486). Their names and pages land
   with the entities (§ "Bestiary pages wait for their creatures").
 - Agent defaults, Ian may overrule:
+  - *Overruled by Ian 2026-12-14:* the next default. The clockwork class Artificia moved into Automata
+    (§ "The clockwork class moves into Automata").
   - **Machinae stays as it is.** The earlier note that "the Systema has no kingdom for machines" was wrong:
     Machinae already holds the golems and the old order's engines (27 genera, the Foundry Keeper and the Stillwork's
     brass fauna among them). Nothing was moved out of it; moving its class Artificia into Automata is a rename of
@@ -16377,7 +16384,8 @@ Ian answered the dashboard's calls on 2026-12-13. Each line here replaces an age
   to 8 diamond beads; 900 to 1,800 is 9 to 18 topaz; the Thrummother's repeat 60 stays 60 garnets), so nothing was
   retuned. `coin_worth.py` reads the boss rows of `bosses.csv` (our mods' mobs, plus the Echoes) and its `--check`
   fails on any of them paying by worth. Not changed, for Ian or the loot lane: other mods' boss tables in the
-  datapack (generated; they pay by worth), mob drops and chests.
+  datapack (generated; they pay by worth), mob drops and chests. (Settled 2026-12-14, § "Every mob drops beads":
+  other mods' bosses name beads too, mobs are paid by one hook, chests keep paying by worth.)
 
 ## The Bedrock Extractor's bit is tungsten carbide, at Act 9 (#1386, #3485; Ian, 2026-12-13)
 
@@ -16689,7 +16697,8 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
 - **Found** working through the Exile Core failures of the GameTest first run
   (`docs/handoff/gametest-first-run-2026-12-14.md`). Most were tests out of step with rules already settled (bare
   levers, the retired furnace and hopper, seven-perk form trees); these three were choices.
-- **Four formed machines borrow a vanilla icon in the tree**: `construction/stoneworks`, `husbandry/parlour`,
+- **Four formed machines borrow a vanilla icon in the tree** (overruled by Ian, 2026-12-14: "draw the art"; see
+  "Tree icons for four formed machines" below): `construction/stoneworks`, `husbandry/parlour`,
   `husbandry/abattoir` and `husbandry/cloning_vat` named their multiblock's id as the icon, which is no item, so the
   node drew nothing. Until each has an icon of its own (art owed, with the Blender redo of the formed machines) they
   show stone bricks, a spruce fence gate, iron bars and glass. `tools/advancements/check_ids.py` now refuses an icon
@@ -16778,10 +16787,11 @@ Design: [mobs for scaling](../inspiration/2026-12-06-mobs-for-scaling.md) § P10
    Starborn mobs already take (`AffixTable.bandUp`), so Exile Core's level gap weighs it against an Act 8 character.
 6. **Part breaks pay plates, one a part, once a part** (agent default). A leg that regrows and breaks again pays
    nothing; the first form and a Recurrence boss drop none. No coins and no extra beads: the kill pays the Engine's
-   own fixed beads. Left for play: a shrine Engine that resets is a new Engine, so its legs can pay again.
+   own fixed beads. A shrine Engine that resets is a new Engine, so its legs could pay again: settled by the day's
+   rest in § "Starborn: Ian's answers of 2026-12-14" (#3509).
 7. **What a plate feeds** (agent default). It is star matter (`#exile_frontier:star_matter`), so one wakes a charger
-   on the Stellar Cannon's crown, the use the tag already has. A Tinkers plating use is not built. Ian may prefer the
-   plating and no Cannon use; the tag line is the whole of it.
+   on the Stellar Cannon's crown, the use the tag already has. **Ian, 2026-12-14: it is also a Tinkers plating**, on
+   top of the Cannon use (§ "Starborn: Ian's answers of 2026-12-14").
 8. **Boss trials keep the forms apart** (agent default). `/exile boss mossback_engine_starborn` and its row on the
    Bosses tab call the returned form whatever the Seal (a testing tool, as the other calls skip their climbs); a
    recorded fight carries `context.form` and the form's own name, and the Fights tab filters by form. The first
@@ -16830,3 +16840,471 @@ building them (agent's choices, Ian may overrule):
 6. **The boss is a side boss at Act 5**, the act of the Deep, and a ray and not a fourth great worm. Her verb is to
    strand her; the amp eels are her attendants, and bronze resists her as it resists them.
 
+
+## Tree icons for four formed machines: drawn (Ian's call of 2026-12-14)
+
+- **Asked**: the tree nodes for the stoneworks yard, milking parlour, abattoir and cloning vat had no icon; the agent
+  default was vanilla stand-ins (stone bricks, a spruce fence gate, iron bars, glass) until art was drawn.
+- **Ian**: "draw the art".
+- **Built** (not compiled, not seen in game): a node's icon must be an item and a formed machine's id is not one, so
+  each machine has an emblem item that exists only to be drawn: `exile_core:stoneworks_yard_emblem` (the yard's saw
+  in a dressed block), `milking_parlour_emblem` (a pail of milk on the milking stool; the churn is already the
+  parlour's perk), `abattoir_emblem` (a hung carcass) and `cloning_vat_emblem` (a creature growing in the vat).
+  `tools/textures/tree_icons.py` draws them by hand to `docs/sprite-style.md` and writes their models (`--check`);
+  `progress/TreeIcons.java` registers them. They are in no creative tab, recipe or loot, tagged
+  `c:hidden_from_recipe_viewers`, and `hide` in `ledger/gear.csv`.
+- **To change a drawing**: edit its 16 rows in `tree_icons.py` and run it. Another formed machine with no item gets
+  a tree icon the same way: a row there, a line in `TreeIcons`, a name in the lang file and the hide tag.
+
+## The writer calls Claude over java.net.http, no SDK; Skald's Recovery default stands (#1656, #1722; Ian's calls of 2026-12-14)
+
+- **#1656, the Claude adapter's transport: plain `java.net.http` with no new dependency, not the SDK jar** (Ian,
+  2026-12-14). This overrules the agent default of 2026-12-13 ("the official Java SDK jar-in-jar", § "The writer
+  service" above: "The Claude adapter is `ai/ClaudeWriter`, on `anthropic-java` 3.21.0"). Built: `ai/ClaudeWire`
+  (exile-rules) writes the Messages API request and reads the reply with the rules library's own `Json`;
+  `ai/ClaudeHttpWriter` sends it with the JDK's HTTP client. Same request as before (rules and bible as cached system
+  blocks, adaptive thinking, `writer_effort`, a JSON schema for the answer); the key is read from
+  `ANTHROPIC_API_KEY` at each call, goes only into the `x-api-key` header, and is never logged; redirects are not
+  followed; `timeout_ms` bounds the whole call with at most two retries inside it; every failure is an empty answer,
+  so the template stands.
+- **Host-only is unchanged** (Ian, 2026-12-13, #3465). The adapter's code is in exile-rules (so it is tested like
+  `JevJudge`), but only Exile Writer, the host-only jar, installs it.
+- **The SDK is out** (2026-12-15; the same call covers it): `ClaudeWriter` and the `anthropic-java` dependency
+  (Maven Central, `implementation`, `jarJar`, `additionalRuntimeClasspath`) are removed from `mods/exile-writer`, so
+  `exile_writer.jar` drops about 60 MB to a few kilobytes. It stays the host-only jar (#3465); it is not turned into
+  a setting.
+- **Agent default: no server-side refusal fallback.** A refusal is an empty answer and the template shows, as the
+  design says (off is a mode); the API's beta `fallbacks` parameter, which would retry a declined piece on another
+  model, is not sent, since `writer_model` is free text and a model that turns the parameter down would fail every
+  call.
+- **#1656, the 40 calls a day:** left as it is until a live run shows the quality (Ian kept the default).
+- **#1722, Recovery questlines are told from the Skald script by default, with the Java fallback** (Ian kept the
+  default). Checked in the code: `SkaldPlay` turns it off only for `-Dexile.skald.recovery=false`. Nothing changed.
+- 26 JUnit tests (`ClaudeWireTest`, `ClaudeHttpWriterTest`) pass under plain `javac` and the JUnit console, the
+  second against a stub of the API on localhost. Not built with Gradle, the mods not compiled, no live call.
+
+## The clockwork class moves into Automata; the roster's other answers stand (#2487; Ian's calls of 2026-12-14)
+
+- **Ian's answer: move the clockwork class into Automata** (asked as "leave Machinae, Automata holds only the
+  Artificers' wardens" or "move the clockwork class (about 20 genera) into Automata"). This overrules the agent
+  default of 2026-12-13 ("Machinae stays as it is", § "Automata are a Systema kingdom of their own").
+  - **What moved:** the class Artificia whole, its ten orders and twenty genera (*Teletor*, *Ferrobotus*, *Notor*,
+    *Mensor*, *Minaguardia*, *Campana*, *Fusor*, *Orrerium*, *Planetula*, *Machinula*, *Stimulator*, *Machinaquila*,
+    *Geranos*, *Funambulus*, *Horologapis*, *Rotarius*, *Oscillator*, *Horologium*, *Concordia*, *Focus*), which
+    name 24 creatures: the Foundry Keeper and Slag Regent, the Tolling Ring, the Gale Orrery, the Act 9 engines and
+    the Stillwork's brass fauna among them. Only the kingdom column of `tools/bestiary/genera.csv` changed.
+  - **What stayed stable:** every genus, family, order, class and species name, every entity id and every page.
+    Nothing in a save names a kingdom (the Systema is read from data at load), so worlds need no migration.
+  - **Automata now has two classes:** Artificia (the old order's engines and clockwork) and Elaterata (the wardens,
+    genus *Vigilator*). **Machinae keeps one,** Golemata: the golems, seven genera.
+  - **Agent default: no built page's weaknesses change.** The kingdom rule in `gen_fauna.py` (Automata take
+    lightning and turn blades; Machinae take blunt and turn blades) is applied when that generator writes a page,
+    and none of the 24 moved creatures is in its table: the engines' weaknesses were set by hand with their fights
+    (the Foundry Keeper takes blunt and cold) and stay as they are. A clockwork page written from now on takes the
+    Automata rule.
+  - **Agent default: verdigris oil is unchanged.** "Machines take it double" is the entity tag
+    `exile_core:corrodes_double`, not the kingdom.
+  - Followed through: `SystemaDataTest` (the Foundry Keeper's lineage starts Automata, Artificia; the iron golem's
+    Machinae, Golemata), the kingdom lines of `tools/encyclopedia/natural_history.py`, docs/bestiary.md,
+    docs/progression/families/fauna.md, and the shipped `genera.json` and `systema.json` (`gen_systema.py`).
+- **Closing the act floors (Act 0 short by 24, Act 7 by 9, Act 8 by 16): the default stands.** The ports (Ice and
+  Fire, Whisperwoods, Sully's Mod) are approved for Acts 7 and 8 once their jars are indexed, plus two small own
+  families for Act 0. The ports cannot be judged or wired without the jars and the content index, which are on
+  Ian's Mac.
+- **The stonewasp hive is woken by machine drills too, once the cell block exists: the default stands.** The jelly
+  cell block is still art owed (§ "Wild fauna built"), so only a player's own digging stirs the hive today
+  (`WildWakes`).
+- **Acts 9 and 10 keep the cap** at the built forms until #2660's models exist (§ "Act 9-10 roster cap").
+
+## Starborn: Ian's answers of 2026-12-14, and the plate farm closed (#3509, #3380; built 2026-12-15, not compiled)
+
+Ian answered the three calls the Starborn rerun raised (dashboard rows "From the Starborn rerun"). Plan and status:
+[docs/bosses/05-mossback-engine.md](../bosses/05-mossback-engine.md) § Starborn.
+
+1. **The Starborn Plate is also a Tinkers plating (Ian, 2026-12-14)**, on top of waking a Stellar Cannon charger.
+   Asked as "star matter only (built)", "also a Tinkers plating" or "something else"; this overrules the agent default
+   of 2026-12-14 (star matter only). Built as the other boss materials are (§ "Boss materials and wiring outside
+   Frontier"): Exile Tinkers' `starborn` material, dropped only, tier 4, one plate an ingot's worth. How it is built
+   is the agent's:
+   - **Plating only** (helmet, chestplate, leggings, boots, shield). It is a plate: no maille, no binding, no head.
+   - **Its trait is Lodestar, the Engine's move in the wearer's hands** (rule 2, a verb). While you sneak, every foe
+     within 8 blocks that can see you is drawn toward you at 0.1 blocks a tick (half the Engine's draw), to 2 blocks
+     and no nearer. The verb is to gather a fight onto yourself. A foe behind a wall is not drawn (the Lodestar's
+     answer, turned round); the draw strikes nobody and never slows a foe already charging; knockback resistance
+     scales it, so a boss holds its ground. "Foe" is a hostile kind or anything that has marked the wearer, so pets,
+     townsfolk and livestock are left alone. One worn piece is enough and more draw no harder.
+   - **No bigger number.** Its armour, toughness and durability are Tithebone's (the Act 7 boss plating), to the
+     digit. The swap test passes on the trait alone: Displace, the Gaff and Undertow each move one foe on a blow;
+     Lodestar moves every foe in sight and needs no blow.
+   - Rule `Tempered.Plating` (JUnit `TemperedTest`), `LodestarModifier`, GameTest `StarbornPlatingGameTest`.
+2. **The Recurrence's Mossback rung is the Starborn form (Ian, 2026-12-14)**, overruling the agent default (the base
+   form). `Recurrence.returned` tempers the rung before it joins the world; the Recurrence does not ask the Seal or
+   the kill flag again (it opens after the Archon, and an operator's early run meets the same rung): `Tempered.recurs`.
+   - **Its drops rule is kept on purpose (agent default): the rung pays no Starborn Plates.** `Tempered.plates` still
+     answers none for a boss the Recurrence called. Every rung of the Recurrence drops nothing and the run pays once,
+     at its end (the Infinity Ingot, #3246); a rung that paid plates would be the one exception, and a seeded run
+     would be a second way round the day's rest below. A leg broken there leaves no rest on the world's record either,
+     so a Recurrence run never costs the shrine its plates.
+3. **After the Seal the shrine always wakes the Starborn form (Ian, 2026-12-14: the default stands).** No choice at
+   the crank; the first form is called only by `/exile boss mossback_engine`. Nothing changed in code.
+4. **Plates cannot be farmed by resetting the shrine (agent default, Ian may overrule; #3509 item 1).** A shrine
+   Engine that resets is a new body, so "once a part" on the body alone let its legs pay at every crank. Now a part
+   that pays a plate **rests for a day of world time** (24000 ticks of game time, which a bed does not skip), and the
+   rest is kept with the world by the boss's kind and the part (`mossback_engine/leg_l2`; `Tempering.Rests`, a saved
+   record), not with the body. So the Engine pays six plates a day at most, one a leg, however often it is cranked,
+   and a full suit of plating (about 16 plates by Tinkers' plating costs, not checked against the jar) is some three days' fights. Considered and not taken: plates only on the kill
+   (a wipe after five legs would pay nothing for real work); once a world (the plating would never be finished);
+   a calendar day (a bed would reset it). Rule `Tempered.rested` and `Tempered.PLATE_REST`; JUnit
+   `aResetShrineCannotFarmPlates`; GameTest `aNewEngineCannotBeFarmedForPlates`.
+5. **Art owed is on the queue** (`docs/art/queue.json`, `boss-mossback-starborn`): the plate's sprite, a `lodestar`
+   clip, a Starborn skin and glowmask, its sounds. The Starborn plating's colours are a recolour palette until then.
+6. **Left for play (#3450):** whether the level gap makes the Act 3 health pool a fair Act 8 fight (#3509 item 5),
+   and how the plating's draw feels in a crowd.
+
+## Every mob drops beads; no mob table pays by worth (#3487; Ian's call of 2026-12-14)
+
+- **Ian's answer: "every mob should have a bead reward like terraria's coin rewards".** Asked as "(a) keep by-worth
+  for ordinary loot, fixed beads for bosses only; (b) make all loot fixed bead items". This overrules the agent
+  default (a) for mobs: paying a mob's money through `exile_commons:coins` in its loot table is out.
+- **Built as one hook and one table, not a number in each loot table.** Exile Commons' `CoinDrops` (it was already
+  there, paying one garnet per two points of max health) now pays every hostile mob a player kills, the pack's and
+  every other mod's alike, from `data/exile_commons/exile/bead_drops/drops.json` (`BeadDropTable`; the arithmetic is
+  `BeadDrops` in libs/exile-rules, with tests). As in Terraria, a mob has a worth, a tougher one a higher worth, and
+  the kill drops it give or take a spread, as the fewest beads.
+- **Agent defaults, the numbers (don't block on balance):**
+  - A common mob's worth by act, read off the mob's Exile level (`exile_core:mob_level`; the act row stands at the
+    middle of its level band and a level between takes the geometric step, as the role budgets do): 12, 20, 35, 60,
+    100, 170, 300, 500, 850, 1,500, 2,500 garnets for Acts 0 to 10. A creature no band names counts as level 1.
+  - Role (Core's mob budgets): swarm 0.5, common 1, skirmisher 1.5, bruiser 5. These are the shares Frontier's own
+    fauna tables already paid at Act 0 (8-16, 12-24 and 40-80 garnets).
+  - A hostile mob with no role is sized by its own native health over 20, between 0.5 and 10, so nothing hostile
+    pays nothing.
+  - An elite (an Apotheosis elite or invader, or a variant) pays 5 times over.
+  - A kill strays a third either side of the worth and always pays at least one garnet.
+  - So an Act 0 zombie drops 8 to 16 garnets, an Act 5 bruiser 6 to 11 topaz, an Act 10 bruiser about a sapphire
+    bead and a quarter. The amount still names no bead: the beads fall out of it (#1500 stands).
+- **Hostile** is what the game calls an `Enemy`; `#exile_commons:pays_beads` (empty) adds a dangerous creature some
+  mod wrote as an animal. Peaceful animals pay nothing.
+- **Farms mint no money** (the design bible's rule, kept; rule 5): only a player's own kill pays. A fall, lava, a
+  golem, a pet, a turret or a machine's fake player (a Create deployer) pays nothing. Agent default: the fake
+  player is refused by name, which the old hook did not do.
+- **Bosses and the hunt's monsters are not paid by the hook**: their own tables name fixed beads (Ian,
+  2026-12-13). Who that is, is one entity tag, `#exile_commons:pays_own_beads` (with `#c:bosses`): every `boss` mob
+  row of `bosses.csv`, any mod's, plus the creatures listed below.
+- **Other mods' boss tables name beads too** (the first line of #3487): 33 datapack tables and Exile Legends'
+  Winter Giant that paid by worth now pay the same amount as a count of the largest bead that divides it (Iron's
+  Dead King and Fire Boss 8 to 14 sapphire beads, in `generators/magic/boss_pools.json` as well; Mowzie's
+  Frostmaw, Sculptor and Umvuthi 8 to 14 sapphire, the Ferrous Wroughtnaut 6 to 10 topaz; Legendary Monsters'
+  seventeen, from the Obliterator's 12 to 20 diamond beads down to the Cloud Golem's 10 to 16 topaz; Alex's Caves'
+  Forsaken, Hullbreaker, Gum Worm and Luxtructosaurus; Aquamirae's Captain Cornelia; Ars Nouveau's Wilden Chimera;
+  Goety's Redstone Monstrosity; the Undergarden's Forgotten Guardian; Terramity's Gob and Trial Guardian). Nothing
+  was retuned.
+- **The hunt's five monsters** (Monster Expansion; #1500's "kill money by worth", overruled): 3-6, 4-8, 6-10, 15-30
+  and 50-100 topaz beads for the Skrythe, Ignathos, Rakoth, Leivekilth and Rhyza, the amounts they paid.
+- **Ordinary mobs' tables lost their money**, since the hook pays them: 63 tables (Frontier's 24 fauna, the
+  illagers of vanilla, Goety, Friends and Foes, Immersive Engineering and Iron's Artifice whose emeralds had become
+  coins, Aquamirae's maze crew, the cave creeper, two endermen, Mowzie's six Umvuthana, the Magnetron, the Warped
+  Fungussus, the Kobold Warrior). Where the money shared a weighted pool an empty entry of its weight stands in,
+  so the other drops keep their odds. Agent default: their old amounts are gone, not carried over as exceptions;
+  the table has no per-mob override, and a mob that should pay more gets a role or a place in the tag.
+- **Chests, pots, digs, gifts, the Questing Ram's reward and the pickpocket table keep paying by worth.** Ian's
+  answer was about mobs; a find is not a mob, and the 2026-12-01 rule (the amount, not the bead) still fits a
+  hoard. About 1,000 find tables are unchanged.
+- **The checker**: `tools/progression/coin_worth.py` now knows three kinds of table. In a find a bead or an emerald
+  becomes a worth; in a mob's table any money (a worth, a bead, an emerald) is taken out; in a table that pays its
+  own beads a worth becomes beads. `--check` fails on any of these left undone, on a ledger boss missing from the
+  tag, and on a shipped table that differs from `BeadDrops.DEFAULT`. `fixup_datapack.py` runs the same rewrite
+  after every regeneration, so a generator that still writes a mob's emeralds as coins is put right.
+  `test_coin_worth.py` (14 tests) and CI run it.
+- Not compiled, not booted: `BeadDropsTest` (10 tests) passes under plain `javac`; `CoinDrops`, `BeadDropTable`
+  and `BeadDropsGameTest` are unbuilt. Owed in play: that a kill's beads feel right against prices at each act.
+
+## The six mod metals get Tinkers materials (#3511; Ian's call of 2026-12-14; verbs are agent defaults)
+
+The question (ledger row `mechanic:tconstruct:mod_metals`): do nickel, sky steel, energite, prometheum, titanium and
+iridium stay machine metals like tin and zinc (#1827), or get Tinkers materials? Ian: **"they all get tinkers
+materials"**, one verb each and no bigger numbers. Tin, zinc and brass stay ruled out (#1827 stands for them).
+
+Built in Exile Tinkers (`tinkering/materials/*/<metal>.json`, `modifier/metal/`, rules `gear/MetalVerbs`). Each verb is
+the gear end of the metal's machine job in `material-roles.md`. The verbs, stats and sources are agent defaults; Ian
+can overrule any of them here.
+
+| Metal | Act | Trait | What it does | Parts | Made from |
+| --- | --- | --- | --- | --- | --- |
+| Nickel (magnets) | 7 | Disarming | A fully charged hit pulls what a mob holds out of its hand for 5 seconds. It has the weapon back after, and before it dies, so no drop is lost or gained. Not bosses, not players | head, handle, binding | `#c:ingots/nickel` |
+| Energite (power cores) | 7 | Dynamo | Each block broken and each blow landed makes charge by the work done (10 to 400 FE) and puts it in the first carried thing that takes charge, off hand first | head, handle, binding | `#c:ingots/energite` |
+| Sky steel (MEGA's cell alloy) | 8 | Holdover | What a killing blow did not need is held for 10 seconds and lands with the next blow; never more than the dead foe's whole health | head, handle, binding | `megacells:sky_steel_ingot` |
+| Prometheum (non-locality) | 9 | Entangled | Sneak-use on a container links the tool to it; what the tool mines, and the drops of what it kills, arrive there from any distance and dimension while that chunk is loaded | head, handle, binding | `#c:ingots/prometheum` |
+| Titanium (takes rocket exhaust) | 9 | Ablative | Fire and blast that would hurt the wearer are taken by the plating: a quarter a piece, 2 durability a point | plating (four pieces), maille | `#c:ingots/titanium` |
+| Iridium (contains stellar matter) | 9 | Containment | A struck foe cannot teleport for 5 seconds, and a blast it sets off goes nowhere | head, handle, binding | `celestech:iridium_alloy` |
+
+Calls made on the way (agent defaults):
+
+1. **Acts follow the materials ledger, not the old hook row.** The row said nickel 6, sky steel, energite and
+   prometheum 7, titanium 8. The ingots are Act 7 (nickel, energite), 8 (sky steel), 9 (prometheum, titanium), and
+   iridium alloy is Act 9, so the wield tags (`#exile_tinkers:wield/act_N`) and the role table use those. A material
+   that asked an act below its ingot's would gate nothing.
+2. **Iridium is made from CelesTech's iridium alloy.** ChemLib's iridium ingot has no source in the pack and is
+   hidden; the alloy is the pack's one iridium metal. Exile Tinkers tags it `#c:ingots/iridium_alloy` for the forge
+   (not `#c:ingots/iridium`, so Almost Unified leaves it alone).
+3. **Titanium is armour only.** Its job is to stand in exhaust, so its verb is the plate's. A titanium head would have
+   been a stat-only head. Its plating matches moonhorn's armour and toughness, so no act's best set changes.
+4. **No stat tier.** Every head sits under its act's best (starsteel at 7, enderite at 8, chiavellite and moonhorn at
+   9), so the yardstick's on-band player is unchanged and the metal is picked for its verb.
+5. **Forged, not cast.** Like every pack metal since #1494 they are hot-worked on the steel anvil (nickel at a Hot
+   fire, the rest at a seething blaze); the smeltery melts and casts their ingots where a molten fluid exists, and
+   casts no parts.
+6. **Andesite alloy and titanium alloy get no material.** The old row named them too. Andesite alloy is Create's
+   first kinetic tier, a machine metal by #1827's reasoning. Titanium alloy is titanium's hull stock: a second
+   titanium material would differ only in numbers (the swap test), so it rides titanium.
+7. **Verbs passed over, and why.** Nickel: a pull toward the struck foe (the Starborn plate's Lodestar, the Gaff and
+   Undertow already pull), bending arrows into a struck foe (the Arc Wand's Magnetise) and finding ore (the resource
+   scanner, vein sense and the prospecting chip). Iridium: also stopping a slime's split (the Gelcutter's Gelcut).
+
+Not compiled, not booted. `MetalVerbsTest` (6 tests) passes under plain `javac`; the six trait classes are unbuilt.
+`MetalTraitsGameTest` has one test a trait (written 2026-12-15, not run): nickel and titanium build the real material;
+the four whose mods a dev run may lack put the trait on an iron pick and check the material only when the mod is there. Art owed: part sprites for the six (they show as tinted grey metal until
+`gen_material_parts.py` runs against Tinkers' jar) and six modifier icons.
+
+## Coin wording is beads in the ledger, the matrix and the boss plans (#3487 lines 3 and 4; 2026-12-15)
+
+- Follows "Yep, we ditched coins. We're on beads" (Ian, 2026-12-13) and § "Every mob drops beads". No amount
+  changed; each sentence now says what the loot table pays.
+- **Ledger rows** (65 rows in 12 CSVs): a boss or miniboss row names its table's beads (Frostmaw 8-14 sapphire
+  beads, the Obliterator 12-20 diamond beads, the Echoes "15 then 8 diamond beads", the Archon "20 then 8"); an
+  ordinary mob's row says it drops beads from the kill hook; a find's row says "beads by worth"; the fourteen
+  accessory combos cost "a topaz bead" (the recipes already did) and the market stall "a garnet bead"; Umvuthi's
+  trade is 7 sapphire beads (the config already was). The same strings are fixed in the ledger generators that
+  carry them (ars, bosses, depths, gear, guns, quark, twilight, vitae), which were not rerun.
+- **Left as they are, on purpose:** the bead rows' "the copper coin's worth" history notes (create-core.csv), other
+  mods' own item names (Create Deco's Copper Coin, Dusty Decorations' Gold Coins: cut or merged rows in decor.csv),
+  and Charon's Obol in Vohr's plan, which is an item.
+- **Matrix** (six family JSON files and the three pages `check_matrix.py` writes from them): the same sentences.
+- **Boss plans** (docs/bosses): each money line now says what is built. Not built yet, and said so in the plan:
+  the Tolling Ring (60 then 40 garnet beads planned), the Foundry Keeper (40-60 topaz beads), the Gale Orrery (3-5
+  sapphire beads) and Vohr ym Terat (120-180 topaz beads); their tables pay no beads, and the kill hook skips a
+  boss, so those four fights pay no money today. The Gleam Consort's plan now states the table as built (10-20
+  topaz beads every kill, not the planned 3 then 1 diamond beads); the Mossback's repeat line already did; the
+  Terramity side bosses name 3-5 and 8-12 topaz beads.
+- **No wording check in `coin_worth.py`** (agent default): "platinum", "gold coin" and "copper coin" are also a
+  metal, other mods' item names and history notes in the same columns, so a check would need an allow-list longer
+  than the rule.
+
+## Crime skills: the fifth-wave calls, built (#1501; Ian's calls of 2026-12-14)
+
+Ian answered the "Fifth wave (crime skills #1501)" calls on 2026-12-14. The bold default stands for four; he overruled
+one. Built 2026-12-15, not compiled.
+
+1. **Yard Rules: spawn an NPC prisoner in occupied cells** (Ian, overruling the default "player cellmates only").
+   While a player serves a sentence in a cell, online and inside it, the cell holds one more prisoner
+   (`law/watch/Inmates`, rules in `InmateRules`). Agent defaults inside his call: "occupied" means a player is serving
+   there now (no townsperson is ever jailed, so nothing else occupies a cell); the prisoner is a townsperson on no
+   town's ledger, as a coach stop's carter is; they take no harm; they are never saved (one that loads from disk is
+   dropped), so they are simply gone when the cell empties rather than walked out; using them is talk (four lines, and
+   Cellmate's rumour in their voice); with Yard Rules they go for whoever strikes their cellmate, guards included,
+   and let go 8 blocks from the cell. No jailbreak hook: the crime skills define none for another prisoner.
+2. **Cash Only waives the fence's cut on coin sales** (default stands). A fence pays every sale in coin, so with
+   Cash Only a fence keeps no cut (`LawPerks.cutOff`). This is the same switch as Fencing's Made (90) at Tax Evasion
+   30; left so, as balance does not block. If it should be narrower, the choice is Ian's.
+3. **Charitable Foundation is re-pointed at the town's treasury and the next toll** (default stands). No new verb:
+   the gift is coin already put on a town's books at its ledger. A toll that town keeps is met from that account
+   first, each copper counting as two, and goes to the treasury; the purse owes what is left (`TaxRules.gift`,
+   `TollGate.gift`). Nothing on the books, or a toll no town keeps, and the toll stands.
+4. **Towns post wanted posters on raid leaders, on the reeve's board, paid from the treasury** (default stands). The
+   poster is the board's existing clear-the-lair card; it now names a bounty of 150 copper, 75 more for each further
+   escape, at most 600 (`BountyRules.posted`). The town pays it from its treasury when the leader is ended, shared
+   equally with the party near, each share raised by the hunter's bounty-coin bonus; a poor town pays what it has
+   (`reeve/Posters`). **Wanted** (20) puts a taken poster's leader on the compass bar within 128 blocks. **Retainer**
+   is 60 copper a week from the treasury of a town whose poster the hunter cleared, first a week after the poster,
+   only while none of its leaders is at large and the hunter is in the world. **Bring Them In** and **Most Wanted**
+   are not built: the first needs a bound foe that walks to a guardhouse, the second the realm's titles (#1501).
+5. **Masked means no report and no lost regard** (default stands, as built).
+6. **An empty town is lawless** (the first GameTest run's call; default stands, as coded): `Law.charter` gives a town
+   with no residents the lawless charter. `LawGameTest.anEmptyTownIsLawless` now holds it.
+
+## The last boss tables name their beads; the Winter Giant is a boss row (#3487; 2026-12-15)
+
+- **Four boss tables that paid no money now pay the plans' beads** (built, not compiled), with the mechanism the
+  other bosses use (`exile_frontier:first_kill` on the boss's flag, `exile_frontier:fighters` for one roll per
+  fighter):
+  - Tolling Ring: 60 garnet beads per fighter on the first kill, 40 after.
+  - Foundry Keeper: 40-60 topaz beads in each player's vault roll (`vaults/foundry_keeper.json`), in place of the
+    3-6 gold ingots, as its plan said. `coin_worth.py` keeps that vault table as a boss reward.
+  - Gale Orrery: 3-5 sapphire beads per fighter, every kill (the plan names no repeat amount).
+  - Vohr ym Terat: the plan's 120-180 topaz per fighter, named as 1 sapphire bead and 20-80 topaz beads (agent
+    default: the fewest beads, since a bead stacks to 100), every kill.
+- **The Gleam Consort pays its plan**: 3 diamond beads on the first kill, 1 after, in place of 10-20 topaz beads
+  every kill. This is a retune upward, to the plan and to its Act 9 neighbours (the Concord Engine pays 3 then 1
+  diamond beads); it overrules the #3455 default "each amount is kept" for this one table.
+- **The Winter Giant is a `boss` row** in `bosses.csv` (moved from `fauna.csv`, where it was a `mob` row): a `hook`
+  row, built and not compiled (#3381), play check #3450. It pays 1 sapphire bead from its own table and is in
+  `#exile_commons:pays_own_beads`. Its trophy and material slots are `todo #3381`. Core's mob budgets still give
+  it the bruiser role; that is left for #3381.
+- Ledger rows for the five bosses above, the Splinter Matriarch and the Thrummother name the beads their tables
+  pay. Coin wording is also out of `tools/wiki/wiki.json`, `tools/encyclopedia/src` and the generators' comments
+  (sources only; the wiki and the Compendium were not rebuilt).
+
+## Artificer automata built: four wardens, cold until woken (#3486, #2487, 2026-12-15; agent defaults, Ian may overrule)
+
+The family designed in `roster.json` is built in Exile Frontier's `wardens` package in the wild fauna's pattern (a
+`PartedMob` on GeckoLib, one verb a form, a tell of at least 15 ticks, one breakable part that takes the verb away):
+Winder, Watchlamp, Usher, Doorward (docs/automata.md § "The Artificers' wardens"). Not compiled, not seen in play.
+Defaults taken:
+
+- **Every warden is cold from the moment it is made**, a spawn egg's too, and never despawns.
+- **What "a charged cell taken" means**: a charged Resonance cell lifted off the floor, or a container closed with
+  more charged cells in the player's pack than when it was opened. A flat cell wakes nothing. **Power** is redstone
+  power at the block a warden stands in or the floor under it. Either wakes every sleeper within 12 blocks.
+- **A blow wakes the one struck and the cluster's Winders only.** So a hall can be taken one warden at a time if
+  the Winders are stopped, and taking the cell first is the loud way. Every waking is 40 ticks of ticking.
+- **The Winder's key breaks at one good blow** (a tenth of its health) and it is then cold for good; with nobody
+  left to wind it nips at ankles, feebly.
+- **The Usher's "door" is the way its mark came**: it carries them 12 blocks from its post along the line they
+  stood on when the bell rang. Its room is 10 blocks round its post. The hold is a pull each tick, not a mount, so
+  a sneak does not slip it; a blow that cracks the arm does.
+- **The Doorward's plates never break** and turn blows cold or awake (a twentieth gets through, 80 degrees either
+  side of its front); it does not chase. Its cell is a weak spot, and **pulled out it is a flat Resonance cell in
+  the hand**: the one thing the family gives beyond beads.
+- **No new material and no loot table money**: a kill pays beads by role through the one hook (Ian, 2026-12-14).
+- **Weaknesses are the kingdom's rule**: lightning; they turn blades and do not burn. They are in
+  `exile_core:corrodes_double`.
+- **Nothing places them yet.** No Act 7-8 Artificer hall exists to stand them in, and inventing one (where, what
+  it looks like, what it holds) is a design of its own. `Wardens.stand` and the structure tag
+  `exile_frontier:artificer_halls` (empty; the pages' habitat) wait for it. Until then the census counts four mobs
+  the world does not hold.
+- **Stand-ins**: one box model, its clips and four skins by rule (`tools/textures/artificer_wardens.py`); sounds
+  are vanilla's (iron golem, comparator, bell, beacon). The family model, clips and skins are art owed.
+
+## Two small own families for Act 0, designed (#2487; Ian's call of 2026-12-14; the forms are agent drafts)
+
+Ian kept the default: the ports for Acts 7 and 8 once their jars are indexed, plus two small own families for
+Act 0. The two are in `roster.json` as planned (the census lists them as Planned, never as met), two forms each,
+both brought by the player's own work (the mobs-for-scaling P4 shape):
+
+- **Tide scuttlers** (shore, Acts 0-2): Shellpicker (swarm, Snatch: runs for the sea with a stack of goods left
+  lying; killed first, it drops it), Mudback (bruiser, Bury: heaves up under whoever walks over its mound).
+- **Ember moths** (a camp at night, Acts 0-2): Cindermoth (swarm, Smother: beats out the nearest campfire or
+  torch), Duskwing (skirmisher, Dive: only at someone standing in the dark).
+- Names, verbs and Latin are first drafts. Not built: no entities, pages or Systema rows (those land with the
+  entities). Four forms leave Act 0 about 20 short of its floor of 40.
+
+## Bounty Hunting's poster verbs (#1501, 2026-12-15; agent defaults, Ian may overrule)
+
+Built on the wanted posters of Ian's call of 2026-12-14 (the reeve board's card on a raid leader who got away). Not
+compiled.
+
+- **Wanted Poster is a sheet of paper**, no new item: a hunter with the perk who takes a card is handed vanilla paper
+  made out to the leader ("Wanted: Grask"). Held in either hand it turns the compass to the leader's camp, which is
+  where it was last seen. Everyone still gets the twenty-minute lead for taking the card; the sheet is the lasting one.
+- **Ask Around is answered by distance, not by a recorded path**: a townsperson has seen the leader if it raids their
+  town or camps within 1,500 blocks, and says which way the camp lies. Leaders keep no path to answer from.
+- **Bring Them In uses a lead as the rope and the watch as the guardhouse.** A lead on a postered leader at a quarter
+  health or less binds it: it is leashed to the hunter (vanilla's ten-block rope) and picks no fight. Within 6 blocks of
+  a guard of the town that posted it, it is handed over: double the bounty from the treasury, the leader's raiding is
+  over (chronicled as its end at its camp, so undertakings that wait on that still close), no trophy drops. A snapped
+  rope or a hunter who leaves looses it. Only raid leaders with a standing poster can be bound, not every named foe.
+- **Most Wanted is the leader that has got away oftenest, three times at least.** A hunter at 99 finds its poster on
+  every reeve's board, not only its own town's, and can take it there; its own town still pays. **The title is not
+  built:** the pack has no titles a player carries for a deed (R8).
+
+## Crime skills: the escort and eight more unlocks (#1501, 2026-12-15; agent defaults, Ian may overrule)
+
+Not compiled. Each is a thing done; the figures are first guesses and nothing waits on them.
+
+- **Legend of the Road's escort is fear of a place, kept a week.** Where the masked Legend was named, the roads
+  within 1,024 blocks are feared for seven days: whoever is put on the road there walks with twice the company, and a
+  lone peddler takes one rider (twice none is none). In memory only; a restart forgets.
+- **Rebrand happens in the pen, not after.** A rustled animal already loses its town's mark when it is led off, so
+  shears or a dye on a town's animal where it stands mark it over: unseen, it is the rustler's and walks out as their
+  own; seen, that is the theft. No collar item.
+- **Stampede is a shot, as Spook the Horses is.** It lands within 5 blocks of a town's animal, every animal within 10
+  bolts, and for a minute the first animal that rustler leads off that town's ground is not missed.
+- **Wrong Guy drops the report, it does not weaken it**: beyond 16 blocks, or with the liar in the dark (raw light 7
+  or less), a witness says they could not tell who it was. Guards too.
+- **Make an Example is the fallen foe's own kind within 12 blocks**, no bosses; they drop their quarrel and run.
+- **Shakedown is a line at the counter, no roll**: once a day, anyone who keeps a shop sells to you at a third off
+  until the day turns, at a threat's cost in regard (a keeper who comes to hate you shuts the shop, as ever).
+- **Protection is one keeper at a time, 40 copper a week, collected in person** from the town's till (shops have no
+  purse of their own); an empty till owes it still. The shop you protect cannot be shaken down.
+- **Shiv comes from the bed frame alone**, by crouch-using the cell's bed, one a sentence: the pack has no spoon. It
+  is Improvised Weapons' shiv, the one a broken bottle makes.
+- **Escape Artist opens the lock at each dawn after the first night**, as a filed lock opens; walking out is still a
+  breakout, with its heat.
+- **Left unbuilt, each for a system the pack lacks** (reasons in `skills-niche-6.md` under each skill): Case the
+  Joint, Heist, Back Roads, Creative Accounting, Offshore, Loophole, Friends in High Places, Shopping List, Front, and
+  Most Wanted's title.
+
+## Defaults Ian kept, checked against main and built where they were not (Ian's calls of 2026-12-14; #3461, #3433, #2993, #3457, #1562, the first GameTest run)
+
+Ian answered the calls file's rows from "Fourth wave" on, and on these the bold default stands. Each was read against
+the code and data on main on 2026-12-15; what was not yet as the default says was built then. Java in the mods is not
+compiled; the rules library (`libs/exile-rules`) was compiled with plain javac and its tests run, the Rust port with
+`cargo test`.
+
+- **The 240 aim is retired; the pool rule stands alone (#3461).** Built now (e3a6863054). `tools/skills/perk_budget.py` no longer closes a
+  sum on "up to 240 stat increases": its `--strict` mode and its list of perks "owed" by superskill are gone. It
+  counts the pool against the 998 picks a character gets by level 999 (one card a level, no stat raise, #3107), and
+  `--check` fails only if perks or feats are lost. `check_pool.py --strict` is the rule. This supersedes § "The perk
+  budget against the 240 rule" above and call 5 of § level 999. #3461 stays open for its other two boxes (423
+  deferred perks, 314 deferred feats).
+- **Fishing gives world cues only (#3433).** As built: `minigame.worldCues` is on in
+  `pack/config/tide/tide_client.json`, so the bar is not drawn and the fight is the bobber's swing and the ring of
+  ripples. Nothing to build. The agent default of § "The fishing fight is shown on the water" is now Ian's.
+- **Portals keep the flat glow under other shader packs (#2993).** As built: the pack ships Exile Lantern, which
+  lights the far side; no unshaded far image is composited for third-party packs. Nothing to build.
+- **Generator pages stay (#3457).** "Exists" means registered in code: the 25 bestiary pages stay and nothing is held
+  (`tools/bestiary/held/` is empty). `gen_systema.py --check` still fails on main for `exile_frontier:hundredcar`
+  alone (a page with no name in `species.csv`), which is not this call.
+- **Realm history: the demesne limit, and crypts stop claiming the beasts' caves (#1562).** Built now (9f631beebb) in the rules and
+  the Rust port, golden histories written again.
+  - A duke keeps three baronies in his own hand and a king five (`Titles.DUKE_KEEPS`, `KING_KEEPS`). Each spring a
+    ruler over his limit grants one barony, the farthest from his seat, to a reeve's family raised there as a new
+    house (`Succession.raise`), sworn to the liege the barony had, at the opinion and by the tithe rule of any grant.
+    Never the barony his seat stands in, never a player's house (a player grants their own), and nothing in a season
+    when one of his higher titles changes. A baron with no duchy is not limited: the rule is the duke's and the king's.
+  - A house's crypt no longer keeps a beast out of its cave (`Beasts.wake`): a tomb is the one standing site that does
+    not hold a den. Vaults, shrines, seats and hamlets still do, and a den that ever held a lair is still never used
+    again.
+  - **What it does** over ten 300-year fixture histories (seeds 1 to 8, 11, 2027): none ends as one realm (2 to 13
+    realms; before, 1 to 23, with seeds 3 and 8 at one; the spread narrows from the top too, seeds 4 and 5 falling
+    from 21 and 23 realms to 2 and 8), the most baronies one person holds falls from 5 to 39 down to
+    4 to 11, 36 to 111 grants a history, and revolts rise from 5 to 47 a history to 13 to 118, because a far barony
+    granted away is the one least held. `RealmHistoryTest.noHistoryEndsAsOneRealm` holds the floor (two realms at
+    least in each of seeds 1 to 8, five on average).
+  - **What it costs, for Ian to know:** a beast alive at the Wake is rarer. A granted barony's house is a family with
+    an untitled adult to send, so a wronged house nearly always has its hero and most beasts are slain within a few
+    years: 4 of featured seeds 1 to 90 end with a beast awake (24, 42, 46, 74), where 3 of seeds 1 to 20 did before.
+    The story tests that need a living beast (`StorySitesTest`, `StoryDelvesTest`) now also read seed 24; nothing they
+    assert was changed. The cause under it is older: a den is used once ever, so a 40-land history has run out of
+    dens by about year 275. Worth an issue of its own (dens that can be used again after a generation, or a hero
+    roll that does not grow with the house).
+  - **Found on the way:** a chronicle told from the start named the wrong house when a grudge that had passed to an
+    heir was laid down (`Annals` kept the grudge as sworn; the ledger passes it with the headship). Fixed; a resumed
+    chronicle and a whole one now tell the same line (`AnnalsResumeTest`).
+- **Iron, quartz and amber join the artifact material table (#1562).** Built now (9f631beebb). Each has its own verb, a palette row and the
+  parts that fit it (`legends/artifacts/materials.json`, `tools/artifacts/materials.json`, 24 new ids in
+  `library.txt`): **iron** (Act 1; head, plate, setting) is plain work any smith can set right at the anvil
+  (`anvil_mended`); **quartz** (Act 4; gem) is an oscillator that keeps true time (`timekeeping`); **amber** (Act 5;
+  gem) is a seal that keeps what it closes from spoiling (`sealing`). So a settler's iron blade and a Starwatch quartz
+  crown carry a trait of their own and not the fallback "mark of the hands that made it". The three traits are named
+  and registered like the table's others; like dense, tuned and most of them they have no hook in
+  `ArtifactTraitModifiers` yet. Art owed: three trait icons and the 24 parts (`docs/art/queue.json`). Generated
+  artifacts draw from the wider table, so those of Act 1 and later in an existing world may come out renamed.
+  Still open on #1562: heirloom materials that fit the form (an amethyst blade).
+- **A broken controller spills its slots (the first GameTest run).** As built (66fc84540c, 9bc8fdc7d4): a smeltery or
+  foundry controller drops itself once with its tank of metal; the items in its melting slots spill beside it and do
+  not ride the item (`keeps_state/pack.json`, `SmelteryKeepsStateGameTest`). The test's first expectation (one drop)
+  was the wrong side, and was changed then.
+- **An "any of" step with none of its ways loaded counts as met.** As built (56aef09a4d): `EarnedTrigger`, mirrored
+  in `walk.py`.
+- **Hold the volley (the Warden's Triple Lance).** Built now (7518411643). The plan (`LancePlan.fan`) looks for its clear 2 x 2
+  patch on a finer ring (32 bearings, quarter-block steps) and, where the struck player's own Sound Marks cover every
+  patch within 3 blocks, returns no fan at all. The Warden then holds the charge unlocked, looks again every 4 ticks
+  as marks burst and the target moves, locks when a patch exists, and lets the charge go unfired after 60 ticks (one
+  mark's fuse), so a player who keeps laying marks cannot pin it. The test was the wrong side, by this ruling:
+  `theTripleLanceAlwaysLeavesAClearPatch` asked that all 500 shots fire with a patch. It now asks that every volley
+  that fires has its patch, that the same shot with no marks is never held, and that holds stay rare (10 of 500 at
+  most; a port of the plan gives 4, runs 28, 53, 225 and 439).
+- **The Foundry tends its hall's fires while the Keeper lives.** As built (21e28e81a0, `KeepersHallCools.tend`).
+- **Tree icons:** not the default. Ian's answer was "draw the art"; see § "Tree icons for four formed machines:
+  drawn" above.

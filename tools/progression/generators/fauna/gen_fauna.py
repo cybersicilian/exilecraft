@@ -175,7 +175,9 @@ def weaknesses(entity, taxon, lineage, habitat):
     elif kingdom == "Machinae":
         w.append("blunt"); r.append("blades")
     elif kingdom == "Automata":
-        w.append("lightning"); r.append("blades")  # a surge overwinds the cell (Ian, 2026-12-13: their own kingdom)
+        # A surge overwinds the works (Ian, 2026-12-13: their own kingdom; 2026-12-14: the clockwork class Artificia
+        # moved here from Machinae). No Artificia mob is in this generator's table, so no written page changes.
+        w.append("lightning"); r.append("blades")
     elif kingdom == "Fae":
         w.append("blades")  # cold iron
     elif kingdom == "Animalia":
@@ -351,7 +353,7 @@ def swap_loot(o):
 
 
 def coins_for(e):
-    """An emerald entry as copper coins, ten to the emerald (rule 8: no emeralds; the vanilla family's rate)."""
+    """An emerald entry as garnet beads, ten to the emerald (rule 8: no emeralds; the vanilla family's rate)."""
     def ten(c):
         return c * 10 if isinstance(c, (int, float)) else {k: v * 10 if k in ("min", "max") else v for k, v in c.items()}
     fs = [dict(f, count=ten(f["count"])) if f.get("function", "").endswith("set_count") and "count" in f else f

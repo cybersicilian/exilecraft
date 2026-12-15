@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.law.watch;
 
 import com.cybersicilian.exile.rules.crime.LawEnds;
 import com.cybersicilian.exile.rules.crime.Standing;
+import com.cybersicilian.exile.rules.crime.CrimeUnlocks;
 import com.cybersicilian.exile.rules.crime.WatchRules;
 import com.cybersicilian.exile.rules.lockpick.LockTier;
 import com.cybersicilian.exile_commons.law.Law;
@@ -55,7 +56,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The cell (docs/crime/watch.md § The cell). "Come along" takes a wanted player there, takes the town's marked goods
  * off them, locks the door and starts the sentence, in real seconds counted while they are online and inside. Served:
  * the door opens and the slate is clean. Leaving early by any road (a picked lock, a pearl, Tunnel) is breaking out:
- * more heat, and the jailer calls the watch. Dying puts them back in the cell; its bed is no spawn point.
+ * more heat, and the jailer calls the watch. Dying puts them back in the cell; its bed is no spawn point. While they
+ * are in it the cell holds one more prisoner ({@link Inmates}). Doing Time's Shiv (45): crouch-using the cell's bed
+ * pulls a slat from its frame, a crude blade, once a sentence. Escape Artist (99): at each dawn after the first night
+ * the lock gives to their hand ({@link #slip}); walking out is still a breakout.
  */
 final class Jail {
     /** Ticks between counts of a prisoner's time. */
@@ -156,6 +160,7 @@ final class Jail {
         WatchData.get(level.getServer()).jail(who, new WatchData.Sentence(townId, level.dimension().location().toString(),
                 in, cell.min(), cell.max(), cell.doors(), seconds, st.heat()));
         Watch.unhunt(townId, who);
+        Inmates.tend(level.getServer());   // the cell's other prisoner is there as the dark lifts
         ExileHints.fire(p, Watch.HINT, "cell", com.cybersicilian.exile_core.hints.HintTip.Where.of(level.getBlockState(cell.doors().get(0)), cell.doors().get(0)));
         return true;
     }
@@ -181,6 +186,7 @@ final class Jail {
         s.servedTicks += ticks;
         data.setDirty();
         cellmate(p, s);
+        slip(p, s);
         for (BlockPos d : s.doors) {
             if (Locks.passUntil(level, p, d) > 0 && !openByHand(level, d)) swing(level, d, true);
         }
@@ -192,6 +198,7 @@ final class Jail {
         ServerLevel level = p.serverLevel();
         UUID who = Characters.id(p);
         WatchData.get(level.getServer()).free(who);
+        Inmates.tend(level.getServer());   // the cell empties: its other prisoner goes too
         if (served) {
             Law.clear(level, s.town, who, LawEnds.Clearance.SERVED);
             if (s.dungeon()) Law.clearWarrant(level, s.court, who);   // the court that held them is answered too
@@ -209,16 +216,65 @@ final class Jail {
     }
 
     /**
-     * Cellmate (Doing Time 15): half a minute into a sentence, a knock on the wall and one rumour of the realm from the
-     * next cell, once a sentence ({@link Watch#cellmate} finds it; with nothing new to tell, the wall stays quiet).
+     * Cellmate (Doing Time 15): half a minute into a sentence the cell's other prisoner ({@link Inmates}) passes on one
+     * rumour of the realm, once a sentence; asked sooner (used), they tell it then.
      */
     private static void cellmate(ServerPlayer p, WatchData.Sentence s) {
-        if (s.cellmateTold || s.servedTicks < CELLMATE_TICKS || !ExileSkills.has(p, CELLMATE)) return;
+        if (s.servedTicks >= CELLMATE_TICKS) rumour(p, s);
+    }
+
+    /**
+     * Tells {@code p} this sentence's rumour if they have Cellmate and haven't had it ({@link Watch#cellmate} finds it;
+     * with nothing new to tell, nothing is said). The cell's prisoner says it; in a cell with no room for one it comes
+     * as a knock on the wall and a note, as it did before there were prisoners. True when a rumour was told.
+     */
+    static boolean rumour(ServerPlayer p, WatchData.Sentence s) {
+        if (s.cellmateTold || !ExileSkills.has(p, CELLMATE)) return false;
         s.cellmateTold = true;
-        Watch.cellmate.apply(p, s.inside).ifPresent(line -> {
+        Optional<net.minecraft.network.chat.Component> line = Watch.cellmate.apply(p, s.inside);
+        if (line.isEmpty()) return false;
+        Optional<TownspersonEntity> inmate = Inmates.in(p.serverLevel(), s);
+        if (inmate.isPresent()) {
+            Cue.say(inmate.get(), line.get());
+        } else {
             p.serverLevel().playSound(null, s.inside, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.NEUTRAL, 0.5f, 0.6f);
-            Cue.read(p, List.of(line));
-        });
+            Cue.read(p, List.of(line.get()));
+        }
+        return true;
+    }
+
+    /**
+     * Escape Artist (Doing Time 99): no cell holds them past one night. At each dawn after the day they were put in,
+     * the lock gives: the doors let them through for {@link Locks#PASS_TICKS}, as a filed lock does. Walking out is
+     * still a breakout. True when the lock gave.
+     */
+    static boolean slip(ServerPlayer p, WatchData.Sentence s) {
+        ServerLevel level = p.serverLevel();
+        long day = Watch.day(level);
+        if (s.sinceDay < 0) s.sinceDay = day;
+        if (s.doors.isEmpty() || !CrimeUnlocks.slips(Watch.level(p, "doing_time"), s.sinceDay, day, s.slipDay)) return false;
+        s.slipDay = day;
+        BlockPos door = s.doors.get(0);
+        level.playSound(null, door, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.7f, 1.5f);
+        for (BlockPos d : s.doors) Locks.grantPass(level, p, d, level.getGameTime() + Locks.PASS_TICKS);
+        Cue.mark(p, door);
+        return true;
+    }
+
+    /**
+     * Shiv (Doing Time 45): a prisoner crouch-using the cell's bed pulls a slat from its frame and has a crude blade
+     * (Improvised Weapons' shiv, as a broken bottle makes), once a sentence. True when a blade was made.
+     */
+    static boolean shiv(ServerPlayer p, WatchData.Sentence s, BlockPos pos) {
+        ServerLevel level = p.serverLevel();
+        if (!p.isSecondaryUseActive() || !s.holds(pos)
+                || !(level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.BedBlock)
+                || !CrimeUnlocks.shivs(Watch.level(p, "doing_time"), s.shivMade)) return false;
+        s.shivMade = true;
+        ItemStack blade = com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks.makeBrokenBottleShiv();
+        if (!p.getInventory().add(blade)) p.drop(blade, false);
+        level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.6f, 1.4f);
+        return true;
     }
 
     /**
@@ -265,6 +321,7 @@ final class Jail {
         UUID who = Characters.id(p);
         MinecraftServer server = p.getServer();
         WatchData.get(server).free(who);
+        Inmates.tend(server);
         ServerLevel cellLevel = cellLevel(server, s);
         if (cellLevel != null) {
             unlock(cellLevel, s);
@@ -343,6 +400,11 @@ final class Jail {
                 || LockItems.isPick(e.getItemStack())) return;
         ServerLevel level = p.serverLevel();
         WatchData.get(level.getServer()).sentence(Characters.id(p)).ifPresent(s -> {
+            if (shiv(p, s, e.getPos())) {
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                e.setCanceled(true);
+                return;
+            }
             BlockPos door = Locks.key(level, e.getPos());
             if (s.doors.contains(door)) {
                 Cue.glance(p, door, Cue.Gauge.TIME, WatchRules.servedShare(s.seconds, s.servedTicks), new ItemStack(Items.CLOCK));
