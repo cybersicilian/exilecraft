@@ -174,7 +174,7 @@ floor out to radius 14 (loud, x1.5). The outer ring (14 to 22) stays deepslate.
 | Attack | Tell (visual + sound, ticks) | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
 | Rending Leap | crouch, heart flashes white, `exile_frontier:warden.leap_chuff`; 20 ticks; a white ring marks the landing (the target's spot at tick 5) | leaps up to 8 blocks to the heard target; landing shock radius 3 on the ground | leave the ring, or jump as it lands (the shock hits only the grounded) | 30% in the ring, 15% shock |
-| Triple Lance | as Sonic Lance; three lines 25 degrees apart lock at tick 20 | three beams at once | stand between lines (2.6 blocks apart at 6 blocks out); the plan always leaves one 2 x 2 clear patch within 3 blocks of the target | 40% per beam (one beam per player per volley) |
+| Triple Lance | as Sonic Lance; three lines 25 degrees apart lock at tick 20 | three beams at once | stand between lines (2.6 blocks apart at 6 blocks out); a volley that fires always leaves one 2 x 2 clear patch within 3 blocks of the target; if the target's own Sound Marks cover every patch, the Warden holds the charge unlocked until one exists | 40% per beam (one beam per player per volley) |
 | Sound Marks | every noise event of 8 or more leaves a teal ring 1.5 blocks wide on the floor where it happened, at once; it brightens over its last 20 ticks and clicks rising at 10 left | each mark bursts 60 ticks after it was made (at most one mark per player per 20 ticks) | do not stand in your own trail; moving quietly leaves none | 15% |
 | Deep Listen | as the Listen, and the floor sculk glows only where someone is heard | as the Listen; the spike also bursts any Sound Marks within 2 blocks of it | freeze; do not freeze inside a live mark | 25% |
 | The open heart | always on | melee and projectiles hitting its front between 1.6 and 2.8 blocks up (the heart's height, drawn) do x1.5 | attack the chest from the front, which is where its swing goes | none |
@@ -226,7 +226,8 @@ Built from the fight's own parts: noise, the sniff animation, the fight-block tr
 - **The hardest combination** (phase 2, two buds up): a Deep Listen ends, a Triple Lance locks on the loudest player who
   is standing among their own live Sound Marks, with a bud doubling their noise. **The way out:** the lance plan
   guarantees a 2 x 2 patch within 3 blocks that is free of lines and live marks (it rotates the fan by 12 degrees until
-  one exists), and the 14 ticks after the lock are enough to walk 2 blocks into it (walking is 4.3 blocks a second and leaves no
+  one exists; where the marks alone cover every patch, about 1 shot in 125 of the test's, it holds the volley and looks
+  again every 4 ticks, for 60 ticks at most, then lets the charge go: Ian, 2026-12-14), and the 14 ticks after the lock are enough to walk 2 blocks into it (walking is 4.3 blocks a second and leaves no
   mark; a sprint leaves one, which bursts 60 ticks later, long after the lance).
 - **Hidden help** (never seen): the stickiness of 15, the guaranteed safe patch, and Listen timing that never starts
   within 40 ticks of a Lance.
@@ -336,7 +337,8 @@ Ours (`exile_frontier:`):
 4. A sneaking or still player takes nothing in a Listen; a jumper gets a spike at their spot 15 ticks later; an empty
    Listen opens the +50% window.
 5. A Sound Mark bursts at its spot after 60 ticks and spares a player in the 40-tick grace.
-6. The Triple Lance plan always leaves a clear 2 x 2 within 3 blocks (random positions, 500 runs).
+6. A Triple Lance that fires always leaves a clear 2 x 2 within 3 blocks; it is held only when the player's own marks
+   leave none, never with no marks, and rarely (random positions, 500 runs).
 7. The Stalk: all still gives the x2 window; a mover gets the swing; ringing the bell ends it without the window.
 8. Leash: dragged past 24 it walks home and heals; empty arena for 200 ticks resets it.
 9. Placed blocks become sculk vein after 200 ticks; sculk, lanterns and shriekers are restored after death.
