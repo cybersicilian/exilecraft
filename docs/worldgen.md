@@ -467,12 +467,24 @@ structure's content stays where the ledger put it.
 | End city | **Mooring Spire**: a purpur spire of four floors on an end-stone footing, a gangway from its roof walk to a moored ship (`world/landmark/EndBuilders`); sited on the End's islands, never over the void | Starwatch | the End (8) | Shulkers on each floor and the ship; `end_city_treasure` chests; the ship's stern holds the Lootr elytra chest (`lootr:chests/elytra`, a wing membrane, #936) | **Built** 2026-12-13, not compiled; `minecraft:end_cities` off (frequency 0) |
 | Fortress | Nether kind | | Acts 4 to 7 | Wither altar | **Kept**: YUNG's Better Fortresses stays (agent default, #3431): it holds the Wither's altar (#2293), and a rebuild would only move it |
 
+**What pointed at a vanilla structure follows its rebuild** (#157, 2026-12-15). Switching a set off leaves every
+hook keyed on the old id pointing at nothing, so each moves with it: shipwreck maps lead to the Smuggler's Cache
+(`#minecraft:on_treasure_maps`), eyes of ender to the Sealed Gate (`#minecraft:eye_of_ender_located`), the Delver's
+charts and his captivity to the Hushed City (`#exile_frontier:delver_maps`, read by `ChartDeep` and `DelverCaptive`);
+Tide's monument catches (Aquathorn, monument treasure, Battlegill) bite in the Drowned Resonator and the Wrecker at the
+Foundered Barge (overrides in Exile Wilderness `data/tide` and `data/fishofthieves`); the bestiary names the rebuild as
+a vanilla mob's home (`tools/progression/generators/vanilla/bestiary.json`); and a rebuild takes its original's
+mob-level floor (`gen_place_bands.py` reads the ledger's `replaced_by`). Each list keeps the vanilla id too, so the
+mods still work without Exile Wilderness. Still keyed on vanilla ids with no rebuild to point at: Tide's Windbass and
+trial-chamber treasure (trial chambers live on only in the delves), and modded mobs that spawn by their own mod's hook
+on a vanilla structure (Goety's vizier and necromancer, Bok's Butterflies' peacemakers): #3527.
+
 **Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
 and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.
 Their watchtowers, halls and forts all carry that one thread. Each culture names its people in its own tongue (docs/naming.md).
 
 **Other mods' structures** keep their buildings and join ours (#158). Boss lairs and ruins from Cataclysm, Mowzie's,
-Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt, are
+Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt (only the fortress now), are
 on `data/exile_wilderness/landmarks/adopted.json`. Each gets a generated name in a culture, the same discovery title and
 the same map record. The tour then checks every one against the palette. One that clashes gets a processor list
 (block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds

@@ -8,7 +8,8 @@
   ],
   "habitat": [
     "minecraft:mansion",
-    "#minecraft:village"
+    "#minecraft:village",
+    "exile_wilderness:hollowed_hall"
   ],
   "drops": "minecraft:entities/evoker",
   "lore": "exile_core.bestiary.minecraft.evoker.lore",

@@ -1,0 +1,14 @@
+{
+  "conditions": [
+    {
+      "type": "tide:found_in_structures",
+      "structures": [
+        "minecraft:monument",
+        "exile_wilderness:drowned_resonator"
+      ]
+    }
+  ],
+  "loot_table": "tide:gameplay/fishing/ocean_monument",
+  "quality": 1.0,
+  "weight": 20.0
+}

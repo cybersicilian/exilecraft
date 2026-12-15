@@ -7,7 +7,8 @@
     9
   ],
   "habitat": [
-    "minecraft:monument"
+    "minecraft:monument",
+    "exile_wilderness:drowned_resonator"
   ],
   "drops": "minecraft:entities/guardian",
   "lore": "exile_core.bestiary.minecraft.guardian.lore",

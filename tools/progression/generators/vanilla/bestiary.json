@@ -146,7 +146,7 @@
   },
   "minecraft:sniffer": {
     "kind": "creature",
-    "habitat": ["minecraft:ocean_ruin_warm"],
+    "habitat": ["minecraft:ocean_ruin_warm", "exile_wilderness:drowned_quarter"],
     "lore": "Extinct before the Starfall. Its eggs are found in warm ocean ruins.",
     "behaviour": "Hatched from a sniffer egg brushed out of warm ocean ruins, it sniffs out and digs up torchflower seeds and pitcher pods from grass, dirt and moss. Breeds on torchflower seeds and lays another egg."
   },
@@ -258,6 +258,7 @@
   },
   "minecraft:witch": {
     "kind": "monster",
+    "habitat": ["exile_wilderness:hedge_hut"],
     "lore": "Lives in swamps and fights with thrown brews.",
     "behaviour": "Throws harmful splash potions, drinks healing, fire resistance, water breathing and speed potions as it needs them, and joins raids. Drops glass bottles, sticks, sugar, spider eyes, gunpowder and redstone."
   },
@@ -284,32 +285,32 @@
   "minecraft:silverfish": {
     "kind": "monster",
     "job": "proposed",
-    "habitat": ["minecraft:stronghold", "#minecraft:is_mountain", "#minecraft:is_hill", "minecraft:grove"],
+    "habitat": ["minecraft:stronghold", "#minecraft:is_mountain", "#minecraft:is_hill", "minecraft:grove", "exile_wilderness:sealed_gate"],
     "lore": "Lives inside stone in mountains and strongholds.",
     "behaviour": "Hides in infested stone and bursts out when the block is mined; when hurt it wakes the silverfish in the blocks nearby. It drops nothing."
   },
   "minecraft:pillager": {
     "kind": "monster",
-    "habitat": ["minecraft:overworld"],
+    "habitat": ["minecraft:overworld", "exile_wilderness:hollowed_watch"],
     "lore": "Raiders who hold outposts and patrol the roads.",
     "behaviour": "Shoots a crossbow, patrols in groups behind a captain with a banner, and gathers at outposts. A captain drops an ominous bottle, which calls a raid. Pollution also brings raids."
   },
   "minecraft:vindicator": {
     "kind": "monster",
-    "habitat": ["minecraft:mansion", "#minecraft:village"],
+    "habitat": ["minecraft:mansion", "#minecraft:village", "exile_wilderness:hollowed_hall"],
     "lore": "Axe-wielding raiders, common in woodland mansions.",
     "behaviour": "Charges with an iron axe, guards woodland mansions and joins raids on villages. Drops topaz beads."
   },
   "minecraft:evoker": {
     "kind": "monster",
-    "habitat": ["minecraft:mansion", "#minecraft:village"],
+    "habitat": ["minecraft:mansion", "#minecraft:village", "exile_wilderness:hollowed_hall"],
     "lore": "Raider mages who summon fangs and vexes.",
     "behaviour": "Keeps its distance, summons rows of biting fangs and vexes three at a time, and turns blue sheep red. Drops a totem of undying and topaz beads."
   },
   "minecraft:vex": {
     "kind": "monster",
     "job": "proposed",
-    "habitat": ["minecraft:mansion", "#minecraft:village"],
+    "habitat": ["minecraft:mansion", "#minecraft:village", "exile_wilderness:hollowed_hall"],
     "resistances": ["fire"],
     "lore": "Spirits summoned by evokers. They fly through walls.",
     "behaviour": "Summoned by evokers, it flies through blocks with an iron sword and dies after half a minute to two minutes. It drops nothing."
@@ -329,6 +330,7 @@
   },
   "minecraft:guardian": {
     "kind": "monster",
+    "habitat": ["exile_wilderness:drowned_resonator"],
     "lore": "Guards ocean monuments with a beam attack and spines.",
     "behaviour": "Charges a beam that cannot miss once it locks on, and its raised spikes hurt whoever strikes it; out of water it flops helplessly. Drops prismarine shards and crystals, and sometimes a fish."
   },
@@ -374,7 +376,7 @@
   },
   "minecraft:piglin": {
     "kind": "monster",
-    "habitat": ["minecraft:bastion_remnant"],
+    "habitat": ["minecraft:bastion_remnant", "exile_wilderness:gilded_hold"],
     "lore": "The people of the Nether. They value gold.",
     "behaviour": "Attacks players who wear no gold armour or who open chests or mine gold near it, and barters a random item for a gold ingot; in the Overworld it turns into a zombified piglin."
   },
@@ -387,7 +389,7 @@
   },
   "minecraft:hoglin": {
     "kind": "monster",
-    "habitat": ["minecraft:bastion_remnant"],
+    "habitat": ["minecraft:bastion_remnant", "exile_wilderness:gilded_hold"],
     "lore": "A hostile beast that piglins hunt and herd.",
     "behaviour": "Charges and tosses players into the air, flees warped fungus, Nether portals and respawn anchors, and breeds on crimson fungus; outside the Nether it turns into a zoglin. Gives pork and hide for the kitchen and the tannery."
   },
@@ -415,7 +417,7 @@
   "minecraft:piglin_brute": {
     "kind": "monster",
     "job": "proposed",
-    "habitat": ["minecraft:bastion_remnant"],
+    "habitat": ["minecraft:bastion_remnant", "exile_wilderness:gilded_hold"],
     "lore": "Guards of the bastions. Gold doesn't calm them.",
     "behaviour": "Guards bastion remnants with a golden axe, attacks players on sight whatever they wear, and never barters or respawns. It sometimes drops its axe."
   },
@@ -452,7 +454,7 @@
   },
   "minecraft:elder_guardian": {
     "kind": "boss",
-    "habitat": ["minecraft:monument"],
+    "habitat": ["minecraft:monument", "exile_wilderness:drowned_resonator"],
     "lore": "Three live in each ocean monument. They slow the digging of anyone near.",
     "behaviour": "Holds its post in the monument and gives every player nearby Mining Fatigue once a minute; its beam and spikes work as a guardian's do. The monument's mini-boss: drops a wet sponge, prismarine and sometimes the tide armour trim."
   },
