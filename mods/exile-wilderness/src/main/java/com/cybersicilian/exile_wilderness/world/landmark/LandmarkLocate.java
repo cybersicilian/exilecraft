@@ -25,6 +25,9 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * and eyes of ender) only knows concentric rings and random spread. In a finite world every structure set placed by
  * {@link LandmarkPlacement} has a short list of guaranteed spots, so this answers for them: the nearest spot whose
  * start is really there, compared against whatever vanilla found. The mixin is LandmarkLocateMixin.
+ *
+ * <p>A spot whose check throws (a broken start, #3449) is logged with its trace and passed over, so one bad structure
+ * neither fails the command nor hides the rest; vanilla's command reports only "an unexpected error" and logs nothing.
  */
 public final class LandmarkLocate {
     /** Spots tried per search, nearest first: each untried one loads its chunk to structure starts. */
@@ -45,7 +48,7 @@ public final class LandmarkLocate {
         for (Holder<Structure> structure : structures) {
             for (StructurePlacement p : state.getPlacementsForStructure(structure)) {
                 if (p instanceof LandmarkPlacement landmark) {
-                    for (ChunkPos c : landmark.guaranteed(state)) {
+                    for (ChunkPos c : landmark.lookup(state)) {
                         spots.add(new Spot(c, landmark, structure));
                     }
                 } else if (p instanceof com.cybersicilian.exile_wilderness.world.wonder.WonderPlacement wonder) {
@@ -68,20 +71,36 @@ public final class LandmarkLocate {
             if (from.distSqr(at) >= best) {
                 break;
             }
-            StructureCheckResult check = manager.checkStructurePresence(s.chunk, s.structure.value(), s.placement, skipKnown);
-            if (check == StructureCheckResult.START_NOT_PRESENT) {
-                continue;
-            }
-            if (!skipKnown && check == StructureCheckResult.START_PRESENT) {
-                return Pair.of(at, s.structure);
-            }
-            ChunkAccess chunk = level.getChunk(s.chunk.x, s.chunk.z, ChunkStatus.STRUCTURE_STARTS);
-            StructureStart start = manager.getStartForStructure(SectionPos.bottomOf(chunk), s.structure.value(), chunk);
-            if (start != null && start.isValid() && (!skipKnown || reference(manager, start))) {
-                return Pair.of(s.placement.getLocatePos(start.getChunkPos()), s.structure);
+            try {
+                Pair<BlockPos, Holder<Structure>> found = check(level, manager, s, at, skipKnown);
+                if (found != null) {
+                    return found;
+                }
+            } catch (RuntimeException e) {
+                com.cybersicilian.exile_wilderness.ExileWilderness.LOGGER.error("Locating {} at chunk {}: its start failed; passed over",
+                        s.structure.unwrapKey().map(k -> k.location().toString()).orElse("?"), s.chunk, e);
             }
         }
         return vanilla;
+    }
+
+    /** The spot's start when it is really there (and, with skipKnown, not yet claimed), else null. */
+    @Nullable
+    private static Pair<BlockPos, Holder<Structure>> check(ServerLevel level, StructureManager manager, Spot s, BlockPos at,
+                                                         boolean skipKnown) {
+        StructureCheckResult check = manager.checkStructurePresence(s.chunk, s.structure.value(), s.placement, skipKnown);
+        if (check == StructureCheckResult.START_NOT_PRESENT) {
+            return null;
+        }
+        if (!skipKnown && check == StructureCheckResult.START_PRESENT) {
+            return Pair.of(at, s.structure);
+        }
+        ChunkAccess chunk = level.getChunk(s.chunk.x, s.chunk.z, ChunkStatus.STRUCTURE_STARTS);
+        StructureStart start = manager.getStartForStructure(SectionPos.bottomOf(chunk), s.structure.value(), chunk);
+        if (start != null && start.isValid() && (!skipKnown || reference(manager, start))) {
+            return Pair.of(s.placement.getLocatePos(start.getChunkPos()), s.structure);
+        }
+        return null;
     }
 
     /** As vanilla's tryAddReference: an explorer map claims a start so the next map points elsewhere. */

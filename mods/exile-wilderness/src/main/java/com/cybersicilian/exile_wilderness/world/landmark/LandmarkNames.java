@@ -25,6 +25,7 @@ import net.minecraft.util.RandomSource;
  * <li>SETTLER: the survivors who came after. Plain, earthy compounds.</li>
  * <li>HOLLOWED: the raiders (vanilla's illagers) who serve the Hollow Star, the pack's last enemy. Hard stops, doubled
  * consonants, names that sound carved.</li>
+ * <li>ADHERENT: the faith of the returning Light, Grand Aester's people (#2266). Liturgical, Greek-sounding.</li>
  * </ul>
  * A landmark's own name is its culture's "place" word, as the land's are (PeopleWords: Exile Core's name engine, with
  * the tables of data/exile_wilderness/geography/voices.json behind it, read once from the mod's jar so worldgen threads
@@ -34,7 +35,7 @@ import net.minecraft.util.RandomSource;
  */
 public final class LandmarkNames {
     public enum Culture {
-        ARTIFICER, STARWATCH, SETTLER, HOLLOWED;
+        ARTIFICER, STARWATCH, SETTLER, HOLLOWED, ADHERENT;
 
         /** The culture's id in both naming tables (voices.json and Core's cultures/{id}.json). */
         public String id() {
@@ -84,6 +85,20 @@ public final class LandmarkNames {
 
     public static Culture culture(String name) {
         return Culture.valueOf(name.toUpperCase(Locale.ROOT));
+    }
+
+    /**
+     * The culture of that id, or {@code fallback} for one this enum lacks: for worldgen reading a culture from data
+     * (a capital style), where a throw would fail /locate and crash chunk generation (#3449).
+     */
+    public static Culture culture(String name, Culture fallback) {
+        try {
+            return culture(name);
+        } catch (IllegalArgumentException | NullPointerException e) {
+            com.cybersicilian.exile_wilderness.ExileWilderness.LOGGER.error(
+                    "No landmark culture {}; naming in the {} voice instead (add it to LandmarkNames.Culture)", name, fallback.id());
+            return fallback;
+        }
     }
 
     /** A person of the culture, from one draw of rnd: a founder, an astronomer, the last keeper. */

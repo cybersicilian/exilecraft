@@ -260,6 +260,23 @@ public final class LandmarkPlacement extends StructurePlacement implements com.c
         return innerPositions(state);
     }
 
+    /**
+     * Where /locate looks for this set's guaranteed starts: the copies as they stand now, then any spot the spread alone
+     * lays that a seat or a site moved. A world saved before its history was installed (or before #1685) holds its
+     * start at the spread's spot, and the lookup must still find it (#3449); a spot with no start there costs one
+     * check and is passed over.
+     */
+    public List<ChunkPos> lookup(ChunkGeneratorStructureState state) {
+        List<ChunkPos> now = innerPositions(state);
+        List<ChunkPos> out = new ArrayList<>(now);
+        for (ChunkPos p : ringPositions(state)) {
+            if (!now.contains(p)) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
     /** The guaranteed spots, the starts a chart can count on. */
     @Override
     public List<ChunkPos> listed(ChunkGeneratorStructureState state) {
