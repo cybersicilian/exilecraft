@@ -1,0 +1,9 @@
+{
+  "_note": "The Hundredcar's Sounding Charge (#3078, #3459): a five-wide casing, so it is made at the engineering bench, and it is Engineering's at Act 7's level. Soft: below it a craft may botch.",
+  "skill": "engineering",
+  "level": 46,
+  "xp": 20,
+  "recipes": [
+    "exile_frontier:sounding_charge"
+  ]
+}

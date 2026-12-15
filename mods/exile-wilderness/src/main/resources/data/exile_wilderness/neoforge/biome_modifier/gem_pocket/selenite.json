@@ -6,7 +6,7 @@
     }
   ],
   "type": "neoforge:add_features",
-  "biomes": "exile_wilderness:saltcrust_flats",
+  "biomes": "exile_wilderness:selenite_caves",
   "features": "exile_wilderness:gem_pocket/selenite",
   "step": "underground_decoration"
 }

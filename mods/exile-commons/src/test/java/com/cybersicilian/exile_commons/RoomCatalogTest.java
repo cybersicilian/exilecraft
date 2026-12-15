@@ -42,7 +42,7 @@ class RoomCatalogTest {
         try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
             lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
-        assertEquals(56, RoomCatalog.types().size());
+        assertEquals(59, RoomCatalog.types().size());   // 57, the Hunting Lodge (#1818) and the Quay House (#3504)
         RoomSummary empty = room(Map.of(), Set.of());
         Set<String> names = new HashSet<>();
         for (RoomType t : RoomCatalog.types()) {
@@ -130,6 +130,11 @@ class RoomCatalogTest {
         assertEquals(RoomType.STUDY, RoomType.SCRIPTORIUM.parent());
         assertEquals(RoomType.SCRIPTORIUM, best(room(Map.of("desk", 3, "rug", 10), Set.of("ars_nouveau:scribes_table"))),
                 "a scribe's table makes a room of desks a scriptorium, not a schoolhouse");
+        // The Archive (#1428): a lectern among six shelves; fewer shelves is still a study, and no lectern a library.
+        assertEquals(RoomType.ARCHIVE, best(room(Map.of("desk", 1, "shelf", 6, "seat", 1), Set.of("minecraft:lectern"))));
+        assertTrue(RoomType.ARCHIVE.is(RoomType.LIBRARY) && RoomType.ARCHIVE.is(RoomType.STUDY));
+        assertEquals(RoomType.STUDY, best(room(Map.of("desk", 1, "shelf", 3), Set.of("minecraft:lectern"))));
+        assertEquals(RoomType.LIBRARY, best(room(Map.of("shelf", 8, "seat", 2), Set.of())));
         assertEquals(RoomType.PRESS_HOUSE, best(room(Map.of("barrel", 2), Set.of("vinery:apple_press"))));
         assertEquals(0, RoomCatalog.get(RoomType.PRESS_HOUSE).score(room(Map.of(), Set.of("minecraft:stone_pressure_plate"))));
     }

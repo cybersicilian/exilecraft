@@ -1,0 +1,7 @@
+{
+  "only_if_loaded": "the_sift",
+  "primitive_soil": "the_sift:coral_growth",
+  "acceptable_soils": [
+    "dirt_like"
+  ]
+}

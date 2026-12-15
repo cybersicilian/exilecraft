@@ -43,7 +43,7 @@ dump(f'{CORE}/machine_xp/create_mixed_casing.json',dict(sorted(mc.items()))); pr
 dump(f'{CORE}/machine_xp/create_connected.json',{f'create_connected:{k}':v for k,v in {
  'brass_gearbox':{'build':3},'vertical_brass_gearbox':{'build':3},'parallel_gearbox':{'build':3},'vertical_parallel_gearbox':{'build':3},'six_way_gearbox':{'build':3},'vertical_six_way_gearbox':{'build':3},
  'inverted_clutch':{'build':3},'inverted_gearshift':{'build':3},'centrifugal_clutch':{'build':3},'freewheel_clutch':{'build':3},'overstress_clutch':{'build':3},'shear_pin':{'build':3},'encased_chain_cogwheel':{'build':3},
- 'cross_connector':{'build':3},'brass_chute':{'build':3},'inventory_access_port':{'build':3},'inventory_bridge':{'build':3},'crank_wheel':{'build':3},'large_crank_wheel':{'build':3},'dashboard':{'build':3},
+ 'cross_connector':{'build':3},'brass_chute':{'build':3},'inventory_access_port':{'build':3},'inventory_bridge':{'build':3},'dashboard':{'build':3},
  'kinetic_bridge':{'build':8},'brake':{'build':8},'item_silo':{'build':8},'fluid_vessel':{'build':8},'kinetic_battery':{'build':8},'sequenced_pulse_generator':{'build':8},'linked_transmitter':{'build':3}}.items()})
 dump(f'{CORE}/machine_xp/gnkinetics.json',{f'gnkinetics:{k}':v for k,v in {'cog_crank':{'build':3},'large_cog_crank':{'build':3},'planetary_gear':{'build':8},'worm_gear':{'build':3},'magnet_gear':{'build':3},'large_magnet_gear':{'build':3},'chainable_cogwheel':{'build':3}}.items()})
 dump(f'{CORE}/machine_xp/petrolsparts.json',{f'petrolsparts:{k}':v for k,v in {'differential':{'build':8},'planetary_gearset':{'build':8},'hydraulic_transmission':{'build':8},'overload_clutch':{'build':3},'brass_depot':{'build':3},

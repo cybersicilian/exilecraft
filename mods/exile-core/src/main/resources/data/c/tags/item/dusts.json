@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:dusts/tin",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/brass",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/steel",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/cast_iron",
+      "required": false
+    }
+  ]
+}

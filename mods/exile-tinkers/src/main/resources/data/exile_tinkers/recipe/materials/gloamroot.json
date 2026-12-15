@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_tinkers:gloamroot"
+  },
+  "material": "exile_tinkers:gloamroot",
+  "needed": 1,
+  "value": 1
+}

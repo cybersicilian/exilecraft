@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "exile_frontier:chiavellite_ingot"
+    },
+    {
+      "item": "exile_frontier:chiavellite_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_frontier:hangar_key"
+    }
+  ]
+}

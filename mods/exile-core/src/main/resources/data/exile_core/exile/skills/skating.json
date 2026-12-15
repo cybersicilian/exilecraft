@@ -45,10 +45,26 @@
       "name": "Rink",
       "nodes": [
         {
+          "id": "snowplough",
+          "name": "Snowplough",
+          "text": "turn your feet in and stop on ice",
+          "level": 5,
+          "needs": "",
+          "how": "Hold back while skating."
+        },
+        {
+          "id": "tow",
+          "name": "Tow",
+          "text": "an ally who holds your hand skates along with you",
+          "level": 10,
+          "needs": "",
+          "how": "An ally uses an empty hand on you while you skate."
+        },
+        {
           "id": "slapshot",
           "name": "Slapshot",
           "text": "hit a block or item on ice and it slides far",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Hit a block or item on ice and it slides far."
         },

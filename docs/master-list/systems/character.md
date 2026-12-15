@@ -86,9 +86,19 @@ Part of the [master list](../README.md). RULES, CORE and COREDATA as in [progres
   rest by superskill), since the draft rewards a wide roster; (3) raise `perk_budget.py`'s `NOW` as each lands. The
   other rule, Ian's 2 Dec "up to 240 stat increases", is the narrower one: the sum needs 1,756 perks and feats,
   so the pool target is the binding one. `check_pool --strict` stays red until (2) is written.
+  **2026-12-13:** (1) is written (231 of 231 branches hold seven, 1,617 perks) and the rest was closed with feats and
+  knacks instead of new odd jobs: 14 knacks that act by a lever alone and 314 feats in `exile/feats/written.json`,
+  each marked `deferred` and not loaded until its verb is in code. `check_pool --strict` passes at 2,003; 423 perks
+  and those 314 feats are written but not in play (#2223, #2232).
 - **Checks:** JUnit `DraftTest` (13), `ProgressTest.focusPicksGrowTheOneBar`. **Gaps:** no GameTest for the Growth page
-  or a draft round trip; `check_pool --strict` would fail; `perk_budget.py --check` now holds today's
-  figures (745 stat increases left over, 1,194 perks, 57 feats) and `--strict` asserts the 240 aim.
+  or a draft round trip. `check_pool --strict` passes at 2,003. `perk_budget.py --check` holds the pool's count
+  (998 picks by 999, a pool of 2,003) so that perks and feats are not lost.
+- **The 240 aim is retired (Ian, 2026-12-14, #3461).** `perk_budget.py` closed a sum on Ian's 2 Dec "up to 240 stat
+  increases": two picks a level, with what perks and feats left going to stat raises. The 240 cap went on 2026-12-04,
+  a level gives one card and no stat raise since 2026-12-09 (`Draft.STATS = 0`, `PICKS = 1`, #3107), and "Keep them
+  all" (2026-12-11, #2232) sends the pool past twice 999, so the aim (1,756 perks and feats at most) and the pool rule
+  (1,999 at least) could not both hold. The pool rule stands alone: the tool's `--strict` and its "owed" list are
+  gone, and it now counts the pool against the 998 picks a character gets.
 - **Discrepancies:** settled (#2252). `Perks.branchLevel` follows `tools/skills/ladder.py`: 5/10/15/25/40/65/90, and
   5/25/40/65/90 for a branch of five or fewer. Fixed in docs:
   `superskills.md` now says seven perks (15/40/90 plus 5, 10, 25, 65); the flaw buy-off is one whole offer
@@ -190,7 +200,8 @@ effect applying in play (#97).
 
 - **Where:** README rules 1 and 8, L102-118; `RULES/Coins.java` (split, L17-25); `mods/exile-commons/.../economy/Coins.java`
   (garnet 1, topaz 100, sapphire 10,000, diamond 1,000,000); `CORE/purse/Purse.java`, `PurseCommand`; items
-  `exile_commons:{garnet,topaz,sapphire,diamond}_bead`; loot entry `exile_commons:coins`; amounts named "copper" in
+  `exile_commons:{garnet,topaz,sapphire,diamond}_bead`; loot entry `exile_commons:coins` (finds only; mobs are paid by
+  `CoinDrops` from `exile/bead_drops/drops.json`, bosses name beads, #3487); amounts named "copper" in
   code (#1523, #1500, #1359).
 - **Rules:** no bead belongs to an act; how much a source pays may grow with danger, never which bead; money enters by
   loot, drops, trade and bounties and leaves by fees and prices; nothing mints or breaks beads (Coin Die cut).

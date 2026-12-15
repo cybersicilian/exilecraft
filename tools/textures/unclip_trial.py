@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 
 
 def prepare(boss: str, model: str, names: set[str]) -> dict:
-    from bosses import (CRACKS, DRAFTS, HIDDEN, LIMB, PINS, UNCLIP_SKIP, bake, bake_effects, paint, separate, still,
+    from bosses import (CRACKS, DRAFTS, HIDDEN, LIMB, bodiless, PINS, UNCLIP_SKIP, bake, bake_effects, paint, separate, still,
                         stumps)
     materials = json.load(open(os.path.join(DRAFTS, boss + ".materials.json")))
     own = os.path.join(DRAFTS, model + ".materials.json")
@@ -49,7 +49,7 @@ def prepare(boss: str, model: str, names: set[str]) -> dict:
         effects["clips"] = {n: e for n, e in effects.get("clips", {}).items() if n in names}
         clips = bake_effects(clips, effects, model, {b["name"] for b in geo["bones"]},
                              {n: c["bpm"] for n, c in sub["clips"].items() if "bpm" in c})
-    return dict(model=model, geo=geo, clips=clips, hide=still(geo, materials, HIDDEN.get(model, [])),
+    return dict(model=model, geo=geo, clips=clips, hide=still(geo, materials, bodiless(model)),
                 skip=UNCLIP_SKIP.get(model, set()), pins=PINS.get(model))
 
 

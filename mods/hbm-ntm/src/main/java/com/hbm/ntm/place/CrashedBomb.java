@@ -1,10 +1,10 @@
 package com.hbm.ntm.place;
 
 import com.hbm.ntm.HbmNtm;
+import com.hbm.ntm.Signal;
 import com.hbm.ntm.api.ContaminationSink;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -71,7 +71,8 @@ public final class CrashedBomb extends Block {
         level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1f, 1.4f + 0.2f * cut);
         if (cut < WIRES) {
             level.setBlock(pos, state.setValue(CUT, cut), Block.UPDATE_ALL);
-            player.displayClientMessage(Component.translatable("hbm.crashed_bomb.cut", cut, WIRES), true);
+            // The snip rises in pitch a wire, and the lamps count the wires cut: no words (the pack has no action bar).
+            Signal.gauge(level, pos, cut / (double) WIRES);
             return;
         }
         level.removeBlock(pos, false);
@@ -80,7 +81,9 @@ public final class CrashedBomb extends Block {
         for (ItemStack part : level.getServer().reloadableRegistries().getLootTable(PARTS).getRandomItems(params)) {
             Block.popResource(level, pos, part);
         }
-        player.displayClientMessage(Component.translatable("hbm.crashed_bomb.defused"), true);
+        // Defused: the casing falls open and its parts lie where it stood.
+        level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1f, 0.7f);
+        Signal.ok(level, pos);
     }
 
     /** It goes off: a blast, and the old core's dust on the chunk. */

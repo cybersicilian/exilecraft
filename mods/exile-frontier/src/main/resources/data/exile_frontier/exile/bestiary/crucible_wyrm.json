@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:crucible_wyrm",
+  "kind": "boss",
+  "act": 10,
+  "level": 920,
+  "habitat": [
+    "exile_frontier:glassmelt"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.crucible_wyrm",
+  "behaviour": "exile_core.bestiary.exile_frontier.crucible_wyrm.behaviour"
+}

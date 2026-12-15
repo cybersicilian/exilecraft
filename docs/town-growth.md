@@ -91,6 +91,8 @@ live in Annal as a setting-free standard pack, [`annal-std-building`](../libs/an
 Until the game has a socket to the Annal daemon (U2, #3166), `AwayGrowth` runs the same rules on its own books and
 applies them on load. #3353 hands the books over: the game sends stocked goods and candidates, the daemon decides,
 and the game only sets the raised steps in the world when the hall loads, counting server-off time too.
+The pack's vectors are in `annal-std-wasm` (pack 12) and `jvm/Packs.java`, so the in-JVM fallback is held to the
+same digest as the native build (#3353 step 1, 2026-12-13; the JVM run itself was not made that day).
 
 ## Open
 

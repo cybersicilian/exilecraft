@@ -1,0 +1,63 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "boulders",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 5
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:tuff"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:smooth_basalt"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:basalt"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:copper_ore"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "create:zinc_ore"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:magma_block"
+          }
+        }
+      ]
+    },
+    "inner_chance": 0.3
+  }
+}

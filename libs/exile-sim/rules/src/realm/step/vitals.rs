@@ -2,17 +2,17 @@
 
 use super::Ctx;
 use crate::realm::calc::{ground, power};
-use crate::realm::event::{Death, Event, Head};
-use crate::realm::ids::{HouseId, LandId, PersonId};
+use crate::realm::event::{Death, Event, Head, Loss};
+use crate::realm::ids::{ArtifactId, HoldingId, HouseId, LandId, PersonId};
 use crate::realm::index::Index;
-use crate::realm::model::{House, Person, Plan, Sex, Site, SiteKind};
+use crate::realm::model::{Claim, House, Person, Plan, Sex, Site, SiteKind};
 use crate::realm::people::{Culture, TraitTag};
-use crate::realm::world::ShockKind;
+use crate::realm::world::{DeedKind, PlayerDeed, ShockKind, NO_OTHER};
 use std::collections::BTreeSet;
 
 pub fn run(x: &mut Ctx) {
     let ix = x.ix;
-    let mut dying = BTreeSet::new();
+    let mut dying = player_deeds(x);
     starfall(x, &mut dying);
     for p in ix.s.people.values() {
         if p.alive() && !dying.contains(&p.id) && !ix.seated(p.id) {
@@ -31,6 +31,79 @@ pub fn run(x: &mut Ctx) {
         let head = x.head(0, LandId::NONE, &[], &[]);
         x.emit(head, Event::Drifted { holdings: vec![], heats: vec![], folded });
     }
+}
+
+/// Players' deeds read into the season (#1662, #3135), first thing, so the rest of the turn sees them as it sees any
+/// death, move or claim; the twin of the Java `PlayerDeeds`. Returns the people slain, whom the rest of the step
+/// counts as dying. Nothing here rolls a die, so a season without deeds turns exactly as before.
+fn player_deeds(x: &mut Ctx) -> BTreeSet<PersonId> {
+    let ix = x.ix;
+    let mut slain = BTreeSet::new();
+    let mut moved = BTreeSet::new();
+    for d in &ix.w.deeds {
+        match d.kind {
+            DeedKind::Slain => slay(x, PersonId::new(d.subject), &mut slain),
+            DeedKind::Returned | DeedKind::Kept | DeedKind::Laid => {
+                if moved.insert(d.subject) {
+                    carry(x, d);
+                }
+            }
+            DeedKind::Backed => back(x, HouseId::new(d.subject), HoldingId::new(d.other)),
+        }
+    }
+    slain
+}
+
+/// A figure slain by a player's hand dies by the sword, buried as any of their rank. Seated players never are.
+fn slay(x: &mut Ctx, id: PersonId, slain: &mut BTreeSet<PersonId>) {
+    let ix = x.ix;
+    let Some(p) = ix.person(id) else { return };
+    if !p.alive() || ix.seated(id) || !slain.insert(id) {
+        return;
+    }
+    let holds = !ix.held_by(id).is_empty();
+    let head = x.head(if holds { 45 } else { 20 }, home(ix, p.house), &[], &[id.l(), p.house.l()]);
+    let head = if holds { crypt(x, p.house, head) } else { lodged(ix, p.house, head) };
+    x.emit(head, Event::PersonDied { person: id, death: Death::War });
+}
+
+/// An heirloom returned to its house, kept by a player house (or by nobody), or laid to rest in a land.
+fn carry(x: &mut Ctx, d: &PlayerDeed) {
+    let ix = x.ix;
+    let Some(a) = ix.s.artifacts.get(&ArtifactId::new(d.subject)) else { return };
+    let laid = d.kind == DeedKind::Laid;
+    let living = |house: i32| {
+        let h = (house != NO_OTHER).then(|| ix.s.houses.get(&HouseId::new(house))).flatten();
+        h.filter(|h| h.living()).map(|h| h.id)
+    };
+    let to = if laid { None } else { living(d.other) };
+    let lost_at = (laid && ix.w.lands.iter().any(|l| l.id.v == d.other)).then(|| LandId::new(d.other));
+    if (d.kind == DeedKind::Returned && to.is_none()) || (laid && lost_at.is_none()) {
+        return;
+    }
+    if a.holder == to && lost_at.is_none() {
+        return;
+    }
+    let how = if d.kind == DeedKind::Kept { Loss::Stolen } else { Loss::Surrendered };
+    let at = lost_at.or_else(|| to.map(|h| home(ix, h))).unwrap_or(LandId::NONE);
+    let by = to.map_or(i64::from(NO_OTHER), HouseId::l);
+    let head = x.head(40, at, &[], &[a.id.l(), by]);
+    x.emit(head, Event::ArtifactMoved { artifact: a.id, to, lost_at, how });
+}
+
+/// A claim players backed gains a degree, up to the strongest; a house with no claim there has nothing to back.
+fn back(x: &mut Ctx, house: HouseId, on: HoldingId) {
+    let ix = x.ix;
+    let Some(h) = ix.holding(on) else { return };
+    let mut best: Option<&Claim> = None;
+    for c in ix.s.claims.values().filter(|c| c.house == house && c.on == on) {
+        if best.is_none_or(|b| c.strength > b.strength) {
+            best = Some(c);
+        }
+    }
+    let Some(c) = best.filter(|c| c.strength < 3) else { return };
+    let head = x.head(25, ix.seat(h), &[], &[house.l(), on.l()]);
+    x.emit(head, Event::ClaimGained { claim: Claim { strength: c.strength + 1, ..c.clone() } });
 }
 
 fn starfall(x: &mut Ctx, dying: &mut BTreeSet<PersonId>) {

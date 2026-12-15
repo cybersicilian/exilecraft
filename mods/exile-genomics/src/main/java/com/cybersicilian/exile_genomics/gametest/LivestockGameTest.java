@@ -111,6 +111,37 @@ public final class LivestockGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aRoofSparesTheColdAndWaterSparesTheDry(GameTestHelper h) {
+        GeneSet set = set(h);
+        Genome tender = line("fair", "average");
+        double roofed = LivestockTraits.climate(RoomClimate.Warmth.FREEZING, RoomClimate.Wetness.DRY, set, tender, true, false);
+        double kept = LivestockTraits.climate(RoomClimate.Warmth.FREEZING, RoomClimate.Wetness.DRY, set, tender, true, true);
+        double out = LivestockTraits.climate(RoomClimate.Warmth.FREEZING, RoomClimate.Wetness.DRY, set, tender, false, false);
+        h.assertTrue(Math.abs(out - LivestockTraits.EXPOSED * LivestockTraits.EXPOSED) < 1e-6, "left out in a cold dry place: " + out);
+        h.assertTrue(Math.abs(roofed - LivestockTraits.EXPOSED) < 1e-6, "a roof spares the cold but not the dry: " + roofed);
+        h.assertTrue(Math.abs(kept - 1) < 1e-6, "roofed and watered, it yields in full: " + kept);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", skyAccess = true)
+    public static void aPenHasRoomForEightAndWaterIsFoundNearby(GameTestHelper h) {
+        Cow first = h.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        first.setNoAi(true);
+        for (int i = 0; i < LivestockTraits.PEN_ROOM - 1; i++) h.spawn(EntityType.COW, new BlockPos(1 + i % 3, 2, 1 + i / 3)).setNoAi(true);
+        h.assertFalse(LivestockTraits.crowded(h.getLevel(), first), "eight cows fit a pen");
+        h.spawn(EntityType.COW, new BlockPos(2, 2, 2)).setNoAi(true);
+        h.assertTrue(LivestockTraits.crowded(h.getLevel(), first), "a ninth cow crowds it");
+        BlockPos at = h.absolutePos(new BlockPos(1, 2, 1));
+        h.assertTrue(!LivestockTraits.sheltered(h.getLevel(), at), "under the open sky is no shelter");
+        h.setBlock(new BlockPos(1, 4, 1), net.minecraft.world.level.block.Blocks.OAK_PLANKS);
+        h.assertTrue(LivestockTraits.sheltered(h.getLevel(), at), "a roof overhead is shelter");
+        h.assertFalse(LivestockTraits.watered(h.getLevel(), at), "no water yet");
+        h.setBlock(new BlockPos(3, 2, 3), net.minecraft.world.level.block.Blocks.WATER);
+        h.assertTrue(LivestockTraits.watered(h.getLevel(), at), "water three blocks off is in reach");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void selfBreedingOutsideAHerdedPenIsRefused(GameTestHelper h) {
         Cow a = h.spawn(EntityType.COW, new BlockPos(1, 2, 1));
         Cow b = h.spawn(EntityType.COW, new BlockPos(2, 2, 1));

@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_ash_willow_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_aspen_branch",
       "required": false
     },
@@ -19,6 +23,10 @@
     },
     {
       "id": "exile_core:stripped_blue_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_calamites_branch",
       "required": false
     },
     {
@@ -114,6 +122,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_lepidodendron_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_lychee_branch",
       "required": false
     },
@@ -146,6 +158,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_overgrown_willow_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_palm_branch",
       "required": false
     },
@@ -175,6 +191,10 @@
     },
     {
       "id": "exile_core:stripped_rotten_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_sigillaria_branch",
       "required": false
     },
     {

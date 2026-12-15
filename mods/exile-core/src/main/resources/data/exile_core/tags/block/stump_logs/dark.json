@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:dark_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:dark_wood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_dark_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_dark_wood",
+      "required": false
+    }
+  ]
+}

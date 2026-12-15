@@ -76,7 +76,7 @@ Several roads, each a different thing to do (the many-roads principle):
 | Gem critters | Catches or hunts a cave critter that grows its home's gem | Rough (hunted) or a living display (caught) | #1514 |
 | Fighting | Kills mobs and bosses | Apotheosis's drops, unchanged, now minerals; the new kinds join by act | #1509 |
 | Trade | Sells cut gems to a town's Gemcutter, buys the rough of that town's ring | Coins for gems, gems for coins (trade is a lawful coin source) | #1512 |
-| Baking | Bakes amethyst in a kiln or furnace (real heat treatment) | Citrine rough | #1512 |
+| Baking | Bakes amethyst in a kiln, pit or built (real heat treatment; the vanilla furnace is retired, #2409, and another mod's furnace still reads the smelting recipe) | Citrine rough | #1512 |
 | Growing (Act 7 and later) | Grows a gem that has a job on Create's superheated mixer: corundum by flame fusion, emerald by flux, jade on the hot press; ultramarine for lapis's blue; diamond by the freeze chain ([Grown stones](#grown-stones)) | The same items as found ones: the infinite roads, waiting for Act 7 (rule 5) | [#1527](https://github.com/cybersicilian/exilecraft/issues/1527) |
 
 A gem is named when found. The assay kit (#983) stays for specimens, so gems cost no extra click.

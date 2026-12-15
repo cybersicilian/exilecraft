@@ -47,6 +47,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>Slice 2 (#3101): the Belfry's mirrors ({@link PrismBelfry}, {@link ChoirMirrorBlock}), the beam rules
  * ({@link LightBeam}), every beam it sings ({@link ChoirBeams}), the song of phases 1 and 2 ({@link PrismChoirSong}),
  * the Octave ({@link PrismChoirOctave}) and the Heart ({@link PrismChoirHeart}); its damage taken by voice; the leash.
+ *
+ * <p>#3199: called by a Mended Fork lodged in a tuning stone ({@link MendedForkItem}, {@link TuningStoneBlock}), it
+ * gives the fork back when the fight resets and spends it when it falls; in a Dissonant world the bare heart splits
+ * three ways at 15% (phase 4, {@link PrismChoirDiscord}); a block placed on the Belfry floor clouds and stops one
+ * beam ({@link PrismBelfry#placed}); the Flare is a white wash on the screen of whoever faced it ({@link #WASH}).
  */
 public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/prism_choir";
@@ -78,6 +83,15 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     /** Nobody within this many blocks for {@link #ALONE_TICKS} and it rises out of the oculus: the fight resets. */
     static final double LEASH = 32.0, FIGHT = 28.0;
     static final int ALONE_TICKS = 200;
+    /** The tuning stone its fork is lodged in, when a Mended Fork called it. */
+    private @Nullable BlockPos stone;
+    /**
+     * The Flare's wash, as an entity event sent only to the players it washes: their client draws white over the
+     * screen, fading over 60 ticks ({@code client/PrismFlareOverlay} sets {@link #washHook}).
+     */
+    public static final byte WASH = 92;
+    /** Client: what a {@link #WASH} event does. Set by the client's overlay; nothing on a server. */
+    public static Runnable washHook = () -> {};
 
     public PrismChoirEntity(EntityType<? extends PrismChoirEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -135,6 +149,44 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         return parts().broken(PrismChoirRig.bell(n));
     }
 
+    /** A Mended Fork is lodged in the tuning stone at {@code pos}: it goes back there on a reset. */
+    public void setStone(BlockPos pos) {
+        stone = pos.immutable();
+    }
+
+    PrismBelfry belfry() {
+        return belfry;
+    }
+
+    ChoirBeams beams() {
+        return beams;
+    }
+
+    PrismChoirSong song() {
+        return song;
+    }
+
+    PrismChoirHeart heart() {
+        return heart;
+    }
+
+    /** Ticks it still reels: it starts nothing and takes 150%. */
+    int reelLeft() {
+        return reelLeft;
+    }
+
+    /** The fight ends without a kill: every beam stops, the echo bells drop off and the Belfry lowers. */
+    void endFight(ServerLevel level) {
+        beams.stopAll(level);
+        EchoBellEntity.dropAll(level, position());
+        belfry.lower(level); // the mirrors sink, and every clouded block shatters
+    }
+
+    /** Dissonant's Discord: the heart is split three ways. */
+    public boolean discord() {
+        return heart.discord().split();
+    }
+
     // ---- what the fight (slice 2) calls ----
 
     /** Bell {@code n} starts or stops singing; starting plays its aim on every client and its hitbox. */
@@ -188,8 +240,13 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level)) return;
-        if (anchor == null) anchor = aloft(position());
-        if (floorY == Integer.MIN_VALUE) floorY = floor(anchor);
+        // Called by a fork in a tuning stone, it hangs over the stone and the Belfry's floor is what the stone stands on,
+        // whatever is built over it; called any other way, it finds the floor under where it is.
+        if (anchor == null) {
+            anchor = stone != null ? new Vec3(stone.getX() + 0.5, stone.getY() + 1.0 + PrismChoirRig.ALOFT, stone.getZ() + 0.5)
+                    : aloft(position());
+        }
+        if (floorY == Integer.MIN_VALUE) floorY = stone != null ? stone.getY() - 1 : floor(anchor);
         if (position().distanceToSqr(anchor) > 1.0E-4) setPos(anchor); // anchored: it never drifts off its stone
         setDeltaMovement(Vec3.ZERO);
         if (reelLeft > 0) reelLeft--;
@@ -213,8 +270,8 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
                 p -> !p.isSpectator() && p.isAlive()).isEmpty();
         alone = near ? 0 : alone + 1;
         if (alone < ALONE_TICKS) return false;
-        beams.stopAll(level);
-        belfry.lower(level);
+        endFight(level);
+        if (stone != null) TuningStoneBlock.giveBack(level, stone); // the fork comes back, and the stone rests
         BossSound.play(level, position(), PrismChoirRig.S_DESCEND, 3.0F, 1.4F);
         discard();
         return true;
@@ -227,11 +284,25 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         if (level().isClientSide || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return super.hurt(source, amount);
         }
+        if (heart.discord().split() && level() instanceof ServerLevel level) {
+            // Split three ways: the blow lands on one shard, whole if it is lit and a fifth if not.
+            Vec3 from = source.getEntity() != null ? source.getEntity().position() : source.getSourcePosition();
+            float share = heart.discord().aim(from);
+            float before = getHealth();
+            boolean landed = super.hurt(source, amount * share);
+            if (landed) heart.discord().took(level, before - getHealth());
+            return landed;
+        }
         float scale;
         if (reelLeft > 0 || (!heartFree() && unvoiced())) scale = 1.5F;
         else if (heartFree()) scale = 1.0F;
         else scale = Math.min(0.70F, 0.30F + 0.05F * song.silencedCount());
         return super.hurt(source, amount * scale);
+    }
+
+    /** The Flare washes {@code player}'s sight white: the event goes to them alone. */
+    void wash(net.minecraft.server.level.ServerPlayer player) {
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundEntityEventPacket(this, WASH));
     }
 
     /** It reels {@code ticks}: it starts nothing and takes 150%. */
@@ -258,6 +329,8 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= CHOIR) setPhase(2);
         else if (phase() < 3 && share <= OCTAVE) setPhase(3);
+        else if (phase() == 3 && heartFree() && share <= PrismChoirDiscord.AT && !windingUp()
+                && level().getServer() != null && Resonance.dissonant(level().getServer())) setPhase(4);
     }
 
     /**
@@ -276,6 +349,16 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
             belfry.raiseRim(level); // the rim mirrors grind up and every shard shatters
             return;
         }
+        if (to == 4) {
+            // Dissonant's Discord: the heart cracks along its band into three shards that drift apart.
+            beams.stopAll(level);
+            act(Act.SPLIT);
+            windup(PrismChoirDiscord.SPLIT_TICKS, () -> {});
+            BossSound.play(level, position(), PrismChoirRig.S_SPLIT, 4.0F, 1.0F);
+            heart.discord().start(level);
+            return;
+        }
+        EchoBellEntity.dropAll(level, position()); // the clinging echo bells drop off as the Octave begins
         song.octave().start(level); // the Octave: its cascade breaks the hoop (breakHoop)
     }
 
@@ -328,7 +411,9 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         if (level() instanceof ServerLevel server) {
             beams.stopAll(server);
+            EchoBellEntity.dropAll(server, position());
             belfry.lower(server);
+            if (stone != null) TuningStoneBlock.spend(server, stone); // the fork is spent only on a kill
             BossSound.play(server, position(), PrismChoirRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -344,6 +429,10 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void handleEntityEvent(byte id) {
+        if (id == WASH) {
+            if (level().isClientSide) washHook.run();
+            return;
+        }
         if (!PrismChoirRig.play(this, id)) super.handleEntityEvent(id);
     }
 
@@ -365,6 +454,8 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         tag.putInt("FloorY", floorY);
         belfry.save(tag);
         song.save(tag);
+        heart.discord().save(tag);
+        if (stone != null) tag.putLong("Stone", stone.asLong());
     }
 
     @Override
@@ -375,6 +466,8 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         if (tag.contains("FloorY")) floorY = tag.getInt("FloorY");
         belfry.load(tag);
         song.load(tag);
+        heart.discord().load(tag);
+        stone = tag.contains("Stone") ? BlockPos.of(tag.getLong("Stone")) : null;
         setNoGravity(true);
     }
 

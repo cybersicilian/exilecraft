@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.law.watch;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.law.Law;
@@ -12,6 +13,7 @@ import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import com.cybersicilian.exile_core.purse.Purse;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -96,14 +99,73 @@ public final class WatchGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void aGuardStopsAWantedPlayer(GameTestHelper h) {
+        // The guard stands eight blocks south of the template and forty over it, and only the template's own chunk
+        // ticks entities: where the plot lies near its chunk's south edge (the run's origin and the number of tests
+        // decide that), the guard stood in a chunk that never ticked it, so it never looked up. The scene's ground is
+        // made to tick first.
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(h, BASE.offset(-2, -1, 6), BASE.offset(8, 3, 12), () -> stops(h));
+    }
+
+    private static void stops(GameTestHelper h) {
         Scene s = scene(h, "Stop Test");
         ServerLevel level = h.getLevel();
         Watch.call(s.town().settlement.id, s.who(), level.getGameTime());   // seen for sure, whatever the light
+        int born = s.guard().tickCount;
         h.succeedWhen(() -> {
-            h.assertTrue(Challenge.line(s.player(), s.guard()).isPresent(), "the guard has not stopped the wanted player");
+            h.assertTrue(Challenge.line(s.player(), s.guard()).isPresent(), "the guard has not stopped the wanted player: " + stopState(s, born));
             h.assertTrue(!Challenge.options(s.player(), s.guard(), s.town()).isEmpty(), "the stop offers no way out");
             done(s);
         });
+    }
+
+    /** What the guard and its quarry are at, for the stop test's failure message. */
+    private static String stopState(Scene s, int born) {
+        ServerLevel level = s.player().serverLevel();
+        UUID town = s.town().settlement.id;
+        TownspersonEntity g = s.guard();
+        return "the guard " + (g.isAlive() ? "lives" : "is gone (" + g.getRemovalReason() + ")") + ", has ticked " + (g.tickCount - born)
+                + " times at " + g.blockPosition().toShortString() + " (its chunk ticks entities: " + level.isPositionEntityTicking(g.blockPosition())
+                + "), is a guard " + g.isGuard() + ", asleep " + g.isSleeping() + ", of the town "
+                + Watch.townOf(level, g).map(t -> t.settlement.id.equals(town)).orElse(false) + ", after " + g.getTarget()
+                + "; the player is " + String.format(java.util.Locale.ROOT, "%.1f", g.distanceTo(s.player())) + " blocks off, alive "
+                + s.player().isAlive() + ", creative " + s.player().isCreative() + ", in the town's ground "
+                + s.town().contains(level, s.player().blockPosition()) + ", standing " + Law.standing(level, town, s.who()).band()
+                + ", hunted " + Watch.hunted(town, s.who(), level.getGameTime()) + ", called " + Watch.called(town, s.who(), level.getGameTime())
+                + ", looked away from " + Watch.looksAway(level, town, g.getUUID(), s.who()) + ", a stop underway " + Challenge.underway(s.who())
+                + " (this guard's: " + Challenge.heldBy(s.who(), g.getUUID()) + "), serving " + Jail.serving(level, s.who());
+    }
+
+    /**
+     * The guard's stop with a forged paper (#1501): only a paper made out to this town is offered; shown, the guard
+     * keeps it either way; taken, the stop ends and the heat is no worse; seen through, it is fraud on top.
+     */
+    @GameTest(template = "empty")
+    public static void aForgedPaperIsShownAtTheStop(GameTestHelper h) {
+        Scene s = scene(h, "Paper Test");
+        ServerLevel level = h.getLevel();
+        UUID townId = s.town().settlement.id;
+        Challenge.claim(s.who(), s.guard().getUUID(), townId);
+        // The stop is opened before its ways out are asked for: a stop claimed but not yet opened offers none
+        // (Challenge.options), so asked first, no paper of any town was ever offered.
+        Challenge.open(s.player(), s.guard(), s.town());
+        s.player().getInventory().add(com.cybersicilian.exile_commons.law.Forgery.paper(UUID.randomUUID(), "Elsewhere", 60, 0, false));
+        boolean strangers = Challenge.options(s.player(), s.guard(), s.town()).stream().anyMatch(o -> o.id().equals(Challenge.FORGED));
+        s.player().getInventory().clearContent();
+        s.player().getInventory().add(com.cybersicilian.exile_commons.law.Forgery.paper(townId, "Paper Test", 60, 0, false));
+        boolean offered = Challenge.options(s.player(), s.guard(), s.town()).stream().anyMatch(o -> o.id().equals(Challenge.FORGED));
+        int before = Law.standing(level, townId, s.who()).heat();
+        s.guard().choose(s.player(), Challenge.FORGED);
+        boolean kept = com.cybersicilian.exile_commons.law.Forgery.heldFor(s.player(), townId).isEmpty();
+        int after = Law.standing(level, townId, s.who()).heat();
+        boolean taken = !Challenge.underway(s.who());
+        String wrong = strangers ? "a paper made out to another town was offered"
+                : !offered ? "a paper made out to this town was not offered"
+                : !kept ? "the guard handed the paper back"
+                : taken && after > before ? "a paper the guard took still raised the heat"
+                : !taken && after <= before ? "a paper seen through was no fraud" : null;
+        done(s);
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
     }
 
     @GameTest(template = "empty")
@@ -147,6 +209,121 @@ public final class WatchGameTest {
                     : !level.getBlockState(door).getValue(DoorBlock.OPEN) ? "served, the door stayed shut" : null;
         }
         WatchData.get(level.getServer()).free(s.who());
+        done(s);
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
+    /** The other prisoners standing in or about {@code sentence}'s cell. */
+    private static List<TownspersonEntity> inmates(ServerLevel level, WatchData.Sentence sentence) {
+        return level.getEntitiesOfClass(TownspersonEntity.class, new AABB(sentence.inside).inflate(6),
+                e -> e.isAlive() && Inmates.isInmate(e));
+    }
+
+    /**
+     * The other prisoner (#1501; Ian, 2026-12-14): an occupied cell holds exactly one, however often it is seen to, and
+     * they are on no town's books; used, they talk; they take their cellmate's side against a striker only with Yard
+     * Rules, and never against themselves; when the sentence is served they are gone with it.
+     */
+    @GameTest(template = "empty")
+    public static void anOccupiedCellHoldsAnotherPrisoner(GameTestHelper h) {
+        cell(h);
+        Scene s = scene(h, "Inmate Test");
+        ServerLevel level = h.getLevel();
+        int folk = s.town().settlement.population();
+        Challenge.claim(s.who(), s.guard().getUUID(), s.town().settlement.id);
+        Challenge.open(s.player(), s.guard(), s.town());
+        s.guard().choose(s.player(), Challenge.COME);
+        WatchData.Sentence sentence = WatchData.get(level.getServer()).sentence(s.who()).orElse(null);
+        String wrong = sentence == null ? "come along, and no sentence (no cell found?)" : null;
+        if (wrong == null) {
+            Inmates.tend(level.getServer());
+            Inmates.tend(level.getServer());
+            List<TownspersonEntity> held = inmates(level, sentence);
+            TownspersonEntity inmate = held.isEmpty() ? null : held.get(0);
+            wrong = held.size() != 1 ? "an occupied cell holds " + held.size() + " other prisoners, not one"
+                    : !sentence.holds(inmate.blockPosition()) ? "the other prisoner is not in the cell"
+                    : inmate.blockPosition().equals(sentence.inside) ? "the other prisoner stands on the player's spot"
+                    : s.town().settlement.population() != folk ? "the other prisoner went on the town's books"
+                    : Inmates.in(level, sentence).filter(i -> i == inmate).isEmpty() ? "the cell does not know its prisoner"
+                    : Inmates.side(s.player(), s.guard()) ? "without Yard Rules the prisoner took a side" : null;
+            if (wrong == null) {
+                Inmates.talk(s.player(), inmate);   // their own line: nothing to check but that it is said
+                MockPlayers.trained(s.player(), s.player().blockPosition(), Skill.named("doing_time"), 40, Inmates.YARD_RULES);
+                wrong = !sentence.holds(s.player().blockPosition()) ? "the player left the cell"
+                        : !Inmates.side(s.player(), s.guard()) ? "with Yard Rules the prisoner stayed out of it"
+                        : inmate.getTarget() != s.guard() ? "the prisoner is not after the one who struck"
+                        : Inmates.side(s.player(), inmate) ? "the prisoner turned on itself" : null;
+            }
+            if (wrong == null) {
+                Jail.step(s.player(), sentence.seconds * 20 + Jail.STEP_TICKS);
+                wrong = Jail.serving(level, s.who()) ? "served, still a prisoner"
+                        : !inmates(level, sentence).isEmpty() ? "the sentence is served and the other prisoner is still there" : null;
+            }
+        }
+        WatchData.get(level.getServer()).free(s.who());
+        Inmates.tend(level.getServer());
+        if (wrong == null && sentence != null && !inmates(level, sentence).isEmpty()) wrong = "an empty cell kept its prisoner";
+        done(s);
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
+    /**
+     * Doing Time's Shiv (45) and Escape Artist (99): crouch-using the cell's bed gives one crude blade a sentence;
+     * the lock holds the day they are put in and gives at each dawn after, once a dawn.
+     */
+    @GameTest(template = "empty")
+    public static void aCellsBedGivesAShivAndItsLockGivesAnEscapeArtistAtDawn(GameTestHelper h) {
+        cell(h);
+        Scene s = scene(h, "Shiv Test");
+        ServerLevel level = h.getLevel();
+        Challenge.claim(s.who(), s.guard().getUUID(), s.town().settlement.id);
+        Challenge.open(s.player(), s.guard(), s.town());
+        s.guard().choose(s.player(), Challenge.COME);
+        WatchData.Sentence sentence = WatchData.get(level.getServer()).sentence(s.who()).orElse(null);
+        String wrong = sentence == null ? "come along, and no sentence (no cell found?)" : null;
+        if (wrong == null) {
+            net.minecraft.core.BlockPos bed = sentence.max;
+            level.setBlock(bed, net.minecraft.world.level.block.Blocks.RED_BED.defaultBlockState(), 18);
+            s.player().setShiftKeyDown(true);
+            Skill time = Skill.named("doing_time");
+            if (Jail.shiv(s.player(), sentence, bed)) wrong = "below Doing Time 45 the bed frame gives nothing";
+            MockPlayers.trained(s.player(), s.player().blockPosition(), time, 45);
+            if (wrong == null && !Jail.shiv(s.player(), sentence, bed)) wrong = "at Doing Time 45 the bed frame gives a blade";
+            if (wrong == null && s.player().getInventory().items.stream()
+                    .noneMatch(com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks::isBrokenBottleShiv)) {
+                wrong = "the blade is not in the prisoner's pack";
+            }
+            if (wrong == null && Jail.shiv(s.player(), sentence, bed)) wrong = "one blade a sentence";
+            s.player().setShiftKeyDown(false);
+            level.setBlock(bed, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 18);
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "below Doing Time 99 the lock holds";
+            MockPlayers.trained(s.player(), s.player().blockPosition(), time, 99);
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "the day they are put in, the lock holds";
+            // The next dawn is the clock a day on, not the sentence a day back: a GameTest world is in its first day
+            // (day 0), where "a day back" is -1, which a sentence reads as "not yet stamped" and stamps with today.
+            ServerLevel overworld = level.getServer().overworld();
+            long clock = overworld.getDayTime();
+            long jailed = sentence.sinceDay;
+            try {
+                overworld.setDayTime(clock + 24000L);
+                if (wrong == null && !Jail.slip(s.player(), sentence)) {
+                    wrong = "at the first dawn the lock gives (jailed on day " + jailed + ", now day " + Watch.day(level)
+                            + ", last gave on day " + sentence.slipDay + ", Doing Time " + Watch.level(s.player(), "doing_time")
+                            + ", " + sentence.doors.size() + " doors)";
+                }
+                if (wrong == null && Locks.passUntil(level, s.player(), sentence.doors.get(0)) <= 0) {
+                    wrong = "the door does not let the escape artist through";
+                }
+                if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "once a dawn";
+                if (wrong == null && !Jail.serving(level, s.who())) wrong = "the lock giving is not the sentence served";
+            } finally {
+                overworld.setDayTime(clock);
+            }
+        }
+        WatchData.get(level.getServer()).free(s.who());
+        Inmates.tend(level.getServer());
         done(s);
         if (wrong != null) h.fail(wrong);
         else h.succeed();

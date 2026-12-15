@@ -160,7 +160,7 @@ r(B,"complicated_bees:gyrofuge_*","Gyrofuge multiblock","block","-","Netherite, 
 r(B,"complicated_bees:honey_generator","Honey generator","block","-","Burns bee products for FE","cut","datapack",rb="createaddition (rotation to FE, Act 3)",notes="Free early FE; power is Create rotation then one FE network")
 r(B,"recipe:complicated_bees:honey_generator/*","Honey generator fuels","recipe","-","Honey generator","cut","datapack",rb="The one fuel table")
 r(B,"complicated_bees:furnace_generator","Furnace generator","block","-","Burns fuel for FE","cut","datapack",rb="createaddition (rotation to FE, Act 3)")
-r(B,"complicated_bees:apiarist_*","Apiarist's armor","item","-","Woven mesh","cut","datapack",rb="Tinkers armor (gear family: a bee-proof modifier)",notes="Rule 6")
+r(B,"complicated_bees:apiarist_*","Apiarist's armor","item","-","Woven mesh","cut","datapack",rb="Tinkers armor with exile_tinkers:bee_proof on all four pieces",notes="Rule 6; built on #935 (mixin/BeeProofMixin answers the mod's suit test)")
 r(B,"complicated_bees:exp_drop","Experience droplet","item","-","Bee product","cut","datapack",rb="Exile Core skill XP and Resonance",notes="Rule 8: no vanilla XP")
 r(B,"complicated_bees:apiarist_guide","Apiarist's guide","item","-","Patchouli book","cut","datapack",rb="The Ledger",notes="Recipe and first-join book removed")
 r(B,"loot:complicated_bees:grant_book_on_first","First-join guide book","loot","-","Advancement reward","cut","datapack",rb="The Ledger")

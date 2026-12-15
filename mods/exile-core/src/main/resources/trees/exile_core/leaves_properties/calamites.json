@@ -1,0 +1,6 @@
+{
+  "only_if_loaded": "fossilslegacy",
+  "primitive_leaves": "fossilslegacy:calamites_leaves",
+  "cell_kit": "dynamictrees:conifer",
+  "smother": 3
+}

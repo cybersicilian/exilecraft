@@ -12,12 +12,17 @@ points the notes at the sketch, the closest rank's first. Usage:
   python3 tools/bestiary/gen_accounts.py            write the lang file
   python3 tools/bestiary/gen_accounts.py --check    exit 1 if it is stale, or a page lacks an account or three notes, a
                                                     text speaks of drops, or a trait has no name
+
+A page held until its creature exists (held.py) gets no account, and the notes filed under it alone (its id, or a
+species or genus no shipped creature bears) are left out; the rows stay in the tables for the day it is released.
 """
 import csv
 import json
 import re
 import sys
 from pathlib import Path
+
+import held
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -57,9 +62,12 @@ def main():
         noted = {part for of in ranks(entity, taxa, genera) for part in PARTS if (of, part) in anatomy}
         if len(noted) < NOTES:
             wrong.append(f"{len(noted)} of {NOTES} anatomy notes: {entity} ({taxa.get(entity, 'no name')})")
+    waiting = held.names()
     for (of, part), note in sorted(anatomy.items()):
         if part not in PARTS:
             wrong.append(f"no such part: {of}, {part}")
+        if of in waiting:
+            continue
         slug = of.lower().replace(":", ".").replace("/", ".").replace(" ", "_")
         lang[f"exile_bestiary.anatomy.{slug}.{part}"] = note
     with open(HERE / "traits.csv", newline="") as f:
@@ -73,7 +81,7 @@ def main():
     text = json.dumps(lang, indent=2, ensure_ascii=False) + "\n"
     for line in wrong:
         print(line)
-    for key in sorted(set(accounts) - used):
+    for key in sorted(set(accounts) - used - waiting):
         print(f"unused account: {key}")
     if "--check" in sys.argv:
         stale = not OUT.exists() or OUT.read_text() != text
@@ -82,7 +90,8 @@ def main():
         return 1 if stale or wrong else 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text)
-    print(f"{len(used)} accounts for {len(pages)} pages, {len(anatomy)} notes, {len(traits)} traits")
+    print(f"{len(used)} accounts for {len(pages)} pages, {len(anatomy)} notes, {len(traits)} traits;"
+          f" {len(held.entities())} pages held")
     return 1 if wrong else 0
 
 

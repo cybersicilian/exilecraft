@@ -495,6 +495,96 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.3000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.3001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.4000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.4001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.5000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.5001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.6001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.7001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.8000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.8001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "0.9001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    },
+    "1.0001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.06; v.up = 0.08;"
+    }
+   },
+   "sound_effects": {
+    "0.2000": {
+     "effect": "minecraft:block.iron_trapdoor.open|1.5|0.6"
+    },
+    "1.4000": {
+     "effect": "minecraft:block.iron_trapdoor.close|1.5|0.6"
+    }
    }
   },
   "animation.hundredcar_car.turn_out": {
@@ -845,6 +935,86 @@
        -3.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.3000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "0.4000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "0.5000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "0.8000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "1.1000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.08;"
+    },
+    "1.1001": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.1;"
+    },
+    "1.2000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.1;"
+    },
+    "1.3000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.1;"
+    },
+    "1.4000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.1;"
+    },
+    "1.5000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_cutter_folded",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.1;"
+    }
+   },
+   "sound_effects": {
+    "0.3000": {
+     "effect": "minecraft:block.piston.extend|2|0.6"
+    },
+    "1.1000": {
+     "effect": "minecraft:block.grindstone.use|2|0.5"
     }
    }
   },
@@ -1372,6 +1542,84 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.1500": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_drawbar",
+     "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.15;"
+    },
+    "0.3500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.3501": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.4500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.4501": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.5500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.5501": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.6500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.6501": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.7500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.7501": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.8500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    },
+    "0.8501": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_spoil_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12; v.up = 0.1;"
+    }
+   },
+   "sound_effects": {
+    "0.1500": {
+     "effect": "minecraft:block.chain.break|2|0.5"
+    },
+    "0.3500": {
+     "effect": "minecraft:block.iron_trapdoor.open|1.5|0.5"
+    },
+    "0.6000": {
+     "effect": "minecraft:block.beacon.deactivate|1|1.4"
     }
    }
   },
@@ -3407,6 +3655,161 @@
        -19.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.4000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.4001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.5000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.5001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.6001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.6002": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.7001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.7500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "0.8000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.8001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.9001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "0.9002": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "1.0001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "1.0500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "1.1000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "1.1001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "1.2000": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_l",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "1.2001": {
+     "effect": "exile_frontier:hundredcar/coupling_spark",
+     "locator": "car_flank_r",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.12;"
+    },
+    "1.2002": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "1.2003": {
+     "effect": "exile_frontier:hundredcar/lens_beam",
+     "locator": "car_lens_l",
+     "pre_effect_script": "v.count = 2; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2004": {
+     "effect": "exile_frontier:hundredcar/lens_beam",
+     "locator": "car_lens_r",
+     "pre_effect_script": "v.count = 2; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.3500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "1.5000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "1.6500": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    },
+    "1.8000": {
+     "effect": "exile_frontier:hundredcar/spoil",
+     "locator": "car_body",
+     "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.up = 0.06;"
+    }
+   },
+   "sound_effects": {
+    "0.4000": {
+     "effect": "minecraft:block.anvil.destroy|1.5|0.6"
+    },
+    "1.2000": {
+     "effect": "minecraft:block.fire.extinguish|1.5|0.6"
     }
    }
   }

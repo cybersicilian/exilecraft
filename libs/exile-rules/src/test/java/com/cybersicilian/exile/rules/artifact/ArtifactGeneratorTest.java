@@ -284,4 +284,14 @@ class ArtifactGeneratorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> ArtifactGenerator.generate(req(1, ArtifactForm.BANNER, 3, LIFE), noCloth));
     }
+
+    /** A coined name stays short enough to say (#1562): never Halesricithast. */
+    @Test
+    void coinedNamesStayShort() {
+        java.util.SplittableRandom rng = new java.util.SplittableRandom(1562);
+        for (int i = 0; i < 5000; i++) {
+            String name = ArtifactNames.coin(rng, Set.of());
+            assertTrue(name.length() <= 11, name);   // the longest head, middle and tail: Thalithmere
+        }
+    }
 }

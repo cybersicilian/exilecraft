@@ -42,8 +42,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * ({@code VillageGrowth.weight} with {@code Needs.shortTrades}, JUnit {@code needsWeighCandidates}); the smithy is placed
  * where growth places it ({@link Sites#find}), wholly inside the painted quarter; the town's builders raise it, fittings
  * and all, from the barrels; the in crate is chalked with iron; a hauler stocks it from the stores; and a smith takes the
- * vise as their own trade's station and does real work there ({@code TradeStations}). Runs in its own batch: the smithy
- * stands past the field template. The cook's kitchen (#2754) goes the same way: its prep table is chalked for wheat in
+ * vise as their own trade's station and does real work there ({@code TradeStations}). Each raise runs in a batch of its
+ * own, on ground cleared of earlier tests ({@code RaiseGameTest.ownGround}): the quarter runs forty blocks past the
+ * field template, over the plots beside it, and the three raises once shared a batch, where each laid its ground, its
+ * barrels and its town's hall on the lot of the one before while the generated workshops of the same batch were set
+ * down in their quarters (rerun pass 5 of 2026-12-14: 44 and 167 steps skipped, builders at the next test's site). The cook's kitchen (#2754) goes the same way: its prep table is chalked for wheat in
  * and bread out, comes inlaid for bread's row of three (#2800), and the cook works it.
  */
 @GameTestHolder(ExileCommand.MODID)
@@ -66,7 +69,7 @@ public final class WorkshopGameTest {
     private record Shop(Blueprint blueprint, Blueprint.Variant variant, Blueprint.Stage stage, Fittings.Plan plan) {
     }
 
-    @GameTest(template = "field", timeoutTicks = 14000, batch = "growth_workshop")
+    @GameTest(template = "field", timeoutTicks = 14000, batch = "growth_workshop_smithy")
     public static void aTownLackingASmithyRaisesOneInItsWorkshopQuarterAndASmithWorksIt(GameTestHelper h) {
         raiseAndWork(h, SMITH, "smithing", Items.IRON_INGOT, 12);
     }
@@ -77,13 +80,13 @@ public final class WorkshopGameTest {
      * bread's row of three (#2800), so the cook does real work there from the crates alone. Each fitted kitchen has its
      * own case (#2802), so the smallest one never hides the other.
      */
-    @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop")
+    @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop_kitchen")
     public static void aTownLackingAKitchenRaisesOneFittedWithAPrepTableAndACookWorksIt(GameTestHelper h) {
         raiseAndWork(h, COOK, "cooking", Items.WHEAT, 16, List.of(), false, Optional.of(SELJUK_KITCHEN));
     }
 
     /** The Inuit food prep house (#2800), fitted like the Seljuk kitchen: raised, its prep table worked by the cook (#2802). */
-    @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop")
+    @GameTest(template = "field", timeoutTicks = 16000, batch = "growth_workshop_prep_house")
     public static void aTownLackingAFoodPrepHouseRaisesOneFittedWithAPrepTableAndACookWorksIt(GameTestHelper h) {
         raiseAndWork(h, COOK, "cooking", Items.WHEAT, 16, List.of(), false, Optional.of(INUIT_PREP_HOUSE));
     }
@@ -96,7 +99,7 @@ public final class WorkshopGameTest {
      * is the station. The budget is the raise (the kitchens' 16000) plus the keg's own ferment, which no test hook
      * shortens (KegWorkGameTest allows it 30000 alone, #2824).
      */
-    @GameTest(template = "field", timeoutTicks = 48000, batch = "growth_workshop")
+    @GameTest(template = "field", timeoutTicks = 48000, batch = "growth_workshop_brewery")
     public static void aTownLackingABreweryRaisesOneFittedWithAKegAndABrewerWorksIt(GameTestHelper h) {
         if (!brewin()) {
             h.succeed();
@@ -149,6 +152,10 @@ public final class WorkshopGameTest {
         }
         Shop shop = found.get();
         int side = 2 * Math.max(shop.stage().size().getX(), shop.stage().size().getZ()) + 4;
+        // The quarter lies past the field template, whose chunks alone the runner keeps ticking: builders and the
+        // tradesperson froze where they walked off them. All the test's ground ticks.
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
+        RaiseGameTest.ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
         for (int x = 0; x <= X0 + side + 2; x++) {
@@ -161,6 +168,7 @@ public final class WorkshopGameTest {
         // The town: no such workshop yet; a workshop quarter painted east of the hall.
         BlockPos hall = h.absolutePos(new BlockPos(6, 1, 6));
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, hall, "Anvilford");
+        RoleGameTest.workingHours(town);   // the trade is worked by the hour, and a raise outlasts a day's light
         UUID id = town.settlement.id;
         BlockPos a = h.absolutePos(new BlockPos(X0, 1, Z0)), b = h.absolutePos(new BlockPos(X0 + side, 1, Z0 + side));
         Optional<Districts.District> quarter = town.districts.paint(DistrictKind.WORKSHOP, a.getX(), a.getZ(), b.getX(), b.getZ(),
@@ -207,13 +215,14 @@ public final class WorkshopGameTest {
         RaiseGameTest.stacks(stock, goods, 64);
         extra.forEach(e -> stock.add(e.copy()));
         RaiseGameTest.barrels(h, stock);
-        for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 1 + i)).setOutfit("builder");
+        List<net.minecraft.world.entity.PathfinderMob> builders = new ArrayList<>();
+        for (int i = 0; i < BUILDERS; i++) builders.add(RaiseGameTest.builder(h, new BlockPos(8, 2, 1 + i)));
         h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 8)).setOutfit("farmer");
 
         Fittings.Fit fit = shop.plan().fits().get(0);
         TownspersonEntity[] worker = {null};
         h.succeedWhen(() -> {
-            if (t.works.containsKey(site.id) || !site.complete) h.fail("the workshop is still going up");
+            if (t.works.containsKey(site.id) || !site.complete) h.fail("the workshop is still going up" + RaiseGameTest.progress(h, t, site, builders));
             BlockPos station = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.station());
             BlockPos in = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.in());
             BlockPos out = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.out());
@@ -232,7 +241,9 @@ public final class WorkshopGameTest {
                 worker[0] = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 6));
                 worker[0].setOutfit(trade);
             }
-            if (!TradeStations.workedToday(level, town.center, trade)) h.fail("the " + trade + " should do real work at the station");
+            if (!TradeStations.workedToday(level, town.center, trade)) {
+                h.fail("the " + trade + " should do real work at the station" + RoleGameTest.doing(h, worker[0]));
+            }
             if (!TradeStations.holder(level, station).filter(worker[0].getUUID()::equals).isPresent()) {
                 h.fail("the " + trade + " should hold the workshop's station");
             }
@@ -278,7 +289,15 @@ public final class WorkshopGameTest {
             h.fail("the town's prep table should stand at " + station);
             return;
         }
-        h.assertTrue(grid.upgraded(), "the town's prep table should come inlaid for its order");
+        if (grid.kind().tray()) {
+            // The prep table is a parts tray now (#2129; Ian, 2026-12-03: the artisan stations get a tray, not the
+            // grid; docs/crafting-stations.md): it has places, not cells, so the town has nothing to inlay, and its
+            // order must lie on the places it starts with (generatedStation saw it take the order).
+            h.assertFalse(grid.upgraded(), "a tray has no cells for a town to inlay");
+            h.assertTrue(grid.places() >= 3, "the town's prep table should have places for bread's three wheat, has " + grid.places());
+        } else {
+            h.assertTrue(grid.upgraded(), "the town's prep table should come inlaid for its order");
+        }
         ItemStack dropped = KeptState.stackFor(grid, level.registryAccess());
         h.assertFalse(dropped.has(CraftingRegistry.CELLS.get()), "breaking the town's prep table should not hand over its free inlay");
         BlockEntity moved = BlockEntity.loadStatic(station.above(8), grid.getBlockState(),

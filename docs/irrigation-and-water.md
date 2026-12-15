@@ -3,7 +3,8 @@
 Ian, 2026-11-29: "Irrigation systems for arid biomes for farming; and a water capture system (Gregtech is an
 inspiration here)."
 
-Status: step 1 (the dry rule) built 2026-11-29 in Exile Core `world/FieldWater`; steps 2 to 4 are a proposal. Issue #475.
+Status: step 1 (the dry rule) built 2026-11-29 in Exile Core `world/FieldWater`; steps 2 to 5 are written and not
+compiled (capture 2026-12-09, Spring House 2026-12-11, ditch, olla and drip line 2026-12-13). Issue #475.
 
 ## What the pack already has
 
@@ -115,7 +116,24 @@ A cistern and a Create fluid tank are both fluid handlers, so a pump, a pipe or 
    3,000 x downfall a day, x1.5 with water within 8, floor 150). Rain/aquifer numbers are `WaterCapture` constants,
    not yet in the finite-world table. Still to do: GameTests per biome, art (vanilla stone models stand in), the
    windlass/pump tiers for wells, a Create-fluid-tank-style placement ghost, and seeing it in a client.
-3. Ditch and olla, drawing from the stores in step 2.
+3. **Written, not compiled (2026-12-13).** Ditch and olla: Core `world/irrigation` (`Irrigators`, `DitchBlock`,
+   `Ditches`, `WatererBlock`, `WatererBlockEntity`); rule `Irrigation.ollaDraw` and `payFromWaterer`
+   (`IrrigationTest`). How it landed:
+   - **Ditch.** A shovel on dirt, a path or farmland beside a water store or another ditch digs one instead of a
+     path (`BlockToolModificationEvent`); it has no item and breaks back to dirt. A run is the ditch blocks joined
+     side to side, stepping one block up or down, 96 at most. Its heads are the stores beside any block of it: a
+     cistern, cairn or well, or any block with a fluid handler (a Create tank or pipe). While a head holds water the
+     ditch is wet (it shows mud) and keeps farmland within 4 moist on its random ticks; it checks again when a block
+     beside it changes.
+   - **Olla.** Seven terracotta make two. Set at the field's level, it holds 1,000 mB from a bucket, keeps the 8
+     farmland blocks round it moist, and each stage draws 40% of the stage's draw from it. A bare hand glances the
+     water held. It gives no water back to a bucket or pipe.
+   - **Who pays a stage** (`FieldWater.drawStage`): an olla or drip line beside the crop, then the stores of the
+     nearest wet ditch within 4, then a cistern or well within 8, then the chunk's ledger and its still water. An
+     olla that runs dry part way leaves the unpaid share of the draw to the next in line.
+   - `IrrigatorsGameTest` (3: olla, ditch from a cistern, drip line), not run. Still to do: art (vanilla dirt, mud,
+     terracotta and cut copper stand in), a Ponder scene, seeing it in a client, and a store that fills (rain in a
+     cistern) only wets its ditch on the ditch's next random tick.
 5. **Written, not compiled (2026-12-11): the Spring House.** Ian, 2026-12-11: "we also will need, of course, a passive
    water generator building like in greg tech (this can break the act 7 rule), based on humidity, etc. (it should be a
    multiblock)". GregTech's primitive water pump, done the pack's way, and the cistern folded in rather than doubled:
@@ -136,7 +154,11 @@ A cistern and a Create fluid tank are both fluid handlers, so a pump, a pipe or 
    - **Wired:** ledger row (`gear.csv`, act 1), the Fields tab's "The Spring House" node after the Tolling Ring
      (progression map), a Ponder frame scene (`frame_spring_house`), `SpringHouseGameTest`. README rule 5 names the
      exception. Still to do (#3318): compile and run the GameTest, a formed model, seeing it in a client.
-4. Drip line with fertigation, once soil N-P-K exists (#21).
+4. **Written, not compiled (2026-12-13).** Drip line with fertigation: three bronze plates over three dirt make
+   three. The same block entity as the olla, at the full draw, and pipes fill it. A soil amendment (anything the soil
+   table names: `SoilTable.amendment`) used on a line holding water dissolves into it, one at a time; each stage the
+   line waters then carries one of 16 doses to that crop's soil, the same total the amendment gives spread by hand
+   (`Irrigation.fertigationDose`). A line carrying feed shows bone meal beside its water dial. pH is not carried.
 
 Art: every block drawn by vanilla's rules, not recoloured (the pack's block-art rule).
 

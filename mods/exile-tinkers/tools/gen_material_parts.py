@@ -58,6 +58,21 @@ PALETTES = {
     # Moonhorn (#2290), Act 9, the Selenarch's horn: Unmoored on heads, bow limbs and armour plating; the anorthosite
     # plate's pale cream with the impact glass's black-teal at the edges
     "moonhorn": R["moonhorn"],
+    # Chiavellite (#3002), Act 9, the Iron Harrier's key metal: Passkey on heads, so no armour sprites; a pale
+    # key-brass, greenish in the shadows
+    "chiavellite": R["chiavellite"],
+    # Drawsteel (#3078), Act 7, the Hundredcar's drawbar steel: Disjoint on heads, so no armour sprites; a dark
+    # drawn steel, blue in the shadows
+    "drawsteel": R["drawsteel"],
+    # The six mod metals (#3511): nickel (Disarming), energite (Dynamo), sky steel (Holdover), prometheum (Entangled)
+    # and iridium (Containment) are tool metals with no armour sprites; titanium (Ablative) is plating and maille.
+    # Nickel, energite and prometheum are on the ramps the pack's ingots already use.
+    "nickel": R["nickel"],
+    "energite": R["energite"],
+    "sky_steel": R["sky_steel"],
+    "prometheum": R["prometheum"],
+    "titanium": R["titanium"],
+    "iridium": R["iridium"],
 }
 # Tinkers' own materials the pack recolours in place (#934): pig iron is the pack's cast iron (gear ledger: pig iron
 # merged into #c:ingots/cast_iron), so its parts are cast iron's graphite grey, not Tinkers' pink. These overwrite
@@ -66,7 +81,10 @@ RECOLOURED = {"pig_iron": R["cast_iron"]}
 # materials without armour stats skip Tinkers' armour bases, and their render info names the stats they support
 TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"], "adamant": ["head", "handle", "binding"],
              "enderite": ["head", "handle", "binding", "limb", "grip"], "cinderite": ["head", "handle", "binding"],
-             "starsteel": ["head", "handle", "binding", "limb", "grip"]}
+             "starsteel": ["head", "handle", "binding", "limb", "grip"],
+             "chiavellite": ["head", "handle", "binding"],
+             "drawsteel": ["head", "handle", "binding"]}
+TOOL_ONLY.update({m: ["head", "handle", "binding"] for m in ("nickel", "energite", "sky_steel", "prometheum", "iridium")})
 ARMOUR = ("/tool/armor/", "/plate/", "/travelers/")
 TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
 

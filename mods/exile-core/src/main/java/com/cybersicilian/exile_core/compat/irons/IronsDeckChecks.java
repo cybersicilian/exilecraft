@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckItems;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.cybersicilian.exile_core.spellcraft.deck.Follows;
+import com.cybersicilian.exile_core.spellcraft.deck.Sentries;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
 import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
@@ -229,6 +230,37 @@ public final class IronsDeckChecks {
         h.runAfterDelay(Follows.BEAT + 2, () -> {
             expectTrue(cast(p).equals(List.of(bolt.getSpellId(), icicle.getSpellId())), "Icicle followed a beat later: " + cast(p));
             h.succeed();
+        });
+    }
+
+    /**
+     * #3398: a sentry (Ars' basic spell turret) takes a holy scroll as a card and, on a redstone signal, plays it
+     * through the deck runtime: the sentries' caster casts Heal, and a second pulse
+     * straight after stays silent. A fifth card is refused (four slots), and the last card comes back off.
+     */
+    public static void aSentryFiresAHolyCard(GameTestHelper h) {
+        var turret = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ars_nouveau", "basic_spell_turret"));
+        net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(1, 2, 1);
+        h.setBlock(at, turret);
+        net.minecraft.core.BlockPos pos = h.absolutePos(at);
+        var level = h.getLevel();
+        expectTrue(Sentries.is(level.getBlockState(pos)), "Ars' basic spell turret is a sentry");
+        AbstractSpell heal = SpellRegistry.HEAL_SPELL.get();
+        expectTrue(heal.getSchoolType() == io.redspace.ironsspellbooks.api.registry.SchoolRegistry.HOLY.get(), "Heal is a holy spell");
+        for (int i = 0; i < 4; i++) expectTrue(Sentries.lay(level, pos, scroll(heal, 1), 9), "the sentry takes card " + (i + 1));
+        expectTrue(!Sentries.lay(level, pos, scroll(heal, 1), 9), "a fifth card is refused: four slots");
+        for (int i = 0; i < 3; i++) expectTrue(!Sentries.takeLast(level, pos).isEmpty(), "a card comes back off");
+        expect(1, Sentries.cards(level, pos).size(), "cards left on the sentry");
+
+        ServerPlayer sentry = Sentries.caster(level);
+        clear(sentry);
+        h.setBlock(at.above(), net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK);
+        h.succeedWhen(() -> {
+            expectTrue(cast(sentry).contains(heal.getSpellId()), "the sentry cast Heal on the signal: " + cast(sentry));
+            int casts = cast(sentry).size();
+            expectTrue(Sentries.fire(level, pos), "the deck takes a second pulse");
+            expect(casts, cast(sentry).size(), "a sentry between casts (or owing its last) stays silent");
         });
     }
 }

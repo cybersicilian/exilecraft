@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -52,5 +53,27 @@ class StorySagaTest {
             told.add(s.kind() + ":" + s.lead().subject() + ":" + s.beats().stream().map(b -> b.fact().event()).toList());
         }
         assertEquals(SEEDS.length, told.size(), "every seed its own saga: " + told);
+    }
+
+    /** #1732 V5: with the saga leading (the game's tuning) no more order lines lead with its tenor than without. */
+    @Test
+    void theSagasTenorIsKeptFromTheOrderLines() {
+        assertFalse(Director.Config.defaults().sagaLeads(), "the golden plans were printed without it");
+        assertTrue(Director.Config.inPlay().sagaLeads());
+        for (long seed : SEEDS) {
+            StoryWorld w = history(seed);
+            Saga s = Saga.of(w, Director.Config.defaults()).orElseThrow();
+            Tenor t = s.tenor(w).orElseThrow(() -> new AssertionError("seed " + seed + ": a saga with no tenor"));
+            long without = led(w, Director.Config.defaults(), seed, t);
+            long with = led(w, Director.Config.inPlay(), seed, t);
+            System.out.println("seed " + seed + ": the saga leads with " + t + "; order lines in it " + without
+                    + " without, " + with + " with");
+            assertTrue(with <= without, "seed " + seed + ": the saga leading never adds an order line in its tenor");
+        }
+    }
+
+    private static long led(StoryWorld w, Director.Config cfg, long seed, Tenor t) {
+        return Director.plan(w, cfg, Choices.seeded(seed)).questlines().stream()
+                .filter(q -> q.archetype() == Archetype.ORDER_LINE && q.telling().tenor() == t).count();
     }
 }

@@ -14,6 +14,54 @@
     {
       "rolls": 1,
       "entries": [{"type": "minecraft:item", "name": "exile_frontier:charons_obol"}]
+    },
+    {
+      "name": "exile_coins_sapphire",
+      "rolls": {"type": "exile_frontier:fighters"},
+      "entries": [{"type": "minecraft:item", "name": "exile_commons:sapphire_bead"}]
+    },
+    {
+      "name": "exile_coins",
+      "rolls": {"type": "exile_frontier:fighters"},
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:topaz_bead",
+          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 20, "max": 80}}]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "exile_frontier:dissonant"},
+        {"condition": "exile_frontier:first_kill", "flag": "boss/vohr_ym_terat/dissonant"}
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:encore\"}"}]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "exile_frontier:dissonant"},
+        {
+          "condition": "minecraft:inverted",
+          "term": {"condition": "exile_frontier:first_kill", "flag": "boss/vohr_ym_terat/dissonant"}
+        },
+        {"condition": "minecraft:random_chance", "chance": 0.2}
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:encore\"}"}]
+        }
+      ]
     }
   ]
 }

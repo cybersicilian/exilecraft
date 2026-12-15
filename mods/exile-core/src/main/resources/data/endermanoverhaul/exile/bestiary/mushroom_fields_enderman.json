@@ -2,6 +2,10 @@
   "entity": "endermanoverhaul:mushroom_fields_enderman",
   "kind": "monster",
   "act": 2,
+  "acts": [
+    2,
+    9
+  ],
   "level": 200,
   "habitat": [
     "#endermanoverhaul:mushroom_fields_spawns"

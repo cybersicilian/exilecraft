@@ -1,62 +1,6 @@
 {
   "_comment": "Other mods' structures that take our names, discovery titles and map records (AdoptedLandmarks). Key: structure id. culture: artificer, starwatch, settler or hollowed. titles: patterns with %s for the generated name. label: the subtitle when no lang key landmark.<ns>.<path> exists.",
   "structures": {
-    "minecraft:jungle_pyramid": {
-      "culture": "artificer",
-      "titles": [
-        "Overgrown Reliquary of %s",
-        "%s Temple"
-      ],
-      "label": "Jungle Temple"
-    },
-    "minecraft:monument": {
-      "culture": "artificer",
-      "titles": [
-        "Drowned Resonator of %s",
-        "%s Monument"
-      ],
-      "label": "Ocean Monument"
-    },
-    "minecraft:ancient_city": {
-      "culture": "artificer",
-      "titles": [
-        "Hushed City of %s",
-        "%s Below"
-      ],
-      "label": "Ancient City"
-    },
-    "minecraft:trial_chambers": {
-      "culture": "artificer",
-      "titles": [
-        "Proving Halls of %s",
-        "%s Trials"
-      ],
-      "label": "Trial Chambers"
-    },
-    "minecraft:trail_ruins": {
-      "culture": "settler",
-      "titles": [
-        "Buried %s",
-        "Ash-Buried Village of %s"
-      ],
-      "label": "Trail Ruins"
-    },
-    "minecraft:shipwreck": {
-      "culture": "settler",
-      "titles": [
-        "Wreck of the %s",
-        "%s, Foundered"
-      ],
-      "label": "Shipwreck"
-    },
-    "minecraft:shipwreck_beached": {
-      "culture": "settler",
-      "titles": [
-        "Wreck of the %s",
-        "%s, Run Aground"
-      ],
-      "label": "Shipwreck"
-    },
     "minecraft:fortress": {
       "culture": "artificer",
       "titles": [
@@ -64,38 +8,6 @@
         "Fortress %s"
       ],
       "label": "Nether Fortress"
-    },
-    "minecraft:bastion_remnant": {
-      "culture": "hollowed",
-      "titles": [
-        "%s Bastion",
-        "Gilded Hold of %s"
-      ],
-      "label": "Bastion Remnant"
-    },
-    "minecraft:end_city": {
-      "culture": "starwatch",
-      "titles": [
-        "Spires of %s",
-        "%s, City at the End"
-      ],
-      "label": "End City"
-    },
-    "betteroceanmonuments:ocean_monument": {
-      "culture": "artificer",
-      "titles": [
-        "Drowned Resonator of %s",
-        "%s Monument"
-      ],
-      "label": "Ocean Monument"
-    },
-    "betterjungletemples:jungle_temple": {
-      "culture": "artificer",
-      "titles": [
-        "Overgrown Reliquary of %s",
-        "%s Temple"
-      ],
-      "label": "Jungle Temple"
     },
     "betterfortresses:fortress": {
       "culture": "artificer",
@@ -1297,6 +1209,55 @@
         "Kaplan's Keep"
       ],
       "label": "Keep"
+    },
+    "exile_wilderness:thanok_forge_floor": {
+      "culture": "hollowed",
+      "titles": [
+        "the Mines of Thanok"
+      ],
+      "label": "Forge-City"
+    },
+    "exile_wilderness:thanok_gilded_hall": {
+      "culture": "hollowed",
+      "titles": [
+        "the Gilded Hall of Thanok"
+      ],
+      "label": "Overseers' Hall"
+    },
+    "exile_wilderness:thanok_warrens": {
+      "culture": "hollowed",
+      "titles": [
+        "the Warrens of Thanok"
+      ],
+      "label": "Warrens"
+    },
+    "exile_wilderness:thanok_galleries": {
+      "culture": "hollowed",
+      "titles": [
+        "the Galleries of Thanok"
+      ],
+      "label": "Ore Galleries"
+    },
+    "exile_wilderness:thanok_pithead": {
+      "culture": "hollowed",
+      "titles": [
+        "the Pithead of Thanok"
+      ],
+      "label": "Pithead"
+    },
+    "exile_wilderness:olsyippius": {
+      "culture": "artificer",
+      "titles": [
+        "Olsyippius"
+      ],
+      "label": "Free Port"
+    },
+    "exile_wilderness:olsyippius_crown": {
+      "culture": "artificer",
+      "titles": [
+        "the Crown of Olsyippius"
+      ],
+      "label": "Crown of the Spire"
     }
   }
 }

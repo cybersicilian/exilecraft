@@ -49,9 +49,14 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>Slice 1 (#3025, not compiled): the body, its parts ({@link ConsortRig#PARTS}), its clips and cues, its summon for
  * the omen, its finisher Digested ({@link ConsortFinisher}), the Courtship's minors and the plunge
  * ({@link ConsortAttacks}: the shard fan of its own {@link GleamShard}s, the blink burst, the plunge onto a ring that
- * follows, then locks), and the Veil at half health as a held, untouchable scene. Left for slice 2 (#3025): the
- * swallow and the cradle (an {@code EntityHold}), the gleamlets, the Second Starfall, the prism lance, the gleam rim
- * and its void catch, the Glazed Crown, Dissonant's Pair and Hollow's mark.
+ * follows, then locks), and the Veil at half health as a held, untouchable scene.
+ *
+ * <p>Slice 2 (#3147, not compiled): the swallow and the cradle ({@link ConsortSwallow}), with its fans while burdened
+ * and Hollow's mark; the gleam rim, its void catch and the arena's rules ({@link ConsortArena}); the gleamlets
+ * ({@link GleamletEntity}); the Veil's Second Starfall, the starfall and the prism lance ({@link ConsortLate}); the
+ * refracted fan and the plunge pair ({@link ConsortAttacks}); the Glazed Crown ({@link GlazedCrownItem}); and
+ * Dissonant's Pair ({@link ConsortPair}). Left alone for {@link #RESET} ticks it heals; {@link #LEAVE} more and the
+ * rim sinks, the arena is put back and the crown lies on the bed again.
  */
 public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/gleam_consort";
@@ -60,7 +65,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     /** The leash: past this from the bed it blinks home. The Hollow seal's radius. */
     static final double LEASH = 14.0, SEAL = 17.0, PRESENT = 24.0;
     /** Ticks with no player within {@link #PRESENT} before it settles into its bed and heals. */
-    static final int RESET = 400;
+    static final int RESET = 400, LEAVE = 200;
     /** Drifting, blocks a tick (slower than walking), and turning toward its mark between blows, degrees a tick. */
     static final double DRIFT = 0.12;
     private static final float TURN = 4.0F;
@@ -86,6 +91,8 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     private final BossArena arena = new BossArena(LEASH);
     private final ConsortAttacks attacks = new ConsortAttacks(this);
     private final ConsortSwallow swallow = new ConsortSwallow(this);
+    private final ConsortArena rim = new ConsortArena(this);
+    private final ConsortPair pair = new ConsortPair(this);
     /** A plunge in the air: its arc, how far through, and what its landing does. */
     private @Nullable Leap flight;
     private int flightAt;
@@ -153,9 +160,24 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         return arena;
     }
 
-    /** In the Veil: it can't be hurt and every tell has faded. */
+    /** In the Veil, or tearing in two: it can't be hurt and every tell has faded. */
     boolean veiled() {
-        return veil > 0;
+        return veil > 0 || pair.splitting();
+    }
+
+    /** The gleam rim and the arena's rules (#3147). */
+    ConsortArena rimArena() {
+        return rim;
+    }
+
+    /** Dissonant's Pair (#3147). */
+    ConsortPair pair() {
+        return pair;
+    }
+
+    /** The second half of the Pair: it has no bar of its own. */
+    void asTwin() {
+        bossEvent.setVisible(false);
     }
 
     /** The swallow and the cradle (#3147). */
@@ -215,6 +237,10 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     /** A blow on {@code victim}: its share of the plunge's damage, thrown {@code up}. True when it landed. */
     boolean strike(LivingEntity victim, Blow blow, float weight, double up) {
         if (blow != Blow.DIGEST && swallow.holds(victim)) return false; // the captive is shielded from all but digestion
+        if (pair.paired() && level() instanceof ServerLevel here) {
+            GleamConsortEntity half = pair.other(here);
+            if (half != null && half.swallow.holds(victim)) return false; // from either half
+        }
         DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(blow.type), this);
         if (!victim.hurt(source, damage(weight))) return false;
@@ -259,14 +285,47 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (veiled() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (pair.twin() && level() instanceof ServerLevel here) { // one pool: a blow on the twin lands on the first
+            GleamConsortEntity first = pair.other(here);
+            if (first == null) return false;
+            pair.flinch(here, amount);
+            return first.hurt(source, amount);
+        }
         if (!level().isClientSide && amount > 0.0F) amount = swallow.taken(source, amount);
         return super.hurt(source, amount);
+    }
+
+    /** The tick its rim last rose or kept its rules on, so the reveal's last tick doesn't count twice. */
+    private int rimTick = -1;
+
+    /**
+     * The rim rises as it does, out of the bed, and keeps the arena's rules through its reveal. The reveal holds it
+     * ({@link #isImmobile}: no AI step runs), so while it lasts the rim is kept from here; counted only in {@link
+     * #customServerAiStep}, the rim stood a reveal's length late and nobody falling in that time was caught.
+     */
+    @Override
+    public void aiStep() {
+        if (level() instanceof ServerLevel level && isAlive() && revealing() && !pair.twin()) tickRim(level);
+        super.aiStep();
+    }
+
+    private void tickRim(ServerLevel level) {
+        if (rimTick == tickCount) return;
+        rimTick = tickCount;
+        if (!rim.up()) rim.raise(level);
+        rim.tick(level);
     }
 
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (!(level() instanceof ServerLevel level)) return;
+        if (pair.twin()) {
+            tickTwin(level);
+            return;
+        }
+        tickRim(level);
+        if (revealing()) return;
         tickFlight();
         swallow.tick(level);
         attacks.tickHazards(level);
@@ -274,16 +333,37 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
             tickVeil(level);
             return;
         }
+        if (pair.tick(level)) return;
         if (resetIfEmpty(level)) return;
         if (!busy()) phases(level);
         if (flight != null) return;
-        if (bed().distanceTo(position()) > LEASH && !busy()) {
+        boolean paired = pair.other(level) != null;
+        if (!paired && bed().distanceTo(position()) > LEASH && !busy()) {
             attacks.blinkHome(level);
             return;
         }
         LivingEntity target = getTarget();
-        if (target != null && target.isAlive() && !busy()) approach(target);
+        if (paired) {
+            if (!busy()) pair.keepPost(level);
+        } else if (target != null && target.isAlive() && !busy()) approach(target);
         attacks.tick(level);
+        attacks.touch(level);
+    }
+
+    /** The Pair's second half: it keeps its post across the bed, fans and plunges when the first calls, and no more. */
+    private void tickTwin(ServerLevel level) {
+        GleamConsortEntity first = pair.other(level);
+        if (first == null) {
+            if (++empty > 40) discard(); // its first is gone
+            return;
+        }
+        empty = 0;
+        bossEvent.setVisible(false);
+        setHealth(Math.max(1.0F, first.getHealth()));
+        tickFlight();
+        attacks.tickHazards(level);
+        pair.tick(level);
+        if (!windingUp() && flight == null) pair.keepPost(level);
         attacks.touch(level);
     }
 
@@ -315,8 +395,9 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
             act(Act.VEIL);
             ConsortRig.sound(level, position(), ConsortRig.S_VEIL, 4.0F, 1.0F);
             BossImpact.shake(level, position(), 40.0, 0.5F, 30);
+            rim.crystallise(level);
         } else {
-            reel(40);
+            pair.begin(level); // Dissonant: it tears in two
         }
     }
 
@@ -331,6 +412,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
             Vec3 core = position().add(0.0, getBbHeight() * 0.6, 0.0);
             level.sendParticles(ConsortRig.fx(ConsortRig.P_MOTE), core.x, core.y, core.z, 6, 2.0, 1.0, 2.0, 0.04);
         }
+        attacks.late().veil(level, t); // the Second Starfall: six stars between ticks 60 and 140
         if (veil == 0) ConsortRig.sound(level, position(), ConsortRig.S_CHIME_LOCK, 3.0F, 1.4F);
     }
 
@@ -340,6 +422,15 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
         if (empty < RESET) return false;
         heal(getMaxHealth() * 0.02F / 20.0F);
+        if (empty >= RESET + LEAVE) { // the rim sinks, the arena is put back, and the crown lies on the bed again
+            swallow.release(level);
+            swallow.forget();
+            attacks.clear(level);
+            pair.end(level);
+            rim.returnCrown(level);
+            rim.restore(level);
+            discard();
+        }
         return true;
     }
 
@@ -369,12 +460,18 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void die(DamageSource source) {
+        if (pair.twin()) { // the twin has no death of its own
+            discard();
+            return;
+        }
         super.die(source);
         if (flight != null) Leap.release(this);
         flight = null;
         if (level() instanceof ServerLevel server) {
             attacks.clear(server);
             swallow.release(server);
+            pair.end(server);
+            rim.restore(server);
             ConsortRig.sound(server, position(), ConsortRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -386,7 +483,11 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
     @Override
     public void remove(RemovalReason reason) {
         if (level() instanceof ServerLevel server) swallow.release(server);
-        if (reason.shouldDestroy() && level() instanceof ServerLevel server) attacks.clear(server);
+        if (reason.shouldDestroy() && level() instanceof ServerLevel server && !pair.twin()) {
+            attacks.clear(server);
+            pair.end(server);
+            rim.restore(server);
+        }
         super.remove(reason);
     }
 
@@ -411,6 +512,8 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         tag.putInt("Veil", veil);
+        rim.save(tag);
+        pair.save(tag);
     }
 
     @Override
@@ -418,6 +521,8 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         veil = tag.getInt("Veil");
+        rim.load(tag);
+        pair.load(tag);
     }
 
     @Override

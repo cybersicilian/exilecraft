@@ -2,6 +2,10 @@
   "entity": "draconicevolution:guardian_wither",
   "kind": "monster",
   "act": 9,
+  "acts": [
+    9,
+    9
+  ],
   "level": 860,
   "habitat": [
     "minecraft:the_end"

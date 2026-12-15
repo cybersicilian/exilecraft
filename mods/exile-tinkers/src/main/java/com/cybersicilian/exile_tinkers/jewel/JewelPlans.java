@@ -124,8 +124,8 @@ public final class JewelPlans extends SimpleJsonResourceReloadListener implement
             SocketHelper.setSockets(jewel, spec.settings());
 
             for (ItemStack part : ordered) {
-                ItemStack gem = part.get(Jewelry.SET_GEM.get());
-                if (gem != null && !gem.isEmpty() && SocketHelper.canSocketGemInItem(jewel, gem)) {
+                ItemStack gem = SetGem.in(part);
+                if (!gem.isEmpty() && SocketHelper.canSocketGemInItem(jewel, gem)) {
                     ItemStack socketed = SocketHelper.socketGemInItem(jewel, gem);
                     if (!socketed.isEmpty()) {
                         jewel = socketed;

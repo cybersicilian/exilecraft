@@ -48,8 +48,15 @@ def ledger_rows():
 
 def place_bands():
     dims, structures = dict(EXTRA_DIMENSIONS), {}
+    rebuilt = {}
     for row in ledger_rows():
         kind, item, act, change = row['kind'], row['item'], row['act'], row['change']
+        owner = row.get('replaced_by', '').split(' ')[0]
+        if kind == 'structure' and act.isdigit() and owner.startswith('structure:'):
+            # a structure rebuilt as another (#157: vanilla's as Exile Wilderness landmarks) hands its act to the
+            # rebuild; one rebuilding several (the Failed Gate's seven portals) takes the earliest, as structures are floors
+            key = owner.removeprefix('structure:')
+            rebuilt[key] = min(rebuilt.get(key, int(act)), int(act))
         if change not in KEPT or not act.isdigit() or '*' in item:
             continue
         if kind == 'dimension':
@@ -60,6 +67,8 @@ def place_bands():
             key = item.removeprefix('structure:')
             if ':' in key:
                 structures.setdefault(key, int(act))
+    for key, act in rebuilt.items():
+        structures.setdefault(key, act)   # a rebuild's own ledger row, when it has one, wins
     out = [{'dimension': k, 'act': a} for k, a in sorted(dims.items())]
     out += [{'structure': k, 'act': a} for k, a in sorted(structures.items())]
     return out

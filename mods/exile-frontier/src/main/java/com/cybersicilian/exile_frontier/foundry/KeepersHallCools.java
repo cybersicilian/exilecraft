@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.fire.FuelTable;
+import com.cybersicilian.exile_core.food.campfire.CampfireFuel;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import net.minecraft.core.BlockPos;
@@ -11,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
@@ -100,6 +103,10 @@ public final class KeepersHallCools {
     @SubscribeEvent
     public static void serverTick(ServerTickEvent.Post event) {
         if (fell < 0) {
+            MinecraftServer idle = event.getServer();
+            if (idle.getTickCount() % TEND_EVERY == 0) {
+                tend(idle.overworld(), FoundryData.get(idle));
+            }
             return;
         }
         MinecraftServer server = event.getServer();
@@ -113,6 +120,42 @@ public final class KeepersHallCools {
         if (next == steps.length) {
             town.setFlag(FLAG);
             fell = -1;
+        }
+    }
+
+    /** Ticks between the hall's looks at its own fires, while the Keeper lives. */
+    private static final int TEND_EVERY = 600;
+
+    /**
+     * While the Keeper lives the Foundry keeps the fires under its quench basins, as a town keeps its gate fire
+     * (Exile Commons' {@code GateFires}): Exile Core's campfires burn down ({@link CampfireFuel}, two minutes from a
+     * fresh light), so the hall's stood dark long before anyone reached it, and there was nothing left to go out when
+     * the Keeper fell. Each pass, where the hall is loaded, a fire that has burnt down is fed and lit again and a
+     * burning one is fed. A fire somebody took away is not set again.
+     */
+    private static void tend(ServerLevel level, FoundryData town) {
+        if (!town.foundryBuilt() || town.hasFlag(FoundryKeeperEntity.FLAG) || town.hasFlag(FLAG)) {
+            return;
+        }
+        for (int cx = -1; cx <= 0; cx++) {
+            for (int cz = -1; cz <= 0; cz++) {
+                if (!level.hasChunk(cx, cz)) {
+                    return; // the hall stands on these four chunks: nothing is loaded for a look
+                }
+            }
+        }
+        for (BlockPos p : hall(town)) {
+            BlockState s = level.getBlockState(p);
+            if (!s.is(BlockTags.CAMPFIRES) || !(level.getBlockEntity(p) instanceof CampfireBlockEntity fire)) {
+                continue;
+            }
+            CampfireFuel fuel = CampfireFuel.of(fire);
+            fuel.exile$setFuel(FuelTable.campfireMaxEnergy());
+            fire.setChanged();
+            if (!s.getValue(BlockStateProperties.LIT) && !s.getValue(BlockStateProperties.WATERLOGGED)) {
+                fuel.exile$setBurning(true); // fed already: the light adds no store of its own
+                level.setBlock(p, s.setValue(BlockStateProperties.LIT, true), Block.UPDATE_ALL);
+            }
         }
     }
 

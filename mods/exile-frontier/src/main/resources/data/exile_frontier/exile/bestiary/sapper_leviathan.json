@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:sapper_leviathan",
+  "kind": "boss",
+  "act": 9,
+  "level": 880,
+  "habitat": [
+    "exile_wilderness:stonewood_barrens"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.sapper_leviathan",
+  "behaviour": "exile_core.bestiary.exile_frontier.sapper_leviathan.behaviour"
+}

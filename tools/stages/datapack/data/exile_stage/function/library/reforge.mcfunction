@@ -10,5 +10,5 @@ advancement grant @s from exile_frontier:first_spark/root
 advancement grant @s until exile_core:library/gem_cutter
 advancement grant @s until exile_frontier:foundry_keeper/root
 exile trial skill all 22
-give @s apotheosis:gem_cutting_table 1
+give @s exile_tinkers:lapidary_wheel 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Reforging"}]

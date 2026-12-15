@@ -13,12 +13,16 @@ import com.cybersicilian.exile.rules.realm.model.Plot;
 import com.cybersicilian.exile.rules.realm.model.Rank;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.model.Seat;
+import com.cybersicilian.exile.rules.realm.world.Gift;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Words;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_legends.roads.RealmEnvoys;
+import com.cybersicilian.exile_legends.roads.RoadGoods;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -41,6 +45,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -60,6 +65,11 @@ public final class RealmOrders {
 
     private static final Map<HouseId, List<PlayerOrder>> LOCAL = new ConcurrentHashMap<>();
 
+    /** The word after the order command that sends a gift (#1918): not an order, coin given now. */
+    static final String GIFT = "gift";
+    /** Copper in one gift from the Folio: ten topaz. Gifts to one realm in a season add up. */
+    static final long GIFT_COPPER = 1000;
+
     private RealmOrders() {}
 
     public static void init() {
@@ -76,6 +86,7 @@ public final class RealmOrders {
                                     if (!(ctx.getSource().getEntity() instanceof ServerPlayer player)) return 0;
                                     String raw = StringArgumentType.getString(ctx, "kind");
                                     int target = IntegerArgumentType.getInteger(ctx, "target");
+                                    if (raw.equalsIgnoreCase(GIFT)) return gift(player, target) ? 1 : 0;
                                     PlayerOrder.Kind kind;
                                     try {
                                         kind = PlayerOrder.Kind.valueOf(raw.toUpperCase(Locale.ROOT));
@@ -135,6 +146,56 @@ public final class RealmOrders {
     }
 
     /** Locally queued orders for {@code house} this season. */
+    /**
+     * Gives the realm whose top holding is {@code realm} a gift (#1918, #3456): the stack of trade goods in the
+     * player's hand at its worth, else a purse of {@link #GIFT_COPPER} from their own coin. It leaves the player now
+     * and sets out with an envoy from their court ({@link RealmEnvoys#send}); the realm reads the gift the season
+     * after it comes in, and one its seat notices leaves goodwill between the two houses. A gift lost on the road is
+     * lost. Where no envoy can walk it is handed over at once, as before. Refused, with nothing taken, when the
+     * player has no house, the realm is their own or unheld, or there are no goods in hand and the purse is short.
+     */
+    public static boolean gift(ServerPlayer player, int realm) {
+        Optional<HouseId> mine = playerHouse(player);
+        Optional<HouseId> theirs = ExileServices.sim().records().flatMap(st -> holderHouse(st, realm));
+        if (mine.isEmpty() || theirs.isEmpty() || mine.get().equals(theirs.get())) {
+            Cue.no(player, Why.MISSING);
+            return false;
+        }
+        // Goods in hand are the gift, at their worth (#3456); else a purse of coin.
+        ItemStack held = player.getMainHandItem();
+        Optional<String> good = held.isEmpty() ? Optional.empty() : RoadGoods.INSTANCE.commodity(held.getItem());
+        Map<String, Integer> goods = good.map(g -> Map.of(g, held.getCount())).orElse(Map.of());
+        long copper = goods.isEmpty() ? GIFT_COPPER : 0;
+        if (goods.isEmpty()) {
+            if (!Purse.pay(player, GIFT_COPPER)) {
+                Cue.no(player, Why.MISSING);
+                return false;
+            }
+        } else {
+            held.setCount(0);
+        }
+        // An envoy walks it there and the realm hears of it when it comes in; with no envoy to send, it is handed over.
+        if (!RealmEnvoys.send(player.server, mine.get(), theirs.get(), copper, goods)) {
+            String deedId = "gift:" + ExileServices.sim().turn() + ":" + mine.get().v() + ":" + theirs.get().v() + ":"
+                    + player.serverLevel().getGameTime();
+            ExileServices.sim().deed(deedId, new Gift(mine.get(), theirs.get(), copper + RealmEnvoys.worth(goods)));
+        }
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.9F, 0.85F);
+        Cue.done(player.serverLevel(), player.blockPosition());
+        return true;
+    }
+
+    /** The house that holds the free holding {@code id}, if it is a realm's top holding with a living holder. */
+    static Optional<HouseId> holderHouse(RealmState state, int id) {
+        for (Holding g : state.holdings()) {
+            if (g.id().v() != id || g.liege().isPresent() || g.holder().isEmpty()) continue;
+            for (Person p : state.people()) {
+                if (p.id().equals(g.holder().get()) && p.alive()) return Optional.of(p.house());
+            }
+        }
+        return Optional.empty();
+    }
+
     public static List<PlayerOrder> queued(HouseId house) {
         List<PlayerOrder> list = LOCAL.get(house);
         return list == null ? List.of() : List.copyOf(list);
@@ -253,6 +314,21 @@ public final class RealmOrders {
                 .findFirst()
                 .ifPresent(o -> replies.add(reply(Component.translatable("exile_legends.order.marry", o.given()),
                         PlayerOrder.Kind.MARRY, o.id().v())));
+
+        // 6b. Other realms (up to 3): treat for open roads (#1916) -> TREAT; send a gift (#1918)
+        int realmsAdded = 0;
+        for (Holding g : state.holdings()) {
+            if (realmsAdded >= 3) break;
+            if (g.liege().isPresent()) continue;
+            HouseId holderHouse = g.holder().map(peopleById::get).filter(Person::alive).map(Person::house).orElse(null);
+            if (holderHouse == null || h.equals(holderHouse)) continue;
+            String label = houseLabel(holderHouse, housesById);
+            replies.add(reply(Component.translatable("exile_legends.order.treat", label),
+                    PlayerOrder.Kind.TREAT, g.id().v()));
+            replies.add(new Words.Reply(Component.translatable("exile_legends.order.gift", label),
+                    "/" + COMMAND + " " + GIFT + " " + g.id().v()));
+            realmsAdded++;
+        }
 
         // 7. Vassal unrest answers (GRANT / REFUSE) when our house is liege to any holding
         Set<HoldingId> ownHoldings = new HashSet<>();

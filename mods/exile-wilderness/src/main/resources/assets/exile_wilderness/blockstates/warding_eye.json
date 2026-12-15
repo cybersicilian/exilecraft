@@ -1,95 +1,95 @@
 {
   "variants": {
     "disarmed=false,facing=down,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye",
       "x": 90
     },
     "disarmed=true,facing=down,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "x": 90
     },
     "disarmed=false,facing=down,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_on",
       "x": 90
     },
     "disarmed=true,facing=down,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "x": 90
     },
     "disarmed=false,facing=east,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye",
       "y": 90
     },
     "disarmed=true,facing=east,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "y": 90
     },
     "disarmed=false,facing=east,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_on",
       "y": 90
     },
     "disarmed=true,facing=east,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "y": 90
     },
     "disarmed=false,facing=north,powered=false": {
-      "model": "minecraft:block/observer"
+      "model": "exile_wilderness:block/trap/warding_eye"
     },
     "disarmed=true,facing=north,powered=false": {
-      "model": "minecraft:block/observer"
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed"
     },
     "disarmed=false,facing=north,powered=true": {
-      "model": "minecraft:block/observer_on"
+      "model": "exile_wilderness:block/trap/warding_eye_on"
     },
     "disarmed=true,facing=north,powered=true": {
-      "model": "minecraft:block/observer_on"
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed"
     },
     "disarmed=false,facing=south,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye",
       "y": 180
     },
     "disarmed=true,facing=south,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "y": 180
     },
     "disarmed=false,facing=south,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_on",
       "y": 180
     },
     "disarmed=true,facing=south,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "y": 180
     },
     "disarmed=false,facing=up,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye",
       "x": 270
     },
     "disarmed=true,facing=up,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "x": 270
     },
     "disarmed=false,facing=up,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_on",
       "x": 270
     },
     "disarmed=true,facing=up,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "x": 270
     },
     "disarmed=false,facing=west,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye",
       "y": 270
     },
     "disarmed=true,facing=west,powered=false": {
-      "model": "minecraft:block/observer",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "y": 270
     },
     "disarmed=false,facing=west,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_on",
       "y": 270
     },
     "disarmed=true,facing=west,powered=true": {
-      "model": "minecraft:block/observer_on",
+      "model": "exile_wilderness:block/trap/warding_eye_disarmed",
       "y": 270
     }
   }

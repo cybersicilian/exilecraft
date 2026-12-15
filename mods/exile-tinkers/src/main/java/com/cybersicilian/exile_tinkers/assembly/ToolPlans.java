@@ -112,6 +112,12 @@ public final class ToolPlans {
             if (!marks.isEmpty()) {
                 tool.set(Forge.PART_MARKS.get(), new Carved.Parts(marks));
             }
+            // a wand or staff built on a doped crystal is tuned to its school (the shard bath, #1123)
+            for (ItemStack part : ordered) {
+                if (com.cybersicilian.exile_core.chemistry.ShardBath.carry(part, tool)) {
+                    break;
+                }
+            }
             return tool;
         }
 

@@ -2,6 +2,10 @@
   "entity": "eternalnether:wraither",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "level": 340,
   "habitat": [
     "minecraft:soul_sand_valley",

@@ -32,6 +32,10 @@
     "L": "minecraft:chain"
   },
   "form": {
+    "model": "exile_core:formed/great_cauldron",
+    "body": {"scale": 1, "at": [24, 8, 8.2]},
+    "signature": {"part": "ladle", "model": "exile_core:formed/great_cauldron_ladle", "pivot": [24, 30, 8], "axis": "z", "motion": "rock", "swing": 12, "scale": 1},
+    "dress": [{"model": "exile_core:formed/great_cauldron_fire", "when": ["working"], "lit": true}, {"model": "exile_core:formed/great_cauldron_fire", "when": ["hot"], "lit": true}],
     "keep": [
       "H",
       "V"

@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.RandomState;
  * the point density instead read about a block low). The plan's columns stand on the cells' 4-block grid, so only the
  * height needs interpolating. A generator that isn't noise-based falls back to its base height, which is dearer.
  */
-final class LandSurface {
+public final class LandSurface {
     /** Where vanilla's preliminary surface level counts the initial density as solid. */
     private static final double SOLID = 0.390625;
     /** The smooth scan's step; its answer only says where to start the fine one. */
@@ -62,7 +62,7 @@ final class LandSurface {
         this.cell = generator instanceof NoiseBasedChunkGenerator n ? n.generatorSettings().value().noiseSettings().getCellHeight() : CELL;
     }
 
-    static LandSurface of(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
+    public static LandSurface of(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
         boolean noise = generator instanceof NoiseBasedChunkGenerator;
         return new LandSurface(generator, random, heights,
                 noise ? random.router().initialDensityWithoutJaggedness() : null,
@@ -81,7 +81,7 @@ final class LandSurface {
     }
 
     /** The top solid block of the column, as the terrain has it. */
-    int surface(int x, int z) {
+    public int surface(int x, int z) {
         return read(x, z, true);
     }
 

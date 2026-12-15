@@ -1,0 +1,12 @@
+{
+  "_comment": "Plants that stand in a hydroponic tray though they are neither crops nor stems (greenhouse/HydroponicTrayBlock.canSustainPlant, #2632). Their growth asks the tray for nutrient as a crop's does.",
+  "replace": false,
+  "values": [
+    "minecraft:sweet_berry_bush",
+    "minecraft:nether_wart",
+    {
+      "id": "farmersdelight:budding_tomatoes",
+      "required": false
+    }
+  ]
+}

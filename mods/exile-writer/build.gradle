@@ -1,0 +1,92 @@
+// Exile Writer (#3465): the host-only jar that installs the writer's Claude adapter. The adapter is exile-rules'
+// ClaudeHttpWriter, compiled into Exile Core: the Messages API over the JDK's own HTTP client, so this jar carries no
+// library (Ian, 2026-12-14, #1656: plain java.net.http with no new dependency, not the SDK jar). Host-only: export.sh
+// puts dist/exile_writer.jar in the .mrpack's server-overrides, and install-instance.sh adds it to a player's instance
+// only with EXILE_HOST=1 (the player who hosts over e4mc). Exile Core works without it, with template text.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Exile Core holds the writer service (ai/AiSetup) and the adapter this jar installs (exile-rules' ai package,
+    // compiled into Core's jar). Nothing else: the adapter needs only the JDK.
+    compileOnly project(':exile-core')
+    localRuntime project(':exile-core')
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// pack/tools/pack-artifacts.py stages dist/<mod_id>.jar (a stable name), as a host-only jar (HOST_ONLY there).
+// Captured at configuration time: the configuration cache can't reach project properties when the task runs.
+var distName = "${mod_id}.jar"
+var copyToDist = tasks.register('copyToDist', Copy) {
+    from tasks.named('jar')
+    into 'dist'
+    rename(/^.*\.jar$/, distName)
+}
+tasks.named('build') { finalizedBy copyToDist }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

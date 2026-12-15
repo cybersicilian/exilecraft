@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.gunsmithing.GunForm;
 import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import com.cybersicilian.exile_tinkers.gunsmith.GunAdapter;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
+import com.cybersicilian.exile_tinkers.gunsmith.GunPlans;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.cybersicilian.exile_tinkers.gunsmith.ShotMemory;
@@ -68,9 +69,13 @@ public final class IronsArms implements GunAdapter, ItemFitter {
     static void onCompose(ComposeShotEvent event) {
         ShotProfile shot = event.getShotProfile();
         GunBuild build = shot.itemStack().get(Gunsmith.GUN_BUILD.get());
-        if (build != null) {
+        // the gun kind's own factor from its plan (GunPlans: where it sits on its act's road), built or not
+        double kind = GunPlans.INSTANCE.damage(shot.itemStack().getItem());
+        if (build == null) {
+            scale(shot, ShotComponents.DAMAGE, kind);
+        } else {
             GunStats.Scale s = build.scale();
-            scale(shot, ShotComponents.DAMAGE, s.damage());
+            scale(shot, ShotComponents.DAMAGE, s.damage() * kind);
             scale(shot, ShotComponents.BULLET_SPEED, s.bulletSpeed());
             scale(shot, ShotComponents.SPREAD, s.spread());
             scale(shot, ShotComponents.FIRE_RATE, s.fireRate());

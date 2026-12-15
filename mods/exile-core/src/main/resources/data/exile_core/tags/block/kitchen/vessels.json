@@ -24,6 +24,14 @@
     {
       "id": "kaleidoscope_cookery:stockpot",
       "required": false
+    },
+    {
+      "id": "farmersdelight:skillet",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:stove",
+      "required": false
     }
   ]
 }

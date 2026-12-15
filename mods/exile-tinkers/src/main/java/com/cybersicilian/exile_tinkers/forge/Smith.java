@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.forging.Profile;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import net.minecraft.server.level.ServerPlayer;
@@ -66,6 +67,11 @@ public final class Smith {
 
     static boolean damascus(ServerPlayer player) {
         return ExileSkills.has(player, DAMASCUS);
+    }
+
+    /** Whether this smith can draw a part out to {@code profile} (#2912): the basic profiles from Smithing 1. */
+    public static boolean canProfile(ServerPlayer player, Profile profile) {
+        return profile.open(ExileSkills.level(player, Skill.SMITHING));
     }
 
     public static boolean canTemper(ServerPlayer player) {

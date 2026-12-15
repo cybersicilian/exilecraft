@@ -37,4 +37,22 @@ public final class ScanGameTest {
         MockPlayers.leave(p);
         helper.succeed();
     }
+
+    /** The lens reads the place too: no wisps in clean air, more the fouler it is; a seep's motes follow its day. */
+    @GameTest(template = "empty")
+    public static void theLensReadsFoulAirAndASeepsDay(GameTestHelper helper) {
+        helper.assertTrue(Scan.wisps(0) == 0 && Scan.wisps(Scan.CLEAR_AIR - 0.1) == 0, "clean air shows no wisps");
+        helper.assertTrue(Scan.wisps(Scan.CLEAR_AIR) == 1, "one overreaching cast's air shows a wisp: " + Scan.wisps(Scan.CLEAR_AIR));
+        helper.assertTrue(Scan.wisps(Scan.CLEAR_AIR + Backlash.WORKING) > Scan.wisps(Scan.CLEAR_AIR), "fouler air shows more");
+        helper.assertTrue(Scan.wisps(1e6) == Scan.MOST, "never more than " + Scan.MOST);
+        helper.assertTrue(Scan.motes(Seeps.DAILY) == Scan.MOST && Scan.motes(0) == 0, "a full seep glows, a spent one doesn't");
+        helper.assertTrue(Scan.motes(1) == 1 && Scan.motes(Seeps.DAILY / 2) == Scan.MOST / 2, "the motes follow what is left");
+        // The read is shown on a block with no makeup too, and off a seep it shows no motes (a test plot is no crater).
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Blocks.IRON_BLOCK);
+        ServerPlayer p = MockPlayers.join(helper, "air_reader");
+        Scan.place(p, helper.getLevel(), helper.absolutePos(at));
+        MockPlayers.leave(p);
+        helper.succeed();
+    }
 }

@@ -9,13 +9,13 @@
     "trigger": "exile_core:locked",
     "match": "town",
     "text": "exile_core.hint.thief_locked",
-    "tooltip": true
+    "tooltip": false
   },
   "thief_locked_player": {
     "trigger": "exile_core:locked",
     "match": "player",
     "text": "exile_core.hint.thief_locked_player",
-    "tooltip": true
+    "tooltip": false
   },
   "thief_lockpick": {
     "trigger": "exile_core:lockpick",

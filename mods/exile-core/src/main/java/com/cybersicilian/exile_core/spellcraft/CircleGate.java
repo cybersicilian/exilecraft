@@ -45,6 +45,8 @@ public final class CircleGate {
     }
 
     private static boolean allowed(ServerPlayer p, int circle, Skill skill) {
+        // A sentry casts at the circle of whoever laid its deck (#3398); it has no skills of its own.
+        if (com.cybersicilian.exile_core.spellcraft.deck.Sentries.is(p)) return com.cybersicilian.exile_core.spellcraft.deck.Sentries.within(circle);
         if (p.isCreative() || reach(p, circle, skill) != Circles.Reach.BEYOND) return true;
         Cue.no(p, Why.UNSKILLED);   // beyond the caster's (or the pen's) reach: the vessel's "no", as mayBind
         return false;

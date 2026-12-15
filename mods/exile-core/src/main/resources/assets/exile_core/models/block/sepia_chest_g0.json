@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/sepia_side",
     "top": "exile_core:block/crate/sepia_top",
+    "boards": "exile_core:block/store/sepia_boards",
     "fit": "exile_core:block/twine"
   }
 }

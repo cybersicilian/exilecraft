@@ -31,9 +31,9 @@ import java.util.Set;
 
 /**
  * Step 10: beasts (docs/lore-generation.md, "Beasts and their lairs"). The land leads: a beast of the config's roster
- * wakes only at a den its kind takes, a feature (a cave, a crater, volcanic ground) no standing site holds and no lair
- * ever did, or a ruin on a land no settlement stands on, on a {@code wakePermille} roll a season, and a Starfall that
- * strikes a crater wakes a beast that dens there at once; at most one awake per {@link #LANDS_PER_BEAST} lands. Its
+ * wakes only at a den its kind takes, a feature (a cave, a crater, volcanic ground) no standing site but a crypt holds
+ * and no lair ever did, or a ruin on a land no settlement stands on, on a {@code wakePermille} roll a season, and a
+ * Starfall that strikes a crater wakes a beast that dens there at once; at most one awake per {@link #LANDS_PER_BEAST} lands. Its
  * waking makes its lair, and the people of that land name it. A beast falls on the nearest town in its
  * {@code reach} on a {@code raidPermille} roll: {@link #RAID_DEAD}% of its people die, a hamlet left too few to stand is
  * ravaged to a ruin, a member of the house that held it may fall, and that house is wronged. Each season a wronged
@@ -192,7 +192,10 @@ final class Beasts {
         int cap = Math.max(1, ix.geo.lands().size() / LANDS_PER_BEAST);
         Set<String> taken = new HashSet<>();
         for (Site s : ix.s.sites()) {
-            boolean holds = s.kind() == Site.Kind.LAIR || (s.standing() && s.feature().isPresent());
+            // A crypt does not keep a beast out of its cave (Ian, 2026-12-14, #1562): every house digs one, and with
+            // the demesne limit raising more houses the crypts had taken every den.
+            boolean holds = s.kind() == Site.Kind.LAIR
+                    || (s.standing() && s.feature().isPresent() && s.kind() != Site.Kind.TOMB);
             if (holds) taken.add(key(s.land(), s.feature()));
         }
         for (BeastKind k : x.c.beasts()) {

@@ -468,6 +468,64 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.1000": {
+     "effect": "exile_frontier:splinter_matriarch/gel",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 1; v.spread = 0.18; v.speed = 0;"
+    },
+    "0.2000": {
+     "effect": "exile_frontier:splinter_matriarch/gel",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 1; v.spread = 0.18; v.speed = 0;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:splinter_matriarch/gel",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 1; v.spread = 0.18; v.speed = 0;"
+    },
+    "0.4000": {
+     "effect": "exile_frontier:splinter_matriarch/gel",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 1; v.spread = 0.18; v.speed = 0;"
+    },
+    "0.5000": {
+     "effect": "exile_frontier:splinter_matriarch/gel",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 1; v.spread = 0.18; v.speed = 0;"
+    },
+    "0.5500": {
+     "effect": "exile_frontier:splinter_matriarch/sputter",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.speed = 0.04;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:splinter_matriarch/sputter",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.speed = 0.04;"
+    },
+    "0.6500": {
+     "effect": "exile_frontier:splinter_matriarch/sputter",
+     "locator": "clutch",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.speed = 0.04;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:splinter_matriarch/silk",
+     "locator": "tether",
+     "pre_effect_script": "v.count = 4; v.spread = 0.1; v.speed = 0.05; v.up = 0.04;"
+    }
+   },
+   "sound_effects": {
+    "0.5500": {
+     "effect": "minecraft:block.honey_block.slide|0.8|1.4"
+    },
+    "0.6200": {
+     "effect": "minecraft:block.honey_block.slide|0.8|1.7"
+    },
+    "0.7000": {
+     "effect": "minecraft:block.wool.break|0.9|1.5"
+    }
    }
   }
  }

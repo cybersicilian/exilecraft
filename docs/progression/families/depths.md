@@ -227,7 +227,8 @@ Tremorzilla atomica.
   polarity) to `material-roles.md`.
 - gear: put `alexscaves:radrock_uranium_ore` in the Act 8 mining tier tag. Tinkers material and modifier candidates:
   tectonic shard, heavy bone, tough hide, heart of iron, heavyweight, telecore, neodymium, shadow silk, pure darkness,
-  corrodent teeth and sweet tooth, with the modifier ideas in the cut rows.
+  corrodent teeth and sweet tooth, with the modifier ideas in the cut rows. Each is ruled, built or declined, in gear.md § "Cut gear ideas
+  from the weave pass" (#623).
 - late-tech: done (#2953): `alexscaves:irradiated` doses Core's radiation sickness in its stead, one radiation status.
   The hazmat set is cut for Tinkers lead lining.
 - food: review `foods/alexscaves.json`. Have candy-block bites read the table (`mechanic:alexscaves:edible_terrain`).

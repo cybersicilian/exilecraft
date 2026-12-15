@@ -9,7 +9,11 @@ act; its trait, the trophy's verb; a recolour), its name, its rung on the Tinker
 within 48 blocks whose most-trained archetype it is, exile_frontier:trained_fighters) and the loot modifier that adds
 that table to the boss's own, and a head part's material into its act's wield tag (tinkering/tags/materials/wield/
 act_N, #241). A boss of ours sets its flag on its kill, so its first kill always drops and repeats 10%;
-a boss of another mod sets none, so it drops every kill. Then the boss's trophy slot in ledger/bosses.csv is filled.
+a boss of another mod sets none, so it drops every kill. A vanilla boss our fight is laid over (the Warden, the
+Wither, the Ender Dragon; #3455) names the fight's own table and flag, so only the fight's kill pays: the shrieker's
+Warden drops no Sculk Tine. Those three also drop a second trophy, for melee (Ian, 2026-12-13, #3485: the Tendril
+Guard, the Tithe Jaw and the Seal Plumb are restored): a second Trophy for a boss names its own `key`, which its files
+carry in place of the boss's name. Then the boss's trophy slot in ledger/bosses.csv is filled (with its first trophy).
 The Tolling Ring's (hand-written, in its own loot table) and the Dead King's (made from his core, #3045) are not here.
 """
 from __future__ import annotations
@@ -51,6 +55,9 @@ class Trophy:
     mid: str
     light: str
     schools: tuple[str, ...] = ()   # a focus crystal's schools
+    table: str = ""  # the loot table the trophy rides on, when it is not the mob's own (a layer fight's)
+    flag: str = ""   # the boss flag that table's first kill reads, for a boss that is not exile_frontier's entity
+    key: str = ""    # a boss's second trophy: the name its ladder rung, loot table and loot modifier files carry
 
 
 M, R, G, S = "melee", "ranged", "magic", "summoning"
@@ -67,6 +74,11 @@ TROPHIES = [
       "exile_tinkers:immovable", "1e2a1a", "5e7a3c", "b8c88a"),
     T("exile_frontier:foundry_keeper", 4, R, LIMBP, "keepers_mould", "Keeper's Mould", "A casting mould from the Keeper's bench",
       "exile_tinkers:burrowing", "2a1c14", "8a5a3a", "e0b48a"),
+    # Terramity's optional side bosses (#3264, #668 S8): off the main ladder, a material with one trait each (BRIEF rule 9)
+    T("terramity:gob", 3, M, "tconstruct:broad_blade", "gnome_kings_gold", "Gnome King's Gold",
+      "Gob's hoard-gold, hammered to an edge", "tconstruct:magnetic", "3a2a08", "c8961e", "ffe27a"),
+    T("terramity:trial_guardian", 5, G, CRYS, "guardians_eye", "Guardian's Eye", "The Trial Guardian's eye, shut for good",
+      "exile_tinkers:unstable", "140a1e", "6a2a6e", "e08adf", ("blood",)),
     T("exile_frontier:slag_regent", 5, M, "tconstruct:broad_axe_head", "slag_maw", "Slag Maw", "The Regent's jaw, still glowing",
       "tconstruct:scorching", "2a1008", "a8401a", "ffb050"),
     T("exile_frontier:gale_orrery", 5, R, LIMBP, "gale_brass", "Gale Brass", "A gimbal arm of the Gale Orrery",
@@ -74,15 +86,27 @@ TROPHIES = [
     T("aether:slider", 5, M, PLATE, "slider_stone", "Slider Stone", "A face of the Slider, still sliding",
       "exile_tinkers:denting", "2e3238", "7a8490", "d8e0e8"),
     T("minecraft:warden", 6, S, CRYS, "sculk_tine", "Sculk Tine", "A tine of the Warden's horn, still listening",
-      "exile_tinkers:echolocation", "061a20", "1e6a74", "7ae8e0", ("eldritch",)),
+      "exile_tinkers:echolocation", "061a20", "1e6a74", "7ae8e0", ("eldritch",),
+      table="exile_frontier:entities/warden", flag="boss/warden"),
+    T("minecraft:warden", 6, M, PLATE, "tendril_guard", "Tendril Guard", "A guard grown from the Warden's tendrils",
+      "exile_tinkers:afterring", "04141a", "1a5560", "6ad0c8",
+      table="exile_frontier:entities/warden", flag="boss/warden", key="warden_tendril_guard"),
     T("aether:valkyrie_queen", 6, M, "tconstruct:small_blade", "valkyrie_silver", "Valkyrie Silver", "The Queen's blade, light as a wing",
       "exile_tinkers:unmoored", "4a4a5a", "a8a8c0", "f4f4ff"),
     T("minecraft:wither", 7, G, CRYS, "starheart", "Starheart", "The Wither's star, cut to a focus",
-      "exile_tinkers:hallowed", "2a2a30", "a8b0c8", "fffff0", ("holy", "blood")),
+      "exile_tinkers:hallowed", "2a2a30", "a8b0c8", "fffff0", ("holy", "blood"),
+      table="exile_frontier:entities/the_wither", flag="boss/wither"),
+    T("minecraft:wither", 7, M, "tconstruct:broad_axe_head", "tithe_jaw", "Tithe Jaw", "The Wither's centre jaw, still hinged",
+      "exile_tinkers:withering", "141416", "4a4a54", "b8b8c4",
+      table="exile_frontier:entities/the_wither", flag="boss/wither", key="wither_tithe_jaw"),
     T("aether:sun_spirit", 7, G, CRYS, "sunfire_glass", "Sunfire Glass", "A shard of the Sun Spirit's heart",
       "exile_tinkers:heatsink", "5a1a08", "e87a1a", "fff0a0", ("fire",)),
     T("minecraft:ender_dragon", 8, S, CRYS, "perch_crystal", "Perch Crystal", "An end crystal from the Dragon's perch",
-      "exile_tinkers:marking", "1a0a2a", "7a3ab0", "f0c8ff", ("ender",)),
+      "exile_tinkers:marking", "1a0a2a", "7a3ab0", "f0c8ff", ("ender",),
+      table="exile_frontier:entities/ender_dragon", flag="boss/ender_dragon"),
+    T("minecraft:ender_dragon", 8, M, "tconstruct:hammer_head", "seal_plumb", "Seal Plumb", "The plumb that hung from the Dragon's tail",
+      "exile_tinkers:smash", "1c1830", "6a62a0", "e4dcff",
+      table="exile_frontier:entities/ender_dragon", flag="boss/ender_dragon", key="ender_dragon_seal_plumb"),
     T("exile_frontier:sapper_leviathan", 9, M, PLATE, "sappers_jaw", "Sapper's Jaw", "A tooth-plate of the Leviathan's jaw",
       "exile_tinkers:hardbite", "201a14", "6e5a44", "c8b090"),
     T("exile_frontier:crane_foreman", 9, M, "tconstruct:hammer_head", "wrecking_iron", "Wrecking Iron", "The Foreman's wrecking ball",
@@ -154,7 +178,7 @@ def loaded(t: Trophy) -> list[dict]:
 
 
 def boss_path(t: Trophy) -> str:
-    return t.boss.split(":")[1]
+    return t.key or t.boss.split(":")[1]
 
 
 def drop(t: Trophy, extra: list[dict] | None = None, chance: float | None = None) -> dict:
@@ -169,9 +193,9 @@ def drop(t: Trophy, extra: list[dict] | None = None, chance: float | None = None
 
 
 def loot(t: Trophy) -> dict:
-    if not t.boss.startswith("exile_frontier:"):
+    if not t.boss.startswith("exile_frontier:") and not t.flag:
         return {"neoforge:conditions": loaded(t), "type": "minecraft:entity", "pools": [drop(t)]}
-    first = {"condition": "exile_frontier:first_kill", "flag": f"boss/{boss_path(t)}"}
+    first = {"condition": "exile_frontier:first_kill", "flag": t.flag or f"boss/{boss_path(t)}"}
     return {"neoforge:conditions": loaded(t), "type": "minecraft:entity",
             "pools": [drop(t, [first]), drop(t, [{"condition": "minecraft:inverted", "term": first}], 0.1)]}
 
@@ -179,8 +203,8 @@ def loot(t: Trophy) -> dict:
 def modifier(t: Trophy) -> dict:
     ns, path = t.boss.split(":")
     return {"neoforge:conditions": loaded(t), "type": "neoforge:add_table",
-            "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": f"{ns}:entities/{path}"}],
-            "table": f"exile_tinkers:trophies/{path}"}
+            "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": t.table or f"{ns}:entities/{path}"}],
+            "table": f"exile_tinkers:trophies/{boss_path(t)}"}
 
 
 def files() -> dict[Path, dict]:
@@ -243,7 +267,7 @@ def bosses_text(current: str) -> str:
     rows = list(csv.reader(io.StringIO(current)))
     head = rows[0]
     item, slot = head.index("item"), head.index("slot")
-    by = {f"mob:{t.boss}": f"trophy={t.part}@exile_tinkers:{t.material}" for t in TROPHIES}
+    by = {f"mob:{t.boss}": f"trophy={t.part}@exile_tinkers:{t.material}" for t in TROPHIES if not t.key}
     lines = current.split("\n")
     out = []
     for line in lines:

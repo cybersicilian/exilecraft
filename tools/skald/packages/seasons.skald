@@ -1,0 +1,8 @@
+package exile.seasons 1.0
+use exile.realm
+
+trigger bad_harvest on season.turn
+  when town.fed town < 600
+  when town.player town is no
+  limit town 1 per year
+  cue rumour town rumour.bad_harvest town

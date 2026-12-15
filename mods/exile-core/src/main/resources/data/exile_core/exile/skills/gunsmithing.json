@@ -46,10 +46,26 @@
       "name": "Bore",
       "nodes": [
         {
+          "id": "sight_the_bore",
+          "name": "Sight the Bore",
+          "text": "look down a barrel against the light to see how worn it is before it fails",
+          "level": 5,
+          "needs": "a gun or a barrel",
+          "how": "Crouch and use a gun while looking at the sky or a light."
+        },
+        {
+          "id": "lap_the_bore",
+          "name": "Lap the Bore",
+          "text": "work sand and oil through a fouled barrel at the vise to clear it without spending a part",
+          "level": 10,
+          "needs": "sand, oil and a vise",
+          "how": "Set the gun in the vise and use sand, then oil, on it."
+        },
+        {
           "id": "choke_bore",
           "name": "Choke Bore",
           "text": "cut a scattergun barrel for a tight or wide spread",
-          "level": 5,
+          "level": 15,
           "needs": "a scattergun barrel",
           "how": "Cut a scattergun barrel at the assembly bench for a tight or wide spread."
         },
@@ -92,10 +108,26 @@
       "name": "Action",
       "nodes": [
         {
+          "id": "dry_fire",
+          "name": "Dry Fire",
+          "text": "cock and click an empty gun to test its lock; a lock that will misfire shows itself before you load",
+          "level": 5,
+          "needs": "an unloaded gun",
+          "how": "Use an unloaded gun."
+        },
+        {
+          "id": "half_cock",
+          "name": "Half Cock",
+          "text": "set a gun's lock to half cock and it cannot go off when you fall or are struck",
+          "level": 10,
+          "needs": "a gun",
+          "how": "Crouch and use a loaded gun to set or lift the half cock."
+        },
+        {
           "id": "percussion_lock",
           "name": "Percussion Lock",
           "text": "your flintlocks fire on caps, which don't misfire in rain or water",
-          "level": 5,
+          "level": 15,
           "needs": "a flintlock gun",
           "how": "Works by itself: a wet flintlock often misfires, but never in your hands."
         },
@@ -138,10 +170,26 @@
       "name": "Powder",
       "nodes": [
         {
+          "id": "pull_the_ball",
+          "name": "Pull the Ball",
+          "text": "unload a loaded gun and get its round and powder back whole",
+          "level": 5,
+          "needs": "a loaded gun and a ramrod",
+          "how": "Use a ramrod on a loaded gun."
+        },
+        {
+          "id": "wadding",
+          "name": "Wadding",
+          "text": "ram cloth down on a load, and the ball stays put when the muzzle points at the ground",
+          "level": 10,
+          "needs": "a scrap of cloth",
+          "how": "Use cloth on a freshly loaded muzzle-loader."
+        },
+        {
           "id": "paper_cartridges",
           "name": "Paper Cartridges",
           "text": "wrap powder and ball together, a step less per reload",
-          "level": 5,
+          "level": 15,
           "needs": "powder and ball",
           "how": "Wrap powder and ball into a paper cartridge to reload a step faster."
         },

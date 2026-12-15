@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "nnn",
+    "ntn",
+    "nnn"
+  ],
+  "key": {
+    "n": {
+      "tag": "c:nuggets/bronze"
+    },
+    "t": {
+      "item": "minecraft:torch"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_lantern",
+    "count": 1
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exile_core:block/saw_blade",
+    "blade": "exile_core:block/saw_blade"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        4,
+        6
+      ],
+      "to": [
+        8.5,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#blade"
+        },
+        "south": {
+          "texture": "#blade"
+        },
+        "east": {
+          "texture": "#blade"
+        },
+        "west": {
+          "texture": "#blade"
+        },
+        "up": {
+          "texture": "#blade"
+        },
+        "down": {
+          "texture": "#blade"
+        }
+      },
+      "name": "blade"
+    }
+  ]
+}

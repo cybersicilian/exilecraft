@@ -53,10 +53,26 @@
       "name": "Lapidary",
       "nodes": [
         {
+          "id": "loupe",
+          "name": "Loupe",
+          "text": "look at a rough gem through a loupe and see its flaws before you cut",
+          "level": 5,
+          "needs": "a loupe",
+          "how": "Hold a loupe in the off hand and look at a rough gem in your pack."
+        },
+        {
+          "id": "tumble",
+          "name": "Tumble",
+          "text": "leave rough stones in running water overnight and they come out smooth pebbles fit for inlay",
+          "level": 10,
+          "needs": "rough stones and running water",
+          "how": "Drop rough stones into flowing water and collect them in the morning."
+        },
+        {
           "id": "cleave_rough",
           "name": "Cleave Rough",
           "text": "split a raw gem into two smaller ones",
-          "level": 5,
+          "level": 15,
           "needs": "a raw gem and a lapidary wheel",
           "how": "Split a raw gem into two smaller ones at the lapidary wheel."
         },
@@ -99,10 +115,26 @@
       "name": "Setter",
       "nodes": [
         {
+          "id": "pry",
+          "name": "Pry",
+          "text": "lever a gem out of its setting with a knife; the setting breaks and the gem is kept",
+          "level": 5,
+          "needs": "a knife",
+          "how": "Use a knife on a socketed item at the bench."
+        },
+        {
+          "id": "test_fit",
+          "name": "Test Fit",
+          "text": "hold a gem against an item to see what it would do there before you set it",
+          "level": 10,
+          "needs": "a gem and the item",
+          "how": "Hold the gem in one hand and the item in the other."
+        },
+        {
           "id": "socketwright",
           "name": "Socketwright",
           "text": "add one gem socket to an item, once",
-          "level": 5,
+          "level": 15,
           "needs": "an item, a Sigil of Socketing and the gunsmith's vise",
           "how": "Strike a Sigil of Socketing into an item at the vise past the usual two sockets: one more, once per item."
         },
@@ -145,10 +177,26 @@
       "name": "Rockhound",
       "nodes": [
         {
+          "id": "streak_test",
+          "name": "Streak Test",
+          "text": "scratch a stone across unglazed pottery to tell which ore it holds",
+          "level": 5,
+          "needs": "an unglazed sherd or tile",
+          "how": "Use a stone on an unglazed sherd."
+        },
+        {
+          "id": "pan_for_chips",
+          "name": "Pan for Chips",
+          "text": "swirl gravel in a pan in running water and gem chips stay behind",
+          "level": 10,
+          "needs": "a pan and gravel",
+          "how": "Use a pan of gravel in flowing water."
+        },
+        {
           "id": "geode_sense",
           "name": "Geode Sense",
           "text": "geodes show on your vein sense",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: geodes show on your vein sense."
         },

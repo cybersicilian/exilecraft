@@ -68,6 +68,8 @@ def main() -> None:
         path = OUT / f"grain_silo_{h}.json"
         path.write_text(json.dumps(silo(h), indent=2) + "\n")
         print(path.relative_to(ROOT))
+    import formed_models   # the formed look keys (model, body, signature, dress) go back onto the definitions just written
+    formed_models.apply()
 
 
 if __name__ == "__main__":

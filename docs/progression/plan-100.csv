@@ -294,6 +294,8 @@ System,"Food, calories, cooking and spoilage",50,Antigravity,Refresh the kitchen
 System,"Food, calories, cooking and spoilage",50,Antigravity,"Meat and fish family: cured, smoked, jerky per meat",#3127
 System,"Food, calories, cooking and spoilage",50,Antigravity,Close the #84 kitchen follow-ups and Crabber's/Dusty follow-ups,#1792
 System,"Food, calories, cooking and spoilage",50,Your build,"Run the food GameTests (larder, keg, beverage, cooking pot) and record results",
+System,"Food, calories, cooking and spoilage",50,Your call,"DONE Ian 2026-12-14: late tables get verbs of their own (Jaw Walk, Light Bones), no Act 7 table, a Moon Table with Moon meat, one dish per Reach (docs/late-tables.md; uncompiled)",#3500
+System,"Food, calories, cooking and spoilage",50,Claude lane,"Build the Moon Table (meat on two Moon fauna, two dishes, a pressure verb of its own); the Reach dishes after #3299-#3302",#3500
 System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-11: ""Magnets: nickel; charge: certus""",#1386
 System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-12: ""Make a magnet accessible in that act"" (Act 3 lodestone magnet, cheaper from nickel)",#1386
 System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-12: ""You can stay over the material limit"" (gear cap a target; cuts dropped)",#3416
@@ -472,7 +474,7 @@ System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Elite
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Tempered reruns: a beaten boss returns Starborn (bosses thread),#3380
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"Seasonal giants, one per hemisphere's winter",#3381
 System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Delve puzzle gate before the hoard, answer found in the delve",#3158
-System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Iris mixin: keep the cached pipeline between linked worlds, with a pre-warm",#1611
+System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"DONE Iris mixin: Exile Portals keeps the cached pipeline across a crossing, with a pre-warm when a window opens (uncompiled; see it in a client)",#1611
 System,"Invasions, raids and base defence",45,Claude lane,"DONE a6c21835 New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY (uncompiled; in-world check is a build)",#1878
 System,"Power, factories, Create, wiring and research",70,Claude lane,"DONE 0c7ea9d8 c7cc9c2f b05850a8 HBM slices 5-7 landed uncompiled (strike sky tint, atlas target); left: #2529 structures (art pipeline), #3412 benchmark (Ian's build), slice 8 #2530 (Antigravity)",#2527
 System,"Power, factories, Create, wiring and research",70,Claude lane,"DONE Wiring S5: repeater and comparator cut with swaps, dust no longer laid as wire (S4 #2498 done)",#3427

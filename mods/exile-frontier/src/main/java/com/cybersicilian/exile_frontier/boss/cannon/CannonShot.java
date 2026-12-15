@@ -26,7 +26,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * docs/bosses/20-hollow-star.md § After the first kill).
  *
  * <p>Firing sets the world flag {@value #FLAG}, fires the hint trigger {@value #HINT} for everyone at the Cannon, and
- * posts {@link StellarCannonFiredEvent}, which is where the rift, the Vigil's ash and the S4 scene hang.
+ * posts {@link StellarCannonFiredEvent}, which is where the rift and the score hang. The first time anyone there sees
+ * it, S4 plays ({@link CannonScene}, #3251) and the beam goes up at the scene's shot; otherwise it goes up at once.
  */
 public final class CannonShot {
     /** The world flag ({@link FoundryData}) a fired Cannon sets; #1961's acolytes read it. */
@@ -91,21 +92,15 @@ public final class CannonShot {
                 (int) Math.round((double) z / cradles.size()));
     }
 
-    /** Fires: flag, record, beam and sound, hints, then the event. Public so a stage function or test can fire it. */
+    /**
+     * Fires: flag, record, hints, the S4 scene (or, when nobody is shown it, the beam at once), then the event.
+     * Public so a stage function or test can fire it.
+     */
     public static void fire(ServerLevel level, BlockPos muzzle, ServerPlayer firer) {
         FoundryData flags = FoundryData.get(level.getServer());
         boolean first = !flags.hasFlag(FLAG);
         flags.setFlag(FLAG);
         CannonData.get(level.getServer()).fired(level.getGameTime());
-
-        level.playSound(null, muzzle, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.BLOCKS, 8.0F, 0.5F);
-        level.playSound(null, muzzle, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 8.0F, 0.6F);
-        level.playSound(null, muzzle, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 8.0F, 0.5F);
-        for (int dy = 0; dy < 256; dy += 2) {
-            level.sendParticles(ParticleTypes.END_ROD, muzzle.getX() + 0.5, muzzle.getY() + dy, muzzle.getZ() + 0.5,
-                    6, 1.5, 1.0, 1.5, 0.02);
-        }
-        level.sendParticles(ParticleTypes.FLASH, muzzle.getX() + 0.5, muzzle.getY() + 2, muzzle.getZ() + 0.5, 4, 2, 2, 2, 0);
 
         List<ServerPlayer> audience = level.getPlayers(p -> p.blockPosition().closerThan(muzzle, AUDIENCE));
         if (!audience.contains(firer)) {
@@ -115,7 +110,24 @@ public final class CannonShot {
         for (ServerPlayer p : audience) {
             ExileHints.fire(p, HINT, "stellar_cannon");
         }
+        // S4 lights the chargers and the bore first and fires the beam at its own shot; with no scene to wait for
+        // (none on file, or everyone here has seen it) the beam goes up now.
+        if (!CannonScene.play(level, muzzle, firer, audience)) {
+            blast(level, muzzle);
+        }
         Cue.done(level, muzzle);
         NeoForge.EVENT_BUS.post(new StellarCannonFiredEvent(level, muzzle, firer, first, audience));
+    }
+
+    /** The shot itself, seen and heard: the blast at the muzzle and the beam up the polar axis. */
+    static void blast(ServerLevel level, BlockPos muzzle) {
+        level.playSound(null, muzzle, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.BLOCKS, 8.0F, 0.5F);
+        level.playSound(null, muzzle, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 8.0F, 0.6F);
+        level.playSound(null, muzzle, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 8.0F, 0.5F);
+        for (int dy = 0; dy < 256; dy += 2) {
+            level.sendParticles(ParticleTypes.END_ROD, muzzle.getX() + 0.5, muzzle.getY() + dy, muzzle.getZ() + 0.5,
+                    6, 1.5, 1.0, 1.5, 0.02);
+        }
+        level.sendParticles(ParticleTypes.FLASH, muzzle.getX() + 0.5, muzzle.getY() + 2, muzzle.getZ() + 0.5, 4, 2, 2, 2, 0);
     }
 }

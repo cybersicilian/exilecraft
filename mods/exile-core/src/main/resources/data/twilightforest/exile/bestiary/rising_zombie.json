@@ -2,6 +2,10 @@
   "entity": "twilightforest:rising_zombie",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "twilightforest:lich_tower"
   ],

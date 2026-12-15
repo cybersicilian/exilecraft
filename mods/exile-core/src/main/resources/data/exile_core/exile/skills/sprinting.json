@@ -41,10 +41,26 @@
       "name": "Stride",
       "nodes": [
         {
+          "id": "warm_up",
+          "name": "Warm Up",
+          "text": "stretch before a run and your first sprint does not wind you",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch still for a few seconds."
+        },
+        {
+          "id": "off_the_blocks",
+          "name": "Off the Blocks",
+          "text": "go from a crouch straight to a full sprint",
+          "level": 10,
+          "needs": "",
+          "how": "Sprint out of a crouch."
+        },
+        {
           "id": "corner",
           "name": "Corner",
           "text": "turn at a sprint without slowing",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Turn at a sprint without slowing."
         },

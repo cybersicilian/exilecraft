@@ -27,6 +27,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraft.sounds.SoundEvents;
 
 /**
  * Spire keys (specs/trial-spire.md §4.1-4.2). A key in either hand used on a spire keyhole opens its whole door
@@ -53,18 +54,23 @@ public final class SpireLocks {
         ItemStack key = heldKey(player);
         BlockPos pos = event.getPos().immutable();
         if (key == null) {
-            player.displayClientMessage(Component.literal(padlock ? "Requires spire key to summon guardian!"
-                    : "Requires spire key to unlock!").withStyle(ChatFormatting.RED), true);
+            locked(level, pos); // no spire key in hand: the lock rattles and holds
             return;
         }
         if (padlock && !level.getEntitiesOfClass(TrialGuardianEntity.class, new AABB(pos).inflate(ARENA)).isEmpty()) {
-            player.displayClientMessage(Component.literal("The guardian already stands.").withStyle(ChatFormatting.RED), true);
+            locked(level, pos); // the Guardian already stands: the padlock calls no second one, and the key is kept
             return;
         }
         key.consume(1, player);
         level.playSound(null, pos, PortSounds.get("unlock"), SoundSource.NEUTRAL, 1.5F, padlock ? 0.9F : 1F);
         if (padlock) summon(level, pos);
         else Delayed.after(15, () -> true, () -> open(level, pos));
+    }
+
+    /** A lock that will not turn: a rattle and a puff of dust at it. The pack shows no action-bar text. */
+    private static void locked(ServerLevel level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1F, 0.8F);
+        level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.35, 0.35, 0.35, 0.01);
     }
 
     private static ItemStack heldKey(Player player) {

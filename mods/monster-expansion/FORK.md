@@ -180,6 +180,13 @@ timer; it is now a per-player window (`RollEventsServer.startIframes`) of the le
 every roll, and an evaded hit trains Dodging. ParCool's dodge is off (exile-rules `AgilityRules.PARCOOL_OFF`), and
 Adrenaline's own dash and key are gone.
 
+## Changed for the pack: the quest board is off (#1472)
+
+`ServerboundStartQuestPacket.QUEST_BOARD` is false, so a client's request to start an upstream quest is dropped (the
+guidebook that sends it is hidden). Quest data still loads and the test commands still start hunts. The pack's hunts
+are great hunts on the reeve's notice board (Exile Legends `reeve/GreatHunts`), one per large monster, from
+`data/monsterexpansion/exile/hunts/<name>.json` in this mod: species, act, biome tag, rings, dimension.
+
 ## Added for the pack: part hitboxes for any mob
 
 Ian (2026-12-03) wants Exile Frontier's bosses to "use the monster parts system", so its part hitboxes no longer need
@@ -191,6 +198,14 @@ the narrower parent type, so upstream's callers still read `part.parent` as an `
 the parent is synced by entity id instead of a UUID (upstream looked the UUID up among players only, so a client
 never found it), and `resize(width, height)` sizes a hitbox outright. Exile Frontier's `boss/parts` package is the
 other consumer: its `BossPartEntity` and `BedrockRig`, which feeds the server `AnimationPlayer` from a GeckoLib model.
+
+## Added for the pack: a blow can strike the parts harder than the body (#3459)
+
+`MonsterPreDamageEvent` gained `getPartScale`/`setPartScale` (1 by default). `AbstractLargeMonster.onPartAttacked`
+multiplies what each struck logical part takes toward breaking by it, after the hitzones, and leaves the damage to the
+monster's health as it was. Exile Frontier's `boss/parts/DisjointOnMonsters` sets it to 1.5 for a blow from a Disjoint
+tool (Drawsteel, the Hundredcar's material), so a rakoth's tail or a leivekilth's arm breaks sooner and the monster
+dies no faster.
 
 ## Added for the pack: elements and resistances from other mods (#1471)
 

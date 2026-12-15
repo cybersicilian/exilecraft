@@ -73,7 +73,7 @@ pub fn story_plan(ctx: &ReducerContext, world: u64, player: String) -> Result<()
     named("player", &player)?;
     let ties = bonds(&tie(ctx, world, &player))?;
     let memory = memory(ctx, world, &player)?;
-    let cfg = Config::default();
+    let cfg = Config::in_play();
     let plan = on_world(ctx, world, |w, seed| Ok(story::plan_for(w, &cfg, &Seeded(seed), &ties, &memory)))?;
     let row = StoryPlan { key: key(world, &player), world, player, turn: turn(ctx, world)?, plan: to(&plan) };
     match ctx.db.story_plans().key().find(&row.key) {

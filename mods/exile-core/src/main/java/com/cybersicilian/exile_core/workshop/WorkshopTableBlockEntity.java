@@ -65,7 +65,10 @@ import net.neoforged.neoforge.items.IItemHandler;
 @KeepsState.Exempt("A worksite: the recipe it last showed and a batch it holds belong to its room and appliances; its "
         + "panel's Run/Hold lives in the block entity's panel attachment; its shelf spills when it is broken.")
 public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station, MachineHost.Hosted, MachineUpgradeHost,
-        Shows, TableShelf.Host {
+        Shows, TableShelf.Host, com.cybersicilian.exile_core.part.Moves {
+    /** The one moving part a table may have (#1842): the chemist's bench's retort, which hops as a batch starts. */
+    public static final int RETORT = 0;
+    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
     /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
     static final int ANY_RING = 6;
     /** How often the bench's plate is read again (#2589): it scans the room, so slower than a machine's. */
@@ -78,6 +81,12 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     private final Shelf shelf = new Shelf(TableShelf.ROUND, this::shelfChanged);
 
     public WorkshopTableBlockEntity(BlockPos pos, BlockState state) { super(Workshops.TABLE_BE.get(), pos, state); }
+
+    @Override
+    public com.cybersicilian.exile_core.part.PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
 
     // ---- The shelf (#1863) ------------------------------------------------------------------------------------
 
@@ -233,6 +242,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         Batch b = new Batch(r.id(), d.id(), worldPosition, Characters.idOf(who.body()), (int) Math.ceil(seconds * 20));
         if (target != null) target.begin(b, taken.isEmpty() ? r.result() : taken.get(0));
         else held = b;
+        parts.pulse(this, RETORT);   // the retort hops: a batch is on (only the chemist's bench draws one)
         setChanged();
         sl.playSound(null, target != null ? target.getBlockPos() : worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5f, 1.0f);
         return true;

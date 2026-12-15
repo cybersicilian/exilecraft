@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/charred_side",
     "top": "exile_core:block/crate/charred_top",
+    "boards": "exile_core:block/store/charred_boards",
     "fit": "exile_core:block/works/brass"
   }
 }

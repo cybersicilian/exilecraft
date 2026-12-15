@@ -181,10 +181,22 @@ stands in for ground tracks, is not ducked.
 **Sections.** A looping track is cut into section files by a cue sheet: `intro`, `loop` (or `phase1` to `phase3`
 for a boss), `end`. The sheet sits beside the track at `assets/<mod>/exile_music/<track>.json`: bpm, beats per bar
 and each section's start and end. `tools/music/cut.py` cuts the Suno export into OGG sections from the sheet and
-normalises them to vanilla's music loudness. The boss's synced PHASE picks the section.
+normalises them to vanilla's music loudness. The boss's synced PHASE picks the section. Built (#1256): the client
+reads every sheet (`music/client/CueSheets`); a boss's track whose sheet names `intro` and `phase1` opens on the
+first and loops the second; while a fight's track with a sheet plays, a phase's section or anything pushed over it
+starts on that track's next bar line (one bar at most), and a phase change crossfades over one beat. A hard stop
+never waits.
 
 **Silence rules from the story.** The night after the Warden falls has no music and no bed. The Dark Realm has only
-D12. The first night in the pack is silent, beds included.
+D12. The first night in the pack is silent, beds included. Built (#1256): `music/StorySilence` owes everyone in the
+world that night when a Warden dies (at once where it is night over them, else from their next dusk, to their
+dawn), held as `ExileMusic.SILENCE` on the Event layer and kept on the player; the first night is
+`music/client/AmbientScore`'s; the Dark Realm's rule is `exile/ground_music/dimensions.json`. A death fades all
+music over 2 s, plays nothing while the player is down, and leaves a 60 s breath once they stand.
+
+**Trace.** The director writes every hand-over as one log line (`[music] t<tick> GROUND exile_core:music.o01 ->
+BOSS exile_core:music.b06: out over 20 ticks`; INFO with `-Dexile.music.trace=true`, else DEBUG) and keeps the last
+64 (`MusicDirector.traced()`), which is how the hand-over table above is checked in a client.
 
 **Consistency.** How the tracks are made to sound like one score (house tails, anchors, the take log, one mastering
 chain) is [music.md](music.md) "Keeping it consistent".
@@ -354,7 +366,8 @@ anchor's frame: x right, y up, z forward along the anchor's facing.
 |---|---|
 | `length` | ticks |
 | `letterbox` | `{"in": ticks, "out": ticks, "style": "thin"}`, or `false` for none; `"style": "intro"` is a boss's reveal (thick bars, the card stamped in) |
-| `skippable` | default true; hold Sneak for 1 s to skip your own view |
+| `audience` | who it plays to when the caller asks the file (`Scenes.audience`, the six-argument `Scenes.play`): `"self"` (default, the one player it is about), `{"radius": blocks}` (everyone alive within that of the anchor), or `"arena"` (everyone the caller's boundary accepts; `{"radius": blocks, "arena": true}` sets how far it reaches when the caller bounds none, 64 by default). Anything but `self` is a group scene |
+| `skippable` | default true; hold Sneak for 1 s to skip your own view. The client tells the server; a group stays held while anyone still watches, and once every viewer has skipped the scene ends there (its remaining `event` cues happen at once, its remaining `say` lines are dropped, `onEnd` runs) |
 | `clip` | default true: the camera stops short of blocks between it and the anchor's eye |
 | `needs_sky` | wait (up to a minute) until the player can see the sky before playing |
 | `seen` | ticks a player sees once they've seen it whole (0 = nothing; omit = always whole) |
@@ -362,7 +375,9 @@ anchor's frame: x right, y up, z forward along the anchor's facing.
 | `black`, `frost` | ramps `{"t", "from", "to", "length"}`, 0 to 1 |
 | `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "under": "<lang key>", "length"}` (each viewer's client); `{"t", "say": "<lang key>"}` (the entity the anchor follows says it in a world bubble; nothing without one) or `{"t", "event": "<ns:id>"}` (a world event, done by the handler registered with `Scenes.on`): these two run on the server once per playing, for everyone near, inside the longest view |
 
-Calls: `Scenes.play(id, anchor, players, onEnd)` plays now; the whole audience is held as a group until the
+Calls: `Scenes.play(id, anchor, level, self, arena, onEnd)` plays now to the audience the file names (`arena` is
+the caller's boundary, a `Predicate<ServerPlayer>`; `self` the player it is about; either may be null), and
+`Scenes.play(id, anchor, players, onEnd)` to the players a caller already has; the whole audience is held as a group until the
 longest view ends (no damage, no new hunters), even one who skipped or saw only the short form, and `onEnd` runs
 then (it may start another scene). `Scenes.playWhenSafe(player, id, anchorFn, started)` waits for a safe moment
 (on the ground, nothing open, nothing hunting them) and gives up after a minute. `Scenes.on(eventId, handler)`
@@ -370,20 +385,29 @@ registers what an `"event"` cue does. Seen scenes stand in the Ledger's Library 
 card); "Watch again" closes the Ledger and plays the scene whole at the player through the safe wait
 (`Scenes.replay`), keeping their seen record and without its lines or events happening again. `/exile scene play|forget|list` (operators) films and tunes them.
 
+The scene runs on the server's clock. The play packet carries the level's game time at the scene's first tick; a
+group scene's client that starts late (a slow packet, a loading screen) joins it that far in, without the one-off
+sounds it missed, and plays nothing if it is over; a viewer who logs back in mid-scene is held again and sent it. A
+personal scene still starts from its top once its terrain is built. `scene/SceneGameTest` covers the hold, the
+skip, an ending that starts another scene, the audience from the file and the one-minute safe wait (#1255;
+written 2026-12-13, not compiled or run).
+
 **Built (#1257, 2026-12-10; written, not yet compiled or seen in a dev world):**
 
 | Scene | File | Played by |
 |---|---|---|
 | W1 The Wake | `exile_frontier:wake` | Frontier's `CryoWake`, first wake only |
 | V act vistas | `exile_core:act_vista` (template), `act_vista_1` to `act_vista_10` | `ActCard`, before its card; V1 and V8 send stars over (`exile_frontier:star_streak`, `star_streak_long` events, `boss/BossScenes`) |
-| A arrival vistas | `exile_wilderness:arrival_<ns>_<path>`: the Nether, the End, Twilight, Aether, Undergarden, Welkin, Otherside, Moon | Wilderness's `world/places/Arrivals`, the first time a player enters the dimension; a Reach gets its vista by adding its file |
-| R reveals | `exile_frontier:<boss>_reveal` (12 bosses so far) | `FrontierBoss.reveal`; `revealFollows()` lets the boss say the scene's line |
+| A arrival vistas | `exile_wilderness:arrival_<ns>_<path>`: the Nether, the End, Twilight, Aether, Undergarden, Welkin, Otherside, Moon, and the four Reaches (`arrival_exile_frontier_stillwork`, `_glassmelt`, `_strikefields`, `_long_noon`): 12 | Wilderness's `world/places/Arrivals`, the first time a player enters the dimension; a new dimension gets its vista by adding its file |
+| R reveals | `exile_frontier:<boss>_reveal`, one for every Frontier boss (each Echo has its own; the 15 added for #3252 are written from the plans and rigs and not yet tuned in a dev world) | `FrontierBoss.reveal`; `revealFollows()` lets the boss say the scene's line |
 | F falls | `exile_frontier:<boss>_fall`, else the template `exile_frontier:boss_fall`; the Ring's own `tolling_ring_fall` | `FrontierBoss.die`, to everyone within 48 blocks; it replaces the kill cam's boss shot (`KillCams.replaced`); `afterFall` runs when it ends |
 | S2 The Seal Breaks | `exile_frontier:seal_breaks` | the Ender Dragon's death (`BossScenes`), in place of its kill cam |
 | S3 The Engine Wakes | `exile_frontier:engine_wakes` | the Harrier's, Leviathan's and Foreman's `preludeScene()`: it plays first and its end starts the reveal |
 | S5 The Sky Fills With Stars | `exile_frontier:hollow_star_fall` | the Hollow Star's fall; its end rolls the credits (`afterFall`) |
 | S6 The Twelfth Pod | `exile_frontier:archon_reveal` | the Archon's reveal (his wake clip opens the pod), 12 s rather than 20 so the clip carries it |
 | S7 The Archivist | `exile_frontier:archivist` | `ArchivistSighting` |
+| S1 Eleven Names | `exile_frontier:eleven_names` | Frontier's `foundry/ElevenNames`: using the Wake Hall's ledger, a lectern at the head of the Archive's nave (`FoundryArchive`), the first time; its end opens the page (`Cue.read`): the eleven pods in their row, woken sleepers by the name they woke under (`CryoData.sleepers`), shut pods marked sealed, the reader's own last with their Iteration. Later uses open the page at once (#3250, uncompiled) |
+| S4 The Cannon | `exile_frontier:the_cannon` | `boss/cannon/CannonScene`, from `CannonShot.fire`: the chargers, the bore's lights, the ash and the shot are the scene's world events, so the beam goes up at its 14th second; with nobody left to show it to, the beam goes up at once. `CannonScene.afterShot` is where the arrival in the Dark Realm registers (#3200) (#3251, uncompiled) |
 
 **Credits** (`exile_core/credits/`): `Credits.roll(group)` sends the group's part and the makers' to each of them, and
 the client's `CreditsScreen` scrolls it as one parchment sheet, then every mod it runs with its authors (Space or
@@ -392,9 +416,11 @@ the bosses they landed the last blow on (the Chronicle's `boss_slain` events), F
 (`CryoWake.credit`), Wilderness how many places they found first (`Discoveries.credit`). `/exile credits` rolls them
 for everyone online.
 
-Still to do: S1 (#3250) and S4 (#3251), whose triggers are not built; the other bosses' reveals and the glances
-(#3252); the title screen's Wake Hall panorama (#3253); the scenes' music cues once the tracks are registered, and
-S5's cut to the pods once the Dark Realm exists (#3254).
+No boss plan names a G glance yet, so none is built; the Hollow Star's Opening (moment 24) takes none, since attacks can
+land in it.
+
+Still to do: the title screen's Wake Hall panorama (#3253), which needs a capture in a running game; S4's arrival in
+the Dark Realm and S5's cut to the pods, which wait on the Dark Realm itself (#3200, #2296).
 
 ## Calls applied (defaults; Ian to confirm)
 

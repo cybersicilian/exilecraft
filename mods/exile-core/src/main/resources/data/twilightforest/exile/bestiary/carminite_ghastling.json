@@ -2,6 +2,10 @@
   "entity": "twilightforest:carminite_ghastling",
   "kind": "monster",
   "act": 6,
+  "acts": [
+    6,
+    6
+  ],
   "habitat": [
     "twilightforest:dark_tower"
   ],

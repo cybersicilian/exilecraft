@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
   "feature": "exile_wilderness:sift/coral_forest_charoite_deposit",
   "placement": [
     {

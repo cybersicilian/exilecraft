@@ -1,0 +1,87 @@
+{
+  "schema": "skald.vocabulary/0",
+  "name": "exile.realm",
+  "events": [
+    { "name": "lead", "takes": "leads", "doc": "A lead the story director raised; the word after it is the hook's kind (story/Hook.java)." },
+    { "name": "season.turn", "doc": "The world turn: once a season, for each town (realm/WorldTurn.java)." },
+    { "name": "delve.entered", "doc": "A player first enters a delve site (#2391)." }
+  ],
+  "leads": [
+    "KIN_SLAIN", "TOWN_SACKED", "TOWN_IN_NEED", "PACT_BROKEN", "HEIR_DISPUTED", "HARD_LIEGE", "CLAIM",
+    "USURPED", "WAR", "HEIRLOOM_LOST", "HEIRLOOM_TAKEN", "PARENT_SLAIN", "PLOT_AFOOT", "MURDER_UNSOLVED",
+    "PLOT_FOUND", "HOUSE_ENDED", "HOUSE_RAISED", "EPITHET", "OFFER", "TOWN_RUINED", "BEAST_RAIDED",
+    "CRIME_REPORTED", "ARTIFACT_PICKED_UP", "SITE_ENTERED", "RUMOUR_HEARD", "COURT_DAY"
+  ],
+  "roles": [
+    "patron", "target", "rival", "claimant", "holder", "heir", "witness", "fallen", "figure", "liege",
+    "attacker", "defender", "prize", "goal", "war", "place", "home", "town", "site", "beast"
+  ],
+  "roleSources": [
+    "lead.patron", "lead.prize", "lead.place", "lead.home", "lead.site", "lead.rival", "lead.beast",
+    "lead.claim", "lead.town", "lead.figure", "lead.house", "delve.site", "delve.story",
+    "delve.scar.event", "delve.risen", "delve.hoard.lost", "dead.house.living", "heirloom.rest"
+  ],
+  "verbs": [
+    { "name": "reach", "approach": "SEEK", "target": "LAND" },
+    { "name": "talk", "approach": "WORD", "target": "LIVING" },
+    { "name": "recover", "approach": "SEEK", "target": "ARTIFACT" },
+    { "name": "deliver", "approach": "WORD", "target": "LIVING", "carry": "required" },
+    { "name": "defend", "approach": "FORCE", "target": "TOWN" },
+    { "name": "escort", "approach": "FORCE", "target": "TOWN", "carry": "required" },
+    { "name": "slay", "approach": "FORCE", "target": "LIVING" },
+    { "name": "find", "approach": "SEEK", "target": "LIVING" },
+    { "name": "read", "approach": "SEEK", "target": "LAND" },
+    { "name": "take", "approach": "STEALTH", "target": "ARTIFACT_OR_PROOF", "carry": "optional" }
+  ],
+  "carries": ["HEIRLOOM", "PERSON", "PETITION", "ENVOY_OFFER", "WEREGILD", "RELIEF", "LEVY", "PROOF", "WARNING"],
+  "cues": [
+    { "name": "letter", "doc": "A sealed letter delivered to its reader." },
+    { "name": "talk", "doc": "A line the named speaker says when spoken to." },
+    { "name": "rumour", "doc": "Word that goes round a town's folk." },
+    { "name": "journal", "doc": "An entry in the reader's journal." },
+    { "name": "scene", "doc": "A staged moment at a place." },
+    { "name": "pin", "doc": "A mark on the atlas." },
+    { "name": "sound", "doc": "A sound at a place." }
+  ],
+  "deeds": [
+    "ARTIFACT_RETURNED", "ARTIFACT_KEPT", "ARTIFACT_RANSOMED", "ARTIFACT_LAID", "FIGURE_SLAIN",
+    "FIGURE_ATONED", "GRUDGE_SETTLED", "WEREGILD_PAID", "TOWN_RELIEVED", "TITHE_REMITTED",
+    "PETITION_CARRIED", "UNREST_PUT_DOWN", "BETRAYER_EXPOSED", "PROOF_BURIED", "CLAIM_PRESSED",
+    "CLAIM_BACKED", "CLAIM_RENOUNCED", "CLAIM_PROVEN", "SIDE_TAKEN", "PEACE_CARRIED", "PACT_OFFERED",
+    "BARGAIN_KEPT", "BARGAIN_REFUSED", "BEAST_SLAIN", "DEAD_LAID", "SITE_PLUNDERED", "OATH_BROKEN"
+  ],
+  "rewards": [
+    { "word": "coin", "type": "Coin", "args": ["ref"], "doc": "Coin paid out of a town's treasury." },
+    { "word": "gain", "type": "Standing", "args": ["ref"], "doc": "Standing gained with a house." },
+    { "word": "loss", "type": "Standing", "args": ["ref"], "doc": "Standing lost with a house: the price of a choice." },
+    { "word": "title", "type": "Title", "args": ["rank", "ref"], "doc": "A title of a house, or Reeve of a town." },
+    { "word": "heirloom", "type": "Heirloom", "args": ["ref"], "doc": "The heirloom itself, to keep." },
+    { "word": "place", "type": "Place", "args": ["ref"], "doc": "A plot granted in a land." }
+  ],
+  "ranks": ["FRIEND", "WARDEN", "CHAMPION", "ENVOY", "REEVE", "LEAD"],
+  "tones": ["grim", "wry", "tender", "eerie", "grand", "bitter", "hopeful", "farce"],
+  "tenors": [
+    { "name": "duty", "tones": ["grand", "grim", "hopeful", "wry"] },
+    { "name": "ambition", "tones": ["grand", "wry", "bitter", "farce"] },
+    { "name": "greed", "tones": ["wry", "farce", "bitter", "eerie"] },
+    { "name": "grief", "tones": ["tender", "bitter", "eerie", "grim"] },
+    { "name": "revenge", "tones": ["grim", "bitter", "eerie", "grand"] },
+    { "name": "mercy", "tones": ["tender", "hopeful", "bitter", "wry"] },
+    { "name": "debt", "tones": ["wry", "bitter", "tender", "farce"] },
+    { "name": "truth", "tones": ["eerie", "grim", "wry", "hopeful"] },
+    { "name": "belonging", "tones": ["hopeful", "tender", "wry", "grand"] },
+    { "name": "faith", "tones": ["eerie", "hopeful", "grand", "grim"] }
+  ],
+  "facts": [
+    { "name": "player.tag", "subjects": [], "answer": "gate", "rule": "tag_gate", "doc": "Yes when the player's character passes the dialogue-tag gate that follows (#2121)." },
+    { "name": "town.population", "subjects": ["town"], "answer": "number", "source": "TownView.population", "doc": "People of the town." },
+    { "name": "town.fed", "subjects": ["town"], "answer": "number", "source": "TownView.fedPermille", "doc": "How well the town is fed, permille." },
+    { "name": "town.mood", "subjects": ["town"], "answer": "number", "source": "TownView.moodPermille", "doc": "The town's mood, permille." },
+    { "name": "town.guards", "subjects": ["town"], "answer": "number", "source": "TownView.guards", "doc": "Guards the town keeps." },
+    { "name": "town.walls", "subjects": ["town"], "answer": "number", "source": "TownView.walls", "doc": "The town's walls, 0 to 3." },
+    { "name": "town.stock_days", "subjects": ["town"], "answer": "number", "source": "TownView.stockDays", "doc": "Days of food in store." },
+    { "name": "town.player", "subjects": ["town"], "answer": "yesno", "source": "TownView.player", "doc": "Yes for a town a player founded." },
+    { "name": "town.near_players", "subjects": ["town"], "answer": "yesno", "source": "TownView.nearPlayers", "doc": "Yes while players are near enough to see it." },
+    { "name": "same.land", "subjects": ["role", "role"], "answer": "yesno", "doc": "Yes when both roles are cast and lie in one land; no when either is not cast or they lie apart (Arcs.recovery's skip of a second journey)." }
+  ]
+}

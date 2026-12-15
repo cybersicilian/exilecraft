@@ -1,0 +1,43 @@
+{
+  "_comment": "Irrigation (#475 step 3). Stand-in: vanilla terracotta; art owed.",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exile_core:block/olla_side",
+    "s": "exile_core:block/olla_side",
+    "t": "exile_core:block/olla_top"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s"
+        },
+        "south": {
+          "texture": "#s"
+        },
+        "east": {
+          "texture": "#s"
+        },
+        "west": {
+          "texture": "#s"
+        },
+        "up": {
+          "texture": "#t"
+        },
+        "down": {
+          "texture": "#s"
+        }
+      }
+    }
+  ]
+}

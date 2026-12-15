@@ -50,10 +50,26 @@
       "name": "Tavern",
       "nodes": [
         {
+          "id": "run_a_tab",
+          "name": "Run a Tab",
+          "text": "drink now and pay at the end of the night",
+          "level": 5,
+          "needs": "",
+          "how": "Order without coin in a tavern that knows you."
+        },
+        {
+          "id": "bar_song",
+          "name": "Bar Song",
+          "text": "start a song and the tavern joins in",
+          "level": 10,
+          "needs": "",
+          "how": "Use the song key in a tavern after a drink."
+        },
+        {
           "id": "toast",
           "name": "Toast",
           "text": "raise a mug and everyone drinking within 8 blocks gets your drink's effect too",
-          "level": 5,
+          "level": 15,
           "needs": "a drink",
           "how": "Raise a mug and everyone drinking within 8 blocks gets your drink's effect too."
         },

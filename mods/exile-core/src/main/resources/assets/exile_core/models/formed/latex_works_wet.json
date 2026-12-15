@@ -1,0 +1,20 @@
+{
+  "__comment": "The formed latex works's wet: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/steel_plate", "t0": "exile_core:formed/foundry/steel_plate"},
+  "elements": [
+    {"from": [4.4001, 0.8001, 4.8081], "to": [12.7999, 8.0, 5.1921], "faces": {"north": {"uv": [2.0, 0, 16, 12.0], "texture": "#t0"}, "south": {"uv": [2.0, 0, 16, 12.0], "texture": "#t0"}, "west": {"uv": [2.68, 0, 3.32, 12.0], "texture": "#t0"}, "down": {"uv": [2.0, 2.68, 16, 3.32], "texture": "#t0"}}},
+    {"from": [4.4001, 8.0, 4.8081], "to": [12.7999, 16.3998, 5.1921], "faces": {"north": {"uv": [2.0, 2.0, 16, 16], "texture": "#t0"}, "south": {"uv": [2.0, 2.0, 16, 16], "texture": "#t0"}, "west": {"uv": [2.68, 2.0, 3.32, 16], "texture": "#t0"}, "up": {"uv": [2.0, 2.68, 16, 3.32], "texture": "#t0"}}},
+    {"from": [12.7999, 0.8001, 4.8081], "to": [21.1997, 8.0, 5.1921], "faces": {"north": {"uv": [0, 0, 14.0, 12.0], "texture": "#t0"}, "south": {"uv": [0, 0, 14.0, 12.0], "texture": "#t0"}, "east": {"uv": [2.68, 0, 3.32, 12.0], "texture": "#t0"}, "down": {"uv": [0, 2.68, 14.0, 3.32], "texture": "#t0"}}},
+    {"from": [12.7999, 8.0, 4.8081], "to": [21.1997, 16.3998, 5.1921], "faces": {"north": {"uv": [0, 2.0, 14.0, 16], "texture": "#t0"}, "south": {"uv": [0, 2.0, 14.0, 16], "texture": "#t0"}, "east": {"uv": [2.68, 2.0, 3.32, 16], "texture": "#t0"}, "up": {"uv": [0, 2.68, 14.0, 3.32], "texture": "#t0"}}},
+    {"from": [4.4001, 0.8001, 7.808], "to": [12.7999, 8.0, 8.192], "faces": {"north": {"uv": [2.0, 0, 16, 12.0], "texture": "#t0"}, "south": {"uv": [2.0, 0, 16, 12.0], "texture": "#t0"}, "west": {"uv": [7.68, 0, 8.32, 12.0], "texture": "#t0"}, "down": {"uv": [2.0, 7.68, 16, 8.32], "texture": "#t0"}}},
+    {"from": [4.4001, 8.0, 7.808], "to": [12.7999, 16.3998, 8.192], "faces": {"north": {"uv": [2.0, 2.0, 16, 16], "texture": "#t0"}, "south": {"uv": [2.0, 2.0, 16, 16], "texture": "#t0"}, "west": {"uv": [7.68, 2.0, 8.32, 16], "texture": "#t0"}, "up": {"uv": [2.0, 7.68, 16, 8.32], "texture": "#t0"}}},
+    {"from": [12.7999, 0.8001, 7.808], "to": [21.1997, 8.0, 8.192], "faces": {"north": {"uv": [0, 0, 14.0, 12.0], "texture": "#t0"}, "south": {"uv": [0, 0, 14.0, 12.0], "texture": "#t0"}, "east": {"uv": [7.68, 0, 8.32, 12.0], "texture": "#t0"}, "down": {"uv": [0, 7.68, 14.0, 8.32], "texture": "#t0"}}},
+    {"from": [12.7999, 8.0, 7.808], "to": [21.1997, 16.3998, 8.192], "faces": {"north": {"uv": [0, 2.0, 14.0, 16], "texture": "#t0"}, "south": {"uv": [0, 2.0, 14.0, 16], "texture": "#t0"}, "east": {"uv": [7.68, 2.0, 8.32, 16], "texture": "#t0"}, "up": {"uv": [0, 7.68, 14.0, 8.32], "texture": "#t0"}}},
+    {"from": [4.4001, 0.8001, 10.8079], "to": [12.7999, 8.0, 11.1919], "faces": {"north": {"uv": [2.0, 0, 16, 12.0], "texture": "#t0"}, "south": {"uv": [2.0, 0, 16, 12.0], "texture": "#t0"}, "west": {"uv": [12.68, 0, 13.32, 12.0], "texture": "#t0"}, "down": {"uv": [2.0, 12.68, 16, 13.32], "texture": "#t0"}}},
+    {"from": [4.4001, 8.0, 10.8079], "to": [12.7999, 16.3998, 11.1919], "faces": {"north": {"uv": [2.0, 2.0, 16, 16], "texture": "#t0"}, "south": {"uv": [2.0, 2.0, 16, 16], "texture": "#t0"}, "west": {"uv": [12.68, 2.0, 13.32, 16], "texture": "#t0"}, "up": {"uv": [2.0, 12.68, 16, 13.32], "texture": "#t0"}}},
+    {"from": [12.7999, 0.8001, 10.8079], "to": [21.1997, 8.0, 11.1919], "faces": {"north": {"uv": [0, 0, 14.0, 12.0], "texture": "#t0"}, "south": {"uv": [0, 0, 14.0, 12.0], "texture": "#t0"}, "east": {"uv": [12.68, 0, 13.32, 12.0], "texture": "#t0"}, "down": {"uv": [0, 12.68, 14.0, 13.32], "texture": "#t0"}}},
+    {"from": [12.7999, 8.0, 10.8079], "to": [21.1997, 16.3998, 11.1919], "faces": {"north": {"uv": [0, 2.0, 14.0, 16], "texture": "#t0"}, "south": {"uv": [0, 2.0, 14.0, 16], "texture": "#t0"}, "east": {"uv": [12.68, 2.0, 13.32, 16], "texture": "#t0"}, "up": {"uv": [0, 12.68, 14.0, 13.32], "texture": "#t0"}}}
+  ]
+}

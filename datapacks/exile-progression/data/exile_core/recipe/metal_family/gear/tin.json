@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#/#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/tin"
+    },
+    "/": {
+      "tag": "c:rods/tin"
+    }
+  },
+  "result": {
+    "id": "exile_core:tin_gear",
+    "count": 1
+  }
+}

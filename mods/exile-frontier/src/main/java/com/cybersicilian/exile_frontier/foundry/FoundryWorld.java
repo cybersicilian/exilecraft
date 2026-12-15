@@ -103,6 +103,7 @@ public final class FoundryWorld {
             }
         }
         WakeDevices.retrofit(server, town); // a hall built before the Specimen Glass and the Reckoning Board
+        ColdRoom.retrofit(server, town); // a Foundry built before the Cold Room (#3221)
         prepareLanding(server, town);
     }
 
@@ -173,6 +174,7 @@ public final class FoundryWorld {
         town.recordLodge(layout.spawn().getY() - 1); // the lodge shares the hall's floor
         CryoData.get(server).recordPods(layout.pods());
         WakeDevices.built(town);
+        ColdRoom.built(town);
         // The Wake Hall is where the world starts and where you come back to without a bed.
         overworld.setDefaultSpawnPos(layout.spawn(), 180.0F);
         overworld.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, server);

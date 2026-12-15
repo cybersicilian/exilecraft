@@ -212,6 +212,29 @@ RIDER: dict[str, dict] = {
 }
 
 
+def hobble(lame: str, sound: str) -> dict:
+    """A three-legged walk (#3113): the broken foreleg ``lame`` is carried tucked, the sound one ``sound`` takes the
+    whole fore end, so the horse dips onto it and throws its head up as it lands; the hind legs walk as they do."""
+    carried = {f"rider_leg_{lame}": [-52, 0, 0], f"rider_shin_{lame}": [70, 0, 0]}
+    return {"length": 1.2, "loop": True, "keys": [
+        key(0.0, None, carried, **{f"rider_leg_{sound}": [-22, 0, 0]}, rider_leg_bl=[16, 0, 0], rider_leg_br=[-16, 0, 0],
+            rider_horse=at([-2, 0, 0], [0, 1.0, 0]), rider_neck=[-10, 0, 0], rider_head=[-6, 0, 0]),
+        key(0.45, "in_cubic", carried, **{f"rider_leg_{sound}": [10, 0, 0]}, rider_leg_bl=[-4, 0, 0],
+            rider_leg_br=[4, 0, 0], rider_horse=at([5, 0, 0], [0, -1.6, 0]), rider_neck=[9, 0, 0],
+            rider_head=[8, 0, 0], rider_knight=[4, 0, 0]),
+        key(0.75, "out", carried, **{f"rider_leg_{sound}": [24, 0, 0]}, rider_leg_bl=[-16, 0, 0],
+            rider_leg_br=[16, 0, 0], rider_horse=at([2, 0, 0], [0, -0.6, 0]), rider_neck=[2, 0, 0],
+            rider_head=[2, 0, 0], rider_knight=[1, 0, 0]),
+        key(1.2, "in_out", carried, **{f"rider_leg_{sound}": [-22, 0, 0]}, rider_leg_bl=[16, 0, 0],
+            rider_leg_br=[-16, 0, 0], rider_horse=at([-2, 0, 0], [0, 1.0, 0]), rider_neck=[-10, 0, 0],
+            rider_head=[-6, 0, 0])],
+        "marks": [{"t": 0.45, "note": "the sound foreleg takes the weight"}]}
+
+
+RIDER["hobble_left"] = hobble("fl", "fr")
+RIDER["hobble_right"] = hobble("fr", "fl")
+
+
 def choreo(model: str, clips: dict, hangs: dict, springs: dict) -> dict:
     return {"model": model, "fps": 20, "hangs": hangs, "springs": springs, "clips": clips,
             "_doc": f"The Dread Queen's {model} clips (docs/bosses/29-dread-queen.md). Written by dread_queen_clips.py."}
@@ -297,8 +320,21 @@ def finishers(clips: dict) -> tuple[dict, dict]:
                      broken=("sweep", 0.0, 1.0), labels=("held aloft", "knighted"))
 
 
+def finishers_standing(clips: dict) -> tuple[dict, dict]:
+    """Knighted off the throne (#3113): the same four beats cut from ``knight_standing``, named ``*_standing``
+    (DreadQueenEntity.finisherClip picks them once she has descended)."""
+    made, windows = fin.chain(clips, mark=("knight_standing", 0.0, 0.4), seize=("knight_standing", 0.4, 1.0),
+                              kill=("knight_standing", 1.0, 3.0), kill_impact=2.2, grip=("arm_r", "forearm_r"),
+                              release=fin.at(clips["sweep_standing"], 0.5), broken=("sweep_standing", 0.0, 1.0),
+                              labels=("held aloft", "knighted"))
+    return ({k + "_standing": v for k, v in made.items()}, {k + "_standing": v for k, v in windows.items()})
+
+
 def main() -> None:
     made, windows = finishers(QUEEN_CHOREO["clips"])
+    made_standing, windows_standing = finishers_standing(QUEEN_CHOREO["clips"])
+    made.update(made_standing)
+    windows.update(windows_standing)
     QUEEN_CHOREO["clips"].update(made)
     QUEEN_FX["clips"] = fin.with_windows(QUEEN_FX["clips"], windows)
     for name, data in (("dread_queen.choreo.json", QUEEN_CHOREO), ("dread_rider.choreo.json", RIDER_CHOREO),

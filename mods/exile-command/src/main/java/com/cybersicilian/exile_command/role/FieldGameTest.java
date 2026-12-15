@@ -52,6 +52,7 @@ public final class FieldGameTest {
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(1, 1, 6)), b = h.absolutePos(new BlockPos(6, 1, 10));
         SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, "Wheatley");
         town.districts.paint(DistrictKind.FIELD, a.getX(), a.getZ(), b.getX(), b.getZ(), (x, z) -> true, c.getX(), c.getZ());
+        RoleGameTest.workingHours(town);   // the field is tended by day, and the test stands wherever the sun happens to be
         h.setBlock(BOX, Blocks.BARREL);
         BarrelBlockEntity box = (BarrelBlockEntity) h.getBlockEntity(BOX);
         box.setItem(0, new ItemStack(Items.IRON_HOE));
@@ -64,15 +65,33 @@ public final class FieldGameTest {
         boolean[] grown = {false};
         h.succeedWhen(() -> {
             if (!grown[0]) {
-                for (int x = 1; x <= 5; x++) for (int z = 6; z <= 10; z++) h.assertBlockPresent(Blocks.WHEAT, new BlockPos(x, 1, z));
+                sown(h, "sowing the bare field", farmer, out);
                 for (int x = 1; x <= 5; x++) {
                     for (int z = 6; z <= 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7));
                 }
                 grown[0] = true;
                 h.assertTrue(false, "the field is sown; now it has grown");
             }
-            h.assertTrue(wheat(out) >= 25, "the harvest should be in the out crate, has " + wheat(out));
-            for (int x = 1; x <= 5; x++) for (int z = 6; z <= 10; z++) h.assertBlockPresent(Blocks.WHEAT, new BlockPos(x, 1, z));
+            h.assertTrue(wheat(out) >= 25, "the harvest should be in the out crate, has " + wheat(out) + RoleGameTest.doing(h, farmer));
+            sown(h, "sowing it again after the harvest", farmer, out);
         });
+    }
+
+    /** Every cell of the field holds wheat; the message says which pass, how many cells do, and what the farmer is at. */
+    private static void sown(GameTestHelper h, String pass, TownspersonEntity farmer, WorkCrateBlockEntity out) {
+        int wheat = 0, farmland = 0;
+        BlockPos first = null;
+        for (int x = 1; x <= 5; x++) {
+            for (int z = 6; z <= 10; z++) {
+                BlockPos p = new BlockPos(x, 1, z);
+                if (h.getBlockState(p).is(Blocks.WHEAT)) wheat++;
+                else if (first == null) first = p;
+                if (h.getBlockState(p.below()).is(Blocks.FARMLAND)) farmland++;
+            }
+        }
+        if (first != null) {
+            h.fail(pass + ": expected wheat at " + first.toShortString() + ", got " + h.getBlockState(first) + " (" + wheat
+                    + " of 25 cells sown, " + farmland + " tilled, " + wheat(out) + " wheat in the out crate)" + RoleGameTest.doing(h, farmer));
+        }
     }
 }

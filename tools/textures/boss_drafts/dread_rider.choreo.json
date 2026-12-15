@@ -736,6 +736,472 @@
      "ease": "in"
     }
    ]
+  },
+  "hobble_left": {
+   "length": 1.2,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "rider_leg_fl": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fl": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fr": [
+       -22,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       16,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       -16,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        -2,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        1.0,
+        0
+       ]
+      },
+      "rider_neck": [
+       -10,
+       0,
+       0
+      ],
+      "rider_head": [
+       -6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "rider_leg_fl": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fl": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fr": [
+       10,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       -4,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       4,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        5,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -1.6,
+        0
+       ]
+      },
+      "rider_neck": [
+       9,
+       0,
+       0
+      ],
+      "rider_head": [
+       8,
+       0,
+       0
+      ],
+      "rider_knight": [
+       4,
+       0,
+       0
+      ]
+     },
+     "ease": "in_cubic"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "rider_leg_fl": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fl": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fr": [
+       24,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       -16,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       16,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        2,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -0.6,
+        0
+       ]
+      },
+      "rider_neck": [
+       2,
+       0,
+       0
+      ],
+      "rider_head": [
+       2,
+       0,
+       0
+      ],
+      "rider_knight": [
+       1,
+       0,
+       0
+      ]
+     },
+     "ease": "out"
+    },
+    {
+     "t": 1.2,
+     "pose": {
+      "rider_leg_fl": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fl": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fr": [
+       -22,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       16,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       -16,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        -2,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        1.0,
+        0
+       ]
+      },
+      "rider_neck": [
+       -10,
+       0,
+       0
+      ],
+      "rider_head": [
+       -6,
+       0,
+       0
+      ]
+     },
+     "ease": "in_out"
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.45,
+     "note": "the sound foreleg takes the weight"
+    }
+   ]
+  },
+  "hobble_right": {
+   "length": 1.2,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "rider_leg_fr": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fr": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fl": [
+       -22,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       16,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       -16,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        -2,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        1.0,
+        0
+       ]
+      },
+      "rider_neck": [
+       -10,
+       0,
+       0
+      ],
+      "rider_head": [
+       -6,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "rider_leg_fr": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fr": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fl": [
+       10,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       -4,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       4,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        5,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -1.6,
+        0
+       ]
+      },
+      "rider_neck": [
+       9,
+       0,
+       0
+      ],
+      "rider_head": [
+       8,
+       0,
+       0
+      ],
+      "rider_knight": [
+       4,
+       0,
+       0
+      ]
+     },
+     "ease": "in_cubic"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "rider_leg_fr": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fr": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fl": [
+       24,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       -16,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       16,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        2,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -0.6,
+        0
+       ]
+      },
+      "rider_neck": [
+       2,
+       0,
+       0
+      ],
+      "rider_head": [
+       2,
+       0,
+       0
+      ],
+      "rider_knight": [
+       1,
+       0,
+       0
+      ]
+     },
+     "ease": "out"
+    },
+    {
+     "t": 1.2,
+     "pose": {
+      "rider_leg_fr": [
+       -52,
+       0,
+       0
+      ],
+      "rider_shin_fr": [
+       70,
+       0,
+       0
+      ],
+      "rider_leg_fl": [
+       -22,
+       0,
+       0
+      ],
+      "rider_leg_bl": [
+       16,
+       0,
+       0
+      ],
+      "rider_leg_br": [
+       -16,
+       0,
+       0
+      ],
+      "rider_horse": {
+       "rotation": [
+        -2,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        1.0,
+        0
+       ]
+      },
+      "rider_neck": [
+       -10,
+       0,
+       0
+      ],
+      "rider_head": [
+       -6,
+       0,
+       0
+      ]
+     },
+     "ease": "in_out"
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.45,
+     "note": "the sound foreleg takes the weight"
+    }
+   ]
   }
  },
  "_doc": "The Dread Queen's dread_rider clips (docs/bosses/29-dread-queen.md). Written by dread_queen_clips.py."

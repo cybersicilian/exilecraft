@@ -1,5 +1,5 @@
 {
-  "_comment": "The Dissonance (Exile Frontier, #3003): fly to the nearest patch and look at it from above, from the ground, at dusk and at night (its glow and motes). Run before and after any change to its look; see docs/worldgen.md.",
+  "_comment": "The Dissonance (Exile Frontier, #3003): fly to the nearest patch and look at it from above, from the ground, at dusk and at night (its glow and motes). Run before and after any change to its look; see docs/worldgen.md. The four chasm stops (#3409) fly to the nearest sour chasm (exile_frontier:sour_chasm; the log's 'Exile Lens: ... at x z' line is the placement check) and look at its slot from above, from the rim, 39 blocks down and 69 blocks down: the amethyst-ruby-umber ramp, the arteries and chambers, and no flooding.",
   "render_distance": 20,
   "wait_ticks": 240,
   "setup": [
@@ -58,10 +58,64 @@
       ]
     },
     {
+      "name": "dissonance-chasm",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_frontier:sour_chasm 96"
+          ],
+          "wait_ticks": 300
+        },
+        {
+          "commands": [
+            "@ground 45 30 60"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-chasm-rim",
+      "phases": [
+        {
+          "commands": [
+            "@ground 6 120 35"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-chasm-inside",
+      "phases": [
+        {
+          "commands": [
+            "effect give @s minecraft:night_vision 600 0 true",
+            "@ground 6 120 0"
+          ]
+        },
+        {
+          "commands": [
+            "tp @s ~ ~-45 ~ 60 15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonance-chasm-deep",
+      "phases": [
+        {
+          "commands": [
+            "tp @s ~ ~-30 ~ 240 -10"
+          ],
+          "wait_ticks": 200
+        }
+      ]
+    },
+    {
       "name": "dissonance-dusk",
       "phases": [
         {
           "commands": [
+            "effect clear @s minecraft:night_vision",
             "time set 12600",
             "@ground 24 300 14"
           ]

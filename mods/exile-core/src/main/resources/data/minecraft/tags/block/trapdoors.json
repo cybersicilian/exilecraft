@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:tin_trapdoor",
+    "exile_core:lead_trapdoor",
+    "exile_core:silver_trapdoor",
+    "exile_core:bronze_trapdoor",
+    "exile_core:cast_iron_trapdoor"
+  ]
+}

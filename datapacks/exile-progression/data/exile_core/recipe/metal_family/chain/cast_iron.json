@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "n",
+    "#",
+    "n"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/cast_iron"
+    },
+    "n": {
+      "tag": "c:nuggets/cast_iron"
+    }
+  },
+  "result": {
+    "id": "exile_core:cast_iron_chain",
+    "count": 1
+  }
+}

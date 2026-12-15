@@ -2,6 +2,10 @@
   "entity": "undergarden:forgotten",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "habitat": [
     "undergarden:catacombs",
     "undergarden:forgotten_vestige"

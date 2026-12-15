@@ -57,7 +57,7 @@ final class WaterIndex {
 
     /** As above, using what a WaterAhead has already worked out (the same answers, read sooner), when given one. */
     WaterBody at(int x, int z, boolean wait, WaterAhead ahead) {
-        WaterBody plan = planned.at(x, z);
+        WaterBody plan = ahead == null ? planned.at(x, z) : ahead.planned(planned, x, z);
         if (plan != null) {
             return plan;
         }
@@ -70,6 +70,8 @@ final class WaterIndex {
     }
 
     /** Whether the plan has water at (x, z), without naming it. */
+    PlannedWater plan() { return planned; }
+
     boolean planned(int x, int z) {
         return planned.has(x, z);
     }

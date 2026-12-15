@@ -2,9 +2,9 @@
   "ambientocclusion": false,
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "minecraft:block/tripwire",
-    "twine": "minecraft:block/tripwire",
-    "peg": "minecraft:block/stripped_spruce_log"
+    "particle": "exile_legends:block/snare_twine",
+    "twine": "exile_legends:block/snare_twine",
+    "peg": "exile_legends:block/snare_peg"
   },
   "elements": [
     {

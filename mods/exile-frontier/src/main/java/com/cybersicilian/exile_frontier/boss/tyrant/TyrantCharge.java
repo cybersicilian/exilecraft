@@ -30,12 +30,15 @@ final class TyrantCharge {
     void tick(ServerLevel level) {
         if (tell >= 0) {
             List<Player> players = tyrant.players(ArcTyrantEntity.PRESENT);
+            // a Grounding band means you never charge (#3453): no sparks, no link, no part in anyone else's
+            players.removeIf(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
+                    && com.cybersicilian.exile_core.body.Grounding.grounded(sp));
             if (tell % 3 == 0) {
                 for (Player p : players) {
                     level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.3, 0.6, 0.3, 0.02);
                 }
             }
-            if (tell % 10 == 0) for (Player p : players) TyrantRig.sound(level, p.position(), "charge_buzz", 1.0F, 1.0F + (TELL - tell) / 40.0F);
+            if (tell % 10 == 0) for (Player p : players) TyrantRig.sound(level, p.position(), TyrantRig.S_CHARGE_BUZZ, 1.0F, 1.0F + (TELL - tell) / 40.0F);
             if (--tell < 0) discharge(level, players);
             return;
         }

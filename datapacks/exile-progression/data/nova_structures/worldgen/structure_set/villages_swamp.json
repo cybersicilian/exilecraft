@@ -1,16 +1,27 @@
 {
-  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): every structure in it is cut; frequency 0 keeps the set valid.",
-  "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 10387312,
-    "separation": 8,
-    "spacing": 34,
-    "frequency": 0.0
-  },
+  "_comment": "tools/worldgen/structure_spread.py (switched off): a dwelling, farm, well or camp: Wayworks towns and homesteads are the pack's buildings (Ian, 2026-12-13; #3488). Rerun the script to change it; don't edit by hand.",
   "structures": [
     {
       "structure": "nova_structures:village_swamp",
       "weight": 1
     }
-  ]
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10387312,
+    "spacing": 34,
+    "separation": 8,
+    "frequency": 0.0
+  },
+  "_original": {
+    "source": "datapacks/exile-progression/data/nova_structures/worldgen/structure_set/villages_swamp.json",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 10387312,
+      "separation": 8,
+      "spacing": 34,
+      "frequency": 0.0
+    },
+    "comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): every structure in it is cut; frequency 0 keeps the set valid."
+  }
 }

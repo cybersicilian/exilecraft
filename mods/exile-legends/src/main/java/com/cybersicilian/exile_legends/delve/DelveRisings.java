@@ -35,6 +35,8 @@ public final class DelveRisings extends SavedData {
 
     private final Map<At, Under> under = new HashMap<>();
     private final Set<At> laid = new LinkedHashSet<>();
+    /** Sites whose puzzle gate was forced: the din is made once (#3158). */
+    private final Set<Integer> forced = new LinkedHashSet<>();
 
     public static DelveRisings get(MinecraftServer server) {
         return server.overworld().getDataStorage()
@@ -48,6 +50,13 @@ public final class DelveRisings extends SavedData {
 
     public boolean laid(At at) {
         return laid.contains(at);
+    }
+
+    /** A site's puzzle gate is being forced; true the first time only. */
+    boolean force(int site) {
+        if (!forced.add(site)) return false;
+        setDirty();
+        return true;
     }
 
     /** True when every restless room of {@code planned} has been laid (or the delve had no restless dead, #3240). */
@@ -119,6 +128,7 @@ public final class DelveRisings extends SavedData {
             done.add(t);
         });
         tag.put("laid", done);
+        tag.putIntArray("forced", forced.stream().mapToInt(Integer::intValue).toArray());
         return tag;
     }
 
@@ -135,6 +145,7 @@ public final class DelveRisings extends SavedData {
             CompoundTag t = (CompoundTag) x;
             d.laid.add(new At(t.getInt("site"), t.getInt("room")));
         });
+        for (int site : tag.getIntArray("forced")) d.forced.add(site);
         return d;
     }
 }

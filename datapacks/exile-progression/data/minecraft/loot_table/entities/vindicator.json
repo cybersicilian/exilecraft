@@ -1,37 +1,6 @@
 {
   "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 2. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
-  "pools": [
-    {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:killed_by_player"
-        }
-      ],
-      "entries": [
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 0,
-            "max": 100
-          },
-          "functions": [
-            {
-              "count": {
-                "max": 1.0,
-                "min": 0.0,
-                "type": "minecraft:uniform"
-              },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
-            }
-          ]
-        }
-      ],
-      "rolls": 1.0
-    }
-  ],
+  "pools": [],
   "random_sequence": "minecraft:entities/vindicator",
   "type": "minecraft:entity"
 }

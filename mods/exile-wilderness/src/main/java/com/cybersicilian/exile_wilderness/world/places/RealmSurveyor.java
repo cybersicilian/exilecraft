@@ -40,6 +40,8 @@ final class RealmSurveyor implements LandSurveyor {
             ExecutorService pool = Executors.newFixedThreadPool(Math.max(1, Runtime.getRuntime().availableProcessors() - 2),
                     Thread.ofPlatform().daemon().priority(Thread.MIN_PRIORITY).name("Exile-Lands-", 1).factory());
             try {
+                // Ore bodies, cave mouths, vents and structure starts (#1674), read now that the plan stands.
+                java.util.List<com.cybersicilian.exile_wilderness.geo.SeedSource> sources = SeedSources.of(level, geo);
                 LandSurvey survey = RealmLands.survey(geo, radius, pool, new RealmLands.Progress() {
                     @Override
                     public void found(int done, int total) {
@@ -51,7 +53,11 @@ final class RealmSurveyor implements LandSurveyor {
                         swept.compareAndSet(0, System.nanoTime());
                         progress.read(done, total);
                     }
-                });
+                }, sources);
+                java.util.Map<com.cybersicilian.exile.rules.realm.world.Feature.Kind, Integer> kinds =
+                        new java.util.EnumMap<>(com.cybersicilian.exile.rules.realm.world.Feature.Kind.class);
+                survey.lands().forEach(l -> l.features().forEach(f -> kinds.merge(f.kind(), 1, Integer::sum)));
+                ExileWilderness.LOGGER.info("Land survey: features by kind {}", kinds);
                 long end = System.nanoTime();
                 long mid = swept.get() == 0 ? end : swept.get();
                 ExileWilderness.LOGGER.info("Land survey: {} lands within {} blocks; the sweep {} s, reading the regions {} s",

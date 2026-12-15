@@ -72,7 +72,12 @@ public final class DelveRisingGameTest {
 
         DelveLayout.Box burial = layout.box(1).orElseThrow();
         Optional<VaultBlockEntity> vault = vault(interior, origin, burial);
-        h.assertTrue(vault.isPresent(), "the strongbox stands in the deepest risen room");
+        // The strongbox is set down only where a delve gear table is loaded, and every one of those is Tinkers gear
+        // behind a mod_loaded condition (delve/goods/gear/act_N.json): the message says whether this run has any.
+        h.assertTrue(vault.isPresent(), "the strongbox stands in the deepest risen room (its room by the rules "
+                + com.cybersicilian.exile.rules.story.delve.Rising.strongbox(planned.delve(), planned.risen())
+                + ", the burial room's box " + burial + ", delve gear tables loaded " + gearTables(interior)
+                + ", tconstruct loaded " + net.neoforged.fml.ModList.get().isLoaded("tconstruct") + ")");
         ItemStack key = DelveRising.key(SITE);
         h.assertTrue(ItemStack.isSameItemSameComponents(vault.get().getConfig().keyItem(), key), "keyed to this delve");
 
@@ -120,6 +125,17 @@ public final class DelveRisingGameTest {
                 new Restless.Risen(hrolf, Death.WAR, 1, Restless.Wrath.VENGEFUL, 2L),
                 new Restless.Risen(asta, Death.MURDER, 1, Restless.Wrath.RESTLESS, 3L));
         return new DelvePlanned(d, 0, 0, Map.of(9001L, "Hrolf", 9002L, "Asta"), Map.of(), risen, List.of());
+    }
+
+    /** The acts whose delve gear table is loaded in this run (DelveRising's share looks for one at or below the grade). */
+    private static List<Integer> gearTables(ServerLevel level) {
+        List<Integer> out = new java.util.ArrayList<>();
+        for (int act = 0; act <= 11; act++) {
+            var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "delve/goods/gear/act_" + act));
+            if (level.getServer().reloadableRegistries().getLootTable(key) != net.minecraft.world.level.storage.loot.LootTable.EMPTY) out.add(act);
+        }
+        return out;
     }
 
     private static Optional<VaultBlockEntity> vault(ServerLevel level, BlockPos origin, DelveLayout.Box b) {

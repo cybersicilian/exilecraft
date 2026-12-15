@@ -42,10 +42,26 @@
       "name": "Mentor",
       "nodes": [
         {
+          "id": "show_me",
+          "name": "Show Me",
+          "text": "watch a friend work and see what they did wrong",
+          "level": 5,
+          "needs": "",
+          "how": "Stand near a friend who fails at a craft or job."
+        },
+        {
+          "id": "chalkboard",
+          "name": "Chalkboard",
+          "text": "write a lesson on a board and whoever reads it learns it",
+          "level": 10,
+          "needs": "a board and chalk",
+          "how": "Use chalk on a board."
+        },
+        {
           "id": "patience",
           "name": "Patience",
           "text": "a friend who fails near you keeps the ingredients",
-          "level": 5,
+          "level": 15,
           "needs": "a friend",
           "how": "Works by itself: a friend who fails near you keeps the ingredients."
         },

@@ -62,6 +62,22 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "tick_it_off",
+          "name": "Tick It Off",
+          "text": "the first of any thing you pick up is ticked in your Ledger",
+          "level": 5,
+          "needs": "",
+          "how": "Pick things up."
+        },
+        {
+          "id": "swap_doubles",
+          "name": "Swap Doubles",
+          "text": "offer a spare to another collector for one you lack",
+          "level": 10,
+          "needs": "a spare item",
+          "how": "Use a spare on another player."
+        },
+        {
           "id": "eye_for_it",
           "name": "Eye for It",
           "text": "a dropped item of a kind you have never picked up glows within 16 blocks",
@@ -70,12 +86,28 @@
           "how": "Works by itself: items you've never picked up glow when they fall within 16 blocks."
         },
         {
+          "id": "shelf_space",
+          "name": "Shelf Space",
+          "text": "set an item on any flat block as a display",
+          "level": 25,
+          "needs": "any item",
+          "how": "Crouch and use an item on the top of a block."
+        },
+        {
           "id": "clear_the_shelves",
           "name": "Clear the Shelves",
           "text": "break a chest or barrel and what is in it comes to you first",
           "level": 40,
           "needs": "a free inventory slot",
           "how": "Break a chest or barrel and its contents go to your pack, as many as it can hold."
+        },
+        {
+          "id": "missing_piece",
+          "name": "Missing Piece",
+          "text": "the Ledger shows which piece of a set you still lack, and where its kind is found",
+          "level": 65,
+          "needs": "",
+          "how": "Open a set in the Ledger."
         },
         {
           "id": "handle_with_care",

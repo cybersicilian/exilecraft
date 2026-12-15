@@ -41,10 +41,26 @@
       "name": "Necromancy",
       "nodes": [
         {
+          "id": "speak_with_the_dead",
+          "name": "Speak with the Dead",
+          "text": "ask a fresh corpse what killed it",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a body."
+        },
+        {
+          "id": "bone_pile",
+          "name": "Bone Pile",
+          "text": "heap bones into a pile that a servant can later rise from",
+          "level": 10,
+          "needs": "bones",
+          "how": "Crouch and place bones on the ground."
+        },
+        {
           "id": "grave_calling",
           "name": "Grave Calling",
           "text": "a creature you kill rises once as your servant for a minute",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Kill a creature and it rises once as your servant for a minute."
         },
@@ -87,10 +103,26 @@
       "name": "Soulcraft",
       "nodes": [
         {
+          "id": "soul_sight",
+          "name": "Soul Sight",
+          "text": "a faint light hangs over every creature that is near death",
+          "level": 5,
+          "needs": "",
+          "how": "Look at wounded creatures."
+        },
+        {
+          "id": "bottle_a_soul",
+          "name": "Bottle a Soul",
+          "text": "catch a soul in a glass bottle to carry, and let it out later",
+          "level": 10,
+          "needs": "a glass bottle",
+          "how": "Use an empty bottle where a creature just died."
+        },
+        {
           "id": "reap",
           "name": "Reap",
           "text": "every kill feeds your soul energy",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: every kill feeds your soul energy."
         },
@@ -133,10 +165,26 @@
       "name": "Dread",
       "nodes": [
         {
+          "id": "cold_spot",
+          "name": "Cold Spot",
+          "text": "candles and torches near you gutter low, and townsfolk will not come into the room",
+          "level": 5,
+          "needs": "",
+          "how": "Stand in a lit room."
+        },
+        {
+          "id": "death_rattle",
+          "name": "Death Rattle",
+          "text": "let out a rattle and a foe turns to look behind it",
+          "level": 10,
+          "needs": "",
+          "how": "Use the dread key while looking at a foe."
+        },
+        {
           "id": "frightful_presence",
           "name": "Frightful Presence",
           "text": "weaker creatures flee when you come near",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: weaker creatures flee when you come near."
         },

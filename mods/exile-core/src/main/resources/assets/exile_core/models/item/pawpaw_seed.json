@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "pamhc2trees:block/pawpaw_sapling"
+    "layer0": "exile_core:item/pawpaw_seed"
   }
 }

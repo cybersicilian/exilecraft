@@ -1,0 +1,26 @@
+{
+  "_comment": "The Eyrie, the Iron Harrier's hangar (docs/bosses/15-iron-harrier.md, #3001): one copy, sunk under the Tusk Steppe in the Hardlands, steered up to 2,000 blocks toward that biome. Its iris lies flush with the land, with the launch mast and the heat stacks standing over it; an open stair leads down to the third gallery.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:harrier_eyrie",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1530071215,
+    "inner_radius": 3500,
+    "outer_radius": 6500,
+    "count": 1,
+    "guaranteed_within": 7000,
+    "min_spacing": 100000,
+    "preferred_biomes": "#exile_frontier:has_harrier_eyrie",
+    "steer_radius": 2000
+  }
+}

@@ -9,7 +9,7 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "exile_frontier:entities/echo_chord"
+      "loot_table_id": "exile_frontier:entities/broken_chord"
     }
   ],
   "table": "exile_tinkers:trophies/echo_chord"

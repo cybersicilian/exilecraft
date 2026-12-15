@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-/** The three capitals as data plans them (docs/capitals.md), on flat ground, for two seeds; and a terraced layout. */
+/** The four capitals as data plans them (docs/capitals.md), on flat ground, for two seeds; and a terraced layout. */
 class CityPlannerTest {
     static final Path DATA = Path.of("src/main/resources/data/exile_wilderness/exile");
     static final long[] SEEDS = {2027L, 4049L};
@@ -42,7 +42,12 @@ class CityPlannerTest {
 
     @Test
     void everyCapitalIsACity() {
-        assertEquals(3 * SEEDS.length, plans.size());
+        Set<String> capitals = Set.of("adherent", "hollowed", "settler", "starwatch");
+        assertEquals(capitals.size() * SEEDS.length, plans.size());
+        for (int start = 0; start < plans.size(); start += capitals.size()) {
+            assertEquals(capitals, plans.subList(start, start + capitals.size()).stream()
+                    .map(p -> p.style().id()).collect(Collectors.toSet()));
+        }
         for (CityPlan p : plans) {
             String id = p.style().id();
             assertTrue(p.buildings().size() >= 40, id + " has only " + p.buildings().size() + " buildings");
@@ -55,6 +60,25 @@ class CityPlannerTest {
                 assertTrue(n >= k.min(), id + " made " + n + " " + k.id() + ", wants " + k.min());
                 assertTrue(k.id().equals(p.style().seat()) || n <= k.max(), id + " made " + n + " " + k.id() + ", allows " + k.max());
             }
+        }
+    }
+
+    /** A designed seat (#3415): Grand Aester's Basilica keeps exactly its template's plot and plans no rooms. */
+    @Test
+    void aTemplatedSeatReservesItsTemplatesPlot() {
+        for (CityPlan p : plans) {
+            Building seat = p.buildings().get(0);
+            if (!p.style().id().equals("adherent")) {
+                assertFalse(seat.kind().templated(), p.style().id() + "'s seat is a template");
+                continue;
+            }
+            assertTrue(seat.kind().templated(), "Grand Aester's seat is not the designed Basilica");
+            assertEquals("exile_wilderness:grand_aester/basilica", seat.kind().template());
+            assertEquals(84, seat.rect().w(), "the Basilica's plot is not its template's width");
+            assertEquals(106, seat.rect().d(), "the Basilica's plot is not its template's depth");
+            assertEquals(Side.SOUTH, seat.front(), "the seat does not face south");
+            assertTrue(seat.rooms().isEmpty(), "a template has planned rooms");
+            assertEquals(99, seat.topY(), "the Basilica's box is not its template's height");
         }
     }
 

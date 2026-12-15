@@ -20,26 +20,25 @@
       "stat": "bounty_hunting.bounty_coin",
       "at99": 0.3,
       "text": "bounty coin",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [
     {
       "level": 20,
-      "text": "Wanted: take a poster and its target shows on your map once you're within 128 blocks"
+      "text": "Wanted: take a poster and its target shows on your compass once you're within 128 blocks"
     },
     {
       "level": 45,
-      "text": "Bring Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty"
+      "text": "Bring Them In: bind a beaten raid leader with a lead and walk it to the watch of the town that posted it for double the bounty"
     },
     {
       "level": 70,
-      "text": "Trail: a named foe that escapes you leaves a trail back to its camp"
+      "text": "Trail: a named foe that escapes you leaves a trail toward its camp"
     },
     {
       "level": 99,
-      "text": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title"
+      "text": "Most Wanted: the raid leader that has got away oftenest is on every town's board, for you alone to take"
     }
   ],
   "branches": [
@@ -48,10 +47,26 @@
       "name": "Manhunter",
       "nodes": [
         {
+          "id": "wanted_poster",
+          "name": "Wanted Poster",
+          "text": "take a poster off a town's board and it points the way to where its foe was last seen",
+          "level": 5,
+          "needs": "a wanted poster from a town board",
+          "how": "Take a raid leader's card from a town's board and you are handed its poster. Hold it and your compass turns to where it was last seen, its camp."
+        },
+        {
+          "id": "ask_around",
+          "name": "Ask Around",
+          "text": "show a poster to a townsperson and they say whether its foe has passed this way lately",
+          "level": 10,
+          "needs": "a wanted poster",
+          "how": "Use the poster on a townsperson."
+        },
+        {
           "id": "description",
           "name": "Description",
           "text": "you know a named foe on sight in a crowd or warband",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: you know a named foe on sight in a crowd or warband."
         },
@@ -61,15 +76,15 @@
           "text": "smithed cuffs hold a bound foe; it can't slip away",
           "level": 25,
           "needs": "smithed cuffs",
-          "how": "Use smithed cuffs on a bound foe; it cannot slip away."
+          "how": "Use a chain on a named foe: cuffed, it can never slip away from the fight."
         },
         {
           "id": "stakeout",
           "name": "Stakeout",
-          "text": "wait by a camp's road at dusk and its captain rides out",
+          "text": "wait crouched near a camp at dusk and its captain comes out to you alone",
           "level": 40,
-          "needs": "a camp's road",
-          "how": "Wait by a camp's road at dusk; its captain rides out."
+          "needs": "a raid leader's camp",
+          "how": "Crouch 16 to 48 blocks from a raid leader's camp at dusk for ten seconds; its captain leaves its guards and comes to you."
         },
         {
           "id": "no_escape",
@@ -82,10 +97,10 @@
         {
           "id": "retainer",
           "name": "Retainer",
-          "text": "a town whose bounties you've cleared pays you weekly to keep its roads",
+          "text": "a town whose wanted poster you cleared pays you weekly while its roads stay kept",
           "level": 90,
-          "needs": "a town whose bounties you cleared",
-          "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
+          "needs": "a town whose wanted poster you cleared",
+          "how": "Works by itself: end a raid leader on a town's wanted poster and the town pays you a retainer each week, while none of its raid leaders is at large."
         }
       ]
     }

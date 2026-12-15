@@ -26,6 +26,14 @@ public final class CartHaulGameTest {
 
     @GameTest(template = "empty")
     public static void loadedCartCostsCalories(GameTestHelper helper) {
+        // Astikor is in the run only with -PwithAstikor (build.gradle); without it CartHaulCheck cannot even load
+        // (NoClassDefFoundError on AbstractCargoCart, the first full run, 2026-12-14), so the cart half is skipped,
+        // as every compat test is where its mod is missing.
+        if (!net.neoforged.fml.ModList.get().isLoaded(Wheelbarrows.MODID)) {
+            ExileCore.LOGGER.warn("CartHaulGameTest.loadedCartCostsCalories skipped: {} is not loaded (run with -PwithAstikor)", Wheelbarrows.MODID);
+            helper.succeed();
+            return;
+        }
         CartHaulCheck.loadedCartCostsCalories(helper);
     }
 

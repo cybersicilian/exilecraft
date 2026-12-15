@@ -82,6 +82,7 @@ final class RealmPages {
                 case LOST -> "Lost to another house";
                 case DE_JURE -> "By right of the realm's borders";
                 case FORGED -> "Forged";
+                case TRIBUTE -> "Tribute refused or stopped";
             };
             rows.add(new Row(Section.CLAIMS, c.kind() == Claim.Kind.FORGED ? Icon.FORGED : Icon.CLAIM, n.holding(on),
                     Integer.toString(c.strength()),
@@ -91,8 +92,13 @@ final class RealmPages {
             if (!pa.a().equals(h) && !pa.b().equals(h)) continue;
             HouseId other = pa.a().equals(h) ? pa.b() : pa.a();
             int left = Math.max(0, pa.untilTurn() - now);
-            String kind = pa.kind() != Pact.Kind.ALLIANCE ? "Truce"
-                    : pa.marriage() ? "Alliance by marriage" : "Alliance";
+            String kind = switch (pa.kind()) {
+                case ALLIANCE -> pa.marriage() ? "Alliance by marriage" : "Alliance";
+                case TRUCE -> "Truce";
+                case TRADE -> "Trade pact";
+                case TRIBUTE -> pa.payer().get().equals(h) ? "Tribute paid" : "Tribute taken";
+                case GOODWILL -> "Goodwill of a gift";
+            };
             rows.add(new Row(Section.PACTS, Icon.PACT, n.house(other), Integer.toString(left),
                     kind + " with " + n.house(other) + ", " + left + " seasons left"));
         }

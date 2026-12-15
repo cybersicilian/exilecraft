@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.moon;
 
+import com.cybersicilian.exile_frontier.wilds.LeapArc;
 import java.util.EnumSet;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -99,15 +100,13 @@ final class SkipperPounce extends Goal {
         if (airborne > 3 && skipper.onGround() || airborne > FLIGHT * 3) land();
     }
 
-    /** The leap: the arc that brings it down on the mark in about {@link #FLIGHT} ticks under its own gravity and drag. */
+    /** The leap: the arc that brings it down on the mark in {@link #FLIGHT} ticks under its own gravity and drag. */
     private void leap() {
         Vec3 from = skipper.position();
         double dx = mark.x - from.x, dz = mark.z - from.z, d = Math.sqrt(dx * dx + dz * dz);
-        double g = Math.max(0.005, skipper.getGravity());
-        // Air drag is 0.91 a tick across, so a speed h covers h(1 - 0.91^T)/0.09 in T ticks.
-        double h = d < 1.0E-3 ? 0.0 : d * 0.09 / (1.0 - Math.pow(0.91, FLIGHT));
-        double vy = g * FLIGHT / 2.0 + Math.max(0.0, mark.y - from.y) / FLIGHT;
-        skipper.setDeltaMovement(d < 1.0E-3 ? 0.0 : dx / d * h, vy, d < 1.0E-3 ? 0.0 : dz / d * h);
+        LeapArc.Launch launch = LeapArc.to(d, Math.max(0.0, mark.y - from.y), FLIGHT, Math.max(0.005, skipper.getGravity()),
+                skipper.slip());
+        skipper.setDeltaMovement(d < 1.0E-3 ? 0.0 : dx / d * launch.across(), launch.up(), d < 1.0E-3 ? 0.0 : dz / d * launch.across());
         skipper.hasImpulse = true;
         leapt = true;
         skipper.act();

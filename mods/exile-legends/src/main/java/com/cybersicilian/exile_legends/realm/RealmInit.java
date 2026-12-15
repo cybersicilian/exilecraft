@@ -26,6 +26,8 @@ public final class RealmInit {
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
         RealmSitesShown.init();   // the ledger's sites to worldgen: capitals on their seats (#1685)
         RealmSeasons.init();
+        RealmStory.init();    // the ledger as the story reads it, live (#1660)
+        RealmBible.init();    // the writer's world bible, kept once a world (#3464)
         RealmHamlets.init();
         RealmHomes.init();    // the history's settlements as homes for new characters
         RealmTrade.init();
@@ -33,7 +35,11 @@ public final class RealmInit {
         RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)
         RealmPages.init();    // the Ledger's Realm page (#2318)
         RealmOrders.init();   // map-table folio & letter-reply realm orders (#2310)
-        RealmMap.init(modBus);    // the realms' borders and seats on the atlas (#1420)
+        Archive.init(modBus);     // the Archive room's lectern: the Chronicle as bound volumes (#1428)
+        RealmMap.init(modBus);
+        NeoForge.EVENT_BUS.addListener(RealmMarks::onTick);      // boundary stones on the roads, banners in seat halls (#1420)
+        NeoForge.EVENT_BUS.addListener(RealmMarks::onStopped);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RealmMarksGameTest.class));    // the realms' borders and seats on the atlas (#1420)
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RealmOrdersGameTest.class));
         if (FMLEnvironment.dist == Dist.CLIENT) RealmMapLayer.register();
     }

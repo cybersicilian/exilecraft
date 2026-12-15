@@ -41,20 +41,36 @@
       "name": "Air Time",
       "nodes": [
         {
+          "id": "tuck_jump",
+          "name": "Tuck Jump",
+          "text": "pull your knees up and clear a fence without touching it",
+          "level": 5,
+          "needs": "",
+          "how": "Hold crouch at the top of a jump."
+        },
+        {
+          "id": "puddle_jump",
+          "name": "Puddle Jump",
+          "text": "jump into a puddle and splash whoever is near",
+          "level": 10,
+          "needs": "",
+          "how": "Land in shallow water."
+        },
+        {
           "id": "hop_to_it",
           "name": "Hop To It",
           "text": "jumping costs no stamina",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: jumping costs no stamina."
         },
         {
           "id": "ledge_vault",
           "name": "Ledge Vault",
-          "text": "jump at a ledge and you pull yourself onto it",
+          "text": "a jump that meets a ledge carries you straight over its lip, with no hang",
           "level": 25,
           "needs": "",
-          "how": "Jump at a ledge to pull yourself onto it."
+          "how": "Jump into a ledge one block above you: you go over its lip in one motion."
         },
         {
           "id": "bounce",
@@ -67,10 +83,10 @@
         {
           "id": "wall_kick",
           "name": "Wall Kick",
-          "text": "jump off a wall you face",
+          "text": "at the top of a jump against a wall, kick once more straight up it",
           "level": 65,
           "needs": "",
-          "how": "Jump off a wall you face."
+          "how": "Jump at a wall and keep pressing into it: at the top of the jump you kick up it once. Crouching holds the kick back."
         },
         {
           "id": "pounce",

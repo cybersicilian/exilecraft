@@ -4,8 +4,7 @@
       "bonus_rolls": 1,
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": 100,
+          "type": "minecraft:empty",
           "weight": 20
         },
         {

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "terramity:moonstone"
+    },
+    {
+      "item": "terramity:moonstone"
+    },
+    {
+      "item": "terramity:moonstone"
+    },
+    {
+      "item": "terramity:moonstone"
+    },
+    {
+      "item": "terramity:fairy_dust"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "terramity:one_way_stone"
+  }
+}

@@ -77,3 +77,12 @@ Frontier biomes, and the Sunken Foundry at the world's center.
     versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"
+
+# Frontier's set pieces are built from Wilderness's exile_wilderness:landform feature (#3392); without it the
+# datapack's configured features fail to parse and no world loads.
+[[dependencies.${mod_id}]]
+    modId="exile_wilderness"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

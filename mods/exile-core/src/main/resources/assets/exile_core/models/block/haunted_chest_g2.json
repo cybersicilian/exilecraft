@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/haunted_side",
     "top": "exile_core:block/crate/haunted_top",
+    "boards": "exile_core:block/store/haunted_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

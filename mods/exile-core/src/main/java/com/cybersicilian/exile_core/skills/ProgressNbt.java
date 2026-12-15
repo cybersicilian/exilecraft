@@ -17,7 +17,7 @@ import net.minecraft.nbt.Tag;
  *
  * <p>Skills are keyed by id. Retired ids migrate on load (#548): Blades, Blunt and Polearms XP adds into Warrior and
  * Defense becomes Sentinel; their perks keep their place where Warrior or Sentinel has a node of the same id, and the
- * rest are refunded as level-up offers (two perks to an offer). XP under an id no skill has now is kept, not dropped.
+ * rest are refunded as level-up offers ({@code Draft.PICKS} perks to an offer, one since #3107). XP under an id no skill has now is kept, not dropped.
  */
 public final class ProgressNbt {
     private ProgressNbt() {}

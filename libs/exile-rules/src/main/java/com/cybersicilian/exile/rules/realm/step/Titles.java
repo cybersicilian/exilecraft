@@ -3,16 +3,21 @@ package com.cybersicilian.exile.rules.realm.step;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Dissolved;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Elevated;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.HoldingChangedHands;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Usurped;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.Why;
 import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.DeJure;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Rank;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -21,9 +26,17 @@ import java.util.Set;
 /**
  * Step 11: a ruler whose realms hold half a de jure duchy or kingdom creates or usurps it (the old holder keeps a LOST
  * claim); a vassal that has long outgrown its unloved liege rises to independence a rank up; a higher title with no
- * holder or no vassals dissolves. One title change per house per season.
+ * holder or no vassals dissolves. One title change per house per season. Each spring a duke or king who holds more
+ * baronies himself than his rank keeps grants the farthest to a reeve's family (the demesne limit, #1562).
  */
 final class Titles {
+    /**
+     * The demesne limit (Ian, 2026-12-14, #1562): the baronies a duke and a king keep in their own hand. Without it a
+     * conqueror held every barony himself (17 to 45 of 40 lands' worth), no vassal was left to revolt and some
+     * histories ended as one realm.
+     */
+    static final int DUKE_KEEPS = 3, KING_KEEPS = 5;
+
     private Titles() {
     }
 
@@ -48,6 +61,51 @@ final class Titles {
             if (touched.contains(v.liege().get().v())) continue;
             touched.add(v.id().v());
             elevate(x, v, touched);
+        }
+        if (Math.floorMod(x.turn, 4) == 0) demesne(x, touched);
+    }
+
+    /**
+     * The demesne limit: a duke or king holding more baronies himself than his rank keeps grants one each spring, the
+     * farthest from his seat (the higher id on a tie), to a reeve's family raised there, sworn to the liege the barony
+     * had (to his own first title if it had none). Never the barony his seat stands in, never a player's (a player
+     * grants their own), and nothing while a title of his changes this season.
+     */
+    private static void demesne(Ctx x, Set<Integer> touched) {
+        Index ix = x.ix;
+        Set<Integer> seen = new HashSet<>();
+        for (Holding t : ix.s.holdings()) {
+            if (t.rank() == Rank.BARONY || t.holder().isEmpty()) continue;
+            PersonId p = t.holder().get();
+            if (!seen.add(p.v())) continue;
+            Person ruler = ix.person(p);
+            if (ruler == null || !ruler.alive() || x.player(ruler.house())) continue;
+            List<Holding> held = ix.heldBy(p);
+            Holding first = held.stream().min(Comparator.comparing(Holding::rank).reversed()
+                    .thenComparing(Holding::id)).orElseThrow();
+            if (held.stream().anyMatch(h -> h.rank() != Rank.BARONY && touched.contains(h.id().v()))) continue;
+            int keeps = first.rank() == Rank.KINGDOM ? KING_KEEPS : DUKE_KEEPS;
+            List<Holding> own = held.stream().filter(b -> b.rank() == Rank.BARONY).toList();
+            if (own.size() <= keeps) continue;
+            LandId seat = ix.seat(first);
+            Holding far = null;
+            int farHops = -1;
+            for (Holding b : own) {
+                if (touched.contains(b.id().v()) || b.lands().contains(seat)) continue;
+                int hops = ix.geo.hops(seat, ix.seat(b));
+                if (hops > farHops || (hops == farHops && b.id().compareTo(far.id()) > 0)) {
+                    far = b;
+                    farHops = hops;
+                }
+            }
+            if (far == null) continue;
+            touched.add(far.id().v());
+            LandId at = ix.seat(far);
+            Person reeve = Succession.raise(x, far, at);
+            Optional<HoldingId> liege = far.liege().or(() -> Optional.of(first.id()));
+            x.emit(new HoldingChangedHands(x.head(Ctx.sal(30, far.rank()), at, reeve.id().v(), far.id().v()),
+                    far.id(), Optional.of(reeve.id()), liege, Court.GRANT_OPINION,
+                    Tithe.rateFor(ix, first, ix.culture(far.culture())), 100, Why.GRANTED));
         }
     }
 

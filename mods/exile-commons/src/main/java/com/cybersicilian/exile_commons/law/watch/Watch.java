@@ -62,6 +62,7 @@ public final class Watch {
     public static void init(IEventBus modBus) {
         TownTopics.register(new WatchTalk());
         Jail.init();
+        Inmates.init();
         Law.listen(Watch::changed);
         NeoForge.EVENT_BUS.addListener(Watch::onDeath);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> Challenge.drop(Characters.id(e.getEntity())));
@@ -70,6 +71,7 @@ public final class Watch {
             CALLED.clear();
             Challenge.clear();
             Cells.forget();
+            Inmates.clear();
         });
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(WatchGameTest.class);
@@ -130,6 +132,23 @@ public final class Watch {
         WatchData data = WatchData.get(level.getServer());
         return data.standingDown(town, who, level.getGameTime()) || data.onPayroll(guard, who, day(level));
     }
+
+    /** Whether {@code guard} is on {@code who}'s payroll today (Bribery's On the Payroll; Bought reads it). */
+    public static boolean onPayroll(ServerLevel level, UUID guard, UUID who) {
+        return WatchData.get(level.getServer()).onPayroll(guard, who, day(level));
+    }
+
+    /** Whether {@code who} paid any guard of {@code town} within the payroll's days (Bribery's Wave Through). */
+    public static boolean paidGuard(ServerLevel level, SettlementData.Town town, UUID who) {
+        return WatchData.get(level.getServer()).paidGuardOf(town, who, day(level));
+    }
+
+    /**
+     * Doing Time's Cellmate: what the prisoner in the next cell has heard, for a prisoner of the town at the given
+     * place. Exile Legends fills it with the realm's rumours; with nothing to tell, empty.
+     */
+    public static volatile java.util.function.BiFunction<ServerPlayer, net.minecraft.core.BlockPos, Optional<net.minecraft.network.chat.Component>>
+            cellmate = (p, town) -> Optional.empty();
 
     /** The day for the payroll: the overworld's day count. */
     static long day(ServerLevel level) {

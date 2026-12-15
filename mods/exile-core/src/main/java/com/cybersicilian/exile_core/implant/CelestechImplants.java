@@ -176,13 +176,18 @@ public final class CelestechImplants {
     }
 
     private static Component displayName(String fid, int tier) {
+        return item(fid, tier).map(Item::getDescription).orElseGet(() -> Component.literal(fid.replace('_', ' ')));
+    }
+
+    /** The CelesTech item that is family {@code fid} at {@code tier} (its tier I item when that tier has none). */
+    public static Optional<Item> item(String fid, int tier) {
         Optional<Item> item = BuiltInRegistries.ITEM.getOptional(
                 ResourceLocation.fromNamespaceAndPath("celestech", "implante_" + fid + "_" + Math.max(1, tier)));
         if (item.isEmpty() && tier != 1) {
             item = BuiltInRegistries.ITEM.getOptional(
                     ResourceLocation.fromNamespaceAndPath("celestech", "implante_" + fid + "_1"));
         }
-        return item.map(Item::getDescription).orElseGet(() -> Component.literal(fid.replace('_', ' ')));
+        return item;
     }
 
     private static List<?> installed(Player player) {

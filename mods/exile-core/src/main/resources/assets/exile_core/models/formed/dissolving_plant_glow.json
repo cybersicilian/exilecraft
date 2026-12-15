@@ -1,0 +1,10 @@
+{
+  "__comment": "The formed dissolving plant's glow: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/crystal_inlay", "t0": "exile_core:formed/star/crystal_inlay"},
+  "elements": [
+    {"from": [20.5, -7.0, 4.25], "to": [27.5, 7.0, 11.25], "faces": {"north": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "south": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "west": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "east": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "down": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}, "up": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}}},
+    {"from": [20.5, 9.0, 4.25], "to": [27.5, 23.0, 11.25], "faces": {"north": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "south": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "west": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "east": {"uv": [4.5, 1.0, 11.5, 15.0], "texture": "#t0"}, "down": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}, "up": {"uv": [4.5, 4.5, 11.5, 11.5], "texture": "#t0"}}}
+  ]
+}

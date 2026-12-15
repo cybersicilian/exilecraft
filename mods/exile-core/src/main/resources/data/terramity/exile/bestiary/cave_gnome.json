@@ -1,0 +1,12 @@
+{
+  "entity": "terramity:cave_gnome",
+  "kind": "creature",
+  "act": 3,
+  "level": 240,
+  "habitat": [
+    "#minecraft:is_overworld",
+    "terramity:court_of_gnomes"
+  ],
+  "lore": "exile_bestiary.account.terramity.cave_gnome",
+  "behaviour": "exile_core.bestiary.terramity.cave_gnome.behaviour"
+}

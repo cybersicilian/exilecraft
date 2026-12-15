@@ -55,10 +55,26 @@
       "name": "Jinx",
       "nodes": [
         {
+          "id": "knock_on_wood",
+          "name": "Knock on Wood",
+          "text": "knock on wood after bad luck, and the same mishap cannot strike twice running",
+          "level": 5,
+          "needs": "a wooden block",
+          "how": "Use an empty hand on wood after a mishap."
+        },
+        {
+          "id": "salt_line",
+          "name": "Salt Line",
+          "text": "pour salt across a doorway and no cursed thing can be carried over it",
+          "level": 10,
+          "needs": "salt",
+          "how": "Use salt on a threshold."
+        },
+        {
           "id": "bad_luck_charm",
           "name": "Bad Luck Charm",
           "text": "a foe that hits you may drop its weapon",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a foe that hits you may drop its weapon."
         },

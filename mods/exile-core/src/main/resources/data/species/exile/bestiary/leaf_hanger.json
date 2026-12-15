@@ -2,6 +2,10 @@
   "entity": "species:leaf_hanger",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "level": 100,
   "habitat": [
     "minecraft:swamp",

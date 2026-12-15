@@ -147,6 +147,9 @@ public final class LevelBlockGrid implements BlockGrid {
 
     private static boolean mayHang(Entity e) { return e instanceof HangingEntity || hungSpec(e) != null; }
 
+    /** Whether this entity can be hung decor the grid reads as furniture (a painting, a framed photograph). */
+    public static boolean hangs(Entity e) { return mayHang(e); }
+
     static FurnitureSpec hungSpec(Entity e) {
         if (e instanceof ItemFrame frame && !frame.getItem().isEmpty()) {
             FurnitureSpec held = FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()));

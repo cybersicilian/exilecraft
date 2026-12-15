@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +29,9 @@ import org.jetbrains.annotations.Nullable;
  * (0 done, 1 whole, the order both mods use; Vinery's whole is only there); a clock that can't be read leaves the
  * row off until the ferment is ready. What is
  * finished is what its bottom face gives, as by hand ({@code HandFed}), so the courier takes only finished goods.
+ *
+ * <p>A vessel that has fermented once can be kept going ({@link #refill}, {@link #load}, #2739): the keg is; the
+ * barrel is not yet.
  */
 abstract class Ferment {
     /** Every adapter. */
@@ -83,6 +87,24 @@ abstract class Ferment {
             ItemStack got = out.extractItem(slot, out.getStackInSlot(slot).getCount(), simulate);
             if (!got.isEmpty()) return got;
         }
+        return ItemStack.EMPTY;
+    }
+
+    /**
+     * What the vessel still lacks to ferment its last batch again (#2739, Ian 2026-12-11: the courier keeps a started
+     * keg or barrel going, items and the keg's fluid): one test per load, in the order they go in. Empty while it
+     * ferments, holds finished goods or a drink still to pour, has never been started, or lacks nothing. The courier
+     * never starts a vessel: with no last batch there is nothing to refill. By default a vessel is not refilled.
+     */
+    List<Predicate<ItemStack>> refill(ServerLevel level, BlockEntity be) {
+        return List.of();
+    }
+
+    /**
+     * The courier sets one load into the vessel as a hand would: {@code item} shrinks by what went in. Returns what
+     * comes back from it (an emptied bucket), else {@link ItemStack#EMPTY}.
+     */
+    ItemStack load(ServerLevel level, BlockPos at, ItemStack item) {
         return ItemStack.EMPTY;
     }
 

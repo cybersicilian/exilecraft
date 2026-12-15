@@ -42,10 +42,26 @@
       "name": "Water Rights",
       "nodes": [
         {
+          "id": "dowse",
+          "name": "Dowse",
+          "text": "hold a forked stick and it dips over water under the ground",
+          "level": 5,
+          "needs": "a forked stick",
+          "how": "Walk with the stick in hand; it dips when water lies below."
+        },
+        {
+          "id": "puddle_clay",
+          "name": "Puddle Clay",
+          "text": "pack clay into a channel's bank and it stops seeping into the ground beside it",
+          "level": 10,
+          "needs": "clay",
+          "how": "Use clay on the bank of a channel."
+        },
+        {
           "id": "cut_a_ditch",
           "name": "Cut a Ditch",
           "text": "a hoe pulls a one-block channel behind you as you walk",
-          "level": 5,
+          "level": 15,
           "needs": "a hoe",
           "how": "Walk with a hoe in hand to pull a one-block channel behind you."
         },

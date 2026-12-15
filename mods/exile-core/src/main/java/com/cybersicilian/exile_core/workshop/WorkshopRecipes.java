@@ -71,7 +71,10 @@ public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {
                     firstXp, smoke, perks, null);
         }
 
-        public ItemStack result() { return new ItemStack(output, count); }
+        /** The result; a shard bath's is doped ({@code result.dope}, {@code chemistry/ShardBath}). */
+        public ItemStack result() {
+            return com.cybersicilian.exile_core.chemistry.ShardBath.stamp(id, new ItemStack(output, count));
+        }
 
         /** Whether this recipe stays locked until {@link #pattern} is learned. */
         public boolean needsPattern() { return pattern != null; }
@@ -145,6 +148,11 @@ public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {
             JsonObject res = GsonHelper.getAsJsonObject(o, "result");
             outId = ResourceLocation.parse(GsonHelper.getAsString(res, "item"));
             count = GsonHelper.getAsInt(res, "count", 1);
+            if (res.has("dope")) {   // a shard bath: the result is stamped with its element and school (#1123)
+                JsonObject dope = GsonHelper.getAsJsonObject(res, "dope");
+                com.cybersicilian.exile_core.chemistry.ShardBath.note(key, GsonHelper.getAsString(dope, "element"),
+                        GsonHelper.getAsString(dope, "school"));
+            }
         }
         if (!BuiltInRegistries.ITEM.containsKey(outId)) return null;   // a mod that is not installed
         List<Ingredient> ings = new ArrayList<>();

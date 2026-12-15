@@ -23,7 +23,8 @@ import net.minecraft.world.level.block.state.properties.Half;
  * a cap with more post above it is part of a pillar; both stay. 1,213 caps in the pack's templates (2026-12-02 scan).
  */
 final class Tables implements Motif {
-    private static final List<String> TABLE = List.of("handcrafted:{wood}_table", "everycomp:hc/{ns}/{wood}_table");
+    private static final List<String> TABLE = List.of("handcrafted:{wood}_table", "everycomp:hc/{ns}/{wood}_table",
+            "mcwfurnitures:{wood}_table", "furniture:{wood}_desk");
 
     @Override
     public String id() {

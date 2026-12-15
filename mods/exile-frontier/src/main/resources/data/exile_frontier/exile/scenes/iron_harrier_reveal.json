@@ -1,0 +1,21 @@
+{
+  "_doc": "R reveal of the Iron Harrier (docs/score-and-scenes.md, R; docs/bosses/15-iron-harrier.md § Animations, summon), on B15's clock: 128 bpm, 11 beats (about 103 ticks), its summon clip's length (HarrierRig.SUMMON_TICKS = 100). S3 The Engine Wakes (engine_wakes) plays first and its end starts this, so there is no inhale. Anchored where it hangs, z toward the players. It drops from the roost and swings round the lure (beats 0 to 8): the camera looks up at it from the floor, wingbeats over the group, its horn on bar 2's downbeat, its name on bar 3's as it levels out; a hard cut on beat 11, where the fight starts. A seen reveal plays its first 6.5 beats (3 s). Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 128,
+  "length": 11,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 6.5,
+  "track": [
+    {"t": 0, "pos": [3.5, -5.0, 14], "look": [0, 2.0, 0]},
+    {"t": 3.63, "pos": [3.6, -4.68, 11.48], "look": [0, 2.0, 0], "fov": 0.95},
+    {"t": 7.37, "pos": [8.52, -4.2, 7.28], "look": [0, 2.1, 0], "fov": 0.9},
+    {"t": 10.8, "pos": [8.24, -4.12, 7.0], "look": [0, 2.1, 0], "fov": 0.88},
+    {"t": 11, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0, "sound": "exile_frontier:boss.iron_harrier.beat", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.9},
+    {"t": 2, "sound": "exile_frontier:boss.iron_harrier.beat", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.95},
+    {"t": 4, "sound": "exile_frontier:boss.iron_harrier.stall_horn", "at": "anchor", "source": "hostile", "volume": 2.0, "pitch": 0.9},
+    {"t": 8, "card": "entity.exile_frontier.iron_harrier", "under": "entity.exile_frontier.iron_harrier.epithet", "length": 3},
+    {"t": 8, "sound": "exile_frontier:boss.iron_harrier.downbeat", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.9}
+  ]
+}

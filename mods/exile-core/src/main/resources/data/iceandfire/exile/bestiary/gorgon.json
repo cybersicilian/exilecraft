@@ -2,6 +2,10 @@
   "entity": "iceandfire:gorgon",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    9
+  ],
   "habitat": [
     "iceandfire:gorgon_temple"
   ],

@@ -167,34 +167,55 @@ public final class DelveGoods {
                 stack.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("From the grave of " + name.strip()))));
             }
         }
-        if (g.heirloom().isPresent()) {
-            Goods.Heirloom h = g.heirloom().get();
-            int id = h.artifact().v();
-            ArtifactProfile profile = RealmData.heirloomProfile(server, id)
-                    .orElseGet(() -> synthesizeProfile(server, h));
-            ItemStack adapted = Artefacts.adaptArtifact(stack, profile, level.getRandom());
-            if (!adapted.isEmpty()) stack = adapted;
+        if (g.heirloom().isPresent()) stack = dress(level, g.heirloom().get(), stack);
+        return stack;
+    }
 
-            String title = RealmData.heirloomTitle(server, id)
-                    .orElseGet(() -> Heirlooms.word(h.material()) + " " + Heirlooms.form(h.form()).noun);
-            stack.set(DataComponents.CUSTOM_NAME, Component.literal(title));
-            CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
-                tag.putInt(HEIRLOOM, id);
-                tag.putString(HEIRLOOM_FORM, profile.form().name());
-                tag.putString(HEIRLOOM_TRAIT, profile.traitId());
-                profile.regaliaVerb().ifPresent(v -> tag.putString(HEIRLOOM_VERB, v));
-            });
-            Optional<ArtifactCard> card = RealmData.heirloomCard(server, id);
-            if (card.isPresent()) {
-                carry(stack, card.get());
-            } else {
-                Artifact generated = new Artifact(new Ids.ArtifactId(id), h.form(), h.material(),
-                        new Ids.PersonId(0), Optional.empty(), Optional.empty(), Optional.empty(), List.of());
-                carry(stack, ArtifactCard.of(Heirlooms.generate(generated, server.overworld().getSeed(),
-                        "a forgotten smith", "a fallen house", -100)));
-            }
+    /** An heirloom's real stats, title, lore and art on {@code base} (#3287). */
+    private static ItemStack dress(ServerLevel level, Goods.Heirloom h, ItemStack base) {
+        MinecraftServer server = level.getServer();
+        ItemStack stack = base;
+        int id = h.artifact().v();
+        ArtifactProfile profile = RealmData.heirloomProfile(server, id)
+                .orElseGet(() -> synthesizeProfile(server, h));
+        ItemStack adapted = Artefacts.adaptArtifact(stack, profile, level.getRandom());
+        if (!adapted.isEmpty()) stack = adapted;
+
+        String title = RealmData.heirloomTitle(server, id)
+                .orElseGet(() -> Heirlooms.word(h.material()) + " " + Heirlooms.form(h.form()).noun);
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal(title));
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+            tag.putInt(HEIRLOOM, id);
+            tag.putString(HEIRLOOM_FORM, profile.form().name());
+            tag.putString(HEIRLOOM_TRAIT, profile.traitId());
+            profile.regaliaVerb().ifPresent(v -> tag.putString(HEIRLOOM_VERB, v));
+        });
+        Optional<ArtifactCard> card = RealmData.heirloomCard(server, id);
+        if (card.isPresent()) {
+            carry(stack, card.get());
+        } else {
+            Artifact generated = new Artifact(new Ids.ArtifactId(id), h.form(), h.material(),
+                    new Ids.PersonId(0), Optional.empty(), Optional.empty(), Optional.empty(), List.of());
+            carry(stack, ArtifactCard.of(Heirlooms.generate(generated, server.overworld().getSeed(),
+                    "a forgotten smith", "a fallen house", -100)));
         }
         return stack;
+    }
+
+    /**
+     * A realm heirloom as an item outside a delve's hoard (#1660): one lost in the open, or in its holder's keeping,
+     * that an undertaking sends a player to recover or take. The same item a hoard would hold.
+     */
+    public static ItemStack heirloom(ServerLevel level, Artifact a) {
+        ItemStack base = new ItemStack(com.cybersicilian.exile_legends.heirloom.HeirloomInit.HEIRLOOM.get());
+        return dress(level, new Goods.Heirloom(com.cybersicilian.exile.rules.story.Ref.of(a.id()), a.form(), a.materialTag()), base);
+    }
+
+    /** The realm artifact an item is, by its id; empty for anything else. */
+    public static java.util.OptionalInt heirloomId(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        if (stack.isEmpty() || data == null || !data.contains(HEIRLOOM)) return java.util.OptionalInt.empty();
+        return java.util.OptionalInt.of(data.copyTag().getInt(HEIRLOOM));
     }
 
     private static ArtifactProfile synthesizeProfile(MinecraftServer server, Goods.Heirloom h) {

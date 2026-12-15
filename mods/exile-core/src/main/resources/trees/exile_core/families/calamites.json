@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "fossilslegacy",
+  "common_species": "exile_core:calamites",
+  "common_leaves": "exile_core:calamites",
+  "primitive_log": "fossilslegacy:calamites_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Calamites"
+  },
+  "primitive_stripped_log": "fossilslegacy:stripped_calamites_log"
+}

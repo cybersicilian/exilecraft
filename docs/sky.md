@@ -215,6 +215,9 @@ laid. Land generated before this keeps its bare rocks.
 - A level's sun is local when it has sky light and a turning day, draws the overworld's sky (overworld effects, or a
   layer that shares them: the Welkin, registered by Exile Wilderness) and the globe has its frame. Anywhere else the
   sky is vanilla's.
+  The Sift (`the_sift:the_sift`, #3202) fails both: its type draws `the_sift:the_sift` effects, and it is not in
+  `rings/dimensions.json`, so it has no frame. Its sun is its own type's clock, its rain vanilla's (WS&T keeps to the
+  overworld) and its season the calendar's (Tide's fish too). Checked in the code, 2026-12-13; not yet booted.
 - `libs/exile-rules` `sky/LocalSeason` (tested in `LocalSeasonTest`), Exile Core `sky/LocalSeasons`,
   `compat/sereneseasons/Seasons` and the mixins in `mixin/compat/sereneseasons/` and `mixin/compat/dynamictrees/`;
   `LocalSeasonsGameTest` runs with `-PwithSereneSeasons`.

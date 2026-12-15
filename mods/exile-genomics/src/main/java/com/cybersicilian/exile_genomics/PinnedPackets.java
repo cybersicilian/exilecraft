@@ -59,6 +59,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>Broken: the pinned line's seed is planted in the empty farmland.</li>
  *   <li>An empty packet replants nothing. Right-click the pin with an empty hand to take the packet back; breaking it
  *   drops the packet.</li>
+ *   <li>Seed Vault ({@code farming.seed_vault}, Ian's re-aim of 2026-12-11, #3036): a packet pinned by a farmer who
+ *   holds the perk is vaulted. It replants from its line and pays no seed, so the pinned line never runs out.</li>
  * </ul>
  * Hired farmhands (Exile Command's fields) ask {@link #draw}.
  */
@@ -105,8 +107,12 @@ public final class PinnedPackets {
         if (level.isClientSide) return;
         level.setBlock(at, PIN.get().defaultBlockState(), Block.UPDATE_ALL);
         if (level.getBlockEntity(at) instanceof Pin pin) {
+            pin.vaulted = p instanceof net.minecraft.server.level.ServerPlayer farmer
+                    && com.cybersicilian.exile_core.event.NicheActs.real(farmer)
+                    && com.cybersicilian.exile_core.skills.ExileSkills.has(farmer, com.cybersicilian.exile_core.skills.FarmPerks.SEED_VAULT);
             pin.set(held.copy());
             held.shrink(held.getCount());
+            if (pin.vaulted && level instanceof ServerLevel server) com.cybersicilian.exile_core.cue.Cue.done(server, at);
         }
         level.playSound(null, at, SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.8F, 1.2F);
     }
@@ -183,6 +189,7 @@ public final class PinnedPackets {
         if (type.isEmpty()) return ItemStack.EMPTY;
         HolderLines.Mutable m = new HolderLines.Mutable(HolderItem.lines(pin.packet), type.get());
         ItemStack one = m.takeSelected(1);
+        if (pin.vaulted) return one;   // Seed Vault: the line is copied, never spent
         ItemStack packet = pin.packet.copy();
         if (m.isEmpty()) packet = ItemStack.EMPTY;
         else packet.set(com.cybersicilian.exile_core.holder.Holders.LINES.get(), m.toImmutable());
@@ -253,6 +260,8 @@ public final class PinnedPackets {
     /** The packet on the pin. Synced to clients so the renderer shows it. */
     public static final class Pin extends BlockEntity {
         ItemStack packet = ItemStack.EMPTY;
+        /** Pinned by a Seed Vault farmer: it replants without paying a seed. */
+        boolean vaulted;
 
         public Pin(BlockPos pos, BlockState state) {
             super(PIN_ENTITY.get(), pos, state);
@@ -260,6 +269,16 @@ public final class PinnedPackets {
 
         public ItemStack packet() {
             return packet;
+        }
+
+        public boolean vaulted() {
+            return vaulted;
+        }
+
+        /** Marks the pin as a Seed Vault farmer's (or not), as pinning does. */
+        public void vault(boolean on) {
+            vaulted = on;
+            setChanged();
         }
 
         boolean holds(Item seed) {
@@ -277,12 +296,14 @@ public final class PinnedPackets {
         protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
             super.saveAdditional(tag, registries);
             if (!packet.isEmpty()) tag.put("packet", packet.save(registries));
+            if (vaulted) tag.putBoolean("vaulted", true);
         }
 
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
             super.loadAdditional(tag, registries);
             packet = tag.contains("packet") ? ItemStack.parseOptional(registries, tag.getCompound("packet")) : ItemStack.EMPTY;
+            vaulted = tag.getBoolean("vaulted");
         }
 
         @Override

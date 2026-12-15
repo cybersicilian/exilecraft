@@ -2,9 +2,14 @@
   "entity": "minecraft:vex",
   "kind": "monster",
   "act": 2,
+  "acts": [
+    2,
+    9
+  ],
   "habitat": [
     "minecraft:mansion",
-    "#minecraft:village"
+    "#minecraft:village",
+    "exile_wilderness:hollowed_hall"
   ],
   "resistances": [
     "fire"

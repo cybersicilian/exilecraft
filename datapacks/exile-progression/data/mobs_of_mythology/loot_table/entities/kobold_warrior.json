@@ -1,25 +1,5 @@
 {
-  "pools": [
-    {
-      "entries": [
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 300,
-            "max": 500
-          },
-          "conditions": [
-            {
-              "chance": 0.3,
-              "condition": "random_chance"
-            }
-          ]
-        }
-      ],
-      "rolls": 1.0
-    }
-  ],
+  "pools": [],
   "random_sequence": "mobs_of_mythology:entities/kobold_warrior",
   "type": "minecraft:entity"
 }

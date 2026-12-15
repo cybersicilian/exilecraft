@@ -21,7 +21,7 @@ Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
 | `dice` | Every roll, a counter hash |
 | `simcore` | What every system shares ([docs/spacetime.md § The sim core](../../../docs/spacetime.md)): one clock model, the determinism harness (any cut of time, a trip through rows, a second run), the contract with the game, and the realm's towns from the economy's |
 | `econ`, `factory` | The economy's townsfolk and caravans, and factory lines nobody is near |
-| `story` | The story director ([#1756](https://github.com/cybersicilian/exilecraft/issues/1756)): a history's ledger in (`StoryWorld`), a plan of questlines out (`story::plan`, `plan_for` with a player's ties and memory). Its leads, arcs, tellings, checks, variety and order lines are ported, the pace (`story::pace`, the Java's `Pacing`), adapting open questlines (`story::adapt`) and a player's ties and renown after an ending (`story::ties`, the Java's `Bonds`, `Renown`, `Epithet`); events and letters (with the event finders that read ties: `Rivalries`, `Passings`, `Echoes`), delves and the facts' wording are not yet ([#2434](https://github.com/cybersicilian/exilecraft/issues/2434), [#2435](https://github.com/cybersicilian/exilecraft/issues/2435)) |
+| `story` | The story director ([#1756](https://github.com/cybersicilian/exilecraft/issues/1756)): a history's ledger in (`StoryWorld`), a plan of questlines out (`story::plan`, `plan_for` with a player's ties and memory). Its leads, arcs, tellings, checks, variety and order lines are ported, the pace (`story::pace`, the Java's `Pacing`), adapting open questlines (`story::adapt`) and a player's ties and renown after an ending (`story::ties`, the Java's `Bonds`, `Renown`, `Epithet`); events and letters (with the event finders that read ties: `Rivalries`, `Passings`, `Echoes`), delves, the facts' wording and a core faction's authored order line (the Java's `Orders.line` and `OrderBeats`, #2111; a step's `choice` is in the model, the checks and `adapt`, and is empty in every plan the director makes) are not yet ([#2434](https://github.com/cybersicilian/exilecraft/issues/2434), [#2435](https://github.com/cybersicilian/exilecraft/issues/2435)) |
 
 A new system goes in as a `simcore::harness::Stepper`, passes the harness in `simcore/tests.rs`, and gets a row in
 `simcore::contract::SYSTEMS`. Rows are JSON text, so serde_json's `float_roundtrip` stays on; maths goes through
@@ -67,6 +67,13 @@ writes them.
 
 The director's reasons for turning a telling down name refs as the Java's records print (`PersonRef[id=PersonId[v=5]]`),
 so `Ref`'s `Display` keeps that form.
+
+## The saga
+
+`story/saga.rs` is the Java's `Saga` (#1664): the world's one central conflict and its beats over the act bands.
+`Config::in_play()` keeps its tenor from the order lines (V5, #3456); `Config::default()` does not, since the golden
+plans were printed without it. `cargo test --test saga` checks it on every cut of the story goldens. The Java side
+(`StorySagaTest`) has the same checks; no fixture holds the two together yet.
 
 ## Not ported
 

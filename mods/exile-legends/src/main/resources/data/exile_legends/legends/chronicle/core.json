@@ -8,5 +8,8 @@
   "townsperson_arrived": "{who} came to live in {town}.",
   "townsperson_left": "{who} left {town}, {why}.",
   "townsperson_died": "{who} of {town} died, {how}.",
+  "town_fell": "{town} {how}. {dead} of its people died there and {fled} took to the roads.",
+  "town_emptied": "{town} {how}. Its people, {fled} of them, took to the roads.",
+  "town_fell_empty": "{town} {how}, with nobody left in it to see.",
   "book_found": "{who} found {book} near {where}."
 }

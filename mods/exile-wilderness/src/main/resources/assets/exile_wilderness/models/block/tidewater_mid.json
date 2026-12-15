@@ -1,0 +1,31 @@
+{
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "exile_wilderness:block/sea/tidewater",
+    "sheet": "exile_wilderness:block/sea/tidewater"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        1.45,
+        0
+      ],
+      "to": [
+        16,
+        1.5,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#sheet"
+        },
+        "down": {
+          "texture": "#sheet"
+        }
+      }
+    }
+  ]
+}

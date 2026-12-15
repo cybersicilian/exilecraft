@@ -188,12 +188,18 @@
       "name": "coins",
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 5000,
-            "max": 10000
-          }
+          "type": "minecraft:item",
+          "name": "exile_commons:topaz_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 50,
+                "max": 100
+              }
+            }
+          ]
         }
       ],
       "conditions": [

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#/#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/steel"
+    },
+    "/": {
+      "tag": "c:rods/steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_gear",
+    "count": 1
+  }
+}

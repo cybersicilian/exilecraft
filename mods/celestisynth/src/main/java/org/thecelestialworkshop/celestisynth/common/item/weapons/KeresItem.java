@@ -12,10 +12,8 @@ import org.thecelestialworkshop.celestisynth.common.item.base.SkilledSwordItem;
 import org.thecelestialworkshop.celestisynth.common.registry.*;
 import org.thecelestialworkshop.celestisynth.util.ParticleUtil;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -97,7 +95,8 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
                         player.getCooldowns().addCooldown(this, 20);
                         AnimationManager.playAnimation(pLevel, CSPlayerAnimations.CLEAR.get());
                         if (pLevel.isClientSide) {
-                            player.displayClientMessage(Component.translatable("item.celestisynth.keres.notice").withStyle(ChatFormatting.RED), true);
+                            // Too little blood left to give: a slow, low heartbeat, where the fed blade's is quick.
+                            player.playSound(CSSoundEvents.HEARTBEAT.get(), 0.8F, 0.5F);
                         }
                     }
                     pEntity.stopUsingItem();
@@ -127,9 +126,6 @@ public class KeresItem extends SkilledSwordItem implements CSGeoItem {
         pEntity.playSound(CSSoundEvents.HEARTBEAT.get(), 1f, (float) (1.0 + (pLevel.random.nextGaussian() * 0.2)));
         if (dur > 0) {
             this.pulseImageOnUI(pEntity, "keres_carnage_" + pLevel.random.nextInt(3), 0);
-        }
-        if (pEntity instanceof Player player) {
-            player.displayClientMessage(Component.translatable("item.celestisynth.keres.notice1").withStyle(ChatFormatting.RED), true);
         }
         for (int i = 0; i < 10; i++) {
             var xr = pLevel.random.nextFloat();

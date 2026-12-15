@@ -32,7 +32,10 @@ public final class TerrainHeight {
     @Nullable
     private final NoiseGeneratorSettings bare;
     private final Aquifer.FluidPicker fluids;
-    private final ColumnCache tops = new ColumnCache(TILES, (x, z) -> scan(x, z, false));
+    /** A new world's quicker reading of the top (WayworksGenerator#quickTerrain, #3452), or null for the full fill. */
+    @Nullable
+    private final com.cybersicilian.exile_wilderness.world.drainage.LandSurface quick;
+    private final ColumnCache tops = new ColumnCache(TILES, this::top);
     /** This thread's open noise cells, the latest first. */
     private final ThreadLocal<NoiseColumn[]> open = ThreadLocal.withInitial(() -> new NoiseColumn[OPEN]);
 
@@ -40,6 +43,8 @@ public final class TerrainHeight {
         this.generator = generator;
         this.random = random;
         this.heights = heights;
+        this.quick = com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator.quickTerrain(generator)
+                ? com.cybersicilian.exile_wilderness.world.drainage.LandSurface.of(generator, random, heights) : null;
         NoiseGeneratorSettings s = NoiseColumn.settings(generator);
         if (s != null) {
             this.bare = new NoiseGeneratorSettings(s.noiseSettings(), s.defaultBlock(), s.defaultFluid(), s.noiseRouter(),
@@ -74,6 +79,11 @@ public final class TerrainHeight {
             return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
         }
         return scan(x, z, true);
+    }
+
+    /** The y above the top solid block: by surface search on a world that asks for it, else by the full column. */
+    private int top(int x, int z) {
+        return quick != null ? quick.surface(x, z) + 1 : scan(x, z, false);
     }
 
     private int scan(int x, int z, boolean belowRoof) {

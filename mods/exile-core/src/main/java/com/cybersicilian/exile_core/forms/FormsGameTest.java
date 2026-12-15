@@ -30,7 +30,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class FormsGameTest {
     private FormsGameTest() {}
 
-    static final int NODES = 16, UNLOCKS = 4;
+    /** A free root and three branches of seven perks: every branch holds seven since the perk ladder (#2223, #2232). */
+    static final int NODES = 1 + 3 * 7, UNLOCKS = 4;
 
     private static void check(boolean ok, String why) { if (!ok) throw new GameTestAssertException(why); }
 

@@ -91,9 +91,13 @@ public final class MobBudgets extends SimpleJsonResourceReloadListener {
         if (fit.isEmpty()) return false;
         AttributeInstance hp = mob.getAttribute(Attributes.MAX_HEALTH);
         float share = mob.getMaxHealth() > 0 ? mob.getHealth() / mob.getMaxHealth() : 1;
+        // One already killed stays dead: the floor of 1 below is for a living mob whose share rounds to nothing. A mob
+        // killed in the tick it joined used to be normalised on the next and stood up again at 1 health, alive but
+        // already counted dead (Tinkers' aGelcutSlimeDoesNotSplit, 2026-12-14: "health 1.0, removed false").
+        boolean dying = mob.isDeadOrDying();
         hp.addOrReplacePermanentModifier(new AttributeModifier(HEALTH, fit.get().healthFactor() - 1,
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        mob.setHealth(Math.max(1, share * mob.getMaxHealth()));
+        if (!dying) mob.setHealth(Math.max(1, share * mob.getMaxHealth()));
         CompoundTag tag = new CompoundTag();
         tag.putFloat("d", (float) fit.get().damageFactor());
         tag.putFloat("g", (float) fit.get().growth());
@@ -126,7 +130,7 @@ public final class MobBudgets extends SimpleJsonResourceReloadListener {
     private static void drain() {
         for (int n = JOINED.size(); n > 0; n--) {
             Mob mob = JOINED.poll();
-            if (mob == null || mob.isRemoved() || budgeted(mob)) continue;
+            if (mob == null || mob.isRemoved() || mob.isDeadOrDying() || budgeted(mob)) continue;
             MobLevels.levelOf(mob).ifPresent(level -> normalise(mob, level));
         }
     }

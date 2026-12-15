@@ -53,6 +53,7 @@ final class FarMesh implements AutoCloseable {
     private final Section[] built;
     private final boolean[] dirty;
     private int dirtyCount;
+    private boolean shown;
 
     FarMesh(FarBox box, Vec3 farCenter, Vec3 view) {
         this.box = box;
@@ -84,8 +85,32 @@ final class FarMesh implements AutoCloseable {
         }
     }
 
+    /**
+     * The light of section ({@code sx}, {@code sy}, {@code sz}) changed: it and the six sections it touches, whose
+     * border faces and smooth lighting read its light.
+     */
+    void markSection(int sx, int sy, int sz) {
+        int[][] around = {{0, 0, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+        for (int[] d : around) {
+            int i = box.index(sx + d[0], sy + d[1], sz + d[2]);
+            if (i >= 0 && !dirty[i]) {
+                dirty[i] = true;
+                dirtyCount++;
+            }
+        }
+    }
+
     boolean ready() {
         return dirtyCount == 0;
+    }
+
+    /**
+     * Whether the whole box has been meshed at least once. From then on the window stays drawn while changed sections
+     * are rebuilt a few a frame (each keeps its old mesh until its new one is up), so a far torch or a relit section
+     * does not blink the window out.
+     */
+    boolean shown() {
+        return shown;
     }
 
     Iterable<Section> sections() {
@@ -102,6 +127,7 @@ final class FarMesh implements AutoCloseable {
             built[i] = build(i);
             dirty[i] = false;
             dirtyCount--;
+            if (dirtyCount == 0) shown = true;
             if (System.nanoTime() > end) return;
         }
     }

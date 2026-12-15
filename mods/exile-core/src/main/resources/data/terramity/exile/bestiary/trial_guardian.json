@@ -1,0 +1,11 @@
+{
+  "entity": "terramity:trial_guardian",
+  "kind": "boss",
+  "act": 5,
+  "level": 450,
+  "habitat": [
+    "terramity:trial_spire"
+  ],
+  "lore": "exile_bestiary.account.terramity.trial_guardian",
+  "behaviour": "exile_core.bestiary.terramity.trial_guardian.behaviour"
+}

@@ -84,6 +84,11 @@
     "exile_tinkers:trophy_echo_fall",
     "exile_tinkers:trophy_echo_chord",
     "exile_tinkers:trophy_echo_voice",
-    "exile_tinkers:trophy_archon"
+    "exile_tinkers:trophy_archon",
+    "exile_tinkers:trophy_gob",
+    "exile_tinkers:trophy_trial_guardian",
+    "exile_tinkers:trophy_warden_tendril_guard",
+    "exile_tinkers:trophy_wither_tithe_jaw",
+    "exile_tinkers:trophy_ender_dragon_seal_plumb"
   ]
 }

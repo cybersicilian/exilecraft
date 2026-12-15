@@ -76,7 +76,7 @@ final class HollowCasts {
             }
             if (--lanceIn <= 0) {
                 lanceIn = LANCE_P1;
-                for (Player p : HollowForces.farthest(players, star.centre(), 1)) start(new HollowForces.Lance(star, star.slit(), p));
+                for (Player p : star.hoard().hunted(level, players, star.centre(), 1)) start(new HollowForces.Lance(star, star.slit(), p));
             }
             return;
         }
@@ -94,7 +94,7 @@ final class HollowCasts {
         }
         if (--lanceIn <= 0) {
             lanceIn = LANCE_P2;
-            for (Player p : HollowForces.farthest(players, star.centre(), 2)) start(new HollowForces.Lance(star, star.slit(), p));
+            for (Player p : star.hoard().hunted(level, players, star.centre(), 2)) start(new HollowForces.Lance(star, star.slit(), p));
         }
     }
 

@@ -2,7 +2,7 @@
   "parent": "exile_core:kitchen/larder",
   "display": {
     "icon": {
-      "id": "exile_core:pickling_crock"
+      "id": "exile_core:crock"
     },
     "title": {
       "translate": "exile_core.adv.kitchen.pickling"

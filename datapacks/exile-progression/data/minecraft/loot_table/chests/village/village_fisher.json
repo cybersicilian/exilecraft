@@ -56,19 +56,19 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:barrel"
+          ]
         },
         {
           "type": "minecraft:item",
@@ -195,19 +195,19 @@
           "name": "minecraft:water_bucket"
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:barrel"
+          ]
         },
         {
           "type": "minecraft:item",
@@ -334,19 +334,19 @@
           "name": "minecraft:water_bucket"
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:barrel"
+          ]
         },
         {
           "type": "minecraft:item",
@@ -501,18 +501,17 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:barrel"
+          ]
         },
         {
           "type": "minecraft:item",
@@ -689,19 +688,19 @@
           "name": "minecraft:water_bucket"
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:barrel"
+          ]
         },
         {
           "type": "minecraft:item",

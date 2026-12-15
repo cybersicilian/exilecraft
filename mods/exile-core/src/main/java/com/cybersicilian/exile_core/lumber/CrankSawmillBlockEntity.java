@@ -41,7 +41,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * has room for all it gives, so nothing is lost. Turns in progress are saved.
  */
 @KeepsState.Exempt("Its logs and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
-public final class CrankSawmillBlockEntity extends BlockEntity implements Workable.Station, Tell {
+public final class CrankSawmillBlockEntity extends BlockEntity implements Workable.Station, Tell, com.cybersicilian.exile_core.part.Moves {
     /** Calories a log costs a player at the crank: less than at the sawhorse, the crank does the pulling. */
     static final double CALORIES = 2;
     static final double XP = 1.5;
@@ -51,6 +51,15 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
                 setChanged();
                 if (slot == 0) showLoad();
             });
+
+    /** The crank and the blade (#2339): each turn of the crank swings them once, for every client that sees the block. */
+    public static final int WORK = 0;
+    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
+
+    @Override public com.cybersicilian.exile_core.part.PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
 
     public CrankSawmillBlockEntity(BlockPos pos, BlockState state) {
         super(LumberRegistry.CRANK_SAWMILL_BE.get(), pos, state);
@@ -89,6 +98,7 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
             return false;
         }
         turns++;
+        parts.pulse(this, WORK);
         Beats.beat(who, WorkBeat.CRANK, "lumber");   // the body's beat (#2884)
         setChanged();
         ItemStack planks = Sawing.planks(sl, log, Lumber.CRANK_SAWMILL);

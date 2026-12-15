@@ -40,10 +40,26 @@
       "name": "Measure Twice",
       "nodes": [
         {
+          "id": "water_level",
+          "name": "Water Level",
+          "text": "set a bottle of water on a block to see whether a row runs flat",
+          "level": 5,
+          "needs": "a water bottle",
+          "how": "Use a water bottle on a block."
+        },
+        {
+          "id": "plumb_bob",
+          "name": "Plumb Bob",
+          "text": "hang a weight on a string to mark the block straight below",
+          "level": 10,
+          "needs": "string and a weight",
+          "how": "Use the plumb bob from a height."
+        },
+        {
           "id": "rule_of_thumb",
           "name": "Rule of Thumb",
           "text": "sneak and look at a block to read how many blocks away it is",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Crouch and look at a block to read how many blocks away it is."
         },

@@ -47,8 +47,12 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * while for everyone in the building, and never loads a chunk. It asks the rules what a room is, never the judge.
  */
 public final class Buildings {
-    /** How long a building's scan is kept while its chunks stay clean, how long an answer is, and how long a place in no building is, in ticks. */
-    private static final int HOUSE_TICKS = 12000, ANSWER_TICKS = 100, NOWHERE_TICKS = 100;
+    /**
+     * How long a building's scan is kept, how long an answer is, and how long a place in no building is, in ticks. A
+     * kept scan goes at once when a chunk of it changes ({@link ChunkStamps}, #3419); its lifetime bounds what the
+     * rooms' types take from no block (animals, the season).
+     */
+    private static final int HOUSE_TICKS = 1200, ANSWER_TICKS = 100, NOWHERE_TICKS = 100;
     /** Maximum cached buildings per dimension to bound memory in huge hubs. */
     private static final int MAX_CACHED_HOUSES = 256;
     /** How far a player moves before a place in no building is asked about again. */
@@ -175,10 +179,17 @@ public final class Buildings {
         }
         long key = interior.stream().mapToLong(c -> new BlockPos(c.x(), c.y(), c.z()).asLong()).min().orElse(0);
         House h = new House(key == 0 ? 1 : key, interior, List.copyOf(doors), BuildingRules.kind(types),
-                ChunkStamps.chunksOf(interior), stamp, now + HOUSE_TICKS);
+                ChunkStamps.chunksOf(walked(interior, doors)), stamp, now + HOUSE_TICKS);
         if (kept.size() >= MAX_CACHED_HOUSES) kept.remove(0);
         kept.add(h);
         return h;
+    }
+
+    /** What a building's walk looked at: its cells, and its doors, whose far sides it tried. */
+    private static List<Pos> walked(Set<Pos> interior, Set<Pos> doors) {
+        List<Pos> all = new ArrayList<>(interior);
+        all.addAll(doors);
+        return all;
     }
 
     static boolean open(BlockGrid grid, Pos p) { return grid.kind(p.x(), p.y(), p.z()) == BlockGrid.Kind.OPEN; }

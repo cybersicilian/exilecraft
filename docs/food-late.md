@@ -226,6 +226,10 @@ and every block of dirt is a rocket's load (vehicles are limited by slots and we
 2. **Grow lights:** bright lamps that burn nothing (glowstone, shroomlight, froglights, sea lanterns, lit redstone
    and electric lamps), one per 16 floor columns. Torches and fires don't count.
 3. **Act 8:** no new rule. The End joins the sunless list; the greenhouse's hydroponic trays stay at Act 9.
+4. **Carbon dioxide feeds a lit room (#3120, agent default).** A crop that grows in a closed, lamp-lit room where the
+   air holds carbon dioxide may grow a second step at once (green motes over the crop), and that step takes some
+   carbon dioxide out of the chunk's air. One lit kiln's smoke feeds a house fully (`grow_room.json`
+   `carbon_dioxide`). Soot in the same smoke still slows the crops unless the house is a clean greenhouse.
 
 ## To file after the cards
 

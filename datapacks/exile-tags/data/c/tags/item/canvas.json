@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:canvas",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:burlap",
+      "required": false
+    }
+  ]
+}

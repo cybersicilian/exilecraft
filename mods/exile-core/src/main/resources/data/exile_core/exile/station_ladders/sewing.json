@@ -1,0 +1,61 @@
+{
+  "_note": "The sewing table's ladder (docs/crafting-stations.md § Textile, #1809). A parts tray like the prep table and the Arcana bench: cloth, hide and thread lie a stack per place, a recipe is read as a bill of materials and stitched with strokes from the side. Every tier is the same block; what joins it by the textile room's tags (exile_core:workshop/textile/<kind>) is the machine. Tier 2 wants the loom table in the room, tier 3 a dye vat and a spinning wheel too, tier 4 a drying rack as well. No tier asks for a dedicated workroom of its own: the table shares the loom's room (it carries exile_core:workroom/textile and counts as that room's bench), and the loom's ladder is the one that reads the room.",
+  "domain": "textile",
+  "tiers": [
+    {
+      "station": "exile_core:sewing_table",
+      "act": 0,
+      "skill": "tailoring",
+      "level": 0,
+      "places": 4,
+      "grade": "plain",
+      "units_per_stroke": 2,
+      "parts": [],
+      "workroom": false
+    },
+    {
+      "station": "exile_core:sewing_table",
+      "act": 2,
+      "skill": "tailoring",
+      "level": 20,
+      "places": 6,
+      "grade": "fine",
+      "units_per_stroke": 3,
+      "parts": [
+        "loom"
+      ],
+      "workroom": false
+    },
+    {
+      "station": "exile_core:sewing_table",
+      "act": 4,
+      "skill": "tailoring",
+      "level": 45,
+      "places": 9,
+      "grade": "superior",
+      "units_per_stroke": 6,
+      "parts": [
+        "loom",
+        "vat",
+        "wheel"
+      ],
+      "workroom": false
+    },
+    {
+      "station": "exile_core:sewing_table",
+      "act": 6,
+      "skill": "tailoring",
+      "level": 70,
+      "places": 12,
+      "grade": "masterwork",
+      "units_per_stroke": 12,
+      "parts": [
+        "loom",
+        "vat",
+        "wheel",
+        "rack"
+      ],
+      "workroom": false
+    }
+  ]
+}

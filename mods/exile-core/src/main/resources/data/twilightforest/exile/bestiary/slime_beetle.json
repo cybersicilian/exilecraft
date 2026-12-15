@@ -2,6 +2,10 @@
   "entity": "twilightforest:slime_beetle",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "habitat": [
     "twilightforest:knight_stronghold",
     "twilightforest:labyrinth",

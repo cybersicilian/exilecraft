@@ -43,10 +43,26 @@
       "name": "Horsemanship",
       "nodes": [
         {
+          "id": "whistle_up",
+          "name": "Whistle Up",
+          "text": "whistle and your mount comes to you",
+          "level": 5,
+          "needs": "",
+          "how": "Use the whistle key with your mount in earshot."
+        },
+        {
+          "id": "ground_tie",
+          "name": "Ground Tie",
+          "text": "drop the reins and your mount stands where it is, with no post",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch as you dismount."
+        },
+        {
           "id": "read_the_horse",
           "name": "Read the Horse",
           "text": "see a horse's speed, jump and temper before taming it",
-          "level": 5,
+          "level": 15,
           "needs": "a horse",
           "how": "Look at a horse to see its speed, jump and temper before taming it."
         },
