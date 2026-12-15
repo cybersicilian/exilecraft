@@ -65,6 +65,18 @@
    "status": "ruled"
   },
   {
+   "id": "metal-members-part-sprites",
+   "wave": 0,
+   "issues": [
+    3511
+   ],
+   "title": "Part sprites for the six mod metals' Tinkers materials (nickel, energite, sky_steel, prometheum, titanium, iridium): run mods/exile-tinkers/tools/gen_material_parts.py against the Neo Tinkers jar; palettes and TOOL_ONLY rows are in. Until then the parts show as Tinkers' grey metal sprite tinted by the render info colour",
+   "pipeline": "procedural",
+   "draws": 0,
+   "owner": "Ian's build",
+   "status": "waits on a machine with the Neo Tinkers jar"
+  },
+  {
    "id": "standins-06",
    "wave": 1,
    "issues": [
@@ -291,6 +303,18 @@
    "draws": 1,
    "owner": "art lane",
    "status": "queued: draw with the next item sheet that has a free cell"
+  },
+  {
+   "id": "metal-members-modifier-icons",
+   "wave": 1,
+   "issues": [
+    3511
+   ],
+   "title": "Six modifier icons for the mod metals' traits (exile_tinkers:gui/modifiers/disarming, dynamo, holdover, entangled, ablative, containment): a weapon leaving a hand toward a magnet, a turning armature with a spark, a blade with a held glint, two linked rings apart, a scorched plate, a closed vessel round a star. Tinkers shows the names meanwhile (modifier_icons.py --check lists them)",
+   "pipeline": "item-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "queued: draw on the next item sheet with six free cells, or in modifier_icons_art.py"
   },
   {
    "id": "block-era-sheets",

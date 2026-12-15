@@ -17061,8 +17061,9 @@ Calls made on the way (agent defaults):
    Undertow already pull), bending arrows into a struck foe (the Arc Wand's Magnetise) and finding ore (the resource
    scanner, vein sense and the prospecting chip). Iridium: also stopping a slime's split (the Gelcutter's Gelcut).
 
-Not compiled, not booted. `MetalVerbsTest` (6 tests) passes under plain `javac`; the six trait classes are unbuilt
-and have no GameTest yet. Art owed: part sprites for the six (they show as tinted grey metal until
+Not compiled, not booted. `MetalVerbsTest` (6 tests) passes under plain `javac`; the six trait classes are unbuilt.
+`MetalTraitsGameTest` has one test a trait (written 2026-12-15, not run): nickel and titanium build the real material;
+the four whose mods a dev run may lack put the trait on an iron pick and check the material only when the mod is there. Art owed: part sprites for the six (they show as tinted grey metal until
 `gen_material_parts.py` runs against Tinkers' jar) and six modifier icons.
 
 ## Coin wording is beads in the ledger, the matrix and the boss plans (#3487 lines 3 and 4; 2026-12-15)

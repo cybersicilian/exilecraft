@@ -66,8 +66,8 @@ rarity. Everything that crosses is data.
   next blow; **prometheum** (Act 9) `entangled`, drops arrive in a container the tool was linked to; **titanium**
   (Act 9, plating and maille only) `ablative`, the plate takes fire and blast for the wearer; **iridium** (Act 9, from
   CelesTech's iridium alloy) `containment`, a struck foe cannot teleport or burst. Head, handle and binding for the
-  five tool metals; all forged on the steel anvil. `MetalVerbsTest` checks the arithmetic; not compiled, no GameTest
-  yet. Part sprites and modifier icons are owed (tinted grey metal until `tools/gen_material_parts.py` runs).
+  five tool metals; all forged on the steel anvil. `MetalVerbsTest` checks the arithmetic and `MetalTraitsGameTest` has one test a trait; not compiled,
+  not run. Part sprites and modifier icons are owed (tinted grey metal until `tools/gen_material_parts.py` runs).
 - **Depth drops** (#347) are worktable modifiers, each loaded only with its mod: heavyweight `wrecking` (melee: a full
   hit shoves harder and a wall hit hurts), corrodent teeth `burrowing` (launchers: arrows bore five blocks, dropping
   nothing), shadow silk `shrouded` (armour: a quarter of mobs' range in the dark), abyssal amethyst `abyssal_sight`
