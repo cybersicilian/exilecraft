@@ -1,0 +1,61 @@
+{
+  "entity": "exile_frontier:thorn_piper",
+  "kind": "monster",
+  "act": 3,
+  "acts": [
+    3,
+    4
+  ],
+  "role": "skirmisher",
+  "level": 240,
+  "habitat": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle"
+  ],
+  "drops": "exile_frontier:entities/thorn_piper",
+  "weaknesses": [
+    "blunt",
+    "fire"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.thorn_piper.lore",
+  "behaviour": "exile_frontier.bestiary.thorn_piper.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

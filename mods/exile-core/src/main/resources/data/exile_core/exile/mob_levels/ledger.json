@@ -1654,6 +1654,118 @@
       ]
     },
     {
+      "entity": "exile_frontier:rimeling",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:whiteout",
+      "levels": [
+        200,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:icebreaker",
+      "levels": [
+        200,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:rime_mother",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:strangler",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:thorn_piper",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:coppermite",
+      "levels": [
+        200,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:cast_husk",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:pourer",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:mouldmaker",
+      "levels": [
+        280,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:clinker",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:drop_hammer",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:emberling",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:soot_chanter",
+      "levels": [
+        360,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:scoria_back",
+      "levels": [
+        360,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:fire_eater",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
       "entity": "goety:apostle",
       "levels": [
         550,

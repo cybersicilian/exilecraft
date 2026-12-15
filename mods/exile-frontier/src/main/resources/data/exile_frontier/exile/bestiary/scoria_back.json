@@ -1,0 +1,62 @@
+{
+  "entity": "exile_frontier:scoria_back",
+  "kind": "monster",
+  "act": 5,
+  "acts": [
+    5,
+    7
+  ],
+  "role": "bruiser",
+  "level": 455,
+  "habitat": [
+    "minecraft:nether_wastes",
+    "minecraft:basalt_deltas",
+    "minecraft:crimson_forest",
+    "minecraft:soul_sand_valley"
+  ],
+  "drops": "exile_frontier:entities/scoria_back",
+  "weaknesses": [
+    "ice",
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.scoria_back.lore",
+  "behaviour": "exile_frontier.bestiary.scoria_back.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

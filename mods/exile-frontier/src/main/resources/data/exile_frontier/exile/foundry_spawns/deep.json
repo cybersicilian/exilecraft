@@ -4,7 +4,11 @@
     {"entity": "goety:haunted_armor", "weight": 24},
     {"entity": "irons_spellbooks:necromancer", "weight": 16},
     {"entity": "irons_spellbooks:pyromancer", "weight": 16},
-    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"},
+    {"entity": "exile_frontier:cast_husk", "weight": 30},
+    {"entity": "exile_frontier:pourer", "weight": 14},
+    {"entity": "exile_frontier:clinker", "weight": 14},
+    {"entity": "exile_frontier:mouldmaker", "weight": 6}
   ],
   "dwellers": [
     {"entity": "minecraft:bat", "weight": 2},

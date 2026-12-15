@@ -518,6 +518,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:cast_husk",
+      "required": false
+    },
+    {
       "id": "exile_frontier:coilgnaw",
       "required": false
     },
@@ -534,7 +538,15 @@
       "required": false
     },
     {
+      "id": "exile_frontier:drop_hammer",
+      "required": false
+    },
+    {
       "id": "exile_frontier:duskwing",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:fire_eater",
       "required": false
     },
     {
@@ -574,6 +586,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:icebreaker",
+      "required": false
+    },
+    {
       "id": "exile_frontier:kiln_stalker",
       "required": false
     },
@@ -594,6 +610,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:mouldmaker",
+      "required": false
+    },
+    {
       "id": "exile_frontier:mudback",
       "required": false
     },
@@ -603,6 +623,10 @@
     },
     {
       "id": "exile_frontier:pitfiller",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:pourer",
       "required": false
     },
     {
@@ -618,6 +642,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:rime_mother",
+      "required": false
+    },
+    {
       "id": "exile_frontier:ringhorn",
       "required": false
     },
@@ -630,11 +658,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:scoria_back",
+      "required": false
+    },
+    {
       "id": "exile_frontier:shardskipper",
       "required": false
     },
     {
       "id": "exile_frontier:slag_raider",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:soot_chanter",
       "required": false
     },
     {
@@ -662,6 +698,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:strangler",
+      "required": false
+    },
+    {
       "id": "exile_frontier:strix",
       "required": false
     },
@@ -675,6 +715,10 @@
     },
     {
       "id": "exile_frontier:surveyor",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:thorn_piper",
       "required": false
     },
     {
@@ -695,6 +739,10 @@
     },
     {
       "id": "exile_frontier:watchlamp",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:whiteout",
       "required": false
     },
     {

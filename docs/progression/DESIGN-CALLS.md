@@ -17357,3 +17357,13 @@ Written and unbuilt ([#3522](https://github.com/cybersicilian/exilecraft/issues/
 - **Stone and gravel fall only under natural stone** and only where mob griefing is on, as with the Knocker.
 - **Act 0's mob floor is 24, not 40 (Ian, 2026-12-15: "I do like lowering the cap down to 24 as well").** A ruling. `census-targets.json` `hostile_presence_floor_by_act` holds it and the census reads it; Act 0 meets it with 25. This settles the Act 0 half of #3468; Act 10 (22 of 40) is still open there.
 
+## Mob rosters, waves 3 and 4: sixteen Act 3 to 5 mobs (2026-12-15; Ian: "let's start fanning out and modelling and implementing"; the forms are agent drafts he may overrule)
+
+Written by four parallel workers and unbuilt ([#3523](https://github.com/cybersicilian/exilecraft/issues/3523)).
+
+- **Three rare spawns were designed to fill the plan's owed slots:** the Rime Mother (Act 3; her breath freezes like powder snow, leather or light answers it), the Drop Hammer (Act 4; stamps where you stood and is then stuck), the Fire Eater (Act 5; eats fire blocks to heal). Each is banded two acts up.
+- **Castings spawn from the Foundry's own rosters** (`exile/foundry_spawns/deep.json`, `forge.json`), not from a biome.
+- **Verbs simplified to vanilla rules where the pack had no system:** the Rimeling glazes water only (frosted ice that melts); the Icebreaker breaks only thin ice over water; the Cast Husk's plate reads edged weapons from `exile_frontier:glances_off_plate` (swords, axes, `#exile_core:weapons/blades`); the Thorn Piper's dart is a hitscan with a long tell, and the third makes you drop your held stack, never destroys it; the Coppermite pops one exposed live wire as an item and dies of it.
+- **Nothing places lava or lasting fire but the Emberling**, and it lights only a block that can burn, with mob griefing on. Hot puddles and heat cones are timed zones, not blocks.
+- **A new family brings its own files**: a registry, a parts file, its entities, and one spec module in `tools/textures/fauna_specs/` that the model generator reads. That is what let four workers write at once without touching a shared table.
+

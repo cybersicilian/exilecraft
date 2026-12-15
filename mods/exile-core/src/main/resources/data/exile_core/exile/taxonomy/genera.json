@@ -1415,6 +1415,12 @@
     "Fulguriformes",
     "Cupriovidae"
   ],
+  "Cuprophaga": [
+    "Animalia",
+    "Insecta",
+    "Psocodea",
+    "Cuprophagidae"
+  ],
   "Cuprophagus": [
     "Sidera",
     "Astrozoa",
@@ -2033,6 +2039,12 @@
     "Fulguriformes",
     "Fulgurotyrannidae"
   ],
+  "Fumichelys": [
+    "Animalia",
+    "Amphibia",
+    "Urodela",
+    "Fumichelyidae"
+  ],
   "Fumixylon": [
     "Plantae",
     "Magnoliopsida",
@@ -2062,6 +2074,12 @@
     "Sylvestria",
     "Goblinoformes",
     "Furunculidae"
+  ],
+  "Fusilis": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Fusilidae"
   ],
   "Fusor": [
     "Automata",
@@ -2176,6 +2194,12 @@
     "Cryozoa",
     "Glaciformes",
     "Glaciidae"
+  ],
+  "Glacifragus": [
+    "Animae",
+    "Umbrae",
+    "Glaciales",
+    "Glacifragidae"
   ],
   "Glacina": [
     "Fae",
@@ -2723,6 +2747,12 @@
     "Saxiformes",
     "Lapillidae"
   ],
+  "Laqueovitis": [
+    "Plantae",
+    "Magnoliopsida",
+    "Vitales",
+    "Laqueovitaceae"
+  ],
   "Larix": [
     "Plantae",
     "Pinopsida",
@@ -3082,6 +3112,12 @@
     "Reptilia",
     "Testudines",
     "Emydidae"
+  ],
+  "Malleator": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Malleatoridae"
   ],
   "Malleolus": [
     "Animalia",
@@ -3466,6 +3502,12 @@
     "Agminata",
     "Mordaciformes",
     "Mordacidae"
+  ],
+  "Nivilatens": [
+    "Animae",
+    "Umbrae",
+    "Glaciales",
+    "Nivilatentidae"
   ],
   "Noctipenna": [
     "Necrota",
@@ -4223,6 +4265,12 @@
     "Prototaxitales",
     "Prototaxitaceae"
   ],
+  "Pruinula": [
+    "Animae",
+    "Umbrae",
+    "Glaciales",
+    "Pruinulidae"
+  ],
   "Prunus": [
     "Plantae",
     "Magnoliopsida",
@@ -4330,6 +4378,12 @@
     "Aves",
     "Pyrornithiformes",
     "Pyrornithidae"
+  ],
+  "Pyrosaura": [
+    "Animalia",
+    "Amphibia",
+    "Urodela",
+    "Pyrosauridae"
   ],
   "Pyrosoma": [
     "Animalia",
@@ -4612,6 +4666,12 @@
     "Astrozoa",
     "Scoriiformes",
     "Scoriasaltoridae"
+  ],
+  "Scoriola": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Scoriolidae"
   ],
   "Scotoplanes": [
     "Animalia",

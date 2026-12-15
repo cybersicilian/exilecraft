@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-40 problems, 145 roads: 48 built, 81 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
+56 problems, 200 roads: 48 built, 136 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -28,10 +28,26 @@ not the answers: anything that meets a problem's test solves it.
 | 2 | the-cairn | build, knowledge, stealth (3/1) | 0 of 3 |  |
 | 2 | the-dead-rise | fight, gear (2/1) | 0 of 2 |  |
 | 2 | thin-air | alchemy, build, gear, tech (4/1) | 0 of 4 |  |
+| 3 | broken-ice | build, fight, knowledge, move (4/1) | 0 of 4 |  |
+| 3 | canopy-noose | build, fight, knowledge (3/1) | 0 of 3 |  |
+| 3 | freezing-breath | build, fight, gear, move (4/1) | 0 of 4 |  |
+| 3 | glazed-water | build, fight, move (3/1) | 0 of 3 |  |
+| 3 | gnawed-wire | build, fight, husbandry, tech (4/1) | 0 of 4 |  |
+| 3 | thorn-darts | alchemy, build, gear, move (4/1) | 0 of 4 |  |
+| 3 | unseen-in-snow | build, fight, gear, knowledge (4/1) | 0 of 4 |  |
+| 4 | clinging-scale | alchemy, build, fight (3/2) | 0 of 3 |  |
+| 4 | falling-hammer | build, gear, move (3/2) | 0 of 3 |  |
 | 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
+| 4 | molten-floor | alchemy, build, fight, move (4/2) | 0 of 4 |  |
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
+| 4 | plated-husk | fight, gear, people (3/2) | 0 of 3 |  |
+| 4 | recast-husks | build, fight, gear (3/2) | 0 of 3 |  |
 | 5 | act5-bosses | build, fight, magic, summon, tech (5/2) | 5 of 5 |  |
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
+| 5 | fed-by-fire | build, fight, knowledge (3/2) | 0 of 3 |  |
+| 5 | heat-cone | alchemy, fight, gear, move (4/2) | 0 of 4 |  |
+| 5 | kindled-ground | alchemy, build, fight (3/2) | 0 of 3 |  |
+| 5 | stoked-pack | fight, gear, move (3/2) | 0 of 3 |  |
 | 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 7 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
 | 6 | otherside-floor | build, husbandry, knowledge (3/2) | 1 of 3 |  |
@@ -173,9 +189,9 @@ _docs/plans/mob-rosters.md, Act 1 threat verb Cling._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| move | wash them off | Wade a stream: they cannot latch onto someone standing in water, and a dip clears the slowing. | `minecraft:terrain` | ◐ wired #3520 |
-| fight | burn them | Carry a torch to them: a burning burr is gone at once. | `tconstruct:tools` | ◐ wired #3520 |
-| knowledge | keep to the path | Go round by the path: they keep to the long grass. | `minecraft:terrain` | ◐ wired #3520 |
+| move | wash them off | Wade a stream: they cannot latch onto someone standing in water, and a dip clears the slowing. | `minecraft:terrain` | ◐ wired #3522 |
+| fight | burn them | Carry a torch to them: a burning burr is gone at once. | `tconstruct:tools` | ◐ wired #3522 |
+| knowledge | keep to the path | Go round by the path: they keep to the long grass. | `minecraft:terrain` | ◐ wired #3522 |
 
 ## Act 1: mire-crossing
 
@@ -187,9 +203,9 @@ _docs/plans/mob-rosters.md, Act 1 threat verbs Shoal and Tongue. The Sump Matron
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| build | bridge it | Lay a plank walk: Tadshoals bite only what stands in the water. | `minecraft:terrain` | ◐ wired #3520 |
-| move | float over | Take a boat or a raft across. | `minecraft:terrain` | ◐ wired #3520 |
-| gear | block the tongue | Hold a shield up when the Gulpjaw gapes: the shield takes the pull. Or cut the tongue. | `tconstruct:tools` | ◐ wired #3520 |
+| build | bridge it | Lay a plank walk: Tadshoals bite only what stands in the water. | `minecraft:terrain` | ◐ wired #3522 |
+| move | float over | Take a boat or a raft across. | `minecraft:terrain` | ◐ wired #3522 |
+| gear | block the tongue | Hold a shield up when the Gulpjaw gapes: the shield takes the pull. Or cut the tongue. | `tconstruct:tools` | ◐ wired #3522 |
 
 ## Act 1: quiet-horse
 
@@ -201,9 +217,9 @@ _docs/plans/mob-rosters.md, the Tolling Ring's rare spawn (a soft 'not yet')._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| knowledge | do not touch it | Leave it be: it goes for no one who does not touch it. | `minecraft:terrain` | ◐ wired #3520 |
-| fight | cut the mane | Carried off, cut the mane from its back: it lets go at once. | `tconstruct:tools` | ◐ wired #3520 |
-| alchemy | breathe water | Drink a water-breathing draught and sit the ride out. | `exile_core:alchemy` | ◐ wired #3520 |
+| knowledge | do not touch it | Leave it be: it goes for no one who does not touch it. | `minecraft:terrain` | ◐ wired #3522 |
+| fight | cut the mane | Carried off, cut the mane from its back: it lets go at once. | `tconstruct:tools` | ◐ wired #3522 |
+| alchemy | breathe water | Drink a water-breathing draught and sit the ride out. | `exile_core:alchemy` | ◐ wired #3522 |
 
 ## Act 1: sealed-cave
 
@@ -215,10 +231,10 @@ _docs/plans/mob-rosters.md, Act 1 threat verb Seal._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| gear | dig out | Carry a shovel: the fall is plain gravel and digs in seconds. | `tconstruct:tools` | ◐ wired #3520 |
-| build | roof the way in | Roof the passage as you go: it cannot bring down a ceiling you placed. | `minecraft:terrain` | ◐ wired #3520 |
-| knowledge | know another exit | Keep a second way out, or mark one before you go deep. | `minecraft:terrain` | ◐ wired #3520 |
-| fight | break its hands | Break its hands and it can bring nothing down. | `tconstruct:tools` | ◐ wired #3520 |
+| gear | dig out | Carry a shovel: the fall is plain gravel and digs in seconds. | `tconstruct:tools` | ◐ wired #3522 |
+| build | roof the way in | Roof the passage as you go: it cannot bring down a ceiling you placed. | `minecraft:terrain` | ◐ wired #3522 |
+| knowledge | know another exit | Keep a second way out, or mark one before you go deep. | `minecraft:terrain` | ◐ wired #3522 |
+| fight | break its hands | Break its hands and it can bring nothing down. | `tconstruct:tools` | ◐ wired #3522 |
 
 ## Act 2: marked-at-night
 
@@ -230,9 +246,9 @@ _docs/plans/mob-rosters.md, Act 2 threat verb Call._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| fight | shoot it down | Shoot it first, or hit it while it screeches: a blow stops the call. | `tconstruct:tools` | ◐ wired #3520 |
-| build | break its sight | Get a roof or a tree between you: without a line of sight it cannot finish. | `minecraft:terrain` | ◐ wired #3520 |
-| alchemy | go unheard | Drink the Hushed brew: nothing answers the call. | `exile_core:alchemy` | ◐ wired #3520 |
+| fight | shoot it down | Shoot it first, or hit it while it screeches: a blow stops the call. | `tconstruct:tools` | ◐ wired #3522 |
+| build | break its sight | Get a roof or a tree between you: without a line of sight it cannot finish. | `minecraft:terrain` | ◐ wired #3522 |
+| alchemy | go unheard | Drink the Hushed brew: nothing answers the call. | `exile_core:alchemy` | ◐ wired #3522 |
 
 ## Act 2: shard-ground
 
@@ -244,9 +260,9 @@ _docs/plans/mob-rosters.md, Act 2 threat verb Resonate._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| knowledge | pick the ground | Lead it onto bare ground first: with no shard in reach the ring is only a noise. | `minecraft:terrain` | ◐ wired #3520 |
-| fight | break an antler | Break an antler and it cannot hum. | `tconstruct:tools` | ◐ wired #3520 |
-| build | clear the shards | Clear the shards round where you mean to stand. | `minecraft:terrain` | ◐ wired #3520 |
+| knowledge | pick the ground | Lead it onto bare ground first: with no shard in reach the ring is only a noise. | `minecraft:terrain` | ◐ wired #3522 |
+| fight | break an antler | Break an antler and it cannot hum. | `tconstruct:tools` | ◐ wired #3522 |
+| build | clear the shards | Clear the shards round where you mean to stand. | `minecraft:terrain` | ◐ wired #3522 |
 
 ## Act 2: sleeping-roof
 
@@ -258,9 +274,9 @@ _docs/plans/mob-rosters.md, Act 2 threat verb Flush._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| stealth | sneak past | Shutter the lamp and sneak under in the dark. | `minecraft:terrain` | ◐ wired #3520 |
-| fight | flush them on your terms | Wake them from the cave mouth, where they come at you one way. | `tconstruct:tools` | ◐ wired #3520 |
-| build | wall it off | Wall the roost off and dig round it. | `minecraft:terrain` | ◐ wired #3520 |
+| stealth | sneak past | Shutter the lamp and sneak under in the dark. | `minecraft:terrain` | ◐ wired #3522 |
+| fight | flush them on your terms | Wake them from the cave mouth, where they come at you one way. | `tconstruct:tools` | ◐ wired #3522 |
+| build | wall it off | Wall the roost off and dig round it. | `minecraft:terrain` | ◐ wired #3522 |
 
 ## Act 2: the-cairn
 
@@ -272,9 +288,9 @@ _docs/plans/mob-rosters.md, the Shards' rare spawn (a soft 'not yet')._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| knowledge | put it back | Put it back: a block set down by the cairn sends the Warden home to sleep. | `minecraft:terrain` | ◐ wired #3520 |
-| build | hold a doorway | Fight it at a doorway one block wide, where it cannot circle. | `minecraft:terrain` | ◐ wired #3520 |
-| stealth | leave it be | Leave the cairn alone and dig elsewhere. | `minecraft:terrain` | ◐ wired #3520 |
+| knowledge | put it back | Put it back: a block set down by the cairn sends the Warden home to sleep. | `minecraft:terrain` | ◐ wired #3522 |
+| build | hold a doorway | Fight it at a doorway one block wide, where it cannot circle. | `minecraft:terrain` | ◐ wired #3522 |
+| stealth | leave it be | Leave the cairn alone and dig elsewhere. | `minecraft:terrain` | ◐ wired #3522 |
 
 ## Act 2: the-dead-rise
 
@@ -282,12 +298,12 @@ Put down a Barrow Thrall for good: the blow that should kill it only fells it, a
 
 **Test:** a killing blow that is not fire, on a Thrall that has not yet risen
 
-_docs/plans/mob-rosters.md, Act 2 threat verb Rise again. Silver as a third answer waits on a material check Tinkers tools can pass (#3520)._
+_docs/plans/mob-rosters.md, Act 2 threat verb Rise again. Silver as a third answer waits on a material check Tinkers tools can pass (#3522)._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| fight | finish the fallen | Strike it again while it lies: any blow on the fallen body finishes it. | `tconstruct:tools` | ◐ wired #3520 |
-| gear | burn it | Burn it: a Thrall on fire, or felled by fire, stays down. | `tconstruct:modifiers` | ◐ wired #3520 |
+| fight | finish the fallen | Strike it again while it lies: any blow on the fallen body finishes it. | `tconstruct:tools` | ◐ wired #3522 |
+| gear | burn it | Burn it: a Thrall on fire, or felled by fire, stays down. | `tconstruct:modifiers` | ◐ wired #3522 |
 
 ## Act 2: thin-air
 
@@ -304,6 +320,137 @@ _Pressure sickness, the Deep's turned upward (#1608): a soft gate that slows and
 | alchemy | drink before the climb | The clearbreath draught counts as worn air above the clouds. | `exile_core:alchemy` | ◐ wired #1672 |
 | build | build a refuge | A built, enclosed room keeps it off: a hut on the climb is a rest stop, and its bed cures the sickness. | `exile_core:home` | ◐ wired #1672 |
 
+## Act 3: broken-ice
+
+Cross or fight on sea ice when an Icebreaker's charge breaks it to open water under you.
+
+**Test:** a player on thin ice over water with an Icebreaker 4 to 14 blocks off; ice within two blocks of where they stood breaks to water
+
+_docs/plans/mob-rosters.md, Act 3 threat verb Shatter._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| move | fight on firm footing | Stand on stone, snow, packed ice or blue ice: it charges only someone on thin ice. | `minecraft:terrain` | ◐ wired #3523 |
+| fight | break its horns | Break its horns and it cannot charge. | `tconstruct:tools` | ◐ wired #3523 |
+| build | floor the ice | Lay a floor of planks or packed ice over the floe before the fight. | `minecraft:building` | ◐ wired #3523 |
+| knowledge | sidestep the charge | It runs at where you stood when it pawed: step aside and keep moving. | `minecraft:terrain` | ◐ wired #3523 |
+
+## Act 3: canopy-noose
+
+Walk a jungle path where a Strangler hangs among the vines and hoists whoever passes beneath it.
+
+**Test:** a Strangler posed under leaves five blocks up; the player walks within a block and a quarter of the line under it
+
+_docs/plans/mob-rosters.md, Act 3 threat verb Hoist._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | cut the vine | Cut the vine while it holds you: it is in reach, and once it breaks it drops you and can lift no one. | `tconstruct:tools` | ◐ wired #3523 |
+| knowledge | spot the sway | Look up. A real vine hangs still; this one sways with no wind. Walk round it or shoot it down. | `minecraft:terrain` | ◐ wired #3523 |
+| build | fell its bough | Break the leaves or the block it hangs from and it falls, harmless until it finds another bough. | `minecraft:terrain` | ◐ wired #3523 |
+
+## Act 3: freezing-breath
+
+Stand in sight of a Rime Mother whose breath freezes you as powder snow does.
+
+**Test:** a player in line of sight within ten blocks of a Rime Mother for the four seconds she blows; frozen through in about two and a half
+
+_Act 3 rare spawn (Rimekin), threat verb Chill; banded 360-450 as a not-yet._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| gear | wear leather | Wear one piece of leather armour: vanilla's rule, a body in leather does not freeze. | `minecraft:building` | ◐ wired #3523 |
+| build | stand by a fire | Fight by a torch, campfire or lantern: her breath does nothing to someone in firelight. | `minecraft:building` | ◐ wired #3523 |
+| move | break her line of sight | Put a wall or a pillar between you while she blows. | `minecraft:terrain` | ◐ wired #3523 |
+| fight | break her crown | Break her crown of icicles and she has no breath to chill with. | `tconstruct:tools` | ◐ wired #3523 |
+
+## Act 3: glazed-water
+
+Keep your footing and your boat when Rimelings set the water under you to slick ice that melts away again.
+
+**Test:** a player on or beside open water with four Rimelings in sight; frosted ice forms two blocks round them and melts within seconds
+
+_docs/plans/mob-rosters.md, Act 3 threat verb Glaze. Built over water only; the plan's spiked boots and salt are not built._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | light the water | Set a torch or a fire by the water: the glaze melts in its light and they cannot glaze lit water. | `minecraft:building` | ◐ wired #3523 |
+| move | stand on dry ground | Fight from the shore or a floe of packed ice: they freeze water, never ground. | `minecraft:terrain` | ◐ wired #3523 |
+| fight | sweep the swarm | They are a swarm of small things: a sweeping blade clears the four before the second glaze. | `tconstruct:tools` | ◐ wired #3523 |
+
+## Act 3: gnawed-wire
+
+Keep a powered line running where Coppermites come in the dark to chew live wire loose.
+
+**Test:** powered redstone dust on open ground in block light under 8, a Coppermite within eight blocks, mob griefing on
+
+_docs/plans/mob-rosters.md, Act 3 threat verb Gnaw. The plan's answers (insulated or bronze-cased wire, a Spark post) wait on those blocks; the wire tiles exile_core:wire_bundle and signal_bundle are in the tag exile_frontier:coppermite_gnaws._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | bury the run | Run the wire behind or inside blocks: a mite needs an open side to stand at. | `minecraft:building` | ◐ wired #3523 |
+| tech | light the run | Light the line. They will not chew wire in block light of 8 or more. | `minecraft:building` | ◐ wired #3523 |
+| husbandry | keep a cat | Keep a cat by the works: mites will not come within eight blocks of one. | `minecraft:terrain` | ◐ wired #3523 |
+| fight | squash them | Step on them. One blow each, and each mite that does bite dies of it and leaves the wire lying to lay again. | `tconstruct:tools` | ◐ wired #3523 |
+
+## Act 3: thorn-darts
+
+Keep hold of your tool while a Thorn Piper spits thorns from range: each slows more, and the third makes you drop what you hold.
+
+**Test:** a Thorn Piper with a clear line to the player between five and fourteen blocks; the player holds an item in the main hand
+
+_docs/plans/mob-rosters.md, Act 3 threat verb Dart. The dropped stack lies at the player's feet and can be picked up after two seconds._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| gear | block the thorn | Raise a shield when it puffs up: the thorn is a plain blow and the shield takes it. | `tconstruct:tools` | ◐ wired #3523 |
+| build | take cover | Step behind a block or a trunk for the second and a half it puffs: the thorn flies straight and stops at cover. | `minecraft:building` | ◐ wired #3523 |
+| move | close in | Run at it. Within five blocks it cannot spit and only backs away. | `minecraft:terrain` | ◐ wired #3523 |
+| alchemy | clear the slowing | Drink milk: the count is the Slowness itself, and it starts again from nothing. | `minecraft:terrain` | ◐ wired #3523 |
+
+## Act 3: unseen-in-snow
+
+Fight a Whiteout you cannot see while snow is falling on it.
+
+**Test:** a Whiteout in snowfall under open sky: invisible, a breath puff every 30 ticks
+
+_docs/plans/mob-rosters.md, Act 3 threat verb Veil._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | roof the fight | Fight under a roof: with no snow falling on it, it is plain to see. | `minecraft:building` | ◐ wired #3523 |
+| gear | light it up | Set torches or a campfire where you stand: block light of 8 shows it. | `minecraft:building` | ◐ wired #3523 |
+| knowledge | read the breath | Watch for its breath and strike at the puff; or wait for the sky to clear. | `minecraft:terrain` | ◐ wired #3523 |
+| fight | burn the veil off | Set it alight: a burning Whiteout cannot hide. | `tconstruct:modifiers` | ◐ wired #3523 |
+
+## Act 4: clinging-scale
+
+Keep moving, and keep the Husks dented, while Clinkers cling to you and re-plate them.
+
+**Test:** four Clinker hits on a dry player: Slowness IV; a Clinker touching a dented Husk: the plate is back
+
+_docs/plans/mob-rosters.md, Act 4 threat verb Scale._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | wash them off | Stand in water or pour a bucket at your feet: they cannot cling to someone wet, the slowing washes off, and water hurts them. | `minecraft:terrain` | ◐ wired #3523 |
+| fight | sweep the swarm | Sweep them: they have almost no health and come in a bunch. | `tconstruct:tools` | ◐ wired #3523 |
+| alchemy | splash them | A splash bottle of water hurts every Clinker it wets and washes the slowing off whoever stands there. | `exile_core:alchemy` | ◐ wired #3523 |
+
+## Act 4: falling-hammer
+
+Survive a Drop Hammer that comes down on wherever you were standing.
+
+**Test:** a Drop Hammer three to twelve blocks from the player with four clear blocks over both: 30 ticks later it lands on the marked spot
+
+_docs/plans/mob-rosters.md, Act 4 rare spawn, threat verb Stamp._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | roof yourself | Fight it under a low roof, or set blocks over your head: without four clear blocks above it and you it cannot stamp. | `minecraft:building` | ◐ wired #3523 |
+| move | step off and strike | Step off the mark when the ram goes up, then hit it while it sits stuck in the floor. | `minecraft:terrain` | ◐ wired #3523 |
+| gear | break the ram | Break the ram and it cannot stamp at all. | `tconstruct:tools` | ◐ wired #3523 |
+
 ## Act 4: keeper-quench
 
 Break the Foundry Keeper (quench it at white heat).
@@ -317,6 +464,21 @@ Break the Foundry Keeper (quench it at white heat).
 | magic | cast cold on it | An Ars water glyph or freeze, or an Iron's ice spell, at white heat. | `ars_nouveau:glyphs`, `irons_spellbooks:spells` | ● built |
 | build | lay cold in its path | Ice, snow or powder snow carried down and laid where it walks. | `minecraft:building` | ● built |
 
+## Act 4: molten-floor
+
+Hold a Foundry hall while a Pourer keeps tipping burning puddles onto the floor you stand on.
+
+**Test:** a puddle three blocks square under the player for 100 ticks, hot-floor damage and fire every half second
+
+_docs/plans/mob-rosters.md, Act 4 threat verb Pour. A cooled puddle leaves one raw ore (item tag exile_frontier:poured_ore)._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | quench it | Carry a water bucket: water in or beside the puddle sets it at once, and a Pourer will not pour onto a wet floor. | `minecraft:terrain` | ◐ wired #3523 |
+| alchemy | splash it | Throw a splash bottle of water to set every puddle near where it breaks, or drink Fire Resistance and stand in it. | `exile_core:alchemy` | ◐ wired #3523 |
+| fight | break the ladle | Break the ladle arm and it can pour nothing. | `tconstruct:tools` | ◐ wired #3523 |
+| move | step off | It marks where you stood when the ladle went up: step off the mark. | `minecraft:terrain` | ◐ wired #3523 |
+
 ## Act 4: nether-heat
 
 Survive the Nether: its heat and the lava sea between you and anything worth having.
@@ -329,6 +491,34 @@ Survive the Nether: its heat and the lava sea between you and anything worth hav
 | move | fly over it | Fly over it: a hot-air balloon craft or the hover pack. | `aeronautics:balloons`, `create_jetpack:jetpack` | ● built |
 | build | bridge and wall it | Bridge and wall it: obsidian and blast-proof facades. | `exile_core:facades`, `minecraft:nether` | ● built |
 | gear | wear protection | Fire protection on Tinkers armour. | `tconstruct:modifiers` | ● built |
+
+## Act 4: plated-husk
+
+Kill a Cast Husk whose plate turns a sword or an axe.
+
+**Test:** a Cast Husk with its plate on, struck with a held item in exile_frontier:glances_off_plate: the blow does a fifth of its damage
+
+_docs/plans/mob-rosters.md, Act 4 threat verb Plate._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| gear | dent the plate | Carry a mace, a hammer or a war pick: a blunt or pointed blow lands whole, and three knock the plate off. | `tconstruct:tools` | ◐ wired #3523 |
+| fight | shoot through | Shoot it: an arrow or a bolt is not an edge and goes through. | `tconstruct:tools` | ◐ wired #3523 |
+| people | open it for the blades | One of the party dents the plate off and the swords finish it; kill the Clinkers before they plate it again. | `tconstruct:tools` | ◐ wired #3523 |
+
+## Act 4: recast-husks
+
+Clear a hall of Cast Husks while a Mouldmaker stands each fallen one up again.
+
+**Test:** a Cast Husk killed within 24 blocks of a Mouldmaker with its mould whole: a new Husk stands there 80 ticks after it arrives
+
+_docs/plans/mob-rosters.md, Act 4 threat verb Recast. A recast Husk drops nothing._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | kill it first | Kill the Mouldmaker first; it is slow and leaves the fight to walk to the fallen. | `tconstruct:tools` | ◐ wired #3523 |
+| gear | break the mould | Break the mould it carries and it can stand nothing up. | `tconstruct:tools` | ◐ wired #3523 |
+| build | wall it off | Wall it off from where the Husk fell: after a minute the place is past recasting. | `minecraft:building` | ◐ wired #3523 |
 
 ## Act 5: act5-bosses
 
@@ -356,6 +546,63 @@ Keep your footing on the sky islands, where falling off is the hazard.
 | gear | cling to a wall | Zanite tools cling to a wall mid-fall. | `tconstruct:tools`, `aether:materials` | ● built |
 | husbandry | raise and ride a gliding mount | Raise and ride a moa, which glides down from any height. | `aether:husbandry` | ● built |
 | build | bridge the gap | Bridge the islands in skyroot and holystone. | `aether:blocks` | ● built |
+
+## Act 5: fed-by-fire
+
+Wear down a Fire Eater that heals by eating the fires around it.
+
+**Test:** a hurt Fire Eater with fire blocks within ten blocks: each one it reaches is eaten and heals 15% of its health
+
+_Cinder court rare spawn (Act 5, banded 550-650), threat verb Feed._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | starve it | Put the fires out first, or cover them, and fight it on ground that holds none. | `minecraft:building` | ◐ wired #3523 |
+| fight | break its jaw | Break its jaw and it cannot eat. | `tconstruct:tools` | ◐ wired #3523 |
+| knowledge | clear the Emberlings first | Kill the Emberlings well away from it, or douse them: each fire they leave is a meal. | `minecraft:terrain` | ◐ wired #3523 |
+
+## Act 5: heat-cone
+
+Get past a Scoria Back whose vented heat lingers across the passage.
+
+**Test:** a six-block cone of heat behind the Scoria Back that burns whoever stands in it for four seconds
+
+_docs/plans/mob-rosters.md, Act 5 threat verb Vent._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| alchemy | cool the vents | A splash bottle of water on the shell breaks the vents at once and stuns it. | `exile_core:alchemy` | ◐ wired #3523 |
+| move | flank it | Keep to its flank while it turns: it turns slowly and the cone is narrow. | `minecraft:terrain` | ◐ wired #3523 |
+| fight | break the vents | Break the vents with blows; it never vents again. | `tconstruct:tools` | ◐ wired #3523 |
+| gear | throw snow | Snowballs cool the vents as water does. | `minecraft:terrain` | ◐ wired #3523 |
+
+## Act 5: kindled-ground
+
+Kill a pack of Emberlings without setting the ground you stand on alight.
+
+**Test:** five Emberlings on netherrack by the player; each that dies lit leaves a fire block where it fell
+
+_docs/plans/mob-rosters.md, Act 5 threat verb Kindle._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | choose the floor | Fight them over stone, basalt or a floor you laid: fire starts only on ground that burns or on netherrack, magma and soul sand. | `minecraft:building` | ◐ wired #3523 |
+| alchemy | douse them | Throw a splash bottle of water, or snowballs: a doused Emberling is dark, harmless and dies cold. | `exile_core:alchemy` | ◐ wired #3523 |
+| fight | knock into water | Knock them into water with a blunt blow before the kill. | `tconstruct:tools` | ◐ wired #3523 |
+
+## Act 5: stoked-pack
+
+Fight a Nether pack while a Soot Chanter you cannot see keeps it fast and strong.
+
+**Test:** three monsters within ten blocks of a chanting Soot Chanter behind a wall; they hold Speed and Strength while the chant lasts
+
+_docs/plans/mob-rosters.md, Act 5 threat verb Stoke._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | interrupt | Reach it and strike it: any blow chokes the chant for five seconds, and it has little health. | `tconstruct:tools` | ◐ wired #3523 |
+| gear | choke it from range | A thrown snowball or an arrow is a blow too: choke it from range. | `minecraft:terrain` | ◐ wired #3523 |
+| move | draw them off | Pull the pack more than ten blocks from it; the stoking fades two seconds after. | `minecraft:terrain` | ◐ wired #3523 |
 
 ## Act 5: the-deep
 

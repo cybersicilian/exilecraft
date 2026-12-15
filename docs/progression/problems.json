@@ -388,10 +388,10 @@
       "problem": "Get back out of a cave after a Pitfiller has brought gravel down across the way you came in.",
       "test": "gravel two deep in three columns behind the player, under natural stone, with the Pitfiller between them and the rest of the cave",
       "roads": [
-        {"lens": "gear", "how": "Carry a shovel: the fall is plain gravel and digs in seconds.", "verb": "dig out", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
-        {"lens": "build", "how": "Roof the passage as you go: it cannot bring down a ceiling you placed.", "verb": "roof the way in", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "knowledge", "how": "Keep a second way out, or mark one before you go deep.", "verb": "know another exit", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "fight", "how": "Break its hands and it can bring nothing down.", "verb": "break its hands", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"}
+        {"lens": "gear", "how": "Carry a shovel: the fall is plain gravel and digs in seconds.", "verb": "dig out", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"},
+        {"lens": "build", "how": "Roof the passage as you go: it cannot bring down a ceiling you placed.", "verb": "roof the way in", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "knowledge", "how": "Keep a second way out, or mark one before you go deep.", "verb": "know another exit", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "fight", "how": "Break its hands and it can bring nothing down.", "verb": "break its hands", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, Act 1 threat verb Seal."
     },
@@ -401,9 +401,9 @@
       "problem": "Cross swamp water that holds a shoal of Tadshoals, with a Gulpjaw on the far bank whose tongue pulls you in.",
       "test": "the player's feet in water within a Tadshoal's sight; a line of sight between three and eight blocks to a Gulpjaw",
       "roads": [
-        {"lens": "build", "how": "Lay a plank walk: Tadshoals bite only what stands in the water.", "verb": "bridge it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "move", "how": "Take a boat or a raft across.", "verb": "float over", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "gear", "how": "Hold a shield up when the Gulpjaw gapes: the shield takes the pull. Or cut the tongue.", "verb": "block the tongue", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"}
+        {"lens": "build", "how": "Lay a plank walk: Tadshoals bite only what stands in the water.", "verb": "bridge it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "move", "how": "Take a boat or a raft across.", "verb": "float over", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "gear", "how": "Hold a shield up when the Gulpjaw gapes: the shield takes the pull. Or cut the tongue.", "verb": "block the tongue", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, Act 1 threat verbs Shoal and Tongue. The Sump Matron (Act 2) adds Swallow to the same water: strike the belly, or drive an animal ahead."
     },
@@ -413,9 +413,9 @@
       "problem": "Pass the grey horse at the bank: touched, the Reedmare carries its rider into deep water and stands on the bottom, and it is banded two acts above the Ring.",
       "test": "a hand laid on the Reedmare; then fifteen seconds under water unless its mane is broken",
       "roads": [
-        {"lens": "knowledge", "how": "Leave it be: it goes for no one who does not touch it.", "verb": "do not touch it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "fight", "how": "Carried off, cut the mane from its back: it lets go at once.", "verb": "cut the mane", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
-        {"lens": "alchemy", "how": "Drink a water-breathing draught and sit the ride out.", "verb": "breathe water", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3520"}
+        {"lens": "knowledge", "how": "Leave it be: it goes for no one who does not touch it.", "verb": "do not touch it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "fight", "how": "Carried off, cut the mane from its back: it lets go at once.", "verb": "cut the mane", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"},
+        {"lens": "alchemy", "how": "Drink a water-breathing draught and sit the ride out.", "verb": "breathe water", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, the Tolling Ring's rare spawn (a soft 'not yet')."
     },
@@ -425,9 +425,9 @@
       "problem": "Cross a meadow of Hookburrs: each one that latches on slows you a step more, up to four.",
       "test": "Slowness that climbs a level with each latch, for six seconds from the last",
       "roads": [
-        {"lens": "move", "how": "Wade a stream: they cannot latch onto someone standing in water, and a dip clears the slowing.", "verb": "wash them off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "fight", "how": "Carry a torch to them: a burning burr is gone at once.", "verb": "burn them", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
-        {"lens": "knowledge", "how": "Go round by the path: they keep to the long grass.", "verb": "keep to the path", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+        {"lens": "move", "how": "Wade a stream: they cannot latch onto someone standing in water, and a dip clears the slowing.", "verb": "wash them off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "fight", "how": "Carry a torch to them: a burning burr is gone at once.", "verb": "burn them", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"},
+        {"lens": "knowledge", "how": "Go round by the path: they keep to the long grass.", "verb": "keep to the path", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, Act 1 threat verb Cling."
     },
@@ -437,9 +437,9 @@
       "problem": "Travel at night under a Strix: its screech makes you glow and turns every monster in earshot on you.",
       "test": "a second and a half of unbroken line of sight from a Strix seven blocks overhead",
       "roads": [
-        {"lens": "fight", "how": "Shoot it first, or hit it while it screeches: a blow stops the call.", "verb": "shoot it down", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
-        {"lens": "build", "how": "Get a roof or a tree between you: without a line of sight it cannot finish.", "verb": "break its sight", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "alchemy", "how": "Drink the Hushed brew: nothing answers the call.", "verb": "go unheard", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3520"}
+        {"lens": "fight", "how": "Shoot it first, or hit it while it screeches: a blow stops the call.", "verb": "shoot it down", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"},
+        {"lens": "build", "how": "Get a roof or a tree between you: without a line of sight it cannot finish.", "verb": "break its sight", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "alchemy", "how": "Drink the Hushed brew: nothing answers the call.", "verb": "go unheard", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Call."
     },
@@ -449,9 +449,9 @@
       "problem": "Pass under a cave roof where a colony of Flitterfangs hangs asleep: light or noise drops all of it at once.",
       "test": "block light of 8 or more at a roosting bat, or a player within six blocks who is not sneaking",
       "roads": [
-        {"lens": "stealth", "how": "Shutter the lamp and sneak under in the dark.", "verb": "sneak past", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "fight", "how": "Wake them from the cave mouth, where they come at you one way.", "verb": "flush them on your terms", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
-        {"lens": "build", "how": "Wall the roost off and dig round it.", "verb": "wall it off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+        {"lens": "stealth", "how": "Shutter the lamp and sneak under in the dark.", "verb": "sneak past", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "fight", "how": "Wake them from the cave mouth, where they come at you one way.", "verb": "flush them on your terms", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"},
+        {"lens": "build", "how": "Wall the roost off and dig round it.", "verb": "wall it off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Flush."
     },
@@ -461,10 +461,10 @@
       "problem": "Put down a Barrow Thrall for good: the blow that should kill it only fells it, and it gets up once.",
       "test": "a killing blow that is not fire, on a Thrall that has not yet risen",
       "roads": [
-        {"lens": "fight", "how": "Strike it again while it lies: any blow on the fallen body finishes it.", "verb": "finish the fallen", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
-        {"lens": "gear", "how": "Burn it: a Thrall on fire, or felled by fire, stays down.", "verb": "burn it", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#3520"}
+        {"lens": "fight", "how": "Strike it again while it lies: any blow on the fallen body finishes it.", "verb": "finish the fallen", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"},
+        {"lens": "gear", "how": "Burn it: a Thrall on fire, or felled by fire, stays down.", "verb": "burn it", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#3522"}
       ],
-      "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Rise again. Silver as a third answer waits on a material check Tinkers tools can pass (#3520)."
+      "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Rise again. Silver as a third answer waits on a material check Tinkers tools can pass (#3522)."
     },
     {
       "id": "the-cairn",
@@ -472,9 +472,9 @@
       "problem": "Take stone or anything else from beside a sleeping Cairn Warden, which wakes at the first block broken and hunts whoever broke it, however far; it is banded two acts above the Shards.",
       "test": "a block broken within six blocks of the Warden's cairn",
       "roads": [
-        {"lens": "knowledge", "how": "Put it back: a block set down by the cairn sends the Warden home to sleep.", "verb": "put it back", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "build", "how": "Fight it at a doorway one block wide, where it cannot circle.", "verb": "hold a doorway", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "stealth", "how": "Leave the cairn alone and dig elsewhere.", "verb": "leave it be", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+        {"lens": "knowledge", "how": "Put it back: a block set down by the cairn sends the Warden home to sleep.", "verb": "put it back", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "build", "how": "Fight it at a doorway one block wide, where it cannot circle.", "verb": "hold a doorway", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "stealth", "how": "Leave the cairn alone and dig elsewhere.", "verb": "leave it be", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, the Shards' rare spawn (a soft 'not yet')."
     },
@@ -484,11 +484,210 @@
       "problem": "Fight a Dronehorn on Dissonance shard ground: its hum bursts every shard within six blocks of it at whatever stands near them.",
       "test": "three seconds of hum from a Dronehorn with whole antlers, with shard blocks in reach",
       "roads": [
-        {"lens": "knowledge", "how": "Lead it onto bare ground first: with no shard in reach the ring is only a noise.", "verb": "pick the ground", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
-        {"lens": "fight", "how": "Break an antler and it cannot hum.", "verb": "break an antler", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
-        {"lens": "build", "how": "Clear the shards round where you mean to stand.", "verb": "clear the shards", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+        {"lens": "knowledge", "how": "Lead it onto bare ground first: with no shard in reach the ring is only a noise.", "verb": "pick the ground", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"},
+        {"lens": "fight", "how": "Break an antler and it cannot hum.", "verb": "break an antler", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3522"},
+        {"lens": "build", "how": "Clear the shards round where you mean to stand.", "verb": "clear the shards", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3522"}
       ],
       "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Resonate."
+    },
+    {
+      "id": "glazed-water",
+      "act": 3,
+      "problem": "Keep your footing and your boat when Rimelings set the water under you to slick ice that melts away again.",
+      "test": "a player on or beside open water with four Rimelings in sight; frosted ice forms two blocks round them and melts within seconds",
+      "roads": [
+        {"lens": "build", "how": "Set a torch or a fire by the water: the glaze melts in its light and they cannot glaze lit water.", "verb": "light the water", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "move", "how": "Fight from the shore or a floe of packed ice: they freeze water, never ground.", "verb": "stand on dry ground", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "They are a swarm of small things: a sweeping blade clears the four before the second glaze.", "verb": "sweep the swarm", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 3 threat verb Glaze. Built over water only; the plan's spiked boots and salt are not built."
+    },
+    {
+      "id": "unseen-in-snow",
+      "act": 3,
+      "problem": "Fight a Whiteout you cannot see while snow is falling on it.",
+      "test": "a Whiteout in snowfall under open sky: invisible, a breath puff every 30 ticks",
+      "roads": [
+        {"lens": "build", "how": "Fight under a roof: with no snow falling on it, it is plain to see.", "verb": "roof the fight", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "gear", "how": "Set torches or a campfire where you stand: block light of 8 shows it.", "verb": "light it up", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "knowledge", "how": "Watch for its breath and strike at the puff; or wait for the sky to clear.", "verb": "read the breath", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Set it alight: a burning Whiteout cannot hide.", "verb": "burn the veil off", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 3 threat verb Veil."
+    },
+    {
+      "id": "broken-ice",
+      "act": 3,
+      "problem": "Cross or fight on sea ice when an Icebreaker's charge breaks it to open water under you.",
+      "test": "a player on thin ice over water with an Icebreaker 4 to 14 blocks off; ice within two blocks of where they stood breaks to water",
+      "roads": [
+        {"lens": "move", "how": "Stand on stone, snow, packed ice or blue ice: it charges only someone on thin ice.", "verb": "fight on firm footing", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Break its horns and it cannot charge.", "verb": "break its horns", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "build", "how": "Lay a floor of planks or packed ice over the floe before the fight.", "verb": "floor the ice", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "knowledge", "how": "It runs at where you stood when it pawed: step aside and keep moving.", "verb": "sidestep the charge", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 3 threat verb Shatter."
+    },
+    {
+      "id": "freezing-breath",
+      "act": 3,
+      "problem": "Stand in sight of a Rime Mother whose breath freezes you as powder snow does.",
+      "test": "a player in line of sight within ten blocks of a Rime Mother for the four seconds she blows; frozen through in about two and a half",
+      "roads": [
+        {"lens": "gear", "how": "Wear one piece of leather armour: vanilla's rule, a body in leather does not freeze.", "verb": "wear leather", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "build", "how": "Fight by a torch, campfire or lantern: her breath does nothing to someone in firelight.", "verb": "stand by a fire", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "move", "how": "Put a wall or a pillar between you while she blows.", "verb": "break her line of sight", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Break her crown of icicles and she has no breath to chill with.", "verb": "break her crown", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "Act 3 rare spawn (Rimekin), threat verb Chill; banded 360-450 as a not-yet."
+    },
+    {
+      "id": "canopy-noose",
+      "act": 3,
+      "problem": "Walk a jungle path where a Strangler hangs among the vines and hoists whoever passes beneath it.",
+      "test": "a Strangler posed under leaves five blocks up; the player walks within a block and a quarter of the line under it",
+      "roads": [
+        {"lens": "fight", "how": "Cut the vine while it holds you: it is in reach, and once it breaks it drops you and can lift no one.", "verb": "cut the vine", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "knowledge", "how": "Look up. A real vine hangs still; this one sways with no wind. Walk round it or shoot it down.", "verb": "spot the sway", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "build", "how": "Break the leaves or the block it hangs from and it falls, harmless until it finds another bough.", "verb": "fell its bough", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 3 threat verb Hoist."
+    },
+    {
+      "id": "thorn-darts",
+      "act": 3,
+      "problem": "Keep hold of your tool while a Thorn Piper spits thorns from range: each slows more, and the third makes you drop what you hold.",
+      "test": "a Thorn Piper with a clear line to the player between five and fourteen blocks; the player holds an item in the main hand",
+      "roads": [
+        {"lens": "gear", "how": "Raise a shield when it puffs up: the thorn is a plain blow and the shield takes it.", "verb": "block the thorn", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "build", "how": "Step behind a block or a trunk for the second and a half it puffs: the thorn flies straight and stops at cover.", "verb": "take cover", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "move", "how": "Run at it. Within five blocks it cannot spit and only backs away.", "verb": "close in", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "alchemy", "how": "Drink milk: the count is the Slowness itself, and it starts again from nothing.", "verb": "clear the slowing", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 3 threat verb Dart. The dropped stack lies at the player's feet and can be picked up after two seconds."
+    },
+    {
+      "id": "gnawed-wire",
+      "act": 3,
+      "problem": "Keep a powered line running where Coppermites come in the dark to chew live wire loose.",
+      "test": "powered redstone dust on open ground in block light under 8, a Coppermite within eight blocks, mob griefing on",
+      "roads": [
+        {"lens": "build", "how": "Run the wire behind or inside blocks: a mite needs an open side to stand at.", "verb": "bury the run", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "tech", "how": "Light the line. They will not chew wire in block light of 8 or more.", "verb": "light the run", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "husbandry", "how": "Keep a cat by the works: mites will not come within eight blocks of one.", "verb": "keep a cat", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Step on them. One blow each, and each mite that does bite dies of it and leaves the wire lying to lay again.", "verb": "squash them", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 3 threat verb Gnaw. The plan's answers (insulated or bronze-cased wire, a Spark post) wait on those blocks; the wire tiles exile_core:wire_bundle and signal_bundle are in the tag exile_frontier:coppermite_gnaws."
+    },
+    {
+      "id": "plated-husk",
+      "act": 4,
+      "problem": "Kill a Cast Husk whose plate turns a sword or an axe.",
+      "test": "a Cast Husk with its plate on, struck with a held item in exile_frontier:glances_off_plate: the blow does a fifth of its damage",
+      "roads": [
+        {"lens": "gear", "how": "Carry a mace, a hammer or a war pick: a blunt or pointed blow lands whole, and three knock the plate off.", "verb": "dent the plate", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Shoot it: an arrow or a bolt is not an edge and goes through.", "verb": "shoot through", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "people", "how": "One of the party dents the plate off and the swords finish it; kill the Clinkers before they plate it again.", "verb": "open it for the blades", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 4 threat verb Plate."
+    },
+    {
+      "id": "molten-floor",
+      "act": 4,
+      "problem": "Hold a Foundry hall while a Pourer keeps tipping burning puddles onto the floor you stand on.",
+      "test": "a puddle three blocks square under the player for 100 ticks, hot-floor damage and fire every half second",
+      "roads": [
+        {"lens": "build", "how": "Carry a water bucket: water in or beside the puddle sets it at once, and a Pourer will not pour onto a wet floor.", "verb": "quench it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "alchemy", "how": "Throw a splash bottle of water to set every puddle near where it breaks, or drink Fire Resistance and stand in it.", "verb": "splash it", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Break the ladle arm and it can pour nothing.", "verb": "break the ladle", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "move", "how": "It marks where you stood when the ladle went up: step off the mark.", "verb": "step off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 4 threat verb Pour. A cooled puddle leaves one raw ore (item tag exile_frontier:poured_ore)."
+    },
+    {
+      "id": "recast-husks",
+      "act": 4,
+      "problem": "Clear a hall of Cast Husks while a Mouldmaker stands each fallen one up again.",
+      "test": "a Cast Husk killed within 24 blocks of a Mouldmaker with its mould whole: a new Husk stands there 80 ticks after it arrives",
+      "roads": [
+        {"lens": "fight", "how": "Kill the Mouldmaker first; it is slow and leaves the fight to walk to the fallen.", "verb": "kill it first", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "gear", "how": "Break the mould it carries and it can stand nothing up.", "verb": "break the mould", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "build", "how": "Wall it off from where the Husk fell: after a minute the place is past recasting.", "verb": "wall it off", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 4 threat verb Recast. A recast Husk drops nothing."
+    },
+    {
+      "id": "clinging-scale",
+      "act": 4,
+      "problem": "Keep moving, and keep the Husks dented, while Clinkers cling to you and re-plate them.",
+      "test": "four Clinker hits on a dry player: Slowness IV; a Clinker touching a dented Husk: the plate is back",
+      "roads": [
+        {"lens": "build", "how": "Stand in water or pour a bucket at your feet: they cannot cling to someone wet, the slowing washes off, and water hurts them.", "verb": "wash them off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Sweep them: they have almost no health and come in a bunch.", "verb": "sweep the swarm", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "alchemy", "how": "A splash bottle of water hurts every Clinker it wets and washes the slowing off whoever stands there.", "verb": "splash them", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 4 threat verb Scale."
+    },
+    {
+      "id": "falling-hammer",
+      "act": 4,
+      "problem": "Survive a Drop Hammer that comes down on wherever you were standing.",
+      "test": "a Drop Hammer three to twelve blocks from the player with four clear blocks over both: 30 ticks later it lands on the marked spot",
+      "roads": [
+        {"lens": "build", "how": "Fight it under a low roof, or set blocks over your head: without four clear blocks above it and you it cannot stamp.", "verb": "roof yourself", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "move", "how": "Step off the mark when the ram goes up, then hit it while it sits stuck in the floor.", "verb": "step off and strike", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "gear", "how": "Break the ram and it cannot stamp at all.", "verb": "break the ram", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 4 rare spawn, threat verb Stamp."
+    },
+    {
+      "id": "kindled-ground",
+      "act": 5,
+      "problem": "Kill a pack of Emberlings without setting the ground you stand on alight.",
+      "test": "five Emberlings on netherrack by the player; each that dies lit leaves a fire block where it fell",
+      "roads": [
+        {"lens": "build", "how": "Fight them over stone, basalt or a floor you laid: fire starts only on ground that burns or on netherrack, magma and soul sand.", "verb": "choose the floor", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "alchemy", "how": "Throw a splash bottle of water, or snowballs: a doused Emberling is dark, harmless and dies cold.", "verb": "douse them", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Knock them into water with a blunt blow before the kill.", "verb": "knock into water", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 5 threat verb Kindle."
+    },
+    {
+      "id": "stoked-pack",
+      "act": 5,
+      "problem": "Fight a Nether pack while a Soot Chanter you cannot see keeps it fast and strong.",
+      "test": "three monsters within ten blocks of a chanting Soot Chanter behind a wall; they hold Speed and Strength while the chant lasts",
+      "roads": [
+        {"lens": "fight", "how": "Reach it and strike it: any blow chokes the chant for five seconds, and it has little health.", "verb": "interrupt", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "gear", "how": "A thrown snowball or an arrow is a blow too: choke it from range.", "verb": "choke it from range", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "move", "how": "Pull the pack more than ten blocks from it; the stoking fades two seconds after.", "verb": "draw them off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 5 threat verb Stoke."
+    },
+    {
+      "id": "heat-cone",
+      "act": 5,
+      "problem": "Get past a Scoria Back whose vented heat lingers across the passage.",
+      "test": "a six-block cone of heat behind the Scoria Back that burns whoever stands in it for four seconds",
+      "roads": [
+        {"lens": "alchemy", "how": "A splash bottle of water on the shell breaks the vents at once and stuns it.", "verb": "cool the vents", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3523"},
+        {"lens": "move", "how": "Keep to its flank while it turns: it turns slowly and the cone is narrow.", "verb": "flank it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Break the vents with blows; it never vents again.", "verb": "break the vents", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "gear", "how": "Snowballs cool the vents as water does.", "verb": "throw snow", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 5 threat verb Vent."
+    },
+    {
+      "id": "fed-by-fire",
+      "act": 5,
+      "problem": "Wear down a Fire Eater that heals by eating the fires around it.",
+      "test": "a hurt Fire Eater with fire blocks within ten blocks: each one it reaches is eaten and heals 15% of its health",
+      "roads": [
+        {"lens": "build", "how": "Put the fires out first, or cover them, and fight it on ground that holds none.", "verb": "starve it", "by": ["minecraft:building"], "status": "wired", "issue": "#3523"},
+        {"lens": "fight", "how": "Break its jaw and it cannot eat.", "verb": "break its jaw", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3523"},
+        {"lens": "knowledge", "how": "Kill the Emberlings well away from it, or douse them: each fire they leave is a meal.", "verb": "clear the Emberlings first", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3523"}
+      ],
+      "notes": "Cinder court rare spawn (Act 5, banded 550-650), threat verb Feed."
     }
   ]
 }

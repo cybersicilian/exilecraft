@@ -297,6 +297,26 @@ SKINS = {
 }
 
 
+def _specs() -> None:
+    """Waves 3 and 4 (Acts 3 to 5): one module a family in fauna_specs/, each defining MODELS, CLIPS and SKINS in the
+    formats above (and the data tables tools/progression reads nothing of; they are kept there for the record)."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fauna_specs")
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not name.endswith(".py"):
+            continue
+        scope = {"box": box, "key": key, "loop": loop, "once": once, "swing": swing}
+        with open(os.path.join(folder, name), encoding="utf-8") as fh:
+            exec(compile(fh.read(), name, "exec"), scope)  # noqa: S102 - our own tables
+        for table, into in (("MODELS", MODELS), ("CLIPS", CLIPS), ("SKINS", SKINS)):
+            for k, v in scope.get(table, {}).items():
+                if k in into:
+                    raise SystemExit(f"{name}: {table} {k} is already defined")
+                into[k] = v
+
+
+_specs()
+
+
 def main() -> int:
     # wild_fauna's packing, painting and writing, over these tables.
     wf.MODELS, wf.CLIPS, wf.SKINS = MODELS, CLIPS, SKINS

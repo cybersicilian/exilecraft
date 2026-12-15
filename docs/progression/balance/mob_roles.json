@@ -577,9 +577,17 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:cast_husk": {
+   "role": "common",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:cindermoth": {
    "role": "swarm",
    "why": "docs/plans/mob-rosters.md wave 1"
+  },
+  "exile_frontier:clinker": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
   },
   "exile_frontier:coilgnaw": {
    "role": "bruiser",
@@ -589,6 +597,10 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:coppermite": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:doorward": {
    "role": "bruiser",
    "why": "bestiary page"
@@ -597,6 +609,10 @@
    "role": "bruiser",
    "why": "docs/plans/mob-rosters.md wave 2"
   },
+  "exile_frontier:drop_hammer": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:duskwing": {
    "role": "skirmisher",
    "why": "docs/plans/mob-rosters.md wave 1"
@@ -604,6 +620,14 @@
   "exile_frontier:dustskipper": {
    "role": "swarm",
    "why": "bestiary page"
+  },
+  "exile_frontier:emberling": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
+  "exile_frontier:fire_eater": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
   },
   "exile_frontier:flitterfang": {
    "role": "swarm",
@@ -657,6 +681,10 @@
    "role": "swarm",
    "why": "docs/plans/mob-rosters.md wave 2"
   },
+  "exile_frontier:icebreaker": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:kiln_stalker": {
    "role": "common",
    "why": "bestiary page"
@@ -681,6 +709,10 @@
    "role": "common",
    "why": "bestiary page"
   },
+  "exile_frontier:mouldmaker": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:mudback": {
    "role": "bruiser",
    "why": "docs/plans/mob-rosters.md wave 1"
@@ -701,6 +733,10 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:pourer": {
+   "role": "skirmisher",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:pyre_kite": {
    "role": "skirmisher",
    "why": "bestiary page"
@@ -716,6 +752,14 @@
   "exile_frontier:rigger": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:rime_mother": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
+  "exile_frontier:rimeling": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
   },
   "exile_frontier:ringhorn": {
    "role": "bruiser",
@@ -733,6 +777,10 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:scoria_back": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:shardling": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
@@ -748,6 +796,10 @@
   "exile_frontier:slag_raider": {
    "role": "bruiser",
    "why": "bestiary page"
+  },
+  "exile_frontier:soot_chanter": {
+   "role": "skirmisher",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
   },
   "exile_frontier:sparkcur": {
    "role": "swarm",
@@ -781,6 +833,10 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:strangler": {
+   "role": "common",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
+  },
   "exile_frontier:strix": {
    "role": "skirmisher",
    "why": "docs/plans/mob-rosters.md wave 2"
@@ -800,6 +856,10 @@
   "exile_frontier:tadshoal": {
    "role": "swarm",
    "why": "docs/plans/mob-rosters.md wave 2"
+  },
+  "exile_frontier:thorn_piper": {
+   "role": "skirmisher",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
   },
   "exile_frontier:thornback": {
    "role": "common",
@@ -824,6 +884,10 @@
   "exile_frontier:watchlamp": {
    "role": "skirmisher",
    "why": "bestiary page"
+  },
+  "exile_frontier:whiteout": {
+   "role": "skirmisher",
+   "why": "docs/plans/mob-rosters.md waves 3-4"
   },
   "exile_frontier:winder": {
    "role": "swarm",

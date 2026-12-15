@@ -1,0 +1,59 @@
+{
+  "entity": "exile_frontier:drop_hammer",
+  "kind": "monster",
+  "act": 4,
+  "acts": [
+    4,
+    6
+  ],
+  "role": "bruiser",
+  "level": 500,
+  "habitat": [
+    "exile_frontier:sunken_foundry"
+  ],
+  "drops": "exile_frontier:entities/drop_hammer",
+  "weaknesses": [
+    "piercing"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.drop_hammer.lore",
+  "behaviour": "exile_frontier.bestiary.drop_hammer.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ],
+  "rare": true
+}

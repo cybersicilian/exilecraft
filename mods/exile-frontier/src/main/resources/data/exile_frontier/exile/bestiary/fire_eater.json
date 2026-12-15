@@ -1,0 +1,63 @@
+{
+  "entity": "exile_frontier:fire_eater",
+  "kind": "monster",
+  "act": 5,
+  "acts": [
+    5,
+    7
+  ],
+  "role": "bruiser",
+  "level": 600,
+  "habitat": [
+    "minecraft:nether_wastes",
+    "minecraft:basalt_deltas",
+    "minecraft:crimson_forest",
+    "minecraft:soul_sand_valley"
+  ],
+  "drops": "exile_frontier:entities/fire_eater",
+  "weaknesses": [
+    "ice",
+    "blades"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.fire_eater.lore",
+  "behaviour": "exile_frontier.bestiary.fire_eater.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ],
+  "rare": true
+}

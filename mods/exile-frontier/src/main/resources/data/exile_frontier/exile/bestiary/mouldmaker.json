@@ -1,0 +1,58 @@
+{
+  "entity": "exile_frontier:mouldmaker",
+  "kind": "monster",
+  "act": 4,
+  "acts": [
+    4,
+    6
+  ],
+  "role": "bruiser",
+  "level": 365,
+  "habitat": [
+    "exile_frontier:sunken_foundry"
+  ],
+  "drops": "exile_frontier:entities/mouldmaker",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.mouldmaker.lore",
+  "behaviour": "exile_frontier.bestiary.mouldmaker.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

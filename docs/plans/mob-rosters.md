@@ -19,7 +19,7 @@ The pack has 432 hostile mobs, and Acts 1 to 5 pass the floor of 40 on count. Wh
 21 mobs an act are ours, so most places borrow a roster instead of having one; swarms are 1 to 10 an act against
 100 or more commons; and no act has a rare spawn worth a story. This plan adds 17 families of our own, 32 forms,
 for Acts 0 to 5, each form with one verb and two answers in its act's kit, and fixes how mobs scale as six
-layers that already exist in code or data. Wave 1 (Act 0: five families, 7 forms) and wave 2 (Acts 1 and 2: 12 forms) are built with this plan, written and not compiled.
+layers that already exist in code or data. Wave 1 (Act 0: five families, 7 forms) and wave 2 (Acts 1 and 2: 12 forms) and waves 3 and 4 (Acts 3 to 5: 16 forms, written by four parallel workers) are built with this plan, written and not compiled. Where a built verb is simpler than a table row below, the bestiary page and the class's Javadoc are the truth.
 
 ## Where the roster stands
 
@@ -188,9 +188,9 @@ and the Duskwings behind them. It is the first "hold the light" lesson and needs
 | 0 | 16 | 9 | 25 | Gloamhound |
 | 1 | 53 | 14 | 67 | Reedmare |
 | 2 | 90 | 17 | 107 | Cairn Warden |
-| 3 | 167 | 16 | 183 | owed (wave 4) |
-| 4 | 213 | 13 | 226 | owed (wave 4) |
-| 5 | 271 | 11 | 282 | owed (wave 4) |
+| 3 | 167 | 17 | 184 | Rime Mother |
+| 4 | 213 | 15 | 228 | Drop Hammer |
+| 5 | 271 | 13 | 284 | Fire Eater |
 
 Act 0 reaches 25, not 40. The Wake is one small ring and the pack's rule is "finite early", so the plan asks
 Ian to set Act 0's floor at 24 with all four roles rather than pad it (call 1).
@@ -214,8 +214,8 @@ forms. Each gets the same seven layers, checked by the census.
 |---|---|---|---|
 | 1 | Act 0: tide scuttlers, ember moths, the Knocker, the Gleaner, the Gloamhound; the `rare` flag | 7 | Built with this plan, uncompiled |
 | 2 | Acts 1 and 2: Pitfiller, Gallows Bird, mirejaws, Reedmare, Hookburr, cairn wights, Strix, Flitterfang, Dronehorn | 12 | Built, uncompiled ([#3522](https://github.com/cybersicilian/exilecraft/issues/3522)). Moth Night and the spawn packs are still owed ([#3521](https://github.com/cybersicilian/exilecraft/issues/3521)) |
-| 3 | Acts 3 and 4: rimekin, stranglers, coppermites, castings; spawn packs for Acts 3 and 4 | 10 | |
-| 4 | Act 5: the cinder court, the kites' move; spawn packs for Act 5; rare spawns for Acts 3 to 5 | 3 and up | |
+| 3 | Acts 3 and 4: rimekin, Strangler, Thorn Piper, Coppermite, castings, and the rare Rime Mother and Drop Hammer | 12 | Built, uncompiled ([#3523](https://github.com/cybersicilian/exilecraft/issues/3523)) |
+| 4 | Act 5: the cinder court and the rare Fire Eater | 4 | Built, uncompiled ([#3523](https://github.com/cybersicilian/exilecraft/issues/3523)). The Pyre Kite's move to Act 5 and all spawn packs are still owed ([#3521](https://github.com/cybersicilian/exilecraft/issues/3521)) |
 | With a build | Boot the normaliser (#2250) and run the wild fauna GameTests through the game slot | | Needs Ian's go-ahead for a build |
 
 A form is done when it has: a registered entity with its verb as one goal; breakable parts where its answers
