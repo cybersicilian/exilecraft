@@ -215,36 +215,73 @@ public final class ArchonRulesGameTest {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 140, batch = "archon_hollow")
+    /**
+     * The retake is made by his own AI step ({@code ArchonPatterns.tick}), so he must be ticking: he stands a block
+     * east and south of the template, on a plot at a chunk's last column or row the next chunk, which the runner does
+     * not keep ticking (as {@link #withNobodyInTheRoomHeGoesHomeAndHeals}). The broken pattern then stayed broken and
+     * its mark read null (rerun pass 5). The chunks round him are held, and the steps begin once he has ticked. Each
+     * step keeps the first failure, so a later step's message never stands in for it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 240, batch = "archon_hollow")
     public static void hollowTakesABrokenPatternAgain(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         MinecraftServer server = level.getServer();
         Resonance.Mode was = Resonance.mode(server);
         TestEnd.then(helper, () -> Resonance.set(server, was));
+        ChunkHold.around(level, new ChunkPos(helper.absolutePos(new BlockPos(1, 2, 1))), 1).untilEnd(helper);
         ArchonEntity archon = archon(helper);
         TestPlayer p = player(helper, 3, 3, "archon_retaken");
         Vec3[] moved = new Vec3[1];
-        helper.runAfterDelay(2, () -> {
-            archon.countForTest(ArchonRig.TAKE_AT);
-            archon.patterns().take(level, false);
-            breakPattern(helper, p);
-        });
-        helper.runAfterDelay(2 + ArchonPatterns.RETAKE + 10, () -> {
-            helper.assertTrue(Resonance.hollow(server) || archon.patterns().markOf(p.getUUID()) == null,
-                    "outside Hollow a broken pattern stays broken");
-            helper.assertTrue(Resonance.set(server, Resonance.Mode.HOLLOW), "Hollow could not be set");
-            archon.countForTest(ArchonRig.TAKE_AT);
-            archon.patterns().take(level, false);
-            breakPattern(helper, p);
-            moved[0] = p.position().add(1.0, 0.0, -1.0);
-            p.moveTo(moved[0].x, moved[0].y, moved[0].z, 0.0F, 0.0F);
-        });
-        helper.runAfterDelay(2 + 2 * (ArchonPatterns.RETAKE + 10), () -> {
-            Vec3 mark = archon.patterns().markOf(p.getUUID());
-            helper.assertTrue(mark != null && mark.distanceTo(moved[0]) < 0.5,
-                    "in Hollow, 40 ticks after the break, a fresh Take marks where the player then stands: " + mark);
-            helper.succeed();
-        });
+        String[] first = new String[1];
+        java.util.function.Supplier<String> state = () -> " [the world is " + Resonance.mode(server) + "; he ticked "
+                + archon.tickCount + " times, his chunk ticks entities " + level.isPositionEntityTicking(archon.blockPosition())
+                + ", revealing " + archon.revealing() + ", at home " + archon.attacks().atHome() + ", phase " + archon.phase()
+                + ", count " + archon.count() + ", to zero " + archon.toZero() + "; the player at " + p.position() + ", alive "
+                + p.isAlive() + ", creative " + p.isCreative() + ", in his room " + archon.players().contains(p) + "; "
+                + archon.patterns().stateOf(p.getUUID(), level.getGameTime()) + "]";
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(archon.tickCount >= 2 && level.isPositionEntityTicking(archon.blockPosition())
+                        && archon.players().contains(p), "he does not tick with the player in his room yet" + state.get()))
+                .thenExecute(keeping(first, () -> {
+                    archon.countForTest(ArchonRig.TAKE_AT);
+                    archon.patterns().take(level, false);
+                    breakPattern(helper, p);
+                }))
+                .thenIdle(ArchonPatterns.RETAKE + 10)
+                .thenExecute(keeping(first, () -> {
+                    helper.assertTrue(Resonance.hollow(server) || archon.patterns().markOf(p.getUUID()) == null,
+                            "outside Hollow a broken pattern stays broken" + state.get());
+                    helper.assertTrue(Resonance.set(server, Resonance.Mode.HOLLOW), "Hollow could not be set");
+                    archon.countForTest(ArchonRig.TAKE_AT);
+                    archon.patterns().take(level, false);
+                    breakPattern(helper, p);
+                    moved[0] = p.position().add(1.0, 0.0, -1.0);
+                    p.moveTo(moved[0].x, moved[0].y, moved[0].z, 0.0F, 0.0F);
+                }))
+                .thenIdle(ArchonPatterns.RETAKE + 10)
+                .thenExecute(keeping(first, () -> {
+                    Vec3 mark = archon.patterns().markOf(p.getUUID());
+                    helper.assertTrue(mark != null && mark.distanceTo(moved[0]) < 0.5,
+                            "in Hollow, 40 ticks after the break, a fresh Take marks where the player then stands: " + mark
+                                    + ", the player was moved to " + moved[0] + state.get());
+                }))
+                .thenSucceed();
+    }
+
+    /**
+     * A step that keeps the test's first failure: a failed step fails the test but the sequence runs on, and the
+     * message reported is the last one thrown, so every later step throws the first again instead of its own.
+     */
+    private static Runnable keeping(String[] first, Runnable step) {
+        return () -> {
+            if (first[0] != null) throw new net.minecraft.gametest.framework.GameTestAssertException(first[0]);
+            try {
+                step.run();
+            } catch (net.minecraft.gametest.framework.GameTestAssertException e) {
+                first[0] = e.getMessage();
+                throw e;
+            }
+        };
     }
 
     @GameTest(template = "empty", batch = "archon_rules")

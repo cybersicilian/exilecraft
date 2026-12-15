@@ -577,6 +577,9 @@ A summoned Kaplan takes the spot he stands on as the middle of the King's Bay; t
   its bay alight (six `minecraft:fire` on the deck); every 200 ticks a burning bay loses its first standing key
   (`SpanBays.burnKey`) until none of its fires is left. `FireBlockMixin` holds every fire tick on the fight floor
   while the fight is on (`KaplanKiln.fireproof`); with the mixin missing the Kiln goes dark within 60 ticks.
+  The Burnt mod burns by its own blocks, not by fire ticks, and with `vanilla_burn` on it swapped the Kiln's fires for
+  `burnt:firestarter` the tick they were lit: `BurntOnKaplansFloorMixin` refuses every `setBlock` to a `burnt:` block
+  on the fight floor while the fight is on (`KaplanKiln.keptFromBurnt`; not compiled).
   `KaplanChar.onBreak` lets a fire block be broken. His death sets `boss/kaplan/dissonant`, and `kaplan.json` pays
   the **Smoulder** crystal (`exile_tinkers:smoulder`, `SmoulderModifier`) on the first Dissonant kill and 20% after.
   `KaplanGameTest.theKilnBurnsABaysKeysUntilItsFiresAreBeatenOut`, and a Kaplan row in `DissonantDropsGameTest`.

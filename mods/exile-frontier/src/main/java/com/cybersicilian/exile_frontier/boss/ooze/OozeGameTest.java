@@ -45,6 +45,10 @@ public final class OozeGameTest {
         helper.assertTrue(made != null, "no Ooze Regent made");
         made.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
         made.setCentre(floor);
+        // It stands a block east and south of the template, whose chunk is the only one the runner keeps ticking: on a
+        // plot at a chunk's last column or row it never ticked, and the Drink starts in its own AI step (failed in rerun
+        // passes 3 and 5, passed in 4, as the grid moved). The chunks round it are held, as standUp holds its floor.
+        ChunkHold.around(level, new ChunkPos(floor), 1).untilEnd(helper);
         level.addFreshEntity(made);
         TestEnd.then(helper, () -> level.getEntitiesOfClass(OozeRegentEntity.class, around).forEach(Entity::discard));
         java.util.function.Supplier<OozeRegentEntity> regent = () -> {
@@ -57,7 +61,15 @@ public final class OozeGameTest {
                     regent.get().wakeForTest();
                     regent.get().setHealth(regent.get().getMaxHealth() * 0.49F);
                 })
-                .thenWaitUntil(() -> helper.assertTrue(regent.get().drinking(), "half health never started the Drink"))
+                .thenWaitUntil(() -> {
+                    OozeRegentEntity r = regent.get();
+                    helper.assertTrue(r.drinking(), "half health never started the Drink [it ticked " + r.tickCount
+                            + " times, its chunk ticks entities " + level.isPositionEntityTicking(r.blockPosition()) + ", health "
+                            + r.getHealth() + " of " + r.getMaxHealth() + ", phase " + r.phase() + ", revealing " + r.revealing()
+                            + ", winding up " + r.windingUp() + ", stopped " + r.stopped() + ", beneath " + r.beneath()
+                            + ", no AI " + r.isNoAi() + ", at " + r.position() + ", the test stands at "
+                            + helper.absolutePos(BlockPos.ZERO) + "]");
+                })
                 .thenWaitUntil(() -> helper.assertTrue(regent.get().beneath(), "it never went under"))
                 .thenExecute(() -> helper.assertTrue(regent.get().isInvulnerableTo(regent.get().damageSources().generic()),
                         "under the island, it can be hurt"))

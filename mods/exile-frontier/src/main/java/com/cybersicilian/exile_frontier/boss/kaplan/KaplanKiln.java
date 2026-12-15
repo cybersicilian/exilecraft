@@ -33,7 +33,7 @@ import net.minecraft.world.phys.Vec3;
  * <p>The Span doesn't burn: while his fight is on, no fire on the fight floor ticks ({@link #fireproof}, asked by
  * {@code FireBlockMixin}), so it neither spreads, burns the oak under it nor burns out. Should that hook ever be
  * missing, the Kiln sees that no fire asked within {@link #PROOF} ticks of its first, puts its fires out and stays
- * dark, rather than burn the keep down.
+ * dark, rather than burn the keep down. The Burnt mod's own burning is kept off the floor too ({@link #keptFromBurnt}).
  */
 public final class KaplanKiln {
     /** Ticks between the keys a burning bay loses. */
@@ -81,6 +81,32 @@ public final class KaplanKiln {
             if (now - f.seen() > HELD || now < f.seen()) {
                 FLOORS.remove(e.getKey());
             } else if (f.box().contains(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The namespace of the Burnt mod's blocks. */
+    private static final String BURNT = "burnt";
+
+    /**
+     * Whether setting {@code next} at {@code pos} is the Burnt mod taking a block on a fight floor whose fight is on,
+     * which is refused ({@code BurntOnKaplansFloorMixin}). With {@code vanilla_burn} on, Burnt swaps a fire set on wood
+     * for its own {@code burnt:firestarter} in the tick it is set and burns the wood through its own blocks
+     * (smoldering, char, collapse), none of which is a fire block or asks {@link #fireproof}: the Kiln's six fires were
+     * gone the tick they were lit, so the bay read as beaten out at once, and the oak deck was Burnt's to burn (rerun
+     * pass 5: "no fire at ...: burnt:firestarter on minecraft:oak_planks"). Every one of Burnt's procedures ends in a
+     * plain {@code setBlock} to a block of its own, so refusing those on the floor keeps the fire real fire and the
+     * Span whole, with no Burnt jar needed. Asked for every block set in the game: one map check when no Kaplan fights.
+     */
+    public static boolean keptFromBurnt(Level level, BlockPos pos, BlockState next) {
+        if (FLOORS.isEmpty() || level.isClientSide()) return false;
+        if (!BURNT.equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(next.getBlock()).getNamespace())) return false;
+        long now = level.getGameTime();
+        for (Floor f : FLOORS.values()) {
+            if (f.dimension().equals(level.dimension()) && now - f.seen() <= HELD && now >= f.seen()
+                    && f.box().contains(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)) {
                 return true;
             }
         }

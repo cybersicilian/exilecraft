@@ -4,6 +4,7 @@
   "package": "com.cybersicilian.exile_frontier.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BurntOnKaplansFloorMixin",
     "ChunkAccessAccessor",
     "EnderDragonMixin",
     "EnderDragonPhaseInvoker",

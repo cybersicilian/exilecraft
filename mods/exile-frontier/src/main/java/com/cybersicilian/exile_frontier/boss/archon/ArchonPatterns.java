@@ -183,6 +183,15 @@ final class ArchonPatterns {
         retaken.clear();
     }
 
+    /** A player's pattern and Hollow retake as they stand at {@code now}, for a GameTest's failure message. */
+    String stateOf(UUID player, long now) {
+        Held h = held.get(player);
+        Long at = retakeAt.get(player);
+        return (h == null ? "no pattern held" : h.pattern().broken() ? "pattern held, broken" : "pattern held, whole, at " + h.at())
+                + ", retaken this Count " + retaken.contains(player)
+                + ", retake " + (at == null ? "not due" : "due in " + (at - now) + " ticks");
+    }
+
     boolean holds(UUID player) {
         Held h = held.get(player);
         return h != null && !h.pattern().broken();

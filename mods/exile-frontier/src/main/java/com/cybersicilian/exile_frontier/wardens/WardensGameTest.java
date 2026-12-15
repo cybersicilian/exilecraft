@@ -43,6 +43,8 @@ public final class WardensGameTest {
 
     /** The rung's least tell for a mob's heavy blow, in ticks. */
     private static final int LEAST_TELL = 15;
+    /** The lamp zone's health as a share of the Watchlamp's ({@code WardenParts.WATCHLAMP}). */
+    private static final float LAMP_SHARE = 0.25F;
     /** A newly placed player can't be hurt for 60 ticks (ServerPlayer's spawn grace); the verbs start after it. */
     private static final int SPAWN_GRACE = 61;
 
@@ -203,8 +205,16 @@ public final class WardensGameTest {
                     for (int i = 0; i < 20; i++) fix.tick();
                     helper.assertTrue(fix.count() == 20, "its count stood at " + fix.count() + " after 20 ticks in plain sight");
                     helper.assertTrue(prey.getHealth() >= health[0], "it burned before its count was out");
-                    helper.assertTrue(lamp.parts().hurtAway(WardenParts.LAMP, lamp.damageSources().playerAttack(prey), 8.0F),
-                            "the blow on its lamp did not land");
+                    // A blow that cracks the lamp and does not break it: two fifths of the lamp's own health, which is
+                    // LAMP_SHARE of the Watchlamp's. The blow was a flat 8, sized for the 80 health it is made with; Exile
+                    // Core's MobBudgets sets a hostile mob to its role's budget the tick after it joins (17.2 here in
+                    // rerun pass 5), so the lamp had 4.3 and the 8 broke it outright: with its lens broken it cannot
+                    // fix, and "behind a wall it gave up on tick 1" was the code doing as it should.
+                    float blow = lamp.getMaxHealth() * LAMP_SHARE * 0.4F;
+                    helper.assertTrue(lamp.parts().hurtAway(WardenParts.LAMP, lamp.damageSources().playerAttack(prey), blow),
+                            "the blow on its lamp did not land (" + blow + " of max health " + lamp.getMaxHealth() + ")");
+                    helper.assertTrue(!lamp.broken(WardenParts.LAMP) && lamp.parts().level(WardenParts.LAMP) > 0,
+                            "a blow of " + blow + " should crack the lamp and not break it" + state.get());
                 })
                 .thenIdle(2) // the crack is seen on its next tick
                 .thenExecute(() -> {
