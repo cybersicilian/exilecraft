@@ -80,7 +80,13 @@ public final class FormUnlocksGameTest {
             helper.getLevel().setDayTime(6000);
             day = com.cybersicilian.exile_core.sky.LocalSky.dayAt(helper.getLevel(), bed);
             check(!VampireUnlocks.mayRest(p, bed), "a bed under the open sky is a coffin");
-            for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) helper.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
+            // Roof, walls and a floor: the bed's cell is a corner of the runner's barrier roof with the cage's barrier
+            // wall under it, and a barrier lets sky light through, so without a floor the light came in from the open
+            // ground beside the plot, under the walls, and the bed never read darker than 12.
+            for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) {
+                helper.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
             for (int x = 0; x <= 2; x++) for (int z = 0; z <= 2; z++) {
                 if (x != 1 || z != 1) helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
             }
@@ -91,8 +97,10 @@ public final class FormUnlocksGameTest {
         final boolean wasDay = day;
         // The dark is sky light, which the threaded light engine works out a tick or more after the walls go up.
         helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(helper.getLevel().getBrightness(LightLayer.SKY, bed) == 0,
-                        "the roof's shadow reaches the bed"))
+                .thenWaitUntil(() -> {
+                    int sky = helper.getLevel().getBrightness(LightLayer.SKY, bed);
+                    helper.assertTrue(sky == 0, "the roof's shadow reaches the bed (sky light there is still " + sky + ")");
+                })
                 .thenExecute(() -> {
                     try {
                         check(VampireUnlocks.darkBedByDay(helper.getLevel(), bed) == wasDay, "a walled, roofed bed by day isn't dark");

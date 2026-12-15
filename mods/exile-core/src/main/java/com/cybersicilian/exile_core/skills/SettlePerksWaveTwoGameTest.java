@@ -129,8 +129,14 @@ public final class SettlePerksWaveTwoGameTest {
         h.assertTrue(LoggingPerks.shelteredByWindbreak(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 4))),
                 "Row of 3 oak logs within 8 blocks should shelter crops as a windbreak");
 
+        // On tilled ground: a crop set over air is broken by the next block set beside it (BushBlock.updateShape),
+        // so the carrots uprooted the wheat, then went with it, and the wheat stood beside nothing.
+        h.setBlock(new BlockPos(2, 1, 2), Blocks.FARMLAND);
+        h.setBlock(new BlockPos(3, 1, 2), Blocks.FARMLAND);
         h.setBlock(new BlockPos(2, 2, 2), Blocks.WHEAT);
         h.setBlock(new BlockPos(3, 2, 2), Blocks.CARROTS);
+        h.assertBlockPresent(Blocks.WHEAT, new BlockPos(2, 2, 2));
+        h.assertBlockPresent(Blocks.CARROTS, new BlockPos(3, 2, 2));
         h.assertTrue(FarmPerks.hasCompanion(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)),
                 Blocks.WHEAT.defaultBlockState()), "Wheat beside carrots should count as companion planting");
 
