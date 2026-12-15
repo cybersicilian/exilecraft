@@ -160,8 +160,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
 - [#3488](https://github.com/cybersicilian/exilecraft/issues/3488) and [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check terraced settlements, the seed-27 market's north approach and no silt pillar in it.
-- [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) and [#3495](https://github.com/cybersicilian/exilecraft/issues/3495) · Verify DH transitions and repeat JFR timings with features and working history.
-- [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) · Far terrain from the seed: build, seed-27 DH boot and fit check (see Triage, human lane). Then [#3535](https://github.com/cybersicilian/exilecraft/issues/3535): structure footprints far off, after which WAYWORKS can become the default.
+- [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) and [#3495](https://github.com/cybersicilian/exilecraft/issues/3495) · Verify DH transitions and repeat JFR timings with features and working history. Also: Far terrain from the seed: build, seed-27 DH boot and fit check (see Triage, human lane). Then [#3535](https://github.com/cybersicilian/exilecraft/issues/3535): structure footprints far off, after which WAYWORKS can become the default.
 - [#3493](https://github.com/cybersicilian/exilecraft/issues/3493) · Migrate remaining structure types using tools/worldgen/structure_model.py --list.
 - [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) and [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) · Inspect occupied homes, doors, padlocks, furniture and framed materials after reload.
 
