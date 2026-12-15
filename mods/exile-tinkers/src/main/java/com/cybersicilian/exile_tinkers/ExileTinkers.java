@@ -57,6 +57,7 @@ public final class ExileTinkers {
         modBus.addListener(com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs::registerModifiers);   // Artefact born verbs (#2585)
         com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs.register();
         modBus.addListener(com.cybersicilian.exile_tinkers.artefact.ArtifactTraitModifiers::registerModifiers);   // generated artifact traits (#3287)
+        modBus.addListener(com.cybersicilian.exile_tinkers.modifier.metal.MetalTraits::registerModifiers);   // the six mod metals' traits (#3511)
         com.cybersicilian.exile_tinkers.artefact.ArtifactTraitModifiers.register();
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
@@ -138,7 +139,6 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.trophy.LineageTool.register();   // the Starforge's second verb (#1175)
         com.cybersicilian.exile_tinkers.modifier.Unbinding.register();   // leashed mobs, and Frontier's pegs (#2050)
         com.cybersicilian.exile_tinkers.modifier.Passkey.register();   // chiavellite turns locks (#3002)
-        modBus.addListener(com.cybersicilian.exile_tinkers.modifier.metal.MetalTraits::registerModifiers);   // the six mod metals' traits (#3511)
         com.cybersicilian.exile_tinkers.modifier.metal.MetalTraits.register();
     }
 
