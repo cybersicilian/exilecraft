@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_wilderness.world.capital.CapitalStructure;
 import com.cybersicilian.exile_core.world.WaterPlan;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
@@ -100,9 +101,13 @@ public final class DryLand {
         return k == WaterPlan.Kind.RIVER || k == WaterPlan.Kind.LAKE;
     }
 
-    /** True for a structure that may start on water. */
+    /**
+     * True for a structure that may start on water. A capital chooses and levels its own ground (CapitalStructure) and
+     * has one spot in the world, so refusing it here left the world without that city (#3449).
+     */
     static boolean onWater(Structure structure, Structure.GenerationContext ctx) {
         return WATERY.computeIfAbsent(structure, s -> s instanceof LandmarkStructure || s instanceof SkyIslandStructure
+                || s instanceof CapitalStructure
                 || ctx.registryAccess().registryOrThrow(Registries.STRUCTURE).wrapAsHolder(s).is(ON_WATER)
                 || allWater(s.biomes()));
     }
